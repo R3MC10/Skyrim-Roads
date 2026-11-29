@@ -1,4 +1,4 @@
-/* i18n_fighttaps.js: Polish for the faster fight taps work (tbfight.js / combat2.js / foeintent.js / fightart.js): the b395
+/* i18n_fighttaps.js: Polish for the faster fight taps work (tbfight.js / combat2.js / foeintent.js / fightart.js): the b398
    patch note. Loaded before i18n.js; exact lines go in I18N_EXTRA.words. */
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {

@@ -3,6 +3,10 @@
    one-time "What's new" popup keys on. */
 const PATCHNOTES = (() => {
   const LIST = [
+    { id: "b398-fighttaps", build: 398, date: "29 Nov 2026", title: "Fights react faster to taps", items: [
+      "Fights react faster to taps on phones. Opening Magic or Items, going back, pinning a spell or opening the log now only redraws the action bar instead of the whole fight screen, so the button answers about three times sooner on a slow phone.",
+      "The arrow showing who your foe goes for next is only drawn again when it really moves, and the screen spends less time looking for new fight pictures after every change. Nothing looks different.",
+    ] },
     { id: "b397-fightlayout", build: 397, date: "29 Nov 2026", title: "Fights stutter less on phones", items: [
       "The first-fight hints next to Attack and End turn no longer keep re-measuring the fight screen. They only move when the button they point at does.",
       "Opening Magic or Items in your first fights no longer makes the hint vanish and the fight screen rearrange itself each time.",
@@ -12,10 +16,6 @@ const PATCHNOTES = (() => {
     { id: "b396-fightgpu", build: 396, date: "29 Nov 2026", title: "Smoother fights on phones", items: [
       "The painted backdrop no longer slows the fight down. When your phone's graphics chip draws it, it now sits right behind the fighters instead of being copied into the picture every frame, and the painted scenery is loaded once instead of every time the fight screen changes.",
       "On Auto, the game now times whole frames both ways in your first fight and keeps whichever runs smoother on your device, so phones where the graphics chip is slower stay on Classic. It remembers the choice and checks again after an update. Nothing looks different.",
-    ] },
-    { id: "b395-fighttaps", build: 395, date: "29 Nov 2026", title: "Fights react faster to taps", items: [
-      "Fights react faster to taps on phones. Opening Magic or Items, going back, pinning a spell or opening the log now only redraws the action bar instead of the whole fight screen, so the button answers about three times sooner on a slow phone.",
-      "The arrow showing who your foe goes for next is only drawn again when it really moves, and the screen spends less time looking for new fight pictures after every change. Nothing looks different.",
     ] },
     { id: "b394-roadpause", build: 394, date: "29 Nov 2026", title: "Smoother fights on the road", items: [
       "When something on the road starts a fight, the painted road view behind the fight screen now pauses instead of quietly drawing a whole 3D road you can't see. Fights on the road run smoother, especially on phones, and the road view carries on when the fight is over.",
