@@ -130,8 +130,17 @@ const HUD2 = (() => {
   }
 
   // ------------------------------------------------------------ placing the lane, the banners and the compass button
-  const safeTop = () => { const p = document.querySelector(".tt-probe"); return p ? parseFloat(getComputedStyle(p).paddingTop) || 0 : 0; };
+  /* the notch's height (tooltip.js keeps a probe): [perf] read once per window size, not on every placing */
+  let safeKey = "", safeVal = 0;
+  const safeTop = () => {
+    const p = document.querySelector(".tt-probe"), k = p ? innerWidth + "x" + innerHeight : "";
+    if (!p || k !== safeKey) { safeVal = p ? parseFloat(getComputedStyle(p).paddingTop) || 0 : 0; safeKey = k; }
+    return safeVal;
+  };
   const shown = (el) => !!el && el.getClientRects().length > 0 && !el.classList.contains("hide") && getComputedStyle(el).visibility !== "hidden";
+  /* [perf] write a style only when it changes: an unchanged lane is not a page change (nocover.js measures again on changes) */
+  const put = (el, k, v) => { if (el.style[k] !== v) el.style[k] = v; };
+  const flag = (el, c, on) => { if (el.classList.contains(c) !== !!on) el.classList.toggle(c, !!on); };
   function place() {
     const L = lane(); if (!L) return;
     const body = document.body, mw = $("#mapwrap"), st = safeTop();
@@ -149,15 +158,15 @@ const HUD2 = (() => {
     if (typeof SKILLUP !== "undefined") top += SKILLUP.dock({ top, m: onMap || (m && m.right > 0) ? m : null, st, tw }) || 0;   // skillup.js: the skill-up toast takes the top of the lane
     // a window is open (Hold status, a shop...): only the newest message, in the free room above the window (or below it), never over its title
     const sh = tw ? null : typeof OVERLAYS !== "undefined" ? OVERLAYS.sheet() : document.querySelector("#modal .sheet"), inModal = shown(sh);   // overlays.js: a window or a result card
-    L.classList.toggle("inmodal", inModal);
+    flag(L, "inmodal", inModal);
     if (inModal) {
       const r = sh.getBoundingClientRect(), up = r.top - st - 8, down = innerHeight - r.bottom - 8;
       left = 8; width = Math.min(440, innerWidth - 16);
-      if (up >= 26 || up >= down) { top = st + 4; L.style.maxHeight = Math.max(26, Math.round(up)) + "px"; }
-      else { top = r.bottom + 4; L.style.maxHeight = Math.round(down) + "px"; }
-    } else L.style.maxHeight = "";
-    L.style.left = Math.round(left) + "px"; L.style.top = Math.round(top) + "px"; L.style.width = Math.round(width) + "px";
-    L.classList.toggle("onmap", onMap);
+      if (up >= 26 || up >= down) { top = st + 4; put(L, "maxHeight", Math.max(26, Math.round(up)) + "px"); }
+      else { top = r.bottom + 4; put(L, "maxHeight", Math.round(down) + "px"); }
+    } else put(L, "maxHeight", "");
+    put(L, "left", Math.round(left) + "px"); put(L, "top", Math.round(top) + "px"); put(L, "width", Math.round(width) + "px");
+    flag(L, "onmap", onMap);
     // big banners: centred on the map, below the lane, above the bars
     const pb = typeof NOCOVER === "undefined" ? document.getElementById("pbanners") : null;   // nocover.js places them (and the history button, the Gather prompt)
     if (typeof NOCOVER !== "undefined") NOCOVER.run({ lane: L, m, st, tw, onMap });
@@ -174,7 +183,7 @@ const HUD2 = (() => {
   function dockFav() {
     const fb = document.getElementById("favBtn"), top = $(".app .top"), body = document.body;
     const docked = !!fb && !!top && !body.classList.contains("tw-on") && !body.classList.contains("tw-char") && !document.documentElement.classList.contains("a11y-1h");
-    body.classList.toggle("fav-docked", docked);
+    flag(body, "fav-docked", docked);
     if (!fb || !top || document.getElementById("favTop")) return;
     // a twin in the top bar that presses the real button (which stays where favwheel.js keeps it, hidden while docked)
     const t = document.createElement("button"); t.id = "favTop"; t.className = "iconbtn tbfav"; t.type = "button";
@@ -222,7 +231,10 @@ const HUD2 = (() => {
     addEventListener("scroll", soon, { passive: true, capture: true });
     addEventListener("resize", () => { tabsKey = ""; soon(); });
     document.addEventListener("click", (e) => { if (e.target.closest?.("#vitals")) peek(); }, true);
-    setInterval(tick, 700); tick();
+    // [perf] the regular check runs just after a frame is painted, when the page is already laid out (reading boxes
+    // right after the fight screen was redrawn made the phone lay it all out an extra time)
+    const later = typeof requestAnimationFrame === "function" ? () => requestAnimationFrame(() => setTimeout(tick, 0)) : tick;
+    setInterval(later, 700); tick();
   }
   if (live) { if (document.body) start(); else addEventListener("DOMContentLoaded", start); }
 

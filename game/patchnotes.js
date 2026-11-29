@@ -3,6 +3,12 @@
    one-time "What's new" popup keys on. */
 const PATCHNOTES = (() => {
   const LIST = [
+    { id: "b397-fightlayout", build: 397, date: "29 Nov 2026", title: "Fights stutter less on phones", items: [
+      "The first-fight hints next to Attack and End turn no longer keep re-measuring the fight screen. They only move when the button they point at does.",
+      "Opening Magic or Items in your first fights no longer makes the hint vanish and the fight screen rearrange itself each time.",
+      "The round message-history button, the big banners and the messages at the top check for buttons under them only when something on screen actually changed, instead of measuring every button over and over.",
+      "The fight log scrolls to its newest line with one quick step instead of three, so tapping a move reacts quicker. Nothing looks different.",
+    ] },
     { id: "b394-roadpause", build: 394, date: "29 Nov 2026", title: "Smoother fights on the road", items: [
       "When something on the road starts a fight, the painted road view behind the fight screen now pauses instead of quietly drawing a whole 3D road you can't see. Fights on the road run smoother, especially on phones, and the road view carries on when the fight is over.",
     ] },

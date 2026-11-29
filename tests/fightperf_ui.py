@@ -5,11 +5,14 @@ pick a target), fight_attack (I attack 3 times; the hits play), fight_foe (end t
 For each scene: fps and frame-gap p95 (requestAnimationFrame), long tasks (count, ms), a CPU profile (top functions by own and
 total time, game files only) and counters (innerHTML writes per element, layout reads, style reads, timers).
 Also the tap-to-paint delay of the action buttons (time from the click event to the next painted frame), median of 5 taps.
-SHOTS_DIR saves a screenshot of each scene's start (for before/after picture checks)."""
+SHOTS_DIR saves a screenshot of each scene's start (for before/after picture checks).
+PERF_LEVEL sets the hero's level (default 12; 1 = a fresh hero, the first-fight hints pinned to the buttons show)."""
 import asyncio, sys, os, json, statistics
 from playwright.async_api import async_playwright
 sys.path.insert(0, os.path.dirname(__file__))
+_argv = sys.argv; sys.argv = _argv[:2]   # perf_ui reads argv[2] as its shots folder (and makes it): keep our OUT_JSON away from it
 from perf_ui import top_self, top_total, INIT as PINIT, CLEAR
+sys.argv = _argv
 _src = open(os.path.join(os.path.dirname(__file__), "perf_probe.py")).read()   # perf_probe runs on import, so take its PROBE text
 PROBE = PINIT + _src.split('PROBE = PINIT + r"""', 1)[1].split('"""', 1)[0] + r"""
 (() => {   // who reads layout: getBoundingClientRect / offset* / client* callers (first game frame of the stack)
@@ -27,6 +30,7 @@ if SHOTS: os.makedirs(SHOTS, exist_ok=True)
 RATE = float(os.environ.get("PERF_RATE", "4")); DPR = float(os.environ.get("PERF_DPR", "2"))
 VW, VH = (412, 915) if DPR >= 3 else (360, 800)
 SECS = float(os.environ.get("PERF_SECS", "4"))
+LEVEL = int(os.environ.get("PERF_LEVEL", "12"))
 URL = f"http://localhost:{PORT}/index.html?net=bc&notut&p=fightperf"
 FRAMES = """(ms) => new Promise((res) => { const gaps = []; let last = 0; const t0 = performance.now(); const l0 = __perf.long.length;
   const f = (ts) => { if (last) gaps.push(ts - last); last = ts; if (ts - t0 < ms) requestAnimationFrame(f);
@@ -51,8 +55,8 @@ async def main():
         await pg.goto(URL); await pg.wait_for_selector(".press")
         await pg.click(".press"); await pg.click(".mi[data-t=new]"); await pg.fill("#nm", "Probe"); await pg.click("#begin"); await pg.wait_for_timeout(1500)
         await pg.evaluate(CLEAR)
-        await pg.evaluate("""()=>{ const S=window.__dbg.save(); S.level=12; S.gold=900; S.location='Whiterun'; [S.x,S.y]=WORLD.places.Whiterun;
-          G.give(S,'iron_sword'); G.give(S,'potion_health',3); Store.save(S); }""")
+        await pg.evaluate("""()=>{ const S=window.__dbg.save(); S.level=__LV__; S.gold=900; S.location='Whiterun'; [S.x,S.y]=WORLD.places.Whiterun;
+          G.give(S,'iron_sword'); G.give(S,'potion_health',3); Store.save(S); }""".replace("__LV__", str(LEVEL)))
         await pg.wait_for_timeout(800); await pg.close()
         pg = await ctx.new_page(); pg.on("pageerror", lambda e: errs.append(str(e)))
         await pg.add_init_script(PROBE)
@@ -65,7 +69,8 @@ async def main():
         await pg.wait_for_timeout(4000); await pg.evaluate(CLEAR); await pg.wait_for_timeout(800); await pg.evaluate(CLEAR)
         await pg.evaluate("""()=>{ document.querySelectorAll('#modal').forEach(m=>m.remove()); const S=window.__dbg.save(); G.setHealth(S,G.maxHealth(S)); S.dungeon=null; S.trip=null;
           S.location='Whiterun'; [S.x,S.y]=WORLD.places.Whiterun; S.location=null; G.startTrip(S,'Riverwood',WORLD.places.Riverwood.slice(0,2));
-          const d=ENC.byId.banditToll; S.trip.status='event'; S.trip.event={id:d.id,title:d.title,enc:true,...d.make(S,ENC.ctx(S))}; window.__dbg.openEvent(); }""")
+          const d=ENC.byId.banditToll; S.trip.status='event'; S.trip.event={id:d.id,title:d.title,enc:true,...d.make(S,ENC.ctx(S))}; window.__dbg.openEvent();
+          if (typeof NOTIFY !== 'undefined') { NOTIFY.C.hist.unshift({ t: Date.now(), kind: 'msg', cat: 'world', title: '', text: 'A message for the history' }); NOTIFY.pump(); } }""")   # a played hero has messages: the round history button is up (nocover.js places it)
         await pg.wait_for_timeout(600)
         if not await pg.query_selector("#tbf"): await pg.click("#modal [data-act=ev][data-c=fight]")
         await pg.wait_for_selector("#tbf", timeout=30000); await pg.wait_for_timeout(2500)

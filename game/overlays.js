@@ -34,9 +34,29 @@ const OVERLAYS = (() => {
 
   const vis = (el) => { if (!el || !el.isConnected || el.classList.contains("hide")) return false; const cs = getComputedStyle(el); return cs.display !== "none" && cs.visibility !== "hidden" && el.getClientRects().length > 0; };   // [perf] cheapest checks first, one style read
   const first = (list) => { for (const q of list) for (const el of document.querySelectorAll(q)) if (vis(el)) return el; return null; };
+  /* [perf] many modules ask "what is showing" several times a second (fight hints 4x, the guard, letters, banners);
+     the answer is kept until the page changes (an element came or went, a class or hidden flag changed, the window
+     resized), at most a second and a half. Checked right when asked, so a window closed a moment ago counts at once. */
+  const KEEP_MS = 1500;
+  let memo = null, memoAt = 0, dirty = true, mo = null;
+  const touches = (ms) => { for (const m of ms) if (m.type !== "attributes" || m.target.nodeName !== "CANVAS") return true; return false; };   // a picture fading in shows no window
+  function watchPage() {
+    if (mo || typeof MutationObserver === "undefined" || !document.documentElement) return;
+    mo = new MutationObserver((ms) => { if (touches(ms)) dirty = true; });
+    mo.observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ["class", "hidden", "open", "data-ovl", "style"] });
+    addEventListener("resize", () => { dirty = true; });
+  }
   /* what is showing now: {level, name, el} */
   function top() {
     if (!DOM) return { level: 0, name: "none", el: null };
+    watchPage();
+    if (mo && touches(mo.takeRecords())) dirty = true;
+    const now = Date.now();
+    if (memo && !dirty && now - memoAt < KEEP_MS && (!memo.el || memo.el.isConnected)) return memo;
+    memo = scan(); memoAt = now; dirty = false;
+    return memo;
+  }
+  function scan() {
     for (const [lv, list] of [[4, RESULT], [3, DECISION], [2, TIP], [1, TOAST]]) {
       const el = first(list); if (el) return { level: lv, name: NAME[lv], el };
     }
