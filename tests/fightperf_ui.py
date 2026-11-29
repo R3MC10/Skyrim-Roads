@@ -10,7 +10,7 @@ PERF_LEVEL sets the hero's level (default 12; 1 = a fresh hero, the first-fight 
 import asyncio, sys, os, json, statistics
 from playwright.async_api import async_playwright
 sys.path.insert(0, os.path.dirname(__file__))
-_argv = sys.argv; sys.argv = _argv[:2]   # perf_ui reads argv[2] as its shots folder (and makes it): keep our OUT_JSON away from it
+_argv = sys.argv; sys.argv = sys.argv[:2]   # perf_ui reads argv[2] as its own shots folder on import (it made a folder named like OUT_JSON)
 from perf_ui import top_self, top_total, INIT as PINIT, CLEAR
 sys.argv = _argv
 _src = open(os.path.join(os.path.dirname(__file__), "perf_probe.py")).read()   # perf_probe runs on import, so take its PROBE text
@@ -31,7 +31,7 @@ RATE = float(os.environ.get("PERF_RATE", "4")); DPR = float(os.environ.get("PERF
 VW, VH = (412, 915) if DPR >= 3 else (360, 800)
 SECS = float(os.environ.get("PERF_SECS", "4"))
 LEVEL = int(os.environ.get("PERF_LEVEL", "12"))
-URL = f"http://localhost:{PORT}/index.html?net=bc&notut&p=fightperf"
+URL = f"http://localhost:{PORT}/index.html?net=bc&notut&p=fightperf" + os.environ.get("PERF_Q", "")   # PERF_Q="&gl=force": GPU backdrop, "&nogl=1": Classic
 FRAMES = """(ms) => new Promise((res) => { const gaps = []; let last = 0; const t0 = performance.now(); const l0 = __perf.long.length;
   const f = (ts) => { if (last) gaps.push(ts - last); last = ts; if (ts - t0 < ms) requestAnimationFrame(f);
     else { const long = __perf.long.slice(l0).filter((e) => e[0] >= t0).map((e) => e[1]); res({ gaps, long, wall: performance.now() - t0 }); } };
