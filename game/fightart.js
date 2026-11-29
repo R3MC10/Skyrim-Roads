@@ -1323,27 +1323,56 @@ const FIGHTART = (() => {
       }
     }
     // ---- drawing
-    /* [webgl] the painted backdrop on the GPU (glrender.js): drawn into its own WebGL picture by the same code
-       (battlescene.js back + fightcam.js rows, through GLR's 2D-like context), then put at the bottom of the stage with
-       one drawImage, so everything drawn over it blends exactly as before. While nothing in the backdrop moves (same
-       camera, no swaying props) the GPU picture is reused. Anything the GPU layer can't draw → the old 2D path. */
-    let glBack = null, glKey = "";
+    /* [webgl] the painted backdrop on the GPU (glrender.js): drawn by the same code (battlescene.js back + fightcam.js
+       rows, through GLR's 2D-like context) into a WebGL canvas that sits right UNDER the stage canvas (same box, no
+       clicks, z-index -1 inside the scene box); the stage is then cleared to transparent and everything else is drawn
+       over it as before. Nothing is copied back from the GPU (that copy, a drawImage of the WebGL canvas, cost more than
+       the whole classic backdrop on phones). The GPU picture is one layer kept for the session (GLR "fight"): this stage
+       takes it over from the last fight screen, so the painted plates stay uploaded. While nothing in the backdrop moves
+       (same camera, no swaying props) it isn't redrawn at all. Anything the GPU layer can't draw → the old 2D path. */
+    let glBack = null, glKey = "", glWait = 0, glRO = null;
+    function glPlace() {   // the GPU picture covers exactly the stage canvas's box
+      const c = glBack && glBack.canvas; if (!c || c.parentNode !== cv.parentNode) return;
+      const cs = getComputedStyle(cv), st = c.style, l = cv.offsetLeft + "px", t = cv.offsetTop + "px", w = cs.width, h = cs.height;   // exact (fractional) size: offsetWidth rounds
+      if (st.left !== l) st.left = l; if (st.top !== t) st.top = t; if (st.width !== w) st.width = w; if (st.height !== h) st.height = h;
+    }
+    function glShow() {
+      const c = glBack.canvas, p = cv.parentNode; if (!p || (c.parentNode === p && c.previousSibling === cv)) return;
+      c.style.cssText = "position:absolute;z-index:-1;pointer-events:none;display:block;margin:0;padding:0;border:0";
+      c.className = "fsgl"; c.setAttribute("aria-hidden", "true");
+      cv.after(c);   // after the stage: code looking for ".fscene canvas" still finds the stage first
+      if (p.style.isolation !== "isolate") p.style.isolation = "isolate";   // z-index -1 stays inside the scene box, over its background
+      glPlace();
+      if (glRO) glRO.disconnect();
+      if (typeof ResizeObserver !== "undefined") { glRO = new ResizeObserver(glPlace); glRO.observe(cv); }
+    }
+    function glHide(free) {   // free: give the GPU picture back for good (2D won, turned off, it failed)
+      if (glRO) { glRO.disconnect(); glRO = null; }
+      if (glBack) { const c = glBack.canvas; if (c && c.parentNode === cv.parentNode) c.remove(); if (free && glBack.owner === cv && glBack.dispose) glBack.dispose(); glBack = null; }
+      glKey = "";
+    }
     function gpuBack(art, artO, V, shx, shy, tt, flat) {
-      if (typeof GLR === "undefined" || !GLR.on()) { if (glBack) { glBack.dispose(); glBack = null; } if (cv.dataset.gl) cv.dataset.gl = "0"; return false; }
-      if (!glBack) { glBack = GLR.layer(cv); if (!glBack.ok) { glBack = null; return false; } glKey = ""; }
+      if (typeof GLR === "undefined" || !GLR.on()) { glHide(true); if (cv.dataset.gl) cv.dataset.gl = "0"; return false; }
+      const tnow = performance.now();
+      if (glBack && (glBack.owner !== cv || !glBack.ok)) { glHide(false); glWait = tnow + 1000; }   // another fight screen took the GPU picture
+      if (!glBack) {
+        if (tnow < glWait) return false;
+        const L = GLR.layer(cv, "fight"); if (!L.ok) { glWait = tnow + 1000; return false; }
+        glBack = L; glKey = "";
+      }
+      glBack.used = tnow;
       const anim = !rm && BSCENE.animated(rec.art);
       const key = [work.width, work.height, k, shx, shy, V ? [V.z, V.cx, V.cy, V.ax, V.ay, V.rot || 0].join(",") : "-", rec.art, rec.sky ? rec.sky.key : "", anim ? tt : 0].join("|");
       if (key === glKey) GLR.reused();
       else {
-        if (!glBack.begin(work.width, work.height, flat ? null : "#1c2128")) { glBack = null; cv.dataset.gl = "0"; return false; }
+        if (!glBack.begin(work.width, work.height, flat ? null : "#1c2128")) { glHide(true); cv.dataset.gl = "0"; return false; }
         const LYg = FC.layers(glBack.ctx, k, V || FC.NEUTRAL(W, Hh), shx, shy);
         try { BSCENE.back(glBack.ctx, art, { ...artO, lay: LYg }); } catch (e) { glBack.bad = true; }
-        if (!glBack.end()) { glBack.dispose(); glBack = null; glKey = ""; cv.dataset.gl = "0"; return false; }
+        if (!glBack.end()) { glHide(true); cv.dataset.gl = "0"; return false; }
         glKey = key;
       }
-      wg.save(); wg.setTransform(1, 0, 0, 1, 0, 0); wg.globalAlpha = 1; wg.globalCompositeOperation = "source-over";
-      wg.drawImage(glBack.canvas, 0, 0);
-      wg.restore();
+      glShow();
+      wg.save(); wg.setTransform(1, 0, 0, 1, 0, 0); wg.clearRect(0, 0, work.width, work.height); wg.restore();   // the stage over it starts see-through
       if (cv.dataset.gl !== "1") cv.dataset.gl = "1";   // screen tests: the GPU backdrop is on
       return true;
     }
@@ -1363,11 +1392,11 @@ const FIGHTART = (() => {
       wg.setTransform(1, 0, 0, 1, 0, 0); wg.imageSmoothingEnabled = true;
       const art = rec.art && typeof BSCENE !== "undefined" ? BSCENE.ready(rec.art) : null;   // [OURS] the painted scene once its pictures are in, else the drawn one
       const artO = art ? { W, Hh, t: rm ? 0 : tt, sky: rec.sky, lay: LY } : null;   // [paintclean] no drawn wagon over the painted plate
-      // [webgl] the painted backdrop drawn by the graphics chip (glrender.js), put on the stage in one go — on phones where
-      // that is really quicker: the first frames are timed both ways and the faster one is kept (GLR.pick / GLR.took)
-      const glOk = !!(art && FC) && typeof GLR !== "undefined" && GLR.on(), glWay = glOk ? GLR.pick("fight") : "cpu";
+      // [webgl] the painted backdrop drawn by the graphics chip (glrender.js), under the stage — on Auto only where whole
+      // frames run as well that way: the two ways take turns for the first frames, the choice is kept on this device
+      const glOk = !!(art && FC) && typeof GLR !== "undefined" && GLR.on(), glWay = glOk ? GLR.pick("fight", "gpu") : "cpu";
       const onGpu = glWay === "gpu" && gpuBack(art, artO, V, shx, shy, tt, LY.flat);
-      if (!onGpu && glBack) { glBack.dispose(); glBack = null; glKey = ""; }   // 2D won, turned off, or the GPU gave up: free the GPU picture
+      if (!onGpu && glBack) glHide(!(glOk && GLR.racing("fight")));   // a classic frame: hide the GPU picture (keep it while the two ways are still being timed)
       if (!onGpu && cv.dataset.gl === "1") cv.dataset.gl = "0";
       if (glOk) GLR.tick("fight", onGpu ? "gpu" : "cpu", now);
       if (!onGpu && !LY.flat) { wg.fillStyle = "#1c2128"; wg.fillRect(0, 0, work.width, work.height); }
