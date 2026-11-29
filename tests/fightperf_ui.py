@@ -92,14 +92,16 @@ async def main():
                          "computedStyle": c.get("computedStyle", 0), "rectWho": sorted((await pg.evaluate("JSON.parse(JSON.stringify(__rw))")).items(), key=lambda kv: -kv[1])[:10], "timeouts": c.get("timeouts", 0), "htmlChars": c.get("htmlChars", 0)}
             print(f"=== {name}: fps {fps} p95 {p95(gaps)} long {len(f['long'])}/{round(sum(f['long']))}ms rect {c.get('rectReads', 0)} layout {c.get('layoutReads', 0)} html {c.get('htmlChars', 0)}", flush=True)
         await scene("fight_idle")
+        ntap = [0]
         async def menu():
             end = asyncio.get_event_loop().time() + SECS - .3
             while asyncio.get_event_loop().time() < end:
-                await pg.evaluate("()=>{ const bs=[...document.querySelectorAll('#tbf [data-tbm]')]; const b=bs[Math.floor(Math.random()*bs.length)]; b && b.click(); }")
+                ntap[0] += await pg.evaluate("()=>{ const bs=[...document.querySelectorAll('#tbf [data-tbm]')]; const b=bs[Math.floor(Math.random()*bs.length)]; b && b.click(); return b ? 1 : 0; }")
                 await pg.wait_for_timeout(300)
-                await pg.evaluate("()=>{ const t=document.querySelector('#tbf .tbact.back'); t && t.click(); }")
+                ntap[0] += await pg.evaluate("()=>{ const t=document.querySelector('#tbf .tbact.back'); t && t.click(); return t ? 1 : 0; }")
                 await pg.wait_for_timeout(300)
         await scene("fight_menu", menu)
+        res["menu_taps"] = ntap[0]; print("menu taps", ntap[0], flush=True)   # a faster screen fits more taps in the same seconds: compare per tap
         # tap-to-paint for an action-ish button that doesn't end the turn: group tabs / target chips
         taps = []
         for _ in range(5):

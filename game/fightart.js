@@ -1896,8 +1896,15 @@ x - 0.5, y - 0.5, bw + 1, bh + 1);
   }
   // mount any fight scene the moment it lands on the page (modals, panels, dungeon screens)
   if (typeof MutationObserver !== "undefined" && typeof document !== "undefined") {
-    const scan = (n) => { if (n.nodeType !== 1) return; if (n.matches?.(".fscene")) mount(n); n.querySelectorAll?.(".fscene").forEach(mount); };
-    new MutationObserver((ms) => { for (const m of ms) m.addedNodes.forEach(scan); }).observe(document.documentElement, { childList: true, subtree: true });
+    /* [fighttaps] only fight-art hosts matter: leaf nodes, canvases and text are skipped at once, and a subtree is searched only
+       when it holds an empty host (fight screens add lots of small bits on every tap) */
+    const scan = (n) => {
+      if (n.nodeType !== 1 || !n.firstElementChild && !n.classList.contains("fscene")) return;
+      if (n.classList.contains("fscene")) { mount(n); return; }
+      const hs = n.getElementsByClassName("fscene");
+      for (let i = 0; i < hs.length; i++) if (!hs[i].firstChild) mount(hs[i]);
+    };
+    new MutationObserver((ms) => { for (const m of ms) if (m.addedNodes.length) m.addedNodes.forEach(scan); }).observe(document.documentElement, { childList: true, subtree: true });
   }
   // for tests: step every playing scene by hand, and read frame times
   const manual = (on) => { MANUAL = !!on; };

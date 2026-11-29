@@ -3,6 +3,10 @@
    one-time "What's new" popup keys on. */
 const PATCHNOTES = (() => {
   const LIST = [
+    { id: "b398-fighttaps", build: 398, date: "29 Nov 2026", title: "Fights react faster to taps", items: [
+      "Fights react faster to taps on phones. Opening Magic or Items, going back, pinning a spell or opening the log now only redraws the action bar instead of the whole fight screen, so the button answers about three times sooner on a slow phone.",
+      "The arrow showing who your foe goes for next is only drawn again when it really moves, and the screen spends less time looking for new fight pictures after every change. Nothing looks different.",
+    ] },
     { id: "b397-fightlayout", build: 397, date: "29 Nov 2026", title: "Fights stutter less on phones", items: [
       "The first-fight hints next to Attack and End turn no longer keep re-measuring the fight screen. They only move when the button they point at does.",
       "Opening Magic or Items in your first fights no longer makes the hint vanish and the fight screen rearrange itself each time.",

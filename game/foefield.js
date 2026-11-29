@@ -555,6 +555,7 @@ const FOEFIELD = (() => {
       };
       place();
       if (typeof requestAnimationFrame === "function") requestAnimationFrame(place);   // the phone log folds after this (phonefight.js)
+      strip.__place = place;   // [fighttaps] combat2.js runs it again after each layout pass (the foe's card and the feed line under it settle later)
     }
     box = el.querySelector(".rowfield");
     box.addEventListener("click", (ev) => {
