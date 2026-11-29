@@ -54,10 +54,11 @@ const NOCOVER = (() => {
     const c = getComputedStyle(e); return c.display !== "none" && c.visibility !== "hidden" && !e.classList.contains("hide");
   };
   /* boxes of the controls really painted inside `zone` (not under a window, not scrolled out of their box) */
+  let scan = null, inRun = false;   // [perf] during one run() the controls are measured once, for the button and the banners both
   function controls(zone) {
-    const out = [];
-    for (const t of document.querySelectorAll(CTRL)) {
-      const r = t.getBoundingClientRect();
+    const out = [], all = scan || [...document.querySelectorAll(CTRL)].map((t) => [t, t.getBoundingClientRect()]);
+    if (inRun) scan = all;
+    for (const [t, r] of all) {
       if (r.width < 2 || r.height < 2 || !area(r, zone) || t.closest(FLOAT)) continue;
       const px = Math.min(innerWidth - 1, Math.max(0, (Math.max(r.left, zone.left) + Math.min(r.right, zone.right)) / 2));
       const py = Math.min(innerHeight - 1, Math.max(0, (Math.max(r.top, zone.top) + Math.min(r.bottom, zone.bottom)) / 2));
@@ -113,6 +114,7 @@ const NOCOVER = (() => {
     for (let i = 1; i <= 4; i++) cands.push(rect(lr.left + i * (HB + 8), lr.top, HB, HB));   // or along the top
     // a screen title under the home spot makes room: its row starts after the button (layout-3)
     if (innerWidth < 900) roomForHome(home);
+    zones.push(hull(cands));
     const c = pick(cands, controls(hull(cands)).concat(headText(hull(cands))));
     b.style.left = Math.round(c.left) + "px"; b.style.top = Math.round(c.top) + "px";
     lane.classList.toggle("nc-hb", c === home);   // the messages flow to its right
@@ -135,7 +137,8 @@ const NOCOVER = (() => {
     pb.style.right = "auto"; pb.style.bottom = "auto"; pb.style.left = L + "px"; pb.style.width = R - L + "px";
     const H = Math.min(BAN_H * kids.length + 8 * (kids.length - 1), pb.getBoundingClientRect().height || BAN_H);
     const nat = Math.max(...kids.map((k) => k.offsetWidth)), want = Math.min(nat, R - L), minW = Math.min(want, 240);
-    const zone = rect(L, y0, R - L, y1 - y0 + H), blockers = controls(zone);
+    const zone = rect(L, y0, R - L, y1 - y0 + H); zones.push(zone);
+    const blockers = controls(zone);
     const hb = document.getElementById("nfhbtn"); if (shown(hb)) blockers.push(hb.getBoundingClientRect());
     let full = null, part = null, wide = null;
     for (let y = y0; y <= y1; y += 4) {
@@ -160,12 +163,45 @@ const NOCOVER = (() => {
     de.style.setProperty("--nc-gnear", Math.round(g.offsetHeight) + "px");
   }
 
+  /* [perf] the page is measured again only when something could have moved: the page changed (a button came or went,
+     a class or style changed), the window was resized or turned, fonts loaded, something under our spots scrolled, or
+     hud2.js moved the lane / the map. Otherwise the boxes from last time still hold. A slow full check every few seconds
+     catches anything that slid by on its own (a CSS animation). Our own moves don't count as a change. */
+  const FULL_MS = 3000;
+  let dirty = true, mo = null, lastKey = "", lastAt = 0, zones = [];
+  const mark = () => { dirty = true; };
+  const touches = (ms) => { for (const m of ms) if (m.type !== "attributes" || m.target.nodeName !== "CANVAS") return true; return false; };   // a picture's class (fading in) moves no button
+  function watchPage() {
+    if (mo || !DOM || typeof MutationObserver === "undefined" || !document.documentElement) return;
+    mo = new MutationObserver((ms) => { if (touches(ms)) dirty = true; });
+    mo.observe(document.documentElement, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["class", "style", "hidden", "disabled", "open"] });
+    addEventListener("resize", mark); addEventListener("orientationchange", mark);
+    if (document.fonts) { document.fonts.ready?.then(mark); document.fonts.addEventListener?.("loadingdone", mark); }
+    // a scroll only matters when the scrolled box reaches one of our spots (the fight log scrolling to its end doesn't)
+    addEventListener("scroll", (e) => {
+      const t = e.target;
+      if (!t || !t.getBoundingClientRect || t === document.documentElement || t === document.body) { dirty = true; return; }
+      if (dirty) return;
+      const r = t.getBoundingClientRect();
+      if (!zones.length || zones.some((z) => area(r, z))) dirty = true;
+    }, { passive: true, capture: true });
+  }
+  const box = (r) => (r ? `${Math.round(r.left)},${Math.round(r.top)},${Math.round(r.right)},${Math.round(r.bottom)}` : "");
   /* hud2.js calls this after placing the lane */
   function run(o = {}) {
     if (!DOM || !document.body) return;
+    watchPage();
+    if (mo && touches(mo.takeRecords())) dirty = true;
+    const lane = o.lane || document.getElementById("hudlane"), now = Date.now();
+    const keyOf = () => `${innerWidth}x${innerHeight}|${box(lane && lane.getBoundingClientRect())}|${box(o.m)}|${o.st || 0}|${!!o.tw}`;
+    if (!dirty && keyOf() === lastKey && now - lastAt < FULL_MS) return;
+    zones = []; scan = null; inRun = true;
     try { gnear(); } catch { /* layout only */ }
-    try { hist(o.lane || document.getElementById("hudlane")); } catch { /* layout only */ }
+    try { hist(lane); } catch { /* layout only */ }
     try { banners(o); } catch { /* layout only */ }
+    inRun = false; scan = null;
+    lastKey = keyOf(); lastAt = now; dirty = false;   // (taken after: the lane may make room for the button)
+    if (mo) mo.takeRecords();   // our own moves (the button, the banners, the Gather strip)
   }
   // a banner that just arrived is placed before it's painted (hud2.js remembers the map box for us)
   let last = {};

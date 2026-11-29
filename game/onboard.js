@@ -219,12 +219,16 @@ const ONBOARD = (() => {
   function hintState() {
     const B = typeof TB !== "undefined" ? TB : null, sess = B && B.open ? B.session : null, o = OV();
     const k = sess && sess.f && sess.f.kit;
-    return { open: !!sess, done: !!(sess && sess.done), mine: !!document.querySelector('#tbf [data-tba="end"]'), acts: sess ? sess.myActs || 0 : 0,
-      result: !!(o && o.level() >= o.LEVEL.result) || !!document.querySelector("#tbf .tbdone"),
+    // your turn: End turn is on screen, or one of your move groups (Magic, Items) is open in its place
+    const open = !!sess, done = !!(sess && sess.done), mine = !!document.querySelector('#tbf [data-tba="end"], #tbf .tbmenu');
+    return { open, done, mine, acts: sess ? sess.myActs || 0 : 0,
+      // [perf] the overlay check reads styles: only asked when a hint could show at all
+      result: open && !done && mine ? !!document.querySelector("#tbf .tbdone") || !!(o && o.level() >= o.LEVEL.result) : false,
       windup: !!(k && (k.windup || (k.plan || []).some((p) => p.id === "land"))), ints: !!document.querySelector("#tbf .tbints") };
   }
   function hintTick(s) {
     if (!DOM) return;
+    if (st(s).seen.tbfight || !tipsOn()) { drawHints([]); return; }   // [perf] every hint learnt (or tips off): nothing to watch
     const f = hintState();
     let ch = false;
     if (f.open && f.mine && f.acts > 0 && document.querySelector('#fhints [data-h="attack"]')) ch = useHint(s, "attack") || ch;   // a move made: Attack is learnt
@@ -249,16 +253,29 @@ const ONBOARD = (() => {
       box.dataset.k = key;
       box.innerHTML = ids.map((id) => { const h = HINTS.find((x) => x[0] === id); return `<div class="fhint ${h[2]}" data-h="${id}"><span>${esc(h[3])}</span><i class="fh-ar" aria-hidden="true"></i></div>`; }).join("");
     }
-    /* [perf] the lines follow their controls, which only move when the fight screen is laid out again (or the window
-       changes): for a second after that they are placed every tick, then they stay put until the next change */
-    const sig = `${typeof COMBAT2 !== "undefined" && COMBAT2.gen ? COMBAT2.gen() : 0}|${innerWidth}x${innerHeight}|${key}`, now = Date.now();
-    if (changed || sig !== hmem.pSig) { hmem.pSig = sig; hmem.pAt = now; }
-    if (changed || now - (hmem.pAt || 0) < 1200) placeHints();
-    if (changed && FZ()) { FZ().relayout(); placeHints(); }   // [fightscreen] the fight screen keeps a band for them (fightzones.js)
+    /* [perf] the lines are placed again only when the set of lines changes, the window does, or the control a line
+       points at is a new button (the fight screen was drawn again), moved or changed size, or something the lines keep
+       clear of moved: a few box reads a tick, done just after a frame is painted (when they cost next to nothing) */
+    if (changed && FZ()) FZ().relayout();   // [fightscreen] the fight screen keeps a band for them (fightzones.js)
+    const sig = () => `${innerWidth}x${innerHeight}|${key}|${ids.map(targetSig).join(";")}|${blockSig()}`;
+    if (changed || sig() !== hmem.pSig) { placeHints(); hmem.pSig = sig(); }   // (taken after placing: the lines' band may have moved things)
     if (ids.includes("end")) hmem.endShown = true;
     if (ids.includes("intent")) hmem.intShown = true;
     if (ids.includes("guard")) hmem.guardShown = true;
   }
+  /* the control a hint points at (the first of its choices on screen), or null */
+  const target = (h) => (h ? h[1].split("|").map((q) => document.querySelector(q)).find((x) => x && x.getClientRects().length) || null : null);
+  const tIds = new WeakMap(); let tN = 0;
+  /* which button a hint points at and where it is, as text: a change means the line moves */
+  function targetSig(id) {
+    const a = target(HINTS.find((x) => x[0] === id)); if (!a) return "-";
+    if (!tIds.has(a)) tIds.set(a, ++tN);
+    const r = a.getBoundingClientRect();
+    return `${tIds.get(a)}@${Math.round(r.left)},${Math.round(r.top)},${Math.round(r.width)},${Math.round(r.height)}`;
+  }
+  /* what a line keeps clear of (bars, foe cards, the log, the dock) and where those are: a change moves the lines too */
+  const BLOCK = "#tbf .tbtop, #tbf .tblog:not([hidden]), #tbf .tbu, #tbf .tbdock, #tbf .tballies, #tbf .bfwrap, #tbf .rowfield";   // .rowfield: the foes' front/back rows (foefield.js; on a PC under the foe's card)
+  const blockSig = () => [...document.querySelectorAll(BLOCK)].map((e) => { const r = e.getBoundingClientRect(); return `${Math.round(r.left)},${Math.round(r.top)},${Math.round(r.right)},${Math.round(r.bottom)}`; }).join(" ");
   /* pure: slide a w×h box from y (up for "above", down for "below") until it touches none of the blockers */
   function freeY(x, y, w, h, dir, blockers, minY = 4, maxY = 1e5) {
     const hit = (b) => x < b.right + 4 && b.left < x + w + 4 && y < b.bottom + 4 && b.top < y + h + 4;
@@ -274,15 +291,15 @@ const ONBOARD = (() => {
     const box = document.getElementById("fhints"); if (!box) return;
     const z = zoom(), W = innerWidth / z, H = innerHeight / z;
     const sc = (r) => ({ left: r.left / z, top: r.top / z, right: r.right / z, bottom: r.bottom / z });
-    const blockers = [...document.querySelectorAll("#tbf .tbtop, #tbf .tblog:not([hidden]), #tbf .tbu, #tbf .tbdock, #tbf .tballies, #tbf .bfwrap")]
+    const blockers = [...document.querySelectorAll(BLOCK)]
       .filter((e) => e.getClientRects().length).map((e) => sc(e.getBoundingClientRect())).filter((r) => r.right > r.left);
     const dock = document.querySelector("#tbf .tbdock"), dockTop = dock && dock.getClientRects().length ? dock.getBoundingClientRect().top / z : H;
     // [fightscreen] on the zoned fight screen each tip has its own band: under the turn order, or just above the dock, never on the battlefield
     const ZB = FZ() ? FZ().bands() : null;
     let zTop = ZB ? ZB.top[0] / z : 0, zBot = ZB ? ZB.bot[1] / z : 0;
     for (const el of box.querySelectorAll(".fhint")) {
-      const h = HINTS.find((x) => x[0] === el.dataset.h), a = h && h[1].split("|").map((q) => document.querySelector(q)).find((x) => x && x.getClientRects().length);
-      const r = a && a.getClientRects().length ? sc(a.getBoundingClientRect()) : null;
+      const h = HINTS.find((x) => x[0] === el.dataset.h), a = target(h);
+      const r = a ? sc(a.getBoundingClientRect()) : null;
       if (!r || r.right <= r.left) { el.hidden = true; continue; }
       el.hidden = false;
       el.style.maxWidth = Math.min(320, W - 16) + "px";
@@ -319,9 +336,9 @@ const ONBOARD = (() => {
     const side = document.getElementById("side");
     if (side) side.addEventListener("click", onPanelClick);
     clearInterval(timer); timer = setInterval(tick, 1000);
-    clearInterval(hTimer); hTimer = setInterval(() => {   // fight hints follow their controls closely
-      try { const s = bound.S(); if (s && typeof TB !== "undefined" && TB.open) hintTick(s); else drawHints([]); } catch { /* layout only */ }
-    }, 250);
+    const hint = () => { try { const s = bound.S(); if (s && typeof TB !== "undefined" && TB.open) hintTick(s); else drawHints([]); } catch { /* layout only */ } };
+    // fight hints follow their controls closely; [perf] checked just after a frame is painted, when the boxes are ready
+    clearInterval(hTimer); hTimer = setInterval(() => { if (typeof requestAnimationFrame === "function") requestAnimationFrame(() => setTimeout(hint, 0)); else hint(); }, 250);
     document.addEventListener("click", onFightClick, true);
   }
   function onPanelClick(e) {

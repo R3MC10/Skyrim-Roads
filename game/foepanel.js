@@ -159,19 +159,24 @@ const FOEPANEL = (() => {
       chip.textContent = "↓ " + T("newest");
       chip.addEventListener("click", (ev) => { ev.stopPropagation(); ev.preventDefault(); newest(lg, true); });
       lg.appendChild(chip);
+      /* [perf] once, just before the next frame is painted: scrolling right after the redraw made the phone lay out the
+         whole fight screen an extra time (the redraw is laid out again a moment later anyway) */
+      if (log.held) lg.classList.add("fpl-held");
       const restore = () => {
-        if (log.held) { lg.scrollTop = log.top; lg.classList.add("fpl-held"); }
-        else lg.scrollTop = lg.scrollHeight;
+        if (!lg.isConnected) return;
+        lg.scrollTop = log.held ? log.top : 1e9;   // (the end: the browser stops at the last line, no need to measure it)
       };
-      restore();
-      if (typeof requestAnimationFrame === "function") requestAnimationFrame(restore);
+      if (typeof requestAnimationFrame === "function") requestAnimationFrame(restore); else restore();
       log.n = lines;
       // only your own scrolling holds it: the log growing or moving is not you reading back
       const touch = () => { log.userAt = Date.now(); };
       for (const k of ["wheel", "touchstart", "pointerdown", "keydown"]) lg.addEventListener(k, touch, { passive: true });
       lg.addEventListener("scroll", () => {
+        if (Date.now() - (log.userAt || 0) > 1200) {   // not you: the log keeps its end in view ([perf] measured only then)
+          if (!log.held && lg.scrollHeight - lg.scrollTop - lg.clientHeight > 1) lg.scrollTop = lg.scrollHeight;
+          return;
+        }
         const up = lg.scrollHeight - lg.scrollTop - lg.clientHeight;
-        if (Date.now() - (log.userAt || 0) > 1200) { if (!log.held && up > 1) lg.scrollTop = lg.scrollHeight; return; }
         log.held = up > 6; log.top = lg.scrollTop;
         lg.classList.toggle("fpl-held", log.held);
       }, { passive: true });
