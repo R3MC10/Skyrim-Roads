@@ -3,6 +3,9 @@
    one-time "What's new" popup keys on. */
 const PATCHNOTES = (() => {
   const LIST = [
+    { id: "b394-roadpause", build: 394, date: "29 Nov 2026", title: "Smoother fights on the road", items: [
+      "When something on the road starts a fight, the painted road view behind the fight screen now pauses instead of quietly drawing a whole 3D road you can't see. Fights on the road run smoother, especially on phones, and the road view carries on when the fight is over.",
+    ] },
     { id: "b393-roadwalk", build: 393, date: "28 Nov 2026", title: "Walking on, steadily", items: [
       "In the road view you now keep walking at the trip's own pace, even on very slow ground like snowy mountain paths. Before, you took a step and stopped every second.",
     ] },

@@ -136,10 +136,26 @@ const FPT = (() => {
   /* [perf] between pictures the loop sleeps on a timer instead of waking every screen refresh just to skip it
      (a 120 Hz phone woke it 120 times a second to draw 30) */
   function later(ms) { if (ms > 20) wait = setTimeout(() => { wait = 0; raf = requestAnimationFrame(loop); }, ms - 12); else raf = requestAnimationFrame(loop); }
+  /* [perf] something on top of the band (a fight, a full-screen window): nothing to draw. Checked a few times a second
+     by asking what's painted at the band's middle; while covered the loop sleeps instead of drawing a hidden 3D road */
+  let covT = 0, cov = false;
+  function covered(ts) {
+    if (ts - covT < 400) return cov;
+    covT = ts; cov = false;
+    try {
+      const r = band.getBoundingClientRect(); if (r.width < 2 || r.height < 2) return cov;
+      const x = Math.min(innerWidth - 1, Math.max(0, r.left + r.width / 2)), y = Math.min(innerHeight - 1, Math.max(0, r.top + r.height / 2));
+      if (y <= 0 || y >= innerHeight - 1) return cov;   // scrolled out: the visibility check handles that
+      const el = document.elementFromPoint(x, y);
+      cov = !!el && !band.contains(el) && !el.contains(band);
+    } catch { cov = false; }
+    return cov;
+  }
   function loop(ts) {
     raf = 0;
     if (!band || !band.isConnected || !info || isShut()) return;
     if (typeof document !== "undefined" && document.hidden) { setTimeout(kick, 500); return; }
+    if (covered(ts)) { lastTs = 0; wait = setTimeout(() => { wait = 0; raf = requestAnimationFrame(loop); }, 450); return; }
     const gap = typeof PERFMODE !== "undefined" ? PERFMODE.gap(phone() ? 33 : 22) : phone() ? 33 : 22;   // [perf] Battery saver: ~20 pictures a second
     if (lastTs && ts - lastTs < gap - 3) { later(gap - (ts - lastTs)); return; }
     const dt = lastTs ? Math.min(0.1, (ts - lastTs) / 1000) : 0; lastTs = ts;
