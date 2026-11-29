@@ -141,7 +141,7 @@ const COMBAT2 = (() => {
      shows it (it used to be redrawn, and the whole screen measured, at every step) */
   function arrowSoon(el) {
     if (arRaf) return;
-    const go = () => { arRaf = 0; if (!el.isConnected || !el.querySelector(".fitarrow") || !mem.sess || typeof FOEINTENT === "undefined") return; try { FOEINTENT.decorate(el, mem.sess, true); } catch { /* the arrow is a nicety */ } };
+    const go = () => { arRaf = 0; if (!el.isConnected || !el.querySelector(".fitarrow") || !mem.sess || typeof FOEINTENT === "undefined") return; try { if (FOEINTENT.rearrow) FOEINTENT.rearrow(el, mem.sess); else FOEINTENT.decorate(el, mem.sess, true); } catch { /* the arrow is a nicety */ } };   // [fighttaps] just the arrow, and only if it moved
     if (typeof requestAnimationFrame === "function") arRaf = requestAnimationFrame(go); else go();
   }
   let gen = 0;   // how many layout passes so far (onboard.js: its tips only need placing again after one)
@@ -370,12 +370,22 @@ const COMBAT2 = (() => {
     result(el, sess, o);
     place(el);
     fxPops(ov, fxNow, !!sess.done);
-    // [perf] the follow-up passes of an older redraw are dropped: quick turns used to stack up four layout passes each
+    settle(el);
+  }
+  /* [perf] the follow-up passes of an older redraw are dropped: quick turns used to stack up four layout passes each */
+  function settle(el) {
     cancelAnimationFrame(later.raf); later.t.forEach(clearTimeout);
     later.raf = requestAnimationFrame(() => place(el, true));
     later.t = [setTimeout(() => place(el, true), 140), setTimeout(() => place(el, true), 450)];   // the scene draws its canvas a moment later; the boss bar lands after this
   }
+  /* [fighttaps] tbfight.js drew only the action bar again (Magic / Items opened or closed, a filter, a pin): everything
+     else stays where it is, it just makes room for the bar's new height: one pass, before the screen shows it (the scene and
+     the boss bar did not change, so the late passes of a full redraw are not needed; any still pending from one stay) */
+  function relayout(el) {
+    if (!DOM || !el || !el.classList.contains("c2")) return;
+    place(el);
+  }
 
-  return { on, settingsHTML, layout, place, gen: () => gen, portraitOf, aspect, wideOf, shapeOf, tally };
+  return { on, settingsHTML, layout, relayout, place, gen: () => gen, portraitOf, aspect, wideOf, shapeOf, tally };
 })();
 if (typeof module !== "undefined") module.exports = COMBAT2;

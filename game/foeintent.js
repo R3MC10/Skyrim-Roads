@@ -225,14 +225,21 @@ const FOEINTENT = (() => {
   /* the dashed arrow in the battle scene, from the foe to whoever its next blow is for (fightart.js puts you at 27% of the
      width, the foe at 72%, your allies in a line behind you) */
   let arrowTok = 0;
-  function arrow(el, sess, nx, tries = 0, tok = ++arrowTok) {
+  /* [fighttaps] the picture moved (combat2.js laid the screen out again): only the arrow is drawn again, and only when it
+     would land somewhere else (the crosshairs on the cards stay as they are) */
+  function rearrow(el, sess) {
+    if (!DOM || !el || !sess || el.classList.contains("tbplay") || sess.done || !el.querySelector(".fitarrow")) return;
+    const { next: nx } = summary(sess);
+    if (nx) arrow(el, sess, nx, 0, ++arrowTok, true);
+  }
+  function arrow(el, sess, nx, tries = 0, tok = ++arrowTok, again = false) {
     const stage = el.querySelector(".tbstage"), cv = stage?.querySelector(".tbscene canvas") || stage?.querySelector("canvas");   // .tbscene: combat2.js puts a blurred copy behind it
     const r = cv?.getBoundingClientRect();
     if (!stage || !cv || r.width < 40 || r.height < 30) {   // the scene draws its canvas a moment after the screen: try again shortly
       if (tries < 8 && typeof setTimeout !== "undefined") setTimeout(() => { if (tok === arrowTok && el.isConnected && !el.classList.contains("tbplay") && !sess.done) arrow(el, sess, nx, tries + 1, tok); }, 90);
       return;
     }
-    if (stage.querySelector(".fitarrow")) return;
+    if (!again && stage.querySelector(".fitarrow")) return;
     const sr = stage.getBoundingClientRect();
     const f = sess.f, s = r.height / 150, gy = r.top - sr.top + r.height * 0.8;
     let fx = r.left - sr.left + r.width * 0.72, hx = r.left - sr.left + r.width * 0.27;
@@ -256,6 +263,10 @@ const FOEINTENT = (() => {
     /* [fightdeclutter] a thin ellipse on the ground under the target, and a 2px dashed arc that the CSS only shows
        while you aim a move or rest on the foe's card (no big red crosshair) */
     const lw = 2;
+    const geo = [W, H, fx, y0, mx, my, tx, ty, y1, s, rk].map((v) => v.toFixed(1)).join() + (nx.it?.big ? "b" : "");
+    const old = stage.querySelectorAll(".fitarrow");
+    if (again) { if (old.length === 1 && old[0].dataset.geo === geo) return; old.forEach((x) => x.remove()); }
+    sv.dataset.geo = geo;
     sv.innerHTML = `<defs><marker id="fitah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs>
       <path class="ln" d="M${fx.toFixed(1)},${y0.toFixed(1)} Q${mx.toFixed(1)},${my.toFixed(1)} ${(tx + 10 * s).toFixed(1)},${y1.toFixed(1)}" stroke-width="${lw}" marker-end="url(#fitah)"/>
       <g class="tgt" transform="translate(${tx.toFixed(1)},${(ty - 1.5 * s * rk).toFixed(1)})"><ellipse class="gnd" rx="${(19 * s * rk).toFixed(1)}" ry="${(4.2 * s * rk).toFixed(1)}"/></g>`;
@@ -271,6 +282,6 @@ const FOEINTENT = (() => {
     });
   }
 
-  return { HOST, keyOf, kindOf, ICON, roll, hits, plan, refresh, next, done, say, myKey, label, allyBlow, tag, chipHTML, tipText, summary, decorate };
+  return { HOST, keyOf, kindOf, ICON, roll, hits, plan, refresh, next, done, say, myKey, label, allyBlow, tag, chipHTML, tipText, summary, decorate, rearrow };
 })();
 if (typeof module !== "undefined") module.exports = FOEINTENT;

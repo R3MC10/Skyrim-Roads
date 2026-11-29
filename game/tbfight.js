@@ -1078,7 +1078,31 @@ const TB = (() => {
     for (const a of ["shout:fus", "shout:yol", "shout:fo", "power:racial"]) { try { if (f.affordable(a)) out.push([a, a.startsWith("shout") ? "Shout " + a.split(":")[1].toUpperCase() : "Racial power"]); } catch (e) { /* not known */ } }
     return out.slice(0, 2);
   }
-  function render(state) {
+  /* [fighttaps] markers in the screen's text where the scene and the round banner go, and the parts that only animate once */
+  const SCN = "\u0002scene\u0002", BAN = "\u0002banner\u0002", GHOST = / class="gh" style="width:[^"]*"/g, FRESH = / fresh"/g;
+  /* whatever else decides how the screen is laid out: the window, the settings, the language, the hotbar's edit mode */
+  function modeKey() {
+    let p = ""; try { p = localStorage.getItem("rotn_prefs") || ""; } catch (e) { /* private mode */ }
+    const w = typeof window !== "undefined" ? window : {};
+    return [w.innerWidth, w.innerHeight, w.devicePixelRatio, w.location ? w.location.search : "", typeof HOTBAR !== "undefined" && HOTBAR.editing ? 1 : 0, typeof document !== "undefined" ? document.documentElement.lang : "", p].join("|");
+  }
+  /* [fighttaps] draw only the action bar and the sheets again; false when the screen on the page isn't the one we drew */
+  function light(el, sess, dockH, sheets) {
+    const tin = el.querySelector(":scope > .tbin"), dock = tin && tin.querySelector(":scope > .tbdock");
+    if (!tin || tin !== ui.tin || !dock || !tin.querySelector("#tbscene > .fscene")) return false;
+    tin.querySelectorAll(":scope > .tbstage > .tbban").forEach((n) => n.remove());   // the round banner has played (a full redraw drops it too)
+    const newDock = dockH !== ui.dockH, newSheet = sheets !== ui.sheetsH;
+    ui.dockH = dockH; ui.sheetsH = sheets;
+    if (newDock) { const t = document.createElement("template"); t.innerHTML = dockH.trim(); dock.replaceWith(t.content); }
+    if (newSheet) { tin.querySelectorAll(":scope > .tbsheet, :scope > .inisheet").forEach((n) => n.remove()); if (sheets.trim()) tin.insertAdjacentHTML("beforeend", sheets); }
+    if (newDock) {   // what the other modules add to the bar (the same calls as after a full redraw, the bar's part only)
+      if (typeof FIGHTTIPS !== "undefined" && FIGHTTIPS.decorateDock) { try { FIGHTTIPS.decorateDock(el); } catch (e) { console.warn("fight tips", e); } }
+      if (typeof REACT !== "undefined") { try { REACT.decorate(el, sess, [], false); } catch (e) { console.warn("combos", e); } }
+      if (typeof HOTBAR !== "undefined") { try { HOTBAR.decorate(el, sess); } catch (e) { console.warn("hotbar", e); } }
+    }
+    if ((newDock || newSheet) && typeof COMBAT2 !== "undefined" && COMBAT2.relayout) { try { COMBAT2.relayout(el); } catch (e) { console.warn("combat2", e); } }   // the bar's height changed: the scene makes room    return true;
+  }
+  function render(state, opts = {}) {
     try { if (typeof FOEINTENT !== "undefined" && ui?.sess) FOEINTENT.refresh(ui.sess); } catch (e) { /* never break a fight for a marker */ }
     try { ui?.sess?.remote?.sync?.(ui.sess); } catch (e) { /* the party view never breaks the fight */ }
     const el = document.getElementById("tbf"); if (!el || !ui) return;
@@ -1135,24 +1159,37 @@ const TB = (() => {
       if (R) R.play("turn-me");
     }
     if (R && newEv.length) { const k = Math.max(0, newEv.length - 3); newEv.slice(k).forEach((e, i) => R.play(R.cue(e, vis[vis.indexOf(e) - 1]), i * 0.25)); }
-    if (typeof INITUI !== "undefined") INITUI.before(el);   // where the portraits are now, so a reorder slides
-    const keepGame = ui.timing ? el.querySelector(":scope > .tbtime:not(.hit)") : null;   // [channel] an update from the party mid-minigame must not wipe your game
-    el.innerHTML = `<div class="tbin">
+    // [fighttaps] the screen in three parts: everything above the action bar, the bar itself, and the log / turn-order sheets
+    const head = `<div class="tbin">
       <div class="tbtop"><b>Round ${sess.round}</b>${typeof DIFF !== "undefined" ? DIFF.chip(f) : ""}<span class="tbord">${order}</span><button class="tbff" data-tbx="log" aria-label="Full fight log"></button>${typeof TBRADIAL !== "undefined" ? `<button class="tbff ${TBRADIAL.on() ? "on" : ""}" data-tbx="wheel" aria-label="Combat wheel and timing ring" data-tip="${typeof FIGHTCTL !== "undefined" && FIGHTCTL.on() ? "Timing ring: after a strike or a damage spell, tap when the needle is in the bright zone (Perfect +25%, a miss −20%). Tap to switch it on or off." : "Combat wheel: your moves in a ring, and a timing ring for strikes and spells (Perfect +25%, a miss −20%). Tap to switch to cards."}"></button>` : ""}</div>
-      <div class="tbstage" data-tbzone="foe"><div class="tbscene" id="tbscene">${scene || (keepScene ? "" : ui.lastScene || "")}</div>${banner}${rd ? rd.bubble : ""}<div class="tbhint" aria-hidden="true"></div></div>
+      <div class="tbstage" data-tbzone="foe"><div class="tbscene" id="tbscene">${SCN}</div>${BAN}${rd ? rd.bubble : ""}<div class="tbhint" aria-hidden="true"></div></div>
       <div class="tbvit"><div class="tbu me" data-tbzone="self"${typeof TBTIPS !== "undefined" ? ` data-tip="${esc(TBTIPS.me(f, sess.st))}"` : ""}><small class="nm">\uE102 ${esc(s.name || "You")}</small>${uBar(hpNow, prev.hp, hpMax, "hp", rd ? rd.meMarks(hpNow, hpMax) : "")}${rd ? rd.meLine : ""}<div class="tbsub">${rBar(mpNow, prev.mp, mpMax, "mp", "MP")}${rBar(spNow, prev.sp, spMax, "sp", "SP")}${typeof CHARGE !== "undefined" ? CHARGE.fightBar(f) : ""}</div>${f.ward > 0 ? `<div class="tbward" title="Ward: soaks magic until it breaks. Cast it again to refill it."><i style="width:${pc(f.ward, f.wardMax || f.ward)}%"></i><span>\uE102 Ward ${Math.round(f.ward)} / ${Math.round(f.wardMax || f.ward)}</span></div>` : ""}${R ? R.myChips(f) : ""}${typeof SPELLFX !== "undefined" ? SPELLFX.meHTML(f) : ""}</div>
         <div class="tbu foe" data-tbzone="foe"${typeof TBTIPS !== "undefined" ? ` data-tip="${esc(TBTIPS.foe(f, sess.ehpMax))}"` : ""}><small class="nm">${f.e.player ? "\uE101" : "\uE12E"} ${esc(f.e.player || typeof NAMES === "undefined" ? f.e.name : NAMES.foe(f.e.name))}${f.e.archLabel && !String(f.e.name).toLowerCase().includes(f.e.archLabel) ? ` <span class="arch">${esc(f.e.archLabel)}</span>` : ""}${sess.waves > 1 ? ` <span class="arch">${sess.wave}/${sess.waves}</span>` : ""}</small>${uBar(ehpNow, prev.ehp, sess.ehpMax, "hp foe", rd ? rd.foeMarks(ehpNow, sess.ehpMax) : "")}${rd ? rd.foeLine : ""}${statusChips(f)}${rd ? rd.intents : ""}</div></div>
       ${allies}
       <button class="tblog" aria-live="polite" data-tbx="log" aria-label="Fight log, tap for the full log"${log ? "" : " hidden"}>${log}</button>
       ${wait}
-      ${playing ? `<button class="tbskip tbhurry" data-tbx="skip" aria-label="Tap the fight to hurry this turn along"></button>` : ""}
+      ${playing ? `<button class="tbskip tbhurry" data-tbx="skip" aria-label="Tap the fight to hurry this turn along"></button>` : ""}`;
+    const dockH = `
       <div class="tbdock">
         <div class="tbap">${playing ? `<em class="them">${esc(R ? R.who(vis[vis.length - 1], sess) : "")}</em>` : mine && typeof FIGHTCTL !== "undefined" && FIGHTCTL.on() ? FIGHTCTL.apHTML(sess) : mine ? `<span>AP</span>${pips(sess.st.acts - sess.myActs, sess.st.acts, "ap")}<em>Your turn${sess.until ? ` <b class="num" id="tbcd">${Math.max(0, Math.ceil((sess.until - Date.now()) / 1000))}s</b>` : ""}</em>` : sess.done ? "" : `<em class="them">${esc(sess.cur?.name || "")}'s turn…</em>`}</div>
         ${playing ? "" : sess.done ? `<button class="btn pri tbdone" data-tbx="done">${f.won ? (f.escaped ? "Continue" : "Victory — continue") : "Continue"}</button>` : mine ? actionsHTML(sess) : ""}
-      </div>
+      </div>`;
+    const sheets = `
       ${ui.logOpen ? fullLog(sess, fmt) : ""}
-      ${ui.rosterOpen && typeof INITUI !== "undefined" ? INITUI.sheet(sess) : ""}
+      ${ui.rosterOpen && typeof INITUI !== "undefined" ? INITUI.sheet(sess) : ""}`;
+    /* [fighttaps] what the part above the bar shows, the parts that only animate once left out (the round banner, a hit's
+       draining ghost bar, the newest log line's glow): a tap that only opens Magic or Items, pins a spell, switches a
+       filter or opens the log changes nothing up there, so only the bar (or the sheet) is drawn again. Rebuilding the
+       whole fight screen on every such tap made phones stutter (~70-100 ms a tap). */
+    const key = modeKey() + "\u0001" + head.replace(BAN, "").replace(SCN, () => scene || ui.lastScene || "").replace(GHOST, ' class="gh"').replace(FRESH, '"');
+    const lastKey = ui.headKey; ui.headKey = key;
+    if (opts.light && key === lastKey && !newEv.length && !playing && !sess.done && !banner && light(el, sess, dockH, sheets)) return;
+    ui.dockH = dockH; ui.sheetsH = sheets;
+    if (typeof INITUI !== "undefined") INITUI.before(el);   // where the portraits are now, so a reorder slides
+    const keepGame = ui.timing ? el.querySelector(":scope > .tbtime:not(.hit)") : null;   // [channel] an update from the party mid-minigame must not wipe your game
+    el.innerHTML = head.replace(SCN, () => scene || (keepScene ? "" : ui.lastScene || "")).replace(BAN, () => banner) + dockH + sheets + `
     </div>`;
+    ui.tin = el.querySelector(":scope > .tbin");
     if (scene) ui.lastScene = scene;
     if (typeof INITUI !== "undefined") { try { INITUI.after(el, sess); } catch (e) { console.warn("roster", e); } }   // reordered portraits slide, the cause flashes (initroster.js)
     if (keepGame) el.appendChild(keepGame);
@@ -1264,8 +1301,8 @@ const TB = (() => {
     ui.lastHp = lines[lines.length - 1].hp; ui.lastEhp = lines[lines.length - 1].ehp;
     return FIGHTART.placeholder(v, f.s);
   }
-  function step(r) {
-    render(r || { turn: ui.sess.done ? "done" : ui.sess.cur?.id === "me" ? "me" : "auto" });
+  function step(r, light) {   // light: [fighttaps] a tap that changes only the action bar or a sheet (render draws just that when it can)
+    render(r || { turn: ui.sess.done ? "done" : ui.sess.cur?.id === "me" ? "me" : "auto" }, light ? { light: true } : undefined);
   }
   function onClick(ev) {
     if (!ui) return;
@@ -1280,15 +1317,15 @@ const TB = (() => {
     const b = ev.target.closest("button"); if (!b || b.disabled) return;
     const sess = ui.sess;
     if (b.dataset.tbx === "wheel") { TBRADIAL.toggle(); return step(); }
-    if (b.dataset.fc && typeof FIGHTCTL !== "undefined") { FIGHTCTL.click(b); return step(); }   // fightctl.js: ★ pins, spell filters
-    if (b.dataset.tbm !== undefined) { ui.menu = b.dataset.tbm || null; return step(); }
+    if (b.dataset.fc && typeof FIGHTCTL !== "undefined") { FIGHTCTL.click(b); return step(null, true); }   // fightctl.js: ★ pins, spell filters
+    if (b.dataset.tbm !== undefined) { ui.menu = b.dataset.tbm || null; return step(null, true); }
     if (b.dataset.tbx === "autoall") { ui.menu = null; sess.autoRest = true; sess.autoTurn(); return step(sess.advance()); }   // no button for players any more; screen tests use it to finish a fight
     if (b.dataset.tbx === "done") return close();
     if (b.dataset.tbx === "skip") { ui.skip = true; try { FIGHTART.finishAll(); } catch (e) { /* nothing playing */ } return render(ui.pendState || { turn: sess.done ? "done" : sess.cur?.id === "me" ? "me" : "auto" }); }
-    if (b.dataset.tbx === "log") { ui.logOpen = true; return step(); }
-    if (b.dataset.tbx === "logx") { ui.logOpen = false; return step(); }
-    if (b.dataset.tbx === "roster") { ui.rosterOpen = true; return step(); }   // the whole turn order (initroster.js)
-    if (b.dataset.tbx === "rosterx") { ui.rosterOpen = false; return step(); }
+    if (b.dataset.tbx === "log") { ui.logOpen = true; return step(null, true); }
+    if (b.dataset.tbx === "logx") { ui.logOpen = false; return step(null, true); }
+    if (b.dataset.tbx === "roster") { ui.rosterOpen = true; return step(null, true); }   // the whole turn order (initroster.js)
+    if (b.dataset.tbx === "rosterx") { ui.rosterOpen = false; return step(null, true); }
     if (b.dataset.tbx === "skipp") { if (sess.skipPlayer && sess.skipPlayer(b.dataset.pid)) return step(sess.advance()); return step(); }   // the leader skips a quiet player: they guard
     if (typeof HOTBAR !== "undefined" && HOTBAR.click(b, sess)) { ui.menu = null; return step(); }   // hotbar.js: Edit hotbar, slots and the picker
     if (b.dataset.tba) {

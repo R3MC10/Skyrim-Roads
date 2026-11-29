@@ -172,13 +172,7 @@ const FIGHTTIPS = (() => {
   function decorate(el, sess) {
     if (!el || !sess) return;
     hook();
-    const set = (q, k) => el.querySelectorAll(q).forEach((x) => { x.dataset.tipK = typeof k === "function" ? k(x) : k; });
-    set(".tbdock [data-tba]", (x) => "fa:" + x.dataset.tba);
-    set(".tbdock [data-tbm=magic]", "fa:menu:magic"); set(".tbdock [data-tbm=items]", "fa:menu:items"); set(".tbdock .fc-back,.tbdock .back[data-tbm='']", "fa:back");
-    el.querySelectorAll(".tbdock .tbsp").forEach((row) => { const b = row.querySelector("[data-tba]"); if (b) row.dataset.tipK = "fa:" + b.dataset.tba.replace(/^dual:/, "spell:"); });
-    set(".tbdock .fc-chip[data-v]", (x) => "fa:filter:" + x.dataset.v);
-    el.querySelectorAll(".tbdock .fc-tab").forEach((x) => { x.dataset.tipK = "fa:menu:" + x.dataset.tbm; });
-    const ap = el.querySelector(".tbap"); if (ap && ap.querySelector("i.ap")) ap.dataset.tipK = "fa:ap";
+    decorateDock(el);
     const me = el.querySelector(".tbu.me");
     if (me) { me.dataset.tipK = "fa:me"; [["hp", ".tbbar.hp"], ["mp", ".tbbar.mp"], ["sp", ".tbbar.sp"]].forEach(([k, q]) => { const b = me.querySelector(q); if (b) b.dataset.tipK = "fa:" + k; }); }
     const foe = el.querySelector(".tbu.foe");
@@ -194,9 +188,22 @@ const FIGHTTIPS = (() => {
     const log = el.querySelector("button.tblog"); if (log && !log.dataset.tip) log.dataset.tip = "The last things that happened. Tap to read the whole fight.";
   }
 
+  /* the action bar's part: tbfight.js calls just this when a tap only drew the bar again [fighttaps] */
+  function decorateDock(el) {
+    if (!el) return;
+    hook();
+    const set = (q, k) => el.querySelectorAll(q).forEach((x) => { x.dataset.tipK = typeof k === "function" ? k(x) : k; });
+    set(".tbdock [data-tba]", (x) => "fa:" + x.dataset.tba);
+    set(".tbdock [data-tbm=magic]", "fa:menu:magic"); set(".tbdock [data-tbm=items]", "fa:menu:items"); set(".tbdock .fc-back,.tbdock .back[data-tbm='']", "fa:back");
+    el.querySelectorAll(".tbdock .tbsp").forEach((row) => { const b = row.querySelector("[data-tba]"); if (b) row.dataset.tipK = "fa:" + b.dataset.tba.replace(/^dual:/, "spell:"); });
+    set(".tbdock .fc-chip[data-v]", (x) => "fa:filter:" + x.dataset.v);
+    el.querySelectorAll(".tbdock .fc-tab").forEach((x) => { x.dataset.tipK = "fa:menu:" + x.dataset.tbm; });
+    const ap = el.querySelector(".tbap"); if (ap && ap.querySelector("i.ap")) ap.dataset.tipK = "fa:ap";
+  }
+
   let reg = false;
   function hook() { const T = mod("TIP"); if (reg || !T?.register) return; reg = true; T.register("fa", (id) => { const B = mod("TB"); return B && B.session ? html(B.session, id) : null; }); }
   hook();
-  return { html, decorate, foeChips, whyHTML, mana };
+  return { html, decorate, decorateDock, foeChips, whyHTML, mana };
 })();
 if (typeof module !== "undefined") module.exports = FIGHTTIPS;
