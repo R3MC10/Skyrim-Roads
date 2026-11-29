@@ -16,7 +16,7 @@ async def shots(p, port):
     b = await p.chromium.launch(args=["--no-sandbox"])
     ctx = await b.new_context(viewport={"width": VW, "height": VH}, device_scale_factor=DPR, has_touch=True, reduced_motion=os.environ.get("SAME_MOTION", "reduce"))   # still fighters: only the layout differs
     pg = await ctx.new_page(); errs = []; pg.on("pageerror", lambda e: errs.append(str(e))); await pg.add_init_script(SEED)
-    url = f"http://localhost:{port}/index.html?net=bc&notut&tb&p=fsame{port}"
+    url = f"http://localhost:{port}/index.html?net=bc&notut&tb&p=fsame{port}" + os.environ.get(f"SAME_Q_{port}", "")   # e.g. SAME_Q_9001="&gl=force" (GPU backdrop), "&nogl=1" (Classic)
     await pg.goto(url); await pg.wait_for_selector(".press")
     await pg.click(".press"); await pg.click(".mi[data-t=new]"); await pg.fill("#nm", "Same"); await pg.click("#begin"); await pg.wait_for_timeout(1500)
     await pg.evaluate("""()=>{ const S=window.__dbg.save(); S.level=12; S.gold=900; S.location='Whiterun'; [S.x,S.y]=WORLD.places.Whiterun;

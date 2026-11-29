@@ -9,7 +9,7 @@ const near = (a, b, e = 1e-9) => Math.abs(a - b) <= e;
 
 // a little localStorage so the setting can be stored
 const store = {};
-global.localStorage = { getItem: (k) => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); } };
+global.localStorage = { getItem: (k) => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: (k) => { delete store[k]; } };
 const GLR = require(path.join(W0, "glrender.js"));
 const T = GLR._t;
 
@@ -79,27 +79,47 @@ ok(html.includes("[gfxEngine:auto/gpu/classic:auto]") && /Graphics engine/.test(
 ok(!/WebGL|shader|texture/i.test(html), "plain words in the setting's text");
 ok(GLR.settingsHTML(null) === "", "no row without the Settings helper");
 
-// ---- GPU or 2D on Auto: real frame-to-frame times, the first frames one way then the other; GPU only if 10%+ quicker
-const run = (name, gpuMs, cpuMs) => {
-  let t = 1000;
-  while (GLR.pick(name) === "gpu" && !GLR._t.race[name].pick && GLR._t.race[name].gpu.length < 30) { t += gpuMs; GLR.tick(name, "gpu", t); }
-  while (GLR.pick(name) === "cpu" && !GLR._t.race[name].pick && GLR._t.race[name].cpu.length < 30) { t += cpuMs; GLR.tick(name, "cpu", t); }
-  return GLR.pick(name);
+// ---- GPU or 2D on Auto: whole frames timed, the two ways taking turns in short runs; the map keeps the GPU only if 10%+
+// quicker, the fight (lean "gpu": its picture sits under the stage) unless the GPU is slower or jankier
+const run = (name, gpuMs, cpuMs, lean, jank) => {   // jank: every 5th GPU frame takes this long instead
+  let t = 1000, n = 0, g = 0;
+  while (!GLR._t.race[name] || !GLR._t.race[name].pick) {
+    const way = GLR.pick(name, lean); if (++n > 1000) break;
+    t += way === "gpu" ? (jank && ++g % 5 === 0 ? jank : gpuMs) : cpuMs; GLR.tick(name, way, t);
+  }
+  return GLR.pick(name, lean);
 };
 ok(T.engine() === "auto", "Auto is the default");
 ok(GLR.pick("t0") === "gpu", "starts by timing the GPU");
-ok(run("t1", 12, 16.7) === "gpu", "GPU clearly quicker → GPU");
-ok(GLR.stats().race.t1.ms.join() === "12,16.7", "the times are kept for the report");
-ok(run("t2", 60, 16.7) === "cpu", "slow copy into a software canvas → the old way");
-ok(run("t3", 16.7, 16.7) === "cpu", "no real gain (both at the screen's rate) → the old way");
-ok(run("t4", 15.5, 16.7) === "cpu", "under 10% quicker → the old way");
-GLR.tick("t2", "gpu", 1e6); ok(GLR.pick("t2") === "cpu" && GLR._t.race.t2.gpu.length === 30, "decided once for the session");
+{ const ways = []; GLR.pick("tb"); for (let i = 0; i < 20; i++) { const w = GLR.pick("tb"); ways.push(w[0]); GLR.tick("tb", w, 1000 + i * 16); }
+  ok(ways.join("") === "ggggggggccccccccgggg", "the ways take turns in runs of " + T.BLOCK + ": " + ways.join("")); }
+ok(run("t1", 12, 16.7) === "gpu", "map: GPU clearly quicker → GPU");
+ok(GLR.stats().race.t1.ms.slice(0, 2).join() === "12,16.7", "the times are kept for the report");
+ok(run("t2", 60, 16.7) === "cpu", "map: slow GPU → the old way");
+ok(run("t3", 16.7, 16.7) === "cpu", "map: no real gain (both at the screen's rate) → the old way");
+ok(run("t4", 15.5, 16.7) === "cpu", "map: under 10% quicker → the old way");
+ok(run("f1", 16.7, 16.7, "gpu") === "gpu", "fight: as smooth both ways → the GPU (less work for the phone)");
+ok(run("f2", 25, 16.7, "gpu") === "cpu", "fight: GPU frames slower → Classic");
+ok(run("f3", 16.7, 16.7, "gpu", 60) === "cpu", "fight: GPU frames janky (a hitch every few frames) → Classic");
+ok(run("f4", 12, 20, "gpu") === "gpu", "fight: GPU quicker → GPU");
+ok(T.decide([16, 17, 16], [16, 16, 16], "gpu") === "gpu" && T.decide([], [16], "gpu") === "cpu", "decide: a hair slower is still the same; nothing timed → Classic");
+const n2 = GLR._t.race.t2.gpu.length;
+GLR.tick("t2", "gpu", 1e6); ok(GLR.pick("t2") === "cpu" && GLR._t.race.t2.gpu.length === n2, "decided once");
 GLR.tick("t9", "gpu", 5); ok(!GLR._t.race.t9, "no timing before the race starts");
-GLR.pick("t5"); GLR.tick("t5", "gpu", 100); GLR.tick("t5", "gpu", 600); GLR.tick("t5", "cpu", 610); GLR.tick("t5", "gpu", 620);
-ok(GLR._t.race.t5.gpu.length === 0, "pauses (fight waiting, tab hidden) and switches aren't counted");
-ok(GLR._t.median([99, 99, 99, 99, 99, 1, 2, 3]) === 2, "median skips warm-up frames");
+GLR.pick("t5"); GLR.tick("t5", "gpu", 100); GLR.tick("t5", "gpu", 110); GLR.tick("t5", "gpu", 120); GLR.tick("t5", "gpu", 600); GLR.tick("t5", "cpu", 610); GLR.tick("t5", "gpu", 620);
+ok(GLR._t.race.t5.gpu.length === 1, "the first frames of a run, pauses (fight waiting, tab hidden) and switches aren't counted");
+// remembered on this device until an update
+const savedRace = JSON.parse(store[T.SAVE] || "{}");
+ok(savedRace.f2 && savedRace.f2.pick === "cpu" && savedRace.f1.pick === "gpu", "the choice is stored on the device");
+for (const k of Object.keys(T.race)) delete T.race[k];   // a new session
+ok(GLR.pick("f2", "gpu") === "cpu" && T.race.f2.kept, "next session: the stored choice, no new race");
+global.PATCHNOTES = { LIST: [{ id: "b999-next" }] };
+for (const k of Object.keys(T.race)) delete T.race[k];
+ok(GLR.pick("f2", "gpu") === "gpu" && !T.race.f2.pick, "after an update: timed again");
+delete global.PATCHNOTES;
 GLR.pref("gfxEngine", "gpu"); ok(GLR.pick("t2") === "gpu", "setting GPU: always the GPU");
 GLR.pref("gfxEngine", "auto"); ok(!GLR._t.race.t2 && GLR.pick("t2") === "gpu", "changing the setting times it again");
+ok(!store[T.SAVE], "changing the setting forgets the stored choice");
 
 const st = GLR.stats(); ok(st.frames === 0 && st.fallbacks === 0, "nothing drawn in node");
 
