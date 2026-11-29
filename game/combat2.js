@@ -212,6 +212,9 @@ const COMBAT2 = (() => {
       if (typeof FOEPANEL !== "undefined") FOEPANEL.place(el, { W, H, top, dh, wide });
     }   // [foepanel] the plate over the foe's head (never on a fighter), the log in a free corner
     if (typeof PHONEFIGHT !== "undefined") PHONEFIGHT.place(el);   // [phonefight] the log's fold arrow follows the log
+    /* [fighttaps] the rows strip (foefield.js) goes under the top band again: it used to be placed only while the screen
+       was being built, so a feed line or the foe's card settling later could end up under it (or over it) */
+    const rf = el.querySelector(".rowfield.c2r"); if (rf && rf.__place) try { rf.__place(); } catch { /* the strip keeps its place */ }
   }
   let rsT = null;
   if (DOM && typeof addEventListener === "function") addEventListener("resize", () => { clearTimeout(rsT); rsT = setTimeout(() => { const el = document.getElementById("tbf"); if (el) place(el); }, 60); });

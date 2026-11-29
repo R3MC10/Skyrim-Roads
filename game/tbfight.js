@@ -1100,7 +1100,8 @@ const TB = (() => {
       if (typeof REACT !== "undefined") { try { REACT.decorate(el, sess, [], false); } catch (e) { console.warn("combos", e); } }
       if (typeof HOTBAR !== "undefined") { try { HOTBAR.decorate(el, sess); } catch (e) { console.warn("hotbar", e); } }
     }
-    if ((newDock || newSheet) && typeof COMBAT2 !== "undefined" && COMBAT2.relayout) { try { COMBAT2.relayout(el); } catch (e) { console.warn("combat2", e); } }   // the bar's height changed: the scene makes room    return true;
+    if ((newDock || newSheet) && typeof COMBAT2 !== "undefined" && COMBAT2.relayout) { try { COMBAT2.relayout(el); } catch (e) { console.warn("combat2", e); } }   // the bar's height changed: the scene makes room
+    return true;
   }
   function render(state, opts = {}) {
     try { if (typeof FOEINTENT !== "undefined" && ui?.sess) FOEINTENT.refresh(ui.sess); } catch (e) { /* never break a fight for a marker */ }
