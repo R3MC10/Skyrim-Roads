@@ -372,11 +372,11 @@ const I18N = (() => {
     if (document.body) go(); else addEventListener("DOMContentLoaded", go);
   }
   /* Settings → Language. seg is the settings screen's button-row helper. */
-  const settingRow = (seg) => `<div class="setrow"><span>Language</span>${seg("lang", [["auto", "Automatic"], ["en", "English"], ["pl", "Polski"]], pref())}</div>`;
+  const settingRow = (seg) => `<div class="setrow a11y-col"><span>Language</span>${seg("lang", [["auto", "Automatic"], ["en", "English"], ["pl", "Polski"]], pref())}</div>`;
   function setPref(k, v) {
     if (k !== "lang") return false;
     try { const p = JSON.parse(localStorage.getItem(KEY) || "{}"); p.lang = v; localStorage.setItem(KEY, JSON.stringify(p)); } catch { /* storage blocked */ }
-    try { window.__ui?.save?.(); } catch { /* fine */ }
+    try { window.__ui?.save?.(); if (window.__dbg?.save?.() && !document.querySelector("#title")) sessionStorage.setItem("rotn_open", "settings"); } catch { /* fine */ }
     location.reload();
     return true;
   }

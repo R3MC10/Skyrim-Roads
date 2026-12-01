@@ -153,7 +153,9 @@
     if (typeof ACCOUNT !== "undefined") ACCOUNT.init({ getSave: () => S, onTitle: () => !!$("#title"), rerender: () => { if ($("#title") && titlePage === "account") renderTitle(); } });   // [OURS] accounts (account.js)
     if (getPref("zoomFar", false)) zoom = 1;
     let open = null; try { open = sessionStorage.getItem("rotn_open"); sessionStorage.removeItem("rotn_open"); } catch { /* ignore */ }
-    if (open === "update") { showTitle("update"); checkUpdate(true); } else showTitle(open === "menu" ? "menu" : "press");
+    if (open === "update") { showTitle("update"); checkUpdate(true); }
+    else if (open === "settings" && S) { showTitle("press"); closeTitle(); startGame(); setTimeout(() => { try { window.__ui.go("settings"); } catch { /* the map is fine too */ } }, 0); }   // [qa-midgame] a language switch reloads: come back to Settings in the game, not the title screen
+    else showTitle(open === "menu" ? "menu" : "press");
   }
 
   function showCreate() {

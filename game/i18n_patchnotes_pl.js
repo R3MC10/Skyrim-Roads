@@ -7,6 +7,9 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b423-qamid": ["Drobne poprawki w Ustawieniach",
+      "Zmiana języka wraca teraz do Ustawień w twojej grze, a nie do ekranu tytułowego.",
+      "Przyciski języka mają własny wiersz, więc polskie napisy już się nie ściskają."],
     "b422-fakeplay": ["Bardziej żywy świat",
       "Po drogach chodzi teraz więcej podróżnych: wędrują od miasta do miasta, odpoczywają w karczmach, schodzą do lochów, handlują na targu i piszą na czacie świata.",
       "Przywitaj się, pohandluj, zaproś ich do wspólnej drogi albo odpowiedz, gdy ktoś woła o pomoc na czacie. Pamiętają, jak ich traktowałeś.",
