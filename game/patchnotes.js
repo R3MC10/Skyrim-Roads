@@ -3,6 +3,11 @@
    one-time "What's new" popup keys on. */
 const PATCHNOTES = (() => {
   const LIST = [
+    { id: "b417-roadsmooth", build: 417, date: "1 Dec 2026", title: "The road view glides", items: [
+      "While you travel, the painted road view now moves you along smoothly every moment. Before, it only knew where you were once a second, so you'd hurry, slow down and stand still for a blink at every step.",
+      "The progress bar under the road view fills smoothly too, instead of in little jumps.",
+      "Place names over the road view no longer sit on top of each other: when two are close, one moves up a line, and if there's still no room it waits until there is. They're in Polish when you play in Polish.",
+    ] },
     { id: "b416-mgpc", build: 416, date: "1 Dec 2026", title: "Fight mini-games made for PC", items: [
       "On a computer, every fight mini-game now has its own version played with the mouse and keyboard: drag the mouse along the sword's arc, aim the bow at a swaying target and hold the left button to draw, press Q W E R on the dagger's beats, Space on every word of a shout, the arrow key for the side a blow comes from, number keys to trace spell runes, and more.",
       "Small key caps under each game show what to press. Phones keep their touch games.",

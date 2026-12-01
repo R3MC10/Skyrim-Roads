@@ -7,6 +7,10 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b417-roadsmooth": ["Droga płynie",
+      "Podczas podróży malowany widok drogi przesuwa cię teraz płynnie w każdej chwili. Wcześniej wiedział, gdzie jesteś, tylko raz na sekundę, więc przy każdym kroku przyspieszałeś, zwalniałeś i na mgnienie oka stawałeś w miejscu.",
+      "Pasek postępu pod widokiem drogi też wypełnia się płynnie, a nie małymi skokami.",
+      "Nazwy miejsc nad widokiem drogi już nie nachodzą na siebie: gdy dwie są blisko, jedna przesuwa się linijkę wyżej, a jeśli dalej brakuje miejsca, czeka, aż się zrobi. Gdy grasz po polsku, są po polsku."],
     "b416-mgpc": ["Minigry w walce zrobione pod PC",
       "Na komputerze każda minigra w walce ma teraz własną wersję na mysz i klawiaturę: prowadzisz mysz po łuku cięcia mieczem, celujesz łukiem w kołyszący się cel i trzymasz lewy przycisk, by naciągnąć cięciwę, wciskasz Q W E R w rytm sztyletu, Spację na każde słowo okrzyku, strzałkę z tej strony, z której leci cios, cyfry, by kreślić runy zaklęć, i nie tylko.",
       "Małe klawisze pod każdą minigrą pokazują, co wcisnąć. Telefony zostają przy grach dotykowych.",
