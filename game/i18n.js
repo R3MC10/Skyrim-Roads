@@ -1,12 +1,85 @@
-/* i18n.js: Polish translation (first pass: menus, buttons, tabs, settings, skills, stats).
-   Language is picked automatically from the phone/PC language (Polish → Polish, anything else → English),
-   and can be changed in Settings → Language. Works by swapping text on screen as it appears, so game code stays English;
-   text not in the list (stories, quests, item descriptions) stays English for now. */
+/* i18n.js: Polish translation engine. Language is picked from the phone/PC language (Polish → Polish, anything else → English)
+   and can be changed in Settings → Language. Game code stays English; Polish is swapped in as text appears.
+
+   ===================================================================== HOW TO ADD TRANSLATIONS (read me first)
+   Pick the lightest tool that works. Put new lines in an i18n_<area>.js file (one per area, see tests/out_i18n/untranslated.json),
+   not in this file, so parallel translators never touch the same file. Load new i18n_*.js files in index.html BEFORE i18n.js
+   if they define a global this file reads (I18N_STORY, I18N_EXTRA…), or anywhere AFTER it if they only call I18N.add/names.
+
+   1. Exact text (a button, a label, a whole fixed sentence): a dictionary entry.
+        I18N.add(null, { "Close menu": "Zamknij menu" });          // swapped on screen as it appears
+   2. Text built in code with values inside: a template, used at the source with I18N.t().
+        code:   I18N.t("Siege of {place}", { place })
+        dict:   I18N.add({ "Siege of {place}": "Oblężenie: {place}" })
+      {x:lc} lowercases the value. Values under foe/kind/title/phase/game are themselves translated.
+   3. Sentences in stories, quests, logs (built by code you don't want to touch): a story pattern. Each sentence of a block of text
+      is looked up on its own; {markers} match any text and are filled back in (translated if they are known words).
+        I18N_STORY.pats (loaded before i18n.js), or later: I18N.pats([["You hand {item} to {name}.", "Dajesz {item} postaci {name}."]])
+   4. Number patterns (regex) for short labels: PAT here, or I18N_EXTRA.pat in a module: [/^(\d+) wolves$/, m => …].
+   5. Names of things in data tables (items, foes, places, NPCs, perks, spells, skills, shouts, quests, books, recipes, ingredients,
+      effects, followers): I18N.name(kind, id, english) in code, filled by I18N.names(kind, { id: "Polski" }).
+      If no id entry exists it falls back to the dictionary for the English name, then to English.
+        I18N.names("item", { iron_sword: "Żelazny miecz" });   I18N.name("item", it.id, it.name)
+
+   PLURALS. Polish has three forms: 1 → one, 2–4 → few (but 12–14 → many), 5+ and 0 → many (22–24 → few again, 25 → many).
+   In any template or story pattern:  {n} {n:pl:wilk|wilki|wilków}   →  "1 wilk", "3 wilki", "5 wilków", "22 wilki", "12 wilków".
+   In code: I18N.plural(n, "wilk", "wilki", "wilków"). Fractions (1.5) take the "few" form here (that's right for "złota", "minuty").
+
+   PLAYER'S SEX. Second-person past tense ends in -łeś for a man and -łaś for a woman. Write the man's form ("Znalazłeś"):
+   when the hero is a woman, the engine turns -łeś/-łbyś into -łaś/-łabyś on its own (mógłeś→mogłaś, poszedłeś→poszłaś too).
+   For anything else (adjectives: ranny/ranna, gotowy/gotowa, sam/sama) write {g:man|woman}: "Jesteś {g:ranny|ranna}."
+   The engine reads the hero's sex from the save (s.sex === "f"); I18N.setSex("f"|"m"|null) overrides it (tests, other heroes).
+
+   CANVAS. Text drawn on canvas (map labels, fight scenes) is swapped too: fillText/strokeText/measureText go through the same
+   dictionary while Polish is on. Prefer I18N.t() at the source anyway (it is exact and keeps widths right in layout code).
+
+   ===================================================================== POLISH STYLE RULES
+   - Informal "ty", plain and friendly, short sentences. Never "Pan/Pani". Imperatives in the singular ("Idź", "Weź").
+   - Use the official Polish Skyrim names (game/i18n_glossary.js is the reference list: places, factions, skills, races, gods,
+     materials, spells, shouts, creatures). Most place names stay English as in the Polish release (Whiterun, Riverwood, Solitude).
+   - Keep icons, numbers, <b> tags and {markers} exactly as they are. Keep names of players and NPCs untouched.
+   - Prefer "Miejsce: {place}" style when a case ending on a name would be wrong ("w Whiterun" is fine, "w Solitude" is fine,
+     but avoid declining English names: "do {place}" → "Idź do: {place}").
+   - No mention of Fallout. Buttons short enough for a phone (≈ the English length or a bit more). */
 const I18N = (() => {
   const KEY = "rotn_prefs";
   const pref = () => { try { return JSON.parse(localStorage.getItem(KEY) || "{}").lang || "auto"; } catch { return "auto"; } };
   const auto = () => { try { return [...(navigator.languages || []), navigator.language || ""].some((l) => /^pl\b/i.test(l)) ? "pl" : "en"; } catch { return "en"; } };
   const lang = () => { const p = pref(); return p === "auto" ? auto() : p; };
+
+  /* Polish plural: one (1), few (2–4, 22–24…, not 12–14), many (0, 5–21, 25…). Fractions take "few". */
+  function plural(n, one, few, many) {
+    const x = Math.abs(Number(String(n).replace(/\s/g, "").replace(",", ".")));
+    if (!isFinite(x)) return many;
+    if (x !== Math.floor(x)) return few;
+    if (x === 1) return one;
+    const d = x % 10, h = x % 100;
+    return d >= 2 && d <= 4 && (h < 12 || h > 14) ? few : many;
+  }
+  /* the hero's sex: "f" or "m". Read from the save while playing; setSex overrides. */
+  let SEXO = null;
+  const sex = () => { if (SEXO) return SEXO; try { return typeof window !== "undefined" && window.__dbg?.save?.()?.sex === "f" ? "f" : "m"; } catch { return "m"; } };
+  function setSex(x) { SEXO = x && typeof x === "object" ? (x.sex === "f" ? "f" : "m") : x === "f" || x === "m" ? x : null; }
+  /* man's past-tense "you" forms → woman's: znalazłeś→znalazłaś, mógłbyś→mogłabyś, poszedłeś→poszłaś, wszedłeś→weszłaś */
+  const FEM = [[/wszedł(?=eś|byś)/g, "weszł"], [/szedł(?=eś|byś)/g, "szł"], [/ógł(?=eś|byś)/g, "ogł"], [/ósł(?=eś|byś)/g, "osł"],
+    [/łeś(?!\p{L})/gu, "łaś"], [/łbyś(?!\p{L})/gu, "łabyś"]];
+  const femme = (s) => { for (const [re, to] of FEM) s = s.replace(re, to); return s; };
+  /* finish a Polish string: {g:man|woman} and the woman's past tense */
+  function fin(s) {
+    if (s == null || typeof s !== "string") return s;
+    const f = sex() === "f";
+    if (s.includes("{g:")) s = s.replace(/\{g:([^|}]*)\|([^}]*)\}/g, (m, a, b) => (f ? b : a));
+    return f && /ł(eś|byś)/.test(s) ? femme(s) : s;
+  }
+  /* fill {key}, {key:lc} and {key:pl:one|few|many} from get(key) (undefined = leave the marker) */
+  function fill(src, get) {
+    return src.replace(/\{(\w+)(?::(lc)|:pl:([^|}]*)\|([^|}]*)\|([^}]*))?\}/g, (m, k, lc, a, b, c) => {
+      if (k === "g" && a == null && !lc) return m;
+      const x = get(k); if (x === undefined) return m;
+      if (a != null) return plural(x, a, b, c);
+      return lc ? String(x).toLowerCase() : String(x);
+    });
+  }
 
   /* skills, with official Polish Skyrim names where they exist */
   const SKILLS = { "One-Handed": "Broń jednoręczna", "Two-Handed": "Broń dwuręczna", Archery: "Łucznictwo", Blocking: "Blokowanie", Smithing: "Kowalstwo",
@@ -149,9 +222,9 @@ const I18N = (() => {
     for (const p of storyPats()) {
       if (p.lead && !s.startsWith(p.lead)) continue;
       const m = s.match(p.re); if (!m) continue;
-      let out = p.pl;
-      p.names.forEach((n, i) => { const v = m[i + 1]; out = out.split(n).join(fillList(v, s, d)); });
-      return out;
+      const vals = {}, raw = {};
+      p.names.forEach((n, i) => { const k = n.slice(1, -1); raw[k] = m[i + 1]; });
+      return fill(p.pl, (k) => (k in raw ? (vals[k] ??= /^[\d\s.,+-]+$/.test(raw[k]) ? raw[k] : fillList(raw[k], s, d)) : undefined));
     }
     if (d < 3) { const pp = pat(s); if (pp != null) return pp; }   // a sentence with a name or number in it ("The draugr falls.")
     const ic = s.match(/^([^\p{L}\p{N}\s"“„«(]{1,4}\s+)(.+)$/su);   // an icon in front: translate the rest
@@ -168,11 +241,12 @@ const I18N = (() => {
   }
   const pat = (t) => { for (const [re, f] of PAT) { const m = t.match(re); if (m) { const r = f(m); if (r) return r; } } return null; };
   const cache = new Map(), done = new WeakMap();
-  function tr(t) {
+  function tr(t) { return fin(tr0(t)); }
+  function tr0(t) {
     if (cache.has(t)) return cache.get(t);
     let out = PL[t] ?? ST.ex[t] ?? null;
     if (out == null) out = pat(t);
-    if (out == null && t.includes(" · ")) { const parts = t.split(" · "), tp = parts.map((p) => tr(p) ?? p); if (tp.some((p, i) => p !== parts[i])) out = tp.join(" · "); }
+    if (out == null && t.includes(" · ")) { const parts = t.split(" · "), tp = parts.map((p) => tr0(p) ?? p); if (tp.some((p, i) => p !== parts[i])) out = tp.join(" · "); }
     if (out == null && /[a-z]{2} [a-z\d]/i.test(t)) out = story(t);
     if (cache.size < 5000) cache.set(t, out);
     return out;
@@ -192,13 +266,51 @@ const I18N = (() => {
     const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
     let n; while ((n = w.nextNode())) { if (n.nodeType === 3) textNode(n); else if (n.tagName !== "SCRIPT" && n.tagName !== "STYLE") el(n); }
   }
+  /* canvas text: fillText/strokeText/measureText swap English for Polish while Polish is on (same dictionary, own cache) */
+  const CV = new Map();
+  const cvText = (x) => {
+    if (typeof x !== "string" || x.length < 2 || !/[A-Za-z]{2}/.test(x)) return x;
+    let r = CV.get(x);
+    if (r === undefined) {
+      const t = x.trim(), q = tr0(t);
+      r = q == null ? null : x.replace(t, q);
+      if (CV.size > 20000) CV.clear();
+      CV.set(x, r);
+    }
+    return r == null ? x : fin(r);
+  };
+  function hookCanvas() {
+    const C = typeof CanvasRenderingContext2D !== "undefined" ? CanvasRenderingContext2D.prototype : null;
+    if (!C || C.__i18n) return;
+    C.__i18n = true;
+    for (const k of ["fillText", "strokeText", "measureText"]) {
+      const f = C[k]; if (typeof f !== "function") continue;
+      C[k] = function (text, ...a) { return f.call(this, cvText(text), ...a); };
+    }
+  }
+  /* new nodes are gathered per observer callback, deduped (a node inside an added node is walked once) and done before paint */
+  function onMut(ms) {
+    let added = null;
+    for (const m of ms) {
+      if (m.type === "characterData") textNode(m.target);
+      else if (m.type === "attributes") el(m.target);
+      else for (const n of m.addedNodes) (added ||= new Set()).add(n);
+    }
+    if (!added) return;
+    for (const n of added) {
+      if (!n.isConnected) continue;
+      let p = n.parentNode, inside = false;
+      while (p && p !== document.body) { if (added.has(p)) { inside = true; break; } p = p.parentNode; }
+      if (!inside) walk(n);
+    }
+  }
   function start() {
     if (lang() !== "pl" || typeof document === "undefined" || typeof MutationObserver === "undefined") return;
     document.documentElement.lang = "pl";
+    hookCanvas();
     const go = () => {
       walk(document.body);
-      new MutationObserver((ms) => { for (const m of ms) { if (m.type === "characterData") textNode(m.target); else if (m.type === "attributes") el(m.target); else m.addedNodes.forEach(walk); } })
-        .observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTRS });
+      new MutationObserver(onMut).observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTRS });
     };
     if (document.body) go(); else addEventListener("DOMContentLoaded", go);
   }
@@ -220,17 +332,34 @@ const I18N = (() => {
   const cur = () => LANG || (LANG = lang());
   function t(en, v) {
     const pl = cur() === "pl", src = (pl && TPL[en]) || en;
-    if (!v) return src;
-    return src.replace(/\{(\w+)(:lc)?\}/g, (m, k, lc) => {
-      if (!(k in v)) return m;
+    if (!v) return pl ? fin(src) : src;
+    const out = fill(src, (k) => {
+      if (!(k in v)) return undefined;
       let x = v[k];
       if (pl && typeof x === "string" && TKEYS.has(k)) x = TPL[x] ?? PL[x] ?? x;   // names of things, never player or place names
-      x = String(x ?? "");
-      return lc ? x.toLowerCase() : x;
+      return String(x ?? "");
     });
+    return pl ? fin(out) : out;
   }
   /* other modules' lists: tpl for t(), exact for text that shows up on screen as it is (perk names, titles) */
-  function add(tpl, exact) { Object.assign(TPL, tpl || {}); Object.assign(PL, exact || {}); cache.clear(); }
+  function add(tpl, exact, pats) { Object.assign(TPL, tpl || {}); Object.assign(PL, exact || {}); if (pats?.length) { ST.pats.push(...pats); STP = null; } cache.clear(); CV.clear(); }
+  /* story patterns from a module loaded after this file: I18N.pats([["You give {item} to {name}.", "Dajesz {item} postaci {name}."]]) */
+  const pats = (list) => add(null, null, list);
+
+  /* names of things from data tables, by kind and id. Kinds: item, gear, foe, place, npc, perk, spell, skill, shout, quest, book,
+     recipe, ingredient, effect, follower (any other word works too). Unknown → the dictionary for the English → English. */
+  const NAMES = {};
+  function names(kind, map) { Object.assign((NAMES[kind] ||= {}), map || {}); }
+  function name(kind, id, en) {
+    if (cur() !== "pl") return en ?? id;
+    const hit = NAMES[kind]?.[id];
+    if (hit != null) return fin(hit);
+    if (en == null) return id;
+    if (kind === "skill" && SKILLS[en]) return SKILLS[en];
+    return fin(PL[en] ?? TPL[en] ?? tr0(en) ?? en);
+  }
+  /* glossary (i18n_glossary.js): official Polish Skyrim names, read by the dictionary when nothing else has the word */
+  if (typeof I18N_GLOSSARY !== "undefined") for (const [sn, sec] of Object.entries(I18N_GLOSSARY)) if (!(I18N_GLOSSARY._noDict || []).includes(sn) && sn[0] !== "_") for (const [k, v] of Object.entries(sec)) if (typeof v === "string" && v !== k && !(k in PL)) PL[k] = v;
 
   // ---------------------------------------------------------------- great world events (greatevents.js)
   add({
@@ -331,5 +460,5 @@ const I18N = (() => {
   });
 
   if (typeof window !== "undefined" && typeof document !== "undefined") start();
-  return { lang, tr, t, add, settingRow, pref: setPref, PL, SKILLS, story };
+  return { lang, tr, t, add, settingRow, pref: setPref, PL, SKILLS, story, plural, setSex, sex, name, names, NAMES, fin, canvas: cvText, _mut: onMut, pats };
 })();
