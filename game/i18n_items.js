@@ -84,6 +84,19 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     "Archmage robes": "Szaty arcymaga", "Necromancer robes": "Szaty nekromanty", "Miraak's robes": "Szaty Miraaka",
     "Chainmail Hauberk": "Kolczuga", "Chainmail Coif": "Kaptur kolczy", "Chainmail Gloves": "Kolcze rękawice", "Chainmail Boots": "Kolcze buty",
 
+
+    // ------------------------------------------------------------- item details (ui.js itemDetail): lines, stats and buttons
+    "Ring (two can be worn)": "Pierścień (można nosić dwa)", Amulet: "Amulet", light: "lekki", heavy: "ciężki", chest: "tors", head: "głowa", hands: "dłonie", feet: "stopy", shield: "tarcza",
+    "Plain ring: an arcane enchanter can put magic on it.": "Zwykły pierścień: na tajemnym stole zaklinacza możesz nałożyć na niego magię.",
+    "Plain amulet: an arcane enchanter can put magic on it.": "Zwykły amulet: na tajemnym stole zaklinacza możesz nałożyć na niego magię.",
+    "Used at the forge to improve gear.": "Używane w kuźni do ulepszania sprzętu.", "Stolen. Only a fence will buy it.": "Kradzione. Kupi to tylko paser.",
+    "You already know these forge recipes.": "Znasz już te przepisy kuźni.",
+    "You made this. Shops pay no more than its materials were worth, but you can give it a name.": "To twoje dzieło. Sklepy płacą za nie najwyżej tyle, ile były warte materiały, ale możesz nadać mu imię.",
+    "You made this. Shops pay no more than its materials were worth.": "To twoje dzieło. Sklepy płacą za nie najwyżej tyle, ile były warte materiały.",
+    "Equip (right hand)": "Załóż (prawa ręka)", Drink: "Wypij", "Coat weapon": "Nasącz broń", Eat: "Zjedz", "Eat (raw)": "Zjedz (na surowo)",
+    "With this": "Z tym", "Name it": "Nadaj imię", "Name for this item": "Imię dla tego przedmiotu", "Once a day.": "Raz dziennie.",
+    "☆ Favourite": "☆ Ulubione",
+
     // ------------------------------------------------------------- bag helpers (invqol.js)
     "it's destroyed": "zostanie zniszczony", "you marked it Keep": "oznaczyłeś go jako Zachowaj", "it's on your favourites wheel": "jest na twoim kole ulubionych",
     "it's one of a kind": "jest jedyny w swoim rodzaju", "it's enchanted": "jest zaklęty", "Nothing worn there": "Nic tam nie nosisz", Kept: "Zachowane", Keep: "Zachowaj",
@@ -122,10 +135,39 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
 
   const SLOT = { Chest: "Tors", Feet: "Stopy", Head: "Głowa", Hands: "Dłonie", Shield: "Tarcza", Weapon: "Broń", "Main hand": "Prawa ręka", "Off hand": "Lewa ręka", Ring: "Pierścień", Neck: "Szyja", Amulet: "Amulet", Cloak: "Płaszcz", Back: "Plecy" };
   const RAR = { Common: "Zwykły", Uncommon: "Niepospolity", Rare: "Rzadki", Epic: "Epicki", Legendary: "Legendarny", Unique: "Unikat" };
+  const SCHOOL = { Destruction: "Zniszczenie", Restoration: "Przywracanie", Alteration: "Przemiana", Conjuration: "Przywołanie", Illusion: "Iluzja", Mysticism: "Mistycyzm" };
+  const LEVEL = { Novice: "Nowicjusz", Apprentice: "Uczeń", Adept: "Adept", Expert: "Ekspert", Master: "Mistrz" };
+  const LOOK = { Clothes: "Ubrania", Hide: "Futrzany", Fur: "Futrzany", Leather: "Skórzany", Studded: "Ćwiekowany", Scaled: "Łuskowy", Elven: "Elfi", Glass: "Szklany",
+    Chitin: "Chitynowy", Stalhrim: "Stalhrimowy", Dragonscale: "Ze smoczych łusek", Forsworn: "Krzywoprzysięzców", "Thieves Guild": "Gildii Złodziei", Nightingale: "Słowika",
+    "Dark Brotherhood": "Mrocznego Bractwa", Chainmail: "Kolczuga", Iron: "Żelazny", "Banded Iron": "Żelazny pasowy", Steel: "Stalowy", "Steel Plate": "Stalowy płytowy",
+    "Ancient Nord": "Starożytny nordycki", "Nordic Carved": "Nordycki rzeźbiony", Orcish: "Orkowy", Dwarven: "Krasnoludzki", Bonemold: "Kościana forma", Ebony: "Hebanowy",
+    Daedric: "Daedryczny", Dragonplate: "Ze smoczej kości", Imperial: "Cesarski", Stormcloak: "Gromowładnych", Wood: "Drewniany" };
   I18N_EXTRA.pat.push(
     // gear slot buttons: "Chest: Hide Armor (Common)"
     [/^(Chest|Feet|Head|Hands|Shield|Weapon|Main hand|Off hand|Ring|Neck|Amulet|Cloak|Back): (.+) \((Common|Uncommon|Rare|Epic|Legendary|Unique)\)$/, (m) => `${SLOT[m[1]]}: ${N(m[2])} (${RAR[m[3]]})`],
     [/^Nic tu nie ma\. Buy things in town or loot them on the road\.$/, () => "Nic tu nie ma. Kupuj rzeczy w mieście albo zdobywaj je w drodze."],
+
+    // item details (ui.js itemDetail)
+    [/^Sells best in (.+) right now \(about (\d[\d,]*) gold each\)\.$/, (m) => `Najlepiej sprzedasz to teraz w: ${N(m[1])} (około ${m[2]} złota za sztukę).`],
+    [/^Plain (ring|amulet): an arcane enchanter can put magic on it \(holds (\d+)% more magic than plain silver\)\.$/, (m) => `Zwykły ${m[1] === "ring" ? "pierścień" : "amulet"}: na tajemnym stole zaklinacza możesz nałożyć na niego magię (mieści o ${m[2]}% więcej magii niż zwykłe srebro).`],
+    [/^Restores (\d+) (health|magicka|stamina)$/, (m) => `Przywraca ${m[1]} ${{ health: "zdrowia", magicka: "magii", stamina: "wytrzymałości" }[m[2]]}`],
+    [/^Teaches (.+) \(you know it\)$/, (m) => `Uczy: ${N(m[1])} (już znasz)`],
+    [/^Casts (.+) instead of swinging$/, (m) => `Rzuca ${N(m[1])} zamiast zamachu`],
+    [/^Casts (.+)$/, (m) => `Rzuca: ${N(m[1])}`],
+    [/^Effects: (.+?)(?: · Found: (.+))?$/, (m) => `Efekty: ${m[1].split(", ").map(N).join(", ")}${m[2] ? ` · Występuje: ${N(m[2])}` : ""}`],
+    [/^While worn: (.+)$/, (m) => `Gdy noszone: ${N(m[1])}`],
+    [/^Recharge \((.+)\)$/, (m) => `Naładuj (${N(m[1])})`],
+    [/^Ready in (\d+) s$/, (m) => `Gotowe za ${m[1]} s`],
+    [/^Read it to learn new forge recipes: (.+)\.$/, (m) => `Przeczytaj, żeby poznać nowe przepisy kuźni: ${m[1].split(", ").map(N).join(", ")}.`],
+    [/^(.+)\. A new meal replaces the last one's effect\.$/, (m) => `${N(m[1] + ".").replace(/\.$/, "")}. Nowy posiłek zastępuje działanie poprzedniego.`],
+    [/^([A-Z][A-Za-z' ]+?) (\d+(?:\.\d+)?)( for (\d+) min)?$/, (m) => { const n = N(m[1]); return n === m[1] ? null : `${n} ${m[2]}${m[3] ? ` przez ${m[4]} min` : ""}`; }],
+    // the gear preview's caption: "Worn · Hide"
+    [/^(Worn|With this|Now) · (.+)$/, (m) => `${{ Worn: "Noszone", "With this": "Z tym", Now: "Teraz" }[m[1]]} · ${LOOK[m[2]] || N(m[2])}`],
+    // spell details in the Magic menu: "Adept Destruction ·  above your Destruction (15 of 50): costs more and fizzles 23% of the time"
+    [/^(Novice|Apprentice|Adept|Expert|Master) (Destruction|Restoration|Alteration|Conjuration|Illusion|Mysticism)(?: · (.+?) · no magicka: a short rest between casts)?(?: · (\S*) ?above your \w+ \((\d+) of (\d+)\): costs more and fizzles (\d+)% of the time)?$/,
+      (m) => `${SCHOOL[m[2]]} · ${LEVEL[m[1]]}${m[3] ? ` · ${N(m[3])} · bez magii: krótki odpoczynek między rzutami` : ""}${m[5] ? ` · ${m[4] ? m[4] + " " : ""}ponad twoją umiejętność (${m[5]} z ${m[6]}): kosztuje więcej i w ${m[7]}% przypadków gaśnie` : ""}`],
+    // a racial power with " Once a day." after it
+    [/^(.+\.) Once a day\.$/, (m) => { const r = N(m[1]); return r === m[1] ? null : `${r} Raz dziennie.`; }],
     // bag helpers
     [/^(.+) is no longer marked Keep\.$/, (m) => `${N(m[1])}: już nie ma znaczka Zachowaj.`],
     [/^ ?(.+) marked Keep\. Bulk selling will leave it alone\.$/, (m) => ` ${N(m[1])}: oznaczono jako Zachowaj. Hurtowa sprzedaż go pominie.`],
