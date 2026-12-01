@@ -3,6 +3,10 @@
    one-time "What's new" popup keys on. */
 const PATCHNOTES = (() => {
   const LIST = [
+    { id: "b411-fightstuck", build: 411, date: "1 Dec 2026", title: "Fights no longer freeze", items: [
+      "Fights could look frozen between turns: nobody breathed or moved, as if time had stopped. That happened while the painted backdrop of the fight was still loading (or couldn't load), because the fighters waited for it before moving again. Now they keep moving right away and the painting fades in when it's ready.",
+      "A mini-game that got left behind (closed some unusual way) can no longer keep the fight paused under it.",
+    ] },
     { id: "b410-chargenbg3", build: 410, date: "1 Dec 2026", title: "New character creation, Baldur's Gate 3 style", items: [
       "Making a hero now happens in a painted place that fills the whole screen: Helgen burning at dusk, a misty pine forest, a snowy fort gate, the College of Winterhold under the aurora, Riften's canals at night, a Dawnstar mine, a warm inn or the Temple of Kynareth. Fire flickers, snow and embers drift, and the scene shifts a little as you turn your hero.",
       "New step: Origin. Pick where your story starts: Prisoner from Helgen, Hunter of the pines, Legion deserter, Stormcloak veteran, College apprentice, Riften cutpurse, Dawnstar miner, Wandering bard or Temple acolyte. Each gives +5 to two skills, its own starting gold, a few things in your pack and one free starting perk, and the place behind you changes to match.",

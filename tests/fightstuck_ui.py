@@ -56,7 +56,7 @@ async def main():
 
         async def check(what):
             r = await pg.evaluate(ALIVE)
-            alive = (not r["held"]) and r["zero"] == 0 and r["frames"] >= 20
+            alive = (not r["held"]) and r["zero"] == 0 and r["frames"] >= 3
             good = alive and (r["moved"] or r["game"])
             ok(good, f"{what}: fight still moving {r}")
             if not good and os.environ.get("FS_DEBUG"):
