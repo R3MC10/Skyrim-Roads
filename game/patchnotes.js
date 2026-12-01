@@ -3,6 +3,10 @@
    one-time "What's new" popup keys on. */
 const PATCHNOTES = (() => {
   const LIST = [
+    { id: "b400-mgfps", build: 400, date: "1 Dec 2026", title: "Smooth fight mini-games on phones", items: [
+      "The timing mini-games in fights (the sliding bar, the bow's ring, the runes, the stabs and swipes) now run smoothly on phones. Before, the fight behind them kept moving under the dark veil, so the phone had to redraw everything every frame and the mini-game stuttered. Now the fight behind holds still while you play and carries on right where it stopped once you're done.",
+      "The mini-games themselves also do less work each frame, and the map under the fight screen is no longer redrawn while you fight. Nothing looks different, and your timing is graded exactly as before.",
+    ] },
     { id: "b399-fightwarm", build: 399, date: "1 Dec 2026", title: "Fights start smoothly", items: [
       "Fights no longer stutter in their first moments. While you travel, or when a bandit gang or a monster shows up, the game quietly gets the fight's painted scenery and the fighters' painted figures ready in the background, a little at a time, so the fight is ready the moment it starts.",
       "If something still isn't ready when a fight starts, it's made just before the fight shows up instead of during your first moves. On a slow phone you may see a short \"Preparing…\" for a moment. Nothing looks different.",
