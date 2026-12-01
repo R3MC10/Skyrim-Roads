@@ -7,6 +7,11 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b415-mgpc": ["Minigry w walce zrobione pod PC",
+      "Na komputerze każda minigra w walce ma teraz własną wersję na mysz i klawiaturę: prowadzisz mysz po łuku cięcia mieczem, celujesz łukiem w kołyszący się cel i trzymasz lewy przycisk, by naciągnąć cięciwę, wciskasz Q W E R w rytm sztyletu, Spację na każde słowo okrzyku, strzałkę z tej strony, z której leci cios, cyfry, by kreślić runy zaklęć, i nie tylko.",
+      "Małe klawisze pod każdą minigrą pokazują, co wcisnąć. Telefony zostają przy grach dotykowych.",
+      "Obie wersje są tak samo trudne: ten sam czas, te same Idealnie / Dobrze / Pudło, więc mieszane drużyny grają uczciwie.",
+      "Ustawienia → Walki → Sterowanie mini-gier: Auto (z myszką dostajesz wersje na PC), Telefon albo PC."],
     "b414-menus": ["Jedno Menu na wszystko",
       "Przycisk Menu (prawy górny róg) otwiera teraz jedno duże menu ze wszystkim w grze, pogrupowanym według tego, co chcesz zrobić: Ty, Ekwipunek, Magia i umiejętności, Świat i zadania, Przyjaciele i drużyna, Gra. Każdy kafelek ma krótki opis, więc wszystko masz najwyżej dwa stuknięcia dalej.",
       "W mieście menu zaczyna się od wszystkich tamtejszych miejsc (karczma, sklepy, kuźnia, trenerzy…), jedno stuknięcie każde.",

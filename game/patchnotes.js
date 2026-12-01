@@ -3,6 +3,12 @@
    one-time "What's new" popup keys on. */
 const PATCHNOTES = (() => {
   const LIST = [
+    { id: "b415-mgpc", build: 415, date: "1 Dec 2026", title: "Fight mini-games made for PC", items: [
+      "On a computer, every fight mini-game now has its own version played with the mouse and keyboard: drag the mouse along the sword's arc, aim the bow at a swaying target and hold the left button to draw, press Q W E R on the dagger's beats, Space on every word of a shout, the arrow key for the side a blow comes from, number keys to trace spell runes, and more.",
+      "Small key caps under each game show what to press. Phones keep their touch games.",
+      "Both versions are just as hard: same timing, same Perfect / Good / Miss, so mixed parties stay fair.",
+      "Settings → Fights → Mini-game controls: Auto (a mouse gets the PC games), Phone or PC.",
+    ] },
     { id: "b414-menus", build: 414, date: "1 Dec 2026", title: "One Menu for everything", items: [
       "The Menu button (top right) now opens one big menu with everything in the game, grouped by what you want to do: You, Gear, Magic & skills, World & quests, Friends & party, Game. Every tile has a short line saying what's inside, so anything is at most two taps away.",
       "In a town, the menu starts with every place there (inn, shops, forge, trainers…), one tap each.",
