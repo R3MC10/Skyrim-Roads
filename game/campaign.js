@@ -15,7 +15,7 @@
       a member who has the same quest active, a step behind, moves on with them (rewards to each), one step at a time.
    Pure logic is node-testable (tests/test_campaign.js); CAMPAIGN.mount wires the page. */
 const CAMPAIGN = (() => {
-  const DOM = typeof document !== "undefined" && typeof document.createElement === "function";
+  const DOM = typeof document !== "undefined" && typeof document.createElement === "function" && typeof document.addEventListener === "function" && !!document.head;
   const now = () => (typeof G !== "undefined" && G.now ? G.now() : Date.now() / 1000);
   const stageOf = (s, id) => { const v = s && s.quests && s.quests[id]; return !v ? -1 : v.done ? 99 : +v.stage || 0; };
   const sk = (s, n) => { const k = s && s.skills && s.skills[n]; return k ? (k.lvl || 0) * 1e4 + (+k.xp || 0) : 0; };
