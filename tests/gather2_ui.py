@@ -33,6 +33,7 @@ async def tap_sel(pg, phone, sel):
 async def start(b, w, h, phone, lang="en"):
     ctx = await b.new_context(viewport={"width": w, "height": h}, has_touch=phone, is_mobile=phone)
     pg = await ctx.new_page(); errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
+    await pg.add_init_script("try{localStorage.setItem('rotn_showall','1')}catch(e){}")   # a veteran: no 'New feature' / unlock cards over the test
     if lang == "pl": await pg.add_init_script("try{const p=JSON.parse(localStorage.getItem('rotn_prefs')||'{}');p.lang='pl';localStorage.setItem('rotn_prefs',JSON.stringify(p));localStorage.setItem('rotn_lang','pl')}catch(e){}")
     for _ in range(3):   # a busy local server sometimes drops a script: load again
         errs.clear(); await pg.goto(f"http://localhost:{PORT}/index.html?net=bc&notut&gather2&p=g2{w}{lang}"); await pg.wait_for_timeout(2000)
@@ -69,11 +70,13 @@ async def run(b, w, h, phone, bad):
     # 2) an ore vein: its marker on the map → card → Walk here; at it → one tap mines it
     v = await pg.evaluate(VEIN); await pg.evaluate("document.querySelector('[data-tab=world]')?.click()"); await pg.wait_for_timeout(1500)
     await pg.evaluate("()=>{window.scrollTo(0,0); document.querySelector('#mapwrap')?.scrollIntoView({block:'start'})}")
-    await pg.evaluate("window.__dbg.setView(3.2, " + str(v["pos"]) + ")"); await pg.wait_for_timeout(900)
+    await pg.evaluate("window.__dbg.setView(3.2, " + str(v["pos"]) + ")"); await pg.wait_for_timeout(1500)
+    await pg.evaluate("document.querySelectorAll('#modal').forEach(m=>m.remove())")   # the level-6 card the test's own level bump brings
     await pg.screenshot(path=os.path.join(OUT, f"vein_map_{name}.png"))
     cv = await (await pg.query_selector("#map")).bounding_box()
-    spot = await pg.evaluate("""(id)=>{const c=document.querySelector('#map'), r=c.getBoundingClientRect(), d=(GATHER2.drawn||[]).find(x=>x[2]===id); if(!d) return null;
-      const k=r.width/c.width; return [r.left+d[0]*k, r.top+d[1]*k];}""", v["id"])
+    spot = await pg.evaluate("""(v)=>{const c=document.querySelector('#map'), r=c.getBoundingClientRect(), d=(GATHER2.drawn||[]).find(x=>x[2]===v.id); if(!d) return null;
+      const tr=window.__dbg.view().transform; if(!tr) return null;   // the same transform the map's taps use (the drawn canvas px may sit under a slid GPU layer)
+      return [r.left+v.pos[0]*WorldMap.W*tr.k+tr.ox, r.top+v.pos[1]*WorldMap.H*tr.k+tr.oy];}""", v)
     ok(bool(spot), "vein: its marker is drawn on the map")
     if spot: await tap(pg, phone, spot[0], spot[1])
     await pg.wait_for_timeout(900)
@@ -95,6 +98,7 @@ async def run(b, w, h, phone, bad):
     # 3) a mine town: one tap, no rock-face game
     await pg.evaluate("()=>{const S=window.__dbg.save(); S.trip=null; S.location='Markarth'; const p=WORLD.places.Markarth; S.x=p[0]; S.y=p[1]; S.mined={}; }"); await refresh(pg)
     m0 = await pg.evaluate("()=>window.__dbg.save().inv.filter(r=>/^ore_|^gem_/.test(r.item)).reduce((a,r)=>a+r.qty,0)")
+    await pg.wait_for_timeout(800); await pg.evaluate("document.querySelectorAll('#modal').forEach(m=>m.remove())")
     ok(await tap_sel(pg, phone, "#gnear [data-act=mine]"), "mine town: Mine ore right on the map strip")
     await pg.wait_for_timeout(800)
     m1 = await pg.evaluate("()=>window.__dbg.save().inv.filter(r=>/^ore_|^gem_/.test(r.item)).reduce((a,r)=>a+r.qty,0)")
