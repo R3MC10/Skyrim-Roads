@@ -124,7 +124,7 @@ const I18N_SWEEP2 = (() => {
     [/^([^→·]{1,60}) → ([^→·]{1,60})$/, (m) => { const a = T(m[1]), b = T(m[2]); return a !== m[1] || b !== m[2] ? `${cap(a)} → ${b}` : null; }],
     [/^the wilds near (.+)$/, (m) => `dzicz koło ${m[1]}`], [/^the outskirts of (.+)$/, (m) => `okolice: ${m[1]}`], [/^the wilds of (.+)$/, (m) => `dzicz: ${m[1]}`],
     [/^riding (.+)$/, (m) => `konno: ${m[1]}`], [/^walking beside (.+)$/, (m) => `obok konia: ${m[1]}`], [/^([A-Z][\w'-]+(?: [A-Z][\w'-]+)?) with you$/, (m) => `${m[1]} z tobą`],
-    [/^On the way to (.+)$/, (m) => `W drodze do: ${m[1]}`], [/^Travel to (.+)$/, (m) => `Podróżuj do: ${m[1]}`], [/^Go: (.+)$/, (m) => `Idź: ${T(m[1])}`],
+    [/^On the way to (.+)$/, (m) => `W drodze do: ${T(m[1])}`], [/^Travel to (.+)$/, (m) => `Podróżuj do: ${T(m[1])}`], [/^Go: (.+)$/, (m) => `Idź: ${T(m[1])}`],
     [/^(\d+) min left$/, (m) => `zostało ${m[1]} min`], [/^(\d+) of (\d+) so far( ·)?$/, (m) => `na razie ${m[1]} z ${m[2]}${m[3] || ""}`],
     [/^of (\d+)$/, (m) => `z ${m[1]}`], [/^· (\d+) to spend$/, (m) => `· do wydania: ${m[1]}`], [/^fighting level (\d+)$/, (m) => `poziomu walki ${m[1]}`],
     [/^(.+) \(can take\)$/, (m) => `${m[1]} (możesz wziąć)`],
