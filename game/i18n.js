@@ -274,6 +274,7 @@ const I18N = (() => {
      "Potion of Minor Healing ×4"), "Label: thing", and "the Pale" / "The Bannered Mare" without the article. */
   let LCI = null;
   const BUSY = new Set();
+  const enLeft = (x) => (String(x).match(/\b(?:the|of|and|to|in|for|you|your|with|at|is|on|from|by|it|that|this|are|be|its|their|they|more|when)\b/gi) || []).length;
   const lci = () => { if (!LCI) { LCI = new Map(); for (const [k, v] of Object.entries(PL)) if (typeof v === "string" && k.length > 2) { const lk = k.toLowerCase(); if (!LCI.has(lk)) LCI.set(lk, v); } } return LCI; };
   function around(t) {
     if (/[A-Z]{3}/.test(t) && t === t.toUpperCase() && /^[^a-z]+$/.test(t)) {
@@ -295,8 +296,12 @@ const I18N = (() => {
   function tr0(t) {
     if (cache.has(t)) return cache.get(t);
     let out = PL[t] ?? ST.ex[t] ?? null;
-    if (out == null && SPLIT.test(t) && /[a-z]{2} [a-z\d]/i.test(t)) out = story(t);   // [pl-sweep] several sentences: each on its own (a line-wide regex would swallow the first one)
-    if (out == null) { out = pat(t); if (out === t) out = null; }   // [pl-sweep] a pattern that gives the line back unchanged didn't translate it
+    if (out == null) {
+      let a = pat(t); if (a === t) a = null;   // [pl-sweep] a pattern that gives the line back unchanged didn't translate it
+      /* [pl-sweep] several sentences: also try each on its own (a line-wide regex can swallow the first one); keep whichever leaves less English */
+      const b = SPLIT.test(t) && /[a-z]{2} [a-z\d]/i.test(t) ? story(t) : null;
+      out = a != null && b != null ? (enLeft(b) < enLeft(a) ? b : a) : a ?? b;
+    }
     if (out == null && t.includes(" · ")) { const parts = t.split(" · "), tp = parts.map((p) => tr0(p) ?? p); if (tp.some((p, i) => p !== parts[i])) out = tp.join(" · "); }
     if (out == null && /[a-z]{2} [a-z\d]/i.test(t)) out = story(t);
     if ((out == null || out === t) && t.length < 120 && !BUSY.has(t)) { BUSY.add(t); try { out = around(t) ?? out; } finally { BUSY.delete(t); } }

@@ -47,6 +47,82 @@ var I18N_SWEEP3 = (() => {
     "[AI] = Smart AI's move": "[SI] = ruch Sprytnej SI", "[n] = your rule fired · [AI] = Smart AI": "[n] = twoja reguła · [SI] = Sprytna SI",
     "[n] is the tactic rule that fired": "[n] to reguła taktyki, która zadziałała", "Coming up:": "Wkrótce:", "Coming up": "Wkrótce",
     "Watch…": "Patrz…", "Get the fire going…": "Rozpal ogień…", "keeps out of the war": "trzyma się z dala od wojny",
+
+    // ---- townsfolk greetings (npcart.js)
+    "Everything's for sale, my friend. Everything!": "Wszystko jest na sprzedaż, przyjacielu. Wszystko!", "Take a look. Fair prices, mostly.": "Rozejrzyj się. Ceny uczciwe, przeważnie.",
+    "Gold first, questions later.": "Najpierw złoto, pytania później.", "If you've got coin, I've got wares.": "Masz monety, ja mam towar.",
+    "Fare first. The sea doesn't take credit.": "Najpierw opłata. Morze nie daje na kredyt.",
+    "I've heard about you. Make it quick, and keep your hands where I can see them.": "Słyszałem o tobie. Załatw to szybko i trzymaj ręce tak, żebym je widział.",
+    "Dragonborn. The Greybeards called for you, didn't they?": "Smocze Dziecię. Siwobrodzi cię wzywali, prawda?",
+    "You're the one who killed the dragon? By Ysmir, I'm honoured.": "To ty zabiłeś smoka? Na Ysmira, to dla mnie zaszczyt.",
+    "Morning! Sweetroll and a mug of something warm?": "Dzień dobry! Słodka bułka i kubek czegoś ciepłego?", "Early start? Good. The best stock goes first.": "Wcześnie wstajesz? Dobrze. Najlepszy towar schodzi pierwszy.",
+    // ---- weather lines
+    "Fine weather: nothing in your way": "Ładna pogoda: nic ci nie przeszkadza", "Fine weather: nothing in your way.": "Ładna pogoda: nic ci nie przeszkadza.",
+    "Warm clothes (hide, fur, a fur cloak) or hot soup would keep your stamina up.": "Ciepłe ubranie (skóry, futro, futrzany płaszcz) albo gorąca zupa utrzymają twoją wytrzymałość.",
+    // ---- menus, search, hints
+    "Where is…?": "Gdzie jest…?", "Play together": "Graj razem", "Item list": "Lista przedmiotów", "Here in…": "Tutaj w…", "Here you sell junk": "Tu sprzedajesz rupiecie",
+    "No more hints": "Bez podpowiedzi", "Music volume": "Głośność muzyki", "Sound effects volume": "Głośność efektów", "Ambience volume": "Głośność otoczenia",
+    "All sound on or off": "Cały dźwięk wł./wył.", "Back up your character": "Kopia zapasowa postaci", "Motion and animations": "Ruch i animacje", "Foe turn speed": "Szybkość tur wrogów",
+    "Fight controls": "Sterowanie w walce", "Crafting mini-games or quick craft": "Minigry rzemiosła albo szybkie tworzenie", "Map opens close up or all Skyrim": "Mapa otwiera się z bliska albo na cały Skyrim",
+    "Phone notifications": "Powiadomienia na telefonie", "Guide for new players": "Poradnik dla nowych graczy", "Any fish": "Dowolna ryba",
+    "Alchemists sell ingredients, and they grow in the wild.": "Alchemicy sprzedają składniki, a w dziczy rosną same.",
+    "Found as loot on the road and in dungeons, or bought in towns.": "Znajdziesz to jako łup w drodze i w lochach albo kupisz w miastach.",
+    "How to forge it": "Jak to wykuć", "Open the forge": "Otwórz kuźnię", "Open it in your pack": "Otwórz to w plecaku", "Hirelings in town": "Najemnicy w mieście",
+    "Every court wizard sells Novice tomes, and general stores keep a few that change every two in-game days.": "Każdy nadworny mag sprzedaje księgi Nowicjusza, a sklepy wielobranżowe mają kilka, które zmieniają się co dwa dni w grze.",
+    "Message history": "Historia wiadomości", "New objective": "Nowy cel", "Current objective": "Obecny cel", "Your favourites": "Twoje ulubione",
+    "Tap to hide": "Dotknij, by ukryć", "Story so far. Tap to skip.": "Dotychczasowa historia. Dotknij, by pominąć.",
+    "The dragons have returned to Skyrim, and the old roads are dangerous again.": "Smoki wróciły do Skyrim, a stare drogi znów są niebezpieczne.",
+    "This is what your foe does next. Plan around it.": "Tak wygląda następny ruch wroga. Zaplanuj coś pod to.", "Done? End turn. AP you don't spend become guard.": "Gotowe? Zakończ turę. Niewydane PA stają się gardą.",
+    // ---- fights and the road
+    "Target first": "Najpierw cel", "Fighting beside": "Walczysz u boku", "Your summon": "Twój przyzwaniec", "Loot all": "Zabierz wszystko", "Run away": "Uciekaj",
+    "Creep closer": "Podkradnij się bliżej", "Stalk it": "Śledź", "Bandit archer": "Bandyta łucznik", "Draugr mage": "Draugr mag", "Calm now": "Już spokojnie",
+    "Pleasure doing business.": "Miło robić z tobą interesy.", "Hold on, the party is still syncing": "Chwila, drużyna jeszcze się synchronizuje",
+    "Warrior skills": "Umiejętności wojownika", "Mage skills": "Umiejętności maga", "Thief skills": "Umiejętności złodzieja",
+    "Werewolf perks grow by feeding: win a fight in Beast Form against a person.": "Atuty wilkołaka rosną od żerowania: wygraj walkę w zwierzęcej postaci z człowiekiem.",
+    "Vampire Lord perks grow with every fight you win as a Vampire Lord.": "Atuty Wampirzego Lorda rosną z każdą walką wygraną w jego postaci.", "Lord kills": "Zabójstwa Lorda",
+    "The staff is spent. Recharge it with a filled soul gem.": "Laska jest wyczerpana. Naładuj ją wypełnionym klejnotem dusz.",
+    "Choose health, magicka or stamina": "Wybierz zdrowie, magię albo wytrzymałość", "Dig here?": "Kopać tutaj?",
+    "He's wanted in Whiterun, I'll take him": "Jest poszukiwany w Białej Grani, zabiorę go", "Talos guide you.": "Niech Talos cię prowadzi.", "For the cause.": "Za sprawę.",
+    "The Brotherhood has accepted a contract on your life.": "Bractwo przyjęło kontrakt na twoje życie.", "Move aside.": "Zejdź z drogi.",
+    "Again, when you're ready.": "Jeszcze raz, gdy będziesz {g:gotów|gotowa}.", "It's too close for comfort. I can't pay what the Jarl pays, but I'll pay.": "To za blisko, jak na mój gust. Nie zapłacę tyle co jarl, ale zapłacę.",
+    "Mind the bandits on the way.": "Uważaj na bandytów po drodze.", "Come back when you know your way around a forge": "Wróć, gdy będziesz umiał obchodzić się z kuźnią",
+    "Whatever's in there has been taking our people.": "Cokolwiek tam siedzi, porywa naszych ludzi.", "Don't open it. Seriously.": "Nie otwieraj tego. Serio.", "Lead the way.": "Prowadź.",
+    "Walk in the shadows of Masser and Secunda, friend.": "Chodź w cieniu Massera i Secundy, przyjacielu.", "Arm wrestling": "Siłowanie na rękę",
+    "You're playing on X. Play here instead?": "Grasz na X. Grać zamiast tego tutaj?",
+    "Skyrim fares: 20 gold to a big city, 50 to a small hold capital. The carriage goes as fast as a horse, and nothing attacks you on the way.": "Ceny jak w Skyrim: 20 złota do dużego miasta, 50 do małej stolicy krainy. Powóz jedzie tak szybko jak koń i nic cię po drodze nie napada.",
+    "That doesn't look like a Roads of the North backup code. Make sure you copied all of it.": "To nie wygląda na kod kopii Roads of the North. Upewnij się, że skopiowano całość.",
+    "The code is damaged. Part of it may be missing.": "Kod jest uszkodzony. Może brakować jego części.", "The code is damaged (the check doesn't match). Part of it may be missing or changed.": "Kod jest uszkodzony (suma kontrolna się nie zgadza). Może brakować jego części albo coś zmieniono.",
+    "The code is damaged.": "Kod jest uszkodzony.", "The code doesn't contain a character.": "W kodzie nie ma postaci.",
+    "The Area tab opens when you arrive": "Zakładka Okolica otwiera się po przybyciu",
+    // ---- deep expedition modifiers, dungeons, road, towns
+    "Undead get up once more at a third of their health, unless you finish them with fire or Restoration magic.": "Nieumarli wstają jeszcze raz z jedną trzecią zdrowia, chyba że dobijesz ich ogniem albo magią Przywracania.",
+    "Dwarven machines discharge every third turn: a shock that ignores armor and drains magicka.": "Krasnoludzkie maszyny co trzecią turę wyładowują się: wstrząs, który ignoruje pancerz i wysysa magię.",
+    "Bleeding is stronger for both sides: your bleeds hit 50% harder, and blows that land make you bleed too.": "Krwawienie jest silniejsze dla obu stron: twoje krwawienia biją o 50% mocniej, a ciosy, które cię trafiają, też powodują krwawienie.",
+    "One spell in four has a side effect: a surge, a backlash, a magicka drain or a little healing.": "Co czwarty czar ma efekt uboczny: przypływ mocy, odrzut, utratę magii albo trochę leczenia.",
+    "Foes are hidden until revealed: they strike first and your first two turns hit 30% softer. Candlelight, Detect Life or Pathfinder reveal them.": "Wrogowie są ukryci, dopóki ich nie odkryjesz: atakują pierwsi, a twoje dwie pierwsze tury biją o 30% słabiej. Odkryją ich Światło świecy, Wykrycie życia albo Tropiciel.",
+    "All healing is 40% weaker: potions, spells, rest spots and shrines.": "Całe leczenie jest o 40% słabsze: mikstury, czary, miejsca odpoczynku i kapliczki.",
+    "Resting can bring an ambush (1 in 3): you fight first, then rest.": "Odpoczynek może skończyć się zasadzką (1 na 3): najpierw walczysz, potem odpoczywasz.",
+    "Masked figures bar the road. \"The false Dragonborn! Miraak will have your soul!\"": "Zamaskowane postacie zagradzają drogę. „Fałszywe Smocze Dziecię! Miraak weźmie twoją duszę!”",
+    "I owe you my life.": "Zawdzięczam ci życie.", "Take this. And tell no one at the College.": "Weź to. I nikomu w Kolegium ani słowa.",
+    "Solstheim is across the sea. Take the Northern Maiden from the Windhelm docks (Area tab).": "Solstheim leży za morzem. Popłyń Północną Panną z doków Wichrowego Tronu (zakładka Okolica).",
+    "Travel to a dungeon (the list shows how far) and press Go inside. Pick your way room by room down to the boss. You can leave between rooms.": "Podróżuj do lochu (lista pokazuje, jak daleko) i naciśnij Wejdź. Przechodź komnata po komnacie aż do bossa. Między komnatami możesz wyjść.",
+    "Go to Windhelm and open Area →  Docks. The Northern Maiden sails to Raven Rock for 250 gold (about 10 in-game hours at sea, safe). The map switches to the island while you're there, and you only see other players on the same map. The boat back leaves from the Raven Rock docks.": "Idź do Wichrowego Tronu i otwórz Okolica →  Doki. Północna Panna płynie do Kruczej Skały za 250 złota (około 10 godzin w grze na morzu, bezpiecznie). Na miejscu mapa przełącza się na wyspę i widzisz tylko graczy na tej samej mapie. Łódź powrotna odpływa z doków Kruczej Skały.",
+    "Glowing: your next potion with it is 25% stronger": "Świecący: twoja następna mikstura z tym składnikiem będzie o 25% silniejsza",
+    "Perfect: your next potion with it is 15% stronger": "Idealny: twoja następna mikstura z tym składnikiem będzie o 15% silniejsza",
+    "Telvanni master wizard": "Mistrz czarodziejów Telvanni", "Northern Maiden": "Północna Panna", "The Northern Maiden": "Północna Panna", "The Northern Maiden's the fastest ship on the Sea of Ghosts. Mostly.": "Północna Panna to najszybszy statek na Morzu Duchów. Przeważnie.",
+    "Ash on the wind. We'll be at Raven Rock soon enough.": "Popiół na wietrze. Niedługo będziemy w Kruczej Skale.",
+    "You? At this hour? ...Fine. But you pay extra.": "Ty? O tej porze? ...Niech będzie. Ale płacisz więcej.", "This better be worth it.": "Oby było warto.",
+    "Cooked at an inn's pot or your own campfire.": "Gotowane w kotle w karczmie albo przy własnym ognisku.", "Expert tomes are sold at the College of Winterhold.": "Księgi Eksperta sprzedaje Kolegium Zimowej Twierdzy.",
+    "No shop you know has it for you right now.": "Żaden znany ci sklep nie ma tego teraz dla ciebie.",
+    "You arrive at the border of Skyrim, in the back of a cart, with nothing but the road ahead.": "Docierasz do granicy Skyrim na pace wozu, a przed tobą tylko droga.",
+    "Your road begins at Riverwood. Where it goes from here is up to you.": "Twoja droga zaczyna się w Rzecznej Puszczy. Dokąd poprowadzi, zależy od ciebie.",
+    "Earned from loot, quests, jobs and selling. Spent in shops, on trainers, horses and homes. In a party, gold is split evenly.": "Zdobywasz je z łupów, zadań, zleceń i sprzedaży. Wydajesz w sklepach, u trenerów, na konie i domy. W drużynie złoto dzieli się po równo.",
+    "I don't know you. Never saw you.": "Nie znam cię. Nigdy cię nie widziałem.", "Easy. Wait a moment before the next message.": "Spokojnie. Odczekaj chwilę przed następną wiadomością.",
+    "Thunderstorm: shock spells 25% stronger and may call down lightning, fire 20% weaker, arrows less sure.": "Burza: czary porażające o 25% silniejsze i mogą ściągnąć piorun, ogień o 20% słabszy, strzały mniej pewne.",
+    "Blizzard: frost 20% stronger, fire weaker, arrows fly wild. Without warm clothes you start with less stamina and travel slower.": "Zamieć: mróz o 20% silniejszy, ogień słabszy, strzały latają na oślep. Bez ciepłego ubrania zaczynasz z mniejszą wytrzymałością i podróżujesz wolniej.",
+    "Ash storm: fire burns 10% hotter, arrows miss more, and the ash saps stamina unless you're covered up.": "Burza popiołu: ogień pali o 10% mocniej, strzały częściej chybiają, a popiół wysysa wytrzymałość, jeśli nie jesteś {g:okryty|okryta}.",
+    "You're freezing: 10% less stamina and shakier aim. Warm up at an inn or in town.": "Marzniesz: o 10% mniej wytrzymałości i mniej pewny cel. Ogrzej się w karczmie albo w mieście.",
+    "Plants you can gather nearby also show at the top of the Area tab.": "Rośliny do zebrania w pobliżu widać też na górze zakładki Okolica.",
     "From the wings": "Z bocznych skrzydeł", "New here?": "Nowy tutaj?",
     "Skyrim celebrates the new year.": "Skyrim świętuje nowy rok.", "Inn rooms are free, and every innkeeper has a gift for you once a day.": "Pokoje w karczmach są za darmo, a każdy karczmarz raz dziennie ma dla ciebie prezent.", "Nothing worth picking after all.": "Jednak nic nie warto zrywać.",
   };
@@ -97,6 +173,16 @@ var I18N_SWEEP3 = (() => {
     ["Corruption in {hold}", "Korupcja: {hold}"],
   ];
   for (const [k, v] of Object.entries(W)) if (!(k in I18N_EXTRA.words)) I18N_EXTRA.words[k] = v;
+  /* new perks since the perk batch (perks.js reads PERKDESC_PL by the description without its [note]) */
+  const PD = {
+    "On the road, outrunning trouble, dodging avalanches and taming wild horses is 15% easier.": "W drodze ucieczka przed kłopotami, unikanie lawin i oswajanie dzikich koni są o 15% łatwiejsze.",
+    "On the road, outrunning trouble, dodging avalanches and taming wild horses is 15% easier. Deep down you always know the way out: leave a deep expedition from any level and keep what you found, and Ancient Darkness can't hide foes from you.":
+      "W drodze ucieczka przed kłopotami, unikanie lawin i oswajanie dzikich koni są o 15% łatwiejsze. W głębinach zawsze znasz drogę wyjścia: opuść głęboką wyprawę z dowolnego poziomu i zatrzymaj, co znalazłeś, a Pradawna Ciemność nie ukryje przed tobą wrogów.",
+    "In a group fight, the other foes your area spells, shouts, runes and cloaks catch take 20/40% more.": "W walce z grupą pozostali wrogowie trafieni twoimi czarami obszarowymi, krzykami, runami i płaszczami dostają o 20/40% więcej.",
+    "Your follower runs errands 25% quicker and gets 10% better prices when they sell or shop for you.": "Twój towarzysz załatwia sprawunki o 25% szybciej i dostaje o 10% lepsze ceny, gdy sprzedaje albo kupuje dla ciebie.",
+  };
+  if (typeof PERKDESC_PL !== "undefined") for (const [k, v] of Object.entries(PD)) if (!PERKDESC_PL[k]) PERKDESC_PL[k] = v;
+  for (const [k, v] of Object.entries(PD)) { if (!(k in I18N_EXTRA.words)) I18N_EXTRA.words[k] = v; if (!((k + " [OURS]") in I18N_EXTRA.words)) I18N_EXTRA.words[k + " [OURS]"] = v; }
   I18N_EXTRA.pat.push(...P);
   /* in front: among patterns with the same lead the first one wins, and some older ones were too loose ("{a} of {b}") */
   if (typeof I18N_STORY !== "undefined") I18N_STORY.pats.unshift(...S.filter((p) => !I18N_STORY.pats.some(([en]) => en === p[0])));
