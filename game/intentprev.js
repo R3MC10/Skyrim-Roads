@@ -116,7 +116,10 @@ const INTENTPREV = (() => {
       try { list = FIGHTREAD.intents(sess).map((it, o) => compact(it, o, it.fi != null ? it.fi : fd ? fd.cur : 0)); } catch (e) { list = []; } finally { busy = false; }
       if (fd) for (const c of list) if (c.aoe && FF()) { const x = fd.foes[c.fi]; const nx = x ? FF().nextOf(sess, x) : null; if (nx && nx.row) c.row = nx.row; }
     }
-    for (const c of list) if (c.t) { c.me = c.t.k === me; c.lb = c.me ? "you" : String(c.t.n || "").split(" ")[0]; }
+    for (const c of list) {
+      if (!c.t && !c.skip && (c.lo || c.hi) && !(c.aoe && c.row)) c.t = { k: me, n: "you", kind: "you" };   // no one else on our side: it comes for you
+      if (c.t) { c.me = c.t.k === me; c.lb = c.me ? "you" : String(c.t.n || "").split(" ")[0]; }
+    }
     return list;
   }
   /* who's standing on our side, keyed like the targets: [{ k, a (null = you), row }] */

@@ -157,9 +157,12 @@ const TB = (() => {
     const cut = (d) => (f.e && f.e.red ? d * (1 - f.e.red) : d);
     let lo = 0, hi = 0;
     if (a === "attack" || a === "power_attack") {
-      let d = 0; try { d = f.weaponDamage(); } catch (e) { d = 0; }
-      d = cut(d * (a === "power_attack" ? (typeof F !== "undefined" ? F.POWER_ATTACK_DAMAGE : 2) : 1));
-      lo = d * s0; hi = d * s1;
+      let r = null; try { r = f.attackRange ? f.attackRange(a === "power_attack") : null; } catch (e) { r = null; }   // [intents-sts] the same sums attack() does
+      if (r) { lo = r[0]; hi = r[1]; } else {
+        let d = 0; try { d = f.weaponDamage(); } catch (e) { d = 0; }
+        d = cut(d * (a === "power_attack" ? (typeof F !== "undefined" ? F.POWER_ATTACK_DAMAGE : 2) : 1));
+        lo = d * s0; hi = d * s1;
+      }
     } else if (k === "poison" && typeof POISONFX !== "undefined") {
       out.note = POISONFX.note(f, a);   // [itemgames] nothing lands now: the next hit carries it
     } else if (k === "spell" || k === "dual" || k === "scroll") {
@@ -176,6 +179,7 @@ const TB = (() => {
         out.heal = Math.round((typeof G.spellHeal === "function" ? G.spellHeal(f.s, sp) : sp.amount || 0) * (k === "dual" ? ((typeof MAGIC !== "undefined" && MAGIC.DUAL_POWER) || 2.2) : 1));
       }
     }
+    if (hi > 0 && typeof FOEKIT !== "undefined" && FOEKIT.soften) { [lo, hi] = FOEKIT.soften(f, a, lo, hi); out.soft = !!f.kit && !!(f.kit.guard || f.kit.ward || f.kit.evade); }   // [intents-sts] its raised shield / ward / sidestep
     lo = Math.max(lo > 0 ? 1 : 0, Math.round(lo)); hi = Math.max(lo, Math.round(hi));
     out.raw = [lo, hi];
     // the foe can't lose more than it has, nor more than the blow cap (a finishing blow on a nearly beaten foe is fine)
