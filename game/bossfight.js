@@ -119,11 +119,15 @@ const BOSSFIGHT = (() => {
   function check(sess) {
     const f = sess.f, b = f.bf; if (!b || b.over) return;
     if (f.hp <= 0 || f.endWon) { b.over = true; return; }
-    const mx = Math.max(1, sess.ehpMax || f.ehp0 || 1);
+    const mx = Math.max(1, sess.ehpMax || f.ehp0 || 1), rnd = sess.round ?? f.turn ?? 0;
+    // the floor while in a phase: the next phase's mark, or half the last mark in the last phase
+    const floorOf = (ph) => ph < b.th.length ? b.th[ph] + 0.04 : b.th[b.th.length - 1] * 0.5;
+    if (b.phR === rnd && b.phase > 0 && f.ehp > 0 && f.ehp < mx * floorOf(b.phase)) f.ehp = mx * floorOf(b.phase);   // one phase a round: a burst of blows in the round a phase began can't carry it through the next one too (no two-round kills on strong bosses; test_leghunt)
+    else if (b.phR === rnd && b.phase > 0 && f.ehp <= 0) f.ehp = mx * floorOf(b.phase);
     if (b.phase < b.th.length && f.ehp < mx * b.th[b.phase]) {
-      b.phase++;
+      b.phase++; b.phR = rnd;
       // one blow can't skip a phase, and it can't fall before its last phase has had a go
-      const lo = b.phase < b.th.length ? b.th[b.phase] + 0.04 : b.th[b.th.length - 1] * 0.5;
+      const lo = floorOf(b.phase);
       if (f.ehp < mx * lo) f.ehp = mx * lo;
       enter(sess, b.phase);
     }
