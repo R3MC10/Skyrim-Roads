@@ -37,9 +37,9 @@ const TBUI = (() => {
       const c = document.createElement("span"); c.className = "shard";
       const w = (from - to) / n;
       c.style.left = (to + w * i) + "%"; c.style.width = w + "%";
-      c.style.setProperty("--dx", (Math.random() * 30 - 8).toFixed(0) + "px");
-      c.style.setProperty("--dy", (14 + Math.random() * 22).toFixed(0) + "px");
-      c.style.setProperty("--rot", (Math.random() * 70 - 35).toFixed(0) + "deg");
+      c.style.setProperty("--dx", ((typeof VRAND==="function"?VRAND():Math.random()) * 30 - 8).toFixed(0) + "px");
+      c.style.setProperty("--dy", (14 + (typeof VRAND==="function"?VRAND():Math.random()) * 22).toFixed(0) + "px");
+      c.style.setProperty("--rot", ((typeof VRAND==="function"?VRAND():Math.random()) * 70 - 35).toFixed(0) + "deg");
       c.style.animationDelay = (i * 35) + "ms";
       bar.appendChild(c); setTimeout(() => c.remove(), 900 + i * 35);
     }

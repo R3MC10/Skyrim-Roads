@@ -3,6 +3,10 @@
    one-time "What's new" popup keys on. */
 const PATCHNOTES = (() => {
   const LIST = [
+    { id: "b405-fightrng", build: 405, date: "1 Dec 2026", title: "Fights don't depend on the pictures", items: [
+      "Sparks, blood, arrows, snow, screen shake and music used to borrow the same dice the fight rolls with. So how much your phone drew (screen size, quality, frame rate) could quietly change what an enemy did next, and party members' phones or a Retry could drift apart.",
+      "Now the pictures and sounds roll their own dice. A fight plays out the same whatever is on screen, and each fight's sparks and blood look the same every time you watch it.",
+    ] },
     { id: "b404-pluisocial", build: 404, date: "1 Dec 2026", title: "Polish: menus, party and friends", items: [
       "In Polish, the menus, buttons, messages and empty screens now speak Polish: settings, backups, the update screen, character creation and the barber, your home and guild hall, the market stall and the Arena.",
       "Party play is in Polish too: ready checks, votes, the loot vote, co-op dungeon runs, friends, private messages, trades by courier, clans, guild jobs, your account and achievements, with the right word endings for 1, 3 or 5 of something.",
