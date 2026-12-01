@@ -10,7 +10,7 @@ const ok = (c, m) => { checks++; if (!c) { fail++; console.log("FAIL", m); } };
 const html = src("index.html");
 const order = [...html.matchAll(/<script src="(i18n[^"]*)"/g)].map((m) => m[1]);
 ok(order.includes("i18n_sweep.js"), "i18n_sweep.js in index.html");
-ok(order.indexOf("i18n_sweep.js") >= 0 && order.indexOf("i18n_sweep.js") < order.indexOf("i18n.js") && order.filter((f) => !/^i18n_names_/.test(f)).pop() === "i18n.js", "i18n_sweep.js loads before i18n.js: " + order.join(","));
+ok(order.indexOf("i18n_sweep.js") >= 0 && order.indexOf("i18n_sweep.js") < order.indexOf("i18n.js") && order.slice(order.indexOf("i18n.js") + 1).every((f) => !/I18N_EXTRA|I18N_STORY/.test(src(f)) && /I18N\.(add|names|pats|cases)\(/.test(src(f))), "i18n_sweep.js loads before i18n.js (files after it only call I18N.add/names/pats/cases, as the guide in i18n.js allows): " + order.slice(order.indexOf("i18n.js")).join(","));
 
 const FILES = ["data.js", "world.js", "terrain.js", "formulas.js", "perks.js", "powers.js", "engine.js", "events.js", "dungeons.js", "towns.js", "wevents.js", "enchanting.js", "quests.js", "horses.js", "hall.js", "bounty.js", "visits.js", "cooking.js", "arena.js", "market.js", "smithing.js", "social.js", "ammo.js", "tomes.js", "guide.js", "magic.js", "spellcraft.js", "priests.js", "mp.js"];
 function load(lang, game) {

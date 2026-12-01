@@ -93,7 +93,7 @@ const I18N = (() => {
       if (k === "g" && a == null && !lc && !cs) return m;
       let x = get(k); if (x === undefined) return m;
       if (a != null) return plural(x, a, b, c);
-      if (typeof x === "string" && CASES[x]) x = cs ? CASES[x][CI[cs]] || CASES[x][0] : placeCase(x, all.slice(Math.max(0, off - 20), off));
+      if (typeof x === "string" && CASES[x] && cur() === "pl") x = cs ? CASES[x][CI[cs]] || CASES[x][0] : placeCase(x, all.slice(Math.max(0, off - 20), off));   // only in Polish: English keeps "Whiterun"
       return lc ? String(x).toLowerCase() : String(x);
     });
   }
