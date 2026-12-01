@@ -88,12 +88,12 @@ const I18N = (() => {
     return f[0];
   }
   /* fill {key}, {key:lc} and {key:pl:one|few|many} from get(key) (undefined = leave the marker) */
-  function fill(src, get) {
+  function fill(src, get, pl) {   // pl: the result is Polish whatever the setting (story patterns), so places take their case
     return src.replace(/\{(\w+)(?::(lc)|:(nom|gen|dat|acc|ins|loc)|:pl:([^|}]*)\|([^|}]*)\|([^}]*))?\}/g, (m, k, lc, cs, a, b, c, off, all) => {
       if (k === "g" && a == null && !lc && !cs) return m;
       let x = get(k); if (x === undefined) return m;
       if (a != null) return plural(x, a, b, c);
-      if (typeof x === "string" && CASES[x] && cur() === "pl") x = cs ? CASES[x][CI[cs]] || CASES[x][0] : placeCase(x, all.slice(Math.max(0, off - 20), off));   // only in Polish: English keeps "Whiterun"
+      if (typeof x === "string" && CASES[x] && (pl || cur() === "pl")) x = cs ? CASES[x][CI[cs]] || CASES[x][0] : placeCase(x, all.slice(Math.max(0, off - 20), off));   // only in Polish: English keeps "Whiterun"
       return lc ? String(x).toLowerCase() : String(x);
     });
   }
@@ -241,7 +241,7 @@ const I18N = (() => {
       const m = s.match(p.re); if (!m) continue;
       const vals = {}, raw = {};
       p.names.forEach((n, i) => { const k = n.slice(1, -1); raw[k] = m[i + 1]; });
-      return fill(p.pl, (k) => (k in raw ? (vals[k] ??= /^[\d\s.,+-]+$/.test(raw[k]) ? raw[k] : fillList(raw[k], s, d)) : undefined));
+      return fill(p.pl, (k) => (k in raw ? (vals[k] ??= /^[\d\s.,+-]+$/.test(raw[k]) ? raw[k] : fillList(raw[k], s, d)) : undefined), true);
     }
     if (d < 3) { const pp = pat(s); if (pp != null) return pp; }   // a sentence with a name or number in it ("The draugr falls.")
     const ic = s.match(/^([^\p{L}\p{N}\s"“„«(]{1,4}\s+)(.+)$/su);   // an icon in front: translate the rest
