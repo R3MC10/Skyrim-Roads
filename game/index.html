@@ -6048,6 +6048,7 @@ html.pcmap.pc-full #side>.mn-sub button.on::after{display:none}   /* on a wide P
 .cgsumold{display:none}
 @media (min-width:900px){.cgocs{grid-template-columns:repeat(3,minmax(0,1fr))}.cgoc{min-height:92px}.cgskills{grid-template-columns:repeat(3,minmax(0,1fr))}.cgsumsk{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:430px){.cgoc{min-height:70px}.cgoc b{font-size:.72rem}}
+.fscene[data-prep]{display:flex;align-items:center;justify-content:center}.fscene[data-prep]::after{content:"Preparing\2026";font:italic 13px/1.2 var(--serif,Georgia,serif);color:#cfc3a8;opacity:.75;letter-spacing:.04em;animation:fwprep 1.2s ease-in-out infinite alternate}@keyframes fwprep{from{opacity:.35}to{opacity:.8}}html[lang=pl] .fscene[data-prep]::after{content:"Przygotowanie\2026"}
 /* Polish: longer words in the settings button rows (Automatycznie, Wysokie…) shrink and wrap instead of running into each other */
 html[lang=pl] .setrow>span{min-width:0}html[lang=pl] .setrow .seg{flex:0 1 auto;max-width:74%}html[lang=pl] .setrow .seg button{flex:1 1 auto;min-width:min-content;letter-spacing:.04em;padding-left:7px;padding-right:7px;white-space:normal;line-height:1.15}
 /* [foes-at-once] every foe on the field: whose turn it is, its own statuses, the ones still coming, area previews */
@@ -6083,12 +6084,26 @@ html[lang=pl] .setrow>span{min-width:0}html[lang=pl] .setrow .seg{flex:0 1 auto;
 .cgpre .cgci{color:var(--gold);font-family:"Segoe UI Symbol","Noto Sans Symbols 2",sans-serif}
 .cgpre:hover,.cgpre:focus-visible{border-color:var(--gold)}
 .cg-over.cg-intro{z-index:60}
+/* bugbtn.js: the floating Report a bug button (drag to move, hold for Hide / Move to corner) */
+.bugbtn{position:fixed;z-index:9990;width:40px;height:40px;padding:0;display:grid;place-items:center;border-radius:50%;color:#e9d9ae;background:radial-gradient(circle at 50% 35%,rgba(42,38,32,.92),rgba(8,9,11,.94) 72%);border:1px solid rgba(226,187,100,.55);box-shadow:0 0 0 2px rgba(0,0,0,.55),0 4px 12px rgba(0,0,0,.55),inset 0 0 0 3px rgba(226,187,100,.08);opacity:.62;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;cursor:grab;transition:opacity .18s,transform .18s}
+.bugbtn svg{width:26px;height:26px;pointer-events:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.7))}
+.bugbtn:hover,.bugbtn:focus-visible,.bugbtn.bbdown{opacity:1}
+.bugbtn:focus-visible{outline:2px solid var(--gold,#d8b65e);outline-offset:2px}
+.bugbtn.bbdrag{opacity:1;transform:scale(1.12);cursor:grabbing;transition:none}
+.bugbtn.bbhide,.bugbtn.bbcover{display:none}
+html.a11y-still .bugbtn{transition:none}html.a11y-still .bugbtn.bbdrag{transform:none}
+.bugbtnmenu{position:fixed;z-index:9991;min-width:170px;display:flex;flex-direction:column;padding:4px 0;background:linear-gradient(180deg,#0e0f11,#040405);border:1px solid var(--sk-line2,rgba(236,232,222,.32));border-left:0;border-right:0;box-shadow:0 10px 28px rgba(0,0,0,.65)}
+.bugbtnmenu button{all:unset;box-sizing:border-box;min-height:44px;padding:10px 16px;font-family:var(--sk-ui,system-ui);font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--sk-ink,#ece8de);cursor:pointer}
+.bugbtnmenu button:hover,.bugbtnmenu button:focus-visible{background:rgba(226,187,100,.14);color:#fff}
+.modal.bugrep.bbtop{z-index:9995}
+.brsheet .brctx{font-size:12px;margin:8px 0 0;color:var(--gold,#d8b65e)}
 </style>
 <script src="vrand.js"></script>
 <script src="arttodo.js"></script>
 <script src="gameicons.js"></script>
 <script src="pausemenu.js"></script>
 <script src="bugreport.js"></script>
+<script src="bugbtn.js"></script>
 <script src="access.js"></script>
 </head>
 <body>
@@ -6573,13 +6588,6 @@ html[lang=pl] .setrow>span{min-width:0}html[lang=pl] .setrow .seg{flex:0 1 auto;
 <script src="i18n_foesatonce.js"></script>
 <script src="i18n_fightlayout.js"></script>
 <script src="i18n_glossary.js"></script>
-<script src="i18n_names_items.js"></script>
-<script src="i18n_names_foes.js"></script>
-<script src="i18n_names_places.js"></script>
-<script src="i18n_names_npcs.js"></script>
-<script src="i18n_names_perks.js"></script>
-<script src="i18n_names_spells.js"></script>
-<script src="i18n_names_misc.js"></script>
 <script src="i18n_help.js"></script>
 <script src="i18n_patchnotes_pl.js"></script>
 <script src="i18n_places.js"></script>
@@ -6593,6 +6601,13 @@ html[lang=pl] .setrow>span{min-width:0}html[lang=pl] .setrow .seg{flex:0 1 auto;
 <script src="i18n_dialogue.js"></script>
 <script src="i18n_fightlog.js"></script>
 <script src="i18n.js"></script>
+<script src="i18n_names_items.js"></script>
+<script src="i18n_names_foes.js"></script>
+<script src="i18n_names_places.js"></script>
+<script src="i18n_names_npcs.js"></script>
+<script src="i18n_names_perks.js"></script>
+<script src="i18n_names_spells.js"></script>
+<script src="i18n_names_misc.js"></script>
 <script src="invqol.js"></script>
 <script src="fastqol.js"></script>
 <script src="overlays.js"></script>
