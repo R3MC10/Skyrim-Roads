@@ -69,7 +69,7 @@ const ex = vm.runInContext("I18N_EXTRA", p);
 c.ok(ex.words["Go there"] === "Idź tam" && ex.words["Dig"] === "Kop" && ex.words["Show map"], "Polish for the buttons");
 const pat = ex.pat.find(([re]) => re.test("Treasure Map III"));
 c.ok(pat && pat[1]("Treasure Map III".match(pat[0])) === "Mapa skarbu III", "Polish for map names");
-const notes = fs.readFileSync(W + "patchnotes.js", "utf8"), m = notes.match(/id: "b401-treasurex"[\s\S]*?\] \}/);
+const notes = fs.readFileSync(W + "patchnotes.js", "utf8"), m = notes.match(/id: "b402-treasurex"[\s\S]*?\] \}/);
 c.ok(m && [...m[0].matchAll(/"([^"]{20,})",/g)].every((x) => ex.words[x[1]]), "patch note lines have Polish");
 c.ok(/src="treasurex\.js"/.test(fs.readFileSync(W + "index.html", "utf8")) && /src="i18n_treasurex\.js"/.test(fs.readFileSync(W + "index.html", "utf8")), "scripts are loaded");
 console.log(fails ? `${fails} FAILED` : "all ok");
