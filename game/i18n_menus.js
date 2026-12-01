@@ -98,7 +98,7 @@
     "ready when you have a perk point": "gotowy, gdy będziesz mieć punkt perku", "Shout": "Krzyk" });
   I18N.add(PL, EX);
   if (I18N.pats) I18N.pats([
-    ["{skill} tree", "Drzewko: {skill}"], ["needs {req}", "wymaga: {req}"], ["rank {a}/{b}", "ranga {a}/{b}"], ["✓ you have it", "✓ masz go"],
+    ["{skill} tree", "Drzewko: {skill}"], ["needs {skill} {n} + {perk}", "wymaga: {skill} {n} + {perk}"], ["needs {skill} {n}", "wymaga: {skill} {n}"], ["needs {req}", "wymaga: {req}"], ["rank {a}/{b}", "ranga {a}/{b}"], ["✓ you have it", "✓ masz go"],
     ["✓ you have it ({a}/{b})", "✓ masz go ({a}/{b})"], ["{n} ingredients you know", "znane składniki: {n}"], ["{n} ingredient you know", "znane składniki: {n}"],
   ]);
 })();
