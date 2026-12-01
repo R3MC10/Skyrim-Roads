@@ -124,9 +124,18 @@ const MENUHUB = (() => {
     ["Does the game save?", "Yes, by itself, all the time. Save & main menu also saves.", null],
   ];
 
+  /* [menus] features that unlock as you play (featlock.js, campaign): hub id / town section → FEATLOCK id.
+     Anything not listed is always open. Without featlock.js everything is open. */
+  const LOCK = { items: "items", pack: "items", magic: "magic", stars: "skills", perks: "perks", follower: "follower",
+    map: "map", places: "map", news: "map", quests: "journal", tasks: "journal", library: "journal", ach: "journal", diary: "journal",
+    party: "party", friends: "social", msgs: "social", chat: "social", trades: "social", faction: "clans", realm: "clans", company: "guilds",
+    "shop:forge": "forge", "shop:blacksmith": "forge", "shop:alchemy": "alchemy", "shop:enchanter": "enchant", "shop:cook": "cooking",
+    "shop:market": "market", "shop:arena": "arena", "shop:homes": "homes", "shop:home": "homes", "shop:craft": "magic", "shop:mine": "smelt" };
+  const lockOpen = (id) => { const k = LOCK[id]; if (!k || typeof FEATLOCK === "undefined") return true; return safe(() => FEATLOCK.isOpen(k) !== false, true); };
   const NEED = { SIDEUI: () => typeof SIDEUI !== "undefined", LONGHOUSE: () => typeof LONGHOUSE !== "undefined" };
   /* is a feature there for this hero (unlocks by level, modules loaded)? */
   function available(S, id) {
+    if (!lockOpen(id)) return false;   // [menus] not unlocked yet (featlock.js): the tile is simply not there
     const f = BY[id]; if (!f) return false;
     if (f.need && !safe(() => NEED[f.need](), false)) return false;
     if (f.gate && S && typeof MENUS !== "undefined") return safe(() => MENUS.opened(S, f.gate) !== false, true);
@@ -151,7 +160,7 @@ const MENUHUB = (() => {
     const groups = GROUPS.map(([id, label, line]) => ({ id, label, line, tiles: FEATURES.filter((f) => f.group === id && available(S, f.id)).map((f) => ({ id: f.id, label: f.label, line: f.line, icon: f.icon, badge: badge(S, f.id) })) })).filter((g) => g.tiles.length);
     const th = ctx.town || null;
     const rank = (id) => { const i = TOP.indexOf(id.slice(5)); return i < 0 ? 99 : i; };
-    const here = th && th.sections && th.sections.length ? { place: th.l, tiles: [...th.sections].sort((a, b) => rank("shop:" + a) - rank("shop:" + b)).map((s) => ({ id: "shop:" + s, label: String((th.names || {})[s] || s).replace(/^[-]\s*/, ""), line: (th.desc || {})[s] || "", icon: SHOP_IC[s] || "door" })) } : null;
+    const here = th && th.sections && th.sections.length ? { place: th.l, tiles: [...th.sections].filter((x) => lockOpen("shop:" + x)).sort((a, b) => rank("shop:" + a) - rank("shop:" + b)).map((s) => ({ id: "shop:" + s, label: String((th.names || {})[s] || s).replace(/^[-]\s*/, ""), line: (th.desc || {})[s] || "", icon: SHOP_IC[s] || "door" })) } : null;
     const where = WHERE.map(([q, a, to, alt]) => {
       let go = to;
       if (to && to.startsWith("shop:") && !(here && here.tiles.some((t) => t.id === to))) go = alt || null;
@@ -296,5 +305,5 @@ const MENUHUB = (() => {
     }, true);
     document.addEventListener("keydown", (e) => { if (isOpen() && e.key === "Escape") { e.preventDefault(); e.stopImmediatePropagation(); close(); } }, true);
   }
-  return { foldSettings, HERE_SHOWN, FEATURES, GROUPS, WHERE, BY, SHOP_KW, SHOP_IC, available, badge, list, go, open, close, toggle, crumbs, head, navBtns, get isOpen() { return isOpen(); }, svg };
+  return { LOCK, lockOpen, foldSettings, HERE_SHOWN, FEATURES, GROUPS, WHERE, BY, SHOP_KW, SHOP_IC, available, badge, list, go, open, close, toggle, crumbs, head, navBtns, get isOpen() { return isOpen(); }, svg };
 })();

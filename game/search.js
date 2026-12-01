@@ -156,7 +156,7 @@ const SEARCH = (() => {
     return TH;
   }
   function visible(S, e) {
-    if (e.k === "screen") return has("MENUHUB") && (e.id.startsWith("shop:") || MENUHUB.available(S, e.id));
+    if (e.k === "screen") return has("MENUHUB") && (e.id.startsWith("shop:") ? MENUHUB.lockOpen(e.id) : MENUHUB.available(S, e.id));
     if (e.k === "place") return knownPlace(S, e.id);
     if (e.k === "quest") return !!qState(S, e.id);
     if (e.k === "spell" && e.shout) return has("POWERS") && (POWERS.SHOUTS[e.shout][1] || []).some((w) => POWERS.known(S, w));

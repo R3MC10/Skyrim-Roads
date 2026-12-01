@@ -58,6 +58,15 @@ ok(top("ustawienia") === "settings", "Polish: ustawienia → Settings");
 ok(top("zadania") === "quests", "Polish: zadania → Quests");
 ok(top("kowal") === "area", "Polish: kowal → Area");
 ok(top("druzyna") === "party", "Polish: drużyna → Party");
+// ---- features that unlock as you play (featlock.js): locked tiles and town places just aren't there
+globalThis.FEATLOCK = { isOpen: (id) => ["items", "journal", "map"].includes(id) };
+const LL = H.list(S, { town }), ids = LL.groups.flatMap((g) => g.tiles.map((t) => t.id));
+ok(ids.includes("items") && ids.includes("quests") && ids.includes("map") && ids.includes("hero") && ids.includes("settings"), "open features stay: " + ids);
+ok(!ids.includes("magic") && !ids.includes("perks") && !ids.includes("party") && !ids.includes("friends"), "locked features hidden");
+ok(!LL.here.tiles.some((t) => t.id === "shop:forge" || t.id === "shop:alchemy") && LL.here.tiles.some((t) => t.id === "shop:inn"), "locked town places hidden, inn stays");
+ok(!q("perks").groups.some((g) => g.k === "screen" && g.list.some((e) => e.id === "perks")), "search doesn't offer a locked screen");
+delete globalThis.FEATLOCK;
+ok(H.list(S, {}).groups.flatMap((g) => g.tiles.map((t) => t.id)).includes("magic"), "no featlock.js: everything open");
 // ---- hints: once each, stop, reset
 const MH = MENUHINTS;
 const has = () => true;
