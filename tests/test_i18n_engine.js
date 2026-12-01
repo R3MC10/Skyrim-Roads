@@ -51,10 +51,10 @@ eq(I.fin("Poszedłeś dalej, wszedłeś do środka."), "Poszłaś dalej, weszła
 eq(I.fin("Pomógłeś mu i niosłeś go."), "Pomogłaś mu i niosłaś go.", "pomógłeś/niosłeś");
 eq(I.fin("Jesteś {g:ranny|ranna}."), "Jesteś ranna.", "{g:} adjective f");
 eq(I.fin("Jesteś gotowy? Jesteś."), "Jesteś gotowy? Jesteś.", "no -łeś left alone");
-eq(I.tr("You found the Dragonstone in Bleak Falls Barrow."), "Znalazłaś Smoczy Kamień w Bleak Falls Barrow.", "existing dictionary line, woman hero");
+eq(I.tr("You found the Dragonstone in Bleak Falls Barrow."), "Znalazłaś Smoczy Kamień w Kurhanie pod Urwiskiem.", "existing dictionary line, woman hero");
 I.setSex("m"); eq(I.fin("Znalazłeś skarb."), "Znalazłeś skarb.", "setSex m overrides the save");
 I.setSex(null); hero.S.sex = "m";
-eq(I.tr("You found the Dragonstone in Bleak Falls Barrow."), "Znalazłeś Smoczy Kamień w Bleak Falls Barrow.", "man hero");
+eq(I.tr("You found the Dragonstone in Bleak Falls Barrow."), "Znalazłeś Smoczy Kamień w Kurhanie pod Urwiskiem.", "man hero");
 hero.S = null; eq(I.fin("Znalazłeś."), "Znalazłeś.", "no save yet → man's form"); hero.S = { sex: "m" };
 
 // ---- data names
@@ -62,7 +62,14 @@ I.names("item", { iron_sword: "Żelazny miecz" });
 eq(I.name("item", "iron_sword", "Iron Sword"), "Żelazny miecz", "name by id");
 eq(I.name("skill", "x", "Smithing"), "Kowalstwo", "skill by English name");
 eq(I.name("item", "nope", "Zzqx Thing"), "Zzqx Thing", "unknown → English");
-eq(I.name("place", "Whiterun", "Whiterun"), "Whiterun", "place stays as in the Polish release");
+eq(I.name("place", "Whiterun", "Whiterun"), "Biała Grań", "place takes its official Polish name");
+// place names take the case the word before them asks for, or the one the marker names
+I.add({ "Back in {town}.": "Wracasz w {town}.", "Go to {place}": "Idź do {place}", "Jarl of {h}": "Jarl {h:gen}", "Here: {town}": "Tu: {town}" });
+eq(I.t("Back in {town}.", { town: "Whiterun" }), "Wracasz w Białej Grani.", "locative after w");
+eq(I.t("Go to {place}", { place: "Riften" }), "Idź do Pękniny", "genitive after do");
+eq(I.t("Jarl of {h}", { h: "The Reach" }), "Jarl Pogranicza", "case asked for by the marker");
+eq(I.t("Here: {town}", { town: "Solitude" }), "Tu: Samotnia", "nominative after a colon");
+eq(I.tr("Hide"), "Ukryj", "the button Hide stays a verb");
 eq(I.name("npc", "x"), "x", "no English → id");
 ok(I.NAMES.item.iron_sword === "Żelazny miecz", "names registry");
 

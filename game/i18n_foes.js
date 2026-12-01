@@ -19,7 +19,7 @@ const I18N_FOES = (() => {
     // world events and the city watch
     Dremora: "Dremora", "Dremora Valkynaz": "Dremora valkynaz", "Frost atronach": "Mroźny atronach", "Storm atronach": "Burzowy atronach", "City guard": "Strażnik miejski",
     // the civil war
-    "Ice wraith": "Lodowa zjawa", "Imperial garrison": "Cesarski garnizon", "Whiterun's defenders": "Obrońcy Whiterun",
+    "Ice wraith": "Lodowa zjawa", "Imperial garrison": "Cesarski garnizon", "Whiterun's defenders": "Obrońcy Białej Grani",
     // hold crises
     "Captain Vigge the Crooked": "Kapitan Vigge Krzywy", "Hrodvar Frost-Hand": "Hrodvar Mroźna Dłoń", "The White Matron": "Biała Matrona", "Ulfbjorn the Red": "Ulfbjorn Rudy",
     // Daedric quests
@@ -40,11 +40,13 @@ const I18N_FOES = (() => {
   for (const k of KEEP) NAMES[k] = k;
 
   const tr0 = (x) => { try { return typeof I18N !== "undefined" ? I18N.tr(x) : null; } catch (e) { return null; } };
+  // a place in the right case (official Polish names, i18n_names_places.js): 1 = dopełniacz, 4 = narzędnik
+  const inCase = (x, i) => { try { const f = typeof I18N !== "undefined" && I18N.CASES && I18N.CASES[x]; return f ? f[i] : x; } catch (e) { return x; } };
   const HOLDS = "Haafingar|Hjaalmarch|The Pale|Winterhold|Eastmarch|Whiterun|The Reach|Falkreath|The Rift|Solitude|Windhelm|Markarth|Riften|Morthal|Dawnstar|Raven Rock";
   const PAT = [
-    [new RegExp(`^(${HOLDS}) guard$`), (m) => `Strażnik z ${m[1]}`],
+    [new RegExp(`^(${HOLDS}) guard$`), (m) => `Strażnik z ${inCase(m[1], 1)}`],
     [/^(.+), dragon priest$/, (m) => `${m[1]}, smoczy kapłan`],
-    [/^((?:[A-Z]\w+ )?Dragon) over ([A-Z][\w' ]+)$/, (m) => { const d = tr0(m[1]); return d == null ? null : `${d} nad ${m[2]}`; }],
+    [/^((?:[A-Z]\w+ )?Dragon) over ([A-Z][\w' ]+)$/, (m) => { const d = tr0(m[1]); return d == null ? null : `${d} nad ${inCase(m[2], 4)}`; }],
   ];
   for (const [k, v] of Object.entries(NAMES)) if (!(k in I18N_EXTRA.words)) I18N_EXTRA.words[k] = v;
   I18N_EXTRA.pat.push(...PAT);

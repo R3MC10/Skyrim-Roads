@@ -41,13 +41,13 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     // patch note
     "Shouts and weather that matter": "Okrzyki i pogoda, która ma znaczenie",
     "Thu'um Mastery (Speechcraft) makes every shout cool down faster, and Commanding Voice now works on all shouts, not just the first ten. The Shouts list shows your real cooldown.":
-      "Mistrzostwo Thu'um (Elokwencja) przyspiesza odnawianie każdego okrzyku, a Rozkazujący głos działa teraz na wszystkie okrzyki, nie tylko pierwsze dziesięć. Lista okrzyków pokazuje twój prawdziwy czas odnowienia.",
+      "Mistrzostwo Thu'um (Retoryka) przyspiesza odnawianie każdego okrzyku, a Rozkazujący głos działa teraz na wszystkie okrzyki, nie tylko pierwsze dziesięć. Lista okrzyków pokazuje twój prawdziwy czas odnowienia.",
     "Fire Breath, Frost Breath and Storm Call follow the sky: rain dulls fire, snow and blizzards feed frost, storms feed lightning. Outside a fight, Fire Breath lights a fire to warm you up.":
       "Ognisty Oddech, Mroźny Oddech i Wezwanie Burzy zależą od nieba: deszcz osłabia ogień, śnieg i zamieć wzmacniają mróz, burze wzmacniają pioruny. Poza walką Ognisty Oddech rozpala ogień, przy którym się ogrzejesz.",
     "A weather chip sits next to your status icons. Tap it (or the clock) to see what the weather does right now: slower travel, hiding, spells, arrows, sight, cold, ships.":
       "Obok ikon stanu jest znaczek pogody. Stuknij go (albo zegar), żeby zobaczyć, co pogoda teraz robi: wolniejsza podróż, ukrywanie się, zaklęcia, strzały, widoczność, zimno, statki.",
     "Storms on the coast keep the Northern Maiden in harbour at Windhelm and Raven Rock until they pass. Shouting Clear Skies at the docks clears it.":
-      "Burze na wybrzeżu trzymają Północną Pannę w porcie w Windhelmie i Kruczej Skale, dopóki nie przejdą. Okrzyk Czyste Niebo w porcie je rozgania.",
+      "Burze na wybrzeżu trzymają Północną Pannę w porcie w Wichrowym Tronie i Kruczej Skale, dopóki nie przejdą. Okrzyk Czyste Niebo w porcie je rozgania.",
     "Clear nights: your magicka comes back 50% faster in fights. New perks: Weathered Traveller (Acrobatics) for bad weather and the cold, Starlit Mind (Alteration) for clear nights.":
       "Pogodne noce: magia wraca w walce o 50% szybciej. Nowe atuty: Zahartowany wędrowiec (Akrobatyka) na złą pogodę i zimno, Umysł pod gwiazdami (Przemiana) na pogodne noce.",
   });
