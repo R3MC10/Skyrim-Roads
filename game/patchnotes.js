@@ -3,6 +3,11 @@
    one-time "What's new" popup keys on. */
 const PATCHNOTES = (() => {
   const LIST = [
+    { id: "b408-bugbtn", build: 408, date: "1 Dec 2026", title: "A bug button on every screen", items: [
+      "A small round button with a beetle now sits on the edge of every screen. Tap it to report a bug right where it happened; the report already knows which screen you were on.",
+      "Drag it anywhere you like and it sticks to the nearest side. It stays there next time, even after turning your phone.",
+      "Hold it for a small menu: Report a bug, Move to corner or Hide button. Hidden? Settings → Help → Bug report button brings it back, and the pause menu can still report a problem.",
+    ] },
     { id: "b407-plnames", build: 407, date: "1 Dec 2026", title: "Polish: real Skyrim names", items: [
       "In Polish, towns, holds, dungeons and landmarks now use the official Polish Skyrim names: Biała Grań, Samotnia, Wichrowy Tron, Rzeczna Puszcza, Markart, Falkret, Kurhan pod Urwiskiem and the rest.",
       "Items, weapons, armour, ingredients, foes, perks, spells and shouts have Polish names too, also the official ones where Skyrim has them.",
