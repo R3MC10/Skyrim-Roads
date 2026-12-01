@@ -13,8 +13,12 @@ def ok(c, m):
 CLEAR = "document.querySelectorAll('#modal,#lvlpick,.levelup,#lvlup').forEach(m=>m.remove())"
 STATE = """()=>({tab: __ui.tab, hub: !!document.getElementById('mhub'), sky: document.querySelector('#sky .sky-page.on')?.dataset.id || (document.getElementById('sky') ? 'open' : null),
   modal: document.querySelector('#modal .sheet h2')?.textContent || (document.querySelector('#modal') ? 'modal' : null), srch: !!document.querySelector('#srch')})"""
-BOTTOM = """()=>{ window.scrollTo(0, 1e7); const tabs=document.querySelector('#tabs'); const tb=tabs&&!tabs.classList.contains('hide')?tabs.getBoundingClientRect().top:innerHeight;
-  const side=document.querySelector('#side'); const kids=side?[...side.querySelectorAll('button,.btn,p,.item,h2,h3,input,summary')].filter(e=>e.getClientRects().length && !e.closest('details:not([open]) > :not(summary)')):[];
+BOTTOM = """()=>{ window.scrollTo(0, 1e7); const side=document.querySelector('#side');
+  /* the screen may scroll itself (PC: #side or a parent is the scroll box): scroll every scrollable ancestor to the bottom */
+  for (let e=side; e; e=e.parentElement) if (e.scrollHeight>e.clientHeight+2 && /auto|scroll/.test(getComputedStyle(e).overflowY)) e.scrollTop=1e7;
+  const tabs=document.querySelector('#tabs'); const tr=tabs&&!tabs.classList.contains('hide')?tabs.getBoundingClientRect():null;
+  let tb=tr && tr.top>innerHeight/2 ? tr.top : innerHeight;   /* phones: tab bar at the bottom; PC: it sits on top, the window is the limit */
+  for (let e=side; e && e!==document.body; e=e.parentElement) if (/auto|scroll/.test(getComputedStyle(e).overflowY)) { tb=Math.min(tb, e.getBoundingClientRect().bottom); break; } const kids=side?[...side.querySelectorAll('button,.btn,p,.item,h2,h3,input,summary')].filter(e=>e.getClientRects().length && !e.closest('details:not([open]) > :not(summary)')):[];
   const last=kids[kids.length-1]; return {tb:Math.round(tb), last: last?Math.round(last.getBoundingClientRect().bottom):0}; }"""
 async def run(b, W, H, lang, tag):
     ctx = await b.new_context(viewport={"width": W, "height": H}, device_scale_factor=1, has_touch=W < 900)
