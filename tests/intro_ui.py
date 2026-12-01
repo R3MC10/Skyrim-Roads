@@ -103,9 +103,10 @@ async def play(b, tag, vp, lang):
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path=(os.environ.get("CHROME") or ("/usr/bin/google-chrome" if os.path.exists("/usr/bin/google-chrome") else None)), args=["--no-sandbox"])
-        await play(b, "phone", {"width": 412, "height": 915}, "en")
-        await play(b, "pc", {"width": 1280, "height": 800}, "en")
-        if os.environ.get("PL", "1") == "1": await play(b, "phone", {"width": 412, "height": 915}, "pl")
+        only = os.environ.get("ONLY", "")   # phone / pc / pl: one run (each takes a few minutes on a slow machine)
+        if only in ("", "phone"): await play(b, "phone", {"width": 412, "height": 915}, "en")
+        if only in ("", "pc"): await play(b, "pc", {"width": 1280, "height": 800}, "en")
+        if only == "pl" or (only == "" and os.environ.get("PL", "1") == "1"): await play(b, "phone", {"width": 412, "height": 915}, "pl")
         await b.close()
     print("ALL OK" if not fails else f"{len(fails)} FAILED")
     sys.exit(1 if fails else 0)

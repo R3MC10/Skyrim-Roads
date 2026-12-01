@@ -393,7 +393,10 @@ const INTRO = (() => {
   function reveal(s) {
     const o = document.createElement("div"); o.id = "ixreveal"; o.className = "ix-reveal";
     const rest = (st(s).restGot || []).slice(0, 6);
-    o.innerHTML = `<div class="ixr-card"><h1>${esc(T("Skyrim"))}</h1><p>${esc(T("The world is open. Your road starts here, at Helgen."))}</p>
+    let mu = ""; try { mu = typeof ASSETS !== "undefined" && ASSETS.url ? ASSETS.url("map-world") : ""; } catch { /* below */ }
+    if (!mu) mu = "map-world.webp";   // the painted world map ships with the game
+    const hp = (typeof WORLD !== "undefined" && WORLD.norm && WORLD.norm.Helgen) || [0.532, 0.7952];
+    o.innerHTML = `${mu ? `<div class="ixr-map" style="--hx:${(hp[0] * 100).toFixed(1)}%;--hy:${(hp[1] * 100).toFixed(1)}%"><img src="${esc(mu)}" alt="" draggable="false"><i class="ixr-pin"></i></div>` : ""}<div class="ixr-card"><h1>${esc(T("Skyrim"))}</h1><p>${esc(T("The world is open. Your road starts here, at Helgen."))}</p>
       <p class="ixr-q">${esc(T("Next: warn the Jarl of Whiterun about the dragon."))}</p>${rest.length ? `<p class="ixr-got">${esc(T("Torvar found a satchel with the rest of your things:"))} ${rest.map(esc).join(", ")}</p>` : ""}
       <button class="btn pri" data-ixr="go">${esc(T("Begin"))}</button></div>`;
     document.body.appendChild(o);
@@ -421,7 +424,7 @@ const INTRO = (() => {
       clear();
       if (i >= SHOTS.length) return finish();
       const [key, lines, snd] = SHOTS[i];
-      c.innerHTML = `<div class="ixc-bar t"></div><div class="ixc-pic${reduce() ? "" : " pan" + (i % 2)}">${typeof INTROART !== "undefined" ? INTROART.html(key, "ixc-img") : ""}</div><div class="ixc-bar b"></div>
+      c.innerHTML = `<div class="ixc-bar t"></div><div class="ixc-pic${reduce() ? "" : " pan" + (i % 2)}">${typeof INTROART !== "undefined" ? INTROART.html(key, "ixc-img", 1280, 720) : ""}</div><div class="ixc-bar b"></div>
         <p class="ixc-cap" aria-live="polite"></p><button class="ixc-skip" data-ixc="skip">${esc(T("Skip"))}</button><span class="ixc-n">${i + 1}/${SHOTS.length}</span>`;
       if (typeof INTROART !== "undefined") INTROART.paint(c);
       sfx(snd, 0.2);
