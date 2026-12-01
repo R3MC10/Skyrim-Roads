@@ -69,7 +69,7 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     [/^Your (\d+) fighting spells?: cast one, or ★ it to pin it to the quick slots\.$/, (m) => `Twoje czary bojowe (${m[1]}): rzuć albo przypnij ★ do szybkich miejsc.`],
     [/^(.+) \(dual cast\)$/, (m) => `${m[1]} (oburęcznie)`],
     // item tooltips (tooltip.js): what a thing does
-    [/^Hits for about (\d+) with your (.+) skill and perks$/, (m) => `Bije za około ${m[1]} przy twojej umiejętności (${m[2]}) i atutach`],
+    [/^Hits for about (\d+) with your (.+) skill and perks$/, (m) => `Bije za około ${m[1]} przy twojej umiejętności (${(typeof I18N !== "undefined" && I18N.tr(m[2])) || m[2]}) i atutach`],
     [/^(\d+) base damage, more as your (.+) skill grows$/, (m) => `${m[1]} bazowych obrażeń, więcej z rozwojem umiejętności (${m[2]})`],
     [/^Shot from a bow: (\d+) damage added to each shot$/, (m) => `Strzelasz z łuku: +${m[1]} obrażeń do każdego strzału`],
     [/^Shot from a crossbow: (\d+) damage added to each shot$/, (m) => `Strzelasz z kuszy: +${m[1]} obrażeń do każdego strzału`],

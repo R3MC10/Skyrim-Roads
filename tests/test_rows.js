@@ -2,7 +2,7 @@
    Owner: rows decide protection and targeting only, never damage. Checks:
    - your row from your gear (sword and shield, two-hander, dagger: front; bow, staff, a mage: back), your own pick
      in the Hero panel wins and is saved with your loadout; party cards carry it
-   - how many foes by party size (1 → 1-2, 2 → 2-3, 3-4 → 3-4, 5-6 → 4-5, 7-8 → 5-6), front row first
+   - how many foes by party size (1 → 1-2, 2 → 2-3, 3-4 → 3-4, 5-6 → 4-5, 7 → 5-7, 8 → 6-8; at most 6 on the field), front row first
    - melee reaches only the front row while anyone stands there (then the back row opens); bows and direct spells reach
      both; Line Breaker once a fight; foes' melee can't reach your back row while your front row stands
    - Shieldwarden Cover: one interception, never chained, ends at its next move; Through the Gap slips past it
@@ -60,7 +60,7 @@ function party(build, np, L, foe, diff, mixed) {
   ok(FF.allyRow({ follower: true, row: "back" }) === "back" && FF.allyRow({ summon: true }) === "front" && FF.allyRow({ role: "healer" }) === "back", "followers by their role, summons in front"); }
 
 // ---------------------------------------------------------------- 2. how many foes
-{ const R = { 1: [1, 2], 2: [2, 3], 3: [3, 4], 4: [3, 4], 5: [4, 5], 6: [4, 5], 7: [5, 6], 8: [5, 6] };
+{ const R = { 1: [1, 2], 2: [2, 3], 3: [3, 4], 4: [3, 4], 5: [4, 5], 6: [4, 5], 7: [5, 7], 8: [6, 8] };   // [foes-at-once] 7-8: up to 6 on the field, the rest step in later
   for (let P = 2; P <= 8; P++) { const seen = new Set(); for (let i = 0; i < 60; i++) seen.add(FF.count(P)); ok([...seen].every((k) => k >= R[P][0] && k <= R[P][1]), `party of ${P} meets ${R[P].join("-")} (${[...seen]})`); }
   let solo = new Set(); for (let i = 0; i < 80; i++) { const s = hero("warrior"), f = new G.Fight(s, enc("Bandit outlaw", 20)); f.allies = []; solo.add(new TB.Session(f, { trySneak: false }).waves); }
   ok([...solo].every((k) => k === 1 || k === 2) && solo.size === 2, "on your own: 1 or 2 (" + [...solo] + ")");
