@@ -105,7 +105,8 @@ const FIRST30 = (() => {
 
   // ------------------------------------------------------------------ the goal card
   let bound = null, sig = "";
-  const eta = (s, place) => { try { const d = G.pxDist([s.x, s.y], WORLD.places[place]); return d > 0 ? Math.max(1, Math.round(d / (D.BASE_WALK || 17))) : 0; } catch { return 0; } };
+  /* minutes left: the trip's own clock when it's heading there (same number as the road band), else a walking guess */
+  const eta = (s, place) => { try { const tr = s.trip; if (tr && tr.status === "travel" && tr.destName === place && typeof G.minutesLeft === "function") { const m = Math.max(0, G.minutesLeft(s) - (G.now() - (tr.lastTick || G.now())) / 60); return m > 0 ? Math.max(1, Math.round(m)) : 0; } const d = G.pxDist([s.x, s.y], WORLD.places[place]); return d > 0 ? Math.max(1, Math.round(d / (D.BASE_WALK || 17))) : 0; } catch { return 0; } };
   /* the one button: what to press for this step right now. Pure (node tests call it). {label, act, attrs} or null */
   function action(s) {
     if (!active(s)) return null;

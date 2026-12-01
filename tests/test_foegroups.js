@@ -51,5 +51,12 @@ if (TB) { let seen = false;
     ok(first > 0, "first foe had health"); }
   ok(seen, "groups happen in turn-based fights"); }
 else ok(false, "tbfight.js loaded");
+// [qa-newplayer] the encounter card's fighting style (foeperks.js) is the style the lead foe fights with
+if (fs.existsSync(W + "foeperks.js")) { vm.runInContext(fs.readFileSync(W + "foeperks.js", "utf8").replace(/^const (\w+) =/m, "var $1 ="), c);
+  const FP = c.FOEPERKS, map = { warrior: "warrior", twohand: "brute", archer: "archer", assassin: "rogue" };
+  for (const n of ["Bandit outlaw", "Bandit highwayman", "Bandit thug", "Bandit marauder", "Bandit plunderer", "Forsworn ravager", "Bandit cutpurse"]) {
+    const e = foe(n), pa = FP.archetype(e), want = map[pa] || (/^mage|necro|healer/.test(pa) ? "mage" : null), kind = FG.kindOf(e);
+    if (!want || !FG.KINDS?.[kind]?.includes?.(want) && kind) continue;
+    for (let i = 0; i < 5; i++) ok(FG.archFor(foe(n), kind) === want || /brute|berserk|marauder|chief|overlord|plunderer|archer|mage/i.test(n), `${n}: card says ${pa}, fight uses ${FG.archFor(foe(n), kind)}`); } }
 console.log(fails ? `FAILED ${fails}` : "foegroups ok");
 process.exit(fails ? 1 : 0);

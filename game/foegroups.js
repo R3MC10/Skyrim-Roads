@@ -55,6 +55,13 @@ const FOEGROUPS = (() => {
     if (/archer|hunter|marksman|ranger|sniper/.test(n)) return "archer";
     if (/mage|wizard|witch|caster|shaman|wight|scourge/.test(n) && list.includes("mage")) return "mage";
     if (/brute|berserk|marauder|chief|overlord|plunderer/.test(n) && list.includes("brute")) return "brute";
+    // the encounter card already names its fighting style (foeperks.js: "Warrior · Armsman, Shield Wall"): fight that way
+    try {
+      if (typeof FOEPERKS !== "undefined" && FOEPERKS.humanoid?.(e)) {
+        const pa = FOEPERKS.archetype(e), m = { warrior: "warrior", twohand: "brute", archer: "archer", assassin: "rogue", healer: "mage", necro: "mage" }[pa] || (/^mage/.test(pa) ? "mage" : null);
+        if (m && list.includes(m)) return m;
+      }
+    } catch { /* random below */ }
     return pick(list);
   }
   const lone = (e) => !!(e.boss || e.unique || e.named || e.noGroup || e.player || e.look || e.cart || e.caravan || (e.tags || []).includes("boss"));
