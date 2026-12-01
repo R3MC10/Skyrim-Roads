@@ -56,7 +56,8 @@ async def run(p, W, H, style, lydia, reduce=False):
     await pg.wait_for_timeout(1200)
     # with Lydia, make sure one shot has a blow at her (the roll is random; the screen must follow whatever it says)
     if lydia:
-        await pg.evaluate("""()=>{ const f=TB.session.f, L=f.allies.find(a=>a.follower); const its=FIGHTREAD.intents(TB.session), i=its.findIndex(it=>it.tgt); if (L && i>=0 && !its.some(it=>it.tgt&&it.tgt.k===FOEINTENT.keyOf(L))) { f.foeTgts[i]={k:FOEINTENT.keyOf(L), n:L.name, kind:'follower'}; } TB.redraw(TB.session, { turn: "me" }); }""")
+        await pg.evaluate("""()=>{ const f=TB.session.f, L=f.allies.find(a=>a.follower); const its=FIGHTREAD.intents(TB.session), i=its.findIndex(it=>it.tgt); if (L && i>=0 && !its.some(it=>it.tgt&&it.tgt.k===FOEINTENT.keyOf(L))) { const t={k:FOEINTENT.keyOf(L), n:L.name, kind:'follower'}, fd=TB.session.field, fi=its[i].fi;
+          if (fd && fi!=null && fi!==fd.cur) { const j=its.slice(0,i).filter(x=>x.fi===fi).length; fd.foes[fi].st.foeTgts[j]=t; } else { const j=fd&&fi!=null ? its.slice(0,i).filter(x=>x.fi===fi).length : i; f.foeTgts[j]=t; } }   /* [foes-at-once] each foe of a group keeps its own targets */ TB.redraw(TB.session, { turn: "me" }); }""")
         await pg.wait_for_timeout(300)
         await pg.evaluate("document.querySelectorAll('#obtip').forEach(x=>x.remove())")
     s = await pg.evaluate(LOOK)

@@ -181,7 +181,7 @@ const CHARGEN = (() => {
   function originTab() {
     const O = CGORIGIN.ORIGINS, cur = O[st.origin], [pn, pd] = perkLine(cur.perk);
     return `<p class="sub cgintro">${esc(L("Where does your story start? Your past gives you skills, a few things in your pack and one free perk."))}</p>
-      <div class="cgocs" role="radiogroup" aria-label="${esc(L("Origin"))}">${CGORIGIN.ORDER.map((id) => `<button class="cgoc cgori ${id === st.origin ? "on" : ""}" data-origin="${id}" role="radio" aria-checked="${id === st.origin}" style="${typeof CGSCENE !== "undefined" ? `--sc:url(${CGSCENE.thumb(O[id].scene, 168, 96, O[id].banner || "")})` : ""}"><span class="cgci" aria-hidden="true">${O[id].icon}</span><b>${esc(L(O[id].name))}</b></button>`).join("")}</div>
+      <div class="cgocs" role="radiogroup" aria-label="${esc(L("Origin"))}">${CGORIGIN.ORDER.map((id) => `<button class="cgoc cgori ${id === st.origin ? "on" : ""}" data-origin="${id}" role="radio" aria-checked="${id === st.origin}" style="${CGORIGIN.cardArt(id) ? `--sc:url(${CGORIGIN.cardArt(id)})` : typeof CGSCENE !== "undefined" ? `--sc:url(${CGSCENE.thumb(O[id].scene, 168, 96, O[id].banner || "")})` : ""}"><span class="cgci" aria-hidden="true">${O[id].icon}</span><b>${esc(L(O[id].name))}</b></button>`).join("")}</div>
       <div class="cgpick"><h3>${esc(L(cur.name))}</h3><p class="cgblurb">${esc(L(cur.blurb))}</p>
         <h4>${esc(L("Skills"))}</h4><div class="rsk">${cur.skills.map((k) => `<span class="rskill">${skIcon(k)}<b>+5</b> ${esc(skL(k))}</span>`).join("")}</div>
         <h4>${esc(L("Free perk"))}</h4><p class="rpow"><span class="cgab" aria-hidden="true">✦</span><span><b>${esc(L(pn))}</b> · ${esc(L(pd))}</span></p>

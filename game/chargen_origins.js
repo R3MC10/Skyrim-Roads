@@ -51,6 +51,20 @@ const CGORIGIN = (() => {
     custom: { name: "Custom", icon: "✎", skills: [], preset: "warrior", desc: "Pick any three skills to start 5 higher." },
   };
   const CUSTOM_N = 3;
+  /* the Origin cards are code-drawn little scenes for now (CGSCENE.thumb), listed as "to replace" (CLAUDE.md);
+     a painted origin-<id>.webp (800×450) is used once its ARTTODO entry is removed */
+  if (typeof ARTTODO !== "undefined") {   // one line per card, written out so tests/test_arttodo.js can list them
+    ARTTODO.add("origin-prisoner", { size: "800×450", file: "origin-prisoner.webp", what: "Painted Origin card, Prisoner from Helgen: You were on the cart to the headsman's block when the dragon came. In the smoke and screaming you ran, and didn't stop until Riverwood.", where: "chargen_origins.js (character creation → Origin cards)" });
+    ARTTODO.add("origin-hunter", { size: "800×450", file: "origin-hunter.webp", what: "Painted Origin card, Hunter of the pines: You grew up tracking elk through the pine forests of the Rift. You know which way the wind blows and which berries kill.", where: "chargen_origins.js (character creation → Origin cards)" });
+    ARTTODO.add("origin-legion", { size: "800×450", file: "origin-legion.webp", what: "Painted Origin card, Legion deserter: You marched under the Imperial dragon until you saw what the war really was. One night you left your post and walked north.", where: "chargen_origins.js (character creation → Origin cards)" });
+    ARTTODO.add("origin-stormcloak", { size: "800×450", file: "origin-stormcloak.webp", what: "Painted Origin card, Stormcloak veteran: You fought for Ulfric in the snow outside Windhelm. The scars still ache when the wind turns cold, and it always does.", where: "chargen_origins.js (character creation → Origin cards)" });
+    ARTTODO.add("origin-college", { size: "800×450", file: "origin-college.webp", what: "Painted Origin card, College apprentice: You studied at the College of Winterhold until your teachers sent you out to learn what books can't teach.", where: "chargen_origins.js (character creation → Origin cards)" });
+    ARTTODO.add("origin-cutpurse", { size: "800×450", file: "origin-cutpurse.webp", what: "Painted Origin card, Riften cutpurse: You grew up on the canals of Riften, lifting purses for the Thieves' Guild. Then a job went wrong and you had to leave town fast.", where: "chargen_origins.js (character creation → Origin cards)" });
+    ARTTODO.add("origin-miner", { size: "800×450", file: "origin-miner.webp", what: "Painted Origin card, Dawnstar miner: Years in the iron mines of Dawnstar made you strong and stubborn. The nightmares in that town made you leave.", where: "chargen_origins.js (character creation → Origin cards)" });
+    ARTTODO.add("origin-bard", { size: "800×450", file: "origin-bard.webp", what: "Painted Origin card, Wandering bard: You've sung for jarls and for drunks, and the drunks paid better. Every inn in Skyrim knows your face, for good or bad.", where: "chargen_origins.js (character creation → Origin cards)" });
+    ARTTODO.add("origin-acolyte", { size: "800×450", file: "origin-acolyte.webp", what: "Painted Origin card, Temple acolyte: You tended the sick at the Temple of Kynareth in Whiterun. Now the priestess has asked you to carry her care out onto the roads.", where: "chargen_origins.js (character creation → Origin cards)" });
+  }
+  const cardArt = (id) => (typeof ARTTODO === "undefined" || ARTTODO.has("origin-" + id) ? null : "origin-" + id + ".webp");
   const has = (id) => !!ORIGINS[id];
   const okCalling = (id) => !!CALLINGS[id];
   /* the custom skills: three different real skills */
@@ -115,5 +129,5 @@ const CGORIGIN = (() => {
   }
   /* what an origin or calling adds, as short lines for the cards */
   function gearLines(ori, nm = (id, en) => en) { return ori.items.map(([item, qty]) => (D.ITEMS[item] ? (qty > 1 ? qty + "× " : "") + nm(item, D.ITEMS[item].name) : "")).filter(Boolean); }
-  return { ORDER, ORIGINS, CORDER, CALLINGS, CUSTOM_N, has, okCalling, apply, preview, summary, skillsOf, cleanCustom, gearLines };
+  return { cardArt, ORDER, ORIGINS, CORDER, CALLINGS, CUSTOM_N, has, okCalling, apply, preview, summary, skillsOf, cleanCustom, gearLines };
 })();

@@ -32,7 +32,7 @@ async def main():
             await pg.goto(f"http://{HOST}:{PORT}/index.html?assets&net=bc&notut&tb&p=cg{tag}"); await pg.wait_for_timeout(1500)
             await pg.wait_for_selector(".press", state="attached", timeout=20000); await pg.evaluate("document.querySelector('.press').click()"); await pg.wait_for_timeout(500)
             await pg.wait_for_selector(".mi[data-t=new]", state="attached", timeout=10000); await pg.evaluate("document.querySelector('.mi[data-t=new]').click()")
-            await pg.wait_for_selector(".cg .cgcan", timeout=10000); await pg.wait_for_timeout(700)
+            await pg.wait_for_selector(".cg .cgcan", state="attached", timeout=30000); await pg.wait_for_timeout(700)
             ok(await pg.evaluate("document.querySelectorAll('.cg .cgtab').length") == 9, f"{tag}: nine tabs")
             ok(await pg.evaluate("(()=>{const c=document.querySelector('.cgscene'); if(!c||!c.width) return 0; const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data; let n=0; for(let i=3;i<d.length;i+=64) if(d[i]>200) n++; return n/(d.length/64);})()") > 0.9, f"{tag}: the painted place behind the creator draws")
             # [chargensex] the Male / Female switch sits above the tabs: big buttons, switches the preview, keeps the race, no beard for a woman

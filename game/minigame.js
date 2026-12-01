@@ -192,7 +192,7 @@ const MINIGAME = (() => {
   function bar(host, g, o, w) {
     return new Promise((done) => {
       const power = g.kind === "power", parry = g.kind === "parry";
-      const zone = Math.min(0.4, (power ? 0.13 : parry ? 0.2 : 0.18) * w), centre = 0.3 + Math.random() * 0.4;
+      const zone = Math.min(0.4, (power ? 0.13 : parry ? 0.2 : 0.18) * w), centre = 0.3 + (typeof VRAND==="function"?VRAND():Math.random()) * 0.4;
       const period = (power ? 900 : parry ? 1400 : 1200) / Math.min(1.4, 0.8 + w * 0.2), limit = period * 2.4;
       const inner = parry
         ? `<svg class="mg-parry" viewBox="0 0 100 100" aria-hidden="true"><circle class="mg-shield" cx="50" cy="50" r="${(14 + zone * 30).toFixed(1)}"/><circle class="mg-blow" cx="50" cy="50" r="46"/></svg>`

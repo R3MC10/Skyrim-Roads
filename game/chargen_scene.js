@@ -148,6 +148,31 @@ const CGSCENE = (() => {
     },
   };
 
+  // ---------------------------------------------------------------- placeholders (CLAUDE.md: code-drawn now, painted later)
+  /* Each scene is code-drawn for now and listed in ARTTODO as "to replace". When the painted file arrives
+     (cg-scene-<kind>.webp in game/, 2400×1350, the hero stands in the left half, keep the right 40% calm: the
+     options panel covers it on a PC), remove its ARTTODO entry and it is drawn instead of the code-drawn layers
+     (the fire glow, snow, embers and fog still move on top). */
+  /* one line per scene, written out so tests/test_arttodo.js can list them */
+  if (typeof ARTTODO !== "undefined") {
+    ARTTODO.add("cg-scene-helgen", { size: "2400×1350", file: "cg-scene-helgen.webp", what: "Character creation backdrop: Helgen at dusk: stone wall and tower, burning roofs, smoke, the prisoner cart, embers", where: "chargen_scene.js (full screen behind character creation; the Origin picks it)" });
+    ARTTODO.add("cg-scene-forest", { size: "2400×1350", file: "cg-scene-forest.webp", what: "Character creation backdrop: Misty pine forest at dawn in the Rift, a small campfire", where: "chargen_scene.js (full screen behind character creation; the Origin picks it)" });
+    ARTTODO.add("cg-scene-fort", { size: "2400×1350", file: "cg-scene-fort.webp", what: "Character creation backdrop: A snowy fort gate at dusk with torches and banners (works for both Legion red and Stormcloak blue)", where: "chargen_scene.js (full screen behind character creation; the Origin picks it)" });
+    ARTTODO.add("cg-scene-college", { size: "2400×1350", file: "cg-scene-college.webp", what: "Character creation backdrop: The College of Winterhold on its cliff at night under the aurora, snow", where: "chargen_scene.js (full screen behind character creation; the Origin picks it)" });
+    ARTTODO.add("cg-scene-docks", { size: "2400×1350", file: "cg-scene-docks.webp", what: "Character creation backdrop: Riften's canals at night: wooden houses, lanterns, the dark canal", where: "chargen_scene.js (full screen behind character creation; the Origin picks it)" });
+    ARTTODO.add("cg-scene-mine", { size: "2400×1350", file: "cg-scene-mine.webp", what: "Character creation backdrop: A snowy Dawnstar mine mouth with timber frame, rails and a lantern", where: "chargen_scene.js (full screen behind character creation; the Origin picks it)" });
+    ARTTODO.add("cg-scene-tavern", { size: "2400×1350", file: "cg-scene-tavern.webp", what: "Character creation backdrop: Inside a warm Nord inn: hearth fire, beams, tables, barrels", where: "chargen_scene.js (full screen behind character creation; the Origin picks it)" });
+    ARTTODO.add("cg-scene-temple", { size: "2400×1350", file: "cg-scene-temple.webp", what: "Character creation backdrop: The Temple of Kynareth in Whiterun at dawn: columns, the Gildergreen tree, light shafts", where: "chargen_scene.js (full screen behind character creation; the Origin picks it)" });
+  }
+  const imgs = {};
+  /* the painted picture for a scene, once it exists and has loaded (null until then) */
+  function painted(kind) {
+    if (typeof ARTTODO === "undefined" || ARTTODO.has("cg-scene-" + kind) || typeof Image === "undefined") return null;
+    let im = imgs[kind];
+    if (!im) { im = imgs[kind] = new Image(); im.onload = () => { cache.key = ""; }; im.src = "cg-scene-" + kind + ".webp"; }
+    return im.complete && im.naturalWidth ? im : null;
+  }
+
   // ---------------------------------------------------------------- building the layers
   const cache = { key: "", layers: null, lights: [], u: 1, w: 0, last: 0 };
   function layer(W, Hh, u, fn) {
@@ -160,9 +185,16 @@ const CGSCENE = (() => {
     const u = Hh / LH, wf = W / u + 2 * M, w = Math.max(240, (o.vis || 1) * W / u) + 2 * M, PW = Math.ceil(wf * u), mood = MOOD[kind] || MOOD.helgen;
     WF = wf;
     const fns = {}, L = { far: (f) => (fns.far = f), mid: (f) => (fns.mid = f), near: (f) => (fns.near = f) };
-    const lights = (SCENES[kind] || SCENES.helgen)(L, w, o) || [];
+    const pic = painted(kind);
+    let lights = (SCENES[kind] || SCENES.helgen)(L, w, o) || [];
+    if (pic) {   // the painted backdrop replaces the code-drawn layers (cover, anchored left)
+      lights = [];
+      const k = Math.max(wf / pic.naturalWidth, LH / pic.naturalHeight);
+      fns.far = (g) => g.drawImage(pic, 0, (LH - pic.naturalHeight * k) / 2, pic.naturalWidth * k, pic.naturalHeight * k);
+      fns.mid = null; fns.near = null;
+    }
     const sky = layer(PW, Hh, u, (g) => {
-      if (mood.indoor) return;
+      if (mood.indoor || pic) return;
       SKY.backdrop(g, H(), wf, LH, SKY.make({ tod: mood.tod, season: mood.season, weather: mood.weather, north: mood.north }), { horizon: mood.hz, seed: "cg" + kind });
     });
     /* air between you and the far hills: each layer further back is washed with the sky's colour (depth, like a painting) */
