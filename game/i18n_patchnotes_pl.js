@@ -1,1 +1,121 @@
-/* i18n_patchnotes_pl.js: Polish translations (full-translation batch). Owned by one translator batch; see the guide at the top of i18n.js. */
+/* i18n_patchnotes_pl.js: Polish for the patch notes (patchnotes.js): every build's title and lines, and Coming next.
+   Loaded after patchnotes.js and before i18n.js. Kept by build id, not by English text, so the file stays half the size:
+   PN["<build id>"] = [title, line 0, line 1, …]; null = already Polish elsewhere (an older i18n_*.js file) or left as it is.
+   On load each English line of that build is paired with its Polish and put in I18N_EXTRA.words (merged into I18N.PL).
+   Adding a build: write its patch note in English as usual; if you can, add its Polish here (newest at the top). If you later
+   reword an English line, reword its Polish here too (the pairing is by position). Style: see the guide at the top of i18n.js. */
+var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
+(() => {
+  const PN = {
+    "b401-polishengine": ["Lepszy polski, krok pierwszy",
+      "Po polsku gra zna już liczby: „1 wilk”, „3 wilki”, „5 wilków” zamiast jednej formy do wszystkiego.",
+      "Do bohaterki gra mówi jak do kobiety: „Znalazłaś”, „Byłaś”, „Mogłabyś” zamiast męskiej formy.",
+      "Napisy rysowane prosto na obrazkach (nazwy na mapie, sceny walk) też zmieniają się na polskie.",
+      "Za kulisami: lista każdego kawałka angielskiego, który jeszcze został, żeby resztę gry dało się tłumaczyć po kawałku."],
+    "b400-mgfps": ["Płynne minigry w walce na telefonach",
+      "Minigry na wyczucie w walkach (przesuwany pasek, pierścień łuku, runy, pchnięcia i cięcia) chodzą teraz płynnie na telefonach. Wcześniej walka za nimi ruszała się dalej pod ciemną zasłoną, więc telefon musiał co klatkę rysować wszystko od nowa i minigra się cięła. Teraz walka w tle stoi, kiedy grasz, i rusza dokładnie tam, gdzie stanęła, gdy skończysz.",
+      "Same minigry też robią mniej w każdej klatce, a mapa pod ekranem walki nie jest już przerysowywana w trakcie walki. Nic nie wygląda inaczej, a twoje wyczucie jest oceniane dokładnie tak jak wcześniej."],
+    "b399-fightwarm": ["Walki zaczynają się płynnie",
+      "Walki nie przycinają się już w pierwszych chwilach. Gdy podróżujesz albo gdy pojawia się banda zbójców czy potwór, gra po cichu, kawałek po kawałku, szykuje w tle malowane tło walki i malowane postacie walczących, więc walka jest gotowa w chwili, gdy się zaczyna.",
+      "Jeśli coś nadal nie jest gotowe na start walki, robi się tuż przed jej pojawieniem, a nie w trakcie twoich pierwszych ruchów. Na wolnym telefonie możesz przez moment zobaczyć krótkie „Przygotowuję…”. Nic nie wygląda inaczej."],
+    "b391-snappyfights": ["Żwawsze walki na telefonach",
+      "Otwieranie Magii albo Przedmiotów i powrót w trakcie walki to dużo mniej pracy za kulisami, więc wolniejsze telefony reagują szybciej i mniej się przycinają. Nic nie wygląda inaczej.",
+      "Naprawiono rzadkie zawieszenie, przez które ekran walki potrafił na wiele sekund utknąć na przestawianiu się po otwarciu menu.",
+      "Porady z pierwszych walk nie mierzą już ekranu cztery razy na sekundę, kiedy nic się nie rusza."],
+    "b390-mgunique": ["Minigra w walce dla każdej broni, szkoły i ruchu",
+      "Każda broń gra teraz po swojemu: dźgnij dwa razy sztyletem, tnij mieczem po łuku, puść na szczycie zamachu toporka, trafiaj w rytm wahadła buzdyganu, weź zamach i dociągnij cios wielkim mieczem, ładuj topór bojowy tak, żeby się nie przegrzał, opuść młot bojowy na pierścień, pchnij włócznią w lukę, napnij łuk, gdy wiatr kołysze celem, poczekaj, aż celownik kuszy się uspokoi, rzucaj pięściami kombinacje lewa-prawa albo uderz oboma ostrzami na dwóch torach. Potężne ataki to ta sama gra, tylko szybsza i ciaśniejsza.",
+      "Zaklęcia też: ogień rysuje płomień, mróz trzyma się dryfującego kryształu, a porażenie to szybki zygzak. Leczenie towarzysza to przeciągnięcie światła do niego, Przemiana układa kawałki bariery na miejsce, Przywołanie otwiera gwiazdę i trzyma portal, Mistycyzm odwzorowuje wzór, a czarowanie oburącz używa obu kciuków.",
+      "Garda pokazuje, co nadlatuje (strzała, pazury, zaklęcie albo ostrze), uderzenie tarczą to pchnięcie do przodu, cios z ukrycia czeka, aż wróg odwróci wzrok, a okrzyki dostały własną grę: przytrzymaj na pierwszym słowie, puść na ostatnim. Idealny okrzyk daje +1 Siły.",
+      "To, jak bardzo Idealnie albo Pudło zmienia cios, jest takie samo jak wcześniej, a twoja umiejętność i atuty od wyczucia nadal ułatwiają każdą grę.",
+      "Wolisz stary pasek na jedno dotknięcie? Ustawienia → Walki → Styl minigier → Prosty. Gdy masz w telefonie włączone ograniczenie ruchu, gry dają ci też trochę więcej czasu."],
+    "b389-gpumap": ["Mapa rysowana przez kartę graficzną",
+      "Mapę świata może teraz rysować też układ graficzny telefonu: malowany ląd, mgłę i barwy klanów, sunące cienie chmur, ptaki, błyski na wodzie i światło nad tym wszystkim. Wygląda tak samo (sprawdzone piksel po pikselu ze starym sposobem).",
+      "Przeciąganie mapy albo marsz tylko przesuwa gotowy obraz, zamiast kopiować go od nowa co klatkę, więc mapa, na którą tylko patrzysz, kosztuje mniej pracy.",
+      "Tak jak w walkach, gra mierzy na twoim telefonie oba sposoby i zostawia szybszy (Ustawienia → Wydajność → Silnik grafiki). Przy przybliżaniu, na Solstheim albo gdy układ graficzny złapie czkawkę, mapa rysuje się po staremu."],
+    "b388-gpu": ["Walki rysowane przez kartę graficzną",
+      "Duże malowane tło za walką może teraz rysować układ graficzny twojego telefonu. Wygląda tak samo (sprawdziliśmy piksel po pikselu ze starym sposobem).",
+      "W pierwszych sekundach walki gra mierzy na twoim telefonie oba sposoby i zostawia szybszy, więc nigdy nie zrobi się wolniej. Jeśli coś pójdzie nie tak, po cichu wraca do starego sposobu.",
+      "Chcesz sam spróbować? Ustawienia → Wydajność → Silnik grafiki: Auto (domyślnie), GPU (zawsze układ graficzny) albo Klasyczny (nigdy).",
+      "Następne w kolejce: mapa, widok drogi i ekran tytułowy."],
+    "b387-perfdeep": ["Płynniej bez obniżania grafiki",
+      "Pełna grafika wróciła wszędzie: walki na telefonach znów zaczynają na Wysokich ustawieniach przy pełnej liczbie klatek, mapa i kompas są tak ostre, jak pozwala ekran, a ekran tytułowy rusza się pełną prędkością. Tylko Oszczędzanie baterii (wyłączone, dopóki go nie włączysz) cokolwiek obniża.",
+      "Mgła nad mapą i barwy klanów są teraz trzymane jako gotowy obraz i przesuwane, gdy przeciągasz albo idziesz, tak jak ląd pod nimi, zamiast malowania od nowa co klatkę. Ten sam obraz, mniej pracy.",
+      "Miękkie, rozmyte tło za walką jest teraz rozmywane raz na pół sekundy, a nie przez grafikę telefonu w każdej klatce. Wygląda tak samo.",
+      "Telefony nie wyłączają już efektu matowego szkła w menu."],
+    "b385-perfmap": ["Płynniejsza mapa na telefonach",
+      "Mapa nie przerysowuje się już bez przerwy, kiedy tylko na nią patrzysz: padający śnieg sunie teraz na własnej warstwie nad mapą, a spokojna mapa odświeża się tylko kilka razy na sekundę, więc na wolnych telefonach chodzi mniej więcej dwa razy płynniej.",
+      "Z włączonym Oszczędzaniem baterii mapa, której nie dotykasz, stoi zupełnie nieruchomo, dopóki coś się na niej nie zmieni, a ekran tytułowy pokazuje nieruchomy obraz zamiast ruchomego.",
+      "Ekran tytułowy i mapa zużywają mniej mocy telefonu: powolna animacja tytułowa rysuje się 12 razy na sekundę zamiast 30, a mapa rysuje najwyżej 2 piksele na piksel ekranu.",
+      "Wiadomości i banery dużo rzadziej sprawdzają ekran, dzięki czemu dotknięcia działają żwawiej."],
+    "b383-perf": ["Płynniej na telefonach",
+      "Walki chodzą dużo płynniej na telefonach: rozmyty obraz za walką był przerysowywany przez telefon w każdej klatce. Teraz powstaje raz i jest po prostu rozciągany, co w naszych testach mniej więcej potroiło liczbę klatek na wolnym telefonie.",
+      "Na telefonach walki zaczynają teraz na Średniej jakości i 30 klatkach na sekundę (nadal możesz wybrać Wysokie albo Bez limitu w Ustawienia → Walki).",
+      "Podróż jest lżejsza: gdy widok drogi pokazuje twoją wędrówkę, mapa pod nim rysuje mniej obrazów, więc droga i mapa ruszają się równiej.",
+      "Zakładka Bohater otwiera się szybciej: obrazek twojej postaci jest mierzony raz, a nie za każdym razem.",
+      "Nowość w Ustawienia → Wydajność: Oszczędzanie baterii (rysuje mapę, drogę i walki rzadziej i mniej ostro oraz przerzedza śnieg i deszcz) i Pokaż wydajność (mały odczyt klatek na sekundę i chwil przycięcia)."],
+    "b381-offhand": ["Każda postać w walce naprawdę się rusza",
+      "Twoja druga ręka jest teraz zawsze za ciałem: tarcza, drugie ostrze i ramię, które je trzyma, zostają z tyłu, a ręka z bronią jest z przodu, w każdym ruchu. Gdy trzymasz gardę albo blokujesz, tarcza jest wysunięta dalej, żebyś nadal widział ją zza piersi.",
+      "Zbójcy, draugry, Krzywoprzysięzcy, Falmerowie, wampiry, nekromanci, magowie, Thalmor, dremory, żołnierze i zabójcy nie są już nieruchomymi obrazkami: to pełni malowani wojownicy jak ty, z rękami, nogami i własną bronią, którzy biorą zamach, uderzają, wzdrygają się i padają. Draugry są szare, dremory popielatoczerwone, Falmerowie bladzi, a herszci i władcy śmierci są trochę wyżsi.",
+      "Bestie, smoki, duchy i krasnoludzkie maszyny mają nadal własne animowane ciała."],
+    "b380-travelpov": ["Droga przed tobą to prawdziwy świat",
+      "Widok z siodła (albo z marszu) pokazuje teraz ziemię, przez którą naprawdę idziesz: prawdziwe góry na horyzoncie, z ośnieżoną Gardzielą Świata, gdy ją widać, i drogę skręcającą tak, jak naprawdę skręca na mapie.",
+      "Miasta, forty, kamienie, kapliczki i farmy pojawiają się tam, gdzie naprawdę są, przy drodze albo daleko na horyzoncie, z nazwami, gdy podejdziesz bliżej. Solstheim pokazuje swoje własne miejsca.",
+      "Twoja drużyna jedzie albo idzie z tobą: przyjaciele na swoich koniach (widziani od tyłu, we własnych zbrojach i barwach), towarzysze pieszo, a zwierzaki truchtają obok."],
+    "b379-creaturerigs": ["Stwory ożywają",
+      "Bestie i potwory w walkach naprawdę ruszają teraz ciałem, zamiast wyginać cały obrazek: wilki, tygrysy szablozębne i skeevery kłapią szczękami i drapią łapami, niedźwiedzie wymierzają ciosy, mamuty machają trąbami, a morsy unoszą łby.",
+      "Trolle, olbrzymy, krasnoludzkie centuriony i atronachy machają rękami i stąpają na nogach, pająki i chaurusy ruszają nogami i kłami, błotne kraby szczypią wielkimi szczypcami, lodowe upiory smagają ogonami, a smoki biją skrzydłami i smagają ogonami i szyjami.",
+      "Nogi i skrzydła po dalszej stronie zostają za ciałem, a te bliższe z przodu, więc nic nie wystaje nie tam, gdzie trzeba."],
+    "b377-fightlook": ["Walki wyglądają jak należy",
+      "Ten, kto uderza, jest teraz rysowany przed tym, kogo trafia, więc twoje ostrze nie znika już za wrogiem, a ataki Lydii czy twojego przywołańca też widać porządnie.",
+      "Na telefonach twój bohater podchodzi tylko do wroga, zamiast przez niego przechodzić, a mocny cios nie wyrzuci już nikogo poza krawędź ekranu.",
+      "Twoja tarcza zostaje opuszczona przy boku, gdy rzucasz zaklęcie, zamiast przeskakiwać przed pierś.",
+      "Na komputerze rzędy wrogów są pod kartą wroga po prawej, a nie na głowach wszystkich. Na telefonach każdy wróg na pasku rzędów to większy kafelek z numerem, a małe przyciski kolejności i menu łatwiej trafić."],
+    "b376-fightlogic": ["Poprawki walk: wrogowie, zaklęcia i pomocnicy",
+      "To, co wróg pokazuje, że zrobi w następnej rundzie, jest teraz tym, co naprawdę robi: ruchy i cele „→ ty / → Lydia” na jego żetonach zamiarów nie zmieniają się już na początku rundy.",
+      "Odwaga, Zebranie Sił i Wezwanie do Broni nie kumulują się już raz po raz przy każdym rzuceniu i nie podbijają twojego zdrowia ponad maksimum.",
+      "Leczenie bohatera z Sovngarde, Odahviinga albo dzikiego zwierzęcia wezwanego okrzykiem nie psuje już ich zdrowia; leczenie trafia wtedy do ciebie.",
+      "Koniec z liniami „(−0 wytrzymałości)” w dzienniku walki."],
+    "b346-unlocks": ["Nowe rzeczy otwierają się wraz z poziomem",
+      "Nowy bohater nie dostaje już wszystkich systemów naraz. Te duże otwierają się po kolei, gdy zdobywasz poziomy: atuty na poziomie 2, zbieractwo i gotowanie na 3, kuźnia na 4, towarzysze i alchemia na 5, konie na 6, trudne lochy na 7, klany i domy na 8 i tak dalej, aż po legendarne łowy na 20.",
+      "Twoje stare postacie zachowują wszystko, czego już używały: jeśli masz konia, dom albo towarzysza, zostają.",
+      "Przyjaciele, czat, drużyny i wspólna gra są otwarte od początku. W drużynie przyjaciel, który nie doszedł jeszcze do trudnego lochu, idzie z tobą jako gość, a przywódca dostaje o tym wcześniej znać.",
+      "Nowa postać na koncie, które zaszło już daleko, pomija pierwsze porady i prowadzoną pierwszą wyprawę."],
+    "b330-fightfeel": ["Ciosy, które mają wagę",
+      "Zamachy biorą teraz rozbieg i na moment się zatrzymują, zanim cios przeleci. Sztylet jest szybki, miecz równy, a młot bojowy nie spieszy się wcale.",
+      "Gdy cios trafia, obaj walczący zamierają na ułamek sekundy, potem trafiony zostaje odrzucony, zatacza się i łapie z powrotem postawę. Pudło nigdy nikogo nie zamraża, a walka wcale nie robi się wolniejsza.",
+      "Bloki błyskają na tarczy, a twoje stopy suną po ziemi. Uniki zostawiają smugi szybkości. Ogień, mróz i porażenie zostawiają każdy swój wybuch, tak samo jak zaklęta broń.",
+      "Walczący z małą ilością zdrowia stoi przygarbiony i ciężko dyszy.",
+      "W dużych walkach wszyscy stoją w porządnych rzędach z cieniami pod stopami. Na telefonie mieści się teraz na ekranie cała twoja drużyna i wszystkich pięciu wrogów, z każdą głową na widoku.",
+      "Z włączonym Mniej ruchu nie ma zamrożenia ani trzęsienia, ale nadal widzisz, co zrobił każdy cios."],
+    "b274-qacore4": ["Wrogowie mówią po polsku",
+      "Naprawiono: po polsku nazwy wrogów w walkach na drodze i w lochach (jak cesarska eskorta czy ogniowy atronach) były po angielsku.",
+      "Zamknięte skrzynie mówią teraz zwykłymi słowami, jak trudny jest zamek: prosty, dość łatwy, podchwytliwy, trudny albo bardzo trudny.",
+      "Naprawiono: po polsku ekrany lochów (wybór komnat, pułapki, skrzynie, mapa komnat) i dziennik walki były częściowo po angielsku.",
+      "Naprawiono: po polsku niektóre tytuły zadań i wpisy w dzienniku (jak ten o Chorągwianej Klaczy) nadal miały w sobie angielski.",
+      "Naprawiono: po polsku kilka spotkań na drodze (zabłąkany pies, znikający nieznajomy, przemoczona książka) było po angielsku."],
+    "b270-stations": ["Miejsca otwierają się od razu na robocie",
+      "Otwarcie Kuźni, sklepu, karczmy albo innego miejsca w mieście pokazuje od razu jego zakładki i listę: wieści z miasta zwijają się w jeden wiersz „Wieści z miasta”, który możesz otworzyć, a notka o tym, jak to działa, jest pod listą.",
+      "Karta „Nowy w grze?” pokazuje się tylko na mapie i na tablicy miasta, a nie w środku miejsca.",
+      "Obraz każdego miejsca jest na telefonach trochę niższy, a osoba, która je prowadzi, zajmuje jedną zwartą linijkę.",
+      "Stan twierdzy mówi jednym słowem, jak się ma każda liczba (Żywność 43 mało, Bezpieczeństwo 66 bezpiecznie), na zielono, złoto albo czerwono.",
+      "W zakładce Kompania baner kurczy się do paska z nazwą, gdy tuż pod nim widać twój malowany długi dom."],
+    "b262-phonelayout": ["Porządniejsze ekrany na telefonach",
+      "Na telefonie zakładka Okolica pokazuje miejsca w wierszach na całą szerokość: ikona, nazwa i czy jest otwarte. Otwarte miejsca są pierwsze, a zamknięte zwijają się pod „Zamknięte”. Dwie kolumny tylko wtedy, gdy mieści się każda nazwa.",
+      "Na telefonie zakładka Kompania pokazuje twój długi dom zaraz pod wierszem Drużyna / Kompania / Przyjaciele / Królestwo. Wiadomości, wymiany i czat zwijają się pod Więcej.",
+      "Na telefonie menu Przedmiotów ma jeden przycisk Sortuj (wybierz, po czym sortować) obok przełącznika góra/dół, zamiast rzędu malutkich przycisków.",
+      "Na telefonie przytrzymanie palca na przedmiocie otwiera jego szczegóły w panelu na dole ekranu. Lista zostaje tam, gdzie była; dotknij gdzie indziej, by go zamknąć.",
+      "Na mapie na PC pływająca karta Zbieractwa i karty wydarzeń świata po lewej nie zasłaniają się już nawzajem: karty kończą się nad nią i można je przewijać."],
+  };
+  const NEXT = {
+    "Mentoring: play side by side with friends of any level": "Mentorowanie: graj ramię w ramię z przyjaciółmi na każdym poziomie",
+  };
+  const W = I18N_EXTRA.words;
+  const put = (en, pl) => { if (en && pl && !(en in W)) W[en] = pl; };
+  for (const [k, v] of Object.entries(NEXT)) put(k, v);
+  if (typeof PATCHNOTES === "undefined") return;
+  for (const n of PATCHNOTES.LIST) {
+    const p = PN[n.id]; if (!p) continue;
+    put(n.title, p[0]);
+    (n.items || []).forEach((x, i) => put(x, p[i + 1]));
+  }
+})();
