@@ -302,7 +302,7 @@ const INTRO = (() => {
   function tick() {
     const s = S();
     if (!s || !active(s)) { clearInterval(watch); watch = 0; hideChip(); return; }
-    if (busy || !el || !el.classList.contains("away")) return;
+    if (busy || (el && !el.classList.contains("away"))) return;   // no screen yet (something was open when the game came up) counts as away
     const b = beatOf(s);
     if (b.kind === "journal" && awayFor === "journal") { if (ready(s) && !blocking()) { advance(s); persist(); render(); sfx("quest"); } return; }
     if (blocking()) return;

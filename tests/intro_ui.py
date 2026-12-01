@@ -30,6 +30,11 @@ async def play(b, tag, vp, lang):
     await pg.click("#ixcold .ixc-skip"); await pg.wait_for_timeout(900)
     await pg.wait_for_function("!!document.querySelector('#nm') && !document.querySelector('#ixcold')", timeout=15000)
     await pg.fill("#nm", "Asta"); await pg.click("#begin"); await pg.wait_for_timeout(1600)
+    for _ in range(30):   # a first-time card (an unlock, a tip) may come up first: close it like a player
+        if await pg.query_selector("#introx:not(.away)"): break
+        bt = await pg.query_selector("#modal [data-act=close], #modal button")
+        if bt: await bt.click()
+        await pg.wait_for_timeout(600)
     await pg.wait_for_function("!!document.querySelector('#introx:not(.away)')", timeout=15000)
     seen = []
     for step in range(40):
@@ -42,8 +47,9 @@ async def play(b, tag, vp, lang):
                 d = await pg.query_selector("#tbf [data-tbx=done]")
                 if d: await d.click(); break
             await pg.wait_for_timeout(900); continue
-        if await pg.query_selector("#modal [data-act=close]"):
-            await pg.click("#modal [data-act=close]"); await pg.wait_for_timeout(900); continue
+        mb = await pg.query_selector("#modal [data-act=close], #modal button")
+        if mb:
+            await mb.click(); await pg.wait_for_timeout(900); continue
         if await pg.query_selector("#sky"):
             ok(await pg.evaluate("document.querySelector('#introx')?.classList.contains('away')"), f"[{tag}{lang}] the room steps aside while the pack is open")
             await pg.screenshot(path=f"{SHOTS}intro_pack_{tag}{lang}.png")
