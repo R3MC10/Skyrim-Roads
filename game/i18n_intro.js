@@ -3,6 +3,8 @@
 (() => {
   if (typeof I18N === "undefined" || !I18N.add) return;
   const PL = {
+    // [introfix] no party mid-escape
+    "Finish your escape first. Your friends can join you once you're out of Helgen.": "Najpierw ucieknij. Przyjaciele dołączą, gdy wyjdziesz z Helgen.",
     // cold open
     "Fourth Era, year 201. The roads of Skyrim are not safe.": "Czwarta Era, rok 201. Drogi Skyrim nie są bezpieczne.",
     "You were taken on one of them. You don't remember how.": "Na jednej z nich cię pojmano. Nie pamiętasz jak.",

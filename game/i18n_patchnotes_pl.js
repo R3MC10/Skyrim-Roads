@@ -7,6 +7,11 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b420-introfix": ["Spokojniejsza ucieczka",
+      "Podczas ucieczki z Helgen karty „Nowe: …” o odblokowanych menu czekają. Pokazują się po kolei dopiero, gdy otworzy się mapa świata, a nie na tle słów Torvara.",
+      "Droga do Białej Grani zaczyna się teraz od pożegnalnych słów Torvara, a nie kogoś, kogo nigdy nie spotkałeś.",
+      "Zaproszenia do drużyny i prośby o dołączenie czekają, aż wyjdziesz z Helgen. Ucieczka to opowieść dla jednej osoby; krótka notka mówi dlaczego.",
+      "Przycisk zgłaszania błędów startuje teraz trochę wyżej po lewej, więc nie zasłania kart miejsc na mapie. Jeśli go przesunąłeś, zostaje tam, gdzie go zostawiłeś."],
     "b418-intro": ["Nowy początek: ucieczka z Helgen",
       "Nowe postacie zaczynają teraz od krótkiej opowieści: wóz na zimnej drodze, smok nad Helgen, potem ciemność. Stuknij, żeby przyspieszyć, albo pomiń.",
       "Budzisz się w celi pod twierdzą w Helgen, w więziennych łachmanach. Torvar, inny więzień, wyprowadza cię komnata po komnacie i walczy u twojego boku.",
