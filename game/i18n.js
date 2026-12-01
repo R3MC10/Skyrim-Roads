@@ -319,7 +319,7 @@ const I18N = (() => {
   function setPref(k, v) {
     if (k !== "lang") return false;
     try { const p = JSON.parse(localStorage.getItem(KEY) || "{}"); p.lang = v; localStorage.setItem(KEY, JSON.stringify(p)); } catch { /* storage blocked */ }
-    try { window.__ui?.save?.(); } catch { /* fine */ }
+    try { window.__ui?.save?.(); if (window.__dbg?.save?.() && !document.querySelector("#title")) sessionStorage.setItem("rotn_open", "settings"); } catch { /* fine */ }
     location.reload();
     return true;
   }
