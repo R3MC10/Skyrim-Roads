@@ -3,6 +3,12 @@
    one-time "What's new" popup keys on. */
 const PATCHNOTES = (() => {
   const LIST = [
+    { id: "b402-treasurex", build: 402, date: "1 Dec 2026", title: "Tap the treasure X to dig", items: [
+      "The red X of a treasure map on your world map can now be tapped. It opens a card with the map's name, its hint and how far away it is.",
+      "Far away, the card has Go there, which walks you straight to the X (in a party, the leader still decides where you go). Standing on the X, it has Dig, which digs up the treasure right away. Show map reads the map's hint again.",
+      "When you arrive at the X, the game asks if you want to dig there.",
+      "In the Journal, Show on map next to a treasure map now takes you to the X itself instead of the nearby town.",
+    ] },
     { id: "b401-polishengine", build: 401, date: "1 Dec 2026", title: "Better Polish, step one", items: [
       "In Polish the game now knows its numbers: \"1 wilk\", \"3 wilki\", \"5 wilków\" instead of one form for all.",
       "A woman hero is spoken to as a woman: \"Znalazłaś\", \"Byłaś\", \"Mogłabyś\" instead of the man's form.",
