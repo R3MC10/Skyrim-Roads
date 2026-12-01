@@ -98,7 +98,7 @@ const FPT = (() => {
     b.classList.toggle("shut", shut);
     const head = barHTML(I, shut);
     if (head !== lastHead) { b.querySelector(".fpt-bar").innerHTML = head; lastHead = head; }
-    const fill = b.querySelector(".fpt-fill"); if (fill) fill.style.width = `${clamp((I.p || 0) * 100, 0, 100).toFixed(1)}%`;
+    barP = -1; liveBar(I);
     // a companion's line, or once ever: the trip goes on while the game is closed
     const sayEl = b.querySelector(".fpt-say");
     let say = I.say ? `${I.say.who}: ${I.say.line}` : "";
@@ -165,7 +165,7 @@ const FPT = (() => {
       const dpr = Math.min(typeof devicePixelRatio !== "undefined" ? devicePixelRatio : 1, phone() ? 1.5 : 2);
       if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
       const g = cv.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); curDpr = dpr;
-      anchor(info); step(info, dt);
+      anchor(info); step(info, dt); liveBar(info);
       // the painted diorama (diorama.js) draws instead when it can; this canvas stays underneath, hidden
       let dio = false;
       try { dio = typeof DIORAMA !== "undefined" && DIORAMA.frame(host, info, dt, ts / 1000, regionOf(info)); } catch (e) { dio = false; }
@@ -174,6 +174,15 @@ const FPT = (() => {
     }
     if (info.reduce) return;   // reduced motion: one still frame per update
     if (seen) later(gap);
+  }
+  /* [road-smooth] the progress bar fills every frame from the game's live spot, not once a second */
+  let barP = -1;
+  function liveBar(I) {
+    let L = null; try { L = typeof I.live === "function" ? I.live() : null; } catch { L = null; }
+    const p = L && L.p != null ? L.p : I.p; if (p == null) return;
+    const q = Math.round(clamp(p, 0, 1) * 2000);   // only touch the page when it would show
+    if (q === barP) return; barP = q;
+    const fill = band && band.querySelector(".fpt-fill"); if (fill) fill.style.width = `${(q / 20).toFixed(2)}%`;
   }
   /* move the world on: distance down the road, the head turning toward the route, the bend ahead */
   function step(I, dt) {

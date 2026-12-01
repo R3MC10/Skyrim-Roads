@@ -814,7 +814,10 @@ const DIORAMA = (() => {
     // every region on this road has its paintings asked for at the start of the trip; the first trip waits for them
     // (classic view meanwhile), later ones carry on and fill in as they arrive
     if (!V.allReady) { V.allReady = V.regs.every((g) => ready(g.kit)); if (V.allReady) V.dirty = true; else if (!V.drewOnce) return false; }
-    const P = V.prof, [hx0, hz0] = D.toWorld(I.pos);
+    // where you are right now: the game saves your spot about once a second, but it can also say where you are between
+    // its saves (I.live, the same walk the next save will make), so the road view moves every frame instead of per save
+    let L = null; try { L = typeof I.live === "function" ? I.live() : null; } catch { L = null; }
+    const P = V.prof, [hx0, hz0] = D.toWorld(L && L.pos ? L.pos : I.pos);
     const nr = D.near(P, hx0, hz0, V.hint); V.hint = nr.i;
     // where you are along the road, eased so the trip's updates glide instead of jumping
     const target = nr.s;
@@ -845,8 +848,12 @@ const DIORAMA = (() => {
     else if (stopKey) V.sDisp += clamp(V.stopAt - APPROACH.gap - V.sDisp, 0, appr.v * dt);
     else {   // glide at the trip's own pace, nudged toward where the game says you are: steady walking between its once-a-second
              // updates, never a quick burst and a wait
-      const goal = target + (V.ahead || 0), gap = goal - V.sDisp;
-      if (V.vEst > 0.02) { const rate = clamp(V.vEst + gap * 0.8, V.vEst * 0.35, V.vEst * 2 + 1); V.sDisp += Math.min(rate * dt, Math.max(0, gap + Math.min(V.vEst * 0.6, 1.5))); }
+      // without a live spot the game's last save is up to a second behind: carry on at the trip's pace past it (at most
+      // 1.2 s), so you don't catch up, stand still, then surge again at every save
+      const lead = L ? 0 : V.vEst * Math.min(V.since, 1.2);
+      const goal = target + (V.ahead || 0) + lead, gap = goal - V.sDisp;
+      if (L && Math.abs(gap) < 3) V.sDisp = goal;   // a live spot is exact: follow it (only a big gap, like after a stop, eases)
+      else if (V.vEst > 0.02) { const rate = clamp(V.vEst + gap * 0.8, V.vEst * 0.35, V.vEst * 2 + 1); V.sDisp += Math.min(rate * dt, Math.max(0, gap + Math.min(V.vEst * 0.6, 1.5))); }
       else { const vmax = 0.6 + Math.abs(gap) * 0.8; V.sDisp += clamp(gap, -vmax * dt, vmax * dt); } }
     const speed = dt > 0 ? (V.sDisp - before) / dt : 0;
     const moving = !I.reduce && (stopKey ? speed > 0.15 : speed > 0.15 || V.vEst > 0.15);
@@ -969,21 +976,45 @@ const DIORAMA = (() => {
   }
   /* names over the places you know (and the one you're heading for); an arrow at the edge while it's still off screen */
   function labels(host, I, here) {
-    const seen = new Set(), v = new THREE.Vector3(), W = V.w, H = V.h, NMf = (n) => { try { return typeof NM !== "undefined" && NM.place ? NM.place(n) : n; } catch { return n; } };
+    const seen = new Set(), v = new THREE.Vector3(), W = V.w, H = V.h;
+    // the name in the player's language (names.js keeps reskins; the Polish table for places that have no own entry)
+    const NMf = (n) => { let t = n; try { if (typeof NM !== "undefined") t = NM.local ? NM.local(n) : NM.place ? NM.place(n) : n; } catch { t = n; }
+      try { if (t === n && typeof I18N !== "undefined" && I18N.name) t = I18N.name("place", n, n); } catch { /* English */ } return t; };
     const knows = (n) => { try { return typeof I.known !== "function" || I.known(n); } catch { return true; } };
-    const put = (key, text, x, y, cls) => {
+    const el0 = (key, text, cls) => {
       let el = V.labels.get(key);
       if (!el) { el = document.createElement("div"); el.className = "dio-lbl"; host.appendChild(el); V.labels.set(key, el); }
-      if (el.textContent !== text) el.textContent = text;
-      el.className = "dio-lbl" + (cls ? " " + cls : ""); el.style.transform = `translate(${Math.round(x)}px,${Math.round(y)}px) ${cls === "edge" ? "translate(-100%,-50%)" : "translate(-50%,-100%)"}`;
-      seen.add(key);
+      if (el.textContent !== text) { el.textContent = text; el._w = 0; }
+      const c = "dio-lbl" + (cls ? " " + cls : ""); if (el.className !== c) { el.className = c; el._w = 0; }
+      if (!el._w) { el._w = el.offsetWidth || text.length * 7; el._h = el.offsetHeight || 14; }   // measured only when the name changes
+      seen.add(key); return el;
     };
+    const show = (el, on) => { const vv = on ? "" : "hidden"; if (el.style.visibility !== vv) el.style.visibility = vv; };
+    const want = [];
     for (const o of V.placeList) {
       const dest = o.name === I.dest; if (!dest && !knows(o.name)) continue;
       const d = Math.hypot(o.x - here.x, o.z - here.z); if (d > (dest ? 900 : 380)) continue;
       v.set(o.x, o.y + o.h * 1.02, o.z).project(V.camera);
-      if (v.z > 1 || v.x < -1.05 || v.x > 1.05 || v.y < -1) { if (dest && v.z <= 1 && v.x > 1) put("edge", NMf(o.name) + " \u203A", W - 6, H * 0.36, "edge"); continue; }
-      put(o.name, NMf(o.name), (v.x + 1) / 2 * W, Math.max(16, (1 - v.y) / 2 * H - 2), dest ? "dest" : "");   // tall places: the name stays inside the band
+      if (v.z > 1 || v.x < -1.05 || v.x > 1.05 || v.y < -1) {
+        if (dest && v.z <= 1 && v.x > 1) { const el = el0("edge", NMf(o.name) + " \u203A", "edge"); el.style.transform = `translate(${W - 6}px,${Math.round(H * 0.36)}px) translate(-100%,-50%)`; show(el, true); }
+        continue; }
+      want.push({ key: o.name, text: NMf(o.name), x: (v.x + 1) / 2 * W, y: Math.max(16, (1 - v.y) / 2 * H - 2), cls: dest ? "dest" : "", rank: dest ? -1 : d });   // tall places: the name stays inside the band
+    }
+    // [road-smooth] names never sit on top of each other: the place you're heading for first, then the nearest; a name
+    // that would cover one already placed steps up a line (or two), and if there's still no room it waits out of sight.
+    // A name keeps the step it had last frame while it still fits, so nothing hops about as you ride.
+    want.sort((a, b) => a.rank - b.rank);
+    const boxes = [], edge = V.labels.get("edge"), pad = 3;
+    if (edge && seen.has("edge")) boxes.push([W - 6 - edge._w, H * 0.36 - edge._h / 2, W - 6, H * 0.36 + edge._h / 2]);
+    const hits = (r) => boxes.some((q) => r[0] < q[2] + pad && r[2] + pad > q[0] && r[1] < q[3] + pad && r[3] + pad > q[1]);
+    for (const w of want) {
+      const el = el0(w.key, w.text, w.cls), lw = el._w, lh = el._h, x0 = w.x - lw / 2;
+      const tries = [el._step || 0, 0, 1, 2].filter((k, i, a) => a.indexOf(k) === i);
+      let put = null;
+      for (const k of tries) { const y = Math.max(lh, w.y - k * (lh + 2)), r = [x0, y - lh, x0 + lw, y]; if (!hits(r)) { put = [k, y, r]; break; } }
+      if (!put) { show(el, false); continue; }
+      el._step = put[0]; boxes.push(put[2]); show(el, true);
+      el.style.transform = `translate(${Math.round(w.x)}px,${Math.round(put[1])}px) translate(-50%,-100%)`;
     }
     for (const [k, el] of V.labels) if (!seen.has(k)) { el.remove(); V.labels.delete(k); }
   }
