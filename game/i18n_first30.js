@@ -11,7 +11,7 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     "The bandit dropped leather armour, better than your hide. Put it on.": "Bandyta upuścił skórzany pancerz, lepszy niż twój z surowej skóry. Załóż go.",
     "Put it on": "Załóż",
     "On to Whiterun": "Do Białej Grani",
-    "Alvor says the Jarl of Whiterun must hear about the dragon. Walk to Whiterun.": "Alvor mówi, że jarl Białej Grani musi usłyszeć o smoku. Idź do Białej Grani.",
+    "Torvar's parting words: the Jarl of Whiterun must hear about the dragon over Helgen. Walk to Whiterun.": "Pożegnalne słowa Torvara: jarl Białej Grani musi usłyszeć o smoku nad Helgen. Idź do Białej Grani.",
     "The Jarl's Ear": "Ucho jarla",
     "Tell Jarl Balgruuf about the dragon in Dragonsreach.": "Opowiedz jarlowi Balgruufowi o smoku w Smoczej Przystani.",
     "Warn the Jarl": "Ostrzeż jarla",
@@ -25,6 +25,7 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     "Go back to the Jarl in Whiterun for your reward.": "Wróć do jarla w Białej Grani po nagrodę.",
     "See the Jarl": "Idź do jarla",
     "Alvor, Rzeczna Puszcza": "Alvor, Rzeczna Puszcza",
+    "Torvar, Helgen": "Torvar, Helgen",
     // the card
     "Skip the tutorial": "Pomiń samouczek", "Your goal": "Twój cel",
     "Tutorial skipped. Your quest goes on in the Journal.": "Samouczek pominięty. Twoje zadanie toczy się dalej w Dzienniku.",
