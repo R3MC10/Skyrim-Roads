@@ -36,15 +36,15 @@ const want = {
   CLEARED: "OCZYSZCZONE", "Hits 4": "Trafienia: 4", "Swings left 2": "Zostało zamachów: 2", "Wrong guesses left: 3": "Pomyłki do wykorzystania: 3",
   "Found 2/5": "Znaleziono 2/5", "Picks left: 7": "Wytrychy: 7", "Now: Left": "Teraz: w lewo", Aim: "Celuj", "Sea of Ghosts": "Morze Duchów",
   "TO WINDHELM \uE12F": "DO WINDHELMU \uE12F", "Khajiit market": "Targ Khajiitów",
-  // fight log
-  "Raises guard": "Unosisz gardę", "Skeever hits 2": "Skeever trafia: 2", "Giant hits 14 (blocked 49%)": "Olbrzym trafia: 14 (zablokowano 49%)",
-  "Mudcrab misses": "Błotny krab: pudło", "Power attack, staggers: 18": "Potężny atak, zachwianie: 18", "Sneak attack ×2: 4": "Atak z ukrycia ×2: 4",
+  // fight log (wording from the fight-log batch, i18n_fightlog.js: "zadaje N obrażeń", "pudłuje")
+  "Raises guard": "Unosisz gardę", "Skeever hits 2": "Skeever zadaje 2 obrażenia", "Giant hits 14 (blocked 49%)": "Olbrzym zadaje 14 obrażeń (zablokowano 49%)",
+  "Mudcrab misses": "Błotny krab pudłuje", "Power attack, staggers: 18": "Potężny atak, ogłusza: 18", "Sneak attack ×2: 4": "Atak z ukrycia ×2: 4",
   "Drinks Potion of Minor Healing": "Pijesz: Słaba mikstura zdrowia", "Thalmor patrol is staggered": "Patrol Thalmoru traci równowagę",
   "Black bear is paralyzed": "Czarny niedźwiedź nie może się ruszyć", "Bandit outlaw isn't fighting": "Banita nie walczy",
   "Staff of Paralysis: Paralyze: the black bear freezes, paralyzed": "Kostur paraliżu: Paraliż: czarny niedźwiedź zastyga w bezruchu",
   "Attack: 8 · familiar 14": "Atak: 8 · chowaniec 14", "Attack misses · Frost Cloak 5": "Atak: pudło · Płaszcz mrozu 5",
   "Rout: the skeever cowers": "Rozgromienie: skeever kuli się ze strachu", "Dispel does nothing in a fight": "Rozproszenie nic nie daje w walce",
-  "Alfa hits 12": "Alfa trafia: 12",   // player names stay as they are
+  "Alfa hits 12": "Alfa zadaje 12 obrażeń",   // player names stay as they are
   // toasts
   "You can't afford that.": "Nie stać cię na to.", "\uE13E You're invited to join a clan. Open \uE106 Social → Realm.": "\uE13E Masz zaproszenie do klanu. Otwórz \uE106 Społeczność → Królestwo.",
 };

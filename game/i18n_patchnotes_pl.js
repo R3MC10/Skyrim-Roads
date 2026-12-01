@@ -7,6 +7,11 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b421-plsweep": ["Polski wszędzie",
+      "Zniknęły ostatnie kawałki angielskiego w polskiej wersji: nazwy karczm i sklepów, domy, kopalnie, mieszkańcy z przydomkami (Erik Pogromca), zegar w nagłówku miasta, linijka o jarlu każdego miasta i lista wydarzeń w świecie („za 3 dni”).",
+      "Nazwy z liczbą albo dopiskiem też się tłumaczą („Słaba mikstura zdrowia ×4”, „Siekanina 0/3”, „Futrzana tarcza (Zwykły)”), tak samo jak duże nazwy krain na mapie startowej.",
+      "Powiadomienia z dwoma zdaniami nie urywają się już w połowie („Mocno uderzasz. Broń jednoręczna: wzrost do 26”). Zbieranie, podsumowanie walki, pogoda, poradnik i zasady głębokich wypraw też są po polsku.",
+      "Angielska wersja gry zostaje w całości po angielsku."],
     "b420-introfix": ["Spokojniejsza ucieczka",
       "Podczas ucieczki z Helgen karty „Nowe: …” o odblokowanych menu czekają. Pokazują się po kolei dopiero, gdy otworzy się mapa świata, a nie na tle słów Torvara.",
       "Droga do Białej Grani zaczyna się teraz od pożegnalnych słów Torvara, a nie kogoś, kogo nigdy nie spotkałeś.",
