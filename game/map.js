@@ -967,7 +967,7 @@ const WorldMap = (() => {
       for (const n of v.gnodes) {
         const [x, y] = P(n.pos);
         if (thin && drawn.some(([a, b]) => Math.abs(a - x) < thin && Math.abs(b - y) < thin)) continue;
-        drawn.push([x, y]);
+        drawn.push([x, y, n.id]);
         const r = 5.2 * s * (v.zoom >= 1.3 ? 1 : 0.8);
         g.globalAlpha = n.ripe ? 1 : 0.45;
         g.fillStyle = "rgba(20,16,8,.55)"; g.beginPath(); g.arc(x, y, r * 1.55, 0, 7); g.fill();
@@ -988,6 +988,7 @@ const WorldMap = (() => {
         g.globalAlpha = 1;
         if (v.zoom >= 2.6) smartLabel(n.label, x, y - r * 1.7, 10, n.ripe ? "#efe2c0" : "#c8c4b4");
       }
+      if (typeof GATHER2 !== "undefined") GATHER2.drawn = drawn;   // where they landed (canvas px), for screen tests
     }
     for (const m of v.tmaps || []) {   // treasure maps: a red X
       const [x, y] = P(m.pos), r = 7 * s;

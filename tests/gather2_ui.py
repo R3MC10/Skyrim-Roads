@@ -68,11 +68,15 @@ async def run(b, w, h, phone, bad):
 
     # 2) an ore vein: its marker on the map → card → Walk here; at it → one tap mines it
     v = await pg.evaluate(VEIN); await pg.evaluate("document.querySelector('[data-tab=world]')?.click()"); await pg.wait_for_timeout(1500)
+    await pg.evaluate("()=>{window.scrollTo(0,0); document.querySelector('#mapwrap')?.scrollIntoView({block:'start'})}")
     await pg.evaluate("window.__dbg.setView(3.2, " + str(v["pos"]) + ")"); await pg.wait_for_timeout(900)
     await pg.screenshot(path=os.path.join(OUT, f"vein_map_{name}.png"))
     cv = await (await pg.query_selector("#map")).bounding_box()
-    hit = await pg.evaluate("([x,y])=>{const c=document.querySelector('#map'); const r=c.getBoundingClientRect(); return [x-r.left,y-r.top]}", [cv["x"] + cv["width"] / 2, cv["y"] + cv["height"] / 2])
-    await tap(pg, phone, cv["x"] + cv["width"] / 2, cv["y"] + cv["height"] / 2); await pg.wait_for_timeout(900)
+    spot = await pg.evaluate("""(id)=>{const c=document.querySelector('#map'), r=c.getBoundingClientRect(), d=(GATHER2.drawn||[]).find(x=>x[2]===id); if(!d) return null;
+      const k=r.width/c.width; return [r.left+d[0]*k, r.top+d[1]*k];}""", v["id"])
+    ok(bool(spot), "vein: its marker is drawn on the map")
+    if spot: await tap(pg, phone, spot[0], spot[1])
+    await pg.wait_for_timeout(900)
     card = await pg.evaluate("()=>{const s=document.querySelector('.mapsheet, #mapsheet, .msheet'); return s ? s.innerText : ''}")
     if not card: card = await pg.evaluate("()=>document.body.innerText.includes('Ore vein') ? 'Ore vein' : ''")
     await pg.screenshot(path=os.path.join(OUT, f"vein_card_{name}.png"))
@@ -110,7 +114,7 @@ async def polish(b, w, h, phone, bad):
     await pg.evaluate("()=>{ if (typeof I18N!=='undefined' && I18N.set) I18N.set('pl'); }")
     await pg.evaluate(HERB); await refresh(pg)
     near = await pg.evaluate("()=>document.querySelector('#gnear')?.innerText||''")
-    ok("Zbierz" in near and "Gather" not in near, f"the strip is in Polish ({near[:60]!r})")
+    ok("zbierz" in near.lower() and "gather" not in near.lower(), f"the strip is in Polish ({near[:60]!r})")
     await pg.screenshot(path=os.path.join(OUT, f"herb_pl_{'phone' if phone else 'pc'}.png"))
     ok(not errs, f"no page errors {errs[:2]}")
     await ctx.close()

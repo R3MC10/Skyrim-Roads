@@ -9,7 +9,7 @@ var I18N_GATHER2 = (() => {
     "You need a pickaxe for ore. Any blacksmith or general store sells one.": "Do rudy potrzebujesz kilofa. Sprzeda ci go każdy kowal i sklep wielobranżowy.",
     "The ore needs a pickaxe.": "Do rudy trzeba kilofa.",
     "Nothing ripe within reach.": "W zasięgu nie ma nic dojrzałego.",
-    "Deadwood": "Suche drewno",
+    "Deadwood": "Suche drewno", "a glowing one!": "jeden świecący!", "a perfect one!": "jeden idealny!",
     "Plant": "Roślina", "Ore vein": "Żyła rudy",
     "Gather": "Zbierz", "Mine": "Wydobądź", "Gather wood": "Zbierz drewno",
     "Where": "Gdzie", "Right here": "Tuż obok", "You're on the road": "Jesteś w drodze", "{n} away": "{n} stąd",

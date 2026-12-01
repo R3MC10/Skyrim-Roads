@@ -3,6 +3,14 @@
    one-time "What's new" popup keys on. */
 const PATCHNOTES = (() => {
   const LIST = [
+    { id: "b407-gathersimple", build: 407, date: "1 Dec 2026", title: "Gathering: one tap, right on the map", items: [
+      "Everything you can gather now shows on the world map as a small picture: plant patches, ore veins in the rocks and deadwood in the forests. You see them once you've passed them on the road, or when you stand close by. Picked ones fade until they grow back.",
+      "Tap one to see what it is and how far. Far away, Walk here takes you straight to it. Standing at it, one tap gathers it: a short note says what you got, with no popup and no menu. Several things in reach? One Gather all tap takes them all.",
+      "Ore veins out in the wild need a pickaxe (any you carry, it never wears out) and give 1-2 ore; deadwood gives firewood with no tool. Both come back after an in-game day. In a mine town, Mine ore sits right on the map too.",
+      "The gathering mini-games are now optional (Settings → Gathering). They're skipped by default and a tap gives a good harvest, the same as an average hand pick. Fishing keeps its game, but starts with one tap when you stand by water with a rod.",
+      "Picking plants as you pass is now on by default (you can switch it off in Settings), and a short note sums up what you picked on the way.",
+      "Perks: Sure Hands also makes one skipped pick in four come out perfect, and Prospector gives one more ore from every wild vein.",
+    ] },
     { id: "b406-plhelp", build: 406, date: "1 Dec 2026", title: "Polish: help, tips and patch notes", items: [
       "In Polish, every patch note is now in Polish too, from the very first day up to today, along with Coming next.",
       "The new-player guide and its questions, the \"What to do next\" ideas, first-time tips, skill pages, tooltips, spell tome notes, the Today card and phone reminders, Settings → Performance and PC update messages speak Polish, with the right endings for 1, 3 or 5 of something.",

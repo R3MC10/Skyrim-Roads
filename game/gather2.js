@@ -235,19 +235,21 @@ var GATHER2 = (() => {
     flush();
     const list = inReach(S, t), ok = list.filter((x) => !x.nopick), riding = S.trip?.status === "travel";
     const ic = (id) => (typeof ICONART !== "undefined" ? ICONART.item(id, 28) : "");
+    const l = S.location;
+    const mineHere = l && !S.trip && typeof SMITH !== "undefined" && SMITH.MINES?.[l], mineWhy = mineHere ? SMITH.mineBlock(S, l, t) : "x";
+    const mineBtn = mineHere && !mineWhy ? `<button class="btn sm pri" data-act="mine">${esc(T("Mine ore"))}</button>` : "";   // a mine town: dig with one tap, next to any plants in reach
     if (ok.length === 1 && list.length === 1) {
       const x = ok[0];
-      return `<div class="gnear g2near">${ic(x.item)}<span class="gn-t"><b>${esc(x.kind === "wood" ? T("Deadwood") : nm(x.item))}</b><small>${esc(riding ? T("in reach as you pass") : T("in reach"))}</small></span><button class="btn sm pri" data-act="gpick" data-id="${esc(x.id)}">${esc(T(ACT_WORD[x.kind]))}</button></div>`;
+      return `<div class="gnear g2near">${ic(x.item)}<span class="gn-t"><b>${esc(x.kind === "wood" ? T("Deadwood") : nm(x.item))}</b><small>${esc(riding ? T("in reach as you pass") : T("in reach"))}</small></span><button class="btn sm pri" data-act="gpick" data-id="${esc(x.id)}">${esc(T(ACT_WORD[x.kind]))}</button>${mineBtn}</div>`;
     }
     if (ok.length) {
       const items = [...new Set(ok.map((x) => x.item))];
-      return `<div class="gnear g2near">${items.slice(0, 4).map(ic).join("")}<span class="gn-t"><b>${esc(items.slice(0, 2).map((id) => nm(id)).join(", ") + (items.length > 2 ? "…" : ""))}</b><small>${esc(list.length > ok.length ? T("The ore needs a pickaxe.") : riding ? T("in reach as you pass") : T("in reach"))}</small></span><button class="btn sm pri" data-act="gpickall">${esc(T("Gather all ({n})", { n: ok.length }))}</button></div>`;
+      return `<div class="gnear g2near">${items.slice(0, 4).map(ic).join("")}<span class="gn-t"><b>${esc(items.slice(0, 2).map((id) => nm(id)).join(", ") + (items.length > 2 ? "…" : ""))}</b><small>${esc(list.length > ok.length ? T("The ore needs a pickaxe.") : riding ? T("in reach as you pass") : T("in reach"))}</small></span><button class="btn sm pri" data-act="gpickall">${esc(T("Gather all ({n})", { n: ok.length }))}</button>${mineBtn}</div>`;
     }
     if (list.length) return `<div class="gnear g2near">${ic(list[0].item)}<span class="gn-t"><b>${esc(nm(list[0].item))}</b><small>${esc(T(NO_PICK))}</small></span></div>`;
     // a mine town: dig with one tap
-    const l = S.location;
-    if (l && !S.trip && typeof SMITH !== "undefined" && SMITH.MINES?.[l]) {
-      const why = SMITH.mineBlock(S, l, t);
+    if (mineHere) {
+      const why = mineWhy;
       if (!why) return `<div class="gnear g2near">${ic("ore_iron")}<span class="gn-t"><b>${esc(SMITH.MINES[l][0])}</b><small>${esc(T("Ore veins, ready to mine"))}</small></span><button class="btn sm pri" data-act="mine">${esc(T("Mine ore"))}</button></div>`;
       if (!hasPick(S)) return `<div class="gnear g2near">${ic("ore_iron")}<span class="gn-t"><b>${esc(SMITH.MINES[l][0])}</b><small>${esc(T(NO_PICK))}</small></span></div>`;
     }
@@ -304,7 +306,7 @@ var GATHER2 = (() => {
     GATHER.act = (s, what, id, t, opt) => {   // a pick from a marker's map card closes the card (it would show a stale Gather)
       const r = act1(s, what, id, t, opt);
       try { if (r && r.ok && /^g(pick|quick|pickall)$/.test(what) && DOM && typeof MAPSHEET !== "undefined" && MAPSHEET.isOpen("place")) MAPSHEET.close("place"); } catch (e) { /* layout only */ }
-      if (r && r.ok && /^g(pick|quick|pickall)$/.test(what) && r.got) r.text = r.text || plusText(r.got);
+      if (r && r.ok && /^g(pick|quick)$/.test(what) && !r.got && r.item && r.n) r.text = plusText({ [r.item]: r.n }) + (r.rare ? ` · ${T(r.rare.word === "Glowing" ? "a glowing one!" : "a perfect one!")}` : "");   // a short note: "+2 Snowberries"
       return r;
     };
     const step0 = GATHER.onStep;
@@ -337,6 +339,11 @@ var GATHER2 = (() => {
       const forced = () => DOM && new URLSearchParams(location.search).has("minegame");
       MINEGAME.play = (s, place, done) => (games() || forced() ? play0(s, place, done) : done(null));
     }
+  }
+  /* the map markers are code-drawn placeholders (map.js) until painted ones exist */
+  if (typeof ARTTODO !== "undefined") {
+    ARTTODO.add("gnode-vein", { size: "96×96", file: "gnode-vein.webp", what: "Map marker: a small grey rock with ore glinting in it (one picture; the game tints the glints by ore: iron, corundum, silver, gold, moonstone)", where: "map.js gnodes (gather2.js ore veins on the world map)" });
+    ARTTODO.add("gnode-wood", { size: "96×96", file: "gnode-wood.webp", what: "Map marker: a fallen log / pile of deadwood with a cut end, transparent background", where: "map.js gnodes (gather2.js deadwood on the world map)" });
   }
   function mount(o) { toastFn = o && o.toast ? o.toast : null; }
 
