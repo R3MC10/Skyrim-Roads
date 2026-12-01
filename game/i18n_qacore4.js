@@ -36,7 +36,7 @@ const I18N_QACORE4 = (() => {
     "The Jagged Crown": "Wyszczerbiona Korona", "The Oath": "Przysięga", "Give Balgruuf Ulfric's axe": "Daj Balgruufowi topór Ulfrika", "Storm Castle Dour": "Zdobądź Castle Dour",
     "The Black Star": "Czarna Gwiazda", "Return to Azura": "Wróć do Azury", "The Sacrifice": "Ofiara", "The Champion": "Czempion", "Face Boethiah's champion": "Zmierz się z czempionem Boethiah",
     "A Daedra's Best Friend": "Najlepszy przyjaciel daedry", "A Talking Dog": "Gadający pies", "The Rueful Axe": "Topór Żalu", "The Seekers": "Poszukiwacze", "Open the box": "Otwórz skrzynkę",
-    "The Falkreath Jail": "Więzienie w Falkreath", "The Great Hunt": "Wielkie Łowy", "Hunt Sinding": "Zapoluj na Sindinga", "The Cursed Tribe": "Przeklęte plemię",
+    "The Falkreath Jail": "Więzienie w Falkrecie", "The Great Hunt": "Wielkie Łowy", "Hunt Sinding": "Zapoluj na Sindinga", "The Cursed Tribe": "Przeklęte plemię",
     "Fight the giant": "Walcz z olbrzymem", "Take Shagrol's Hammer": "Weź Młot Shagrola", "Face Gorgon": "Zmierz się z Gorgonem", "The Hilt": "Rękojeść", "The Blade": "Ostrze", "The Shrine": "Kapliczka",
     "The Break of Dawn": "Brzask", "Face Malkoran": "Zmierz się z Malkoranem", "The Abandoned House": "Opuszczony dom", "Search the house": "Przeszukaj dom", "Break Logrolf": "Złam Logrolfa",
     "The Only Cure": "Jedyne lekarstwo", "The Offering": "Ofiara", "Burn the offering": "Spal ofiarę", "Face Orchendor": "Zmierz się z Orchendorem",

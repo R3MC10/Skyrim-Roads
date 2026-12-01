@@ -101,8 +101,8 @@ var I18N_EXPEDITION = (() => {
     "Everyone in {town} has a story about {beast}. Most of them are lies.": "Każdy w {town} ma jakąś opowieść o tym stworze: {beast}. Większość to kłamstwa.",
     "Buy a round and listen": "Postaw kolejkę i słuchaj", "Read the signs on the old trail": "Odczytaj znaki na starym szlaku", "Ask the court wizard about it": "Zapytaj nadwornego maga",
     // ---- names used inside lines
-    Sneak: "Skradanie się", Speechcraft: "Elokwencja", Archery: "Łucznictwo", Destruction: "Zniszczenie", Mysticism: "Mistycyzm", Athletics: "Atletyka", Etiquette: "Etykieta",
-    Eastmarch: "Wschodnia Marchia", Haafingar: "Haafingar", Hjaalmarch: "Hjaalmarch", "The Pale": "Blada Rubież", "The Reach": "Pogranicze", "The Rift": "Rozpadlina",
+    Sneak: "Skradanie", Speechcraft: "Elokwencja", Archery: "Łucznictwo", Destruction: "Zniszczenie", Mysticism: "Mistycyzm", Athletics: "Atletyka", Etiquette: "Etykieta",
+    Eastmarch: "Wschodnia Marchia", Haafingar: "Haafingar", Hjaalmarch: "Hjaalmarch", "The Pale": "Biel", "The Reach": "Pogranicze", "The Rift": "Rift",
     Whiterun: "Whiterun", Winterhold: "Winterhold", Falkreath: "Falkreath",
     "The Mudcrab King": "Król Błotnych Krabów", "The White Ghost, Sabre Cat": "Biały Duch, kot szablozębny", "Old Mother Briar, Spriggan": "Stara Matka Głóg, sprigganka",
     "Vyrthax the Spider Queen": "Vyrthax, Pajęcza Królowa", "Grimfang the Cave Bear": "Ponurokieł, niedźwiedź jaskiniowy", "Whitefang the Frost Troll": "Białokieł, mroźny troll",
@@ -131,7 +131,7 @@ var I18N_EXPEDITION = (() => {
     "Without a planning table only the short expedition is open. Building it opens all three, and every level adds a bit of gold.":
       "Bez stołu narad otwarta jest tylko krótka wyprawa. Zbudowanie go otwiera wszystkie trzy, a każdy poziom dodaje trochę złota.",
     "New perks: Expedition Leader (Etiquette) lets you ask for fresh offers once or twice a day, and Seasoned Scout (Sneak) shows how each road event choice will turn out.":
-      "Nowe atuty: Przywódca wypraw (Etykieta) pozwala raz lub dwa razy dziennie poprosić o nowe propozycje, a Doświadczony zwiadowca (Skradanie się) pokazuje, jak skończy się każdy wybór na drodze.",
+      "Nowe atuty: Przywódca wypraw (Etykieta) pozwala raz lub dwa razy dziennie poprosić o nowe propozycje, a Doświadczony zwiadowca (Skradanie) pokazuje, jak skończy się każdy wybór na drodze.",
   };
   for (const [k, v] of Object.entries(TPL)) if (!k.includes("{")) words[k] = words[k] || v;
   if (typeof I18N_EXTRA === "undefined") globalThis.I18N_EXTRA = { words: {}, pat: [] };

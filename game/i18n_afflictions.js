@@ -57,7 +57,7 @@ var I18N_AFFL = (() => {
     "The third daedra falls and the sigil on your skin flakes away like ash. The Daedric Mark is gone.": "Trzecia daedra pada, a znak na skórze sypie się jak popiół. Znamię daedry zniknęło.",
     "The salts fizz and taste of lightning. The hum in your skull winds down and stops. The Dwemer Resonance is gone.": "Sole musują i smakują jak piorun. Brzęczenie w czaszce zwalnia i cichnie. Rezonans Dwemerów zniknął.",
     "You don't carry the Draugr Curse.": "Nie nosisz klątwy draugrów.", "You don't carry a Daedric Mark.": "Nie nosisz znamienia daedry.", "You don't carry the Dwemer Resonance.": "Nie nosisz rezonansu Dwemerów.",
-    "Find a temple first: Whiterun, Riften, Solitude, Markarth, Windhelm or Falkreath.": "Najpierw znajdź świątynię: Whiterun, Riften, Solitude, Markarth, Windhelm albo Falkreath.",
+    "Find a temple first: Whiterun, Riften, Solitude, Markarth, Windhelm or Falkreath.": "Najpierw znajdź świątynię: Biała Grań, Pęknina, Samotnia, Markart, Wichrowy Tron albo Falkret.",
     "The priest asks for {n} gold for the rites.": "Kapłan chce {n} złota za obrzęd.",
     "You've already sworn the vow.": "Ślub już złożyłeś.",
     "You kneel before the priests and swear to slay three daedra in the Divines' name. Your prince's favours stop until you break free.": "Klękasz przed kapłanami i przysięgasz zabić trzy daedry w imię Bóstw. Łaski twojego księcia ustają, dopóki się nie uwolnisz.",

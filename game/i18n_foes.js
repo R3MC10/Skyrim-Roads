@@ -19,7 +19,7 @@ const I18N_FOES = (() => {
     // world events and the city watch
     Dremora: "Dremora", "Dremora Valkynaz": "Dremora valkynaz", "Frost atronach": "Mroźny atronach", "Storm atronach": "Burzowy atronach", "City guard": "Strażnik miejski",
     // the civil war
-    "Ice wraith": "Lodowa zjawa", "Imperial garrison": "Cesarski garnizon", "Whiterun's defenders": "Obrońcy Whiterun",
+    "Ice wraith": "Lodowa zjawa", "Imperial garrison": "Cesarski garnizon", "Whiterun's defenders": "Obrońcy Białej Grani",
     // hold crises
     "Captain Vigge the Crooked": "Kapitan Vigge Krzywy", "Hrodvar Frost-Hand": "Hrodvar Mroźna Dłoń", "The White Matron": "Biała Matrona", "Ulfbjorn the Red": "Ulfbjorn Rudy",
     // Daedric quests

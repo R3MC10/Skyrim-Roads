@@ -36,10 +36,11 @@
    ===================================================================== POLISH STYLE RULES
    - Informal "ty", plain and friendly, short sentences. Never "Pan/Pani". Imperatives in the singular ("Idź", "Weź").
    - Use the official Polish Skyrim names (game/i18n_glossary.js is the reference list: places, factions, skills, races, gods,
-     materials, spells, shouts, creatures). Most place names stay English as in the Polish release (Whiterun, Riverwood, Solitude).
+     materials, spells, shouts, creatures), as in the Polish release: Biała Grań, Samotnia, Wichrowy Tron, Rzeczna Puszcza, Pęknina.
+     Decline them like any Polish noun ("w Białej Grani", "do Samotni", "z Wichrowego Tronu"); case forms of the towns are in
+     i18n_names_places.js (I18N_PLACE_CASES; in code NAMES.get(id, {lang: "pl", case: "gen"|"loc"})).
    - Keep icons, numbers, <b> tags and {markers} exactly as they are. Keep names of players and NPCs untouched.
-   - Prefer "Miejsce: {place}" style when a case ending on a name would be wrong ("w Whiterun" is fine, "w Solitude" is fine,
-     but avoid declining English names: "do {place}" → "Idź do: {place}").
+   - Where code fills a {place} marker, its case is unknown: write "Miejsce: {place}" / "Idź do: {place}", not "do {place}".
    - No mention of Fallout. Buttons short enough for a phone (≈ the English length or a bit more). */
 const I18N = (() => {
   const KEY = "rotn_prefs";
@@ -83,9 +84,9 @@ const I18N = (() => {
 
   /* skills, with official Polish Skyrim names where they exist */
   const SKILLS = { "One-Handed": "Broń jednoręczna", "Two-Handed": "Broń dwuręczna", Archery: "Łucznictwo", Blocking: "Blokowanie", Smithing: "Kowalstwo",
-    "Heavy Armor": "Ciężki pancerz", "Light Armor": "Lekki pancerz", "Medium Armor": "Średni pancerz", Pickpocket: "Kieszonkostwo", Lockpicking: "Otwieranie zamków",
-    Sneak: "Skradanie się", Alchemy: "Alchemia", Speechcraft: "Elokwencja", Alteration: "Przemiana", Conjuration: "Przywołanie", Destruction: "Zniszczenie",
-    Enchanting: "Zaklinanie", Illusion: "Iluzja", Restoration: "Przywrócenie", Athletics: "Atletyka", Acrobatics: "Akrobatyka", Mercantile: "Handel",
+    "Heavy Armor": "Ciężki pancerz", "Light Armor": "Lekki pancerz", "Medium Armor": "Średni pancerz", Pickpocket: "Kradzież", Lockpicking: "Otwieranie zamków",
+    Sneak: "Skradanie", Alchemy: "Alchemia", Speechcraft: "Retoryka", Alteration: "Przemiana", Conjuration: "Przywołanie", Destruction: "Zniszczenie",
+    Enchanting: "Zaklinanie", Illusion: "Iluzja", Restoration: "Przywracanie", Athletics: "Atletyka", Acrobatics: "Akrobatyka", Mercantile: "Handel",
     Unarmored: "Bez pancerza", Mysticism: "Mistycyzm", Etiquette: "Etykieta", Streetwise: "Znajomość ulic", "Hand-to-Hand": "Walka wręcz", Spear: "Włócznia" };
 
   const PL = Object.assign({}, SKILLS, {
@@ -139,7 +140,7 @@ const I18N = (() => {
     // races
     Nord: "Nord", Imperial: "Cesarski", Breton: "Bretończyk", Redguard: "Redgard", Altmer: "Altmer", Bosmer: "Bosmer", Dunmer: "Dunmer", Orc: "Ork", Khajiit: "Khajiit", Argonian: "Argonianin",
     "Choose your race": "Wybierz rasę", "Your name": "Twoje imię", "e.g. Remigiusz": "np. Remigiusz", "Choose a nickname": "Wybierz pseudonim", "Your nickname": "Twój pseudonim",
-    "Begin in Riverwood": "Zacznij w Riverwood", "Begin in Helgen": "Zacznij w Helgen",
+    "Begin in Riverwood": "Zacznij w Rzecznej Puszczy", "Begin in Helgen": "Zacznij w Helgen",
     // stats
     "General stats": "Statystyki ogólne", "Days passed": "Minione dni", "Fish caught": "Złowione ryby", "Gold earned": "Zarobione złoto", "Gold spent": "Wydane złoto",
     "Highest level": "Najwyższy poziom", "Foes defeated": "Pokonani wrogowie", "Dragons slain": "Zabite smoki", "Items crafted": "Wykonane przedmioty", "Locks picked": "Otwarte zamki",

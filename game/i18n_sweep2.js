@@ -49,9 +49,9 @@ const I18N_SWEEP2 = (() => {
     "Collect the innkeepers' gift on 3 days": "Odbierz prezent od karczmarzy przez 3 dni", "Fight 3 Arena duels": "Stocz 3 pojedynki na Arenie",
     // the Hero page
     "No standing stone": "Brak kamienia przeznaczenia", "Visit one of the 13 standing stones (Guardian Stones are near Riverwood) to take its blessing.":
-      "Odwiedź jeden z 13 kamieni przeznaczenia (Kamienie Strażników są koło Riverwood), żeby przyjąć jego błogosławieństwo.",
+      "Odwiedź jeden z 13 kamieni przeznaczenia (Kamienie Strażników są koło Rzecznej Puszczy), żeby przyjąć jego błogosławieństwo.",
     "No Words of Power yet. Word Walls wait at the end of Nordic barrows (Bleak Falls Barrow has one), and the Greybeards at High Hrothgar teach Unrelenting Force.":
-      "Nie znasz jeszcze Słów Mocy. Ściany Słów czekają na końcu nordyckich kurhanów (jedna jest w Bleak Falls Barrow), a Siwobrodzi w High Hrothgar uczą Nieustępliwej Siły.",
+      "Nie znasz jeszcze Słów Mocy. Ściany Słów czekają na końcu nordyckich kurhanów (jedna jest w Kurhanie pod Urwiskiem), a Siwobrodzi w Wysokim Hrothgarze uczą Nieustępliwej Siły.",
     ". Kill a dragon to absorb its soul; each soul unlocks one word.": ". Zabij smoka, żeby pochłonąć jego duszę; każda dusza odblokowuje jedno słowo.",
     "Foes match your": "Wrogowie dopasowują się do twojego", Movement: "Ruch",
     // the Journal
@@ -67,7 +67,7 @@ const I18N_SWEEP2 = (() => {
     "The Dark Brotherhood": "Mroczne Bractwo", "Innocence Lost": "Utracona niewinność", "With Friends Like These…": "Z takimi przyjaciółmi…", "Bound Until Death": "Związani aż do śmierci",
     "The Silence Has Been Broken": "Cisza została przerwana", "Breaching Security": "Przełamanie zabezpieczeń", "To Kill an Empire": "Zabić cesarstwo", "Hail Sithis!": "Chwała Sithisowi!",
     "The College of Winterhold": "Kolegium Zimowej Twierdzy", "First Lessons": "Pierwsze lekcje", "Under Saarthal": "Pod Saarthal", "Good Intentions": "Dobre intencje", "The Eye of Magnus": "Oko Magnusa",
-    "The Whispering Door": "Szepczące drzwi", "Barbas the dog": "pies Barbas", "north of Winterhold": "na północ od Winterhold", "Castle Dour": "Zamek Dour", "Blue Palace": "Błękitny Pałac",
+    "The Whispering Door": "Szepczące drzwi", "Barbas the dog": "pies Barbas", "north of Winterhold": "na północ od Zimowej Twierdzy", "Castle Dour": "Zamek Dour", "Blue Palace": "Błękitny Pałac",
     // the Social page
     "You're playing offline. Go online (World tab) to see friends and messages.": "Grasz offline. Połącz się (karta Świat), żeby zobaczyć przyjaciół i wiadomości.",
     "No friends yet. Add people from Social → Party (travellers near you), or search below.": "Nie masz jeszcze przyjaciół. Dodaj kogoś w Społeczność → Drużyna (podróżni w pobliżu) albo wyszukaj poniżej.",
