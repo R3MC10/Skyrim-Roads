@@ -5,13 +5,13 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
   Object.assign(I18N_EXTRA.words, {
     // the steps
     "Trouble at the Mill": "Kłopoty przy młynie",
-    "A bandit is shaking down the workers at Riverwood's mill. Chase him off.": "Bandyta nęka robotników przy młynie w Riverwood. Przegoń go.",
+    "A bandit is shaking down the workers at Riverwood's mill. Chase him off.": "Bandyta nęka robotników przy młynie w Rzecznej Puszczy. Przegoń go.",
     "Chase off the bandit": "Przegoń bandytę",
     "A Better Fit": "Lepiej leży",
     "The bandit dropped leather armour, better than your hide. Put it on.": "Bandyta upuścił skórzany pancerz, lepszy niż twój z surowej skóry. Załóż go.",
     "Put it on": "Załóż",
-    "On to Whiterun": "Do Whiterun",
-    "Alvor says the Jarl of Whiterun must hear about the dragon. Walk to Whiterun.": "Alvor mówi, że jarl Whiterun musi usłyszeć o smoku. Idź do Whiterun.",
+    "On to Whiterun": "Do Białej Grani",
+    "Alvor says the Jarl of Whiterun must hear about the dragon. Walk to Whiterun.": "Alvor mówi, że jarl Białej Grani musi usłyszeć o smoku. Idź do Białej Grani.",
     "The Jarl's Ear": "Ucho jarla",
     "Tell Jarl Balgruuf about the dragon in Dragonsreach.": "Opowiedz jarlowi Balgruufowi o smoku w Smoczej Przystani.",
     "Warn the Jarl": "Ostrzeż jarla",
@@ -22,16 +22,16 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     "The Jarl wants the bandit chief at Chillfurrow Farm gone. He winds up huge blows: guard when he does.": "Jarl chce się pozbyć herszta bandytów z farmy Chillfurrow. Bierze potężne zamachy: kiedy to robi, zasłoń się.",
     "Face the bandit chief": "Stań do walki z hersztem",
     "Word Spreads": "Wieść się niesie",
-    "Go back to the Jarl in Whiterun for your reward.": "Wróć do jarla w Whiterun po nagrodę.",
+    "Go back to the Jarl in Whiterun for your reward.": "Wróć do jarla w Białej Grani po nagrodę.",
     "See the Jarl": "Idź do jarla",
-    "Alvor, Riverwood": "Alvor, Riverwood",
+    "Alvor, Rzeczna Puszcza": "Alvor, Rzeczna Puszcza",
     // the card
     "Skip the tutorial": "Pomiń samouczek", "Your goal": "Twój cel",
     "Tutorial skipped. Your quest goes on in the Journal.": "Samouczek pominięty. Twoje zadanie toczy się dalej w Dzienniku.",
     // the fights
     "Bandit lookout": "Bandycki czujka", "Krev the Skinner": "Krev Obdzieracz",
     "A bandit is shaking down the mill workers.": "Bandyta nęka robotników przy młynie.",
-    "\"Whiterun sends a pup?\" The bandit chief hefts a heavy axe.": "„Whiterun przysyła szczeniaka?” Herszt bandytów unosi ciężki topór.",
+    "\"Whiterun sends a pup?\" The bandit chief hefts a heavy axe.": "„Biała Grań przysyła szczeniaka?” Herszt bandytów unosi ciężki topór.",
     "The bandit knocks you down and runs off laughing. Catch your breath and try again: you lose nothing.": "Bandyta powala cię i ucieka ze śmiechem. Złap oddech i spróbuj jeszcze raz: nic nie tracisz.",
     "The bandit drops his gear and runs for the hills.": "Bandyta rzuca swój sprzęt i ucieka w góry.",
     "Krev knocks you flat and laughs. Get your breath back and try again: you lose nothing.": "Krev rozkłada cię na ziemi i się śmieje. Złap oddech i spróbuj jeszcze raz: nic nie tracisz.",
@@ -42,9 +42,9 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     "New characters no longer get a welcome popup and a pile of tips. Instead there's one short quest line, Before the Storm, with one goal at a time and one button that does it.":
       "Nowe postacie nie dostają już powitalnego okienka i stosu wskazówek. Zamiast tego jest jedna krótka linia zadań, Przed burzą, z jednym celem naraz i jednym przyciskiem, który go wykonuje.",
     "Your first fight starts a minute after you make your hero: a bandit at Riverwood's mill. While you fight, one short hint at a time shows you how to attack, how to read what the foe does next, and how to guard when it winds up a huge blow.":
-      "Pierwsza walka zaczyna się minutę po stworzeniu bohatera: bandyta przy młynie w Riverwood. W trakcie walki krótkie wskazówki, jedna naraz, pokazują, jak atakować, jak czytać następny ruch wroga i jak się zasłonić, gdy bierze potężny zamach.",
+      "Pierwsza walka zaczyna się minutę po stworzeniu bohatera: bandyta przy młynie w Rzecznej Puszczy. W trakcie walki krótkie wskazówki, jedna naraz, pokazują, jak atakować, jak czytać następny ruch wroga i jak się zasłonić, gdy bierze potężny zamach.",
     "Then you put on the armour he drops, walk to Whiterun, meet the Jarl, reach level 2, pick your first perk, and face a tougher bandit chief. The last step pays well and tells you what comes next.":
-      "Potem zakładasz pancerz, który upuścił, idziesz do Whiterun, spotykasz jarla, zdobywasz poziom 2, wybierasz pierwszy atut i stajesz do walki z twardszym hersztem bandytów. Ostatni krok dobrze płaci i mówi, co dalej.",
+      "Potem zakładasz pancerz, który upuścił, idziesz do Białej Grani, spotykasz jarla, zdobywasz poziom 2, wybierasz pierwszy atut i stajesz do walki z twardszym hersztem bandytów. Ostatni krok dobrze płaci i mówi, co dalej.",
     "Losing one of these fights costs nothing: you get back up at full health and try again.":
       "Przegrana w tych walkach nic nie kosztuje: wstajesz z pełnym zdrowiem i próbujesz jeszcze raz.",
     "On a PC the goal, its button and Skip sit in the quest tracker at the top right of the map.":
