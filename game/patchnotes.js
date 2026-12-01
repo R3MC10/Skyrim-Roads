@@ -3,13 +3,37 @@
    one-time "What's new" popup keys on. */
 const PATCHNOTES = (() => {
   const LIST = [
-    { id: "b411-gathersimple", build: 411, date: "1 Dec 2026", title: "Gathering: one tap, right on the map", items: [
+    { id: "b415-gathersimple", build: 415, date: "1 Dec 2026", title: "Gathering: one tap, right on the map", items: [
       "Everything you can gather now shows on the world map as a small picture: plant patches, ore veins in the rocks and deadwood in the forests. You see them once you've passed them on the road, or when you stand close by. Picked ones fade until they grow back.",
       "Tap one to see what it is and how far. Far away, Walk here takes you straight to it. Standing at it, one tap gathers it: a short note says what you got, with no popup and no menu. Several things in reach? One Gather all tap takes them all.",
       "Ore veins out in the wild need a pickaxe (any you carry, it never wears out) and give 1-2 ore; deadwood gives firewood with no tool. Both come back after an in-game day. In a mine town, Mine ore sits right on the map too.",
       "The gathering mini-games are now optional (Settings → Gathering). They're skipped by default and a tap gives a good harvest, the same as an average hand pick. Fishing keeps its game, but starts with one tap when you stand by water with a rod.",
       "Picking plants as you pass is now on by default (you can switch it off in Settings), and a short note sums up what you picked on the way.",
       "Perks: Sure Hands also makes one skipped pick in four come out perfect, and Prospector gives one more ore from every wild vein.",
+    ] },
+    { id: "b414-menus", build: 414, date: "1 Dec 2026", title: "One Menu for everything", items: [
+      "The Menu button (top right) now opens one big menu with everything in the game, grouped by what you want to do: You, Gear, Magic & skills, World & quests, Friends & party, Game. Every tile has a short line saying what's inside, so anything is at most two taps away.",
+      "In a town, the menu starts with every place there (inn, shops, forge, trainers…), one tap each.",
+      "A search box at the top finds anything: your items, spells, perks, places, quests, settings and screens. Type \"sell\", \"forge\" or \"kowal\" and it takes you there. Works in English and Polish. Every screen also has a magnifier and a Menu button in its header.",
+      "\"Where is…?\" answers the usual questions (where do I sell things, how do I travel…) with a Show me button.",
+      "Short pointers explain each menu the first time you open it. \"No more hints\" turns them off; Settings brings them back.",
+      "Settings fold into sections instead of one very long list, and sub-tabs on phones wrap onto a second row instead of hiding off the edge.",
+      "Fixed: some English lines showed Polish town names (\"Here in Biała Grań\").",
+    ] },
+    { id: "b413-ferrand", build: 413, date: "1 Dec 2026", title: "Followers' backpacks and errands", items: [
+      "Your follower now has a backpack: an extra bag next to the gear they use. Put single things, whole stacks, a selection or all your junk in it, and take it back out any time. It holds more as they level up.",
+      "New Errands tab: send your follower back to the last town you were in to sell the backpack, buy a shopping list (potions, arrows, food, ingredients, materials), drop things in your house chest there, or look for a job that pays gold.",
+      "Errands take real time (3 to 25 minutes, quicker if you have a horse). Meanwhile your follower isn't with you and doesn't fight. Recall them early if you need them. You get a note when they're back, even if the game was closed.",
+      "Merchants only have so much gold, stolen things need a fence (a thief follower helps), and a job gone wrong brings them back knocked down, never dead. New Mercantile perk: Trusted Agent.",
+    ] },
+    { id: "b412-treasurelock", build: 412, date: "1 Dec 2026", title: "Treasure chests are locked", items: [
+      "Digging at a treasure map's X now uncovers a locked chest. Open it with the lockpicking mini-game (or Quick pick, if you turned the mini-game off).",
+      "Better maps have tougher locks: maps I–II Novice, III–IV Apprentice, V Adept, VI–VII Expert, VIII Master. Your Lockpicking skill and lock perks help, and opening it trains Lockpicking.",
+      "You get 3 picks a try. If they all snap, the chest stays dug up at the X and the map stays with you: come back in 10 minutes and try again.",
+    ] },
+    { id: "b411-fightstuck", build: 411, date: "1 Dec 2026", title: "Fights no longer freeze", items: [
+      "Fights could look frozen between turns: nobody breathed or moved, as if time had stopped. That happened while the painted backdrop of the fight was still loading (or couldn't load), because the fighters waited for it before moving again. Now they keep moving right away and the painting fades in when it's ready.",
+      "A mini-game that got left behind (closed some unusual way) can no longer keep the fight paused under it.",
     ] },
     { id: "b410-chargenbg3", build: 410, date: "1 Dec 2026", title: "New character creation, Baldur's Gate 3 style", items: [
       "Making a hero now happens in a painted place that fills the whole screen: Helgen burning at dusk, a misty pine forest, a snowy fort gate, the College of Winterhold under the aurora, Riften's canals at night, a Dawnstar mine, a warm inn or the Temple of Kynareth. Fire flickers, snow and embers drift, and the scene shifts a little as you turn your hero.",

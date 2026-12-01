@@ -360,7 +360,7 @@ const FOL2 = (() => {
     if (!s.follower || typeof TOWNS === "undefined" || !TOWNS.FOLLOWERS[s.follower.id]) return "";
     const id = s.follower.id, f = st(s), a = ARCH[f.arch] || ARCH.warrior, mx = maxHp(s, id), hp = Math.round(TOWNS.followerHp(s));
     const top = Math.min(capOf(id), s.level || 1), portrait = typeof NPCART !== "undefined" ? NPCART.follower(id, 44) : "";
-    const tabs = `<div class="seg fol2tabs" role="tablist" aria-label="Follower">${[["card", "Overview"], ["bond", "Bond"], ["inv", "Gear"], ["magic", "Magic"], ["tactics", "Tactics"], ["perks", FB() ? "Skills" : "Perks"]].filter(([k]) => (typeof FAI !== "undefined" || (k !== "magic" && k !== "tactics")) && (k !== "bond" || typeof BONDS !== "undefined")).map(([k, l]) => `<button class="${view === k ? "on" : ""}" role="tab" aria-selected="${view === k}" data-act="fol2" data-op="view" data-id="${k}">${l}</button>`).join("")}</div>`;   // one row, no wrapping (menus2)
+    const tabs = `<div class="seg fol2tabs" role="tablist" aria-label="Follower">${[["card", "Overview"], ["bond", "Bond"], ["inv", "Gear"], ["magic", "Magic"], ["tactics", "Tactics"], ["perks", FB() ? "Skills" : "Perks"], ["bag", "Backpack"], ["errand", "Errands"]].filter(([k]) => (typeof FAI !== "undefined" || (k !== "magic" && k !== "tactics")) && (k !== "bond" || typeof BONDS !== "undefined") && ((k !== "bag" && k !== "errand") || typeof FERRAND !== "undefined")).map(([k, l]) => `<button class="${view === k ? "on" : ""}" role="tab" aria-selected="${view === k}" data-act="fol2" data-op="view" data-id="${k}">${l}</button>`).join("")}</div>`;   // one row, no wrapping (menus2)
     const head = `<div class="item fol2head">${portrait}<div class="t">${esc(nameOf(id))} <span class="num">Lv ${f.lvl}</span><span>${esc(a.name)} · ${hp}/${mx} health · hits ~${Math.round(dmg(s))} · armor ${armorRating(f)} · goes down instead of dying</span>
       <div class="bar fol2xp"><i style="width:${f.lvl >= top ? 100 : Math.round((FB() && f.skills ? (f.cxp || 0) / F.charXpNeeded(f.lvl) : f.xp / need(f.lvl)) * 100)}%"></i></div><span class="sub">${f.lvl >= top ? (f.lvl >= capOf(id) ? `Level cap ${capOf(id)}` : "Levels up as you do") : FB() && f.skills ? `${Math.floor(f.cxp || 0)}/${F.charXpNeeded(f.lvl)} toward level ${f.lvl + 1}` : `${f.xp}/${need(f.lvl)} XP to level ${f.lvl + 1}`}${typeof BONDS !== "undefined" ? "" : ` · loyalty ${f.loyal || 50}/100`}</span>${typeof BONDS !== "undefined" ? BONDS.meter(s, esc) : ""}</div>
       <button class="btn sm" data-act="dismiss">Dismiss</button></div>`;
@@ -385,6 +385,7 @@ const FOL2 = (() => {
         <div class="chips m2-row">${[["theirs", "Their pack"], ["yours", "Give from yours"]].map(([k, l]) => `<button class="chip ${invTab === k ? "on" : ""}" data-act="fol2" data-op="invtab" data-id="${k}">${l}</button>`).join("")}
         <button class="btn sm" data-act="fol2" data-op="best">Best gear</button></div><div class="list fol2list">${rows}</div>`;
     } else if (view === "bond" && typeof BONDS !== "undefined") body = BONDS.tab(s, esc);   // opinions, loyalty, personal quest (followerbonds.js)
+    else if ((view === "bag" || view === "errand") && typeof FERRAND !== "undefined") body = FERRAND.tab(s, view, esc);   // backpack and errands (followerrand.js)
     else if (view === "magic" && typeof FAI !== "undefined") body = FAI.magicTab(s, f, esc);
     else if (view === "tactics" && typeof FAI !== "undefined") body = FAI.tacticsTab(s, f, esc);
     else {
@@ -418,6 +419,7 @@ const FOL2 = (() => {
       case "give": return give(s, +id, +(d.q || 1));
       case "take": return takeBack(s, +id, +(d.q || 1));
     }
+    if (/^fe/.test(op || "") && typeof FERRAND !== "undefined") { const r = FERRAND.act(s, d); if (r !== null) return r; }   // backpack and errands (followerrand.js)
     return typeof FOLTAB !== "undefined" ? FOLTAB.act(s, d) : "";   // the Follower tab's own list taps (followertab.js)
   }
   const reset = () => { view = "card"; invTab = "theirs"; perkTree = null; };
