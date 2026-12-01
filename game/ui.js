@@ -1174,6 +1174,21 @@
   }
   /* what the first-person travel band needs (fptravel.js): route, time, stops on the way, mount, company, sky, heading */
   let fptStops = { key: "", list: [] };
+  /* [road-smooth] the travel band asks this every frame: your spot and how far along you are right now, walked on from the
+     last save the same way the next save will (Terrain.moveAlong at your speed), so the road view and the bar glide.
+     null when you're not walking (stopped, at sea, a fight), or the trip changed. Capped at 2 s past the save. */
+  function fptLive(tr, segs, tot) {
+    const path = tr.path || [];
+    if (tr.boat || !path.length) return null;
+    return () => {
+      if (S.trip !== tr || tr.status !== "travel" || tr.path !== path) return null;
+      const sec = Math.max(0, Math.min(2, G.now() - (tr.lastTick || 0)));
+      const m = sec > 0 ? Terrain.moveAlong(path, tr.idx || 0, [S.x, S.y], sec, G.speed(S) / 60) : { pos: [S.x, S.y], idx: tr.idx || 0 };
+      const i = Math.max(0, Math.min(m.idx, path.length - 1));
+      const done = i >= path.length - 1 ? tot : (segs[i] || 0) + G.pxDist(path[i], m.pos);
+      return { pos: m.pos, idx: i, p: tot > 0 ? Math.max(0, Math.min(1, done / tot)) : null };
+    };
+  }
   function fptInfo(tr, here, ground, pace, mins) {
     const W = G.MAP_W, H = G.MAP_H, brg = (a, b) => (Math.atan2((b[0] - a[0]) * W, -(b[1] - a[1]) * H) * 180 / Math.PI + 360) % 360;
     const path = tr.path || [], idx = Math.max(0, Math.min(tr.idx || 0, path.length - 1));
@@ -1207,6 +1222,7 @@
       sky: typeof SKY !== "undefined" ? SKY.state(here) : null, heading, turn, destBear: tr.dest ? brg(here, tr.dest) : null, look: myLook(),
       company: typeof PARTY !== "undefined" ? PARTY.companions(S, party, others, here, (o) => otherPos(o), MP.NEAR_PX).map((c) => ({ name: c.name, player: !!c.player, follower: !!c.follower, riding: !!c.riding, horse: c.horse || null, look: c.look || null })) : [],
       pets: fptPets(here), pet: S.pet ? (S.pet.name || S.pet.id || "") : "", say, reduce: reduceMotion, pos: here, path, idx, known,
+      live: fptLive(tr, segs, tot),   // [road-smooth] where you are this very frame, between the game's once-a-second saves
       stop: tr.status === "event" && tr.event ? { id: tr.event.id, enc: !!tr.event.enc } : tr.status === "encounter" && tr.encounter ? { foe: tr.encounter.name, kind: tr.encounter.kind, arch: tr.encounter.arch, n: tr.encounter.count || tr.encounter.n || 1 } : null };   // [road-view] who's on the road ahead (diorama.js)   // pos/path: the road view reads the real land, places and bends round you (fpreal.js)   // pos: the road view reads the land around you (fpscene.js)
   }
   function renderTabs() {
