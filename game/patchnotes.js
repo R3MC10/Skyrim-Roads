@@ -3,6 +3,11 @@
    one-time "What's new" popup keys on. */
 const PATCHNOTES = (() => {
   const LIST = [
+    { id: "b404-pluisocial", build: 404, date: "1 Dec 2026", title: "Polish: menus, party and friends", items: [
+      "In Polish, the menus, buttons, messages and empty screens now speak Polish: settings, backups, the update screen, character creation and the barber, your home and guild hall, the market stall and the Arena.",
+      "Party play is in Polish too: ready checks, votes, the loot vote, co-op dungeon runs, friends, private messages, trades by courier, clans, guild jobs, your account and achievements, with the right word endings for 1, 3 or 5 of something.",
+      "The settings buttons fit longer Polish words (like Automatycznie) without running into each other.",
+    ] },
     { id: "b403-foesatonce", build: 403, date: "1 Dec 2026", title: "Group fights: every enemy on the field at once", items: [
       "When you fight a group, every enemy now stands on the field from the start and takes its own turn in the turn order. No more fighting them one by one with a \"1/2 warrior\" counter: the archer shoots, the mage casts and the brute swings, each when its turn comes.",
       "Each enemy has its own health bar, its own plan for its next move and its own status icons (stunned, frozen, burning, bleeding, afraid...). Stun one and only that one loses its turn. Tap any enemy to aim at it.",
