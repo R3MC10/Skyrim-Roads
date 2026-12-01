@@ -257,7 +257,7 @@ const MGPC = (() => {
   /* bow: aim with the mouse at the swaying target, hold the left button to draw, let go on the gold ring.
      The phone's score is cut by up to 30% by where the wind has the target; here by how far off your aim is.
      The PC sway (SWAY) is tuned so an average aim costs the same on average (tests/test_mg_pc.js). */
-  const SWAY = { ax: 16, ay: 7, fx: 380, fy: 610 };
+  const SWAY = { ax: 16, ay: 7, fx: 380, fy: 610, k: 17.5, s: 0.5 };   // k, s: the aim penalty, fitted so the bow is as hard as on a phone (tests/test_mg_pc.js)
   const swayPC = (t) => [SWAY.ax * Math.sin(t / SWAY.fx) * Math.cos(t / 900), SWAY.ay * Math.sin(t / SWAY.fy)];
   reg("bow", (host, g, o, w, K) => {
     const { draw, target, tol } = PRM.bow(g, w);
@@ -280,17 +280,17 @@ const MGPC = (() => {
         const t = c.t(), u = (t - c.st.h) / draw, r = u <= 1 ? 46 - 38 * u : 8 + Math.min(38, (u - 1) * 60), d = Math.abs(r - target);
         const base = d <= tol ? 1 - (d / tol) * 0.25 : Math.max(0, 0.6 - (d - tol) / 20);
         const [sx, sy] = swayPC(t), a = p || c.st.aim, off = Math.hypot(a.x - 50 - sx, a.y - 50 - sy);
-        c.end(base * (1 - 0.3 * Math.min(1, off / 13)));
+        c.end(base * (1 - 0.3 * Math.min(1, (SWAY.s * Math.hypot(sx, sy) + off) / SWAY.k)));
       },
       timeout: () => 0,
     });
   });
   /* crossbow: the crosshair follows your mouse and shakes, settles, shakes again; click as it sits on the mark.
-     Within 3 of the mark your aim counts as dead on, so steady hands score just like the phone. */
+     Within 5 of the mark your aim counts as dead on, so steady hands score just like the phone. */
   reg("crossbow", (host, g, o, w, K) => {
     const { cyc, tol } = PRM.crossbow(g, w);
     const off = (t) => { const ph = (t % cyc) / cyc, amp = 2 + 22 * Math.abs(Math.cos(Math.PI * ph)); return [amp * Math.sin(t / 70), amp * Math.cos(t / 95)]; };
-    const aimOf = (c) => { const a = c.st.aim || { x: 50, y: 50 }; return Math.hypot(a.x - 50, a.y - 50) <= 3 ? { x: 50, y: 50 } : a; };
+    const aimOf = (c) => { const a = c.st.aim || { x: 50, y: 50 }; return Math.hypot(a.x - 50, a.y - 50) <= 5 ? { x: 50, y: 50 } : a; };
     return pcgame(host, g, o, w, K, {
       hint: "Keep the mouse on the mark, click when the crosshair settles",
       limit: cyc * 2, caps: ["MOVE", "LMB"],
@@ -314,7 +314,7 @@ const MGPC = (() => {
       mdown: (c, p, b) => {
         const t = c.t(), i = Math.floor((t - start) / win); if (i < 0 || i >= n || c.st.sc.length !== i) return;
         const side = b === "RMB" ? "R" : "L", mid = start + i * win + win / 2;
-        c.st.sc.push(side === seq[i] ? tscore(Math.abs(t - mid), win * 0.28) : 0); c.progress(c.st.sc.length / n);
+        c.st.sc.push(tscore(Math.abs(t - mid), win * 0.28) * (side === seq[i] ? 1 : 0.75));   // the wrong hand still lands, glancing c.progress(c.st.sc.length / n);
         if (c.st.sc.length >= n) c.end(avg(c.st.sc, n));
       },
       timeout: (c) => avg(c.st.sc, n),
@@ -347,8 +347,8 @@ const MGPC = (() => {
       timeout: (c) => ((c.st.L || 0) + (c.st.R || 0)) / 2,
     });
   };
-  reg("dual", lanes(PRM.dual));
-  reg("dualcast", (host, g, o, w, K) => { const pr = lanes(PRM.dualcast)(host, g, o, w, K); const el = host.lastElementChild; const col = (K.SCHOOLS[g.school] || {}).col; if (el && col) el.style.setProperty("--mgc", col); return pr; });
+  reg("dual", (host, g, o, w, K) => lanes(() => PRM.dual(g, w))(host, g, o, w, K));
+  reg("dualcast", (host, g, o, w, K) => { const pr = lanes(() => PRM.dualcast(g, w))(host, g, o, w, K); const el = host.lastElementChild; const col = (K.SCHOOLS[g.school] || {}).col; if (el && col) el.style.setProperty("--mgc", col); return pr; });
 
   // ------------------------------------------------------------------ moves
   /* guard: the blow comes from the left, the right or above; press that arrow as it meets your shield.
