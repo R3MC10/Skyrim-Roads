@@ -189,7 +189,8 @@ const foesIn = (ord) => ord.filter((o) => o.side === "foe");
   const { f } = fight(); const ps = ["Beta", "Ceta", "Dita"].map((nm, i) => player("p" + (i + 2), nm)); f.allies.push(...ps);
   const ss = new TB.Session(f, { trySneak: false }); ss.remote = { ask() {}, end() {}, live: () => true, online: () => true };
   // everyone next to each other: the foe rolls last
-  ss.round = 1; f.turn = 1; INIT.state(ss).roll["foe:1"] = 1; for (let k = 0; k < 8; k++) INIT.state(ss).roll["foe:f" + k] = 1;   // [foes-at-once] every foe of the field rolls on its own for (const p of ps) INIT.state(ss).roll["p:" + p.pid] = 4; INIT.state(ss).roll.me = 4;
+  ss.round = 1; f.turn = 1; INIT.state(ss).roll["foe:1"] = 1; for (let k = 0; k < 8; k++) INIT.state(ss).roll["foe:f" + k] = 1;   // [foes-at-once] every foe of the field rolls on its own
+  for (const p of ps) INIT.state(ss).roll["p:" + p.pid] = 4; INIT.state(ss).roll.me = 4;
   ss.order = INIT.build(ss, 1); ss.idx = 0; f.e.health;
   const r = ss.advance();
   const d = TB.fightState(ss);
