@@ -648,7 +648,8 @@ const FOEFIELD = (() => {
     const many = (k) => (vv.filter((x) => x.row === k).length >= 3 ? " many" : "");   // [fightlook] a crowded row on a phone: number tags, not "S..."
     const heroes = standing(f).map((a) => ({ a, row: rowOf(f, a), n: a ? String(a.name || "Ally").split(" ")[0] : tr("You") }));
     const hrow = (k) => heroes.filter((h) => h.row === k).map((h) => `<span class="rfh ${h.a ? "" : "me"}">${esc(h.n)}</span>`).join("") || `<span class="rfh none">—</span>`;
-    return `<div class="rowfield" role="group" aria-label="${esc(tr("Rows"))}">
+    const crowd = vv.filter((x) => !x.down).length + inc >= 5 ? " crowd" : "";   // [foes-at-once] a big group: on a phone each row gets the whole width
+    return `<div class="rowfield${crowd}" role="group" aria-label="${esc(tr("Rows"))}">
       <div class="rfside foes"><div class="rfrow back${many("back")}"><em>${esc(tr("Back"))}</em>${row("back") || `<span class="rfh none">—</span>`}${inc > 0 ? `<span class="rfinc" role="status" title="${esc(tr("More foes are coming: one steps in when a foe falls"))}">${esc(fmt("Incoming: {0}", inc))}</span>` : ""}</div><div class="rfrow front${many("front")}"><em>${esc(tr("Front"))}</em>${row("front") || `<span class="rfh none">—</span>`}</div></div>
       ${f.allies && f.allies.length ? `<div class="rfside heroes"><div class="rfrow front"><em>${esc(tr("Front"))}</em>${hrow("front")}</div><div class="rfrow back"><em>${esc(tr("Back"))}</em>${hrow("back")}</div></div>` : `<div class="rfside heroes solo"><span class="rfh me">${esc(fmt("You: {0} row", tr(myRow(f) === "back" ? "back" : "front")))}</span></div>`}
     </div>`;

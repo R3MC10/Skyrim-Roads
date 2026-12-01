@@ -6024,7 +6024,13 @@ html.pcmap.pc-full #side>.mn-sub button.on::after{display:none}   /* on a wide P
 .rowfield .rfp.aoe1{border-width:2px}
 #tbf .tbact .ffaoe{position:absolute;top:2px;right:3px;font-style:normal;font-size:10px;line-height:12px;padding:0 3px;border-radius:6px;background:#8a3d14;color:#ffe3c4;pointer-events:none}
 #tbf .tbact[data-aoe]{position:relative}
+#tbf .rowfield.c2r.c2side{background:#121417}
 @media (prefers-reduced-motion:reduce){.rowfield .rfp.new,.rowfield .rfinc{animation:none}}
+@media (max-width:560px){#tbf .rowfield.c2r.crowd .rfside.foes{flex-direction:column;gap:3px}
+  #tbf .rowfield.c2r.crowd .rfrow.back{order:0;border-left:0;padding-left:0}
+  #tbf .rowfield.c2r.crowd .rfrow.front{order:1;border-top:1px dashed #3a3f46;padding-top:3px}
+  #tbf .rowfield.c2r.crowd .rfrow{flex:0 0 auto}
+  #tbf .rowfield.c2r.crowd .rfrow .rfp{flex:1 1 0;min-width:44px}}
 </style>
 <script src="gameicons.js"></script>
 <script src="pausemenu.js"></script>
