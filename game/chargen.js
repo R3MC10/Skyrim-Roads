@@ -9,6 +9,8 @@
      CHARGEN.open({ mode: "barber" | "mirror", save, cost, onDone(app), onCancel(), toast(text) })
      CHARGEN.open({ mode: "remake", save, onDone({ name, race, app }), onKeep(), toast(text) }): [remake] "Make your hero anew" (remake.js):
        Race + every look tab, your name (editable), "Keep as is" / "Done"; no Cancel, no Escape: it's shown once per hero
+     CHARGEN.open({ fromIntro: true, onDone(out), onCancel(), toast(text) }): [chargenstart] the full creator mid-intro (like
+       Skyrim's cart → Helgen); out is what create()'s onBegin gets ({ name, race, app, stone, avatar, diff, origin, calling, custom })
      CHARGEN.barberRow(s) · CHARGEN.mirrorRow(s) → HTML rows for the inn / house panels (data-act="barber" / "mirror") */
 const CHARGEN = (() => {
   const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -121,7 +123,7 @@ const CHARGEN = (() => {
   const raceFace = (id) => { const f = HEROART.portrait({ race: id, id: "preview-" + id }, 52); return typeof BUSTART !== "undefined" ? BUSTART.pick(id, f) : f; };
   function raceTab() {
     const r = D.RACES[st.race], ab = RACEFX.ability(st.race), pw = typeof POWERS !== "undefined" && POWERS.RACE ? POWERS.RACE[st.race] : null;
-    return `<div class="rgrid cgraces bustgrid">${Object.entries(D.RACES).map(([id, x]) => `<button class="rpick ${id === st.race ? "on" : ""}" data-race="${id}" aria-pressed="${id === st.race}">${raceFace(id)}<span>${esc(x.name)}</span></button>`).join("")}</div>
+    return `${presetStrip()}<div class="rgrid cgraces bustgrid">${Object.entries(D.RACES).map(([id, x]) => `<button class="rpick ${id === st.race ? "on" : ""}" data-race="${id}" aria-pressed="${id === st.race}">${raceFace(id)}<span>${esc(x.name)}</span></button>`).join("")}</div>
       <div class="rshow cgcard"><div class="rfig heroprev cgbust">${typeof AVATAR !== "undefined" ? AVATAR.hero(heroNow(), HEROART.figure({ look: lookNow(true) }, 120, 165)) : HEROART.figure({ look: lookNow(true) }, 120, 165)}</div>
         <div class="rtxt"><h3>${esc(r.name)}</h3><p class="sub">${esc(L(RACEFX.lore(st.race)))}</p>
           <h4>${esc(L("Starting skills"))}</h4>
@@ -131,6 +133,20 @@ const CHARGEN = (() => {
           <h4>${esc(L("Born with"))}</h4>
           <p class="rpow"><span class="cgab" aria-hidden="true">✦</span><span><b>${esc(L(ab.name))}</b> · ${esc(L(ab.desc))}</span></p></div></div>
       ${typeof AVATAR !== "undefined" ? `<h4 class="cgavh">${esc(L("Portrait"))}</h4><p class="sub">${esc(L("The face friends see next to your name. You can change it later on your Character page."))}</p>${AVATAR.grid(heroNow(), st.avatar, st.avAll)}` : ""}`;
+  }
+  /* [chargenstart] Quick start: ready-made heroes (CGORIGIN.PRESETS). One tap sets race, look, origin, calling and stone,
+     then jumps to Finish so only the name is left */
+  function presetStrip() {
+    if (st.mode !== "create" || !HAS_ORIGINS() || !(CGORIGIN.PRESETS || []).length) return "";
+    return `<div class="cgquick"><h4>${esc(L("Quick start"))}</h4><p class="sub">${esc(L("Want to play right away? Pick a ready-made hero, then give them a name."))}</p>
+      <div class="cgpres">${CGORIGIN.PRESETS.map((p) => `<button class="cgpre" data-preset="${p.id}"><span class="cgci" aria-hidden="true">${(CGORIGIN.CALLINGS[p.calling] || {}).icon || ""}</span><b>${esc(L(p.name))}</b><span>${esc(L((CGORIGIN.ORIGINS[p.origin] || {}).name || ""))}</span></button>`).join("")}</div>
+      <h4>${esc(L("Or make your own"))}</h4></div>`;
+  }
+  function usePreset(id) {
+    const p = (CGORIGIN.PRESETS || []).find((x) => x.id === id); if (!p) return;
+    change(() => { st.race = p.race; st.app = APPEAR.fromSeed("cg-" + p.id, p.race, p.sx === "f"); st.origin = p.origin; st.calling = p.calling; st.stone = p.stone || ""; });
+    setTab("start", true);
+    try { st.root.querySelector("#" + nmId())?.focus(); } catch { /* no name box */ }
   }
   /* [avatars] the hero being made, for the portrait (avatar.js) */
   const heroNow = () => ({ race: st.race, app: st.app, avatar: st.avatar, id: "cg-" + (st.save?.id || "new") });
@@ -166,7 +182,8 @@ const CHARGEN = (() => {
         ${id && typeof UIART !== "undefined" ? UIART.stone(id, 40) : `<span class="cgnone" aria-hidden="true">·</span>`}<b>${esc(L(id ? S0[id][0] : "No stone yet"))}</b><span>${esc(L(id ? S0[id][1] : "Choose one later on the road."))}</span></button>`).join("")}</div>
       ${typeof DIFF !== "undefined" && st.mode === "create" ? DIFF.chooserHTML(st.diff, (t, w) => L(t, null, w)) : ""}
       <h4>${esc(L("Where you begin"))}</h4>
-      <p>${esc(L("You begin in Riverwood, a quiet village on the road south of Whiterun."))}</p>
+      <p>${esc(L(st.intro ? "Your story goes on from here. First, get out alive." : "You begin in Riverwood, a quiet village on the road south of Whiterun."))}</p>
+      <p class="sub">${esc(L("You start in prisoner rags with nothing in your hands. The things from your past come back to you soon."))}</p>
       <ul class="cgsum ${HAS_ORIGINS() ? "cgsumold" : ""}"><li><b>${esc(raceName(st.race))}</b> · ${esc(L(ab.name))} · ${esc(D.RACES[st.race].power)}</li><li>${APPEAR.describe(st.app, st.race).map(([w, x]) => esc(L(x, null, w))).join(" · ")}</li>${st.stone ? `<li>${esc(L(S0[st.stone][0]))}</li>` : ""}</ul>
       ${st.o.startExtra ? st.o.startExtra() : ""}`;
   }
@@ -244,7 +261,7 @@ const CHARGEN = (() => {
         </div>
       </div>
       <div class="cgside">
-        <div class="cghead"><div><h2>${esc(title)}</h2><p class="sub">${esc(sub)}</p></div>${create ? `<button class="btn sm" id="toTitle">${esc(L("Back to the main menu"))}</button>` : ""}</div>
+        <div class="cghead"><div><h2>${esc(title)}</h2><p class="sub">${esc(sub)}</p></div>${create && (!st.intro || st.o.onBack) ? `<button class="btn sm" id="toTitle">${esc(L("Back to the main menu"))}</button>` : ""}</div>
         <div class="cgsex" role="radiogroup" aria-labelledby="cgl-sex"></div>
         <div class="cgtabs" role="tablist" aria-label="${esc(L("Character creation"))}"></div>
         <div class="cgpanel" role="tabpanel" tabindex="-1"></div>
@@ -397,6 +414,7 @@ const CHARGEN = (() => {
   function onClick(e) {
     const b = e.target.closest("button"); if (!b || b.disabled || !st) return;
     if (b.dataset.race) return setRace(b.dataset.race);
+    if (b.dataset.preset && HAS_ORIGINS()) return usePreset(b.dataset.preset);   // [chargenstart]
     if (b.dataset.origin && HAS_ORIGINS()) return change(() => { st.origin = b.dataset.origin; });   // [chargenbg3]
     if (b.dataset.calling && HAS_ORIGINS()) return change(() => { st.calling = b.dataset.calling; });
     if (b.dataset.sk && HAS_ORIGINS()) return change(() => { const k = b.dataset.sk, l = st.custom.filter((x) => x !== k); if (l.length === st.custom.length) { if (l.length >= CGORIGIN.CUSTOM_N) l.shift(); l.push(k); } st.custom = l; });
@@ -496,6 +514,18 @@ const CHARGEN = (() => {
   /* the barber or the mirror: a full-screen layer over the game */
   function open(o = {}) {
     stop(); document.querySelector(".cg-over")?.remove();
+    if (o.fromIntro) {   // [chargenstart] mid-intro, like Skyrim: the whole creator as a layer over the intro scene; onDone gets what onBegin gets
+      const io = Object.assign({}, o, {
+        onBegin: (out) => { document.querySelector(".cg-over")?.remove(); st = null; o.onDone?.(out); },
+        onBack: o.onCancel ? () => { stop(); document.querySelector(".cg-over")?.remove(); st = null; o.onCancel(); } : null,
+      });
+      st = fresh("create", io); st.intro = true;
+      const wrap = document.createElement("div"); wrap.className = "cg-over cg-intro"; wrap.innerHTML = skeleton();
+      document.body.appendChild(wrap);
+      mount(wrap.querySelector(".cg"));
+      wrap.querySelector(".cgtab.on")?.focus();
+      return st;
+    }
     const mode = o.mode === "barber" ? "barber" : o.mode === "remake" ? "remake" : "mirror";
     st = fresh(mode, o);
     const wrap = document.createElement("div"); wrap.className = "cg-over"; wrap.innerHTML = skeleton();

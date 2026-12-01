@@ -64,5 +64,27 @@ ok(JSON.stringify(CGORIGIN.cleanCustom(["Archery", "Archery", "Nope", "Sneak", "
 { const s = CGORIGIN.apply(G.newSave("t", "T", "nord"), { origin: "stormcloak", calling: "warrior" }), top = CGORIGIN.summary(s, 3); ok(top[0][0] === "Two-Handed" && top[0][1] === 30, "summary top " + JSON.stringify(top)); }
 // the scene draws every kind (fake canvas) without throwing
 for (const k of CGSCENE.KINDS) { const c = document.createElement("canvas"); c.isConnected = true; c.getBoundingClientRect = () => ({ width: 400, height: 300 }); ok(CGSCENE.draw(c, k, { t: 1, par: 0.3, banner: "#2d4a78", vis: 0.6 }) === true, "scene draws " + k); ok(typeof CGSCENE.thumb(k) === "string", "thumb " + k); }
+// [chargenstart] prisoner start: rags only, belongings packed, handed back whole and worn again
+for (const oid of CGORIGIN.ORDER) for (const cid of ["warrior", "mage", "ranger"]) {
+  const ref = CGORIGIN.apply(G.newSave("k", "Tess", "nord"), { origin: oid, calling: cid });
+  const s = CGORIGIN.apply(G.newSave("k", "Tess", "nord"), { origin: oid, calling: cid }); s.location = "Riverwood";
+  const gold = s.gold, nInv = s.inv.reduce((a, r) => a + (r.qty || 1), 0), wornRef = JSON.stringify(Object.entries(ref.loadouts.Main.equipment).map(([k, id]) => [k, ref.inv.find((x) => x.id === id)?.item]).sort());
+  CGORIGIN.prison(s);
+  const eq = s.loadouts.Main.equipment;
+  ok(s.gold === 0 && s.inv.length === 1 && s.inv[0].item === "prisoner_rags" && Object.keys(eq).length === 1 && s.inv.find((x) => x.id === eq.chest)?.item === "prisoner_rags", "prisoner start in rags " + oid + "/" + cid);
+  ok(!CGORIGIN.kitDue(s), "kit not due at the start " + oid);
+  const back = JSON.parse(JSON.stringify(s)); ok(back.startKit && back.startKit.gold === gold, "kit saved " + oid);
+  s.location = "Whiterun"; ok(CGORIGIN.kitDue(s), "kit due elsewhere " + oid);
+  const r = CGORIGIN.giveKit(s); ok(r && !s.startKit && s.gold === gold, "gold back " + oid);
+  ok(s.inv.reduce((a, x) => a + (x.qty || 1), 0) === nInv + 1, "all things back (+rags) " + oid + "/" + cid);
+  const worn = JSON.stringify(Object.entries(s.loadouts.Main.equipment).map(([k, id]) => [k, s.inv.find((x) => x.id === id)?.item]).sort());
+  ok(worn === wornRef, "same gear worn again " + oid + "/" + cid + " " + worn + " vs " + wornRef);
+  ok(CGORIGIN.giveKit(s) === null, "kit only once " + oid);
+}
+{ const s = CGORIGIN.prison(CGORIGIN.apply(G.newSave("k", "T", "nord"), { origin: "hunter", calling: "ranger" })); s.location = "Riverwood"; s.trip = { status: "event" }; ok(CGORIGIN.kitDue(s), "kit due when the road throws something at you"); }
+ok(HEROART.lookOf(CGORIGIN.prison(G.newSave("r", "T", "nord"))), "rags look draws");
+// [chargenstart] presets: real races, origins, callings, stones
+ok(CGORIGIN.PRESETS.length >= 6 && CGORIGIN.PRESETS.length <= 8, "6-8 presets");
+for (const p of CGORIGIN.PRESETS) ok(D.RACES[p.race] && CGORIGIN.ORIGINS[p.origin] && CGORIGIN.CALLINGS[p.calling] && (!p.stone || POWERS.STONES[p.stone]), "preset valid " + p.id);
 console.log("chargen origins ok · " + n + " checks");
 `, c);

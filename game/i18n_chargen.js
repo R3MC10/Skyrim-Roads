@@ -78,6 +78,13 @@ var I18N_CHARGEN = {
     "Barber and face-painter": "Fryzjer i malarz twarzy", "Change your hair, beard, face and warpaint. Your race and name stay.": "Zmień fryzurę, brodę, twarz i barwy wojenne. Rasa i imię zostają.",
     "Sit down": "Usiądź", "Change your look for free.": "Zmień wygląd za darmo.", "The barber wants {g} gold.": "Fryzjer chce {g} sztuk złota.",
     "The barber trims, braids and paints. You look like a new person ({g} gold).": "Fryzjer strzyże, zaplata i maluje. Wyglądasz jak nowo narodzony ({g} zł).",
+    // [chargenstart] quick start, prisoner start, mid-intro
+    "Quick start": "Szybki start", "Or make your own": "Albo stwórz własną postać",
+    "Want to play right away? Pick a ready-made hero, then give them a name.": "Chcesz grać od razu? Wybierz gotowego bohatera i nadaj mu imię.",
+    "Nord warrior": "Nordycki wojownik", "Breton mage": "Bretońska czarodziejka", "Khajiit thief": "Khajiicki złodziej", "Wood Elf ranger": "Leśna elfka tropicielka",
+    "Imperial battlemage": "Cesarski mag bitewny", "Redguard sellsword": "Redgardzka najemniczka", "Orc miner": "Orkowy górnik", "High Elf healer": "Wysoka elfka uzdrowicielka",
+    "Your story goes on from here. First, get out alive.": "Stąd zaczyna się twoja historia. Najpierw wyjdź z tego żywy.",
+    "You start in prisoner rags with nothing in your hands. The things from your past come back to you soon.": "Zaczynasz w więziennych łachmanach, z pustymi rękami. Rzeczy z twojej przeszłości wkrótce do ciebie wrócą.",
 };
 (() => {
   Object.assign(I18N_EXTRA.words, {
@@ -206,3 +213,7 @@ I18N_EXTRA.pat.push(
   [/^You travel from inn to inn with songs and stories\. Bards' College would love to hear you\.$/, () => "Wędrujesz od karczmy do karczmy z pieśniami i opowieściami. Kolegium Bardów chętnie by cię posłuchało."],
   [/^The Temple of Kynareth sent you out to help those on the roads\.$/, () => "Świątynia Kynaret wysłała cię do pomocy podróżnym na szlakach."],
 );
+I18N_EXTRA.words["Prisoner Rags"] = "Więzienne łachmany";
+I18N_EXTRA.words["Your belongings"] = "Twoje rzeczy";
+I18N_EXTRA.words["You got your belongings back: the things you had before you were taken prisoner."] = "Odzyskałeś swoje rzeczy: to, co miałeś, zanim cię pojmano.";
+I18N_EXTRA.pat.push([/^Your belongings are back: (\d+) things? and (\d+) gold\. You're wearing your gear again\.$/, (m) => `Twoje rzeczy wróciły: ${m[1]} ${(typeof I18N !== "undefined" && I18N.plural) ? I18N.plural(+m[1], "rzecz", "rzeczy", "rzeczy") : "rzeczy"} i ${m[2]} sztuk złota. Znów masz na sobie swój ekwipunek.`]);

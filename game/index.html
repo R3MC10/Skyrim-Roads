@@ -6073,6 +6073,16 @@ html[lang=pl] .setrow>span{min-width:0}html[lang=pl] .setrow .seg{flex:0 1 auto;
   #tbf .rowfield.c2r.crowd .rfrow.front{order:1;border-top:1px dashed #3a3f46;padding-top:3px}
   #tbf .rowfield.c2r.crowd .rfrow{flex:0 0 auto}
   #tbf .rowfield.c2r.crowd .rfrow .rfp{flex:1 1 0;min-width:44px}}
+/* [chargenstart] Quick start (ready-made heroes) on the Race step, and the creator as a layer mid-intro */
+.cgquick{margin-bottom:10px}
+.cgpres{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+@media (max-width:520px){.cgpres{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cgpre{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:48px;padding:6px 8px;border-radius:4px;border:1px solid rgba(226,187,100,.28);background:rgba(20,16,10,.55);color:#f3e7c4;text-align:left;cursor:pointer}
+.cgpre b{font-family:"Cinzel",serif;font-size:.78rem;line-height:1.15}
+.cgpre span:last-child{font-size:.7rem;opacity:.75}
+.cgpre .cgci{color:var(--gold);font-family:"Segoe UI Symbol","Noto Sans Symbols 2",sans-serif}
+.cgpre:hover,.cgpre:focus-visible{border-color:var(--gold)}
+.cg-over.cg-intro{z-index:60}
 </style>
 <script src="vrand.js"></script>
 <script src="arttodo.js"></script>

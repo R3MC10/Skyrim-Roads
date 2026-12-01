@@ -129,5 +129,55 @@ const CGORIGIN = (() => {
   }
   /* what an origin or calling adds, as short lines for the cards */
   function gearLines(ori, nm = (id, en) => en) { return ori.items.map(([item, qty]) => (D.ITEMS[item] ? (qty > 1 ? qty + "× " : "") + nm(item, D.ITEMS[item].name) : "")).filter(Boolean); }
-  return { cardArt, ORDER, ORIGINS, CORDER, CALLINGS, CUSTOM_N, has, okCalling, apply, preview, summary, skillsOf, cleanCustom, gearLines };
+  /* [chargenstart] Remigiusz: every new hero starts as a prisoner, in rags, with nothing in hand (like Skyrim). What the
+     origin and calling give you (gear, gold) is packed into s.startKit and handed back later: by the escape intro when
+     it ends (CGORIGIN.giveKit), or, while there is no intro, the first time you reach another place or meet trouble on
+     the road (CGORIGIN.kitDue → ui.js). */
+  if (typeof D !== "undefined" && D.ITEMS && !D.ITEMS.prisoner_rags)
+    D.ITEMS.prisoner_rags = { name: "Prisoner Rags", slot: "chest", type: "cloth", armor: 1, weight: 1, value: 1 };
+  if (typeof ARTTODO !== "undefined")
+    ARTTODO.add("rig-rags", { size: "rig part sheet like rig-nordm-leather-* (11 parts, m and f)", file: "rig-nordm-rags-*.webp, rig-nordf-rags-*.webp", what: "Prisoner rags: torn, dirty roughspun tunic and trousers, bare feet with footwraps, rope belt", where: "chargen_origins.js (every new hero starts in these; drawn as plain linen for now)" });
+  function prison(s) {
+    if (!s || !Array.isArray(s.inv)) return s;
+    const eq = eqOf(s), worn = {};
+    for (const [slot, id] of Object.entries(eq)) { const r = s.inv.find((x) => x.id === id); if (r) worn[slot] = r.item; }
+    const items = s.inv.filter((r) => r.item !== "prisoner_rags").map((r) => [r.item, r.qty || 1]);
+    s.startKit = { items, worn, gold: s.gold || 0, where: s.location || null, at: Date.now() };
+    s.inv = []; s.gold = 0;
+    for (const k of Object.keys(eq)) delete eq[k];
+    const id = G.give(s, "prisoner_rags", 1); eq.chest = id;
+    return s;
+  }
+  function giveKit(s, why) {
+    const k = s && s.startKit; if (!k) return null;
+    delete s.startKit;
+    const eq = eqOf(s), got = [];
+    for (const [item, qty] of k.items) { if (!D.ITEMS[item]) continue; const id = G.give(s, item, qty); got.push(item);
+      for (const [slot, it] of Object.entries(k.worn)) if (it === item && !eq[slot]) eq[slot] = id; }
+    if (got.length && eq.chest && s.inv.find((r) => r.id === eq.chest)?.item === "prisoner_rags" && k.worn.chest) {
+      const r = s.inv.find((x) => x.item === k.worn.chest); if (r) eq.chest = r.id;
+    }
+    s.gold = (s.gold || 0) + (k.gold || 0);
+    if (s.journal) s.journal.unshift({ t: Date.now(), text: why || "You got your belongings back." });
+    return { items: got.length, gold: k.gold || 0 };
+  }
+  /* no intro module yet: hand the kit back once you've left the place you started (or a road event finds you) */
+  function kitDue(s) {
+    if (!s || !s.startKit) return false;
+    if (typeof INTRO !== "undefined" && INTRO.active && INTRO.active(s)) return false;
+    if (s.trip && s.trip.status === "event") return true;
+    return !!(s.location && s.location !== s.startKit.where);
+  }
+  /* [chargenstart] ready-made heroes for players who want to play right away: one tap, then just a name */
+  const PRESETS = [
+    { id: "p_nord", name: "Nord warrior", race: "nord", sx: "m", origin: "stormcloak", calling: "warrior", stone: "warrior" },
+    { id: "p_breton", name: "Breton mage", race: "breton", sx: "f", origin: "college", calling: "mage", stone: "mage" },
+    { id: "p_khajiit", name: "Khajiit thief", race: "khajiit", sx: "m", origin: "cutpurse", calling: "thief", stone: "thief" },
+    { id: "p_bosmer", name: "Wood Elf ranger", race: "bosmer", sx: "f", origin: "hunter", calling: "ranger", stone: "thief" },
+    { id: "p_imperial", name: "Imperial battlemage", race: "imperial", sx: "m", origin: "legion", calling: "battlemage", stone: "mage" },
+    { id: "p_redguard", name: "Redguard sellsword", race: "redguard", sx: "f", origin: "prisoner", calling: "warrior", stone: "warrior" },
+    { id: "p_orc", name: "Orc miner", race: "orc", sx: "m", origin: "miner", calling: "warrior", stone: "warrior" },
+    { id: "p_altmer", name: "High Elf healer", race: "altmer", sx: "f", origin: "acolyte", calling: "mage", stone: "mage" },
+  ].filter((p) => typeof D === "undefined" || !D.RACES || D.RACES[p.race]);
+  return { prison, giveKit, kitDue, PRESETS, cardArt, ORDER, ORIGINS, CORDER, CALLINGS, CUSTOM_N, has, okCalling, apply, preview, summary, skillsOf, cleanCustom, gearLines };
 })();
