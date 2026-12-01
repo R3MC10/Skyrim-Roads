@@ -221,7 +221,7 @@ const MGGAMES = (() => {
   /* fists: a left-right combo; tap the side that lights up, on time */
   MINIGAME.register("fist", (host, g, o, w, K) => {
     const P = pow(g), n = P ? 4 : 3, win = (P ? 380 : 460) * Math.min(1.3, w), start = 300;
-    const seq = Array.from({ length: n }, (_, i) => (i === 0 ? Math.random() < 0.5 : Math.random() < 0.6 ? !0 : !1) ? "L" : "R");
+    const seq = Array.from({ length: n }, (_, i) => (i === 0 ? (typeof VRAND==="function"?VRAND():Math.random()) < 0.5 : (typeof VRAND==="function"?VRAND():Math.random()) < 0.6 ? !0 : !1) ? "L" : "R");
     return game(host, g, o, w, K, {
       hint: "Tap left or right as each side lights up",
       limit: start + n * win + 300,
@@ -366,7 +366,7 @@ const MGGAMES = (() => {
   });
   /* Alteration: turn the ward's three pieces until they lock (tap a piece to turn it) */
   MINIGAME.register("alteration", (host, g, o, w, K) => {
-    const limit = 3000 * Math.min(1.6, w), offs = [1 + Math.floor(Math.random() * 2), 1 + Math.floor(Math.random() * 2), 1];
+    const limit = 3000 * Math.min(1.6, w), offs = [1 + Math.floor((typeof VRAND==="function"?VRAND():Math.random()) * 2), 1 + Math.floor((typeof VRAND==="function"?VRAND():Math.random()) * 2), 1];
     const seg = (i) => { const a0 = (i * 120 - 90 + 8) * Math.PI / 180, a1 = ((i + 1) * 120 - 90 - 8) * Math.PI / 180, r = 30; const am = ((i * 120 - 90 + 60) * Math.PI) / 180; return `M${R(50 + r * Math.cos(a0))} ${R(50 + r * Math.sin(a0))}A${r} ${r} 0 0 1 ${R(50 + r * Math.cos(a1))} ${R(50 + r * Math.sin(a1))}M${R(50 + r * Math.cos(am))} ${R(50 + r * Math.sin(am))}L${R(50 + 42 * Math.cos(am))} ${R(50 + 42 * Math.sin(am))}`; };
     const dot = (i) => { const am = ((i * 120 - 90 + 60) * Math.PI) / 180; return `<circle class="mgx-lock" cx="${R(50 + 44 * Math.cos(am))}" cy="${R(50 + 44 * Math.sin(am))}" r="3.5"/>`; };
     return game(host, g, o, w, K, {
