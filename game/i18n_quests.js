@@ -118,7 +118,9 @@
     "Old treasure map": "Stara mapa skarbu", "Torn map piece": "Podarty kawałek mapy",
     "a barrow of the old Nords": "kurhanu dawnych Nordów", "the bones of a dragon's roost": "kości na smoczym legowisku",
     // ---- Solstheim (solstheim.js, solworld.js)
-    "the Northern Maiden": "Północna Panna", "A bent dragon": "Ujarzmiony smok", "Bend Will": "Zgięcie woli", "temple of Miraak": "świątynia Miraaka",
+    "the Northern Maiden": "Północna Panna", "A bent dragon": "Ujarzmiony smok", "Bend Will": "Nagięcie Woli", "temple of Miraak": "świątynia Miraaka",
+    "Earth Stone": "Kamień Ziemi", "Wind Stone": "Kamień Wiatru", "Water Stone": "Kamień Wody", "Sun Stone": "Kamień Słońca", "Tree Stone": "Kamień Drzewa", "Beast Stone": "Kamień Bestii",
+    "☆ Track": "☆ Śledź",
     "Skaal creek": "Strumień Skaalów", "Sail": "Płyń", "Chitin & bonemold": "Chityna i kościana forma",
     "Staggers the foe / turns a beast or person to your side for a while / bends even a dragon to your will.":
       "Ogłusza wroga / na jakiś czas przeciąga zwierzę lub człowieka na twoją stronę / nagina nawet smoka do twojej woli.",
@@ -226,6 +228,7 @@
     ["{0} check: {1}% chance (a bounty if you're seen)", "test: {0}, {1}% szans (nagroda za głowę, jeśli cię zobaczą)"],
     ["{0} check: {1}% chance", "test: {0}, {1}% szans"],
     ["lie low {0} more min", "przyczaj się jeszcze {0} min"],
+    ["the title “{0}”", "tytuł „{0}”"],
     ["Pays {0} gold.", "Płaci {0} złota."], ["{0} check: {1}%.", "Test: {0}, {1}%."],
     // npctasks.js / rumours.js
     ["Someone at {0}", "Ktoś w: {0}"], ["{0}, the innkeeper", "{0}, karczmarz"],
@@ -275,12 +278,16 @@
     // solstheim.js
     ["How the Skaal mine stalhrim. Needs Smithing {0}.", "Jak Skaalowie wydobywają stalhrim. Wymaga Kowalstwa {0}."],
     ["Sail to {0}", "Płyń do: {0}"], [" Sail to {0}", " Płyń do: {0}"],
-    ["{0} Bend Will: the dragon bows its head and turns on its own kind", "{0} Zgięcie woli: smok pochyla łeb i zwraca się przeciw swoim"],
+    ["{0} Bend Will: the dragon bows its head and turns on its own kind", "{0} Nagięcie Woli: smok pochyla łeb i zwraca się przeciw swoim"],
     // treasure.js (English source of the Polish lines the module adds itself)
     ["It lies {0} of {1}, {2} away.", "Leży {0} od {1}, {2} stąd."],
     // heists.js
     ["Corruption in {0}", "Korupcja: {0}"],
   ];
+  // reward lines in the Journal say: the title “Harbinger of the Companions”
+  for (const t of ["Harbinger of the Companions", "Arch-Mage of the College", "Guild Master of the Thieves Guild", "Listener of the Dark Brotherhood", "Legate of the Imperial Legion", "Dragonborn of Solstheim"])
+    EX[`the title “${t}”`] = `tytuł „${EX[t]}”`;
+  for (const [t, pl] of [["Stormblade", "Ostrze Burzy"], ["Hero of the Dawnguard", "Bohater Straży Świtu"], ["Lord of Volkihar", "Pan Volkihar"]]) EX[`the title “${t}”`] = `tytuł „${pl}”`;
   Object.assign(I18N_STORY.ex, EX);
   I18N_STORY.pats.push(...PATS);
 })();
