@@ -14,7 +14,7 @@ const DUNFX = (() => {
   const kind = (theme) => KIND[theme] || "dust";
   const live = new Set();
   let raf = 0, last = 0;
-  const rand = (a, b) => a + Math.random() * (b - a);
+  const rand = (a, b) => a + (typeof VRAND==="function"?VRAND():Math.random()) * (b - a);
 
   function spawn(L, k, w, h, fresh) {
     if (k === "drip") return { k, x: rand(0.06, 0.94) * w, y: fresh ? rand(-0.1, 0.5) * h : rand(-0.12, 0) * h, vy: rand(0.35, 0.6) * h, len: rand(5, 11), floor: rand(0.78, 0.97) * h, a: rand(0.45, 0.8) };

@@ -28,7 +28,7 @@ const COMBATFX = (() => {
     if (foeK === "wisp" || foeK === "atronach") return "fade";
     const el = b.el || (["fire", "frost", "shock"].includes(b.fx) ? b.fx : null);
     const melee = !!opt.melee, wt = b.wt || opt.wt;
-    const goreOn = opt.gore ?? gore(), rnd = opt.rnd || Math.random;
+    const goreOn = opt.gore ?? gore(), rnd = opt.rnd || (typeof VRAND==="function"?VRAND:Math.random);
     if (melee && EDGED.has(wt) && goreOn && !HEADLESS.has(foeK) && opt.person) {   // people (and the walking dead) only: a beast's head isn't on top
       if (b.crit || b.power || b.sneak || rnd() < 0.4) return "decap";
     }
