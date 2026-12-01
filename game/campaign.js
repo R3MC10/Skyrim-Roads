@@ -113,7 +113,7 @@ const CAMPAIGN = (() => {
     return offers(s).map((id) => {
       const t = TRAINERS[id];
       return { key: "lesson:" + id, title: `Lesson: ${t.name}`, giver: t.giver, from: t.town, objective: t.stage.title, text: t.stage.text,
-        reward: lessonReward(t), place: t.town, tab: "misc", act: { label: "Start lesson", run: (S) => startTrainer(S, id) } };
+        reward: lessonReward(t), place: t.town, tab: "misc", offer: true, act: { label: "Start lesson", run: (S) => startTrainer(S, id) } };
     });
   }
   function lessonReward(t) {
@@ -187,6 +187,10 @@ const CAMPAIGN = (() => {
     lastS = s;
     const on = journalNew(s);
     for (const q of JSEL) for (const el of document.querySelectorAll(q)) el.classList.toggle("cg-jnew", on);
+    if (isNew(s) && !s.flk.tracked) setTimeout(() => pointTrack(s), 60);   // the Journal panel is drawn right after this
+    else for (const b of document.querySelectorAll(".cg-pointme")) b.classList.remove("cg-pointme");
+  }
+  function pointTrack(s) {
     if (isNew(s) && !s.flk.tracked) {
       const b = document.querySelector('[data-act="qtrack"]:not(.on)') || document.querySelector('[data-act="qtrack"]');
       if (b) { b.classList.add("cg-pointme"); if (!b.dataset.cghint) b.dataset.cghint = typeof I18N !== "undefined" && I18N.t ? I18N.t("Tap to follow this quest") : "Tap to follow this quest"; }

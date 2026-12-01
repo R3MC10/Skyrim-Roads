@@ -3,6 +3,14 @@
    one-time "What's new" popup keys on. */
 const PATCHNOTES = (() => {
   const LIST = [
+    { id: "b409-campaign", build: 409, date: "1 Dec 2026", title: "A campaign that teaches everything", items: [
+      "New heroes start simple: Items, the Journal and the Map. Everything else opens as the story gets there, with a short card and a glowing button showing where it is.",
+      "Each step of the main quest teaches one new thing: gathering on the way to Bleak Falls Barrow, magic from Farengar, shouts at the first dragon, Lydia and horses when you become Thane, proper dungeons at Ustengrav, enchanting with Delphine.",
+      "Optional lessons from trainers in the Journal: the forge, alchemy, magic, locks and sneaking, gathering, horses and playing in a party. Starting one opens that part of the game right away, finishing it gives a small reward.",
+      "The Journal glows when something new is in it, and the first time you track a quest you get 25 gold.",
+      "In a party, story quests you all have active move on together when the leader finishes a step.",
+      "Old characters see everything as before. Veterans can open everything for a new hero in Settings → Show all features.",
+    ] },
     { id: "b407-plnames", build: 407, date: "1 Dec 2026", title: "Polish: real Skyrim names", items: [
       "In Polish, towns, holds, dungeons and landmarks now use the official Polish Skyrim names: Biała Grań, Samotnia, Wichrowy Tron, Rzeczna Puszcza, Markart, Falkret, Kurhan pod Urwiskiem and the rest.",
       "Items, weapons, armour, ingredients, foes, perks, spells and shouts have Polish names too, also the official ones where Skyrim has them.",
