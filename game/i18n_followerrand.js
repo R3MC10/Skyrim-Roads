@@ -41,8 +41,8 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
       "Nowa zakładka Sprawunki: wyślij towarzysza do ostatniego miasta, w którym byłeś, żeby sprzedał plecak, kupił rzeczy z listy (mikstury, strzały, jedzenie, składniki, materiały), zostawił rzeczy w skrzyni w twoim domu albo poszukał płatnej roboty.",
     "Errands take real time (3 to 25 minutes, quicker if you have a horse). Meanwhile your follower isn't with you and doesn't fight. Recall them early if you need them. You get a note when they're back, even if the game was closed.":
       "Sprawunki trwają naprawdę (od 3 do 25 minut, szybciej, jeśli masz konia). W tym czasie towarzysza nie ma przy tobie i nie walczy. Możesz go wcześniej odwołać. Gdy wróci, dostaniesz wiadomość, nawet jeśli gra była zamknięta.",
-    "Merchants only have so much gold, stolen things need a fence (a thief follower helps), and a job gone wrong brings them back knocked down, never dead. New Speech perk: Trusted Agent.":
-      "Kupcy mają ograniczone złoto, kradzione rzeczy wymagają pasera (pomaga towarzysz-złodziej), a nieudana robota kończy się tym, że wraca powalony, nigdy martwy. Nowy atut Retoryki: Zaufany posłaniec.",
+    "Merchants only have so much gold, stolen things need a fence (a thief follower helps), and a job gone wrong brings them back knocked down, never dead. New Mercantile perk: Trusted Agent.":
+      "Kupcy mają ograniczone złoto, kradzione rzeczy wymagają pasera (pomaga towarzysz-złodziej), a nieudana robota kończy się tym, że wraca powalony, nigdy martwy. Nowy atut Handlu: Zaufany posłaniec.",
   };
   for (const [k, v] of Object.entries(WORDS)) if (!(k in I18N_EXTRA.words)) I18N_EXTRA.words[k] = v;
   const P = I18N_EXTRA.pat;

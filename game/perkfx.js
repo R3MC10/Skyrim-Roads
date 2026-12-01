@@ -390,7 +390,7 @@ const PFX = (() => {
     [ "Blocking", "spell_breaker", "Spellbreaker", 1, [40], ["shield_wall"], "When you break a foe's channelled spell (a bash, a shock spell, a stun or a stagger), it also staggers. [OURS]", [["rowint", 1, {}]]],
     [ "Archery", "through_the_gap", "Through the Gap", 1, [40], ["overdraw"], "Your arrows and direct spells slip past a Shieldwarden's Cover: they always hit the foe you aim at. [OURS]", [["nocover", 1, {}]]],
     // [errands] your follower's backpack and errands (followerrand.js)
-    [ "Speechcraft", "trusted_agent", "Trusted Agent", 1, [30], ["silver_tongue"], "Your follower runs errands 25% quicker and gets 10% better prices when they sell or shop for you. [OURS]", [["errand", 0.25, {}], ["errandprice", 0.1, {}]]],
+    [ "Mercantile", "trusted_agent", "Trusted Agent", 1, [30], ["haggling"], "Your follower runs errands 25% quicker and gets 10% better prices when they sell or shop for you. [OURS]", [["errand", 0.25, {}], ["errandprice", 0.1, {}]]],
     [ "Smithing", "cm_mark", "Master's Mark", 1, [35], ["steel_smithing"], "Towns trust your maker's mark: orders for crafted goods you finish give the company half again the materials, and a better chance of an extra item. [OURS]", [["cmcraft", 0.5, {}]]],
   ];
   const FX = {};

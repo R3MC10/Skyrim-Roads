@@ -20,7 +20,7 @@
      the Trusted Agent perk 25% quicker. While they're away they're not with you: no fights, no carrying, nobody to hire
      in their place (they come back to you). Recall brings them back early: before they reach the town nothing is done;
      during a job, they're paid for the part they did. Times are plain timestamps, so a closed game catches up.
-   - PERK: Speechcraft "Trusted Agent" (perkfx.js: errand 25% faster, errand prices +10%).
+   - PERK: Mercantile "Trusted Agent" (perkfx.js: errand 25% faster, errand prices +10%).
    Gold always goes to you, even in a party (your follower is yours alone). */
 const FERRAND = (() => {
   const E = (x) => String(x ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));

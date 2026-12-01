@@ -11,7 +11,7 @@ const SKY = (() => {
   const TODS = ["dawn", "day", "dusk", "night"], SEASONS = ["winter", "spring", "summer", "autumn"];
   const COLD_HOLDS = ["Winterhold", "The Pale", "Eastmarch"];
   const hash = (str) => { let x = 2166136261; for (const c of String(str)) x = Math.imul(x ^ c.charCodeAt(0), 16777619) >>> 0; return x / 4294967296; };
-  const seeded = (s) => (typeof ART !== "undefined" ? ART.seeded(s) : () => Math.random());
+  const seeded = (s) => (typeof ART !== "undefined" ? ART.seeded(s) : () => (typeof VRAND==="function"?VRAND():(typeof VRAND==="function"?VRAND():Math.random())));
   const WIND = { clear: 0.2, cloudy: 0.35, fog: 0.05, rain: 0.5, storm: 0.9, snow: 0.4, blizzard: 1, ashstorm: 0.9 };
 
   function todOf(hour) { return hour >= 20 || hour < 5 ? "night" : hour < 8 ? "dawn" : hour < 18 ? "day" : "dusk"; }
@@ -218,7 +218,7 @@ const SKY = (() => {
           else if (kind === "mist") { p.x += (6 + 8 * p.v) * dt; p.y += Math.sin(tt * 0.3 + p.a) * 2 * dt; }
           else if (kind === "leaf" || kind === "petal") { p.y += 20 * p.v * dt; p.x += (Math.sin(tt + p.a) * 14 + 10) * dt; p.a += dt * 2; }
           else { p.x += Math.sin(tt * 0.7 + p.a) * 10 * dt; p.y += Math.cos(tt * 0.6 + p.a) * 6 * dt; }
-          if (p.y > h) { p.y -= h; p.x = Math.random() * w; } if (p.x < -10) p.x += w + 20; if (p.x > w + 10) p.x -= w + 20;
+          if (p.y > h) { p.y -= h; p.x = (typeof VRAND==="function"?VRAND():Math.random()) * w; } if (p.x < -10) p.x += w + 20; if (p.x > w + 10) p.x -= w + 20;
         }
         g.save();
         // opts.scale(): screen pixels per drawing unit. A small stage blown up to a wide PC window keeps flakes and
@@ -233,7 +233,7 @@ const SKY = (() => {
         else for (const p of parts) { const a = reduce ? 0.8 : 0.4 + 0.6 * Math.abs(Math.sin(tt * 2 + p.a)); g.globalAlpha = a; g.fillStyle = "#eaff9a"; g.beginPath(); g.arc(p.x, p.y, 1.6, 0, 7); g.fill(); }
         g.globalAlpha = 1;
         if (st.weather === "storm" && !reduce) {
-          if (flash <= 0 && Math.random() < dt * 0.35) flash = 1;
+          if (flash <= 0 && (typeof VRAND==="function"?VRAND():Math.random()) < dt * 0.35) flash = 1;
           if (flash > 0) { g.fillStyle = `rgba(235,240,255,${0.35 * flash})`; g.fillRect(0, 0, w, h); flash -= dt * 4; }
         }
         g.restore();
