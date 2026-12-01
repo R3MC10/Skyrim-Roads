@@ -71,3 +71,5 @@ tests/out_fighttips/
 desktop/dist/
 tests/out_glfight/
 __pycache__/
+tests/out_i18n/shots/
+tests/out_i18n/static.json

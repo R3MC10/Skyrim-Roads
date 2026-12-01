@@ -3,6 +3,12 @@
    one-time "What's new" popup keys on. */
 const PATCHNOTES = (() => {
   const LIST = [
+    { id: "b401-polishengine", build: 401, date: "1 Dec 2026", title: "Better Polish, step one", items: [
+      "In Polish the game now knows its numbers: \"1 wilk\", \"3 wilki\", \"5 wilków\" instead of one form for all.",
+      "A woman hero is spoken to as a woman: \"Znalazłaś\", \"Byłaś\", \"Mogłabyś\" instead of the man's form.",
+      "Words drawn straight onto pictures (map names, fight scenes) are swapped to Polish too.",
+      "Behind the scenes: a list of every bit of English still left, so the rest of the game can be translated piece by piece.",
+    ] },
     { id: "b400-mgfps", build: 400, date: "1 Dec 2026", title: "Smooth fight mini-games on phones", items: [
       "The timing mini-games in fights (the sliding bar, the bow's ring, the runes, the stabs and swipes) now run smoothly on phones. Before, the fight behind them kept moving under the dark veil, so the phone had to redraw everything every frame and the mini-game stuttered. Now the fight behind holds still while you play and carries on right where it stopped once you're done.",
       "The mini-games themselves also do less work each frame, and the map under the fight screen is no longer redrawn while you fight. Nothing looks different, and your timing is graded exactly as before.",
