@@ -157,10 +157,12 @@
   }
 
   function showCreate() {
+    if (typeof INTRO !== "undefined" && !showCreate.cold && INTRO.wantCold()) { showCreate.cold = true; app.innerHTML = ""; return void INTRO.coldOpen(() => showCreate()); }   // intro.js: the cart, the dragon, the dark, then the mirror
+    showCreate.cold = false;
     const status = () => `<p class="sub status ${net.mode === "shared" || net.mode === "p2p" ? "live" : ""}" style="margin-top:10px"><i></i>${net.mode === "shared" ? "Shared world: other players will see you on the map." : net.mode === "p2p" ? "One world for everyone with the app: your game is saved on this phone and syncs straight with everyone else's." : APP ? "Offline game: saved on this phone." : "Saved in this browser only (shared saving unavailable here)."}</p>${net.mode === "shared" || net.mode === "p2p" ? "" : onlineBtn().replace('data-act="online"', 'id="online"')}`;
     // [OURS] character creation, Skyrim RaceMenu style (chargen.js)
     CHARGEN.create(app, {
-      toast, startExtra: status,
+      toast, startExtra: () => status() + (typeof INTRO !== "undefined" ? INTRO.optionHTML() : ""),
       afterRender: (root) => { const b = root.querySelector("#online"); if (b) b.onclick = openOnline; },
       onBack: () => { app.innerHTML = ""; showTitle("menu"); },
       onBegin: ({ name, race, app: look, stone, avatar, diff, origin, calling, custom }) => {
@@ -172,9 +174,11 @@
         if (stone && POWERS.STONES[stone]) { S.stone = stone; S.stonePowerAt = 0; }   // the Guardian Stone you picked: its skills improve 20% faster
         if (typeof PATCHNOTES !== "undefined") PATCHNOTES.markSeen();   // a new character starts on the current version
         if (typeof UNLOCKS !== "undefined") UNLOCKS.newHero(S);   // unlocks.js: features open by level; remembers how far this account already got
-        if (!/[?&]notut/.test(location.search) && typeof FIRST30 !== "undefined") { FIRST30.start(S); if (typeof UNLOCKS !== "undefined" && UNLOCKS.skipFirstTrip(S)) FIRST30.skip(S); }   // new characters get the opening quest line (first30.js); a new hero on an account that already got past it goes straight to the main quest (unlocks.js)
         if (typeof CGORIGIN !== "undefined" && CGORIGIN.prison) CGORIGIN.prison(S);   // [chargenstart] you start in prisoner rags; your origin's things come back later (chargen_origins.js)
-        const wantIntro = !/[?&]notut/.test(location.search) && (!navigator.webdriver || /[?&]intro/.test(location.search));
+        const escape = typeof INTRO !== "undefined" && INTRO.wantPlay() && !INTRO.skipPicked();   // intro.js: wake in a cell under Helgen, find your things room by room, get out
+        if (escape) INTRO.begin(S);
+        else if (!/[?&]notut/.test(location.search) && typeof FIRST30 !== "undefined") { FIRST30.start(S); if (typeof UNLOCKS !== "undefined" && UNLOCKS.skipFirstTrip(S)) FIRST30.skip(S); }   // new characters get the opening quest line (first30.js); a new hero on an account that already got past it goes straight to the main quest (unlocks.js)
+        const wantIntro = !escape && !/[?&]notut/.test(location.search) && (!navigator.webdriver || /[?&]intro/.test(location.search));
         if (wantIntro) S.introSeen = true;
         persist(true);
         startGame();
@@ -420,6 +424,7 @@
     if (typeof PERFMODE !== "undefined" && PERFMODE.pref(k, b.dataset.v)) { SOUND.fx("click"); return true; }
     if (typeof BUGBTN !== "undefined" && BUGBTN.pref(k, b.dataset.v)) { SOUND.fx("click"); return true; }   // Help → Bug report button: Show / Hide (bugbtn.js)
     if (typeof GLR !== "undefined" && GLR.pref(k, b.dataset.v)) { SOUND.fx("click"); return true; }   // Performance → Graphics engine GPU / Classic (glrender.js)   // Performance → Battery saver, Show performance (perfmode.js)
+    if (typeof MINIGAME !== "undefined" && MINIGAME.pref && MINIGAME.pref(k, b.dataset.v)) { SOUND.fx("click"); if (S) { try { renderPanel(true); } catch { /* title */ } } return true; }   // Fights → Mini-game controls: Auto / Phone / PC (minigame.js, mg_pc.js)
     if (typeof FIGHTSET !== "undefined" && FIGHTSET.pref(k, b.dataset.v)) { SOUND.fx("click"); return true; }   // Fights → Fight quality, Fight camera, Frame rate (fightset.js)
     if (typeof GORE !== "undefined" && GORE.pref(k, b.dataset.v)) { SOUND.fx("click"); return true; }   // Fights → Blood and gore: Off / Low / Full (gore.js)
     if (typeof FASTQOL !== "undefined" && FASTQOL.pref(k, b.dataset.v)) { SOUND.fx("click"); return true; }   // replay speed, carry on after road events
@@ -784,6 +789,7 @@
     { let gn = $("#gnear"); if (!gn) { gn = document.createElement("div"); gn.id = "gnear"; document.body.appendChild(gn); gn.addEventListener("click", onPanelClick); } }   // "Snowberries in reach: Gather" over the map, on the road too
     Store.watch("raids", (docs) => { raidDocs = docs; });
     if (typeof LEVELUP !== "undefined") LEVELUP.mount({ S: () => S, persist, toast, refresh: () => { bump(); renderPanel(true); if ($("#sky")) renderMenu(); }, publishCard: () => publishCard() });   // levelup.js: skill/level notices, the three pillars
+    if (typeof INTRO !== "undefined") INTRO.mount({ S: () => S, persist: () => persist(true), toast, ui: () => window.__ui });   // the escape intro (intro.js): resumes the room you were in
     if (typeof FIRST30 !== "undefined") FIRST30.mount({ S: () => S, persist, toast, renderPanel, click: onPanelClick, openMenu: (p) => openMenu(p) });   // the opening quest's goal card (first30.js)
     if (typeof ONBOARD !== "undefined") ONBOARD.mount({ S: () => S, persist, toast, renderPanel, click: onPanelClick, party: () => party, invites: () => invites });   // first-time tips (onboard.js)
     if (typeof WORLDEV !== "undefined") WORLDEV.mount({ S: () => S, persist, toast, showFightResult, showMessage, openModal, closeModal, postNews, click: onPanelClick });   // world events (worldevents.js)
@@ -1200,6 +1206,21 @@
   }
   /* what the first-person travel band needs (fptravel.js): route, time, stops on the way, mount, company, sky, heading */
   let fptStops = { key: "", list: [] };
+  /* [road-smooth] the travel band asks this every frame: your spot and how far along you are right now, walked on from the
+     last save the same way the next save will (Terrain.moveAlong at your speed), so the road view and the bar glide.
+     null when you're not walking (stopped, at sea, a fight), or the trip changed. Capped at 2 s past the save. */
+  function fptLive(tr, segs, tot) {
+    const path = tr.path || [];
+    if (tr.boat || !path.length) return null;
+    return () => {
+      if (S.trip !== tr || tr.status !== "travel" || tr.path !== path) return null;
+      const sec = Math.max(0, Math.min(2, G.now() - (tr.lastTick || 0)));
+      const m = sec > 0 ? Terrain.moveAlong(path, tr.idx || 0, [S.x, S.y], sec, G.speed(S) / 60) : { pos: [S.x, S.y], idx: tr.idx || 0 };
+      const i = Math.max(0, Math.min(m.idx, path.length - 1));
+      const done = i >= path.length - 1 ? tot : (segs[i] || 0) + G.pxDist(path[i], m.pos);
+      return { pos: m.pos, idx: i, p: tot > 0 ? Math.max(0, Math.min(1, done / tot)) : null };
+    };
+  }
   function fptInfo(tr, here, ground, pace, mins) {
     const W = G.MAP_W, H = G.MAP_H, brg = (a, b) => (Math.atan2((b[0] - a[0]) * W, -(b[1] - a[1]) * H) * 180 / Math.PI + 360) % 360;
     const path = tr.path || [], idx = Math.max(0, Math.min(tr.idx || 0, path.length - 1));
@@ -1233,6 +1254,7 @@
       sky: typeof SKY !== "undefined" ? SKY.state(here) : null, heading, turn, destBear: tr.dest ? brg(here, tr.dest) : null, look: myLook(),
       company: typeof PARTY !== "undefined" ? PARTY.companions(S, party, others, here, (o) => otherPos(o), MP.NEAR_PX).map((c) => ({ name: c.name, player: !!c.player, follower: !!c.follower, riding: !!c.riding, horse: c.horse || null, look: c.look || null })) : [],
       pets: fptPets(here), pet: S.pet ? (S.pet.name || S.pet.id || "") : "", say, reduce: reduceMotion, pos: here, path, idx, known,
+      live: fptLive(tr, segs, tot),   // [road-smooth] where you are this very frame, between the game's once-a-second saves
       stop: tr.status === "event" && tr.event ? { id: tr.event.id, enc: !!tr.event.enc } : tr.status === "encounter" && tr.encounter ? { foe: tr.encounter.name, kind: tr.encounter.kind, arch: tr.encounter.arch, n: tr.encounter.count || tr.encounter.n || 1 } : null };   // [road-view] who's on the road ahead (diorama.js)   // pos/path: the road view reads the real land, places and bends round you (fpreal.js)   // pos: the road view reads the land around you (fpscene.js)
   }
   function renderTabs() {

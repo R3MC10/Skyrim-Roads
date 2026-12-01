@@ -7,6 +7,22 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b418-intro": ["Nowy początek: ucieczka z Helgen",
+      "Nowe postacie zaczynają teraz od krótkiej opowieści: wóz na zimnej drodze, smok nad Helgen, potem ciemność. Stuknij, żeby przyspieszyć, albo pomiń.",
+      "Budzisz się w celi pod twierdzą w Helgen, w więziennych łachmanach. Torvar, inny więzień, wyprowadza cię komnata po komnacie i walczy u twojego boku.",
+      "Nie masz już na sobie swojego ekwipunku: znajdujesz go po drodze. Broń leży na stojaku, pancerz w skrzyni, reszta w torbie przy wyjściu.",
+      "Każda komnata uczy jednej rzeczy: pierwszej walki (patrz na znak nad głową wroga), zakładania ekwipunku, skradania się obok strażnika, otwierania zamka, starej nordyckiej zagadki z filarami, pierwszego zaklęcia (Płomienie), walki z dwoma naraz i Dziennika.",
+      "Wyjdź na zewnątrz, a otworzy się przed tobą cała mapa Skyrim. Twój następny cel: ostrzec Jarla Białej Grani przed smokiem.",
+      "Postęp zapisuje się w każdej komnacie. Grałeś już? Zaznacz „Pomiń ucieczkę” przy tworzeniu nowej postaci albo stuknij Pomiń ucieczkę w dowolnej chwili."],
+    "b417-roadsmooth": ["Droga płynie",
+      "Podczas podróży malowany widok drogi przesuwa cię teraz płynnie w każdej chwili. Wcześniej wiedział, gdzie jesteś, tylko raz na sekundę, więc przy każdym kroku przyspieszałeś, zwalniałeś i na mgnienie oka stawałeś w miejscu.",
+      "Pasek postępu pod widokiem drogi też wypełnia się płynnie, a nie małymi skokami.",
+      "Nazwy miejsc nad widokiem drogi już nie nachodzą na siebie: gdy dwie są blisko, jedna przesuwa się linijkę wyżej, a jeśli dalej brakuje miejsca, czeka, aż się zrobi. Gdy grasz po polsku, są po polsku."],
+    "b416-mgpc": ["Minigry w walce zrobione pod PC",
+      "Na komputerze każda minigra w walce ma teraz własną wersję na mysz i klawiaturę: prowadzisz mysz po łuku cięcia mieczem, celujesz łukiem w kołyszący się cel i trzymasz lewy przycisk, by naciągnąć cięciwę, wciskasz Q W E R w rytm sztyletu, Spację na każde słowo okrzyku, strzałkę z tej strony, z której leci cios, cyfry, by kreślić runy zaklęć, i nie tylko.",
+      "Małe klawisze pod każdą minigrą pokazują, co wcisnąć. Telefony zostają przy grach dotykowych.",
+      "Obie wersje są tak samo trudne: ten sam czas, te same Idealnie / Dobrze / Pudło, więc mieszane drużyny grają uczciwie.",
+      "Ustawienia → Walki → Sterowanie mini-gier: Auto (z myszką dostajesz wersje na PC), Telefon albo PC."],
     "b415-gathersimple": ["Zbieranie: jedno stuknięcie, prosto na mapie",
       "Wszystko, co można zebrać, widać teraz na mapie świata jako mały obrazek: kępy roślin, żyły rudy w skałach i suche drewno w lasach. Widzisz je, gdy minąłeś je w drodze albo gdy stoisz blisko. Zebrane bledną, aż odrosną.",
       "Stuknij jedno, żeby zobaczyć, co to i jak daleko. Jeśli daleko, Idź tutaj prowadzi prosto do celu. Gdy przy nim stoisz, jedno stuknięcie wystarczy: krótka notka mówi, co dostałeś, bez okienek i menu. Kilka rzeczy w zasięgu? Jedno Zbierz wszystko zabiera wszystko.",
