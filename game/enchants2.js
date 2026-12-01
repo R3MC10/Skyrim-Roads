@@ -15,7 +15,7 @@ const ENCH2 = (() => {
   const J = ENCH.JEWEL_SLOTS || ["ring", "amulet"];
   /* weapon effects: [name, max magnitude, base cost, kind, item-name suffix, what it does ({m} = magnitude), perk class] */
   const WEAPON = {
-    chain_lightning: ["Chain Lightning", 24, 18, "chain", "Storms", "{m} shock damage on a hit, then the bolt jumps back for half that, and 30% of the time jumps once more.", "shock"],
+    chain_lightning: ["Chain Lightning", 24, 18, "chain", "Storms", "{m} shock damage on a hit, then the bolt jumps back for a quarter of that, and 30% of the time jumps once more.", "shock"],
     bloodthirst: ["Bloodthirst", 30, 20, "thirst", "Bloodthirst", "Critical hits heal you for {m}% of the blow, other hits for a quarter of that. The blade also finds a critical 10% of the time by itself.", "rune"],
     numbing: ["Numbing Cold", 20, 16, "numb", "Numbing", "{m} frost damage on a hit. A numbed foe acts later in the turn order for 2 rounds and loses one of its moves (not bosses or dragons; once every 3 rounds).", "frost"],
     wildfire: ["Wildfire", 24, 15, "wild", "Wildfire", "{m} fire damage on a hit and sets them burning. The burn grows hotter every turn it keeps going, up to double.", "fire"],
@@ -121,7 +121,7 @@ const ENCH2 = (() => {
   function hit(f, en, em, ctx = {}) {
     const kind = WEAPON[en.effect][3], s = f.s;
     if (kind === "chain") {
-      let d = em * 1.5, label = " \uE129 chain lightning";
+      let d = em * 1.25, label = " \uE129 chain lightning";
       if (rnd() < 0.3) { d += em * 0.25; label += ", jumps twice"; }
       f.pendingEl = ["shock", em, "weapon"];
       return { dmg: d, label };
