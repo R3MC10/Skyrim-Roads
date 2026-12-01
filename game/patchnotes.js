@@ -2683,12 +2683,12 @@ const PATCHNOTES = (() => {
   ];
   // Coming next: refresh this list whenever you add a patch note that ships one of its lines (or every few builds).
   // NEXT_AT is the build it was last written for; tests/test_comingnext.js fails once it is 4+ builds behind the newest note.
-  const NEXT_AT = 402;
+  const NEXT_AT = 419;
   const NEXT = [
-    "The whole game in Polish, with the official Skyrim names (Biała Grań, Samotnia, Wichrowy Tron)",
-    "A new character creation: a painted scene behind you, a big view of your hero, and backstories to pick from",
-    "Group fights with every enemy on the field at once, each taking its own turn",
+    "Simpler menus: one main menu, search for anything, and less scrolling",
+    "Our own campaign: a long new story with villains who live in the world and remember you",
     "Fewer bugs: a new player's first hour and the mid-game played through and fixed",
+    "The last bits of English in the Polish version translated",
   ];
   const KEY = "rotn_notes_seen";
   const latest = () => LIST[0];
