@@ -416,6 +416,7 @@
     if (typeof ONBOARD !== "undefined" && ONBOARD.pref(k, b.dataset.v)) { SOUND.fx("click"); if (S) { try { renderPanel(true); } catch { /* title */ } } return true; }
     if (typeof PERFMODE !== "undefined" && PERFMODE.pref(k, b.dataset.v)) { SOUND.fx("click"); return true; }
     if (typeof GLR !== "undefined" && GLR.pref(k, b.dataset.v)) { SOUND.fx("click"); return true; }   // Performance → Graphics engine GPU / Classic (glrender.js)   // Performance → Battery saver, Show performance (perfmode.js)
+    if (typeof MINIGAME !== "undefined" && MINIGAME.pref && MINIGAME.pref(k, b.dataset.v)) { SOUND.fx("click"); if (S) { try { renderPanel(true); } catch { /* title */ } } return true; }   // Fights → Mini-game controls: Auto / Phone / PC (minigame.js, mg_pc.js)
     if (typeof FIGHTSET !== "undefined" && FIGHTSET.pref(k, b.dataset.v)) { SOUND.fx("click"); return true; }   // Fights → Fight quality, Fight camera, Frame rate (fightset.js)
     if (typeof GORE !== "undefined" && GORE.pref(k, b.dataset.v)) { SOUND.fx("click"); return true; }   // Fights → Blood and gore: Off / Low / Full (gore.js)
     if (typeof FASTQOL !== "undefined" && FASTQOL.pref(k, b.dataset.v)) { SOUND.fx("click"); return true; }   // replay speed, carry on after road events
