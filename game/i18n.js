@@ -223,7 +223,7 @@ const I18N = (() => {
     const esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     STP = ST.pats.map(([en, pl]) => {
       const names = [];
-      const src = en.split(/(\{\w+\})/).map((part, i) => (i % 2 ? (names.push(part), "(.*?)") : esc(part))).join("");
+      const src = en.split(/(\{\w+\})/).map((part, i) => (i % 2 ? (names.push(part), part === "{n}" ? "([+-]?\\d[\\d.,]*)" : "(.*?)") : esc(part))).join("");   // {n} is always a number ("{n}s left" must not eat "Wrong guesses left")
       return { re: new RegExp("^" + src + "$"), names, pl, lead: en.replace(/\{\w+\}.*$/, "") };
     }).sort((a, b) => b.lead.length - a.lead.length);
     return STP;
