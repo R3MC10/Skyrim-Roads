@@ -16,9 +16,12 @@ const TBUI = (() => {
   const ICON = { foe: "", me: "", guard: "", ally: "⚑", tick: "✶", end: "★" };
 
   /* one log line: an icon by who acted, numbers picked out, crits/kills/heals coloured */
+  /* the line in the player's language (i18n_fightlog.js): numbers get wrapped in <b> below, which splits the text up,
+     so it has to be translated here, whole, before that */
+  const trl = (t) => (typeof I18N !== "undefined" && I18N.tr && I18N.lang?.() === "pl" ? I18N.tr(t) ?? t : t);
   function logLine(e, fresh) {
-    let t = esc(e.text);
-    t = t.replace(/\b(critical|crit|sneak attack|finishing blow|power attack)\b/gi, '<em class="cr">$1</em>')
+    let t = esc(trl(e.text || ""));
+    t = t.replace(/(?<![\p{L}])(critical|crit|sneak attack|finishing blow|power attack|krytyczn\p{L}*|atak z ukrycia|cios kończący|potężny atak)(?![\p{L}])/giu, '<em class="cr">$1</em>')
       .replace(/(\+\d+)/g, '<b class="nh">$1</b>')
       .replace(/(^|[^\w+-])(\d+)(?![\w%])/g, '$1<b class="nd">$2</b>');
     const k = e.kind || "me";
@@ -37,9 +40,9 @@ const TBUI = (() => {
       const c = document.createElement("span"); c.className = "shard";
       const w = (from - to) / n;
       c.style.left = (to + w * i) + "%"; c.style.width = w + "%";
-      c.style.setProperty("--dx", (Math.random() * 30 - 8).toFixed(0) + "px");
-      c.style.setProperty("--dy", (14 + Math.random() * 22).toFixed(0) + "px");
-      c.style.setProperty("--rot", (Math.random() * 70 - 35).toFixed(0) + "deg");
+      c.style.setProperty("--dx", ((typeof VRAND==="function"?VRAND():Math.random()) * 30 - 8).toFixed(0) + "px");
+      c.style.setProperty("--dy", (14 + (typeof VRAND==="function"?VRAND():Math.random()) * 22).toFixed(0) + "px");
+      c.style.setProperty("--rot", ((typeof VRAND==="function"?VRAND():Math.random()) * 70 - 35).toFixed(0) + "deg");
       c.style.animationDelay = (i * 35) + "ms";
       bar.appendChild(c); setTimeout(() => c.remove(), 900 + i * 35);
     }

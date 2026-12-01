@@ -11,6 +11,7 @@ const GEARLOOK = (() => {
   //    hood, cape (cape colour), glow (glow colour), seg (chitin segments), translucent, gears (dwemer), feathers, crown
   const SETS = {
     cloth:      { n: "Clothes",            c: "#b9a07a", d: "#8f7a5a", trim: "#d8c6a0", w: "cloth" },
+    rags:       { n: "Rags",               c: "#8a7d66", d: "#5c5242", trim: "#9c8f76", w: "cloth" },   // [chargenstart] prisoner rags (placeholder look, ARTTODO rig-rags)
     hide:       { n: "Hide",               c: "#8a6a48", d: "#5e4630", trim: "#c9b48f", w: "light", f: { fur: 1 } },
     fur:        { n: "Fur",                c: "#9a8266", d: "#6a5640", trim: "#e0d2b8", w: "light", f: { fur: 2 } },
     leather:    { n: "Leather",            c: "#7a5232", d: "#553823", trim: "#a87a50", w: "light", f: { sash: "#553823" } },
@@ -57,7 +58,7 @@ const GEARLOOK = (() => {
     saviors_hide: "fur", ebony_mail: "ebony", ebony_blade_greatsword: "ebony", wuuthrad: "ebony", u_ysgramor_armor: "nordic",
     stormcloak_officer_armor: "stormcloak", imperial_officer_helmet: "imperial", masque_clavicus: "daedric",
     u_bleakfalls_helm: "nord", u_folgunthur_helm: "nord", u_labyrinthian_mask: "nord", u_wolfskull_staffhood: "forsworn", u_hagsend_hood: "forsworn",
-    u_pinewatch_gloves: "leather", u_alftand_gauntlets: "dwarven", u_swindler_boots: "leather", u_volunruud_greaves: "nord", u_ragnvald_boots: "nord",
+    prisoner_rags: "rags", u_pinewatch_gloves: "leather", u_alftand_gauntlets: "dwarven", u_swindler_boots: "leather", u_volunruud_greaves: "nord", u_ragnvald_boots: "nord",
     u_raldbthar_shield: "dwarven", u_northwatch_shield: "elven", spellbreaker: "dwarven", u_embershard_pick: "iron", u_mzulft_bow: "dwarven",
     u_ustengrav_blade: "nord", u_forelhost_axe: "nord", u_deepwood_bow: "elven", u_valtheim_sword: "steel",
     nightingale_blade: "nightingale", blade_of_woe: "shrouded", volendrung_warhammer: "dwarven", mehrunes_razor_dagger: "daedric",

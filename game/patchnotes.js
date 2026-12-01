@@ -3,6 +3,70 @@
    one-time "What's new" popup keys on. */
 const PATCHNOTES = (() => {
   const LIST = [
+    { id: "b413-ferrand", build: 413, date: "1 Dec 2026", title: "Followers' backpacks and errands", items: [
+      "Your follower now has a backpack: an extra bag next to the gear they use. Put single things, whole stacks, a selection or all your junk in it, and take it back out any time. It holds more as they level up.",
+      "New Errands tab: send your follower back to the last town you were in to sell the backpack, buy a shopping list (potions, arrows, food, ingredients, materials), drop things in your house chest there, or look for a job that pays gold.",
+      "Errands take real time (3 to 25 minutes, quicker if you have a horse). Meanwhile your follower isn't with you and doesn't fight. Recall them early if you need them. You get a note when they're back, even if the game was closed.",
+      "Merchants only have so much gold, stolen things need a fence (a thief follower helps), and a job gone wrong brings them back knocked down, never dead. New Mercantile perk: Trusted Agent.",
+    ] },
+    { id: "b412-treasurelock", build: 412, date: "1 Dec 2026", title: "Treasure chests are locked", items: [
+      "Digging at a treasure map's X now uncovers a locked chest. Open it with the lockpicking mini-game (or Quick pick, if you turned the mini-game off).",
+      "Better maps have tougher locks: maps I–II Novice, III–IV Apprentice, V Adept, VI–VII Expert, VIII Master. Your Lockpicking skill and lock perks help, and opening it trains Lockpicking.",
+      "You get 3 picks a try. If they all snap, the chest stays dug up at the X and the map stays with you: come back in 10 minutes and try again.",
+    ] },
+    { id: "b411-fightstuck", build: 411, date: "1 Dec 2026", title: "Fights no longer freeze", items: [
+      "Fights could look frozen between turns: nobody breathed or moved, as if time had stopped. That happened while the painted backdrop of the fight was still loading (or couldn't load), because the fighters waited for it before moving again. Now they keep moving right away and the painting fades in when it's ready.",
+      "A mini-game that got left behind (closed some unusual way) can no longer keep the fight paused under it.",
+    ] },
+    { id: "b410-chargenbg3", build: 410, date: "1 Dec 2026", title: "New character creation, Baldur's Gate 3 style", items: [
+      "Making a hero now happens in a painted place that fills the whole screen: Helgen burning at dusk, a misty pine forest, a snowy fort gate, the College of Winterhold under the aurora, Riften's canals at night, a Dawnstar mine, a warm inn or the Temple of Kynareth. Fire flickers, snow and embers drift, and the scene shifts a little as you turn your hero.",
+      "New step: Origin. Pick where your story starts: Prisoner from Helgen, Hunter of the pines, Legion deserter, Stormcloak veteran, College apprentice, Riften cutpurse, Dawnstar miner, Wandering bard or Temple acolyte. Each gives +5 to two skills, its own starting gold, a few things in your pack and one free starting perk, and the place behind you changes to match.",
+      "New step: Calling. Warrior, Mage, Battlemage, Thief or Ranger add +5 to three skills, set your fight plan and change what you wear (robes for a Mage, a bow for a Ranger). Or pick Custom and choose any three skills yourself.",
+      "The last step, Finish, shows a summary card: your name, race, origin, calling, best skills, gold and free perk. Your hero in the preview wears the gear you'll really start with.",
+      "The camera moves in on your face on the Head, Face, Hair and Scars steps, like in Baldur's Gate 3. Randomise on the Origin or Calling step picks one of those for you.",
+      "Fixes: the pose buttons no longer cover the face close-up, the Begin button and \"Nameless\" are in Polish (with the right ending for a woman), and closing the screen while it resized could throw an error.",
+      "Every new hero now starts as a prisoner, in rags and with nothing in their hands, like in Skyrim. The gold and gear from your origin and calling come back to you soon: the first time you reach another place or trouble finds you on the road, and you're wearing your gear again right away.",
+      "Quick start: in a hurry? On the first step pick one of eight ready-made heroes (Nord warrior, Breton mage, Khajiit thief and more), give them a name and go.",
+    ] },
+    { id: "b408-bugbtn", build: 408, date: "1 Dec 2026", title: "A bug button on every screen", items: [
+      "A small round button with a beetle now sits on the edge of every screen. Tap it to report a bug right where it happened; the report already knows which screen you were on.",
+      "Drag it anywhere you like and it sticks to the nearest side. It stays there next time, even after turning your phone.",
+      "Hold it for a small menu: Report a bug, Move to corner or Hide button. Hidden? Settings → Help → Bug report button brings it back, and the pause menu can still report a problem.",
+    ] },
+    { id: "b409-campaign", build: 409, date: "1 Dec 2026", title: "A campaign that teaches everything", items: [
+      "New heroes start simple: Items, the Journal and the Map. Everything else opens as the story gets there, with a short card and a glowing button showing where it is.",
+      "Each step of the main quest teaches one new thing: gathering on the way to Bleak Falls Barrow, magic from Farengar, shouts at the first dragon, Lydia and horses when you become Thane, proper dungeons at Ustengrav, enchanting with Delphine.",
+      "Optional lessons from trainers in the Journal: the forge, alchemy, magic, locks and sneaking, gathering, horses and playing in a party. Starting one opens that part of the game right away, finishing it gives a small reward.",
+      "The Journal glows when something new is in it, and the first time you track a quest you get 25 gold.",
+      "In a party, story quests you all have active move on together when the leader finishes a step.",
+      "Old characters see everything as before. Veterans can open everything for a new hero in Settings → Show all features.",
+    ] },
+    { id: "b407-plnames", build: 407, date: "1 Dec 2026", title: "Polish: real Skyrim names", items: [
+      "In Polish, towns, holds, dungeons and landmarks now use the official Polish Skyrim names: Biała Grań, Samotnia, Wichrowy Tron, Rzeczna Puszcza, Markart, Falkret, Kurhan pod Urwiskiem and the rest.",
+      "Items, weapons, armour, ingredients, foes, perks, spells and shouts have Polish names too, also the official ones where Skyrim has them.",
+      "Skills use the official names (Kradzież, Retoryka, Skradanie, Przywracanie) everywhere, and Jarls and stewards are \"of\" their hold the Polish way: Zarządca Białej Grani.",
+    ] },
+    { id: "b406-plhelp", build: 406, date: "1 Dec 2026", title: "Polish: help, tips and patch notes", items: [
+      "In Polish, every patch note is now in Polish too, from the very first day up to today, along with Coming next.",
+      "The new-player guide and its questions, the \"What to do next\" ideas, first-time tips, skill pages, tooltips, spell tome notes, the Today card and phone reminders, Settings → Performance and PC update messages speak Polish, with the right endings for 1, 3 or 5 of something.",
+    ] },
+    { id: "b405-fightrng", build: 405, date: "1 Dec 2026", title: "Fights don't depend on the pictures", items: [
+      "Sparks, blood, arrows, snow, screen shake and music used to borrow the same dice the fight rolls with. So how much your phone drew (screen size, quality, frame rate) could quietly change what an enemy did next, and party members' phones or a Retry could drift apart.",
+      "Now the pictures and sounds roll their own dice. A fight plays out the same whatever is on screen, and each fight's sparks and blood look the same every time you watch it.",
+    ] },
+    { id: "b404-pluisocial", build: 404, date: "1 Dec 2026", title: "Polish: menus, party and friends", items: [
+      "In Polish, the menus, buttons, messages and empty screens now speak Polish: settings, backups, the update screen, character creation and the barber, your home and guild hall, the market stall and the Arena.",
+      "Party play is in Polish too: ready checks, votes, the loot vote, co-op dungeon runs, friends, private messages, trades by courier, clans, guild jobs, your account and achievements, with the right word endings for 1, 3 or 5 of something.",
+      "The settings buttons fit longer Polish words (like Automatycznie) without running into each other.",
+    ] },
+    { id: "b403-foesatonce", build: 403, date: "1 Dec 2026", title: "Group fights: every enemy on the field at once", items: [
+      "When you fight a group, every enemy now stands on the field from the start and takes its own turn in the turn order. No more fighting them one by one with a \"1/2 warrior\" counter: the archer shoots, the mage casts and the brute swings, each when its turn comes.",
+      "Each enemy has its own health bar, its own plan for its next move and its own status icons (stunned, frozen, burning, bleeding, afraid...). Stun one and only that one loses its turn. Tap any enemy to aim at it.",
+      "Up to 6 enemies stand on the field. A big party of 7-8 can meet more: the rest wait off to the side (\"Incoming: 2\") and run in when one falls.",
+      "Each enemy in a group is weaker on its own, so fighting two bandits alone is still fair. Thinning out a group really helps now: every one you drop is one less attack each round.",
+      "Hitting many at once matters more: area spells, shouts, runes and cloaks hit the other enemies too. Moves that hit more than one enemy show how many on their button (×3), and the enemies they'd hit light up while you hold or hover the button.",
+      "Perks: Sweep (Two-Handed) now also hits every other enemy in their front row for half. New Destruction perk Blast Radius: the other enemies your area attacks catch take 20/40% more.",
+    ] },
     { id: "b402-treasurex", build: 402, date: "1 Dec 2026", title: "Tap the treasure X to dig", items: [
       "The red X of a treasure map on your world map can now be tapped. It opens a card with the map's name, its hint and how far away it is.",
       "Far away, the card has Go there, which walks you straight to the X (in a party, the leader still decides where you go). Standing on the X, it has Dig, which digs up the treasure right away. Show map reads the map's hint again.",

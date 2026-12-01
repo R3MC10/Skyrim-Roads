@@ -49,7 +49,8 @@ function hero(level=30){
   ok(Terrain.SPEED[Terrain.typeAtPos(m[0].pos)]>0, "the X is on walkable ground");
   s.x=0.9; s.y=0.9; ok(EXPLORE.digHere(s)===null && EXPLORE.dig(s,"tm3").err, "can't dig far away");
   [s.x,s.y]=m[0].pos; ok(EXPLORE.digHere(s)==="tm3" && /Dig here/.test(EXPLORE.placeCard(s)), "dig card at the spot");
-  const g0=s.gold; const r=EXPLORE.dig(s); ok(r.got && s.gold>g0 && !s.inv.some(x=>x.item==="map_tm3") && s.explore.dug.tm3, "digging gives the chest and uses the map");
+  const g0=s.gold; const r0=EXPLORE.dig(s); ok(r0.lock==="tm3" && /Open the chest/.test(EXPLORE.placeCard(s)), "digging uncovers a locked chest");
+  s._lockForce=true; const r=EXPLORE.act(s,"xpick","tm3"); ok(r.got && s.gold>g0 && !s.inv.some(x=>x.item==="map_tm3") && s.explore.dug.tm3, "picking its lock gives the chest and uses the map");
   ok(EXPLORE.marks(s).length===0 && EXPLORE.dig(s,"tm3").err, "a dug map is gone");
   ok(EXPLORE.freshMap(s)!=="tm3", "fresh maps skip dug ones");
   G.give(s,"map_tm3"); ok(EXPLORE.marks(s).length===0, "a second copy of a dug map marks nothing");

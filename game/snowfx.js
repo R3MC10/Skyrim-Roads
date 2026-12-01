@@ -20,7 +20,7 @@ const SNOWFX = (() => {
   };
   const C0 = "246,248,252";
   let P = JSON.parse(JSON.stringify(WX.clear)), want = "clear", W = 0, H = 0, t = 0, last = 0, wind = [0, 0], windFrom = 290, gustMul = 1, alive = 0, A = null;
-  const F = [], tmp = [0, 0], rnd = (a, b) => a + Math.random() * (b - a), ease = (a, b, k) => a + (b - a) * k;
+  const F = [], tmp = [0, 0], rnd = (a, b) => a + (typeof VRAND==="function"?VRAND():Math.random()) * (b - a), ease = (a, b, k) => a + (b - a) * k;
   const SZ = 96;
   function canvasOf() { const c = document.createElement("canvas"); c.width = c.height = SZ; return c; }
   function shadeFinish(c, C) {   // tint toward the light's colour, add a soft edge glow from scattered light
@@ -54,10 +54,10 @@ const SNOWFX = (() => {
       const c = canvasOf(), x = c.getContext("2d"); x.strokeStyle = x.fillStyle = "#fff";
       const parts = 4 + (n % 4);
       for (let i = 0; i < parts; i++) {
-        const rr = 9 + Math.random() * 13, px = SZ / 2 + (Math.random() - 0.5) * 30, py = SZ / 2 + (Math.random() - 0.5) * 30;
-        x.save(); x.translate(px, py); x.rotate(Math.random() * 7); x.scale(1, 0.45 + Math.random() * 0.55);   // seen at a slant
-        x.globalAlpha = 0.6 + Math.random() * 0.4;
-        if (Math.random() < 0.7) dendrite(x, 0, 0, rr, 1.6, Math.random()); else plate(x, 0, 0, rr * 0.7, Math.random());
+        const rr = 9 + (typeof VRAND==="function"?VRAND():Math.random()) * 13, px = SZ / 2 + ((typeof VRAND==="function"?VRAND():Math.random()) - 0.5) * 30, py = SZ / 2 + ((typeof VRAND==="function"?VRAND():Math.random()) - 0.5) * 30;
+        x.save(); x.translate(px, py); x.rotate((typeof VRAND==="function"?VRAND():Math.random()) * 7); x.scale(1, 0.45 + (typeof VRAND==="function"?VRAND():Math.random()) * 0.55);   // seen at a slant
+        x.globalAlpha = 0.6 + (typeof VRAND==="function"?VRAND():Math.random()) * 0.4;
+        if ((typeof VRAND==="function"?VRAND():Math.random()) < 0.7) dendrite(x, 0, 0, rr, 1.6, (typeof VRAND==="function"?VRAND():Math.random())); else plate(x, 0, 0, rr * 0.7, (typeof VRAND==="function"?VRAND():Math.random()));
         x.restore();
       }
       x.globalAlpha = 1; A.clump.push(shadeFinish(c, C));
@@ -66,16 +66,16 @@ const SNOWFX = (() => {
       const c = canvasOf(), x = c.getContext("2d"); x.strokeStyle = x.fillStyle = "#fff";
       const parts = 2 + (n % 2);
       for (let i = 0; i < parts; i++) {
-        x.save(); x.translate(SZ / 2 + (Math.random() - 0.5) * 16, SZ / 2 + (Math.random() - 0.5) * 16); x.rotate(Math.random() * 7); x.scale(1, 0.35 + Math.random() * 0.5);
-        x.globalAlpha = 0.55 + Math.random() * 0.35;
-        if (Math.random() < 0.5) dendrite(x, 0, 0, 14 + Math.random() * 10, 2.6, Math.random()); else plate(x, 0, 0, 12 + Math.random() * 6, Math.random());
+        x.save(); x.translate(SZ / 2 + ((typeof VRAND==="function"?VRAND():Math.random()) - 0.5) * 16, SZ / 2 + ((typeof VRAND==="function"?VRAND():Math.random()) - 0.5) * 16); x.rotate((typeof VRAND==="function"?VRAND():Math.random()) * 7); x.scale(1, 0.35 + (typeof VRAND==="function"?VRAND():Math.random()) * 0.5);
+        x.globalAlpha = 0.55 + (typeof VRAND==="function"?VRAND():Math.random()) * 0.35;
+        if ((typeof VRAND==="function"?VRAND():Math.random()) < 0.5) dendrite(x, 0, 0, 14 + (typeof VRAND==="function"?VRAND():Math.random()) * 10, 2.6, (typeof VRAND==="function"?VRAND():Math.random())); else plate(x, 0, 0, 12 + (typeof VRAND==="function"?VRAND():Math.random()) * 6, (typeof VRAND==="function"?VRAND():Math.random()));
         x.restore();
       }
       x.globalAlpha = 1; A.crystal.push(shadeFinish(c, C));
     }
     for (let n = 0; n < 6; n++) {   // graupel: little lumpy pellets, rimed and opaque
       const c = canvasOf(), x = c.getContext("2d"); x.fillStyle = "#fff";
-      for (let i = 0; i < 14; i++) { const a = Math.random() * 7, d = Math.random() * 12; x.globalAlpha = 0.5 + Math.random() * 0.5; x.beginPath(); x.arc(SZ / 2 + Math.cos(a) * d, SZ / 2 + Math.sin(a) * d, 7 + Math.random() * 7, 0, 7); x.fill(); }
+      for (let i = 0; i < 14; i++) { const a = (typeof VRAND==="function"?VRAND():Math.random()) * 7, d = (typeof VRAND==="function"?VRAND():Math.random()) * 12; x.globalAlpha = 0.5 + (typeof VRAND==="function"?VRAND():Math.random()) * 0.5; x.beginPath(); x.arc(SZ / 2 + Math.cos(a) * d, SZ / 2 + Math.sin(a) * d, 7 + (typeof VRAND==="function"?VRAND():Math.random()) * 7, 0, 7); x.fill(); }
       x.globalAlpha = 1; A.grain.push(shadeFinish(c, C));
     }
     { // out of focus: a faint even disc with a slightly brighter rim, mostly see-through
@@ -96,12 +96,12 @@ const SNOWFX = (() => {
   }
 
   function make(f, fresh) {
-    const r = Math.random(), K = P.kinds; f.kind = r < K[0] ? 0 : r < K[0] + K[1] ? 1 : 2;   // 0 fluffy clump, 1 crystal, 2 hard grain
+    const r = (typeof VRAND==="function"?VRAND():Math.random()), K = P.kinds; f.kind = r < K[0] ? 0 : r < K[0] + K[1] ? 1 : 2;   // 0 fluffy clump, 1 crystal, 2 hard grain
     f.vz = (f.kind === 0 ? rnd(45, 85) : f.kind === 1 ? rnd(35, 60) : rnd(95, 150)) * P.fall;   // px/s of height
     f.r = (f.kind === 0 ? rnd(1.3, 2.6) : f.kind === 1 ? rnd(0.9, 1.6) : rnd(0.5, 0.9)) * P.size;
     f.flA = f.kind === 0 ? rnd(4, 10) : f.kind === 1 ? rnd(2, 5) : rnd(0.3, 1);   // flutter (px) and rate
     f.flF = f.kind === 2 ? rnd(4, 7) : rnd(1.2, 3.2); f.ph = rnd(0, 7); f.ph2 = rnd(0, 7);
-    f.si = Math.random() * 1000 | 0; f.op = rnd(0.45, 0.8); f.rot = rnd(0, 7); f.spin = rnd(-1.5, 1.5) * (f.kind === 2 ? 2 : 1); f.tum = rnd(0.6, 2.2); f.glint = rnd(0, 7);
+    f.si = (typeof VRAND==="function"?VRAND():Math.random()) * 1000 | 0; f.op = rnd(0.45, 0.8); f.rot = rnd(0, 7); f.spin = rnd(-1.5, 1.5) * (f.kind === 2 ? 2 : 1); f.tum = rnd(0.6, 2.2); f.glint = rnd(0, 7);
     f.h = fresh ? rnd(4, HMAX) : HMAX * rnd(0.85, 1);
     // place it so it shows somewhere over the view (or just upwind of it)
     const s = CAM / (CAM - f.h), sx = rnd(-0.15, 1.15) * W, sy = rnd(-0.15, 1.15) * H;
@@ -149,7 +149,7 @@ const SNOWFX = (() => {
       f.x += f.vx * dt; f.y += f.vy * dt; f.h -= f.vz * dt * (1 + 0.15 * Math.sin(t * f.flF * 0.5 + f.ph)); f.age += dt;
       // blowing snow: in strong wind, a share of grains near the ground get swept along it instead of settling
       if (f.h <= 0) {
-        if (P.drift > 0.05 && f.kind === 2 && Math.random() < 0.35 * P.drift && !f.drifted) { f.h = rnd(2, 18); f.vz = rnd(6, 14); f.drifted = true; f.vx *= 1.6; f.vy *= 1.6; }
+        if (P.drift > 0.05 && f.kind === 2 && (typeof VRAND==="function"?VRAND():Math.random()) < 0.35 * P.drift && !f.drifted) { f.h = rnd(2, 18); f.vz = rnd(6, 14); f.drifted = true; f.vx *= 1.6; f.vy *= 1.6; }
         else if (alive >= cap) { f.dead = true; continue; } else { make(f, false); continue; }
       }
       // project to the screen
