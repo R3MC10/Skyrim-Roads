@@ -3,6 +3,11 @@
    one-time "What's new" popup keys on. */
 const PATCHNOTES = (() => {
   const LIST = [
+    { id: "b412-treasurelock", build: 412, date: "1 Dec 2026", title: "Treasure chests are locked", items: [
+      "Digging at a treasure map's X now uncovers a locked chest. Open it with the lockpicking mini-game (or Quick pick, if you turned the mini-game off).",
+      "Better maps have tougher locks: maps I–II Novice, III–IV Apprentice, V Adept, VI–VII Expert, VIII Master. Your Lockpicking skill and lock perks help, and opening it trains Lockpicking.",
+      "You get 3 picks a try. If they all snap, the chest stays dug up at the X and the map stays with you: come back in 10 minutes and try again.",
+    ] },
     { id: "b411-fightstuck", build: 411, date: "1 Dec 2026", title: "Fights no longer freeze", items: [
       "Fights could look frozen between turns: nobody breathed or moved, as if time had stopped. That happened while the painted backdrop of the fight was still loading (or couldn't load), because the fighters waited for it before moving again. Now they keep moving right away and the painting fades in when it's ready.",
       "A mini-game that got left behind (closed some unusual way) can no longer keep the fight paused under it.",

@@ -1834,10 +1834,30 @@
     if (r.ok && /^(g(pick|quick|pickall|forage|plant)|hdeliver)$/.test(what)) G.note(S, ` ${r.text}`);
     persist(true); renderPanel(true); toast(r.text);
   }
+  /* the buried chest from a treasure map: lockpicking (treasurex.js open → lockgame.js), then the loot window */
+  function treasureLock(id) {
+    closeModal();
+    TREASUREX.open(S, id, {
+      run: (w, i) => { const r = EXPLORE.act(S, w, i); persist(true); return r; },
+      done: (r) => {
+        renderPanel(true);
+        if (!r || r.left) { const h = TREASUREX.chestHTML(S, id); if (h) openModal(h); return; }
+        if (r.err) return toast(r.err);
+        const sk = (r.skills || []).length ? " " + r.skills.join(" · ") : "";
+        if (r.got) {
+          SOUND.fx("coin"); G.note(S, ` ${r.text}`);
+          return openModal(`<h2> Buried treasure</h2><p>${esc(r.text)}</p>${sk ? `<p class="sub">${esc(sk)}</p>` : ""}${r.book ? `<button class="btn" data-act="xread" data-id="${esc(r.book.id)}" style="width:100%;margin-bottom:6px"> Read "${esc(r.book.title)}"</button>` : ""}<button class="btn pri" data-act="close" style="width:100%">Continue</button>`);
+        }
+        SOUND.fx("clang");
+        openModal(TREASUREX.chestHTML(S, id, r.text + sk));
+      } });
+  }
   function exploreAct(what, id) {
+    if (what === "xopen" && typeof TREASUREX !== "undefined" && TREASUREX.open) return treasureLock(id);
     const r = EXPLORE.act(S, what, id);
     if (r.html) return openModal(r.html);
     if (r.err) return toast(r.err);
+    if (r.lock && typeof TREASUREX !== "undefined" && TREASUREX.chestHTML) { SOUND.fx("click"); persist(true); renderPanel(true); return openModal(TREASUREX.chestHTML(S, r.lock, r.text)); }
     SOUND.fx(r.got ? "coin" : "click");
     if (r.got) G.note(S, ` ${r.text}`);
     persist(true); renderPanel(true);
@@ -3963,7 +3983,7 @@
       case "uxhelp": uxHelpOpen = uxHelpOpen === b.dataset.id ? null : b.dataset.id; renderPanel(true); if ($("#sky")) renderMenu(); break;
       case "jfold": { const f = jFolds(); f[b.dataset.id] = !f[b.dataset.id]; try { localStorage.setItem("ux_jfold", JSON.stringify(f)); } catch { /* fine */ } renderPanel(true); break; }
       case "unpick": selected = null; roamSpot = null; renderPicked(); break;
-      case "xsearch": case "xdig": case "xread": if (b.dataset.act === "xdig" && String(selected).startsWith("__tmap:")) { selected = null; renderPicked(); } exploreAct(b.dataset.act, b.dataset.id); break;
+      case "xsearch": case "xdig": case "xread": case "xopen": if (b.dataset.act === "xdig" && String(selected).startsWith("__tmap:")) { selected = null; renderPicked(); } exploreAct(b.dataset.act, b.dataset.id); break;
       case "breach": if (typeof BLACKREACH !== "undefined") BLACKREACH.onClick(b); break;   // blackreach.js: the way down from Alftand / Raldbthar
       case "pstuff": if (typeof PLACESTUFF !== "undefined") PLACESTUFF.onClick(b, S, { toast, openModal, persist, renderPanel }); break;   // placestuff.js: something at every place
       case "gpick": case "gquick": case "hdeliver": case "gpickall": case "gforage": case "gauto": case "gplant": case "gunplant": case "gnotes": gatherAct(b.dataset.act, b.dataset.id); break;
