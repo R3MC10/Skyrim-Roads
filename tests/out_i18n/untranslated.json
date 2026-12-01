@@ -20,7 +20,7 @@
   },
   "items": {
    "static": 5,
-   "runtime": 1
+   "runtime": 0
   },
   "magic_perks_skills": {
    "static": 1,
@@ -28,7 +28,7 @@
   },
   "npc_dialogue_encounters": {
    "static": 42,
-   "runtime": 4
+   "runtime": 0
   },
   "party_social": {
    "static": 43,
@@ -36,7 +36,7 @@
   },
   "places_map": {
    "static": 154,
-   "runtime": 29
+   "runtime": 0
   },
   "quests_story": {
    "static": 167,
@@ -44,11 +44,11 @@
   },
   "tips_help_patchnotes": {
    "static": 45,
-   "runtime": 3
+   "runtime": 0
   },
   "ui": {
    "static": 46,
-   "runtime": 11
+   "runtime": 1
   }
  },
  "areas": {
@@ -1557,7 +1557,7 @@
   },
   "items": {
    "static": 5,
-   "runtime": 1,
+   "runtime": 0,
    "files": {
     "gearlook.js": 3,
     "hotbar.js": 1,
@@ -1605,17 +1605,7 @@
      ]
     }
    ],
-   "screen": [
-    {
-     "text": "Tarcza: Hide Shield (Common)",
-     "kind": "attr:aria-label",
-     "screens": [
-      "screen:@items",
-      "screen:@items/gear"
-     ],
-     "where": "dslot full"
-    }
-   ]
+   "screen": []
   },
   "magic_perks_skills": {
    "static": 1,
@@ -1637,7 +1627,7 @@
   },
   "npc_dialogue_encounters": {
    "static": 42,
-   "runtime": 4,
+   "runtime": 0,
    "files": {
     "meeko.js": 15,
     "events.js": 13,
@@ -1989,60 +1979,7 @@
      ]
     }
    ],
-   "screen": [
-    {
-     "text": "Co to za ekran?",
-     "kind": "attr:aria-label",
-     "screens": [
-      "belongings",
-      "bugreport",
-      "encounter:0",
-      "encounter:1",
-      "encounter:10",
-      "encounter:11"
-     ],
-     "where": "uxi"
-    },
-    {
-     "text": "Hack and Slash 0/3",
-     "kind": "text",
-     "screens": [
-      "fight",
-      "fight:event",
-      "fight:items",
-      "fight:magic",
-      "fight:t0",
-      "fight:t1"
-     ],
-     "where": "[object SVGAnimatedString]"
-    },
-    {
-     "text": "Poziom 12 · 0% to level 13. Every skill point you gain moves this bar (higher skills move it more), so every skill counts.",
-     "kind": "text",
-     "screens": [
-      "fight",
-      "fight:event",
-      "fight:items",
-      "fight:magic",
-      "fight:t0",
-      "fight:t1"
-     ],
-     "where": "sub"
-    },
-    {
-     "text": "Sons of Skyrim (najpierw potrzebny inny atut)",
-     "kind": "attr:aria-label",
-     "screens": [
-      "fight",
-      "fight:event",
-      "fight:items",
-      "fight:magic",
-      "fight:t0",
-      "fight:t1"
-     ],
-     "where": "[object SVGAnimatedString]"
-    }
-   ]
+   "screen": []
   },
   "party_social": {
    "static": 43,
@@ -2402,7 +2339,7 @@
   },
   "places_map": {
    "static": 154,
-   "runtime": 29,
+   "runtime": 0,
    "files": {
     "towns.js": 67,
     "wagons.js": 65,
@@ -3648,269 +3585,7 @@
      ]
     }
    ],
-   "screen": [
-    {
-     "text": "Bezchmurnie: Clear night: magicka comes back 50% faster in fights. Deep shadows help you hide.",
-     "kind": "attr:aria-label",
-     "screens": [
-      "town:Riften:alchemy",
-      "town:Riften:blacksmith",
-      "town:Riften:carriage",
-      "town:Riften:cook",
-      "town:Riften:enchanter",
-      "town:Riften:fence"
-     ],
-     "where": "wxchip night"
-    },
-    {
-     "text": "Brakuje: 1 Leg of Goat, 1 Salt Pile",
-     "kind": "text",
-     "screens": [
-      "town:Dawnstar:alchemy",
-      "town:Dawnstar:blacksmith",
-      "town:Dawnstar:caravans",
-      "town:Dawnstar:cook",
-      "town:Dawnstar:enchanter",
-      "town:Dawnstar:forge"
-     ],
-     "where": "cqst no"
-    },
-    {
-     "text": "Day 144, 02:37",
-     "kind": "text",
-     "screens": [
-      "screen:town"
-     ],
-     "where": "ls-clock"
-    },
-    {
-     "text": "Day 144, 02:45",
-     "kind": "text",
-     "screens": [
-      "town:Whiterun"
-     ],
-     "where": "ls-clock"
-    },
-    {
-     "text": "Day 144, 02:46",
-     "kind": "text",
-     "screens": [
-      "town:Riften"
-     ],
-     "where": "ls-clock"
-    },
-    {
-     "text": "Day 144, 02:47",
-     "kind": "text",
-     "screens": [
-      "town:Solitude"
-     ],
-     "where": "ls-clock"
-    },
-    {
-     "text": "Day 144, 02:49",
-     "kind": "text",
-     "screens": [
-      "town:Windhelm"
-     ],
-     "where": "ls-clock"
-    },
-    {
-     "text": "Day 144, 02:51",
-     "kind": "text",
-     "screens": [
-      "town:Markarth"
-     ],
-     "where": "ls-clock"
-    },
-    {
-     "text": "Day 144, 02:53",
-     "kind": "text",
-     "screens": [
-      "town:Riverwood"
-     ],
-     "where": "ls-clock"
-    },
-    {
-     "text": "Day 144, 02:54",
-     "kind": "text",
-     "screens": [
-      "town:Falkreath"
-     ],
-     "where": "ls-clock"
-    },
-    {
-     "text": "Day 144, 02:56",
-     "kind": "text",
-     "screens": [
-      "town:Dawnstar"
-     ],
-     "where": "ls-clock"
-    },
-    {
-     "text": "Day 144, 02:58",
-     "kind": "text",
-     "screens": [
-      "town:Winterhold"
-     ],
-     "where": "ls-clock"
-    },
-    {
-     "text": "Day 144, 02:59",
-     "kind": "text",
-     "screens": [
-      "town:Morthal"
-     ],
-     "where": "ls-clock"
-    },
-    {
-     "text": "Erik the Slayer",
-     "kind": "text",
-     "screens": [
-      "screen:follower"
-     ],
-     "where": "SPAN"
-    },
-    {
-     "text": "Jarl Elisif the Fair holds Haafingar for the Empire.",
-     "kind": "text",
-     "screens": [
-      "town:Solitude"
-     ],
-     "where": "sub cw-hold"
-    },
-    {
-     "text": "Jarl Igmund holds The Reach for the Empire.",
-     "kind": "text",
-     "screens": [
-      "town:Markarth"
-     ],
-     "where": "sub cw-hold"
-    },
-    {
-     "text": "Jarl Korir holds Winterhold for the Stormcloaks.",
-     "kind": "text",
-     "screens": [
-      "town:Winterhold"
-     ],
-     "where": "sub cw-hold"
-    },
-    {
-     "text": "Jarl Laila Law-Giver holds The Rift for the Stormcloaks.",
-     "kind": "text",
-     "screens": [
-      "town:Riften"
-     ],
-     "where": "sub cw-hold"
-    },
-    {
-     "text": "Jarl Siddgeir holds Falkreath for the Empire.",
-     "kind": "text",
-     "screens": [
-      "town:Falkreath"
-     ],
-     "where": "sub cw-hold"
-    },
-    {
-     "text": "Jarl Skald the Elder holds The Pale for the Stormcloaks.",
-     "kind": "text",
-     "screens": [
-      "town:Dawnstar"
-     ],
-     "where": "sub cw-hold"
-    },
-    {
-     "text": "Jarl Sorli the Builder holds Hjaalmarch for the Empire.",
-     "kind": "text",
-     "screens": [
-      "town:Morthal"
-     ],
-     "where": "sub cw-hold"
-    },
-    {
-     "text": "Jarl Ulfric Stormcloak holds Eastmarch for the Stormcloaks.",
-     "kind": "text",
-     "screens": [
-      "town:Windhelm"
-     ],
-     "where": "sub cw-hold"
-    },
-    {
-     "text": "The Bannered Mare",
-     "kind": "text",
-     "screens": [
-      "hub",
-      "hub:search",
-      "screen:town",
-      "town:Whiterun",
-      "town:Whiterun:alchemy",
-      "town:Whiterun:blacksmith"
-     ],
-     "where": "B"
-    },
-    {
-     "text": "The Bee and Barb",
-     "kind": "text",
-     "screens": [
-      "town:Riften",
-      "town:Riften:alchemy",
-      "town:Riften:blacksmith",
-      "town:Riften:carriage",
-      "town:Riften:cook",
-      "town:Riften:enchanter"
-     ],
-     "where": "B"
-    },
-    {
-     "text": "The Frozen Hearth",
-     "kind": "text",
-     "screens": [
-      "town:Winterhold",
-      "town:Winterhold:alchemy",
-      "town:Winterhold:caravans",
-      "town:Winterhold:cook",
-      "town:Winterhold:craft",
-      "town:Winterhold:enchanter"
-     ],
-     "where": "B"
-    },
-    {
-     "text": "The Rift guards",
-     "kind": "canvas",
-     "screens": [
-      "town:Windhelm",
-      "town:Windhelm:cook",
-      "town:Windhelm:inn"
-     ],
-     "where": "canvas"
-    },
-    {
-     "text": "The Winking Skeever",
-     "kind": "text",
-     "screens": [
-      "town:Solitude"
-     ],
-     "where": "B"
-    },
-    {
-     "text": " Smoki nad: Biel · za 1 day",
-     "kind": "text",
-     "screens": [
-      "screen:world",
-      "world"
-     ],
-     "where": "SPAN"
-    },
-    {
-     "text": " The New Life Festival starts in 27 days. Skyrim celebrates the new year. Inn rooms are free, and every innkeeper has a gift for you once a day.",
-     "kind": "text",
-     "screens": [
-      "screen:world",
-      "world"
-     ],
-     "where": "sub"
-    }
-   ]
+   "screen": []
   },
   "quests_story": {
    "static": 167,
@@ -5280,7 +4955,7 @@
   },
   "tips_help_patchnotes": {
    "static": 45,
-   "runtime": 3,
+   "runtime": 0,
    "files": {
     "skillinfo.js": 23,
     "notify.js": 16,
@@ -5652,36 +5327,11 @@
      ]
     }
    ],
-   "screen": [
-    {
-     "text": "Cichy start",
-     "kind": "text",
-     "screens": [
-      "modal:patchnotes"
-     ],
-     "where": "pnt"
-    },
-    {
-     "text": "Imiona to tylko imiona",
-     "kind": "text",
-     "screens": [
-      "modal:patchnotes"
-     ],
-     "where": "pnt"
-    },
-    {
-     "text": "To, co nosisz, zostaje na tobie",
-     "kind": "text",
-     "screens": [
-      "modal:patchnotes"
-     ],
-     "where": "pnt"
-    }
-   ]
+   "screen": []
   },
   "ui": {
    "static": 46,
-   "runtime": 11,
+   "runtime": 1,
    "files": {
     "chargen.js": 17,
     "followerrand.js": 16,
@@ -6064,91 +5714,6 @@
     }
    ],
    "screen": [
-    {
-     "text": "Fight log (4 turns) — [AI] = Smart AI's move",
-     "kind": "text",
-     "screens": [
-      "fight"
-     ],
-     "where": "sub"
-    },
-    {
-     "text": "Fight scene",
-     "kind": "attr:aria-label",
-     "screens": [
-      "fight"
-     ],
-     "where": "fscene"
-    },
-    {
-     "text": "Mocno uderzasz. One-Handed increased to 26",
-     "kind": "text",
-     "screens": [
-      "toast"
-     ],
-     "where": "toast"
-    },
-    {
-     "text": "New here? Zrobione: 2 z 9 first steps.",
-     "kind": "text",
-     "screens": [
-      "journal:misc"
-     ],
-     "where": "sub"
-    },
-    {
-     "text": "Porady na start",
-     "kind": "text",
-     "screens": [
-      "modal:settings"
-     ],
-     "where": "SPAN"
-    },
-    {
-     "text": "Potion of Minor Healing ×4",
-     "kind": "text",
-     "screens": [
-      "screen:stats"
-     ],
-     "where": "SMALL"
-    },
-    {
-     "text": "Szybki start",
-     "kind": "text",
-     "screens": [
-      "chargen",
-      "chargen:presets",
-      "chargen:race",
-      "chargen:race:race:altmer",
-      "chargen:race:race:argonian",
-      "chargen:race:race:bosmer"
-     ],
-     "where": "H4"
-    },
-    {
-     "text": "THE PALE",
-     "kind": "canvas",
-     "screens": [
-      "start"
-     ],
-     "where": "canvas"
-    },
-    {
-     "text": "THE REACH",
-     "kind": "canvas",
-     "screens": [
-      "start"
-     ],
-     "where": "canvas"
-    },
-    {
-     "text": "THE RIFT",
-     "kind": "canvas",
-     "screens": [
-      "start"
-     ],
-     "where": "canvas"
-    },
     {
      "text": "of the",
      "kind": "text",

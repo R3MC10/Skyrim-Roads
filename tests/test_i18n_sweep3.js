@@ -37,6 +37,10 @@ const want = {
   "Wrong guesses left: 3": "Pomyłki do wykorzystania: 3", "Picks left: 7": "Wytrychy: 7", "Pouring… 3 s": "Lanie… 3 s",
   "New here? 2 of 9 first steps done.": "Nowy tutaj? Zrobione: 2 z 9 pierwszych kroków.",
   "Fight log (4 turns) — [AI] = Smart AI's move": "Przebieg walki (tury: 4) — [SI] = ruch Sprytnej SI",
+  "You gather Blue Mountain Flower ×2 (Green Thumb).": "Zbierasz: Błękitny górski kwiat ×2 (Zielona Ręka).",
+  "Przemiana · Nowicjusz · bez magii · out of fights": "Przemiana · Nowicjusz · bez magii · poza walką",
+  "Tap \ue106 at the top. Add other players, send private messages, and trade: face to face in a trade window when you're in the same place, by courier from anywhere.":
+    "Stuknij \ue106 na górze. Dodawaj innych graczy, wysyłaj prywatne wiadomości i wymieniaj się: twarzą w twarz w oknie wymiany, gdy jesteście w tym samym miejscu, albo przez kuriera z dowolnego miejsca.",
 };
 for (const [en, pl] of Object.entries(want)) { const r = t(en); ok(r === pl, `${en} → ${r} (want ${pl})`); }
 // canvas text goes through the same two passes

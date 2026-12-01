@@ -43,6 +43,7 @@ var I18N_SWEEP3 = (() => {
     "Carry Weight": "Udźwig", Exhaustion: "Wyczerpanie",
     // ---- screen words
     "Fight scene": "Scena walki", "Something's hidden here": "Coś tu jest ukryte", "Search the area": "Przeszukaj okolicę",
+    "out of fights": "poza walką", "in fights": "w walce", "fights only": "tylko w walce",
     "Wrong guesses left": "Pomyłki do wykorzystania", "Picks left": "Wytrychy", "Deep shadows help you hide.": "Głębokie cienie pomagają się ukryć.",
     "[AI] = Smart AI's move": "[SI] = ruch Sprytnej SI", "[n] = your rule fired · [AI] = Smart AI": "[n] = twoja reguła · [SI] = Sprytna SI",
     "[n] is the tactic rule that fired": "[n] to reguła taktyki, która zadziałała", "Coming up:": "Wkrótce:", "Coming up": "Wkrótce",
@@ -171,6 +172,12 @@ var I18N_SWEEP3 = (() => {
     ["A short blast of fire", "Krótki podmuch ognia"], ["A short blast of frost", "Krótki podmuch mrozu"],
     ["Corruption in {hold} goes up.", "Korupcja w krainie {hold} rośnie."],
     ["Corruption in {hold}", "Korupcja: {hold}"],
+    ["You gather {item} ×{n} (Green Thumb).", "Zbierasz: {item} ×{n} (Zielona Ręka)."],
+    ["You gather {item} ×{n} (Green Thumb). One is {what}!", "Zbierasz: {item} ×{n} (Zielona Ręka). Jeden jest {what}!"],
+    ["You gather {item} ×{n}. One is {what}!", "Zbierasz: {item} ×{n}. Jeden jest {what}!"],
+    ["You gather {item} ×{n}.", "Zbierasz: {item} ×{n}."],
+    ["You gather {n} {item}. Ingredients will be used for alchemy; for now you can sell them.", "Zbierasz: {item} ×{n}. Składniki przydadzą się w alchemii; na razie możesz je sprzedać."],
+    ["You gather {list}.", "Zbierasz: {list}."],
   ];
   for (const [k, v] of Object.entries(W)) if (!(k in I18N_EXTRA.words)) I18N_EXTRA.words[k] = v;
   /* new perks since the perk batch (perks.js reads PERKDESC_PL by the description without its [note]) */
@@ -183,6 +190,13 @@ var I18N_SWEEP3 = (() => {
   };
   if (typeof PERKDESC_PL !== "undefined") for (const [k, v] of Object.entries(PD)) if (!PERKDESC_PL[k]) PERKDESC_PL[k] = v;
   for (const [k, v] of Object.entries(PD)) { if (!(k in I18N_EXTRA.words)) I18N_EXTRA.words[k] = v; if (!((k + " [OURS]") in I18N_EXTRA.words)) I18N_EXTRA.words[k + " [OURS]"] = v; }
+  /* gather toasts: in front of the other modules' patterns, which kept the plant's name in English */
+  const nm = (x) => known(x) ?? x;
+  const G = [
+    [/^You gather (.+?) ×(\d+)( \(Green Thumb\))?\.( One is (\w+)!)?$/, (m) => `Zbierasz: ${nm(m[1])} ×${m[2]}${m[3] ? " (Zielona Ręka)" : ""}.${m[4] ? ` Jeden jest ${({ glowing: "świecący", perfect: "idealny" })[m[5].toLowerCase()] || m[5]}!` : ""}`],
+    [/^You gather (\d+) (.+?)\. Ingredients will be used for alchemy; for now you can sell them\.$/, (m) => `Zbierasz: ${nm(m[2])} ×${m[1]}. Składniki przydadzą się w alchemii; na razie możesz je sprzedać.`],
+  ];
+  I18N_EXTRA.pat.unshift(...G);
   I18N_EXTRA.pat.push(...P);
   /* in front: among patterns with the same lead the first one wins, and some older ones were too loose ("{a} of {b}") */
   if (typeof I18N_STORY !== "undefined") I18N_STORY.pats.unshift(...S.filter((p) => !I18N_STORY.pats.some(([en]) => en === p[0])));

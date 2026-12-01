@@ -18,17 +18,21 @@ EN = set("the and you your of to is in with for on at from this that it are be h
          "back here there what when where who how one two three day days gold level health stamina magicka attack defend quest quests "
          "travel road town fight foe foes item items spell spells skill skills perk perks show hide new old next done start stop".split())
 PLCH = re.compile(r"[ąćęłńóśźżĄĆĘŁŃÓŚŹŻ]")
+# Polish words without Polish letters ("Co to za ekran?", "Szybki start"): such a line isn't English
+PLW = set("co za na nie jest tylko się z w i do od po o że jak ale czy tak już też tu tam ty mi cię twoje twój twoja wszystko porady szybki cichy imiona zostaje nosisz tobie to".split()) - {"to"}
 def english(t):
     t = t.strip()
     if len(t) < 3 or not re.search(r"[A-Za-z]{2}", t) or PLCH.search(t): return False
     words = re.findall(r"[A-Za-z']+", t.lower())
+    if any(w in PLW for w in words): return False
     return any(w in EN for w in words)
 
 COLLECT = r"""() => {
   const out = [];
   const vis = (e) => { if (!e) return false; const s = getComputedStyle(e); if (s.display === "none" || s.visibility === "hidden" || +s.opacity === 0) return false; const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
   const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-  let n; while ((n = w.nextNode())) { const t = n.nodeValue.trim(); const p = n.parentElement; if (t.length > 1 && p && !p.closest("script,style") && vis(p)) out.push(["text", t, (p.id || p.className || p.tagName).toString().slice(0, 40)]); }
+  const PLD = (typeof I18N !== "undefined" && I18N.PL) || {};
+  let n; while ((n = w.nextNode())) { const t = n.nodeValue.trim(); const p = n.parentElement; if (t.length > 1 && p && !p.closest("script,style,#nm,input,textarea") && vis(p)) out.push([typeof PLD[t] === "string" && PLD[t] !== t && /[A-Za-z]{3}/.test(t) ? "known" : "text", t, (p.id || p.className || p.tagName).toString().slice(0, 40)]); }
   for (const e of document.querySelectorAll("[title],[placeholder],[aria-label]")) for (const a of ["title", "placeholder", "aria-label"]) { const v = e.getAttribute(a); if (v && v.trim().length > 1) out.push(["attr:" + a, v.trim(), (e.id || e.className || e.tagName).toString().slice(0, 40)]); }
   for (const t of (window.__cvSeen || [])) out.push(["canvas", t, "canvas"]);
   window.__cvSeen = [];
@@ -57,7 +61,7 @@ async def main():
             try: items = await pg.evaluate(COLLECT)
             except Exception as e: errs.append(f"{screen}: {e}"[:160]); return
             for kind, t, where in items:
-                if not english(t): continue
+                if kind != "known" and not english(t): continue
                 e = found.setdefault(t, {"kind": kind, "screens": set(), "where": where})
                 e["screens"].add(screen)
         async def step(screen, js):
@@ -97,10 +101,11 @@ async def main():
             await step("modal:" + name, js)
         # road encounters and events (first ones of each list)
         n_enc = await pg.evaluate("(D.ENCOUNTERS||[]).length")
-        for i in range(0, n_enc, max(1, n_enc // 40)):
+        FULL = os.environ.get("FULL") == "1"   # [pl-sweep] FULL=1: every encounter and event, plus a walk through a dungeon
+        for i in range(0, n_enc, 1 if FULL else max(1, n_enc // 40)):
             await step(f"encounter:{i}", f"__dbg.openEncounter({i})")
         n_ev = await pg.evaluate("(typeof EVENTS!=='undefined' && (EVENTS.LIST||EVENTS.EVENTS||[]).length) || 30")
-        for i in range(0, min(n_ev, 60), 2):
+        for i in range(0, n_ev if FULL else min(n_ev, 60), 1 if FULL else 2):
             await step(f"event:{i}", f"__dbg.openEvent({i})")
         # [pl-sweep] newer screens: Menu hub, towns' Area pages and their places, follower backpack + errands, Journal tabs,
         # unlock cards, belongings card, bug report, treasure chest, a fight (intents, plates, log), level-up toast, world tab
@@ -126,6 +131,14 @@ async def main():
         await step("treasure", "(()=>{ const S=__dbg.save(); G.give(S,'map_tm1'); try{ const m=document.createElement('div'); m.id='modal'; m.innerHTML=TREASUREX.chestHTML ? TREASUREX.chestHTML(S,'tm1') : ''; document.body.appendChild(m);}catch(e){} })()")
         await step("treasure:prompt", "(()=>{ const S=__dbg.save(); try{ const m=document.createElement('div'); m.id='modal'; m.innerHTML=TREASUREX.promptHTML ? TREASUREX.promptHTML(S,'tm1') : ''; document.body.appendChild(m);}catch(e){} })()")
         await pg.evaluate("document.querySelectorAll('#modal').forEach(m=>m.remove())")
+        if FULL:
+            await step("dungeon", "(()=>{ const S=__dbg.save(); S.trip=null; S.location='Riverwood'; [S.x,S.y]=WORLD.places.Riverwood; DUNGEONS.enter(S); __ui.go('map'); })()")
+            for k in range(8):
+                await step(f"dungeon:room{k}", "(()=>{ document.querySelectorAll('#modal').forEach(m=>m.remove()); const b=document.createElement('button'); b.dataset.act='droom'; b.dataset.c='0'; (document.querySelector('#dun')||document.querySelector('#side'))?.appendChild(b); b.click(); })()")
+                acts = await pg.evaluate("[...document.querySelectorAll('#dun [data-act=dact]')].map(e=>e.dataset.c)")
+                if acts: await step(f"dungeon:act{k}", f"document.querySelector('#dun [data-act=dact][data-c=\"{acts[-1]}\"]')?.click()")
+                await pg.evaluate("document.querySelectorAll('#dgame,#tbf').forEach(e=>e.remove())")
+            await pg.evaluate("(()=>{ const S=__dbg.save(); S.dungeon=null; document.querySelectorAll('#dun,#modal').forEach(e=>e.remove()); })()")
         await step("world", "__ui.go('world')")
         await step("hero", "__ui.go('hero')")
         # a fight: event card, fight screen, a few turns
