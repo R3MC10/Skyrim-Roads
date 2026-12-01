@@ -124,6 +124,7 @@ var FIGHTLOG_PL = (() => {
     for (let g = 0; rest && g < 12; g++) {
       if ((m = rest.match(/^\s*\(([^()]*(?:\([^()]*\)[^()]*)*)\)/))) { const p = paren(m[1]); if (p == null) return null; out += ` (${p})`; rest = rest.slice(m[0].length); continue; }
       if ((m = rest.match(/^\s*\+flank/))) { out += " +z flanki"; rest = rest.slice(m[0].length); continue; }
+      if ((m = rest.match(/^\s*\+sun fire/))) { out += " +słoneczny ogień"; rest = rest.slice(m[0].length); continue; }
       if ((m = rest.match(/^\s*\[AI\]\s*(.+)$/))) { const k = m[1].trim(), a = T(k) ?? AI[k] ?? N(k); out += ` [SI] ${a}`; rest = ""; continue; }
       if ((m = rest.match(/^, (staggers it|knocks them down|knocks their weapon aside|and breaks|staggers you)/))) {
         out += { "staggers it": ", ogłusza go", "knocks them down": ", przewraca", "knocks their weapon aside": ", wytrąca broń", "and breaks": " i pęka", "staggers you": ", chwiejesz się" }[m[1]];
@@ -387,6 +388,7 @@ I18N_EXTRA.pat.unshift([/^[\s\S]{3,600}$/, (m) => FIGHTLOG_PL.tr(m[0])]);   // f
 
 /* ---------------------------------------------------------------- more fight lines, for FIGHTLOG_PL (they can sit inside a log line) */
 FIGHTLOG_PL.S.push(
+  [/^drains them$/, () => "wysysa z nich siły"], [/^Meridia's light bursts$/, () => "rozbłyska światło Meridii"],
   [/^(A|Another) (.+?) steps in!$/, (m) => `${m[1] === "A" ? "Wkracza" : "Wkracza kolejny"}: ${FIGHTLOG_PL.N(m[2])}!`],
   [/^Your (.+?) strikes (\d+)(.*)$/, (m) => `Twój przywołaniec (${FIGHTLOG_PL.N(m[1] === "summon" ? "Summon" : m[1])}) uderza: ${m[2]}`, 3],
   [/^You catch your breath \(\+(\d+) stamina(?:, \+(\d+) magicka)?\)$/, (m) => `Łapiesz oddech (+${m[1]} wytrzymałości${m[2] ? `, +${m[2]} magii` : ""})`],
@@ -413,7 +415,7 @@ FIGHTLOG_PL.S.push(
 
 /* ---------------------------------------------------------------- fight screen words, buttons, chips, cards */
 I18N_EXTRA.words = I18N_EXTRA.words || {};
-Object.assign(I18N_EXTRA.words, {
+((o) => { for (const [k, v] of Object.entries(o)) if (!(k in I18N_EXTRA.words)) I18N_EXTRA.words[k] = v; })({   // never overwrite another batch's word
   "The foe": "Wróg", "(it reels, but stands)": "(chwieje się, ale stoi)", Ally: "Sojusznik", Enter: "Enter", Leader: "Przywódca", Esc: "Esc", Space: "Spacja", Spacebar: "Spacja",
   "Smart AI picks the best move every turn: the right spell for the foe's weakness, power attacks when you have the stamina, healing only when the fight is close, potions and shouts saved for when they matter.":
     "Sprytna SI co turę wybiera najlepszy ruch: czar, na który wróg jest słaby, potężne ataki, gdy masz siły, leczenie tylko w wyrównanej walce, a mikstury i okrzyki zostawia na ważne chwile.",
@@ -474,6 +476,21 @@ Object.assign(I18N_EXTRA.words, {
   "Chilled: your stamina doesn't come back this round.": "Wychłodzony: twoja wytrzymałość nie wraca w tej rundzie.", "Jolted: the shock drained some magicka.": "Porażony: wstrząs wyssał trochę magii.",
   Burning: "Płonie", Bleeding: "Krwawi", Poisoned: "Zatruty", Chilled: "Wychłodzony", Jolted: "Porażony", Bleed: "Krwawienie", Burn: "Oparzenie", Poison: "Trucizna",
   "healing at the end of the round": "leczenie na koniec rundy", Next: "Dalej",
+  // fight mini-games: how to play each one (mg_games.js)
+  "Stab on each beat: three quick ones": "Dźgaj w rytm: trzy szybkie", "Stab twice, on the beats": "Dźgnij dwa razy, w rytm",
+  "Swipe along the arc, let go as the glint reaches the end": "Przesuń wzdłuż łuku i puść, gdy błysk dojdzie do końca", "Hold to wind up, let go at the top": "Przytrzymaj, by wziąć zamach, puść na szczycie",
+  "Tap as the mace swings through the bottom": "Dotknij, gdy buzdygan przechodzi przez dół", "Hold, let go in the gold, then tap on the mark": "Przytrzymaj, puść na złocie, potem dotknij znacznika",
+  "Hold to charge, let go in the sweet spot (not too long!)": "Przytrzymaj, by naładować, puść w najlepszym miejscu (nie za długo!)", "Tap as the hammer hits the ring": "Dotknij, gdy młot uderza w pierścień",
+  "Thrust when the gap lines up": "Pchnij, gdy luka się zrówna", "Hold to draw, let go on the gold ring": "Przytrzymaj, by napiąć, puść na złotym pierścieniu",
+  "Tap when the crosshair settles on the mark": "Dotknij, gdy celownik zatrzyma się na znaczniku", "Tap left or right as each side lights up": "Dotknij lewej albo prawej, gdy dana strona się zaświeci",
+  "Tap left, then right, as each blade hits the line": "Dotknij lewej, potem prawej, gdy każde ostrze dotknie linii", "Press as the blow meets your shield": "Naciśnij, gdy cios spotka twoją tarczę",
+  "Raise your shield as the arrow arrives": "Unieś tarczę, gdy nadlatuje strzała", "Block as the claws strike": "Blokuj, gdy uderzają pazury", "Block as the spell hits": "Blokuj, gdy trafia czar",
+  "Shove forward as the foe meets your shield": "Pchnij do przodu, gdy wróg wpadnie na tarczę", "Hold on the first word, let go on the last": "Przytrzymaj na pierwszym słowie, puść na ostatnim",
+  "Hold as the word glows, let go on its echo": "Przytrzymaj, gdy słowo świeci, puść na jego echu", "Strike while the foe looks away": "Uderz, gdy wróg odwraca wzrok",
+  "Hold steady on the crystal until the frost fills": "Trzymaj równo na krysztale, aż wypełni go mróz", "Drag the light from you to your ally": "Przeciągnij światło od siebie do sojusznika",
+  "Turn each piece until its spike meets a dot": "Obracaj każdy element, aż jego kolec trafi w kropkę", "Tap the star in order, then hold the portal open": "Dotykaj gwiazdy po kolei, potem przytrzymaj portal otwarty",
+  "Tap the mirror image of each glowing point": "Dotykaj lustrzanego odbicia każdego świecącego punktu", "Both thumbs: tap each orb on the line": "Oba kciuki: dotykaj każdej kuli na linii",
+  "Mini games in combat should be unique by weapon type, by spell school, by action.": "Minigry w walce różnią się teraz zależnie od broni, szkoły magii i ruchu.",
   // arena months (official Polish Skyrim calendar)
   "Morning Star": "Gwiazda Poranna", "Sun's Dawn": "Wschód Słońca", "First Seed": "Pierwszy Siew", "Rain's Hand": "Ręka Deszczu", "Second Seed": "Drugi Siew", Midyear: "Połowa Roku",
   "Sun's Height": "Szczyt Słońca", "Last Seed": "Ostatni Siew", Hearthfire: "Domowe Ognisko", Frostfall: "Pierwsze Mrozy", "Sun's Dusk": "Zmierzch Słońca", "Evening Star": "Gwiazda Wieczorna",

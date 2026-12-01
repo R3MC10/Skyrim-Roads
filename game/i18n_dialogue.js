@@ -15,7 +15,8 @@ I18N_EXTRA.words = I18N_EXTRA.words || {};
     "Talsgar", "Torvar", "Uthgerd", "Ysolda", "Brelyna Maryon", "Teldryn Sero", "Vals Veran", "Volkihar", "Agnar Crow-Feet", "Annekke Crag-Jumper", "Dremora Kynreeve"])
     if (!(n in W)) W[n] = n;
 
-  Object.assign(W, {
+  const put = (o) => { for (const [k, v] of Object.entries(o)) if (!(k in W)) W[k] = v; };   // never overwrite another batch's word
+  put({
     // ---- followers: styles (followers2.js), tactics (followerai.js), the follower tab
     "Sword and shield, heavy armor.": "Miecz i tarcza, ciężki pancerz.", "Big two-handed weapons, heavy armor.": "Wielka broń dwuręczna, ciężki pancerz.",
     "Bow first, light armor, quiet feet.": "Najpierw łuk, lekki pancerz, ciche kroki.", "A blade in one hand, fire in the other.": "Ostrze w jednej ręce, ogień w drugiej.",
@@ -119,6 +120,27 @@ I18N_EXTRA.words = I18N_EXTRA.words || {};
     "Cheaper Restoration": "Tańsze Przywrócenie", "Fortify Alchemy": "Wzmocnienie alchemii", "Fortify Archery": "Wzmocnienie łucznictwa", "Fortify Magicka Regen": "Wzmocnienie odnowy magii",
     "Immune to disease and poison": "Odporność na choroby i trucizny", "Resist Fire, Frost and Shock": "Odporność na ogień, mróz i porażenie", "Konahrik's wrath": "Gniew Konahrika",
     "Wooden Mask": "Drewniana maska", "the Wooden Mask": "Drewniana maska",
+    // ---- dungeons: room mini-games (dungeongames.js), room events (dunevents.js), rooms (dungeons.js)
+    "Dash through": "Przebiegnij", "Find the trigger": "Znajdź spust", "Smash it open": "Rozbij to", "Sneak past": "Przemknij się", "Run for it": "Uciekaj", "Search the place": "Przeszukaj miejsce",
+    "to move. Let go before a blade swings across your path.": "aby iść. Puść, zanim ostrze przetnie ci drogę.",
+    "Watch the floor. One stone sits a little low and glints in a steady beat. Tap it.": "Patrz na podłogę. Jeden kamień leży trochę niżej i błyska w równym rytmie. Dotknij go.",
+    "when the needle is in the bright zone. Five swings.": "gdy wskazówka jest w jasnym polu. Pięć zamachów.", "to move. When the": "aby iść. Gdy pojawi się",
+    "shows, stop. Wait in the shadows if you can.": ", stój. Jeśli możesz, czekaj w cieniu.", "in turn, fast. The same foot twice trips you up.": "na zmianę, szybko. Ta sama noga dwa razy i się przewrócisz.",
+    "Rub the dust away with your finger. If something rustles, leave that spot alone.": "Zetrzyj kurz palcem. Jeśli coś zaszeleści, zostaw to miejsce.",
+    Run: "Biegnij", Creep: "Skradaj się", Swing: "Zamach", "Swing!": "Zamach!", "Hold to creep": "Przytrzymaj, by się skradać", "Hold to run": "Przytrzymaj, by biec",
+    "Out of time.": "Koniec czasu.", "Clean through!": "Czysto!", "Through, with a scratch.": "Przeszedłeś, z draśnięciem.", "Through, but cut up.": "Przeszedłeś, ale cały pocięty.",
+    "There it is!": "Jest!", "Clean blows!": "Czyste ciosy!", "It gives way.": "Puszcza.", "Not enough cracks.": "Za mało pęknięć.", "Past it, unseen.": "Minięte, niezauważony.",
+    "Spotted!": "Zauważony!", "Too slow: it notices you.": "Za wolno: zauważa cię.", "It caught up.": "Dogoniło cię.", "You got away!": "Udało ci się uciec!",
+    "Something in the nest bites!": "Coś w gnieździe gryzie!", "Picking the lock": "Otwieranie zamka", "The rings": "Pierścienie", "The leader": "Przywódca", "Watching the leader": "Patrzysz na przywódcę",
+    "Waiting for what happens…": "Czekasz, co się stanie…", "Your party is watching": "Drużyna patrzy", "· perks help": "· atuty pomagają",
+    "a shortcut and what's stored behind it": "skrót i to, co za nim schowano", "Climb over the rubble": "Przejdź przez gruz", "Force it open": "Wyważ", "gold, maybe a curse": "złoto, może klątwa",
+    "his thanks: gold and a potion": "jego wdzięczność: złoto i mikstura", "Just take it": "Po prostu weź", "Pick the old lock": "Otwórz stary zamek wytrychem", "Purify it": "Oczyść to",
+    "Run across": "Przebiegnij", "Set an ambush": "Zastaw zasadzkę", "Squeeze through the gap": "Przeciśnij się przez szczelinę", "Talk to him": "Porozmawiaj z nim", "Tend his wounds": "Opatrz mu rany",
+    "Tread light": "Stąpaj lekko", "it works.": "udaje się.", "it doesn't.": "nie udaje się.", "Ignore it": "Zignoruj",
+    // Daedric artifacts and quests seen in bargains (daedric.js), official Polish names
+    "Azura's Star": "Gwiazda Azury", "Mace of Molag Bal": "Buława Molag Bala", "Mehrunes' Razor": "Brzytwa Mehrunesa", "Savior's Hide": "Skóra Zbawiciela", "Meridia's Beacon": "Latarnia Meridii",
+    "Boethiah's Calling": "Wezwanie Boethiah", "Hircine's hunter": "Łowca Hircina", "Shagrol's Hammer": "Młot Shagrola", "Poison cloak": "Płaszcz trucizny", "Vile's Bargain": "Układ z Vile'em",
+    "Path of Magic": "Ścieżka Magii", "Path of Might": "Ścieżka Siły", "Path of Shadow": "Ścieżka Cienia",
     // ---- foes' roles in a group (names.js), already Polish in the game's list
     Siepacz: "Siepacz", Strzelec: "Strzelec", Tarczownik: "Tarczownik", Czarownik: "Czarownik", Uzdrowiciel: "Uzdrowiciel", Odrastacz: "Odrastacz",
   });
@@ -202,4 +224,13 @@ if (typeof I18N_STORY !== "undefined") I18N_STORY.pats.push(
   ["Something sleeps behind a sealed sarcophagus in {place}.", "Coś śpi za zapieczętowanym sarkofagiem w: {place}."], ["Come back stronger (level {n}).", "Wróć silniejszy (poziom {n})."],
   ["Konahrik flares: a spectral dragon priest heals you (+{h}) and strikes the {foe} ({d})", "Konahrik rozbłyska: widmowy smoczy kapłan leczy cię (+{h}) i uderza: {foe} ({d})"],
   ["(ward soaks {n})", "(osłona pochłania {n})"],
+  // dungeons
+  ["{who} is playing.", "Gra: {who}."], ["What happens, happens to you too.", "Co się stanie jej postaci, stanie się i tobie."], ["{who} is back online.", "{who} wraca do gry."], ["{who} are back online.", "{who} wracają do gry."],
+  ["Found {n} of {m}.", "Znaleziono {n} z {m}."], ["The {foe} falls.", "{foe} pada."], ["The {foe} catches up with you.", "{foe} cię dogania."], ["{trap} catches you.", "Dopada cię: {trap}."],
+  ["You turn and run.", "Odwracasz się i uciekasz."], ["The {foe} can't keep up, and you slip past into the next passage.", "{foe} nie nadąża, a ty przemykasz do następnego korytarza."],
+  ["Clean blows: the lid splits and little is ruined.", "Czyste ciosy: wieko pęka i niewiele się psuje."], ["You salvage {n} gold.", "Ratujesz {n} złota."],
+  ["You find the trigger by stepping on it (−{n} health).", "Znajdujesz spust, nadeptując na niego (−{n} zdrowia)."], ["You grit your teeth and push through (−{n} health).", "Zaciskasz zęby i przechodzisz (−{n} zdrowia)."],
+  ["You climb back into daylight with {loot}.", "Wychodzisz na światło dnia z łupem: {loot}."], ["Set them to {order}", "Ustaw je: {order}"],
+  ["Behind it stands a chest full of treasure: {g} gold.", "Za nim stoi skrzynia pełna skarbów: {g} złota."], ["Behind it stands a chest full of treasure: {g} gold, {items}.", "Za nim stoi skrzynia pełna skarbów: {g} złota, {items}."],
+  ["It belongs to the whole party... for now.", "Należy do całej drużyny… na razie."], ["{who} tries it.", "Próbuje: {who}."], ["{skill} {n}%: it works.", "{skill} {n}%: udaje się."], ["{skill} {n}%: it doesn't.", "{skill} {n}%: nie udaje się."],
 );
