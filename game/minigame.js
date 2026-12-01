@@ -161,6 +161,8 @@ const MINIGAME = (() => {
   // ------------------------------------------------------------------ the games (each returns a Promise of a grade)
   const tr = (t) => (typeof I18N !== "undefined" && I18N.tr && I18N.lang?.() === "pl" ? I18N.tr(t) ?? t : t);
   const now = () => (typeof performance !== "undefined" ? performance.now() : Date.now());
+  const SET = typeof Element !== "undefined" ? Element.prototype.setAttribute : null;
+  function keep(n, v) { v = String(v); if (this.getAttribute(n) !== v) SET.call(this, n, v); }
   function shell(host, g, o, inner, hint) {
     const el = document.createElement("div");
     el.className = `tbtime mg mg-${g.kind}${g.id ? " mg-id-" + g.id : ""}${g.hard || g.kind === "power" ? " hard" : ""}${g.dual ? " dual" : ""}`; el.setAttribute("role", "button"); el.tabIndex = 0;
@@ -168,10 +170,13 @@ const MINIGAME = (() => {
     if (g.school && SCHOOLS[g.school]) el.style.setProperty("--mgc", SCHOOLS[g.school].col);
     el.innerHTML = `<div class="tbt-in mg-in">${inner}<b class="tl">${o.icon || ""} ${o.label || ""}</b><small class="mg-hint">${tr(hint)}</small></div>`;
     host.appendChild(el);
+    for (const n of el.querySelectorAll("svg *")) n.setAttribute = keep;   // [mgfps] a part told to keep the value it has is left alone (no restyle + re-measure of the page)
+    if (typeof FIGHTHOLD !== "undefined") FIGHTHOLD.hold(el);   // [mgfps] the fight underneath holds still while this is up
     return el;
   }
   function finish(el, gr, done, cleanup) {
     if (el._fin) return; el._fin = true; cleanup();
+    if (typeof FIGHTHOLD !== "undefined") FIGHTHOLD.drop(el);   // [mgfps] the scene moves again under the grade
     el.classList.add("hit", gr.cls); const tl = el.querySelector(".tl"); if (tl) tl.textContent = tr(gr.label);
     if (typeof navigator !== "undefined" && navigator.vibrate) try { navigator.vibrate(gr.cls === "perfect" ? [12, 30, 12] : 10); } catch (e) { /* ignore */ }
     if (gr.cls === "poor" && typeof SOUND !== "undefined" && SOUND.fx) try { SOUND.fx("miss"); } catch (e) { /* ignore */ }
@@ -194,7 +199,8 @@ const MINIGAME = (() => {
         : `<div class="mg-bar" aria-hidden="true"><i class="mg-zone" style="left:${((centre - zone / 2) * 100).toFixed(1)}%;width:${(zone * 100).toFixed(1)}%"></i><i class="mg-pz" style="left:${((centre - zone / 6) * 100).toFixed(1)}%;width:${(zone / 3 * 100).toFixed(1)}%"></i><i class="mg-mark"></i></div>`;
       const el = shell(host, g, o, inner, g.shove ? "Slam as your shield meets the foe" : parry ? "Press as the blow meets your shield" : g.toss ? "Throw in the bright zone" : "Tap in the bright zone");
       const mark = el.querySelector(".mg-mark"), blow = el.querySelector(".mg-blow"), shieldR = 14 + zone * 30;
-      const t0 = now(); let raf = 0;
+      const t0 = now(); let raf = 0, bw = 0;
+      if (mark) mark.style.left = "0";   // [mgfps] it slides with transform (no page layout per frame): left 0 + the bar's width x where it is
       const pos = () => { const p = ((now() - t0) % (2 * period)) / period; return p <= 1 ? p : 2 - p; };   // back and forth
       const r = () => Math.max(4, 46 - ((now() - t0) / period) * 40);   // parry: the blow closes in once
       const score = () => {
@@ -206,7 +212,10 @@ const MINIGAME = (() => {
       const press = () => finish(el, grade(score(), g), done, stop);
       const frame = () => {
         if (now() - t0 > (parry ? period * 1.15 : limit)) return finish(el, grade(0, g), done, stop);
-        if (mark) mark.style.left = (pos() * 100).toFixed(2) + "%";
+        if (mark) {
+          if (!bw) { const b = mark.parentNode, r = b.getBoundingClientRect(); bw = r.width - (b.offsetWidth - b.clientWidth); }   // measured once: the inside of the bar, as % of it was
+          mark.style.transform = `translateX(${(pos() * bw).toFixed(2)}px)`;
+        }
         if (blow) blow.setAttribute("r", r().toFixed(2));
         raf = requestAnimationFrame(frame);
       };

@@ -2695,6 +2695,11 @@ html.a11y-still #skillup.on{animation:none}
 .mg-rune .mg-pt.done circle{fill:var(--mgc,#e2bb64);opacity:.45}.mg-rune .mg-pt.done text{fill:#10100c}
 @keyframes mgpulse{50%{opacity:.6}}
 @media (prefers-reduced-motion:reduce){.mg-rune .mg-pt.on circle{animation:none}}
+/* [mgfps] what moves in a minigame sits on its own layer: the dark veil and the text are painted once, the moving picture
+   (and its soft shadow, which the phone's graphics chip adds) is all that is redrawn each frame */
+.tbtime.mg svg,.tbtime.mg .mg-bar,.tbtime.mg .mg-mark{will-change:transform}
+/* [mgfps] the fight screen covers the whole map (it is opaque): the map's own pictures under it are left out of every frame */
+body:has(> #tbf.tbf) :is(#map,#mapsnow,#mapgpu){visibility:hidden}
 /* build 145: named foe intents (fightread.js) and the lit turn order while turns play out (tbfight.js) */
 .tbint i.ic{font-style:normal;font-size:14px}.tbint b.w{font-size:12px;letter-spacing:.01em}.tbint b.n{opacity:.9}
 .tbint em.sk{margin-left:2px;padding:0 4px;border-radius:6px;background:rgba(0,0,0,.35);font-size:10px;color:var(--el-poison,#a6ec7a)}

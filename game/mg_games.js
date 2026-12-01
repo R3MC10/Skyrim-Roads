@@ -29,11 +29,14 @@ const MGGAMES = (() => {
     return new Promise((done) => {
       const el = K.shell(host, g, o, `<svg class="mgx" viewBox="0 0 100 100" aria-hidden="true">${spec.svg}</svg>`, spec.hint);
       const t0 = K.now(); let raf = 0, unkey = () => {};
+      /* [mgfps] the picture never changes shape, so its parts are looked up once; and a part told to keep the value it
+         already has is left alone (the phone used to restyle and re-measure the whole page for that, every frame) */
+      const memo = new Map(), look = (k, f) => { if (!memo.has(k)) memo.set(k, f()); return memo.get(k); };   // (unchanged values: K.shell)
       const stop = () => { cancelAnimationFrame(raf); unkey(); };
       const c = {
         el, w, g, svg: el.querySelector("svg"),
         t: () => K.now() - t0,
-        q: (sel) => el.querySelector(sel), qa: (sel) => [...el.querySelectorAll(sel)],
+        q: (sel) => look("1" + sel, () => el.querySelector(sel)), qa: (sel) => look("*" + sel, () => [...el.querySelectorAll(sel)]),
         end: (score) => { if (el._fin) return; const gr = K.grade(clamp(score), g); if (gr.cls !== "poor") sfx(spec.sound || "swoosh"); K.finish(el, gr, done, stop); },
         progress: (p) => { if (o.onProgress) try { o.onProgress(clamp(p)); } catch (e) { /* ignore */ } },
         st: {},
