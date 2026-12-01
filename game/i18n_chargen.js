@@ -8,7 +8,7 @@ var I18N_CHARGEN = {
     // the screen
     "Close-up": "Zbliżenie", "Create your character": "Stwórz postać", "Character creation": "Tworzenie postaci", "The barber": "Fryzjer", "Your mirror": "Twoje lustro",
     "A shared Skyrim you travel in real time. Walking from Whiterun to Windhelm takes about ten minutes, and the road is rarely empty.":
-      "Wspólny Skyrim, po którym podróżujesz w prawdziwym czasie. Droga z Whiterun do Windhelm zajmuje około dziesięciu minut, a na szlaku rzadko bywa pusto.",
+      "Wspólny Skyrim, po którym podróżujesz w prawdziwym czasie. Droga z Białej Grani do Wichrowego Tronu zajmuje około dziesięciu minut, a na szlaku rzadko bywa pusto.",
     "A new look for {g} gold. Your race, name and stone stay as they are.": "Nowy wygląd za {g} sztuk złota. Rasa, imię i kamień zostają bez zmian.",
     "Change your look for free. Your race, name and stone stay as they are.": "Zmień wygląd za darmo. Rasa, imię i kamień zostają bez zmian.",
     Race: "Rasa", Body: "Ciało", Head: "Głowa", Face: "Twarz", Hair: "Włosy", "Scars & Paint": "Blizny i barwy", Start: "Start",
@@ -73,7 +73,7 @@ var I18N_CHARGEN = {
     "The Warrior Stone": "Kamień Wojownika", "The Mage Stone": "Kamień Maga", "The Thief Stone": "Kamień Złodzieja",
     "Combat skills improve 20% faster.": "Umiejętności walki rosną o 20% szybciej.", "Magic skills improve 20% faster.": "Umiejętności magiczne rosną o 20% szybciej.", "Stealth skills improve 20% faster.": "Umiejętności skrytości rosną o 20% szybciej.",
     "No stone yet": "Na razie bez kamienia", "Choose one later on the road.": "Wybierzesz później, w drodze.",
-    "Where you begin": "Gdzie zaczynasz", "You begin in Riverwood, a quiet village on the road south of Whiterun.": "Zaczynasz w Riverwood, spokojnej wiosce przy drodze na południe od Whiterun.",
+    "Where you begin": "Gdzie zaczynasz", "You begin in Riverwood, a quiet village on the road south of Whiterun.": "Zaczynasz w Rzecznej Puszczy, spokojnej wiosce przy drodze na południe od Białej Grani.",
     // barber and mirror
     "Barber and face-painter": "Fryzjer i malarz twarzy", "Change your hair, beard, face and warpaint. Your race and name stay.": "Zmień fryzurę, brodę, twarz i barwy wojenne. Rasa i imię zostają.",
     "Sit down": "Usiądź", "Change your look for free.": "Zmień wygląd za darmo.", "The barber wants {g} gold.": "Fryzjer chce {g} sztuk złota.",

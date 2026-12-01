@@ -3,10 +3,15 @@
    one-time "What's new" popup keys on. */
 const PATCHNOTES = (() => {
   const LIST = [
-    { id: "b407-roadsmooth", build: 407, date: "1 Dec 2026", title: "The road view glides", items: [
+    { id: "b408-roadsmooth", build: 408, date: "1 Dec 2026", title: "The road view glides", items: [
       "While you travel, the painted road view now moves you along smoothly every moment. Before, it only knew where you were once a second, so you'd hurry, slow down and stand still for a blink at every step.",
       "The progress bar under the road view fills smoothly too, instead of in little jumps.",
       "Place names over the road view no longer sit on top of each other: when two are close, one moves up a line, and if there's still no room it waits until there is. They're in Polish when you play in Polish.",
+    ] },
+    { id: "b407-plnames", build: 407, date: "1 Dec 2026", title: "Polish: real Skyrim names", items: [
+      "In Polish, towns, holds, dungeons and landmarks now use the official Polish Skyrim names: Biała Grań, Samotnia, Wichrowy Tron, Rzeczna Puszcza, Markart, Falkret, Kurhan pod Urwiskiem and the rest.",
+      "Items, weapons, armour, ingredients, foes, perks, spells and shouts have Polish names too, also the official ones where Skyrim has them.",
+      "Skills use the official names (Kradzież, Retoryka, Skradanie, Przywracanie) everywhere, and Jarls and stewards are \"of\" their hold the Polish way: Zarządca Białej Grani.",
     ] },
     { id: "b406-plhelp", build: 406, date: "1 Dec 2026", title: "Polish: help, tips and patch notes", items: [
       "In Polish, every patch note is now in Polish too, from the very first day up to today, along with Coming next.",

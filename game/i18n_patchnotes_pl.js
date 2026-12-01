@@ -7,10 +7,14 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
-    "b407-roadsmooth": ["Droga płynie",
+    "b408-roadsmooth": ["Droga płynie",
       "Podczas podróży malowany widok drogi przesuwa cię teraz płynnie w każdej chwili. Wcześniej wiedział, gdzie jesteś, tylko raz na sekundę, więc przy każdym kroku przyspieszałeś, zwalniałeś i na mgnienie oka stawałeś w miejscu.",
       "Pasek postępu pod widokiem drogi też wypełnia się płynnie, a nie małymi skokami.",
       "Nazwy miejsc nad widokiem drogi już nie nachodzą na siebie: gdy dwie są blisko, jedna przesuwa się linijkę wyżej, a jeśli dalej brakuje miejsca, czeka, aż się zrobi. Gdy grasz po polsku, są po polsku."],
+    "b407-plnames": ["Polski: prawdziwe nazwy ze Skyrim",
+      "Po polsku miasta, władztwa, lochy i miejsca na mapie mają teraz oficjalne polskie nazwy ze Skyrim: Biała Grań, Samotnia, Wichrowy Tron, Rzeczna Puszcza, Markart, Falkret, Kurhan pod Urwiskiem i cała reszta.",
+      "Przedmioty, bronie, pancerze, składniki, przeciwnicy, atuty, zaklęcia i krzyki też mają polskie nazwy, oficjalne tam, gdzie Skyrim je ma.",
+      "Umiejętności wszędzie mają oficjalne nazwy (Kradzież, Retoryka, Skradanie, Przywracanie), a jarlowie i zarządcy są po polsku „czyjegoś” władztwa: Zarządca Białej Grani."],
     "b406-plhelp": ["Polski: pomoc, porady i zmiany w grze",
       "Po polsku każda notka ze zmian w grze jest teraz też po polsku, od pierwszego dnia aż po dziś, razem z Już wkrótce.",
       "Przewodnik dla nowych graczy i jego pytania, pomysły „Co dalej”, porady przy pierwszym razie, strony umiejętności, podpowiedzi, opisy ksiąg zaklęć, karta Dzisiaj i przypomnienia w telefonie, Ustawienia → Wydajność i komunikaty o aktualizacjach na PC mówią po polsku, z właściwymi końcówkami dla 1, 3 albo 5 sztuk."],

@@ -10,7 +10,7 @@ const ok = (c, m) => { checks++; if (!c) { fail++; console.log("FAIL", m); } };
 const html = src("index.html");
 const order = [...html.matchAll(/<script src="(i18n[^"]*)"/g)].map((m) => m[1]);
 ok(order.includes("i18n_sweep.js"), "i18n_sweep.js in index.html");
-ok(order.indexOf("i18n_sweep.js") >= 0 && order.indexOf("i18n_sweep.js") < order.indexOf("i18n.js") && order[order.length - 1] === "i18n.js", "i18n_sweep.js loads before i18n.js: " + order.join(","));
+ok(order.indexOf("i18n_sweep.js") >= 0 && order.indexOf("i18n_sweep.js") < order.indexOf("i18n.js") && order.filter((f) => !/^i18n_names_/.test(f)).pop() === "i18n.js", "i18n_sweep.js loads before i18n.js: " + order.join(","));
 
 const FILES = ["data.js", "world.js", "terrain.js", "formulas.js", "perks.js", "powers.js", "engine.js", "events.js", "dungeons.js", "towns.js", "wevents.js", "enchanting.js", "quests.js", "horses.js", "hall.js", "bounty.js", "visits.js", "cooking.js", "arena.js", "market.js", "smithing.js", "social.js", "ammo.js", "tomes.js", "guide.js", "magic.js", "spellcraft.js", "priests.js", "mp.js"];
 function load(lang, game) {
@@ -82,14 +82,14 @@ has("map.js", 'RN("Sea of Ghosts", true)'); has("solart.js", 'LX("TO WINDHELM \u
 // second sweep (i18n_sweep2.js): the trip line, the Journal, the inn, the market, road events, the fight log, icon-led lines
 ok(order.includes("i18n_sweep2.js") && order.indexOf("i18n_sweep2.js") < order.indexOf("i18n.js"), "i18n_sweep2.js loads before i18n.js");
 const want2 = {
-  "the wilds → Riverwood": "Dzicz → Riverwood", "Road · fast going · on foot": "Droga · szybko · pieszo", "On the way to Riverwood": "W drodze do: Riverwood",
+  "the wilds → Riverwood": "Dzicz → Rzeczna Puszcza", "Road · fast going · on foot": "Droga · szybko · pieszo", "On the way to Riverwood": "W drodze do: Rzeczna Puszcza",
   "Side quests": "Zadania poboczne", "Recommended level 3": "Zalecany poziom 3", "Reward: 50 gold": "Nagroda: 50 złota", "Before the Storm": "Przed burzą",
   "✓ Before the Storm": "✓ Przed burzą", "Sleep to heal and get Rested; hear rumours.": "Prześpij się, żeby się wyleczyć i wypocząć; posłuchaj plotek.",
-  "The inn, 2 people inside": "Karczma, osób w środku: 2", "Steward of Whiterun": "Zarządca: Whiterun", "Travel to Markarth": "Podróżuj do: Markarth",
+  "The inn, 2 people inside": "Karczma, osób w środku: 2", "Steward of Whiterun": "Zarządca Białej Grani", "Travel to Markarth": "Podróżuj do: Markart",
   " Pay (90 gold)": " Zapłać (90 złota)", " Fight": " Walcz", " Something by the road": " Coś przy drodze",
   " A dragon is circling Markarth!": " Smok krąży nad: Markarth!", "(you 100 · foe 52)": "(ty 100 · wróg 52)", "Fight log (8 turns)": "Przebieg walki (tury: 8)",
   "Flames (dual)": "Płomienie (podwójnie)", "Rare wares, one of each · 58 min left": "Rzadkie towary, po jednej sztuce · zostało 58 min",
-  " Defeated the Bandit toll gang (+50 gold)": " Pokonano: Bandyci od myta (+50 złota)", "Falkreath (from level 10)": "Falkreath (od poziomu 10)",
+  " Defeated the Bandit toll gang (+50 gold)": " Pokonano: Bandyci od myta (+50 złota)", "Falkreath (from level 10)": "Falkret (od poziomu 10)",
 };
 for (const [en, pl] of Object.entries(want2)) { ok(t(en) === pl, `sweep2: "${en}" → "${t(en)}" (want "${pl}")`); n++; }
 // the English lines still exist in the game (so the Polish isn't stale)
