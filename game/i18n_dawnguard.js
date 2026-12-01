@@ -6,7 +6,7 @@
   const PL = {
     // ---- quest lines, givers, titles
     "Dawnguard: Awakening": "Straż Świtu: Przebudzenie", "Dawnguard: Hunt the Night": "Straż Świtu: Łowy na noc", "Volkihar: Harkon's Gift": "Volkihar: Dar Harkona",
-    "Isran, Fort Dawnguard near Riften (from level 12)": "Isran, Fort Straży Świtu koło Riften (od poziomu 12)",
+    "Isran, Fort Dawnguard near Riften (from level 12)": "Isran, Fort Straży Świtu koło Pękniny (od poziomu 12)",
     "Isran, Fort Dawnguard, or turn Harkon down at Castle Volkihar": "Isran w Forcie Straży Świtu albo odmów Harkonowi w zamku Volkihar",
     "Lord Harkon, Castle Volkihar": "Lord Harkon, zamek Volkihar",
     "Dawnguard": "Straż Świtu", "the Dawnguard": "Straż Świtu", "Harkon's court": "dwór Harkona",

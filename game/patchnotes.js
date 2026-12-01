@@ -3,6 +3,49 @@
    one-time "What's new" popup keys on. */
 const PATCHNOTES = (() => {
   const LIST = [
+    { id: "b413-ferrand", build: 413, date: "1 Dec 2026", title: "Followers' backpacks and errands", items: [
+      "Your follower now has a backpack: an extra bag next to the gear they use. Put single things, whole stacks, a selection or all your junk in it, and take it back out any time. It holds more as they level up.",
+      "New Errands tab: send your follower back to the last town you were in to sell the backpack, buy a shopping list (potions, arrows, food, ingredients, materials), drop things in your house chest there, or look for a job that pays gold.",
+      "Errands take real time (3 to 25 minutes, quicker if you have a horse). Meanwhile your follower isn't with you and doesn't fight. Recall them early if you need them. You get a note when they're back, even if the game was closed.",
+      "Merchants only have so much gold, stolen things need a fence (a thief follower helps), and a job gone wrong brings them back knocked down, never dead. New Mercantile perk: Trusted Agent.",
+    ] },
+    { id: "b412-treasurelock", build: 412, date: "1 Dec 2026", title: "Treasure chests are locked", items: [
+      "Digging at a treasure map's X now uncovers a locked chest. Open it with the lockpicking mini-game (or Quick pick, if you turned the mini-game off).",
+      "Better maps have tougher locks: maps I–II Novice, III–IV Apprentice, V Adept, VI–VII Expert, VIII Master. Your Lockpicking skill and lock perks help, and opening it trains Lockpicking.",
+      "You get 3 picks a try. If they all snap, the chest stays dug up at the X and the map stays with you: come back in 10 minutes and try again.",
+    ] },
+    { id: "b411-fightstuck", build: 411, date: "1 Dec 2026", title: "Fights no longer freeze", items: [
+      "Fights could look frozen between turns: nobody breathed or moved, as if time had stopped. That happened while the painted backdrop of the fight was still loading (or couldn't load), because the fighters waited for it before moving again. Now they keep moving right away and the painting fades in when it's ready.",
+      "A mini-game that got left behind (closed some unusual way) can no longer keep the fight paused under it.",
+    ] },
+    { id: "b410-chargenbg3", build: 410, date: "1 Dec 2026", title: "New character creation, Baldur's Gate 3 style", items: [
+      "Making a hero now happens in a painted place that fills the whole screen: Helgen burning at dusk, a misty pine forest, a snowy fort gate, the College of Winterhold under the aurora, Riften's canals at night, a Dawnstar mine, a warm inn or the Temple of Kynareth. Fire flickers, snow and embers drift, and the scene shifts a little as you turn your hero.",
+      "New step: Origin. Pick where your story starts: Prisoner from Helgen, Hunter of the pines, Legion deserter, Stormcloak veteran, College apprentice, Riften cutpurse, Dawnstar miner, Wandering bard or Temple acolyte. Each gives +5 to two skills, its own starting gold, a few things in your pack and one free starting perk, and the place behind you changes to match.",
+      "New step: Calling. Warrior, Mage, Battlemage, Thief or Ranger add +5 to three skills, set your fight plan and change what you wear (robes for a Mage, a bow for a Ranger). Or pick Custom and choose any three skills yourself.",
+      "The last step, Finish, shows a summary card: your name, race, origin, calling, best skills, gold and free perk. Your hero in the preview wears the gear you'll really start with.",
+      "The camera moves in on your face on the Head, Face, Hair and Scars steps, like in Baldur's Gate 3. Randomise on the Origin or Calling step picks one of those for you.",
+      "Fixes: the pose buttons no longer cover the face close-up, the Begin button and \"Nameless\" are in Polish (with the right ending for a woman), and closing the screen while it resized could throw an error.",
+      "Every new hero now starts as a prisoner, in rags and with nothing in their hands, like in Skyrim. The gold and gear from your origin and calling come back to you soon: the first time you reach another place or trouble finds you on the road, and you're wearing your gear again right away.",
+      "Quick start: in a hurry? On the first step pick one of eight ready-made heroes (Nord warrior, Breton mage, Khajiit thief and more), give them a name and go.",
+    ] },
+    { id: "b408-bugbtn", build: 408, date: "1 Dec 2026", title: "A bug button on every screen", items: [
+      "A small round button with a beetle now sits on the edge of every screen. Tap it to report a bug right where it happened; the report already knows which screen you were on.",
+      "Drag it anywhere you like and it sticks to the nearest side. It stays there next time, even after turning your phone.",
+      "Hold it for a small menu: Report a bug, Move to corner or Hide button. Hidden? Settings → Help → Bug report button brings it back, and the pause menu can still report a problem.",
+    ] },
+    { id: "b409-campaign", build: 409, date: "1 Dec 2026", title: "A campaign that teaches everything", items: [
+      "New heroes start simple: Items, the Journal and the Map. Everything else opens as the story gets there, with a short card and a glowing button showing where it is.",
+      "Each step of the main quest teaches one new thing: gathering on the way to Bleak Falls Barrow, magic from Farengar, shouts at the first dragon, Lydia and horses when you become Thane, proper dungeons at Ustengrav, enchanting with Delphine.",
+      "Optional lessons from trainers in the Journal: the forge, alchemy, magic, locks and sneaking, gathering, horses and playing in a party. Starting one opens that part of the game right away, finishing it gives a small reward.",
+      "The Journal glows when something new is in it, and the first time you track a quest you get 25 gold.",
+      "In a party, story quests you all have active move on together when the leader finishes a step.",
+      "Old characters see everything as before. Veterans can open everything for a new hero in Settings → Show all features.",
+    ] },
+    { id: "b407-plnames", build: 407, date: "1 Dec 2026", title: "Polish: real Skyrim names", items: [
+      "In Polish, towns, holds, dungeons and landmarks now use the official Polish Skyrim names: Biała Grań, Samotnia, Wichrowy Tron, Rzeczna Puszcza, Markart, Falkret, Kurhan pod Urwiskiem and the rest.",
+      "Items, weapons, armour, ingredients, foes, perks, spells and shouts have Polish names too, also the official ones where Skyrim has them.",
+      "Skills use the official names (Kradzież, Retoryka, Skradanie, Przywracanie) everywhere, and Jarls and stewards are \"of\" their hold the Polish way: Zarządca Białej Grani.",
+    ] },
     { id: "b406-plhelp", build: 406, date: "1 Dec 2026", title: "Polish: help, tips and patch notes", items: [
       "In Polish, every patch note is now in Polish too, from the very first day up to today, along with Coming next.",
       "The new-player guide and its questions, the \"What to do next\" ideas, first-time tips, skill pages, tooltips, spell tome notes, the Today card and phone reminders, Settings → Performance and PC update messages speak Polish, with the right endings for 1, 3 or 5 of something.",
