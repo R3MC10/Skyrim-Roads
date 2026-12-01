@@ -34,11 +34,13 @@ async def run(p, name, W, H):
     await pg.evaluate("MENUHUB.open()"); await pg.wait_for_timeout(400)
     tiles = await pg.evaluate("[...document.querySelectorAll('[data-mh]')].map(e=>e.dataset.mh)")
     for t in MUST: ok(t in tiles, f"{name}: Menu shows {t}")
-    for t in [x for x in tiles if x not in ("close", "search", "q")][:60]:
+    for t in [x for x in tiles if x not in ("close", "search", "q", "title")][:60]:
         n0 = len(errs)
         await pg.evaluate(clear); await pg.evaluate("try{MENUHUB.open()}catch(e){}"); await pg.wait_for_timeout(150)
         await pg.evaluate("(t)=>{const e=[...document.querySelectorAll('[data-mh]')].find(x=>x.dataset.mh===t); if(e) e.click();}", t); await pg.wait_for_timeout(300)
         if len(errs) > n0: ok(False, f"{name}: tile {t}: {errs[n0]}")
+        if await pg.evaluate("!!document.querySelector('#title')"):
+            ok(False, f"{name}: tile {t} dropped to the title screen"); break
     ok(not await pg.evaluate("!!document.querySelector('#title')"), f"{name}: never fell back to the title screen")
     # follower backpack + errands
     await pg.evaluate(clear); await pg.evaluate("try{MENUHUB.close()}catch(e){}; __ui.go('follower')"); await pg.wait_for_timeout(400)
