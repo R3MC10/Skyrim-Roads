@@ -34,8 +34,21 @@ const FOEFIELD = (() => {
   /* party size (you + other players) → foes: 1 → 1-2 (the lone-hero groups of foegroups.js), 2 → 2-3, 3 → 3, 4 → 4,
      5 → 4-5, 6 → 5, 7 → 5-6, 8 → 6. Total foe health and moves don't change with the count (tbfight.js). */
   function count(P, rnd = Math.random) {
-    const T = { 2: [2, 3], 3: [3, 3], 4: [4, 4], 5: [4, 5], 6: [5, 5], 7: [5, 6], 8: [6, 6] }[Math.max(2, Math.min(8, P | 0))];
-    return T[0] + (T[1] > T[0] && rnd() < 0.5 ? 1 : 0);
+    const T = { 2: [2, 3], 3: [3, 3], 4: [4, 4], 5: [4, 5], 6: [5, 5], 7: [5, 7], 8: [6, 8] }[Math.max(2, Math.min(8, P | 0))];
+    return T[0] + (T[1] > T[0] ? Math.floor(rnd() * (T[1] - T[0] + 1)) : 0);
+  }
+  /* [foes-at-once] at most ON foes stand on the field; the rest wait and step in as reinforcements when one falls */
+  const ON = 6;
+  /* every foe on the field has its own turn: the foe side's moves a round (tbfight.js T.acts, more with a party) are
+     what the whole group gets at the start, shared out per foe (ACTK by kind, tuned with the sims: see the PR). A foe
+     never gets less than one move: when the share is under one, its blows are softer instead (dmg in setup). As foes
+     fall, the ones left keep their own share, so thinning a group (area attacks!) really eases the pressure. */
+  const ACTK = { normal: 1.15, tough: 1.15, boss: 1.1 };
+  const MAX_MV = 2;
+  function share(sess, nOn) {
+    const TT = typeof TB !== "undefined" && TB.T ? TB.T : null;
+    const B = TT ? (TT.acts[sess.kind] || 2.4) + TT.party.acts * (sess.players || 0) : 2.4;
+    return (B * (ACTK[sess.kind] || 1)) / Math.max(1, nOn);
   }
   /* who the party meets: front-liners first, then a back row, then the rest (one of each before doubles) */
   const PLAN = ["warrior", "archer", "brute", "mage", "healer", "rogue", "chief", "warrior", "archer", "brute"];
@@ -148,18 +161,24 @@ const FOEFIELD = (() => {
     const foes = arch.map((id, i) => ({ i, arch: id, max: Math.max(1, Math.round(sess.ehpBase * mul[i])), st: clone(base), down: false }));
     for (const x of foes) {
       x.hp = x.max;
+      if (!(FG && x.arch && FG.ARCH[x.arch])) e.damage = e.baseDamage;   // [foes-at-once] from its base numbers: a softened blow never carries over to the next fight
       if (FG && x.arch && FG.ARCH[x.arch]) { FG.setArch(e, x.arch); e.element = FG.ARCH[x.arch].cast ? (({ draugr: "frost", skeleton: "frost", vampire: "frost", falmer: "shock", forsworn: "fire", bandit: "fire" })[kind] || "fire") : null; }
       if (RO()) RO().assign(e, f, x.arch); else { e.role = null; e.row = "front"; }
       x.role = e.role; x.row = e.row || "front";
       x.e = {}; for (const k of EKEYS) x.e[k] = e[k];
       x.nm = String(e.name || "");
     }
-    // front row first on the screen and as the first target
-    foes.sort((a, b) => (a.row === b.row ? a.i - b.i : a.row === "front" ? -1 : 1)).forEach((x, i) => { x.i = i; });
+    // [foes-at-once] the first ON stand on the field (front-liners first), the rest wait to step in
+    if (foes.length > ON) { const keep = foes.slice().sort((a, b) => (a.row === b.row ? a.i - b.i : a.row === "front" ? -1 : 1)).slice(0, ON); for (const x of foes) if (!keep.includes(x)) x.wait = true; }
+    // each foe's share of the foe side's moves; under one move a round, softer blows instead
+    const nOn = foes.filter((x) => !x.wait).length, per = share(sess, nOn), soft = Math.min(1, per);
+    for (const x of foes) if (x.e && typeof x.e.damage === "number" && soft < 1) x.e.damage = Math.max(1, Math.round(x.e.damage * soft * 10) / 10);
+    // front row first on the screen and as the first target; the ones waiting last
+    foes.sort((a, b) => (!!a.wait !== !!b.wait ? (a.wait ? 1 : -1) : a.row === b.row ? a.i - b.i : a.row === "front" ? -1 : 1)).forEach((x, i) => { x.i = i; });
     // one of each kind gets its name ("Shieldwarden", "Marksman"); doubles get a number
     const seen = {}; for (const x of foes) { const k = x.role || x.arch || "foe"; seen[k] = (seen[k] || 0) + 1; x.n = seen[k]; }
     for (const x of foes) { const k = x.role || x.arch || "foe"; if (seen[k] < 2) x.n = 0; }
-    sess.field = { foes, cur: null, tgt: 0, queue: [], rot: Math.floor(rnd() * n), actor: null, cover: null, reach: 0, log: [] };
+    sess.field = { foes, cur: null, tgt: 0, queue: [], rot: Math.floor(rnd() * n), actor: null, cover: null, reach: 0, log: [], per: Math.max(1, Math.min(MAX_MV, per)), soft };
     try { Object.defineProperty(f, "_tbs", { value: sess, configurable: true, writable: true, enumerable: false }); } catch (x) { f._tbs = sess; }
     for (const x of foes) { put(sess, x.i); if (typeof FOEKIT !== "undefined") { const dt = f.kitDot; FOEKIT.setup(f); f.kitDot = dt; } save(sess); }
     put(sess, 0);
@@ -201,7 +220,9 @@ const FOEFIELD = (() => {
     if (was != null && f.ehp <= 0) down(sess, was);
     put(sess, i);
   }
-  const alive = (sess) => (sess.field ? sess.field.foes.filter((x) => !x.down && !(x.i === sess.field.cur ? sess.f.ehp <= 0 : x.hp <= 0)) : []);
+  const alive = (sess) => (sess.field ? sess.field.foes.filter((x) => !x.down && !x.wait && !(x.i === sess.field.cur ? sess.f.ehp <= 0 : x.hp <= 0)) : []);
+  /* [foes-at-once] how many still wait to step in */
+  const incoming = (sess) => (sess.field ? sess.field.foes.filter((x) => x.wait && !x.down).length : 0);
   const hpOf = (sess, x) => (x.i === sess.field.cur ? sess.f.ehp : x.hp);
   const frontFoes = (sess) => alive(sess).filter((x) => x.row === "front");
   /* a foe fell outside the loaded slot (an area spell, a bleed): out of the fight */
@@ -224,13 +245,14 @@ const FOEFIELD = (() => {
     save(sess); x.down = true; x.hp = 0;
     if (fd.cover && (fd.cover.by === i || fd.cover.to === i)) fd.cover = null;
     fd.queue = fd.queue.filter((j) => j !== i);
-    const j = pick(sess, fd.tgt !== i ? fd.tgt : null);
+    let j = pick(sess, fd.tgt !== i ? fd.tgt : null);
+    if (j == null && incoming(sess)) { arrive(sess, true); j = pick(sess, null); }   // [foes-at-once] the field is empty: the next one is already running in
     if (j == null) return false;
     put(sess, j);
     if (fd.tgt === i || fd.tgt == null || fd.foes[fd.tgt].down) fd.tgt = j;
     syncWave(sess);
     const left = alive(sess).length;
-    sess.emit("foe", fmt("The {0} falls! {1} left: you turn to the {2}.", label(x), left, label(fd.foes[j])), "foe", { wave: sess.wave, fell: i });
+    sess.emit("foe", left > 1 ? fmt("The {0} falls! {1} left: you turn to the {2}.", label(x), left, label(fd.foes[j])) : fmt("The {0} falls! Only the {1} is left.", label(x), label(fd.foes[j])), "foe", { wave: sess.wave, fell: i });
     plan(sess);
     return true;
   }
@@ -292,7 +314,7 @@ const FOEFIELD = (() => {
   }
   /* a teammate's phone (sharedfight.js) has no other foes' numbers: it only fixes the aim, the leader's phone does the rest */
   function viewPre(sess, r) {
-    const fd = sess.field, live = fd.foes.filter((x) => !x.down);
+    const fd = sess.field, live = fd.foes.filter((x) => !x.down && !x.w);
     if (!live.length) return "";
     let i = fd.tgt != null && fd.foes[fd.tgt] && !fd.foes[fd.tgt].down ? fd.tgt : fd.cur;
     const fr = live.filter((x) => x.row === "front");
@@ -326,7 +348,7 @@ const FOEFIELD = (() => {
   }
   /* tap a foe plate: aim at it */
   function target(sess, i) {
-    const fd = sess.field; if (!fd || !fd.foes[i] || fd.foes[i].down) return false;
+    const fd = sess.field; if (!fd || !fd.foes[i] || fd.foes[i].down || fd.foes[i].wait || fd.foes[i].w) return false;
     if (sess.mirror) { fd.tgt = i; return true; }
     fd.tgt = i; load(sess, i); return true;
   }
@@ -355,15 +377,36 @@ const FOEFIELD = (() => {
   }
 
   // ------------------------------------------------------------------ the foe side's moves
-  /* the round's foe moves, spread over the foes still standing (call where FIGHTREAD.plan + FOEINTENT.plan ran) */
+  /* [foes-at-once] each foe's moves this round: its share, the fraction a chance, never more than MAX_MV */
+  function moves(sess, rnd = Math.random) {
+    const fd = sess.field, out = {}; if (!fd) return out;
+    const per = fd.per || 1, w = Math.floor(per);
+    for (const x of alive(sess)) out[x.i] = Math.min(MAX_MV, Math.max(1, w + (rnd() < per - w ? 1 : 0)));
+    return out;
+  }
+  /* [foes-at-once] reinforcements: while fewer than ON stand, the ones waiting step in at the start of a round
+     (now: one runs in at once because the field is empty) */
+  function arrive(sess, now) {
+    const fd = sess.field; if (!fd || fd.view) return 0;
+    let k = 0;
+    while (alive(sess).length < ON) {
+      const x = fd.foes.find((y) => y.wait && !y.down); if (!x) break;
+      x.wait = false; x.came = sess.round || 0; x.arr = Date.now(); k++;
+      sess.emit("foe", fmt("Another {0} runs in to join the fight!", label(x)), "foe", { arrive: x.i });
+      if (now) break;
+    }
+    if (k && !now) syncWave(sess);
+    return k;
+  }
+  /* the round's foe moves (call where FIGHTREAD.plan + FOEINTENT.plan ran): [foes-at-once] every foe has its own turn
+     in the order (initiative.js, one unit per foe): the queue is just that order's foe entries, each foe planning its own */
   function plan(sess, rnd = Math.random) {
     const fd = sess.field; if (!fd || sess.mirror) return;
-    const f = sess.f, n = typeof FIGHTREAD !== "undefined" ? FIGHTREAD.foeLeft(sess) : 0;
+    const f = sess.f;
     const live = alive(sess); if (!live.length) { fd.queue = []; return; }
-    const q = [];
-    for (let k = 0; k < n; k++) q.push(live[(fd.rot + k) % live.length].i);
-    fd.rot = (fd.rot + Math.max(1, n)) % live.length;
-    const keep = fd.tgt != null && !fd.foes[fd.tgt].down ? fd.tgt : fd.cur;
+    const ord = (sess.order || []).slice(sess.idx || 0).filter((o) => o.side === "foe" && o.fi != null && !o.done && !o.out && !o.skip);
+    const q = ord.length ? ord.map((o) => o.fi) : live.map((x) => x.i);
+    const keep = fd.tgt != null && !fd.foes[fd.tgt].down && !fd.foes[fd.tgt].wait ? fd.tgt : fd.cur;
     for (const x of live) {
       const c = q.filter((j) => j === x.i).length;
       load(sess, x.i);
@@ -373,26 +416,36 @@ const FOEFIELD = (() => {
       if (typeof REACT !== "undefined" && REACT.retarget) REACT.retarget(sess);
     }
     fd.queue = q;
-    load(sess, keep != null && !fd.foes[keep].down ? keep : pick(sess, null));
+    load(sess, keep != null && !fd.foes[keep].down && !fd.foes[keep].wait ? keep : pick(sess, null));
   }
-  /* tbfight.js foeAct: the next foe in line acts (run() is the normal foe move on the loaded foe) */
+  /* tbfight.js foeAct: the foe whose turn it is acts (run() is the normal foe move on the loaded foe). The entry in the
+     order says which foe (o.fi); an older order with none takes the next one in the queue. */
   function foeTurn(sess, run) {
     const fd = sess.field, f = sess.f;
     if (fd.view) return run("");
-    let i = null;
-    while (fd.queue.length && i == null) { const j = fd.queue.shift(); if (!fd.foes[j].down && (j !== fd.cur || f.ehp > 0)) i = j; }
-    if (i == null) { const live = alive(sess); if (!live.length) return; i = live[fd.rot % live.length].i; fd.rot = (fd.rot + 1) % live.length; }
+    const o = sess.cur && sess.cur.side === "foe" ? sess.cur : null;
+    let i = o && o.fi != null ? o.fi : null;
+    if (i != null) {
+      if (!fd.foes[i] || fd.foes[i].down || fd.foes[i].wait || (i === fd.cur ? f.ehp <= 0 : fd.foes[i].hp <= 0)) return;   // it fell before its turn came
+      const k = fd.queue.indexOf(i); if (k >= 0) fd.queue.splice(k, 1);
+    } else {
+      while (fd.queue.length && i == null) { const j = fd.queue.shift(); if (fd.foes[j] && !fd.foes[j].down && !fd.foes[j].wait && (j !== fd.cur || f.ehp > 0)) i = j; }
+      if (i == null) { const live = alive(sess); if (!live.length) return; i = live[fd.rot % live.length].i; fd.rot = (fd.rot + 1) % live.length; }
+    }
     load(sess, i);
     fd.actor = i;
     if (fd.cover && fd.cover.by === i) fd.cover = null;   // a Shieldwarden's Cover lasts until its own next move
+    const rune = f.rune, e0 = f.ehp;
     try { run(label(fd.foes[i])); } finally { fd.actor = null; }
+    if (rune && !f.rune) { const t = runeSplash(sess, i, rune.dmg); if (t) { sess.lines.them.push(t.trim()); sess.emit("me", t.trim(), "me"); } }   // [foes-at-once] the rune's blast catches its row
     restore(sess);
   }
-  /* initiative.js lost a foe slot (stunned, frozen): the stunned foe's move is the one that goes */
-  function skip(sess) {
+  /* initiative.js lost a foe slot (stunned, frozen): that foe's move is the one that goes */
+  function skip(sess, o) {
     const fd = sess.field; if (!fd || fd.view) return;
-    const k = fd.queue.indexOf(fd.cur);
-    if (k >= 0) fd.queue.splice(k, 1); else fd.queue.shift();
+    const i = o && o.fi != null ? o.fi : fd.cur;
+    const k = fd.queue.indexOf(i);
+    if (k >= 0) fd.queue.splice(k, 1); else if (!(o && o.fi != null)) fd.queue.shift();
   }
   /* what every foe still to act this round will do, in order (fightread.js intents) */
   function intents(sess, one) {
@@ -415,7 +468,7 @@ const FOEFIELD = (() => {
   /* spellfx.js: an area spell just hit the loaded foe for `dealt` (dots0: the dots it had before) */
   function area(sess, id, sp, dealt, dots0) {
     const fd = sess.field; if (!fd || fd.view) return "";
-    const f = sess.f, cur = fd.foes[fd.cur], major = tierOf(id, sp) === "Master", k = major ? SPLASH.major : SPLASH.small;
+    const f = sess.f, cur = fd.foes[fd.cur], major = tierOf(id, sp) === "Master", k = (major ? SPLASH.major : SPLASH.small) * (1 + pnum(f, "splash"));   // Blast Radius: the others take more
     const hit = [];
     const newDots = (f.dots || []).slice(dots0 || 0);
     for (const x of alive(sess)) {
@@ -429,9 +482,86 @@ const FOEFIELD = (() => {
     if (!hit.length) return "";
     return " " + fmt("(it also hits {0})", hit.join(", "));
   }
+  const pnum = (f, k) => (typeof PFX !== "undefined" && f && f.s ? PFX.num(f.s, k) || 0 : 0);
+  const TWOH = new Set(["greatsword", "battleaxe", "warhammer"]);
+  /* [foes-at-once] the other foes a move of yours reaches besides the one you aim at: { rows: "row" | "both" | "front",
+     k: their share } or null. Spells marked area (spellfx.js), shouts (all three words: both rows), a two-handed
+     power attack with Sweep (the rest of the front row) */
+  function areaOf(sess, a) {
+    const f = sess.f; a = String(a || "");
+    if (/^(spell|dual|scroll):/.test(a)) {
+      const sp = spellOf(a); if (!sp || !sp.area) return null;
+      const id = a.startsWith("scroll:") ? (typeof D !== "undefined" && D.ITEMS[a.split(":")[1]] ? D.ITEMS[a.split(":")[1]].spell : "") : a.split(":")[1];
+      const major = tierOf(id, sp) === "Master";
+      return { rows: major ? "both" : "row", k: (major ? SPLASH.major : SPLASH.small) * (1 + pnum(f, "splash")) };
+    }
+    if (/^shout:/.test(a)) {
+      let lv = 1; try { if (typeof POWERS !== "undefined" && POWERS.level) lv = POWERS.level(f.s, a.split(":")[1]) || 1; } catch (e) { lv = 1; }
+      return { rows: lv >= 3 ? "both" : "row", k: SHOUT * (1 + pnum(f, "splash")) };
+    }
+    if (a === "power_attack" && TWOH.has(f.wt) && pnum(f, "sweep") > 0) return { rows: "front", k: pnum(f, "sweep") };
+    return null;
+  }
+  const SHOUT = 0.5;   // the others a shout reaches take half of what the one you aim at took
+  /* the foes it reaches (not the one aimed at) */
+  function areaList(sess, ar, i) {
+    const fd = sess.field, aim = fd.foes[i]; if (!ar || !aim) return [];
+    return alive(sess).filter((x) => x.i !== i && (ar.rows === "both" || (ar.rows === "front" ? x.row === "front" && aim.row === "front" : x.row === aim.row)));
+  }
+  /* the plates to light up for a move you're about to make: [foe index] (the one aimed at first) */
+  function areaPreview(sess, a) {
+    const fd = sess.field; if (!fd || !a) return [];
+    let i = fd.tgt != null && fd.foes[fd.tgt] && !fd.foes[fd.tgt].down ? fd.tgt : fd.cur;
+    if (fd.view) {
+      const ar = areaOf(sess, a); if (!ar) return [];
+      const aim = fd.foes[i]; if (!aim) return [];
+      return [i, ...fd.foes.filter((x) => !x.down && !x.wait && x.i !== i && (ar.rows === "both" || (ar.rows === "front" ? x.row === "front" && aim.row === "front" : x.row === aim.row))).map((x) => x.i)];
+    }
+    const r = reachOf(sess.f, a);
+    if (r === "self") return [];
+    if (!canReach(sess, i, r)) { const j = pick(sess, null); if (j == null) return []; i = j; }
+    const ar = areaOf(sess, a); if (!ar) return [];
+    return [i, ...areaList(sess, ar, i).map((x) => x.i)];
+  }
+  /* tbfight.js act(), after your move: a shout or a Sweep also reaches the others ([foes-at-once]; spells do it in
+     spellfx.js already). dealt: what the one you aimed at took. */
+  function heroArea(sess, a, dealt) {
+    const fd = sess.field; if (!fd || fd.view || !(dealt > 0)) return "";
+    if (/^(spell|dual|scroll):/.test(String(a))) return "";
+    const ar = areaOf(sess, a); if (!ar) return "";
+    const f = sess.f, hit = [];
+    for (const x of areaList(sess, ar, fd.cur)) {
+      const d = dealt * ar.k * (1 - Math.min(0.8, (x.e && x.e.red) || 0) * 0.5);
+      if (d >= 1) { x.hp -= d; hit.push(`${label(x)} ${r0(d)}`); }
+      if (/^shout:/.test(a)) { for (const h of ["stagger", "fearTurns", "eParalyzed"]) if (f[h]) x.st[h] = typeof f[h] === "number" ? Math.max(x.st[h] || 0, f[h]) : f[h]; }
+      if (x.hp <= 0) down(sess, x.i);
+    }
+    return hit.length ? " " + fmt("(it also hits {0})", hit.join(", ")) : "";
+  }
+  /* a rune went off under the foe that stepped on it: the ones beside it are caught too */
+  function runeSplash(sess, i, d) {
+    const fd = sess.field; if (!fd || fd.view || !(d > 0)) return "";
+    const aim = fd.foes[i], hit = [];
+    for (const x of alive(sess)) {
+      if (x.i === i || x.row !== aim.row) continue;
+      const dd = d * SPLASH.small * (1 + pnum(sess.f, "splash"));
+      if (dd >= 1) { x.hp -= dd; hit.push(`${label(x)} ${r0(dd)}`); }
+      if (x.hp <= 0) down(sess, x.i);
+    }
+    return hit.length ? " " + fmt("(the blast catches {0})", hit.join(", ")) : "";
+  }
   /* end of round (tbfight.js endRound): bleeding and burning on the foes you're not aiming at */
   function tick(sess, line) {
     const fd = sess.field; if (!fd || fd.view) return;
+    const f = sess.f;
+    if (f.cloak && f.cloak.turns > 0 && myRow(f) === "front") {   // [foes-at-once] your cloak scorches every foe in their front row that's close to you
+      for (const x of alive(sess)) {
+        if (x.i === fd.cur || x.row !== "front") continue;
+        const d = (f.cloak.dmg || 0) * SPLASH.small * (1 + pnum(f, "splash"));
+        if (d >= 1) { x.hp -= d; if (line) line.me += ` · ${label(x)} ${r0(d)} (${tr("cloak")})`; }
+        if (x.hp <= 0) down(sess, x.i);
+      }
+    }
     for (const x of alive(sess)) {
       if (x.i === fd.cur) continue;
       let d = 0;
@@ -451,13 +581,31 @@ const FOEFIELD = (() => {
   /* what other phones need to draw the field (tbfight.js shared()) */
   function view(sess) {
     const fd = sess.field; if (!fd) return null;
-    return { cur: fd.cur, tgt: fd.tgt, foes: fd.foes.map((x) => ({ i: x.i, role: x.role, row: x.row, arch: x.arch, n: x.n, hp: hpOf(sess, x) > 0 ? Math.max(1, r0(hpOf(sess, x))) : 0,   /* [fightsync] still standing: never shown as 0 */ max: x.max, down: !!x.down || hpOf(sess, x) <= 0, lb: label(x), nx: nextOf(sess, x) })) };
+    return { cur: fd.cur, tgt: fd.tgt, foes: fd.foes.map((x) => ({ i: x.i, role: x.role, row: x.row, arch: x.arch, n: x.n, hp: hpOf(sess, x) > 0 ? Math.max(1, r0(hpOf(sess, x))) : 0,   /* [fightsync] still standing: never shown as 0 */ max: x.max, down: !!x.down || hpOf(sess, x) <= 0, lb: label(x), nx: nextOf(sess, x),
+      ...(x.wait ? { w: 1 } : {}), ...(x.came && x.came >= (sess.round || 0) - 0 ? { new: 1 } : {}), ...(fd.actor === x.i || (sess.cur && sess.cur.side === "foe" && sess.cur.fi === x.i && !sess.cur.done) ? { act: 1 } : {}),
+      sts: x.down || x.wait ? [] : stsOf(sess, x) })), inc: incoming(sess) };
   }
+  /* [foes-at-once] each foe's own statuses for its plate: [[key, count]] (stunned, frozen, afraid, calmed, burning, bleeding,
+     staggered, covering) */
+  function stsOf(sess, x) {
+    const fd = sess.field, s0 = x.i === fd.cur ? sess.f : x.st || {}, out = [];
+    if (s0.tbStunLeft > 0) out.push(["stun", 0]);
+    if (s0.eParalyzed > 0) out.push(["para", s0.eParalyzed]);
+    if (s0.fearTurns > 0) out.push(["fear", s0.fearTurns]);
+    if (s0.calmTurns > 0) out.push([s0.calmFrenzy ? "frenzy" : "calm", s0.calmTurns]);
+    if (Array.isArray(s0.dots) && s0.dots.length) out.push(["burn", Math.max(...s0.dots.map((y) => y.turns || 0))]);
+    if (Array.isArray(s0.bleed) && s0.bleed.length) out.push(["bleed", Math.max(...s0.bleed.map((y) => y.turns || 0))]);
+    if (s0.stagger) out.push(["stag", 0]);
+    if (fd.cover && fd.cover.by === x.i) out.push(["cover", 0]);
+    return out.slice(0, 4);
+  }
+  const STS = { stun: ["\u2738", "Stunned: loses its next turn"], para: ["\u2744", "Frozen: loses its next turn"], fear: ["!", "Afraid: cowers instead of attacking"], calm: ["\u262E", "Calmed: isn't fighting"], frenzy: ["\u2620", "Frenzied: hurts itself"], burn: ["\u2668", "Burning"], bleed: ["\u2665", "Bleeding"], stag: ["\u219D", "Staggered: acts later"], cover: ["\u26E8", "Covering an ally"] };
+  const stsHTML = (x) => (x.sts && x.sts.length ? `<span class="rfst">${x.sts.map(([k, n]) => `<i class="rfs ${k}" title="${esc(tr(STS[k][1]))}">${STS[k][0]}${n ? `<small>${n}</small>` : ""}</i>`).join("")}</span>` : "");
   /* a teammate's phone: the field as the leader's phone has it (no numbers to swap, just the plates) */
   function mirror(sess, v) {
     if (!v || !Array.isArray(v.foes)) { sess.field = null; return; }
     const was = sess.field;
-    sess.field = { foes: v.foes.map((x) => ({ ...x, st: {}, e: null })), cur: v.cur, tgt: was && was.tgt != null && v.foes[was.tgt] && !v.foes[was.tgt].down ? was.tgt : v.cur, queue: [], mirror: true, view: true };
+    sess.field = { inc: v.inc || 0, foes: v.foes.map((x) => ({ ...x, st: {}, e: null })), cur: v.cur, tgt: was && was.tgt != null && v.foes[was.tgt] && !v.foes[was.tgt].down ? was.tgt : v.cur, queue: [], mirror: true, view: true };
   }
   /* the next thing a foe will do, for its plate (from its own plan) */
   function nextOf(sess, x) {
@@ -491,15 +639,17 @@ const FOEFIELD = (() => {
       const tip = out ? why(sess, x.i) || tr("Behind the front row") : "";
       const pc = Math.max(0, Math.min(100, (100 * x.hp) / Math.max(1, x.max)));
       const nx = x.nx ? intentTxt(x.nx, fd) : "";
-      return `<button class="rfp ${x.row} ${x.down ? "down" : ""} ${out ? "far" : ""} ${x.i === fd.tgt ? "tgt" : ""} ${x.i === fd.cur && !fd.view ? "cur" : ""}" data-rf="${x.i}" ${x.down ? "disabled" : ""} aria-label="${esc(x.lb)}${tip ? ": " + esc(tip) : ""}"${tip ? ` data-tip="${esc(tr("Your melee can't reach it yet") + ": " + tip)}"` : ""}>
-        <span class="rfn">${icon(x.role)}<b>${esc(x.lb)}</b><i class="rfk">${esc((String(x.lb).match(/\d+$/) || [x.i + 1])[0])}</i></span><span class="rfb"><i style="width:${pc.toFixed(1)}%"></i></span>${out ? `<small class="rfwhy">${esc(tip)}</small>` : nx ? `<small class="rfnx">${esc(nx)}</small>` : ""}</button>`;
+      return `<button class="rfp ${x.row} ${x.down ? "down" : ""} ${out ? "far" : ""} ${x.i === fd.tgt ? "tgt" : ""} ${x.i === fd.cur && !fd.view ? "cur" : ""}${x.act ? " act" : ""}${x.new ? " new" : ""}" data-rf="${x.i}" ${x.down ? "disabled" : ""} aria-label="${esc(x.lb)}${tip ? ": " + esc(tip) : ""}"${tip ? ` data-tip="${esc(tr("Your melee can't reach it yet") + ": " + tip)}"` : ""}>
+        <span class="rfn">${icon(x.role)}<b>${esc(x.lb)}</b><i class="rfk">${esc((String(x.lb).match(/\d+$/) || [x.i + 1])[0])}</i></span><span class="rfb"><i style="width:${pc.toFixed(1)}%"></i></span>${stsHTML(x)}${out ? `<small class="rfwhy">${esc(tip)}</small>` : nx ? `<small class="rfnx">${esc(nx)}</small>` : ""}</button>`;
     };
-    const row = (k) => v.filter((x) => x.row === k).map(one).join("");
-    const many = (k) => (v.filter((x) => x.row === k).length >= 3 ? " many" : "");   // [fightlook] a crowded row on a phone: number tags, not "S..."
+    const vv = v.filter((x) => !x.w && !x.wait);   // [foes-at-once] the ones still coming have no plate yet: the Incoming chip says them
+    const inc = fd.view ? (fd.inc || 0) : incoming(sess);
+    const row = (k) => vv.filter((x) => x.row === k).map(one).join("");
+    const many = (k) => (vv.filter((x) => x.row === k).length >= 3 ? " many" : "");   // [fightlook] a crowded row on a phone: number tags, not "S..."
     const heroes = standing(f).map((a) => ({ a, row: rowOf(f, a), n: a ? String(a.name || "Ally").split(" ")[0] : tr("You") }));
     const hrow = (k) => heroes.filter((h) => h.row === k).map((h) => `<span class="rfh ${h.a ? "" : "me"}">${esc(h.n)}</span>`).join("") || `<span class="rfh none">—</span>`;
     return `<div class="rowfield" role="group" aria-label="${esc(tr("Rows"))}">
-      <div class="rfside foes"><div class="rfrow back${many("back")}"><em>${esc(tr("Back"))}</em>${row("back") || `<span class="rfh none">—</span>`}</div><div class="rfrow front${many("front")}"><em>${esc(tr("Front"))}</em>${row("front") || `<span class="rfh none">—</span>`}</div></div>
+      <div class="rfside foes"><div class="rfrow back${many("back")}"><em>${esc(tr("Back"))}</em>${row("back") || `<span class="rfh none">—</span>`}${inc > 0 ? `<span class="rfinc" role="status" title="${esc(tr("More foes are coming: one steps in when a foe falls"))}">${esc(fmt("Incoming: {0}", inc))}</span>` : ""}</div><div class="rfrow front${many("front")}"><em>${esc(tr("Front"))}</em>${row("front") || `<span class="rfh none">—</span>`}</div></div>
       ${f.allies && f.allies.length ? `<div class="rfside heroes"><div class="rfrow front"><em>${esc(tr("Front"))}</em>${hrow("front")}</div><div class="rfrow back"><em>${esc(tr("Back"))}</em>${hrow("back")}</div></div>` : `<div class="rfside heroes solo"><span class="rfh me">${esc(fmt("You: {0} row", tr(myRow(f) === "back" ? "back" : "front")))}</span></div>`}
     </div>`;
   }
@@ -558,11 +708,35 @@ const FOEFIELD = (() => {
       strip.__place = place;   // [fighttaps] combat2.js runs it again after each layout pass (the foe's card and the feed line under it settle later)
     }
     box = el.querySelector(".rowfield");
+    aoeMarks(el, sess);
     box.addEventListener("click", (ev) => {
       const b = ev.target.closest("[data-rf]"); if (!b || b.disabled) return;
       ev.stopPropagation();
       if (target(sess, +b.dataset.rf) && typeof TB !== "undefined") TB.redraw(sess, { turn: sess.cur && sess.cur.id === "me" ? "me" : "next" });
     });
+  }
+  /* [foes-at-once] area preview: a move that reaches more than one foe says how many on its button ("×3"), and while
+     your finger or mouse is on it (or it has the keyboard focus) the plates it would hit light up */
+  function aoeMarks(el, sess) {
+    if (!DOM || !el) return;
+    for (const b of el.querySelectorAll(".tbact[data-tba]")) {
+      b.querySelector(".ffaoe")?.remove();
+      let l = []; try { l = areaPreview(sess, b.dataset.tba); } catch (e) { l = []; }
+      if (l.length > 1) { b.insertAdjacentHTML("beforeend", `<i class="ffaoe" aria-hidden="true">×${l.length}</i>`); b.dataset.aoe = l.join(","); b.setAttribute("aria-description", fmt("Hits {0} foes", l.length)); }
+      else { delete b.dataset.aoe; b.removeAttribute("aria-description"); }
+    }
+    if (el.__ffAoe) return;
+    el.__ffAoe = true;
+    const show = (ev) => {
+      const b = ev.target && ev.target.closest ? ev.target.closest(".tbact[data-aoe]") : null;
+      const box = el.querySelector(".rowfield"); if (!box) return;
+      box.querySelectorAll(".rfp.aoe").forEach((p) => p.classList.remove("aoe", "aoe1"));
+      if (!b || ev.type === "pointerout" || ev.type === "focusout") { box.classList.remove("aoeon"); return; }
+      const ids = b.dataset.aoe.split(",");
+      ids.forEach((i, k) => { const p = box.querySelector(`[data-rf="${i}"]`); if (p) p.classList.add("aoe", ...(k ? [] : ["aoe1"])); });
+      box.classList.add("aoeon");
+    };
+    for (const t of ["pointerover", "pointerout", "pointerdown", "focusin", "focusout"]) el.addEventListener(t, show, { passive: true });
   }
   /* the Hero panel: where you stand in a fight, and your pick (Auto = your gear decides). Saved with your loadout. */
   function heroChip(s) {
@@ -577,7 +751,7 @@ const FOEFIELD = (() => {
   /* PC keys: [ and ] move the aim along the foes */
   function key(sess, dir) {
     const fd = sess && sess.field; if (!fd) return false;
-    const live = (fd.view ? fd.foes.filter((x) => !x.down) : alive(sess)).map((x) => x.i); if (!live.length) return false;
+    const live = (fd.view ? fd.foes.filter((x) => !x.down && !x.w) : alive(sess)).map((x) => x.i); if (!live.length) return false;
     const k = live.indexOf(fd.tgt);
     return target(sess, live[(k + (dir < 0 ? live.length - 1 : 1)) % live.length]);
   }
@@ -591,6 +765,6 @@ const FOEFIELD = (() => {
 
   return { SPLASH, count, compose, gearRow, saveRow, myRow, allyRow, rowOf, choice, setChoice, standing, frontUp, foeReach, heroOk, fixTarget,
     on, setup, save, put, load, alive, frontFoes, down, fell, pick, reachOf, canReach, why, heroPre, remotePre, restore, target, aiTarget, allyPre,
-    plan, foeTurn, skip, intents, area, tick, label, view, mirror, nextOf, intentTxt, plates, decorate, key, icon, pkeys, heroChip, rowSaid };
+    plan, foeTurn, skip, intents, aoeMarks, stsOf, moves, arrive, incoming, share, ON, ACTK, MAX_MV, areaPreview, areaOf, heroArea, runeSplash, area, tick, label, view, mirror, nextOf, intentTxt, plates, decorate, key, icon, pkeys, heroChip, rowSaid };
 })();
 if (typeof module !== "undefined") module.exports = FOEFIELD;

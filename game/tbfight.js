@@ -330,13 +330,19 @@ const TB = (() => {
       let n = this._nextN != null ? this._nextN : rollN();
       this._nextN = rollN();
       const nb = typeof ENCH2 !== "undefined" ? ENCH2.numb(f) : { acts: 0 }; n -= nb.acts;   // Numbing Cold: a move lost (it also slows it: initiative.js)
+      if (this.field && typeof FOEFIELD !== "undefined" && FOEFIELD.moves) {   // [foes-at-once] every foe standing rolls its own moves (next round's a round early, for the preview)
+        this._mv = this._nextMv || FOEFIELD.moves(this); this._nextMv = FOEFIELD.moves(this);
+        if (nb.acts > 0 && this.field.cur != null && this._mv[this.field.cur] > 1) this._mv[this.field.cur]--;   // Numbing Cold on the one you hit
+      }
       return INIT.build(this, Math.max(1, n));
     }
     startRound() {
       const f = this.f;
-      this.round++; f.turn = this.round; this.order = this.rollOrder(); this.idx = 0; this.hitters = 0;
+      this.round++; f.turn = this.round;
+      if (this.field && typeof FOEFIELD !== "undefined" && FOEFIELD.arrive) FOEFIELD.arrive(this);   // [foes-at-once] reinforcements step onto the field
+      this.order = this.rollOrder(); this.idx = 0; this.hitters = 0;
       this.lines = { me: [], them: [], a: null };
-      this.emit("round", `Round ${this.round}`, "round", { order: this.order.map((o) => ({ id: o.id, name: o.name, init: o.init, u: o.u, slot: o.slot })) });
+      this.emit("round", `Round ${this.round}`, "round", { order: this.order.map((o) => ({ id: o.id, name: o.name, init: o.init, u: o.u, slot: o.slot, ...(o.fi != null ? { fi: o.fi } : {}) })) });
       if (this.field && typeof FOEFIELD !== "undefined") FOEFIELD.plan(this);   // [rows] the foe side's moves spread over every foe standing, each with its own plan
       else if (this._pre && this._pre.round === this.round - 1 && this._pre.wave === this.wave && typeof FIGHTREAD !== "undefined" && FIGHTREAD.foeLeft(this) === this._pre.n && !this.f.dStance) {
         // [fight-logic] last round's screen already showed these moves and targets (fightread.js preplan): keep them, so
@@ -382,7 +388,7 @@ const TB = (() => {
     skipSlot(o) {
       const t = INIT.spend(this, o);
       if (t) { this.lines.them.push(t); this.emit("foe", t, "foe", { dmg: 0, skipped: o.moves || 1 }); }
-      if (this.field && typeof FOEFIELD !== "undefined") FOEFIELD.skip(this);   // [rows] the stunned foe's move is the one lost
+      if (this.field && typeof FOEFIELD !== "undefined") FOEFIELD.skip(this, o);   // [rows] the stunned foe's move is the one lost
     }
     /* a real player in a party fight whose own phone picks (an older or offline phone: the AI never plays them) */
     isRemote(o) { return !!(o.al && o.al.player && o.al.pid && this.remote && !o.al.down && (!this.remote.live || this.remote.live())); }
@@ -557,6 +563,7 @@ const TB = (() => {
       if (typeof STACKS !== "undefined" && f.ehp < before) text += STACKS.after(f, a, before);   // Vulnerable, Sunder, Might
       text += this.capFoe(before);
       if (f.ehp < before) { text += this.flank(before); this.hitters++; }
+      if (this.field && typeof FOEFIELD !== "undefined" && FOEFIELD.heroArea) text += FOEFIELD.heroArea(this, a, before - f.ehp);   // [foes-at-once] a shout or a Sweep reaches the others too
       if (typeof DRAGONS !== "undefined") DRAGONS.check(f, this);
       this.pay(a, price);
       if (typeof STACKS !== "undefined") STACKS.sync(f);
@@ -1297,7 +1304,7 @@ const TB = (() => {
     const keep = fast() && !sess.done ? lines.filter((l, i) => l.me || i === lines.map((x) => !!x.them).lastIndexOf(true)) : lines;   // Fast: your moves and the foe's last blow
     const v = Object.create(f);
     v.log = keep.length ? keep : lines; v.hp0 = ui.lastHp ?? f.hp0; v.ehp0 = ui.lastEhp ?? f.ehp0; v.won = sess.done ? f.won : undefined;
-    v.tbWait = sess.done ? 0 : Math.max(0, (sess.waves || 1) - (sess.wave || 1));   // [fightpos] the foes still to come stand behind this one
+    v.tbWait = sess.done ? 0 : sess.field && !sess.field.view && typeof FOEFIELD !== "undefined" ? Math.max(0, FOEFIELD.alive(sess).length - 1) : sess.field && sess.field.view ? Math.max(0, sess.field.foes.filter((x) => !x.down && !x.wait).length - 1) : Math.max(0, (sess.waves || 1) - (sess.wave || 1));   // [fightpos] the others on the field stand behind this one ([foes-at-once] not the ones still coming)
     v.tbTall = true; v.tbAspect = typeof COMBAT2 !== "undefined" && COMBAT2.aspect ? COMBAT2.aspect() : null; v.tbMid = !sess.done; v.tbHud = typeof COMBAT2 !== "undefined" && COMBAT2.on(); v.tbHpMax = G.maxHealth(f.s); v.tbEhpMax = sess.ehpMax;   // fightart: stay standing between turns, bars against full health
     ui.lastHp = lines[lines.length - 1].hp; ui.lastEhp = lines[lines.length - 1].ehp;
     return FIGHTART.placeholder(v, f.s);
@@ -1434,6 +1441,7 @@ const TB = (() => {
     const f = sess.f, w = sess.waiting, ws = sess.gr ? sess.gr.waits.filter((x) => !x.fin) : [];
     const tw = (x) => ({ pid: x.pid, until: x.until || 0, name: x.name, heals: x.al?.heals || 0, pots: x.al?.pots || 0, tid: x.tid || null, ...(x.ack ? { ack: 1 } : {}) });   // until 0: no timer. ack: their phone said it has the turn (if not, it sends its "I'm here" again)
     return { foe: f.e.name, boss: !!f.e.boss, round: sess.round, wave: sess.wave || 1, waves: sess.waves || 1,
+      ...(sess.field && typeof FOEFIELD !== "undefined" && !sess.field.view ? { left: FOEFIELD.alive(sess).length, inc: FOEFIELD.incoming(sess) } : {}),   // [foes-at-once] standing now, and still coming
       ehp: liveHp(f.ehp), ehpMax: sess.ehpMax, ownerName: f.s.name, hp: Math.max(0, Math.round(f.hp)), hpMax: G.maxHealth(f.s),
       pids: players(sess).map((a) => a.pid),   // knocked-down players stay in: they still watch the fight to the end
       allies: f.allies.filter((a) => !a.summon).slice(0, 9).map((a) => ({ name: a.name, pid: a.pid || null, hp: Math.max(0, Math.round(a.hp ?? 0)), hpMax: Math.round(a.hp0 || a.maxHp || a.hp || 1), down: !!a.down })),
@@ -1569,7 +1577,7 @@ const TB = (() => {
       const myTurn = d.turn && d.turn.pid === me && !(d.reply && d.reply.round === d.round) && (!d.turn.until || d.turn.until > Date.now());
       const opts = [["attack", " Attack"], ["power", " Power attack"], ["guard", " Guard"], ...(d.turn?.heals ? [["heal", "✚ Heal the leader"]] : []), ...(d.turn?.pots ? [["potion", " Potion"]] : [])];
       const lead = esc(d.ownerName || "your leader");
-      const foeN = d.waves > 1 ? ` <small>foe ${d.wave} of ${d.waves}</small>` : "";
+      const foeN = d.left > 1 || d.inc > 0 ? ` <small>${d.left > 1 ? `${d.left} foes` : ""}${d.inc > 0 ? ` · Incoming: ${d.inc}` : ""}</small>` : "";   // [foes-at-once] no "foe 1 of 2" counter: all of them stand there
       el.innerHTML = `<div class="tbw-in">
         <div class="tbw-head"><b> Fighting beside ${lead}</b><span>Round ${d.round || 1}</span></div>
         <div class="tbw-foe"><b>${esc(d.foe)}${foeN}</b>${bar(d.ehp, d.ehpMax, "foe")}</div>
