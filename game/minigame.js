@@ -213,7 +213,10 @@ const MINIGAME = (() => {
       const frame = () => {
         if (now() - t0 > (parry ? period * 1.15 : limit)) return finish(el, grade(0, g), done, stop);
         if (mark) {
-          if (!bw) { const b = mark.parentNode, r = b.getBoundingClientRect(); bw = r.width - (b.offsetWidth - b.clientWidth); }   // measured once: the inside of the bar, as % of it was
+          if (!bw) {   // measured once: the inside of the bar (what its old % was of), from the layout, not the zoom-in it opens with
+            const cs = getComputedStyle(mark.parentNode), px = (k) => parseFloat(cs[k]) || 0;
+            bw = cs.boxSizing === "border-box" ? px("width") - px("borderLeftWidth") - px("borderRightWidth") : px("width") + px("paddingLeft") + px("paddingRight");
+          }
           mark.style.transform = `translateX(${(pos() * bw).toFixed(2)}px)`;
         }
         if (blow) blow.setAttribute("r", r().toFixed(2));
