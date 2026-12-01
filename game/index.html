@@ -6008,6 +6008,29 @@ html.pcmap.pc-full #side>.mn-sub button.on::after{display:none}   /* on a wide P
 @media (prefers-reduced-motion:reduce){.mgx .on,.mgx .mgx-glint{filter:none}.mgx .mgx-iris{transition:none}}
 /* [fightwarm] the fight being made ready (fightwarm.js): a quiet note, only when it takes a moment */
 .fscene[data-prep]{display:flex;align-items:center;justify-content:center}.fscene[data-prep]::after{content:"Preparing\2026";font:italic 13px/1.2 var(--serif,Georgia,serif);color:#cfc3a8;opacity:.75;letter-spacing:.04em;animation:fwprep 1.2s ease-in-out infinite alternate}@keyframes fwprep{from{opacity:.35}to{opacity:.8}}
+/* [foes-at-once] every foe on the field: whose turn it is, its own statuses, the ones still coming, area previews */
+.rowfield .rfp.act{border-color:#e2a04a;box-shadow:0 0 0 1px #e2a04a inset,0 0 10px rgba(226,160,74,.45)}
+.rowfield .rfp.act .rfn b::after{content:" \25B8";color:#e2a04a}
+.rowfield .rfp.new{animation:rfIn .7s ease-out both}
+@keyframes rfIn{0%{opacity:0;transform:translateY(-10px) scale(.9)}60%{opacity:1;transform:translateY(2px) scale(1.03)}100%{transform:none}}
+.rowfield .rfst{display:flex;gap:2px;flex-wrap:wrap;min-height:0}
+.rowfield .rfs{font-style:normal;font-size:11px;line-height:14px;padding:0 3px;border-radius:3px;background:#2d3238;color:#e9dfc8;display:inline-flex;align-items:center;gap:1px}
+.rowfield .rfs small{font-size:9px;color:var(--mute)}
+.rowfield .rfs.stun,.rowfield .rfs.para{background:#33405a}.rowfield .rfs.burn{background:#5a3222}.rowfield .rfs.bleed{background:#4f2326}.rowfield .rfs.fear,.rowfield .rfs.calm,.rowfield .rfs.frenzy{background:#3e2f52}
+.rowfield .rfinc{flex:0 0 auto;align-self:center;min-height:28px;display:inline-flex;align-items:center;padding:2px 8px;border:1px dashed #8a6d3b;border-radius:12px;color:#e7c98a;font-size:12px;white-space:nowrap;animation:rfPulse 2.2s ease-in-out infinite}
+@keyframes rfPulse{50%{border-color:#e7c98a;background:rgba(231,201,138,.08)}}
+.rowfield.aoeon .rfp:not(.aoe):not(.down){opacity:.5}
+.rowfield .rfp.aoe{border-color:#ff8a3d;box-shadow:0 0 0 1px #ff8a3d inset,0 0 12px rgba(255,138,61,.5)}
+.rowfield .rfp.aoe1{border-width:2px}
+#tbf .tbact .ffaoe{position:absolute;top:2px;right:3px;font-style:normal;font-size:10px;line-height:12px;padding:0 3px;border-radius:6px;background:#8a3d14;color:#ffe3c4;pointer-events:none}
+#tbf .tbact[data-aoe]{position:relative}
+#tbf .rowfield.c2r.c2side{background:#121417}
+@media (prefers-reduced-motion:reduce){.rowfield .rfp.new,.rowfield .rfinc{animation:none}}
+@media (max-width:560px){#tbf .rowfield.c2r.crowd .rfside.foes{flex-direction:column;gap:3px}
+  #tbf .rowfield.c2r.crowd .rfrow.back{order:0;border-left:0;padding-left:0}
+  #tbf .rowfield.c2r.crowd .rfrow.front{order:1;border-top:1px dashed #3a3f46;padding-top:3px}
+  #tbf .rowfield.c2r.crowd .rfrow{flex:0 0 auto}
+  #tbf .rowfield.c2r.crowd .rfrow .rfp{flex:1 1 0;min-width:44px}}
 </style>
 <script src="gameicons.js"></script>
 <script src="pausemenu.js"></script>
@@ -6490,6 +6513,7 @@ html.pcmap.pc-full #side>.mn-sub button.on::after{display:none}   /* on a wide P
 <script src="i18n_trading.js"></script>
 <script src="i18n_wrists.js"></script>
 <script src="i18n_rows.js"></script>
+<script src="i18n_foesatonce.js"></script>
 <script src="i18n_fightlayout.js"></script>
 <script src="i18n_glossary.js"></script>
 <script src="i18n_names_items.js"></script>
