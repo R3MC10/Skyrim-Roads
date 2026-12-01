@@ -3,11 +3,21 @@
    one-time "What's new" popup keys on. */
 const PATCHNOTES = (() => {
   const LIST = [
-    { id: "b407-ferrand", build: 407, date: "1 Dec 2026", title: "Followers' backpacks and errands", items: [
+    { id: "b409-ferrand", build: 409, date: "1 Dec 2026", title: "Followers' backpacks and errands", items: [
       "Your follower now has a backpack: an extra bag next to the gear they use. Put single things, whole stacks, a selection or all your junk in it, and take it back out any time. It holds more as they level up.",
       "New Errands tab: send your follower back to the last town you were in to sell the backpack, buy a shopping list (potions, arrows, food, ingredients, materials), drop things in your house chest there, or look for a job that pays gold.",
       "Errands take real time (3 to 25 minutes, quicker if you have a horse). Meanwhile your follower isn't with you and doesn't fight. Recall them early if you need them. You get a note when they're back, even if the game was closed.",
       "Merchants only have so much gold, stolen things need a fence (a thief follower helps), and a job gone wrong brings them back knocked down, never dead. New Mercantile perk: Trusted Agent.",
+    ] },
+    { id: "b408-bugbtn", build: 408, date: "1 Dec 2026", title: "A bug button on every screen", items: [
+      "A small round button with a beetle now sits on the edge of every screen. Tap it to report a bug right where it happened; the report already knows which screen you were on.",
+      "Drag it anywhere you like and it sticks to the nearest side. It stays there next time, even after turning your phone.",
+      "Hold it for a small menu: Report a bug, Move to corner or Hide button. Hidden? Settings → Help → Bug report button brings it back, and the pause menu can still report a problem.",
+    ] },
+    { id: "b407-plnames", build: 407, date: "1 Dec 2026", title: "Polish: real Skyrim names", items: [
+      "In Polish, towns, holds, dungeons and landmarks now use the official Polish Skyrim names: Biała Grań, Samotnia, Wichrowy Tron, Rzeczna Puszcza, Markart, Falkret, Kurhan pod Urwiskiem and the rest.",
+      "Items, weapons, armour, ingredients, foes, perks, spells and shouts have Polish names too, also the official ones where Skyrim has them.",
+      "Skills use the official names (Kradzież, Retoryka, Skradanie, Przywracanie) everywhere, and Jarls and stewards are \"of\" their hold the Polish way: Zarządca Białej Grani.",
     ] },
     { id: "b406-plhelp", build: 406, date: "1 Dec 2026", title: "Polish: help, tips and patch notes", items: [
       "In Polish, every patch note is now in Polish too, from the very first day up to today, along with Coming next.",
