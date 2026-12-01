@@ -962,6 +962,34 @@ const WorldMap = (() => {
       g.globalAlpha = 1;
       if (v.zoom >= 2.6) smartLabel(h.label, x, y - r * 1.7, 10, h.ripe ? "#d8f0c0" : "#c8c4b4");
     }
+    if (v.zoom >= 1 && (v.gnodes || []).length) {   // [gather-simple] ore veins and deadwood (gather2.js): small painted rocks and logs; faded while they grow back; thinned out when zoomed far
+      const drawn = [], thin = v.zoom < 1.6 ? 14 * s : 0, ORE = { ore_iron: "#b9764a", ore_corundum: "#c98a3a", ore_silver: "#dfe6ee", ore_gold: "#f0c84a", ore_moonstone: "#cfe3ff" };
+      for (const n of v.gnodes) {
+        const [x, y] = P(n.pos);
+        if (thin && drawn.some(([a, b]) => Math.abs(a - x) < thin && Math.abs(b - y) < thin)) continue;
+        drawn.push([x, y, n.id]);
+        const r = 5.2 * s * (v.zoom >= 1.3 ? 1 : 0.8);
+        g.globalAlpha = n.ripe ? 1 : 0.45;
+        g.fillStyle = "rgba(20,16,8,.55)"; g.beginPath(); g.arc(x, y, r * 1.55, 0, 7); g.fill();
+        g.strokeStyle = n.ripe ? (n.kind === "vein" ? "#c9b48a" : "#a8834e") : "#7d7a6e"; g.lineWidth = 1.4 * s; g.stroke();
+        if (n.kind === "vein") {   // a lumpy grey rock with glints of its ore
+          g.fillStyle = n.ripe ? "#7b7b78" : "#6a6862"; g.strokeStyle = "#1c1a16"; g.lineWidth = 1 * s;
+          g.beginPath(); g.moveTo(x - r * 1.05, y + r * 0.6); g.lineTo(x - r * 0.8, y - r * 0.35); g.lineTo(x - r * 0.2, y - r * 0.85); g.lineTo(x + r * 0.55, y - r * 0.6); g.lineTo(x + r * 1.05, y + r * 0.1); g.lineTo(x + r * 0.8, y + r * 0.7); g.closePath(); g.fill(); g.stroke();
+          g.fillStyle = n.ripe ? (ORE[n.item] || "#c98a3a") : "#8d8a80";
+          for (const [ox, oy] of [[-0.35, -0.1], [0.25, -0.3], [0.45, 0.25], [-0.1, 0.35]]) { g.beginPath(); g.arc(x + ox * r, y + oy * r, r * 0.16, 0, 7); g.fill(); }
+        } else {   // a fallen log with a cut end
+          g.save(); g.translate(x, y); g.rotate(-0.35);
+          g.fillStyle = n.ripe ? "#7a5232" : "#6a6157"; g.strokeStyle = "#1e140a"; g.lineWidth = 1 * s;
+          g.beginPath(); g.rect(-r * 1.05, -r * 0.38, r * 1.8, r * 0.76); g.fill(); g.stroke();
+          g.fillStyle = n.ripe ? "#d8b47a" : "#9a948a"; g.beginPath(); g.ellipse(r * 0.75, 0, r * 0.3, r * 0.4, 0, 0, 7); g.fill(); g.stroke();
+          g.strokeStyle = "rgba(30,20,10,.6)"; g.beginPath(); g.moveTo(-r * 0.8, -r * 0.1); g.lineTo(r * 0.3, -r * 0.1); g.stroke();
+          g.restore();
+        }
+        g.globalAlpha = 1;
+        if (v.zoom >= 2.6) smartLabel(n.label, x, y - r * 1.7, 10, n.ripe ? "#efe2c0" : "#c8c4b4");
+      }
+      if (typeof GATHER2 !== "undefined") GATHER2.drawn = drawn;   // where they landed (canvas px), for screen tests
+    }
     for (const m of v.tmaps || []) {   // treasure maps: a red X
       const [x, y] = P(m.pos), r = 7 * s;
       g.strokeStyle = "#1b1408"; g.lineWidth = 5 * s; g.beginPath(); g.moveTo(x - r, y - r); g.lineTo(x + r, y + r); g.moveTo(x + r, y - r); g.lineTo(x - r, y + r); g.stroke();

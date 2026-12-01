@@ -19,13 +19,13 @@ const MENUS = (() => {
   const GROUPS = [
     ["world", "World", "map", [["map", "Travel"], ["places", "Places"], ["world", "World news"]]],
     ["town", "Area", "town", [["town", "Area"]]],
-    ["hero", "Hero", "hero", [["hero", "Character"], ["@items", "Items"], ["@magic", "Magic"], ["stars", "Skills"], ["perks", "Perks"], ["stats", "Stats"], ["follower", "Follower"], ["settings", "Settings"]]],
+    ["hero", "Hero", "hero", [["hero", "Character"], ["@items", "Items"], ["@magic", "Magic"], ["stars", "Skills"], ["perks", "Perks"], ["stats", "Stats"], ["follower", "Follower"]]],   // [menus] Settings moved to the Menu hub (top right); the "settings" screen still opens under Hero
     ["log", "Journal", "log", [["log", "Quests"], ["library", "Discoveries"], ["ach", "Achievements"], ["diary", "Diary"]]],
     ["social", "Social", "social", [["social", "Social"]]],
   ];
   const HOTKEYS = { world: "M", town: "A", hero: "C", log: "J", social: "O" };   // keyboard: Skyrim-ish letters, shown on the tabs on a PC (I, P and K open Items, Magic and Skills)
   /* old bottom-tab ids (from the seven tabs) and other names → the new bottom tab */
-  const OLD = { character: "hero", char: "hero", items: "hero", pack: "hero", magic: "hero", skills: "hero", map: "world", travel: "world", area: "town", journal: "log", quests: "log", friends: "social", locations: "world", news: "world", achievements: "log", discoveries: "log" };
+  const OLD = { settings: "hero", character: "hero", char: "hero", items: "hero", pack: "hero", magic: "hero", skills: "hero", map: "world", travel: "world", area: "town", journal: "log", quests: "log", friends: "social", locations: "world", news: "world", achievements: "log", discoveries: "log" };
   /* old screen names → the screen to show now ("@items" / "@magic" = open that menu) */
   const SCREEN = { character: "hero", char: "hero", items: "@items", magic: "@magic", skills: "stars", travel: "map", area: "town", journal: "log", quests: "log", friends: "social", locations: "places", news: "world", achievements: "ach", discoveries: "library" };
   /* sub-tabs that wait for an unlock (unlock-by-level, unlocks.js): hidden until then, never greyed out */

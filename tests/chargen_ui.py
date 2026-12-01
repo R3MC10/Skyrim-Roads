@@ -11,7 +11,7 @@ HOST = os.environ.get("HOST", "localhost")
 OUT = sys.argv[2] if len(sys.argv) > 2 else os.environ.get("OUT", _SHOTS)
 os.makedirs(OUT, exist_ok=True)
 SIZES = [("phone", 390, 844, 3, "khajiit"), ("pc", 1920, 1080, 1, "nord"), ("wide", 2560, 1080, 1, "argonian")]
-TABS = ["race", "body", "head", "face", "hair", "marks", "start"]
+TABS = ["race", "body", "head", "face", "hair", "marks", "origin", "calling", "start"]
 # how much of the preview canvas is not empty (the figure really drew)
 INK = """()=>{ const c=document.querySelector('.cgcan'); if(!c||!c.width) return 0; const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data; let n=0; for(let i=3;i<d.length;i+=16) if(d[i]>20) n++; return n/(d.length/16); }"""
 SPILL = "()=>document.documentElement.scrollWidth - window.innerWidth"
@@ -32,8 +32,9 @@ async def main():
             await pg.goto(f"http://{HOST}:{PORT}/index.html?assets&net=bc&notut&tb&p=cg{tag}"); await pg.wait_for_timeout(1500)
             await pg.wait_for_selector(".press", state="attached", timeout=20000); await pg.evaluate("document.querySelector('.press').click()"); await pg.wait_for_timeout(500)
             await pg.wait_for_selector(".mi[data-t=new]", state="attached", timeout=10000); await pg.evaluate("document.querySelector('.mi[data-t=new]').click()")
-            await pg.wait_for_selector(".cg .cgcan", timeout=10000); await pg.wait_for_timeout(700)
-            ok(await pg.evaluate("document.querySelectorAll('.cg .cgtab').length") == 7, f"{tag}: seven tabs")
+            await pg.wait_for_selector(".cg .cgcan", state="attached", timeout=30000); await pg.wait_for_timeout(700)
+            ok(await pg.evaluate("document.querySelectorAll('.cg .cgtab').length") == 9, f"{tag}: nine tabs")
+            ok(await pg.evaluate("(()=>{const c=document.querySelector('.cgscene'); if(!c||!c.width) return 0; const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data; let n=0; for(let i=3;i<d.length;i+=64) if(d[i]>200) n++; return n/(d.length/64);})()") > 0.9, f"{tag}: the painted place behind the creator draws")
             # [chargensex] the Male / Female switch sits above the tabs: big buttons, switches the preview, keeps the race, no beard for a woman
             ok(await pg.evaluate("document.querySelectorAll('.cgsex .cgsexb').length") == 2, f"{tag}: Male / Female switch above the tabs")
             ok(await pg.evaluate("(()=>{const s=document.querySelector('.cgsex').getBoundingClientRect(), t=document.querySelector('.cgtabs').getBoundingClientRect(); return s.bottom<=t.top+1 && s.height>0;})()"), f"{tag}: switch is above the tabs")
@@ -82,7 +83,19 @@ async def main():
                 # nudge the first two sliders / swatches on the tab
                 na = await pg.evaluate("document.querySelectorAll('.cgpanel .cgarr[data-cg=inc]').length")
                 for i in range(min(2, na)): await pg.locator(".cgpanel .cgarr[data-cg=inc]").nth(i).click(); await pg.wait_for_timeout(120)
-                if t == "face": await pg.click(".cgic[data-cg=zoom]"); await pg.wait_for_timeout(500)
+                if t == "face":
+                    ok(await pg.evaluate("CHARGEN.state.zoom") > 0.5, f"{tag}: the camera moves in on the Face step")
+                    await pg.click(".cgic[data-cg=zoom]"); await pg.wait_for_timeout(500)
+                if t == "origin":
+                    await pg.click("[data-origin=college]"); await pg.wait_for_timeout(400)
+                    ok(await pg.evaluate("CHARGEN.state.origin") == "college" and "College" in await pg.evaluate("document.querySelector('.cgpick h3').textContent"), f"{tag}: College apprentice picked")
+                    ok(await pg.evaluate("getComputedStyle(document.querySelector('.cgori')).backgroundImage.includes('data:image')"), f"{tag}: origin cards have their painted picture")
+                if t == "calling":
+                    await pg.click("[data-calling=custom]"); await pg.wait_for_timeout(200)
+                    for k in ["Archery", "Sneak", "Alchemy", "Smithing"]: await pg.click(f".cgsk[data-sk='{k}']"); await pg.wait_for_timeout(100)
+                    ok(await pg.evaluate("JSON.stringify(CHARGEN.state.custom)") == '["Sneak","Alchemy","Smithing"]', f"{tag}: Custom keeps the last three skills picked")
+                    await pg.click("[data-calling=mage]"); await pg.wait_for_timeout(400)
+                    ok(await pg.evaluate("(()=>{const L=JSON.stringify(HEROART.lookOf(CGORIGIN.preview(CHARGEN.state.race,'college','mage')).eq); return /robe/i.test(L) || L.includes('mage');})()"), f"{tag}: the preview wears the Mage's robes")
                 await pg.wait_for_timeout(350)
                 ink = await pg.evaluate(INK)
                 ok(ink > 0.01, f"{tag}: preview draws on the {t} tab ({ink:.3f})")
@@ -98,8 +111,9 @@ async def main():
             ok(a1 != a0 and a2 == a0, f"{tag}: Randomise changes the look and Undo brings it back")
             # keyboard: arrows on the tab list move between tabs
             await pg.focus(".cgtab[data-tab=start]"); await pg.keyboard.press("ArrowLeft"); await pg.wait_for_timeout(200)
-            ok(await pg.evaluate("document.activeElement?.dataset.tab") == "marks", f"{tag}: arrow keys move along the tabs")
+            ok(await pg.evaluate("document.activeElement?.dataset.tab") == "calling", f"{tag}: arrow keys move along the tabs")
             await pg.click(".cgtab[data-tab=start]"); await pg.wait_for_timeout(200)
+            ok(await pg.evaluate("!!document.querySelector('.cgsumcard')"), f"{tag}: summary card on the Finish step")
             # name validation + standing stone, then begin
             await pg.fill("#nm", ""); await pg.wait_for_timeout(150)
             await pg.fill("#nm", "Brynja" if tag != "pc" else "Hakon"); await pg.wait_for_timeout(200)
@@ -113,6 +127,8 @@ async def main():
             ok(s["race"] == race and s["stone"] == "warrior", f"{tag}: save has race {s['race']} and stone {s['stone']}")
             ok(json.dumps(s["app"], sort_keys=True) == json.dumps(json.loads(want), sort_keys=True), f"{tag}: save has the look made on screen")
             ok(await pg.evaluate("!document.querySelector('.cg')"), f"{tag}: creation screen closed")
+            o = json.loads(await pg.evaluate("JSON.stringify((S=>({o:S.origin,c:S.calling,g:S.gold,p:S.perks,gift:S.perkGift,robe:S.inv.find(x=>x.id===S.loadouts.Main.equipment.chest)?.item,sp:S.spells,kg:S.startKit&&S.startKit.gold,kw:S.startKit&&S.startKit.worn.chest}))(__dbg.save()))"))
+            ok(o["o"] == "college" and o["c"] == "mage" and o["g"] == 0 and o["kg"] == 60 and o["gift"] == 1 and (o["p"] or {}).get("novice_destruction") == 1 and o["robe"] == "prisoner_rags" and o["kw"] == "mage_robes" and "frostbite" in o["sp"], f"{tag}: origin and calling reach the save, packed while you start in rags {o}")
             ok(await pg.evaluate("!__dbg.save().remake && __dbg.save().rmkV >= 1"), f"{tag}: a new hero gets no remake")
             await pg.wait_for_timeout(600)
             await pg.screenshot(path=os.path.join(OUT, f"cg_{tag}_ingame_map.png"))
