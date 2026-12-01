@@ -3,6 +3,11 @@
    one-time "What's new" popup keys on. */
 const PATCHNOTES = (() => {
   const LIST = [
+    { id: "b407-roadsmooth", build: 407, date: "1 Dec 2026", title: "The road view glides", items: [
+      "While you travel, the painted road view now moves you along smoothly every moment. Before, it only knew where you were once a second, so you'd hurry, slow down and stand still for a blink at every step.",
+      "The progress bar under the road view fills smoothly too, instead of in little jumps.",
+      "Place names over the road view no longer sit on top of each other: when two are close, one moves up a line, and if there's still no room it waits until there is. They're in Polish when you play in Polish.",
+    ] },
     { id: "b406-plhelp", build: 406, date: "1 Dec 2026", title: "Polish: help, tips and patch notes", items: [
       "In Polish, every patch note is now in Polish too, from the very first day up to today, along with Coming next.",
       "The new-player guide and its questions, the \"What to do next\" ideas, first-time tips, skill pages, tooltips, spell tome notes, the Today card and phone reminders, Settings → Performance and PC update messages speak Polish, with the right endings for 1, 3 or 5 of something.",
