@@ -1,11 +1,11 @@
 """The floating Report a bug button (bugbtn.js): shows on the title, the map and in a fight, doesn't cover the tab bar
 or the fight's buttons, tap opens the report with the screen in it, drag moves it and the place survives a reload,
 hold → Hide / Move to corner, Settings brings it back, hidden while a popup is open. Phone 360x800 and PC 1280x800.
-Usage: python bugbtn_ui.py PORT — prints RESULT OK. Screenshots in tests/bugbtn/."""
+Usage: python bugbtn_ui.py PORT — prints RESULT OK. Screenshots in /tmp/bugbtn/."""
 import asyncio, sys, os
 from playwright.async_api import async_playwright
 PORT = sys.argv[1] if len(sys.argv) > 1 else "8765"
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "bugbtn") + os.sep; os.makedirs(OUT, exist_ok=True)
+OUT = "/tmp/bugbtn/"; os.makedirs(OUT, exist_ok=True)
 CHROME = os.environ.get("CHROME") or ("/usr/bin/google-chrome" if os.path.exists("/usr/bin/google-chrome") else None)
 fails = []
 def ok(c, m):
