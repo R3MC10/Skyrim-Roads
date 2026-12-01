@@ -90,6 +90,8 @@ async def main():
             r7 = await pg.evaluate(BOX); ok(r7 is None or not r7["shown"], f"{tag}: Hide hides it")
             # Settings → Bug report button: Show
             await pg.evaluate("window.__ui.settings()")
+            await pg.wait_for_timeout(300)
+            await pg.evaluate("()=>{ const b=document.querySelector('[data-act=pref][data-k=bugBtn]'); const d=b&&b.closest('details'); if(d) d.open=true; }")   # Settings fold into sections (menus redesign)
             sh = pg.locator("[data-act=pref][data-k=bugBtn][data-v=true]")
             try: await sh.wait_for(timeout=5000)
             except Exception: pass
@@ -102,7 +104,7 @@ async def main():
                 await pg.evaluate(CLEAR); await pg.wait_for_timeout(300)
                 r8 = await pg.evaluate(BOX); ok(r8 and r8["shown"], f"{tag}: Settings → Show brings it back")
             # a fight: it shows and covers none of the fight's buttons
-            await pg.evaluate("""()=>{ const S=window.__dbg.save(); S.level=12; G.setHealth(S,G.maxHealth(S)); S.dungeon=null; S.trip=null;
+            await pg.evaluate("""()=>{ const S=window.__dbg.save(); try{ if(typeof CGORIGIN!=="undefined") CGORIGIN.giveKit(S); }catch(e){} document.querySelectorAll('#modal').forEach(m=>m.remove()); S.level=12; G.setHealth(S,G.maxHealth(S)); S.dungeon=null; S.trip=null;
               S.location='Whiterun'; [S.x,S.y]=WORLD.places.Whiterun; S.location=null; G.startTrip(S,'Riverwood',WORLD.places.Riverwood.slice(0,2));
               const d=ENC.byId.banditToll; S.trip.status='event'; S.trip.event={id:d.id,title:d.title,enc:true,...d.make(S,ENC.ctx(S))}; window.__dbg.openEvent(); }""")
             await pg.wait_for_timeout(600)
