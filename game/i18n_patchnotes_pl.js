@@ -7,6 +7,13 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b415-gathersimple": ["Zbieranie: jedno stuknięcie, prosto na mapie",
+      "Wszystko, co można zebrać, widać teraz na mapie świata jako mały obrazek: kępy roślin, żyły rudy w skałach i suche drewno w lasach. Widzisz je, gdy minąłeś je w drodze albo gdy stoisz blisko. Zebrane bledną, aż odrosną.",
+      "Stuknij jedno, żeby zobaczyć, co to i jak daleko. Jeśli daleko, Idź tutaj prowadzi prosto do celu. Gdy przy nim stoisz, jedno stuknięcie wystarczy: krótka notka mówi, co dostałeś, bez okienek i menu. Kilka rzeczy w zasięgu? Jedno Zbierz wszystko zabiera wszystko.",
+      "Żyły rudy na dzikich terenach wymagają kilofa (dowolnego, nigdy się nie zużywa) i dają 1-2 rudy; suche drewno daje drewno na opał bez narzędzi. Oba wracają po dniu w grze. W mieście z kopalnią Wydobądź rudę też jest od razu na mapie.",
+      "Minigry przy zbieraniu są teraz opcjonalne (Ustawienia → Zbieranie). Domyślnie są pomijane, a stuknięcie daje dobry zbiór, jak przeciętne zbieranie ręczne. Łowienie ryb zostaje grą, ale zaczyna się jednym stuknięciem, gdy stoisz przy wodzie z wędką.",
+      "Zbieranie roślin po drodze jest teraz domyślnie włączone (wyłączysz je w Ustawieniach), a krótka notka podsumowuje, co zebrałeś po drodze.",
+      "Atuty: Pewne ręce sprawiają też, że co czwarty pominięty zbiór wychodzi idealny, a Poszukiwacz daje o jedną rudę więcej z każdej dzikiej żyły."],
     "b414-menus": ["Jedno Menu na wszystko",
       "Przycisk Menu (prawy górny róg) otwiera teraz jedno duże menu ze wszystkim w grze, pogrupowanym według tego, co chcesz zrobić: Ty, Ekwipunek, Magia i umiejętności, Świat i zadania, Przyjaciele i drużyna, Gra. Każdy kafelek ma krótki opis, więc wszystko masz najwyżej dwa stuknięcia dalej.",
       "W mieście menu zaczyna się od wszystkich tamtejszych miejsc (karczma, sklepy, kuźnia, trenerzy…), jedno stuknięcie każde.",
