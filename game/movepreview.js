@@ -53,8 +53,11 @@ const MOVEPREVIEW = (() => {
     el.classList.add("mpv-on");
     btn.classList.add("mpv-src");
     const f = S.f, c = p.c || {};
-    // the foe: striped "could lose" piece
-    const fb = el.querySelector(".tbu.foe .tbbar.hp");
+    // [intents-sts] the foe plates: the one you aim at and every other one an area move reaches (intentprev.js)
+    if (typeof INTENTPREV !== "undefined") { try { INTENTPREV.paintDealt(el, S, a); } catch (e) { /* only a preview */ } }
+    // the foe: striped "could lose" piece (its card shows the loaded foe: on a teammate's phone that may not be the one you aim at)
+    const fd = S.field, aimed = !fd || !fd.view || typeof INTENTPREV === "undefined" || INTENTPREV.aimOf(S, a) === fd.cur;
+    const fb = aimed ? el.querySelector(".tbu.foe .tbbar.hp") : null;
     if (fb && p.hi > 0) {
       const max = S.ehpMax || f.ehp || 1, now = Math.max(0, f.ehp);
       const surely = pc(p.lo, max), maybe = pc(p.hi - p.lo, max), x = pc(now - p.hi, max);
@@ -112,6 +115,7 @@ const MOVEPREVIEW = (() => {
     cur = null;
     const el = DOM && document.getElementById("tbf"); if (!el) return;
     el.classList.remove("mpv-on");
+    if (typeof INTENTPREV !== "undefined") INTENTPREV.clearDealt(el);
     el.querySelectorAll(".mpv, .mpv-n, .mpv-arc, .mpv-heal, .mpv-guard").forEach((x) => x.remove());
     el.querySelectorAll(".mpv-src, .mpv-bar, .mpv-use, .mpv-guarded, .mpv-num").forEach((x) => x.classList.remove("mpv-src", "mpv-bar", "mpv-use", "mpv-guarded", "mpv-num"));
   }
@@ -154,6 +158,16 @@ const MOVEPREVIEW = (() => {
     addEventListener("click", (e) => { if (cur && e.target.closest && e.target.closest("#tbf")) clear(); }, true);   // the move fires: the screen redraws anyway
     addEventListener("keydown", (e) => { if (e.key === "Escape") clear(); });
   }
-  return { info, show, clear, get on() { return !!cur; } };
+  /* [intents-sts] the fight screen was drawn again under a held move (you changed your aim, a teammate's record came
+     in, the AP went down): the preview comes back on the new screen with fresh numbers instead of vanishing or staying
+     stale. Called by intentprev.js after every draw. */
+  function again(el) {
+    if (!cur || !DOM || !el) return;
+    if (cur.btn && cur.btn.isConnected && el.classList.contains("mpv-on")) { const a = cur.a, b = cur.btn; cur = null; show(b); return; }
+    const a = cur.a, b = [...el.querySelectorAll(`[data-tba="${typeof CSS !== "undefined" && CSS.escape ? CSS.escape(a) : a}"]`)].find((x) => moveBtn(x));
+    cur = null;
+    if (b && !b.disabled) show(b); else clear();
+  }
+  return { info, show, clear, again, get on() { return !!cur; }, get act() { return cur ? cur.a : null; } };
 })();
 if (typeof module !== "undefined") module.exports = MOVEPREVIEW;

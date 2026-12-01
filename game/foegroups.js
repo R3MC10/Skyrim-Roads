@@ -61,6 +61,7 @@ const FOEGROUPS = (() => {
 
   /* how many come at you on your own: mostly one, sometimes two ([rows] never three: a lone hero meets 1-2) */
   function groupSize(e, level) {
+    if (e && e.forceGroup) return Math.max(1, Math.min(2, e.forceGroup | 0));   // a scripted pair (intro.js: the two looters)
     if (lone(e) || e.danger === "high") return 1;
     return Math.random() < 0.4 ? 2 : 1;
   }

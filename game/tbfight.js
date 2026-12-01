@@ -157,9 +157,12 @@ const TB = (() => {
     const cut = (d) => (f.e && f.e.red ? d * (1 - f.e.red) : d);
     let lo = 0, hi = 0;
     if (a === "attack" || a === "power_attack") {
-      let d = 0; try { d = f.weaponDamage(); } catch (e) { d = 0; }
-      d = cut(d * (a === "power_attack" ? (typeof F !== "undefined" ? F.POWER_ATTACK_DAMAGE : 2) : 1));
-      lo = d * s0; hi = d * s1;
+      let r = null; try { r = f.attackRange ? f.attackRange(a === "power_attack") : null; } catch (e) { r = null; }   // [intents-sts] the same sums attack() does
+      if (r) { lo = r[0]; hi = r[1]; } else {
+        let d = 0; try { d = f.weaponDamage(); } catch (e) { d = 0; }
+        d = cut(d * (a === "power_attack" ? (typeof F !== "undefined" ? F.POWER_ATTACK_DAMAGE : 2) : 1));
+        lo = d * s0; hi = d * s1;
+      }
     } else if (k === "poison" && typeof POISONFX !== "undefined") {
       out.note = POISONFX.note(f, a);   // [itemgames] nothing lands now: the next hit carries it
     } else if (k === "spell" || k === "dual" || k === "scroll") {
@@ -176,6 +179,7 @@ const TB = (() => {
         out.heal = Math.round((typeof G.spellHeal === "function" ? G.spellHeal(f.s, sp) : sp.amount || 0) * (k === "dual" ? ((typeof MAGIC !== "undefined" && MAGIC.DUAL_POWER) || 2.2) : 1));
       }
     }
+    if (hi > 0 && typeof FOEKIT !== "undefined" && FOEKIT.soften) { [lo, hi] = FOEKIT.soften(f, a, lo, hi); out.soft = !!f.kit && !!(f.kit.guard || f.kit.ward || f.kit.evade); }   // [intents-sts] its raised shield / ward / sidestep
     lo = Math.max(lo > 0 ? 1 : 0, Math.round(lo)); hi = Math.max(lo, Math.round(hi));
     out.raw = [lo, hi];
     // the foe can't lose more than it has, nor more than the blow cap (a finishing blow on a nearly beaten foe is fine)
@@ -1106,6 +1110,7 @@ const TB = (() => {
       if (typeof FIGHTTIPS !== "undefined" && FIGHTTIPS.decorateDock) { try { FIGHTTIPS.decorateDock(el); } catch (e) { console.warn("fight tips", e); } }
       if (typeof REACT !== "undefined") { try { REACT.decorate(el, sess, [], false); } catch (e) { console.warn("combos", e); } }
       if (typeof HOTBAR !== "undefined") { try { HOTBAR.decorate(el, sess); } catch (e) { console.warn("hotbar", e); } }
+      if (typeof MOVEPREVIEW !== "undefined" && MOVEPREVIEW.again) { try { MOVEPREVIEW.again(el); } catch (e) { /* only a preview */ } }   // [intents-sts] a held move's preview comes back on the new bar
     }
     if ((newDock || newSheet) && typeof COMBAT2 !== "undefined" && COMBAT2.relayout) { try { COMBAT2.relayout(el); } catch (e) { console.warn("combat2", e); } }   // the bar's height changed: the scene makes room
     return true;
@@ -1212,7 +1217,8 @@ const TB = (() => {
     if (typeof HOTBAR !== "undefined") { try { HOTBAR.decorate(el, sess); } catch (e) { console.warn("hotbar", e); } }   // "Edit hotbar" for the … menu (hotbar.js)
     if (typeof FIGHTDC !== "undefined") { try { FIGHTDC.decorate(el, sess); } catch (e) { console.warn("declutter", e); } }   // the "…" menu, the foe's folded moves (fightdeclutter.js)
     if (typeof FOEPANEL !== "undefined") { try { FOEPANEL.decorate(el, sess); } catch (e) { console.warn("foepanel", e); } }
-    if (typeof FOEFIELD !== "undefined") { try { FOEFIELD.decorate(el, sess); } catch (e) { console.warn("rows", e); } }   // [rows] both sides' front and back rows, tap a foe to aim   // the slim foe plate, the scrollable log (foepanel.js)
+    if (typeof FOEFIELD !== "undefined") { try { FOEFIELD.decorate(el, sess); } catch (e) { console.warn("rows", e); } }
+    if (typeof INTENTPREV !== "undefined") { try { INTENTPREV.decorate(el, sess); } catch (e) { console.warn("intents", e); } }   // [intents-sts] intents on every foe plate, incoming damage on every hero's bar   // [rows] both sides' front and back rows, tap a foe to aim   // the slim foe plate, the scrollable log (foepanel.js)
     if (typeof PHONEFIGHT !== "undefined") { try { PHONEFIGHT.decorate(el, sess); } catch (e) { console.warn("phonefight", e); } }   // phones: the log folds, the foe's health in numbers (phonefight.js)
     if (typeof FIGHTPRES !== "undefined") { try { FIGHTPRES.after(el); } catch (e) { console.warn("fightpres", e); } }   // one big banner at a time (fightpres.js)
   }
