@@ -3,13 +3,22 @@
    one-time "What's new" popup keys on. */
 const PATCHNOTES = (() => {
   const LIST = [
-    { id: "b422-qanewplayer", build: 422, date: "1 Dec 2026", title: "Smoother first hour", items: [
+    { id: "b424-qanewplayer", build: 424, date: "1 Dec 2026", title: "Smoother first hour", items: [
       "The tutorial's travel time now matches the road band, and losing to the first bandit says so plainly.",
       "Enemies fight in the style their card shows (an archer shoots, a mage casts).",
       "Tracking a quest shows a short headline; the longer explanation goes into a small note instead of covering the screen.",
       "Place screens show the date like the top bar, and messages no longer cover a place's name. Skill-up notes have a solid plate so they read over any screen.",
       "The market's daily stock now changes at the game's midnight, not mid-morning.",
       "The opening quest sits under Main quest in the Journal, and menu hints stay readable on the Journal's parchment.",
+    ] },
+    { id: "b423-qamid", build: 423, date: "2 Dec 2026", title: "Small fixes in Settings", items: [
+      "Switching the language now brings you back to Settings in your game, not to the title screen.",
+      "The language buttons sit on their own row, so the Polish labels no longer squeeze together.",
+    ] },
+    { id: "b422-fakeplay", build: 422, date: "1 Dec 2026", title: "A busier world", items: [
+      "More travellers walk the roads now: they head from town to town, rest at the inns, run dungeons, trade at the market and chat in the world channel.",
+      "Say hello, trade with them, ask them to travel with you, or answer when someone calls for help in chat. They remember how you treated them.",
+      "Watch out for outlaws on the roads: they don't kill, but they take a cut. Beat them later to win it back (it shows in the Journal).",
     ] },
     { id: "b421-plsweep", build: 421, date: "1 Dec 2026", title: "Polish everywhere", items: [
       "The last bits of English in the Polish game are gone: inn and shop names, houses, mines, townsfolk with titles (Erik Pogromca), the clock in the town header, the Jarl line of every city, and the world events list (\"za 3 dni\").",
