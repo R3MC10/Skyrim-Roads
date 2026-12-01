@@ -7,6 +7,13 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b418-intro": ["Nowy początek: ucieczka z Helgen",
+      "Nowe postacie zaczynają teraz od krótkiej opowieści: wóz na zimnej drodze, smok nad Helgen, potem ciemność. Stuknij, żeby przyspieszyć, albo pomiń.",
+      "Budzisz się w celi pod twierdzą w Helgen, w więziennych łachmanach. Torvar, inny więzień, wyprowadza cię komnata po komnacie i walczy u twojego boku.",
+      "Nie masz już na sobie swojego ekwipunku: znajdujesz go po drodze. Broń leży na stojaku, pancerz w skrzyni, reszta w torbie przy wyjściu.",
+      "Każda komnata uczy jednej rzeczy: pierwszej walki (patrz na znak nad głową wroga), zakładania ekwipunku, skradania się obok strażnika, otwierania zamka, starej nordyckiej zagadki z filarami, pierwszego zaklęcia (Płomienie), walki z dwoma naraz i Dziennika.",
+      "Wyjdź na zewnątrz, a otworzy się przed tobą cała mapa Skyrim. Twój następny cel: ostrzec Jarla Białej Grani przed smokiem.",
+      "Postęp zapisuje się w każdej komnacie. Grałeś już? Zaznacz „Pomiń ucieczkę” przy tworzeniu nowej postaci albo stuknij Pomiń ucieczkę w dowolnej chwili."],
     "b417-roadsmooth": ["Droga płynie",
       "Podczas podróży malowany widok drogi przesuwa cię teraz płynnie w każdej chwili. Wcześniej wiedział, gdzie jesteś, tylko raz na sekundę, więc przy każdym kroku przyspieszałeś, zwalniałeś i na mgnienie oka stawałeś w miejscu.",
       "Pasek postępu pod widokiem drogi też wypełnia się płynnie, a nie małymi skokami.",

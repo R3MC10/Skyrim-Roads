@@ -157,10 +157,12 @@
   }
 
   function showCreate() {
+    if (typeof INTRO !== "undefined" && !showCreate.cold && INTRO.wantCold()) { showCreate.cold = true; app.innerHTML = ""; return void INTRO.coldOpen(() => showCreate()); }   // intro.js: the cart, the dragon, the dark, then the mirror
+    showCreate.cold = false;
     const status = () => `<p class="sub status ${net.mode === "shared" || net.mode === "p2p" ? "live" : ""}" style="margin-top:10px"><i></i>${net.mode === "shared" ? "Shared world: other players will see you on the map." : net.mode === "p2p" ? "One world for everyone with the app: your game is saved on this phone and syncs straight with everyone else's." : APP ? "Offline game: saved on this phone." : "Saved in this browser only (shared saving unavailable here)."}</p>${net.mode === "shared" || net.mode === "p2p" ? "" : onlineBtn().replace('data-act="online"', 'id="online"')}`;
     // [OURS] character creation, Skyrim RaceMenu style (chargen.js)
     CHARGEN.create(app, {
-      toast, startExtra: status,
+      toast, startExtra: () => status() + (typeof INTRO !== "undefined" ? INTRO.optionHTML() : ""),
       afterRender: (root) => { const b = root.querySelector("#online"); if (b) b.onclick = openOnline; },
       onBack: () => { app.innerHTML = ""; showTitle("menu"); },
       onBegin: ({ name, race, app: look, stone, avatar, diff, origin, calling, custom }) => {
@@ -172,9 +174,11 @@
         if (stone && POWERS.STONES[stone]) { S.stone = stone; S.stonePowerAt = 0; }   // the Guardian Stone you picked: its skills improve 20% faster
         if (typeof PATCHNOTES !== "undefined") PATCHNOTES.markSeen();   // a new character starts on the current version
         if (typeof UNLOCKS !== "undefined") UNLOCKS.newHero(S);   // unlocks.js: features open by level; remembers how far this account already got
-        if (!/[?&]notut/.test(location.search) && typeof FIRST30 !== "undefined") { FIRST30.start(S); if (typeof UNLOCKS !== "undefined" && UNLOCKS.skipFirstTrip(S)) FIRST30.skip(S); }   // new characters get the opening quest line (first30.js); a new hero on an account that already got past it goes straight to the main quest (unlocks.js)
         if (typeof CGORIGIN !== "undefined" && CGORIGIN.prison) CGORIGIN.prison(S);   // [chargenstart] you start in prisoner rags; your origin's things come back later (chargen_origins.js)
-        const wantIntro = !/[?&]notut/.test(location.search) && (!navigator.webdriver || /[?&]intro/.test(location.search));
+        const escape = typeof INTRO !== "undefined" && INTRO.wantPlay() && !INTRO.skipPicked();   // intro.js: wake in a cell under Helgen, find your things room by room, get out
+        if (escape) INTRO.begin(S);
+        else if (!/[?&]notut/.test(location.search) && typeof FIRST30 !== "undefined") { FIRST30.start(S); if (typeof UNLOCKS !== "undefined" && UNLOCKS.skipFirstTrip(S)) FIRST30.skip(S); }   // new characters get the opening quest line (first30.js); a new hero on an account that already got past it goes straight to the main quest (unlocks.js)
+        const wantIntro = !escape && !/[?&]notut/.test(location.search) && (!navigator.webdriver || /[?&]intro/.test(location.search));
         if (wantIntro) S.introSeen = true;
         persist(true);
         startGame();
@@ -785,6 +789,7 @@
     { let gn = $("#gnear"); if (!gn) { gn = document.createElement("div"); gn.id = "gnear"; document.body.appendChild(gn); gn.addEventListener("click", onPanelClick); } }   // "Snowberries in reach: Gather" over the map, on the road too
     Store.watch("raids", (docs) => { raidDocs = docs; });
     if (typeof LEVELUP !== "undefined") LEVELUP.mount({ S: () => S, persist, toast, refresh: () => { bump(); renderPanel(true); if ($("#sky")) renderMenu(); }, publishCard: () => publishCard() });   // levelup.js: skill/level notices, the three pillars
+    if (typeof INTRO !== "undefined") INTRO.mount({ S: () => S, persist: () => persist(true), toast, ui: () => window.__ui });   // the escape intro (intro.js): resumes the room you were in
     if (typeof FIRST30 !== "undefined") FIRST30.mount({ S: () => S, persist, toast, renderPanel, click: onPanelClick, openMenu: (p) => openMenu(p) });   // the opening quest's goal card (first30.js)
     if (typeof ONBOARD !== "undefined") ONBOARD.mount({ S: () => S, persist, toast, renderPanel, click: onPanelClick, party: () => party, invites: () => invites });   // first-time tips (onboard.js)
     if (typeof WORLDEV !== "undefined") WORLDEV.mount({ S: () => S, persist, toast, showFightResult, showMessage, openModal, closeModal, postNews, click: onPanelClick });   // world events (worldevents.js)

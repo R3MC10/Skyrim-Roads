@@ -3,6 +3,14 @@
    one-time "What's new" popup keys on. */
 const PATCHNOTES = (() => {
   const LIST = [
+    { id: "b418-intro", build: 418, date: "1 Dec 2026", title: "A new start: escape from Helgen", items: [
+      "New characters now begin with a short story: a cart on a cold road, a dragon over Helgen, then darkness. Tap to go faster or skip it.",
+      "You wake up in a cell under Helgen keep, in prisoner rags. Torvar, another prisoner, gets you out room by room and fights beside you.",
+      "Your gear isn't on you any more: you find it on the way. Your weapon is on a rack, your armour in a chest, the rest in a satchel by the exit.",
+      "Each room teaches one thing: your first fight (watch the sign over the enemy's head), wearing your gear, sneaking past a guard, picking a lock, an old Nord pillar puzzle, your first spell (Flames), a fight against two at once, and the Journal.",
+      "Step outside and the whole map of Skyrim opens up. Your next goal: warn the Jarl of Whiterun about the dragon.",
+      "Your progress is saved in every room. Played it before? Tick \"Skip the escape\" when you make a new character, or tap Skip the escape any time.",
+    ] },
     { id: "b417-roadsmooth", build: 417, date: "1 Dec 2026", title: "The road view glides", items: [
       "While you travel, the painted road view now moves you along smoothly every moment. Before, it only knew where you were once a second, so you'd hurry, slow down and stand still for a blink at every step.",
       "The progress bar under the road view fills smoothly too, instead of in little jumps.",
