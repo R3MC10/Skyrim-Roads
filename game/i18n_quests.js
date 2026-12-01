@@ -88,7 +88,7 @@
     "Mehrunes' Razor slays them outright": "Brzytwa Mehrunesa zabija na miejscu",
     "Boethiah's Calling": "Wezwanie Boethiah", "Vile's Bargain": "Targ z Vile'em", "Falion's Ritual": "Rytuał Faliona", "Whispers": "Szepty",
     // ---- werewolf and vampire (curses.js, beastpaths.js)
-    "Werewolf brother": "Brat wilkołak", "Ice wolf": "Lodowy wilk", "You're not a vampire.": "Nie jesteś wampirem.", "You're not a werewolf.": "Nie jesteś wilkołakiem.",
+    "Werewolf brother": "Brat wilkołak", "Hircine's hunter": "Łowca Hircyna", "Ice wolf": "Lodowy wilk", "You're not a vampire.": "Nie jesteś wampirem.", "You're not a werewolf.": "Nie jesteś wilkołakiem.",
     "No such perk.": "Nie ma takiego atutu.", "Feed to earn more": "Żeruj, by zdobyć więcej", "Kill as a Vampire Lord to earn more": "Zabijaj jako Wampirzy Lord, by zdobyć więcej",
     "Only werewolves can take this.": "Tylko wilkołaki mogą to wziąć.", "Only vampires can take this.": "Tylko wampiry mogą to wziąć.", "You have it.": "Już to masz.",
     "Bestial Strength": "Bestialna siła", "Totem of Terror": "Totem grozy", "Animal Vigor": "Zwierzęcy wigor", "Totem of the Predator": "Totem drapieżnika",
@@ -132,7 +132,7 @@
     "Rieklings!": "Rieklingi!", "Little blue faces under bone helmets, spears raised.": "Małe niebieskie twarze pod kościanymi hełmami, włócznie w górze.",
     "The ash heaves, and an ash spawn claws its way out, embers in its eyes.": "Popiół faluje i wygrzebuje się z niego popielny pomiot z żarem w oczach.",
     "A bull netch hovers over the road, its stinging tendrils dripping poison.": "Nad drogą unosi się netch-byk, a z jego parzących macek kapie trucizna.",
-    "A spriggan blackened by ash steps out of a dead tree, sparks for eyes.": "Z martwego drzewa wychodzi poczerniała od popiołu sprigganka z iskrami zamiast oczu.",
+    "A spriggan blackened by ash steps out of a dead tree, sparks for eyes.": "Z martwego drzewa wychodzi poczerniały od popiołu spriggan z iskrami zamiast oczu.",
     "A reaver in chitin armour steps out of the ash. \"Your purse, outlander.\"": "Z popiołu wychodzi rabuś w chitynowym pancerzu. „Sakiewka, cudzoziemcze”.",
     "A riekling charges you on the back of a tusked boar.": "Riekling szarżuje na ciebie na grzbiecie kłowego dzika.",
     "Tentacles burst from the earth: a lurker of Apocrypha, here in the waking world.": "Z ziemi wystrzeliwują macki: czyhacz z Apokryfu, tutaj, w świecie jawy.",
