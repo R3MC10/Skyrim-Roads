@@ -52,8 +52,8 @@ const met = vm.runInContext(`(() => { const out = new Set(); for (let i = 0; i <
 ok(met.length >= 30, "foes met on the road: " + met.length);
 ok(met.every(polish), "road foes without a Polish name: " + met.filter((x) => !polish(x)).join(", "));
 // names built on the fly
-for (const [en, re] of [["Imperial escort", /^Cesarska eskorta$/], ["Stormcloak escort", /Gromowładnych/], ["Whiterun guard", /^Strażnik z Whiterun$/], ["The Rift guard", /^Strażnik z The Rift$/],
-  ["Champion of Whiterun", /^Czempion/], ["Vokun, dragon priest", /^Vokun, smoczy kapłan$/], ["Blood Dragon over Riften", / nad Riften$/], ["Dragon over Whiterun", / nad Whiterun$/],
+for (const [en, re] of [["Imperial escort", /^Cesarska eskorta$/], ["Stormcloak escort", /Gromowładnych/], ["Whiterun guard", /^Strażnik z Białej Grani$/], ["The Rift guard", /^Strażnik z Rift$/],
+  ["Champion of Whiterun", /^Czempion/], ["Vokun, dragon priest", /^Vokun, smoczy kapłan$/], ["Blood Dragon over Riften", / nad Pękniną$/], ["Dragon over Whiterun", / nad Białą Granią$/],
   ["Hagraven guardian", /^Wiedźmokruczyca, strażnik schodów$/], ["Dragon priest, warden of the vault", /^Smoczy kapłan, strażnik skarbca$/]])
   ok(re.test(P(en) || ""), `built foe name in Polish: ${en} → ${P(en)}`);
 for (const L of [1, 3, 4, 5]) for (const base of dun) {

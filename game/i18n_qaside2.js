@@ -34,7 +34,7 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     "Your knife slips and the hide tears.": "Nóż ci się ześlizguje i skóra się rozdziera.",
     // patch note b257
     "Halls, inns and festivals in Polish": "Dwory, karczmy i festyny po polsku",
-    "Fixed: a festival in a hold's capital said the place twice, like \"Falkreath, Falkreath\".": "Naprawione: festyn w stolicy włości podawał miejsce dwa razy, np. „Falkreath, Falkreath”.",
+    "Fixed: a festival in a hold's capital said the place twice, like \"Falkreath, Falkreath\".": "Naprawione: festyn w stolicy włości podawał miejsce dwa razy, np. „Falkret, Falkret”.",
     "Fixed: in Polish, the Hall of the North's sizes and shared chest, buying a house or a hall plot, the neighbours list, renting a room and writing a bard's verse are translated.":
       "Naprawione: po polsku są już rozmiary i wspólna skrzynia Dworu Północy, kupno domu i działki pod dwór, lista sąsiadów, wynajem pokoju i pisanie zwrotki dla barda.",
     "Fixed: in Polish, festival times, the player search box and the \"% there\" under your skills are translated.":
@@ -107,7 +107,7 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     [/^ends in (.+)$/, (m) => `koniec za ${m[1]}`],
     [/^(\d+)% there$/, (m) => `${m[1]}% do następnego poziomu`],
   );
-  // "Great Hunt in Falkreath is on in Falkreath." read as "trwa w: Falkreath"; say it plainly
+  // "Great Hunt in Falkreath is on in Falkreath." read as "trwa w: Falkret"; say it plainly
   if (typeof I18N_STORY !== "undefined") {
     const fix = { "{0} is on in {1}.": "{0} trwa teraz ({1})." };
     for (const p of I18N_STORY.pats) if (fix[p[0]]) p[1] = fix[p[0]];

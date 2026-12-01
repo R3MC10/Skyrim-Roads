@@ -7,6 +7,19 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b410-chargenbg3": ["Nowe tworzenie postaci, jak w Baldur's Gate 3",
+      "Bohatera tworzysz teraz w malowanym miejscu na cały ekran: płonące Helgen o zmierzchu, mglisty sosnowy las, zaśnieżona brama fortu, Akademia w Zimowej Twierdzy pod zorzą, kanały Riften nocą, kopalnia w Gwieździe Zarannej, ciepła karczma albo Świątynia Kynaret. Ogień migocze, śnieg i iskry płyną w powietrzu, a scena lekko się przesuwa, gdy obracasz bohatera.",
+      "Nowy krok: Pochodzenie. Wybierz, gdzie zaczyna się twoja historia: Więzień z Helgen, Łowca z sosnowych lasów, Dezerter z Legionu, Weteran Gromowładnych, Uczeń Akademii, Złodziejaszek z Riften, Górnik z Gwiazdy Zarannej, Wędrowny bard albo Akolita ze świątyni. Każde daje +5 do dwóch umiejętności, własne złoto na start, kilka rzeczy w plecaku i jeden darmowy atut, a miejsce za tobą zmienia się do pasującego.",
+      "Nowy krok: Powołanie. Wojownik, Mag, Magowojownik, Złodziej albo Tropiciel dodają +5 do trzech umiejętności, ustawiają twój plan walki i zmieniają strój (szaty dla Maga, łuk dla Tropiciela). Możesz też wybrać Własne i samemu wskazać dowolne trzy umiejętności.",
+      "Ostatni krok, Na koniec, pokazuje kartę podsumowania: imię, rasę, pochodzenie, powołanie, najlepsze umiejętności, złoto i darmowy atut. Bohater w podglądzie nosi ekwipunek, z którym naprawdę zaczniesz.",
+      "Na krokach Głowa, Twarz, Włosy i Blizny kamera przybliża się do twarzy, jak w Baldur's Gate 3. Losuj na kroku Pochodzenie albo Powołanie wybiera jedno z nich za ciebie.",
+      "Poprawki: przyciski póz nie zasłaniają już zbliżenia twarzy, przycisk startu i „Bezimienny” są po polsku (z dobrą końcówką dla bohaterki), a zamknięcie ekranu w trakcie zmiany rozmiaru nie wywołuje już błędu.",
+      "Każdy nowy bohater zaczyna teraz jako więzień, w łachmanach i z pustymi rękami, jak w Skyrim. Złoto i ekwipunek z twojego pochodzenia i powołania wkrótce do ciebie wracają: gdy pierwszy raz dotrzesz w inne miejsce albo na szlaku coś cię zaskoczy, i od razu znów masz swój ekwipunek na sobie.",
+      "Szybki start: spieszysz się? Na pierwszym kroku wybierz jednego z ośmiu gotowych bohaterów (nordycki wojownik, bretońska czarodziejka, khajiicki złodziej i inni), nadaj imię i ruszaj."],
+    "b407-plnames": ["Polski: prawdziwe nazwy ze Skyrim",
+      "Po polsku miasta, władztwa, lochy i miejsca na mapie mają teraz oficjalne polskie nazwy ze Skyrim: Biała Grań, Samotnia, Wichrowy Tron, Rzeczna Puszcza, Markart, Falkret, Kurhan pod Urwiskiem i cała reszta.",
+      "Przedmioty, bronie, pancerze, składniki, przeciwnicy, atuty, zaklęcia i krzyki też mają polskie nazwy, oficjalne tam, gdzie Skyrim je ma.",
+      "Umiejętności wszędzie mają oficjalne nazwy (Kradzież, Retoryka, Skradanie, Przywracanie), a jarlowie i zarządcy są po polsku „czyjegoś” władztwa: Zarządca Białej Grani."],
     "b406-plhelp": ["Polski: pomoc, porady i zmiany w grze",
       "Po polsku każda notka ze zmian w grze jest teraz też po polsku, od pierwszego dnia aż po dziś, razem z Już wkrótce.",
       "Przewodnik dla nowych graczy i jego pytania, pomysły „Co dalej”, porady przy pierwszym razie, strony umiejętności, podpowiedzi, opisy ksiąg zaklęć, karta Dzisiaj i przypomnienia w telefonie, Ustawienia → Wydajność i komunikaty o aktualizacjach na PC mówią po polsku, z właściwymi końcówkami dla 1, 3 albo 5 sztuk."],
