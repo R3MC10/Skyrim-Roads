@@ -39,9 +39,11 @@ const BANDIT = { name: "Bandit outlaw", health: 60, damage: 10, tags: ["humanoid
   const f = fightOf("warrior", 30, foeOf(CHIEF, 30, { boss: true })), s = new TB.Session(f, { trySneak: false }), b = f.bf;
   ok(b.th.length === 2 && b.phase === 0, "three phases for a level-30 boss");
   f.ehp = s.ehpMax * 0.59; s.over; ok(b.phase === 1 && s.ev.some((e) => e.phase === 2 && /^Phase 2: /.test(e.text)), "phase 2 starts below 60% with a banner");
-  f.ehp = -50; s.over; ok(b.phase === 2 && f.ehp > 0, "a killing blow before the last phase only pushes it into the last phase");
+  const nextRound = () => { if (s.round != null) s.round++; else f.turn = (f.turn || 0) + 1; };   // one phase a round (bossfight.js)
+  f.ehp = -50; s.over; ok(b.phase === 1 && f.ehp > 0, "a burst in the round phase 2 began can't carry it through the next phase too");
+  nextRound(); f.ehp = -50; s.over; ok(b.phase === 2 && f.ehp > 0, "a killing blow before the last phase only pushes it into the last phase");
   ok(b.rage > 1 || b.add, "phases change what it does (angry or helpers)");
-  f.ehp = -5; const over = s.over; ok(over && f.ehp <= 0, "in its last phase it can fall");
+  nextRound(); f.ehp = -5; const over = s.over; ok(over && f.ehp <= 0, "in its last phase it can fall");
   const evs = s.ev.filter((e) => e.phase).map((e) => e.text);
   ok(evs.length === 2 && !evs.some((t) => /NaN|undefined/.test(t)), "phase lines read fine: " + evs.join(" | "));
 }
