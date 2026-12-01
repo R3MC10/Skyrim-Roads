@@ -1,5 +1,5 @@
 {
- "when": "2026-12-01T19:13:29.715Z",
+ "when": "2026-12-01T19:31:14.774Z",
  "how": "static = string literals and data tables the translator has no Polish for (node i18n_audit.js); runtime = English seen on screen with Polish on (i18n_audit_ui.py)",
  "totals": {
   "books_lore": {
@@ -11,16 +11,20 @@
    "runtime": 1
   },
   "data_names": {
-   "static": 1111,
+   "static": 1112,
    "runtime": 0
   },
   "fights_log": {
    "static": 326,
    "runtime": 0
   },
+  "glossary_conflicts": {
+   "static": 37,
+   "runtime": 0
+  },
   "items": {
    "static": 259,
-   "runtime": 13
+   "runtime": 10
   },
   "magic_perks_skills": {
    "static": 706,
@@ -36,15 +40,15 @@
   },
   "places_map": {
    "static": 729,
-   "runtime": 9
+   "runtime": 12
   },
   "quests_story": {
    "static": 585,
    "runtime": 0
   },
   "tips_help_patchnotes": {
-   "static": 1071,
-   "runtime": 785
+   "static": 1076,
+   "runtime": 788
   },
   "ui": {
    "static": 678,
@@ -5061,12 +5065,12 @@
    ]
   },
   "data_names": {
-   "static": 1111,
+   "static": 1112,
    "runtime": 0,
    "files": {
     "data.js": 528,
     "perks.js": 336,
-    "patchnotes.js": 145,
+    "patchnotes.js": 146,
     "quests.js": 21,
     "battlescene.js": 21,
     "cooking.js": 17,
@@ -6012,6 +6016,14 @@
      "kind": "data:perk",
      "where": [
       "perks.js PERKS.BY_ID.*"
+     ]
+    },
+    {
+     "text": "Better Polish, step one",
+     "n": 1,
+     "kind": "data:book",
+     "where": [
+      "patchnotes.js PATCHNOTES.LIST"
      ]
     },
     {
@@ -16680,9 +16692,353 @@
    ],
    "screen": []
   },
+  "glossary_conflicts": {
+   "static": 37,
+   "runtime": 0,
+   "files": {
+    "glossary": 37,
+    "game": 37
+   },
+   "items": [
+    {
+     "text": "Boethiah",
+     "n": 1,
+     "kind": "glossary:gods",
+     "where": [
+      "glossary: Boethiah",
+      "game: Boethia"
+     ]
+    },
+    {
+     "text": "Bound Bow",
+     "n": 1,
+     "kind": "glossary:spells",
+     "where": [
+      "glossary: Przyzwany łuk",
+      "game: Magiczny łuk"
+     ]
+    },
+    {
+     "text": "Bound Sword",
+     "n": 1,
+     "kind": "glossary:spells",
+     "where": [
+      "glossary: Przyzwany miecz",
+      "game: Magiczny miecz"
+     ]
+    },
+    {
+     "text": "Calm",
+     "n": 1,
+     "kind": "glossary:spells",
+     "where": [
+      "glossary: Spokój",
+      "game: Spokojna"
+     ]
+    },
+    {
+     "text": "Candlelight",
+     "n": 1,
+     "kind": "glossary:spells",
+     "where": [
+      "glossary: Blask świecy",
+      "game: Światło świecy"
+     ]
+    },
+    {
+     "text": "Circle of Protection",
+     "n": 1,
+     "kind": "glossary:spells",
+     "where": [
+      "glossary: Krąg ochronny",
+      "game: Krąg ochrony"
+     ]
+    },
+    {
+     "text": "Close Wounds",
+     "n": 1,
+     "kind": "glossary:spells",
+     "where": [
+      "glossary: Zasklepienie ran",
+      "game: Zamknięcie ran"
+     ]
+    },
+    {
+     "text": "College of Winterhold",
+     "n": 1,
+     "kind": "glossary:places",
+     "where": [
+      "glossary: Akademia w Zimowej Twierdzy",
+      "game: Kolegium Zimowej Twierdzy"
+     ]
+    },
+    {
+     "text": "Conjure Familiar",
+     "n": 1,
+     "kind": "glossary:spells",
+     "where": [
+      "glossary: Przywołanie chowańca",
+      "game: Przyzwanie chowańca"
+     ]
+    },
+    {
+     "text": "Conjure Flame Atronach",
+     "n": 1,
+     "kind": "glossary:spells",
+     "where": [
+      "glossary: Przywołanie ognistego atronacha",
+      "game: Przyzwanie ognistego atronacha"
+     ]
+    },
+    {
+     "text": "Daedric",
+     "n": 1,
+     "kind": "glossary:materials",
+     "where": [
+      "glossary: Daedryczny",
+      "game: Daedryczne"
+     ]
+    },
+    {
+     "text": "Dwarven",
+     "n": 1,
+     "kind": "glossary:materials",
+     "where": [
+      "glossary: Krasnoludzki",
+      "game: Krasnoludzkie"
+     ]
+    },
+    {
+     "text": "Elven",
+     "n": 1,
+     "kind": "glossary:materials",
+     "where": [
+      "glossary: Elfi",
+      "game: Elfickie"
+     ]
+    },
+    {
+     "text": "Falkreath",
+     "n": 1,
+     "kind": "glossary:places",
+     "where": [
+      "glossary: Falkret",
+      "game: Falkreath"
+     ]
+    },
+    {
+     "text": "Falmer",
+     "n": 1,
+     "kind": "glossary:materials",
+     "where": [
+      "glossary: Falmerski",
+      "game: Falmer"
+     ]
+    },
+    {
+     "text": "Fireball",
+     "n": 1,
+     "kind": "glossary:spells",
+     "where": [
+      "glossary: Kula ognia",
+      "game: Kulę ognia"
+     ]
+    },
+    {
+     "text": "Giant",
+     "n": 1,
+     "kind": "glossary:creatures",
+     "where": [
+      "glossary: Gigant",
+      "game: Olbrzym"
+     ]
+    },
+    {
+     "text": "Gold",
+     "n": 1,
+     "kind": "glossary:materials",
+     "where": [
+      "glossary: Złoty",
+      "game: Złoto"
+     ]
+    },
+    {
+     "text": "Grand Healing",
+     "n": 1,
+     "kind": "glossary:spells",
+     "where": [
+      "glossary: Potężne leczenie",
+      "game: Wielkie leczenie"
+     ]
+    },
+    {
+     "text": "Greater Ward",
+     "n": 1,
+     "kind": "glossary:spells",
+     "where": [
+      "glossary: Większa ochrona",
+      "game: Większa osłona"
+     ]
+    },
+    {
+     "text": "Guardian Circle",
+     "n": 1,
+     "kind": "glossary:spells",
+     "where": [
+      "glossary: Krąg strażniczy",
+      "game: Krąg strażnika"
+     ]
+    },
+    {
+     "text": "Heal Other",
+     "n": 1,
+     "kind": "glossary:spells",
+     "where": [
+      "glossary: Uzdrowienie przyjaciela",
+      "game: Uleczenie innych"
+     ]
+    },
+    {
+     "text": "Healing Hands",
+     "n": 1,
+     "kind": "glossary:spells",
+     "where": [
+      "glossary: Uzdrawiający dotyk",
+      "game: Lecznicze dłonie"
+     ]
+    },
+    {
+     "text": "Hide",
+     "n": 1,
+     "kind": "glossary:materials",
+     "where": [
+      "glossary: Futrzany",
+      "game: Ukryj"
+     ]
+    },
+    {
+     "text": "Ice Storm",
+     "n": 1,
+     "kind": "glossary:spells",
+     "where": [
+      "glossary: Burza lodowa",
+      "game: Lodowa burza"
+     ]
+    },
+    {
+     "text": "Iron",
+     "n": 1,
+     "kind": "glossary:materials",
+     "where": [
+      "glossary: Żelazny",
+      "game: Żelazo"
+     ]
+    },
+    {
+     "text": "Lesser Ward",
+     "n": 1,
+     "kind": "glossary:spells",
+     "where": [
+      "glossary: Mniejsza ochrona",
+      "game: Słaba osłona"
+     ]
+    },
+    {
+     "text": "Mudcrab",
+     "n": 1,
+     "kind": "glossary:creatures",
+     "where": [
+      "glossary: Krab błotny",
+      "game: Błotny krab"
+     ]
+    },
+    {
+     "text": "Pickpocket",
+     "n": 1,
+     "kind": "glossary:skills",
+     "where": [
+      "glossary: Kradzież",
+      "game: Kieszonkostwo"
+     ]
+    },
+    {
+     "text": "Restoration",
+     "n": 1,
+     "kind": "glossary:skills",
+     "where": [
+      "glossary: Przywracanie",
+      "game: Przywrócenie"
+     ]
+    },
+    {
+     "text": "Shout",
+     "n": 1,
+     "kind": "glossary:shouts",
+     "where": [
+      "glossary: Okrzyk",
+      "game: Krzyk"
+     ]
+    },
+    {
+     "text": "Sneak",
+     "n": 1,
+     "kind": "glossary:skills",
+     "where": [
+      "glossary: Skradanie",
+      "game: Skradanie się"
+     ]
+    },
+    {
+     "text": "Steadfast Ward",
+     "n": 1,
+     "kind": "glossary:spells",
+     "where": [
+      "glossary: Niezłomna ochrona",
+      "game: Niezłomna osłona"
+     ]
+    },
+    {
+     "text": "Steel",
+     "n": 1,
+     "kind": "glossary:materials",
+     "where": [
+      "glossary: Stalowy",
+      "game: Stal"
+     ]
+    },
+    {
+     "text": "Turn Undead",
+     "n": 1,
+     "kind": "glossary:spells",
+     "where": [
+      "glossary: Odpędzanie nieumarłych",
+      "game: Odpędzenie nieumarłych"
+     ]
+    },
+    {
+     "text": "Whiterun",
+     "n": 1,
+     "kind": "glossary:places",
+     "where": [
+      "glossary: Biała Grań",
+      "game: Whiterun"
+     ]
+    },
+    {
+     "text": "Winterhold",
+     "n": 1,
+     "kind": "glossary:places",
+     "where": [
+      "glossary: Zimowa Twierdza",
+      "game: Winterhold"
+     ]
+    }
+   ],
+   "screen": []
+  },
   "items": {
    "static": 259,
-   "runtime": 13,
+   "runtime": 10,
    "files": {
     "data.js": 176,
     "invqol.js": 34,
@@ -18842,14 +19198,6 @@
      "where": "nm q-common"
     },
     {
-     "text": "Hide Boots ×2",
-     "kind": "text",
-     "screens": [
-      "screen:@items/all"
-     ],
-     "where": "SMALL"
-    },
-    {
      "text": "Hide Helmet",
      "kind": "text",
      "screens": [
@@ -18879,14 +19227,6 @@
      "where": "sub sky-empty"
     },
     {
-     "text": "Potion of Healing ×2",
-     "kind": "text",
-     "screens": [
-      "screen:@items/all"
-     ],
-     "where": "SMALL"
-    },
-    {
      "text": "Shield: Hide Shield (Common)",
      "kind": "attr:aria-label",
      "screens": [
@@ -18903,14 +19243,6 @@
       "screen:@items/books"
      ],
      "where": "nm q-rare"
-    },
-    {
-     "text": "Spell Tome: Firebolt ×2",
-     "kind": "text",
-     "screens": [
-      "screen:@items/all"
-     ],
-     "where": "SMALL"
     }
    ]
   },
@@ -31827,7 +32159,7 @@
   },
   "places_map": {
    "static": 729,
-   "runtime": 9,
+   "runtime": 12,
    "files": {
     "world.js": 868,
     "towns.js": 136,
@@ -38455,7 +38787,7 @@
      "where": "t"
     },
     {
-     "text": "Day 142, 22:44",
+     "text": "Day 143, 02:17",
      "kind": "text",
      "screens": [
       "screen:town"
@@ -38471,12 +38803,36 @@
      "where": "SPAN"
     },
     {
+     "text": "Hide Boots ×2",
+     "kind": "text",
+     "screens": [
+      "screen:world"
+     ],
+     "where": "SMALL"
+    },
+    {
      "text": "In dungeon chests, hidden caches and buried treasure",
      "kind": "text",
      "screens": [
       "screen:library"
      ],
      "where": "SPAN"
+    },
+    {
+     "text": "Potion of Healing ×2",
+     "kind": "text",
+     "screens": [
+      "screen:world"
+     ],
+     "where": "SMALL"
+    },
+    {
+     "text": "Spell Tome: Firebolt ×2",
+     "kind": "text",
+     "screens": [
+      "screen:world"
+     ],
+     "where": "SMALL"
     },
     {
      "text": "The Bannered Mare",
@@ -38495,7 +38851,7 @@
      "where": "sub"
     },
     {
-     "text": " Daedra in Falkreath · za 1h 39m",
+     "text": " Daedra in Falkreath · za 1h 22m",
      "kind": "text",
      "screens": [
       "screen:world"
@@ -43414,10 +43770,10 @@
    "screen": []
   },
   "tips_help_patchnotes": {
-   "static": 1071,
-   "runtime": 785,
+   "static": 1076,
+   "runtime": 788,
    "files": {
-    "patchnotes.js": 778,
+    "patchnotes.js": 783,
     "skillinfo.js": 96,
     "tooltip.js": 62,
     "onboard.js": 28,
@@ -43530,7 +43886,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2301"
+      "patchnotes.js:2307"
      ]
     },
     {
@@ -43698,7 +44054,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2287"
+      "patchnotes.js:2293"
      ]
     },
     {
@@ -43722,7 +44078,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2400"
+      "patchnotes.js:2406"
      ]
     },
     {
@@ -43730,7 +44086,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2544"
+      "patchnotes.js:2550"
      ]
     },
     {
@@ -43738,7 +44094,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2512"
+      "patchnotes.js:2518"
      ]
     },
     {
@@ -43746,7 +44102,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1920"
+      "patchnotes.js:1926"
      ]
     },
     {
@@ -43754,7 +44110,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2399"
+      "patchnotes.js:2405"
      ]
     },
     {
@@ -43762,7 +44118,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2506"
+      "patchnotes.js:2512"
      ]
     },
     {
@@ -43778,7 +44134,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1881"
+      "patchnotes.js:1887"
      ]
     },
     {
@@ -43786,7 +44142,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2135"
+      "patchnotes.js:2141"
      ]
     },
     {
@@ -43794,7 +44150,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1888"
+      "patchnotes.js:1894"
      ]
     },
     {
@@ -43802,7 +44158,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2300"
+      "patchnotes.js:2306"
      ]
     },
     {
@@ -43810,7 +44166,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1926"
+      "patchnotes.js:1932"
      ]
     },
     {
@@ -43826,7 +44182,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2158"
+      "patchnotes.js:2164"
      ]
     },
     {
@@ -43842,7 +44198,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:49"
+      "patchnotes.js:55"
      ]
     },
     {
@@ -43850,7 +44206,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:392"
+      "patchnotes.js:398"
      ]
     },
     {
@@ -43858,7 +44214,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1727"
+      "patchnotes.js:1733"
      ]
     },
     {
@@ -43866,7 +44222,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1728"
+      "patchnotes.js:1734"
      ]
     },
     {
@@ -43874,7 +44230,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2517"
+      "patchnotes.js:2523"
      ]
     },
     {
@@ -43882,7 +44238,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2515"
+      "patchnotes.js:2521"
      ]
     },
     {
@@ -43890,7 +44246,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2546"
+      "patchnotes.js:2552"
      ]
     },
     {
@@ -43898,7 +44254,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2120"
+      "patchnotes.js:2126"
      ]
     },
     {
@@ -43906,7 +44262,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2530"
+      "patchnotes.js:2536"
      ]
     },
     {
@@ -43914,7 +44270,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2491"
+      "patchnotes.js:2497"
      ]
     },
     {
@@ -43922,7 +44278,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2347"
+      "patchnotes.js:2353"
      ]
     },
     {
@@ -43930,7 +44286,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2562"
+      "patchnotes.js:2568"
      ]
     },
     {
@@ -43938,7 +44294,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:276"
+      "patchnotes.js:282"
      ]
     },
     {
@@ -43946,7 +44302,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:273"
+      "patchnotes.js:279"
      ]
     },
     {
@@ -43962,7 +44318,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2228"
+      "patchnotes.js:2234"
      ]
     },
     {
@@ -43970,7 +44326,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2034"
+      "patchnotes.js:2040"
      ]
     },
     {
@@ -43978,7 +44334,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1955"
+      "patchnotes.js:1961"
      ]
     },
     {
@@ -43986,7 +44342,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2450"
+      "patchnotes.js:2456"
      ]
     },
     {
@@ -43994,7 +44350,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2246"
+      "patchnotes.js:2252"
      ]
     },
     {
@@ -44002,7 +44358,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1906"
+      "patchnotes.js:1912"
      ]
     },
     {
@@ -44018,7 +44374,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1565"
+      "patchnotes.js:1571"
      ]
     },
     {
@@ -44026,7 +44382,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2469"
+      "patchnotes.js:2475"
      ]
     },
     {
@@ -44050,7 +44406,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2418"
+      "patchnotes.js:2424"
      ]
     },
     {
@@ -44058,7 +44414,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2545"
+      "patchnotes.js:2551"
      ]
     },
     {
@@ -44066,7 +44422,15 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2282"
+      "patchnotes.js:2288"
+     ]
+    },
+    {
+     "text": "A woman hero is spoken to as a woman: \"Znalazłaś\", \"Byłaś\", \"Mogłabyś\" instead of the man's form.",
+     "n": 1,
+     "kind": "text",
+     "where": [
+      "patchnotes.js:8"
      ]
     },
     {
@@ -44074,7 +44438,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2311"
+      "patchnotes.js:2317"
      ]
     },
     {
@@ -44098,7 +44462,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2174"
+      "patchnotes.js:2180"
      ]
     },
     {
@@ -44106,7 +44470,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2338"
+      "patchnotes.js:2344"
      ]
     },
     {
@@ -44114,7 +44478,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2511"
+      "patchnotes.js:2517"
      ]
     },
     {
@@ -44122,7 +44486,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2394"
+      "patchnotes.js:2400"
      ]
     },
     {
@@ -44130,7 +44494,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2466"
+      "patchnotes.js:2472"
      ]
     },
     {
@@ -44146,7 +44510,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2490"
+      "patchnotes.js:2496"
      ]
     },
     {
@@ -44154,7 +44518,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2495"
+      "patchnotes.js:2501"
      ]
     },
     {
@@ -44170,7 +44534,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2499"
+      "patchnotes.js:2505"
      ]
     },
     {
@@ -44178,7 +44542,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2475"
+      "patchnotes.js:2481"
      ]
     },
     {
@@ -44186,7 +44550,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2172"
+      "patchnotes.js:2178"
      ]
     },
     {
@@ -44194,7 +44558,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2447"
+      "patchnotes.js:2453"
      ]
     },
     {
@@ -44226,7 +44590,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1804"
+      "patchnotes.js:1810"
      ]
     },
     {
@@ -44234,7 +44598,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:59"
+      "patchnotes.js:65"
      ]
     },
     {
@@ -44250,7 +44614,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1833"
+      "patchnotes.js:1839"
      ]
     },
     {
@@ -44258,7 +44622,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2271"
+      "patchnotes.js:2277"
      ]
     },
     {
@@ -44274,7 +44638,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2367"
+      "patchnotes.js:2373"
      ]
     },
     {
@@ -44290,7 +44654,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2591"
+      "patchnotes.js:2597"
      ]
     },
     {
@@ -44298,7 +44662,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:99"
+      "patchnotes.js:105"
      ]
     },
     {
@@ -44306,7 +44670,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2166"
+      "patchnotes.js:2172"
      ]
     },
     {
@@ -44314,7 +44678,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2392"
+      "patchnotes.js:2398"
      ]
     },
     {
@@ -44322,7 +44686,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2063"
+      "patchnotes.js:2069"
      ]
     },
     {
@@ -44330,7 +44694,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2288"
+      "patchnotes.js:2294"
      ]
     },
     {
@@ -44346,7 +44710,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1834"
+      "patchnotes.js:1840"
      ]
     },
     {
@@ -44354,7 +44718,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:108"
+      "patchnotes.js:114"
      ]
     },
     {
@@ -44362,7 +44726,15 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:100"
+      "patchnotes.js:106"
+     ]
+    },
+    {
+     "text": "Behind the scenes: a list of every bit of English still left, so the rest of the game can be translated piece by piece.",
+     "n": 1,
+     "kind": "text",
+     "where": [
+      "patchnotes.js:10"
      ]
     },
     {
@@ -44374,11 +44746,19 @@
      ]
     },
     {
+     "text": "Better Polish, step one",
+     "n": 1,
+     "kind": "text",
+     "where": [
+      "patchnotes.js:6"
+     ]
+    },
+    {
      "text": "Better tactics: rules can join conditions with AND / OR and NOT, 13 new conditions (enemy weak to fire, burning, staggered, a caster, bad weather and more), a Run away move for road fights (you skip the loot but keep going), and drag a rule's number to reorder.",
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2379"
+      "patchnotes.js:2385"
      ]
     },
     {
@@ -44386,7 +44766,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2465"
+      "patchnotes.js:2471"
      ]
     },
     {
@@ -44394,7 +44774,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1836"
+      "patchnotes.js:1842"
      ]
     },
     {
@@ -44402,7 +44782,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2216"
+      "patchnotes.js:2222"
      ]
     },
     {
@@ -44410,7 +44790,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2025"
+      "patchnotes.js:2031"
      ]
     },
     {
@@ -44418,7 +44798,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2409"
+      "patchnotes.js:2415"
      ]
     },
     {
@@ -44426,7 +44806,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1564"
+      "patchnotes.js:1570"
      ]
     },
     {
@@ -44442,7 +44822,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:391"
+      "patchnotes.js:397"
      ]
     },
     {
@@ -44450,7 +44830,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2076"
+      "patchnotes.js:2082"
      ]
     },
     {
@@ -44458,7 +44838,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:388"
+      "patchnotes.js:394"
      ]
     },
     {
@@ -44466,7 +44846,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1815"
+      "patchnotes.js:1821"
      ]
     },
     {
@@ -44474,7 +44854,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1817"
+      "patchnotes.js:1823"
      ]
     },
     {
@@ -44482,7 +44862,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1821"
+      "patchnotes.js:1827"
      ]
     },
     {
@@ -44490,7 +44870,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1818"
+      "patchnotes.js:1824"
      ]
     },
     {
@@ -44506,7 +44886,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2514"
+      "patchnotes.js:2520"
      ]
     },
     {
@@ -44522,7 +44902,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2504"
+      "patchnotes.js:2510"
      ]
     },
     {
@@ -44538,7 +44918,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2270"
+      "patchnotes.js:2276"
      ]
     },
     {
@@ -44546,7 +44926,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2356"
+      "patchnotes.js:2362"
      ]
     },
     {
@@ -44554,7 +44934,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2354"
+      "patchnotes.js:2360"
      ]
     },
     {
@@ -44570,7 +44950,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1436"
+      "patchnotes.js:1442"
      ]
     },
     {
@@ -44594,7 +44974,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1942"
+      "patchnotes.js:1948"
      ]
     },
     {
@@ -44602,7 +44982,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2485"
+      "patchnotes.js:2491"
      ]
     },
     {
@@ -44618,7 +44998,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2553"
+      "patchnotes.js:2559"
      ]
     },
     {
@@ -44674,7 +45054,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2284"
+      "patchnotes.js:2290"
      ]
     },
     {
@@ -44682,7 +45062,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1963"
+      "patchnotes.js:1969"
      ]
     },
     {
@@ -44706,7 +45086,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2016"
+      "patchnotes.js:2022"
      ]
     },
     {
@@ -44714,7 +45094,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2010"
+      "patchnotes.js:2016"
      ]
     },
     {
@@ -44722,7 +45102,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1479"
+      "patchnotes.js:1485"
      ]
     },
     {
@@ -44730,7 +45110,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2558"
+      "patchnotes.js:2564"
      ]
     },
     {
@@ -44738,7 +45118,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2484"
+      "patchnotes.js:2490"
      ]
     },
     {
@@ -44802,7 +45182,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2134"
+      "patchnotes.js:2140"
      ]
     },
     {
@@ -44826,7 +45206,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2257"
+      "patchnotes.js:2263"
      ]
     },
     {
@@ -44834,7 +45214,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2222"
+      "patchnotes.js:2228"
      ]
     },
     {
@@ -44842,7 +45222,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1808"
+      "patchnotes.js:1814"
      ]
     },
     {
@@ -44850,7 +45230,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2308"
+      "patchnotes.js:2314"
      ]
     },
     {
@@ -44858,7 +45238,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2385"
+      "patchnotes.js:2391"
      ]
     },
     {
@@ -44866,7 +45246,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2004"
+      "patchnotes.js:2010"
      ]
     },
     {
@@ -44874,7 +45254,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1680"
+      "patchnotes.js:1686"
      ]
     },
     {
@@ -44898,7 +45278,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2130"
+      "patchnotes.js:2136"
      ]
     },
     {
@@ -44906,7 +45286,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2535"
+      "patchnotes.js:2541"
      ]
     },
     {
@@ -44914,7 +45294,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2536"
+      "patchnotes.js:2542"
      ]
     },
     {
@@ -44930,7 +45310,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2529"
+      "patchnotes.js:2535"
      ]
     },
     {
@@ -44954,7 +45334,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2443"
+      "patchnotes.js:2449"
      ]
     },
     {
@@ -44962,7 +45342,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2404"
+      "patchnotes.js:2410"
      ]
     },
     {
@@ -44978,7 +45358,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2590"
+      "patchnotes.js:2596"
      ]
     },
     {
@@ -44986,7 +45366,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2445"
+      "patchnotes.js:2451"
      ]
     },
     {
@@ -44994,7 +45374,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2334"
+      "patchnotes.js:2340"
      ]
     },
     {
@@ -45002,7 +45382,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1696"
+      "patchnotes.js:1702"
      ]
     },
     {
@@ -45010,7 +45390,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1986"
+      "patchnotes.js:1992"
      ]
     },
     {
@@ -45018,7 +45398,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1434"
+      "patchnotes.js:1440"
      ]
     },
     {
@@ -45026,7 +45406,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1344"
+      "patchnotes.js:1350"
      ]
     },
     {
@@ -45034,7 +45414,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2442"
+      "patchnotes.js:2448"
      ]
     },
     {
@@ -45058,7 +45438,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:126"
+      "patchnotes.js:132"
      ]
     },
     {
@@ -45074,7 +45454,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2436"
+      "patchnotes.js:2442"
      ]
     },
     {
@@ -45082,7 +45462,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2285"
+      "patchnotes.js:2291"
      ]
     },
     {
@@ -45090,7 +45470,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:107"
+      "patchnotes.js:113"
      ]
     },
     {
@@ -45106,7 +45486,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2426"
+      "patchnotes.js:2432"
      ]
     },
     {
@@ -45122,7 +45502,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2449"
+      "patchnotes.js:2455"
      ]
     },
     {
@@ -45138,7 +45518,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2185"
+      "patchnotes.js:2191"
      ]
     },
     {
@@ -45170,7 +45550,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2351"
+      "patchnotes.js:2357"
      ]
     },
     {
@@ -45194,7 +45574,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2084"
+      "patchnotes.js:2090"
      ]
     },
     {
@@ -45210,7 +45590,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2181"
+      "patchnotes.js:2187"
      ]
     },
     {
@@ -45218,7 +45598,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2233"
+      "patchnotes.js:2239"
      ]
     },
     {
@@ -45226,7 +45606,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2160"
+      "patchnotes.js:2166"
      ]
     },
     {
@@ -45234,7 +45614,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2342"
+      "patchnotes.js:2348"
      ]
     },
     {
@@ -45242,7 +45622,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2483"
+      "patchnotes.js:2489"
      ]
     },
     {
@@ -45250,7 +45630,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2423"
+      "patchnotes.js:2429"
      ]
     },
     {
@@ -45258,7 +45638,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2157"
+      "patchnotes.js:2163"
      ]
     },
     {
@@ -45266,7 +45646,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2156"
+      "patchnotes.js:2162"
      ]
     },
     {
@@ -45274,7 +45654,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1816"
+      "patchnotes.js:1822"
      ]
     },
     {
@@ -45282,7 +45662,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2482"
+      "patchnotes.js:2488"
      ]
     },
     {
@@ -45298,7 +45678,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2507"
+      "patchnotes.js:2513"
      ]
     },
     {
@@ -45306,7 +45686,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2104"
+      "patchnotes.js:2110"
      ]
     },
     {
@@ -45314,7 +45694,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2550"
+      "patchnotes.js:2556"
      ]
     },
     {
@@ -45322,7 +45702,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2018"
+      "patchnotes.js:2024"
      ]
     },
     {
@@ -45330,7 +45710,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1573"
+      "patchnotes.js:1579"
      ]
     },
     {
@@ -45338,7 +45718,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2019"
+      "patchnotes.js:2025"
      ]
     },
     {
@@ -45346,7 +45726,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1629"
+      "patchnotes.js:1635"
      ]
     },
     {
@@ -45354,7 +45734,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2493"
+      "patchnotes.js:2499"
      ]
     },
     {
@@ -45370,7 +45750,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2026"
+      "patchnotes.js:2032"
      ]
     },
     {
@@ -45378,7 +45758,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2389"
+      "patchnotes.js:2395"
      ]
     },
     {
@@ -45386,7 +45766,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1562"
+      "patchnotes.js:1568"
      ]
     },
     {
@@ -45394,7 +45774,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1567"
+      "patchnotes.js:1573"
      ]
     },
     {
@@ -45402,7 +45782,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1342"
+      "patchnotes.js:1348"
      ]
     },
     {
@@ -45410,7 +45790,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2329"
+      "patchnotes.js:2335"
      ]
     },
     {
@@ -45426,7 +45806,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1976"
+      "patchnotes.js:1982"
      ]
     },
     {
@@ -45434,7 +45814,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1995"
+      "patchnotes.js:2001"
      ]
     },
     {
@@ -45450,7 +45830,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1919"
+      "patchnotes.js:1925"
      ]
     },
     {
@@ -45466,7 +45846,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2108"
+      "patchnotes.js:2114"
      ]
     },
     {
@@ -45474,7 +45854,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2080"
+      "patchnotes.js:2086"
      ]
     },
     {
@@ -45490,7 +45870,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1998"
+      "patchnotes.js:2004"
      ]
     },
     {
@@ -45498,7 +45878,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2460"
+      "patchnotes.js:2466"
      ]
     },
     {
@@ -45506,7 +45886,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1884"
+      "patchnotes.js:1890"
      ]
     },
     {
@@ -45514,7 +45894,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1880"
+      "patchnotes.js:1886"
      ]
     },
     {
@@ -45522,7 +45902,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2420"
+      "patchnotes.js:2426"
      ]
     },
     {
@@ -45530,7 +45910,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2119"
+      "patchnotes.js:2125"
      ]
     },
     {
@@ -45538,7 +45918,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2079"
+      "patchnotes.js:2085"
      ]
     },
     {
@@ -45546,7 +45926,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1999"
+      "patchnotes.js:2005"
      ]
     },
     {
@@ -45554,7 +45934,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1899"
+      "patchnotes.js:1905"
      ]
     },
     {
@@ -45562,7 +45942,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:991"
+      "patchnotes.js:997"
      ]
     },
     {
@@ -45570,7 +45950,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2262"
+      "patchnotes.js:2268"
      ]
     },
     {
@@ -45578,7 +45958,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2100"
+      "patchnotes.js:2106"
      ]
     },
     {
@@ -45586,7 +45966,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1905"
+      "patchnotes.js:1911"
      ]
     },
     {
@@ -45594,7 +45974,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1937"
+      "patchnotes.js:1943"
      ]
     },
     {
@@ -45602,7 +45982,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:97"
+      "patchnotes.js:103"
      ]
     },
     {
@@ -45610,7 +45990,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1960"
+      "patchnotes.js:1966"
      ]
     },
     {
@@ -45618,7 +45998,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2360"
+      "patchnotes.js:2366"
      ]
     },
     {
@@ -45626,7 +46006,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2521"
+      "patchnotes.js:2527"
      ]
     },
     {
@@ -45634,7 +46014,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2510"
+      "patchnotes.js:2516"
      ]
     },
     {
@@ -45642,7 +46022,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2410"
+      "patchnotes.js:2416"
      ]
     },
     {
@@ -45658,7 +46038,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2457"
+      "patchnotes.js:2463"
      ]
     },
     {
@@ -45666,7 +46046,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2406"
+      "patchnotes.js:2412"
      ]
     },
     {
@@ -45674,7 +46054,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2456"
+      "patchnotes.js:2462"
      ]
     },
     {
@@ -45682,7 +46062,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:50"
+      "patchnotes.js:56"
      ]
     },
     {
@@ -45698,7 +46078,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1477"
+      "patchnotes.js:1483"
      ]
     },
     {
@@ -45706,7 +46086,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1964"
+      "patchnotes.js:1970"
      ]
     },
     {
@@ -45714,7 +46094,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2182"
+      "patchnotes.js:2188"
      ]
     },
     {
@@ -45722,7 +46102,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2005"
+      "patchnotes.js:2011"
      ]
     },
     {
@@ -45730,7 +46110,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2453"
+      "patchnotes.js:2459"
      ]
     },
     {
@@ -45738,7 +46118,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2487"
+      "patchnotes.js:2493"
      ]
     },
     {
@@ -45746,7 +46126,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1890"
+      "patchnotes.js:1896"
      ]
     },
     {
@@ -45754,7 +46134,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2451"
+      "patchnotes.js:2457"
      ]
     },
     {
@@ -45762,7 +46142,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1885"
+      "patchnotes.js:1891"
      ]
     },
     {
@@ -45770,7 +46150,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2047"
+      "patchnotes.js:2053"
      ]
     },
     {
@@ -45778,7 +46158,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1961"
+      "patchnotes.js:1967"
      ]
     },
     {
@@ -45786,7 +46166,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2154"
+      "patchnotes.js:2160"
      ]
     },
     {
@@ -45794,7 +46174,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1826"
+      "patchnotes.js:1832"
      ]
     },
     {
@@ -45802,7 +46182,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2422"
+      "patchnotes.js:2428"
      ]
     },
     {
@@ -45818,7 +46198,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2476"
+      "patchnotes.js:2482"
      ]
     },
     {
@@ -45826,7 +46206,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2343"
+      "patchnotes.js:2349"
      ]
     },
     {
@@ -45834,7 +46214,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1340"
+      "patchnotes.js:1346"
      ]
     },
     {
@@ -45842,7 +46222,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1343"
+      "patchnotes.js:1349"
      ]
     },
     {
@@ -45850,7 +46230,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2298"
+      "patchnotes.js:2304"
      ]
     },
     {
@@ -45858,7 +46238,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:124"
+      "patchnotes.js:130"
      ]
     },
     {
@@ -45874,7 +46254,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2446"
+      "patchnotes.js:2452"
      ]
     },
     {
@@ -45882,7 +46262,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2296"
+      "patchnotes.js:2302"
      ]
     },
     {
@@ -45890,7 +46270,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1813"
+      "patchnotes.js:1819"
      ]
     },
     {
@@ -45906,7 +46286,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2114"
+      "patchnotes.js:2120"
      ]
     },
     {
@@ -45914,7 +46294,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2237"
+      "patchnotes.js:2243"
      ]
     },
     {
@@ -45930,7 +46310,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2365"
+      "patchnotes.js:2371"
      ]
     },
     {
@@ -45938,7 +46318,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2077"
+      "patchnotes.js:2083"
      ]
     },
     {
@@ -45946,7 +46326,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2455"
+      "patchnotes.js:2461"
      ]
     },
     {
@@ -45954,7 +46334,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:61"
+      "patchnotes.js:67"
      ]
     },
     {
@@ -45962,7 +46342,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2180"
+      "patchnotes.js:2186"
      ]
     },
     {
@@ -45970,7 +46350,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2369"
+      "patchnotes.js:2375"
      ]
     },
     {
@@ -45978,7 +46358,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:118"
+      "patchnotes.js:124"
      ]
     },
     {
@@ -45986,7 +46366,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:11"
+      "patchnotes.js:17"
      ]
     },
     {
@@ -45994,7 +46374,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2053"
+      "patchnotes.js:2059"
      ]
     },
     {
@@ -46010,7 +46390,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2458"
+      "patchnotes.js:2464"
      ]
     },
     {
@@ -46018,7 +46398,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:86"
+      "patchnotes.js:92"
      ]
     },
     {
@@ -46026,7 +46406,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:10"
+      "patchnotes.js:16"
      ]
     },
     {
@@ -46034,7 +46414,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2500"
+      "patchnotes.js:2506"
      ]
     },
     {
@@ -46050,7 +46430,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2078"
+      "patchnotes.js:2084"
      ]
     },
     {
@@ -46058,7 +46438,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2411"
+      "patchnotes.js:2417"
      ]
     },
     {
@@ -46066,7 +46446,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2274"
+      "patchnotes.js:2280"
      ]
     },
     {
@@ -46074,7 +46454,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2302"
+      "patchnotes.js:2308"
      ]
     },
     {
@@ -46082,7 +46462,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2552"
+      "patchnotes.js:2558"
      ]
     },
     {
@@ -46090,7 +46470,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2551"
+      "patchnotes.js:2557"
      ]
     },
     {
@@ -46098,7 +46478,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2143"
+      "patchnotes.js:2149"
      ]
     },
     {
@@ -46106,7 +46486,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2292"
+      "patchnotes.js:2298"
      ]
     },
     {
@@ -46114,7 +46494,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2194"
+      "patchnotes.js:2200"
      ]
     },
     {
@@ -46122,7 +46502,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:46"
+      "patchnotes.js:52"
      ]
     },
     {
@@ -46130,7 +46510,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2147"
+      "patchnotes.js:2153"
      ]
     },
     {
@@ -46138,7 +46518,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2195"
+      "patchnotes.js:2201"
      ]
     },
     {
@@ -46146,7 +46526,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2318"
+      "patchnotes.js:2324"
      ]
     },
     {
@@ -46154,7 +46534,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1630"
+      "patchnotes.js:1636"
      ]
     },
     {
@@ -46162,7 +46542,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2045"
+      "patchnotes.js:2051"
      ]
     },
     {
@@ -46170,7 +46550,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:714"
+      "patchnotes.js:720"
      ]
     },
     {
@@ -46178,7 +46558,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:710"
+      "patchnotes.js:716"
      ]
     },
     {
@@ -46186,7 +46566,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:713"
+      "patchnotes.js:719"
      ]
     },
     {
@@ -46194,7 +46574,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:712"
+      "patchnotes.js:718"
      ]
     },
     {
@@ -46202,7 +46582,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1347"
+      "patchnotes.js:1353"
      ]
     },
     {
@@ -46210,7 +46590,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1632"
+      "patchnotes.js:1638"
      ]
     },
     {
@@ -46218,7 +46598,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2042"
+      "patchnotes.js:2048"
      ]
     },
     {
@@ -46226,7 +46606,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2068"
+      "patchnotes.js:2074"
      ]
     },
     {
@@ -46234,7 +46614,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2264"
+      "patchnotes.js:2270"
      ]
     },
     {
@@ -46242,7 +46622,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1631"
+      "patchnotes.js:1637"
      ]
     },
     {
@@ -46250,7 +46630,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2263"
+      "patchnotes.js:2269"
      ]
     },
     {
@@ -46258,7 +46638,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2032"
+      "patchnotes.js:2038"
      ]
     },
     {
@@ -46274,7 +46654,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1780"
+      "patchnotes.js:1786"
      ]
     },
     {
@@ -46282,7 +46662,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1892"
+      "patchnotes.js:1898"
      ]
     },
     {
@@ -46290,7 +46670,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2165"
+      "patchnotes.js:2171"
      ]
     },
     {
@@ -46298,7 +46678,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2124"
+      "patchnotes.js:2130"
      ]
     },
     {
@@ -46306,7 +46686,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2125"
+      "patchnotes.js:2131"
      ]
     },
     {
@@ -46314,7 +46694,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2059"
+      "patchnotes.js:2065"
      ]
     },
     {
@@ -46322,7 +46702,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:709"
+      "patchnotes.js:715"
      ]
     },
     {
@@ -46330,7 +46710,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2201"
+      "patchnotes.js:2207"
      ]
     },
     {
@@ -46346,7 +46726,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2368"
+      "patchnotes.js:2374"
      ]
     },
     {
@@ -46362,7 +46742,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1979"
+      "patchnotes.js:1985"
      ]
     },
     {
@@ -46370,7 +46750,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2435"
+      "patchnotes.js:2441"
      ]
     },
     {
@@ -46378,7 +46758,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2391"
+      "patchnotes.js:2397"
      ]
     },
     {
@@ -46386,7 +46766,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1894"
+      "patchnotes.js:1900"
      ]
     },
     {
@@ -46410,7 +46790,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2542"
+      "patchnotes.js:2548"
      ]
     },
     {
@@ -46418,7 +46798,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2486"
+      "patchnotes.js:2492"
      ]
     },
     {
@@ -46426,7 +46806,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1922"
+      "patchnotes.js:1928"
      ]
     },
     {
@@ -46434,7 +46814,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2508"
+      "patchnotes.js:2514"
      ]
     },
     {
@@ -46442,7 +46822,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:275"
+      "patchnotes.js:281"
      ]
     },
     {
@@ -46458,7 +46838,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2474"
+      "patchnotes.js:2480"
      ]
     },
     {
@@ -46466,7 +46846,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:68"
+      "patchnotes.js:74"
      ]
     },
     {
@@ -46474,7 +46854,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2473"
+      "patchnotes.js:2479"
      ]
     },
     {
@@ -46482,7 +46862,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2089"
+      "patchnotes.js:2095"
      ]
     },
     {
@@ -46490,7 +46870,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2398"
+      "patchnotes.js:2404"
      ]
     },
     {
@@ -46506,7 +46886,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2527"
+      "patchnotes.js:2533"
      ]
     },
     {
@@ -46514,7 +46894,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2384"
+      "patchnotes.js:2390"
      ]
     },
     {
@@ -46538,7 +46918,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2357"
+      "patchnotes.js:2363"
      ]
     },
     {
@@ -46546,7 +46926,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2094"
+      "patchnotes.js:2100"
      ]
     },
     {
@@ -46570,7 +46950,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2029"
+      "patchnotes.js:2035"
      ]
     },
     {
@@ -46602,7 +46982,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2255"
+      "patchnotes.js:2261"
      ]
     },
     {
@@ -46610,7 +46990,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1879"
+      "patchnotes.js:1885"
      ]
     },
     {
@@ -46618,7 +46998,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2279"
+      "patchnotes.js:2285"
      ]
     },
     {
@@ -46626,7 +47006,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2012"
+      "patchnotes.js:2018"
      ]
     },
     {
@@ -46634,7 +47014,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:52"
+      "patchnotes.js:58"
      ]
     },
     {
@@ -46642,7 +47022,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2113"
+      "patchnotes.js:2119"
      ]
     },
     {
@@ -46650,7 +47030,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2111"
+      "patchnotes.js:2117"
      ]
     },
     {
@@ -46658,7 +47038,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2492"
+      "patchnotes.js:2498"
      ]
     },
     {
@@ -46674,7 +47054,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:127"
+      "patchnotes.js:133"
      ]
     },
     {
@@ -46682,7 +47062,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1941"
+      "patchnotes.js:1947"
      ]
     },
     {
@@ -46690,7 +47070,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2186"
+      "patchnotes.js:2192"
      ]
     },
     {
@@ -46698,7 +47078,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2060"
+      "patchnotes.js:2066"
      ]
     },
     {
@@ -46706,7 +47086,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2229"
+      "patchnotes.js:2235"
      ]
     },
     {
@@ -46722,7 +47102,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:990"
+      "patchnotes.js:996"
      ]
     },
     {
@@ -46730,7 +47110,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2397"
+      "patchnotes.js:2403"
      ]
     },
     {
@@ -46762,7 +47142,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2335"
+      "patchnotes.js:2341"
      ]
     },
     {
@@ -46794,7 +47174,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2548"
+      "patchnotes.js:2554"
      ]
     },
     {
@@ -46802,7 +47182,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2112"
+      "patchnotes.js:2118"
      ]
     },
     {
@@ -46810,7 +47190,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2098"
+      "patchnotes.js:2104"
      ]
     },
     {
@@ -46818,7 +47198,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1480"
+      "patchnotes.js:1486"
      ]
     },
     {
@@ -46826,7 +47206,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2103"
+      "patchnotes.js:2109"
      ]
     },
     {
@@ -46850,7 +47230,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1930"
+      "patchnotes.js:1936"
      ]
     },
     {
@@ -46866,7 +47246,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:53"
+      "patchnotes.js:59"
      ]
     },
     {
@@ -46874,7 +47254,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1909"
+      "patchnotes.js:1915"
      ]
     },
     {
@@ -46882,7 +47262,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2380"
+      "patchnotes.js:2386"
      ]
     },
     {
@@ -46898,7 +47278,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1682"
+      "patchnotes.js:1688"
      ]
     },
     {
@@ -46906,7 +47286,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2074"
+      "patchnotes.js:2080"
      ]
     },
     {
@@ -46914,7 +47294,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2416"
+      "patchnotes.js:2422"
      ]
     },
     {
@@ -46922,7 +47302,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1476"
+      "patchnotes.js:1482"
      ]
     },
     {
@@ -46930,7 +47310,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:12"
+      "patchnotes.js:18"
      ]
     },
     {
@@ -46938,7 +47318,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1996"
+      "patchnotes.js:2002"
      ]
     },
     {
@@ -46946,7 +47326,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2069"
+      "patchnotes.js:2075"
      ]
     },
     {
@@ -46954,7 +47334,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2046"
+      "patchnotes.js:2052"
      ]
     },
     {
@@ -46970,7 +47350,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1988"
+      "patchnotes.js:1994"
      ]
     },
     {
@@ -46978,7 +47358,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1681"
+      "patchnotes.js:1687"
      ]
     },
     {
@@ -46986,7 +47366,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1901"
+      "patchnotes.js:1907"
      ]
     },
     {
@@ -46994,7 +47374,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1740"
+      "patchnotes.js:1746"
      ]
     },
     {
@@ -47002,7 +47382,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1570"
+      "patchnotes.js:1576"
      ]
     },
     {
@@ -47010,7 +47390,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1875"
+      "patchnotes.js:1881"
      ]
     },
     {
@@ -47018,7 +47398,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1810"
+      "patchnotes.js:1816"
      ]
     },
     {
@@ -47026,7 +47406,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2023"
+      "patchnotes.js:2029"
      ]
     },
     {
@@ -47034,7 +47414,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2141"
+      "patchnotes.js:2147"
      ]
     },
     {
@@ -47042,7 +47422,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2015"
+      "patchnotes.js:2021"
      ]
     },
     {
@@ -47058,7 +47438,15 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:393"
+      "patchnotes.js:399"
+     ]
+    },
+    {
+     "text": "In Polish the game now knows its numbers: \"1 wilk\", \"3 wilki\", \"5 wilków\" instead of one form for all.",
+     "n": 1,
+     "kind": "text",
+     "where": [
+      "patchnotes.js:7"
      ]
     },
     {
@@ -47066,7 +47454,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:63"
+      "patchnotes.js:69"
      ]
     },
     {
@@ -47106,7 +47494,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1928"
+      "patchnotes.js:1934"
      ]
     },
     {
@@ -47114,7 +47502,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2244"
+      "patchnotes.js:2250"
      ]
     },
     {
@@ -47122,7 +47510,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2415"
+      "patchnotes.js:2421"
      ]
     },
     {
@@ -47138,7 +47526,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1924"
+      "patchnotes.js:1930"
      ]
     },
     {
@@ -47146,7 +47534,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1914"
+      "patchnotes.js:1920"
      ]
     },
     {
@@ -47154,7 +47542,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2312"
+      "patchnotes.js:2318"
      ]
     },
     {
@@ -47162,7 +47550,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2236"
+      "patchnotes.js:2242"
      ]
     },
     {
@@ -47178,7 +47566,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2109"
+      "patchnotes.js:2115"
      ]
     },
     {
@@ -47194,7 +47582,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2534"
+      "patchnotes.js:2540"
      ]
     },
     {
@@ -47202,7 +47590,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2231"
+      "patchnotes.js:2237"
      ]
     },
     {
@@ -47218,7 +47606,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1974"
+      "patchnotes.js:1980"
      ]
     },
     {
@@ -47234,7 +47622,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:995"
+      "patchnotes.js:1001"
      ]
     },
     {
@@ -47258,7 +47646,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2452"
+      "patchnotes.js:2458"
      ]
     },
     {
@@ -47266,7 +47654,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:110"
+      "patchnotes.js:116"
      ]
     },
     {
@@ -47290,7 +47678,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1831"
+      "patchnotes.js:1837"
      ]
     },
     {
@@ -47314,7 +47702,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2463"
+      "patchnotes.js:2469"
      ]
     },
     {
@@ -47322,7 +47710,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1346"
+      "patchnotes.js:1352"
      ]
     },
     {
@@ -47330,7 +47718,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2468"
+      "patchnotes.js:2474"
      ]
     },
     {
@@ -47338,7 +47726,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2221"
+      "patchnotes.js:2227"
      ]
     },
     {
@@ -47346,7 +47734,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1433"
+      "patchnotes.js:1439"
      ]
     },
     {
@@ -47362,7 +47750,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1982"
+      "patchnotes.js:1988"
      ]
     },
     {
@@ -47370,7 +47758,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2127"
+      "patchnotes.js:2133"
      ]
     },
     {
@@ -47378,7 +47766,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1940"
+      "patchnotes.js:1946"
      ]
     },
     {
@@ -47402,7 +47790,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2524"
+      "patchnotes.js:2530"
      ]
     },
     {
@@ -47410,7 +47798,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2478"
+      "patchnotes.js:2484"
      ]
     },
     {
@@ -47426,7 +47814,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2313"
+      "patchnotes.js:2319"
      ]
     },
     {
@@ -47434,7 +47822,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2547"
+      "patchnotes.js:2553"
      ]
     },
     {
@@ -47442,7 +47830,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1524"
+      "patchnotes.js:1530"
      ]
     },
     {
@@ -47450,7 +47838,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2419"
+      "patchnotes.js:2425"
      ]
     },
     {
@@ -47458,7 +47846,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1438"
+      "patchnotes.js:1444"
      ]
     },
     {
@@ -47466,7 +47854,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2277"
+      "patchnotes.js:2283"
      ]
     },
     {
@@ -47474,7 +47862,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2009"
+      "patchnotes.js:2015"
      ]
     },
     {
@@ -47482,7 +47870,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2011"
+      "patchnotes.js:2017"
      ]
     },
     {
@@ -47490,7 +47878,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1971"
+      "patchnotes.js:1977"
      ]
     },
     {
@@ -47498,7 +47886,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2569"
+      "patchnotes.js:2575"
      ]
     },
     {
@@ -47506,7 +47894,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:79"
+      "patchnotes.js:85"
      ]
     },
     {
@@ -47514,7 +47902,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2520"
+      "patchnotes.js:2526"
      ]
     },
     {
@@ -47530,7 +47918,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2519"
+      "patchnotes.js:2525"
      ]
     },
     {
@@ -47538,7 +47926,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2092"
+      "patchnotes.js:2098"
      ]
     },
     {
@@ -47546,7 +47934,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1835"
+      "patchnotes.js:1841"
      ]
     },
     {
@@ -47554,7 +47942,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1694"
+      "patchnotes.js:1700"
      ]
     },
     {
@@ -47562,7 +47950,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2413"
+      "patchnotes.js:2419"
      ]
     },
     {
@@ -47570,7 +47958,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1938"
+      "patchnotes.js:1944"
      ]
     },
     {
@@ -47578,7 +47966,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2505"
+      "patchnotes.js:2511"
      ]
     },
     {
@@ -47586,7 +47974,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2235"
+      "patchnotes.js:2241"
      ]
     },
     {
@@ -47594,7 +47982,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2502"
+      "patchnotes.js:2508"
      ]
     },
     {
@@ -47626,7 +48014,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1478"
+      "patchnotes.js:1484"
      ]
     },
     {
@@ -47634,7 +48022,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1726"
+      "patchnotes.js:1732"
      ]
     },
     {
@@ -47642,7 +48030,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2253"
+      "patchnotes.js:2259"
      ]
     },
     {
@@ -47666,7 +48054,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2286"
+      "patchnotes.js:2292"
      ]
     },
     {
@@ -47674,7 +48062,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2090"
+      "patchnotes.js:2096"
      ]
     },
     {
@@ -47682,7 +48070,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1807"
+      "patchnotes.js:1813"
      ]
     },
     {
@@ -47690,7 +48078,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2115"
+      "patchnotes.js:2121"
      ]
     },
     {
@@ -47698,7 +48086,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1898"
+      "patchnotes.js:1904"
      ]
     },
     {
@@ -47706,7 +48094,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2303"
+      "patchnotes.js:2309"
      ]
     },
     {
@@ -47714,7 +48102,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2020"
+      "patchnotes.js:2026"
      ]
     },
     {
@@ -47722,7 +48110,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2440"
+      "patchnotes.js:2446"
      ]
     },
     {
@@ -47730,7 +48118,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1923"
+      "patchnotes.js:1929"
      ]
     },
     {
@@ -47738,7 +48126,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2200"
+      "patchnotes.js:2206"
      ]
     },
     {
@@ -47746,7 +48134,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1935"
+      "patchnotes.js:1941"
      ]
     },
     {
@@ -47754,7 +48142,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2179"
+      "patchnotes.js:2185"
      ]
     },
     {
@@ -47762,7 +48150,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2065"
+      "patchnotes.js:2071"
      ]
     },
     {
@@ -47770,7 +48158,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2333"
+      "patchnotes.js:2339"
      ]
     },
     {
@@ -47778,7 +48166,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:90"
+      "patchnotes.js:96"
      ]
     },
     {
@@ -47786,7 +48174,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2390"
+      "patchnotes.js:2396"
      ]
     },
     {
@@ -47794,7 +48182,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2247"
+      "patchnotes.js:2253"
      ]
     },
     {
@@ -47802,7 +48190,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2177"
+      "patchnotes.js:2183"
      ]
     },
     {
@@ -47810,7 +48198,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2121"
+      "patchnotes.js:2127"
      ]
     },
     {
@@ -47818,7 +48206,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1809"
+      "patchnotes.js:1815"
      ]
     },
     {
@@ -47826,7 +48214,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2370"
+      "patchnotes.js:2376"
      ]
     },
     {
@@ -47834,7 +48222,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2022"
+      "patchnotes.js:2028"
      ]
     },
     {
@@ -47842,7 +48230,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2361"
+      "patchnotes.js:2367"
      ]
     },
     {
@@ -47850,7 +48238,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1439"
+      "patchnotes.js:1445"
      ]
     },
     {
@@ -47858,7 +48246,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1886"
+      "patchnotes.js:1892"
      ]
     },
     {
@@ -47866,7 +48254,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1569"
+      "patchnotes.js:1575"
      ]
     },
     {
@@ -47874,7 +48262,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1932"
+      "patchnotes.js:1938"
      ]
     },
     {
@@ -47882,7 +48270,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1900"
+      "patchnotes.js:1906"
      ]
     },
     {
@@ -47890,7 +48278,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1876"
+      "patchnotes.js:1882"
      ]
     },
     {
@@ -47898,7 +48286,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1966"
+      "patchnotes.js:1972"
      ]
     },
     {
@@ -47906,7 +48294,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1737"
+      "patchnotes.js:1743"
      ]
     },
     {
@@ -47914,7 +48302,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1563"
+      "patchnotes.js:1569"
      ]
     },
     {
@@ -47922,7 +48310,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2396"
+      "patchnotes.js:2402"
      ]
     },
     {
@@ -47930,7 +48318,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2136"
+      "patchnotes.js:2142"
      ]
     },
     {
@@ -47938,7 +48326,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2295"
+      "patchnotes.js:2301"
      ]
     },
     {
@@ -47946,7 +48334,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1838"
+      "patchnotes.js:1844"
      ]
     },
     {
@@ -47954,7 +48342,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2096"
+      "patchnotes.js:2102"
      ]
     },
     {
@@ -47962,7 +48350,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2203"
+      "patchnotes.js:2209"
      ]
     },
     {
@@ -47970,7 +48358,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2280"
+      "patchnotes.js:2286"
      ]
     },
     {
@@ -47978,7 +48366,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2082"
+      "patchnotes.js:2088"
      ]
     },
     {
@@ -47986,7 +48374,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2102"
+      "patchnotes.js:2108"
      ]
     },
     {
@@ -47994,7 +48382,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2101"
+      "patchnotes.js:2107"
      ]
     },
     {
@@ -48002,7 +48390,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1984"
+      "patchnotes.js:1990"
      ]
     },
     {
@@ -48010,7 +48398,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:272"
+      "patchnotes.js:278"
      ]
     },
     {
@@ -48018,7 +48406,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2083"
+      "patchnotes.js:2089"
      ]
     },
     {
@@ -48026,7 +48414,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2321"
+      "patchnotes.js:2327"
      ]
     },
     {
@@ -48034,7 +48422,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2087"
+      "patchnotes.js:2093"
      ]
     },
     {
@@ -48042,7 +48430,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1697"
+      "patchnotes.js:1703"
      ]
     },
     {
@@ -48050,7 +48438,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1874"
+      "patchnotes.js:1880"
      ]
     },
     {
@@ -48090,7 +48478,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2056"
+      "patchnotes.js:2062"
      ]
     },
     {
@@ -48114,7 +48502,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:128"
+      "patchnotes.js:134"
      ]
     },
     {
@@ -48122,7 +48510,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2139"
+      "patchnotes.js:2145"
      ]
     },
     {
@@ -48130,7 +48518,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2041"
+      "patchnotes.js:2047"
      ]
     },
     {
@@ -48146,7 +48534,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1829"
+      "patchnotes.js:1835"
      ]
     },
     {
@@ -48162,7 +48550,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2196"
+      "patchnotes.js:2202"
      ]
     },
     {
@@ -48178,7 +48566,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1952"
+      "patchnotes.js:1958"
      ]
     },
     {
@@ -48186,7 +48574,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:122"
+      "patchnotes.js:128"
      ]
     },
     {
@@ -48194,7 +48582,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2261"
+      "patchnotes.js:2267"
      ]
     },
     {
@@ -48202,7 +48590,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2217"
+      "patchnotes.js:2223"
      ]
     },
     {
@@ -48210,7 +48598,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1943"
+      "patchnotes.js:1949"
      ]
     },
     {
@@ -48218,7 +48606,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2184"
+      "patchnotes.js:2190"
      ]
     },
     {
@@ -48226,7 +48614,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1913"
+      "patchnotes.js:1919"
      ]
     },
     {
@@ -48234,7 +48622,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1577"
+      "patchnotes.js:1583"
      ]
     },
     {
@@ -48242,7 +48630,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:87"
+      "patchnotes.js:93"
      ]
     },
     {
@@ -48250,7 +48638,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:992"
+      "patchnotes.js:998"
      ]
     },
     {
@@ -48258,7 +48646,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:120"
+      "patchnotes.js:126"
      ]
     },
     {
@@ -48266,7 +48654,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2345"
+      "patchnotes.js:2351"
      ]
     },
     {
@@ -48274,7 +48662,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1615"
+      "patchnotes.js:1621"
      ]
     },
     {
@@ -48282,7 +48670,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1617"
+      "patchnotes.js:1623"
      ]
     },
     {
@@ -48290,7 +48678,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2168"
+      "patchnotes.js:2174"
      ]
     },
     {
@@ -48298,7 +48686,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1993"
+      "patchnotes.js:1999"
      ]
     },
     {
@@ -48306,7 +48694,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2366"
+      "patchnotes.js:2372"
      ]
     },
     {
@@ -48314,7 +48702,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2159"
+      "patchnotes.js:2165"
      ]
     },
     {
@@ -48338,7 +48726,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2337"
+      "patchnotes.js:2343"
      ]
     },
     {
@@ -48346,7 +48734,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2417"
+      "patchnotes.js:2423"
      ]
     },
     {
@@ -48354,7 +48742,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1972"
+      "patchnotes.js:1978"
      ]
     },
     {
@@ -48370,7 +48758,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:45"
+      "patchnotes.js:51"
      ]
     },
     {
@@ -48378,7 +48766,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:89"
+      "patchnotes.js:95"
      ]
     },
     {
@@ -48386,7 +48774,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2014"
+      "patchnotes.js:2020"
      ]
     },
     {
@@ -48394,7 +48782,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2518"
+      "patchnotes.js:2524"
      ]
     },
     {
@@ -48410,7 +48798,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1618"
+      "patchnotes.js:1624"
      ]
     },
     {
@@ -48418,7 +48806,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2383"
+      "patchnotes.js:2389"
      ]
     },
     {
@@ -48426,7 +48814,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2532"
+      "patchnotes.js:2538"
      ]
     },
     {
@@ -48434,7 +48822,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2268"
+      "patchnotes.js:2274"
      ]
     },
     {
@@ -48442,7 +48830,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2052"
+      "patchnotes.js:2058"
      ]
     },
     {
@@ -48450,7 +48838,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1572"
+      "patchnotes.js:1578"
      ]
     },
     {
@@ -48458,7 +48846,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2205"
+      "patchnotes.js:2211"
      ]
     },
     {
@@ -48474,7 +48862,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2388"
+      "patchnotes.js:2394"
      ]
     },
     {
@@ -48482,7 +48870,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2225"
+      "patchnotes.js:2231"
      ]
     },
     {
@@ -48490,7 +48878,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2227"
+      "patchnotes.js:2233"
      ]
     },
     {
@@ -48498,7 +48886,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1991"
+      "patchnotes.js:1997"
      ]
     },
     {
@@ -48506,7 +48894,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2189"
+      "patchnotes.js:2195"
      ]
     },
     {
@@ -48514,7 +48902,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2431"
+      "patchnotes.js:2437"
      ]
     },
     {
@@ -48522,7 +48910,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1931"
+      "patchnotes.js:1937"
      ]
     },
     {
@@ -48530,7 +48918,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2007"
+      "patchnotes.js:2013"
      ]
     },
     {
@@ -48538,7 +48926,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2386"
+      "patchnotes.js:2392"
      ]
     },
     {
@@ -48546,7 +48934,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2462"
+      "patchnotes.js:2468"
      ]
     },
     {
@@ -48570,7 +48958,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2048"
+      "patchnotes.js:2054"
      ]
     },
     {
@@ -48578,7 +48966,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2242"
+      "patchnotes.js:2248"
      ]
     },
     {
@@ -48586,7 +48974,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2259"
+      "patchnotes.js:2265"
      ]
     },
     {
@@ -48610,7 +48998,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2163"
+      "patchnotes.js:2169"
      ]
     },
     {
@@ -48618,7 +49006,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2144"
+      "patchnotes.js:2150"
      ]
     },
     {
@@ -48626,7 +49014,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2331"
+      "patchnotes.js:2337"
      ]
     },
     {
@@ -48634,7 +49022,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:71"
+      "patchnotes.js:77"
      ]
     },
     {
@@ -48642,7 +49030,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1953"
+      "patchnotes.js:1959"
      ]
     },
     {
@@ -48666,7 +49054,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2208"
+      "patchnotes.js:2214"
      ]
     },
     {
@@ -48674,7 +49062,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2489"
+      "patchnotes.js:2495"
      ]
     },
     {
@@ -48682,7 +49070,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1947"
+      "patchnotes.js:1953"
      ]
     },
     {
@@ -48690,7 +49078,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2266"
+      "patchnotes.js:2272"
      ]
     },
     {
@@ -48698,7 +49086,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2407"
+      "patchnotes.js:2413"
      ]
     },
     {
@@ -48706,7 +49094,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1837"
+      "patchnotes.js:1843"
      ]
     },
     {
@@ -48714,7 +49102,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1929"
+      "patchnotes.js:1935"
      ]
     },
     {
@@ -48722,7 +49110,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2325"
+      "patchnotes.js:2331"
      ]
     },
     {
@@ -48730,7 +49118,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2454"
+      "patchnotes.js:2460"
      ]
     },
     {
@@ -48738,7 +49126,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2197"
+      "patchnotes.js:2203"
      ]
     },
     {
@@ -48746,7 +49134,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1778"
+      "patchnotes.js:1784"
      ]
     },
     {
@@ -48762,7 +49150,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1891"
+      "patchnotes.js:1897"
      ]
     },
     {
@@ -48770,7 +49158,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2488"
+      "patchnotes.js:2494"
      ]
     },
     {
@@ -48802,7 +49190,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2459"
+      "patchnotes.js:2465"
      ]
     },
     {
@@ -48818,7 +49206,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1944"
+      "patchnotes.js:1950"
      ]
     },
     {
@@ -48826,7 +49214,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:54"
+      "patchnotes.js:60"
      ]
     },
     {
@@ -48834,7 +49222,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2374"
+      "patchnotes.js:2380"
      ]
     },
     {
@@ -48842,7 +49230,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1521"
+      "patchnotes.js:1527"
      ]
     },
     {
@@ -48866,7 +49254,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1566"
+      "patchnotes.js:1572"
      ]
     },
     {
@@ -48874,7 +49262,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2559"
+      "patchnotes.js:2565"
      ]
     },
     {
@@ -48882,7 +49270,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2252"
+      "patchnotes.js:2258"
      ]
     },
     {
@@ -48890,7 +49278,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1939"
+      "patchnotes.js:1945"
      ]
     },
     {
@@ -48906,7 +49294,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2293"
+      "patchnotes.js:2299"
      ]
     },
     {
@@ -48914,7 +49302,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2239"
+      "patchnotes.js:2245"
      ]
     },
     {
@@ -48938,7 +49326,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1965"
+      "patchnotes.js:1971"
      ]
     },
     {
@@ -48970,7 +49358,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2395"
+      "patchnotes.js:2401"
      ]
     },
     {
@@ -48978,7 +49366,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2540"
+      "patchnotes.js:2546"
      ]
     },
     {
@@ -48986,7 +49374,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2294"
+      "patchnotes.js:2300"
      ]
     },
     {
@@ -49002,7 +49390,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2336"
+      "patchnotes.js:2342"
      ]
     },
     {
@@ -49010,7 +49398,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1437"
+      "patchnotes.js:1443"
      ]
     },
     {
@@ -49034,7 +49422,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2176"
+      "patchnotes.js:2182"
      ]
     },
     {
@@ -49050,7 +49438,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1918"
+      "patchnotes.js:1924"
      ]
     },
     {
@@ -49058,7 +49446,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1916"
+      "patchnotes.js:1922"
      ]
     },
     {
@@ -49074,7 +49462,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2054"
+      "patchnotes.js:2060"
      ]
     },
     {
@@ -49090,7 +49478,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2430"
+      "patchnotes.js:2436"
      ]
     },
     {
@@ -49098,7 +49486,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2556"
+      "patchnotes.js:2562"
      ]
     },
     {
@@ -49106,7 +49494,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2260"
+      "patchnotes.js:2266"
      ]
     },
     {
@@ -49122,7 +49510,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2348"
+      "patchnotes.js:2354"
      ]
     },
     {
@@ -49130,7 +49518,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1683"
+      "patchnotes.js:1689"
      ]
     },
     {
@@ -49146,7 +49534,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2039"
+      "patchnotes.js:2045"
      ]
     },
     {
@@ -49154,7 +49542,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2539"
+      "patchnotes.js:2545"
      ]
     },
     {
@@ -49162,7 +49550,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2058"
+      "patchnotes.js:2064"
      ]
     },
     {
@@ -49170,7 +49558,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1904"
+      "patchnotes.js:1910"
      ]
     },
     {
@@ -49178,7 +49566,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2278"
+      "patchnotes.js:2284"
      ]
     },
     {
@@ -49194,7 +49582,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2310"
+      "patchnotes.js:2316"
      ]
     },
     {
@@ -49202,7 +49590,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1695"
+      "patchnotes.js:1701"
      ]
     },
     {
@@ -49210,7 +49598,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1341"
+      "patchnotes.js:1347"
      ]
     },
     {
@@ -49218,7 +49606,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1946"
+      "patchnotes.js:1952"
      ]
     },
     {
@@ -49226,7 +49614,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2403"
+      "patchnotes.js:2409"
      ]
     },
     {
@@ -49242,7 +49630,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2188"
+      "patchnotes.js:2194"
      ]
     },
     {
@@ -49258,7 +49646,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2219"
+      "patchnotes.js:2225"
      ]
     },
     {
@@ -49266,7 +49654,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2220"
+      "patchnotes.js:2226"
      ]
     },
     {
@@ -49290,7 +49678,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2352"
+      "patchnotes.js:2358"
      ]
     },
     {
@@ -49306,7 +49694,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2421"
+      "patchnotes.js:2427"
      ]
     },
     {
@@ -49322,7 +49710,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1962"
+      "patchnotes.js:1968"
      ]
     },
     {
@@ -49330,7 +49718,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1739"
+      "patchnotes.js:1745"
      ]
     },
     {
@@ -49338,7 +49726,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2405"
+      "patchnotes.js:2411"
      ]
     },
     {
@@ -49346,7 +49734,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2528"
+      "patchnotes.js:2534"
      ]
     },
     {
@@ -49370,7 +49758,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1957"
+      "patchnotes.js:1963"
      ]
     },
     {
@@ -49378,7 +49766,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2464"
+      "patchnotes.js:2470"
      ]
     },
     {
@@ -49394,7 +49782,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2146"
+      "patchnotes.js:2152"
      ]
     },
     {
@@ -49402,7 +49790,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2470"
+      "patchnotes.js:2476"
      ]
     },
     {
@@ -49410,7 +49798,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2031"
+      "patchnotes.js:2037"
      ]
     },
     {
@@ -49418,7 +49806,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2362"
+      "patchnotes.js:2368"
      ]
     },
     {
@@ -49426,7 +49814,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2330"
+      "patchnotes.js:2336"
      ]
     },
     {
@@ -49434,7 +49822,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2145"
+      "patchnotes.js:2151"
      ]
     },
     {
@@ -49442,7 +49830,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2071"
+      "patchnotes.js:2077"
      ]
     },
     {
@@ -49450,7 +49838,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2434"
+      "patchnotes.js:2440"
      ]
     },
     {
@@ -49458,7 +49846,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2377"
+      "patchnotes.js:2383"
      ]
     },
     {
@@ -49466,7 +49854,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2433"
+      "patchnotes.js:2439"
      ]
     },
     {
@@ -49474,7 +49862,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2523"
+      "patchnotes.js:2529"
      ]
     },
     {
@@ -49482,7 +49870,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2471"
+      "patchnotes.js:2477"
      ]
     },
     {
@@ -49490,7 +49878,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:6"
+      "patchnotes.js:12"
      ]
     },
     {
@@ -49498,7 +49886,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:75"
+      "patchnotes.js:81"
      ]
     },
     {
@@ -49506,7 +49894,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:85"
+      "patchnotes.js:91"
      ]
     },
     {
@@ -49514,7 +49902,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1474"
+      "patchnotes.js:1480"
      ]
     },
     {
@@ -49522,7 +49910,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:67"
+      "patchnotes.js:73"
      ]
     },
     {
@@ -49530,7 +49918,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2537"
+      "patchnotes.js:2543"
      ]
     },
     {
@@ -49538,7 +49926,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:44"
+      "patchnotes.js:50"
      ]
     },
     {
@@ -49546,7 +49934,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2376"
+      "patchnotes.js:2382"
      ]
     },
     {
@@ -49554,7 +49942,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2199"
+      "patchnotes.js:2205"
      ]
     },
     {
@@ -49578,7 +49966,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2438"
+      "patchnotes.js:2444"
      ]
     },
     {
@@ -49586,7 +49974,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2439"
+      "patchnotes.js:2445"
      ]
     },
     {
@@ -49602,7 +49990,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1959"
+      "patchnotes.js:1965"
      ]
     },
     {
@@ -49610,7 +49998,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2088"
+      "patchnotes.js:2094"
      ]
     },
     {
@@ -49626,7 +50014,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2496"
+      "patchnotes.js:2502"
      ]
     },
     {
@@ -49642,7 +50030,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2477"
+      "patchnotes.js:2483"
      ]
     },
     {
@@ -49650,7 +50038,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2494"
+      "patchnotes.js:2500"
      ]
     },
     {
@@ -49666,7 +50054,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1975"
+      "patchnotes.js:1981"
      ]
     },
     {
@@ -49674,7 +50062,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2513"
+      "patchnotes.js:2519"
      ]
     },
     {
@@ -49698,7 +50086,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:51"
+      "patchnotes.js:57"
      ]
     },
     {
@@ -49706,7 +50094,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2378"
+      "patchnotes.js:2384"
      ]
     },
     {
@@ -49714,7 +50102,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2099"
+      "patchnotes.js:2105"
      ]
     },
     {
@@ -49730,7 +50118,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1616"
+      "patchnotes.js:1622"
      ]
     },
     {
@@ -49746,7 +50134,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2557"
+      "patchnotes.js:2563"
      ]
     },
     {
@@ -49754,7 +50142,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2210"
+      "patchnotes.js:2216"
      ]
     },
     {
@@ -49762,7 +50150,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2095"
+      "patchnotes.js:2101"
      ]
     },
     {
@@ -49770,7 +50158,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2251"
+      "patchnotes.js:2257"
      ]
     },
     {
@@ -49778,7 +50166,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2461"
+      "patchnotes.js:2467"
      ]
     },
     {
@@ -49794,7 +50182,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2151"
+      "patchnotes.js:2157"
      ]
     },
     {
@@ -49802,7 +50190,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1633"
+      "patchnotes.js:1639"
      ]
     },
     {
@@ -49810,7 +50198,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1435"
+      "patchnotes.js:1441"
      ]
     },
     {
@@ -49826,7 +50214,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2214"
+      "patchnotes.js:2220"
      ]
     },
     {
@@ -49834,7 +50222,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2213"
+      "patchnotes.js:2219"
      ]
     },
     {
@@ -49842,7 +50230,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2481"
+      "patchnotes.js:2487"
      ]
     },
     {
@@ -49850,7 +50238,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2401"
+      "patchnotes.js:2407"
      ]
     },
     {
@@ -49858,7 +50246,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:389"
+      "patchnotes.js:395"
      ]
     },
     {
@@ -49866,7 +50254,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2526"
+      "patchnotes.js:2532"
      ]
     },
     {
@@ -49874,7 +50262,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2140"
+      "patchnotes.js:2146"
      ]
     },
     {
@@ -49882,7 +50270,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2309"
+      "patchnotes.js:2315"
      ]
     },
     {
@@ -49914,7 +50302,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2323"
+      "patchnotes.js:2329"
      ]
     },
     {
@@ -49922,7 +50310,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2509"
+      "patchnotes.js:2515"
      ]
     },
     {
@@ -49930,7 +50318,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2289"
+      "patchnotes.js:2295"
      ]
     },
     {
@@ -49946,7 +50334,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1981"
+      "patchnotes.js:1987"
      ]
     },
     {
@@ -49970,7 +50358,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1742"
+      "patchnotes.js:1748"
      ]
     },
     {
@@ -49978,7 +50366,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1698"
+      "patchnotes.js:1704"
      ]
     },
     {
@@ -49986,7 +50374,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2249"
+      "patchnotes.js:2255"
      ]
     },
     {
@@ -49994,7 +50382,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2549"
+      "patchnotes.js:2555"
      ]
     },
     {
@@ -50002,7 +50390,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2373"
+      "patchnotes.js:2379"
      ]
     },
     {
@@ -50010,7 +50398,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2161"
+      "patchnotes.js:2167"
      ]
     },
     {
@@ -50018,7 +50406,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2307"
+      "patchnotes.js:2313"
      ]
     },
     {
@@ -50026,7 +50414,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2152"
+      "patchnotes.js:2158"
      ]
     },
     {
@@ -50034,7 +50422,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:62"
+      "patchnotes.js:68"
      ]
     },
     {
@@ -50042,7 +50430,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2319"
+      "patchnotes.js:2325"
      ]
     },
     {
@@ -50050,7 +50438,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2081"
+      "patchnotes.js:2087"
      ]
     },
     {
@@ -50058,7 +50446,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2448"
+      "patchnotes.js:2454"
      ]
     },
     {
@@ -50066,7 +50454,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2149"
+      "patchnotes.js:2155"
      ]
     },
     {
@@ -50074,7 +50462,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2317"
+      "patchnotes.js:2323"
      ]
     },
     {
@@ -50082,7 +50470,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2044"
+      "patchnotes.js:2050"
      ]
     },
     {
@@ -50090,7 +50478,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2067"
+      "patchnotes.js:2073"
      ]
     },
     {
@@ -50098,7 +50486,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1575"
+      "patchnotes.js:1581"
      ]
     },
     {
@@ -50106,7 +50494,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2467"
+      "patchnotes.js:2473"
      ]
     },
     {
@@ -50114,7 +50502,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2027"
+      "patchnotes.js:2033"
      ]
     },
     {
@@ -50122,7 +50510,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2183"
+      "patchnotes.js:2189"
      ]
     },
     {
@@ -50130,7 +50518,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1819"
+      "patchnotes.js:1825"
      ]
     },
     {
@@ -50138,7 +50526,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2555"
+      "patchnotes.js:2561"
      ]
     },
     {
@@ -50146,7 +50534,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:47"
+      "patchnotes.js:53"
      ]
     },
     {
@@ -50154,7 +50542,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2167"
+      "patchnotes.js:2173"
      ]
     },
     {
@@ -50162,7 +50550,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2062"
+      "patchnotes.js:2068"
      ]
     },
     {
@@ -50170,7 +50558,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:69"
+      "patchnotes.js:75"
      ]
     },
     {
@@ -50178,7 +50566,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2290"
+      "patchnotes.js:2296"
      ]
     },
     {
@@ -50186,7 +50574,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2283"
+      "patchnotes.js:2289"
      ]
     },
     {
@@ -50194,7 +50582,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2497"
+      "patchnotes.js:2503"
      ]
     },
     {
@@ -50202,7 +50590,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2256"
+      "patchnotes.js:2262"
      ]
     },
     {
@@ -50210,7 +50598,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2299"
+      "patchnotes.js:2305"
      ]
     },
     {
@@ -50218,7 +50606,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1827"
+      "patchnotes.js:1833"
      ]
     },
     {
@@ -50242,7 +50630,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2206"
+      "patchnotes.js:2212"
      ]
     },
     {
@@ -50250,7 +50638,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2234"
+      "patchnotes.js:2240"
      ]
     },
     {
@@ -50258,7 +50646,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1345"
+      "patchnotes.js:1351"
      ]
     },
     {
@@ -50266,7 +50654,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2561"
+      "patchnotes.js:2567"
      ]
     },
     {
@@ -50274,7 +50662,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:996"
+      "patchnotes.js:1002"
      ]
     },
     {
@@ -50290,7 +50678,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1994"
+      "patchnotes.js:2000"
      ]
     },
     {
@@ -50298,7 +50686,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1522"
+      "patchnotes.js:1528"
      ]
     },
     {
@@ -50306,7 +50694,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1949"
+      "patchnotes.js:1955"
      ]
     },
     {
@@ -50314,7 +50702,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2240"
+      "patchnotes.js:2246"
      ]
     },
     {
@@ -50322,7 +50710,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:56"
+      "patchnotes.js:62"
      ]
     },
     {
@@ -50330,7 +50718,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:76"
+      "patchnotes.js:82"
      ]
     },
     {
@@ -50338,7 +50726,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1832"
+      "patchnotes.js:1838"
      ]
     },
     {
@@ -50346,7 +50734,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2387"
+      "patchnotes.js:2393"
      ]
     },
     {
@@ -50354,7 +50742,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1948"
+      "patchnotes.js:1954"
      ]
     },
     {
@@ -50362,7 +50750,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2202"
+      "patchnotes.js:2208"
      ]
     },
     {
@@ -50370,7 +50758,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2538"
+      "patchnotes.js:2544"
      ]
     },
     {
@@ -50378,7 +50766,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:65"
+      "patchnotes.js:71"
      ]
     },
     {
@@ -50386,7 +50774,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:8"
+      "patchnotes.js:14"
      ]
     },
     {
@@ -50394,7 +50782,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2291"
+      "patchnotes.js:2297"
      ]
     },
     {
@@ -50402,7 +50790,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2001"
+      "patchnotes.js:2007"
      ]
     },
     {
@@ -50410,7 +50798,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2028"
+      "patchnotes.js:2034"
      ]
     },
     {
@@ -50418,7 +50806,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2049"
+      "patchnotes.js:2055"
      ]
     },
     {
@@ -50426,7 +50814,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2243"
+      "patchnotes.js:2249"
      ]
     },
     {
@@ -50434,7 +50822,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:993"
+      "patchnotes.js:999"
      ]
     },
     {
@@ -50442,7 +50830,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1475"
+      "patchnotes.js:1481"
      ]
     },
     {
@@ -50450,7 +50838,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2038"
+      "patchnotes.js:2044"
      ]
     },
     {
@@ -50458,7 +50846,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1967"
+      "patchnotes.js:1973"
      ]
     },
     {
@@ -50466,7 +50854,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2428"
+      "patchnotes.js:2434"
      ]
     },
     {
@@ -50474,7 +50862,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:102"
+      "patchnotes.js:108"
      ]
     },
     {
@@ -50482,7 +50870,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1576"
+      "patchnotes.js:1582"
      ]
     },
     {
@@ -50490,7 +50878,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2267"
+      "patchnotes.js:2273"
      ]
     },
     {
@@ -50498,7 +50886,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2050"
+      "patchnotes.js:2056"
      ]
     },
     {
@@ -50506,7 +50894,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2036"
+      "patchnotes.js:2042"
      ]
     },
     {
@@ -50514,7 +50902,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1806"
+      "patchnotes.js:1812"
      ]
     },
     {
@@ -50522,7 +50910,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:7"
+      "patchnotes.js:13"
      ]
     },
     {
@@ -50530,7 +50918,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:78"
+      "patchnotes.js:84"
      ]
     },
     {
@@ -50538,7 +50926,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1950"
+      "patchnotes.js:1956"
      ]
     },
     {
@@ -50546,7 +50934,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2304"
+      "patchnotes.js:2310"
      ]
     },
     {
@@ -50554,7 +50942,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2408"
+      "patchnotes.js:2414"
      ]
     },
     {
@@ -50562,7 +50950,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1805"
+      "patchnotes.js:1811"
      ]
     },
     {
@@ -50570,7 +50958,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1736"
+      "patchnotes.js:1742"
      ]
     },
     {
@@ -50578,7 +50966,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1741"
+      "patchnotes.js:1747"
      ]
     },
     {
@@ -50586,7 +50974,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:103"
+      "patchnotes.js:109"
      ]
     },
     {
@@ -50594,7 +50982,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1568"
+      "patchnotes.js:1574"
      ]
     },
     {
@@ -50602,7 +50990,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2393"
+      "patchnotes.js:2399"
      ]
     },
     {
@@ -50610,7 +50998,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1811"
+      "patchnotes.js:1817"
      ]
     },
     {
@@ -50626,7 +51014,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:57"
+      "patchnotes.js:63"
      ]
     },
     {
@@ -50634,7 +51022,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2429"
+      "patchnotes.js:2435"
      ]
     },
     {
@@ -50642,7 +51030,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1828"
+      "patchnotes.js:1834"
      ]
     },
     {
@@ -50650,7 +51038,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1869"
+      "patchnotes.js:1875"
      ]
     },
     {
@@ -50658,7 +51046,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2372"
+      "patchnotes.js:2378"
      ]
     },
     {
@@ -50666,7 +51054,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1896"
+      "patchnotes.js:1902"
      ]
     },
     {
@@ -50674,7 +51062,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1738"
+      "patchnotes.js:1744"
      ]
     },
     {
@@ -50682,7 +51070,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1985"
+      "patchnotes.js:1991"
      ]
     },
     {
@@ -50690,7 +51078,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1983"
+      "patchnotes.js:1989"
      ]
     },
     {
@@ -50698,7 +51086,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1897"
+      "patchnotes.js:1903"
      ]
     },
     {
@@ -50706,7 +51094,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2472"
+      "patchnotes.js:2478"
      ]
     },
     {
@@ -50714,7 +51102,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2037"
+      "patchnotes.js:2043"
      ]
     },
     {
@@ -50722,7 +51110,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2324"
+      "patchnotes.js:2330"
      ]
     },
     {
@@ -50730,7 +51118,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2346"
+      "patchnotes.js:2352"
      ]
     },
     {
@@ -50738,7 +51126,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1820"
+      "patchnotes.js:1826"
      ]
     },
     {
@@ -50746,7 +51134,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2353"
+      "patchnotes.js:2359"
      ]
     },
     {
@@ -50754,7 +51142,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2355"
+      "patchnotes.js:2361"
      ]
     },
     {
@@ -50762,7 +51150,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2276"
+      "patchnotes.js:2282"
      ]
     },
     {
@@ -50770,7 +51158,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2522"
+      "patchnotes.js:2528"
      ]
     },
     {
@@ -50786,7 +51174,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2073"
+      "patchnotes.js:2079"
      ]
     },
     {
@@ -50802,7 +51190,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2444"
+      "patchnotes.js:2450"
      ]
     },
     {
@@ -50826,7 +51214,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2297"
+      "patchnotes.js:2303"
      ]
     },
     {
@@ -50834,7 +51222,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1911"
+      "patchnotes.js:1917"
      ]
     },
     {
@@ -50842,7 +51230,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2187"
+      "patchnotes.js:2193"
      ]
     },
     {
@@ -50850,7 +51238,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2055"
+      "patchnotes.js:2061"
      ]
     },
     {
@@ -50858,7 +51246,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2316"
+      "patchnotes.js:2322"
      ]
     },
     {
@@ -50866,7 +51254,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2107"
+      "patchnotes.js:2113"
      ]
     },
     {
@@ -50874,7 +51262,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2349"
+      "patchnotes.js:2355"
      ]
     },
     {
@@ -50882,7 +51270,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1871"
+      "patchnotes.js:1877"
      ]
     },
     {
@@ -50890,7 +51278,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:104"
+      "patchnotes.js:110"
      ]
     },
     {
@@ -50906,7 +51294,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2106"
+      "patchnotes.js:2112"
      ]
     },
     {
@@ -50914,7 +51302,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2560"
+      "patchnotes.js:2566"
      ]
     },
     {
@@ -50930,7 +51318,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1523"
+      "patchnotes.js:1529"
      ]
     },
     {
@@ -50946,7 +51334,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:88"
+      "patchnotes.js:94"
      ]
     },
     {
@@ -50954,7 +51342,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1970"
+      "patchnotes.js:1976"
      ]
     },
     {
@@ -50962,7 +51350,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2432"
+      "patchnotes.js:2438"
      ]
     },
     {
@@ -50970,7 +51358,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1432"
+      "patchnotes.js:1438"
      ]
     },
     {
@@ -50978,7 +51366,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:109"
+      "patchnotes.js:115"
      ]
     },
     {
@@ -51002,7 +51390,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2363"
+      "patchnotes.js:2369"
      ]
     },
     {
@@ -51018,7 +51406,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2364"
+      "patchnotes.js:2370"
      ]
     },
     {
@@ -51026,7 +51414,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2498"
+      "patchnotes.js:2504"
      ]
     },
     {
@@ -51034,7 +51422,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2117"
+      "patchnotes.js:2123"
      ]
     },
     {
@@ -51042,7 +51430,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1989"
+      "patchnotes.js:1995"
      ]
     },
     {
@@ -51050,7 +51438,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2322"
+      "patchnotes.js:2328"
      ]
     },
     {
@@ -51058,7 +51446,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2064"
+      "patchnotes.js:2070"
      ]
     },
     {
@@ -51066,7 +51454,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1987"
+      "patchnotes.js:1993"
      ]
     },
     {
@@ -51082,7 +51470,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2072"
+      "patchnotes.js:2078"
      ]
     },
     {
@@ -51090,7 +51478,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2212"
+      "patchnotes.js:2218"
      ]
     },
     {
@@ -51098,7 +51486,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2191"
+      "patchnotes.js:2197"
      ]
     },
     {
@@ -51106,7 +51494,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2414"
+      "patchnotes.js:2420"
      ]
     },
     {
@@ -51250,7 +51638,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2525"
+      "patchnotes.js:2531"
      ]
     },
     {
@@ -51258,7 +51646,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2425"
+      "patchnotes.js:2431"
      ]
     },
     {
@@ -51266,7 +51654,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2554"
+      "patchnotes.js:2560"
      ]
     },
     {
@@ -51274,7 +51662,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1969"
+      "patchnotes.js:1975"
      ]
     },
     {
@@ -51282,7 +51670,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2013"
+      "patchnotes.js:2019"
      ]
     },
     {
@@ -51290,7 +51678,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:64"
+      "patchnotes.js:70"
      ]
     },
     {
@@ -51298,7 +51686,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2133"
+      "patchnotes.js:2139"
      ]
     },
     {
@@ -51306,7 +51694,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2132"
+      "patchnotes.js:2138"
      ]
     },
     {
@@ -51314,7 +51702,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2126"
+      "patchnotes.js:2132"
      ]
     },
     {
@@ -51322,7 +51710,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2501"
+      "patchnotes.js:2507"
      ]
     },
     {
@@ -51338,7 +51726,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1921"
+      "patchnotes.js:1927"
      ]
     },
     {
@@ -51346,7 +51734,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2427"
+      "patchnotes.js:2433"
      ]
     },
     {
@@ -51354,7 +51742,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2480"
+      "patchnotes.js:2486"
      ]
     },
     {
@@ -51370,7 +51758,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2533"
+      "patchnotes.js:2539"
      ]
     },
     {
@@ -51378,7 +51766,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1802"
+      "patchnotes.js:1808"
      ]
     },
     {
@@ -51386,7 +51774,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2424"
+      "patchnotes.js:2430"
      ]
     },
     {
@@ -51402,7 +51790,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1907"
+      "patchnotes.js:1913"
      ]
     },
     {
@@ -51410,7 +51798,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1870"
+      "patchnotes.js:1876"
      ]
     },
     {
@@ -51418,7 +51806,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2153"
+      "patchnotes.js:2159"
      ]
     },
     {
@@ -51434,7 +51822,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:390"
+      "patchnotes.js:396"
      ]
     },
     {
@@ -51442,7 +51830,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1883"
+      "patchnotes.js:1889"
      ]
     },
     {
@@ -51450,7 +51838,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2248"
+      "patchnotes.js:2254"
      ]
     },
     {
@@ -51458,7 +51846,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:994"
+      "patchnotes.js:1000"
      ]
     },
     {
@@ -51466,7 +51854,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2273"
+      "patchnotes.js:2279"
      ]
     },
     {
@@ -51474,7 +51862,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2171"
+      "patchnotes.js:2177"
      ]
     },
     {
@@ -51482,7 +51870,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1992"
+      "patchnotes.js:1998"
      ]
     },
     {
@@ -51490,7 +51878,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2192"
+      "patchnotes.js:2198"
      ]
     },
     {
@@ -51498,7 +51886,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1574"
+      "patchnotes.js:1580"
      ]
     },
     {
@@ -51514,7 +51902,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1873"
+      "patchnotes.js:1879"
      ]
     },
     {
@@ -51538,7 +51926,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1908"
+      "patchnotes.js:1914"
      ]
     },
     {
@@ -51546,7 +51934,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2358"
+      "patchnotes.js:2364"
      ]
     },
     {
@@ -51554,7 +51942,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:77"
+      "patchnotes.js:83"
      ]
     },
     {
@@ -51562,7 +51950,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:394"
+      "patchnotes.js:400"
      ]
     },
     {
@@ -51570,7 +51958,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2000"
+      "patchnotes.js:2006"
      ]
     },
     {
@@ -51578,7 +51966,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2128"
+      "patchnotes.js:2134"
      ]
     },
     {
@@ -51590,11 +51978,19 @@
      ]
     },
     {
+     "text": "Words drawn straight onto pictures (map names, fight scenes) are swapped to Polish too.",
+     "n": 1,
+     "kind": "text",
+     "where": [
+      "patchnotes.js:9"
+     ]
+    },
+    {
      "text": "Works for road encounters, dungeon rooms, quests and guild jobs, dragon raids, resisting arrest and attacking other players. The live fight scene plays each turn in both art styles.",
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2371"
+      "patchnotes.js:2377"
      ]
     },
     {
@@ -51602,7 +51998,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1933"
+      "patchnotes.js:1939"
      ]
     },
     {
@@ -51610,7 +52006,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2211"
+      "patchnotes.js:2217"
      ]
     },
     {
@@ -51618,7 +52014,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2339"
+      "patchnotes.js:2345"
      ]
     },
     {
@@ -51626,7 +52022,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2272"
+      "patchnotes.js:2278"
      ]
     },
     {
@@ -51634,7 +52030,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2340"
+      "patchnotes.js:2346"
      ]
     },
     {
@@ -51650,7 +52046,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2479"
+      "patchnotes.js:2485"
      ]
     },
     {
@@ -51722,7 +52118,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1679"
+      "patchnotes.js:1685"
      ]
     },
     {
@@ -51730,7 +52126,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2281"
+      "patchnotes.js:2287"
      ]
     },
     {
@@ -51738,7 +52134,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2118"
+      "patchnotes.js:2124"
      ]
     },
     {
@@ -51746,7 +52142,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1917"
+      "patchnotes.js:1923"
      ]
     },
     {
@@ -51754,7 +52150,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2223"
+      "patchnotes.js:2229"
      ]
     },
     {
@@ -51786,7 +52182,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2129"
+      "patchnotes.js:2135"
      ]
     },
     {
@@ -51794,7 +52190,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1977"
+      "patchnotes.js:1983"
      ]
     },
     {
@@ -51858,7 +52254,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2375"
+      "patchnotes.js:2381"
      ]
     },
     {
@@ -51866,7 +52262,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1895"
+      "patchnotes.js:1901"
      ]
     },
     {
@@ -51874,7 +52270,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2122"
+      "patchnotes.js:2128"
      ]
     },
     {
@@ -51882,7 +52278,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2006"
+      "patchnotes.js:2012"
      ]
     },
     {
@@ -51890,7 +52286,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1614"
+      "patchnotes.js:1620"
      ]
     },
     {
@@ -51898,7 +52294,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2003"
+      "patchnotes.js:2009"
      ]
     },
     {
@@ -51906,7 +52302,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1927"
+      "patchnotes.js:1933"
      ]
     },
     {
@@ -51914,7 +52310,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2230"
+      "patchnotes.js:2236"
      ]
     },
     {
@@ -51922,7 +52318,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:1936"
+      "patchnotes.js:1942"
      ]
     },
     {
@@ -51930,7 +52326,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2150"
+      "patchnotes.js:2156"
      ]
     },
     {
@@ -51938,7 +52334,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2350"
+      "patchnotes.js:2356"
      ]
     },
     {
@@ -51946,7 +52342,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:274"
+      "patchnotes.js:280"
      ]
     },
     {
@@ -51954,7 +52350,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2061"
+      "patchnotes.js:2067"
      ]
     },
     {
@@ -51962,7 +52358,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:105"
+      "patchnotes.js:111"
      ]
     },
     {
@@ -51970,7 +52366,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:121"
+      "patchnotes.js:127"
      ]
     },
     {
@@ -51978,7 +52374,7 @@
      "n": 1,
      "kind": "text",
      "where": [
-      "patchnotes.js:2021"
+      "patchnotes.js:2027"
      ]
     },
     {
@@ -52518,6 +52914,22 @@
       "modal:patchnotes"
      ],
      "where": "LI"
+    },
+    {
+     "text": "Behind the scenes: a list of every bit of English still left, so the rest of the game can be translated piece by piece.",
+     "kind": "text",
+     "screens": [
+      "modal:patchnotes"
+     ],
+     "where": "LI"
+    },
+    {
+     "text": "Better Polish, step one",
+     "kind": "text",
+     "screens": [
+      "modal:patchnotes"
+     ],
+     "where": "pnt"
     },
     {
      "text": "Better tactics: rules can join conditions with AND / OR and NOT, 13 new conditions (enemy weak to fire, burning, staggered, a caster, bad weather and more), a Run away move for road fights (you skip the loot but keep going), and drag a rule's number to reorder.",
@@ -57995,6 +58407,14 @@
     },
     {
      "text": "Wolves pounce and howl, bears and trolls maul (you bleed), trolls regenerate, spiders spit venom, draugr shout you back and breathe frost, necromancers drain your life. Many humanoids carry a healing potion or two.",
+     "kind": "text",
+     "screens": [
+      "modal:patchnotes"
+     ],
+     "where": "LI"
+    },
+    {
+     "text": "Words drawn straight onto pictures (map names, fight scenes) are swapped to Polish too.",
      "kind": "text",
      "screens": [
       "modal:patchnotes"
@@ -63944,7 +64364,7 @@
  "pageErrors": [],
  "static": {
   "filesScanned": 266,
-  "literalsChecked": 21329,
-  "dataChecked": 4054
+  "literalsChecked": 21334,
+  "dataChecked": 4055
  }
 }
