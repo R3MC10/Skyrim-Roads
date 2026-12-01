@@ -61,8 +61,9 @@ for (const L of [1, 3, 4, 5]) for (const base of dun) {
   ok(P(nm) != null, "Polish for a deeper-level boss: " + nm);
 }
 // the fight log with them
-for (const [en, re] of [["Imperial escort hits 12", /^Cesarska eskorta trafia: 12$/], ["Flame atronach misses", /^Ognisty atronach: pudło$/], ["Bandit chief is staggered", /^Herszt bandytów traci równowagę$/]])
-  ok(re.test(P(en) || ""), `fight log in Polish: ${en} → ${P(en)}`);
+// (the fight-log wording itself belongs to i18n_fightlog.js and may change; here: the foe name is Polish and nothing stays English)
+for (const [en, re] of [["Imperial escort hits 12", /^Cesarska eskorta \S.*12/], ["Flame atronach misses", /^Ognisty atronach\b(?!.*misses)/], ["Bandit chief is staggered", /^Herszt bandytów\b(?!.*staggered)/]])
+  ok(re.test(P(en) || "") && P(en) !== en, `fight log in Polish: ${en} → ${P(en)}`);
 // dungeon screens, fight log endings and road lines from the batch-4 sweep
 const ICN = " ";
 for (const [en, re] of [["The draugr falls.", /^Draugr pada\.$/], ["Room 1 of 6", /^Komnata 1 z 6$/], ["Battle Cry: the Bandit chief flees in terror", /Herszt bandytów ucieka/],
