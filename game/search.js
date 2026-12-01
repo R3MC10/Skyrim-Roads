@@ -11,7 +11,7 @@ const SEARCH = (() => {
   const live = typeof document !== "undefined" && typeof document.createElement === "function" && typeof document.addEventListener === "function";
   const esc = (x) => String(x ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   /* which other modules are loaded (top-level consts aren't on window, so each needs its own typeof) */
-  const LOADED = { QUESTS: () => typeof QUESTS, WORLD: () => typeof WORLD, PERKS: () => typeof PERKS, POWERS: () => typeof POWERS, TOWNS: () => typeof TOWNS, SMITH: () => typeof SMITH,
+  const LOADED = { MENUHUB: () => typeof MENUHUB, I18N: () => typeof I18N, QUESTS: () => typeof QUESTS, WORLD: () => typeof WORLD, PERKS: () => typeof PERKS, POWERS: () => typeof POWERS, TOWNS: () => typeof TOWNS, SMITH: () => typeof SMITH,
     COOK: () => typeof COOK, EFFECTS: () => typeof EFFECTS, INGREDIENT_FX: () => typeof INGREDIENT_FX, SKILLINFO: () => typeof SKILLINFO, SPELLBOOK: () => typeof SPELLBOOK, MAGIC: () => typeof MAGIC, GATHER: () => typeof GATHER, TOMEINFO: () => typeof TOMEINFO, NAMES: () => typeof NAMES };
   const has = (n) => { try { return LOADED[n]() !== "undefined"; } catch { return false; } };
   const PER_GROUP = 5, MORE_GROUP = 30, MAX_Q = 60;
@@ -74,7 +74,7 @@ const SEARCH = (() => {
 
   // ------------------------------------------------------------ the index (built once, lazily)
   const GROUPS = [
-    ["mine", "Your items", ""], ["spell", "Spells & shouts", ""], ["perk", "Perks", "★"], ["skill", "Skills", ""], ["place", "Places", ""],
+    ["screen", "Go to", "›"], ["mine", "Your items", ""], ["spell", "Spells & shouts", ""], ["perk", "Perks", "★"], ["skill", "Skills", ""], ["place", "Places", ""],
     ["quest", "Quests", ""], ["follower", "Followers", ""], ["item", "Items in the game", ""], ["recipe", "Recipes", ""], ["setting", "Settings", ""],
   ];
   const KIND = { city: "City", town: "Town", farm: "Farm", dungeon: "Dungeon", fort: "Fort", camp: "Camp", lair: "Dragon lair", stone: "Standing stone", shrine: "Shrine", landmark: "Landmark" };
@@ -99,9 +99,12 @@ const SEARCH = (() => {
     ["Patch notes", "Help", "a:notes", "changes news version"], ["Main menu", "Help", "a:totitle", "title quit exit"],
   ];
   let IDX = null, IDXKEY = "";
-  const mk = (k, id, name, kw, extra) => ({ k, id, name, n: norm(name), w: words(name), kw: words(kw || ""), ...extra });
+  /* [menus] in Polish the Polish name of a thing is a keyword too ("kowal", "miecz"), so you can search either language */
+  const NK = { mine: "item", item: "item", spell: "spell", perk: "perk", skill: "skill", place: "place", quest: "quest", follower: "follower" };
+  const plName = (k, id, name) => { if (!has("I18N") || !NK[k]) return ""; try { if (I18N.lang() !== "pl") return ""; const p = I18N.name(NK[k], String(id).replace(/^shout:/, ""), name); return p && p !== name ? p : ""; } catch { return ""; } };
+  const mk = (k, id, name, kw, extra) => ({ k, id, name, n: norm(name), w: words(name), kw: words(`${kw || ""} ${plName(k, id, name)}`), ...extra });
   function idxKey() {
-    try { return [Object.keys(D.ITEMS).length, Object.keys(D.SPELLS).length, has("QUESTS") ? Object.keys(QUESTS.L).length : 0, has("WORLD") ? Object.keys(WORLD.places).length : 0].join("|"); } catch { return "x"; }
+    try { return [has("I18N") ? I18N.lang() : "en", Object.keys(D.ITEMS).length, Object.keys(D.SPELLS).length, has("QUESTS") ? Object.keys(QUESTS.L).length : 0, has("WORLD") ? Object.keys(WORLD.places).length : 0].join("|"); } catch { return "x"; }
   }
   function build() {
     const out = [];
@@ -133,6 +136,8 @@ const SEARCH = (() => {
     if (has("EFFECTS") && has("INGREDIENT_FX")) for (const [eff, row] of Object.entries(EFFECTS)) push(mk("recipe", "alch:" + eff, `${row[4] ? "Potion" : "Poison"} of ${eff}`, `alchemy potion poison brew mix ${eff}`, { rk: "alch", eff }));
     // settings
     SETTINGS.forEach(([label, sec, find, kw], i) => push(mk("setting", "set:" + i, label, `${sec} setting settings option ${kw}`, { sec, find })));
+    // [menus] every screen of the Menu hub (menuhub.js): "forge", "sell", "perks", "kowal"… (English and Polish words)
+    if (has("MENUHUB")) for (const f of MENUHUB.FEATURES) push(mk("screen", f.id, f.label, `${f.kw} ${f.kwpl} ${has("I18N") ? I18N.t(f.label) : ""} menu screen`, { line: f.line, boost: 14 }));
     return out;
   }
   function index() { const k = idxKey(); if (!IDX || k !== IDXKEY) { IDX = build(); IDXKEY = k; } return IDX; }
@@ -141,7 +146,17 @@ const SEARCH = (() => {
   const knownPlace = (S, n) => (S.discovered || []).includes(n) || (has("WORLD") && WORLD.places[n] && ["city", "town"].includes(WORLD.places[n][2]) && !WORLD.hidden?.has?.(n));
   const qState = (S, id) => { const v = (S.quests || {})[id]; if (!v) return null; return v.done ? "done" : "active"; };
   const countOf = (S, item) => (S.inv || []).filter((r) => r.item === item).reduce((a, r) => a + (r.qty || 1), 0);
+  /* [menus] the town you stand in, as "Go to" results (kept per town) */
+  let TH = null, THK = "";
+  function townHere() {
+    if (!has("MENUHUB")) return [];
+    const th = safe(() => ui().townHere?.(), null); if (!th) return [];
+    const k = th.l + "|" + th.sections.join(","); if (k === THK) return TH;
+    THK = k; TH = th.sections.map((sec) => { const n = String(th.names[sec] || sec).replace(/^[\uE000-\uF8FF]\s*/, ""); return mk("screen", "shop:" + sec, n, `${MENUHUB.SHOP_KW[sec] || ""} ${has("I18N") ? I18N.t(n) : ""} ${th.l}`, { line: th.desc[sec] || th.l, boost: 18, icon: MENUHUB.SHOP_IC[sec] }); });
+    return TH;
+  }
   function visible(S, e) {
+    if (e.k === "screen") return has("MENUHUB") && (e.id.startsWith("shop:") || MENUHUB.available(S, e.id));
     if (e.k === "place") return knownPlace(S, e.id);
     if (e.k === "quest") return !!qState(S, e.id);
     if (e.k === "spell" && e.shout) return has("POWERS") && (POWERS.SHOUTS[e.shout][1] || []).some((w) => POWERS.known(S, w));
@@ -169,6 +184,7 @@ const SEARCH = (() => {
     };
     for (const e of index()) consider(e);
     for (const e of mine(S)) consider(e);
+    for (const e of townHere()) consider(e);   // [menus] the places of the town you're in ("sell" → General goods)
     const groups = GROUPS.filter(([k]) => hits[k]).map(([k, label, ico]) => {
       const l = hits[k].sort((a, b) => b.s - a.s || a.e.name.localeCompare(b.e.name));
       return { k, label, ico, top: l[0].s, list: l.map((h) => h.e), n: l.length };
@@ -208,6 +224,7 @@ const SEARCH = (() => {
           if (e.rk === "cook") return `Cooking pot · ${COOK.RECIPES[e.rid][3]}`;
           { const n = alchIngredients(S, e.eff); return `Alchemy · ${n.known.length ? `${n.known.length} ingredient${n.known.length === 1 ? "" : "s"} you know` : "no known ingredients yet"}`; }
         case "setting": return `Settings · ${e.sec}`;
+        case "screen": return e.line || "";
       }
       return "";
     });
@@ -219,6 +236,7 @@ const SEARCH = (() => {
         case "item": return ICONART.item(e.id, size);
         case "spell": return e.shout ? UIART.shout(e.shout, size) : UIART.spell(e.id, size);
         case "perk": return UIART.skill(e.sk, size);
+        case "screen": return MENUHUB.svg(e.icon || MENUHUB.BY[e.id]?.icon, "srch-svg");
         case "skill": return UIART.skill(e.id, size);
         case "quest": return UIART.quest(e.id, size);
         case "follower": return UIART.follower(e.id, size);
@@ -261,7 +279,7 @@ const SEARCH = (() => {
       const r = recent();
       return `<p class="sub srch-tip">Search your pack, every item, spells, perks, skills, places you know, quests, followers, recipes and settings. Typos are fine.</p>
         ${r.length ? `<h3 class="srch-g">Recent</h3><div class="srch-chips">${r.map((x) => `<button class="chip" data-sr="re" data-q="${esc(x)}">${esc(x)}</button>`).join("")}</div>` : ""}
-        <h3 class="srch-g">Try</h3><div class="srch-chips">${["healing", "dragonbone", "fireball", "Whiterun", "one-handed", "text size"].map((x) => `<button class="chip" data-sr="re" data-q="${esc(x)}">${esc(x)}</button>`).join("")}</div>`;
+        <h3 class="srch-g">Try</h3><div class="srch-chips">${["sell", "forge", "healing", "fireball", "Whiterun", "text size"].map((x) => `<button class="chip" data-sr="re" data-q="${esc(x)}">${esc(x)}</button>`).join("")}</div>`;
     }
     if (!res) return "";
     if (!res.groups.length && !res.hint) return `<p class="sub srch-none">Nothing matches “${esc(q)}”. Try fewer letters, or another word for it.</p>`;
@@ -391,6 +409,7 @@ const SEARCH = (() => {
       case "quest": leave(); return toQuest(e.id);
       case "follower": if (S.follower?.id === e.id) { leave(); return toHero(TOWNS.FOLLOWERS[e.id][0], typeof FOLTAB !== "undefined" ? "follower" : "hero"); } break;
       case "setting": leave(); return toSetting(e.find);
+      case "screen": leave(); return MENUHUB.go(e.id);
     }
     if (q.trim()) remember(q);
     detail = e; render();
