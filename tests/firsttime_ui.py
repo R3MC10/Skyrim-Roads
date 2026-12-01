@@ -74,15 +74,15 @@ async def main():
         await pg.evaluate("""()=>{ document.querySelectorAll('#modal').forEach(m=>m.remove()); const S=window.__dbg.save(); G.setHealth(S,G.maxHealth(S)); S.dungeon=null; S.trip=null;
           S.location='Whiterun'; [S.x,S.y]=WORLD.places.Whiterun; S.location=null; G.startTrip(S,'Riverwood',WORLD.places.Riverwood.slice(0,2)); }""")
         await pg.wait_for_timeout(int(os.environ.get("FT_TRAVEL", "4000")))
-        t_enter = await pg.evaluate(NOW)
-        await cdp.send("Profiler.start")
+        # the encounter card shows (its own cost, not counted), the player reads it for a moment, then taps Fight
         await pg.evaluate("""()=>{ const S=window.__dbg.save(); const d=ENC.byId.banditToll; S.trip.status='event';
           S.trip.event={id:d.id,title:d.title,enc:true,...d.make(S,ENC.ctx(S))}; window.__dbg.openEvent(); }""")
-        await pg.wait_for_timeout(600)
-        if not await pg.query_selector("#tbf"):
-            info = await pg.evaluate("()=>[...document.querySelectorAll('#modal [data-act]')].map(b=>b.dataset.act+':'+(b.dataset.c||'')+':'+b.textContent.trim().slice(0,20))")
-            print("modal buttons:", info, flush=True)
-            await pg.click("#modal [data-act=ev][data-c=fight]")
+        await pg.wait_for_selector("#modal [data-act=ev][data-c=fight]")
+        await pg.wait_for_timeout(int(os.environ.get("FT_READ", "2500")))
+        print("warm-up:", await pg.evaluate("()=>typeof FIGHTWARM!=='undefined'?JSON.stringify(FIGHTWARM.stats()):'none'"), flush=True)
+        t_enter = await pg.evaluate(NOW)
+        await cdp.send("Profiler.start")
+        await pg.click("#modal [data-act=ev][data-c=fight]")
         try: await pg.wait_for_selector("#tbf", timeout=30000)
         except Exception:
             await pg.screenshot(path="/tmp/ft_nofight.png"); print("ERRS", errs[:6]); print("no #tbf; modal:", await pg.evaluate("()=>{const m=document.querySelector('#modal'); return m? m.innerText.slice(0,300):'no modal'}")); raise
@@ -94,7 +94,8 @@ async def main():
         etl = await pg.evaluate("(t0)=>__perf.long.filter(e=>e[0]>=t0).map(e=>[Math.round(e[0]-t0),Math.round(e[1])])", t_enter)
         print("ENTER long tasks [start,dur]:", etl)
         rows = [("enter the fight", enter, None, [])]
-        print("enter:", enter, flush=True)
+        print("enter:", enter, "t_enter", round(t_enter), flush=True)
+        print("after:", await pg.evaluate("()=>JSON.stringify({warm: typeof FIGHTWARM!=='undefined'?FIGHTWARM.stats():null, gl: typeof GLR!=='undefined'?GLR.stats():null, bs: (document.querySelector('[data-bs]')||{dataset:{}}).dataset.bs})"), flush=True)
 
         async def mytrn():   # wait until it's my turn again (foes done, mini-game closed)
             for _ in range(60):
@@ -114,7 +115,7 @@ async def main():
                 pr = (await cdp.send("Profiler.stop"))["profile"]; top = top_self(pr, 8)
             return st, await pg.evaluate(LONG, t0), top
 
-        for label, kind in ACTIONS:
+        for label, kind in ([] if os.environ.get("FT_ENTER_ONLY") else ACTIONS):
             s1, a, top = await one(kind, prof=True)
             if kind.startswith("tab:"): await pg.evaluate(DO, "back")
             s2, c, _ = await one(kind)

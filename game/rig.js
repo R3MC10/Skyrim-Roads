@@ -101,11 +101,22 @@ const PAINTRIG = (() => {
   /* [rigcohesion] the part as drawn: at the level that fits, softened and graded for the fight scene it stands in
      (riglook.js), made once per part, level and scene */
   const LOOK = () => (typeof RIGLOOK !== "undefined" ? RIGLOOK : null);
+  /* [fightwarm] plan(fn): runs fn (figures drawn offscreen) without making any missing part; returns one job per missing
+     part (shrink + bake it the way that draw needs it, in the scene light current when the job runs). fightwarm.js
+     runs the jobs a few at a time, so a fight's first frame finds them all made. */
+  let DRY = null;
+  function plan(fn) {
+    if (DRY) return [];
+    DRY = new Map();
+    try { fn(); } catch { /* a figure that can't be drawn yet: nothing to warm for it */ } finally { var jobs = [...DRY.values()]; DRY = null; }
+    return jobs;
+  }
   function pic(r, part, v, need) {
     const q = (r.Q || D.SETS[r.set].parts)[part]; let lv = 0;
     while (lv < 4 && (q.w * D.RES) / (1 << (lv + 1)) >= need * 1.15) lv++;
     const L = LOOK(); if (!L) return level(r, part, v, lv);
     const key = part + "|" + v + "|" + lv + "|" + L.key(); let c = r.cache.get(key);
+    if (!c && DRY) { if (!DRY.has(r.set + "|" + key)) DRY.set(r.set + "|" + key, () => pic(r, part, v, need)); return r.imgs[part]; }   // [fightwarm] listed, made later in small steps
     if (!c) { c = L.bake(level(r, part, v, lv), { soft: true, rim: 2.4 }); r.cache.set(key, c); }
     return c;
   }
@@ -565,6 +576,6 @@ const PAINTRIG = (() => {
      canvas's pixels at draw time; n counts draws, so a caller can tell a fresh one (null: no blade) */
   const tip = (who) => TIPS.get(who || "me") || null;
   const last = (who) => LAST.get(who || "me") || null;
-  return { setOf, geo, raceHead, tip, last, can, fight, draw, sample, warp, controls, solve, ready, wristBend, WRIST: { flex: WRIST_FLEX, ext: WRIST_EXT }, get broken() { return broken; }, reset: () => { broken = false; REC.clear(); HREC.clear(); } };
+  return { setOf, geo, raceHead, tip, last, can, fight, draw, plan, sample, warp, controls, solve, ready, wristBend, WRIST: { flex: WRIST_FLEX, ext: WRIST_EXT }, get broken() { return broken; }, reset: () => { broken = false; REC.clear(); HREC.clear(); } };
 })();
 if (typeof module !== "undefined") module.exports = PAINTRIG;
