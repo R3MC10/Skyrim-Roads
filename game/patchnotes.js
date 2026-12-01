@@ -3,6 +3,12 @@
    one-time "What's new" popup keys on. */
 const PATCHNOTES = (() => {
   const LIST = [
+    { id: "b401-treasurex", build: 401, date: "1 Dec 2026", title: "Tap the treasure X to dig", items: [
+      "The red X of a treasure map on your world map can now be tapped. It opens a card with the map's name, its hint and how far away it is.",
+      "Far away, the card has Go there, which walks you straight to the X (in a party, the leader still decides where you go). Standing on the X, it has Dig, which digs up the treasure right away. Show map reads the map's hint again.",
+      "When you arrive at the X, the game asks if you want to dig there.",
+      "In the Journal, Show on map next to a treasure map now takes you to the X itself instead of the nearby town.",
+    ] },
     { id: "b400-mgfps", build: 400, date: "1 Dec 2026", title: "Smooth fight mini-games on phones", items: [
       "The timing mini-games in fights (the sliding bar, the bow's ring, the runes, the stabs and swipes) now run smoothly on phones. Before, the fight behind them kept moving under the dark veil, so the phone had to redraw everything every frame and the mini-game stuttered. Now the fight behind holds still while you play and carries on right where it stopped once you're done.",
       "The mini-games themselves also do less work each frame, and the map under the fight screen is no longer redrawn while you fight. Nothing looks different, and your timing is graded exactly as before.",
