@@ -3,6 +3,15 @@
    one-time "What's new" popup keys on. */
 const PATCHNOTES = (() => {
   const LIST = [
+    { id: "b414-menus", build: 414, date: "1 Dec 2026", title: "One Menu for everything", items: [
+      "The Menu button (top right) now opens one big menu with everything in the game, grouped by what you want to do: You, Gear, Magic & skills, World & quests, Friends & party, Game. Every tile has a short line saying what's inside, so anything is at most two taps away.",
+      "In a town, the menu starts with every place there (inn, shops, forge, trainers…), one tap each.",
+      "A search box at the top finds anything: your items, spells, perks, places, quests, settings and screens. Type \"sell\", \"forge\" or \"kowal\" and it takes you there. Works in English and Polish. Every screen also has a magnifier and a Menu button in its header.",
+      "\"Where is…?\" answers the usual questions (where do I sell things, how do I travel…) with a Show me button.",
+      "Short pointers explain each menu the first time you open it. \"No more hints\" turns them off; Settings brings them back.",
+      "Settings fold into sections instead of one very long list, and sub-tabs on phones wrap onto a second row instead of hiding off the edge.",
+      "Fixed: some English lines showed Polish town names (\"Here in Biała Grań\").",
+    ] },
     { id: "b413-ferrand", build: 413, date: "1 Dec 2026", title: "Followers' backpacks and errands", items: [
       "Your follower now has a backpack: an extra bag next to the gear they use. Put single things, whole stacks, a selection or all your junk in it, and take it back out any time. It holds more as they level up.",
       "New Errands tab: send your follower back to the last town you were in to sell the backpack, buy a shopping list (potions, arrows, food, ingredients, materials), drop things in your house chest there, or look for a job that pays gold.",
