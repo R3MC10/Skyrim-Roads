@@ -438,7 +438,7 @@ const DGAMES = (() => {
     el.innerHTML = `<div class="lpcard" role="dialog" aria-label="${esc(INFO[c].title)}">
       <h3>${esc(INFO[c].title)}</h3><p class="lpsub">${esc(sub(s, c, o))}</p>
       <canvas id="dgc" width="300" height="200" aria-hidden="true"></canvas>
-      <p class="lphint" id="dghint">${INFO[c].hint}</p>
+      <p class="lphint" id="dghint">${(typeof I18N !== "undefined" && I18N.tr(INFO[c].hint)) || INFO[c].hint}</p>
       ${ctrls ? `<div class="lprow dgrow">${ctrls}</div>` : ""}${out ? '<p class="dglive">\uE14B Your party is watching</p>' : ""}${opt.party ? `<p class="dglive dgparty">\uE123 The whole party plays this trap (${opt.party.n || 2} of you). Fail it and it hits you.</p>` : ""}</div>`;
     document.body.appendChild(el);
     const cv = el.querySelector("#dgc");

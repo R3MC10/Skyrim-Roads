@@ -40,6 +40,7 @@ const PLACEPANEL = (() => {
         actions: [{ label: T("Walk here"), sub: T("Off the road, into the wilds"), pri: true, data: { act: "go", place: "__spot" } },
           { label: T("Pin"), sub: T("Drop a pin here to come back later"), data: { act: "spotpin" } }] };
     }
+    if (sel.startsWith("__tmap:")) return typeof TREASUREX !== "undefined" ? TREASUREX.spec(S, sel, ctx, base, glyph) : null;   // [treasure-x] the red X
     if (sel.startsWith("__pin:")) {
       const p = (S.pins || []).find((x) => "__pin:" + x.id === sel); if (!p) return null;
       return { ...base, id: sel, icon: glyph(p.icon), title: p.label, sub: `${T("Your pin")} · ${G.holdAt([p.x, p.y])}`,

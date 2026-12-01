@@ -189,7 +189,7 @@ const foesIn = (ord) => ord.filter((o) => o.side === "foe");
   const { f } = fight(); const ps = ["Beta", "Ceta", "Dita"].map((nm, i) => player("p" + (i + 2), nm)); f.allies.push(...ps);
   const ss = new TB.Session(f, { trySneak: false }); ss.remote = { ask() {}, end() {}, live: () => true, online: () => true };
   // everyone next to each other: the foe rolls last
-  ss.round = 1; f.turn = 1; INIT.state(ss).roll["foe:1"] = 1; for (const p of ps) INIT.state(ss).roll["p:" + p.pid] = 4; INIT.state(ss).roll.me = 4;
+  ss.round = 1; f.turn = 1; INIT.state(ss).roll["foe:1"] = 1; for (let k = 0; k < 8; k++) INIT.state(ss).roll["foe:f" + k] = 1;   // [foes-at-once] every foe of the field rolls on its own for (const p of ps) INIT.state(ss).roll["p:" + p.pid] = 4; INIT.state(ss).roll.me = 4;
   ss.order = INIT.build(ss, 1); ss.idx = 0; f.e.health;
   const r = ss.advance();
   const d = TB.fightState(ss);
@@ -213,12 +213,13 @@ const foesIn = (ord) => ord.filter((o) => o.side === "foe");
   ok(/data-tbx="roster"/.test(INITUI.more(ss, false)), "+N opens the whole order");
   const sh = INITUI.sheet(ss);
   ok(/data-tbx="rosterx"/.test(sh) && (sh.match(/class="inirow/g) || []).length >= ss.order.length - 1, "the sheet lists everyone");
+  ss.order = INIT.build(ss, 2); ss.idx = 0; ss.gr = null; INIT.state(ss).imm = 0;   // a fresh round: its slots still to come (the dice may have played them already)
   f.tbStunLeft = 1; ss.tidy();
   ok(/ini2[^"]* skip/.test(INITUI.strip(ss, {})) && /inicross/.test(INITUI.strip(ss, {})), "a lost turn gets a cross");
   // 16 fighters fit (8 players + followers + the foe's slots)
   const { f: f2 } = fight(); for (let i = 0; i < 7; i++) f2.allies.push(player("q" + i, "P" + i)); for (let i = 0; i < 6; i++) f2.allies.push(follower("F" + i));
   const s2 = new TB.Session(f2, { trySneak: false }); s2.begin();
-  ok(INITUI.units(s2).length <= CFG.maxFighters + 2 && INITUI.units(s2).length >= 15, "up to 16 fighters on the roster (" + INITUI.units(s2).length + ")");
+  ok(INITUI.units(s2).length <= CFG.maxFighters + 2 && INITUI.units(s2).length >= 15, "up to 20 fighters on the roster: 8 players, 6 followers, 6 foes (" + INITUI.units(s2).length + ")");
 }
 // ---------------------------------------------------------------- 7. Polish
 { const strs = ["Beta is skipped and keeps their guard up.", "Beta lost the connection and keeps their guard up.", "Whole turn order", "Shared turn", "Next round, if nothing changes", "Turn order", "Skip Beta", "Beta, Ceta are choosing…",

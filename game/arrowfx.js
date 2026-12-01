@@ -39,7 +39,7 @@ const ARROWFX = (() => {
       bcur = (i + 1) % NB;
       bx[i] = x; by[i] = y; bvx[i] = vx; bvy[i] = vy; bl[i] = bm[i] = l; bs[i] = size; bg[i] = g; bt[i] = t; bc[i] = c; ba[i] = a; bva[i] = va;
     }
-    const R = Math.random;
+    const R = (typeof VRAND==="function"?VRAND:Math.random);
     /* fire one shot. key: once per shot (a beat, or a beat + an ally's name). o: { x0, y0, x1, y1, dur (s), sp, miss, blocked, gore } */
     function fire(key, q) {
       if (key != null) { if (seen.has(key)) return false; seen.add(key); }

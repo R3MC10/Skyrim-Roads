@@ -3,6 +3,33 @@
    one-time "What's new" popup keys on. */
 const PATCHNOTES = (() => {
   const LIST = [
+    { id: "b406-plhelp", build: 406, date: "1 Dec 2026", title: "Polish: help, tips and patch notes", items: [
+      "In Polish, every patch note is now in Polish too, from the very first day up to today, along with Coming next.",
+      "The new-player guide and its questions, the \"What to do next\" ideas, first-time tips, skill pages, tooltips, spell tome notes, the Today card and phone reminders, Settings → Performance and PC update messages speak Polish, with the right endings for 1, 3 or 5 of something.",
+    ] },
+    { id: "b405-fightrng", build: 405, date: "1 Dec 2026", title: "Fights don't depend on the pictures", items: [
+      "Sparks, blood, arrows, snow, screen shake and music used to borrow the same dice the fight rolls with. So how much your phone drew (screen size, quality, frame rate) could quietly change what an enemy did next, and party members' phones or a Retry could drift apart.",
+      "Now the pictures and sounds roll their own dice. A fight plays out the same whatever is on screen, and each fight's sparks and blood look the same every time you watch it.",
+    ] },
+    { id: "b404-pluisocial", build: 404, date: "1 Dec 2026", title: "Polish: menus, party and friends", items: [
+      "In Polish, the menus, buttons, messages and empty screens now speak Polish: settings, backups, the update screen, character creation and the barber, your home and guild hall, the market stall and the Arena.",
+      "Party play is in Polish too: ready checks, votes, the loot vote, co-op dungeon runs, friends, private messages, trades by courier, clans, guild jobs, your account and achievements, with the right word endings for 1, 3 or 5 of something.",
+      "The settings buttons fit longer Polish words (like Automatycznie) without running into each other.",
+    ] },
+    { id: "b403-foesatonce", build: 403, date: "1 Dec 2026", title: "Group fights: every enemy on the field at once", items: [
+      "When you fight a group, every enemy now stands on the field from the start and takes its own turn in the turn order. No more fighting them one by one with a \"1/2 warrior\" counter: the archer shoots, the mage casts and the brute swings, each when its turn comes.",
+      "Each enemy has its own health bar, its own plan for its next move and its own status icons (stunned, frozen, burning, bleeding, afraid...). Stun one and only that one loses its turn. Tap any enemy to aim at it.",
+      "Up to 6 enemies stand on the field. A big party of 7-8 can meet more: the rest wait off to the side (\"Incoming: 2\") and run in when one falls.",
+      "Each enemy in a group is weaker on its own, so fighting two bandits alone is still fair. Thinning out a group really helps now: every one you drop is one less attack each round.",
+      "Hitting many at once matters more: area spells, shouts, runes and cloaks hit the other enemies too. Moves that hit more than one enemy show how many on their button (×3), and the enemies they'd hit light up while you hold or hover the button.",
+      "Perks: Sweep (Two-Handed) now also hits every other enemy in their front row for half. New Destruction perk Blast Radius: the other enemies your area attacks catch take 20/40% more.",
+    ] },
+    { id: "b402-treasurex", build: 402, date: "1 Dec 2026", title: "Tap the treasure X to dig", items: [
+      "The red X of a treasure map on your world map can now be tapped. It opens a card with the map's name, its hint and how far away it is.",
+      "Far away, the card has Go there, which walks you straight to the X (in a party, the leader still decides where you go). Standing on the X, it has Dig, which digs up the treasure right away. Show map reads the map's hint again.",
+      "When you arrive at the X, the game asks if you want to dig there.",
+      "In the Journal, Show on map next to a treasure map now takes you to the X itself instead of the nearby town.",
+    ] },
     { id: "b401-polishengine", build: 401, date: "1 Dec 2026", title: "Better Polish, step one", items: [
       "In Polish the game now knows its numbers: \"1 wilk\", \"3 wilki\", \"5 wilków\" instead of one form for all.",
       "A woman hero is spoken to as a woman: \"Znalazłaś\", \"Byłaś\", \"Mogłabyś\" instead of the man's form.",
