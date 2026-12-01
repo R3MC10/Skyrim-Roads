@@ -144,7 +144,11 @@ const GREET = (() => {
         [L("Between you"), kn ? (inParty(party, o.id) ? L("In your party.") : L("You know each other.")) : L("Strangers"), kn ? "good" : ""]],
       actions: acts,
       onClick: (e, b) => {
-        if (b.dataset.wg === "greet") { e.stopPropagation(); const S2 = ctx.S(); const c2 = canGreet(S2, o, ctx.livePos(), ctx.otherPos(o), ctx.party(), docs); if (c2.ok) { put(ask(S2, o)); ctx.toast?.(L("You greet the stranger. Wait for them to answer.")); } else ctx.toast?.(c2.why); return close(); }
+        if (b.dataset.wg === "greet") { e.stopPropagation(); const S2 = ctx.S(); const c2 = canGreet(S2, o, ctx.livePos(), ctx.otherPos(o), ctx.party(), docs); if (c2.ok) { put(ask(S2, o)); ctx.toast?.(L("You greet the stranger. Wait for them to answer.")); if (typeof FAKEPLAY !== "undefined" && FAKEPLAY.isFake(o.id)) setTimeout(() => {   // [fakeplay] AI travellers answer like anyone would, after a moment
+            const S3 = ctx.S(); if (!S3) return; learn(S3, o.id, o.name); put(accept({ ...S3, name: o.name }, { from: S3.id, fromName: S3.name, to: o.id, t: Math.round(nowS()) }));
+            if (typeof FAKEMEM !== "undefined") FAKEMEM.note(S3, o.id, "met");
+            const pl = typeof I18N !== "undefined" && I18N.lang() === "pl"; ctx.toast?.(`${o.name}: “${pl ? "hej! miło poznać" : "hey! nice to meet you"}”`); ctx.persist?.();
+          }, 1800 + (typeof FAKEBRAIN !== "undefined" ? Math.floor(FAKEBRAIN.U(o.id, "greet", S2.id) * 2500) : 1000)); } else ctx.toast?.(c2.why); return close(); }
         if (b.dataset.act && ctx.onAct) { ctx.onAct(e); if (b.dataset.keep == null) close(); }
       },
       onClose: (why) => { if (why === "swap" && MAPSHEET.isOpen("hero")) return; card = null; } });

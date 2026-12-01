@@ -22,7 +22,7 @@
     ["log", "Journal", '<path d="M6 3h12v18H6z"/><path d="M9 8h6M9 12h6M9 16h4"/>'],
     ["social", "Social", '<circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3.6 3-5.4 6-5.4s5.4 1.8 6 5.4"/><circle cx="17" cy="9" r="2.4"/><path d="M15.8 13.8c2.6.1 4.4 1.7 4.9 4.6"/>'],
   ];
-  let S = null, net = {}, tab = "map", selected = null, others = [], bags = [];
+  let S = null, net = {}, tab = "map", selected = null, others = [], bags = [], realOthers = [];   // realOthers: real players' cards; others = them + AI travellers (fakeplay.js)
   const TI = typeof TOMEINFO !== "undefined" ? TOMEINFO : null;   // spell tome info before you buy or read it (tomeinfo.js)
   if (TI) TI.bind(() => S);
   const tiBox = (item) => (TI ? TI.box(S, item) : "");
@@ -847,7 +847,11 @@
     Store.watch("hall", (docs) => { HALL.setDonors(docs, S); if (tab === "town") bump(); });
     Store.watch("hallchest", (docs) => { HALL.setChest(docs); if (tab === "town") bump(); });
     Store.watch("ladder", (docs) => { ladderDocs = docs; if ((tab === "log" || tab === "social")) bump(); });
-    Store.watchPlayers((ps) => { others = ps; if (typeof SIDES !== "undefined") SIDES.setCards(ps); if ((tab === "log" || tab === "social")) bump(); });
+    Store.watchPlayers((ps) => { realOthers = ps; others = typeof FAKEPLAY !== "undefined" ? fpSafe(() => FAKEPLAY.merge(ps, S), ps) : ps; if (typeof SIDES !== "undefined") SIDES.setCards(ps); if ((tab === "log" || tab === "social")) bump(); });
+    if (typeof FAKEPLAY !== "undefined") setInterval(() => {   // [fakeplay] AI travellers move on, log on and off, chat; your companion leaves; outlaws on the road
+      if (!S || (typeof document !== "undefined" && document.hidden)) return;
+      fpSafe(() => { others = FAKEPLAY.merge(realOthers, S); FAKEPLAY.tick(S, fpCtx()); onChat(chatRaw); if (tab === "social" || tab === "log") bump(); }, null);
+    }, 20000);
     Store.watchBags((b) => { bags = b; });
     Store.watch("attacks", (docs) => onAttacks(docs));
     Store.watch("parties", (docs) => {
@@ -2806,7 +2810,9 @@
   const chatUnread = () => chatDocs.filter((d) => d.from !== S?.id && d.t > chatSeen && myChannels().includes(d.ch)).length;
   function onChat(docs) {
     chatRaw = docs;
-    chatDocs = docs.filter(chatOk).sort((a, b) => a.t - b.t);
+    const mixed = typeof FAKECHAT !== "undefined" && typeof FAKEPLAY !== "undefined" && S ? fpSafe(() => { const t = G.now(), rc = FAKEPLAY.realOnline(realOthers, t);   // [fakeplay] the travellers' world chat
+      return FAKECHAT.mix(docs, FAKEPLAY.online(t, rc), t, typeof I18N !== "undefined" ? I18N.lang() : "en", (tt) => FAKEPLAY.online(tt, rc)); }, docs) : docs;
+    chatDocs = mixed.filter(chatOk).sort((a, b) => a.t - b.t);
     for (const d of chatDocs) {
       if (chatSeenIds.has(d.id)) continue;
       chatSeenIds.add(d.id);
@@ -3056,6 +3062,7 @@
   function cardOf(id) { return others.find((o) => o.id === id); }
   /* [map-panels] another hero's panel on the map: Invite, Trade, Friend (the same buttons as Social → Travellers) */
   function heroActs(o) {
+    if (typeof FAKEPLAY !== "undefined" && FAKEPLAY.isFake(o.id)) return FAKEPLAY.acts(S, o, !MP.canTarget(S, o, livePos(), otherPos(o)) || !!o.withYou);   // [fakeplay]
     if (!Store.online) return [];
     const inP = party?.members.some((m) => m.id === o.id), near = !MP.canTarget(S, o, livePos(), otherPos(o)), out = [];
     if (!inP) out.push({ label: "Invite to your party", sub: party && party.leader !== S.id ? "Only your party leader can invite" : "They'll see it under Social → Party", off: !!party && party.leader !== S.id, data: { act: "invite", id: o.id } });
@@ -3063,7 +3070,17 @@
     if (!SOCIAL.isFriend(S, o.id)) out.push({ label: "Add as a friend", sub: "See where they are and send messages", data: { act: "fadd", id: o.id } });
     return out;
   }
-  function allies() {
+  function allies() {   // [fakeplay] + an AI traveller riding with you
+    const a = allies0();
+    return typeof FAKEPLAY !== "undefined" ? [...a, ...fpSafe(() => FAKEPLAY.allies(S, livePos()), [])] : a;
+  }
+  /* [fakeplay] fakeplay.js needs a few of ui.js's hands: toasts, windows, the fight result, your allies */
+  function fpSafe(fn, dflt) { try { return fn(); } catch (e) { console.warn("fakeplay", e); return dflt; } }
+  function fpCtx(x = {}) {
+    return { ...x, toast, persist: () => persist(), render: () => { renderPanel(true); renderTabs(); }, me: () => livePos(), allies: () => allies0(),
+      message: (t, m, bad) => showMessage(t, m, bad), result: (r) => { closeModal(); showFightResult(r); }, modal: (h, cls) => openModal(h, cls || ""), close: () => closeModal() };
+  }
+  function allies0() {
     if (typeof PARTY !== "undefined") PARTY.clear();
     if (S.trip?.caravan) {   // guarding a caravan: the other guards who signed on fight with you, plus two hired swords
       const id = S.trip.caravan, mates = guardDocs.filter((g) => g.caravanId === id && g.uid !== S.id && g.status !== "left");
@@ -3101,7 +3118,7 @@
     if (Date.now() - lastAmbushCheck < 3000 || $("#modal")) return;
     lastAmbushCheck = Date.now();
     const me = [S.x, S.y], t = G.now();
-    const victim = others.find((o) => o.moving && !party?.members.some((m) => m.id === o.id) && G.pxDist(otherPos(o, t), me) <= MP.AMBUSH_PX && (o.safeUntil || 0) < t && !(S.ambushed || {})[o.id] && (typeof SIDES === "undefined" || !SIDES.canAttack(S, o, { ambush: true, party }).err));
+    const victim = others.find((o) => o.moving && !o.fp && !party?.members.some((m) => m.id === o.id) && G.pxDist(otherPos(o, t), me) <= MP.AMBUSH_PX && (o.safeUntil || 0) < t && !(S.ambushed || {})[o.id] && (typeof SIDES === "undefined" || !SIDES.canAttack(S, o, { ambush: true, party }).err));
     if (!victim) return;
     S.ambushed = { ...(S.ambushed || {}), [victim.id]: t };
     S.ambush = false;
@@ -3813,7 +3830,7 @@
     const t = G.now(), me = livePos();
     const ppl = others.filter((o) => sameMap(o) && seesHero(o, t, true)).map((o) => ({ ...o, pos: otherPos(o, t) })).map((o) => ({ ...o, d: G.pxDist(me, o.pos) })).sort((a, b) => a.d - b.d);
     const inParty = (id) => party?.members.some((m) => m.id === id);
-    const shared = Store.online;
+    const shared = Store.online || others.some((o) => o.fp);   // [fakeplay] travellers are around even in the offline game
     const partyHtml = !shared ? "" : `<div class="panel"><h2>Party${party ? ` · ${party.members.length}/${typeof PARTYPLAY !== "undefined" ? PARTYPLAY.MAX_PARTY : 8}` : ""}</h2>${party ? `${typeof DIFF !== "undefined" ? DIFF.partyLine(S, party) : ""}<p class="sub">Led by ${esc(party.leaderName)}. The leader picks where to go and asks everyone "Ready?" before setting off; everyone with them follows at the slowest member's pace. The leader handles encounters on the road, members near them fight beside them, and the spoils are shared. Dungeons grow with the party.</p>
         <div class="list">${party.members.map((m) => `<div class="item" data-tip-k="player:${esc(m.id)}"><div class="t">${esc(m.name)}${typeof AFFL !== "undefined" ? AFFL.badge(m.id === S.id ? AFFL.cardBits(S).affl : cardOf(m.id)?.affl) : ""}${m.id === party.leader ? " ⚑" : ""}${m.id === S.id ? " (you)" : ""}<span>${m.id === S.id ? "" : (() => { const c = cardOf(m.id); return c ? `${esc(G.holdAt(otherPos(c)))} · ${G.pxDist(otherPos(c), me) <= MP.NEAR_PX ? "with you" : "away"}` : "offline"; })()}</span></div>${m.id !== S.id && typeof TRADEWIN !== "undefined" && cardOf(m.id) && !MP.canTarget(S, cardOf(m.id), me, otherPos(cardOf(m.id))) ? `<button class="btn sm" data-act="ltrade" data-id="${esc(m.id)}">Trade</button>` : ""}</div>`).join("")}</div>
         <button class="btn" data-act="leaveparty" style="width:100%;margin-top:8px">${party.leader === S.id ? "Disband the party" : "Leave the party"}</button>` : '<p class="sub">You travel alone. Invite someone from the list below.</p>'}
@@ -3842,7 +3859,7 @@
       ${incoming.map((d) => `<div class="item on" style="flex-wrap:wrap"><div class="t">${esc(d.fromName)} offers ${esc(MP.describe(d))}${(d.items || []).length ? `<span class="icorow">${d.items.slice(0, 4).map((x) => ICONART.item(x.item, 26, x)).join("")}</span>` : ""}<span>${d.ask ? `for ${d.ask} gold (you have ${S.gold})` : "as a gift"}</span></div><div style="display:flex;gap:6px;width:100%"><button class="btn sm pri" data-act="tradeyes" data-id="${esc(d.id)}" ${S.gold >= d.ask ? "" : "disabled"}>Accept</button><button class="btn sm" data-act="tradeno" data-id="${esc(d.id)}">Decline</button></div></div>`).join("")}
       ${outgoing.map((d) => `<div class="item"><div class="t">To ${esc(d.toName)}: ${esc(MP.describe(d))}<span>${d.ask ? `asking ${d.ask} gold` : "gift"} · waiting</span></div><button class="btn sm" data-act="tradecancel" data-id="${esc(d.id)}">Withdraw</button></div>`).join("")}</div></div>` : "";
     const cats = [["level", "Level"], ["gold", "Gold"], ["dragons", "Dragons"], ["cleared", "Dungeons"], ["kills", "Kills"], ["arenaRating", "Arena"]];
-    const board = [...ladderDocs.filter((d) => d.id !== S.id), { ...MP.ladder(S), id: S.id }].sort((a, b) => (b[ladderCat] || 0) - (a[ladderCat] || 0) || b.level - a.level);
+    const board = [...ladderDocs.filter((d) => d.id !== S.id), ...(typeof FAKEPLAY !== "undefined" ? fpSafe(() => FAKEPLAY.ladder(), []) : []), { ...MP.ladder(S), id: S.id }].sort((a, b) => (b[ladderCat] || 0) - (a[ladderCat] || 0) || b.level - a.level);
     const myRank = board.findIndex((d) => d.id === S.id) + 1;
     const ladderHtml = shared ? `<div class="panel"><h2>Leaderboard</h2><div class="chips">${cats.map(([k, l]) => `<button class="chip ${k === ladderCat ? "on" : ""}" data-act="ladder" data-id="${k}">${l}</button>`).join("")}</div>
       <div class="list">${board.slice(0, 10).map((d, i) => `<div class="item ${d.id === S.id ? "on" : ""}"><span class="num" style="width:1.6em;color:var(--gold)">${i + 1}</span><div class="t">${esc(d.name)}${d.id === S.id ? " (you)" : ""}<span>Level ${d.level} ${esc(D.RACES[d.race]?.name || "")}</span></div><b class="num">${d[ladderCat] || 0}</b></div>`).join("")}</div>
@@ -4023,6 +4040,7 @@
     if (/^pp(ready|go|cancel|kick|catch|vote|vhide)$/.test(a) && ppUI) return void ppUI.act(b);
     if (a.startsWith("cq") && CQ) return void CQ.act(S, b, { toast, openModal, closeModal, persist, renderPanel, tally, sound: (n) => SOUND.fx(n), guide: (k) => GUIDE.mark(S, k), selectMix: (ids) => { alchSel = ids; renderPanel(true); }, alchSel: () => alchSel });   // crafting shortcuts (craftqol.js)
     const say = (m) => { toast(m); persist(); renderPanel(true); if ($("#sky")) renderMenu(); };
+    if (typeof FAKEPLAY !== "undefined" && b.dataset.id && FAKEPLAY.handles(a) && FAKEPLAY.isFake(b.dataset.id)) { SOUND.fx("click"); return void fpSafe(() => FAKEPLAY.act(S, a, b.dataset.id, fpCtx({ k: b.dataset.k }))); }   // [fakeplay] talking, travelling, trading, fighting with AI travellers
     if (a && a.startsWith("dbg") && typeof BARGAIN !== "undefined") return void BARGAIN.act(S, b, { say, show: (t, m) => { persist(); renderPanel(true); showMessage(t, m); } });   // Daedric bargains: bind, ascend, refuse, break (bargains.js)
     if (a && a.startsWith("affl") && typeof AFFL !== "undefined") return void AFFL.act(S, b, { say, show: (t, m) => { persist(); renderPanel(true); showMessage(t, m); } });   // afflictions: cures and favours; the temple rites get a popup (afflictions.js)
     if (typeof INVQOL !== "undefined" && INVQOL.onClick(b, S, { say, openModal, closeModal, stall: (id) => stalls.find((d) => d.id === id),   // inventory helpers: Keep, junk, undo sale, confirms (invqol.js)
