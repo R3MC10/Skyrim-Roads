@@ -747,8 +747,10 @@ const FIGHTART = (() => {
     const z = FITCANVAS.zoom(), lw = (e.offsetWidth || e.clientWidth || 0) * z;
     return Math.min(6, Math.max(1, (lw > 0 ? lw / W : 1) * FITCANVAS.dpr(3)));
   };
+  const VSEEDED = new WeakSet();   // [fightrng] fights whose picture dice were seeded
   function mount(el) {
     const rec = REG.get(+el.dataset.fs); if (!rec || el.firstChild) return;
+    if (typeof VRAND === "function" && rec.f && !VSEEDED.has(rec.f)) { VSEEDED.add(rec.f); VRAND.seed(VRAND.hash((rec.f.e && rec.f.e.name) || "") ^ ((rec.f.ehp0 || 0) * 977)); }   // [fightrng] its own picture dice, the same each time this fight is shown
     if (typeof FIGHTWARM !== "undefined" && FIGHTWARM.hold(el, rec, mount)) return;   // [fightwarm] what's missing for this fight is made first (a short "Preparing…" at most)
     const W = Math.max(300, Math.min(520, Math.round(el.clientWidth || 330))), Hh = Math.round(W * (rec.f.tbAspect || (rec.f.tbTall ? 0.66 : 0.46)));   // the turn-by-turn screen gets a taller stage (on a PC: the window's own shape, combat2.js)
     const rm = reduce();
@@ -919,17 +921,17 @@ const FIGHTART = (() => {
     function burst(x, y, n, type, cols, sp, life, size, grav, upward) {
       if (muteFx) return;
       n = Math.max(1, Math.round(n * pmul));
-      for (let i = 0; i < n; i++) { const a = upward ? -Math.PI / 2 + (Math.random() - 0.5) * 2.2 : Math.random() * 6.283, v = sp * (0.35 + Math.random() * 0.65);
-        spawn(type, cols[i % cols.length], x, y, Math.cos(a) * v, Math.sin(a) * v, life * (0.6 + Math.random() * 0.6), size * (0.6 + Math.random() * 0.8), grav); }
+      for (let i = 0; i < n; i++) { const a = upward ? -Math.PI / 2 + ((typeof VRAND==="function"?VRAND():Math.random()) - 0.5) * 2.2 : (typeof VRAND==="function"?VRAND():Math.random()) * 6.283, v = sp * (0.35 + (typeof VRAND==="function"?VRAND():Math.random()) * 0.65);
+        spawn(type, cols[i % cols.length], x, y, Math.cos(a) * v, Math.sin(a) * v, life * (0.6 + (typeof VRAND==="function"?VRAND():Math.random()) * 0.6), size * (0.6 + (typeof VRAND==="function"?VRAND():Math.random()) * 0.8), grav); }
     }
     // floating numbers
     const NF = 10, fxs = new Float32Array(NF), fys = new Float32Array(NF), fvx = new Float32Array(NF), fvy = new Float32Array(NF), fl = new Float32Array(NF), fsz = new Float32Array(NF), ftx = new Array(NF).fill(""), fcl = new Array(NF).fill("#fff");
     let fcur = 0;
-    const float = (x, y, txt, col, size) => { const i = fcur; fcur = (fcur + 1) % NF; fxs[i] = x; fys[i] = y; fvx[i] = (Math.random() - 0.5) * 60; fvy[i] = -85; fl[i] = 1; fsz[i] = size; ftx[i] = L(txt); fcl[i] = col; };
+    const float = (x, y, txt, col, size) => { const i = fcur; fcur = (fcur + 1) % NF; fxs[i] = x; fys[i] = y; fvx[i] = ((typeof VRAND==="function"?VRAND():Math.random()) - 0.5) * 60; fvy[i] = -85; fl[i] = 1; fsz[i] = size; ftx[i] = L(txt); fcl[i] = col; };
     // a lightning bolt (re-jagged every few frames)
     const BOLT = new Float32Array(48), FORK = new Float32Array(20); let boltOn = 0, boltX0 = 0, boltY0 = 0, boltX1 = 0, boltY1 = 0, boltC = "#c8b8ff", boltJag = 0;
-    function jag() { const n = 24; for (let i = 0; i < n; i++) { const t = i / (n - 1), off = i === 0 || i === n - 1 ? 0 : (Math.random() - 0.5) * 18 * s; BOLT[i * 2] = boltX0 + (boltX1 - boltX0) * t; BOLT[i * 2 + 1] = boltY0 + (boltY1 - boltY0) * t + off; }
-      const at = 8 + Math.floor(Math.random() * 8); let x = BOLT[at * 2], y = BOLT[at * 2 + 1]; for (let i = 0; i < 10; i++) { FORK[i * 2] = x; FORK[i * 2 + 1] = y; x += (4 + Math.random() * 6) * s; y += (Math.random() * 7 + 1) * s; } }
+    function jag() { const n = 24; for (let i = 0; i < n; i++) { const t = i / (n - 1), off = i === 0 || i === n - 1 ? 0 : ((typeof VRAND==="function"?VRAND():Math.random()) - 0.5) * 18 * s; BOLT[i * 2] = boltX0 + (boltX1 - boltX0) * t; BOLT[i * 2 + 1] = boltY0 + (boltY1 - boltY0) * t + off; }
+      const at = 8 + Math.floor((typeof VRAND==="function"?VRAND():Math.random()) * 8); let x = BOLT[at * 2], y = BOLT[at * 2 + 1]; for (let i = 0; i < 10; i++) { FORK[i * 2] = x; FORK[i * 2 + 1] = y; x += (4 + (typeof VRAND==="function"?VRAND():Math.random()) * 6) * s; y += ((typeof VRAND==="function"?VRAND():Math.random()) * 7 + 1) * s; } }
     // weapon-tip trail
     const TR = new Float32Array(26); let trOn = false, trailC = "#f4f6ff";
     /* [rigraces] the swing trail: the blade tip (x,y) and a point part way down the blade (bx,by), sampled as the blade
@@ -1010,8 +1012,8 @@ const FIGHTART = (() => {
       if (kind === "none") return;
       n = Math.max(1, Math.round(n * pmul));
       for (let i = 0; i < n; i++) {
-        const a = -Math.PI / 2 + dir * (0.4 + Math.random() * 0.9), v = (90 + Math.random() * 170) * s;
-        spawn(kind === "ash" ? 2 : 3, i % 3 ? c0 : c1, x, y, Math.cos(a) * v * (kind === "ash" ? 0.4 : 1), Math.sin(a) * v * (kind === "ash" ? 0.4 : 1), 0.5 + Math.random() * 0.4, kind === "blood" ? 1.6 + Math.random() * 1.4 : 2.2, kind === "ash" ? -10 : 420);
+        const a = -Math.PI / 2 + dir * (0.4 + (typeof VRAND==="function"?VRAND():Math.random()) * 0.9), v = (90 + (typeof VRAND==="function"?VRAND():Math.random()) * 170) * s;
+        spawn(kind === "ash" ? 2 : 3, i % 3 ? c0 : c1, x, y, Math.cos(a) * v * (kind === "ash" ? 0.4 : 1), Math.sin(a) * v * (kind === "ash" ? 0.4 : 1), 0.5 + (typeof VRAND==="function"?VRAND():Math.random()) * 0.4, kind === "blood" ? 1.6 + (typeof VRAND==="function"?VRAND():Math.random()) * 1.4 : 2.2, kind === "ash" ? -10 : 420);
       }
       if (kind === "blood") spawn(2, c1, x, y, dir * 30 * s, -10 * s, 0.6, 4, 0);   // a fine red mist
       if (kind === "oil") burst(x, y, 6, 1, COL.spark, 200 * s, 0.3, 2, 260);
@@ -1184,9 +1186,9 @@ const FIGHTART = (() => {
       { const cs = curSt(); const fire = ["#ffb347", "#ff7a2a", "#ffd27a"];
         for (const [who, st] of [["me", cs.me], ["foe", cs.foe]]) {
           const X0 = who === "me" ? hx0 : fx0, Y0 = who === "me" ? heroChest : foeChest;
-          if (st.burn && Math.random() < (rm ? 0.15 : 0.45)) spawn(0, fire[(Math.random() * 3) | 0], X0 + (Math.random() - 0.5) * 22 * s, Y0 + (Math.random() * 20 - 4) * s, (Math.random() - 0.5) * 12 * s, -60 * s, 0.6, 3, -20);
-          if (st.chill && Math.random() < (rm ? 0.08 : 0.25)) spawn(2, "#e0f4ff", X0 + (Math.random() - 0.5) * 24 * s, Y0 + 10 * s, 0, -12 * s, 0.9, 5, 0);
-          if (st.shock && Math.random() < (rm ? 0.08 : 0.25)) spawn(1, "#cfe7ff", X0 + (Math.random() - 0.5) * 20 * s, Y0 + (Math.random() - 0.5) * 20 * s, (Math.random() - 0.5) * 120 * s, (Math.random() - 0.5) * 120 * s, 0.25, 2, 0);
+          if (st.burn && (typeof VRAND==="function"?VRAND():Math.random()) < (rm ? 0.15 : 0.45)) spawn(0, fire[((typeof VRAND==="function"?VRAND():Math.random()) * 3) | 0], X0 + ((typeof VRAND==="function"?VRAND():Math.random()) - 0.5) * 22 * s, Y0 + ((typeof VRAND==="function"?VRAND():Math.random()) * 20 - 4) * s, ((typeof VRAND==="function"?VRAND():Math.random()) - 0.5) * 12 * s, -60 * s, 0.6, 3, -20);
+          if (st.chill && (typeof VRAND==="function"?VRAND():Math.random()) < (rm ? 0.08 : 0.25)) spawn(2, "#e0f4ff", X0 + ((typeof VRAND==="function"?VRAND():Math.random()) - 0.5) * 24 * s, Y0 + 10 * s, 0, -12 * s, 0.9, 5, 0);
+          if (st.shock && (typeof VRAND==="function"?VRAND():Math.random()) < (rm ? 0.08 : 0.25)) spawn(1, "#cfe7ff", X0 + ((typeof VRAND==="function"?VRAND():Math.random()) - 0.5) * 20 * s, Y0 + ((typeof VRAND==="function"?VRAND():Math.random()) - 0.5) * 20 * s, ((typeof VRAND==="function"?VRAND():Math.random()) - 0.5) * 120 * s, ((typeof VRAND==="function"?VRAND():Math.random()) - 0.5) * 120 * s, 0.25, 2, 0);
         } }
       if (GS) { if (phase === "play" && beats[bi]) GS.statusOf((f.log || [])[beats[bi].li]); GS.update(wdt); }   // [OURS] gore.js
       AFX?.tick(wdt); MFX?.tick(wdt);
@@ -1203,16 +1205,16 @@ const FIGHTART = (() => {
         // charging hands, projectiles in flight
         const own = MFX ? MFX.step(dt, b, (f.log || [])[b.li], m, u, mfxGeo(b)) : false;   // [movefx] this spell's own charge, delivery and impact
         const stTip = b.who === "me" && b.move === "staff" ? heroTipAt("staff") : null;   // [weaponfx] a staff gathers and looses its spell at its tip
-        if (!own && m.charge && u > m.charge[0] && u < m.charge[1] && Math.random() < 0.7 * pmul) { const side = b.who === "me" ? 1 : -1, P0 = side > 0 ? heroP : foeP, c = colOf(b.fx, b.el), cx = stTip ? stTip[0] : handX(side, P0), cy = stTip ? stTip[1] : handY(side); spawn(0, c[(Math.random() * c.length) | 0], cx + (Math.random() - 0.5) * (stTip ? 6 : 14) * s, cy + (Math.random() - 0.5) * (stTip ? 6 : 14) * s, 0, -20 * s, 0.4, 1.8, 0); }
+        if (!own && m.charge && u > m.charge[0] && u < m.charge[1] && (typeof VRAND==="function"?VRAND():Math.random()) < 0.7 * pmul) { const side = b.who === "me" ? 1 : -1, P0 = side > 0 ? heroP : foeP, c = colOf(b.fx, b.el), cx = stTip ? stTip[0] : handX(side, P0), cy = stTip ? stTip[1] : handY(side); spawn(0, c[((typeof VRAND==="function"?VRAND():Math.random()) * c.length) | 0], cx + ((typeof VRAND==="function"?VRAND():Math.random()) - 0.5) * (stTip ? 6 : 14) * s, cy + ((typeof VRAND==="function"?VRAND():Math.random()) - 0.5) * (stTip ? 6 : 14) * s, 0, -20 * s, 0.4, 1.8, 0); }
         if (stTip && m.proj && u >= m.proj[0] && !b.boltLog) { b.boltLog = 1; wlog({ k: "bolt", b: bi, u, who: "me", tip: true, x: stTip[0], y: stTip[1] }); }
         if (m.proj && !own) projStep(b, m, u);
         sampleTrail(b, m, u);
-        if (!own && b.who === "me" && !b.miss && b.fx === "wall" && u > 0.45) for (let i = 0; i < 3; i++) if (Math.random() < 0.9 * pmul) {   // walls and storms: columns of fire, frost or lightning
-          const cx = fx0 + (i - 1) * 16 * s, c = colOf("wall", b.el), down = b.el === "frost" && b.storm, x = cx + (Math.random() - 0.5) * 7 * s;
-          spawn(b.el === "frost" ? 3 : 0, c[(Math.random() * c.length) | 0], x, down ? groundY - 90 * s : groundY, 0, (down ? 170 : -150) * s, 0.55, 3, 0);
-          if (b.el === "frost" && Math.random() < 0.3) spawn(2, "#e0f4ff", x, groundY - 10 * s, 0, -20 * s, 0.9, 6, 0);
+        if (!own && b.who === "me" && !b.miss && b.fx === "wall" && u > 0.45) for (let i = 0; i < 3; i++) if ((typeof VRAND==="function"?VRAND():Math.random()) < 0.9 * pmul) {   // walls and storms: columns of fire, frost or lightning
+          const cx = fx0 + (i - 1) * 16 * s, c = colOf("wall", b.el), down = b.el === "frost" && b.storm, x = cx + ((typeof VRAND==="function"?VRAND():Math.random()) - 0.5) * 7 * s;
+          spawn(b.el === "frost" ? 3 : 0, c[((typeof VRAND==="function"?VRAND():Math.random()) * c.length) | 0], x, down ? groundY - 90 * s : groundY, 0, (down ? 170 : -150) * s, 0.55, 3, 0);
+          if (b.el === "frost" && (typeof VRAND==="function"?VRAND():Math.random()) < 0.3) spawn(2, "#e0f4ff", x, groundY - 10 * s, 0, -20 * s, 0.9, 6, 0);
         }
-        if (b.burn && u > 0.8 && Math.random() < 0.6 * pmul) { const c = colOf("wall", b.burn === "dust" ? "fire" : b.burn); spawn(0, c[0], fx0 + (Math.random() - 0.5) * 20 * s, foeChest + 10 * s, 0, -50 * s, 0.4, 3, 0); }
+        if (b.burn && u > 0.8 && (typeof VRAND==="function"?VRAND():Math.random()) < 0.6 * pmul) { const c = colOf("wall", b.burn === "dust" ? "fire" : b.burn); spawn(0, c[0], fx0 + ((typeof VRAND==="function"?VRAND():Math.random()) - 0.5) * 20 * s, foeChest + 10 * s, 0, -50 * s, 0.4, 3, 0); }
         while (hitIdx < m.hits.length && u >= m.hits[hitIdx]) {
           const lastHit = hitIdx === m.hits.length - 1;
           if (meleeOf(b)) { const me = b.who === "me", at = me && WFX ? WFX.anchor(heroTipAt(), foeBox(), 1) : null;   // [weaponfx] one blow per contact frame (screen tests)
@@ -1230,15 +1232,15 @@ const FIGHTART = (() => {
         phaseT += dt; fall = Math.min(1, phaseT / 0.7);
         if (deathK === "decap" && phaseT < 0.9) {   // the neck sprays as the body goes down
           const th = Math.PI / 2 * EASE.out(fall), nx = fx0 - s * NECK * Math.sin(th), ny = groundY + s * NECK * Math.cos(th);
-          if (GS) { if ((phaseT * 30 | 0) !== ((phaseT - dt) * 30 | 0)) GS.spurt(nx, ny, phaseT * 30 | 0); } else if (Math.random() < 0.9 * pmul) bloodAt(nx, ny, 1, 2, false);
+          if (GS) { if ((phaseT * 30 | 0) !== ((phaseT - dt) * 30 | 0)) GS.spurt(nx, ny, phaseT * 30 | 0); } else if ((typeof VRAND==="function"?VRAND():Math.random()) < 0.9 * pmul) bloodAt(nx, ny, 1, 2, false);
         }
-        if (deathK === "ash" && phaseT > 0.35 && phaseT < 1.2 && Math.random() < 0.8 * pmul) { const c = Math.random() < 0.5 ? "#3a3430" : "#ff7a2a"; spawn(Math.random() < 0.3 ? 0 : 2, c, fx0 + (Math.random() - 0.5) * 24 * s * fSize, groundY - Math.random() * 60 * s * fSize, (Math.random() - 0.2) * 30 * s, -40 * s, 0.9, 3, -15); }
+        if (deathK === "ash" && phaseT > 0.35 && phaseT < 1.2 && (typeof VRAND==="function"?VRAND():Math.random()) < 0.8 * pmul) { const c = (typeof VRAND==="function"?VRAND():Math.random()) < 0.5 ? "#3a3430" : "#ff7a2a"; spawn((typeof VRAND==="function"?VRAND():Math.random()) < 0.3 ? 0 : 2, c, fx0 + ((typeof VRAND==="function"?VRAND():Math.random()) - 0.5) * 24 * s * fSize, groundY - (typeof VRAND==="function"?VRAND():Math.random()) * 60 * s * fSize, ((typeof VRAND==="function"?VRAND():Math.random()) - 0.2) * 30 * s, -40 * s, 0.9, 3, -15); }
         if (deathK === "shatter" && phaseT >= 0.45 && phaseT - dt < 0.45) { burst(fx0, foeChest, 34, 3, ["#e8f8ff", "#bfe8ff", "#7fb0d8"], 260 * s, 0.9, 3.4, 380); burst(fx0, foeChest, 10, 2, ["#e0f4ff"], 60 * s, 1, 8, -10); flash = rm ? 0 : 0.25; flashC = "#e8f8ff"; shake = rm ? 0 : Math.max(shake, 5); }
-        if (deathK === "fry" && phaseT < 0.7 && Math.random() < 0.6 * pmul) spawn(1, Math.random() < 0.5 ? "#c8b8ff" : "#ffffff", fx0 + (Math.random() - 0.5) * 26 * s, foeChest + (Math.random() - 0.5) * 30 * s, (Math.random() - 0.5) * 200 * s, (Math.random() - 0.5) * 200 * s, 0.2, 2, 0);
+        if (deathK === "fry" && phaseT < 0.7 && (typeof VRAND==="function"?VRAND():Math.random()) < 0.6 * pmul) spawn(1, (typeof VRAND==="function"?VRAND():Math.random()) < 0.5 ? "#c8b8ff" : "#ffffff", fx0 + ((typeof VRAND==="function"?VRAND():Math.random()) - 0.5) * 26 * s, foeChest + ((typeof VRAND==="function"?VRAND():Math.random()) - 0.5) * 30 * s, ((typeof VRAND==="function"?VRAND():Math.random()) - 0.5) * 200 * s, ((typeof VRAND==="function"?VRAND():Math.random()) - 0.5) * 200 * s, 0.2, 2, 0);
         const lb = beats[beats.length - 1];
-        if (lb && lb.st && lb.st.soul && won && phaseT < 0.9 && Math.random() < pmul) spawn(0, "#b07aff", fx0, foeChest, (hx0 - fx0) * 1.3, -30 * s, 0.7, 3, 0);   // the soul streams into you
+        if (lb && lb.st && lb.st.soul && won && phaseT < 0.9 && (typeof VRAND==="function"?VRAND():Math.random()) < pmul) spawn(0, "#b07aff", fx0, foeChest, (hx0 - fx0) * 1.3, -30 * s, 0.7, 3, 0);   // the soul streams into you
         if (phaseT > 0.7 && phaseT - dt <= 0.7 && !rm) {   // [blood3] the body hits the ground: a low, faint puff of dust that settles fast (no discs floating up)
-          const bx = won ? fx0 : hx0; for (let i = 0, nn = Math.max(2, Math.round(8 * pmul)); i < nn; i++) { const sd = (i % 2 ? 1 : -1) * (0.4 + Math.random() * 0.6); spawn(2, COL.dust[i % 3], bx + sd * 14 * s, groundY - (1 + Math.random() * 3) * s, sd * 70 * s, -(4 + Math.random() * 8) * s, 0.45 + Math.random() * 0.2, 3.5 + Math.random() * 2, 0); }
+          const bx = won ? fx0 : hx0; for (let i = 0, nn = Math.max(2, Math.round(8 * pmul)); i < nn; i++) { const sd = (i % 2 ? 1 : -1) * (0.4 + (typeof VRAND==="function"?VRAND():Math.random()) * 0.6); spawn(2, COL.dust[i % 3], bx + sd * 14 * s, groundY - (1 + (typeof VRAND==="function"?VRAND():Math.random()) * 3) * s, sd * 70 * s, -(4 + (typeof VRAND==="function"?VRAND():Math.random()) * 8) * s, 0.45 + (typeof VRAND==="function"?VRAND():Math.random()) * 0.2, 3.5 + (typeof VRAND==="function"?VRAND():Math.random()) * 2, 0); }
           shake = Math.max(shake, 3);
         }
         if (phaseT > 1.4) { done = true; rec.played = true; phase = "end"; revealLog(1e9); ctl?.remove(); }
@@ -1271,11 +1273,11 @@ const FIGHTART = (() => {
       projX = x0 + (x1 - x0) * EASE.in(p) * 0.6 + (x1 - x0) * p * 0.4; projY = y0 + (y1 - y0) * p - Math.sin(p * Math.PI) * (type === "arrow" ? 12 : 4) * s; projType = type; projEl = el; projFx = fx; projSide = side; projP = p;
       if (b.miss && p > 0.8) projY -= (p - 0.8) * 60 * s;   // sails past
       const c = colOf(fx, el);
-      if (type === "arrow" || type === "bolt") { if (Math.random() < 0.6 * pmul) spawn(1, "#e9dcc0", projX, projY, -side * 40 * s, 0, 0.18, 1.4, 0); if (b.enchant) spawn(0, (COL[b.enchant] || COL.glow)[0], projX, projY, 0, 0, 0.3, 3, 0); }
-      else if (type === "spell") { for (let i = 0; i < 2; i++) if (Math.random() < 0.8 * pmul) spawn(el === "frost" ? 2 : 0, c[(Math.random() * c.length) | 0], projX, projY + (Math.random() - 0.5) * 6 * s, -side * (30 + Math.random() * 40) * s, (Math.random() - 0.5) * 30 * s, el === "frost" ? 0.5 : 0.35, el === "frost" ? 4 : 3, el === "fire" ? -60 : 0); }
-      else if (type === "cone") { const cc = COL[el] || COL.fire; for (let i = 0; i < 3; i++) if (Math.random() < pmul) { const a = Math.PI + (Math.random() - 0.5) * 0.5 - 0.25 * side, v = (220 + Math.random() * 120) * s; spawn(el === "frost" ? 2 : 0, cc[(Math.random() * cc.length) | 0], x0, y0, me ? -Math.cos(a) * v : Math.cos(a) * v, Math.abs(Math.sin(a)) * v * 0.6 + 50 * s, 0.6, el === "frost" ? 5 : 4, 0); } projX = -1; }
-      else if (type === "wave") { if (Math.random() < 0.9 * pmul) spawn(1, Math.random() < 0.5 ? "#ffffff" : "#d8e8ff", projX - side * 10 * s, projY + (Math.random() - 0.5) * 40 * s, side * 380 * s, 0, 0.22, 2.2, 0); }
-      else if (type === "drain") { if (Math.random() < pmul) spawn(0, COL.drain[(Math.random() * 2) | 0], x1 + (x0 - x1) * Math.random() * 0.2, y1, (x0 - x1) * 1.6, (y0 - y1) * 1.6 - 20 * s, 0.6, 3, 0); projX = -1; }
+      if (type === "arrow" || type === "bolt") { if ((typeof VRAND==="function"?VRAND():Math.random()) < 0.6 * pmul) spawn(1, "#e9dcc0", projX, projY, -side * 40 * s, 0, 0.18, 1.4, 0); if (b.enchant) spawn(0, (COL[b.enchant] || COL.glow)[0], projX, projY, 0, 0, 0.3, 3, 0); }
+      else if (type === "spell") { for (let i = 0; i < 2; i++) if ((typeof VRAND==="function"?VRAND():Math.random()) < 0.8 * pmul) spawn(el === "frost" ? 2 : 0, c[((typeof VRAND==="function"?VRAND():Math.random()) * c.length) | 0], projX, projY + ((typeof VRAND==="function"?VRAND():Math.random()) - 0.5) * 6 * s, -side * (30 + (typeof VRAND==="function"?VRAND():Math.random()) * 40) * s, ((typeof VRAND==="function"?VRAND():Math.random()) - 0.5) * 30 * s, el === "frost" ? 0.5 : 0.35, el === "frost" ? 4 : 3, el === "fire" ? -60 : 0); }
+      else if (type === "cone") { const cc = COL[el] || COL.fire; for (let i = 0; i < 3; i++) if ((typeof VRAND==="function"?VRAND():Math.random()) < pmul) { const a = Math.PI + ((typeof VRAND==="function"?VRAND():Math.random()) - 0.5) * 0.5 - 0.25 * side, v = (220 + (typeof VRAND==="function"?VRAND():Math.random()) * 120) * s; spawn(el === "frost" ? 2 : 0, cc[((typeof VRAND==="function"?VRAND():Math.random()) * cc.length) | 0], x0, y0, me ? -Math.cos(a) * v : Math.cos(a) * v, Math.abs(Math.sin(a)) * v * 0.6 + 50 * s, 0.6, el === "frost" ? 5 : 4, 0); } projX = -1; }
+      else if (type === "wave") { if ((typeof VRAND==="function"?VRAND():Math.random()) < 0.9 * pmul) spawn(1, (typeof VRAND==="function"?VRAND():Math.random()) < 0.5 ? "#ffffff" : "#d8e8ff", projX - side * 10 * s, projY + ((typeof VRAND==="function"?VRAND():Math.random()) - 0.5) * 40 * s, side * 380 * s, 0, 0.22, 2.2, 0); }
+      else if (type === "drain") { if ((typeof VRAND==="function"?VRAND():Math.random()) < pmul) spawn(0, COL.drain[((typeof VRAND==="function"?VRAND():Math.random()) * 2) | 0], x1 + (x0 - x1) * (typeof VRAND==="function"?VRAND():Math.random()) * 0.2, y1, (x0 - x1) * 1.6, (y0 - y1) * 1.6 - 20 * s, 0.6, 3, 0); projX = -1; }
     }
     let projX = -1, projY = 0, projType = "", projEl = null, projFx = null, projSide = 1, projP = 0;
 
@@ -1389,7 +1391,7 @@ const FIGHTART = (() => {
       // [fightcam] the camera (fightcam.js): its view this frame, the shake on top (Cinematic only); every layer is drawn
       // through the canvas matrix (the backdrop in rows that move at their own depth), the HUD and buttons never move
       camGeo();
-      const camK = FS ? FS.cam() : 1, sh = rm || camMode() !== "cin" ? 0 : shake * camK, shx = sh ? (Math.random() - 0.5) * sh * 2 : 0, shy = sh ? (Math.random() - 0.5) * sh * 2 : 0;
+      const camK = FS ? FS.cam() : 1, sh = rm || camMode() !== "cin" ? 0 : shake * camK, shx = sh ? ((typeof VRAND==="function"?VRAND():Math.random()) - 0.5) * sh * 2 : 0, shy = sh ? ((typeof VRAND==="function"?VRAND():Math.random()) - 0.5) * sh * 2 : 0;
       const V = cam && camMine() ? cam.view() : FC ? FC.NEUTRAL(W, Hh) : null;
       const LY = FC ? FC.layers(wg, k, V, shx, shy) : { flat: true, set: () => wg.setTransform(k, 0, 0, k, 0, 0), paint: (im, ...a) => wg.drawImage(im, ...a.slice(0, 8)), toScreen: (x, y) => [x, y], toStage: (qx, qy) => [qx / k, qy / k] };
       wg.setTransform(1, 0, 0, 1, 0, 0); wg.imageSmoothingEnabled = true;
@@ -1456,13 +1458,13 @@ const FIGHTART = (() => {
           wg.restore();
         };
         if (al2 > 0.12) late.push(["ally:" + (a.name || a.kind), drawAlly]); else { drawAlly(); zo.push("ally:" + (a.name || a.kind)); }   // [fightlook] an ally stepping out to strike is drawn over the foe it hits
-        const sp = SPARK[a.kind]; if (sp && Math.random() < (two ? 0.09 : 0.18) * pmul) spawn(sp[1], sp[0], ax + (Math.random() - 0.5) * 18 * s, ay + (sp[2] - Math.random() * 30) * s, (Math.random() - 0.5) * 14 * s, -20 * s, 0.7, 1.3, 0);   // [summonfx] small motes, never a glow over the figure
+        const sp = SPARK[a.kind]; if (sp && (typeof VRAND==="function"?VRAND():Math.random()) < (two ? 0.09 : 0.18) * pmul) spawn(sp[1], sp[0], ax + ((typeof VRAND==="function"?VRAND():Math.random()) - 0.5) * 18 * s, ay + (sp[2] - (typeof VRAND==="function"?VRAND():Math.random()) * 30) * s, ((typeof VRAND==="function"?VRAND():Math.random()) - 0.5) * 14 * s, -20 * s, 0.7, 1.3, 0);   // [summonfx] small motes, never a glow over the figure
       }
       if (two) { const named = slots.filter((a) => a.kind === "mate").length, tg = LAY && LAY.tag ? LAY.tag : { x: hx0 - 50 * s, y: groundY - 78 * s }; mateTags.push([L(`⚑ ${named ? `${named} of your party` : `${slots.length} allies`} with you`), ...LY.toScreen(tg.x, tg.y)]); }   // a big party: one label instead of a pile of names
       for (const a of flyers) {   // a dragon circles above and dives in with fire when it strikes
         const fp0 = LAY && LAY.flyers[0], cx = Math.max(band[0] + 40 * s, (fp0 ? fp0.x : hx0 - 10 * s) + Math.sin(tt * 0.5) * 30 * s) + allyLunge * (fx0 - hx0) * 0.35, cy = (fp0 ? fp0.y : groundY - 44 * s) + allyLunge * 10 * s + Math.sin(tt * 1.3) * 4 * s;
         wg.save(); wg.translate(cx, cy); wg.scale(s, s); allyFig(wg, a.kind, { lunge: allyLunge, t: tt }); wg.restore();
-        if (allyLunge > 0.3) for (let k = 0; k < 3; k++) if (Math.random() < pmul) spawn(0, ["#fff2c0", "#ffb347", "#e8653a"][k], cx + 40 * s, cy - 40 * s, (fx0 - cx) * (1.2 + Math.random() * 0.6), (groundY - 40 * s - cy) * (1.1 + Math.random() * 0.5), 0.6, 4, 0);
+        if (allyLunge > 0.3) for (let k = 0; k < 3; k++) if ((typeof VRAND==="function"?VRAND():Math.random()) < pmul) spawn(0, ["#fff2c0", "#ffb347", "#e8653a"][k], cx + 40 * s, cy - 40 * s, (fx0 - cx) * (1.2 + (typeof VRAND==="function"?VRAND():Math.random()) * 0.6), (groundY - 40 * s - cy) * (1.1 + (typeof VRAND==="function"?VRAND():Math.random()) * 0.5), 0.6, 4, 0);
         if (a.name) mateTags.push([a.name, ...LY.toScreen(cx, cy - 50 * s)]);
       }
       // your summon: the spectral wolf, a Dremora, an atronach
@@ -1473,7 +1475,7 @@ const FIGHTART = (() => {
         const sx0 = Math.min(hx0 + 34 * s, fx0 - (foeFront + 24) * s), sx = sx0 + lunge * Math.max(0, Math.min(50 * s, fx0 - (foeFront + 12) * s - sx0)), sy = groundY - (LAY ? 7 * s * (1 - lunge) : 0), ss = s * (LAY ? 0.9 + 0.1 * lunge : 1);
         const drawSum = () => { wg.save(); wg.translate(sx, sy); wg.scale(ss, ss); feetShadow(wg, 0, 16, 3.4, 0.5); allyFig(wg, sk, { lunge, t: tt }); wg.restore(); };
         if (lunge > 0.2) late.push(["summon", drawSum]); else { drawSum(); zo.push("summon"); }   // [fightlook] it bounds onto the foe: in front of it
-        const sp = SPARK[sk]; if (sp && Math.random() < 0.14 * pmul) spawn(sp[1], sp[0], sx + (Math.random() - 0.5) * 16 * s, groundY + (sp[2] - Math.random() * 30) * s, (Math.random() - 0.5) * 12 * s, -24 * s, 0.6, 1.1, 0);   // [summonfx] a few small motes
+        const sp = SPARK[sk]; if (sp && (typeof VRAND==="function"?VRAND():Math.random()) < 0.14 * pmul) spawn(sp[1], sp[0], sx + ((typeof VRAND==="function"?VRAND():Math.random()) - 0.5) * 16 * s, groundY + (sp[2] - (typeof VRAND==="function"?VRAND():Math.random()) * 30) * s, ((typeof VRAND==="function"?VRAND():Math.random()) - 0.5) * 12 * s, -24 * s, 0.6, 1.1, 0);   // [summonfx] a few small motes
       }
       // you
       const over = phase !== "play" && phase !== "idle";   // "idle": one turn of a turn-by-turn fight has played, both still stand
@@ -1538,7 +1540,7 @@ const FIGHTART = (() => {
             wg.beginPath(); wg.moveTo(...at(q0, half)); wg.lineTo(...at(0.9, half * 0.55)); wg.lineTo(...at(1, 0)); wg.lineTo(...at(0.9, -half * 0.55)); wg.lineTo(...at(q0, -half)); wg.stroke();
           }
           wg.restore();
-          if (!heroRig && Math.random() < 0.16 * pmul) { const q = 0.5 + Math.random() * 0.5, [x, y] = at(q, 0); spawn(c === GL.shock ? 1 : 4, col, x, y, (Math.random() - 0.5) * 12 * s, (c === GL.frost ? 10 : -16) * s, 0.55, 1.1, 0); }
+          if (!heroRig && (typeof VRAND==="function"?VRAND():Math.random()) < 0.16 * pmul) { const q = 0.5 + (typeof VRAND==="function"?VRAND():Math.random()) * 0.5, [x, y] = at(q, 0); spawn(c === GL.shock ? 1 : 4, col, x, y, ((typeof VRAND==="function"?VRAND():Math.random()) - 0.5) * 12 * s, (c === GL.frost ? 10 : -16) * s, 0.55, 1.1, 0); }
         }
       }
       if (b && b.drain && b.who === "me" && typeof BEASTART !== "undefined") BEASTART.drain(wg, hx0 + 24 * s, heroChest - 8 * s, fx0, foeChest, u, tt);   // a Vampire Lord's drain
@@ -1567,7 +1569,7 @@ const FIGHTART = (() => {
       } else if (dk === "shatter") {   // frozen solid, then it shatters into ice
         const p = Math.min(1, dT / 0.35); wg.filter = `brightness(${1 + 0.35 * p}) saturate(${1 - 0.6 * p}) hue-rotate(${170 * p}deg) contrast(${1 - 0.15 * p})`; if (dT >= 0.45) wg.globalAlpha = 0;
         if (dT >= 0.45) { wg.save(); wg.filter = "none"; wg.globalAlpha = 0.9; wg.fillStyle = "#cfeaff"; for (let i = 0; i < 6; i++) { const x = (i - 2.5) * 6 * fSize; wg.beginPath(); wg.moveTo(x - 3, 0); wg.lineTo(x + 1, -4 - (i % 3) * 2); wg.lineTo(x + 4, 0); wg.fill(); } wg.restore(); }
-      } else if (dk === "fry") wg.filter = `brightness(${dT < 0.7 ? 0.5 + Math.random() * 1.2 : 0.45})`;   // lightning: it jerks and flickers, then lies scorched
+      } else if (dk === "fry") wg.filter = `brightness(${dT < 0.7 ? 0.5 + (typeof VRAND==="function"?VRAND():Math.random()) * 1.2 : 0.45})`;   // lightning: it jerks and flickers, then lies scorched
       if (dk === "launch") { const l = EASE.out(Math.min(1, dT / 0.6)); wg.translate(-26 * l, -Math.sin(l * Math.PI) * 16); }   // hammered (or Shouted) off its feet
       if (foeDown && dk !== "ash" && dk !== "shatter") {
         if (["wisp", "atronach"].includes(foeK)) wg.globalAlpha = 1 - 0.75 * fallE;   // spirits fade away
@@ -1652,7 +1654,7 @@ const FIGHTART = (() => {
       // at-foe spells: sun beam, walls and storms, illusions
       if (b && b.who === "me" && !b.miss && !mOwn) {
         if (b.fx === "sun" && u > 0.4 && u < 0.8) { const a = Math.sin((u - 0.4) / 0.4 * Math.PI); wg.save(); additive(); wg.globalAlpha = 0.7 * a; const gr = sunGrad(); wg.fillStyle = gr; wg.translate(fx0, 0); wg.fillRect(-18 * s * a, 0, 36 * s * a, groundY); wg.restore(); }
-        if (b.fx === "wall" && b.el === "shock" && u > 0.5 && Math.random() < 0.3) { boltOn = 1; boltX0 = fx0 + (Math.random() - 0.5) * 30 * s; boltX1 = boltX0; boltY0 = groundY - 100 * s; boltY1 = groundY; boltC = "#c8b8ff"; jag(); }
+        if (b.fx === "wall" && b.el === "shock" && u > 0.5 && (typeof VRAND==="function"?VRAND():Math.random()) < 0.3) { boltOn = 1; boltX0 = fx0 + ((typeof VRAND==="function"?VRAND():Math.random()) - 0.5) * 30 * s; boltX1 = boltX0; boltY0 = groundY - 100 * s; boltY1 = groundY; boltC = "#c8b8ff"; jag(); }
         if (b.fx === "turn" && u > 0.4 && u < 0.9) rays(hx0, heroChest, (u - 0.4) / 0.5);
       }
       if (RL) RL.scene(null);   // figures drawn anywhere else (character screens) stay ungraded
@@ -1800,7 +1802,7 @@ const FIGHTART = (() => {
     }
     function crackle(x, y, c, tt) {
       wg.save(); additive(); wg.strokeStyle = c; wg.lineWidth = Math.max(1, 1.4 * s); wg.globalAlpha = 0.8;
-      for (let i = 0; i < 4; i++) { const an = tt * 7 + i * 1.6, r = 18 * s; let ax = x + Math.cos(an) * r, ay = y + Math.sin(an) * r * 1.4; wg.beginPath(); wg.moveTo(ax, ay); for (let j = 0; j < 3; j++) { ax += (Math.random() - 0.5) * 10 * s; ay += (Math.random() - 0.5) * 10 * s; wg.lineTo(ax, ay); } wg.stroke(); }
+      for (let i = 0; i < 4; i++) { const an = tt * 7 + i * 1.6, r = 18 * s; let ax = x + Math.cos(an) * r, ay = y + Math.sin(an) * r * 1.4; wg.beginPath(); wg.moveTo(ax, ay); for (let j = 0; j < 3; j++) { ax += ((typeof VRAND==="function"?VRAND():Math.random()) - 0.5) * 10 * s; ay += ((typeof VRAND==="function"?VRAND():Math.random()) - 0.5) * 10 * s; wg.lineTo(ax, ay); } wg.stroke(); }
       wg.restore();
     }
     function swirl(x, y, c, tt) {
@@ -1874,7 +1876,7 @@ x - 0.5, y - 0.5, bw + 1, bh + 1);
     }
     /* [OURS] a finished scene with a painted backdrop keeps its torches flickering and banners moving (12 frames a second,
        only the newest two scenes, only while on screen); with reduced motion it just redraws once the pictures arrive */
-    let idleT = 0, idleDrawn = false, seen = true, seenIO = null;
+    let idleT = 0, idleDrawn = false, idleOk = false, seen = true, seenIO = null;
     try { (seenIO = new IntersectionObserver((es) => { seen = es[es.length - 1].isIntersecting; })).observe(cv); } catch { /* old browsers: always drawn */ }
     function idleArt() {
       const bs = !!rec.art && typeof BSCENE !== "undefined", rigLive = !!RIG && !rm && (phase === "idle" || !won);   // [OURS] a standing foe keeps breathing (or gloating) between turns
@@ -1886,9 +1888,13 @@ x - 0.5, y - 0.5, bw + 1, bh + 1);
         // [perf] a scene scrolled away or covered by a closed panel is not redrawn (it checks again a few times a second)
         if (!seen) { idleT = setTimeout(tick, 300); return; }
         if (HELD()) { idleT = -1; FIGHTHOLD.onRelease(() => { if (idleT === -1) idleT = IDLE.has(tick) ? setTimeout(tick, 16) : 0; }); return; }   // [mgfps] a minigame is up: the picture holds (breathing, torches) until it closes
-        if (!MANUAL && !(typeof document !== "undefined" && document.hidden) && ok && (!rm || !idleDrawn)) { draw(performance.now()); idleDrawn = true; }
-        if ((!bs || (ok && (rm || !BSCENE.animated(rec.art))) || (!ok && BSCENE.failed(rec.art))) && !rigLive) { IDLE.delete(tick); return; }
-        idleT = setTimeout(tick, ok ? (rigLive ? (typeof PERFMODE !== "undefined" ? PERFMODE.gap(50) : 50) : 83) : 300);   // Battery saver (player's choice) slows it a little
+        // [fight-stuck] the fighters keep breathing even while the painted backdrop is still on its way (or never comes:
+        // pictures off, a slow phone, a file that failed): draw() shows the drawn backdrop meanwhile. Before, nothing was
+        // drawn until every picture of the scene had arrived, so the whole fight sat frozen ("time stops").
+        const gone = bs && !ok && BSCENE.failed(rec.art);
+        if (!MANUAL && !(typeof document !== "undefined" && document.hidden) && (rigLive || ok || gone) && (!rm || !idleDrawn || (ok && !idleOk))) { draw(performance.now()); idleDrawn = true; if (ok) idleOk = true; }
+        if ((!bs || (ok && (rm || !BSCENE.animated(rec.art))) || gone) && !rigLive) { IDLE.delete(tick); return; }
+        idleT = setTimeout(tick, rigLive ? (typeof PERFMODE !== "undefined" ? PERFMODE.gap(50) : 50) : ok ? 83 : 300);   // Battery saver (player's choice) slows it a little
       };
       IDLE.add(tick); while (IDLE.size > 2) IDLE.delete(IDLE.values().next().value);
       idleT = setTimeout(tick, 83);

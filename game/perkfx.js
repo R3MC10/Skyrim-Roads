@@ -19,7 +19,7 @@ const PFX = (() => {
     [S1, "duelist", "Duelist", 1, [80], ["bladesman", "bone_breaker", "hack_and_slash"], "One-handed hits do 15% more damage to people, and you parry: 10% less damage from their blows. Your timing ring's bright zone is 30% wider. [OURS]", [["out", 0.15, { sk: S1, tag: ["humanoid"] }], ["in", -0.1, { sk: S1, tag: ["humanoid"] }], ["timing", 0.3, {}]]],
     // ---------------------------------------------------------------- Two-Handed (7 → 11)
     [S2, "great_critical_charge", "Great Critical Charge", 1, [50], ["champions_stance"], "Your first two-handed strike in a fight does 50% more damage, and you leap at a flying dragon: your blows lose only 20% instead of 40%. [Skyrim]", [["out", 0.5, { sk: S2, first: 1 }], ["leap", 1, {}]]],
-    [S2, "sweep", "Sweep", 1, [70], ["great_critical_charge"], "Two-handed power attacks swing wide: +15% damage and a 20% chance to stagger. [Skyrim: sideways power attacks hit everyone in front]", [["out", 0.15, { sk: S2, power: 1 }], ["stag", 0.2, { sk: S2, power: 1 }]]],
+    [S2, "sweep", "Sweep", 1, [70], ["great_critical_charge"], "Two-handed power attacks swing wide: +15% damage and a 20% chance to stagger, and in a group fight the blow also hits every other foe in their front row for half. [Skyrim: sideways power attacks hit everyone in front]", [["out", 0.15, { sk: S2, power: 1 }], ["stag", 0.2, { sk: S2, power: 1 }], ["sweep", 0.5, {}]]],
     [S2, "brute_force", "Brute Force", 1, [40], ["barbarian"], "Two-handed hits ignore 25% of armor and do 10% more to tough foes, bosses and dragons. Your timing ring's bright zone is 30% wider. [OURS]", [["pierce", 0.25, { sk: S2 }], ["out", 0.1, { sk: S2, tough: 1 }], ["timing", 0.3, {}]]],
     [S2, "headsman", "Headsman", 2, [40, 70], ["brute_force"], "Two-handed blows do 15% more damage to a foe below a quarter of its health (30% at rank 2): finish them, and maybe take their head. [OURS]", [["out", [0.15, 0.3], { sk: S2, foeBelow: 0.25 }]]],
     [S2, "unstoppable", "Unstoppable", 1, [90], ["devastating_blow"], "With a two-hander, you take 15% less damage while above half health. [OURS]", [["in", -0.15, { sk: S2, hpAbove: 50 }]]],
@@ -193,7 +193,7 @@ const PFX = (() => {
     [ "Alchemy", "angler", "Angler", 2, [15, 40], ["alchemist"], "Fishing: the safe band on the tension meter is 20/40% wider, and fish tire 15/30% faster. [OURS, gathering]", [["fishband", [0.2, 0.4], {}], ["fishtire", [0.15, 0.3], {}]]],
     [ "Alchemy", "line_sense", "Line Sense", 1, [30], ["angler"], "Fishing: you feel the bite. You have half again as long to hook it, and a slack line takes longer to lose the fish. [OURS, gathering]", [["fishbite", 0.5, {}], ["fishslack", 0.5, {}]]],
     [ "Alchemy", "deep_waters", "Deep Waters", 1, [50], ["line_sense", "forager"], "Fishing: rare fish bite twice as often, and cleaning a catch gives roe, pearls and eggs for alchemy more often. [OURS, gathering]", [["fishrare", 1, {}], ["fishgut", 0.5, {}]]],
-    [ "Smithing", "prospector", "Prospector", 1, [30], ["steel_smithing"], "Mining: you spot every vein in the rock, gems turn up more often, and you get 2 more swings. [OURS]", [["prospect", 1, {}], ["mineswing", 2, {}], ["gemfind", 0.1, {}]]],
+    [ "Smithing", "prospector", "Prospector", 1, [30], ["steel_smithing"], "Mining: you spot every vein in the rock, gems turn up more often, and you get 2 more swings. Ore veins out in the wild give one more ore. [OURS]", [["prospect", 1, {}], ["mineswing", 2, {}], ["gemfind", 0.1, {}]]],
     [ "Smithing", "orcish_smithing", "Orcish Smithing", 1, [50], ["dwarven_smithing"], "Improving weapons and armor adds 1 more. [Skyrim: Orcish gear, improve twice as much]", [["temper", 1, {}]]],
     [ "Smithing", "ebony_smithing", "Ebony Smithing", 1, [80], ["orcish_smithing"], "Improving adds another 1. [Skyrim]", [["temper", 1, {}]]],
     [ "Smithing", "daedric_smithing", "Daedric Smithing", 1, [90], ["ebony_smithing"], "Improving adds another 1. [Skyrim]", [["temper", 1, {}]]],
@@ -225,7 +225,7 @@ const PFX = (() => {
     [ "Alchemy", "wildcrafter", "Wildcrafter", 1, [50], ["forager"], "Picked patches grow back twice as fast, and rare finds (Nirnroot, pearls, glowing fungi) turn up when you forage. [OURS, gathering]", [["regrow", 0.5, {}], ["grare", 1, {}]]],
     // hands-on harvesting (harvest.js, harvestgame.js)
     [ "Alchemy", "herbalists_eye", "Herbalist's Eye", 1, [30], ["forager"], "When you harvest by hand, perfect and glowing specimens turn up half again as often. [OURS, gathering]", [["hrare", 0.5, {}]]],
-    [ "Alchemy", "sure_hands", "Sure Hands", 1, [35], ["forager"], "Hand harvesting is easier and quicker: wider sweet spots, less work, a second more on the clock, and Quick Gather opens after two harvests instead of three. [OURS, gathering]", [["hfast", 1, {}]]],
+    [ "Alchemy", "sure_hands", "Sure Hands", 1, [35], ["forager"], "Hand harvesting is easier and quicker: wider sweet spots, less work, a second more on the clock, and Quick Gather opens after two harvests instead of three. With gathering mini-games skipped, one pick in four comes out perfect. [OURS, gathering]", [["hfast", 1, {}]]],
     [ "Alchemy", "anatomist", "Anatomist", 1, [40], ["forager"], "Beasts you kill give one extra part 30% of the time. [OURS, gathering]", [["hparts", 0.3, {}]]],
     [ "Alchemy", "master_gardener", "Master Gardener", 1, [75], ["green_thumb"], "Every garden bed gives one more ingredient each harvest. [OURS, gathering]", [["hgarden", 1, {}]]],
     [ "Alchemy", "quick_draught", "Quick Draught", 2, [25, 50], ["physician"], "Restore Health, Magicka and Stamina potions work faster: everything comes in one round sooner per rank (a second sooner on the road), never in under two, and 5% more lands the moment you drink. [OURS]", [["potfast", 1, {}]]],
@@ -380,6 +380,7 @@ const PFX = (() => {
     [ "Two-Handed", "heavy_momentum", "Heavy Momentum", 1, [30], ["barbarian"], "Once a fight, a power attack costs only 1 AP instead of 2. [OURS]", [["tbpa1", 1, {}]]],
     [ "One-Handed", "flowing_strikes", "Flowing Strikes", 1, [30], ["armsman"], "Once a fight, a power attack (or a two-blade flurry) costs only 1 AP instead of 2. [OURS]", [["tbpa1", 1, {}]]],
     [ "Archery", "quick_draw", "Quick Draw", 1, [30], ["overdraw"], "Once a fight, a fully drawn aimed shot costs only 1 AP instead of 2. [OURS]", [["tbpa1", 1, {}]]],
+    [ "Destruction", "blast_radius", "Blast Radius", 2, [35, 65], ["apprentice_destruction"], "In a group fight, the other foes your area spells, shouts, runes and cloaks catch take 20/40% more. [OURS]", [["splash", [0.2, 0.4], {}]]],
     [ "Destruction", "spell_weaving", "Spell Weaving", 1, [40], ["apprentice_destruction"], "Once a fight, a big spell (Adept or higher, or a dual cast) costs only 1 AP instead of 2. [OURS]", [["tbsp1", 1, {}]]],
     [ "Restoration", "swift_mending", "Swift Mending", 1, [40], ["novice_restoration"], "Once a fight, a big spell (Adept or higher, or a dual cast) costs only 1 AP instead of 2. [OURS]", [["tbsp1", 1, {}]]],
     [ "Blocking", "steady_guard", "Steady Guard", 1, [30], ["shield_wall"], "Every AP you don't spend on your turn gives 5% more guard (up to 10% more, so 40% at most). [OURS]", [["tbguard", 1, {}]]],
@@ -388,6 +389,8 @@ const PFX = (() => {
     [ "Two-Handed", "sweeping_reach", "Sweeping Reach", 1, [40], ["barbarian"], "Once a fight, a melee move reaches a foe in the back row even while their front row stands. [OURS]", [["rowreach", 1, {}]]],
     [ "Blocking", "spell_breaker", "Spellbreaker", 1, [40], ["shield_wall"], "When you break a foe's channelled spell (a bash, a shock spell, a stun or a stagger), it also staggers. [OURS]", [["rowint", 1, {}]]],
     [ "Archery", "through_the_gap", "Through the Gap", 1, [40], ["overdraw"], "Your arrows and direct spells slip past a Shieldwarden's Cover: they always hit the foe you aim at. [OURS]", [["nocover", 1, {}]]],
+    // [errands] your follower's backpack and errands (followerrand.js)
+    [ "Mercantile", "trusted_agent", "Trusted Agent", 1, [30], ["haggling"], "Your follower runs errands 25% quicker and gets 10% better prices when they sell or shop for you. [OURS]", [["errand", 0.25, {}], ["errandprice", 0.1, {}]]],
     [ "Smithing", "cm_mark", "Master's Mark", 1, [35], ["steel_smithing"], "Towns trust your maker's mark: orders for crafted goods you finish give the company half again the materials, and a better chance of an extra item. [OURS]", [["cmcraft", 0.5, {}]]],
   ];
   const FX = {};

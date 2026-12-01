@@ -29,7 +29,7 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     // patch note
     "Reset your perks at a shrine": "Reset atutów przy kapliczce",
     "Want a different build? Kneel at any wayside shrine, or visit the temple in Whiterun, Riften, Solitude, Markarth, Windhelm or Falkreath (Area tab → Services), and reset your perks.":
-      "Chcesz inaczej rozwinąć postać? Uklęknij przy dowolnej kapliczce przy drodze albo odwiedź świątynię w Whiterun, Riften, Solitude, Markarth, Windhelm lub Falkreath (zakładka Okolica → Usługi) i zresetuj atuty.",
+      "Chcesz inaczej rozwinąć postać? Uklęknij przy dowolnej kapliczce przy drodze albo odwiedź świątynię w Białej Grani, Pękninie, Samotni, Markarcie, Wichrowym Tronie lub Falkrecie (zakładka Okolica → Usługi) i zresetuj atuty.",
     "Every perk point comes back, and so does every Health, Magicka or Stamina choice. Your skills and level stay.": "Wraca każdy punkt atutu i każdy wybór Zdrowia, Magii albo Wytrzymałości. Umiejętności i poziom zostają.",
     "Your first reset is free. After that it costs gold from level 5: about one or two jobs' pay, more at higher levels, and a little more each time you reset in the same week (it settles down again after a week).":
       "Pierwszy reset jest za darmo. Potem kosztuje złoto od poziomu 5: tyle, co jedno albo dwa zlecenia, więcej na wyższych poziomach, i trochę więcej za każdy reset w tym samym tygodniu (po tygodniu cena wraca).",

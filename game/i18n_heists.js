@@ -37,8 +37,8 @@
     "Go in": "Wchodzimy", "Tonight's the night": "To ta noc", "Not tonight": "Nie dziś", "Walk away, nothing lost": "Odejdź, nic nie tracisz",
     // doors
     "always works, but people may talk": "zawsze działa, ale ludzie mogą gadać", "Show forged papers": "Pokaż fałszywe dokumenty",
-    "Speechcraft": "Elokwencja", "uses one set": "zużywa jeden komplet", "Slip past unseen": "Przemknij niezauważony",
-    "Sneak or Illusion": "Skradanie się lub Iluzja", "drinks a Draught of Shadows": "wypija Wywar cieni", "needs the draught or the spell": "potrzebny wywar albo zaklęcie",
+    "Speechcraft": "Retoryka", "uses one set": "zużywa jeden komplet", "Slip past unseen": "Przemknij niezauważony",
+    "Sneak or Illusion": "Skradanie lub Iluzja", "drinks a Draught of Shadows": "wypija Wywar cieni", "needs the draught or the spell": "potrzebny wywar albo zaklęcie",
     "Pick the lock": "Otwórz zamek wytrychem", "Force your way in": "Wedrzyj się siłą", "Break the door down": "Wyważ drzwi",
     "Fight the house guard": "Walcz ze strażnikiem domu", "they'll know someone was here": "będą wiedzieć, że ktoś tu był",
     "Loud": "Głośno", "the whole house may hear": "cały dom może usłyszeć", "Back out": "Wycofaj się",
@@ -48,7 +48,7 @@
     "Leave a false trail": "Zostaw fałszywy trop", "Less loot, but the guards will look elsewhere": "Mniej łupów, ale straż będzie szukać gdzie indziej",
     // escape
     "Walk out calmly": "Wyjdź spokojnie", "hard with the alarm up": "trudne przy podniesionym alarmie", "Over the rooftops": "Po dachach",
-    "Acrobatics or Athletics": "Akrobatyka lub Atletyka", "Down through the sewers": "Przez kanały", "Sneak": "Skradanie się",
+    "Acrobatics or Athletics": "Akrobatyka lub Atletyka", "Down through the sewers": "Przez kanały", "Sneak": "Skradanie",
     "you'll drop some of the loot": "zgubisz część łupów", "Fight your way out": "Przebij się walką", "Fight the guards": "Walcz ze strażą",
     "only when they're on to you": "tylko gdy już cię ścigają",
     // what happens
@@ -96,11 +96,11 @@
     // ---- patch note
     "Heists in the big cities": "Skoki w wielkich miastach",
     "Every big city has a rich house to rob: Olfrid Battle-Born in Whiterun, the Shatter-Shields in Windhelm, Thane Erikur in Solitude, the Silver-Bloods in Markarth and Maven Black-Briar in Riften. Find it in town under Work & jobs.":
-      "Każde wielkie miasto ma bogaty dom do okradzenia: Olfrid Battle-Born w Whiterun, Shatter-Shieldowie w Windhelm, tan Erikur w Solitude, Srebrnokrwiści w Markarth i Maven Black-Briar w Riften. Znajdziesz go w mieście w dziale Praca i zlecenia.",
+      "Każde wielkie miasto ma bogaty dom do okradzenia: Olfrid Battle-Born w Białej Grani, Shatter-Shieldowie w Wichrowym Tronie, tan Erikur w Samotni, Srebrnokrwiści w Markarcie i Maven Black-Briar w Pękninie. Znajdziesz go w mieście w dziale Praca i zlecenia.",
     "Plan it, get in, get past the locked door, grab the prize and get out. Case the house first, and buy forged papers or a Draught of Shadows if you like.":
       "Zaplanuj, wejdź, pokonaj zamknięte drzwi, zgarnij łup i uciekaj. Najpierw obejrzyj dom i, jeśli chcesz, kup fałszywe dokumenty albo Wywar cieni.",
     "Every door can be passed five ways: a bribe always works but people may talk, forged papers need a silver tongue, going unseen needs Sneak or Illusion, the lock is the lockpicking game on a door, and force works but the house will know.":
-      "Każde drzwi można pokonać na pięć sposobów: łapówka zawsze działa, ale ludzie mogą gadać, fałszywe dokumenty wymagają gadanego, przemknięcie wymaga Skradania się lub Iluzji, zamek to minigra otwierania zamków na drzwiach, a siła działa, ale dom się dowie.",
+      "Każde drzwi można pokonać na pięć sposobów: łapówka zawsze działa, ale ludzie mogą gadać, fałszywe dokumenty wymagają gadanego, przemknięcie wymaga Skradania lub Iluzji, zamek to minigra otwierania zamków na drzwiach, a siła działa, ale dom się dowie.",
     "A failed try makes the house suspicious. Too much and the alarm goes up, and it's straight to the escape: walk out calmly, over the rooftops, through the sewers, or fight your way out.":
       "Nieudana próba budzi podejrzenia domu. Za dużo, a podniesie się alarm i od razu trzeba uciekać: spokojnie wyjść, po dachach, przez kanały albo przebić się walką.",
     "Seen or caught means a bounty in that hold, and if you're caught the guards take the loot back. Bribes, forgeries and theft make the hold more crooked, and the fence takes a cut of the goods.":
@@ -108,7 +108,7 @@
     "In a party every step is put to a vote (most votes win, a tie goes to the leader), the gold is split evenly and the party votes on who gets the prize.":
       "W drużynie każdy krok idzie pod głosowanie (wygrywa większość, przy remisie decyduje przywódca), złoto dzieli się po równo, a drużyna głosuje, kto dostaje łup.",
     "New perks: Locksmith (Lockpicking), Infiltrator (Sneak) and Escape Artist (Acrobatics). The Fence perk now also makes the fence take less on a heist.":
-      "Nowe atuty: Ślusarz (Otwieranie zamków), Infiltrator (Skradanie się) i Mistrz ucieczek (Akrobatyka). Atut Paser sprawia teraz także, że paser bierze mniej podczas skoku.",
+      "Nowe atuty: Ślusarz (Otwieranie zamków), Infiltrator (Skradanie) i Mistrz ucieczek (Akrobatyka). Atut Paser sprawia teraz także, że paser bierze mniej podczas skoku.",
     "Heists are off the Coming next list.": "Skoki zniknęły z listy „Wkrótce”.",
   };
   for (const [k, v] of Object.entries(PL)) if (!(k in I18N_STORY.ex)) I18N_STORY.ex[k] = v;

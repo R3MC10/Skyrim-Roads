@@ -141,11 +141,12 @@ if (!process.env.SIMONLY) {
   f.sp = 9999; ss.act("bash"); ok(ss.ev[ss.ev.length - 1].text.includes("no stun"), "no stun-locking right after a stun");
   f.sp = 0; ok(!ss.canAfford("bash"), "no stamina, no bash");
   const hp0 = f.hp; let foeLines = []; g = 0;
-  while (!foeLines.length && !ss.done && g++ < 30) {   // end turns until the foe's turn comes (you may go first next round)
+  const stunTxt = (t) => /stunned/.test(t);
+  while (!foeLines.some(stunTxt) && !(ss.field ? false : foeLines.length) && !ss.done && g++ < 30) {   // end turns until the foe's turn comes ([foes-at-once] in a group: the stunned one's own turn)
     const n = ss.ev.length;
     if (ss.cur?.id === "me") ss.act("end");
     ss.advance(); foeLines.push(...ss.ev.slice(n).filter((e) => e.kind === "foe").map((e) => e.text)); }
-  ok(/stunned/.test(foeLines[0] || ""), "the stunned foe loses its turn: " + foeLines.join(" | "));
+  ok(ss.field ? foeLines.some(stunTxt) && !foeLines.slice(0, foeLines.findIndex(stunTxt)).some((t) => t.startsWith(foeLines.find(stunTxt).split(" is stunned")[0] + ":")) : /stunned/.test(foeLines[0] || ""), "the stunned foe loses its turn: " + foeLines.join(" | "));
 }
 // 4c. party frames: healing spells, potions and support spells dragged onto a teammate go to that teammate
 { const s = fresh("mage", 30); G.give(s, "potion_health", 2);
@@ -269,7 +270,7 @@ if (typeof SHAREDFIGHT !== "undefined") { console.log("8b: shared party fights")
 // 9. bigger party, more foes (at most 6); a boss stays alone
 { const s = fresh("warrior", 20), f = new G.Fight(s, enc("Bandit outlaw", 20));
   for (let i = 0; i < 7; i++) { const m = COOP.allyFromCard({ id: "p" + i, name: "M" + i, coop: { prof: { dmg: 20, hp: 300, red: 0.2, role: "fighter" } } }); m.pid = "p" + i; f.allies.push(m); }
-  const ss = new TB.Session(f, { trySneak: false }); ok(ss.waves === 6, "8 heroes meet 6 foes"); }
+  const ss = new TB.Session(f, { trySneak: false }); ok(ss.waves >= 6 && ss.waves <= 8 && ss.field && ss.field.foes.filter((x) => !x.wait).length === 6 && ss.field.foes.filter((x) => x.wait).length === ss.waves - 6, "8 heroes meet 6-8 foes, 6 on the field and the rest coming (" + ss.waves + ")"); }
 { const s = fresh("warrior", 20), f = new G.Fight(s, enc("Bandit outlaw", 20)); const ss = new TB.Session(f, { trySneak: false }); ok(ss.waves >= 1 && ss.waves <= 2, "alone: one bandit or two side by side (foegroups.js, rows)"); }
 { const s = fresh("warrior", 20), f = new G.Fight(s, enc("Black bear", 20)); const ss = new TB.Session(f, { trySneak: false }); ok(ss.waves === 1, "alone vs a beast: one foe"); }
 }

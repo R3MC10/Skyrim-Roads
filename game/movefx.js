@@ -324,7 +324,7 @@ const MOVEFX = (() => {
 
   // ---------------------------------------------------------------- the scene: particles, shapes, ground marks
   const DOM = typeof document !== "undefined";
-  const TAU = Math.PI * 2, rnd = Math.random, lerp = (a, b, t) => a + (b - a) * t, clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+  const TAU = Math.PI * 2, rnd = (typeof VRAND==="function"?VRAND:Math.random), lerp = (a, b, t) => a + (b - a) * t, clamp = (x, a, b) => Math.max(a, Math.min(b, x));
   /* brush stamps, painted once per colour: 0 wisp (a soft stroke with a ragged edge), 1 grain (dry brush), 2 puff (cloud) */
   const STAMPS = new Map();
   function stamp(kind, col) {

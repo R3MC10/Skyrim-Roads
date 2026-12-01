@@ -8,12 +8,12 @@ var I18N_CHARGEN = {
     // the screen
     "Close-up": "Zbliżenie", "Create your character": "Stwórz postać", "Character creation": "Tworzenie postaci", "The barber": "Fryzjer", "Your mirror": "Twoje lustro",
     "A shared Skyrim you travel in real time. Walking from Whiterun to Windhelm takes about ten minutes, and the road is rarely empty.":
-      "Wspólny Skyrim, po którym podróżujesz w prawdziwym czasie. Droga z Whiterun do Windhelm zajmuje około dziesięciu minut, a na szlaku rzadko bywa pusto.",
+      "Wspólny Skyrim, po którym podróżujesz w prawdziwym czasie. Droga z Białej Grani do Wichrowego Tronu zajmuje około dziesięciu minut, a na szlaku rzadko bywa pusto.",
     "A new look for {g} gold. Your race, name and stone stay as they are.": "Nowy wygląd za {g} sztuk złota. Rasa, imię i kamień zostają bez zmian.",
     "Change your look for free. Your race, name and stone stay as they are.": "Zmień wygląd za darmo. Rasa, imię i kamień zostają bez zmian.",
     Race: "Rasa", Body: "Ciało", Head: "Głowa", Face: "Twarz", Hair: "Włosy", "Scars & Paint": "Blizny i barwy", Start: "Start",
     Previous: "Poprzedni", Next: "Dalej", Back: "Wstecz", Randomise: "Losuj", Undo: "Cofnij", Cancel: "Anuluj", Done: "Gotowe", "Done · {g} gold": "Gotowe · {g} zł",
-    "Turn left": "Obróć w lewo", "Turn right": "Obróć w prawo", Pose: "Poza", Stand: "Stój", Walk: "Chód", Fight: "Walka", "Starting gear": "Ekwipunek startowy", "Your gear": "Twój ekwipunek",
+    "Turn left": "Obróć w lewo", "Turn right": "Obróć w prawo", Pose: "Poza", Stand: "Stój", Walk: "Chód", Fight: "Walka", "Starting gear": "Ekwipunek", "Your gear": "Twój ekwipunek",
     "Your character. Drag, or use the arrow keys, to turn; up and down zoom to the face.": "Twoja postać. Przeciągnij albo użyj strzałek, żeby ją obrócić; strzałki góra i dół przybliżają twarz.",
     Nameless: "Bezimienny", "In your starting gear": "W ekwipunku startowym",
     // race tab
@@ -73,11 +73,18 @@ var I18N_CHARGEN = {
     "The Warrior Stone": "Kamień Wojownika", "The Mage Stone": "Kamień Maga", "The Thief Stone": "Kamień Złodzieja",
     "Combat skills improve 20% faster.": "Umiejętności walki rosną o 20% szybciej.", "Magic skills improve 20% faster.": "Umiejętności magiczne rosną o 20% szybciej.", "Stealth skills improve 20% faster.": "Umiejętności skrytości rosną o 20% szybciej.",
     "No stone yet": "Na razie bez kamienia", "Choose one later on the road.": "Wybierzesz później, w drodze.",
-    "Where you begin": "Gdzie zaczynasz", "You begin in Riverwood, a quiet village on the road south of Whiterun.": "Zaczynasz w Riverwood, spokojnej wiosce przy drodze na południe od Whiterun.",
+    "Where you begin": "Gdzie zaczynasz", "You begin in Riverwood, a quiet village on the road south of Whiterun.": "Zaczynasz w Rzecznej Puszczy, spokojnej wiosce przy drodze na południe od Białej Grani.",
     // barber and mirror
     "Barber and face-painter": "Fryzjer i malarz twarzy", "Change your hair, beard, face and warpaint. Your race and name stay.": "Zmień fryzurę, brodę, twarz i barwy wojenne. Rasa i imię zostają.",
     "Sit down": "Usiądź", "Change your look for free.": "Zmień wygląd za darmo.", "The barber wants {g} gold.": "Fryzjer chce {g} sztuk złota.",
     "The barber trims, braids and paints. You look like a new person ({g} gold).": "Fryzjer strzyże, zaplata i maluje. Wyglądasz jak nowo narodzony ({g} zł).",
+    // [chargenstart] quick start, prisoner start, mid-intro
+    "Quick start": "Szybki start", "Or make your own": "Albo stwórz własną postać",
+    "Want to play right away? Pick a ready-made hero, then give them a name.": "Chcesz grać od razu? Wybierz gotowego bohatera i nadaj mu imię.",
+    "Nord warrior": "Nordycki wojownik", "Breton mage": "Bretońska czarodziejka", "Khajiit thief": "Khajiicki złodziej", "Wood Elf ranger": "Leśna elfka tropicielka",
+    "Imperial battlemage": "Cesarski mag bitewny", "Redguard sellsword": "Redgardzka najemniczka", "Orc miner": "Orkowy górnik", "High Elf healer": "Wysoka elfka uzdrowicielka",
+    "Your story goes on from here. First, get out alive.": "Stąd zaczyna się twoja historia. Najpierw wyjdź z tego żywy.",
+    "You start in prisoner rags with nothing in your hands. The things from your past come back to you soon.": "Zaczynasz w więziennych łachmanach, z pustymi rękami. Rzeczy z twojej przeszłości wkrótce do ciebie wrócą.",
 };
 (() => {
   Object.assign(I18N_EXTRA.words, {
@@ -156,3 +163,57 @@ I18N_EXTRA.pat.push(
   [/^You are (.+), made anew\.$/, (m) => `Jesteś ${m[1]}, stworzony na nowo.`],
 );
 // [/remake]
+// [chargenbg3] Origin, Calling and Finish (chargen.js, chargen_origins.js)
+Object.assign(I18N_CHARGEN, {
+  "Nameless": "{g:Bezimienny|Bezimienna}", "Origin": "Pochodzenie", "Calling": "Powołanie", "Finish": "Na koniec", "Skills": "Umiejętności", "Free perk": "Darmowy atut", "You start with": "Zaczynasz z",
+  "gold": "złota", "Extra spell": "Dodatkowe zaklęcie", "Pick {n} skills": "Wybierz {n} umiejętności", "Begin in {p}": "Zacznij w: {p}", "Female": "Kobieta", "Male": "Mężczyzna",
+  "Pick {n} skills for your Custom calling first.": "Najpierw wybierz {n} umiejętności dla własnego powołania.",
+  "Where does your story start? Your past gives you skills, a few things in your pack and one free perk.":
+    "Gdzie zaczyna się twoja historia? Przeszłość daje ci umiejętności, kilka rzeczy w plecaku i jeden darmowy atut.",
+  "How do you fight? Your calling adds 5 to three skills and sets your fight plan. You can learn anything later.":
+    "Jak walczysz? Powołanie dodaje 5 do trzech umiejętności i ustawia twój plan walki. Wszystkiego innego nauczysz się później.",
+  // origins
+  "Prisoner from Helgen": "Więzień z Helgen", "Hunter of the pines": "Łowca z sosnowych lasów", "Legion deserter": "Dezerter z Legionu", "Stormcloak veteran": "Weteran Gromowładnych",
+  "College apprentice": "Uczeń Akademii", "Riften cutpurse": "Złodziejaszek z Riften", "Dawnstar miner": "Górnik z Gwiazdy Zarannej", "Wandering bard": "Wędrowny bard", "Temple acolyte": "Akolita ze świątyni",
+  "You were on the cart to the headsman's block when the dragon came. In the smoke and screaming you ran, and didn't stop until Riverwood.":
+    "Jechałeś wozem prosto pod topór kata, kiedy przyleciał smok. W dymie i krzykach uciekłeś i zatrzymałeś się dopiero w Rzecznej Puszczy.",
+  "You grew up tracking elk through the pine forests of the Rift. You know which way the wind blows and which berries kill.":
+    "Dorastałeś, tropiąc łosie w sosnowych lasach Szczeliny. Wiesz, skąd wieje wiatr i które jagody zabijają.",
+  "You marched under the Imperial dragon until you saw what the war really was. One night you left your post and walked north.":
+    "Maszerowałeś pod cesarskim smokiem, aż zobaczyłeś, czym naprawdę jest ta wojna. Pewnej nocy opuściłeś posterunek i ruszyłeś na północ.",
+  "You fought for Ulfric in the snow outside Windhelm. The scars still ache when the wind turns cold, and it always does.":
+    "Walczyłeś za Ulfrika w śniegu pod Wichrowym Tronem. Blizny wciąż bolą, kiedy wiatr robi się zimny, a robi się zawsze.",
+  "You studied at the College of Winterhold until your teachers sent you out to learn what books can't teach.":
+    "Uczyłeś się w Akademii w Zimowej Twierdzy, aż mistrzowie wysłali cię w świat, by uczyć się tego, czego nie ma w księgach.",
+  "You grew up on the canals of Riften, lifting purses for the Thieves' Guild. Then a job went wrong and you had to leave town fast.":
+    "Dorastałeś nad kanałami Riften, podbierając sakiewki dla Gildii Złodziei. Potem robota poszła źle i musiałeś szybko zniknąć z miasta.",
+  "Years in the iron mines of Dawnstar made you strong and stubborn. The nightmares in that town made you leave.":
+    "Lata w kopalniach żelaza Gwiazdy Zarannej zahartowały cię i nauczyły uporu. Koszmary w tym mieście kazały ci odejść.",
+  "You've sung for jarls and for drunks, and the drunks paid better. Every inn in Skyrim knows your face, for good or bad.":
+    "Śpiewałeś dla jarlów i dla pijaków, a pijacy płacili lepiej. Każda karczma w Skyrim zna twoją twarz, na dobre i na złe.",
+  "You tended the sick at the Temple of Kynareth in Whiterun. Now the priestess has asked you to carry her care out onto the roads.":
+    "Opiekowałeś się chorymi w Świątyni Kynaret w Białej Grani. Teraz kapłanka poprosiła cię o zaniesienie tej troski na szlaki.",
+  // callings
+  "Warrior": "Wojownik", "Mage": "Mag", "Battlemage": "Magowojownik", "Thief": "Złodziej", "Ranger": "Tropiciel", "Custom": "Własne",
+  "Sword and shield, front of the line. Simple and tough.": "Miecz i tarcza, pierwsza linia. Prosto i twardo.",
+  "Fire, frost and healing from both hands. Fragile up close.": "Ogień, mróz i leczenie z obu rąk. Kruchy w zwarciu.",
+  "A blade in one hand and flames in the other.": "Ostrze w jednej ręce, płomienie w drugiej.",
+  "Quiet feet, quick fingers, a dagger in the back.": "Ciche kroki, szybkie palce, sztylet w plecy.",
+  "Shoots first from far away, then runs.": "Strzela pierwszy z daleka, potem ucieka.",
+  "Pick any three skills to start 5 higher.": "Wybierz dowolne trzy umiejętności, które zaczną o 5 wyżej.",
+});
+I18N_EXTRA.pat.push(
+  [/^You escaped Helgen when the dragon attacked\. Nobody is looking for you… yet\.$/, () => "Uciekłeś z Helgen, gdy zaatakował smok. Nikt cię nie szuka… jeszcze."],
+  [/^You came down from the pine forests with your bow and a pack of pelts\.$/, () => "Przybyłeś z sosnowych lasów z łukiem i tobołkiem skór."],
+  [/^You left the Imperial Legion without asking\. Keep your head down near their forts\.$/, () => "Porzuciłeś Legion Cesarski bez pytania. Przy ich fortach trzymaj głowę nisko."],
+  [/^You fought for the Stormcloaks\. Some in Skyrim will thank you for it; some won't\.$/, () => "Walczyłeś za Gromowładnych. Jedni w Skyrim ci za to podziękują, inni nie."],
+  [/^The College of Winterhold sent you out into the world to learn by doing\.$/, () => "Akademia w Zimowej Twierdzy wysłała cię w świat, by uczyć się w praktyce."],
+  [/^You left Riften after a job went wrong\. The Guild remembers its own\.$/, () => "Opuściłeś Riften po nieudanej robocie. Gildia pamięta swoich."],
+  [/^You left the mines of Dawnstar with a pickaxe and strong arms\.$/, () => "Opuściłeś kopalnie Gwiazdy Zarannej z kilofem i mocnymi rękami."],
+  [/^You travel from inn to inn with songs and stories\. Bards' College would love to hear you\.$/, () => "Wędrujesz od karczmy do karczmy z pieśniami i opowieściami. Kolegium Bardów chętnie by cię posłuchało."],
+  [/^The Temple of Kynareth sent you out to help those on the roads\.$/, () => "Świątynia Kynaret wysłała cię do pomocy podróżnym na szlakach."],
+);
+I18N_EXTRA.words["Prisoner Rags"] = "Więzienne łachmany";
+I18N_EXTRA.words["Your belongings"] = "Twoje rzeczy";
+I18N_EXTRA.words["You got your belongings back: the things you had before you were taken prisoner."] = "Odzyskałeś swoje rzeczy: to, co miałeś, zanim cię pojmano.";
+I18N_EXTRA.pat.push([/^Your belongings are back: (\d+) things? and (\d+) gold\. You're wearing your gear again\.$/, (m) => `Twoje rzeczy wróciły: ${m[1]} ${(typeof I18N !== "undefined" && I18N.plural) ? I18N.plural(+m[1], "rzecz", "rzeczy", "rzeczy") : "rzeczy"} i ${m[2]} sztuk złota. Znów masz na sobie swój ekwipunek.`]);

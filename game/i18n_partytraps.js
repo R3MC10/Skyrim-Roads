@@ -38,7 +38,7 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     "Everyone's phone sees the same thing: the same trap, the same results and the same lock outcome. If your phone drops out in the middle of a trap and comes back in time, you get to finish it.":
       "Każdy telefon widzi to samo: tę samą pułapkę, te same wyniki i ten sam wynik przy zamku. Jeśli twój telefon rozłączy się w środku pułapki i wróci na czas, możesz ją dokończyć.",
     "New perks: Trap Tinkerer (Lockpicking 40): trap games are easier, and a trap never spills your gold or dents your armour. Call Out the Danger (Sneak 40): get through a trap cleanly in a party and everyone it still catches takes a quarter less and one stack less poison or bleeding.":
-      "Nowe atuty: Znawca pułapek (Otwieranie zamków 40): minigry z pułapkami są łatwiejsze, a pułapka nigdy nie rozsypie twojego złota ani nie wgniecie pancerza. Ostrzeż innych (Skradanie się 40): przejdź czysto przez pułapkę w drużynie, a każdy, kogo i tak dopadnie, oberwie o ćwierć słabiej i dostanie o jedną warstwę trucizny lub krwawienia mniej.",
+      "Nowe atuty: Znawca pułapek (Otwieranie zamków 40): minigry z pułapkami są łatwiejsze, a pułapka nigdy nie rozsypie twojego złota ani nie wgniecie pancerza. Ostrzeż innych (Skradanie 40): przejdź czysto przez pułapkę w drużynie, a każdy, kogo i tak dopadnie, oberwie o ćwierć słabiej i dostanie o jedną warstwę trucizny lub krwawienia mniej.",
   });
   I18N_EXTRA.pat.push(
     [/^(.+) \(you\)( ⚑)?$/, (m) => `${m[1]} (ty)${m[2] || ""}`],

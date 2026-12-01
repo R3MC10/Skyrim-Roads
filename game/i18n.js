@@ -36,10 +36,11 @@
    ===================================================================== POLISH STYLE RULES
    - Informal "ty", plain and friendly, short sentences. Never "Pan/Pani". Imperatives in the singular ("Idź", "Weź").
    - Use the official Polish Skyrim names (game/i18n_glossary.js is the reference list: places, factions, skills, races, gods,
-     materials, spells, shouts, creatures). Most place names stay English as in the Polish release (Whiterun, Riverwood, Solitude).
+     materials, spells, shouts, creatures), as in the Polish release: Biała Grań, Samotnia, Wichrowy Tron, Rzeczna Puszcza, Pęknina.
+     Decline them like any Polish noun ("w Białej Grani", "do Samotni", "z Wichrowego Tronu"); case forms of the towns are in
+     i18n_names_places.js (I18N_PLACE_CASES; in code NAMES.get(id, {lang: "pl", case: "gen"|"loc"})).
    - Keep icons, numbers, <b> tags and {markers} exactly as they are. Keep names of players and NPCs untouched.
-   - Prefer "Miejsce: {place}" style when a case ending on a name would be wrong ("w Whiterun" is fine, "w Solitude" is fine,
-     but avoid declining English names: "do {place}" → "Idź do: {place}").
+   - Where code fills a {place} marker, its case is unknown: write "Miejsce: {place}" / "Idź do: {place}", not "do {place}".
    - No mention of Fallout. Buttons short enough for a phone (≈ the English length or a bit more). */
 const I18N = (() => {
   const KEY = "rotn_prefs";
@@ -71,21 +72,37 @@ const I18N = (() => {
     if (s.includes("{g:")) s = s.replace(/\{g:([^|}]*)\|([^}]*)\}/g, (m, a, b) => (f ? b : a));
     return f && /ł(eś|byś)/.test(s) ? femme(s) : s;
   }
+  /* place names in the right case. CASES: English or Polish name → [nom, gen, dat, acc, ins, loc] (filled by I18N.cases(), from
+     i18n_names_places.js). A filled-in {marker} that is a known place takes the case the word before it asks for:
+     "w {town}" → "w Białej Grani", "do {place}" → "do Samotni", "koło {p}" → "koło Wichrowego Tronu". With no word before it
+     to go by, ask for a case: "Jarl {hold:gen}" → "Jarl Białej Grani" (nom gen dat acc ins loc). */
+  const CASES = {};
+  function cases(map) { for (const [en, f] of Object.entries(map || {})) { CASES[en] = f; CASES[f[0]] = f; } cache.clear(); }
+  const PREP = { gen: /^(do|z|ze|od|koło|obok|spod|u|dla|blisko|wokół|niedaleko|bez|sprzed|znad|zza|naprzeciw|poniżej|powyżej|wzdłuż|zamiast|około)$/i,
+    loc: /^(w|we|o|przy|po)$/i, acc: /^(na|przez)$/i, ins: /^(nad|pod|przed|za|między|ponad)$/i };
+  const CI = { nom: 0, gen: 1, dat: 2, acc: 3, ins: 4, loc: 5 };
+  function placeCase(x, before) {
+    const f = CASES[x]; if (!f) return x;
+    const w = (before.match(/(\p{L}+)\s+$/u) || [])[1] || "";
+    for (const [cs, re] of Object.entries(PREP)) if (re.test(w)) return f[CI[cs]] || f[0];
+    return f[0];
+  }
   /* fill {key}, {key:lc} and {key:pl:one|few|many} from get(key) (undefined = leave the marker) */
   function fill(src, get) {
-    return src.replace(/\{(\w+)(?::(lc)|:pl:([^|}]*)\|([^|}]*)\|([^}]*))?\}/g, (m, k, lc, a, b, c) => {
-      if (k === "g" && a == null && !lc) return m;
-      const x = get(k); if (x === undefined) return m;
+    return src.replace(/\{(\w+)(?::(lc)|:(nom|gen|dat|acc|ins|loc)|:pl:([^|}]*)\|([^|}]*)\|([^}]*))?\}/g, (m, k, lc, cs, a, b, c, off, all) => {
+      if (k === "g" && a == null && !lc && !cs) return m;
+      let x = get(k); if (x === undefined) return m;
       if (a != null) return plural(x, a, b, c);
+      if (typeof x === "string" && CASES[x] && cur() === "pl") x = cs ? CASES[x][CI[cs]] || CASES[x][0] : placeCase(x, all.slice(Math.max(0, off - 20), off));   // only in Polish: English keeps "Whiterun"
       return lc ? String(x).toLowerCase() : String(x);
     });
   }
 
   /* skills, with official Polish Skyrim names where they exist */
   const SKILLS = { "One-Handed": "Broń jednoręczna", "Two-Handed": "Broń dwuręczna", Archery: "Łucznictwo", Blocking: "Blokowanie", Smithing: "Kowalstwo",
-    "Heavy Armor": "Ciężki pancerz", "Light Armor": "Lekki pancerz", "Medium Armor": "Średni pancerz", Pickpocket: "Kieszonkostwo", Lockpicking: "Otwieranie zamków",
-    Sneak: "Skradanie się", Alchemy: "Alchemia", Speechcraft: "Elokwencja", Alteration: "Przemiana", Conjuration: "Przywołanie", Destruction: "Zniszczenie",
-    Enchanting: "Zaklinanie", Illusion: "Iluzja", Restoration: "Przywrócenie", Athletics: "Atletyka", Acrobatics: "Akrobatyka", Mercantile: "Handel",
+    "Heavy Armor": "Ciężki pancerz", "Light Armor": "Lekki pancerz", "Medium Armor": "Średni pancerz", Pickpocket: "Kradzież", Lockpicking: "Otwieranie zamków",
+    Sneak: "Skradanie", Alchemy: "Alchemia", Speechcraft: "Retoryka", Alteration: "Przemiana", Conjuration: "Przywołanie", Destruction: "Zniszczenie",
+    Enchanting: "Zaklinanie", Illusion: "Iluzja", Restoration: "Przywracanie", Athletics: "Atletyka", Acrobatics: "Akrobatyka", Mercantile: "Handel",
     Unarmored: "Bez pancerza", Mysticism: "Mistycyzm", Etiquette: "Etykieta", Streetwise: "Znajomość ulic", "Hand-to-Hand": "Walka wręcz", Spear: "Włócznia" };
 
   const PL = Object.assign({}, SKILLS, {
@@ -139,7 +156,7 @@ const I18N = (() => {
     // races
     Nord: "Nord", Imperial: "Cesarski", Breton: "Bretończyk", Redguard: "Redgard", Altmer: "Altmer", Bosmer: "Bosmer", Dunmer: "Dunmer", Orc: "Ork", Khajiit: "Khajiit", Argonian: "Argonianin",
     "Choose your race": "Wybierz rasę", "Your name": "Twoje imię", "e.g. Remigiusz": "np. Remigiusz", "Choose a nickname": "Wybierz pseudonim", "Your nickname": "Twój pseudonim",
-    "Begin in Riverwood": "Zacznij w Riverwood", "Begin in Helgen": "Zacznij w Helgen",
+    "Begin in Riverwood": "Zacznij w Rzecznej Puszczy", "Begin in Helgen": "Zacznij w Helgen",
     // stats
     "General stats": "Statystyki ogólne", "Days passed": "Minione dni", "Fish caught": "Złowione ryby", "Gold earned": "Zarobione złoto", "Gold spent": "Wydane złoto",
     "Highest level": "Najwyższy poziom", "Foes defeated": "Pokonani wrogowie", "Dragons slain": "Zabite smoki", "Items crafted": "Wykonane przedmioty", "Locks picked": "Otwarte zamki",
@@ -460,5 +477,5 @@ const I18N = (() => {
   });
 
   if (typeof window !== "undefined" && typeof document !== "undefined") start();
-  return { lang, tr, t, add, settingRow, pref: setPref, PL, SKILLS, story, plural, setSex, sex, name, names, NAMES, fin, canvas: cvText, _mut: onMut, pats };
+  return { lang, tr, t, add, settingRow, pref: setPref, PL, SKILLS, story, plural, setSex, sex, name, names, NAMES, fin, canvas: cvText, _mut: onMut, pats, cases, CASES };
 })();

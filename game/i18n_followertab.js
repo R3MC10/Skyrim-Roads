@@ -25,7 +25,7 @@
       "Towarzysz walczy u twego boku, niesie część twoich rzeczy, awansuje razem z tobą i sam wybiera atuty. Nigdy nie ginie: gdy walka idzie źle, zostaje powalony i potem wstaje.",
     "Where to find one": "Gdzie kogoś znaleźć", "Look in the inn or hall of these towns, then hire them from the Area tab.": "Zajrzyj do karczmy lub sali w tych miastach, a potem wynajmij ich w zakładce Okolica.",
     "Here in {0}:": "Tutaj, w {0}:", "Go to the inn (Area)": "Idź do karczmy (Okolica)", "Free": "Za darmo",
-    "Becomes yours when you're made Thane of Whiterun (bring Farengar the Dragonstone).": "Będzie twoja, gdy zostaniesz tanem Whiterun (zanieś Farengarowi Smoczy Kamień).",
+    "Becomes yours when you're made Thane of Whiterun (bring Farengar the Dragonstone).": "Będzie twoja, gdy zostaniesz tanem Białej Grani (zanieś Farengarowi Smoczy Kamień).",
     "Join the Companions first.": "Najpierw dołącz do Towarzyszy.",
     // Character page line
     "{0}/{1} health · Follower tab ›": "{0}/{1} zdrowia · zakładka Towarzysz ›",
