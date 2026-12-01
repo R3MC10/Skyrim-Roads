@@ -3,6 +3,14 @@
    one-time "What's new" popup keys on. */
 const PATCHNOTES = (() => {
   const LIST = [
+    { id: "b419-intents", build: 419, date: "1 Dec 2026", title: "Fights: see what every enemy will do", items: [
+      "Every enemy in a group now shows its next move right on its plate: a drawn icon (strike, heavy blow, shot, spell, block, buff, heal, charging up, cowering...), how much it will hit for after your armour, who it goes for (\"→ you\", \"→ Lydia\") and when its turn comes. Hold or hover it for the plain words. If something you do changes its plan (a stagger breaks a wind-up, fear makes it cower), the badge flashes.",
+      "Every hero's health bar (yours, your teammates', followers', summons' and pets') now shows in red what this round's enemy moves will take off it, with a skull when it would knock them down.",
+      "Hold or hover a move and the enemy you aim at shows what it would lose (and every other enemy an area move reaches), with a skull when it would finish them. It now updates properly when you switch targets, and on a teammate's phone it shows the enemy you really aim at.",
+      "The damage preview now counts everything your blow really does: perks, powers, a charged enchantment, poison, your left hand, and the enemy's raised shield, ward or chance to sidestep.",
+      "In a party everyone sees the same enemy plans and the same red marks.",
+      "Enemy plans now also say when an enemy is afraid and will cower, or can't find you because you're invisible.",
+    ] },
     { id: "b418-intro", build: 418, date: "1 Dec 2026", title: "A new start: escape from Helgen", items: [
       "New characters now begin with a short story: a cart on a cold road, a dragon over Helgen, then darkness. Tap to go faster or skip it.",
       "You wake up in a cell under Helgen keep, in prisoner rags. Torvar, another prisoner, gets you out room by room and fights beside you.",

@@ -581,7 +581,8 @@ const FOEFIELD = (() => {
   /* what other phones need to draw the field (tbfight.js shared()) */
   function view(sess) {
     const fd = sess.field; if (!fd) return null;
-    return { cur: fd.cur, tgt: fd.tgt, foes: fd.foes.map((x) => ({ i: x.i, role: x.role, row: x.row, arch: x.arch, n: x.n, hp: hpOf(sess, x) > 0 ? Math.max(1, r0(hpOf(sess, x))) : 0,   /* [fightsync] still standing: never shown as 0 */ max: x.max, down: !!x.down || hpOf(sess, x) <= 0, lb: label(x), nx: nextOf(sess, x),
+    const P = typeof INTENTPREV !== "undefined" ? INTENTPREV.packAll(sess) : null;   // [intents-sts] every foe's moves this round, for every phone
+    return { cur: fd.cur, tgt: fd.tgt, foes: fd.foes.map((x) => ({ i: x.i, ...(P ? { it: P[x.i] || [] } : {}), ...((x.i === fd.cur ? sess.f.e && sess.f.e.red : x.e && x.e.red) ? { rd: x.i === fd.cur ? sess.f.e.red : x.e.red } : {}), role: x.role, row: x.row, arch: x.arch, n: x.n, hp: hpOf(sess, x) > 0 ? Math.max(1, r0(hpOf(sess, x))) : 0,   /* [fightsync] still standing: never shown as 0 */ max: x.max, down: !!x.down || hpOf(sess, x) <= 0, lb: label(x), nx: nextOf(sess, x),
       ...(x.wait ? { w: 1 } : {}), ...(x.came && x.came >= (sess.round || 0) - 0 ? { new: 1 } : {}), ...(fd.actor === x.i || (sess.cur && sess.cur.side === "foe" && sess.cur.fi === x.i && !sess.cur.done) ? { act: 1 } : {}),
       sts: x.down || x.wait ? [] : stsOf(sess, x) })), inc: incoming(sess) };
   }
