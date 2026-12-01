@@ -69,7 +69,16 @@ async def main():
         await grab("title")
         await pg.click(".press"); await pg.wait_for_timeout(300); await grab("title-menu")
         await pg.click(".mi[data-t=new]"); await pg.wait_for_timeout(500); await grab("chargen")
-        await pg.fill("#nm", "Ola"); await pg.click("#begin"); await pg.wait_for_timeout(2500)
+        # [pl-sweep] every chargen step, a few races, every origin and calling
+        for tb in await pg.evaluate("[...document.querySelectorAll('[data-tab]')].map(e=>e.dataset.tab)"):
+            await step("chargen:" + tb, f"document.querySelector('[data-tab=\"{tb}\"]')?.click()")
+            for attr in ("origin", "calling", "race"):
+                ids = await pg.evaluate(f"[...document.querySelectorAll('[data-{attr}]')].map(e=>e.dataset['{attr}'])")
+                for i in ids[:12]:
+                    await step(f"chargen:{tb}:{attr}:{i}", f"document.querySelector('[data-{attr}=\"{i}\"]')?.click()")
+        await step("chargen:presets", "document.querySelector('[data-tab=race]')?.click()")
+        await pg.evaluate("(()=>{document.querySelector('[data-tab=calling]')?.click(); document.querySelector('[data-calling]')?.click(); document.querySelector('[data-tab=origin]')?.click(); document.querySelector('[data-origin]')?.click(); document.querySelector('[data-tab=start]')?.click();})()"); await pg.wait_for_timeout(300)
+        await pg.fill("#nm", "Ola"); await pg.click("#begin"); await pg.wait_for_function("window.__dbg && window.__dbg.save()", timeout=20000); await pg.wait_for_timeout(1500)
         await grab("start")
         await pg.evaluate("""()=>{const S=__dbg.save(); S.sex='f'; S.gold=900; S.level=12; S.location='Whiterun'; [S.x,S.y]=WORLD.places.Whiterun; S.discovered.push('Whiterun','Riverwood','Solitude');
           for (const id of ['iron_sword','steel_sword','potion_health','tome_firebolt','iron_armor','hide_boots']) { try { G.give(S,id,2) } catch(e){} } }""")
@@ -93,8 +102,47 @@ async def main():
         n_ev = await pg.evaluate("(typeof EVENTS!=='undefined' && (EVENTS.LIST||EVENTS.EVENTS||[]).length) || 30")
         for i in range(0, min(n_ev, 60), 2):
             await step(f"event:{i}", f"__dbg.openEvent({i})")
+        # [pl-sweep] newer screens: Menu hub, towns' Area pages and their places, follower backpack + errands, Journal tabs,
+        # unlock cards, belongings card, bug report, treasure chest, a fight (intents, plates, log), level-up toast, world tab
+        await step("hub", "MENUHUB.open()")
+        await step("hub:search", "(()=>{const i=document.querySelector('#mhub input'); if(i){i.value='kowal'; i.dispatchEvent(new Event('input',{bubbles:true}));}})()")
+        await pg.evaluate("MENUHUB.close()")
+        for town in ["Whiterun", "Riften", "Solitude", "Windhelm", "Markarth", "Riverwood", "Falkreath", "Dawnstar", "Winterhold", "Morthal"]:
+            await step("town:" + town, f"(()=>{{const S=__dbg.save(); S.location='{town}'; [S.x,S.y]=WORLD.places['{town}']; S.discovered.push('{town}'); S.trip=null; __ui.go('town');}})()")
+            secs = await pg.evaluate("[...document.querySelectorAll('#side [data-act=shop]')].map(e=>e.dataset.id).slice(0,16)")
+            for sc in secs:
+                await step(f"town:{town}:{sc}", f"(()=>{{__ui.go('town'); document.querySelector('#side [data-act=shop][data-id=\"{sc}\"]')?.click();}})()")
+        await step("follower", "(()=>{const S=__dbg.save(); S.location='Whiterun'; [S.x,S.y]=WORLD.places.Whiterun; S.follower={id:'lydia',hp:999,ts:G.now()}; try{FOL2.st(S)}catch(e){} G.give(S,'potion_health',4); G.give(S,'steel_sword',2); try{FERRAND.check(S)}catch(e){} __ui.go('follower');})()")
+        for b in await pg.evaluate("[...document.querySelectorAll('#side [data-act]')].map(e=>e.dataset.act).filter((v,i,a)=>/^fe|bag|err/.test(v)&&a.indexOf(v)===i).slice(0,12)"):
+            await step("follower:" + b, f"document.querySelector('#side [data-act=\"{b}\"]')?.click()")
+        await pg.evaluate("document.querySelectorAll('#modal').forEach(m=>m.remove())")
+        for jt in ["active", "misc", "done", "main", "side", "lessons"]:
+            await step("journal:" + jt, f"(()=>{{__ui.go('quests'); const b=document.createElement('button'); b.dataset.act='jtab'; b.dataset.id='{jt}'; b.hidden=true; document.querySelector('#side')?.appendChild(b); b.click();}})()")
+        for f in ["town", "skills", "magic", "social"]:
+            await step("unlock:" + f, f"(()=>{{const S=__dbg.save(); try{{ if(S.flk) delete (S.flk.open||{{}})['{f}']; FEATLOCK.unlock(S,'{f}','test'); }}catch(e){{}} }})()")
+        await step("belongings", "(()=>{const S=__dbg.save(); try{ if(typeof CGORIGIN!=='undefined'){ S.startKit=S.startKit||{items:[{item:'iron_sword',qty:1},{item:'potion_health',qty:2}],gold:50}; CGORIGIN.giveKit(S); } }catch(e){} })()")
+        await step("bugreport", "(()=>{ try{ BUGREPORT.open() }catch(e){ try{ BUGBTN.openReport() }catch(e2){} } })()")
+        await pg.evaluate("(()=>{ try{ BUGREPORT.close() }catch(e){} })()")
+        await step("treasure", "(()=>{ const S=__dbg.save(); G.give(S,'map_tm1'); try{ const m=document.createElement('div'); m.id='modal'; m.innerHTML=TREASUREX.chestHTML ? TREASUREX.chestHTML(S,'tm1') : ''; document.body.appendChild(m);}catch(e){} })()")
+        await step("treasure:prompt", "(()=>{ const S=__dbg.save(); try{ const m=document.createElement('div'); m.id='modal'; m.innerHTML=TREASUREX.promptHTML ? TREASUREX.promptHTML(S,'tm1') : ''; document.body.appendChild(m);}catch(e){} })()")
+        await pg.evaluate("document.querySelectorAll('#modal').forEach(m=>m.remove())")
+        await step("world", "__ui.go('world')")
+        await step("hero", "__ui.go('hero')")
+        # a fight: event card, fight screen, a few turns
+        await step("fight:event", """(()=>{ const S=__dbg.save(); G.setHealth(S,G.maxHealth(S)); S.dungeon=null; S.trip=null; S.location='Whiterun'; [S.x,S.y]=WORLD.places.Whiterun; S.location=null;
+              G.give(S,'iron_sword'); G.startTrip(S,'Riverwood',WORLD.places.Riverwood.slice(0,2)); const d=ENC.byId.banditToll; S.trip.status='event'; S.trip.event={id:d.id,title:d.title,enc:true,...d.make(S,ENC.ctx(S))}; __dbg.openEvent(); })()""")
+        await pg.evaluate("document.querySelector('#modal [data-act=ev][data-c=fight]')?.click()"); await pg.wait_for_timeout(2500)
+        await grab("fight")
+        for k in range(4):
+            await step(f"fight:turn{k}", "(()=>{ document.querySelectorAll('[data-obt=ok]').forEach(b=>b.click()); document.querySelector('#tbf [data-tba=attack]:not([disabled])')?.click(); })()")
+            await pg.wait_for_timeout(900)
+            await step(f"fight:t{k}", "(()=>{ const e=document.querySelector('.tbtime:not(.hit)'); if(e){ e.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true})); e.click(); } document.querySelector('#tbf [data-tba=end]:not([disabled])')?.click(); })()")
+            await pg.wait_for_timeout(1200)
+        await step("fight:magic", "document.querySelector('#tbf [data-tbm=magic]')?.click()")
+        await step("fight:items", "(()=>{ document.querySelector('#tbf .tbact.back')?.click(); document.querySelector('#tbf [data-tbm=items]')?.click(); })()")
+        await pg.evaluate("(()=>{ try{ TB.session && (TB.session.done=true); }catch(e){} document.querySelectorAll('#tbf,#modal').forEach(m=>m.remove()); const S=__dbg.save(); S.trip=null; })()")
         # messages and toasts the code shows often
-        for t in ["You hit hard. One-Handed increased to 26", "You found 30 gold.", "Not enough gold."]:
+        for t in ["You hit hard. One-Handed increased to 26", "You found 30 gold.", "Not enough gold.", "Heavy Armor increased to 31", "You gather Blue Mountain Flower ×2 (Green Thumb)."]:
             await step("toast", f"__dbg.toast({json.dumps(t)})")
         await pg.evaluate("document.querySelectorAll('#modal').forEach(m=>m.remove())")
         await step("map", "__ui.go('map')")
