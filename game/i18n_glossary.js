@@ -2,7 +2,9 @@
    everywhere. English → Polish. Names come from the official Polish Skyrim release (as used in the gry-online.pl guide);
    ones marked in _unsure are our best guess, check them before a big batch relies on them.
    i18n.js copies every section into the on-screen dictionary (when the word isn't there yet), except the sections listed in
-   _noDict: those are reference only for now (see the notes on each). */
+   _noDict: those are reference only for now (see the notes on each).
+   Where the game already says something else, the audit lists it under "glossary_conflicts" (tests/out_i18n/untranslated.json):
+   the glossary is the target; fixing a conflict means changing the game's line, in the batch that owns it. */
 const I18N_GLOSSARY = {
   _noDict: ["places", "skills", "materials"],
   _unsure: ["Riften", "Blackreach", "Throat of the World", "Riverwood", "Dawnstar", "Bleak Falls Barrow", "Forsworn", "Nine Divines", "Hagraven", "Spriggan", "Frost Troll", "Unrelenting Force", "Whirlwind Sprint",
@@ -15,7 +17,7 @@ const I18N_GLOSSARY = {
     Winterhold: "Zimowa Twierdza", Riften: "Riften", Dawnstar: "Gwiazda Zaranna", Morthal: "Morthal", Riverwood: "Rzeczna Puszcza", Helgen: "Helgen",
     Ivarstead: "Ivarstead", Rorikstead: "Rorikstead", "Dragon Bridge": "Smoczymost", "Shor's Stone": "Skała Shora", Dragonsreach: "Smocza Przystań",
     "Blue Palace": "Błękitny Pałac", "High Hrothgar": "Wysoki Hrothgar", "Sky Haven Temple": "Świątynia Niebios", Ustengrav: "Ustengrav",
-    "College of Winterhold": "Akademia w Zimowej Twierdzy", "Bleak Falls Barrow": "Bleak Falls Barrow", Solstheim: "Solstheim", Blackreach: "Czarnogłębia",
+    "College of Winterhold": "Akademia w Zimowej Twierdzy", "Bleak Falls Barrow": "Bleak Falls Barrow", Solstheim: "Solstheim", Blackreach: "Czarna Otchłań",
     "Throat of the World": "Gardziel Świata", Sovngarde: "Sovngarde", Cyrodiil: "Cyrodiil", Tamriel: "Tamriel", Morrowind: "Morrowind",
     "Thalmor Embassy": "Ambasada Thalmoru",
   },
@@ -39,7 +41,7 @@ const I18N_GLOSSARY = {
   gods: {
     Akatosh: "Akatosh", Arkay: "Arkay", Dibella: "Dibella", Julianos: "Julianos", Kynareth: "Kynareth", Mara: "Mara", Stendarr: "Stendarr", Talos: "Talos", Zenithar: "Zenithar",
     "Nine Divines": "Dziewięć Bóstw", "Eight Divines": "Osiem Bóstw", "Daedric Prince": "Książę Daedr", "Daedric Princes": "Książęta Daedr", Alduin: "Alduin",
-    Azura: "Azura", Boethiah: "Boethiah", Hircine: "Hircine", Malacath: "Malacath", Mehrunes: "Mehrunes", "Mehrunes Dagon": "Mehrunes Dagon", Mephala: "Mephala",
+    Azura: "Azura", Boethiah: "Boethiah", Hircine: "Hircyn", Malacath: "Malacath", Mehrunes: "Mehrunes", "Mehrunes Dagon": "Mehrunes Dagon", Mephala: "Mephala",
     Meridia: "Meridia", "Molag Bal": "Molag Bal", Namira: "Namira", Nocturnal: "Nocturnal", Peryite: "Peryite", Sanguine: "Sanguine", Sheogorath: "Sheogorath", Vaermina: "Vaermina",
     "Hermaeus Mora": "Hermaeus Mora", "Clavicus Vile": "Clavicus Vile",
   },
@@ -63,17 +65,17 @@ const I18N_GLOSSARY = {
   },
   /* Shouts: the dragon words stay as they are (Fus Ro Dah); the names are Polish */
   shouts: {
-    "Unrelenting Force": "Niepowstrzymana siła", "Whirlwind Sprint": "Wirujący sprint", "Fire Breath": "Ognisty oddech", "Frost Breath": "Mroźny oddech",
-    "Become Ethereal": "Eteryczność", "Clear Skies": "Czyste niebo", Dragonrend: "Smocza zguba", "Throw Voice": "Rzut głosem", "Aura Whisper": "Szept aury",
-    "Marked for Death": "Naznaczony na śmierć", "Ice Form": "Lodowa postać", "Slow Time": "Spowolnienie czasu", "Storm Call": "Wezwanie burzy", Disarm: "Rozbrojenie",
+    "Unrelenting Force": "Nieustępliwa siła", "Whirlwind Sprint": "Wirujący sprint", "Fire Breath": "Ognisty oddech", "Frost Breath": "Mroźny oddech",
+    "Become Ethereal": "Eteryczność", "Clear Skies": "Czyste niebo", Dragonrend: "Smoczy rozpruwacz", "Throw Voice": "Rzut głosem", "Aura Whisper": "Szept aury",
+    "Marked for Death": "Naznaczony śmiercią", "Ice Form": "Lodowa postać", "Slow Time": "Spowolnienie czasu", "Storm Call": "Wezwanie burzy", Disarm: "Rozbrojenie",
     "Elemental Fury": "Furia żywiołów", "Kyne's Peace": "Pokój Kyne", "Animal Allegiance": "Zwierzęca lojalność", "Call Dragon": "Wezwanie smoka", Dismay: "Przerażenie",
-    "Call of Valor": "Zew męstwa", Shout: "Krzyk", Shouts: "Krzyki", "Word of Power": "Słowo mocy", "Words of Power": "Słowa mocy", Dragonborn: "Smocze Dziecię",
+    "Call of Valor": "Zew męstwa", Shout: "Okrzyk", Shouts: "Okrzyki", "Word of Power": "Słowo Mocy", "Words of Power": "Słowa Mocy", Dragonborn: "Smocze Dziecię",
   },
   creatures: {
     Draugr: "Draugr", "Draugr Deathlord": "Draugr władca śmierci", Dragon: "Smok", "Sabre Cat": "Kot szablozębny", "Frostbite Spider": "Mroźny pająk",
     Troll: "Troll", "Frost Troll": "Troll lodowy", Giant: "Gigant", Mammoth: "Mamut", Chaurus: "Chaurus", Spriggan: "Spriggan", Wolf: "Wilk", Bear: "Niedźwiedź",
     "Cave Bear": "Niedźwiedź jaskiniowy", Skeever: "Skeever", Mudcrab: "Krab błotny", Horker: "Horker", Wispmother: "Matka ogników", "Ice Wraith": "Lodowy upiór",
-    "Flame Atronach": "Ognisty atronach", "Frost Atronach": "Mroźny atronach", "Storm Atronach": "Burzowy atronach", Dremora: "Dremora", Hagraven: "Wiedźmi kruk",
+    "Flame Atronach": "Ognisty atronach", "Frost Atronach": "Mroźny atronach", "Storm Atronach": "Burzowy atronach", Dremora: "Dremora", Hagraven: "Wiedźmokruczyca",
     "Dwarven Sphere": "Krasnoludzka sfera", "Dwarven Spider": "Krasnoludzki pająk", "Dwarven Centurion": "Krasnoludzki centurion", Werewolf: "Wilkołak", Vampire: "Wampir",
     Skeleton: "Szkielet", Ghost: "Duch", Bandit: "Bandyta", Necromancer: "Nekromanta", Slaughterfish: "Rzeźnicza ryba", Elk: "Łoś", Deer: "Jeleń", Goat: "Koza", "Ice Wolf": "Lodowy wilk",
   },
