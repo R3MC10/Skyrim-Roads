@@ -392,8 +392,8 @@ var FAKEPLAY = (() => {
     const pl = lang() === "pl", f = x.f, cd = x.card;
     const toll = Math.min(S.gold || 0, Math.max(5, Math.round((S.gold || 0) * 0.08)), 150);
     return `<p class="sub danger-high" style="margin:0">${esc(T("On the road"))}</p>${typeof AVATAR !== "undefined" ? AVATAR.portrait(cd, 64) : typeof HEROART !== "undefined" ? HEROART.portrait(cd, 56) : ""}
-      <h2>${esc(f.name)}${f.clan ? ` [${esc(f.clan)}]` : ""}</h2><p>${esc(T("Level"))} ${cd.level}. ${pl ? "Wychodzi zza drzew z bronią w ręku: „złoto albo lanie, wybieraj”." : "Steps out from the trees, weapon out: “your gold or a beating, your call.”"}</p>
-      <div class="list"><button class="btn" data-act="fppay" data-id="${esc(f.id)}">${esc(T("Pay"))} ${toll} ${esc(T("gold"))}</button>
+      <h2>${esc(f.name)}${f.clan ? ` [${esc(f.clan)}]` : ""}</h2><p>${pl ? "Poziom" : "Level"} ${cd.level}. ${pl ? "Wychodzi zza drzew z bronią w ręku: „złoto albo lanie, wybieraj”." : "Steps out from the trees, weapon out: “your gold or a beating, your call.”"}</p>
+      <div class="list"><button class="btn" data-act="fppay" data-id="${esc(f.id)}">${pl ? `Zapłać ${toll} złota` : `Pay ${toll} gold`}</button>
       <button class="btn" data-act="fptalkdown" data-id="${esc(f.id)}">${esc(T("Talk your way out"))}</button>
       <button class="btn danger" data-act="fpfight" data-id="${esc(f.id)}">${esc(T("Fight"))}</button></div>
       <p class="sub" style="margin-top:8px">${esc(T("Nobody dies here. Lose and they take some gold or a thing you carry; you can win it back later."))}</p>`;
