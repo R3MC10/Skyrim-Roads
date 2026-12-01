@@ -56,6 +56,8 @@ const CAMPAIGN = (() => {
 
   // ------------------------------------------------------------ 2) trainer side quests
   /* id → { name, giver, town, opens (unlock id) | feat (featlock id), after(s) = when it's offered, stage: one QUESTS stage } */
+  // the picture on the "Quest" popup for each lesson (eventart.js story kinds)
+  const LESSON_ART = { train_smith: "house", train_alch: "college", train_gather: "dawn", train_magic: "college", train_sneak: "flagon", train_horse: "guard", train_party: "hall" };
   const TRAINERS = {
     train_smith: { name: "Hot Iron", giver: "Adrianne Avenicci, Warmaiden's", town: "Whiterun", opens: "smithing", after: (s) => stageOf(s, "main") >= 1,
       stage: { title: "Make Something", text: "Adrianne lets you use her forge in Whiterun (Area tab, Forge). Make or improve one thing: an Iron Dagger is the cheapest start.",
@@ -85,7 +87,7 @@ const CAMPAIGN = (() => {
     if (typeof QUESTS === "undefined") return;
     for (const [id, t] of Object.entries(TRAINERS)) {
       if (QUESTS.L[id]) continue;
-      QUESTS.L[id] = { name: t.name, giver: `${t.giver}, ${t.town}`, trainer: true, stages: [t.stage] };
+      QUESTS.L[id] = { name: t.name, giver: `${t.giver}, ${t.town}`, trainer: true, story: LESSON_ART[id] || "hall", stages: [t.stage] };
       QUESTS.REC[id] = [1];
     }
   }
