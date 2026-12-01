@@ -1,5 +1,9 @@
 (() => {
   const S = __dbg.save(); S._test = true;
+  // an OLD save: past the intro, no feature gating (featlock gates only heroes with S.flk)
+  try { if (typeof INTRO !== "undefined" && INTRO.active(S)) INTRO.skip(S); } catch (e) { console.error("qa intro skip " + e); }
+  document.querySelectorAll("#introx,.ixc").forEach((e) => e.remove());
+  delete S.flk; try { FEATLOCK.apply && FEATLOCK.apply(S); } catch (e) {}
   S.level = 25; S.gold = 50000; S.perkPts = 6;
   for (const k of Object.keys(S.skills)) S.skills[k].lvl = Math.max(S.skills[k].lvl, 50);
   S.hpBonus = 150; S.spBonus = 60; S.mpBonus = 60;

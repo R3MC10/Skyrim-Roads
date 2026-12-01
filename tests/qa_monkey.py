@@ -16,7 +16,7 @@ CLICK = r"""(key) => { const vis = (e) => { const r = e.getBoundingClientRect();
   const all = [...document.querySelectorAll('#modal button, #modal [data-act], #panel button, #panel [data-act], #sky button, .sheet button, #app button')].filter(vis);
   for (const e of all) { const k = (e.innerText || e.title || e.getAttribute('aria-label') || '').trim().slice(0, 40) + '|' + (e.dataset.act || '') + (e.id ? '#' + e.id : ''); if (k === key) { e.click(); return true; } }
   return false; }"""
-SKIP = ["AUTOMATIC|pref", "POLSKI|pref", "ENGLISH|pref", "Delete", "Usuń", "Restore", "Reset", "Log out", "Wyloguj", "Quit", "Title", "Main menu", "Abandon", "Disband", "Leave clan", "Back up", "Report", "New character", "Sell all", "Restart"]
+SKIP = ["|wipe", "AUTOMATIC|pref", "POLSKI|pref", "ENGLISH|pref", "Delete", "Usuń", "Restore", "Reset", "Log out", "Wyloguj", "Quit", "Title", "Main menu", "Abandon", "Disband", "Leave clan", "Back up", "Report", "New character", "Sell all", "Restart"]
 
 async def main():
     async with async_playwright() as p:
