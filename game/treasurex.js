@@ -91,12 +91,18 @@ const TREASUREX = (() => {
   // ------------------------------------------------------------------ the buried chest and its lock
   const LOCKS = ["Novice", "Apprentice", "Adept", "Expert", "Master"];
   const CHEST = `<svg class="tx-chest" width="96" height="72" viewBox="0 0 96 72" aria-hidden="true"><path d="M6 64Q48 54 90 64L90 70L6 70Z" fill="#3a2a17"/><path d="M14 30h68v32H14z" fill="#6b4524" stroke="#1b1408" stroke-width="3"/><path d="M14 30Q48 6 82 30z" fill="#7d5230" stroke="#1b1408" stroke-width="3"/><path d="M24 22v40M72 22v40" stroke="#4a4f55" stroke-width="5"/><path d="M14 34h68" stroke="#1b1408" stroke-width="3"/><rect x="40" y="34" width="16" height="18" rx="2" fill="#8d8f8a" stroke="#1b1408" stroke-width="2.5"/><circle cx="48" cy="41" r="2.6" fill="#1b1408"/><path d="M48 42v6" stroke="#1b1408" stroke-width="2.6"/></svg>`;
+  /* placeholder art (code-drawn SVG) until the painting arrives: then chestArt() shows tx-chest-dug.webp */
+  if (typeof ARTTODO !== "undefined") ARTTODO.add("tx-chest-dug", { size: "480×360", file: "tx-chest-dug.webp",
+    what: "Painted: an iron-bound wooden chest half dug out of earth/snow at night, shovel beside it, padlock facing us (hand-drawn style, transparent or dark edges)",
+    where: "treasurex.js (treasure map → Dig → the locked chest window)" });
+  const chestArt = () => (typeof ARTTODO !== "undefined" && !ARTTODO.has("tx-chest-dug")
+    ? `<img class="tx-chestimg" src="tx-chest-dug.webp" alt="" width="240" height="180">` : CHEST);
   /* the window after digging (and when you come back to a dug-up chest) */
   function chestHTML(S, id, text) {
     const m = mark(S, id), c = EXPLORE.chest?.(S, id); if (!m || !c) return "";
     const lock = T(`${LOCKS[c.tier] || "Novice"} lock`);
     const picks = c.out ? T("Out of picks. Come back later.") : G.P(S, "unbreakable") ? T("Unbreakable pick") : T(`${c.tries} ${c.tries === 1 ? "pick" : "picks"}`);
-    return `<div class="txchest"><h2>${esc(T("Buried treasure"))}</h2><div class="tx-chestart">${CHEST}</div>
+    return `<div class="txchest"><h2>${esc(T("Buried treasure"))}</h2><div class="tx-chestart">${chestArt()}</div>
       ${text ? `<p>${esc(T(text))}</p>` : ""}<p class="sub">${esc(m.label)} · ${esc(lock)} · ${esc(picks)}</p>
       <button class="btn pri" data-act="xopen" data-id="${esc(id)}" style="width:100%;margin-bottom:6px" ${c.out ? "disabled" : ""}>${esc(T("Pick the lock"))}</button>
       <button class="btn" data-act="close" style="width:100%">${esc(T("Leave it"))}</button></div>`;

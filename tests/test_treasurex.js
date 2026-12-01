@@ -114,7 +114,7 @@ const pat = ex.pat.find(([re]) => re.test("Treasure Map III"));
 c.ok(pat && pat[1]("Treasure Map III".match(pat[0])) === "Mapa skarbu III", "Polish for map names");
 const notes = fs.readFileSync(W + "patchnotes.js", "utf8"), m = notes.match(/id: "b402-treasurex"[\s\S]*?\] \}/);
 c.ok(m && [...m[0].matchAll(/"([^"]{20,})",/g)].every((x) => ex.words[x[1]]), "patch note lines have Polish");
-const m6 = notes.match(/id: "b406-treasurelock"[\s\S]*?\] \}/);
+const m6 = notes.match(/id: "b407-treasurelock"[\s\S]*?\] \}/);
 c.ok(m6 && [...m6[0].matchAll(/"([^"]{20,})",/g)].every((x) => ex.words[x[1]]), "chest patch note lines have Polish");
 const tr = (t) => { const q = ex.pat.find(([re]) => re.test(t)); return q ? q[1](t.match(q[0])) : null; };
 c.ok(tr("Master lock") === "Zamek: Mistrz" && /wytrych/.test(tr("3 picks") || ""), "Polish for lock level and picks");
