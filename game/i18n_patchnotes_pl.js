@@ -7,13 +7,21 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
-    "b411-intro": ["Nowy początek: ucieczka z Helgen",
+    "b415-intro": ["Nowy początek: ucieczka z Helgen",
       "Nowe postacie zaczynają teraz od krótkiej opowieści: wóz na zimnej drodze, smok nad Helgen, potem ciemność. Stuknij, żeby przyspieszyć, albo pomiń.",
       "Budzisz się w celi pod twierdzą w Helgen, w więziennych łachmanach. Torvar, inny więzień, wyprowadza cię komnata po komnacie i walczy u twojego boku.",
       "Nie masz już na sobie swojego ekwipunku: znajdujesz go po drodze. Broń leży na stojaku, pancerz w skrzyni, reszta w torbie przy wyjściu.",
       "Każda komnata uczy jednej rzeczy: pierwszej walki (patrz na znak nad głową wroga), zakładania ekwipunku, skradania się obok strażnika, otwierania zamka, starej nordyckiej zagadki z filarami, pierwszego zaklęcia (Płomienie), walki z dwoma naraz i Dziennika.",
       "Wyjdź na zewnątrz, a otworzy się przed tobą cała mapa Skyrim. Twój następny cel: ostrzec Jarla Białej Grani przed smokiem.",
       "Postęp zapisuje się w każdej komnacie. Grałeś już? Zaznacz „Pomiń ucieczkę” przy tworzeniu nowej postaci albo stuknij Pomiń ucieczkę w dowolnej chwili."],
+    "b414-menus": ["Jedno Menu na wszystko",
+      "Przycisk Menu (prawy górny róg) otwiera teraz jedno duże menu ze wszystkim w grze, pogrupowanym według tego, co chcesz zrobić: Ty, Ekwipunek, Magia i umiejętności, Świat i zadania, Przyjaciele i drużyna, Gra. Każdy kafelek ma krótki opis, więc wszystko masz najwyżej dwa stuknięcia dalej.",
+      "W mieście menu zaczyna się od wszystkich tamtejszych miejsc (karczma, sklepy, kuźnia, trenerzy…), jedno stuknięcie każde.",
+      "Pole wyszukiwania na górze znajdzie wszystko: twoje przedmioty, czary, perki, miejsca, zadania, ustawienia i ekrany. Wpisz „sprzedaj”, „kuźnia” albo „kowal”, a zabierze cię tam. Działa po polsku i po angielsku. Każdy ekran ma też w nagłówku lupę i przycisk Menu.",
+      "„Gdzie jest…?” odpowiada na częste pytania (gdzie sprzedać rzeczy, jak podróżować…) z przyciskiem Pokaż.",
+      "Krótkie wskazówki objaśniają każde menu, gdy otwierasz je pierwszy raz. „Bez wskazówek” je wyłącza, Ustawienia przywracają.",
+      "Ustawienia są zwinięte w sekcje zamiast jednej bardzo długiej listy, a podzakładki na telefonie przechodzą do drugiego rzędu, zamiast chować się za krawędzią.",
+      "Poprawka: niektóre angielskie linie pokazywały polskie nazwy miast („Here in Biała Grań”)."],
     "b410-chargenbg3": ["Nowe tworzenie postaci, jak w Baldur's Gate 3",
       "Bohatera tworzysz teraz w malowanym miejscu na cały ekran: płonące Helgen o zmierzchu, mglisty sosnowy las, zaśnieżona brama fortu, Akademia w Zimowej Twierdzy pod zorzą, kanały Riften nocą, kopalnia w Gwieździe Zarannej, ciepła karczma albo Świątynia Kynaret. Ogień migocze, śnieg i iskry płyną w powietrzu, a scena lekko się przesuwa, gdy obracasz bohatera.",
       "Nowy krok: Pochodzenie. Wybierz, gdzie zaczyna się twoja historia: Więzień z Helgen, Łowca z sosnowych lasów, Dezerter z Legionu, Weteran Gromowładnych, Uczeń Akademii, Złodziejaszek z Riften, Górnik z Gwiazdy Zarannej, Wędrowny bard albo Akolita ze świątyni. Każde daje +5 do dwóch umiejętności, własne złoto na start, kilka rzeczy w plecaku i jeden darmowy atut, a miejsce za tobą zmienia się do pasującego.",

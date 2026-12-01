@@ -3,13 +3,37 @@
    one-time "What's new" popup keys on. */
 const PATCHNOTES = (() => {
   const LIST = [
-    { id: "b411-intro", build: 411, date: "1 Dec 2026", title: "A new start: escape from Helgen", items: [
+    { id: "b415-intro", build: 415, date: "1 Dec 2026", title: "A new start: escape from Helgen", items: [
       "New characters now begin with a short story: a cart on a cold road, a dragon over Helgen, then darkness. Tap to go faster or skip it.",
       "You wake up in a cell under Helgen keep, in prisoner rags. Torvar, another prisoner, gets you out room by room and fights beside you.",
       "Your gear isn't on you any more: you find it on the way. Your weapon is on a rack, your armour in a chest, the rest in a satchel by the exit.",
       "Each room teaches one thing: your first fight (watch the sign over the enemy's head), wearing your gear, sneaking past a guard, picking a lock, an old Nord pillar puzzle, your first spell (Flames), a fight against two at once, and the Journal.",
       "Step outside and the whole map of Skyrim opens up. Your next goal: warn the Jarl of Whiterun about the dragon.",
       "Your progress is saved in every room. Played it before? Tick \"Skip the escape\" when you make a new character, or tap Skip the escape any time.",
+    ] },
+    { id: "b414-menus", build: 414, date: "1 Dec 2026", title: "One Menu for everything", items: [
+      "The Menu button (top right) now opens one big menu with everything in the game, grouped by what you want to do: You, Gear, Magic & skills, World & quests, Friends & party, Game. Every tile has a short line saying what's inside, so anything is at most two taps away.",
+      "In a town, the menu starts with every place there (inn, shops, forge, trainers…), one tap each.",
+      "A search box at the top finds anything: your items, spells, perks, places, quests, settings and screens. Type \"sell\", \"forge\" or \"kowal\" and it takes you there. Works in English and Polish. Every screen also has a magnifier and a Menu button in its header.",
+      "\"Where is…?\" answers the usual questions (where do I sell things, how do I travel…) with a Show me button.",
+      "Short pointers explain each menu the first time you open it. \"No more hints\" turns them off; Settings brings them back.",
+      "Settings fold into sections instead of one very long list, and sub-tabs on phones wrap onto a second row instead of hiding off the edge.",
+      "Fixed: some English lines showed Polish town names (\"Here in Biała Grań\").",
+    ] },
+    { id: "b413-ferrand", build: 413, date: "1 Dec 2026", title: "Followers' backpacks and errands", items: [
+      "Your follower now has a backpack: an extra bag next to the gear they use. Put single things, whole stacks, a selection or all your junk in it, and take it back out any time. It holds more as they level up.",
+      "New Errands tab: send your follower back to the last town you were in to sell the backpack, buy a shopping list (potions, arrows, food, ingredients, materials), drop things in your house chest there, or look for a job that pays gold.",
+      "Errands take real time (3 to 25 minutes, quicker if you have a horse). Meanwhile your follower isn't with you and doesn't fight. Recall them early if you need them. You get a note when they're back, even if the game was closed.",
+      "Merchants only have so much gold, stolen things need a fence (a thief follower helps), and a job gone wrong brings them back knocked down, never dead. New Mercantile perk: Trusted Agent.",
+    ] },
+    { id: "b412-treasurelock", build: 412, date: "1 Dec 2026", title: "Treasure chests are locked", items: [
+      "Digging at a treasure map's X now uncovers a locked chest. Open it with the lockpicking mini-game (or Quick pick, if you turned the mini-game off).",
+      "Better maps have tougher locks: maps I–II Novice, III–IV Apprentice, V Adept, VI–VII Expert, VIII Master. Your Lockpicking skill and lock perks help, and opening it trains Lockpicking.",
+      "You get 3 picks a try. If they all snap, the chest stays dug up at the X and the map stays with you: come back in 10 minutes and try again.",
+    ] },
+    { id: "b411-fightstuck", build: 411, date: "1 Dec 2026", title: "Fights no longer freeze", items: [
+      "Fights could look frozen between turns: nobody breathed or moved, as if time had stopped. That happened while the painted backdrop of the fight was still loading (or couldn't load), because the fighters waited for it before moving again. Now they keep moving right away and the painting fades in when it's ready.",
+      "A mini-game that got left behind (closed some unusual way) can no longer keep the fight paused under it.",
     ] },
     { id: "b410-chargenbg3", build: 410, date: "1 Dec 2026", title: "New character creation, Baldur's Gate 3 style", items: [
       "Making a hero now happens in a painted place that fills the whole screen: Helgen burning at dusk, a misty pine forest, a snowy fort gate, the College of Winterhold under the aurora, Riften's canals at night, a Dawnstar mine, a warm inn or the Temple of Kynareth. Fire flickers, snow and embers drift, and the scene shifts a little as you turn your hero.",
@@ -25,6 +49,14 @@ const PATCHNOTES = (() => {
       "A small round button with a beetle now sits on the edge of every screen. Tap it to report a bug right where it happened; the report already knows which screen you were on.",
       "Drag it anywhere you like and it sticks to the nearest side. It stays there next time, even after turning your phone.",
       "Hold it for a small menu: Report a bug, Move to corner or Hide button. Hidden? Settings → Help → Bug report button brings it back, and the pause menu can still report a problem.",
+    ] },
+    { id: "b409-campaign", build: 409, date: "1 Dec 2026", title: "A campaign that teaches everything", items: [
+      "New heroes start simple: Items, the Journal and the Map. Everything else opens as the story gets there, with a short card and a glowing button showing where it is.",
+      "Each step of the main quest teaches one new thing: gathering on the way to Bleak Falls Barrow, magic from Farengar, shouts at the first dragon, Lydia and horses when you become Thane, proper dungeons at Ustengrav, enchanting with Delphine.",
+      "Optional lessons from trainers in the Journal: the forge, alchemy, magic, locks and sneaking, gathering, horses and playing in a party. Starting one opens that part of the game right away, finishing it gives a small reward.",
+      "The Journal glows when something new is in it, and the first time you track a quest you get 25 gold.",
+      "In a party, story quests you all have active move on together when the leader finishes a step.",
+      "Old characters see everything as before. Veterans can open everything for a new hero in Settings → Show all features.",
     ] },
     { id: "b407-plnames", build: 407, date: "1 Dec 2026", title: "Polish: real Skyrim names", items: [
       "In Polish, towns, holds, dungeons and landmarks now use the official Polish Skyrim names: Biała Grań, Samotnia, Wichrowy Tron, Rzeczna Puszcza, Markart, Falkret, Kurhan pod Urwiskiem and the rest.",
