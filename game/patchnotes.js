@@ -10,6 +10,8 @@ const PATCHNOTES = (() => {
       "The last step, Finish, shows a summary card: your name, race, origin, calling, best skills, gold and free perk. Your hero in the preview wears the gear you'll really start with.",
       "The camera moves in on your face on the Head, Face, Hair and Scars steps, like in Baldur's Gate 3. Randomise on the Origin or Calling step picks one of those for you.",
       "Fixes: the pose buttons no longer cover the face close-up, the Begin button and \"Nameless\" are in Polish (with the right ending for a woman), and closing the screen while it resized could throw an error.",
+      "Every new hero now starts as a prisoner, in rags and with nothing in their hands, like in Skyrim. The gold and gear from your origin and calling come back to you soon: the first time you reach another place or trouble finds you on the road, and you're wearing your gear again right away.",
+      "Quick start: in a hurry? On the first step pick one of eight ready-made heroes (Nord warrior, Breton mage, Khajiit thief and more), give them a name and go.",
     ] },
     { id: "b406-plhelp", build: 406, date: "1 Dec 2026", title: "Polish: help, tips and patch notes", items: [
       "In Polish, every patch note is now in Polish too, from the very first day up to today, along with Coming next.",

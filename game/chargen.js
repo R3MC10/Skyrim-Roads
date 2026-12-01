@@ -466,6 +466,7 @@ const CHARGEN = (() => {
     st.name = e.target.value; e.target.classList.remove("nm-bad"); tag();
     const m = st.root.querySelector("#cgnmmsg");
     if (m) { const bad = nameProblem(nameNow()); m.className = "cgnmmsg " + (bad ? "bad" : "good"); m.textContent = bad ? L(bad) : L("Good name: {n}.", { n: nameNow() }); }
+    const sc = st.root.querySelector(".cgsumhd b"); if (sc) sc.textContent = nameNow() || L("Nameless");   // [chargenstart] the summary card follows the name box
   }
   function onPointer(e) {
     const c = st?.can; if (!c) return;

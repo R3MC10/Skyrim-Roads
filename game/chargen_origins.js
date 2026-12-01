@@ -151,6 +151,7 @@ const CGORIGIN = (() => {
   function giveKit(s, why) {
     const k = s && s.startKit; if (!k) return null;
     delete s.startKit;
+    try { if (typeof RTIP !== "undefined") RTIP.take(1e12); } catch { /* no reward icons */ }   // the card shows only what comes back now
     const eq = eqOf(s), got = [];
     for (const [item, qty] of k.items) { if (!D.ITEMS[item]) continue; const id = G.give(s, item, qty); got.push(item);
       for (const [slot, it] of Object.entries(k.worn)) if (it === item && !eq[slot]) eq[slot] = id; }
