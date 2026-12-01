@@ -124,6 +124,7 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
 
   Object.assign(W, {
     // ------------------------------------------------------------- perks.js messages
+    "You already know this spell": "Już znasz to zaklęcie", "✓ You already know this spell": "✓ Już znasz to zaklęcie",
     "Already maxed.": "Już na maksimum.", "No perk points left. You get one each level.": "Brak punktów atutów. Dostajesz jeden co poziom.",
     "Merchants buy stolen goods.": "Kupcy skupują kradzione rzeczy.", "Merchants buy stolen goods. [Skyrim]": "Kupcy skupują kradzione rzeczy.",
     "not learned": "nie znasz", "Two-Handed perk stars": "Gwiazdy atutów Broni dwuręcznej",
@@ -307,7 +308,7 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     // spell info lines in the Magic menu and on tomes
     [/^A trap rune: (\d+) (\S+) damage when the foe attacks you$/, (m) => `Runa-pułapka: ${m[1]} obrażeń ${EL[m[2]] || ""}, gdy wróg cię zaatakuje`.replace("  ", " ")],
     // perk requirements and the Polish "next rank" line perks.js writes itself
-    [/^Needs (.+?) (\d+)\.$/, (m) => `Wymaga: ${N(m[1])} ${m[2]}.`],
+    [/^Needs (.+?) (\d+)(?: and (.+?))?(\.?)$/, (m) => `Wymaga: ${N(m[1])} ${m[2]}${m[3] ? ` oraz: ${m[3].split(" or ").map(N).join(" lub ")}` : ""}${m[4]}`],
     [/^Needs (.+) first\.$/, (m) => `Najpierw potrzebujesz: ${m[1].split(" or ").map(N).join(" lub ")}.`],
     [/^(.+?)(?: \(rank (\d+)\))? learned\.$/, (m) => `Poznajesz atut: ${N(m[1])}${m[2] ? ` (ranga ${m[2]})` : ""}.`],
     [/^Następna ranga: (.+)\.$/, (m) => m[0]],
@@ -329,6 +330,11 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     // the Items header: "Poziom 12 · 0% to level 13. Every skill point…"
     [/^(Poziom|Level) (\d+) · (\d+)% to level (\d+)\. Every skill point you gain moves this bar \(higher skills move it more\), so every skill counts\.$/,
       (m) => `Poziom ${m[2]} · ${m[3]}% do poziomu ${m[4]}. Każdy zdobyty punkt umiejętności przesuwa ten pasek (wyższe umiejętności bardziej), więc liczy się każda umiejętność.`],
+    // spell tome verdicts (tomeinfo.js)
+    [/^Needs (.+?) (\d+) to learn \(you have (\d+)\)$/, (m) => `Do nauki potrzeba: ${N(m[1])} ${m[2]} (masz ${m[3]})`],
+    [/^Your (.+?) (\d+) is enough$/, (m) => `${N(m[1])} ${m[2]}: wystarczy`],
+    [/^Your (.+?) (\d+) is under (\d+): it costs more and fizzles (\d+)% of the time$/, (m) => `${N(m[1])} ${m[2]} to mniej niż ${m[3]}: kosztuje więcej i w ${m[4]}% przypadków gaśnie`],
+    [/^Words known (\d+) · unlocked (\d+)$/, (m) => `Znane słowa: ${m[1]} · odblokowane: ${m[2]}`],
     [/^(.+) perk stars$/, (m) => `Gwiazdy atutów: ${N(m[1])}`],
   );
   const DIR = { north: "na północ", south: "na południe", east: "na wschód", west: "na zachód", northeast: "na północny wschód", northwest: "na północny zachód",
