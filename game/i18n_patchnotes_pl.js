@@ -7,7 +7,7 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
-    "b405-plhelp": ["Polski: pomoc, porady i zmiany w grze",
+    "b406-plhelp": ["Polski: pomoc, porady i zmiany w grze",
       "Po polsku każda notka ze zmian w grze jest teraz też po polsku, od pierwszego dnia aż po dziś, razem z Już wkrótce.",
       "Przewodnik dla nowych graczy i jego pytania, pomysły „Co dalej”, porady przy pierwszym razie, strony umiejętności, podpowiedzi, opisy ksiąg zaklęć, karta Dzisiaj i przypomnienia w telefonie, Ustawienia → Wydajność i komunikaty o aktualizacjach na PC mówią po polsku, z właściwymi końcówkami dla 1, 3 albo 5 sztuk."],
     "b404-pluisocial": ["Polski: menu, drużyna i przyjaciele",

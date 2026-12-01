@@ -34,16 +34,16 @@ const SPARKS = (() => {
     const n = Math.max(1, Math.round(count * (lite() ? 0.4 : 1))), spread = opts.spread ?? 1, l = Math.hypot(dx, dy) || 1;
     const ux = dx / l, uy = dy / l, base = TINT[opts.hue] || TINT.metal;
     for (let i = 0; i < n; i++) {
-      const roll = Math.random(), heavy = roll > 0.72 && roll <= 0.92, ember = roll > 0.92;
-      const sp = speed * PX * (ember ? 0.25 + Math.random() * 0.3 : heavy ? 0.5 + Math.random() * 0.5 : 0.7 + Math.random() * 0.9);
+      const roll = (typeof VRAND==="function"?VRAND():Math.random()), heavy = roll > 0.72 && roll <= 0.92, ember = roll > 0.92;
+      const sp = speed * PX * (ember ? 0.25 + (typeof VRAND==="function"?VRAND():Math.random()) * 0.3 : heavy ? 0.5 + (typeof VRAND==="function"?VRAND():Math.random()) * 0.5 : 0.7 + (typeof VRAND==="function"?VRAND():Math.random()) * 0.9);
       const cvx = opts.carry ? opts.carry[0] : 0, cvy = opts.carry ? opts.carry[1] : 0;
       // thrown along (ux, uy), fanned sideways by spread, plus whatever the source was doing
-      const side = (Math.random() - 0.5) * spread, vx = (ux - uy * side) * sp + cvx, vy = (uy + ux * side) * sp + cvy;
-      const tint = Math.random(), life = ember ? 0.9 + Math.random() * 0.9 : heavy ? 0.45 + Math.random() * 0.5 : 0.12 + Math.random() * 0.28;
-      P.push({ x, y, vx, vy, life, span: life, seed: Math.random(), floor: opts.floor ?? null,
-        size: (ember ? 1.6 + Math.random() : heavy ? 1.8 + Math.random() * 1.5 : 0.8 + Math.random() * 1) * (opts.scale || 1),
-        trail: ember ? 0.012 : 0.022 + Math.random() * 0.03, grav: (ember ? 1.5 : 9.8) * PX, drag: ember ? 2.2 : 1 + Math.random() * 1.5,
-        bounce: heavy ? 0.35 + Math.random() * 0.25 : 0, col: [base[0], base[1] * (0.88 + tint * 0.24), base[2] * (0.7 + tint * 0.75)] });
+      const side = ((typeof VRAND==="function"?VRAND():Math.random()) - 0.5) * spread, vx = (ux - uy * side) * sp + cvx, vy = (uy + ux * side) * sp + cvy;
+      const tint = (typeof VRAND==="function"?VRAND():Math.random()), life = ember ? 0.9 + (typeof VRAND==="function"?VRAND():Math.random()) * 0.9 : heavy ? 0.45 + (typeof VRAND==="function"?VRAND():Math.random()) * 0.5 : 0.12 + (typeof VRAND==="function"?VRAND():Math.random()) * 0.28;
+      P.push({ x, y, vx, vy, life, span: life, seed: (typeof VRAND==="function"?VRAND():Math.random()), floor: opts.floor ?? null,
+        size: (ember ? 1.6 + (typeof VRAND==="function"?VRAND():Math.random()) : heavy ? 1.8 + (typeof VRAND==="function"?VRAND():Math.random()) * 1.5 : 0.8 + (typeof VRAND==="function"?VRAND():Math.random()) * 1) * (opts.scale || 1),
+        trail: ember ? 0.012 : 0.022 + (typeof VRAND==="function"?VRAND():Math.random()) * 0.03, grav: (ember ? 1.5 : 9.8) * PX, drag: ember ? 2.2 : 1 + (typeof VRAND==="function"?VRAND():Math.random()) * 1.5,
+        bounce: heavy ? 0.35 + (typeof VRAND==="function"?VRAND():Math.random()) * 0.25 : 0, col: [base[0], base[1] * (0.88 + tint * 0.24), base[2] * (0.7 + tint * 0.75)] });
     }
     if (P.length > MAX) P.splice(0, P.length - MAX);
     if (opts.occlude) occ.add(opts.occlude);
