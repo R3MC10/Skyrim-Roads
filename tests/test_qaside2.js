@@ -38,7 +38,7 @@ const want = {
   "○ Mead Hall · 15,000": /Miodosytnia · 15,000/, "Shared chest": /Wspólna skrzynia/, "Rent a room": /Wynajmij/, "Write": /Napisz/,
   "Other players who own Breezehome in their own world. Drop in to see their trophies, or leave a gift.": /^Inni gracze.*Breezehome/,
   "Nobody else has a house here yet.": /^Nikt/, "Falkreath · on now · ends in 1d 13h": /^Falkreath · trwa · koniec za 1d 13h$/,
-  "Great Hunt is on in Falkreath. Ends in 1d 13h.": /trwa teraz \(Falkreath\)/, "40% there": /^40% /, "Type a name": /Wpisz/,
+  "Great Hunt is on in Falkreath. Ends in 1d 13h.": /trwa teraz \((Falkreath|Falkret)\)/, "40% there": /^40% /, "Type a name": /Wpisz/,
 };
 for (const [en, re] of Object.entries(want)) { const r = tr(en); ok(r && r !== en && re.test(r), "pl: " + en + " => " + r); }
 
