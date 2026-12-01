@@ -3849,7 +3849,7 @@
   const CURE_Q = new Set(["cure_vamp", "cure_wolf"]);
   /* which shelf of the Journal a quest sits on */
   function qCat(id) {
-    if (id === "main") return "Main quest";
+    if (id === "main" || id === "opening" || id === "escape") return "Main quest";   // [qa1] the opening and the escape start the story
     if (id === "dragonborn") return "Solstheim";
     if (/^cw_/.test(id)) return "Civil War";
     if (/^dae_/.test(id)) return "Daedric";
