@@ -37,7 +37,7 @@
     "Go in": "Wchodzimy", "Tonight's the night": "To ta noc", "Not tonight": "Nie dziś", "Walk away, nothing lost": "Odejdź, nic nie tracisz",
     // doors
     "always works, but people may talk": "zawsze działa, ale ludzie mogą gadać", "Show forged papers": "Pokaż fałszywe dokumenty",
-    "Speechcraft": "Elokwencja", "uses one set": "zużywa jeden komplet", "Slip past unseen": "Przemknij niezauważony",
+    "Speechcraft": "Retoryka", "uses one set": "zużywa jeden komplet", "Slip past unseen": "Przemknij niezauważony",
     "Sneak or Illusion": "Skradanie lub Iluzja", "drinks a Draught of Shadows": "wypija Wywar cieni", "needs the draught or the spell": "potrzebny wywar albo zaklęcie",
     "Pick the lock": "Otwórz zamek wytrychem", "Force your way in": "Wedrzyj się siłą", "Break the door down": "Wyważ drzwi",
     "Fight the house guard": "Walcz ze strażnikiem domu", "they'll know someone was here": "będą wiedzieć, że ktoś tu był",

@@ -16,7 +16,7 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     "a blessing for the rest of this dungeon": "błogosławieństwo do końca tych podziemi", "gold, maybe a curse": "złoto, może klątwa",
   };
   const SK = { Lockpicking: "Otwieranie zamków", "One-Handed": "Broń jednoręczna", "Two-Handed": "Broń dwuręczna", Athletics: "Atletyka", Sneak: "Skradanie",
-    Restoration: "Przywracanie", Speechcraft: "Elokwencja", Alteration: "Przemiana", "Light Armor": "Lekki pancerz", Archery: "Łucznictwo", Luck: "Szczęście" };
+    Restoration: "Przywracanie", Speechcraft: "Retoryka", Alteration: "Przemiana", "Light Armor": "Lekki pancerz", Archery: "Łucznictwo", Luck: "Szczęście" };
   Object.assign(I18N_EXTRA.words, {
     // titles and plain choices
     "Sealed passage": "Zamknięte przejście", "Collapsed tunnel": "Zawalony tunel", "Wounded traveller": "Ranny podróżny", "Patrol": "Patrol",

@@ -101,9 +101,9 @@ var I18N_EXPEDITION = (() => {
     "Everyone in {town} has a story about {beast}. Most of them are lies.": "Każdy w {town} ma jakąś opowieść o tym stworze: {beast}. Większość to kłamstwa.",
     "Buy a round and listen": "Postaw kolejkę i słuchaj", "Read the signs on the old trail": "Odczytaj znaki na starym szlaku", "Ask the court wizard about it": "Zapytaj nadwornego maga",
     // ---- names used inside lines
-    Sneak: "Skradanie", Speechcraft: "Elokwencja", Archery: "Łucznictwo", Destruction: "Zniszczenie", Mysticism: "Mistycyzm", Athletics: "Atletyka", Etiquette: "Etykieta",
+    Sneak: "Skradanie", Speechcraft: "Retoryka", Archery: "Łucznictwo", Destruction: "Zniszczenie", Mysticism: "Mistycyzm", Athletics: "Atletyka", Etiquette: "Etykieta",
     Eastmarch: "Wschodnia Marchia", Haafingar: "Haafingar", Hjaalmarch: "Hjaalmarch", "The Pale": "Biel", "The Reach": "Pogranicze", "The Rift": "Rift",
-    Whiterun: "Whiterun", Winterhold: "Winterhold", Falkreath: "Falkreath",
+    Whiterun: "Biała Grań", Winterhold: "Zimowa Twierdza", Falkreath: "Falkret",
     "The Mudcrab King": "Król Błotnych Krabów", "The White Ghost, Sabre Cat": "Biały Duch, kot szablozębny", "Old Mother Briar, Spriggan": "Stara Matka Głóg, sprigganka",
     "Vyrthax the Spider Queen": "Vyrthax, Pajęcza Królowa", "Grimfang the Cave Bear": "Ponurokieł, niedźwiedź jaskiniowy", "Whitefang the Frost Troll": "Białokieł, mroźny troll",
     "Ashtusk the Mammoth": "Popielny Kieł, mamut", "The Pale Lady, Wispmother": "Blada Pani, matka błędnych ogników", "Grimscale the Chaurus Reaper": "Ponurołuski, chaurus żniwiarz",
