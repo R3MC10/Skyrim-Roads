@@ -3,6 +3,11 @@
    one-time "What's new" popup keys on. */
 const PATCHNOTES = (() => {
   const LIST = [
+    { id: "b422-fakeplay", build: 422, date: "1 Dec 2026", title: "A busier world", items: [
+      "More travellers walk the roads now: they head from town to town, rest at the inns, run dungeons, trade at the market and chat in the world channel.",
+      "Say hello, trade with them, ask them to travel with you, or answer when someone calls for help in chat. They remember how you treated them.",
+      "Watch out for outlaws on the roads: they don't kill, but they take a cut. Beat them later to win it back (it shows in the Journal).",
+    ] },
     { id: "b421-plsweep", build: 421, date: "1 Dec 2026", title: "Polish everywhere", items: [
       "The last bits of English in the Polish game are gone: inn and shop names, houses, mines, townsfolk with titles (Erik Pogromca), the clock in the town header, the Jarl line of every city, and the world events list (\"za 3 dni\").",
       "Names with a count or a note after them now translate too (\"Słaba mikstura zdrowia ×4\", \"Siekanina 0/3\", \"Futrzana tarcza (Zwykły)\"), and so do the big region names on the start map.",

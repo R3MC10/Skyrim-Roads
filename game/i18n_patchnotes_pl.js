@@ -7,6 +7,10 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b422-fakeplay": ["Bardziej żywy świat",
+      "Po drogach chodzi teraz więcej podróżnych: wędrują od miasta do miasta, odpoczywają w karczmach, schodzą do lochów, handlują na targu i piszą na czacie świata.",
+      "Przywitaj się, pohandluj, zaproś ich do wspólnej drogi albo odpowiedz, gdy ktoś woła o pomoc na czacie. Pamiętają, jak ich traktowałeś.",
+      "Uważaj na wyjętych spod prawa na drogach: nie zabijają, ale biorą swoje. Pokonaj ich później, żeby to odzyskać (widać to w Dzienniku)."],
     "b421-plsweep": ["Polski wszędzie",
       "Zniknęły ostatnie kawałki angielskiego w polskiej wersji: nazwy karczm i sklepów, domy, kopalnie, mieszkańcy z przydomkami (Erik Pogromca), zegar w nagłówku miasta, linijka o jarlu każdego miasta i lista wydarzeń w świecie („za 3 dni”).",
       "Nazwy z liczbą albo dopiskiem też się tłumaczą („Słaba mikstura zdrowia ×4”, „Siekanina 0/3”, „Futrzana tarcza (Zwykły)”), tak samo jak duże nazwy krain na mapie startowej.",
