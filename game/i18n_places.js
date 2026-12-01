@@ -22,7 +22,7 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     "The black stone smothers most of it, but a little power seeps through.": "Czarny kamień tłumi większość mocy, ale odrobina się przesącza.",
     "You've already been blessed here today.": "Już dziś otrzymałeś tu błogosławieństwo.",
     "There's nothing to pray to here.": "Nie ma tu nic, do czego można się pomodlić.",
-    Pray: "Módl się",
+    Pray: "Módl się", "+25 health": "+25 zdrowia", "+30 health": "+30 zdrowia", "+30 stamina": "+30 wytrzymałości", "+15 Sneak": "+15 Skradanie", "+10% Destruction": "+10% Zniszczenie",
     // ---- searching, stashes, groves, chores, stalls, jobs
     "Behind a fallen stone you find a pouch someone hid and never came back for.": "Za zwalonym kamieniem znajdujesz sakiewkę, którą ktoś ukrył i już po nią nie wrócił.",
     "Under the moss, an old offering bowl with coins still in it.": "Pod mchem stara misa ofiarna, wciąż z monetami.",
@@ -167,7 +167,7 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     ["The Jarl's steward in {town} sells the deed to land nearby.", "Zarządca jarla w: {town} sprzedaje akt własności ziemi w okolicy."],
     ["Bought the deed to {plot} near {town}.", "Kupiono akt własności działki {plot} koło: {town}."], ["Built the {what} at {plot}.", "Zbudowano: {what} ({plot})."],
     ["You sleep in your own bed.", "Śpisz we własnym łóżku."], ["You sleep in your own bed by the hearth.", "Śpisz we własnym łóżku przy palenisku."],
-    ["Fully healed and Well Rested: skills improve {n}% faster for {m} minutes.", "W pełni wyleczony i Wypoczęty: umiejętności rosną o {n}% szybciej przez {m} {m:pl:minutę|minuty|minut}."],
+    ["Fully healed and Well Rested: skills improve {n}% faster for {m} minutes.", "W pełni {g:wyleczony|wyleczona} i {g:Wypoczęty|Wypoczęta}: umiejętności rosną o {n}% szybciej przez {m} {m:pl:minutę|minuty|minut}."],
     ["Your steward has {n} {what} delivered for {g} gold.", "Twój zarządca sprowadza {what} ×{n} za {g} złota."],
     ["{plot}: {what}", "{plot}: {what}"],
     // horses
