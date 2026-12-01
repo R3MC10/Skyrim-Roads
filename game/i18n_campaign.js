@@ -36,7 +36,7 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
       "Skulvar sprzedaje konie w stajniach Białej Grani (zakładka Okolica, Stajnie). Kup konia i jedź: każda podróż jest szybsza, a koń więcej uniesie.",
     "Hulda says the roads are kinder to groups. Open Social, invite a friend into a party (or join theirs), then travel together. Story quests you share move on together.":
       "Hulda mówi, że drogi są łaskawsze dla grup. Otwórz Społeczność, zaproś znajomego do drużyny (albo dołącz do jego) i podróżujcie razem. Wspólne zadania fabularne posuwają się razem.",
-    "Tap to follow this quest": "Stuknij, by śledzić to zadanie", "Quest tracked": "Zadanie śledzone",
+    "Tap to follow this quest": "Stuknij, by śledzić to zadanie", "Quest tracked": "Zadanie śledzone", "+25 gold": "+25 sztuk złota",
     "Tracked! The compass, the map's gold marker and your goal line follow this quest now. (+25 gold)":
       "Śledzone! Kompas, złoty znacznik na mapie i twój cel pokazują teraz to zadanie. (+25 sztuk złota)",
     // patch note
