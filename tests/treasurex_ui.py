@@ -99,8 +99,8 @@ async def run(p, mode, vw, vh):
         # ---- standing on an X: Dig right away (and it wins over a pin dropped on the same spot)
         await pg.evaluate("""()=>{ const S=window.__dbg.save(); G.give(S,'map_tm2'); const m=EXPLORE.marks(S).find(x=>x.id==='tm2'); S.trip=null; S.location=null; [S.x,S.y]=m.pos;
           S.pins=(S.pins||[]).concat([{id:'txpin', x:m.pos[0]+0.001, y:m.pos[1], label:'My pin', icon:'•'}]); }""")
-        await pg.wait_for_timeout(1500)   # the arrival window shows up (you were put on the X), close it and use the panel instead
-        await pg.evaluate("document.querySelectorAll('#modal').forEach(m=>m.remove())")
+        await pg.wait_for_timeout(1500)
+        check(not await pg.query_selector("#modal .txdig"), f"{tag}: being put on an X without a trip doesn't pop up the dig window")
         await nomodal(pg); await focus(pg, "tm2")
         xs = await x_screen(pg, "tm2")
         await pg.mouse.click(xs["x"], xs["y"]); await pg.wait_for_timeout(700)

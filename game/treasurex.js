@@ -4,7 +4,7 @@
      Dig       when you stand on the X (EXPLORE.digHere) → the usual "Buried treasure" reward (ui.js exploreAct "xdig")
      Go there  otherwise → ui.js travelTo("__tmap:<id>"), which keeps the party-leader rules (ppUI.beforeTravel)
      Show map  the map's hint in a window
-   Walking up to the X (a trip ends there, or you roam onto it) pops a "Dig here?" window once per arrival (tick).
+   A trip that ends on the X pops a "Dig here?" window once (tick).
    The Journal's Misc "Show on map" focuses the X itself (ui.js "qmapx"). Polish is in i18n_treasurex.js. */
 const TREASUREX = (() => {
   const T = (en, v) => (typeof I18N !== "undefined" && I18N.t ? I18N.t(en, v) : v ? en.replace(/\{(\w+)\}/g, (m, k) => (k in v ? String(v[k]) : m)) : en);
@@ -63,19 +63,22 @@ const TREASUREX = (() => {
       <button class="btn" data-act="close" style="width:100%">${esc(T("Not now"))}</button></div>`;
   }
 
-  /* once a second from ui.js tick: you just reached an X → ask once (again only after you leave and come back).
-     The X you're already standing on when the game starts doesn't pop up (the Travel card and the X's panel show Dig). */
-  let last, started = false;
+  /* once a second from ui.js tick: a trip (Go there, a roam, a pin) that ends on an X asks once whether to dig.
+     Only an arrival asks: standing on an X when the game starts, or after a fight or a dungeon, doesn't pop up
+     (the Travel card and the X's panel offer Dig there). A window already open → ask when it closes. */
+  let wasTravel = false, pending = false;
   function tick(S, io) {
     if (typeof EXPLORE === "undefined" || !S) return false;
+    const travel = S.trip?.status === "travel" || S.trip?.status === "encounter";
+    if (travel) { wasTravel = true; pending = false; return false; }
+    if (wasTravel) { wasTravel = false; pending = true; }
+    if (!pending) return false;
     const id = EXPLORE.digHere(S);
-    if (!started) { started = true; last = id; return false; }
-    if (!id) { last = null; return false; }
-    if (id === last) return false;
-    if (io.open(promptHTML(S, id))) { last = id; return true; }
-    return false;   // a window is open: ask again next second
+    if (!id) { pending = false; return false; }
+    if (io.open(promptHTML(S, id))) { pending = false; return true; }
+    return false;
   }
-  const reset = () => { last = undefined; started = false; };
+  const reset = () => { wasTravel = false; pending = false; };
   return { HIT, mark, at, spec, mapHTML, promptHTML, tick, reset };
 })();
 if (typeof module !== "undefined") module.exports = TREASUREX;

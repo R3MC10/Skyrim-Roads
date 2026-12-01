@@ -38,20 +38,21 @@ ok(/on the spot/.test(sp.rows[0][1]), "on the spot row");
 ok(/data-act="xdig"/.test(TREASUREX.mapHTML(s, "tm1")), "Show map on the spot offers Dig");
 s.x = 0.1; s.y = 0.1;
 ok(/data-place="__tmap:tm1"/.test(TREASUREX.mapHTML(s, "tm1")), "Show map far away offers Go there");
-// arrival prompt: not on start, once on arrival, again only after leaving
+// arrival prompt: only when a trip ends on an X, once
 TREASUREX.reset();
-s.x = a.pos[0]; s.y = a.pos[1];
+s.x = a.pos[0]; s.y = a.pos[1]; s.trip = null;
 const opened = []; const io = { open: (h) => (opened.push(h), true) };
-TREASUREX.tick(s, io); ok(opened.length === 0, "no prompt for the X you start on");
-s.x = 0.1; s.y = 0.1; TREASUREX.tick(s, io);
-s.x = b.pos[0]; s.y = b.pos[1]; TREASUREX.tick(s, io);
-ok(opened.length === 1 && /data-id="tm2"/.test(opened[0]), "arriving at another X asks to dig");
+TREASUREX.tick(s, io); TREASUREX.tick(s, io); ok(opened.length === 0, "no prompt just for standing on an X");
+s.trip = { status: "travel" }; s.x = 0.1; s.y = 0.1; TREASUREX.tick(s, io);
+s.trip = null; s.x = b.pos[0]; s.y = b.pos[1]; TREASUREX.tick(s, io);
+ok(opened.length === 1 && /data-id="tm2"/.test(opened[0]), "a trip ending on an X asks to dig");
 TREASUREX.tick(s, io); ok(opened.length === 1, "asked only once");
 const busy = { open: () => false };
-s.x = 0.1; s.y = 0.1; TREASUREX.tick(s, io); s.x = a.pos[0]; s.y = a.pos[1];
-TREASUREX.tick(s, busy); TREASUREX.tick(s, io); ok(opened.length === 2, "a busy screen delays the prompt, it isn't lost");
-s.trip = { status: "travel" }; s.x = 0.1; TREASUREX.tick(s, io); s.x = b.pos[0]; TREASUREX.tick(s, io);
-ok(opened.length === 2, "no prompt while travelling past");
+s.trip = { status: "travel" }; TREASUREX.tick(s, io); s.trip = null; s.x = a.pos[0]; s.y = a.pos[1];
+TREASUREX.tick(s, busy); TREASUREX.tick(s, busy); TREASUREX.tick(s, io); ok(opened.length === 2 && /data-id="tm1"/.test(opened[1]), "a window already open delays the prompt, it isn't lost");
+s.trip = { status: "travel" }; TREASUREX.tick(s, io); s.trip = null; s.x = 0.1; s.y = 0.1; TREASUREX.tick(s, io);
+s.x = a.pos[0]; s.y = a.pos[1]; TREASUREX.tick(s, io); ok(opened.length === 2, "a trip ending elsewhere doesn't ask later");
+s.trip = { status: "travel" }; TREASUREX.tick(s, io); ok(opened.length === 2, "no prompt while travelling past");
 s.trip = null;
 // dig via the panel's action, then the X is gone
 s.x = a.pos[0]; s.y = a.pos[1];
