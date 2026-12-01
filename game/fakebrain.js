@@ -40,6 +40,7 @@ var FAKEBRAIN = (() => {
         name = style < 0.22 ? pick(TAGS, k, "tag", tries) : style < 0.6 ? pick(sx === "f" ? FIRST_F : FIRST_M, k, "first", tries)
           : `${pick(sx === "f" ? FIRST_F : FIRST_M, k, "first", tries)} ${pick(LAST, k, "last", tries)}`;
       }
+      if (used.has(name)) name = name.replace(/ .*/, "") + ["_", "", "."][i % 3] + (10 + Math.floor(U(k, "num") * 89));   // taken: like people do, add a number
       used.add(name);
       let w = U(k, "arch") * ARCH_W.reduce((a, b) => a + b, 0), arch = ARCH[0];
       for (let j = 0; j < ARCH.length; j++) { if (w < ARCH_W[j]) { arch = ARCH[j]; break; } w -= ARCH_W[j]; }
