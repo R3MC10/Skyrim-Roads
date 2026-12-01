@@ -46,7 +46,7 @@ const INIT = (() => {
     skipAfter: 30,                 // party fights: no timer; after 30 s with no move from a player the leader may skip them (guard)
     lostAfter: 20,                 // a player's phone that never picked up its turn in 20 s (and shows offline) has dropped out: guard
     slideMs: 220, skipMs: 700,     // roster animation (initroster.js)
-    strip: { phone: 6, pc: 12, px: 44 }, maxFighters: 16,
+    strip: { phone: 6, pc: 12, px: 44 }, maxFighters: 20,   // [foes-at-once] 8 players + 6 followers + 6 foes on the field
     /* the round-time sim (tests/test_initiative.js): seconds a player takes to choose (log-normal: median, spread),
        a foe move or an automatic ally move on screen */
     sim: { think: 9, spread: 0.5, foeMove: 2.2, autoMove: 1.2, skip: 0.6, afk: 0.03, react: 5 },
@@ -77,6 +77,9 @@ const INIT = (() => {
     const parts = [["Base", CFG.base], [kind === "none" ? "No armour" : kind[0].toUpperCase() + kind.slice(1) + " armour", arm], ["Perks and gear", perks]];
     return { speed: clamp(CFG.base + arm + perks, CFG.min, CFG.max), parts, armour: kind };
   }
+  /* [foes-at-once] quick rogues and archers, slow brutes: a group doesn't all move at once */
+  const ARCH_SPD = { rogue: 1, archer: 0, mage: 0, healer: 0, warrior: 0, brute: -1, chief: 0 };
+  const archSpd = (sess, i) => { const x = sess.field && sess.field.foes[i]; return x ? ARCH_SPD[x.arch] || 0 : 0; };
   function foeSpeed(f) {
     let v = CFG.base;
     for (const [t, d] of Object.entries(CFG.foe)) if (hasTag(f, t)) v += d;
@@ -91,9 +94,15 @@ const INIT = (() => {
   /* live speed changes: [label, value] lists */
   const foeSlowed = (f) => !!f && (f.slowed > 0 || !!f.foeSt?.chill || (f._numb != null && f._numb >= (f.turn || 0)));
   const meHasted = (f) => !!f && ((f.stk && f.stk.me && f.stk.me.haste) || 0) > 0;
+  /* [foes-at-once] a foe on the field acts on its own turn: its statuses live in its slot unless it's the one loaded */
+  function foeOf(sess, o) {
+    const f = sess.f, fd = sess.field;
+    if (!o || o.fi == null || !fd || fd.view || fd.cur === o.fi || !fd.foes[o.fi]) return f;
+    return { ...(fd.foes[o.fi].st || {}), slowed: f.slowed, turn: f.turn, e: f.e, tags: f.tags, ehp: fd.foes[o.fi].hp };
+  }
   function liveMods(sess, o) {
     const f = sess.f, out = [];
-    if (o.side === "foe") { if (foeSlowed(f)) out.push(["Slowed", CFG.slow]); }
+    if (o.side === "foe") { if (foeSlowed(foeOf(sess, o))) out.push(["Slowed", CFG.slow]); }
     else if (o.id === "me") { if (meHasted(f)) out.push(["Hasted", CFG.haste]); if (f.slowed2 > 0) out.push(["Slowed", CFG.slow]); }
     else if (o.al) { if ((o.al.stk && o.al.stk.haste) > 0) out.push(["Hasted", CFG.haste]); if (o.al.slowed > 0) out.push(["Slowed", CFG.slow]); }
     return out;
@@ -101,7 +110,7 @@ const INIT = (() => {
   /* the speed this fighter has right now */
   function speedOf(sess, o) {
     const st = state(sess);
-    const base = o.side === "foe" ? foeSpeed(sess.f) : o.id === "me" ? st.me : o.al ? allySpeed(o.al) : CFG.ally.summon;
+    const base = o.side === "foe" ? foeSpeed(sess.f) + (o.fi != null ? archSpd(sess, o.fi) : 0) : o.id === "me" ? st.me : o.al ? allySpeed(o.al) : CFG.ally.summon;
     return clamp(base + liveMods(sess, o).reduce((a, [, v]) => a + v, 0), CFG.min, CFG.max);
   }
 
@@ -139,9 +148,14 @@ const INIT = (() => {
     add({ id: "me", name: (sess.s || f.s).name || "You", side: "hero" });
     f.allies.forEach((al, i) => { if (!al.down && !al.gone && al.hp !== 0) add({ id: "al" + i, al, name: al.name, side: "hero" }); });
     if (f.summonTurns > 0) add({ id: "sum", name: f.summonName || "Summon", side: "hero" });
-    const foeKey = "foe:" + (sess.wave || 1);
-    foeSlots(sess, n).forEach((k, i) => add({ id: "foe", name: f.e.name, side: "foe", key: foeKey, slot: i + 1, moves: k, gap: CFG.slotGap * i }));
+    if (fieldOn(sess)) fieldUnits(sess, sess._mv).forEach(add);   // [foes-at-once] every foe on the field: its own roll, its own turn
+    else { const foeKey = "foe:" + (sess.wave || 1); foeSlots(sess, n).forEach((k, i) => add({ id: "foe", name: f.e.name, side: "foe", key: foeKey, slot: i + 1, moves: k, gap: CFG.slotGap * i })); }
     return out.sort(cmp);
+  }
+  /* [foes-at-once] a group on the field: one unit per foe standing (mv: its moves this round by slot index) */
+  const fieldOn = (sess) => !!(sess.field && !sess.field.view && typeof FOEFIELD !== "undefined" && FOEFIELD.alive);
+  function fieldUnits(sess, mv) {
+    return FOEFIELD.alive(sess).map((x) => ({ id: "foe", name: FOEFIELD.label(x), side: "foe", key: "foe:f" + x.i, fi: x.i, slot: 1, moves: Math.max(1, (mv && mv[x.i]) || 1), gap: 0 }));
   }
   /* flatten units into the order list the session plays: a foe slot with k moves is k entries side by side */
   function flatten(sess, us) {
@@ -149,7 +163,7 @@ const INIT = (() => {
     for (const u of us) {
       if (!u.uid) u.uid = `${sess.round}.${++st.seq}`;
       const k = u.side === "foe" ? Math.max(1, u.moves || 1) : 1;
-      for (let m = 0; m < k; m++) out.push({ id: u.id, name: u.name, al: u.al, side: u.side, key: u.key, d: u.d, spd: u.spd, init: u.init, gap: u.gap || 0, slot: u.slot || 0, moves: k, mv: m + 1, u: u.uid, uid: `${u.uid}.${m + 1}`, push: u.push || 0, why: u.why || null, skip: u.skip || null });
+      for (let m = 0; m < k; m++) out.push({ id: u.id, name: u.name, al: u.al, side: u.side, key: u.key, fi: u.fi, d: u.d, spd: u.spd, init: u.init, gap: u.gap || 0, slot: u.slot || 0, moves: k, mv: m + 1, u: u.uid, uid: `${u.uid}.${m + 1}`, push: u.push || 0, why: u.why || null, skip: u.skip || null });
     }
     return number(out);
   }
@@ -180,7 +194,8 @@ const INIT = (() => {
     add({ id: "me", name: (sess.s || f.s).name || "You", side: "hero" });
     f.allies.forEach((al, i) => { if (!al.down && !al.gone) add({ id: "al" + i, al, name: al.name, side: "hero" }); });
     if (f.summonTurns > 1) add({ id: "sum", name: f.summonName || "Summon", side: "hero" });
-    foeSlots(sess, n).forEach((k, i) => add({ id: "foe", name: f.e.name, side: "foe", key: "foe:" + (sess.wave || 1), slot: i + 1, moves: k, gap: CFG.slotGap * i }));
+    if (fieldOn(sess)) fieldUnits(sess, sess._nextMv || sess._mv).forEach(add);   // [foes-at-once] every foe, next round's rolled moves
+    else foeSlots(sess, n).forEach((k, i) => add({ id: "foe", name: f.e.name, side: "foe", key: "foe:" + (sess.wave || 1), slot: i + 1, moves: k, gap: CFG.slotGap * i }));
     return us.sort(cmp).map((u) => ({ ...u, uid: "nx." + u.key + "." + (u.slot || 0) }));
   }
 
@@ -226,9 +241,9 @@ const INIT = (() => {
     return out;
   }
   /* move the first pending foe slot from index i back by up to CFG.stagger places; null if there is none */
-  function pushFoe(sess, ord, i, why) {
+  function pushFoe(sess, ord, i, why, fi) {
     const us = unitsFrom(ord, i), st = state(sess);
-    const k = us.findIndex((u) => u[0].side === "foe" && !u[0].skip && !u[0].out && !u[0].done);
+    const k = us.findIndex((u) => u[0].side === "foe" && !u[0].skip && !u[0].out && !u[0].done && (fi == null || u[0].fi === fi));
     if (k < 0) return null;
     const uid = us[k][0].u, room = CFG.pushMax - (st.pushed[uid] || 0), by = Math.min(CFG.stagger, room, us.length - 1 - k);
     if (by <= 0) return ord;
@@ -268,6 +283,13 @@ const INIT = (() => {
       const o = ord[j]; if (o.done || o.out) continue;
       if (o.al && (o.al.down || o.al.gone || !f.allies.includes(o.al))) { o.out = "down"; o.outAt = Date.now(); changed = true; }
       else if (o.id === "sum" && !(f.summonTurns > 0)) { o.out = "gone"; o.outAt = Date.now(); changed = true; }
+      else if (o.fi != null && sess.field && !sess.field.view && fieldDown(sess, o.fi)) { o.out = "down"; o.outAt = Date.now(); changed = true; }   // [foes-at-once] that foe fell
+    }
+    if (fieldOn(sess)) {   // [foes-at-once] every foe on the field has its own turn: its own stun, freeze and stagger
+      if (fieldHolds(sess, ord, from, st, lines)) changed = true;
+      if (resort(sess, from)) changed = true;
+      if (changed) groups(sess.order);
+      return lines;
     }
     // stunned or frozen: the next slot is skipped (or shrugged off while still recovering from the last one)
     const hard = f.ehp > 0 && !f.endWon ? (f.tbStunLeft > 0 ? "stun" : f.eParalyzed > 0 ? "freeze" : null) : null;
@@ -294,9 +316,46 @@ const INIT = (() => {
     if (changed) groups(sess.order);
     return lines;
   }
+  const fieldDown = (sess, i) => { const fd = sess.field, x = fd.foes[i]; return !x || x.down || (i === fd.cur ? sess.f.ehp <= 0 : x.hp <= 0); };
+  /* [foes-at-once] stuns, freezes and staggers on each foe of the field, on that foe's own next turn */
+  function fieldHolds(sess, ord, from, st, lines) {
+    const f = sess.f, fd = sess.field;
+    let changed = false;
+    st.immF = st.immF || {};
+    for (const x of FOEFIELD.alive(sess)) {
+      const me = x.i === fd.cur, s0 = me ? f : x.st || {};
+      const hard = s0.tbStunLeft > 0 ? "stun" : s0.eParalyzed > 0 ? "freeze" : null;
+      if (hard && !f.endWon) {
+        const next = unitsFrom(ord, from).find((u) => u[0].fi === x.i && !u[0].out && !u[0].done);
+        if (next && next[0].skip) { /* already losing that one */ }
+        else if ((st.immF[x.i] || 0) >= (sess.round || 0)) {
+          s0.tbStunLeft = 0; s0.tbStunRound = null; s0.eParalyzed = 0;
+          lines.push(`The ${String(FOEFIELD.label(x)).toLowerCase()} is still bracing from the last one and shrugs it off`);
+        } else if (next) {
+          for (const o of next) { o.skip = hard; o.why = hard; }
+          st.flash[next[0].u] = hard; st.immF[x.i] = (sess.round || 0) + CFG.immune; changed = true;
+        }
+      }
+      if (s0.stagger && !s0._stagUsed) {
+        const o2 = pushFoe(sess, sess.order, from, "stagger", x.i);
+        s0._stagUsed = true;
+        if (o2) { sess.order = ord = o2; changed = true; }
+      }
+      if (!s0.stagger) s0._stagUsed = false;
+    }
+    return changed;
+  }
   /* a skipped slot comes up: the status is spent ("then thaws") */
   function spend(sess, o) {
-    const f = sess.f, nm = String(f.e?.name || "foe");
+    const fd = sess.field, x = o && o.fi != null && fd && !fd.view ? fd.foes[o.fi] : null;
+    if (x && o.fi !== fd.cur) {   // [foes-at-once] a foe that isn't the loaded one: its own slot thaws
+      const first = !o.mv || o.mv === 1; o.done = true; o.skipAt = Date.now();
+      if (o.mv >= (o.moves || 1)) { if (o.skip === "stun") { x.st.tbStunLeft = 0; x.st.tbStunRound = null; } if (o.skip === "freeze") x.st.eParalyzed = 0; }
+      if (!first) return "";
+      const nm = FOEFIELD.label(x);
+      return o.skip === "freeze" ? `${nm} is frozen solid and loses this turn, then thaws` : `${nm} is stunned and loses this turn`;
+    }
+    const f = sess.f, nm = String(x ? FOEFIELD.label(x) : f.e?.name || "foe");
     const first = !o.mv || o.mv === 1;
     o.done = true; o.skipAt = Date.now();
     if (o.mv >= (o.moves || 1)) {
@@ -318,8 +377,8 @@ const INIT = (() => {
       if (o.skip === "stun") out.push({ k: "stunned", ic: ic("stunned"), nm: "Stunned: skips this turn" });
       if (o.skip === "freeze") out.push({ k: "paralyzed", ic: ic("paralyzed"), nm: "Frozen: skips this turn, then thaws" });
       if (o.push > 0) out.push({ k: "staggered", ic: ic("staggered"), nm: `Staggered: moved back ${o.push} place${o.push === 1 ? "" : "s"}` });
-      if (foeSlowed(f)) out.push({ k: "slowed", ic: ic("slowed"), nm: `Slowed: speed ${CFG.slow}` });
-      if (st.imm >= (sess.round || 0) && !o.skip) out.push({ k: "resolve", ic: ic("resolve"), nm: "Bracing: shrugs off stuns and freezes until the next round ends" });
+      if (foeSlowed(foeOf(sess, o))) out.push({ k: "slowed", ic: ic("slowed"), nm: `Slowed: speed ${CFG.slow}` });
+      if ((o.fi != null && st.immF ? (st.immF[o.fi] || 0) : st.imm) >= (sess.round || 0) && !o.skip) out.push({ k: "resolve", ic: ic("resolve"), nm: "Bracing: shrugs off stuns and freezes until the next round ends" });
     } else if (o.id === "me") {
       if (meHasted(f)) out.push({ k: "haste", ic: ic("haste"), nm: `Hasted: speed +${CFG.haste}` });
       if (standUp(f)) out.push({ k: "down", ic: ic("down"), nm: "Knocked down: 1 AP goes into getting up" });
@@ -364,6 +423,6 @@ const INIT = (() => {
   function gauss(rng) { let u = 0, v = 0; while (!u) u = rng(); while (!v) v = rng(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
 
   return { CFG, armourOf, heroSpeed, foeSpeed, allySpeed, speedOf, liveMods, foeSlowed, meHasted, rollOf, fast, foeSlots, cmp, units, build, predict, groups, groupAt, hero,
-    refresh, spend, standUp, marks, WHY, pushFoe, resort, lockFrom, state, keyOf, simRound };
+    refresh, spend, standUp, marks, WHY, pushFoe, foeOf, fieldUnits, ARCH_SPD, resort, lockFrom, state, keyOf, simRound };
 })();
 if (typeof module !== "undefined") module.exports = INIT;
