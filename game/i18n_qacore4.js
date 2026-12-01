@@ -23,16 +23,16 @@ const I18N_QACORE4 = (() => {
     "The lock looks hard (Expert).": "Zamek wygląda na trudny (Ekspert).",
     "The lock looks very hard (Master).": "Zamek wygląda na bardzo trudny (Mistrz).",
     // quest givers and where to find them (Journal → quest givers)
-    "the Bannered Mare": "Bannered Mare", "Boethiah's cultists": "Kultyści Boethiah", "Shrine of Azura": "Kapliczka Azury",
+    "the Bannered Mare": "Bannered Mare", "Boethiah's cultists": "Kultyści Boethiah", "Shrine of Azura": "Kaplica Azury",
     "Meridia's beacon": "Latarnia Meridii", "Statue to Meridia": "Posąg Meridii", "Kesh the Clean": "Kesh Czysty",
 
     // quests in the Journal: stage titles and buttons that were still English
     "A dragon is attacking the Western Watchtower. Go there and kill it.": "Smok atakuje Zachodnią Wieżę Strażniczą. Idź tam i go zabij.",
     "Fight the dragon": "Walcz ze smokiem", "Spar with Vilkas": "Stocz sparing z Vilkasem", "Confront Mercer Frey": "Rozmów się z Mercerem Freyem",
-    "Aventus Aretino, Windhelm": "Aventus Aretino, Windhelm", "Open the lockbox": "Otwórz szkatułkę", "Face Cicero": "Zmierz się z Cicero", "Face Ancano": "Zmierz się z Ancano",
+    "Aventus Aretino, Wichrowy Tron": "Aventus Aretino, Wichrowy Tron", "Open the lockbox": "Otwórz szkatułkę", "Face Cicero": "Zmierz się z Cicero", "Face Ancano": "Zmierz się z Ancano",
     "Two masks": "Dwie maski", "Three masks": "Trzy maski", "Four masks": "Cztery maski", "Five masks": "Pięć masek", "Six masks": "Sześć masek", "Seven masks": "Siedem masek", "Eight masks": "Osiem masek",
     "With all eight masks and the Wooden Mask in your pack, go to the shrine of Bromjunaar beneath Labyrinthian.": "Z wszystkimi ośmioma maskami i Drewnianą Maską w plecaku idź do kapliczki Bromjunaar pod Labyrinthian.",
-    "Place the masks at the shrine": "Złóż maski w kapliczce", "Legate Rikke, Castle Dour, Solitude": "Legat Rikke, Castle Dour, Solitude",
+    "Place the masks at the shrine": "Złóż maski w kapliczce", "Legate Rikke, Castle Dour, Solitude": "Legat Rikke, Castle Dour, Samotnia",
     "The Jagged Crown": "Wyszczerbiona Korona", "The Oath": "Przysięga", "Give Balgruuf Ulfric's axe": "Daj Balgruufowi topór Ulfrika", "Storm Castle Dour": "Zdobądź Castle Dour",
     "The Black Star": "Czarna Gwiazda", "Return to Azura": "Wróć do Azury", "The Sacrifice": "Ofiara", "The Champion": "Czempion", "Face Boethiah's champion": "Zmierz się z czempionem Boethiah",
     "A Daedra's Best Friend": "Najlepszy przyjaciel daedry", "A Talking Dog": "Gadający pies", "The Rueful Axe": "Topór Żalu", "The Seekers": "Poszukiwacze", "Open the box": "Otwórz skrzynkę",
@@ -43,14 +43,14 @@ const I18N_QACORE4 = (() => {
     "A Drinking Contest": "Konkurs picia", "Drink with Sam": "Napij się z Samem", "The Morning After": "Poranek po", "Find Sam": "Znajdź Sama",
     "The Pelagius Wing": "Skrzydło Pelagiusa", "Night Terrors": "Nocne koszmary", "Wake Up": "Pobudka", "Rising at Dawn": "Powstanie o świcie", "A Black Soul Gem": "Czarny kamień dusz",
     "The Glenmoril Witches": "Wiedźmy z Glenmoril", "Glenmoril witch": "Wiedźma z Glenmoril", "The Wolf Spirit": "Wilczy duch", "Your wolf spirit": "Twój wilczy duch",
-    "Raven Rock, Solstheim": "Raven Rock, Solstheim", "Face the cultists": "Zmierz się z kultystami", "The Earth Stone": "Kamień Ziemi", "The Wind Stone": "Kamień Wiatru",
+    "Krucza Skała, Solstheim": "Krucza Skała, Solstheim", "Face the cultists": "Zmierz się z kultystami", "The Earth Stone": "Kamień Ziemi", "The Wind Stone": "Kamień Wiatru",
     "The Water Stone": "Kamień Wody", "The Beast Stone": "Kamień Bestii", "The Sun Stone": "Kamień Słońca", "The Tree Stone": "Kamień Drzewa",
     "the Empire": "Cesarstwo", "Bandits about": "Bandyci w okolicy", "A lost shipment": "Zaginiony ładunek", "Strange lights": "Dziwne światła",
     "A clearing above a still lake, ringed by tall pines. Good timber all around.": "Polana nad spokojnym jeziorem, otoczona wysokimi sosnami. Dookoła dobre drewno.",
     "A dry rise above the Hjaalmarch fens. Fog in the mornings, clay underfoot.": "Suche wzniesienie nad mokradłami Hjaalmarch. Rano mgła, pod stopami glina.",
     "A windy shelf over the Sea of Ghosts. Hard stone, cold nights, a view of the ice.": "Wietrzna półka nad Morzem Duchów. Twardy kamień, zimne noce, widok na lód.",
     // places that keep their names
-    "Bleak Falls Barrow": "Bleak Falls Barrow", "Clearspring Tarn": "Clearspring Tarn", "Fort Dawnguard": "Fort Dawnguard", "Castle Volkihar": "Castle Volkihar",
+    "Bleak Falls Barrow": "Kurhan pod Urwiskiem", "Clearspring Tarn": "Clearspring Tarn", "Fort Dawnguard": "Fort Dawnguard", "Castle Volkihar": "Castle Volkihar",
     "Pinewatch Hollow": "Pinewatch Hollow", "Fenhollow Rise": "Fenhollow Rise", "Frostcairn Rest": "Frostcairn Rest",
 
     // the dungeon on the map and its card

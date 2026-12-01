@@ -410,7 +410,7 @@
     "Solitude. Mind the Thalmor.": "Samotnia. Uważaj na Thalmor.", "The Blue Palace. Fancy.": "Błękitny Pałac. Elegancko.",
     "Markarth. Everyone here's watching everyone.": "Markart. Tutaj każdy obserwuje każdego.", "Stone city. Stone faces.": "Kamienne miasto. Kamienne twarze.",
     "Windhelm. Colder than a draugr's handshake.": "Wichrowy Tron. Zimniejszy niż uścisk dłoni draugra.", "Ulfric's city. Keep your opinions quiet.": "Miasto Ulfrica. Swoje zdanie zachowaj dla siebie.",
-    "Riften. Count your coins twice.": "Riften. Licz monety dwa razy.", "Smells like fish and lies.": "Pachnie rybami i kłamstwami.",
+    "Riften. Count your coins twice.": "Pęknina. Licz monety dwa razy.", "Smells like fish and lies.": "Pachnie rybami i kłamstwami.",
     "Half the town fell into the sea. The College didn't. Suspicious.": "Pół miasta wpadło do morza. Kolegium nie. Podejrzane.",
     "Winterhold. Cold and bitter, like the locals.": "Zimowa Twierdza. Zimna i zgorzkniała, jak miejscowi.",
     "Riverwood. Nice and quiet.": "Rzeczna Puszcza. Miło i cicho.", "The mill's busy today.": "W tartaku dziś ruch.",

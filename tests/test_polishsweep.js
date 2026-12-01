@@ -85,7 +85,7 @@ const want2 = {
   "the wilds → Riverwood": "Dzicz → Riverwood", "Road · fast going · on foot": "Droga · szybko · pieszo", "On the way to Riverwood": "W drodze do: Riverwood",
   "Side quests": "Zadania poboczne", "Recommended level 3": "Zalecany poziom 3", "Reward: 50 gold": "Nagroda: 50 złota", "Before the Storm": "Przed burzą",
   "✓ Before the Storm": "✓ Przed burzą", "Sleep to heal and get Rested; hear rumours.": "Prześpij się, żeby się wyleczyć i wypocząć; posłuchaj plotek.",
-  "The inn, 2 people inside": "Karczma, osób w środku: 2", "Steward of Whiterun": "Zarządca: Whiterun", "Travel to Markarth": "Podróżuj do: Markarth",
+  "The inn, 2 people inside": "Karczma, osób w środku: 2", "Steward of Whiterun": "Zarządca Białej Grani", "Travel to Markarth": "Podróżuj do: Markart",
   " Pay (90 gold)": " Zapłać (90 złota)", " Fight": " Walcz", " Something by the road": " Coś przy drodze",
   " A dragon is circling Markarth!": " Smok krąży nad: Markarth!", "(you 100 · foe 52)": "(ty 100 · wróg 52)", "Fight log (8 turns)": "Przebieg walki (tury: 8)",
   "Flames (dual)": "Płomienie (podwójnie)", "Rare wares, one of each · 58 min left": "Rzadkie towary, po jednej sztuce · zostało 58 min",

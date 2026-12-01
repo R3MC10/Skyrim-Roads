@@ -66,7 +66,7 @@ const I18N_SWEEP2 = (() => {
     Blindsighted: "Oślepieni", "Darkness Returns": "Powrót ciemności",
     "The Dark Brotherhood": "Mroczne Bractwo", "Innocence Lost": "Utracona niewinność", "With Friends Like These…": "Z takimi przyjaciółmi…", "Bound Until Death": "Związani aż do śmierci",
     "The Silence Has Been Broken": "Cisza została przerwana", "Breaching Security": "Przełamanie zabezpieczeń", "To Kill an Empire": "Zabić cesarstwo", "Hail Sithis!": "Chwała Sithisowi!",
-    "The College of Winterhold": "Kolegium Zimowej Twierdzy", "First Lessons": "Pierwsze lekcje", "Under Saarthal": "Pod Saarthal", "Good Intentions": "Dobre intencje", "The Eye of Magnus": "Oko Magnusa",
+    "The College of Winterhold": "Akademia w Zimowej Twierdzy", "First Lessons": "Pierwsze lekcje", "Under Saarthal": "Pod Saarthal", "Good Intentions": "Dobre intencje", "The Eye of Magnus": "Oko Magnusa",
     "The Whispering Door": "Szepczące drzwi", "Barbas the dog": "pies Barbas", "north of Winterhold": "na północ od Zimowej Twierdzy", "Castle Dour": "Zamek Dour", "Blue Palace": "Błękitny Pałac",
     // the Social page
     "You're playing offline. Go online (World tab) to see friends and messages.": "Grasz offline. Połącz się (karta Świat), żeby zobaczyć przyjaciół i wiadomości.",

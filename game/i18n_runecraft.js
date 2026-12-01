@@ -18,7 +18,7 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     "Power budget": "Budżet mocy", "Next tier at": "Następny poziom przy", "Never stronger than the best bought spell of your tier.": "Nigdy silniejsze niż najlepsze kupne zaklęcie twojego poziomu.",
     Power: "Moc", Magicka: "Magia", Gold: "Złoto", magicka: "magii", gold: "złota", runes: "run",
     "Less power, less magicka.": "Mniej mocy, mniej magii.", "Spell list full": "Lista zaklęć pełna", "Spell name": "Nazwa zaklęcia",
-    "College of Winterhold": "Kolegium Zimowej Twierdzy", "Arcane enchanter": "Stół zaklinacza", Close: "Zamknij",
+    "College of Winterhold": "Akademia w Zimowej Twierdzy", "Arcane enchanter": "Stół zaklinacza", Close: "Zamknij",
     "No rune spells yet. Craft one on the first page.": "Nie masz jeszcze zaklęć z run. Stwórz jedno na pierwszej stronie.",
     "Pick an element.": "Wybierz żywioł.", "Pick a delivery.": "Wybierz formę.", "You haven't found that rune yet.": "Nie znalazłeś jeszcze tej runy.",
     "One modifier (the Spellwright perk allows two).": "Jeden modyfikator (atut Twórca zaklęć pozwala na dwa).", "Two modifiers at most.": "Najwyżej dwa modyfikatory.",
