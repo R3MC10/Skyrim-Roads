@@ -15,16 +15,16 @@ const BUGBTN = (() => {
 
   // ---------------------------------------------------------------- saved place: { hidden, side: "l"|"r", y: 0..1 }
   function hand() { try { return typeof ACCESS !== "undefined" ? ACCESS.settings().a11yHand : "off"; } catch (e) { return "off"; } }
-  /* the starting place: low on the left (just above the tab bar), on the right in left-hand one-hand mode so it's
-     away from the thumb's buttons */
-  const DEF = () => ({ hidden: false, side: hand() === "left" ? "r" : "l", y: 0.7, moved: false });
+  /* the starting place: on the left a little above the middle (low down it sat on the map's place cards and their
+     icons), on the right in left-hand one-hand mode so it's away from the thumb's buttons */
+  const DEF = () => ({ hidden: false, side: hand() === "left" ? "r" : "l", y: 0.42, moved: false });
   function read() {
     try {
       const v = JSON.parse((typeof localStorage !== "undefined" && localStorage.getItem(KEY)) || "null");
       if (!v || typeof v !== "object") return DEF();
       const d = DEF();
       return { hidden: !!v.hidden, side: v.side === "r" || v.side === "l" ? (v.moved ? v.side : d.side) : d.side,
-        y: Number.isFinite(v.y) ? Math.min(1, Math.max(0, v.y)) : d.y, moved: !!v.moved };
+        y: v.moved && Number.isFinite(v.y) ? Math.min(1, Math.max(0, v.y)) : d.y, moved: !!v.moved };   // never dragged: the (new) default spot
     } catch (e) { return DEF(); }
   }
   function write(o) { try { if (typeof localStorage !== "undefined") localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) { /* storage blocked */ } }

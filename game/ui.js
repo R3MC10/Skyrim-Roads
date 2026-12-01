@@ -3152,6 +3152,7 @@
     showMessage("Pickpocket", r.text + ((r.skills || []).length ? "  " + r.skills.join(" · ") : ""), !r.skills);
   }
   async function invite(card) {
+    if (midEscape()) return;
     if (party?.members.some((m) => m.id === card.id)) return toast(`${card.name} is already in your party.`);
     if (party && party.leader !== S.id) return toast("Only your party leader can invite.");
     if (typeof SAMEVER !== "undefined" && SAMEVER.blockWith(cardOf(card.id) || card, card.name)) return;   // different builds can't play together: say why
@@ -3163,6 +3164,7 @@
     toast(`Invited ${card.name}. They'll see it under  Social → Party.`);
   }
   async function acceptInvite(pid) {
+    if (midEscape()) return;
     const cap = typeof PARTYPLAY !== "undefined" ? PARTYPLAY.MAX_PARTY : 8;
     const p0 = invites.find((p) => p.id === pid);
     if (!p0) { invRefresh(); return toast("That party is gone."); }
@@ -3191,7 +3193,11 @@
     return INVITES.list(S, { parties: invites, runs: coopUI?.myInvites ? coopUI.myInvites() : [], clans: myClanInvites().filter((x) => x.id !== c?.id), inClan: !!c,
       duels: duels.filter((d) => d.to === S.id && d.status === "open" && t - d.t < ARENA.OPEN_MIN * 60), trades: myIncoming().map((d) => ({ ...d, what: MP.describe(d) })), gold: S.gold, face: typeof AVATAR !== "undefined" ? (uid) => AVATAR.face(cardOf(uid), SOCIAL.friends(S)[uid]?.pic, 30) : null, joins: typeof FRIENDJOIN !== "undefined" ? FRIENDJOIN.cards() : [], tradewins: typeof TRADEWIN !== "undefined" ? TRADEWIN.cards() : [] });
   }
+  /* [introfix] the escape is solo: party, co-op runs and join requests wait until you're out */
+  const midEscape = () => { try { if (typeof INTRO !== "undefined" && S && INTRO.active(S)) { toast(I18N_T("Finish your escape first. Your friends can join you once you're out of Helgen.")); return true; } } catch { /* no intro */ } return false; };
+  const I18N_T = (t) => (typeof I18N !== "undefined" && I18N.t ? I18N.t(t) : t);
   async function answerInviteCard(kind, id, yes) {
+    if (yes && (kind === "party" || kind === "coop" || kind === "join") && midEscape()) return;
     if (kind === "party") await (yes ? acceptInvite(id) : declineInvite(id));
     else if (kind === "coop" && coopUI) await coopUI.act({ dataset: { act: yes ? "coopjoin" : "coopno", id } });
     else if (kind === "clan") yes ? clanJoin(id) : clanDecline(id);

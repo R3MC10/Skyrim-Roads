@@ -258,14 +258,54 @@ const I18N = (() => {
   }
   const pat = (t) => { for (const [re, f] of PAT) { const m = t.match(re); if (m) { const r = f(m); if (r) return r; } } return null; };
   const cache = new Map(), done = new WeakMap();
-  function tr(t) { return fin(tr0(t)); }
+  function tr(t) { return fin(tr2(t)); }
+  /* [pl-sweep] one more pass when the first one left whole English words behind ("Poziom 12 · 0% to level 13. Every…"):
+     the Polish parts don't match anything English, so only the leftovers change */
+  const LEFT = /[A-Za-z]{3,} [a-z]{2,} [a-z]{2,}|\b(?:the|of|and|to|in|for|you|your|with) [A-Za-z]/;
+  function tr2(t) {
+    const r = tr0(t);
+    if (r == null || r === t || r.length > 400 || !LEFT.test(r)) return r;
+    let hit = false;   // only the pieces still in English go round again (cheap: Polish pieces are skipped)
+    const out = r.split(/( · |(?<=[.!?…])\s+)/).map((p, i) => { if (i % 2 || !LEFT.test(p)) return p; const q = tr0(p.trim()); if (q == null || q === p.trim()) return p; hit = true; return p.replace(p.trim(), q); });
+    return hit ? out.join("") : r;
+  }
+  /* [pl-sweep] names with something around them, when nothing else knew the whole line:
+     ALL CAPS labels (map regions), a name with a count or note after it ("Hack and Slash 0/3", "Hide Shield (Common)",
+     "Potion of Minor Healing ×4"), "Label: thing", and "the Pale" / "The Bannered Mare" without the article. */
+  let LCI = null;
+  const BUSY = new Set();
+  const enLeft = (x) => (String(x).match(/\b(?:the|of|and|to|in|for|you|your|with|at|is|on|from|by|it|that|this|are|be|its|their|they|more|when)\b/gi) || []).length;
+  const lci = () => { if (!LCI) { LCI = new Map(); for (const [k, v] of Object.entries(PL)) if (typeof v === "string" && k.length > 2) { const lk = k.toLowerCase(); if (!LCI.has(lk)) LCI.set(lk, v); } } return LCI; };
+  function around(t) {
+    if (/[A-Z]{3}/.test(t) && t === t.toUpperCase() && /^[^a-z]+$/.test(t)) {
+      const m0 = t.match(/^([^\p{L}]*)(.+?)([^\p{L}]*)$/u), k = m0[2].toLowerCase();
+      const v = lci().get(k) ?? lci().get(k.replace(/^the /, "")) ?? tr0(k.replace(/(^|\s)\S/g, (c) => c.toUpperCase()));
+      if (v) return m0[1] + v.toLocaleUpperCase("pl") + m0[3];
+    }
+    let m = t.match(/^(.+?)(\s*(?:×\s?\d+|x\d+|\d+\s?\/\s?\d+|\(([^()]+)\)))$/);
+    if (m) {
+      const h = tr0(m[1]), inner = m[3] != null ? tr0(m[3]) : null;
+      if (h != null || inner != null) return (h ?? m[1]) + (inner != null ? m[2].replace(m[3], inner) : m[2]);
+    }
+    m = t.match(/^([^:]{1,40}): (.+)$/s);
+    if (m) { const b = tr0(m[2]); if (b != null) return (tr0(m[1]) ?? m[1]) + ": " + b; }
+    m = t.match(/^[Tt]he (.+)$/);
+    if (m) { const v = PL[m[1]] ?? ST.ex[m[1]] ?? PL["The " + m[1]] ?? PL["the " + m[1]]; if (v != null) return v; }
+    return null;
+  }
   function tr0(t) {
     if (cache.has(t)) return cache.get(t);
     let out = PL[t] ?? ST.ex[t] ?? null;
-    if (out == null) out = pat(t);
+    if (out == null) {
+      let a = pat(t); if (a === t) a = null;   // [pl-sweep] a pattern that gives the line back unchanged didn't translate it
+      /* [pl-sweep] several sentences: also try each on its own (a line-wide regex can swallow the first one); keep whichever leaves less English */
+      const b = SPLIT.test(t) && /[a-z]{2} [a-z\d]/i.test(t) ? story(t) : null;
+      out = a != null && b != null ? (enLeft(b) < enLeft(a) ? b : a) : a ?? b;
+    }
     if (out == null && t.includes(" · ")) { const parts = t.split(" · "), tp = parts.map((p) => tr0(p) ?? p); if (tp.some((p, i) => p !== parts[i])) out = tp.join(" · "); }
     if (out == null && /[a-z]{2} [a-z\d]/i.test(t)) out = story(t);
-    if (cache.size < 5000) cache.set(t, out);
+    if ((out == null || out === t) && t.length < 120 && !BUSY.has(t)) { BUSY.add(t); try { out = around(t) ?? out; } finally { BUSY.delete(t); } }
+    if (cache.size > 20000) cache.clear(); cache.set(t, out);
     return out;
   }
   function textNode(n) {
@@ -289,7 +329,7 @@ const I18N = (() => {
     if (typeof x !== "string" || x.length < 2 || !/[A-Za-z]{2}/.test(x)) return x;
     let r = CV.get(x);
     if (r === undefined) {
-      const t = x.trim(), q = tr0(t);
+      const t = x.trim(), q = tr2(t);
       r = q == null ? null : x.replace(t, q);
       if (CV.size > 20000) CV.clear();
       CV.set(x, r);
@@ -359,7 +399,7 @@ const I18N = (() => {
     return pl ? fin(out) : out;
   }
   /* other modules' lists: tpl for t(), exact for text that shows up on screen as it is (perk names, titles) */
-  function add(tpl, exact, pats) { Object.assign(TPL, tpl || {}); Object.assign(PL, exact || {}); if (pats?.length) { ST.pats.push(...pats); STP = null; } cache.clear(); CV.clear(); }
+  function add(tpl, exact, pats) { Object.assign(TPL, tpl || {}); Object.assign(PL, exact || {}); if (LCI && exact) for (const [k, v] of Object.entries(exact)) if (typeof v === "string" && k.length > 2) LCI.set(k.toLowerCase(), v); if (pats?.length) { ST.pats.push(...pats); STP = null; } cache.clear(); CV.clear(); }
   /* story patterns from a module loaded after this file: I18N.pats([["You give {item} to {name}.", "Dajesz {item} postaci {name}."]]) */
   const pats = (list) => add(null, null, list);
 

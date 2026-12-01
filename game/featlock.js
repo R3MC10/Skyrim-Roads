@@ -122,11 +122,34 @@ const FEATLOCK = (() => {
   function announce(s, id, name, line, sel, why) {
     for (const [k, fn] of subs.slice()) if (k === "*" || k === id) { try { fn({ s, id, name, why }); } catch { /* a listener never breaks play */ } }
     if (!DOM) return;
+    if (s.flk && quietNow(s)) {   // [introfix] the escape (and its map reveal) is on: keep the card for later, one calm row after the reveal
+      s.flk.held = Array.isArray(s.flk.held) ? s.flk.held : [];
+      if (!s.flk.held.some((h) => h.id === id) && !(s.flk.seen && s.flk.seen[id])) s.flk.held.push({ id, name, line, sel, why });
+      waitCalm(s); return;
+    }
     if (s.flk) { s.flk.seen = s.flk.seen || {}; if (s.flk.seen[id]) return; s.flk.seen[id] = 1; }
     try {
       if (typeof REWARDS !== "undefined" && REWARDS.push) REWARDS.push({ kind: "unlock", key: "fl:" + id, kicker: "New", title: name, line: (why ? why + " " : "") + (line || "") });
     } catch { /* cards are optional */ }
     glow(sel);
+  }
+  /* [introfix] no "New:" cards while the escape runs or the world map is being revealed */
+  const quietNow = (s) => {
+    try { if (typeof INTRO !== "undefined" && INTRO.active && INTRO.active(s)) return true; } catch { /* no intro */ }
+    return DOM && !!document.getElementById("ixreveal");
+  };
+  const ORDER = ["town", "skills", "magic", "social"];
+  let calmT = 0;
+  function release(s) {
+    if (!s || !s.flk || !Array.isArray(s.flk.held) || !s.flk.held.length || quietNow(s)) return false;
+    const held = s.flk.held.slice(); delete s.flk.held;
+    held.sort((a, b) => (ORDER.indexOf(a.id) + 99) % 99 - (ORDER.indexOf(b.id) + 99) % 99);
+    held.forEach((h, i) => setTimeout(() => announce(s, h.id, h.name, h.line, h.sel, h.why), 600 + i * 900));   // one after another, not all at once
+    return true;
+  }
+  function waitCalm(s) {
+    if (!DOM || calmT) return;
+    calmT = setInterval(() => { if (!quietNow(s)) { clearInterval(calmT); calmT = 0; release(s); } }, 700);
   }
   /* the button that just opened glows until it's used (or a minute passes) */
   function glow(sel) {
@@ -153,7 +176,7 @@ body.reduce-motion .fl-new{animation:none;box-shadow:0 0 0 2px rgba(255,214,120,
   function apply(s) {
     if (!DOM || !document.body) return;
     if (!styled) { styled = true; const st = document.createElement("style"); st.id = "featlock-css"; st.textContent = css(); document.head.appendChild(st); }
-    if (s) sync(s);
+    if (s) { sync(s); if (s.flk && s.flk.held && s.flk.held.length) waitCalm(s); }
     for (const f of FEATS) document.body.classList.toggle("fl-lock-" + f.id, !!s && !isOpen(s, f.id));
     if (glowSel.length) for (const q of glowSel) for (const el of document.querySelectorAll(q)) el.classList.add("fl-new");
   }
@@ -180,6 +203,6 @@ body.reduce-motion .fl-new{animation:none;box-shadow:0 0 0 2px rgba(255,214,120,
     setShowAll(b.dataset.v === "true", S);
   }, true);
 
-  return { FEATS, isOpen, subOpen, newHero, sync, unlock, grant, on, apply, css, showAll, setShowAll, settingsRow, inIntro };
+  return { FEATS, isOpen, subOpen, newHero, sync, unlock, grant, on, apply, css, showAll, setShowAll, settingsRow, inIntro, release };
 })();
 if (typeof module !== "undefined") module.exports = FEATLOCK;
