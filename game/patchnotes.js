@@ -3,6 +3,12 @@
    one-time "What's new" popup keys on. */
 const PATCHNOTES = (() => {
   const LIST = [
+    { id: "b407-ferrand", build: 407, date: "1 Dec 2026", title: "Followers' backpacks and errands", items: [
+      "Your follower now has a backpack: an extra bag next to the gear they use. Put single things, whole stacks, a selection or all your junk in it, and take it back out any time. It holds more as they level up.",
+      "New Errands tab: send your follower back to the last town you were in to sell the backpack, buy a shopping list (potions, arrows, food, ingredients, materials), drop things in your house chest there, or look for a job that pays gold.",
+      "Errands take real time (3 to 25 minutes, quicker if you have a horse). Meanwhile your follower isn't with you and doesn't fight. Recall them early if you need them. You get a note when they're back, even if the game was closed.",
+      "Merchants only have so much gold, stolen things need a fence (a thief follower helps), and a job gone wrong brings them back knocked down, never dead. New Speech perk: Trusted Agent.",
+    ] },
     { id: "b404-pluisocial", build: 404, date: "1 Dec 2026", title: "Polish: menus, party and friends", items: [
       "In Polish, the menus, buttons, messages and empty screens now speak Polish: settings, backups, the update screen, character creation and the barber, your home and guild hall, the market stall and the Arena.",
       "Party play is in Polish too: ready checks, votes, the loot vote, co-op dungeon runs, friends, private messages, trades by courier, clans, guild jobs, your account and achievements, with the right word endings for 1, 3 or 5 of something.",
