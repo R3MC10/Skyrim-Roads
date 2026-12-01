@@ -57,6 +57,7 @@ const CAMPAIGN = (() => {
   // ------------------------------------------------------------ 2) trainer side quests
   /* id → { name, giver, town, opens (unlock id) | feat (featlock id), after(s) = when it's offered, stage: one QUESTS stage } */
   // the picture on the "Quest" popup for each lesson (eventart.js story kinds)
+  const LESSON_EMB = { train_smith: "homeowner", train_alch: "health", train_gather: "travel", train_magic: "college", train_sneak: "thieves", train_horse: "travel", train_party: "friends" };   // Journal emblems (uiart.js QUEST)
   const LESSON_ART = { train_smith: "house", train_alch: "college", train_gather: "dawn", train_magic: "college", train_sneak: "flagon", train_horse: "guard", train_party: "hall" };
   const TRAINERS = {
     train_smith: { name: "Hot Iron", giver: "Adrianne Avenicci, Warmaiden's", town: "Whiterun", opens: "smithing", after: (s) => stageOf(s, "main") >= 1,
@@ -88,6 +89,7 @@ const CAMPAIGN = (() => {
     for (const [id, t] of Object.entries(TRAINERS)) {
       if (QUESTS.L[id]) continue;
       QUESTS.L[id] = { name: t.name, giver: `${t.giver}, ${t.town}`, trainer: true, story: LESSON_ART[id] || "hall", stages: [t.stage] };
+      if (typeof UIART !== "undefined" && UIART.QUEST && !UIART.QUEST[id]) UIART.QUEST[id] = UIART.QUEST[LESSON_EMB[id]] || UIART.QUEST.jobs;   // its Journal emblem
       QUESTS.REC[id] = [1];
     }
   }
