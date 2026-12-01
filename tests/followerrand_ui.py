@@ -33,12 +33,22 @@ async def main():
             async def tap(sel):
                 await closeall(); el = await pg.query_selector(sel)
                 if not el: return False
-                await el.scroll_into_view_if_needed(); await el.click(); await pg.wait_for_timeout(300); return True
+                for _ in range(3):
+                    try:
+                        await el.scroll_into_view_if_needed(); await el.click(); await pg.wait_for_timeout(300); return True
+                    except Exception:
+                        await pg.wait_for_timeout(250); el = await pg.query_selector(sel)
+                        if not el: return False
+                return False
             await go("follower")
             ok(await tap("[data-act=fol2][data-op=view][data-id=bag]"), f"[{tag}] Backpack tab")
             ok(await tap("[data-act=fol2][data-op=feside][data-id=yours]"), f"[{tag}] Your pack side")
             n = await pg.evaluate("""()=>{const S=window.__dbg.save(); return S.inv.filter(r=>r.item==='potion_health'||r.item==='steel_sword').map(r=>r.id)}""")
-            for i in n: await tap(f".fe-list [data-op=fesel][data-id='{i}']")
+            for i in n:   # select each row once (a re-render can swallow or repeat a tap, so check its state)
+                for _ in range(4):
+                    sel = f".fe-list [data-op=fesel][data-id='{i}']"
+                    if await pg.evaluate(f"(document.querySelector(\"{sel}\")||{{}}).getAttribute?.('aria-pressed')") == "true": break
+                    await tap(sel)
             await pg.screenshot(path=f"{SHOTS}ferrand_pick_{tag}.png", full_page=True)
             ok(await tap("[data-op=feput]"), f"[{tag}] Put in")
             bag = await pg.evaluate("FERRAND.fdata(window.__dbg.save(),'lydia').bag.reduce((a,r)=>a+r.qty,0)")
@@ -59,11 +69,17 @@ async def main():
             ok("away" in t and await pg.query_selector("[data-op=ferecall]") is not None, f"[{tag}] away panel with Recall")
             await pg.screenshot(path=f"{SHOTS}ferrand_away_{tag}.png", full_page=True)
             await go("log")
+            try:
+                await pg.locator("#side").get_by_text("Misc", exact=False).first.click(); await pg.wait_for_timeout(400)
+            except Exception: pass
             t = (await pg.evaluate("document.querySelector('#side').innerText")).lower()
-            ok("errand" in t, f"[{tag}] the errand shows in the Journal")
+            ok("errand" in t, f"[{tag}] the errand shows in the Journal (Misc tab)")
             # time's up: the ui tick brings her back with a toast
             await pg.evaluate("()=>{const a=FERRAND.away(window.__dbg.save()); a.t1=G.now()-1;}")
-            await pg.wait_for_timeout(2600)
+            for _ in range(40):   # the game's tick brings her back (a busy machine can take a few seconds)
+                await pg.wait_for_timeout(300)
+                if not await pg.evaluate("!!FERRAND.away(window.__dbg.save())"): break
+            await pg.wait_for_timeout(300)
             st = await pg.evaluate("({fol: window.__dbg.save().follower?.id||'', gold: window.__dbg.save().gold, bag: FERRAND.fdata(window.__dbg.save(),'lydia').bag.length})")
             ok(st["fol"] == "lydia" and st["gold"] > g0 and st["bag"] == 0, f"[{tag}] back with gold ({st})")
             await go("follower"); await tap("[data-act=fol2][data-op=view][data-id=errand]")
@@ -76,15 +92,32 @@ async def main():
                 await tap(".fe-shop [data-op=feqty][data-q='1']"); await tap(".fe-shop [data-op=feqty][data-q='1']")
                 await pg.screenshot(path=f"{SHOTS}ferrand_buy_{tag}.png", full_page=True)
                 ok(await tap("[data-op=fesend][data-id=buy]"), f"[{tag}] Send to buy")
-                await pg.evaluate("()=>{const a=FERRAND.away(window.__dbg.save()); a.t1=G.now()-1;}"); await pg.wait_for_timeout(2600)
+                await pg.evaluate("()=>{const a=FERRAND.away(window.__dbg.save()); a.t1=G.now()-1;}")
+                for _ in range(40):
+                    await pg.wait_for_timeout(300)
+                    if not await pg.evaluate("!!FERRAND.away(window.__dbg.save())"): break
+                await pg.wait_for_timeout(300)
                 ok(await pg.evaluate("FERRAND.fdata(window.__dbg.save(),'lydia').bag.reduce((a,r)=>a+r.qty,0)") == 2, f"[{tag}] the shopping is in the backpack")
-            if tag == "phone":
-                await pg.evaluate("()=>{ if (typeof I18N!=='undefined' && I18N.set) I18N.set('pl'); }"); await go("follower"); await pg.wait_for_timeout(500)
-                t = await pg.evaluate("document.querySelector('#side').innerText")
-                ok("Plecak" in t and "Sprawunki" in t, f"[{tag}] Polish tab names")
-                await pg.screenshot(path=f"{SHOTS}ferrand_pl_{tag}.png", full_page=True)
-                await pg.evaluate("()=>{ if (typeof I18N!=='undefined' && I18N.set) I18N.set('en'); }")
             await ctx.close()
+        # Polish: the language is picked before the page loads (switching it reloads the page)
+        ctx = await b.new_context(viewport={"width": 412, "height": 915}, device_scale_factor=2)
+        await ctx.add_init_script('try { localStorage.setItem("rotn_prefs", JSON.stringify({ lang: "pl" })); } catch (e) {}')
+        pg = await ctx.new_page(); pg.on("pageerror", lambda e: errs.append(str(e)))
+        await pg.goto(f"http://localhost:{PORT}/index.html?net=bc&notut&p=fepl"); await pg.wait_for_timeout(1800)
+        await pg.click(".press"); await pg.click(".mi[data-t=new]"); await pg.fill("#nm", "Rena"); await pg.click("#begin"); await pg.wait_for_timeout(1000)
+        await pg.evaluate("""()=>{const S=window.__dbg.save(); S.level=15; S.gold=3000; S.location='Whiterun'; [S.x,S.y]=WORLD.places.Whiterun; S.trip=null;
+          S.follower={id:'lydia',hp:999,ts:G.now()}; FOL2.st(S); FERRAND.check(S);}""")
+        for _ in range(6):
+            if await pg.query_selector("#modal [data-act=close]"): await pg.click("#modal [data-act=close]"); await pg.wait_for_timeout(150)
+        await pg.evaluate("()=>{document.querySelectorAll('.toast,.pbanner,#banner,#modal,#tkadd').forEach(e=>e.remove())}")
+        await pg.wait_for_timeout(1500)
+        for _ in range(6):
+            if await pg.query_selector("#modal [data-act=close]"): await pg.click("#modal [data-act=close]"); await pg.wait_for_timeout(150)
+        await pg.evaluate("()=>window.__ui.go('follower')"); await pg.wait_for_timeout(800)
+        t = await pg.evaluate("[...document.querySelectorAll('[data-op=view][data-id=bag],[data-op=view][data-id=errand]')].map(e=>e.textContent).join('|')")
+        ok("Plecak" in t and "Sprawunki" in t, f"[pl] Polish tab names ({t})")
+        await pg.screenshot(path=f"{SHOTS}ferrand_pl_phone.png", full_page=True)
+        await ctx.close()
         ok(not errs, f"no page errors {errs[:3]}")
         await b.close()
     print("followerrand_ui", "FAILED " + str(len(fails)) if fails else "ok")
