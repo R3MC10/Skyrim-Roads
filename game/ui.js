@@ -163,8 +163,9 @@
       toast, startExtra: status,
       afterRender: (root) => { const b = root.querySelector("#online"); if (b) b.onclick = openOnline; },
       onBack: () => { app.innerHTML = ""; showTitle("menu"); },
-      onBegin: ({ name, race, app: look, stone, avatar, diff }) => {
+      onBegin: ({ name, race, app: look, stone, avatar, diff, origin, calling, custom }) => {
         S = G.newSave(Store.uid, name, race);
+        if (typeof CGORIGIN !== "undefined") CGORIGIN.apply(S, { origin, calling, custom });   // your origin and calling: skills, gold, gear, a free perk, your fight plan (chargen_origins.js)
         if (typeof DIFF !== "undefined") DIFF.set(S, diff);   // Story / Normal / Hard, picked on the Start tab (difficulty.js)
         APPEAR.apply(S, look);   // the face you made (appear.js)
         if (typeof AVATAR !== "undefined") AVATAR.set(S, avatar);   // the portrait you picked ("" = Automatic)
@@ -172,6 +173,7 @@
         if (typeof PATCHNOTES !== "undefined") PATCHNOTES.markSeen();   // a new character starts on the current version
         if (typeof UNLOCKS !== "undefined") UNLOCKS.newHero(S);   // unlocks.js: features open by level; remembers how far this account already got
         if (!/[?&]notut/.test(location.search) && typeof FIRST30 !== "undefined") { FIRST30.start(S); if (typeof UNLOCKS !== "undefined" && UNLOCKS.skipFirstTrip(S)) FIRST30.skip(S); }   // new characters get the opening quest line (first30.js); a new hero on an account that already got past it goes straight to the main quest (unlocks.js)
+        if (typeof CGORIGIN !== "undefined" && CGORIGIN.prison) CGORIGIN.prison(S);   // [chargenstart] you start in prisoner rags; your origin's things come back later (chargen_origins.js)
         const wantIntro = !/[?&]notut/.test(location.search) && (!navigator.webdriver || /[?&]intro/.test(location.search));
         if (wantIntro) S.introSeen = true;
         persist(true);
@@ -394,7 +396,7 @@
       ${typeof PERFMODE !== "undefined" ? PERFMODE.settingsHTML(seg) : ""}${typeof GLR !== "undefined" ? GLR.settingsHTML(seg) : ""}
       ${typeof ACCESS !== "undefined" ? ACCESS.settingsHTML(seg) : ""}
       ${typeof ONBOARD !== "undefined" ? ONBOARD.settingsHTML(seg) : ""}
-      ${typeof BUGREPORT !== "undefined" ? BUGREPORT.settingsHTML() : ""}
+      ${typeof BUGREPORT !== "undefined" ? BUGREPORT.settingsHTML() : ""}${typeof BUGBTN !== "undefined" ? BUGBTN.settingsHTML(seg) : ""}
       <h3>Crafting</h3><div class="setrow"><span>When you craft</span>${seg("craftGame", [[true, "Mini-games"], [false, "Quick craft"]], getPref("craftGame", true))}</div>${typeof LOCKGAME !== "undefined" ? `<div class="setrow"><span>When you pick a lock</span>${seg("lockGame", [[true, "Mini-game"], [false, "Quick pick"]], getPref("lockGame", true))}</div>` : ""}
       ${S && typeof WFX !== "undefined" ? `<h3>Survival</h3><div class="setrow"><span>Cold meter</span>${seg("survival", [[true, "On (gentle)"], [false, "Off"]], S.survival !== false)}</div>` : ""}
       <h3>Map</h3><div class="setrow"><span>Map opens</span>${seg("zoomFar", [[false, "Close up"], [true, "All Skyrim"]], getPref("zoomFar", false))}</div>${typeof PCMAP !== "undefined" ? PCMAP.settingsHTML(seg) : ""}
@@ -415,6 +417,7 @@
     if (typeof ACCESS !== "undefined" && ACCESS.pref(k, b.dataset.v)) { SOUND.fx("click"); return true; }
     if (typeof ONBOARD !== "undefined" && ONBOARD.pref(k, b.dataset.v)) { SOUND.fx("click"); if (S) { try { renderPanel(true); } catch { /* title */ } } return true; }
     if (typeof PERFMODE !== "undefined" && PERFMODE.pref(k, b.dataset.v)) { SOUND.fx("click"); return true; }
+    if (typeof BUGBTN !== "undefined" && BUGBTN.pref(k, b.dataset.v)) { SOUND.fx("click"); return true; }   // Help → Bug report button: Show / Hide (bugbtn.js)
     if (typeof GLR !== "undefined" && GLR.pref(k, b.dataset.v)) { SOUND.fx("click"); return true; }   // Performance → Graphics engine GPU / Classic (glrender.js)   // Performance → Battery saver, Show performance (perfmode.js)
     if (typeof FIGHTSET !== "undefined" && FIGHTSET.pref(k, b.dataset.v)) { SOUND.fx("click"); return true; }   // Fights → Fight quality, Fight camera, Frame rate (fightset.js)
     if (typeof GORE !== "undefined" && GORE.pref(k, b.dataset.v)) { SOUND.fx("click"); return true; }   // Fights → Blood and gore: Off / Low / Full (gore.js)
@@ -971,6 +974,15 @@
     if (typeof PARTYPLAY !== "undefined" && !PARTYPLAY.canDecide(S)) return;
     const c = CVROAD.autoMeet(S, livePos()); if (c) meetCaravan(c.id, true);
   }
+  /* [chargenstart] your belongings (origin gear and gold), packed away while you start in rags: back once you've left the
+     place you started or the road throws something at you (the escape intro hands them over itself, CGORIGIN.giveKit) */
+  function kitCheck() {
+    if (typeof CGORIGIN === "undefined" || !S || !CGORIGIN.kitDue(S)) return;
+    const r = CGORIGIN.giveKit(S, "You got your belongings back: the things you had before you were taken prisoner.");
+    if (!r) return;
+    persist(true); try { SOUND.fx("coin"); } catch { /* no sound */ }
+    showMessage("Your belongings", "Your belongings are back: " + r.items + (r.items === 1 ? " thing" : " things") + " and " + r.gold + " gold. You're wearing your gear again.");
+  }
   function caravanEscortPay() {
     if (typeof CVROAD === "undefined" || S.trip || !S.caravanJob?.escort) return;
     const m = CVROAD.arrived(S); if (!m) return;
@@ -982,6 +994,7 @@
     return { persist: () => persist(), players: (l) => others.filter((o) => o && o.id !== S.id && o.loc === l && !o.hiding && !o.moving).map((o) => ({ name: o.name, party: !!party?.members?.some((m) => m.id === o.id), friend: typeof SOCIAL !== "undefined" && SOCIAL.isFriend(S, o.id) })) };
   }
   function tick() {
+    kitCheck();   // [chargenstart]
     if (!S) return;
     if (typeof TB !== "undefined" && TB.open) return;   // the world waits while you play out a turn-by-turn fight
     const t = G.now();

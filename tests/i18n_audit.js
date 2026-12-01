@@ -182,6 +182,7 @@ function walkData(g, v, keyPath, depth) {
       if (!(isField || isListLine)) continue;
       for (const p of pieces(x)) {
         if (!looksText(p) && !/^[A-Z][a-z]+$/.test(p)) continue;
+        if (/[ąćęłńóśźżĄĆĘŁŃÓŚŹŻ]/.test(p) || /\.pl\b|OVERRIDE/.test(keyPath)) continue;   // already Polish (names.js OVERRIDE pl names)
         if (/\{\w+\}/.test(p) && known(p.replace(/\{\w+\}/g, "3"))) continue;
         dataChecked++;
         if (!known(p)) {

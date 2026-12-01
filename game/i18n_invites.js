@@ -33,7 +33,7 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     [/^(.+) invites you to their party$/, (m) => `${m[1]} zaprasza cię do swojej drużyny`],
     [/^(.+) asks you to raid (.+) together$/, (m) => `${m[1]} zaprasza cię na wspólną wyprawę: ${m[2]}`],
     [/^(.+) invites you to the clan (.+)$/, (m) => `${m[1]} zaprasza cię do klanu ${m[2]}`],
-    [/^(.+) challenges you in the Windhelm Arena$/, (m) => `${m[1]} wyzywa cię na pojedynek na Arenie w Windhelmie`],
+    [/^(.+) challenges you in the Windhelm Arena$/, (m) => `${m[1]} wyzywa cię na pojedynek na Arenie w Wichrowym Tronie`],
     [/^(.+) offers you a trade$/, (m) => `${m[1]} proponuje ci wymianę`],
     [/^The (party|run) is full \((\d+)\/(\d+)\)$/, (m) => `${m[1] === "party" ? "Drużyna" : "Wyprawa"} jest pełna (${m[2]}/${m[3]})`],
     [/^(\d+)\/(\d+) heroes$/, (m) => `${m[1]}/${m[2]} bohaterów`],

@@ -18,7 +18,7 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     "Snap. The pick breaks.": "Trzask. Wytrych pęka.",
     "Your last pick snaps. The chest stays shut. Come back later and try again.": "Pęka ostatni wytrych. Skrzynia zostaje zamknięta. Wróć później i spróbuj jeszcze raz.",
     "Dig first.": "Najpierw wykop skrzynię.",
-    // patch note b407
+    // patch note b411
     "Treasure chests are locked": "Skrzynie ze skarbem są zamknięte",
     "Digging at a treasure map's X now uncovers a locked chest. Open it with the lockpicking mini-game (or Quick pick, if you turned the mini-game off).":
       "Kopanie w miejscu X z mapy skarbu odsłania teraz zamkniętą skrzynię. Otwierasz ją w minigrze z wytrychem (albo szybkim otwieraniem, jeśli wyłączysz minigrę).",

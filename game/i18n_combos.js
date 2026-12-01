@@ -76,5 +76,5 @@ Object.assign(I18N_EXTRA.words, {
   "Bosses have two new big moves you see a turn ahead: Withering Hex (wash it off with a potion or a healing spell) and Marked for Death, which goes for a friend unless you cover them.":
     "Bossowie mają dwa nowe wielkie ataki widoczne turę wcześniej: Wyniszczającą klątwę (zmyjesz ją miksturą albo czarem leczenia) i Naznaczenie na śmierć, które spada na przyjaciela, chyba że go osłonisz.",
   "Three new perks: Cold Breaker (Two-Handed: Shatter hits harder), Tactician (Speechcraft: setups last a round longer) and Bodyguard (Blocking: covering friends hurts you less).":
-    "Trzy nowe atuty: Łamacz lodu (Broń dwuręczna: Roztrzaskanie bije mocniej), Taktyk (Elokwencja: przygotowania trwają rundę dłużej) i Obrońca (Blokowanie: osłanianie przyjaciół mniej cię boli).",
+    "Trzy nowe atuty: Łamacz lodu (Broń dwuręczna: Roztrzaskanie bije mocniej), Taktyk (Retoryka: przygotowania trwają rundę dłużej) i Obrońca (Blokowanie: osłanianie przyjaciół mniej cię boli).",
 });

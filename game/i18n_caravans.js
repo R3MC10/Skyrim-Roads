@@ -104,7 +104,7 @@ const I18N_CARAVANS = (() => {
   const place = (n) => typeof WORLD !== "undefined" && WORLD.places && !!WORLD.places[n];
   const pat = [
     [/^To (.+)$/, (m) => (place(m[1]) ? `Do: ${m[1]}` : null)],
-    [/^(.+?) to (.+)$/, (m) => (words[m[1]] && place(m[2]) ? `${words[m[1]]} do: ${m[2]}` : null)],   // the reminder: "Ma'dran's caravan to Windhelm"
+    [/^(.+?) to (.+)$/, (m) => (words[m[1]] && place(m[2]) ? `${words[m[1]]} do: ${(typeof I18N !== "undefined" && I18N.tr(m[2])) || m[2]}` : null)],   // the reminder: "Ma'dran's caravan to Windhelm"
     [/^Arriving from (.+) in$/, (m) => (place(m[1]) ? `Przyjeżdża z: ${m[1]}, za` : null)],
     [/^gold each with (\d+) guards? \(more guards, bigger contract\)\.$/, (m) => `złota na głowę przy ${m[1]} strażnikach (więcej strażników, większy kontrakt).`],
   ];

@@ -6008,6 +6008,47 @@ html.pcmap.pc-full #side>.mn-sub button.on::after{display:none}   /* on a wide P
 @media (prefers-reduced-motion:reduce){.mgx .on,.mgx .mgx-glint{filter:none}.mgx .mgx-iris{transition:none}}
 /* [fightwarm] the fight being made ready (fightwarm.js): a quiet note, only when it takes a moment */
 .fscene[data-prep]{display:flex;align-items:center;justify-content:center}.fscene[data-prep]::after{content:"Preparing\2026";font:italic 13px/1.2 var(--serif,Georgia,serif);color:#cfc3a8;opacity:.75;letter-spacing:.04em;animation:fwprep 1.2s ease-in-out infinite alternate}@keyframes fwprep{from{opacity:.35}to{opacity:.8}}
+
+/* [chargenbg3] character creation, Baldur's Gate 3 style (chargen.js, chargen_origins.js, chargen_scene.js): the painted
+   place fills the whole screen behind the hero; the options sit on a dark see-through panel; Origin and Calling cards */
+.cg.cg-scene{background:#0c0a08}
+.cgscene{position:absolute;inset:0;width:100%;height:100%;z-index:0;display:block;pointer-events:none}
+.cg-scene>.cgstage,.cg-scene>.cgside{position:relative;z-index:1}
+.cg-scene .cgstage{background:transparent!important;border-bottom-color:rgba(226,187,100,.22)!important}
+.cg-scene .cgstage::after{background:radial-gradient(ellipse at 50% 92%,rgba(0,0,0,.35),transparent 45%)}
+.cg-scene .cgside{background:linear-gradient(180deg,rgba(14,11,8,.84),rgba(10,8,6,.9));box-shadow:-12px 0 40px rgba(0,0,0,.45)}
+.cg-scene.cg-stack .cgside{background:linear-gradient(180deg,#120e0a,#0c0a08);box-shadow:0 -10px 30px rgba(0,0,0,.5)}
+.cg-scene .cgfoot{background:rgba(8,6,4,.86)}
+.cg-scene .cgtag b,.cg-scene .cgtag span{text-shadow:0 2px 6px rgba(0,0,0,.9)}
+.cg-scene .cgchip,.cg-scene .cgic{background:rgba(10,8,6,.62)}
+.cgintro{margin:0 0 8px}
+.cg-zoomed .cgposes{visibility:hidden}
+.cgocs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.cgoc{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;min-height:78px;padding:6px 8px;border-radius:4px;border:1px solid rgba(226,187,100,.28);color:#f3e7c4;text-align:left;overflow:hidden;
+  background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(8,6,4,.88) 100%),var(--sc,none) center/cover,#1d1914}
+.cgoc b{font-family:"Cinzel",serif;font-size:.78rem;line-height:1.15;letter-spacing:.03em;text-shadow:0 1px 3px #000}
+.cgoc .cgci{position:absolute;top:5px;left:7px;font-size:1rem;color:var(--gold);text-shadow:0 1px 3px #000;font-family:"Segoe UI Symbol","Noto Sans Symbols 2",sans-serif}
+.cgoc.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset,0 0 14px rgba(226,187,100,.35)}
+.cgoc:hover,.cgoc:focus-visible{border-color:var(--gold)}
+.cgcall .cgoc{min-height:62px;background:linear-gradient(160deg,rgba(226,187,100,.08),rgba(0,0,0,.25)),#17130f}
+.cgcall .cgoc .cgci{position:static;font-size:1.25rem;margin-bottom:2px}
+.cgpick{margin-top:10px;padding:10px 12px;border:1px solid rgba(226,187,100,.22);border-radius:4px;background:rgba(0,0,0,.28)}
+.cgpick h3{margin:0 0 4px;font-family:"Cinzel",serif;color:#f3e7c4;letter-spacing:.04em}
+.cgblurb{margin:0 0 4px;font-style:italic;line-height:1.4;color:#e6dcc4}
+.cgkit{margin:2px 0;font-size:.9rem}
+.cgcount{float:right;color:var(--mute);letter-spacing:0}
+.cgskills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+.cgsk{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 8px;border-radius:4px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03);color:inherit;text-align:left;font-size:.85rem}
+.cgsk.on{border-color:var(--gold);background:rgba(226,187,100,.14);color:#f3e7c4}
+.cgsumcard{padding:10px 12px;margin-bottom:8px;border:1px solid rgba(226,187,100,.35);border-radius:4px;background:linear-gradient(180deg,rgba(226,187,100,.1),rgba(0,0,0,.3))}
+.cgsumhd b{display:block;font-family:"Cinzel",serif;font-size:1.15rem;color:#f3e7c4}.cgsumhd span{font-size:.85rem;color:var(--mute)}
+.cgsumsk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 12px;margin:8px 0 4px}
+.cgsumsk span{display:flex;align-items:center;gap:6px;font-size:.85rem}.cgsumsk i{flex:1;font-style:normal}.cgsumsk b{color:var(--gold)}
+.cgsumcard p{margin:4px 0 0}
+.cgsumold{display:none}
+@media (min-width:900px){.cgocs{grid-template-columns:repeat(3,minmax(0,1fr))}.cgoc{min-height:92px}.cgskills{grid-template-columns:repeat(3,minmax(0,1fr))}.cgsumsk{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:430px){.cgoc{min-height:70px}.cgoc b{font-size:.72rem}}
+.fscene[data-prep]{display:flex;align-items:center;justify-content:center}.fscene[data-prep]::after{content:"Preparing\2026";font:italic 13px/1.2 var(--serif,Georgia,serif);color:#cfc3a8;opacity:.75;letter-spacing:.04em;animation:fwprep 1.2s ease-in-out infinite alternate}@keyframes fwprep{from{opacity:.35}to{opacity:.8}}html[lang=pl] .fscene[data-prep]::after{content:"Przygotowanie\2026"}
 /* Polish: longer words in the settings button rows (Automatycznie, Wysokie…) shrink and wrap instead of running into each other */
 html[lang=pl] .setrow>span{min-width:0}html[lang=pl] .setrow .seg{flex:0 1 auto;max-width:74%}html[lang=pl] .setrow .seg button{flex:1 1 auto;min-width:min-content;letter-spacing:.04em;padding-left:7px;padding-right:7px;white-space:normal;line-height:1.15}
 /* [foes-at-once] every foe on the field: whose turn it is, its own statuses, the ones still coming, area previews */
@@ -6037,12 +6078,36 @@ html[lang=pl] .setrow>span{min-width:0}html[lang=pl] .setrow .seg{flex:0 1 auto;
 .txchest .tx-chestart{display:flex;justify-content:center;margin:4px 0 8px}
 .txchest .tx-chestart svg,.txchest .tx-chestimg{width:min(240px,60vw);height:auto;filter:drop-shadow(0 4px 8px rgba(0,0,0,.5))}
 .txchest .btn[disabled]{opacity:.45}
+/* [chargenstart] Quick start (ready-made heroes) on the Race step, and the creator as a layer mid-intro */
+.cgquick{margin-bottom:10px}
+.cgpres{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+@media (max-width:520px){.cgpres{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cgpre{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:48px;padding:6px 8px;border-radius:4px;border:1px solid rgba(226,187,100,.28);background:rgba(20,16,10,.55);color:#f3e7c4;text-align:left;cursor:pointer}
+.cgpre b{font-family:"Cinzel",serif;font-size:.78rem;line-height:1.15}
+.cgpre span:last-child{font-size:.7rem;opacity:.75}
+.cgpre .cgci{color:var(--gold);font-family:"Segoe UI Symbol","Noto Sans Symbols 2",sans-serif}
+.cgpre:hover,.cgpre:focus-visible{border-color:var(--gold)}
+.cg-over.cg-intro{z-index:60}
+/* bugbtn.js: the floating Report a bug button (drag to move, hold for Hide / Move to corner) */
+.bugbtn{position:fixed;z-index:9990;width:40px;height:40px;padding:0;display:grid;place-items:center;border-radius:50%;color:#e9d9ae;background:radial-gradient(circle at 50% 35%,rgba(42,38,32,.92),rgba(8,9,11,.94) 72%);border:1px solid rgba(226,187,100,.55);box-shadow:0 0 0 2px rgba(0,0,0,.55),0 4px 12px rgba(0,0,0,.55),inset 0 0 0 3px rgba(226,187,100,.08);opacity:.62;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;cursor:grab;transition:opacity .18s,transform .18s}
+.bugbtn svg{width:26px;height:26px;pointer-events:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.7))}
+.bugbtn:hover,.bugbtn:focus-visible,.bugbtn.bbdown{opacity:1}
+.bugbtn:focus-visible{outline:2px solid var(--gold,#d8b65e);outline-offset:2px}
+.bugbtn.bbdrag{opacity:1;transform:scale(1.12);cursor:grabbing;transition:none}
+.bugbtn.bbhide,.bugbtn.bbcover{display:none}
+html.a11y-still .bugbtn{transition:none}html.a11y-still .bugbtn.bbdrag{transform:none}
+.bugbtnmenu{position:fixed;z-index:9991;min-width:170px;display:flex;flex-direction:column;padding:4px 0;background:linear-gradient(180deg,#0e0f11,#040405);border:1px solid var(--sk-line2,rgba(236,232,222,.32));border-left:0;border-right:0;box-shadow:0 10px 28px rgba(0,0,0,.65)}
+.bugbtnmenu button{all:unset;box-sizing:border-box;min-height:44px;padding:10px 16px;font-family:var(--sk-ui,system-ui);font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--sk-ink,#ece8de);cursor:pointer}
+.bugbtnmenu button:hover,.bugbtnmenu button:focus-visible{background:rgba(226,187,100,.14);color:#fff}
+.modal.bugrep.bbtop{z-index:9995}
+.brsheet .brctx{font-size:12px;margin:8px 0 0;color:var(--gold,#d8b65e)}
 </style>
 <script src="vrand.js"></script>
 <script src="arttodo.js"></script>
 <script src="gameicons.js"></script>
 <script src="pausemenu.js"></script>
 <script src="bugreport.js"></script>
+<script src="bugbtn.js"></script>
 <script src="access.js"></script>
 </head>
 <body>
@@ -6262,6 +6327,8 @@ html[lang=pl] .setrow>span{min-width:0}html[lang=pl] .setrow .seg{flex:0 1 auto;
 <script src="homeart.js"></script>
 <script src="titleart.js"></script>
 <script src="chargenrig.js"></script>
+<script src="chargen_origins.js"></script>
+<script src="chargen_scene.js"></script>
 <script src="chargen.js"></script>
 <script src="remake.js"></script>
 <script src="fxart.js"></script>
@@ -6346,6 +6413,7 @@ html[lang=pl] .setrow>span{min-width:0}html[lang=pl] .setrow .seg{flex:0 1 auto;
 <script src="i18n_dawnguard.js"></script>
 <script src="i18n_sides.js"></script>
 <script src="i18n_treasurex.js"></script>
+<script src="i18n_campaign.js"></script>
 <script src="i18n_fightrng.js"></script>
 <script src="i18n_dwemer.js"></script>
 <script src="i18n_leghunt.js"></script>
@@ -6525,13 +6593,6 @@ html[lang=pl] .setrow>span{min-width:0}html[lang=pl] .setrow .seg{flex:0 1 auto;
 <script src="i18n_foesatonce.js"></script>
 <script src="i18n_fightlayout.js"></script>
 <script src="i18n_glossary.js"></script>
-<script src="i18n_names_items.js"></script>
-<script src="i18n_names_foes.js"></script>
-<script src="i18n_names_places.js"></script>
-<script src="i18n_names_npcs.js"></script>
-<script src="i18n_names_perks.js"></script>
-<script src="i18n_names_spells.js"></script>
-<script src="i18n_names_misc.js"></script>
 <script src="i18n_help.js"></script>
 <script src="i18n_patchnotes_pl.js"></script>
 <script src="i18n_places.js"></script>
@@ -6545,11 +6606,20 @@ html[lang=pl] .setrow>span{min-width:0}html[lang=pl] .setrow .seg{flex:0 1 auto;
 <script src="i18n_dialogue.js"></script>
 <script src="i18n_fightlog.js"></script>
 <script src="i18n.js"></script>
+<script src="i18n_names_items.js"></script>
+<script src="i18n_names_foes.js"></script>
+<script src="i18n_names_places.js"></script>
+<script src="i18n_names_npcs.js"></script>
+<script src="i18n_names_perks.js"></script>
+<script src="i18n_names_spells.js"></script>
+<script src="i18n_names_misc.js"></script>
 <script src="invqol.js"></script>
 <script src="fastqol.js"></script>
 <script src="overlays.js"></script>
 <script src="arrivearea.js"></script>
 <script src="onboard.js"></script>
+<script src="featlock.js"></script>
+<script src="campaign.js"></script>
 <script src="search.js"></script>
 <script src="remind.js"></script>
 <script src="areaui.js"></script>
