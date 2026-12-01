@@ -44,6 +44,9 @@ RUN = """async ([o, d, region, w, h, live, f0, frames]) => {
 }"""
 
 GAME = """async () => {
+  // no road events or ambushes during the probe: they'd stop the trip (random, so the check would come and go)
+  try { G.startEvent = () => null; } catch (e) {}
+  const rnd = Math.random; Math.random = () => 0.999;
   const S = window.__dbg.save(); S.location = 'Whiterun'; [S.x, S.y] = WORLD.places.Whiterun; S.location = null;
   G.startTrip(S, 'Riverwood', WORLD.places.Riverwood.slice(0, 2)); S.trip.lastTick = G.now();
   window.__ui.refresh();
@@ -51,13 +54,14 @@ GAME = """async () => {
   const fill = () => { const e = document.querySelector('.fpt-fill'); return e ? parseFloat(e.style.width) : null; };
   const out = [], bars = [];
   const t0 = performance.now();
-  while (performance.now() - t0 < 3500) {
+  while (performance.now() - t0 < 3500 || (out.length < 40 && performance.now() - t0 < 20000)) {   // a busy machine draws slowly: wait for enough frames
     await new Promise((r) => requestAnimationFrame(r));
     const tr = S.trip; if (!tr || tr.status !== 'travel') break;
     const sec = G.now() - tr.lastTick;
     const p = Terrain.moveAlong(tr.path, tr.idx, [S.x, S.y], Math.max(0, Math.min(2, sec)), G.speed(S) / 60).pos;
     out.push(G.pxDist([S.x, S.y], p)); bars.push(fill());
   }
+  Math.random = rnd;
   const d = typeof DIORAMA !== 'undefined' ? DIORAMA.debug() : null;
   return { n: out.length, status: S.trip && S.trip.status, bars: bars.filter((b) => b != null), dio: typeof DIORAMA !== 'undefined' && DIORAMA.showing(), s: d && d.s };
 }"""
