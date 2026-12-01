@@ -46,7 +46,7 @@ ok(Mx.opened(S, "world"), "a broken unlock check never hides a tab");
 // 5. ui.js wiring
 const UI = src("ui.js");
 ok(/function toScreen\(id\)/.test(UI) && /MENUS\.route\(id\)/.test(UI), "ui.js routes every id through MENUS.route");
-ok(/go\(t\) \{ if \(toScreen\(t\)\) return;/.test(UI), "__ui.go understands old ids");
+ok(/go\(t\) \{[^\n]*?if \(toScreen\(t\)\) return;/.test(UI), "__ui.go understands old ids (after closing the Menu hub)");
 ok(/if \(toScreen\(o\.tab \|\| "map"\)\) return true;/.test(UI), "__ui.jump understands old ids");
 ok(/MENUS\.home\(tab\)/.test(UI) && /if \(tab !== "map"\) \{ tab = "map";/.test(UI), "back: tab home, then the map");
 ok(/MENUS\.bar\(tabsEl, tab, S\)/.test(UI), "the bar knows the hero (unlock gating)");
