@@ -3,6 +3,12 @@
    one-time "What's new" popup keys on. */
 const PATCHNOTES = (() => {
   const LIST = [
+    { id: "b420-introfix", build: 420, date: "1 Dec 2026", title: "A calmer escape", items: [
+      "While you escape from Helgen, the \"New: …\" cards for unlocked menus wait. They show one by one after the world map opens, not over Torvar's lines.",
+      "The road to Whiterun now starts with Torvar's parting words instead of someone you never met.",
+      "Party invites and join requests wait until you're out of Helgen. The escape is a solo story; a short note tells you why.",
+      "The bug report button now starts a little higher on the left, so it no longer sits on the map's place cards. If you moved it yourself, it stays where you put it.",
+    ] },
     { id: "b419-intents", build: 419, date: "1 Dec 2026", title: "Fights: see what every enemy will do", items: [
       "Every enemy in a group now shows its next move right on its plate: a drawn icon (strike, heavy blow, shot, spell, block, buff, heal, charging up, cowering...), how much it will hit for after your armour, who it goes for (\"→ you\", \"→ Lydia\") and when its turn comes. Hold or hover it for the plain words. If something you do changes its plan (a stagger breaks a wind-up, fear makes it cower), the badge flashes.",
       "Every hero's health bar (yours, your teammates', followers', summons' and pets') now shows in red what this round's enemy moves will take off it, with a skull when it would knock them down.",
