@@ -3,6 +3,11 @@
    one-time "What's new" popup keys on. */
 const PATCHNOTES = (() => {
   const LIST = [
+    { id: "b406-bugbtn", build: 406, date: "1 Dec 2026", title: "A bug button on every screen", items: [
+      "A small round button with a beetle now sits on the edge of every screen. Tap it to report a bug right where it happened; the report already knows which screen you were on.",
+      "Drag it anywhere you like and it sticks to the nearest side. It stays there next time, even after turning your phone.",
+      "Hold it for a small menu: Report a bug, Move to corner or Hide button. Hidden? Settings → Help → Bug report button brings it back, and the pause menu can still report a problem.",
+    ] },
     { id: "b404-pluisocial", build: 404, date: "1 Dec 2026", title: "Polish: menus, party and friends", items: [
       "In Polish, the menus, buttons, messages and empty screens now speak Polish: settings, backups, the update screen, character creation and the barber, your home and guild hall, the market stall and the Arena.",
       "Party play is in Polish too: ready checks, votes, the loot vote, co-op dungeon runs, friends, private messages, trades by courier, clans, guild jobs, your account and achievements, with the right word endings for 1, 3 or 5 of something.",

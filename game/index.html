@@ -6033,10 +6033,24 @@ html[lang=pl] .setrow>span{min-width:0}html[lang=pl] .setrow .seg{flex:0 1 auto;
   #tbf .rowfield.c2r.crowd .rfrow.front{order:1;border-top:1px dashed #3a3f46;padding-top:3px}
   #tbf .rowfield.c2r.crowd .rfrow{flex:0 0 auto}
   #tbf .rowfield.c2r.crowd .rfrow .rfp{flex:1 1 0;min-width:44px}}
+/* bugbtn.js: the floating Report a bug button (drag to move, hold for Hide / Move to corner) */
+.bugbtn{position:fixed;z-index:9990;width:40px;height:40px;padding:0;display:grid;place-items:center;border-radius:50%;color:#e9d9ae;background:radial-gradient(circle at 50% 35%,rgba(42,38,32,.92),rgba(8,9,11,.94) 72%);border:1px solid rgba(226,187,100,.55);box-shadow:0 0 0 2px rgba(0,0,0,.55),0 4px 12px rgba(0,0,0,.55),inset 0 0 0 3px rgba(226,187,100,.08);opacity:.62;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;cursor:grab;transition:opacity .18s,transform .18s}
+.bugbtn svg{width:26px;height:26px;pointer-events:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.7))}
+.bugbtn:hover,.bugbtn:focus-visible,.bugbtn.bbdown{opacity:1}
+.bugbtn:focus-visible{outline:2px solid var(--gold,#d8b65e);outline-offset:2px}
+.bugbtn.bbdrag{opacity:1;transform:scale(1.12);cursor:grabbing;transition:none}
+.bugbtn.bbhide,.bugbtn.bbcover{display:none}
+html.a11y-still .bugbtn{transition:none}html.a11y-still .bugbtn.bbdrag{transform:none}
+.bugbtnmenu{position:fixed;z-index:9991;min-width:170px;display:flex;flex-direction:column;padding:4px 0;background:linear-gradient(180deg,#0e0f11,#040405);border:1px solid var(--sk-line2,rgba(236,232,222,.32));border-left:0;border-right:0;box-shadow:0 10px 28px rgba(0,0,0,.65)}
+.bugbtnmenu button{all:unset;box-sizing:border-box;min-height:44px;padding:10px 16px;font-family:var(--sk-ui,system-ui);font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--sk-ink,#ece8de);cursor:pointer}
+.bugbtnmenu button:hover,.bugbtnmenu button:focus-visible{background:rgba(226,187,100,.14);color:#fff}
+.modal.bugrep.bbtop{z-index:9995}
+.brsheet .brctx{font-size:12px;margin:8px 0 0;color:var(--gold,#d8b65e)}
 </style>
 <script src="gameicons.js"></script>
 <script src="pausemenu.js"></script>
 <script src="bugreport.js"></script>
+<script src="bugbtn.js"></script>
 <script src="access.js"></script>
 </head>
 <body>
