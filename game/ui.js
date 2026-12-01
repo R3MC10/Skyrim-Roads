@@ -987,6 +987,7 @@
     const t = G.now();
     { const cm = CARAVANS.tick(S, t); if (cm) { persist(true); toast(cm); if (S.caravanJob === null) Store.change("guards", `${lastJobId}-${S.id}`, (d) => (d && d.status === "signed" ? { ...d, status: "left" } : d)); bump(); } lastJobId = S.caravanJob?.id || lastJobId; }
     if (typeof NPCTASKS !== "undefined" && Math.floor(t) % 2 === 0) NPCTASKS.tick({ S, persist: () => persist(true), render: () => { if (tab === "log") renderPanel(true); bump(); }, toast, badge: () => { renderTabs(); }, openJournal: () => { closeMenu?.(); if (!toScreen("log")) { tab = "log"; jTab = "active"; renderTabs(); renderPanel(true); bump(); } } });   // npctasks.js: "Quest added" + finished tasks
+    if (typeof TREASUREX !== "undefined") TREASUREX.tick(S, { open: (h) => { if (!$("#modal") && !(typeof MAPSHEET !== "undefined" && MAPSHEET.isOpen("place"))) { openModal(h); return true; } return false; } });   // [treasure-x] arriving at the X asks you to dig
     tickTimers(t); hallTick(t); discoveryToast(); if (lvUI && Math.floor(t) % 3 === 0) lvUI.tick(); if (pvUI) pvUI.tick(); if (Math.floor(t) % 5 === 0) courierCheck();
     if (S.remake) remakeCheck();   // [remake] once per old hero
     if (typeof LIVING !== "undefined") { const lm = LIVING.tick(S, t); if (lm) { toast(lm); bump(); } }   // deeds remembered, whispers come true, the party leader's world (livingworld.js)
@@ -1386,8 +1387,9 @@
       const cvTap = typeof CVROAD !== "undefined" && S.trip?.status === "travel" ? CVROAD.hit(view.caravans, screenToWorld(e.clientX - r.left, e.clientY - r.top), WorldMap.W, WorldMap.H, 24 / view.transform.k) : null;
       if (cvTap) { if (typeof MAPSHEET !== "undefined") MAPSHEET.close(); return meetCaravan(cvTap.id); }   // tapped a caravan's wagons while travelling: stop and meet them
       if (typeof WAGONS !== "undefined" && WAGONS.tap(view, e.clientX - r.left, e.clientY - r.top, c)) return;   // any other wagon: its panel; a cluster pin: zoom in (wagons.js)
-      const pin = pinAt(e.clientX - r.left, e.clientY - r.top);
-      selected = pin ? "__pin:" + pin.id : WorldMap.placeAt(view, e.clientX - r.left, e.clientY - r.top, known);
+      const tx = tmapAt(e.clientX - r.left, e.clientY - r.top);   // [treasure-x] the red X of a treasure map wins over pins and places
+      const pin = tx ? null : pinAt(e.clientX - r.left, e.clientY - r.top);
+      selected = tx ? "__tmap:" + tx.id : pin ? "__pin:" + pin.id : WorldMap.placeAt(view, e.clientX - r.left, e.clientY - r.top, known);
       if (!selected && typeof MAPSHEET !== "undefined" && MAPSHEET.isOpen()) { MAPSHEET.close(); selected = null; return; }   // [map-panels] the empty map closes an open panel first
       if (!selected) { const w = screenToWorld(e.clientX - r.left, e.clientY - r.top); if (WORLD.onMap(w)) { roamSpot = w; selected = "__spot"; } }
       if (selected && selected === S.location && typeof PCMAP !== "undefined" && PCMAP.on()) { selected = null; renderPicked(); tab = "town"; bump(); renderTabs(); renderPanel(true); PCMAP.refresh(); return; }   // PC: the town you're in opens its places beside the map
@@ -1418,6 +1420,7 @@
     if (name === "__bag") { const b = myBag(); if (!b) return toast("Your bag is gone."); pos = [b.x, b.y]; name = "your lost bag"; }
     else if (name === "__spot") { const cb = CARAVANS.roamBlocked(S); if (cb) return toast(cb); const r = roamSpot && ROAM.plan(S, roamSpot); if (!r || r.err) return toast(r?.err || "Pick a spot first."); pos = r.pos; name = r.name; }
     else if (name.startsWith("__pin:")) { const p = (S.pins || []).find((q) => "__pin:" + q.id === name); if (!p) return toast("That pin is gone."); pos = [p.x, p.y]; name = p.label; }
+    else if (name.startsWith("__tmap:")) { const m = typeof TREASUREX !== "undefined" && TREASUREX.mark(S, name.slice(7)); if (!m) return toast("That treasure is already dug up."); pos = m.pos; name = m.label; }   // [treasure-x] Go there
     else pos = WORLD.places[name].slice(0, 2);
     }
     if (S.location === name) return toast(`You're already in ${name}.`);
@@ -2547,6 +2550,11 @@
   const PIN_ICONS = ["", "", "", "", "", "", "", ""], PIN_MAX = 20;
   let pinDraft = null;
   function screenToWorld(sx, sy) { const { k, ox, oy } = view.transform; return [(sx - ox) / k / WorldMap.W, (sy - oy) / k / WorldMap.H]; }
+  /* [treasure-x] the red X of a treasure map under a tap: a big 30 px finger circle (the X itself is ~14 px) */
+  function tmapAt(sx, sy) {
+    if (!view.transform || typeof TREASUREX === "undefined") return null;
+    return TREASUREX.at(S, view.transform, WorldMap.W, WorldMap.H, sx, sy);
+  }
   function pinAt(sx, sy) {
     if (!view.transform) return null;
     const { k, ox, oy } = view.transform;
@@ -3845,7 +3853,7 @@
       const at = GUILDS.takeAt(id).includes(S.location), wait = Math.max(0, st.next - G.now());
       return `<div class="item qwork" style="flex-wrap:wrap">${head}<p class="sub" style="width:100%;margin:4px 0">${wait > 0 ? `${who} will have more work in about ${Math.ceil(wait / 60)} min.` : at ? `${who} ${id === "thieves" ? "have" : "has"} work for you.` : `Ask ${who} for work ${id === "thieves" ? "in the Ragged Flagon (Riften)" : "at the Sanctuary (Falkreath or Dawnstar)"}.`}</p>${at && wait <= 0 ? `<button class="btn sm pri" data-act="gtake" data-id="${id}">${id === "thieves" ? "Ask for a job" : "Ask for a contract"}</button>` : ""}</div>`;
     }).join("");
-    const maps = typeof EXPLORE !== "undefined" ? EXPLORE.openMaps(S).map((id) => { const m = EXPLORE.MAPS.find((x) => x[0] === id); return m ? miscCard("", esc(m[3]), `${esc(m[4])} The red X is on your map, near ${esc(m[1])}.`, WORLD.places[m[1]] ? `<button class="btn sm" data-act="qmap" data-place="${esc(m[1])}">Show on map</button>` : "") : ""; }).join("") : "";
+    const maps = typeof EXPLORE !== "undefined" ? EXPLORE.openMaps(S).map((id) => { const m = EXPLORE.MAPS.find((x) => x[0] === id); return m ? miscCard("", esc(m[3]), `${esc(m[4])} The red X is on your map, near ${esc(m[1])}.`, EXPLORE.mapPos(id) ? `<button class="btn sm" data-act="qmapx" data-id="${esc(id)}">Show on map</button>` : "") : ""; }).join("") : "";
     const avail = QUESTS.list().filter((id) => QUESTS.L[id].start && !(S.quests || {})[id] && (!QUESTS.visible || QUESTS.visible(S, id))).map((id) => {
       const d = QUESTS.L[id];
       return `<div class="item">${UIART.quest(id, 32)}${NPCART.giver(id, 32)}<div class="t">${esc(d.name)}<span>${QUESTS.canJoin(S, id) ? "They're here. Ask to join." : `Find them at ${esc(d.giver)}.`}</span></div>${QUESTS.canJoin(S, id) ? `<button class="btn sm pri" data-act="qjoin" data-id="${id}">Join</button>` : ""}</div>`;
@@ -3942,7 +3950,7 @@
       case "uxhelp": uxHelpOpen = uxHelpOpen === b.dataset.id ? null : b.dataset.id; renderPanel(true); if ($("#sky")) renderMenu(); break;
       case "jfold": { const f = jFolds(); f[b.dataset.id] = !f[b.dataset.id]; try { localStorage.setItem("ux_jfold", JSON.stringify(f)); } catch { /* fine */ } renderPanel(true); break; }
       case "unpick": selected = null; roamSpot = null; renderPicked(); break;
-      case "xsearch": case "xdig": case "xread": exploreAct(b.dataset.act, b.dataset.id); break;
+      case "xsearch": case "xdig": case "xread": if (b.dataset.act === "xdig" && String(selected).startsWith("__tmap:")) { selected = null; renderPicked(); } exploreAct(b.dataset.act, b.dataset.id); break;
       case "breach": if (typeof BLACKREACH !== "undefined") BLACKREACH.onClick(b); break;   // blackreach.js: the way down from Alftand / Raldbthar
       case "pstuff": if (typeof PLACESTUFF !== "undefined") PLACESTUFF.onClick(b, S, { toast, openModal, persist, renderPanel }); break;   // placestuff.js: something at every place
       case "gpick": case "gquick": case "hdeliver": case "gpickall": case "gforage": case "gauto": case "gplant": case "gunplant": case "gnotes": gatherAct(b.dataset.act, b.dataset.id); break;
@@ -4147,6 +4155,8 @@
       case "guidego": guideGo(b.dataset.id); break;
       case "pinicon": pinDraft.icon = b.dataset.id; { const v = $("#pinlabel")?.value || ""; openPinDialog(pinDraft.x, pinDraft.y); $("#pinlabel").value = v; } break;
       case "pinsave": { const id = addPin(pinDraft.x, pinDraft.y, $("#pinlabel")?.value, pinDraft.icon); closeModal(); if (id) { selected = "__pin:" + id; renderPicked(); SOUND.fx("click"); } break; }
+      case "qmapx": { const m = typeof TREASUREX !== "undefined" && TREASUREX.mark(S, b.dataset.id); if (!m) break; closeMenu?.(); closeModal(); tab = "map"; selected = "__tmap:" + m.id; follow = false; center = [m.pos[0], m.pos[1]]; if (zoom < 2) zoom = 2.4; renderTabs(); renderPanel(true); renderPicked(); bump(); scrollTo(0, 0); break; }   // [treasure-x] the Journal's Show on map focuses the X itself
+      case "xmapshow": { const h = typeof TREASUREX !== "undefined" && TREASUREX.mapHTML(S, b.dataset.id); if (h) openModal(h); break; }
       case "pindel": S.pins = (S.pins || []).filter((p) => p.id !== b.dataset.id); selected = null; renderPicked(); persist(); break;
       case "pinshare": { const p = (S.pins || []).find((q) => q.id === b.dataset.id); if (!p || !party) break; Store.put("chat", nid(), { from: S.id, name: S.name, text: `${p.icon} ${p.label}`, ch: party.id, t: G.now(), pin: { x: p.x, y: p.y, label: p.label, icon: p.icon } }); toast("Shared with your party in the chat."); break; }
       case "pinadd": { const d = chatDocs.find((x) => x.id === b.dataset.id); if (!d?.pin) break; const id = addPin(d.pin.x, d.pin.y, d.pin.label, d.pin.icon); if (id) { tab = "map"; renderTabs(); renderPanel(true); selected = "__pin:" + id; renderPicked(); follow = false; center = [d.pin.x, d.pin.y]; if (zoom < 2) zoom = 2.4; $("#mapwrap").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" }); } break; }
