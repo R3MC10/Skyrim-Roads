@@ -7,6 +7,13 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b422-qanewplayer": ["Płynniejsza pierwsza godzina",
+      "Czas podróży w samouczku zgadza się teraz z paskiem drogi, a przegrana z pierwszym bandytą mówi to wprost.",
+      "Wrogowie walczą tak, jak pokazuje ich karta (łucznik strzela, mag rzuca czary).",
+      "Śledzenie zadania pokazuje krótki nagłówek; dłuższe wyjaśnienie trafia do małej notki zamiast zasłaniać ekran.",
+      "Ekrany miejsc pokazują datę jak górny pasek, a wiadomości nie zasłaniają już nazwy miejsca. Notki o wzroście umiejętności mają pełne tło, więc dobrze je widać na każdym ekranie.",
+      "Dzienny towar na targu zmienia się o północy w grze, a nie przed południem.",
+      "Zadanie otwierające jest w Dzienniku pod Głównym zadaniem, a podpowiedzi menu są czytelne na pergaminie Dziennika."],
     "b421-plsweep": ["Polski wszędzie",
       "Zniknęły ostatnie kawałki angielskiego w polskiej wersji: nazwy karczm i sklepów, domy, kopalnie, mieszkańcy z przydomkami (Erik Pogromca), zegar w nagłówku miasta, linijka o jarlu każdego miasta i lista wydarzeń w świecie („za 3 dni”).",
       "Nazwy z liczbą albo dopiskiem też się tłumaczą („Słaba mikstura zdrowia ×4”, „Siekanina 0/3”, „Futrzana tarcza (Zwykły)”), tak samo jak duże nazwy krain na mapie startowej.",

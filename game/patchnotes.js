@@ -3,6 +3,14 @@
    one-time "What's new" popup keys on. */
 const PATCHNOTES = (() => {
   const LIST = [
+    { id: "b422-qanewplayer", build: 422, date: "1 Dec 2026", title: "Smoother first hour", items: [
+      "The tutorial's travel time now matches the road band, and losing to the first bandit says so plainly.",
+      "Enemies fight in the style their card shows (an archer shoots, a mage casts).",
+      "Tracking a quest shows a short headline; the longer explanation goes into a small note instead of covering the screen.",
+      "Place screens show the date like the top bar, and messages no longer cover a place's name. Skill-up notes have a solid plate so they read over any screen.",
+      "The market's daily stock now changes at the game's midnight, not mid-morning.",
+      "The opening quest sits under Main quest in the Journal, and menu hints stay readable on the Journal's parchment.",
+    ] },
     { id: "b421-plsweep", build: 421, date: "1 Dec 2026", title: "Polish everywhere", items: [
       "The last bits of English in the Polish game are gone: inn and shop names, houses, mines, townsfolk with titles (Erik Pogromca), the clock in the town header, the Jarl line of every city, and the world events list (\"za 3 dni\").",
       "Names with a count or a note after them now translate too (\"Słaba mikstura zdrowia ×4\", \"Siekanina 0/3\", \"Futrzana tarcza (Zwykły)\"), and so do the big region names on the start map.",
