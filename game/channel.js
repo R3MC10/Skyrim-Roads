@@ -388,9 +388,13 @@ const CHANNEL = (() => {
     x = Math.max(l, Math.min(r, x)); y = Math.max(top, Math.min(rc.bottom - 8, y));
     return { x, y };
   }
+  let heldAt = 0;
   function draw() {
     raf = 0;
     if (!DOM) return;
+    if (typeof FIGHTHOLD !== "undefined" && FIGHTHOLD.held()) {   // [mgfps] under a fight minigame the bars move ~10 times a second (the scene holds still)
+      const t = performance.now(); if (t - heldAt < 100) { raf = requestAnimationFrame(draw); return; } heldAt = t;
+    }
     const sess = session();
     if (!sess) { H.clear(); els.clear(); return; }
     for (const c of H.sweep()) if (c.mine) send(sess, c);   // the deadline (tbfight.js also guards)
