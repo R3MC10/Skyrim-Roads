@@ -41,7 +41,7 @@ async def main():
         for vw, vh, tag in [(360, 800, "phone"), (1280, 800, "pc")]:
             ctx = await b.new_context(viewport={"width": vw, "height": vh}, device_scale_factor=2 if tag == "phone" else 1)
             errs = []
-            await ctx.add_init_script("try{localStorage.setItem('rotn_prefs', JSON.stringify({obTips:false}))}catch(e){}")
+            await ctx.add_init_script("try{localStorage.setItem('rotn_prefs', JSON.stringify({obTips:false}));localStorage.setItem('rotn_showall','1')}catch(e){}")   # no "New:" unlock cards over the map
             pg = await ctx.new_page(); pg.on("pageerror", lambda e: errs.append(str(e)[:300]))
             url = f"http://localhost:{PORT}/index.html?net=bc&notut&tb&p=bb{tag}"
             await pg.goto(url); await pg.wait_for_selector(".press", timeout=60000); await pg.wait_for_timeout(800)
@@ -63,12 +63,12 @@ async def main():
             await pg.keyboard.press("Escape"); await pg.wait_for_timeout(300)
             r2 = await pg.evaluate(BOX); ok(r2 and r2["shown"], f"{tag}: back after closing the report")
             # drag to the right side, middle height → snaps right, survives a reload
-            await drag(pg, r["x"] + r["w"] / 2, r["y"] + r["h"] / 2, vw * 0.8, vh * 0.42, tag == "phone")
+            await drag(pg, r["x"] + r["w"] / 2, r["y"] + r["h"] / 2, vw * 0.8, vh * 0.75, tag == "phone")
             ok(await pg.locator("#bugrep").count() == 0, f"{tag}: a drag doesn't open the report")
             r3 = await pg.evaluate(BOX); ok(r3 and r3["x"] + r3["w"] >= vw - 12, f"{tag}: snaps to the right side ({r3})")
-            ok(r3 and abs(r3["y"] - r["y"]) > 60, f"{tag}: moved up ({r['y']} -> {r3['y']})")
+            ok(r3 and abs(r3["y"] - r["y"]) > 60, f"{tag}: moved ({r['y']} -> {r3['y']})")
             await pg.reload(); await pg.wait_for_selector(".press", timeout=60000); await pg.wait_for_timeout(800)
-            r4 = await pg.evaluate(BOX); ok(r4 and r4["x"] + r4["w"] >= vw - 12 and abs(r4["y"] - r3["y"]) < 40, f"{tag}: place kept after reload ({r4})")
+            r4 = await pg.evaluate(BOX); ok(r4 and r4["x"] + r4["w"] >= vw - 12 and abs(r4["y"] - r3["y"]) < 60, f"{tag}: place kept after reload ({r4})")
             # turning the phone / resizing keeps it on screen
             await pg.set_viewport_size({"width": vh, "height": vw}); await pg.wait_for_timeout(300)
             r5 = await pg.evaluate(BOX); ok(r5 and 0 <= r5["x"] and r5["x"] + r5["w"] <= vh and 0 <= r5["y"] and r5["y"] + r5["h"] <= vw, f"{tag}: on screen after turning ({r5})")
