@@ -129,6 +129,7 @@ if (!process.env.SIMONLY) {
     }
     if (r.turn === "wait") {
       f.foeTgts = [{ k: FI.keyOf(B), n: "Beta", kind: "player" }, { k: "host", n: "Alfa", kind: "you" }];
+      if (ss._pre) ss._pre.tgts = f.foeTgts.map((t) => ({ ...t }));   // the round's rolled targets are cached (fightread.js): force them there too
       const d = { id: "fid1", owner: "p1", ...TB.fightState(ss) };
       const s2 = fresh("mage", 20); s2.id = "p2"; s2.name = "Beta";
       const m = SHAREDFIGHT.build(s2, d, () => {});
