@@ -1041,6 +1041,7 @@ const G = (() => {
       }
       const { rating, pieces, empty } = this.armorRating();
       dmg *= 1 - F.damageReduction(rating, pieces);
+      if (this.off) dmg *= 1.06;   // [OURS] dual wielding: with no shield on the arm, a little more of every blow gets through (the trade for the left-hand follow-up; test_dual)
       if (this.tags.has("mage") || this.tags.has("dragon")) dmg *= (1 - 0.1 * P(s, "magic_resistance")) * (1 - Math.min(0.5, fxSum(s, "resist") / 100));
       if (px) {
         const k = PFX.inMult(this, { blocking: wasBlocking, hit: dmg });   // armor and fighting-style perks
