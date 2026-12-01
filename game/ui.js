@@ -163,8 +163,9 @@
       toast, startExtra: status,
       afterRender: (root) => { const b = root.querySelector("#online"); if (b) b.onclick = openOnline; },
       onBack: () => { app.innerHTML = ""; showTitle("menu"); },
-      onBegin: ({ name, race, app: look, stone, avatar, diff }) => {
+      onBegin: ({ name, race, app: look, stone, avatar, diff, origin, calling, custom }) => {
         S = G.newSave(Store.uid, name, race);
+        if (typeof CGORIGIN !== "undefined") CGORIGIN.apply(S, { origin, calling, custom });   // your origin and calling: skills, gold, gear, a free perk, your fight plan (chargen_origins.js)
         if (typeof DIFF !== "undefined") DIFF.set(S, diff);   // Story / Normal / Hard, picked on the Start tab (difficulty.js)
         APPEAR.apply(S, look);   // the face you made (appear.js)
         if (typeof AVATAR !== "undefined") AVATAR.set(S, avatar);   // the portrait you picked ("" = Automatic)

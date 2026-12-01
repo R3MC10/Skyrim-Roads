@@ -19,13 +19,18 @@ const CHARGEN = (() => {
       if (typeof I18N !== "undefined" && I18N.lang() === "pl") {
         const T = typeof I18N_CHARGEN !== "undefined" ? I18N_CHARGEN : {}, X = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA.words : {};
         s = (what && T[what + ":" + en]) || T[en] || X[en] || en;
+        if (s !== en && I18N.fin) s = I18N.fin(s);   // [chargenbg3] -łeś / -łaś follows the sex you picked (I18N.setSex while the creator is open)
       }
     } catch { /* English */ }
     return v ? s.replace(/\{(\w+)\}/g, (m, k) => (k in v ? String(v[k]) : m)) : s;
   };
   const motionOn = () => { try { return typeof MOTION !== "undefined" ? MOTION.on() : !matchMedia("(prefers-reduced-motion: reduce)").matches; } catch { return true; } };
   const BARBER_COST = 40;
-  const TABS = [["race", "Race"], ["body", "Body"], ["head", "Head"], ["face", "Face"], ["hair", "Hair"], ["marks", "Scars & Paint"], ["start", "Start"]];
+  /* [chargenbg3] Origin (where you come from) and Calling (how you fight) come before the last step, Finish (name, stone,
+     difficulty and a summary card); chargen_origins.js has the data, chargen_scene.js the painted place behind it all */
+  const TABS = [["race", "Race"], ["body", "Body"], ["head", "Head"], ["face", "Face"], ["hair", "Hair"], ["marks", "Scars & Paint"], ["origin", "Origin"], ["calling", "Calling"], ["start", "Finish"]];
+  const HAS_ORIGINS = () => typeof CGORIGIN !== "undefined";
+  const FACE_TABS = new Set(["head", "face", "hair", "marks"]);   // the camera moves in on these, like Baldur's Gate 3
   const STONE_CHOICES = ["warrior", "mage", "thief", ""];
   const skillName = (sk) => (sk === "Speech" ? "Speechcraft" : sk);
   let st = null;   // the open screen
@@ -36,13 +41,15 @@ const CHARGEN = (() => {
     const app = save ? APPEAR.norm(save.app || APPEAR.fromSeed(save.id || save.name || "x", race, save.sex === "f"), race) : APPEAR.fromSeed("cg-" + race, race, false);
     const avatar = save && typeof AVATAR !== "undefined" ? AVATAR.chosen(save) : "";   // [avatars] "" = Automatic
     return { mode, o, save, race, app, app0: JSON.stringify(app), stone: "", diff: "normal", avatar, avAll: false, tab: mode === "create" || mode === "remake" ? "race" : "body", name: mode === "remake" && save ? save.name || "" : "", undo: [], touched: false,
+      origin: "prisoner", calling: "warrior", custom: [], zoomAuto: true, scene: null, sceneT: 0,
       angle: 0, angleTo: 0, zoom: 0, pose: "idle", gear: true, root: null, can: null, buf: null, raf: 0, ver: 1, drawn: "", prevLook: null, drag: null };
   }
-  const tabs = () => (st.mode === "create" ? TABS : st.mode === "remake" ? TABS.filter(([id]) => id !== "start") : TABS.filter(([id]) => id !== "race" && id !== "start"));
+  const LOOK_ONLY = new Set(["origin", "calling", "start"]);
+  const tabs = () => (st.mode === "create" ? TABS.filter(([id]) => HAS_ORIGINS() || (id !== "origin" && id !== "calling")) : st.mode === "remake" ? TABS.filter(([id]) => !LOOK_ONLY.has(id)) : TABS.filter(([id]) => id !== "race" && !LOOK_ONLY.has(id)));
   const named = () => st.mode === "create" || st.mode === "remake";   // the name box shows
   const raceName = (r) => (D.RACES[r] || {}).name || r;
   const beast = () => APPEAR.beasts(st.race);
-  function snapshot() { return JSON.stringify({ race: st.race, app: st.app, stone: st.stone, avatar: st.avatar }); }
+  function snapshot() { return JSON.stringify({ race: st.race, app: st.app, stone: st.stone, avatar: st.avatar, origin: st.origin, calling: st.calling, custom: st.custom }); }
   function change(fn) {
     const before = snapshot();
     fn();
@@ -55,13 +62,19 @@ const CHARGEN = (() => {
   function undo() {
     const s = st.undo.pop(); if (!s) return;
     const o = JSON.parse(s); st.race = o.race; st.app = APPEAR.norm(o.app, o.race); st.stone = o.stone || ""; st.avatar = o.avatar || ""; st.ver++;
+    if (o.origin) { st.origin = o.origin; st.calling = o.calling; st.custom = o.custom || []; }
     update();
   }
   function setRace(r) {
     if (!D.RACES[r] || r === st.race) return;
     change(() => { const keep = st.touched; st.race = r; st.app = keep ? APPEAR.forRace(st.app, r) : APPEAR.fromSeed("cg-" + r, r, st.app.sx === "f"); });
   }
-  function randomise() { change(() => { st.app = APPEAR.random(st.race, st.app.sx === "f" ? "f" : "m"); }); }   // [chargensex] Randomise keeps the sex you picked
+  function randomise() {
+    const pick = (a) => a[Math.floor(Math.random() * a.length)];
+    if (st.tab === "origin" && HAS_ORIGINS()) return change(() => { st.origin = pick(CGORIGIN.ORDER.filter((x) => x !== st.origin)); });   // [chargenbg3] Randomise on Origin / Calling picks one of those
+    if (st.tab === "calling" && HAS_ORIGINS()) return change(() => { st.calling = pick(CGORIGIN.CORDER.filter((x) => x !== st.calling && x !== "custom")); });
+    change(() => { st.app = APPEAR.random(st.race, st.app.sx === "f" ? "f" : "m"); });
+  }   // [chargensex] Randomise keeps the sex you picked
   /* [chargensex] Male / Female: an untouched starting look becomes the race's default look for that sex; a look you've
      already shaped keeps everything that carries over (APPEAR.norm drops the beard for a woman) */
   function setSex(sx) {
@@ -79,6 +92,7 @@ const CHARGEN = (() => {
   function baseLook() {
     try {
       if (st.save) return HEROART.lookOf(st.save);
+      if (HAS_ORIGINS()) return HEROART.lookOf(CGORIGIN.preview(st.race, st.origin, st.calling, st.custom));   // [chargenbg3] the gear your origin and calling start with
       return HEROART.lookOf(typeof DOLL !== "undefined" && DOLL.starterSave ? DOLL.starterSave(st.race) : { race: st.race, id: "preview-" + st.race });
     } catch { return { r: st.race, id: "cg", eq: {}, gl: {} }; }
   }
@@ -146,17 +160,52 @@ const CHARGEN = (() => {
   function startTab() {
     const name = nameNow(), bad = nameProblem(name), S0 = typeof POWERS !== "undefined" ? POWERS.STONES : {};
     const ab = RACEFX.ability(st.race);
-    return `<p class="cgnmmsg ${bad ? "bad" : "good"}" id="cgnmmsg" aria-live="polite">${bad ? esc(L(bad)) : esc(L("Good name: {n}.", { n: name }))}</p>
+    return `${summaryCard()}<p class="cgnmmsg ${bad ? "bad" : "good"}" id="cgnmmsg" aria-live="polite">${bad ? esc(L(bad)) : esc(L("Good name: {n}.", { n: name }))}</p>
       <h4>${esc(L("Standing stone"))}</h4><p class="sub">${esc(L("A Guardian Stone's blessing: those skills improve 20% faster. You can change it later at the Guardian Stones."))}</p>
       <div class="cgstones" role="radiogroup" aria-label="${esc(L("Standing stone"))}">${STONE_CHOICES.map((id) => `<button class="cgstone ${st.stone === id ? "on" : ""}" data-stone="${id}" role="radio" aria-checked="${st.stone === id}">
         ${id && typeof UIART !== "undefined" ? UIART.stone(id, 40) : `<span class="cgnone" aria-hidden="true">·</span>`}<b>${esc(L(id ? S0[id][0] : "No stone yet"))}</b><span>${esc(L(id ? S0[id][1] : "Choose one later on the road."))}</span></button>`).join("")}</div>
       ${typeof DIFF !== "undefined" && st.mode === "create" ? DIFF.chooserHTML(st.diff, (t, w) => L(t, null, w)) : ""}
       <h4>${esc(L("Where you begin"))}</h4>
       <p>${esc(L("You begin in Riverwood, a quiet village on the road south of Whiterun."))}</p>
-      <ul class="cgsum"><li><b>${esc(raceName(st.race))}</b> · ${esc(L(ab.name))} · ${esc(D.RACES[st.race].power)}</li><li>${APPEAR.describe(st.app, st.race).map(([w, x]) => esc(L(x, null, w))).join(" · ")}</li>${st.stone ? `<li>${esc(L(S0[st.stone][0]))}</li>` : ""}</ul>
+      <ul class="cgsum ${HAS_ORIGINS() ? "cgsumold" : ""}"><li><b>${esc(raceName(st.race))}</b> · ${esc(L(ab.name))} · ${esc(D.RACES[st.race].power)}</li><li>${APPEAR.describe(st.app, st.race).map(([w, x]) => esc(L(x, null, w))).join(" · ")}</li>${st.stone ? `<li>${esc(L(S0[st.stone][0]))}</li>` : ""}</ul>
       ${st.o.startExtra ? st.o.startExtra() : ""}`;
   }
-  const PANES = { race: raceTab, body: bodyTab, head: headTab, face: faceTab, hair: hairTab, marks: marksTab, start: startTab };
+  // ---------------------------------------------------------------- [chargenbg3] Origin, Calling and the summary card
+  const itemL = (id, en) => { try { if (typeof I18N !== "undefined" && I18N.name && I18N.lang() === "pl") return I18N.name("item", id, en); } catch { /* English */ } return en; };
+  const spL = (id) => { const en = (D.SPELLS[id] || {}).name || id; try { if (typeof I18N !== "undefined" && I18N.name && I18N.lang() === "pl") return I18N.name("spell", id, en); } catch { /* English */ } return en; };
+  const skL = (k) => { try { if (typeof I18N !== "undefined" && I18N.name && I18N.lang() === "pl") return I18N.name("skill", k, k); } catch { /* English */ } return k; };   // skill names: the game's own Polish set
+  const skIcon = (k, n = 20) => (typeof UIART !== "undefined" ? UIART.skill(k, n) : "");
+  const perkLine = (id) => { const p = typeof PERKS !== "undefined" && PERKS.BY_ID[id]; return p ? [p.name, PERKS.rankText(id, 1)] : ["", ""]; };
+  function originTab() {
+    const O = CGORIGIN.ORIGINS, cur = O[st.origin], [pn, pd] = perkLine(cur.perk);
+    return `<p class="sub cgintro">${esc(L("Where does your story start? Your past gives you skills, a few things in your pack and one free perk."))}</p>
+      <div class="cgocs" role="radiogroup" aria-label="${esc(L("Origin"))}">${CGORIGIN.ORDER.map((id) => `<button class="cgoc cgori ${id === st.origin ? "on" : ""}" data-origin="${id}" role="radio" aria-checked="${id === st.origin}" style="${typeof CGSCENE !== "undefined" ? `--sc:url(${CGSCENE.thumb(O[id].scene, 168, 96, O[id].banner || "")})` : ""}"><span class="cgci" aria-hidden="true">${O[id].icon}</span><b>${esc(L(O[id].name))}</b></button>`).join("")}</div>
+      <div class="cgpick"><h3>${esc(L(cur.name))}</h3><p class="cgblurb">${esc(L(cur.blurb))}</p>
+        <h4>${esc(L("Skills"))}</h4><div class="rsk">${cur.skills.map((k) => `<span class="rskill">${skIcon(k)}<b>+5</b> ${esc(skL(k))}</span>`).join("")}</div>
+        <h4>${esc(L("Free perk"))}</h4><p class="rpow"><span class="cgab" aria-hidden="true">✦</span><span><b>${esc(L(pn))}</b> · ${esc(L(pd))}</span></p>
+        <h4>${esc(L("You start with"))}</h4><p class="cgkit"><span class="gold">${cur.gold} ${esc(L("gold"))}</span>${CGORIGIN.gearLines(cur, itemL).map((t) => ` · ${esc(t)}`).join("")}</p></div>`;
+  }
+  function callingTab() {
+    const C = CGORIGIN.CALLINGS, cur = C[st.calling], custom = st.calling === "custom";
+    const sk = CGORIGIN.skillsOf(st.calling, st.custom);
+    return `<p class="sub cgintro">${esc(L("How do you fight? Your calling adds 5 to three skills and sets your fight plan. You can learn anything later."))}</p>
+      <div class="cgocs cgcall" role="radiogroup" aria-label="${esc(L("Calling"))}">${CGORIGIN.CORDER.map((id) => `<button class="cgoc ${id === st.calling ? "on" : ""}" data-calling="${id}" role="radio" aria-checked="${id === st.calling}"><span class="cgci" aria-hidden="true">${C[id].icon}</span><b>${esc(L(C[id].name))}</b></button>`).join("")}</div>
+      <div class="cgpick"><h3>${esc(L(cur.name))}</h3><p class="cgblurb">${esc(L(cur.desc))}</p>
+        ${custom ? `<h4>${esc(L("Pick {n} skills", { n: CGORIGIN.CUSTOM_N }))} <span class="cgcount">${sk.length}/${CGORIGIN.CUSTOM_N}</span></h4>
+          <div class="cgskills">${D.ALL_SKILLS.map((k) => { const on = sk.includes(k); return `<button class="cgsk ${on ? "on" : ""}" data-sk="${esc(k)}" aria-pressed="${on}" ${!on && sk.length >= CGORIGIN.CUSTOM_N ? 'aria-disabled="true"' : ""}>${skIcon(k, 18)}<span>${esc(skL(k))}</span></button>`; }).join("")}</div>`
+        : `<h4>${esc(L("Skills"))}</h4><div class="rsk">${sk.map((k) => `<span class="rskill">${skIcon(k)}<b>+5</b> ${esc(skL(k))}</span>`).join("")}</div>`}
+        ${(cur.spells || []).length ? `<h4>${esc(L("Extra spell"))}</h4><p>${cur.spells.map((x) => esc(spL(x))).join(", ")}</p>` : ""}</div>`;
+  }
+  /* the summary card on the Finish step: everything you picked, with your best skills */
+  function summaryCard() {
+    if (!HAS_ORIGINS()) return "";
+    const pv = CGORIGIN.preview(st.race, st.origin, st.calling, st.custom), O = CGORIGIN.ORIGINS[st.origin], C = CGORIGIN.CALLINGS[st.calling];
+    const [pn] = perkLine(O.perk), top = CGORIGIN.summary(pv, 6);
+    return `<div class="cgsumcard"><div class="cgsumhd"><b>${esc(nameNow() || L("Nameless"))}</b><span>${esc(L(st.app.sx === "f" ? "Female" : "Male"))} ${esc(raceName(st.race))} · ${esc(L(O.name))} · ${esc(L(C.name))}</span></div>
+      <div class="cgsumsk">${top.map(([k, v]) => `<span>${skIcon(k, 18)}<i>${esc(skL(k))}</i><b>${v}</b></span>`).join("")}</div>
+      <p class="sub"><span class="gold">${pv.gold} ${esc(L("gold"))}</span> · ${esc(L("Free perk"))}: <b>${esc(L(pn))}</b>${(C.spells || []).length ? " · " + esc(L("Extra spell")) + ": " + C.spells.map((x) => esc(spL(x))).join(", ") : ""}</p></div>`;
+  }
+  const PANES = { race: raceTab, body: bodyTab, head: headTab, face: faceTab, hair: hairTab, marks: marksTab, origin: originTab, calling: callingTab, start: startTab };
   /* [chargensex] the Male / Female switch at the top of the screen, above the tabs (two big segmented buttons) */
   function sexBar() {
     const f = st.app.sx === "f";
@@ -174,9 +223,11 @@ const CHARGEN = (() => {
     const sub = create ? L("A shared Skyrim you travel in real time. Walking from Whiterun to Windhelm takes about ten minutes, and the road is rarely empty.")
       : remake ? L("We've added women heroes and new looks. Pick your race, sex and look again — your level, skills, gear and quests stay.")
       : st.mode === "barber" ? L("A new look for {g} gold. Your race, name and stone stay as they are.", { g: cost }) : L("Change your look for free. Your race, name and stone stay as they are.");
-    return `<div class="cg cg-${st.mode}" role="${create ? "main" : "dialog"}" aria-label="${esc(title)}">
+    const scene = typeof CGSCENE !== "undefined";
+    return `<div class="cg cg-${st.mode} ${scene ? "cg-scene" : ""}" role="${create ? "main" : "dialog"}" aria-label="${esc(title)}">
+      ${scene ? `<canvas class="cgscene" aria-hidden="true"></canvas>` : ""}
       <div class="cgstage cscene">
-        ${create && typeof TITLEART !== "undefined" ? TITLEART.createScene(st.race) : `<div class="cgbg" aria-hidden="true"></div>`}
+        ${scene ? "" : create && typeof TITLEART !== "undefined" ? TITLEART.createScene(st.race) : `<div class="cgbg" aria-hidden="true"></div>`}
         <canvas class="cgcan" tabindex="0" role="img" aria-label="${esc(L("Your character. Drag, or use the arrow keys, to turn; up and down zoom to the face."))}"></canvas>
         <div class="cgtag" aria-hidden="true"></div>
         <div class="cgdetail" aria-hidden="true"></div>
@@ -203,7 +254,7 @@ const CHARGEN = (() => {
             <button class="btn" data-cg="back" title="${esc(L("Back"))}"><span aria-hidden="true">‹</span> <span>${esc(L("Back"))}</span></button>
             <button class="btn" data-cg="next" title="${esc(L("Next"))}"><span>${esc(L("Next"))}</span> <span aria-hidden="true">›</span></button>
           </div>
-          ${create ? `<button class="btn pri cgbegin" id="begin">Begin in ${esc(D.START_LOCATION)}</button>`
+          ${create ? `<button class="btn pri cgbegin" id="begin">${esc(L("Begin in {p}", { p: typeof I18N !== "undefined" && I18N.name ? I18N.name("place", D.START_LOCATION, D.START_LOCATION) : D.START_LOCATION }))}</button>`
             : remake ? `<div class="cgbar cgdone"><button class="btn" data-cg="keep">${esc(L("Keep as is"))}</button><button class="btn pri" data-cg="remade">${esc(L("Done"))}</button></div>`
             : `<div class="cgbar cgdone"><button class="btn" data-cg="cancel">${esc(L("Cancel"))}</button><button class="btn pri" data-cg="done">${esc(cost ? L("Done · {g} gold", { g: cost }) : L("Done"))}</button></div>`}
         </div>
@@ -211,6 +262,7 @@ const CHARGEN = (() => {
   }
   function update() {
     const R = st.root; if (!R) return;
+    if (named()) try { I18N.setSex?.(st.app.sx === "f" ? "f" : "m"); } catch { /* no i18n */ }
     const T = tabs(), i = T.findIndex(([id]) => id === st.tab);
     // keep keyboard focus on the same control after the panel is redrawn
     const a = document.activeElement, keep = a && R.contains(a) && a.closest(".cgpanel,.cgtabs,.cgsex") ? [a.dataset.cg, a.dataset.k, a.dataset.v, a.dataset.race, a.dataset.stone, a.dataset.tab, a.dataset.av].join("|") : null;
@@ -225,13 +277,14 @@ const CHARGEN = (() => {
     R.querySelector("[data-cg=undo]").disabled = !st.undo.length;
     R.querySelector(".cgzoom").setAttribute("aria-pressed", String(st.zoom > 0.5));
     R.querySelector(".cgzoom").textContent = L(st.zoom > 0.5 ? "Body" : "Face");
+    R.classList.toggle("cg-zoomed", st.zoom > 0.5);   // [chargenbg3] no pose chips over the face close-up (the face is always standing)
     R.querySelectorAll("[data-cg=pose]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.pose === st.pose)));
     R.querySelector("[data-cg=gear]").setAttribute("aria-pressed", String(st.gear));
     const cf = R.querySelector(".cscene .cfig"); if (cf) cf.dataset.race = st.race;
     tag(); detail();
     if (keep) { const el = [...pane.querySelectorAll("button"), ...R.querySelectorAll(".cgtab,.cgsexb")].find((b) => [b.dataset.cg, b.dataset.k, b.dataset.v, b.dataset.race, b.dataset.stone, b.dataset.tab, b.dataset.av].join("|") === keep); if (el) el.focus(); }
     if (st.o.afterRender) try { st.o.afterRender(R); } catch (e) { console.warn("chargen", e); }
-    paint(true);
+    paint(true); paintScene(true);
   }
   function tag() {
     const el = st.root?.querySelector(".cgtag"); if (!el) return;
@@ -249,7 +302,9 @@ const CHARGEN = (() => {
   }
   function setTab(id, focus) {
     if (!tabs().some(([t]) => t === id)) return;
-    st.tab = id; update();
+    st.tab = id;
+    if (st.zoomAuto) st.zoom = FACE_TABS.has(id) ? 1 : 0;   // [chargenbg3] the camera moves in on the face steps (until you press Face / Body yourself)
+    update();
     if (focus) st.root.querySelector(`#cgt-${id}`)?.focus();
     st.root.querySelector(".cgpanel").scrollTop = 0;
   }
@@ -302,9 +357,33 @@ const CHARGEN = (() => {
     } catch (e) { console.warn("chargen preview", e); }
     g.setTransform(1, 0, 0, 1, 0, 0);
   }
+  /* [chargenbg3] which painted place is behind you: your origin's, an inn for the barber and the mirror */
+  function sceneKind() {
+    if (st.mode === "barber" || st.mode === "mirror") return ["tavern", ""];
+    const o = HAS_ORIGINS() && CGORIGIN.ORIGINS[st.mode === "create" ? st.origin : st.save?.origin];
+    return o ? [o.scene, o.banner || ""] : ["helgen", ""];
+  }
+  /* side by side (PC): the picture fills the screen and is laid out in the part left of the panel; stacked (phone): it
+     fills just the top part behind your hero, so the options below read on a plain dark panel */
+  function placeScene() {
+    const c = st.scene, R = st.root, sg = R?.querySelector(".cgstage"), sd = R?.querySelector(".cgside"); if (!c || !sg || !sd) return;
+    const a = sg.getBoundingClientRect(), b = sd.getBoundingClientRect(), r = R.getBoundingClientRect();
+    if (b.left >= a.right - 2) { c.style.height = ""; st.sceneVis = Math.max(0.3, Math.min(1, a.width / Math.max(1, r.width))); R.classList.remove("cg-stack"); }
+    else { c.style.height = Math.round(a.height) + "px"; st.sceneVis = 1; R.classList.add("cg-stack"); }
+  }
+  function paintScene(force) {
+    const c = st.scene; if (!c || typeof CGSCENE === "undefined") return;
+    const anim = motionOn(), now = performance.now();
+    if (!force && (!anim || now - st.sceneT < 33)) return;   // 30 frames a second is plenty for fire and snow
+    st.sceneT = now;
+    const [kind, banner] = sceneKind();
+    if (force) placeScene();
+    try { CGSCENE.draw(c, kind, { t: anim ? now / 1000 : 2, par: Math.sin(st.angle) * 0.8, banner, still: !anim, vis: st.sceneVis || 1 }); } catch (e) { console.warn("chargen scene", e); st.scene = null; }
+  }
   function loop() {
     if (!st || !st.can || !st.can.isConnected) { if (st) st.raf = 0; return; }
     const anim = motionOn();
+    paintScene(false);
     if (st.angle !== st.angleTo) { st.angle = anim && !st.drag ? st.angle + (st.angleTo - st.angle) * 0.2 : st.angleTo; if (Math.abs(st.angle - st.angleTo) < 0.002) st.angle = st.angleTo; }
     paint(false);
     st.raf = requestAnimationFrame(loop);
@@ -316,6 +395,9 @@ const CHARGEN = (() => {
   function onClick(e) {
     const b = e.target.closest("button"); if (!b || b.disabled || !st) return;
     if (b.dataset.race) return setRace(b.dataset.race);
+    if (b.dataset.origin && HAS_ORIGINS()) return change(() => { st.origin = b.dataset.origin; });   // [chargenbg3]
+    if (b.dataset.calling && HAS_ORIGINS()) return change(() => { st.calling = b.dataset.calling; });
+    if (b.dataset.sk && HAS_ORIGINS()) return change(() => { const k = b.dataset.sk, l = st.custom.filter((x) => x !== k); if (l.length === st.custom.length) { if (l.length >= CGORIGIN.CUSTOM_N) l.shift(); l.push(k); } st.custom = l; });
     if (b.dataset.stone !== undefined && b.classList.contains("cgstone")) return change(() => { st.stone = b.dataset.stone; });
     if (b.dataset.diff && b.classList.contains("cgdiff")) { st.diff = b.dataset.diff; return update(); }   // Story / Normal / Hard (difficulty.js)
     if (b.dataset.av !== undefined) return change(() => { st.avatar = AVATAR.valid(b.dataset.av) ? b.dataset.av : ""; });   // [avatars]
@@ -328,7 +410,7 @@ const CHARGEN = (() => {
       case "sex": return setSex(b.dataset.v);
       case "turnL": return turn(-0.7);
       case "turnR": return turn(0.7);
-      case "zoom": return zoom();
+      case "zoom": st.zoomAuto = false; return zoom();
       case "pose": st.pose = b.dataset.pose; return update();
       case "gear": st.gear = !st.gear; return update();
       case "rand": return randomise();
@@ -379,11 +461,11 @@ const CHARGEN = (() => {
     c.addEventListener("wheel", (e) => { e.preventDefault(); zoom(e.deltaY < 0 ? 1 : 0); }, { passive: false });
     st.can = c;
   }
-  function stop() { if (st?.raf) cancelAnimationFrame(st.raf); if (st) st.raf = 0; }
+  function stop() { if (st?.raf) cancelAnimationFrame(st.raf); if (st) st.raf = 0; if (st && named()) try { I18N.setSex?.(null); } catch { /* no i18n */ } }
   function mount(R) {
-    st.root = R; wire(R); update();
+    st.root = R; st.scene = R.querySelector(".cgscene"); wire(R); update();
     if (!st.raf) st.raf = requestAnimationFrame(loop);
-    if (typeof ResizeObserver !== "undefined") { const ro = new ResizeObserver(() => paint(true)); ro.observe(st.can); }
+    if (typeof ResizeObserver !== "undefined") { const ro = new ResizeObserver(() => { paint(true); paintScene(true); }); ro.observe(st.can); if (st.scene) ro.observe(st.scene); }
   }
 
   // ---------------------------------------------------------------- the two ways in
@@ -402,7 +484,11 @@ const CHARGEN = (() => {
       st.o.toast?.(L(bad)); const f = st.root.querySelector("#nm"); if (f) { f.classList.add("nm-bad"); f.focus(); }
       return;
     }
-    const out = { name, race: st.race, app: APPEAR.norm(st.app, st.race), stone: st.stone || null, avatar: st.avatar || "", diff: st.diff || "normal" };
+    if (HAS_ORIGINS() && st.calling === "custom" && CGORIGIN.cleanCustom(st.custom).length < CGORIGIN.CUSTOM_N) {   // [chargenbg3] Custom needs its three skills
+      st.o.toast?.(L("Pick {n} skills for your Custom calling first.", { n: CGORIGIN.CUSTOM_N })); return setTab("calling", true);
+    }
+    const out = { name, race: st.race, app: APPEAR.norm(st.app, st.race), stone: st.stone || null, avatar: st.avatar || "", diff: st.diff || "normal",
+      origin: HAS_ORIGINS() ? st.origin : null, calling: HAS_ORIGINS() ? st.calling : null, custom: HAS_ORIGINS() ? CGORIGIN.cleanCustom(st.custom) : [] };
     stop(); st.o.onBegin?.(out);
   }
   /* the barber or the mirror: a full-screen layer over the game */

@@ -193,7 +193,7 @@ const PERKS = (() => {
   const BY_ID = {};
   for (const [skill, list] of Object.entries(T)) for (const [id, name, ranks, req, needs, desc] of list) BY_ID[id] = { id, name, ranks, req, needs, desc, skill };
   const rank = (s, id) => (s.perks && s.perks[id]) || 0;
-  const pointsEarned = (s) => s.level - 1;                                                   // [Skyrim] one perk point per level
+  const pointsEarned = (s) => s.level - 1 + (s.perkGift || 0);                             // [Skyrim] one perk point per level; perkGift: the free starting perk of your origin (chargen_origins.js)
   const pointsLeft = (s) => pointsEarned(s) - Object.values(s.perks || {}).reduce((a, b) => a + b, 0);
   function canTake(s, id) {
     const p = BY_ID[id], r = rank(s, id);
