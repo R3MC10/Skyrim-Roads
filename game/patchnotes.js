@@ -3,6 +3,12 @@
    one-time "What's new" popup keys on. */
 const PATCHNOTES = (() => {
   const LIST = [
+    { id: "b413-ferrand", build: 413, date: "1 Dec 2026", title: "Followers' backpacks and errands", items: [
+      "Your follower now has a backpack: an extra bag next to the gear they use. Put single things, whole stacks, a selection or all your junk in it, and take it back out any time. It holds more as they level up.",
+      "New Errands tab: send your follower back to the last town you were in to sell the backpack, buy a shopping list (potions, arrows, food, ingredients, materials), drop things in your house chest there, or look for a job that pays gold.",
+      "Errands take real time (3 to 25 minutes, quicker if you have a horse). Meanwhile your follower isn't with you and doesn't fight. Recall them early if you need them. You get a note when they're back, even if the game was closed.",
+      "Merchants only have so much gold, stolen things need a fence (a thief follower helps), and a job gone wrong brings them back knocked down, never dead. New Mercantile perk: Trusted Agent.",
+    ] },
     { id: "b412-treasurelock", build: 412, date: "1 Dec 2026", title: "Treasure chests are locked", items: [
       "Digging at a treasure map's X now uncovers a locked chest. Open it with the lockpicking mini-game (or Quick pick, if you turned the mini-game off).",
       "Better maps have tougher locks: maps I–II Novice, III–IV Apprentice, V Adept, VI–VII Expert, VIII Master. Your Lockpicking skill and lock perks help, and opening it trains Lockpicking.",
