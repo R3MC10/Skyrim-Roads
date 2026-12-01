@@ -8,7 +8,7 @@
 import asyncio, sys, os
 from playwright.async_api import async_playwright
 PORT = sys.argv[1] if len(sys.argv) > 1 else "8797"
-OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "out_gather2")
+OUT = sys.argv[2] if len(sys.argv) > 2 else "/tmp/gather2"
 CHROME = "/usr/bin/google-chrome"
 CNT = "(ing)=>window.__dbg.save().inv.filter(r=>r.item===ing).reduce((a,r)=>a+r.qty,0)"
 POPUP = "()=>!!document.querySelector('#modal .sheet, #hgame, #minegame, #craftgame')"
