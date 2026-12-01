@@ -104,7 +104,8 @@ const PAINTRIG = (() => {
   /* [fightwarm] plan(fn): runs fn (figures drawn offscreen) without making any missing part; returns one job per missing
      part (shrink + bake it the way that draw needs it, in the scene light current when the job runs). fightwarm.js
      runs the jobs a few at a time, so a fight's first frame finds them all made. */
-  let DRY = null;
+  let DRY = null, blank = null;
+  const BLANK = () => blank || (blank = mk(2, 2));   // stands in for a part while planning (drawn offscreen, sizes are only used as ratios)
   function plan(fn) {
     if (DRY) return [];
     DRY = new Map();
@@ -116,7 +117,7 @@ const PAINTRIG = (() => {
     while (lv < 4 && (q.w * D.RES) / (1 << (lv + 1)) >= need * 1.15) lv++;
     const L = LOOK(); if (!L) return level(r, part, v, lv);
     const key = part + "|" + v + "|" + lv + "|" + L.key(); let c = r.cache.get(key);
-    if (!c && DRY) { if (!DRY.has(r.set + "|" + key)) DRY.set(r.set + "|" + key, () => pic(r, part, v, need)); return r.imgs[part]; }   // [fightwarm] listed, made later in small steps
+    if (!c && DRY) { if (!DRY.has(r.set + "|" + key)) DRY.set(r.set + "|" + key, () => pic(r, part, v, need)); return BLANK(); }   // [fightwarm] listed, made later in small steps
     if (!c) { c = L.bake(level(r, part, v, lv), { soft: true, rim: 2.4 }); r.cache.set(key, c); }
     return c;
   }

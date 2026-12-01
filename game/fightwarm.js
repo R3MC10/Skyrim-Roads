@@ -99,7 +99,7 @@ const FIGHTWARM = (() => {
       // at least one job per slice; more while there's idle time left (each job is a few ms on a slow phone)
       do {
         const job = Q.shift(); busy = true;
-        try { job(); } catch (e) { /* a warm-up step failing must never matter */ } finally { busy = false; }
+        try { quiet(job); } catch (e) { /* a warm-up step failing must never matter */ } finally { busy = false; }
         st.done++;
       } while (Q.length && now() - t0 < 10 && (dl.didTimeout ? now() - t0 < 5 : dl.timeRemaining() > 4));   // a busy screen (the road view) gets small slices
       st.ms += now() - t0; saveScales();
@@ -146,9 +146,13 @@ const FIGHTWARM = (() => {
     if (L) L.scene(art);   // the scene's light, as fightart sets it (riglook.js caches per scene)
     try { return fn(); } finally { if (L) L.scene(prev); }
   }
+  /* warm-up work draws its own random numbers: the game's own sequence (dice, seeded in tests) is left exactly as it was */
+  let rs = 0x9e3779b9;
+  const ownRand = () => { rs ^= rs << 13; rs >>>= 0; rs ^= rs >>> 17; rs ^= rs << 5; rs >>>= 0; return rs / 4294967296; };
+  function quiet(fn) { const r0 = Math.random; Math.random = ownRand; try { return fn(); } finally { Math.random = r0; } }
   function safe(fn) {   // a warm-up step must never switch the painted figures off (rig.js turns itself off on an error)
     const R = G_("PAINTRIG"), was = R ? R.broken : true;
-    try { fn(); } catch { /* never matters */ }
+    try { quiet(fn); } catch { /* never matters */ }
     if (R && !was && R.broken) R.reset();
   }
   /* the jobs for one look at the given scales; null while its painted parts are still loading */
@@ -194,7 +198,7 @@ const FIGHTWARM = (() => {
      What's still missing for this fight (its scene's pictures, the figures in its light) is made before the stage's
      first frame, a part per animation frame-slice, so nothing on screen stutters; "Preparing…" shows only if it takes
      more than 300 ms. Capped: after CAP ms the fight starts anyway (anything left is made by the first frames, as before). */
-  const CAP = 2500, HOLD = new Map();   // rec -> { els, jobs, t0 }
+  const CAP = 1200, HOLD = new Map();   // rec -> { els, jobs, t0 }
   function hold(el, rec, go) {
     if (off || noHold || !rec || rec.fwDone) return false;
     const P = HOLD.get(rec); if (P) { P.els.add(el); P.keepRoom(el); return true; }   // the screen was redrawn while preparing: the newest box gets the stage
@@ -228,7 +232,7 @@ const FIGHTWARM = (() => {
       if (t - S0.t0 > CAP || ![...S0.els].some((e) => e.isConnected)) return finish();
       if (!S0.built) { if (!artReady()) return raf(step); S0.built = true; jobs = build(); }
       const t1 = now();
-      while (jobs.length && now() - t1 < 12) { try { jobs.shift()(); } catch { /* ignore */ } }   // a slice: under one frame
+      while (jobs.length && now() - t1 < 12) { try { quiet(jobs.shift()); } catch { /* ignore */ } }   // a slice: under one frame
       if (!jobs.length) return finish();
       raf(step);
     };

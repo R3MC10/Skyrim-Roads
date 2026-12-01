@@ -36,13 +36,11 @@ DO = """(k) => { try { const tbf = document.getElementById('tbf'); if (!tbf) ret
   return 'bad'; } catch (e) { return 'err ' + e; } }"""
 FIX = """() => { const f = window.__dbg && window.__dbg.tb && window.__dbg.tb(); return !!document.getElementById('tbf'); }"""
 
-ACTIONS = [
-  ("open Magic", "tab:magic"), ("open Items", "tab:items"),
-  ("sword attack", "act:attack"), ("power attack", "act:power_attack|power"),
+ACTIONS = [   # (power attack, Oakflesh, Conjure Familiar and shouts aren't offered to this test hero, so they aren't timed)
+  ("open Magic", "tab:magic"), ("open Items", "tab:items"), ("sword attack", "act:attack"),
   ("Flames (Destruction)", "act:flames|spell:flames"), ("Healing (Restoration)", "act:healing|spell:healing"),
-  ("Oakflesh (Alteration)", "act:oakflesh|spell:oakflesh"), ("Conjure Familiar", "act:conjure_familiar|spell:conjure_familiar|familiar"),
   ("Fury (Illusion)", "act:fury|spell:fury|courage|spell:courage"), ("potion", "act:potion|item:potion|use:potion"),
-  ("shout", "act:shout|unrelenting|fus"), ("end turn (foes act)", "end"),
+  ("end turn (foes act)", "end"),
 ]
 
 async def main():
@@ -80,6 +78,7 @@ async def main():
         await pg.wait_for_selector("#modal [data-act=ev][data-c=fight]")
         await pg.wait_for_timeout(int(os.environ.get("FT_READ", "2500")))
         print("warm-up:", await pg.evaluate("()=>typeof FIGHTWARM!=='undefined'?JSON.stringify(FIGHTWARM.stats()):'none'"), flush=True)
+        await pg.evaluate("""()=>{ window.__stageAt=0; const mo=new MutationObserver(()=>{ if(!__stageAt && document.querySelector('#tbf .fscene canvas')){ __stageAt=performance.now(); mo.disconnect(); } }); mo.observe(document.documentElement,{childList:true,subtree:true}); }""")
         t_enter = await pg.evaluate(NOW)
         await cdp.send("Profiler.start")
         await pg.click("#modal [data-act=ev][data-c=fight]")
@@ -88,12 +87,16 @@ async def main():
             await pg.screenshot(path="/tmp/ft_nofight.png"); print("ERRS", errs[:6]); print("no #tbf; modal:", await pg.evaluate("()=>{const m=document.querySelector('#modal'); return m? m.innerText.slice(0,300):'no modal'}")); raise
         await pg.wait_for_timeout(3000)
         enter = await pg.evaluate(LONG, t_enter)
+        t_stage = await pg.evaluate("()=>__stageAt")
+        vis = await pg.evaluate("(t0)=>{ const l=__perf.long.filter((e)=>e[0]+e[1]>t0).map((e)=>e[0]+e[1]-Math.max(e[0],t0)); return { worst: Math.round(Math.max(0,...l)), sum: Math.round(l.reduce((a,b)=>a+b,0)), n: l.length, wait: Math.round(t0-%d) }; }" % 0, t_stage)
+        vis["wait"] = round(t_stage - t_enter)
+        print("visible (after the stage shows):", vis, flush=True)
         epr = (await cdp.send("Profiler.stop"))["profile"]
         print("ENTER self:"); [print(f"    {ms:6} {pc:5}%  {k}") for ms, pc, k in top_self(epr, 25)]
         print("ENTER total:"); [print(f"    {ms:6}  {k}") for ms, k in top_total(epr, 40)]
         etl = await pg.evaluate("(t0)=>__perf.long.filter(e=>e[0]>=t0).map(e=>[Math.round(e[0]-t0),Math.round(e[1])])", t_enter)
         print("ENTER long tasks [start,dur]:", etl)
-        rows = [("enter the fight", enter, None, [])]
+        rows = [("enter the fight", enter, None, []), ("  ...once the stage shows", vis, None, [])]
         print("enter:", enter, "t_enter", round(t_enter), flush=True)
         print("after:", await pg.evaluate("()=>JSON.stringify({warm: typeof FIGHTWARM!=='undefined'?FIGHTWARM.stats():null, gl: typeof GLR!=='undefined'?GLR.stats():null, bs: (document.querySelector('[data-bs]')||{dataset:{}}).dataset.bs})"), flush=True)
 
