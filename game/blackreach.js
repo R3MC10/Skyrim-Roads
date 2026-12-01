@@ -32,7 +32,7 @@ const BLACKREACH = (() => {
       foe: E("Debate Hall sentries", 560, 44, ["construct", "elite"]), gold: [90, 200], loot: [["dwemer_gear", 0.6], ["dwemer_strut", 0.4], ["dwarven_shield", 0.12]],
       text: "Stone benches in a ring around a brass speaker's post. Ballistae crouch along the walls." },
     dynamo: { name: "The Great Dynamo", x: 0.85, y: 0.7, kind: "boss", rec: 24, needs: "dwMzark", links: ["hall", "mzark"],
-      foe: E("Centurion master", 820, 38, ["construct", "elite", "big"], { boss: true, text: "Twice the size of any centurion you've seen. Steam pours from every joint." }), gold: [300, 500],
+      foe: E("Centurion master", 700, 34, ["construct", "elite", "big"], { boss: true, text: "Twice the size of any centurion you've seen. Steam pours from every joint." }), gold: [300, 500],
       loot: [["dwemer_dynamo", 1], ["dwemer_strut", 1], ["dwemer_gear", 1], ["dwarven_warhammer", 0.3]],
       text: "The heart of Blackreach: a dynamo the size of a temple, still turning. Something huge stands guard." },
     raldlift: { name: "Raldbthar Lift", x: 0.16, y: 0.85, kind: "lift", exit: "Raldbthar", links: ["fields", "hall"],
