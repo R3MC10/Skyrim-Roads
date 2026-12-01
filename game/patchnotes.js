@@ -3,6 +3,11 @@
    one-time "What's new" popup keys on. */
 const PATCHNOTES = (() => {
   const LIST = [
+    { id: "b406-treasurelock", build: 406, date: "1 Dec 2026", title: "Treasure chests are locked", items: [
+      "Digging at a treasure map's X now uncovers a locked chest. Open it with the lockpicking mini-game (or Quick pick, if you turned the mini-game off).",
+      "Better maps have tougher locks: maps I–II Novice, III–IV Apprentice, V Adept, VI–VII Expert, VIII Master. Your Lockpicking skill and lock perks help, and opening it trains Lockpicking.",
+      "You get 3 picks a try. If they all snap, the chest stays dug up at the X and the map stays with you: come back in 10 minutes and try again.",
+    ] },
     { id: "b405-fightrng", build: 405, date: "1 Dec 2026", title: "Fights don't depend on the pictures", items: [
       "Sparks, blood, arrows, snow, screen shake and music used to borrow the same dice the fight rolls with. So how much your phone drew (screen size, quality, frame rate) could quietly change what an enemy did next, and party members' phones or a Retry could drift apart.",
       "Now the pictures and sounds roll their own dice. A fight plays out the same whatever is on screen, and each fight's sparks and blood look the same every time you watch it.",
