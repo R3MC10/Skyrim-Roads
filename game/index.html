@@ -6001,6 +6001,8 @@ html.pcmap.pc-full #side>.mn-sub button.on::after{display:none}   /* on a wide P
 .mgx .mgx-word circle{fill:rgba(20,18,15,.85);stroke:#e2bb64;stroke-width:2}.mgx .mgx-word.on circle{fill:#e2bb64}.mgx .mgx-word text{fill:#ebe5d6}.mgx .mgx-word.on text{fill:#10100c}.mgx .mgx-dst{stroke-dasharray:3 2}.mgx .mgx-src circle{opacity:.6}.mgx .mgx-src.on circle{opacity:1}.mgx .mgx-src text{fill:#ebe5d6}.mgx .mgx-src.on text{fill:#10100c}
 .mgx .mgx-lock{fill:var(--mgc,#e2bb64);opacity:.8}.mgx .mgx-piece{stroke-width:6}
 @media (prefers-reduced-motion:reduce){.mgx .on,.mgx .mgx-glint{filter:none}.mgx .mgx-iris{transition:none}}
+/* [fightwarm] the fight being made ready (fightwarm.js): a quiet note, only when it takes a moment */
+.fscene[data-prep]{display:flex;align-items:center;justify-content:center}.fscene[data-prep]::after{content:"Preparing\2026";font:italic 13px/1.2 var(--serif,Georgia,serif);color:#cfc3a8;opacity:.75;letter-spacing:.04em;animation:fwprep 1.2s ease-in-out infinite alternate}@keyframes fwprep{from{opacity:.35}to{opacity:.8}}
 </style>
 <script src="gameicons.js"></script>
 <script src="pausemenu.js"></script>
@@ -6530,6 +6532,7 @@ html.pcmap.pc-full #side>.mn-sub button.on::after{display:none}   /* on a wide P
 <script src="uisfx.js"></script>
 <script src="titlevideo.js"></script>
 <script src="titlelogo.js"></script>
+<script src="fightwarm.js"></script>
 <script src="ui.js"></script>
 </body>
 </html>

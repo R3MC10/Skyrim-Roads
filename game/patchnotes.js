@@ -3,6 +3,10 @@
    one-time "What's new" popup keys on. */
 const PATCHNOTES = (() => {
   const LIST = [
+    { id: "b399-fightwarm", build: 399, date: "1 Dec 2026", title: "Fights start smoothly", items: [
+      "Fights no longer stutter in their first moments. While you travel, or when a bandit gang or a monster shows up, the game quietly gets the fight's painted scenery and the fighters' painted figures ready in the background, a little at a time, so the fight is ready the moment it starts.",
+      "If something still isn't ready when a fight starts, it's made just before the fight shows up instead of during your first moves. On a slow phone you may see a short \"Preparing…\" for a moment. Nothing looks different.",
+    ] },
     { id: "b398-fighttaps", build: 398, date: "29 Nov 2026", title: "Fights react faster to taps", items: [
       "Fights react faster to taps on phones. Opening Magic or Items, going back, pinning a spell or opening the log now only redraws the action bar instead of the whole fight screen, so the button answers about three times sooner on a slow phone.",
       "The arrow showing who your foe goes for next is only drawn again when it really moves, and the screen spends less time looking for new fight pictures after every change. Nothing looks different.",

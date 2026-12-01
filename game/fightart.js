@@ -748,6 +748,7 @@ const FIGHTART = (() => {
   };
   function mount(el) {
     const rec = REG.get(+el.dataset.fs); if (!rec || el.firstChild) return;
+    if (typeof FIGHTWARM !== "undefined" && FIGHTWARM.hold(el, rec, mount)) return;   // [fightwarm] what's missing for this fight is made first (a short "Preparing…" at most)
     const W = Math.max(300, Math.min(520, Math.round(el.clientWidth || 330))), Hh = Math.round(W * (rec.f.tbAspect || (rec.f.tbTall ? 0.66 : 0.46)));   // the turn-by-turn screen gets a taller stage (on a PC: the window's own shape, combat2.js)
     const rm = reduce();
     const FS = typeof FIGHTSET !== "undefined" ? FIGHTSET : null;   // [OURS] Settings → Fights: quality caps the sharpness (fightset.js)

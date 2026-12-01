@@ -991,6 +991,7 @@
     if (S.remake) remakeCheck();   // [remake] once per old hero
     if (typeof LIVING !== "undefined") { const lm = LIVING.tick(S, t); if (lm) { toast(lm); bump(); } }   // deeds remembered, whispers come true, the party leader's world (livingworld.js)
     if (typeof IMM !== "undefined") { IMM.tick(S); if (S.lastSeen && t - S.lastSeen > 3600 && !S.trip?.status) IMM.loading("Welcome back to Skyrim"); S.lastSeen = t; }
+    if (typeof FIGHTWARM !== "undefined") FIGHTWARM.tick(S);   // [fightwarm] get the next fight's pictures and figures ready in idle time
     if (S.trip?.status === "travel") {
       const wasFollow = !!S.trip.follow && party?.leader !== S.id;   // following the party leader (arrivearea.js)
       const out = G.advance(S, t, reachableBags());
