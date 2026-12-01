@@ -19,7 +19,7 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     "Staggered: acts later": "Zachwiany: działa później",
     "Covering an ally": "Osłania sojusznika",
     "cloak": "płaszcz",
-    // patch note b402
+    // patch note b403
     "Group fights: every enemy on the field at once": "Walki z grupą: wszyscy wrogowie naraz na polu",
     "When you fight a group, every enemy now stands on the field from the start and takes its own turn in the turn order. No more fighting them one by one with a \"1/2 warrior\" counter: the archer shoots, the mage casts and the brute swings, each when its turn comes.": "Gdy walczysz z grupą, każdy wróg stoi na polu od początku i ma własną turę w kolejce. Koniec walki z nimi po kolei z licznikiem \"1/2 wojownik\": łucznik strzela, mag rzuca czary, a osiłek wymachuje toporem, każdy w swojej turze.",
     "Each enemy has its own health bar, its own plan for its next move and its own status icons (stunned, frozen, burning, bleeding, afraid...). Stun one and only that one loses its turn. Tap any enemy to aim at it.": "Każdy wróg ma własny pasek zdrowia, własny plan na następny ruch i własne ikony stanów (ogłuszony, zamrożony, płonie, krwawi, przerażony...). Ogłusz jednego, a tylko on straci turę. Stuknij dowolnego wroga, żeby w niego celować.",
