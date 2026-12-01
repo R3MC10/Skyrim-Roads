@@ -7,6 +7,11 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b416-mgpc": ["Minigry w walce zrobione pod PC",
+      "Na komputerze każda minigra w walce ma teraz własną wersję na mysz i klawiaturę: prowadzisz mysz po łuku cięcia mieczem, celujesz łukiem w kołyszący się cel i trzymasz lewy przycisk, by naciągnąć cięciwę, wciskasz Q W E R w rytm sztyletu, Spację na każde słowo okrzyku, strzałkę z tej strony, z której leci cios, cyfry, by kreślić runy zaklęć, i nie tylko.",
+      "Małe klawisze pod każdą minigrą pokazują, co wcisnąć. Telefony zostają przy grach dotykowych.",
+      "Obie wersje są tak samo trudne: ten sam czas, te same Idealnie / Dobrze / Pudło, więc mieszane drużyny grają uczciwie.",
+      "Ustawienia → Walki → Sterowanie mini-gier: Auto (z myszką dostajesz wersje na PC), Telefon albo PC."],
     "b415-gathersimple": ["Zbieranie: jedno stuknięcie, prosto na mapie",
       "Wszystko, co można zebrać, widać teraz na mapie świata jako mały obrazek: kępy roślin, żyły rudy w skałach i suche drewno w lasach. Widzisz je, gdy minąłeś je w drodze albo gdy stoisz blisko. Zebrane bledną, aż odrosną.",
       "Stuknij jedno, żeby zobaczyć, co to i jak daleko. Jeśli daleko, Idź tutaj prowadzi prosto do celu. Gdy przy nim stoisz, jedno stuknięcie wystarczy: krótka notka mówi, co dostałeś, bez okienek i menu. Kilka rzeczy w zasięgu? Jedno Zbierz wszystko zabiera wszystko.",

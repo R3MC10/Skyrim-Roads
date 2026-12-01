@@ -3,6 +3,12 @@
    one-time "What's new" popup keys on. */
 const PATCHNOTES = (() => {
   const LIST = [
+    { id: "b416-mgpc", build: 416, date: "1 Dec 2026", title: "Fight mini-games made for PC", items: [
+      "On a computer, every fight mini-game now has its own version played with the mouse and keyboard: drag the mouse along the sword's arc, aim the bow at a swaying target and hold the left button to draw, press Q W E R on the dagger's beats, Space on every word of a shout, the arrow key for the side a blow comes from, number keys to trace spell runes, and more.",
+      "Small key caps under each game show what to press. Phones keep their touch games.",
+      "Both versions are just as hard: same timing, same Perfect / Good / Miss, so mixed parties stay fair.",
+      "Settings → Fights → Mini-game controls: Auto (a mouse gets the PC games), Phone or PC.",
+    ] },
     { id: "b415-gathersimple", build: 415, date: "1 Dec 2026", title: "Gathering: one tap, right on the map", items: [
       "Everything you can gather now shows on the world map as a small picture: plant patches, ore veins in the rocks and deadwood in the forests. You see them once you've passed them on the road, or when you stand close by. Picked ones fade until they grow back.",
       "Tap one to see what it is and how far. Far away, Walk here takes you straight to it. Standing at it, one tap gathers it: a short note says what you got, with no popup and no menu. Several things in reach? One Gather all tap takes them all.",

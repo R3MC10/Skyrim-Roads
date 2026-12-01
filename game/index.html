@@ -6174,6 +6174,26 @@ html.a11y-still .bugbtn{transition:none}html.a11y-still .bugbtn.bbdrag{transform
 .bugbtnmenu button:hover,.bugbtnmenu button:focus-visible{background:rgba(226,187,100,.14);color:#fff}
 .modal.bugrep.bbtop{z-index:9995}
 .brsheet .brctx{font-size:12px;margin:8px 0 0;color:var(--gold,#d8b65e)}
+
+/* [mgpc] PC mini-games (mg_pc.js): drawn key caps and mouse under each game */
+.tbtime.mg-pc{cursor:crosshair}
+.tbtime .mgk-row{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:2px}
+.tbtime .mgk{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;padding:0 7px;border-radius:6px;font:600 14px/1 var(--sk-ui,inherit);letter-spacing:.04em;color:#f1e6c8;background:linear-gradient(#3a342a,#211d17);border:1px solid #8a7a55;box-shadow:inset 0 -3px 0 rgba(0,0,0,.45),0 2px 4px rgba(0,0,0,.5);transition:transform .06s,box-shadow .06s,background .06s}
+.tbtime .mgk.wide{min-width:54px;font-size:12px;text-transform:uppercase}
+.tbtime .mgk.on{transform:translateY(2px);box-shadow:inset 0 -1px 0 rgba(0,0,0,.45),0 0 10px rgba(255,211,106,.6);background:linear-gradient(#5a4a2c,#2f2618);color:#fff3c4}
+.tbtime .mgk-m{padding:0 4px;background:none;border:none;box-shadow:none}
+.tbtime .mgk-ms{width:22px;height:30px;filter:none}
+.tbtime .mgk-ms .mgk-body{fill:#2a2520;stroke:#8a7a55;stroke-width:1.4}.tbtime .mgk-ms .mgk-split{stroke:#8a7a55;stroke-width:1}
+.tbtime .mgk-ms .mgk-btn{fill:#ffd36a;opacity:.85}.tbtime .mgk-ms .mgk-mv{fill:none;stroke:#ffd36a;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tbtime .mgk-m.on .mgk-btn{fill:#fff3c4;opacity:1}
+.tbtime .mgk-or{font-style:normal;color:var(--mute);font-size:12px}
+.tbtime .mgx-kt{font:700 8px/1 var(--sk-ui,inherit);fill:#fff3c4;text-anchor:middle;paint-order:stroke;stroke:#1a1612;stroke-width:2px}
+.tbtime .mgx-beat.bad circle{stroke:var(--ember);fill:rgba(180,60,40,.35)}
+.tbtime .mgx-cur{fill:#fff3c4;opacity:.8}
+.tbtime .mgx-mark{stroke:#ffd36a;stroke-width:1.2;fill:none}
+.tbtime .mgx-dir{fill:none;stroke:#ffd36a;stroke-width:1.6;stroke-linecap:round;opacity:.8}
+.tbtime.mg-pc.noisy .mgx-lid{stroke:var(--ember)}
+@media (pointer:coarse){.tbtime .mgk{min-width:26px;height:26px}}
 </style>
 <script src="vrand.js"></script>
 <script src="arttodo.js"></script>
@@ -6262,6 +6282,7 @@ html.a11y-still .bugbtn{transition:none}html.a11y-still .bugbtn.bbdrag{transform
 <script src="fighthold.js"></script>
 <script src="minigame.js"></script>
 <script src="mg_games.js"></script>
+<script src="mg_pc.js"></script>
 <script src="tbradial.js"></script>
 <script src="initiative.js"></script>
 <script src="tbfight.js"></script>
@@ -6490,6 +6511,7 @@ html.a11y-still .bugbtn{transition:none}html.a11y-still .bugbtn.bbdrag{transform
 <script src="i18n_campaign.js"></script>
 <script src="i18n_fightrng.js"></script>
 <script src="i18n_fightstuck.js"></script>
+<script src="i18n_mgpc.js"></script>
 <script src="i18n_dwemer.js"></script>
 <script src="i18n_leghunt.js"></script>
 <script src="i18n_areaui.js"></script>
