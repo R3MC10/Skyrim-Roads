@@ -395,6 +395,7 @@
       ${typeof ACCESS !== "undefined" ? ACCESS.settingsHTML(seg) : ""}
       ${typeof ONBOARD !== "undefined" ? ONBOARD.settingsHTML(seg) : ""}
       ${typeof BUGREPORT !== "undefined" ? BUGREPORT.settingsHTML() : ""}
+      ${typeof GATHER2 !== "undefined" ? GATHER2.settingsHTML(seg, S) : ""}
       <h3>Crafting</h3><div class="setrow"><span>When you craft</span>${seg("craftGame", [[true, "Mini-games"], [false, "Quick craft"]], getPref("craftGame", true))}</div>${typeof LOCKGAME !== "undefined" ? `<div class="setrow"><span>When you pick a lock</span>${seg("lockGame", [[true, "Mini-game"], [false, "Quick pick"]], getPref("lockGame", true))}</div>` : ""}
       ${S && typeof WFX !== "undefined" ? `<h3>Survival</h3><div class="setrow"><span>Cold meter</span>${seg("survival", [[true, "On (gentle)"], [false, "Off"]], S.survival !== false)}</div>` : ""}
       <h3>Map</h3><div class="setrow"><span>Map opens</span>${seg("zoomFar", [[false, "Close up"], [true, "All Skyrim"]], getPref("zoomFar", false))}</div>${typeof PCMAP !== "undefined" ? PCMAP.settingsHTML(seg) : ""}
@@ -420,6 +421,7 @@
     if (typeof GORE !== "undefined" && GORE.pref(k, b.dataset.v)) { SOUND.fx("click"); return true; }   // Fights → Blood and gore: Off / Low / Full (gore.js)
     if (typeof FASTQOL !== "undefined" && FASTQOL.pref(k, b.dataset.v)) { SOUND.fx("click"); return true; }   // replay speed, carry on after road events
     if (typeof DIFF !== "undefined" && DIFF.pref(k, b.dataset.v, S)) { SOUND.fx("click"); if (S) persist(gameStarted); return true; }   // Fights → Difficulty (difficulty.js)
+    if (typeof GATHER2 !== "undefined" && GATHER2.prefTap(k, v, S)) { SOUND.fx("click"); if (S) persist(); return true; }   // Gathering → mini-games, pick as you pass (gather2.js)
     if (k === "survival") { if (S) { S.survival = v; if (!v) S.coldV = 0; persist(); try { renderPanel(true); } catch { /* title */ } } SOUND.fx("click"); return true; }
     if (typeof PAINTEDMAP !== "undefined" && PAINTEDMAP.pref(k, b.dataset.v)) { SOUND.fx("click"); if (S) { try { renderPanel(true); } catch { /* title screen */ } } return true; }   // Graphics → Roads on the map (paintedmap.js)
     if (typeof LOCINTRO !== "undefined" && LOCINTRO.pref(k, b.dataset.v)) { SOUND.fx("click"); return true; }
@@ -766,7 +768,8 @@
     $("#trip").addEventListener("click", onPanelClick);
     $("#raid").addEventListener("click", onPanelClick);
     // [gatherarea] the Gathering card no longer floats over the map (#gpop): it is a section of the Area tab (gatherui.js)
-    if (typeof GATHERUI !== "undefined") GATHERUI.bind((what, id) => gatherAct(what, id));   // a screen hosting GATHERUI.render() hands its taps here
+    if (typeof GATHERUI !== "undefined") GATHERUI.bind((what, id) => gatherAct(what, id));
+    if (typeof GATHER2 !== "undefined") GATHER2.mount({ toast: (t) => toast(t) });   // [gather-simple] "Picked on the way" toasts (gather2.js)   // a screen hosting GATHERUI.render() hands its taps here
     { let gn = $("#gnear"); if (!gn) { gn = document.createElement("div"); gn.id = "gnear"; document.body.appendChild(gn); gn.addEventListener("click", onPanelClick); } }   // "Snowberries in reach: Gather" over the map, on the road too
     Store.watch("raids", (docs) => { raidDocs = docs; });
     if (typeof LEVELUP !== "undefined") LEVELUP.mount({ S: () => S, persist, toast, refresh: () => { bump(); renderPanel(true); if ($("#sky")) renderMenu(); }, publishCard: () => publishCard() });   // levelup.js: skill/level notices, the three pillars
@@ -1302,7 +1305,7 @@
       discovered: S.discovered, explored: [...S.explored, pos], atPlace: !!S.location, others: others.filter((o) => sameMap(o) && seesHero(o)).map((o) => ({ name: typeof GREET !== "undefined" ? GREET.label(S, o, party) : (o.clan ? `[${o.clan}] ` : "") + o.name + (party?.members.some((m) => m.id === o.id) ? " ⚑" : ""), stranger: typeof GREET !== "undefined" && !GREET.knows(S, o.id, party), atPlace: !!o.loc, pos: otherPos(o), trail: party?.members.some((m) => m.id === o.id) ? otherTrail(o) : null, look: o.look, race: o.race, id: o.id, moving: !!o.moving, pace: o.moving ? (typeof o.ride === "string" ? 1.8 : 1) * Terrain.speedAt(otherPos(o)) : 0, horse: typeof o.ride === "string" ? o.ride : null, side: typeof SIDES !== "undefined" ? SIDES.of(o.id) : null, party: !!party?.members.some((m) => m.id === o.id) })),
       rulers: Object.entries(WARS.rulers(S)).map(([hold, c]) => ({ hold, color: c.colors[0] })),
       banners: CLANS.banners(homeDocs, S, VISITS.record(S)).filter((b) => WORLD.places[b.town]).map((b) => ({ ...b, pos: WORLD.places[b.town].slice(0, 2) })),
-      cleared: clearedLeft(), bags: visibleBags(), selected: selected && WORLD.places[selected] ? selected : null, t: (window.__mapT ?? ts) / 1000,   /* __mapT: tests pin the map clock (glmap_ui.py) */ zoom, center, reduceMotion: reduceMotion || frozen, snowOverlay: !!snowLayer, weather: WEVENTS.weather(pos).id, quest: questPos(), mask: typeof PRIESTS !== "undefined" ? PRIESTS.marker(S)?.pos : null, tmaps: typeof EXPLORE !== "undefined" ? EXPLORE.marks(S) : [], rumours: typeof RUMOURS !== "undefined" ? RUMOURS.marks(S) : [], herbs: typeof GATHER !== "undefined" && ulOpen("gathering") ? GATHER.marks(S) : [], herbRange: typeof HARVEST !== "undefined" && !S.dungeon && HARVEST.nearPrompt(S) ? { pos: [S.x, S.y], r: GATHER.REACH_PX / 1000 } : null, pins: (S.pins || []).map((p) => ({ pos: [p.x, p.y], label: `${p.icon} ${p.label}`, on: selected === "__pin:" + p.id })),
+      cleared: clearedLeft(), bags: visibleBags(), selected: selected && WORLD.places[selected] ? selected : null, t: (window.__mapT ?? ts) / 1000,   /* __mapT: tests pin the map clock (glmap_ui.py) */ zoom, center, reduceMotion: reduceMotion || frozen, snowOverlay: !!snowLayer, weather: WEVENTS.weather(pos).id, quest: questPos(), mask: typeof PRIESTS !== "undefined" ? PRIESTS.marker(S)?.pos : null, tmaps: typeof EXPLORE !== "undefined" ? EXPLORE.marks(S) : [], rumours: typeof RUMOURS !== "undefined" ? RUMOURS.marks(S) : [], herbs: typeof GATHER !== "undefined" && ulOpen("gathering") ? GATHER.marks(S) : [], gnodes: typeof GATHER2 !== "undefined" && ulOpen("gathering") ? GATHER2.marks(S) : [], herbRange: typeof HARVEST !== "undefined" && !S.dungeon && HARVEST.nearPrompt(S) ? { pos: [S.x, S.y], r: GATHER.REACH_PX / 1000 } : null, pins: (S.pins || []).map((p) => ({ pos: [p.x, p.y], label: `${p.icon} ${p.label}`, on: selected === "__pin:" + p.id })),
       routes: party ? others.filter((o) => o.moving && o.path?.length > 1 && party.members.some((m) => m.id === o.id)).map((o) => ({ path: o.path, from: otherPos(o), name: o.name })) : [], horse: HORSES.riding(S) ? HORSES.coat(S.horse.coat)[2] : null, led: typeof RIDING !== "undefined" ? RIDING.led(S) : null, gallop: HORSES.riding(S) && S.trip?.status === "travel" && Terrain.speedAt(pos) >= 1.2, cart: CARAVANS.hasCart(S), guards: typeof GUARDS !== "undefined" ? GUARDS.visible(S).map((p) => (p.visible || !myCone || !VISION.inCone(myCone, p.pos) ? p : { ...p, visible: true })) : null, caravans: (ulOpen("worldevents") ? CARAVANS.all() : []).map((c) => { const cp = CARAVANS.pos(c); return { cp, c }; }).map(({ cp, c }) => ({ pos: cp, visible: G.pxDist(cp, pos) < 160 || (myCone && VISION.inCone(myCone, cp)) || S.discovered.some((n) => WORLD.places[n] && ["city", "town"].includes(WORLD.places[n][2]) && G.pxDist(cp, WORLD.places[n]) < 45), khajiit: c.line.khajiit, moving: c.phase === "road", mine: S.caravanJob?.id === c.id, id: c.id, near: typeof CVROAD !== "undefined" && c.phase === "road" && CVROAD.canMeet(S) && G.pxDist(cp, pos) <= CVROAD.TAP_RANGE, label: c.line.name.replace(/'s caravan$/, "") })).filter((c) => !(c.mine && S.trip?.caravan)), hall: !ulOpen("housing") ? null : S.discovered.includes(HALL.TOWN) || known(HALL.TOWN) ? { pos: HALL.POS, label: `Hall of the North · ${HALL.progress().name}` } : null,
     };
     if (typeof WAGONS !== "undefined") WAGONS.decorate(view, S);   // hovered wagons, wagons in trouble
@@ -1388,8 +1391,9 @@
       if (cvTap) { if (typeof MAPSHEET !== "undefined") MAPSHEET.close(); return meetCaravan(cvTap.id); }   // tapped a caravan's wagons while travelling: stop and meet them
       if (typeof WAGONS !== "undefined" && WAGONS.tap(view, e.clientX - r.left, e.clientY - r.top, c)) return;   // any other wagon: its panel; a cluster pin: zoom in (wagons.js)
       const tx = tmapAt(e.clientX - r.left, e.clientY - r.top);   // [treasure-x] the red X of a treasure map wins over pins and places
-      const pin = tx ? null : pinAt(e.clientX - r.left, e.clientY - r.top);
-      selected = tx ? "__tmap:" + tx.id : pin ? "__pin:" + pin.id : WorldMap.placeAt(view, e.clientX - r.left, e.clientY - r.top, known);
+      const gn = tx || typeof GATHER2 === "undefined" || !ulOpen("gathering") ? null : GATHER2.at(S, view.transform, WorldMap.W, WorldMap.H, e.clientX - r.left, e.clientY - r.top, zoom);   // [gather-simple] a herb, ore vein or deadwood marker
+      const pin = tx || gn ? null : pinAt(e.clientX - r.left, e.clientY - r.top);
+      selected = tx ? "__tmap:" + tx.id : gn ? "__gnode:" + gn.id : pin ? "__pin:" + pin.id : WorldMap.placeAt(view, e.clientX - r.left, e.clientY - r.top, known);
       if (!selected && typeof MAPSHEET !== "undefined" && MAPSHEET.isOpen()) { MAPSHEET.close(); selected = null; return; }   // [map-panels] the empty map closes an open panel first
       if (!selected) { const w = screenToWorld(e.clientX - r.left, e.clientY - r.top); if (WORLD.onMap(w)) { roamSpot = w; selected = "__spot"; } }
       if (selected && selected === S.location && typeof PCMAP !== "undefined" && PCMAP.on()) { selected = null; renderPicked(); tab = "town"; bump(); renderTabs(); renderPanel(true); PCMAP.refresh(); return; }   // PC: the town you're in opens its places beside the map
@@ -1420,6 +1424,7 @@
     if (name === "__bag") { const b = myBag(); if (!b) return toast("Your bag is gone."); pos = [b.x, b.y]; name = "your lost bag"; }
     else if (name === "__spot") { const cb = CARAVANS.roamBlocked(S); if (cb) return toast(cb); const r = roamSpot && ROAM.plan(S, roamSpot); if (!r || r.err) return toast(r?.err || "Pick a spot first."); pos = r.pos; name = r.name; }
     else if (name.startsWith("__pin:")) { const p = (S.pins || []).find((q) => "__pin:" + q.id === name); if (!p) return toast("That pin is gone."); pos = [p.x, p.y]; name = p.label; }
+    else if (name.startsWith("__gnode:")) { const g = typeof GATHER2 !== "undefined" ? GATHER2.target(S, name) : { err: "That's gone." }; if (g.err) return toast(g.err); pos = g.pos; name = g.name; }   // [gather-simple] Walk here
     else if (name.startsWith("__tmap:")) { const m = typeof TREASUREX !== "undefined" && TREASUREX.mark(S, name.slice(7)); if (!m) return toast("That treasure is already dug up."); pos = m.pos; name = m.label; }   // [treasure-x] Go there
     else pos = WORLD.places[name].slice(0, 2);
     }
@@ -1811,7 +1816,7 @@
       } });
   }
   function gatherAct(what, id) {
-    if (what === "gpick" && typeof HARVESTGAME !== "undefined" && typeof HARVEST !== "undefined" && HARVESTGAME.ok()) {
+    if (what === "gpick" && !(typeof GATHER2 !== "undefined" && GATHER2.isOwn(id)) && typeof HARVESTGAME !== "undefined" && typeof HARVEST !== "undefined" && HARVESTGAME.ok()) {
       try { return harvestHand(id); } catch (e) { console.error(e); }   // if the mini-game can't start, fall back to a plain pick below
     }
     let r; try { r = GATHER.act(S, what, id); } catch (e) { console.error(e); return toast("Couldn't gather that. Please try again."); }   // never a silent dead button
