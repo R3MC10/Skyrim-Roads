@@ -7,6 +7,14 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b409-menus": ["Jedno Menu na wszystko",
+      "Przycisk Menu (prawy górny róg) otwiera teraz jedno duże menu ze wszystkim w grze, pogrupowanym według tego, co chcesz zrobić: Ty, Ekwipunek, Magia i umiejętności, Świat i zadania, Przyjaciele i drużyna, Gra. Każdy kafelek ma krótki opis, więc wszystko masz najwyżej dwa stuknięcia dalej.",
+      "W mieście menu zaczyna się od wszystkich tamtejszych miejsc (karczma, sklepy, kuźnia, trenerzy…), jedno stuknięcie każde.",
+      "Pole wyszukiwania na górze znajdzie wszystko: twoje przedmioty, czary, perki, miejsca, zadania, ustawienia i ekrany. Wpisz „sprzedaj”, „kuźnia” albo „kowal”, a zabierze cię tam. Działa po polsku i po angielsku. Każdy ekran ma też w nagłówku lupę i przycisk Menu.",
+      "„Gdzie jest…?” odpowiada na częste pytania (gdzie sprzedać rzeczy, jak podróżować…) z przyciskiem Pokaż.",
+      "Krótkie wskazówki objaśniają każde menu, gdy otwierasz je pierwszy raz. „Bez wskazówek” je wyłącza, Ustawienia przywracają.",
+      "Ustawienia są zwinięte w sekcje zamiast jednej bardzo długiej listy, a podzakładki na telefonie przechodzą do drugiego rzędu, zamiast chować się za krawędzią.",
+      "Poprawka: niektóre angielskie linie pokazywały polskie nazwy miast („Here in Biała Grań”)."],
     "b407-plnames": ["Polski: prawdziwe nazwy ze Skyrim",
       "Po polsku miasta, władztwa, lochy i miejsca na mapie mają teraz oficjalne polskie nazwy ze Skyrim: Biała Grań, Samotnia, Wichrowy Tron, Rzeczna Puszcza, Markart, Falkret, Kurhan pod Urwiskiem i cała reszta.",
       "Przedmioty, bronie, pancerze, składniki, przeciwnicy, atuty, zaklęcia i krzyki też mają polskie nazwy, oficjalne tam, gdzie Skyrim je ma.",

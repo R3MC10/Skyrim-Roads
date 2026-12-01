@@ -680,7 +680,7 @@
     },
     /* for the Tab compass (tabmenu.js) */
     openMenu: (p) => openMenu(p), closeMenu: () => closeMenu(), refresh: () => { bump(); renderPanel(true); }, fight: (r) => showFightResult(r), tbCall: (fn, done) => tbCall(fn, done),   // tbCall: event fights open the turn-by-turn screen (noautoplay.js)
-    go(t) { if (toScreen(t)) return; bump(); renderTabs(); renderPanel(true); if (typeof MENUTOP !== "undefined") MENUTOP.top(); },   // a screen opens at its top; old tab ids still work (menus.js route)
+    go(t) { if (typeof MENUHUB !== "undefined") MENUHUB.close(true); if (toScreen(t)) return; bump(); renderTabs(); renderPanel(true); if (typeof MENUTOP !== "undefined") MENUTOP.top(); },   // a screen opens at its top; old tab ids still work (menus.js route)
     get tab() { return tab; },
     /* [remind] Go buttons: open a screen ({ tab, shop, jtab, soc, anchor }) or pick a place on the map ({ place }) */
     remindData: () => ({ trades, stalls }),
@@ -692,6 +692,7 @@
     },
     jump(o) {
       if (!S || !o) return false;
+      if (typeof MENUHUB !== "undefined") MENUHUB.close(true);   // [menus] any "Go" button (toasts, reminders, journal) takes over from the hub
       closeModal(); closeMenu(); if (typeof TABMENU !== "undefined" && TABMENU.closeHub) { try { TABMENU.closeHub(); } catch { /* fine */ } }
       if (o.place && o.place !== S.location && WORLD.places[o.place]) {
         tab = "map"; selected = o.place; roamSpot = null; bump(); renderTabs(); renderPanel(true); renderPicked();

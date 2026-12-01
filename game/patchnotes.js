@@ -3,6 +3,15 @@
    one-time "What's new" popup keys on. */
 const PATCHNOTES = (() => {
   const LIST = [
+    { id: "b409-menus", build: 409, date: "1 Dec 2026", title: "One Menu for everything", items: [
+      "The Menu button (top right) now opens one big menu with everything in the game, grouped by what you want to do: You, Gear, Magic & skills, World & quests, Friends & party, Game. Every tile has a short line saying what's inside, so anything is at most two taps away.",
+      "In a town, the menu starts with every place there (inn, shops, forge, trainers…), one tap each.",
+      "A search box at the top finds anything: your items, spells, perks, places, quests, settings and screens. Type \"sell\", \"forge\" or \"kowal\" and it takes you there. Works in English and Polish. Every screen also has a magnifier and a Menu button in its header.",
+      "\"Where is…?\" answers the usual questions (where do I sell things, how do I travel…) with a Show me button.",
+      "Short pointers explain each menu the first time you open it. \"No more hints\" turns them off; Settings brings them back.",
+      "Settings fold into sections instead of one very long list, and sub-tabs on phones wrap onto a second row instead of hiding off the edge.",
+      "Fixed: some English lines showed Polish town names (\"Here in Biała Grań\").",
+    ] },
     { id: "b407-plnames", build: 407, date: "1 Dec 2026", title: "Polish: real Skyrim names", items: [
       "In Polish, towns, holds, dungeons and landmarks now use the official Polish Skyrim names: Biała Grań, Samotnia, Wichrowy Tron, Rzeczna Puszcza, Markart, Falkret, Kurhan pod Urwiskiem and the rest.",
       "Items, weapons, armour, ingredients, foes, perks, spells and shouts have Polish names too, also the official ones where Skyrim has them.",

@@ -92,5 +92,13 @@
      words like "Game" or "Area" elsewhere in the game keep their own translations */
   const EX = Object.fromEntries(Object.entries(PL).filter(([k]) => k.length > 14 && !k.includes("{")));
   EX["Go to"] = PL["Go to"];
+  /* search result lines (search.js): words and the " · " pieces the screen swap translates one by one */
+  Object.assign(EX, { "Items in the game": "Przedmioty w grze", "Your items": "Twoje przedmioty", "Spells & shouts": "Czary i krzyki", "Recipes": "Przepisy",
+    "you know it": "znasz go", "tome in your pack": "księga w plecaku", "not learned yet": "jeszcze nie znasz", "✦ you can take it now": "✦ możesz go wziąć teraz",
+    "ready when you have a perk point": "gotowy, gdy będziesz mieć punkt perku", "Shout": "Krzyk" });
   I18N.add(PL, EX);
+  if (I18N.pats) I18N.pats([
+    ["{skill} tree", "Drzewko: {skill}"], ["needs {req}", "wymaga: {req}"], ["rank {a}/{b}", "ranga {a}/{b}"], ["✓ you have it", "✓ masz go"],
+    ["✓ you have it ({a}/{b})", "✓ masz go ({a}/{b})"], ["{n} ingredients you know", "znane składniki: {n}"], ["{n} ingredient you know", "znane składniki: {n}"],
+  ]);
 })();

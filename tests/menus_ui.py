@@ -71,6 +71,7 @@ async def run(b, W, H, lang, tag):
         await pg.evaluate(CLEAR); await pg.evaluate(f"__ui.go('{sc}')"); await pg.wait_for_timeout(400); await pg.evaluate(CLEAR)
         if sc not in ("map", "town"):
             ok(await pg.evaluate("!!document.querySelector('#side [data-mhnav=menu]') && !!document.querySelector('#side [data-mhnav=search]')"), f"[{tag}] {sc}: Search and Menu buttons on the screen")
+        ok(not await pg.evaluate("!!document.getElementById('mhub')"), f"[{tag}] {sc}: going to a screen closes the hub")
         r = await pg.evaluate(BOTTOM)
         ok(r["last"] <= r["tb"] + 1, f"[{tag}] {sc}: scrolls to the bottom above the tab bar {r}")
     await pg.evaluate("__ui.go('hero')"); await pg.wait_for_timeout(300); await pg.evaluate("window.scrollTo(0,0)")
@@ -89,6 +90,9 @@ async def run(b, W, H, lang, tag):
     g = await pg.evaluate("[...document.querySelectorAll('#srch .srch-g')].map(h=>h.textContent.trim())[0]||''")
     ok("Go to" in g or "Przejdź" in g, f"[{tag}] '{word}': screens come first ({g})")
     await pg.screenshot(path=OUT + f"{tag}_search.png")
+    if lang == "pl":
+        en = await pg.evaluate("[...document.querySelectorAll('#srch .srch-g')].map(h=>h.textContent).join('|')")
+        ok("Items in the game" not in en and "Your items" not in en, f"[{tag}] search group names in Polish ({en})")
     await pg.evaluate("document.querySelector('#srch .srch-r').click()"); await pg.wait_for_timeout(600)
     s = await st(); ok(s["tab"] == "town" and not s["srch"], f"[{tag}] search result jumps to the town ({s})")
     # ---- screen hints once
