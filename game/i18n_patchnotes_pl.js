@@ -7,6 +7,21 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b415-gathersimple": ["Zbieranie: jedno stuknięcie, prosto na mapie",
+      "Wszystko, co można zebrać, widać teraz na mapie świata jako mały obrazek: kępy roślin, żyły rudy w skałach i suche drewno w lasach. Widzisz je, gdy minąłeś je w drodze albo gdy stoisz blisko. Zebrane bledną, aż odrosną.",
+      "Stuknij jedno, żeby zobaczyć, co to i jak daleko. Jeśli daleko, Idź tutaj prowadzi prosto do celu. Gdy przy nim stoisz, jedno stuknięcie wystarczy: krótka notka mówi, co dostałeś, bez okienek i menu. Kilka rzeczy w zasięgu? Jedno Zbierz wszystko zabiera wszystko.",
+      "Żyły rudy na dzikich terenach wymagają kilofa (dowolnego, nigdy się nie zużywa) i dają 1-2 rudy; suche drewno daje drewno na opał bez narzędzi. Oba wracają po dniu w grze. W mieście z kopalnią Wydobądź rudę też jest od razu na mapie.",
+      "Minigry przy zbieraniu są teraz opcjonalne (Ustawienia → Zbieranie). Domyślnie są pomijane, a stuknięcie daje dobry zbiór, jak przeciętne zbieranie ręczne. Łowienie ryb zostaje grą, ale zaczyna się jednym stuknięciem, gdy stoisz przy wodzie z wędką.",
+      "Zbieranie roślin po drodze jest teraz domyślnie włączone (wyłączysz je w Ustawieniach), a krótka notka podsumowuje, co zebrałeś po drodze.",
+      "Atuty: Pewne ręce sprawiają też, że co czwarty pominięty zbiór wychodzi idealny, a Poszukiwacz daje o jedną rudę więcej z każdej dzikiej żyły."],
+    "b414-menus": ["Jedno Menu na wszystko",
+      "Przycisk Menu (prawy górny róg) otwiera teraz jedno duże menu ze wszystkim w grze, pogrupowanym według tego, co chcesz zrobić: Ty, Ekwipunek, Magia i umiejętności, Świat i zadania, Przyjaciele i drużyna, Gra. Każdy kafelek ma krótki opis, więc wszystko masz najwyżej dwa stuknięcia dalej.",
+      "W mieście menu zaczyna się od wszystkich tamtejszych miejsc (karczma, sklepy, kuźnia, trenerzy…), jedno stuknięcie każde.",
+      "Pole wyszukiwania na górze znajdzie wszystko: twoje przedmioty, czary, perki, miejsca, zadania, ustawienia i ekrany. Wpisz „sprzedaj”, „kuźnia” albo „kowal”, a zabierze cię tam. Działa po polsku i po angielsku. Każdy ekran ma też w nagłówku lupę i przycisk Menu.",
+      "„Gdzie jest…?” odpowiada na częste pytania (gdzie sprzedać rzeczy, jak podróżować…) z przyciskiem Pokaż.",
+      "Krótkie wskazówki objaśniają każde menu, gdy otwierasz je pierwszy raz. „Bez wskazówek” je wyłącza, Ustawienia przywracają.",
+      "Ustawienia są zwinięte w sekcje zamiast jednej bardzo długiej listy, a podzakładki na telefonie przechodzą do drugiego rzędu, zamiast chować się za krawędzią.",
+      "Poprawka: niektóre angielskie linie pokazywały polskie nazwy miast („Here in Biała Grań”)."],
     "b410-chargenbg3": ["Nowe tworzenie postaci, jak w Baldur's Gate 3",
       "Bohatera tworzysz teraz w malowanym miejscu na cały ekran: płonące Helgen o zmierzchu, mglisty sosnowy las, zaśnieżona brama fortu, Akademia w Zimowej Twierdzy pod zorzą, kanały Riften nocą, kopalnia w Gwieździe Zarannej, ciepła karczma albo Świątynia Kynaret. Ogień migocze, śnieg i iskry płyną w powietrzu, a scena lekko się przesuwa, gdy obracasz bohatera.",
       "Nowy krok: Pochodzenie. Wybierz, gdzie zaczyna się twoja historia: Więzień z Helgen, Łowca z sosnowych lasów, Dezerter z Legionu, Weteran Gromowładnych, Uczeń Akademii, Złodziejaszek z Riften, Górnik z Gwiazdy Zarannej, Wędrowny bard albo Akolita ze świątyni. Każde daje +5 do dwóch umiejętności, własne złoto na start, kilka rzeczy w plecaku i jeden darmowy atut, a miejsce za tobą zmienia się do pasującego.",

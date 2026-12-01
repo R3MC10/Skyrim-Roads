@@ -8,6 +8,24 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     "Show map": "Pokaż mapę", "Read the map again": "Przeczytaj mapę jeszcze raz", "The X is near {place}.": "X jest w pobliżu: {place}.",
     "This is the spot on your treasure map. Dig here?": "To miejsce z twojej mapy skarbu. Kopać tutaj?",
     "Not now": "Nie teraz", Close: "Zamknij", "That treasure is already dug up.": "Ten skarb jest już wykopany.",
+    // the buried chest
+    "Open the chest": "Otwórz skrzynię", "Pick its lock": "Otwórz jej zamek wytrychem", "Pick the lock": "Otwórz zamek wytrychem",
+    "Leave it": "Zostaw", "Buried treasure": "Zakopany skarb", "The buried chest": "Zakopana skrzynia", "Unbreakable pick": "Niezniszczalny wytrych",
+    Novice: "Nowicjusz", Apprentice: "Uczeń", Adept: "Adept", Expert: "Ekspert", Master: "Mistrz",
+    "Out of picks. Come back later.": "Wytrychy się skończyły. Wróć później.",
+    "Your dug-up chest is still here, locked.": "Twoja wykopana skrzynia wciąż tu jest, zamknięta.",
+    "The chest is already dug up. Its lock is waiting.": "Skrzynia jest już wykopana. Zamek czeka.",
+    "Snap. The pick breaks.": "Trzask. Wytrych pęka.",
+    "Your last pick snaps. The chest stays shut. Come back later and try again.": "Pęka ostatni wytrych. Skrzynia zostaje zamknięta. Wróć później i spróbuj jeszcze raz.",
+    "Dig first.": "Najpierw wykop skrzynię.",
+    // patch note b411
+    "Treasure chests are locked": "Skrzynie ze skarbem są zamknięte",
+    "Digging at a treasure map's X now uncovers a locked chest. Open it with the lockpicking mini-game (or Quick pick, if you turned the mini-game off).":
+      "Kopanie w miejscu X z mapy skarbu odsłania teraz zamkniętą skrzynię. Otwierasz ją w minigrze z wytrychem (albo szybkim otwieraniem, jeśli wyłączysz minigrę).",
+    "Better maps have tougher locks: maps I–II Novice, III–IV Apprentice, V Adept, VI–VII Expert, VIII Master. Your Lockpicking skill and lock perks help, and opening it trains Lockpicking.":
+      "Lepsze mapy mają trudniejsze zamki: mapy I–II Nowicjusz, III–IV Uczeń, V Adept, VI–VII Ekspert, VIII Mistrz. Pomaga umiejętność Otwierania zamków i atuty do zamków, a otwarcie skrzyni ją trenuje.",
+    "You get 3 picks a try. If they all snap, the chest stays dug up at the X and the map stays with you: come back in 10 minutes and try again.":
+      "Masz 3 wytrychy na próbę. Jeśli wszystkie pękną, skrzynia zostaje wykopana przy X, a mapa zostaje u ciebie: wróć za 10 minut i spróbuj jeszcze raz.",
     // patch note
     "Tap the treasure X to dig": "Stuknij X na mapie skarbu, by kopać",
     "The red X of a treasure map on your world map can now be tapped. It opens a card with the map's name, its hint and how far away it is.":
@@ -21,5 +39,10 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
   for (const [k, v] of Object.entries(WORDS)) if (!(k in I18N_EXTRA.words)) I18N_EXTRA.words[k] = v;
   I18N_EXTRA.pat.push([/^The X is near (.+)\.$/, (m) => `X jest w pobliżu: ${m[1]}.`],
     [/^Treasure map · (.+)$/, (m) => `Mapa skarbu · ${m[1]}`],
-    [/^Treasure Map ([IVX]+)$/, (m) => `Mapa skarbu ${m[1]}`]);
+    [/^Treasure Map ([IVX]+)$/, (m) => `Mapa skarbu ${m[1]}`],
+    [/^(Novice|Apprentice|Adept|Expert|Master) lock$/, (m) => `Zamek: ${{ Novice: "Nowicjusz", Apprentice: "Uczeń", Adept: "Adept", Expert: "Ekspert", Master: "Mistrz" }[m[1]]}`],
+    [/^(\d+) picks?$/, (m) => { const n = +m[1], d = n % 10, h = n % 100; return `${n} ${n === 1 ? "wytrych" : d >= 2 && d <= 4 && (h < 12 || h > 14) ? "wytrychy" : "wytrychów"}`; }],
+    [/^You're out of picks\. Come back in (\d+) min\.$/, (m) => `Wytrychy się skończyły. Wróć za ${m[1]} min.`],
+    [/^You dig where the X says\. A chest, bound in iron\. (\w+) lock\.$/, (m) => `Kopiesz tam, gdzie wskazuje X. Skrzynia okuta żelazem. Zamek: ${{ Novice: "Nowicjusz", Apprentice: "Uczeń", Adept: "Adept", Expert: "Ekspert", Master: "Mistrz" }[m[1]] || m[1]}.`],
+    [/^Click\. The lid creaks open\. Inside: (.+)\.$/, (m) => `Klik. Wieko skrzypi i się unosi. W środku: ${m[1]}.`]);
 })();
