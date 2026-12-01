@@ -156,9 +156,11 @@ var GATHER2 = (() => {
   }
 
   // ------------------------------------------------------------------ what the map shows
+  /* brand-new heroes meet gathering on the way to Bleak Falls Barrow (featlock.js / unlocks.js): until then no markers */
+  const gOpen = (s) => { try { return typeof UNLOCKS === "undefined" || !UNLOCKS.get || !UNLOCKS.get("gathering") || !!UNLOCKS.open(s, "gathering"); } catch (e) { return true; } };
   /* herb patches you've spotted, or that are right next to you (this region only) */
   function herbMarks(s, t = G.now()) {
-    if (typeof GATHER === "undefined" || !s || !Number.isFinite(s.x)) return [];
+    if (typeof GATHER === "undefined" || !s || !Number.isFinite(s.x) || !gOpen(s)) return [];
     const g = GATHER.st(s), here = [s.x, s.y], out = [], H = typeof HARVEST !== "undefined" ? HARVEST : null;
     const add = (n) => out.push({ id: n.id, pos: n.pos, ripe: GATHER.ripe(s, n, t), ing: n.ing, item: n.ing, label: nm(n.ing), kind: H ? H.kindOf(n.ing) : "flower" });
     const done = new Set();
@@ -168,7 +170,7 @@ var GATHER2 = (() => {
   }
   /* veins and deadwood you've spotted or stand near */
   function marks(s, t = G.now()) {
-    if (!s || !Number.isFinite(s.x)) return [];
+    if (!s || !Number.isFinite(s.x) || !gOpen(s)) return [];
     const g = st(s), here = [s.x, s.y], out = [], done = new Set();
     const add = (n) => out.push({ id: n.id, pos: n.pos, kind: n.kind, item: n.item, ripe: ready(s, n, t), label: n.kind === "vein" ? nm(n.item) : T("Deadwood") });
     for (const id of Object.keys(g.seen)) { const n = byId(id); if (n && WORLD.same(n.pos, here)) { add(n); done.add(id); } }
@@ -349,6 +351,6 @@ var GATHER2 = (() => {
 
   if (typeof I18N !== "undefined" && I18N.add && typeof I18N_GATHER2 !== "undefined" && I18N_GATHER2.TPL) I18N.add(I18N_GATHER2.TPL);
   install();
-  return { REGROW, NEAR_PX, games, nodes, byId, around, st, ready, growsIn, take, skipGrade, inReach, gatherAll, herbMarks, marks, spot, at, find, target, spec,
+  return { REGROW, NEAR_PX, gOpen, games, nodes, byId, around, st, ready, growsIn, take, skipGrade, inReach, gatherAll, herbMarks, marks, spot, at, find, target, spec,
     nearHTML, settingsHTML, prefTap, mount, flush, note, migrate, install, isOwn, ORE_BY_HOLD };
 })();

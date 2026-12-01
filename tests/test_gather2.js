@@ -117,6 +117,15 @@ const T0 = 1e6;
   const n = GATHER.nodes()[50], s = hero(); s.x = n.pos[0] + 30/1000; s.y = n.pos[1];
   ok(GATHER.marks(s, T0).some(m=>m.id===n.id), "a plant right next to you shows on the map");
 }
+// a brand-new hero who hasn't reached gathering yet (unlocks.js / featlock.js) sees no markers
+{
+  const n = GATHER.nodes()[50], s = hero(); s.x = n.pos[0]; s.y = n.pos[1];
+  globalThis.UNLOCKS = { get: (id) => id === "gathering" ? { id } : null, open: (st, id) => !!(st.unlocks && st.unlocks[id]) };
+  ok(!GATHER.marks(s, T0).length && !GATHER2.marks(s, T0).length, "gathering still locked: no markers on the map");
+  s.unlocks = { gathering: "story" };
+  ok(GATHER.marks(s, T0).some(m=>m.id===n.id), "gathering opened: the markers show");
+  delete globalThis.UNLOCKS;
+}
 // save round-trip
 {
   const s = hero(), v = veins[3]; G.give(s, "pickaxe", 1); s.x = v.pos[0]; s.y = v.pos[1]; GATHER.act(s, "gpick", v.id, T0);
