@@ -6033,6 +6033,46 @@ html[lang=pl] .setrow>span{min-width:0}html[lang=pl] .setrow .seg{flex:0 1 auto;
   #tbf .rowfield.c2r.crowd .rfrow.front{order:1;border-top:1px dashed #3a3f46;padding-top:3px}
   #tbf .rowfield.c2r.crowd .rfrow{flex:0 0 auto}
   #tbf .rowfield.c2r.crowd .rfrow .rfp{flex:1 1 0;min-width:44px}}
+
+/* [intents-sts] intentprev.js: intent badges on foe plates, damage dealt on plates, damage received on every hero's bar */
+.rowfield .rfp .ipv{display:flex;align-items:center;gap:3px;min-width:0;margin-top:1px;padding:1px 4px 1px 2px;border-radius:5px;background:rgba(0,0,0,.42);border:1px solid rgba(231,201,138,.28);font:700 12px/1.15 "Barlow Semi Condensed",sans-serif;color:#f1dfb8;white-space:nowrap;overflow:hidden;position:relative}
+.rowfield .rfp .ipv .ipic{flex:0 0 auto;width:15px;height:15px}
+.rowfield .rfp .ipv .ipn{font-variant-numeric:tabular-nums;font-size:13px}
+.rowfield .rfp .ipv .ipw{font-weight:600;font-size:11px;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.rowfield .rfp .ipv .ipo{order:9;margin-left:auto;font-size:9px;font-weight:600;color:#9aa1a9;vertical-align:baseline;line-height:1;top:0}
+.rowfield .rfp .ipv .ipmore{font-style:normal;font-size:10px;color:#c9b07a}
+.rowfield .rfp .ipv .ipt{font-style:normal;font-size:10.5px;font-weight:600;color:#c9c2b4;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.rowfield .rfp .ipv .ipt.me{color:#ff9a86}
+.rowfield .rfp .ipv.k-strike,.rowfield .rfp .ipv.k-shot,.rowfield .rfp .ipv.k-unknown{color:#ffc7b6;border-color:rgba(255,120,90,.45)}
+.rowfield .rfp .ipv.k-heavy,.rowfield .rfp .ipv.big{color:#ffd0a0;border-color:#ff7a3d;background:rgba(80,20,8,.55)}
+.rowfield .rfp .ipv.k-spell{color:#c9b8ff;border-color:rgba(160,140,255,.5)}
+.rowfield .rfp .ipv.k-block{color:#a9d3ff;border-color:rgba(130,180,255,.45)}
+.rowfield .rfp .ipv.k-buff{color:#ffe08a;border-color:rgba(255,210,100,.45)}
+.rowfield .rfp .ipv.k-debuff{color:#b4e07a;border-color:rgba(150,220,90,.45)}
+.rowfield .rfp .ipv.k-heal{color:#8ff0a0;border-color:rgba(120,230,140,.45)}
+.rowfield .rfp .ipv.k-charge{color:#ffe36b;border-color:#e2b23a;animation:ipCharge 1.3s ease-in-out infinite}
+.rowfield .rfp .ipv.k-skip,.rowfield .rfp .ipv.k-flee{color:#9aa1a9;border-color:rgba(255,255,255,.14);background:rgba(0,0,0,.25)}
+.rowfield .rfp .ipv.me{box-shadow:inset 0 0 0 1px rgba(255,120,100,.35)}
+.rowfield .rfp .ipv.chg{animation:ipChg .9s ease-out 2}
+@keyframes ipCharge{50%{box-shadow:0 0 8px rgba(255,220,90,.65)}}
+@keyframes ipChg{0%{transform:scale(1.15);background:rgba(255,230,140,.5)}100%{transform:none}}
+.rowfield .rfp.ipd-on .rfb{position:relative;overflow:visible}
+.rowfield .rfb .ipd{position:absolute;top:0;bottom:0;z-index:2;pointer-events:none;border-radius:2px}
+.rowfield .rfb .ipd.sure{background:#fff3d0;box-shadow:0 0 6px rgba(255,240,200,.8);animation:ipPulse 1s ease-in-out infinite}
+.rowfield .rfb .ipd.maybe{background:repeating-linear-gradient(135deg,rgba(255,243,208,.85) 0 2px,rgba(255,243,208,.2) 2px 4px)}
+.rowfield .rfb .ipd-n,#tbf .tbbar .ipr-n{position:absolute;z-index:3;right:0;bottom:calc(100% + 1px);display:flex;align-items:center;gap:2px;padding:0 3px;border-radius:4px;background:rgba(10,8,6,.82);font:700 11px/1.25 "Barlow Semi Condensed",sans-serif;font-style:normal;color:#fff0c8;white-space:nowrap;pointer-events:none}
+.rowfield .rfb .ipd-n.kill{color:#ffd36b;border:1px solid #e2a04a}
+.rowfield .rfb .ipd-n .ipsk,#tbf .tbbar .ipsk{width:12px;height:12px;color:#f3e6cf}
+@keyframes ipPulse{50%{opacity:.55}}
+#tbf .tbbar .ipr{position:absolute;top:0;bottom:0;z-index:2;pointer-events:none;border-radius:2px;background:repeating-linear-gradient(135deg,rgba(255,70,50,.9) 0 3px,rgba(255,70,50,.35) 3px 6px);box-shadow:inset 0 0 0 1px rgba(255,140,120,.6);animation:ipPulse 1.4s ease-in-out infinite}
+#tbf .tbbar .ipr.maybe{background:repeating-linear-gradient(135deg,rgba(255,70,50,.45) 0 2px,transparent 2px 5px);box-shadow:none}
+#tbf .tbbar .ipr.ko{background:repeating-linear-gradient(135deg,#ff3b2a 0 3px,#7a0d06 3px 6px)}
+#tbf .tbbar .ipr-n{left:auto;right:0;color:#ffb4a4}
+#tbf .tbbar .ipr-n.ko,#tbf .tbbar .ipskull{color:#ff6a55}
+#tbf .tbbar .ipskull{position:absolute;z-index:3;left:-2px;top:50%;transform:translate(-100%,-50%);display:flex;font-style:normal}
+#tbf .tbu.ally .tbbar.hp{position:relative;overflow:visible}
+@media (max-width:400px){.rowfield .rfp .ipv{font-size:11px;gap:2px;padding:1px 3px 1px 1px}.rowfield .rfp .ipv .ipic{width:13px;height:13px}.rowfield .rfp .ipv .ipn{font-size:12px}.rowfield .rfp .ipv .ipo{display:none}.rowfield .rfrow.many .rfp .ipv .ipt{display:none}}
+@media (prefers-reduced-motion:reduce){.rowfield .rfp .ipv.k-charge,.rowfield .rfp .ipv.chg,.rowfield .rfb .ipd.sure,#tbf .tbbar .ipr{animation:none}}
 </style>
 <script src="vrand.js"></script>
 <script src="arttodo.js"></script>
@@ -6158,6 +6198,7 @@ html[lang=pl] .setrow>span{min-width:0}html[lang=pl] .setrow .seg{flex:0 1 auto;
 <script src="channel.js"></script>
 <script src="initroster.js"></script>
 <script src="movepreview.js"></script>
+<script src="intentprev.js"></script>
 <script src="guide.js"></script>
 <script src="patchnotes.js"></script>
 <script src="market.js"></script>
@@ -6519,6 +6560,7 @@ html[lang=pl] .setrow>span{min-width:0}html[lang=pl] .setrow .seg{flex:0 1 auto;
 <script src="i18n_wrists.js"></script>
 <script src="i18n_rows.js"></script>
 <script src="i18n_foesatonce.js"></script>
+<script src="i18n_intents.js"></script>
 <script src="i18n_fightlayout.js"></script>
 <script src="i18n_glossary.js"></script>
 <script src="i18n_names_items.js"></script>

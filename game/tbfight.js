@@ -1106,6 +1106,7 @@ const TB = (() => {
       if (typeof FIGHTTIPS !== "undefined" && FIGHTTIPS.decorateDock) { try { FIGHTTIPS.decorateDock(el); } catch (e) { console.warn("fight tips", e); } }
       if (typeof REACT !== "undefined") { try { REACT.decorate(el, sess, [], false); } catch (e) { console.warn("combos", e); } }
       if (typeof HOTBAR !== "undefined") { try { HOTBAR.decorate(el, sess); } catch (e) { console.warn("hotbar", e); } }
+      if (typeof MOVEPREVIEW !== "undefined" && MOVEPREVIEW.again) { try { MOVEPREVIEW.again(el); } catch (e) { /* only a preview */ } }   // [intents-sts] a held move's preview comes back on the new bar
     }
     if ((newDock || newSheet) && typeof COMBAT2 !== "undefined" && COMBAT2.relayout) { try { COMBAT2.relayout(el); } catch (e) { console.warn("combat2", e); } }   // the bar's height changed: the scene makes room
     return true;
@@ -1212,7 +1213,8 @@ const TB = (() => {
     if (typeof HOTBAR !== "undefined") { try { HOTBAR.decorate(el, sess); } catch (e) { console.warn("hotbar", e); } }   // "Edit hotbar" for the … menu (hotbar.js)
     if (typeof FIGHTDC !== "undefined") { try { FIGHTDC.decorate(el, sess); } catch (e) { console.warn("declutter", e); } }   // the "…" menu, the foe's folded moves (fightdeclutter.js)
     if (typeof FOEPANEL !== "undefined") { try { FOEPANEL.decorate(el, sess); } catch (e) { console.warn("foepanel", e); } }
-    if (typeof FOEFIELD !== "undefined") { try { FOEFIELD.decorate(el, sess); } catch (e) { console.warn("rows", e); } }   // [rows] both sides' front and back rows, tap a foe to aim   // the slim foe plate, the scrollable log (foepanel.js)
+    if (typeof FOEFIELD !== "undefined") { try { FOEFIELD.decorate(el, sess); } catch (e) { console.warn("rows", e); } }
+    if (typeof INTENTPREV !== "undefined") { try { INTENTPREV.decorate(el, sess); } catch (e) { console.warn("intents", e); } }   // [intents-sts] intents on every foe plate, incoming damage on every hero's bar   // [rows] both sides' front and back rows, tap a foe to aim   // the slim foe plate, the scrollable log (foepanel.js)
     if (typeof PHONEFIGHT !== "undefined") { try { PHONEFIGHT.decorate(el, sess); } catch (e) { console.warn("phonefight", e); } }   // phones: the log folds, the foe's health in numbers (phonefight.js)
     if (typeof FIGHTPRES !== "undefined") { try { FIGHTPRES.after(el); } catch (e) { console.warn("fightpres", e); } }   // one big banner at a time (fightpres.js)
   }
