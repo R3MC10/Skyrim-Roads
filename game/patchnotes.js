@@ -3,6 +3,14 @@
    one-time "What's new" popup keys on. */
 const PATCHNOTES = (() => {
   const LIST = [
+    { id: "b402-foesatonce", build: 402, date: "1 Dec 2026", title: "Group fights: every enemy on the field at once", items: [
+      "When you fight a group, every enemy now stands on the field from the start and takes its own turn in the turn order. No more fighting them one by one with a \"1/2 warrior\" counter: the archer shoots, the mage casts and the brute swings, each when its turn comes.",
+      "Each enemy has its own health bar, its own plan for its next move and its own status icons (stunned, frozen, burning, bleeding, afraid...). Stun one and only that one loses its turn. Tap any enemy to aim at it.",
+      "Up to 6 enemies stand on the field. A big party of 7-8 can meet more: the rest wait off to the side (\"Incoming: 2\") and run in when one falls.",
+      "Each enemy in a group is weaker on its own, so fighting two bandits alone is still fair. Thinning out a group really helps now: every one you drop is one less attack each round.",
+      "Hitting many at once matters more: area spells, shouts, runes and cloaks hit the other enemies too. Moves that hit more than one enemy show how many on their button (×3), and the enemies they'd hit light up while you hold or hover the button.",
+      "Perks: Sweep (Two-Handed) now also hits every other enemy in their front row for half. New Destruction perk Blast Radius: the other enemies your area attacks catch take 20/40% more.",
+    ] },
     { id: "b401-polishengine", build: 401, date: "1 Dec 2026", title: "Better Polish, step one", items: [
       "In Polish the game now knows its numbers: \"1 wilk\", \"3 wilki\", \"5 wilków\" instead of one form for all.",
       "A woman hero is spoken to as a woman: \"Znalazłaś\", \"Byłaś\", \"Mogłabyś\" instead of the man's form.",
