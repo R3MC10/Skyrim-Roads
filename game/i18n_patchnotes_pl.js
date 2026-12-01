@@ -7,6 +7,13 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b405-plhelp": ["Polski: pomoc, porady i zmiany w grze",
+      "Po polsku każda notka ze zmian w grze jest teraz też po polsku, od pierwszego dnia aż po dziś, razem z Już wkrótce.",
+      "Przewodnik dla nowych graczy i jego pytania, pomysły „Co dalej”, porady przy pierwszym razie, strony umiejętności, podpowiedzi, opisy ksiąg zaklęć, karta Dzisiaj i przypomnienia w telefonie, Ustawienia → Wydajność i komunikaty o aktualizacjach na PC mówią po polsku, z właściwymi końcówkami dla 1, 3 albo 5 sztuk."],
+    "b404-pluisocial": ["Polski: menu, drużyna i przyjaciele",
+      "Po polsku menu, przyciski, wiadomości i puste ekrany mówią teraz po polsku: ustawienia, kopie zapasowe, ekran aktualizacji, tworzenie postaci i fryzjer, twój dom i siedziba gildii, stragan i Arena.",
+      "Gra w drużynie też jest po polsku: sprawdzanie gotowości, głosowania, głosowanie nad łupami, wyprawy kooperacyjne do lochów, przyjaciele, prywatne wiadomości, wymiany przez kuriera, klany, zlecenia gildii, twoje konto i osiągnięcia, z właściwymi końcówkami dla 1, 3 albo 5 sztuk.",
+      "Przyciski ustawień mieszczą dłuższe polskie słowa (jak Automatycznie), nie wpadając na siebie."],
     "b401-polishengine": ["Lepszy polski, krok pierwszy",
       "Po polsku gra zna już liczby: „1 wilk”, „3 wilki”, „5 wilków” zamiast jednej formy do wszystkiego.",
       "Do bohaterki gra mówi jak do kobiety: „Znalazłaś”, „Byłaś”, „Mogłabyś” zamiast męskiej formy.",
