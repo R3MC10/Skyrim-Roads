@@ -52,12 +52,12 @@ const FIRST30 = (() => {
     } catch { /* not there yet */ }
     return null;
   }
-  const LINE = { name: "Before the Storm", giver: "Alvor, Riverwood", opening: true, stages: [
+  const LINE = { name: "Before the Storm", giver: "Torvar, Helgen", opening: true, stages: [
     { title: "Trouble at the Mill", text: "A bandit is shaking down the workers at Riverwood's mill. Chase him off.",
       obj: { talk: "Riverwood", label: "Chase off the bandit", fight: LOOKOUT, nonlethal: "retry", loseText: "The bandit knocks you down and runs off laughing. Catch your breath and try again: you lose nothing.", winText: "The bandit drops his gear and runs for the hills." }, reward: { gold: 15, items: ["leather_armor"] } },
     { title: "A Better Fit", text: "The bandit dropped leather armour, better than your hide. Put it on.",
       obj: { test: (s) => chestArmor(s) >= (D.ITEMS.leather_armor?.armor || 26) || !owns(s, "leather_armor") } },
-    { title: "On to Whiterun", text: "Alvor says the Jarl of Whiterun must hear about the dragon. Walk to Whiterun.",
+    { title: "On to Whiterun", text: "Torvar's parting words: the Jarl of Whiterun must hear about the dragon over Helgen. Walk to Whiterun.",
       obj: { go: "Whiterun" }, reward: { gold: 50 } },
     { title: "The Jarl's Ear", text: "Tell Jarl Balgruuf about the dragon in Dragonsreach.",
       obj: { talk: "Whiterun", label: "Warn the Jarl" }, reward: { run: lesson } },

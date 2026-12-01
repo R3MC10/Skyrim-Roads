@@ -207,6 +207,15 @@ const FOEKIT = (() => {
     if (k.windup && dealt >= (f.ehp0 || 1) * 0.12 && (MELEE.has(a) || isSpellA(a)) && Math.random() < 0.5) { k.windup = null; return ` (it breaks ${f.e.name}'s wind-up!)`; }
     return "";
   }
+  /* [intents-sts] the preview of your move a (TB.preview): what its raised shield / ward / sidestep would take off it,
+     the same rules as defend() (lo: the worst case, hi: the best case) */
+  function soften(f, a, lo, hi) {
+    const k = f && f.kit; if (!k) return [lo, hi];
+    if (k.evade > 0 && !isSpellA(a)) lo = 0;   // it may sidestep: then nothing lands
+    if (k.guard > 0 && MELEE.has(a)) { lo *= 1 - k.guard; hi *= 1 - k.guard; }
+    else if (k.ward > 0 && isSpellA(a)) { lo = Math.max(0, lo - k.ward); hi = Math.max(0, hi - k.ward); }
+    return [lo, hi];
+  }
   /* old phones still ask how many action points a bash took: none any more (it winds you instead) */
   const apLoss = (f) => { if (f) f.kitApLoss = 0; return 0; };
   /* chips for the foe frame */
@@ -224,6 +233,6 @@ const FOEKIT = (() => {
   }
   /* what it can do, for its tooltip */
   const names = (f) => (f.kit?.ids || []).map((id) => (id === "bolt" ? EL[elOf(f)].bolt : MOVES[id].label) + (id === "potion" ? ` ×${f.kit.pots}` : ""));
-  return { MOVES, WIND, USE, kitFor, potsFor, setup, pick, plan, ready, turn, defend, apLoss, wind, chips, names, elOf };
+  return { MOVES, WIND, USE, kitFor, potsFor, setup, pick, plan, ready, turn, defend, soften, apLoss, wind, chips, names, elOf };
 })();
 if (typeof module !== "undefined") module.exports = FOEKIT;

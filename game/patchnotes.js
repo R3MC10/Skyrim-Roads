@@ -3,6 +3,47 @@
    one-time "What's new" popup keys on. */
 const PATCHNOTES = (() => {
   const LIST = [
+    { id: "b420-introfix", build: 420, date: "1 Dec 2026", title: "A calmer escape", items: [
+      "While you escape from Helgen, the \"New: …\" cards for unlocked menus wait. They show one by one after the world map opens, not over Torvar's lines.",
+      "The road to Whiterun now starts with Torvar's parting words instead of someone you never met.",
+      "Party invites and join requests wait until you're out of Helgen. The escape is a solo story; a short note tells you why.",
+      "The bug report button now starts a little higher on the left, so it no longer sits on the map's place cards. If you moved it yourself, it stays where you put it.",
+    ] },
+    { id: "b419-intents", build: 419, date: "1 Dec 2026", title: "Fights: see what every enemy will do", items: [
+      "Every enemy in a group now shows its next move right on its plate: a drawn icon (strike, heavy blow, shot, spell, block, buff, heal, charging up, cowering...), how much it will hit for after your armour, who it goes for (\"→ you\", \"→ Lydia\") and when its turn comes. Hold or hover it for the plain words. If something you do changes its plan (a stagger breaks a wind-up, fear makes it cower), the badge flashes.",
+      "Every hero's health bar (yours, your teammates', followers', summons' and pets') now shows in red what this round's enemy moves will take off it, with a skull when it would knock them down.",
+      "Hold or hover a move and the enemy you aim at shows what it would lose (and every other enemy an area move reaches), with a skull when it would finish them. It now updates properly when you switch targets, and on a teammate's phone it shows the enemy you really aim at.",
+      "The damage preview now counts everything your blow really does: perks, powers, a charged enchantment, poison, your left hand, and the enemy's raised shield, ward or chance to sidestep.",
+      "In a party everyone sees the same enemy plans and the same red marks.",
+      "Enemy plans now also say when an enemy is afraid and will cower, or can't find you because you're invisible.",
+    ] },
+    { id: "b418-intro", build: 418, date: "1 Dec 2026", title: "A new start: escape from Helgen", items: [
+      "New characters now begin with a short story: a cart on a cold road, a dragon over Helgen, then darkness. Tap to go faster or skip it.",
+      "You wake up in a cell under Helgen keep, in prisoner rags. Torvar, another prisoner, gets you out room by room and fights beside you.",
+      "Your gear isn't on you any more: you find it on the way. Your weapon is on a rack, your armour in a chest, the rest in a satchel by the exit.",
+      "Each room teaches one thing: your first fight (watch the sign over the enemy's head), wearing your gear, sneaking past a guard, picking a lock, an old Nord pillar puzzle, your first spell (Flames), a fight against two at once, and the Journal.",
+      "Step outside and the whole map of Skyrim opens up. Your next goal: warn the Jarl of Whiterun about the dragon.",
+      "Your progress is saved in every room. Played it before? Tick \"Skip the escape\" when you make a new character, or tap Skip the escape any time.",
+    ] },
+    { id: "b417-roadsmooth", build: 417, date: "1 Dec 2026", title: "The road view glides", items: [
+      "While you travel, the painted road view now moves you along smoothly every moment. Before, it only knew where you were once a second, so you'd hurry, slow down and stand still for a blink at every step.",
+      "The progress bar under the road view fills smoothly too, instead of in little jumps.",
+      "Place names over the road view no longer sit on top of each other: when two are close, one moves up a line, and if there's still no room it waits until there is. They're in Polish when you play in Polish.",
+    ] },
+    { id: "b416-mgpc", build: 416, date: "1 Dec 2026", title: "Fight mini-games made for PC", items: [
+      "On a computer, every fight mini-game now has its own version played with the mouse and keyboard: drag the mouse along the sword's arc, aim the bow at a swaying target and hold the left button to draw, press Q W E R on the dagger's beats, Space on every word of a shout, the arrow key for the side a blow comes from, number keys to trace spell runes, and more.",
+      "Small key caps under each game show what to press. Phones keep their touch games.",
+      "Both versions are just as hard: same timing, same Perfect / Good / Miss, so mixed parties stay fair.",
+      "Settings → Fights → Mini-game controls: Auto (a mouse gets the PC games), Phone or PC.",
+    ] },
+    { id: "b415-gathersimple", build: 415, date: "1 Dec 2026", title: "Gathering: one tap, right on the map", items: [
+      "Everything you can gather now shows on the world map as a small picture: plant patches, ore veins in the rocks and deadwood in the forests. You see them once you've passed them on the road, or when you stand close by. Picked ones fade until they grow back.",
+      "Tap one to see what it is and how far. Far away, Walk here takes you straight to it. Standing at it, one tap gathers it: a short note says what you got, with no popup and no menu. Several things in reach? One Gather all tap takes them all.",
+      "Ore veins out in the wild need a pickaxe (any you carry, it never wears out) and give 1-2 ore; deadwood gives firewood with no tool. Both come back after an in-game day. In a mine town, Mine ore sits right on the map too.",
+      "The gathering mini-games are now optional (Settings → Gathering). They're skipped by default and a tap gives a good harvest, the same as an average hand pick. Fishing keeps its game, but starts with one tap when you stand by water with a rod.",
+      "Picking plants as you pass is now on by default (you can switch it off in Settings), and a short note sums up what you picked on the way.",
+      "Perks: Sure Hands also makes one skipped pick in four come out perfect, and Prospector gives one more ore from every wild vein.",
+    ] },
     { id: "b414-menus", build: 414, date: "1 Dec 2026", title: "One Menu for everything", items: [
       "The Menu button (top right) now opens one big menu with everything in the game, grouped by what you want to do: You, Gear, Magic & skills, World & quests, Friends & party, Game. Every tile has a short line saying what's inside, so anything is at most two taps away.",
       "In a town, the menu starts with every place there (inn, shops, forge, trainers…), one tap each.",

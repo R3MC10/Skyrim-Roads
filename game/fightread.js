@@ -119,7 +119,7 @@ const FIGHTREAD = (() => {
     const f = sess.f;
     if (sess.done || f.ehp <= 0) return [];
     // [rows] several foes on the field: each one's moves, in the order they come (foefield.js)
-    if (nOv === undefined && sess.field && !sess.field.view && typeof FOEFIELD !== "undefined") return FOEFIELD.intents(sess, (ss, k) => intents(ss, k == null ? -1 : k));
+    if (nOv === undefined && sess.field && !sess.field.view && typeof FOEFIELD !== "undefined") return unseen(f, FOEFIELD.intents(sess, (ss, k) => intents(ss, k == null ? -1 : k)));
     let n = foeLeft(sess);
     if (!n && sess.ini) { n = nextFoe(sess); if (nOv === undefined) preplan(sess, n); }
     if (nOv != null && nOv >= 0) n = nOv;   // [initiative] its turns this round are over; the order is fixed a whole fight, so show next round's
@@ -131,6 +131,7 @@ const FIGHTREAD = (() => {
     const out = [];
     const pl = f.kit?.plan || [];
     for (let i = 0; i < n; i++) {
+      if ((f.fearTurns || 0) > i && !stunned) { out.push({ ic: "", label: "Cowers", lo: 0, hi: 0, mid: 0, skip: true, flee: true }); continue; }   // [intents-sts] afraid: magic.js beforeEnemy makes it cower instead
       if (stunned || (!ini && ((f.eParalyzed || 0) > i || (i === 0 && f.stagger))) || (f.calmTurns || 0) > i) { out.push({ ic: "", label: stunned ? "Stunned" : (f.calmTurns || 0) > i ? "Not fighting" : "Can't act", lo: 0, hi: 0, mid: 0, skip: true }); continue; }
       if (f.dStance && !pl[i]?.bf) { out.push({ ic: "", label: "Dragon", lo: capd(lo), hi: capd(hi * 1.3), mid: capd(mid), unknown: true }); continue; }
       const p = pl[i];
@@ -144,7 +145,19 @@ const FIGHTREAD = (() => {
       if (it.dot && f.e) o.dotDmg = Math.max(1, r0((f.e.damage || 5) * (it.dot === "bleeding" ? 0.2 : 0.35)));
       out.push(o);
     }
-    return typeof FOEINTENT !== "undefined" ? FOEINTENT.tag(sess, out) : out;   // foeintent.js: who each one goes for
+    const tagged = typeof FOEINTENT !== "undefined" ? FOEINTENT.tag(sess, out) : out;   // foeintent.js: who each one goes for
+    return nOv === undefined ? unseen(f, tagged) : tagged;
+  }
+  /* [intents-sts] you're invisible: the next foe moves can't find you (magic.js beforeEnemy), in the order they come */
+  function unseen(f, its) {
+    let u = f.unseen || 0;
+    if (!(u > 0)) return its;
+    for (const it of its) {
+      if (u <= 0) break;
+      if (it.skip) continue;
+      Object.assign(it, { ic: "", label: "Can't find you", lo: 0, hi: 0, mid: 0, skip: true, tgt: undefined, big: false, tele: false, buff: false, heal: 0 }); u--;
+    }
+    return its;
   }
 
   /* how much health goes this round, before your next turn: blows on you, your poison/burning, and the foe's own burning */

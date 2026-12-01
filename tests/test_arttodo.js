@@ -12,11 +12,12 @@ for (const f of fs.readdirSync(W).filter((f) => f.endsWith(".js") && f !== "artt
   if (!/ARTTODO\.add\(/.test(src)) continue;
   // Pull out each ARTTODO.add({...}) call text and evaluate just that call.
   const re = /ARTTODO\.add\(\s*("[^"]+"|'[^']+')\s*,\s*(\{[\s\S]*?\})\s*\)/g;
-  let m;
-  while ((m = re.exec(src))) {
+  let m, n = 0;
+  while ((m = re.exec(src))) { n++;
     try { (0, eval)("ARTTODO.add(" + m[1] + "," + m[2] + ")"); }
     catch (e) { ok(false, f + ": can't read ARTTODO.add(" + m[1] + "): " + e.message); }
   }
+  if (!n && /module\.exports/.test(src)) { try { require(W + f); } catch (e) { /* needs a page: skipped */ } }   // entries added in a loop (introart.js)
 }
 const list = ARTTODO.list();
 console.log(`\nArt to replace: ${list.length}`);
