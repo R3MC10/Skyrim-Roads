@@ -36,9 +36,26 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
       "Gdy zgłaszasz problem, dołączamy teraz twoją nazwę gracza (nazwę konta, a bez logowania imię bohatera), żebyśmy wiedzieli, kogo dopytać o szczegóły.",
     "The report window shows the name it's sent as, right above the Send button.": "Okno zgłoszenia pokazuje, pod jaką nazwą je wyślesz, tuż nad przyciskiem Wyślij.",
   });
+  // the floating button (bugbtn.js)
+  Object.assign(I18N_EXTRA.words, {
+    "Report a bug": "Zgłoś błąd",
+    "Move to corner": "Przesuń do rogu",
+    "Hide button": "Ukryj przycisk",
+    "Bug report button": "Przycisk zgłaszania błędów",
+    "Bug button hidden. Settings → Help brings it back.": "Przycisk błędów ukryty. Przywrócisz go w Ustawienia → Pomoc.",
+    // patch note
+    "A bug button on every screen": "Przycisk błędów na każdym ekranie",
+    "A small round button with a beetle now sits on the edge of every screen. Tap it to report a bug right where it happened; the report already knows which screen you were on.":
+      "Na brzegu każdego ekranu jest teraz mały okrągły przycisk z żukiem. Stuknij go, żeby zgłosić błąd dokładnie tam, gdzie się pojawił; zgłoszenie samo wie, na jakim ekranie byłeś.",
+    "Drag it anywhere you like and it sticks to the nearest side. It stays there next time, even after turning your phone.":
+      "Przeciągnij go, gdzie chcesz, a przyklei się do najbliższego brzegu. Zostanie tam też następnym razem, nawet po obróceniu telefonu.",
+    "Hold it for a small menu: Report a bug, Move to corner or Hide button. Hidden? Settings → Help → Bug report button brings it back, and the pause menu can still report a problem.":
+      "Przytrzymaj go, a pojawi się małe menu: Zgłoś błąd, Przesuń do rogu albo Ukryj przycisk. Ukryłeś go? Ustawienia → Pomoc → Przycisk zgłaszania błędów przywróci go, a menu pauzy dalej pozwala zgłosić problem.",
+  });
   I18N_EXTRA.pat = I18N_EXTRA.pat || [];
+  I18N_EXTRA.pat.push([/^Screen: (.+?)(?: · Build (\d+))? · (\d+) recent errors?$/, (m) => `Ekran: ${m[1]}${m[2] ? ` · Wersja ${m[2]}` : ""} · ${m[3]} ${typeof I18N !== "undefined" && I18N.plural ? I18N.plural(+m[3], "ostatni błąd", "ostatnie błędy", "ostatnich błędów") : "ostatnich błędów"}`]);
   I18N_EXTRA.pat.push([/^Sent as (.+)$/, (m) => `Wysyłasz jako ${m[1]}`]);
   // short words: only add them if no other file already translates them (so nothing else changes)
-  const SHORT = { "Help": "Pomoc", "Kind": "Rodzaj", "Bug": "Błąd", "Balance": "Balans", "Art": "Grafika", "Text": "Tekst", "Idea": "Pomysł", "Cancel": "Anuluj", "Send": "Wyślij" };
+  const SHORT = { "Help": "Pomoc", "Kind": "Rodzaj", "Bug": "Błąd", "Balance": "Balans", "Art": "Grafika", "Text": "Tekst", "Idea": "Pomysł", "Cancel": "Anuluj", "Send": "Wyślij", "Show": "Pokaż", "Hide": "Ukryj" };
   for (const [en, pl] of Object.entries(SHORT)) if (!(en in I18N_EXTRA.words)) I18N_EXTRA.words[en] = pl;
 })();

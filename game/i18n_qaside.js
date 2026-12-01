@@ -81,7 +81,7 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     "Make, smelt and improve gear.": "Wykuwaj, przetapiaj i ulepszaj sprzęt.",
     "Cook meals that heal and buff.": "Gotuj posiłki, które leczą i wzmacniają.",
     "This week's world goals and rewards.": "Cele świata na ten tydzień i nagrody.",
-    "Pickpocket, check your bounty, talk to guards.": "Kieszonkostwo, twoja nagroda za głowę, rozmowa ze strażą.",
+    "Pickpocket, check your bounty, talk to guards.": "Kradzież, twoja nagroda za głowę, rozmowa ze strażą.",
     "Hire a follower who fights beside you.": "Wynajmij towarzysza, który walczy u twego boku.",
     "Small paid jobs: clear, deliver, gather.": "Małe płatne zlecenia: oczyść, dostarcz, zbierz.",
     "A hall everyone builds together.": "Hala, którą wszyscy budują razem.",
@@ -110,7 +110,7 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     "Your own hall: build a forge, a shrine, a trophy room, storage and a shop counter; decorate it; hire a shopkeeper, a steward and a guard.": "Własna hala: zbuduj kuźnię, kapliczkę, salę trofeów, magazyn i ladę sklepową; udekoruj ją; zatrudnij sklepikarza, zarządcę i strażnika.",
     "Crime has a price: Skyrim bounties are 25 gold for pickpocketing, 40 for assault and 1000 for murder, per hold. Guards stop you when you come into a town where you're wanted.": "Przestępstwo ma swoją cenę: w Skyrim nagroda za głowę to 25 złota za kradzież kieszonkową, 40 za napaść i 1000 za morderstwo, w każdym władztwie osobno. Straż zatrzyma cię, gdy wejdziesz do miasta, w którym jesteś poszukiwany.",
     "Chat with the locals": "Pogadaj z miejscowymi", "Free, but street talk is wrong more often than the innkeeper.": "Za darmo, ale uliczne plotki mylą się częściej niż karczmarz.",
-    "Clean. For now.": "Czysto. Na razie.", "Stolen goods only sell to a fence: the Ragged Flagon in Riften, or anywhere with the Fence perk.": "Kradzione towary sprzeda się tylko paserowi: w Ragged Flagon w Riften albo wszędzie z atutem Paser.",
+    "Clean. For now.": "Czysto. Na razie.", "Stolen goods only sell to a fence: the Ragged Flagon in Riften, or anywhere with the Fence perk.": "Kradzione towary sprzeda się tylko paserowi: w Ragged Flagon w Pękninie albo wszędzie z atutem Paser.",
     "One follower at a time. They fight beside you, carry 100 for you and heal between fights. Badly hurt, they go down and get back up after the fight; they never die. Hirelings cost 500 gold.": "Jeden towarzysz naraz. Walczy u twego boku, niesie za ciebie 100 i leczy się między walkami. Ciężko ranny pada i wstaje po walce; nigdy nie ginie. Najemnicy kosztują 500 złota.",
   });
   I18N_EXTRA.pat.push(
@@ -141,7 +141,7 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
       "They fight beside you, carry 100 for you and heal between fights.": "Walczą u twego boku, niosą za ciebie 100 i leczą się między walkami.",
       "Badly hurt, they go down and get back up after the fight; they never die.": "Ciężko ranni padają i wstają po walce; nigdy nie giną.",
       "Hirelings cost 500 gold.": "Najemnicy kosztują 500 złota.",
-      "Wants the Dragonstone from Bleak Falls Barrow.": "Chce Smoczego Kamienia z Bleak Falls Barrow.", "The Jarl rewards whoever brings it.": "Jarl nagrodzi tego, kto go przyniesie.",
+      "Wants the Dragonstone from Bleak Falls Barrow.": "Chce Smoczego Kamienia z Kurhanu pod Urwiskiem.", "The Jarl rewards whoever brings it.": "Jarl nagrodzi tego, kto go przyniesie.",
     });
     for (const [k, v] of Object.entries(EX2)) if (!(k in I18N_STORY.ex)) I18N_STORY.ex[k] = v;
   }

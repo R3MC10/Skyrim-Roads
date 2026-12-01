@@ -3,13 +3,41 @@
    one-time "What's new" popup keys on. */
 const PATCHNOTES = (() => {
   const LIST = [
-    { id: "b407-gathersimple", build: 407, date: "1 Dec 2026", title: "Gathering: one tap, right on the map", items: [
+    { id: "b411-gathersimple", build: 411, date: "1 Dec 2026", title: "Gathering: one tap, right on the map", items: [
       "Everything you can gather now shows on the world map as a small picture: plant patches, ore veins in the rocks and deadwood in the forests. You see them once you've passed them on the road, or when you stand close by. Picked ones fade until they grow back.",
       "Tap one to see what it is and how far. Far away, Walk here takes you straight to it. Standing at it, one tap gathers it: a short note says what you got, with no popup and no menu. Several things in reach? One Gather all tap takes them all.",
       "Ore veins out in the wild need a pickaxe (any you carry, it never wears out) and give 1-2 ore; deadwood gives firewood with no tool. Both come back after an in-game day. In a mine town, Mine ore sits right on the map too.",
       "The gathering mini-games are now optional (Settings → Gathering). They're skipped by default and a tap gives a good harvest, the same as an average hand pick. Fishing keeps its game, but starts with one tap when you stand by water with a rod.",
       "Picking plants as you pass is now on by default (you can switch it off in Settings), and a short note sums up what you picked on the way.",
       "Perks: Sure Hands also makes one skipped pick in four come out perfect, and Prospector gives one more ore from every wild vein.",
+    ] },
+    { id: "b410-chargenbg3", build: 410, date: "1 Dec 2026", title: "New character creation, Baldur's Gate 3 style", items: [
+      "Making a hero now happens in a painted place that fills the whole screen: Helgen burning at dusk, a misty pine forest, a snowy fort gate, the College of Winterhold under the aurora, Riften's canals at night, a Dawnstar mine, a warm inn or the Temple of Kynareth. Fire flickers, snow and embers drift, and the scene shifts a little as you turn your hero.",
+      "New step: Origin. Pick where your story starts: Prisoner from Helgen, Hunter of the pines, Legion deserter, Stormcloak veteran, College apprentice, Riften cutpurse, Dawnstar miner, Wandering bard or Temple acolyte. Each gives +5 to two skills, its own starting gold, a few things in your pack and one free starting perk, and the place behind you changes to match.",
+      "New step: Calling. Warrior, Mage, Battlemage, Thief or Ranger add +5 to three skills, set your fight plan and change what you wear (robes for a Mage, a bow for a Ranger). Or pick Custom and choose any three skills yourself.",
+      "The last step, Finish, shows a summary card: your name, race, origin, calling, best skills, gold and free perk. Your hero in the preview wears the gear you'll really start with.",
+      "The camera moves in on your face on the Head, Face, Hair and Scars steps, like in Baldur's Gate 3. Randomise on the Origin or Calling step picks one of those for you.",
+      "Fixes: the pose buttons no longer cover the face close-up, the Begin button and \"Nameless\" are in Polish (with the right ending for a woman), and closing the screen while it resized could throw an error.",
+      "Every new hero now starts as a prisoner, in rags and with nothing in their hands, like in Skyrim. The gold and gear from your origin and calling come back to you soon: the first time you reach another place or trouble finds you on the road, and you're wearing your gear again right away.",
+      "Quick start: in a hurry? On the first step pick one of eight ready-made heroes (Nord warrior, Breton mage, Khajiit thief and more), give them a name and go.",
+    ] },
+    { id: "b408-bugbtn", build: 408, date: "1 Dec 2026", title: "A bug button on every screen", items: [
+      "A small round button with a beetle now sits on the edge of every screen. Tap it to report a bug right where it happened; the report already knows which screen you were on.",
+      "Drag it anywhere you like and it sticks to the nearest side. It stays there next time, even after turning your phone.",
+      "Hold it for a small menu: Report a bug, Move to corner or Hide button. Hidden? Settings → Help → Bug report button brings it back, and the pause menu can still report a problem.",
+    ] },
+    { id: "b409-campaign", build: 409, date: "1 Dec 2026", title: "A campaign that teaches everything", items: [
+      "New heroes start simple: Items, the Journal and the Map. Everything else opens as the story gets there, with a short card and a glowing button showing where it is.",
+      "Each step of the main quest teaches one new thing: gathering on the way to Bleak Falls Barrow, magic from Farengar, shouts at the first dragon, Lydia and horses when you become Thane, proper dungeons at Ustengrav, enchanting with Delphine.",
+      "Optional lessons from trainers in the Journal: the forge, alchemy, magic, locks and sneaking, gathering, horses and playing in a party. Starting one opens that part of the game right away, finishing it gives a small reward.",
+      "The Journal glows when something new is in it, and the first time you track a quest you get 25 gold.",
+      "In a party, story quests you all have active move on together when the leader finishes a step.",
+      "Old characters see everything as before. Veterans can open everything for a new hero in Settings → Show all features.",
+    ] },
+    { id: "b407-plnames", build: 407, date: "1 Dec 2026", title: "Polish: real Skyrim names", items: [
+      "In Polish, towns, holds, dungeons and landmarks now use the official Polish Skyrim names: Biała Grań, Samotnia, Wichrowy Tron, Rzeczna Puszcza, Markart, Falkret, Kurhan pod Urwiskiem and the rest.",
+      "Items, weapons, armour, ingredients, foes, perks, spells and shouts have Polish names too, also the official ones where Skyrim has them.",
+      "Skills use the official names (Kradzież, Retoryka, Skradanie, Przywracanie) everywhere, and Jarls and stewards are \"of\" their hold the Polish way: Zarządca Białej Grani.",
     ] },
     { id: "b406-plhelp", build: 406, date: "1 Dec 2026", title: "Polish: help, tips and patch notes", items: [
       "In Polish, every patch note is now in Polish too, from the very first day up to today, along with Coming next.",

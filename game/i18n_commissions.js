@@ -53,7 +53,7 @@ var I18N_COMMISSIONS = (() => {
     "Everyone in the company can help. Goods you hand in are used up. When an order is filled, each helper gets their share of the gold (in a party it's split evenly), the company gets renown and materials for its stockpile, and sometimes whoever finished it gets an item too.":
       "Każdy w kompanii może pomóc. Oddane towary przepadają. Gdy zlecenie jest wypełnione, każdy pomocnik dostaje swoją część złota (w drużynie dzieli się po równo), kompania dostaje sławę i materiały do magazynu, a czasem ten, kto je skończył, dostaje też przedmiot.",
     "New perks: Commission Broker (Speech) makes your commission gold 15/30% bigger, and Master's Mark (Smithing) gives the company more materials and a better chance of an item from orders for crafted goods.":
-      "Nowe atuty: Pośrednik zleceń (Elokwencja) zwiększa złoto ze zleceń o 15/30%, a Znak mistrza (Kowalstwo) daje kompanii więcej materiałów i większą szansę na przedmiot ze zleceń na wyroby.",
+      "Nowe atuty: Pośrednik zleceń (Retoryka) zwiększa złoto ze zleceń o 15/30%, a Znak mistrza (Kowalstwo) daje kompanii więcej materiałów i większą szansę na przedmiot ze zleceń na wyroby.",
   };
   for (const [k, v] of Object.entries(TPL)) if (!k.includes("{")) words[k] = words[k] || v;
   if (typeof I18N_EXTRA === "undefined") globalThis.I18N_EXTRA = { words: {}, pat: [] };

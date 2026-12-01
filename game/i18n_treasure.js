@@ -40,9 +40,9 @@
     "Your spade hits a wrapped bundle.": "Łopata trafia na owinięty tobołek.", "Someone hid this for a reason.": "Ktoś ukrył to nie bez powodu.",
     "Your spade hits wood: a rotten chest.": "Łopata uderza w drewno: spróchniałą skrzynię.",
     "Stop at the tomb first.": "Najpierw zatrzymaj się przy grobowcu.", "In a party only your leader opens the tomb.": "W drużynie grobowiec otwiera tylko przywódca.", "There's no tomb here.": "Tu nie ma żadnego grobowca.",
-    "Only a collector can put it back together: Urag in Winterhold or Calcelmo in Markarth.": "Tylko kolekcjoner złoży to w całość: Urag w Zimowej Twierdzy albo Calcelmo w Markarth.",
+    "Only a collector can put it back together: Urag in Winterhold or Calcelmo in Markarth.": "Tylko kolekcjoner złoży to w całość: Urag w Zimowej Twierdzy albo Calcelmo w Markarcie.",
     "(Or learn Antiquarian.)": "(Albo naucz się Antykwariusza.)", "You fit the pieces together yourself.": "Sam składasz kawałki w całość.",
-    "Only a collector buys relics at their worth: Winterhold or Markarth.": "Tylko kolekcjoner kupi relikty za tyle, ile są warte: Zimowa Twierdza albo Markarth.",
+    "Only a collector buys relics at their worth: Winterhold or Markarth.": "Tylko kolekcjoner kupi relikty za tyle, ile są warte: Zimowa Twierdza albo Markart.",
     "You don't have that relic.": "Nie masz tego reliktu.",
     "Urag gro-Shub at the College": "Urag gro-Shub w Akademii", "Calcelmo in Understone Keep": "Calcelmo w Podkamiennej Twierdzy",
     // ---- the party vote

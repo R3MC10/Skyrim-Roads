@@ -35,7 +35,7 @@ ok(!ui.includes("const TUT = [") && !ui.includes("TAB_TIPS"), "the old first-tri
 const ob = src("onboard.js"), tipsAt = ob.indexOf("const TIPS = ["), tips = ob.slice(tipsAt, ob.indexOf("];", tipsAt));
 for (const m of tips.matchAll(/=> "((?:[^"\\]|\\.)*)"/g)) if (!m[1].includes("\\u")) ok(c.I18N_QACORE.tpl[m[1]], "Polish for tip: " + m[1].slice(0, 50));
 ok(/I18N\.t\(tip\.text\)/.test(ob), "onboard tips go through I18N.t");
-ok(vm.runInContext(`I18N.tr("You set off for Whiterun. About 3 min.")`, c) === "Wyruszasz do Whiterun. Około 3 min.", "set-off toast in Polish");
+ok(vm.runInContext(`I18N.tr("You set off for Whiterun. About 3 min.")`, c) === "Wyruszasz do Białej Grani. Około 3 min.", "set-off toast in Polish");
 ok(vm.runInContext(`I18N.tr("Arrived at Whiterun. Shops are in the Area tab.")`, c) === "Docierasz do: Whiterun. Sklepy są w zakładce Okolica.", "arrived toast in Polish");
 ok(vm.runInContext(`I18N.tr("Got it")`, c) === "Rozumiem", "Got it in Polish");
 
