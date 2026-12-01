@@ -24,6 +24,32 @@ const MGGAMES = (() => {
   const tscore = (err, tol) => (err <= tol ? 1 - (err / tol) * 0.25 : Math.max(0, 0.7 - (err - tol) / (tol * 2.5)));
   const pow = (g) => g.kind === "power" || !!g.hard;
   const R = (n) => (+n).toFixed(1);
+  /* [mgpc] every game's timing in one table: the phone game and its PC twin (mg_pc.js) read the SAME numbers, so a
+     Perfect is exactly as hard with a thumb as with a mouse or a key (owner: "same difficulty on both"). */
+  const k75 = (g) => (pow(g) ? 0.75 : 1);
+  const PRM = {
+    dagger: (g, w) => ({ beats: pow(g) ? [420, 690, 960] : [520, 880], tol: 85 * w * k75(g) }),
+    sword: (g, w) => { const D = pow(g) ? 720 : 900; return { D, T: 300 + D, tol: 100 * w * k75(g) }; },
+    axe: (g, w) => ({ Pd: pow(g) ? 900 : 1100, tol: 95 * w * k75(g) }),
+    mace: (g, w) => ({ T: pow(g) ? 860 : 1100, tol: 80 * w * k75(g) }),
+    greatsword: (g, w) => ({ D1: pow(g) ? 620 : 740, D2: pow(g) ? 560 : 680, tol: 95 * w * k75(g) }),
+    battleaxe: (g, w) => ({ D: pow(g) ? 820 : 1000, tol: 0.075 * w * k75(g), spot: 0.8 }),
+    warhammer: (g, w) => { const D = pow(g) ? 860 : 1050, ring = 76; return { D, tol: 75 * w * k75(g), ring, tr: 250 + D * Math.sqrt((ring - 8) / 80) }; },
+    spear: (g, w) => ({ T: pow(g) ? 1000 : 1300, tol: 5.5 * w * k75(g) }),
+    bow: (g, w) => ({ draw: pow(g) ? 900 : 1100, target: 16, tol: Math.min(9, 4 * w * k75(g)) }),
+    crossbow: (g, w) => ({ cyc: pow(g) ? 1300 : 1600, tol: 4 * w * k75(g) }),
+    fist: (g, w) => ({ n: pow(g) ? 4 : 3, win: (pow(g) ? 380 : 460) * Math.min(1.3, w), start: 300 }),
+    dual: (g, w) => ({ D: pow(g) ? 660 : 820, lag: pow(g) ? 280 : 360, tol: 85 * w * k75(g), at: 0.82 }),
+    guard: (g, w) => { const kind = g.foe || "blade"; return { kind, D: { arrow: 700, claw: 950, spell: 1100, blade: 1150 }[kind], Rs: 16, tol: 3.6 * w }; },
+    bash: (g, w) => ({ D: 950, contact: 55, tol: 4.2 * w }),
+    shout: (g, w) => { const n = g.words || 1, gap = 480, b1 = 450; return { n, gap, b1, bEnd: n > 1 ? b1 + gap * (n - 1) : b1 + 420, tol: 110 * w }; },
+    conjuration: (g, w) => ({ pts: [[50, 14], [80, 74], [20, 40], [80, 40], [20, 74]], hold: 900, gold: 24, tol: 4 * w, limit: 4400 * Math.min(1.4, w) }),
+    frost: (g, w) => ({ need: 1200, rad: 11 * Math.min(1.5, w) }),
+    mysticism: (g, w) => { const src = [[30, 25], [14, 55], [36, 78]]; return { src, tgt: src.map(([x, y]) => [100 - x, y]), limit: 3000 * Math.min(1.6, w) }; },
+    alteration: (g, w) => ({ limit: 3000 * Math.min(1.6, w) }),
+    dualcast: (g, w) => ({ D: 1050, lag: 140, band: 30, tol: 5 * w }),
+    sneak: (g, w) => ({ wins: [[600, 1100], [1700, 2200]], T: 2500, half: 250 * Math.min(1.4, w) * (pow(g) ? 0.8 : 1) }),
+  };
   /* one game: its picture (an SVG 100x100), a clock, input → score */
   function game(host, g, o, w, K, spec) {
     return new Promise((done) => {
@@ -67,7 +93,7 @@ const MGGAMES = (() => {
   // ------------------------------------------------------------------ weapons
   /* dagger: two quick stabs on the beat (a power attack: three, faster) */
   MINIGAME.register("dagger", (host, g, o, w, K) => {
-    const P = pow(g), beats = P ? [420, 690, 960] : [520, 880], tol = 85 * w * (P ? 0.75 : 1);
+    const { beats, tol } = PRM.dagger(g, w), P = pow(g);
     const xs = beats.map((_, i) => 25 + (50 / Math.max(1, beats.length - 1)) * i);
     return game(host, g, o, w, K, {
       hint: P ? "Stab on each beat: three quick ones" : "Stab twice, on the beats",
@@ -81,7 +107,7 @@ const MGGAMES = (() => {
   });
   /* one-handed sword: slash along the arc as the glint runs it; let go when it reaches the end */
   MINIGAME.register("sword", (host, g, o, w, K) => {
-    const P = pow(g), D = P ? 720 : 900, T = 300 + D, tol = 100 * w * (P ? 0.75 : 1);
+    const { D, T, tol } = PRM.sword(g, w);
     const at = (u) => { const a = 1 - u; return [a * a * 15 + 2 * a * u * 50 + u * u * 85, a * a * 75 + 2 * a * u * 12 + u * u * 75]; };
     return game(host, g, o, w, K, {
       hint: "Swipe along the arc, let go as the glint reaches the end",
@@ -94,7 +120,7 @@ const MGGAMES = (() => {
   });
   /* war axe: hold to wind up, let go at the very top */
   MINIGAME.register("axe", (host, g, o, w, K) => {
-    const P = pow(g), Pd = P ? 900 : 1100, tol = 95 * w * (P ? 0.75 : 1);
+    const { Pd, tol } = PRM.axe(g, w);
     return game(host, g, o, w, K, {
       hint: "Hold to wind up, let go at the top",
       limit: 3200,
@@ -108,7 +134,7 @@ const MGGAMES = (() => {
   });
   /* mace: tap on the heavy downbeat of the swinging pendulum */
   MINIGAME.register("mace", (host, g, o, w, K) => {
-    const P = pow(g), T = P ? 860 : 1100, tol = 80 * w * (P ? 0.75 : 1);
+    const { T, tol } = PRM.mace(g, w);
     const ang = (t) => 62 * Math.cos((2 * Math.PI * t) / T);
     return game(host, g, o, w, K, {
       sound: "hit", hint: "Tap as the mace swings through the bottom",
@@ -120,7 +146,7 @@ const MGGAMES = (() => {
   });
   /* greatsword: hold to wind up into the gold band, then tap as the follow-through crosses the mark */
   MINIGAME.register("greatsword", (host, g, o, w, K) => {
-    const P = pow(g), D1 = P ? 620 : 740, D2 = P ? 560 : 680, tol = 95 * w * (P ? 0.75 : 1);
+    const { D1, D2, tol } = PRM.greatsword(g, w);
     return game(host, g, o, w, K, {
       hint: "Hold, let go in the gold, then tap on the mark",
       limit: 3600,
@@ -143,7 +169,7 @@ const MGGAMES = (() => {
   });
   /* battleaxe: hold to charge, let go in the sweet spot; hold too long and it overheats */
   MINIGAME.register("battleaxe", (host, g, o, w, K) => {
-    const P = pow(g), D = P ? 820 : 1000, tol = 0.075 * w * (P ? 0.75 : 1), spot = 0.8;
+    const { D, tol, spot } = PRM.battleaxe(g, w);
     return game(host, g, o, w, K, {
       hint: "Hold to charge, let go in the sweet spot (not too long!)",
       limit: 3200,
@@ -157,7 +183,7 @@ const MGGAMES = (() => {
   });
   /* warhammer: tap as the falling hammer meets the ring */
   MINIGAME.register("warhammer", (host, g, o, w, K) => {
-    const P = pow(g), D = P ? 860 : 1050, tol = 75 * w * (P ? 0.75 : 1), ring = 76, tr = 250 + D * Math.sqrt((ring - 8) / 80);
+    const { D, tol, ring, tr } = PRM.warhammer(g, w);
     return game(host, g, o, w, K, {
       sound: "hit", hint: "Tap as the hammer hits the ring",
       limit: 250 + D + 300,
@@ -168,7 +194,7 @@ const MGGAMES = (() => {
   });
   /* spear: thrust (flick up or tap) when the gap in the shields lines up with your point */
   MINIGAME.register("spear", (host, g, o, w, K) => {
-    const P = pow(g), T = P ? 1000 : 1300, tol = 5.5 * w * (P ? 0.75 : 1);
+    const { T, tol } = PRM.spear(g, w);
     const gx = (t) => 50 + 34 * Math.sin((2 * Math.PI * t) / T + 1.2);
     return game(host, g, o, w, K, {
       hint: "Thrust when the gap lines up",
@@ -182,7 +208,7 @@ const MGGAMES = (() => {
   });
   /* bow: hold to draw; the reticle closes on the gold ring while the target sways in the wind */
   MINIGAME.register("bow", (host, g, o, w, K) => {
-    const P = pow(g), draw = P ? 900 : 1100, target = 16, tol = Math.min(9, 4 * w * (P ? 0.75 : 1));
+    const { draw, target, tol } = PRM.bow(g, w);
     const sway = (t) => 13 * Math.sin(t / 420) * Math.cos(t / 900);
     return game(host, g, o, w, K, {
       hint: "Hold to draw, let go on the gold ring",
@@ -208,7 +234,7 @@ const MGGAMES = (() => {
   });
   /* crossbow: the crosshair shakes, settles, shakes again; tap while it sits still on the mark */
   MINIGAME.register("crossbow", (host, g, o, w, K) => {
-    const P = pow(g), cyc = P ? 1300 : 1600, tol = 4 * w * (P ? 0.75 : 1);
+    const { cyc, tol } = PRM.crossbow(g, w);
     const off = (t) => { const ph = (t % cyc) / cyc, amp = 2 + 22 * Math.abs(Math.cos(Math.PI * ph)); return [amp * Math.sin(t / 70), amp * Math.cos(t / 95)]; };
     return game(host, g, o, w, K, {
       hint: "Tap when the crosshair settles on the mark",
@@ -220,8 +246,8 @@ const MGGAMES = (() => {
   });
   /* fists: a left-right combo; tap the side that lights up, on time */
   MINIGAME.register("fist", (host, g, o, w, K) => {
-    const P = pow(g), n = P ? 4 : 3, win = (P ? 380 : 460) * Math.min(1.3, w), start = 300;
-    const seq = Array.from({ length: n }, (_, i) => (i === 0 ? Math.random() < 0.5 : Math.random() < 0.6 ? !0 : !1) ? "L" : "R");
+    const { n, win, start } = PRM.fist(g, w);
+    const seq = Array.from({ length: n }, (_, i) => (i === 0 ? (typeof VRAND==="function"?VRAND():Math.random()) < 0.5 : (typeof VRAND==="function"?VRAND():Math.random()) < 0.6 ? !0 : !1) ? "L" : "R");
     return game(host, g, o, w, K, {
       hint: "Tap left or right as each side lights up",
       limit: start + n * win + 300,
@@ -239,7 +265,7 @@ const MGGAMES = (() => {
   });
   /* two blades: two lanes; tap each side as its blade hits the line */
   MINIGAME.register("dual", (host, g, o, w, K) => {
-    const P = pow(g), D = P ? 660 : 820, lag = P ? 280 : 360, tol = 85 * w * (P ? 0.75 : 1), at = 0.82;
+    const { D, lag, tol, at } = PRM.dual(g, w);
     const tl = 200 + D * at, trr = 200 + lag + D * at;
     return game(host, g, o, w, K, {
       hint: "Tap left, then right, as each blade hits the line",
@@ -260,7 +286,7 @@ const MGGAMES = (() => {
   // ------------------------------------------------------------------ moves
   /* guard: the blow closes in on your shield; what comes depends on the foe: an arrow, a claw, a spell or a blade */
   MINIGAME.register("guard", (host, g, o, w, K) => {
-    const kind = g.foe || "blade", D = { arrow: 700, claw: 950, spell: 1100, blade: 1150 }[kind], Rs = 16, tol = 3.6 * w;
+    const { kind, D, Rs, tol } = PRM.guard(g, w);
     const pic = {
       arrow: `<g class="mgx-in"><path d="M-10 0H6M6 0l-5-4M6 0l-5 4" class="mgx-arrow"/></g>`,
       claw: `<g class="mgx-in"><path d="M-8 -8l12 6M-9 0l13 2M-8 8l12 -2" class="mgx-claw"/></g>`,
@@ -279,7 +305,7 @@ const MGGAMES = (() => {
   });
   /* shield bash: shove forward (swipe right, or tap) as the foe reaches your shield */
   MINIGAME.register("bash", (host, g, o, w, K) => {
-    const D = 950, contact = 55, tol = 4.2 * w;
+    const { D, contact, tol } = PRM.bash(g, w);
     const fx = (t) => 92 - (92 - 40) * Math.min(1.2, t / D);
     return game(host, g, o, w, K, {
       sound: "shield", hint: "Shove forward as the foe meets your shield",
@@ -293,7 +319,7 @@ const MGGAMES = (() => {
   });
   /* shout: hold on the first word, let go on the last (one word: let go on the echo) */
   MINIGAME.register("shout", (host, g, o, w, K) => {
-    const n = g.words || 1, gap = 480, b1 = 450, bEnd = n > 1 ? b1 + gap * (n - 1) : b1 + 420, tol = 110 * w;
+    const { n, gap, b1, bEnd, tol } = PRM.shout(g, w);
     const W = ["FUS", "RO", "DAH"];
     const xs = Array.from({ length: n }, (_, i) => (n === 1 ? 50 : 20 + (60 / (n - 1)) * i));
     return game(host, g, o, w, K, {
@@ -309,7 +335,7 @@ const MGGAMES = (() => {
   });
   /* sneak strike: strike while the foe looks away; your stealth runs out if you wait too long */
   MINIGAME.register("sneak", (host, g, o, w, K) => {
-    const P = pow(g), wins = [[600, 1100], [1700, 2200]], T = 2500, half = 250 * Math.min(1.4, w) * (P ? 0.8 : 1);
+    const { wins, T, half } = PRM.sneak(g, w);
     const away = (t) => wins.find(([a, b]) => t >= a && t <= b);
     return game(host, g, o, w, K, {
       sound: "dodge", hint: "Strike while the foe looks away",
@@ -322,13 +348,14 @@ const MGGAMES = (() => {
 
   // ------------------------------------------------------------------ spells
   /* the element's own colour on a school game (fire orange, frost ice-blue, shock violet) */
+  const RUNES = { fire: { pts: [[50, 84], [34, 58], [56, 46], [42, 26], [58, 12]], time: 2500 }, shock: { pts: [[14, 24], [38, 72], [60, 28], [86, 76]], time: 1700 } };   // [mgpc] shared with the PC twins
   const tint = (host, col, run) => { const pr = run(); const el = host.lastElementChild; if (el && el.classList.contains("mg")) el.style.setProperty("--mgc", col); return pr; };
   /* fire traces a flame, shock a quick zigzag (the rune game with the element's own shape) */
-  MINIGAME.register("destruction-fire", (host, g, o, w, K) => tint(host, "#ff8a4a", () => K.rune(host, Object.assign({}, g, { rune: { pts: [[50, 84], [34, 58], [56, 46], [42, 26], [58, 12]], time: 2500 } }), o, w)));
-  MINIGAME.register("destruction-shock", (host, g, o, w, K) => tint(host, "#b9a8ff", () => K.rune(host, Object.assign({}, g, { rune: { pts: [[14, 24], [38, 72], [60, 28], [86, 76]], time: 1700 } }), o, w)));
+  MINIGAME.register("destruction-fire", (host, g, o, w, K) => tint(host, "#ff8a4a", () => K.rune(host, Object.assign({}, g, { rune: RUNES.fire }), o, w)));
+  MINIGAME.register("destruction-shock", (host, g, o, w, K) => tint(host, "#b9a8ff", () => K.rune(host, Object.assign({}, g, { rune: RUNES.shock }), o, w)));
   /* frost: hold your thumb on the drifting crystal until the frost fills */
   MINIGAME.register("destruction-frost", (host, g, o, w, K) => tint(host, "#9cd8ff", () => {
-    const need = 1200, rad = 11 * Math.min(1.5, w);
+    const { need, rad } = PRM.frost(g, w);
     const cx = (t) => 50 + 18 * Math.sin(t / 520), cy = (t) => 48 + 12 * Math.cos(t / 680);
     return game(host, g, o, w, K, {
       sound: "frost", hint: "Hold steady on the crystal until the frost fills",
@@ -366,7 +393,7 @@ const MGGAMES = (() => {
   });
   /* Alteration: turn the ward's three pieces until they lock (tap a piece to turn it) */
   MINIGAME.register("alteration", (host, g, o, w, K) => {
-    const limit = 3000 * Math.min(1.6, w), offs = [1 + Math.floor(Math.random() * 2), 1 + Math.floor(Math.random() * 2), 1];
+    const { limit } = PRM.alteration(g, w), offs = [1 + Math.floor((typeof VRAND==="function"?VRAND():Math.random()) * 2), 1 + Math.floor((typeof VRAND==="function"?VRAND():Math.random()) * 2), 1];
     const seg = (i) => { const a0 = (i * 120 - 90 + 8) * Math.PI / 180, a1 = ((i + 1) * 120 - 90 - 8) * Math.PI / 180, r = 30; const am = ((i * 120 - 90 + 60) * Math.PI) / 180; return `M${R(50 + r * Math.cos(a0))} ${R(50 + r * Math.sin(a0))}A${r} ${r} 0 0 1 ${R(50 + r * Math.cos(a1))} ${R(50 + r * Math.sin(a1))}M${R(50 + r * Math.cos(am))} ${R(50 + r * Math.sin(am))}L${R(50 + 42 * Math.cos(am))} ${R(50 + 42 * Math.sin(am))}`; };
     const dot = (i) => { const am = ((i * 120 - 90 + 60) * Math.PI) / 180; return `<circle class="mgx-lock" cx="${R(50 + 44 * Math.cos(am))}" cy="${R(50 + 44 * Math.sin(am))}" r="3.5"/>`; };
     return game(host, g, o, w, K, {
@@ -390,7 +417,7 @@ const MGGAMES = (() => {
   });
   /* Conjuration: tap the star's points in order, then hold the portal open and let go on the gold ring */
   MINIGAME.register("conjuration", (host, g, o, w, K) => {
-    const pts = [[50, 14], [80, 74], [20, 40], [80, 40], [20, 74]], hold = 900, gold = 24, tol = 4 * w, limit = 4400 * Math.min(1.4, w);
+    const { pts, hold, gold, tol, limit } = PRM.conjuration(g, w);
     return game(host, g, o, w, K, {
       sound: "spell", hint: "Tap the star in order, then hold the portal open",
       limit,
@@ -411,7 +438,7 @@ const MGGAMES = (() => {
   });
   /* Mysticism: tap the mirror image of the glowing pattern, in order */
   MINIGAME.register("mysticism", (host, g, o, w, K) => {
-    const src = [[30, 25], [14, 55], [36, 78]], tgt = src.map(([x, y]) => [100 - x, y]), limit = 3000 * Math.min(1.6, w);
+    const { src, tgt, limit } = PRM.mysticism(g, w);
     return game(host, g, o, w, K, {
       sound: "spell", hint: "Tap the mirror image of each glowing point",
       limit,
@@ -429,7 +456,7 @@ const MGGAMES = (() => {
   });
   /* any dual cast: both thumbs — catch both orbs as they rise through the band */
   MINIGAME.register("dualcast", (host, g, o, w, K) => {
-    const D = 1050, lag = 140, band = 30, tol = 5 * w, col = (K.SCHOOLS[g.school] || {}).col || "#ffd27a";
+    const { D, lag, band, tol } = PRM.dualcast(g, w), col = (K.SCHOOLS[g.school] || {}).col || "#ffd27a";
     const y = (t) => 90 - 80 * Math.min(1.2, Math.max(0, t / D));
     return game(host, g, o, w, K, {
       sound: "spell", hint: "Both thumbs: tap each orb on the line",
@@ -446,6 +473,6 @@ const MGGAMES = (() => {
       timeout: (c) => ((c.st.L || 0) + (c.st.R || 0)) / 2,
     });
   });
-  return { tscore };
+  return { tscore, PRM, RUNES, game, pow, clamp };
 })();
 if (typeof module !== "undefined") module.exports = MGGAMES;

@@ -211,18 +211,56 @@ const EXPLORE = (() => {
     if (s.trip?.status === "travel" || s.dungeon) return null;
     return marks(s).find((m) => pxd([s.x, s.y], m.pos) <= DIG_PX)?.id || null;
   }
+  /* [OURS] digging only uncovers the chest: it's locked (lock level by map number, Novice → Master) and opening it is
+     a lockpicking job (immerse.js / lockgame.js mini-game, or the plain roll). 3 picks a try like every chest in the game
+     (there are no lockpick items); all snapped → the chest stays dug up at the X, try again after RETRY seconds.
+     The map and its X stay until the chest is open. s.explore.chests[id] = { tier, tries, at, out? } */
+  const MAP_TIER = { tm1: 0, tm2: 0, tm3: 1, tm4: 1, tm5: 2, tm6: 3, tm7: 3, tm8: 4 };
+  const RETRY = 600;
+  const LOCK_NAMES = ["Novice", "Apprentice", "Adept", "Expert", "Master"];
+  const LOCK_XP = [2, 3, 5, 8, 13];   // [Skyrim] Lockpicking base XP per lock tier (same as events.js LOCK_TIERS)
+  const chests = (s) => (st(s).chests = st(s).chests || {});
+  /* the dug-up chest at this map, refreshed: picks back after RETRY */
+  function chest(s, id) {
+    const c = chests(s)[id]; if (!c) return null;
+    if (c.out && now() - c.out >= RETRY) { c.tries = 3; delete c.out; }
+    return c;
+  }
   function dig(s, id = digHere(s)) {
     if (!id || !MAP_BY[id]) return { err: "There's nothing to dig for here." };
     if (digHere(s) !== id) return { err: "This isn't the spot on the map. Walk closer to the X." };
+    if (chest(s, id)) return { lock: id, text: "The chest is already dug up. Its lock is waiting." };
+    const tier = MAP_TIER[id] ?? 1;
+    chests(s)[id] = { tier, tries: 3, at: now() };
+    return { lock: id, text: `You dig where the X says. A chest, bound in iron. ${LOCK_NAMES[tier]} lock.` };
+  }
+  /* one pick at the buried chest (s._lockForce from the mini-game decides it; else the old roll) */
+  function pickChest(s, id) {
+    if (!id || !MAP_BY[id]) return { err: "There's nothing to dig for here." };
+    if (digHere(s) !== id) return { err: "This isn't the spot on the map. Walk closer to the X." };
+    const c = chest(s, id);
+    if (!c) { delete s._lockForce; return { err: "Dig first." }; }
+    if (c.out) { delete s._lockForce; return { err: `You're out of picks. Come back in ${Math.ceil((RETRY - (now() - c.out)) / 60)} min.`, out: true }; }
+    if (G.lockRoll(s, G.lockChance(s, c.tier))) {
+      const skills = G.useSkill(s, "Lockpicking", LOCK_XP[c.tier]);
+      return { ...award(s, id), skills };
+    }
+    if (!G.P(s, "unbreakable")) c.tries -= 1;
+    const skills = G.useSkill(s, "Lockpicking", 0.25);
+    if (c.tries > 0) return { text: "Snap. The pick breaks.", skills, stay: true, tries: c.tries };
+    c.out = now();
+    return { text: "Your last pick snaps. The chest stays shut. Come back later and try again.", skills, out: true };
+  }
+  function award(s, id) {
     const x = st(s), m = MAP_BY[id];
-    x.dug[id] = now(); delete x.maps[id];
+    x.dug[id] = now(); delete x.maps[id]; delete chests(s)[id];
     const row = s.inv.find((r) => r.item === "map_" + id); if (row) G.take(s, row.id);
     const gold = m.gold + rint(0, 60); s.gold += gold;
     const got = [`${gold} gold`];
     for (const i of m.items) { const n = give(s, i); if (n) got.push(n); }
     const book = Math.random() < 0.5 ? randomLore(s) : null; if (book) got.push(`a book: "${book.title}"`);
     if (typeof IMM !== "undefined") IMM.count(s, "treasure");
-    return { text: `You dig where the X says. A rotten chest, a broken lock, and inside: ${got.join(", ")}.`, got, book };
+    return { text: `Click. The lid creaks open. Inside: ${got.join(", ")}.`, got, book };
   }
 
   // ------------------------------------------------------------------ dungeons: unique on first clear, claw doors, books and maps in chests
@@ -357,7 +395,7 @@ const EXPLORE = (() => {
   function placeCard(s) {
     if (!s || s.trip?.status === "travel" || s.dungeon) return "";
     const dg = digHere(s);
-    if (dg) return `<div class="panel xcard"><h2> ${esc(MAP_BY[dg].title)}</h2><p class="sub">${esc(MAP_BY[dg].hint)} This is the spot.</p><button class="btn pri" data-act="xdig" data-id="${dg}" style="width:100%"> Dig here</button></div>`;
+    if (dg) return `<div class="panel xcard"><h2> ${esc(MAP_BY[dg].title)}</h2><p class="sub">${esc(MAP_BY[dg].hint)} This is the spot.</p>${chest(s, dg) ? `<button class="btn pri" data-act="xopen" data-id="${dg}" style="width:100%"> Open the chest</button>` : `<button class="btn pri" data-act="xdig" data-id="${dg}" style="width:100%"> Dig here</button>`}</div>`;
     const l = s.location;
     if (l && hasSecret(s, l)) {
       const need = SECRETS[l].need;
@@ -390,10 +428,11 @@ const EXPLORE = (() => {
   function act(s, what, id) {
     if (what === "xsearch") return search(s);
     if (what === "xdig") return dig(s, id);
+    if (what === "xpick") return pickChest(s, id);
     if (what === "xread") return { html: bookHTML(id) };
     return { err: "?" };
   }
 
-  return { SECRETS, UNIQUE_AT, CLAWS, LORE, MAPS, DIG_PX, st, claim, onDiscover, hasSecret, search, learnLore, randomLore, freshMap, mapPos, sync, openMaps, marks, digHere, dig, firstClear, ringsFor,
+  return { SECRETS, UNIQUE_AT, CLAWS, LORE, MAPS, DIG_PX, st, claim, onDiscover, hasSecret, search, learnLore, randomLore, freshMap, mapPos, sync, openMaps, marks, digHere, dig, chest, pickChest, MAP_TIER, RETRY, LOCK_NAMES, firstClear, ringsFor,
     openGame, closeGame, placeCard, panel, counts, bookHTML, act, get game() { return game; } };
 })();

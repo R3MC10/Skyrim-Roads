@@ -157,9 +157,12 @@ const TB = (() => {
     const cut = (d) => (f.e && f.e.red ? d * (1 - f.e.red) : d);
     let lo = 0, hi = 0;
     if (a === "attack" || a === "power_attack") {
-      let d = 0; try { d = f.weaponDamage(); } catch (e) { d = 0; }
-      d = cut(d * (a === "power_attack" ? (typeof F !== "undefined" ? F.POWER_ATTACK_DAMAGE : 2) : 1));
-      lo = d * s0; hi = d * s1;
+      let r = null; try { r = f.attackRange ? f.attackRange(a === "power_attack") : null; } catch (e) { r = null; }   // [intents-sts] the same sums attack() does
+      if (r) { lo = r[0]; hi = r[1]; } else {
+        let d = 0; try { d = f.weaponDamage(); } catch (e) { d = 0; }
+        d = cut(d * (a === "power_attack" ? (typeof F !== "undefined" ? F.POWER_ATTACK_DAMAGE : 2) : 1));
+        lo = d * s0; hi = d * s1;
+      }
     } else if (k === "poison" && typeof POISONFX !== "undefined") {
       out.note = POISONFX.note(f, a);   // [itemgames] nothing lands now: the next hit carries it
     } else if (k === "spell" || k === "dual" || k === "scroll") {
@@ -176,6 +179,7 @@ const TB = (() => {
         out.heal = Math.round((typeof G.spellHeal === "function" ? G.spellHeal(f.s, sp) : sp.amount || 0) * (k === "dual" ? ((typeof MAGIC !== "undefined" && MAGIC.DUAL_POWER) || 2.2) : 1));
       }
     }
+    if (hi > 0 && typeof FOEKIT !== "undefined" && FOEKIT.soften) { [lo, hi] = FOEKIT.soften(f, a, lo, hi); out.soft = !!f.kit && !!(f.kit.guard || f.kit.ward || f.kit.evade); }   // [intents-sts] its raised shield / ward / sidestep
     lo = Math.max(lo > 0 ? 1 : 0, Math.round(lo)); hi = Math.max(lo, Math.round(hi));
     out.raw = [lo, hi];
     // the foe can't lose more than it has, nor more than the blow cap (a finishing blow on a nearly beaten foe is fine)
@@ -330,13 +334,19 @@ const TB = (() => {
       let n = this._nextN != null ? this._nextN : rollN();
       this._nextN = rollN();
       const nb = typeof ENCH2 !== "undefined" ? ENCH2.numb(f) : { acts: 0 }; n -= nb.acts;   // Numbing Cold: a move lost (it also slows it: initiative.js)
+      if (this.field && typeof FOEFIELD !== "undefined" && FOEFIELD.moves) {   // [foes-at-once] every foe standing rolls its own moves (next round's a round early, for the preview)
+        this._mv = this._nextMv || FOEFIELD.moves(this); this._nextMv = FOEFIELD.moves(this);
+        if (nb.acts > 0 && this.field.cur != null && this._mv[this.field.cur] > 1) this._mv[this.field.cur]--;   // Numbing Cold on the one you hit
+      }
       return INIT.build(this, Math.max(1, n));
     }
     startRound() {
       const f = this.f;
-      this.round++; f.turn = this.round; this.order = this.rollOrder(); this.idx = 0; this.hitters = 0;
+      this.round++; f.turn = this.round;
+      if (this.field && typeof FOEFIELD !== "undefined" && FOEFIELD.arrive) FOEFIELD.arrive(this);   // [foes-at-once] reinforcements step onto the field
+      this.order = this.rollOrder(); this.idx = 0; this.hitters = 0;
       this.lines = { me: [], them: [], a: null };
-      this.emit("round", `Round ${this.round}`, "round", { order: this.order.map((o) => ({ id: o.id, name: o.name, init: o.init, u: o.u, slot: o.slot })) });
+      this.emit("round", `Round ${this.round}`, "round", { order: this.order.map((o) => ({ id: o.id, name: o.name, init: o.init, u: o.u, slot: o.slot, ...(o.fi != null ? { fi: o.fi } : {}) })) });
       if (this.field && typeof FOEFIELD !== "undefined") FOEFIELD.plan(this);   // [rows] the foe side's moves spread over every foe standing, each with its own plan
       else if (this._pre && this._pre.round === this.round - 1 && this._pre.wave === this.wave && typeof FIGHTREAD !== "undefined" && FIGHTREAD.foeLeft(this) === this._pre.n && !this.f.dStance) {
         // [fight-logic] last round's screen already showed these moves and targets (fightread.js preplan): keep them, so
@@ -382,7 +392,7 @@ const TB = (() => {
     skipSlot(o) {
       const t = INIT.spend(this, o);
       if (t) { this.lines.them.push(t); this.emit("foe", t, "foe", { dmg: 0, skipped: o.moves || 1 }); }
-      if (this.field && typeof FOEFIELD !== "undefined") FOEFIELD.skip(this);   // [rows] the stunned foe's move is the one lost
+      if (this.field && typeof FOEFIELD !== "undefined") FOEFIELD.skip(this, o);   // [rows] the stunned foe's move is the one lost
     }
     /* a real player in a party fight whose own phone picks (an older or offline phone: the AI never plays them) */
     isRemote(o) { return !!(o.al && o.al.player && o.al.pid && this.remote && !o.al.down && (!this.remote.live || this.remote.live())); }
@@ -557,6 +567,7 @@ const TB = (() => {
       if (typeof STACKS !== "undefined" && f.ehp < before) text += STACKS.after(f, a, before);   // Vulnerable, Sunder, Might
       text += this.capFoe(before);
       if (f.ehp < before) { text += this.flank(before); this.hitters++; }
+      if (this.field && typeof FOEFIELD !== "undefined" && FOEFIELD.heroArea) text += FOEFIELD.heroArea(this, a, before - f.ehp);   // [foes-at-once] a shout or a Sweep reaches the others too
       if (typeof DRAGONS !== "undefined") DRAGONS.check(f, this);
       this.pay(a, price);
       if (typeof STACKS !== "undefined") STACKS.sync(f);
@@ -1099,6 +1110,7 @@ const TB = (() => {
       if (typeof FIGHTTIPS !== "undefined" && FIGHTTIPS.decorateDock) { try { FIGHTTIPS.decorateDock(el); } catch (e) { console.warn("fight tips", e); } }
       if (typeof REACT !== "undefined") { try { REACT.decorate(el, sess, [], false); } catch (e) { console.warn("combos", e); } }
       if (typeof HOTBAR !== "undefined") { try { HOTBAR.decorate(el, sess); } catch (e) { console.warn("hotbar", e); } }
+      if (typeof MOVEPREVIEW !== "undefined" && MOVEPREVIEW.again) { try { MOVEPREVIEW.again(el); } catch (e) { /* only a preview */ } }   // [intents-sts] a held move's preview comes back on the new bar
     }
     if ((newDock || newSheet) && typeof COMBAT2 !== "undefined" && COMBAT2.relayout) { try { COMBAT2.relayout(el); } catch (e) { console.warn("combat2", e); } }   // the bar's height changed: the scene makes room
     return true;
@@ -1165,7 +1177,7 @@ const TB = (() => {
       <div class="tbtop"><b>Round ${sess.round}</b>${typeof DIFF !== "undefined" ? DIFF.chip(f) : ""}<span class="tbord">${order}</span><button class="tbff" data-tbx="log" aria-label="Full fight log"></button>${typeof TBRADIAL !== "undefined" ? `<button class="tbff ${TBRADIAL.on() ? "on" : ""}" data-tbx="wheel" aria-label="Combat wheel and timing ring" data-tip="${typeof FIGHTCTL !== "undefined" && FIGHTCTL.on() ? "Timing ring: after a strike or a damage spell, tap when the needle is in the bright zone (Perfect +25%, a miss −20%). Tap to switch it on or off." : "Combat wheel: your moves in a ring, and a timing ring for strikes and spells (Perfect +25%, a miss −20%). Tap to switch to cards."}"></button>` : ""}</div>
       <div class="tbstage" data-tbzone="foe"><div class="tbscene" id="tbscene">${SCN}</div>${BAN}${rd ? rd.bubble : ""}<div class="tbhint" aria-hidden="true"></div></div>
       <div class="tbvit"><div class="tbu me" data-tbzone="self"${typeof TBTIPS !== "undefined" ? ` data-tip="${esc(TBTIPS.me(f, sess.st))}"` : ""}><small class="nm">\uE102 ${esc(s.name || "You")}</small>${uBar(hpNow, prev.hp, hpMax, "hp", rd ? rd.meMarks(hpNow, hpMax) : "")}${rd ? rd.meLine : ""}<div class="tbsub">${rBar(mpNow, prev.mp, mpMax, "mp", "MP")}${rBar(spNow, prev.sp, spMax, "sp", "SP")}${typeof CHARGE !== "undefined" ? CHARGE.fightBar(f) : ""}</div>${f.ward > 0 ? `<div class="tbward" title="Ward: soaks magic until it breaks. Cast it again to refill it."><i style="width:${pc(f.ward, f.wardMax || f.ward)}%"></i><span>\uE102 Ward ${Math.round(f.ward)} / ${Math.round(f.wardMax || f.ward)}</span></div>` : ""}${R ? R.myChips(f) : ""}${typeof SPELLFX !== "undefined" ? SPELLFX.meHTML(f) : ""}</div>
-        <div class="tbu foe" data-tbzone="foe"${typeof TBTIPS !== "undefined" ? ` data-tip="${esc(TBTIPS.foe(f, sess.ehpMax))}"` : ""}><small class="nm">${f.e.player ? "\uE101" : "\uE12E"} ${esc(f.e.player || typeof NAMES === "undefined" ? f.e.name : NAMES.foe(f.e.name))}${f.e.archLabel && !String(f.e.name).toLowerCase().includes(f.e.archLabel) ? ` <span class="arch">${esc(f.e.archLabel)}</span>` : ""}${sess.waves > 1 ? ` <span class="arch">${sess.wave}/${sess.waves}</span>` : ""}</small>${uBar(ehpNow, prev.ehp, sess.ehpMax, "hp foe", rd ? rd.foeMarks(ehpNow, sess.ehpMax) : "")}${rd ? rd.foeLine : ""}${statusChips(f)}${rd ? rd.intents : ""}</div></div>
+        <div class="tbu foe" data-tbzone="foe"${typeof TBTIPS !== "undefined" ? ` data-tip="${esc(TBTIPS.foe(f, sess.ehpMax))}"` : ""}><small class="nm">${f.e.player ? "\uE101" : "\uE12E"} ${esc(f.e.player || typeof NAMES === "undefined" ? f.e.name : NAMES.foe(f.e.name))}${sess.field && sess.field.cur != null && sess.field.foes[sess.field.cur] && typeof FOEFIELD !== "undefined" ? ` <span class="arch">${esc(sess.field.foes[sess.field.cur].lb || FOEFIELD.label(sess.field.foes[sess.field.cur]))}</span>` : f.e.archLabel && !String(f.e.name).toLowerCase().includes(f.e.archLabel) ? ` <span class="arch">${esc(f.e.archLabel)}</span>` : ""}</small>${uBar(ehpNow, prev.ehp, sess.ehpMax, "hp foe", rd ? rd.foeMarks(ehpNow, sess.ehpMax) : "")}${rd ? rd.foeLine : ""}${statusChips(f)}${rd ? rd.intents : ""}</div></div>
       ${allies}
       <button class="tblog" aria-live="polite" data-tbx="log" aria-label="Fight log, tap for the full log"${log ? "" : " hidden"}>${log}</button>
       ${wait}
@@ -1205,7 +1217,8 @@ const TB = (() => {
     if (typeof HOTBAR !== "undefined") { try { HOTBAR.decorate(el, sess); } catch (e) { console.warn("hotbar", e); } }   // "Edit hotbar" for the … menu (hotbar.js)
     if (typeof FIGHTDC !== "undefined") { try { FIGHTDC.decorate(el, sess); } catch (e) { console.warn("declutter", e); } }   // the "…" menu, the foe's folded moves (fightdeclutter.js)
     if (typeof FOEPANEL !== "undefined") { try { FOEPANEL.decorate(el, sess); } catch (e) { console.warn("foepanel", e); } }
-    if (typeof FOEFIELD !== "undefined") { try { FOEFIELD.decorate(el, sess); } catch (e) { console.warn("rows", e); } }   // [rows] both sides' front and back rows, tap a foe to aim   // the slim foe plate, the scrollable log (foepanel.js)
+    if (typeof FOEFIELD !== "undefined") { try { FOEFIELD.decorate(el, sess); } catch (e) { console.warn("rows", e); } }
+    if (typeof INTENTPREV !== "undefined") { try { INTENTPREV.decorate(el, sess); } catch (e) { console.warn("intents", e); } }   // [intents-sts] intents on every foe plate, incoming damage on every hero's bar   // [rows] both sides' front and back rows, tap a foe to aim   // the slim foe plate, the scrollable log (foepanel.js)
     if (typeof PHONEFIGHT !== "undefined") { try { PHONEFIGHT.decorate(el, sess); } catch (e) { console.warn("phonefight", e); } }   // phones: the log folds, the foe's health in numbers (phonefight.js)
     if (typeof FIGHTPRES !== "undefined") { try { FIGHTPRES.after(el); } catch (e) { console.warn("fightpres", e); } }   // one big banner at a time (fightpres.js)
   }
@@ -1297,7 +1310,7 @@ const TB = (() => {
     const keep = fast() && !sess.done ? lines.filter((l, i) => l.me || i === lines.map((x) => !!x.them).lastIndexOf(true)) : lines;   // Fast: your moves and the foe's last blow
     const v = Object.create(f);
     v.log = keep.length ? keep : lines; v.hp0 = ui.lastHp ?? f.hp0; v.ehp0 = ui.lastEhp ?? f.ehp0; v.won = sess.done ? f.won : undefined;
-    v.tbWait = sess.done ? 0 : Math.max(0, (sess.waves || 1) - (sess.wave || 1));   // [fightpos] the foes still to come stand behind this one
+    v.tbWait = sess.done ? 0 : sess.field && !sess.field.view && typeof FOEFIELD !== "undefined" ? Math.max(0, FOEFIELD.alive(sess).length - 1) : sess.field && sess.field.view ? Math.max(0, sess.field.foes.filter((x) => !x.down && !x.wait).length - 1) : Math.max(0, (sess.waves || 1) - (sess.wave || 1));   // [fightpos] the others on the field stand behind this one ([foes-at-once] not the ones still coming)
     v.tbTall = true; v.tbAspect = typeof COMBAT2 !== "undefined" && COMBAT2.aspect ? COMBAT2.aspect() : null; v.tbMid = !sess.done; v.tbHud = typeof COMBAT2 !== "undefined" && COMBAT2.on(); v.tbHpMax = G.maxHealth(f.s); v.tbEhpMax = sess.ehpMax;   // fightart: stay standing between turns, bars against full health
     ui.lastHp = lines[lines.length - 1].hp; ui.lastEhp = lines[lines.length - 1].ehp;
     return FIGHTART.placeholder(v, f.s);
@@ -1434,6 +1447,7 @@ const TB = (() => {
     const f = sess.f, w = sess.waiting, ws = sess.gr ? sess.gr.waits.filter((x) => !x.fin) : [];
     const tw = (x) => ({ pid: x.pid, until: x.until || 0, name: x.name, heals: x.al?.heals || 0, pots: x.al?.pots || 0, tid: x.tid || null, ...(x.ack ? { ack: 1 } : {}) });   // until 0: no timer. ack: their phone said it has the turn (if not, it sends its "I'm here" again)
     return { foe: f.e.name, boss: !!f.e.boss, round: sess.round, wave: sess.wave || 1, waves: sess.waves || 1,
+      ...(sess.field && typeof FOEFIELD !== "undefined" && !sess.field.view ? { left: FOEFIELD.alive(sess).length, inc: FOEFIELD.incoming(sess) } : {}),   // [foes-at-once] standing now, and still coming
       ehp: liveHp(f.ehp), ehpMax: sess.ehpMax, ownerName: f.s.name, hp: Math.max(0, Math.round(f.hp)), hpMax: G.maxHealth(f.s),
       pids: players(sess).map((a) => a.pid),   // knocked-down players stay in: they still watch the fight to the end
       allies: f.allies.filter((a) => !a.summon).slice(0, 9).map((a) => ({ name: a.name, pid: a.pid || null, hp: Math.max(0, Math.round(a.hp ?? 0)), hpMax: Math.round(a.hp0 || a.maxHp || a.hp || 1), down: !!a.down })),
@@ -1569,7 +1583,7 @@ const TB = (() => {
       const myTurn = d.turn && d.turn.pid === me && !(d.reply && d.reply.round === d.round) && (!d.turn.until || d.turn.until > Date.now());
       const opts = [["attack", " Attack"], ["power", " Power attack"], ["guard", " Guard"], ...(d.turn?.heals ? [["heal", "✚ Heal the leader"]] : []), ...(d.turn?.pots ? [["potion", " Potion"]] : [])];
       const lead = esc(d.ownerName || "your leader");
-      const foeN = d.waves > 1 ? ` <small>foe ${d.wave} of ${d.waves}</small>` : "";
+      const foeN = d.left > 1 || d.inc > 0 ? ` <small>${d.left > 1 ? `${d.left} foes` : ""}${d.inc > 0 ? ` · Incoming: ${d.inc}` : ""}</small>` : "";   // [foes-at-once] no "foe 1 of 2" counter: all of them stand there
       el.innerHTML = `<div class="tbw-in">
         <div class="tbw-head"><b> Fighting beside ${lead}</b><span>Round ${d.round || 1}</span></div>
         <div class="tbw-foe"><b>${esc(d.foe)}${foeN}</b>${bar(d.ehp, d.ehpMax, "foe")}</div>

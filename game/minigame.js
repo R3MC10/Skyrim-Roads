@@ -42,6 +42,22 @@ const MINIGAME = (() => {
      The grade tables above stay the same for all of them: Good = a normal hit, Perfect/Miss as before. */
   const REG = {};
   function register(id, build) { REG[id] = build; }
+  /* [mgpc] Owner (1 Dec 2026): "Minigames should be different on PC and phone." A PC twin per game (mg_pc.js), played with
+     mouse + keyboard, same timing table (MGGAMES.PRM) so it's exactly as hard. Settings → Fights → Mini-game controls:
+     Auto (a real mouse: PC games) / Phone / PC. */
+  const PCREG = {};
+  function registerPC(id, build) { PCREG[id] = build; }
+  function pref(k, v) {   // Settings → Fights → Mini-game controls (ui.js settingsAction)
+    if (k !== "tbGamesCtl") return false;
+    try { const p = prefs(); p.tbGamesCtl = v === "pc" || v === "phone" ? v : "auto"; localStorage.setItem("rotn_prefs", JSON.stringify(p)); } catch (e) { /* storage blocked */ }
+    return true;
+  }
+  function controls() { const v = prefs().tbGamesCtl; return v === "pc" || v === "phone" ? v : "auto"; }
+  function pcOn() {
+    const v = controls(); if (v !== "auto") return v === "pc";
+    if (DOM && typeof location !== "undefined" && /[?&]mgpc=1\b/.test(location.search)) return true;
+    try { return !!(DOM && typeof matchMedia === "function" && matchMedia("(hover: hover) and (pointer: fine)").matches); } catch (e) { return false; }
+  }
   const simple = () => { const p = prefs(); return p.tbGamesSimple === true; };   // Settings → Fights → Simple minigames: one tap for everything
   const reduced = () => { try { return !!(DOM && matchMedia("(prefers-reduced-motion: reduce)").matches); } catch (e) { return false; } };
   const WEAPON_IDS = { dagger: "dagger", sword: "sword", axe: "axe", mace: "mace", greatsword: "greatsword", battleaxe: "battleaxe", warhammer: "warhammer", spear: "spear", bow: "bow", crossbow: "crossbow", fist: "fist", staff: "staff", claw: "claw" };
@@ -192,7 +208,7 @@ const MINIGAME = (() => {
   function bar(host, g, o, w) {
     return new Promise((done) => {
       const power = g.kind === "power", parry = g.kind === "parry";
-      const zone = Math.min(0.4, (power ? 0.13 : parry ? 0.2 : 0.18) * w), centre = 0.3 + Math.random() * 0.4;
+      const zone = Math.min(0.4, (power ? 0.13 : parry ? 0.2 : 0.18) * w), centre = 0.3 + (typeof VRAND==="function"?VRAND():Math.random()) * 0.4;
       const period = (power ? 900 : parry ? 1400 : 1200) / Math.min(1.4, 0.8 + w * 0.2), limit = period * 2.4;
       const inner = parry
         ? `<svg class="mg-parry" viewBox="0 0 100 100" aria-hidden="true"><circle class="mg-shield" cx="50" cy="50" r="${(14 + zone * 30).toFixed(1)}"/><circle class="mg-blow" cx="50" cy="50" r="46"/></svg>`
@@ -304,7 +320,8 @@ const MINIGAME = (() => {
     const w = width(f, a, g) * (reduced() ? 1.2 : 1);   // reduced motion: a little more time
     if (simple()) return bar(host, Object.assign({}, g, { kind: g.kind === "power" || g.hard ? "power" : g.kind === "parry" ? "parry" : "strike", simple: true }), o, w);   // one tap timing for every move
     const id = g.dual && REG.dualcast ? "dualcast" : o && o.ally && g.id === "restoration" && REG["restoration-ally"] ? "restoration-ally" : g.id;   // healing a teammate: drag the light to them
-    if (id && REG[id]) { try { const pr = REG[id](host, g, o, w, KIT); if (pr && typeof pr.then === "function") return pr; } catch (e) { console.error("minigame", id, e); } }
+    const B = id && ((pcOn() && PCREG[id]) || REG[id]);   // [mgpc] on a PC its mouse + keyboard twin
+    if (B) { try { const pr = B(host, g, o, w, KIT); if (pr && typeof pr.then === "function") return pr; } catch (e) { console.error("minigame", id, e); } }
     if (g.kind === "shout") return bar(host, Object.assign({}, g, { kind: "strike" }), o, w);
     if (g.kind === "aim") return aim(host, g, o, w);
     if (g.kind === "rune") return rune(host, g, o, w);
@@ -314,9 +331,10 @@ const MINIGAME = (() => {
   function settingsHTML(seg) {
     if (typeof seg !== "function") return "";
     return `<div class="setrow"><span>${tr("Minigames")}</span>${seg("tbGames", [[true, tr("On")], [false, tr("Off")]], prefs().tbGames !== false)}</div>`
-      + `<div class="setrow"><span>${tr("Minigame style")}</span>${seg("tbGamesSimple", [[false, tr("Unique per move")], [true, tr("Simple (one tap)")]], prefs().tbGamesSimple === true)}</div>`;
+      + `<div class="setrow"><span>${tr("Minigame style")}</span>${seg("tbGamesSimple", [[false, tr("Unique per move")], [true, tr("Simple (one tap)")]], prefs().tbGamesSimple === true)}</div>`
+      + `<div class="setrow"><span>${tr("Mini-game controls")}</span>${seg("tbGamesCtl", [["auto", tr("Auto")], ["phone", tr("Phone (touch)")], ["pc", tr("PC (mouse + keys)")]], controls())}</div>`;
   }
   const KIT = { shell, finish, keys, now, grade, tr, SCHOOLS, reduced, bar, aim, rune };
-  return { on, kindFor, width, grade, simGrade, perfect, itemFx, play, settingsHTML, GRADES, SCHOOLS, register, REG, incoming, KIT, simple };
+  return { on, kindFor, width, grade, simGrade, perfect, itemFx, play, settingsHTML, GRADES, SCHOOLS, register, REG, registerPC, PCREG, pcOn, controls, pref, incoming, KIT, simple };
 })();
 if (typeof module !== "undefined") module.exports = MINIGAME;

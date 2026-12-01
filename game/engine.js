@@ -555,6 +555,50 @@ const G = (() => {
       this.dd = typeof DEEPDELVE !== "undefined" ? DEEPDELVE.fight(this) : null;   // dungeon tier modifiers, deep-expedition injuries and curses (deepdelve.js)
     }
     addXp(k, v) { this.xp[k] = (this.xp[k] || 0) + v; }
+    /* [intents-sts] what attack(power) would take off the foe, without rolling anything or changing the fight: [lo, hi]
+       (the dice spread, perks, powers, the foe's armour and own perks, a charged enchantment, poison, the left hand).
+       Misses, crits, sneak hits, blocks and dodges are chances, not part of the range. Used by the move preview. */
+    attackRange(power) {
+      const s = this.s, wt = this.wt, sk = this.weaponSkill();
+      if (this.weapon?.staff && !this.bound) return null;   // a staff casts: the spell preview covers it
+      const px = { power, sneak: false, sk, wt };
+      const [s0, s1] = F.DAMAGE_SPREAD;
+      let k = power ? F.POWER_ATTACK_DAMAGE : 1;
+      if (power && ((sk === "One-Handed" && P(s, "savage_strike")) || (sk === "Two-Handed" && P(s, "devastating_blow")))) k *= 1.25;
+      if (wt === "spear" && this.firstHit && P(s, "long_reach")) k *= 1.5;
+      if (this.pw && typeof POWERS !== "undefined") k *= POWERS.dmgOut(this);
+      if (typeof PFX !== "undefined") { k *= PFX.out(this, px); if (this.riposte) k *= 1.5; }
+      if (wt === "fist" && P(s, "flurry")) k *= 1 + Math.min(0.5, 0.1 * (this.flurry || 0));
+      if (this.e && this.e.red) {
+        const ignore = Math.min(0.9, (wt === "mace" ? 0.25 * P(s, "bone_breaker") : wt === "warhammer" ? 0.25 * P(s, "skullcrusher") : 0) + (typeof PFX !== "undefined" ? PFX.sum(s, "pierce", this, px) : 0));
+        k *= 1 - this.e.red * (1 - ignore);
+      }
+      const base = this.weaponDamage();
+      let lo = base * s0 * k, hi = base * s1 * k, add = 0;
+      const en = this.weapon?.enchant;
+      if (en) {
+        const row = (s.inv || []).find((r) => r.id === this.weaponInv);
+        const charge = this.charges?.[this.weaponInv] ?? row?.charge ?? 0;
+        if (charge >= enchantCost(en, s)) add += en.magnitude * (1 + (typeof PFX !== "undefined" ? PFX.sum(s, "enchhit", this, px) : 0));
+      }
+      if (s.poison) for (const [e, m] of s.poison.effects || []) {
+        const pm = 1 + (typeof PFX !== "undefined" ? PFX.num(s, "poison") : 0);
+        if (e === "Damage Health") add += m * pm; if (e === "Ravage Health") add += m * 2 * pm;
+      }
+      lo += add; hi += add;
+      const taken = this.fp && this.fp.taken != null ? this.fp.taken : 1;
+      lo *= taken; hi *= taken;
+      const ammoK = this.bound ? null : this.ammoKind?.();
+      if (this.off && !ammoK && !this.bound) {   // the left hand follows up
+        let d2 = F.weaponDamage(this.off.damage + (this.offTemper || 0), skill(s, "One-Handed"), false) * (power ? 0.5 : 0.3)
+          * (1 + 0.2 * P(s, "armsman")) * (1 + (typeof PFX !== "undefined" ? PFX.num(s, "offhand") : 0)) * (1 + fxSum(s, "dmg:One-Handed") / 100);
+        if (this.e && this.e.red) d2 *= 1 - this.e.red;
+        d2 *= taken;
+        if (this.pw && typeof POWERS !== "undefined") d2 *= POWERS.dmgOut(this);
+        lo += d2 * s0; hi += d2 * s1;
+      }
+      return [lo, hi];
+    }
     weaponSkill() { return this.bound ? this.bound.skill : this.weapon ? this.weapon.skill : "Hand-to-Hand"; }
     weaponDamage() {
       const s = this.s;

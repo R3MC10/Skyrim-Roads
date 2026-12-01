@@ -298,7 +298,7 @@ const FOERIG = (() => {
   }
   function stormParts(o) {   // a storm atronach: rocks held together by lightning
     const rock = (w, h) => (g) => H().poly(g, [[-w, 0], [w * 0.6, -h * 0.2], [w, h * 0.6], [0, h], [-w * 0.8, h * 0.7]], "#6a6470", P().ink, 1.2);
-    const zap = (g, x1, y1, x2, y2) => { g.strokeStyle = "#c8b8ff"; g.lineWidth = 1.4; g.beginPath(); g.moveTo(x1, y1); for (let i = 1; i < 4; i++) g.lineTo(x1 + (x2 - x1) * i / 4 + (Math.random() - 0.5) * 4, y1 + (y2 - y1) * i / 4 + (Math.random() - 0.5) * 4); g.lineTo(x2, y2); g.stroke(); };
+    const zap = (g, x1, y1, x2, y2) => { g.strokeStyle = "#c8b8ff"; g.lineWidth = 1.4; g.beginPath(); g.moveTo(x1, y1); for (let i = 1; i < 4; i++) g.lineTo(x1 + (x2 - x1) * i / 4 + ((typeof VRAND==="function"?VRAND():Math.random()) - 0.5) * 4, y1 + (y2 - y1) * i / 4 + ((typeof VRAND==="function"?VRAND():Math.random()) - 0.5) * 4); g.lineTo(x2, y2); g.stroke(); };
     return [
       ["hips", 2, (g, oo, ctx) => { for (let i = 0; i < 3; i++) { const a = ctx.t * 2 + i * 2.1; H().circle(g, Math.cos(a) * 9, 6 + i * 6, 3 - i * 0.5, "#5a5460", P().ink, 1); } }],
       ["armB", 3, rock(4, 7)], ["foreB", 3.1, rock(3.5, 7)],
@@ -767,7 +767,7 @@ const FOERIG = (() => {
     const R = build(Kd), cur = pose(R), from = pose(R), tmp = pose(R), out = pose(R), M = new Float32Array(R.n * 6);
     const ctx = { t: 0, u: 0, clip: "idle", kit: null, wt: null, draw: 0, bf: false, jaw: 0, charge: 0, steam: 0, spin: 0, pt: null };
     ctx.pt = ptOf(ctx);
-    let one = null, oneT = 0, last = "", fade = 1, lastUpd = -1e9, phase = Math.random();
+    let one = null, oneT = 0, last = "", fade = 1, lastUpd = -1e9, phase = (typeof VRAND==="function"?VRAND():Math.random());
     const ib = (nm) => R.idx[nm];
     const c = {
       kind: Kd, rig: R,

@@ -319,7 +319,7 @@ atHour(19);
   // a few spot checks of the result
   ok(I18N.tr("Whispers of things to come") === "Szepty o tym, co nadejdzie", "heading");
   ok(I18N.tr("Make amends · 64") === "Zadośćuczyń · 64", "button with a price");
-  ok(I18N.tr("Doors in Whiterun") === "Drzwi w Whiterun", "doors heading");
+  ok(I18N.tr("Doors in Whiterun") === "Drzwi w Białej Grani", "doors heading");
   ok(/^Smok znad Riverwood/.test(I18N.tr("The dragon over Riverwood flew on north. Nobody's seen it since.")), "a whisper that came to nothing");
   ok(/^Stali bywalcy nachylają się: „Pasterze widzieli smoka/.test(I18N.tr("The regulars lean in: “Shepherds saw a dragon circling over Riverwood. Round and round, like it's looking for somewhere to land.” Give it about 9 h and see.")), "a whisper, quoted");
   ok(I18N.tr("2 days 3 h ago") === "2 dni 3 h temu" && I18N.tr("5 h ago") === "5 h temu", "time ago");

@@ -90,7 +90,7 @@ var I18N_BARG = (() => {
     "Antlers of old bone are piled around the altar. Somewhere close a wolf howls, and then a man laughs: \"Hunt, and be hunted. That is my bargain.\"": "Wokół ołtarza leżą stare poroża. Gdzieś blisko wyje wilk, a potem śmieje się mężczyzna: „Poluj i bądź łowną zwierzyną. Taki jest mój układ”.",
     "Hircine's Bone Totem": "Kościany totem Hircyna", "A carved antler on a sinew cord, warm as something alive.": "Rzeźbione poroże na ścięgnie, ciepłe jak coś żywego.",
     "Grows with every beast you slay, and faster with great ones.": "Rośnie z każdym zabitym zwierzęciem, a szybciej z wielkimi.",
-    "Boethiah": "Boethia", "the lone fight": "samotna walka", "The Champion's Price": "Cena czempiona",
+    "Boethiah": "Boethiah", "the lone fight": "samotna walka", "The Champion's Price": "Cena czempiona",
     "The altar is scratched with the names of the dead. A woman laughs, sharp as a knife: \"Friends betray. Stand alone, and prove you deserve to.\"": "Ołtarz jest porysowany imionami zmarłych. Kobieta śmieje się, ostro jak nóż: „Przyjaciele zdradzają. Stań sam i udowodnij, że na to zasługujesz”.",
     "Sigil of Boethiah": "Pieczęć Boethii", "A ring of black iron sigils that tightens when blood is spilled.": "Obręcz z czarnych żelaznych znaków, która zaciska się, gdy leje się krew.",
     "Grows with fights you win alone, warriors and mages you beat, and close calls.": "Rośnie z walkami wygranymi w pojedynkę, pokonanymi wojownikami i magami oraz z walkami o włos.",

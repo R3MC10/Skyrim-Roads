@@ -37,7 +37,7 @@ const TBRADIAL = (() => {
   function zone(skill, perk, seed) {
     const good = Math.min(0.42, (0.16 + Math.max(0, skill - 15) / 100 * 0.14) * (1 + (perk || 0)));
     const perfect = good * 0.3;
-    const start = 0.2 + (seed == null ? Math.random() : seed) * (0.8 - good - 0.2);   // never right under the starting needle
+    const start = 0.2 + (seed == null ? (typeof VRAND==="function"?VRAND():Math.random()) : seed) * (0.8 - good - 0.2);   // never right under the starting needle
     return { start, good, perfect, mid: start + good / 2 };
   }
   /* how well the tap landed: pos = where the needle is (0..1 of a turn) */

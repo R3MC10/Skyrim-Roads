@@ -153,7 +153,7 @@ const NPCTASKS = (() => {
   /* -> { added: [entry], ended: [entry] }. The first call on a save only remembers (no toasts for old tasks). */
   function poll(S) {
     if (!S) return { added: [], ended: [] };
-    const cur = list(S), m = seen(S), first = !S.taskSeen, added = [], ended = [];
+    const cur = list(S).filter((e) => !e.offer), m = seen(S), first = !S.taskSeen, added = [], ended = [];   // offers (campaign.js lessons) aren't tasks yet: no card, no "done" log
     const keys = new Set(cur.map((e) => e.key));
     for (const e of cur) if (!m.has(e.key)) { m.set(e.key, { key: e.key, src: e.src, title: e.title, giver: e.giver, from: e.from || "" }); if (!first) added.push(e); }
     for (const [k, x] of [...m]) if (!keys.has(k)) { m.delete(k); logEnd(S, x, "done"); ended.push(x); if (S.trackQ === TK + k) S.trackQ = null; }

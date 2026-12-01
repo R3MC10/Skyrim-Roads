@@ -31,6 +31,7 @@ Every merge to `main` builds a new APK release; phones that already have build 6
 - **Perk trees grow with the game:** every new system adds or adjusts perks with *real* effects (`perkfx.js`), keeping old perk ids.
 - Parties hold up to **8 players**; followers don't count. In a party, dungeon choices are voted by everyone (majority, tie → leader; `partyvote.js`); on the road the leader decides; loot is voted at the end of a dungeon, gold split evenly.
 - Balance with sims; fights shouldn't end too quickly; no one-shots on strong foes.
+- **Missing art → placeholder tagged "to replace".** Never block a feature on art: draw a simple hand-drawn placeholder in code right away and register it with `ARTTODO.add(key, {size, file, what, where})` (`game/arttodo.js`). `node tests/test_arttodo.js` prints the list for Kacper's Claude; remove the entry when the real picture lands.
 - Never commit secrets (signing password, API keys). The signing key is stored encrypted; its password lives in GitHub secrets.
 
 ## Running tests locally

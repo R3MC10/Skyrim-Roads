@@ -168,7 +168,13 @@ const BUGREPORT = (() => {
   // ---------------------------------------------------------------- the window
   let box = null, extraCtx = {};
   const isOpen = () => !!box;
-  function html(who = playerName(game())) {
+  /* opened from the floating button (bugbtn.js): one line saying what goes with the report */
+  function ctxLine(o) {
+    if (!o || o.from !== "button") return "";
+    const b = buildNo(), n = ring.length;
+    return `<p class="mute brctx" id="brctx">${esc(`Screen: ${o.view || screenId()}`)}${b != null ? ` · ${esc(`Build ${b}`)}` : ""} · ${esc(n === 1 ? "1 recent error" : `${n} recent errors`)}</p>`;
+  }
+  function html(who = playerName(game()), o = null) {
     return `<div class="sheet brsheet" role="dialog" aria-modal="true" aria-labelledby="brh">
       <h2 id="brh">Report a problem</h2>
       <p class="mute brsub">Tell us what went wrong or what could be better. It goes straight to the people fixing the game.</p>
@@ -178,16 +184,17 @@ const BUGREPORT = (() => {
       <textarea id="brtext" rows="5" maxlength="${LIM.text}" placeholder="What did you do, what did you expect, what happened instead?"></textarea>
       <div class="brl">Kind</div>
       <div class="seg brcats" role="group">${CATS.map(([k, l], i) => `<button type="button" data-brcat="${k}" class="${i ? "" : "on"}" aria-pressed="${!i}">${l}</button>`).join("")}</div>
+      ${ctxLine(o)}
       <p class="mute brnote">We also attach the game build, your device type and screen size, your art style, where you are, your level and the game's recent error log. Nothing personal beyond your player and hero names.</p>
       ${who ? `<p class="brfrom">Sent as ${esc(who)}</p>` : ""}
       <p class="brmsg" id="brmsg" role="status"></p>
       <div class="grid2"><button type="button" class="btn" data-brep="cancel">Cancel</button><button type="button" class="btn pri" data-brep="send">Send</button></div>
     </div>`;
   }
-  function open() {
+  function open(o = null) {
     if (!HAS_DOM || box) return false;
     box = document.createElement("div"); box.id = "bugrep"; box.className = "modal bugrep";
-    box.innerHTML = html();
+    box.innerHTML = html(playerName(game()), o && typeof o === "object" ? o : null);
     document.body.appendChild(box);
     box.addEventListener?.("click", onBoxClick);
     box.addEventListener?.("keydown", (e) => { if (e.key !== "Escape" && e.key !== "F12") e.stopPropagation(); });   // typing doesn't trigger hotkeys
