@@ -91,6 +91,7 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     "Everything players buy pushes a price up here, everything sold pushes it down; it fades over a day or two.":
       "Wszystko, co gracze tu kupią, podbija cenę, a wszystko, co sprzedadzą, ją obniża; to mija po dniu lub dwóch.",
     ore: "ruda", ingots: "sztaby", "leather & pelts": "skóry i futra", food: "jedzenie", ingredients: "składniki", potions: "mikstury", weapons: "broń", armour: "pancerze",
+    "▲ ore": "▲ ruda", "▼ ore": "▼ ruda", "▲ ingots": "▲ sztaby", "▼ ingots": "▼ sztaby", "▲ leather & pelts": "▲ skóry i futra", "▼ leather & pelts": "▼ skóry i futra", "▲ food": "▲ jedzenie", "▼ food": "▼ jedzenie", "▲ ingredients": "▲ składniki", "▼ ingredients": "▼ składniki", "▲ potions": "▲ mikstury", "▼ potions": "▼ mikstury", "▲ weapons": "▲ broń", "▼ weapons": "▼ broń", "▲ armour": "▲ pancerze", "▼ armour": "▼ pancerze", "▲ magic goods": "▲ magiczne towary", "▼ magic goods": "▼ magiczne towary", "▲ gems & jewellery": "▲ klejnoty i biżuteria", "▼ gems & jewellery": "▼ klejnoty i biżuteria", "▲ arrows & bolts": "▲ strzały i bełty", "▼ arrows & bolts": "▼ strzały i bełty", "▲ odds and ends": "▲ różności", "▼ odds and ends": "▼ różności",
     "magic goods": "magiczne towary", "gems & jewellery": "klejnoty i biżuteria", "arrows & bolts": "strzały i bełty", "odds and ends": "różności",
     // ---- ammo, mining
     "Bows now need arrows. You find a quiver of 40 Iron Arrows in your pack. Blacksmiths and general stores sell more.":

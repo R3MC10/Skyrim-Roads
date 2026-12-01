@@ -111,6 +111,8 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
 
   /* sentences built in code (each sentence on its own; {markers} are filled from the English) */
   const P = [
+    // travel
+    ["{place} is ~{t} away", "{place}: ok. {t} drogi"],
     // place cards
     ["{what} for a day, and your wounds close.", "{what} przez dzień, a twoje rany się zasklepiają."],
     ["{what} for two days, and your wounds close.", "{what} przez dwa dni, a twoje rany się zasklepiają."],
