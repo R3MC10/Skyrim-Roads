@@ -528,7 +528,7 @@ const TRAVELART = (() => {
       else if (kind === "leaf" || kind === "petal") { p.y += (10 + 12 * p.z) * dt; p.x += (Math.sin(t * 1.2 + p.a) * 16 - 18 - wind * 50 - scroll * 0.6) * p.z * dt; p.a += dt * (1.5 + p.z * 2); }
       else if (kind === "fly") { p.x += (Math.sin(t * 0.7 + p.a) * 10 - scroll * 0.5) * dt; p.y += Math.cos(t * 0.6 + p.a * 1.3) * 6 * dt; if (p.y < 56) p.y = 56; }
       else if (kind === "mote") { p.x += (Math.sin(t * 0.4 + p.a) * 4 - scroll * 0.3) * dt; p.y += Math.cos(t * 0.5 + p.a) * 3 * dt; if (p.y < 70) p.y = 70 + (70 - p.y); }
-      if (p.y > H + 4) { p.y -= H + 8; p.x = Math.random() * (W + 40); }
+      if (p.y > H + 4) { p.y -= H + 8; p.x = (typeof VRAND==="function"?VRAND():Math.random()) * (W + 40); }
       if (p.y < -10) p.y += H + 10;
       if (p.x < -12) p.x += W + 24; if (p.x > W + 12) p.x -= W + 24;
     }
@@ -652,7 +652,7 @@ const TRAVELART = (() => {
     if (wk && wk !== "mist") { const want = wk + "|" + (st?.weather || ""); if (!V.parts || V.parts.key !== want) V.parts = makeParts(wk, st); if (!V.still) stepParts(V.parts, g, V.dt, t, st, V.speed); else stepParts(V.parts, g, 0, t, st, 0); }
     if (st?.weather === "fog" || st?.weather === "blizzard") { g.globalAlpha = st.weather === "fog" ? 0.7 : 0.5; strip(fogStrip(ctx), 1.6, t * 14); g.globalAlpha = 1; }
     if (st?.weather === "storm" && !V.still) {
-      if (V.flash <= 0 && Math.random() < V.dt * 0.22) { V.flash = 1; V.bolt = seeded("b" + Math.floor(t))(); }
+      if (V.flash <= 0 && (typeof VRAND==="function"?VRAND():Math.random()) < V.dt * 0.22) { V.flash = 1; V.bolt = seeded("b" + Math.floor(t))(); }
       if (V.flash > 0) {
         if (V.flash > 0.6) { g.strokeStyle = "rgba(240,244,255,0.95)"; g.lineWidth = 1.2; g.beginPath(); let x = W * (0.15 + V.bolt * 0.6), y = 0; g.moveTo(x, y); const rb = seeded("bolt" + V.bolt); while (y < HZ) { x += (rb() - 0.5) * 12; y += 6 + rb() * 6; g.lineTo(x, y); } g.stroke(); }
         g.fillStyle = `rgba(230,236,255,${0.32 * V.flash})`; g.fillRect(0, 0, W, H); V.flash -= V.dt * 3.5;

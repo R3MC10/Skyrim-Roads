@@ -45,7 +45,7 @@ const I18N_QACORE = (() => {
     // How to Play
     "Fights": "Walki", "Playing together": "Gra z innymi", "Losing a fight": "Przegrana walka",
     "Tap a place on the map and press Go. You walk in real time, even with the app closed: about ten minutes from Whiterun to Windhelm. Roads are fast; snow, marsh and mountains are slow. Carriages are safe and quick.":
-      "Dotknij miejsca na mapie i naciśnij Idź. Idziesz na żywo, nawet gdy aplikacja jest zamknięta: z Whiterun do Windhelm to około dziesięć minut. Drogami idzie się szybko; śnieg, bagna i góry spowalniają. Powozy są bezpieczne i szybkie.",
+      "Dotknij miejsca na mapie i naciśnij Idź. Idziesz na żywo, nawet gdy aplikacja jest zamknięta: z Białej Grani do Wichrowego Tronu to około dziesięć minut. Drogami idzie się szybko; śnieg, bagna i góry spowalniają. Powozy są bezpieczne i szybkie.",
     "Bandits, wolves and worse block the road. Fight, flee, sneak past or drink a potion. You play every fight yourself, turn by turn.":
       "Bandyci, wilki i gorsze rzeczy zastępują ci drogę. Walcz, uciekaj, przemknij się albo wypij miksturę. Każdą walkę rozgrywasz sam, tura po turze.",
     "The Area tab has shops, inns, trainers, the forge, alchemy, jobs, homes and followers. Rest at an inn or your own bed for a bonus.":
@@ -90,9 +90,9 @@ const I18N_QACORE = (() => {
     "Your steward at Pinewatch Hollow. Swings an axe at trees and bandits alike.": "Twój zarządca w Pinewatch Hollow. Rąbie toporem drzewa i bandytów bez różnicy.",
     "Your steward at Fenhollow Rise. Knows a few spells and every path through the marsh.": "Twój zarządca w Fenhollow Rise. Zna kilka czarów i każdą ścieżkę przez bagno.",
     "Your steward at Frostcairn Rest. An old sailor with a heavy hammer.": "Twój zarządca we Frostcairn Rest. Stary żeglarz z ciężkim młotem.",
-    "Wood elf hunter from the Riverwood mill. Handy with a bow.": "Leśny elf, myśliwy z tartaku w Riverwood. Dobrze radzi sobie z łukiem.",
+    "Wood elf hunter from the Riverwood mill. Handy with a bow.": "Leśny elf, myśliwy z tartaku w Rzecznej Puszczy. Dobrze radzi sobie z łukiem.",
     "Bannered Mare brawler. Lose a bet to her and she'll follow you anywhere.": "Zabijaka z Bannered Mare. Przegraj z nią zakład, a pójdzie za tobą wszędzie.",
-    "Adventurer cleaning up Riften. Sword, shield and a lot of opinions about the Thieves Guild.": "Poszukiwaczka przygód, która sprząta Riften. Miecz, tarcza i mnóstwo zdania o Gildii Złodziei.",
+    "Adventurer cleaning up Riften. Sword, shield and a lot of opinions about the Thieves Guild.": "Poszukiwaczka przygód, która sprząta Pękninę. Miecz, tarcza i mnóstwo zdania o Gildii Złodziei.",
     "Companion and huntress. Bow, dagger and a wild streak.": "Towarzyszka i łowczyni. Łuk, sztylet i dzika natura.",
     "Companion. Huge, kind and simple. Hits like a mammoth.": "Towarzysz. Wielki, dobry i prosty. Uderza jak mamut.",
     "Companion. Sharp-tongued master of the greatsword.": "Towarzysz. Mistrz miecza dwuręcznego z ciętym językiem.",
@@ -100,7 +100,7 @@ const I18N_QACORE = (() => {
     "Dark elf apprentice at the College. Summons, illusions, nervous spells.": "Mroczna elfka, uczennica Akademii. Przywołania, iluzje, nerwowe czary.",
     "Nord student at the College, proud of it. Fire and frost.": "Nord, uczeń Akademii, i jest z tego dumny. Ogień i mróz.",
     "Morthal guard. Beat him and he'll walk with you.": "Strażnik z Morthal. Pokonaj go, a pójdzie z tobą.",
-    "Miner and adventurer from Darkwater Crossing. Good with a bow.": "Górniczka i poszukiwaczka przygód z Darkwater Crossing. Dobra z łukiem.",
+    "Miner and adventurer from Darkwater Crossing. Good with a bow.": "Górniczka i poszukiwaczka przygód z Czarnego Ruczaju. Dobra z łukiem.",
     "Orc warrior who wants out of her stronghold. Axe and shield.": "Orcza wojowniczka, która chce się wyrwać z twierdzy. Topór i tarcza.",
     "Dunmer spellsword for hire at the Retching Netch. Chitin, steel and fire.": "Dunmerski miecz-mag do wynajęcia w Retching Netch. Chityna, stal i ogień.",
     // patch note b256
@@ -199,7 +199,7 @@ const I18N_QACORE = (() => {
     "Blue lights drift between the trees, and a woman's voice sings without words. A Wispmother.": "Między drzewami dryfują niebieskie światła, a kobiecy głos śpiewa bez słów. Matka ogników.",
     "The fog thickens into a shape with long cold hands.": "Mgła gęstnieje w postać o długich, zimnych dłoniach.",
     "A merchant's apprentice waves you down, map upside down. \"Is this the road to Riverwood? I've been walking for hours.\"":
-      "Czeladnik kupca macha do ciebie, trzymając mapę do góry nogami. „Czy to droga do Riverwood? Idę już od wielu godzin.”",
+      "Czeladnik kupca macha do ciebie, trzymając mapę do góry nogami. „Czy to droga do Rzecznej Puszczy? Idę już od wielu godzin.”",
     "You turn the map the right way up. They thank you profusely.": "Odwracasz mapę właściwą stroną do góry. Dziękuje ci wylewnie.",
   });
   {
@@ -217,7 +217,7 @@ const I18N_QACORE = (() => {
       "Pay them off": "Zapłać im", "Talk them down": "Uspokój ich gadką", "Strike from the shadows": "Uderz z cienia", "Approach slowly and calm it": "Podejdź powoli i uspokój go",
       "Pull your hood up and keep low": "Naciągnij kaptur i trzymaj się nisko", "\"Move aside.\"": "„Zejdź mi z drogi.”", "Sing along": "Zaśpiewaj z nim",
       "\"You're mistaken.\"": "„Pomyliliście się.”", "Slip away": "Wymknij się", "Hide": "Ukryj się", "Sneak up and strike first": "Podkradnij się i uderz pierwszy",
-      "Buy": "Kup", "Haggle": "Targuj się", "Bluff: \"He's wanted in Whiterun, I'll take him\"": "Blef: „Szukają go w Whiterun, zabiorę go”",
+      "Buy": "Kup", "Haggle": "Targuj się", "Bluff: \"He's wanted in Whiterun, I'll take him\"": "Blef: „Szukają go w Białej Grani, zabiorę go”",
       "Pay them to forget him": "Zapłać, żeby o nim zapomnieli", "Go around through the trees": "Obejdź przez las", "Intimidate them": "Zastrasz ich", "\"Where?\"": "„Gdzie?”" };
     const GOD = { Akatosh: "Akatosha", Arkay: "Arkaya", Dibella: "Dibelli", Julianos: "Julianosa", Kynareth: "Kynareth", Mara: "Mary", Stendarr: "Stendarra", Zenithar: "Zenithara", Talos: "Talosa" };
     const T1 = (x) => { if (typeof I18N === "undefined" || !x) return x; const r = I18N.tr(x); return r == null ? x : r; };
@@ -282,7 +282,7 @@ const I18N_QACORE = (() => {
       "One-handed weapons do {m}% more damage.": "Broń jednoręczna zadaje o {m}% więcej obrażeń.",
       "Two-handed weapons do {m}% more damage.": "Broń dwuręczna zadaje o {m}% więcej obrażeń.",
       "Bows and crossbows do {m}% more damage.": "Łuki i kusze zadają o {m}% więcej obrażeń.",
-      "+{m} Sneak.": "+{m} do Skradania się.", "+{m} Lockpicking: locks open more often.": "+{m} do Otwierania zamków: zamki częściej ustępują.",
+      "+{m} Sneak.": "+{m} do Skradania.", "+{m} Lockpicking: locks open more often.": "+{m} do Otwierania zamków: zamki częściej ustępują.",
       "Destruction spells do {m}% more damage.": "Czary zniszczenia zadają o {m}% więcej obrażeń.",
       "Healing spells heal {m}% more.": "Czary leczące leczą o {m}% więcej.",
       "Prices are {m}% better when you buy and sell.": "Ceny są o {m}% lepsze, gdy kupujesz i sprzedajesz.",
@@ -301,8 +301,8 @@ const I18N_QACORE = (() => {
       "Alteration spells cost {m}% less.": "Czary przemiany kosztują o {m}% mniej.", "Conjuration spells cost {m}% less.": "Czary przywołania kosztują o {m}% mniej.",
       "Illusion spells cost {m}% less.": "Czary iluzji kosztują o {m}% mniej.",
       "+{m} Smithing: improve gear further at the grindstone.": "+{m} do Kowalstwa: przy osełce ulepszysz sprzęt jeszcze bardziej.",
-      "+{m} Alchemy: stronger potions.": "+{m} do Alchemii: mocniejsze mikstury.", "+{m} Pickpocket.": "+{m} do Kieszonkostwa.",
-      "+{m} Speechcraft: talk your way through more.": "+{m} do Elokwencji: więcej spraw załatwisz gadaniem.",
+      "+{m} Alchemy: stronger potions.": "+{m} do Alchemii: mocniejsze mikstury.", "+{m} Pickpocket.": "+{m} do Kradzieży.",
+      "+{m} Speechcraft: talk your way through more.": "+{m} do Retoryki: więcej spraw załatwisz gadaniem.",
     };
     const esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     const ENCH_PAT = Object.entries(ENCH_PL).map(([en, pl]) => [new RegExp("^" + esc(en).replace(/\\\{m\\\}/g, "(\\d+(?:\\.\\d+)?)") + "$"), (m) => pl.replace(/\{m\}/g, m[1] || "")]);

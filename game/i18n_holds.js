@@ -81,7 +81,7 @@
     "A hold that just changed hands is safe until the next week.": "Twierdza, która właśnie zmieniła właściciela, jest bezpieczna do następnego tygodnia.",
     "Not in a clan?": "Nie masz klanu?", "You only notice it in the shops.": "Zauważysz to tylko w sklepach.",
     "Town pages and the Holds screen show who rules, who the Jarl is and what tax you pay.": "Strony miast i ekran Twierdz pokazują, kto rządzi, kto jest jarlem i jaki podatek płacisz.",
-    "New perks: Fair Dues and Jarl's Favour (Speechcraft), and Hold Warden (Etiquette).": "Nowe atuty: Uczciwa danina i Łaska jarla (Elokwencja) oraz Strażnik twierdzy (Etykieta).",
+    "New perks: Fair Dues and Jarl's Favour (Speechcraft), and Hold Warden (Etiquette).": "Nowe atuty: Uczciwa danina i Łaska jarla (Retoryka) oraz Strażnik twierdzy (Etykieta).",
   };
   for (const [k, v] of Object.entries(PL)) if (!(k in I18N_STORY.ex)) I18N_STORY.ex[k] = v;
   I18N_STORY.pats.push(

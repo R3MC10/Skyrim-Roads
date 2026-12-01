@@ -3,10 +3,23 @@
    one-time "What's new" popup keys on. */
 const PATCHNOTES = (() => {
   const LIST = [
-    { id: "b406-bugbtn", build: 406, date: "1 Dec 2026", title: "A bug button on every screen", items: [
+    { id: "b408-bugbtn", build: 408, date: "1 Dec 2026", title: "A bug button on every screen", items: [
       "A small round button with a beetle now sits on the edge of every screen. Tap it to report a bug right where it happened; the report already knows which screen you were on.",
       "Drag it anywhere you like and it sticks to the nearest side. It stays there next time, even after turning your phone.",
       "Hold it for a small menu: Report a bug, Move to corner or Hide button. Hidden? Settings → Help → Bug report button brings it back, and the pause menu can still report a problem.",
+    ] },
+    { id: "b407-plnames", build: 407, date: "1 Dec 2026", title: "Polish: real Skyrim names", items: [
+      "In Polish, towns, holds, dungeons and landmarks now use the official Polish Skyrim names: Biała Grań, Samotnia, Wichrowy Tron, Rzeczna Puszcza, Markart, Falkret, Kurhan pod Urwiskiem and the rest.",
+      "Items, weapons, armour, ingredients, foes, perks, spells and shouts have Polish names too, also the official ones where Skyrim has them.",
+      "Skills use the official names (Kradzież, Retoryka, Skradanie, Przywracanie) everywhere, and Jarls and stewards are \"of\" their hold the Polish way: Zarządca Białej Grani.",
+    ] },
+    { id: "b406-plhelp", build: 406, date: "1 Dec 2026", title: "Polish: help, tips and patch notes", items: [
+      "In Polish, every patch note is now in Polish too, from the very first day up to today, along with Coming next.",
+      "The new-player guide and its questions, the \"What to do next\" ideas, first-time tips, skill pages, tooltips, spell tome notes, the Today card and phone reminders, Settings → Performance and PC update messages speak Polish, with the right endings for 1, 3 or 5 of something.",
+    ] },
+    { id: "b405-fightrng", build: 405, date: "1 Dec 2026", title: "Fights don't depend on the pictures", items: [
+      "Sparks, blood, arrows, snow, screen shake and music used to borrow the same dice the fight rolls with. So how much your phone drew (screen size, quality, frame rate) could quietly change what an enemy did next, and party members' phones or a Retry could drift apart.",
+      "Now the pictures and sounds roll their own dice. A fight plays out the same whatever is on screen, and each fight's sparks and blood look the same every time you watch it.",
     ] },
     { id: "b404-pluisocial", build: 404, date: "1 Dec 2026", title: "Polish: menus, party and friends", items: [
       "In Polish, the menus, buttons, messages and empty screens now speak Polish: settings, backups, the update screen, character creation and the barber, your home and guild hall, the market stall and the Arena.",

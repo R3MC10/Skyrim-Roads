@@ -6007,7 +6007,7 @@ html.pcmap.pc-full #side>.mn-sub button.on::after{display:none}   /* on a wide P
 .mgx .mgx-lock{fill:var(--mgc,#e2bb64);opacity:.8}.mgx .mgx-piece{stroke-width:6}
 @media (prefers-reduced-motion:reduce){.mgx .on,.mgx .mgx-glint{filter:none}.mgx .mgx-iris{transition:none}}
 /* [fightwarm] the fight being made ready (fightwarm.js): a quiet note, only when it takes a moment */
-.fscene[data-prep]{display:flex;align-items:center;justify-content:center}.fscene[data-prep]::after{content:"Preparing\2026";font:italic 13px/1.2 var(--serif,Georgia,serif);color:#cfc3a8;opacity:.75;letter-spacing:.04em;animation:fwprep 1.2s ease-in-out infinite alternate}@keyframes fwprep{from{opacity:.35}to{opacity:.8}}
+.fscene[data-prep]{display:flex;align-items:center;justify-content:center}.fscene[data-prep]::after{content:"Preparing\2026";font:italic 13px/1.2 var(--serif,Georgia,serif);color:#cfc3a8;opacity:.75;letter-spacing:.04em;animation:fwprep 1.2s ease-in-out infinite alternate}@keyframes fwprep{from{opacity:.35}to{opacity:.8}}html[lang=pl] .fscene[data-prep]::after{content:"Przygotowanie\2026"}
 /* Polish: longer words in the settings button rows (Automatycznie, Wysokie…) shrink and wrap instead of running into each other */
 html[lang=pl] .setrow>span{min-width:0}html[lang=pl] .setrow .seg{flex:0 1 auto;max-width:74%}html[lang=pl] .setrow .seg button{flex:1 1 auto;min-width:min-content;letter-spacing:.04em;padding-left:7px;padding-right:7px;white-space:normal;line-height:1.15}
 /* [foes-at-once] every foe on the field: whose turn it is, its own statuses, the ones still coming, area previews */
@@ -6047,6 +6047,8 @@ html.a11y-still .bugbtn{transition:none}html.a11y-still .bugbtn.bbdrag{transform
 .modal.bugrep.bbtop{z-index:9995}
 .brsheet .brctx{font-size:12px;margin:8px 0 0;color:var(--gold,#d8b65e)}
 </style>
+<script src="vrand.js"></script>
+<script src="arttodo.js"></script>
 <script src="gameicons.js"></script>
 <script src="pausemenu.js"></script>
 <script src="bugreport.js"></script>
@@ -6354,6 +6356,7 @@ html.a11y-still .bugbtn{transition:none}html.a11y-still .bugbtn.bbdrag{transform
 <script src="i18n_dawnguard.js"></script>
 <script src="i18n_sides.js"></script>
 <script src="i18n_treasurex.js"></script>
+<script src="i18n_fightrng.js"></script>
 <script src="i18n_dwemer.js"></script>
 <script src="i18n_leghunt.js"></script>
 <script src="i18n_areaui.js"></script>
@@ -6532,13 +6535,6 @@ html.a11y-still .bugbtn{transition:none}html.a11y-still .bugbtn.bbdrag{transform
 <script src="i18n_foesatonce.js"></script>
 <script src="i18n_fightlayout.js"></script>
 <script src="i18n_glossary.js"></script>
-<script src="i18n_names_items.js"></script>
-<script src="i18n_names_foes.js"></script>
-<script src="i18n_names_places.js"></script>
-<script src="i18n_names_npcs.js"></script>
-<script src="i18n_names_perks.js"></script>
-<script src="i18n_names_spells.js"></script>
-<script src="i18n_names_misc.js"></script>
 <script src="i18n_help.js"></script>
 <script src="i18n_patchnotes_pl.js"></script>
 <script src="i18n_places.js"></script>
@@ -6552,6 +6548,13 @@ html.a11y-still .bugbtn{transition:none}html.a11y-still .bugbtn.bbdrag{transform
 <script src="i18n_dialogue.js"></script>
 <script src="i18n_fightlog.js"></script>
 <script src="i18n.js"></script>
+<script src="i18n_names_items.js"></script>
+<script src="i18n_names_foes.js"></script>
+<script src="i18n_names_places.js"></script>
+<script src="i18n_names_npcs.js"></script>
+<script src="i18n_names_perks.js"></script>
+<script src="i18n_names_spells.js"></script>
+<script src="i18n_names_misc.js"></script>
 <script src="invqol.js"></script>
 <script src="fastqol.js"></script>
 <script src="overlays.js"></script>

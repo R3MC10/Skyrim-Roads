@@ -36,6 +36,11 @@ const BUGBTN = (() => {
     <path d="M16 10.2c-4.2 0-6.6 3.2-6.6 8.2 0 4.8 2.8 8 6.6 8s6.6-3.2 6.6-8c0-5-2.4-8.2-6.6-8.2z"/>
     <path d="M16 10.4v15.8"/><path d="M9.6 15.2l-3.6-1.6M9.4 19.4H5.4M10.2 23.4l-3.4 2.2M22.4 15.2l3.6-1.6M22.6 19.4h4M21.8 23.4l3.4 2.2"/></g>
     <g fill="currentColor" opacity=".55"><circle cx="13.2" cy="15.4" r="1.1"/><circle cx="18.8" cy="18.2" r="1"/><circle cx="13.6" cy="21.6" r=".9"/></g></svg>`;
+  if (typeof ARTTODO !== "undefined") ARTTODO.add("ui-bugbtn", {
+    size: "96×96", file: "ui-bugbtn.webp",
+    what: "Round button icon: a small hand-drawn beetle in gold ink on dark smoked glass, transparent background",
+    where: "bugbtn.js (floating Report a bug button on every screen; drawn as an SVG for now)",
+  });
   let el = null, menu = null, mo = null, raf = 0;
   const vw = () => (typeof window !== "undefined" ? window.innerWidth || 360 : 360);
   const vh = () => (typeof window !== "undefined" ? window.innerHeight || 800 : 800);
