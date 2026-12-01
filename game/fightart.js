@@ -1876,7 +1876,7 @@ x - 0.5, y - 0.5, bw + 1, bh + 1);
     }
     /* [OURS] a finished scene with a painted backdrop keeps its torches flickering and banners moving (12 frames a second,
        only the newest two scenes, only while on screen); with reduced motion it just redraws once the pictures arrive */
-    let idleT = 0, idleDrawn = false, seen = true, seenIO = null;
+    let idleT = 0, idleDrawn = false, idleOk = false, seen = true, seenIO = null;
     try { (seenIO = new IntersectionObserver((es) => { seen = es[es.length - 1].isIntersecting; })).observe(cv); } catch { /* old browsers: always drawn */ }
     function idleArt() {
       const bs = !!rec.art && typeof BSCENE !== "undefined", rigLive = !!RIG && !rm && (phase === "idle" || !won);   // [OURS] a standing foe keeps breathing (or gloating) between turns
@@ -1888,9 +1888,13 @@ x - 0.5, y - 0.5, bw + 1, bh + 1);
         // [perf] a scene scrolled away or covered by a closed panel is not redrawn (it checks again a few times a second)
         if (!seen) { idleT = setTimeout(tick, 300); return; }
         if (HELD()) { idleT = -1; FIGHTHOLD.onRelease(() => { if (idleT === -1) idleT = IDLE.has(tick) ? setTimeout(tick, 16) : 0; }); return; }   // [mgfps] a minigame is up: the picture holds (breathing, torches) until it closes
-        if (!MANUAL && !(typeof document !== "undefined" && document.hidden) && ok && (!rm || !idleDrawn)) { draw(performance.now()); idleDrawn = true; }
-        if ((!bs || (ok && (rm || !BSCENE.animated(rec.art))) || (!ok && BSCENE.failed(rec.art))) && !rigLive) { IDLE.delete(tick); return; }
-        idleT = setTimeout(tick, ok ? (rigLive ? (typeof PERFMODE !== "undefined" ? PERFMODE.gap(50) : 50) : 83) : 300);   // Battery saver (player's choice) slows it a little
+        // [fight-stuck] the fighters keep breathing even while the painted backdrop is still on its way (or never comes:
+        // pictures off, a slow phone, a file that failed): draw() shows the drawn backdrop meanwhile. Before, nothing was
+        // drawn until every picture of the scene had arrived, so the whole fight sat frozen ("time stops").
+        const gone = bs && !ok && BSCENE.failed(rec.art);
+        if (!MANUAL && !(typeof document !== "undefined" && document.hidden) && (rigLive || ok || gone) && (!rm || !idleDrawn || (ok && !idleOk))) { draw(performance.now()); idleDrawn = true; if (ok) idleOk = true; }
+        if ((!bs || (ok && (rm || !BSCENE.animated(rec.art))) || gone) && !rigLive) { IDLE.delete(tick); return; }
+        idleT = setTimeout(tick, rigLive ? (typeof PERFMODE !== "undefined" ? PERFMODE.gap(50) : 50) : ok ? 83 : 300);   // Battery saver (player's choice) slows it a little
       };
       IDLE.add(tick); while (IDLE.size > 2) IDLE.delete(IDLE.values().next().value);
       idleT = setTimeout(tick, 83);
