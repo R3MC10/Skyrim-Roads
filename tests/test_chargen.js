@@ -17,7 +17,7 @@ let n = 0; const ok = (c, m) => { n++; if (!c) throw new Error("FAIL " + m); };
 ok(typeof APPEAR === "object" && typeof RACEFX === "object" && typeof CHARGEN === "object", "modules load");
 const races = Object.keys(D.RACES);
 ok(races.length === 10 && races.every((r) => APPEAR.RACES.includes(r)), "all 10 races in APPEAR");
-ok(CHARGEN.TABS.map((t) => t[0]).join() === "race,body,head,face,hair,marks,start", "tabs " + CHARGEN.TABS.join());
+ok(CHARGEN.TABS.map((t) => t[0]).join() === "race,body,head,face,hair,marks,origin,calling,start", "tabs " + CHARGEN.TABS.join());
 
 // every race: a random look per sex normalises, is stable, draws in the rig and front view
 let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
