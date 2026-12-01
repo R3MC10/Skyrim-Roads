@@ -179,6 +179,7 @@ const SKILLUP = (() => {
     const tip = document.querySelector(".obtip"), tr = tip && tip.getClientRects().length ? tip.getBoundingClientRect() : null;   // a first-hour tip sits at the top: go under it
     if (tr && tr.bottom > p.top && tr.top < p.top + el.offsetHeight) p.top = Math.round(tr.bottom + 6);
     el.style.left = p.left + "px"; el.style.width = p.width + "px"; el.style.top = p.top + "px";
+    el.classList.toggle("solid", covered || !(o.m && o.m.bottom > p.top + 60));   // [qa1] over a screen of text (no map behind): a solid plate, not a fade
     return covered ? 0 : el.offsetHeight + 6;
   }
 

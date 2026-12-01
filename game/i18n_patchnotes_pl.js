@@ -7,6 +7,13 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b424-qanewplayer": ["Płynniejsza pierwsza godzina",
+      "Czas podróży w samouczku zgadza się teraz z paskiem drogi, a przegrana z pierwszym bandytą mówi to wprost.",
+      "Wrogowie walczą tak, jak pokazuje ich karta (łucznik strzela, mag rzuca czary).",
+      "Śledzenie zadania pokazuje krótki nagłówek; dłuższe wyjaśnienie trafia do małej notki zamiast zasłaniać ekran.",
+      "Ekrany miejsc pokazują datę jak górny pasek, a wiadomości nie zasłaniają już nazwy miejsca. Notki o wzroście umiejętności mają pełne tło, więc dobrze je widać na każdym ekranie.",
+      "Dzienny towar na targu zmienia się o północy w grze, a nie przed południem.",
+      "Zadanie otwierające jest w Dzienniku pod Głównym zadaniem, a podpowiedzi menu są czytelne na pergaminie Dziennika."],
     "b423-qamid": ["Drobne poprawki w Ustawieniach",
       "Zmiana języka wraca teraz do Ustawień w twojej grze, a nie do ekranu tytułowego.",
       "Przyciski języka mają własny wiersz, więc polskie napisy już się nie ściskają."],

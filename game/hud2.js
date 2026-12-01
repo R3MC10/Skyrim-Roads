@@ -155,6 +155,7 @@ const HUD2 = (() => {
       }
       else if (m.right > 0) { left = Math.max(8, m.left + 8); width = Math.max(180, Math.min(440, m.width - 16)); }
     }
+    { const lh = $(".ls-head"); if (!tw && shown(lh)) { const r = lh.getBoundingClientRect(); if (r.bottom > top && r.bottom < innerHeight * 0.5) top = r.bottom + 6; } }   // [qa1] a place's scene: messages under its name and line, not over them
     if (typeof SKILLUP !== "undefined") top += SKILLUP.dock({ top, m: onMap || (m && m.right > 0) ? m : null, st, tw }) || 0;   // skillup.js: the skill-up toast takes the top of the lane
     // a window is open (Hold status, a shop...): only the newest message, in the free room above the window (or below it), never over its title
     const sh = tw ? null : typeof OVERLAYS !== "undefined" ? OVERLAYS.sheet() : document.querySelector("#modal .sheet"), inModal = shown(sh);   // overlays.js: a window or a result card

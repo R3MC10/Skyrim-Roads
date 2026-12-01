@@ -4620,6 +4620,7 @@ html.pcmap.wg-open .mapbtns{right:426px}
 #nfhbtn svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 #hudlane.inmodal #nfhbtn,body.tw-on #nfhbtn,body.tw-char #nfhbtn{display:none}
 #hudlane{padding-right:42px;box-sizing:border-box}
+#skillup.solid .su-in{background:rgba(8,9,11,.94);box-shadow:0 4px 14px rgba(0,0,0,.5);border-radius:6px}
 body.nf-p0 #pbanners,body.nf-p0 #skillup,body.nf-p0 #lvln,body.nf-p0 #hudlog{visibility:hidden}
 #nfhist{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}
 #nfhist .nf-sheet{width:min(560px,100%);max-height:min(78vh,640px);display:flex;flex-direction:column;background:var(--tex,#16181b) #16181b;border:1px solid rgba(226,187,100,.35);border-bottom:0;border-radius:10px 10px 0 0;padding:12px 12px calc(12px + env(safe-area-inset-bottom));box-sizing:border-box;color:#f3ecdb}
@@ -6170,6 +6171,7 @@ html:has(body.locs-on){overflow:hidden}
 #side[data-tab=log] .mh-nb{color:#3a2a17;border-color:rgba(90,62,30,.55);background:rgba(255,255,255,.3)}
 .mh-hint{position:relative;margin:12px 2px 10px;padding:10px 12px 8px;border:1px solid rgba(226,187,100,.7);border-radius:4px;background:linear-gradient(180deg,#2a2416,#17140d);color:#f1e7cc;box-shadow:0 6px 18px rgba(0,0,0,.45)}
 .mh-hint p{margin:0 0 6px;font-size:14.5px;line-height:1.35}
+.mh-hint p,.mh-hint small,.mh-hint .linkbtn{color:#f1e7cc!important;text-shadow:none}   /* [qa1] the Journal's parchment colours its text dark: keep the hint readable */
 .mh-arrow{position:absolute;top:-8px;left:22px;width:14px;height:14px;transform:rotate(45deg);background:#2a2416;border-left:1px solid rgba(226,187,100,.7);border-top:1px solid rgba(226,187,100,.7)}
 .mh-hb{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .mh-hb small{color:#b9ad8c}

@@ -73,11 +73,14 @@ const ECON = (() => {
 
   // ---- today's market (same on every phone)
   function seeded(str) { let a = 7; for (const ch of String(str)) a = (a * 31 + ch.charCodeAt(0)) | 0; return () => { a = (a * 1103515245 + 12345) & 0x7fffffff; return a / 0x7fffffff; }; }
-  const dayOf = (t) => Math.floor(t / DAY);
+  /* [qa1] the market's day is the game's day (it turned over mid-morning before) */
+  const clk = (t) => (typeof G !== "undefined" && G.clock ? G.clock(t) : null);
+  const dayOf = (t) => { const c = clk(t); return c ? c.day : Math.floor(t / DAY); };
+  const dayEnds = (t) => { const c = clk(t); return c ? t + (24 - c.hour) * DAY / 24 : (Math.floor(t / DAY) + 1) * DAY; };
   function today(town, t = G.now()) {
     const r = seeded(town + "|" + dayOf(t)), short = CATS[Math.floor(r() * CATS.length)];
     let glut = CATS[Math.floor(r() * CATS.length)]; if (glut === short) glut = CATS[(CATS.indexOf(short) + 3) % CATS.length];
-    return { short, glut, ends: (dayOf(t) + 1) * DAY };
+    return { short, glut, ends: dayEnds(t) };
   }
 
   // ---- caravans bring goods

@@ -3,6 +3,14 @@
    one-time "What's new" popup keys on. */
 const PATCHNOTES = (() => {
   const LIST = [
+    { id: "b424-qanewplayer", build: 424, date: "1 Dec 2026", title: "Smoother first hour", items: [
+      "The tutorial's travel time now matches the road band, and losing to the first bandit says so plainly.",
+      "Enemies fight in the style their card shows (an archer shoots, a mage casts).",
+      "Tracking a quest shows a short headline; the longer explanation goes into a small note instead of covering the screen.",
+      "Place screens show the date like the top bar, and messages no longer cover a place's name. Skill-up notes have a solid plate so they read over any screen.",
+      "The market's daily stock now changes at the game's midnight, not mid-morning.",
+      "The opening quest sits under Main quest in the Journal, and menu hints stay readable on the Journal's parchment.",
+    ] },
     { id: "b423-qamid", build: 423, date: "2 Dec 2026", title: "Small fixes in Settings", items: [
       "Switching the language now brings you back to Settings in your game, not to the title screen.",
       "The language buttons sit on their own row, so the Polish labels no longer squeeze together.",
