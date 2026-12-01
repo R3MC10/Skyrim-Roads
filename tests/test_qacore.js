@@ -29,7 +29,7 @@ const c = { console, Math, Date, JSON, Object, Array, Set, Map, Number, String, 
   localStorage: { getItem: () => JSON.stringify({ lang: "pl" }), setItem() {}, removeItem() {} } };
 vm.createContext(c);
 ok(html.indexOf('src="i18n_qacore.js"') > 0 && html.indexOf('src="i18n_qacore.js"') < html.indexOf('src="i18n.js"'), "i18n_qacore.js loads before i18n.js");
-for (const f of ["i18n_qacore.js", "i18n.js"]) vm.runInContext(fs.readFileSync(W + f, "utf8").replace(/^const (\w+) =/m, "var $1 ="), c);
+for (const f of ["i18n_qacore.js", "i18n_glossary.js", "i18n.js", "i18n_names_items.js", "i18n_names_places.js"]) vm.runInContext(fs.readFileSync(W + f, "utf8").replace(/^const (\w+) =/m, "var $1 ="), c);
 vm.runInContext("I18N.add(I18N_QACORE.tpl)", c);
 ok(!ui.includes("const TUT = [") && !ui.includes("TAB_TIPS"), "the old first-trip card and tab tips are gone (first30.js took over)");
 const ob = src("onboard.js"), tipsAt = ob.indexOf("const TIPS = ["), tips = ob.slice(tipsAt, ob.indexOf("];", tipsAt));
