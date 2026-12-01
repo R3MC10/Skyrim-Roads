@@ -36,7 +36,7 @@ const want = {
   CLEARED: "OCZYSZCZONE", "Hits 4": "Trafienia: 4", "Swings left 2": "Zostało zamachów: 2", "Wrong guesses left: 3": "Pomyłki do wykorzystania: 3",
   "Found 2/5": "Znaleziono 2/5", "Picks left: 7": "Wytrychy: 7", "Now: Left": "Teraz: w lewo", Aim: "Celuj", "Sea of Ghosts": "Morze Duchów",
   "TO WINDHELM \uE12F": "DO WINDHELMU \uE12F", "Khajiit market": "Targ Khajiitów",
-  // fight log
+  // fight log (wording from the fight-log batch, i18n_fightlog.js: "zadaje N obrażeń", "pudłuje")
   "Raises guard": "Unosisz gardę", "Skeever hits 2": "Skeever zadaje 2 obrażenia", "Giant hits 14 (blocked 49%)": "Olbrzym zadaje 14 obrażeń (zablokowano 49%)",
   "Mudcrab misses": "Błotny krab pudłuje", "Power attack, staggers: 18": "Potężny atak, ogłusza: 18", "Sneak attack ×2: 4": "Atak z ukrycia ×2: 4",
   "Drinks Potion of Minor Healing": "Pijesz: Słaba mikstura zdrowia", "Thalmor patrol is staggered": "Patrol Thalmoru traci równowagę",

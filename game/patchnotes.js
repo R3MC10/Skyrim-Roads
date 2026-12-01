@@ -3,6 +3,12 @@
    one-time "What's new" popup keys on. */
 const PATCHNOTES = (() => {
   const LIST = [
+    { id: "b421-plsweep", build: 421, date: "1 Dec 2026", title: "Polish everywhere", items: [
+      "The last bits of English in the Polish game are gone: inn and shop names, houses, mines, townsfolk with titles (Erik Pogromca), the clock in the town header, the Jarl line of every city, and the world events list (\"za 3 dni\").",
+      "Names with a count or a note after them now translate too (\"Słaba mikstura zdrowia ×4\", \"Siekanina 0/3\", \"Futrzana tarcza (Zwykły)\"), and so do the big region names on the start map.",
+      "Toasts with two sentences no longer stop halfway (\"Mocno uderzasz. Broń jednoręczna: wzrost do 26\"). Gathering, the fight log summary, weather, the guide and deep expedition rules are in Polish too.",
+      "The English game stays fully English.",
+    ] },
     { id: "b420-introfix", build: 420, date: "1 Dec 2026", title: "A calmer escape", items: [
       "While you escape from Helgen, the \"New: …\" cards for unlocked menus wait. They show one by one after the world map opens, not over Torvar's lines.",
       "The road to Whiterun now starts with Torvar's parting words instead of someone you never met.",
