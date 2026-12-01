@@ -3,6 +3,10 @@
    one-time "What's new" popup keys on. */
 const PATCHNOTES = (() => {
   const LIST = [
+    { id: "b423-qamid", build: 423, date: "2 Dec 2026", title: "Small fixes in Settings", items: [
+      "Switching the language now brings you back to Settings in your game, not to the title screen.",
+      "The language buttons sit on their own row, so the Polish labels no longer squeeze together.",
+    ] },
     { id: "b422-fakeplay", build: 422, date: "1 Dec 2026", title: "A busier world", items: [
       "More travellers walk the roads now: they head from town to town, rest at the inns, run dungeons, trade at the market and chat in the world channel.",
       "Say hello, trade with them, ask them to travel with you, or answer when someone calls for help in chat. They remember how you treated them.",
