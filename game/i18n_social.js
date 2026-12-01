@@ -79,7 +79,7 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
   /* ---- pieces of lines glued around values (the audit checks each piece; full lines are patterns above) */
   Object.assign(I18N_EXTRA.words, {
     "catches your hand in their purse.": "łapie twoją rękę w swojej sakiewce.", "Into the party's loot pile:": "Na stos łupów drużyny:", "was stronger than you thought.": "był silniejszy, niż myślałeś.",
-    "You're now": "Jesteś teraz", "of the": "z:", "more invite": "zaproszenie więcej", "in \uE106 Social": "w \uE106 Społeczności", "in  Social": "w  Społeczności", "⚑ The party chose:": "⚑ Drużyna wybrała:",
+    "You're now": "Jesteś teraz", "more invite": "zaproszenie więcej", "in \uE106 Social": "w \uE106 Społeczności", "in  Social": "w  Społeczności", "⚑ The party chose:": "⚑ Drużyna wybrała:",
     "⚑ You fought beside": "⚑ Walczyłeś u boku:", Another: "Kolejny", "steps out of the dark!": "wychodzi z ciemności!", "Offer sent to": "Oferta wysłana do:",
     "Split with the party: you keep": "Podział z drużyną: zatrzymujesz", "Vote sent: you want": "Głos wysłany: chcesz",
   });

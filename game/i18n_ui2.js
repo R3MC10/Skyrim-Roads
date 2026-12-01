@@ -31,7 +31,7 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     Face: "Twarz", Hair: "Włosy", Brows: "Brwi", Race: "Rasa", Sex: "Płeć", Male: "Mężczyzna", Female: "Kobieta", Age: "Wiek", Height: "Wzrost", Build: "Budowa",
     "Eye colour": "Kolor oczu", "Face shape": "Kształt twarzy", "Hair colour": "Kolor włosów", Beard: "Broda", Mane: "Grzywa", "Mane colour": "Kolor grzywy",
     "Frill colour": "Kolor kryzy", "Horns and frills": "Rogi i kryzy", Fur: "Futro", Scales: "Łuski", Mouth: "Usta", Nose: "Nos", Scar: "Blizna", Tattoo: "Tatuaż",
-    Warpaint: "Barwy wojenne", "Paint colour": "Kolor barw", "Scars & Paint": "Blizny i barwy", Start: "Start", Previous: "Wstecz", Nameless: "Bezimienny",
+    Warpaint: "Barwy wojenne", "Paint colour": "Kolor barw", "Scars & Paint": "Blizny i barwy", Start: "Początek", "Porady na start": "Porady na start", "You hit hard.": "Mocno uderzasz.", Previous: "Wstecz", Nameless: "Bezimienny",
     "Turn left": "Obróć w lewo", "Turn right": "Obróć w prawo", "Keep as is": "Zostaw tak", "Starting gear": "Ekwipunek startowy", "Starting skills": "Umiejętności startowe",
     "Your gear": "Twój ekwipunek", "Born with": "Wrodzona zdolność", "Where you begin": "Gdzie zaczynasz", "No stone yet": "Jeszcze bez kamienia",
     "Choose one later on the road.": "Wybierzesz go później w drodze.", "Character creation": "Tworzenie postaci", "Create your character": "Stwórz postać",
@@ -375,6 +375,7 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     ["{g} gold", "{g} złota"], ["{g} gold, {items} · your fair share: {s} gold", "{g} złota, {items} · twoja uczciwa część: {s} złota"],
     ["{n} other players online", "{n} {n:pl:inny gracz|innych graczy|innych graczy} online"],
     ["Try again in {n} min", "Spróbuj ponownie za {n} min"], ["The same three goals hang in every town this week.", "W tym tygodniu w każdym mieście wiszą te same trzy cele."], ["Progress counts wherever you are.", "Postęp liczy się, gdziekolwiek jesteś."],
+    ["Here in {place}:", "Tutaj, w: {place}:"], ["You arrive in {place}.", "Docierasz do: {place}."], ["You found {n} gold.", "Znalazłeś {n} złota."],
     ["Copy this code somewhere safe.", "Skopiuj ten kod w bezpieczne miejsce."],
   ];
   if (typeof I18N_STORY !== "undefined") I18N_STORY.pats.push(...P);

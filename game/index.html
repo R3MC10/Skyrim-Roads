@@ -6008,6 +6008,8 @@ html.pcmap.pc-full #side>.mn-sub button.on::after{display:none}   /* on a wide P
 @media (prefers-reduced-motion:reduce){.mgx .on,.mgx .mgx-glint{filter:none}.mgx .mgx-iris{transition:none}}
 /* [fightwarm] the fight being made ready (fightwarm.js): a quiet note, only when it takes a moment */
 .fscene[data-prep]{display:flex;align-items:center;justify-content:center}.fscene[data-prep]::after{content:"Preparing\2026";font:italic 13px/1.2 var(--serif,Georgia,serif);color:#cfc3a8;opacity:.75;letter-spacing:.04em;animation:fwprep 1.2s ease-in-out infinite alternate}@keyframes fwprep{from{opacity:.35}to{opacity:.8}}
+/* Polish: longer words in the settings button rows (Automatycznie, Wysokie…) shrink and wrap instead of running into each other */
+html[lang=pl] .setrow>span{min-width:0}html[lang=pl] .setrow .seg{flex:0 1 auto;max-width:74%}html[lang=pl] .setrow .seg button{flex:1 1 auto;min-width:min-content;letter-spacing:.04em;padding-left:7px;padding-right:7px;white-space:normal;line-height:1.15}
 </style>
 <script src="gameicons.js"></script>
 <script src="pausemenu.js"></script>
