@@ -13,7 +13,7 @@ var I18N_CHARGEN = {
     "Change your look for free. Your race, name and stone stay as they are.": "Zmień wygląd za darmo. Rasa, imię i kamień zostają bez zmian.",
     Race: "Rasa", Body: "Ciało", Head: "Głowa", Face: "Twarz", Hair: "Włosy", "Scars & Paint": "Blizny i barwy", Start: "Start",
     Previous: "Poprzedni", Next: "Dalej", Back: "Wstecz", Randomise: "Losuj", Undo: "Cofnij", Cancel: "Anuluj", Done: "Gotowe", "Done · {g} gold": "Gotowe · {g} zł",
-    "Turn left": "Obróć w lewo", "Turn right": "Obróć w prawo", Pose: "Poza", Stand: "Stój", Walk: "Chód", Fight: "Walka", "Starting gear": "Ekwipunek startowy", "Your gear": "Twój ekwipunek",
+    "Turn left": "Obróć w lewo", "Turn right": "Obróć w prawo", Pose: "Poza", Stand: "Stój", Walk: "Chód", Fight: "Walka", "Starting gear": "Ekwipunek", "Your gear": "Twój ekwipunek",
     "Your character. Drag, or use the arrow keys, to turn; up and down zoom to the face.": "Twoja postać. Przeciągnij albo użyj strzałek, żeby ją obrócić; strzałki góra i dół przybliżają twarz.",
     Nameless: "Bezimienny", "In your starting gear": "W ekwipunku startowym",
     // race tab
@@ -158,7 +158,7 @@ I18N_EXTRA.pat.push(
 // [/remake]
 // [chargenbg3] Origin, Calling and Finish (chargen.js, chargen_origins.js)
 Object.assign(I18N_CHARGEN, {
-  "Origin": "Pochodzenie", "Calling": "Powołanie", "Finish": "Na koniec", "Skills": "Umiejętności", "Free perk": "Darmowy atut", "You start with": "Zaczynasz z",
+  "Nameless": "{g:Bezimienny|Bezimienna}", "Origin": "Pochodzenie", "Calling": "Powołanie", "Finish": "Na koniec", "Skills": "Umiejętności", "Free perk": "Darmowy atut", "You start with": "Zaczynasz z",
   "gold": "złota", "Extra spell": "Dodatkowe zaklęcie", "Pick {n} skills": "Wybierz {n} umiejętności", "Begin in {p}": "Zacznij w: {p}", "Female": "Kobieta", "Male": "Mężczyzna",
   "Pick {n} skills for your Custom calling first.": "Najpierw wybierz {n} umiejętności dla własnego powołania.",
   "Where does your story start? Your past gives you skills, a few things in your pack and one free perk.":

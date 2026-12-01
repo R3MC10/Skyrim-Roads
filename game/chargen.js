@@ -171,6 +171,8 @@ const CHARGEN = (() => {
       ${st.o.startExtra ? st.o.startExtra() : ""}`;
   }
   // ---------------------------------------------------------------- [chargenbg3] Origin, Calling and the summary card
+  /* a town's Polish name: the names list once it has it, the official glossary name until then */
+  const placeL = (en) => { try { if (typeof I18N !== "undefined" && I18N.lang() === "pl") { const n = I18N.name("place", en, en); return n !== en ? n : (typeof I18N_GLOSSARY !== "undefined" && I18N_GLOSSARY.places?.[en]) || en; } } catch { /* English */ } return en; };
   const itemL = (id, en) => { try { if (typeof I18N !== "undefined" && I18N.name && I18N.lang() === "pl") return I18N.name("item", id, en); } catch { /* English */ } return en; };
   const spL = (id) => { const en = (D.SPELLS[id] || {}).name || id; try { if (typeof I18N !== "undefined" && I18N.name && I18N.lang() === "pl") return I18N.name("spell", id, en); } catch { /* English */ } return en; };
   const skL = (k) => { try { if (typeof I18N !== "undefined" && I18N.name && I18N.lang() === "pl") return I18N.name("skill", k, k); } catch { /* English */ } return k; };   // skill names: the game's own Polish set
@@ -192,7 +194,7 @@ const CHARGEN = (() => {
       <div class="cgocs cgcall" role="radiogroup" aria-label="${esc(L("Calling"))}">${CGORIGIN.CORDER.map((id) => `<button class="cgoc ${id === st.calling ? "on" : ""}" data-calling="${id}" role="radio" aria-checked="${id === st.calling}"><span class="cgci" aria-hidden="true">${C[id].icon}</span><b>${esc(L(C[id].name))}</b></button>`).join("")}</div>
       <div class="cgpick"><h3>${esc(L(cur.name))}</h3><p class="cgblurb">${esc(L(cur.desc))}</p>
         ${custom ? `<h4>${esc(L("Pick {n} skills", { n: CGORIGIN.CUSTOM_N }))} <span class="cgcount">${sk.length}/${CGORIGIN.CUSTOM_N}</span></h4>
-          <div class="cgskills">${D.ALL_SKILLS.map((k) => { const on = sk.includes(k); return `<button class="cgsk ${on ? "on" : ""}" data-sk="${esc(k)}" aria-pressed="${on}" ${!on && sk.length >= CGORIGIN.CUSTOM_N ? 'aria-disabled="true"' : ""}>${skIcon(k, 18)}<span>${esc(skL(k))}</span></button>`; }).join("")}</div>`
+          <div class="cgskills">${D.ALL_SKILLS.map((k) => { const on = sk.includes(k); return `<button class="cgsk ${on ? "on" : ""}" data-sk="${esc(k)}" aria-pressed="${on}">${skIcon(k, 18)}<span>${esc(skL(k))}</span></button>`; }).join("")}</div>`
         : `<h4>${esc(L("Skills"))}</h4><div class="rsk">${sk.map((k) => `<span class="rskill">${skIcon(k)}<b>+5</b> ${esc(skL(k))}</span>`).join("")}</div>`}
         ${(cur.spells || []).length ? `<h4>${esc(L("Extra spell"))}</h4><p>${cur.spells.map((x) => esc(spL(x))).join(", ")}</p>` : ""}</div>`;
   }
@@ -254,7 +256,7 @@ const CHARGEN = (() => {
             <button class="btn" data-cg="back" title="${esc(L("Back"))}"><span aria-hidden="true">‹</span> <span>${esc(L("Back"))}</span></button>
             <button class="btn" data-cg="next" title="${esc(L("Next"))}"><span>${esc(L("Next"))}</span> <span aria-hidden="true">›</span></button>
           </div>
-          ${create ? `<button class="btn pri cgbegin" id="begin">${esc(L("Begin in {p}", { p: typeof I18N !== "undefined" && I18N.name ? I18N.name("place", D.START_LOCATION, D.START_LOCATION) : D.START_LOCATION }))}</button>`
+          ${create ? `<button class="btn pri cgbegin" id="begin">${esc(L("Begin in {p}", { p: typeof I18N !== "undefined" && I18N.name ? placeL(D.START_LOCATION) : D.START_LOCATION }))}</button>`
             : remake ? `<div class="cgbar cgdone"><button class="btn" data-cg="keep">${esc(L("Keep as is"))}</button><button class="btn pri" data-cg="remade">${esc(L("Done"))}</button></div>`
             : `<div class="cgbar cgdone"><button class="btn" data-cg="cancel">${esc(L("Cancel"))}</button><button class="btn pri" data-cg="done">${esc(cost ? L("Done · {g} gold", { g: cost }) : L("Done"))}</button></div>`}
         </div>
@@ -303,7 +305,7 @@ const CHARGEN = (() => {
   function setTab(id, focus) {
     if (!tabs().some(([t]) => t === id)) return;
     st.tab = id;
-    if (st.zoomAuto) st.zoom = FACE_TABS.has(id) ? 1 : 0;   // [chargenbg3] the camera moves in on the face steps (until you press Face / Body yourself)
+    if (st.zoomAuto) st.zoom = FACE_TABS.has(id) ? 1 : 0;   // [chargenbg3] the camera moves in on the face steps; Face / Body changes it for the step you're on
     update();
     if (focus) st.root.querySelector(`#cgt-${id}`)?.focus();
     st.root.querySelector(".cgpanel").scrollTop = 0;
@@ -372,7 +374,7 @@ const CHARGEN = (() => {
     else { c.style.height = Math.round(a.height) + "px"; st.sceneVis = 1; R.classList.add("cg-stack"); }
   }
   function paintScene(force) {
-    const c = st.scene; if (!c || typeof CGSCENE === "undefined") return;
+    const c = st?.scene; if (!c || typeof CGSCENE === "undefined") return;
     const anim = motionOn(), now = performance.now();
     if (!force && (!anim || now - st.sceneT < 33)) return;   // 30 frames a second is plenty for fire and snow
     st.sceneT = now;
@@ -410,7 +412,7 @@ const CHARGEN = (() => {
       case "sex": return setSex(b.dataset.v);
       case "turnL": return turn(-0.7);
       case "turnR": return turn(0.7);
-      case "zoom": st.zoomAuto = false; return zoom();
+      case "zoom": return zoom();   // for this step; the next step picks its own camera again
       case "pose": st.pose = b.dataset.pose; return update();
       case "gear": st.gear = !st.gear; return update();
       case "rand": return randomise();
@@ -465,7 +467,7 @@ const CHARGEN = (() => {
   function mount(R) {
     st.root = R; st.scene = R.querySelector(".cgscene"); wire(R); update();
     if (!st.raf) st.raf = requestAnimationFrame(loop);
-    if (typeof ResizeObserver !== "undefined") { const ro = new ResizeObserver(() => { paint(true); paintScene(true); }); ro.observe(st.can); if (st.scene) ro.observe(st.scene); }
+    if (typeof ResizeObserver !== "undefined") { const ro = new ResizeObserver(() => { if (!st || st.root !== R) return ro.disconnect(); paint(true); paintScene(true); }); ro.observe(st.can); if (st.scene) ro.observe(st.scene); }
   }
 
   // ---------------------------------------------------------------- the two ways in
