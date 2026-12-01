@@ -107,6 +107,7 @@ const COMBAT2 = (() => {
       const el = document.getElementById("tbf");
       if (!el || !bd.isConnected) { clearInterval(bdT); return; }
       if (document.hidden) return;
+      if (typeof FIGHTHOLD !== "undefined" && FIGHTHOLD.held()) return;   // [mgfps] the scene is holding still under a minigame: same picture
       const cv = el.querySelector(".tbscene .fscene canvas"); if (!cv || !cv.width) return;
       // [perf] blurred, darkened and saturated once here, at a quarter of its size on screen (the screen stretches it):
       // the same picture as the old CSS blur(24px) (within 3/255 per pixel), which the phone redid every single frame

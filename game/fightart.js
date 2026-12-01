@@ -733,7 +733,8 @@ const FIGHTART = (() => {
     }
     return sp;
   }
-  let MANUAL = false; const LIVE = new Set(), CAMS = new Set();   // CAMS: [fightcam] finished scenes whose camera tests step by hand
+  let MANUAL = false; const LIVE = new Set(), CAMS = new Set();
+  const HELD = () => !MANUAL && typeof FIGHTHOLD !== "undefined" && FIGHTHOLD.held();   // [mgfps] a fight minigame covers the scene   // CAMS: [fightcam] finished scenes whose camera tests step by hand
   const PERF = new Float32Array(2000); let perfN = 0;
   const prefs = () => { try { return JSON.parse(localStorage.getItem("rotn_prefs") || "{}"); } catch { return {}; } };
   const setPref = (k, v) => { try { const p = prefs(); p[k] = v; localStorage.setItem("rotn_prefs", JSON.stringify(p)); } catch { /* private mode */ } };
@@ -988,6 +989,7 @@ const FIGHTART = (() => {
     };
     function camLoop(now) {
       camRaf = 0; if (!cv.isConnected || !done || !camMine() || MANUAL) return;
+      if (HELD()) { FIGHTHOLD.onRelease(camWake); return; }   // [mgfps] a minigame is up: the camera waits where it is
       cam.tick(Math.min(50, Math.max(0, now - camLast))); camLast = now; draw(now);
       if (cam.active() && !cam.still) camRaf = requestAnimationFrame(camLoop);
     }
@@ -1865,6 +1867,7 @@ x - 0.5, y - 0.5, bw + 1, bh + 1);
     function frame(now) {
       if (!cv.isConnected) { cancelAnimationFrame(raf); LIVE.delete(runner); return; }
       if (minGap && now - lastNow < minGap) { raf = requestAnimationFrame(frame); return; }
+      if (HELD()) { raf = 0; FIGHTHOLD.onRelease(() => { if (!raf && !done && cv.isConnected) { lastNow = performance.now(); raf = requestAnimationFrame(frame); } }); return; }   // [mgfps] a minigame is up: keep this picture, pick up from here
       if (!MANUAL) { const dt = Math.min(0.05, Math.max(0, (now - lastNow) / 1000)); update(dt); draw(now); }
       lastNow = now;
       if (!done) raf = requestAnimationFrame(frame); else { LIVE.delete(runner); idleArt(); if (cam && cam.active()) camWake(); }   // [fightcam] a move still easing out finishes on its own
@@ -1882,6 +1885,7 @@ x - 0.5, y - 0.5, bw + 1, bh + 1);
         const ok = bs ? !!BSCENE.ready(rec.art) : true;
         // [perf] a scene scrolled away or covered by a closed panel is not redrawn (it checks again a few times a second)
         if (!seen) { idleT = setTimeout(tick, 300); return; }
+        if (HELD()) { idleT = -1; FIGHTHOLD.onRelease(() => { if (idleT === -1) idleT = IDLE.has(tick) ? setTimeout(tick, 16) : 0; }); return; }   // [mgfps] a minigame is up: the picture holds (breathing, torches) until it closes
         if (!MANUAL && !(typeof document !== "undefined" && document.hidden) && ok && (!rm || !idleDrawn)) { draw(performance.now()); idleDrawn = true; }
         if ((!bs || (ok && (rm || !BSCENE.animated(rec.art))) || (!ok && BSCENE.failed(rec.art))) && !rigLive) { IDLE.delete(tick); return; }
         idleT = setTimeout(tick, ok ? (rigLive ? (typeof PERFMODE !== "undefined" ? PERFMODE.gap(50) : 50) : 83) : 300);   // Battery saver (player's choice) slows it a little

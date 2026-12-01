@@ -78,6 +78,7 @@ const DUNFX = (() => {
   }
   function tick(now) {
     raf = 0;
+    if (typeof FIGHTHOLD !== "undefined" && FIGHTHOLD.held()) { last = 0; FIGHTHOLD.onRelease(go); return; }   // [mgfps] a fight minigame is up: the dust and embers hold
     const dt = Math.min(0.05, last ? (now - last) / 1000 : 0.016); last = now;
     for (const L of live) {
       if (!L.cv.isConnected) { live.delete(L); continue; }
