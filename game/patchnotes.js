@@ -3,6 +3,29 @@
    one-time "What's new" popup keys on. */
 const PATCHNOTES = (() => {
   const LIST = [
+    { id: "b411-intro", build: 411, date: "1 Dec 2026", title: "A new start: escape from Helgen", items: [
+      "New characters now begin with a short story: a cart on a cold road, a dragon over Helgen, then darkness. Tap to go faster or skip it.",
+      "You wake up in a cell under Helgen keep, in prisoner rags. Torvar, another prisoner, gets you out room by room and fights beside you.",
+      "Your gear isn't on you any more: you find it on the way. Your weapon is on a rack, your armour in a chest, the rest in a satchel by the exit.",
+      "Each room teaches one thing: your first fight (watch the sign over the enemy's head), wearing your gear, sneaking past a guard, picking a lock, an old Nord pillar puzzle, your first spell (Flames), a fight against two at once, and the Journal.",
+      "Step outside and the whole map of Skyrim opens up. Your next goal: warn the Jarl of Whiterun about the dragon.",
+      "Your progress is saved in every room. Played it before? Tick \"Skip the escape\" when you make a new character, or tap Skip the escape any time.",
+    ] },
+    { id: "b410-chargenbg3", build: 410, date: "1 Dec 2026", title: "New character creation, Baldur's Gate 3 style", items: [
+      "Making a hero now happens in a painted place that fills the whole screen: Helgen burning at dusk, a misty pine forest, a snowy fort gate, the College of Winterhold under the aurora, Riften's canals at night, a Dawnstar mine, a warm inn or the Temple of Kynareth. Fire flickers, snow and embers drift, and the scene shifts a little as you turn your hero.",
+      "New step: Origin. Pick where your story starts: Prisoner from Helgen, Hunter of the pines, Legion deserter, Stormcloak veteran, College apprentice, Riften cutpurse, Dawnstar miner, Wandering bard or Temple acolyte. Each gives +5 to two skills, its own starting gold, a few things in your pack and one free starting perk, and the place behind you changes to match.",
+      "New step: Calling. Warrior, Mage, Battlemage, Thief or Ranger add +5 to three skills, set your fight plan and change what you wear (robes for a Mage, a bow for a Ranger). Or pick Custom and choose any three skills yourself.",
+      "The last step, Finish, shows a summary card: your name, race, origin, calling, best skills, gold and free perk. Your hero in the preview wears the gear you'll really start with.",
+      "The camera moves in on your face on the Head, Face, Hair and Scars steps, like in Baldur's Gate 3. Randomise on the Origin or Calling step picks one of those for you.",
+      "Fixes: the pose buttons no longer cover the face close-up, the Begin button and \"Nameless\" are in Polish (with the right ending for a woman), and closing the screen while it resized could throw an error.",
+      "Every new hero now starts as a prisoner, in rags and with nothing in their hands, like in Skyrim. The gold and gear from your origin and calling come back to you soon: the first time you reach another place or trouble finds you on the road, and you're wearing your gear again right away.",
+      "Quick start: in a hurry? On the first step pick one of eight ready-made heroes (Nord warrior, Breton mage, Khajiit thief and more), give them a name and go.",
+    ] },
+    { id: "b408-bugbtn", build: 408, date: "1 Dec 2026", title: "A bug button on every screen", items: [
+      "A small round button with a beetle now sits on the edge of every screen. Tap it to report a bug right where it happened; the report already knows which screen you were on.",
+      "Drag it anywhere you like and it sticks to the nearest side. It stays there next time, even after turning your phone.",
+      "Hold it for a small menu: Report a bug, Move to corner or Hide button. Hidden? Settings → Help → Bug report button brings it back, and the pause menu can still report a problem.",
+    ] },
     { id: "b407-plnames", build: 407, date: "1 Dec 2026", title: "Polish: real Skyrim names", items: [
       "In Polish, towns, holds, dungeons and landmarks now use the official Polish Skyrim names: Biała Grań, Samotnia, Wichrowy Tron, Rzeczna Puszcza, Markart, Falkret, Kurhan pod Urwiskiem and the rest.",
       "Items, weapons, armour, ingredients, foes, perks, spells and shouts have Polish names too, also the official ones where Skyrim has them.",

@@ -11,7 +11,7 @@ const store = {};
 const c = { process: { env: process.env }, console, Math, Date, JSON, Float64Array, Float32Array, Uint8Array, Int32Array, Uint16Array, Int16Array, Object, Array, Set, Map, Proxy, Number, String, structuredClone,
   localStorage: { getItem: (k) => store[k] ?? null, setItem: (k, v) => (store[k] = String(v)), removeItem: (k) => delete store[k] } };
 vm.createContext(c);
-for (const f of ["vrand.js", "arttodo.js", "data.js", "world.js", "terrain.js", "formulas.js", "perks.js", "perkfx.js", "shieldfx.js", "foegroups.js", "legendary.js", "levelup.js", "powers.js", "engine.js", "foecap.js", "stacks.js", "events.js", "dungeons.js", "towns.js", "wevents.js", "weatherfx.js", "enchanting.js", "quests.js", "first30.js", "introart.js", "intro.js", "horses.js", "tomes.js", "magic.js", "spellbook.js", "mp.js", "combatai.js", "initiative.js", "foefield.js", "foeroles.js", "tbfight.js", "foekit.js", "fightread.js", "foeintent.js"])
+for (const f of ["vrand.js", "arttodo.js", "data.js", "world.js", "terrain.js", "formulas.js", "perks.js", "perkfx.js", "shieldfx.js", "foegroups.js", "legendary.js", "levelup.js", "powers.js", "engine.js", "foecap.js", "stacks.js", "events.js", "dungeons.js", "towns.js", "wevents.js", "weatherfx.js", "enchanting.js", "quests.js", "first30.js", "chargen_origins.js", "introart.js", "intro.js", "horses.js", "tomes.js", "magic.js", "spellbook.js", "mp.js", "combatai.js", "initiative.js", "foefield.js", "foeroles.js", "tbfight.js", "foekit.js", "fightread.js", "foeintent.js"])
   if (fs.existsSync(W + f)) vm.runInContext(fs.readFileSync(W + f, "utf8").replace(/^(?:const|let) (\w+) =/m, "var $1 ="), c);
 vm.runInContext(`
 let fails = 0, n = 0; const ok = (c, m) => { n++; if (!c) { fails++; console.log("FAIL", m); } };
@@ -101,6 +101,25 @@ ok(k.intro.skipped, "remembered as skipped");
 const m = fresh(); m.inv = m.inv.filter((r) => D.ITEMS[r.item].slot !== "weapon"); delete eq(m).weapon;
 I.begin(m); I.mark(m, "wake"); I.advance(m); I.loot(m, "weapons");
 ok(m.inv.some((r) => r.item === "iron_dagger"), "no weapon in the kit: an iron dagger on the rack");
+
+// ---------------------------------------------------------------- after character creation: prison (chargen_origins.js) then the cell
+if (typeof CGORIGIN !== "undefined" && CGORIGIN.prison) {
+  const p = fresh("redguard");
+  try { CGORIGIN.apply(p, { origin: "legion", calling: "warrior" }); } catch (e) { /* older shape */ }
+  const kitItems = p.inv.filter((r) => r.item !== "prisoner_rags").map((r) => r.item).sort(), g0 = p.gold;
+  CGORIGIN.prison(p);
+  ok(p.startKit && G.equipment(p).chest.item === "prisoner_rags", "prison: rags, kit packed");
+  I.begin(p);
+  ok(!p.startKit && p.inv.filter((r) => r.item === "prisoner_rags").length === 1, "the cell takes the packed kit (one set of rags)");
+  ok(p.intro.done === false, "S.intro.done is false while the escape runs (campaign menus)");
+  I.mark(p, "wake"); I.advance(p); I.loot(p, "weapons"); I.wearOld(p, "weapons");
+  ok(!!p.loadouts[p.loadout].equipment.weapon, "the origin's weapon comes back from the rack, in hand");
+  I.finish(p);
+  const back = p.inv.filter((r) => r.item !== "prisoner_rags" && r.item !== "tome_flames" && r.item !== "iron_dagger").map((r) => r.item).sort();
+  ok(kitItems.every((it) => back.includes(it)), "every kit item is back: " + kitItems.join(","));
+  ok(p.gold === g0, "kit gold back");
+  ok(G.equipment(p).chest && G.equipment(p).chest.item !== "prisoner_rags" || !kitItems.some((it) => D.ITEMS[it].slot === "chest"), "armour worn at the end");
+}
 
 // ---------------------------------------------------------------- quest stages follow the rooms
 const q = fresh(); I.begin(q); I.mark(q, "wake"); I.advance(q); QUESTS.check(q);

@@ -98,10 +98,24 @@ const INTRO = (() => {
   /* the hero wakes in a cell: everything goes into the stash, rags on */
   function begin(s, t = now()) {
     if (!s || s.intro) return false;
-    const eq = { ...(lo(s).equipment || {}) };
-    s.intro = { beat: 0, t, stash: { rows: s.inv.slice(), eq, spells: (s.spells || []).slice(), gold: s.gold || 0 } };
-    s.inv = []; lo(s).equipment = {}; s.spells = []; s.gold = 0;
-    const id = G.give(s, "prisoner_rags"); G.equip(s, id);
+    /* chargen_origins.js already put the hero in rags (CGORIGIN.prison: s.startKit = { items, worn, gold }): the kit
+       becomes the stash, so the rooms hand it back instead of CGORIGIN.giveKit at the first town */
+    let rows = s.inv.filter((r) => r.item !== "prisoner_rags"), eq = {}, gold = s.gold || 0;
+    for (const [slot, id] of Object.entries(lo(s).equipment || {})) if (rows.some((r) => r.id === id)) eq[slot] = id;
+    if (s.startKit) {
+      const k = s.startKit; delete s.startKit;
+      for (const [item, qty] of k.items || []) {
+        if (!D.ITEMS[item]) continue;
+        const r = { id: s.nextInv++, item, qty: qty || 1, charge: D.ITEMS[item].enchant ? D.ITEMS[item].enchant.capacity : null };
+        rows.push(r);
+        for (const [slot, it] of Object.entries(k.worn || {})) if (it === item && !eq[slot]) eq[slot] = r.id;
+      }
+      gold += k.gold || 0;
+    }
+    s.intro = { beat: 0, t, done: false, stash: { rows, eq, spells: (s.spells || []).slice(), gold } };
+    s.inv = s.inv.filter((r) => r.item === "prisoner_rags"); lo(s).equipment = {}; s.spells = []; s.gold = 0;
+    const rag = s.inv.find((r) => r.item === "prisoner_rags");
+    const id = rag ? rag.id : G.give(s, "prisoner_rags"); lo(s).equipment.chest = id;
     if (typeof WORLD !== "undefined" && WORLD.places && WORLD.places.Helgen) {
       s.location = "Helgen"; [s.x, s.y] = WORLD.places.Helgen;
       if (Array.isArray(s.discovered) && !s.discovered.includes("Helgen")) s.discovered.push("Helgen");
@@ -188,6 +202,7 @@ const INTRO = (() => {
     let msg;
     if (D.ITEMS.tome_flames) { const id = G.give(s, "tome_flames"); msg = G.readTome(s, id); }
     if (!s.spells.includes("flames") && D.SPELLS && D.SPELLS.flames) s.spells.push("flames");
+    try { if (typeof FEATLOCK !== "undefined" && FEATLOCK.unlock) FEATLOCK.unlock(s, "magic"); } catch { /* campaign menus not here */ }   // the Magic menu opens with your first spell
     mark(s, "magic");
     return msg || "You learned Flames.";
   }
@@ -216,7 +231,7 @@ const INTRO = (() => {
   const skip = (s) => finish(s, { skipped: true });
 
   // ------------------------------------------------------------------ screen
-  let api = null, el = null, chip = null, watch = 0, busy = false, armedSkip = 0;
+  let api = null, el = null, chip = null, watch = 0, busy = false, armedSkip = 0, awayFor = "";
   const S = () => (api ? api.S() : null);
   const blocking = () => DOM && !!document.querySelector("#modal, #sky, .lockpick, #lockpick, .tbf, #tbf, #tbwatch, #lvlpick, .cg-over, #title, .mgame, .xgame");
   function portrait() { return typeof INTROART !== "undefined" ? INTROART.html("intro-guide", "ix-face", 160, 160) : ""; }
@@ -270,7 +285,8 @@ const INTRO = (() => {
     if (typeof INTROART !== "undefined") INTROART.paint(el);
     hideChip();
   }
-  function away(goalText) {
+  function away(goalText, why = "") {
+    awayFor = why;
     if (el) el.classList.add("away");
     showChip(goalText);
     if (!watch) watch = setInterval(tick, 600);
@@ -288,7 +304,7 @@ const INTRO = (() => {
     if (!s || !active(s)) { clearInterval(watch); watch = 0; hideChip(); return; }
     if (busy || !el || !el.classList.contains("away")) return;
     const b = beatOf(s);
-    if (b.kind === "journal") { if (ready(s) && !blocking()) { advance(s); persist(); render(); sfx("quest"); } return; }
+    if (b.kind === "journal" && awayFor === "journal") { if (ready(s) && !blocking()) { advance(s); persist(); render(); sfx("quest"); } return; }
     if (blocking()) return;
     if (ready(s) && (b.kind === "loot")) { advance(s); persist(); }
     render();
@@ -363,7 +379,7 @@ const INTRO = (() => {
       case "pillar": turnPillar(s, +b.dataset.i); persist(); sfx("ui-grind"); return render();
       case "lever": { const r = pull(s); if (r.ok) { advance(s); persist(); toast("The door grinds open."); } else { persist(); toast("Darts hiss out of the wall! Wrong order. Look at the carving again."); } return render(); }
       case "tome": { const m = readTome(s); advance(s); persist(); toast(m); sfx("spell"); return render(); }
-      case "journal": away(beat.goal); try { api.ui().jump({ tab: "log" }); } catch { /* ok */ } return;
+      case "journal": away(beat.goal, "journal"); try { api.ui().jump({ tab: "log" }); } catch { /* ok */ } return;
       case "exit": mark(s, "exit"); finish(s); persist(); close(); return void afterDone(s, false);
     }
   }

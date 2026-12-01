@@ -7,6 +7,22 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b411-intro": ["Nowy początek: ucieczka z Helgen",
+      "Nowe postacie zaczynają teraz od krótkiej opowieści: wóz na zimnej drodze, smok nad Helgen, potem ciemność. Stuknij, żeby przyspieszyć, albo pomiń.",
+      "Budzisz się w celi pod twierdzą w Helgen, w więziennych łachmanach. Torvar, inny więzień, wyprowadza cię komnata po komnacie i walczy u twojego boku.",
+      "Nie masz już na sobie swojego ekwipunku: znajdujesz go po drodze. Broń leży na stojaku, pancerz w skrzyni, reszta w torbie przy wyjściu.",
+      "Każda komnata uczy jednej rzeczy: pierwszej walki (patrz na znak nad głową wroga), zakładania ekwipunku, skradania się obok strażnika, otwierania zamka, starej nordyckiej zagadki z filarami, pierwszego zaklęcia (Płomienie), walki z dwoma naraz i Dziennika.",
+      "Wyjdź na zewnątrz, a otworzy się przed tobą cała mapa Skyrim. Twój następny cel: ostrzec Jarla Białej Grani przed smokiem.",
+      "Postęp zapisuje się w każdej komnacie. Grałeś już? Zaznacz „Pomiń ucieczkę” przy tworzeniu nowej postaci albo stuknij Pomiń ucieczkę w dowolnej chwili."],
+    "b410-chargenbg3": ["Nowe tworzenie postaci, jak w Baldur's Gate 3",
+      "Bohatera tworzysz teraz w malowanym miejscu na cały ekran: płonące Helgen o zmierzchu, mglisty sosnowy las, zaśnieżona brama fortu, Akademia w Zimowej Twierdzy pod zorzą, kanały Riften nocą, kopalnia w Gwieździe Zarannej, ciepła karczma albo Świątynia Kynaret. Ogień migocze, śnieg i iskry płyną w powietrzu, a scena lekko się przesuwa, gdy obracasz bohatera.",
+      "Nowy krok: Pochodzenie. Wybierz, gdzie zaczyna się twoja historia: Więzień z Helgen, Łowca z sosnowych lasów, Dezerter z Legionu, Weteran Gromowładnych, Uczeń Akademii, Złodziejaszek z Riften, Górnik z Gwiazdy Zarannej, Wędrowny bard albo Akolita ze świątyni. Każde daje +5 do dwóch umiejętności, własne złoto na start, kilka rzeczy w plecaku i jeden darmowy atut, a miejsce za tobą zmienia się do pasującego.",
+      "Nowy krok: Powołanie. Wojownik, Mag, Magowojownik, Złodziej albo Tropiciel dodają +5 do trzech umiejętności, ustawiają twój plan walki i zmieniają strój (szaty dla Maga, łuk dla Tropiciela). Możesz też wybrać Własne i samemu wskazać dowolne trzy umiejętności.",
+      "Ostatni krok, Na koniec, pokazuje kartę podsumowania: imię, rasę, pochodzenie, powołanie, najlepsze umiejętności, złoto i darmowy atut. Bohater w podglądzie nosi ekwipunek, z którym naprawdę zaczniesz.",
+      "Na krokach Głowa, Twarz, Włosy i Blizny kamera przybliża się do twarzy, jak w Baldur's Gate 3. Losuj na kroku Pochodzenie albo Powołanie wybiera jedno z nich za ciebie.",
+      "Poprawki: przyciski póz nie zasłaniają już zbliżenia twarzy, przycisk startu i „Bezimienny” są po polsku (z dobrą końcówką dla bohaterki), a zamknięcie ekranu w trakcie zmiany rozmiaru nie wywołuje już błędu.",
+      "Każdy nowy bohater zaczyna teraz jako więzień, w łachmanach i z pustymi rękami, jak w Skyrim. Złoto i ekwipunek z twojego pochodzenia i powołania wkrótce do ciebie wracają: gdy pierwszy raz dotrzesz w inne miejsce albo na szlaku coś cię zaskoczy, i od razu znów masz swój ekwipunek na sobie.",
+      "Szybki start: spieszysz się? Na pierwszym kroku wybierz jednego z ośmiu gotowych bohaterów (nordycki wojownik, bretońska czarodziejka, khajiicki złodziej i inni), nadaj imię i ruszaj."],
     "b407-plnames": ["Polski: prawdziwe nazwy ze Skyrim",
       "Po polsku miasta, władztwa, lochy i miejsca na mapie mają teraz oficjalne polskie nazwy ze Skyrim: Biała Grań, Samotnia, Wichrowy Tron, Rzeczna Puszcza, Markart, Falkret, Kurhan pod Urwiskiem i cała reszta.",
       "Przedmioty, bronie, pancerze, składniki, przeciwnicy, atuty, zaklęcia i krzyki też mają polskie nazwy, oficjalne tam, gdzie Skyrim je ma.",

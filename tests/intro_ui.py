@@ -51,13 +51,14 @@ async def play(b, tag, vp, lang):
         beat = await pg.evaluate("(()=>{const S=window.__dbg.save(); return S.intro && !S.intro.done ? INTRO.beatOf(S).id : 'done'})()")
         if beat == "done": break
         if await pg.evaluate("document.querySelector('#introx')?.classList.contains('away')"):
-            if beat == "journal":
+            if beat == "journal" and await pg.evaluate("window.__ui.tab") == "log":
                 tb = await pg.query_selector("[data-act=qtrack][data-id=escape]")
                 ok(tb is not None, f"[{tag}{lang}] the Journal shows Unbound with Track")
                 await pg.screenshot(path=f"{SHOTS}intro_journal_{tag}{lang}.png", full_page=True)
                 if tb: await tb.click()
                 else: await pg.evaluate("()=>{window.__dbg.save().trackQ='escape'}")
                 await pg.wait_for_timeout(1400); continue
+            if await pg.query_selector("#ixchip:not([hidden])"): await pg.click("#ixchip"); await pg.wait_for_timeout(600)
             continue
         if beat not in seen:
             seen.append(beat)
