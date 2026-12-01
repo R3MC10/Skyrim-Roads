@@ -385,6 +385,7 @@ const SEARCH = (() => {
       if (find.startsWith("#")) el = m.querySelector(find)?.closest("label, .setrow");
       else if (find.startsWith("k:")) el = m.querySelector(`[data-k="${find.slice(2)}"]`)?.closest(".setrow");
       else if (find.startsWith("a:")) el = m.querySelector(`[data-act="${find.slice(2)}"]`);
+      const fd = el && el.closest("details"); if (fd) fd.open = true;   // [menus] settings sections fold away
       flash(el || m.querySelector("h2"));
     }, 1);
   }

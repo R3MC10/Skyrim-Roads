@@ -1078,6 +1078,7 @@
       <button class="btn pri" data-act="close" style="width:100%;margin-top:10px">Done</button>`);
     const m = $("#modal");
     m.addEventListener("input", onSettingsInput); m.addEventListener("change", onSettingsInput);
+    if (typeof MENUHUB !== "undefined") MENUHUB.foldSettings(m.querySelector(".sheet"));   // [menus] sections fold away
   }
   function renderTop() {
     $("#nm").textContent = S.name;
@@ -3237,7 +3238,8 @@
     side.innerHTML = tutTip() + (typeof MENUS !== "undefined" ? MENUS.subnav(tab, S) : "") + screenHead() + ({ ...mnp, map: panelTravel, hero: panelHero, pack: panelPack, town: () => { const t = panelTown(); return (townCtx && typeof LOCSCREEN !== "undefined" ? LOCSCREEN.sceneBtn() : "") + (typeof LOCINTRO !== "undefined" && LOCINTRO.placeOf(S) ? LOCINTRO.viewBtn(true) : "") + (typeof ARRIVEAREA !== "undefined" ? ARRIVEAREA.gatherHTML(S) : "") + t; }, log: panelLog, social: panelSocial, stats: panelStats, diary: panelDiary, places: panelPlaces, follower: () => typeof FOLTAB !== "undefined" ? FOLTAB.panel(S, esc, svgI) : "", ...twp }[tab] || panelTravel)();
     if (typeof TABMENU !== "undefined") TABMENU.afterPanel(tab);
     if (typeof MENUS !== "undefined") MENUS.afterPanel(tab);
-    if (typeof MENUHINTS !== "undefined") MENUHINTS.screen(tab);   // [menus] a pointer the first time you open a screen
+    if (typeof MENUHINTS !== "undefined") MENUHINTS.screen(tab);
+    if (tab === "settings" && typeof MENUHUB !== "undefined") MENUHUB.foldSettings(side.querySelector(".mn-set"));   // [menus] a pointer the first time you open a screen
     if (typeof MENUS2 !== "undefined") MENUS2.afterPanel(tab, side);   // menus2.js: Find a quest
     if (tab === "town" && typeof AREAUI !== "undefined") AREAUI.fitSoon(side);   // areaui.js: one or two columns of places
     if (typeof LOCSCREEN !== "undefined") LOCSCREEN.show(locScene());   // locscreen.js: the place full screen

@@ -6059,6 +6059,21 @@ html.mh-on{overflow:hidden}
 .mh-tt b{font:600 16px/1.15 var(--sk-ui,inherit);letter-spacing:.03em;color:#f3ecdc}
 .mh-tt small{font-size:12.5px;line-height:1.25;color:#a9a294}
 .mh-b{position:absolute;top:6px;right:6px;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#e2bb64;color:#1b1408;font:700 12px/20px var(--sk-ui,inherit);font-style:normal;text-align:center}
+html.mh-on #hudlane{visibility:hidden}
+/* the town scene covers the screen: the page under it doesn't scroll away behind it (its own list and cards still scroll) */
+html:has(body.locs-on){overflow:hidden}
+.mh-more{margin-top:8px}
+.mh-more>summary{min-height:44px;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;list-style:none;border:1px dashed rgba(226,187,100,.45);border-radius:3px;font:600 14px/1 var(--sk-ui,inherit);letter-spacing:.08em;text-transform:uppercase;color:#e9dcb8}
+.mh-more>summary::-webkit-details-marker{display:none}
+.mh-more>summary::after{content:"›";transition:transform .15s}
+.mh-more[open]>summary::after{transform:rotate(90deg)}
+.mh-more[open]>.mh-grid{margin-top:8px}
+.mh-set{border-bottom:1px solid var(--sk-line,#3a3226)}
+.mh-set>summary{min-height:48px;display:flex;align-items:center;cursor:pointer;list-style:none;position:relative;padding:6px 28px 6px 2px;font:700 14px/1.2 Cinzel,serif;letter-spacing:.14em;text-transform:uppercase;color:#e9dcb8}
+.mh-set>summary::-webkit-details-marker{display:none}
+.mh-set>summary::after{content:"›";position:absolute;right:8px;font-size:20px;color:#e2bb64;transition:transform .15s}
+.mh-set[open]>summary::after{transform:rotate(90deg)}
+.mh-set[open]{padding-bottom:10px}
 .mh-w{border-bottom:1px solid var(--sk-line,#3a3226)}
 .mh-w summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font:500 15px/1.25 var(--sk-ui,inherit);color:#ece6d8;list-style:none;padding:6px 26px 6px 2px;position:relative}
 .mh-w summary::-webkit-details-marker{display:none}
@@ -6080,7 +6095,7 @@ html.mh-on{overflow:hidden}
 .mh-hb .linkbtn{color:#d9c99f;min-height:36px}
 .srch-svg{width:30px;height:30px;flex:none;fill:none;stroke:#e2bb64;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 /* phones: the sub-tab strip wraps onto a second row instead of hiding tabs off the edge of the screen */
-@media (max-width:720px){html:not(.pcmap) #side>.mn-sub{flex-wrap:wrap;overflow:visible}html:not(.pcmap) #side>.mn-sub button{flex:1 0 auto;min-width:25%}html:not(.pcmap) #side>.mn-sub::before,html:not(.pcmap) #side>.mn-sub::after{display:none}}
+@media (max-width:720px){html:not(.pcmap) #side>.mn-sub{flex-wrap:wrap;overflow:visible}html:not(.pcmap) #side>.mn-sub button{flex:1 1 auto;min-width:0;padding-left:8px;padding-right:8px;letter-spacing:.05em;font-size:12.5px}html:not(.pcmap) #side>.mn-sub::before,html:not(.pcmap) #side>.mn-sub::after{display:none}}
 </style>
 <script src="vrand.js"></script>
 <script src="arttodo.js"></script>

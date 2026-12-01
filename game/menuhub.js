@@ -55,6 +55,8 @@ const MENUHUB = (() => {
     where: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>',
     close: '<path d="M6 6l12 12M18 6L6 18"/>',
   };
+  /* placeholder art (standing rule): the tiles use code-drawn line icons until painted ones exist */
+  if (typeof ARTTODO !== "undefined") ARTTODO.add("menu-hub-icons", { size: "64×64 each (transparent, gold ink)", file: "mh-<id>.webp (hero, items, magic, skills, perks, map, places, quest, task, news, book, trophy, diary, town, party, friend, msg, chat, trade, banner, crown, company, gear, guide, notes, bug, hint, door, shop, sword, follower, stats)", what: "Hand-drawn SkyUI-style tile icons for the Menu hub, one per tile", where: "menuhub.js (Menu button top right → tiles; also search results)" });
   const svg = (k, cls = "mh-ic") => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${I[k] || I.door}</svg>`;
 
   // ------------------------------------------------------------ what's in the hub (pure data)
@@ -105,6 +107,9 @@ const MENUHUB = (() => {
   /* the town's places as tiles: [section id, icon, keywords] (labels and lines come from ui.js) */
   const SHOP_IC = { general: "shop", blacksmith: "sword", wizard: "magic", stables: "places", fence: "shop", inn: "door", train: "skills", alchemy: "magic", forge: "sword", jobs: "task", streets: "town", hire: "follower", hall: "company", halls: "company", notice: "task", homes: "town", market: "shop", mine: "sword", craft: "magic", caravans: "trade", cook: "items", arena: "trophy", fish: "places", hunt: "places", carriage: "map", enchanter: "magic", home: "town", temple: "perks" };
   const SHOP_KW = { general: "sell buy shop store merchant trader goods food sklep sprzedaj kup kupiec", blacksmith: "blacksmith smith weapons armour buy sell kowal bron", wizard: "wizard spell tomes soul gems czarodziej", stables: "horse cart stables kon woz stajnia", fence: "fence stolen paser", inn: "inn rest sleep room drink karczma odpoczynek sen pokoj", train: "trainer train lessons trener nauka", alchemy: "alchemy potions brew alchemia mikstury", forge: "forge craft smith improve smelt tan kuznia wykuj", jobs: "jobs work prace", notice: "bounty notice board jarl tablica", market: "market stalls players rynek", enchanter: "enchant enchanting zaklinanie", cook: "cook cooking food gotowanie", carriage: "carriage ride travel powoz", hire: "hire follower najmij", home: "house home chest bed dom skrzynia", temple: "temple priest reset perks swiatynia", arena: "arena duel", fish: "fishing ryby", mine: "mine ore kopalnia", craft: "spell crafting", caravans: "caravan karawana" };
+  /* the town places most people want, first ("Here in…" shows these, the rest fold under "All N places") */
+  const TOP = ["inn", "general", "blacksmith", "forge", "train", "alchemy", "wizard", "home", "stables", "carriage", "temple", "enchanter", "cook", "jobs", "notice", "market"];
+  const HERE_SHOWN = 8;
   /* the questions new players ask, and where the answer is ([question, answer, feature or "shop:<id>", fallback feature]) */
   const WHERE = [
     ["Where do I sell things?", "In a town: Area → General goods (or any shop). Shops buy almost anything.", "shop:general", "places"],
@@ -145,7 +150,8 @@ const MENUHUB = (() => {
   function list(S, ctx = {}) {
     const groups = GROUPS.map(([id, label, line]) => ({ id, label, line, tiles: FEATURES.filter((f) => f.group === id && available(S, f.id)).map((f) => ({ id: f.id, label: f.label, line: f.line, icon: f.icon, badge: badge(S, f.id) })) })).filter((g) => g.tiles.length);
     const th = ctx.town || null;
-    const here = th && th.sections && th.sections.length ? { place: th.l, tiles: th.sections.map((s) => ({ id: "shop:" + s, label: String((th.names || {})[s] || s).replace(/^[-]\s*/, ""), line: (th.desc || {})[s] || "", icon: SHOP_IC[s] || "door" })) } : null;
+    const rank = (id) => { const i = TOP.indexOf(id.slice(5)); return i < 0 ? 99 : i; };
+    const here = th && th.sections && th.sections.length ? { place: th.l, tiles: [...th.sections].sort((a, b) => rank("shop:" + a) - rank("shop:" + b)).map((s) => ({ id: "shop:" + s, label: String((th.names || {})[s] || s).replace(/^[-]\s*/, ""), line: (th.desc || {})[s] || "", icon: SHOP_IC[s] || "door" })) } : null;
     const where = WHERE.map(([q, a, to, alt]) => {
       let go = to;
       if (to && to.startsWith("shop:") && !(here && here.tiles.some((t) => t.id === to))) go = alt || null;
@@ -196,7 +202,7 @@ const MENUHUB = (() => {
       <div class="mh-scroll">
         <button class="mh-search" data-mh="search">${svg("search")}<span>${esc(T("Search everything: items, places, quests, screens…"))}</span></button>
         <div class="mh-try">${["sell", "forge", "perks", "inn", "language"].map((w) => `<button class="chip" data-mh="q" data-q="${esc(T(w))}">${esc(T(w))}</button>`).join("")}</div>
-        ${L.here ? `<section class="mh-g mh-here" data-g="here"><h3>${esc(T("Here in {place}", { place: L.here.place }))}</h3><p class="mh-gl">${esc(T("Every place in town, one tap each"))}</p><div class="mh-grid">${L.here.tiles.map((t) => tile(t)).join("")}</div></section>` : ""}
+        ${L.here ? `<section class="mh-g mh-here" data-g="here"><h3>${esc(T("Here in {place}", { place: L.here.place }))}</h3><p class="mh-gl">${esc(T("Every place in town, one tap each"))}</p><div class="mh-grid">${L.here.tiles.slice(0, HERE_SHOWN).map((t) => tile(t)).join("")}</div>${L.here.tiles.length > HERE_SHOWN ? `<details class="mh-more"><summary>${esc(T("All {n} places here", { n: L.here.tiles.length }))}</summary><div class="mh-grid">${L.here.tiles.slice(HERE_SHOWN).map((t) => tile(t)).join("")}</div></details>` : ""}</section>` : ""}
         ${L.groups.map((g) => `<section class="mh-g" data-g="${g.id}"><h3>${esc(T(g.label))}</h3><p class="mh-gl">${esc(T(g.line))}</p><div class="mh-grid">${g.tiles.map((t) => tile(t)).join("")}</div></section>`).join("")}
         <section class="mh-g mh-where" data-g="where"><h3>${esc(T("Where is…?"))}</h3><p class="mh-gl">${esc(T("Quick answers to the usual questions"))}</p>
           ${L.where.map((w, i) => `<details class="mh-w"${i === 0 ? "" : ""}><summary>${esc(T(w.q))}</summary><p>${esc(T(w.a))}</p>${w.go ? `<button class="btn sm" data-mh="${esc(w.go)}">${esc(T("Show me"))}</button>` : ""}</details>`).join("")}
@@ -257,6 +263,28 @@ const MENUHUB = (() => {
     return `<div class="uxhead mh-head"><div class="uxh-t"><b>${c.map((x) => esc(T(x))).join(' <span class="mh-sep">›</span> ')}</b></div>${navBtns()}</div>`;
   }
 
+  // ------------------------------------------------------------ Settings fold into sections (it was one 4000px-long list)
+  const OPEN = new Set();
+  const STOP = 'button[data-act=guide], [data-mhint], .grid2:has([data-act=totitle]), .grid2:has([data-act=toupdate]), button[data-act=close], button[data-act=notes], .mh-setend';
+  /* wrap each <h3> of a settings list and the rows under it into a <details> that opens on a tap (remembered while you play) */
+  function foldSettings(root) {
+    if (!live || !root || root.dataset.fold) return;
+    root.dataset.fold = "1";
+    let cur = null, n = 0;
+    for (const k of [...root.children]) {
+      if (k.tagName === "H3") {
+        const key = k.textContent.trim(), d = document.createElement("details"), sm = document.createElement("summary");
+        d.className = "mh-set"; d.dataset.k = key; if (OPEN.has(key)) d.open = true;
+        sm.append(...k.childNodes); d.append(sm); k.replaceWith(d); cur = d; n++;
+        d.addEventListener("toggle", () => { if (d.open) OPEN.add(key); else OPEN.delete(key); });
+        continue;
+      }
+      if (cur && k.matches(STOP)) { cur = null; continue; }
+      if (cur) cur.append(k);
+    }
+    if (n) root.classList.add("mh-folded");
+  }
+
   if (live) {
     // the top-right Menu button (and the PC's Menu tab, which clicks it) opens the hub; settings stay one tap away inside
     document.addEventListener("click", (e) => {
@@ -268,5 +296,5 @@ const MENUHUB = (() => {
     }, true);
     document.addEventListener("keydown", (e) => { if (isOpen() && e.key === "Escape") { e.preventDefault(); e.stopImmediatePropagation(); close(); } }, true);
   }
-  return { FEATURES, GROUPS, WHERE, BY, SHOP_KW, SHOP_IC, available, badge, list, go, open, close, toggle, crumbs, head, navBtns, get isOpen() { return isOpen(); }, svg };
+  return { foldSettings, HERE_SHOWN, FEATURES, GROUPS, WHERE, BY, SHOP_KW, SHOP_IC, available, badge, list, go, open, close, toggle, crumbs, head, navBtns, get isOpen() { return isOpen(); }, svg };
 })();
