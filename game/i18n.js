@@ -72,12 +72,27 @@ const I18N = (() => {
     if (s.includes("{g:")) s = s.replace(/\{g:([^|}]*)\|([^}]*)\}/g, (m, a, b) => (f ? b : a));
     return f && /ł(eś|byś)/.test(s) ? femme(s) : s;
   }
+  /* place names in the right case. CASES: English or Polish name → [nom, gen, dat, acc, ins, loc] (filled by I18N.cases(), from
+     i18n_names_places.js). A filled-in {marker} that is a known place takes the case the word before it asks for:
+     "w {town}" → "w Białej Grani", "do {place}" → "do Samotni", "koło {p}" → "koło Wichrowego Tronu". */
+  const CASES = {};
+  function cases(map) { for (const [en, f] of Object.entries(map || {})) { CASES[en] = f; CASES[f[0]] = f; } cache.clear(); }
+  const PREP = { gen: /^(do|z|ze|od|koło|obok|spod|u|dla|blisko|wokół|niedaleko|bez|sprzed|znad|zza|naprzeciw|poniżej|powyżej|wzdłuż|zamiast|około)$/i,
+    loc: /^(w|we|o|przy|po)$/i, acc: /^(na|przez)$/i, ins: /^(nad|pod|przed|za|między|ponad)$/i };
+  const CI = { nom: 0, gen: 1, dat: 2, acc: 3, ins: 4, loc: 5 };
+  function placeCase(x, before) {
+    const f = CASES[x]; if (!f) return x;
+    const w = (before.match(/(\p{L}+)\s+$/u) || [])[1] || "";
+    for (const [cs, re] of Object.entries(PREP)) if (re.test(w)) return f[CI[cs]] || f[0];
+    return f[0];
+  }
   /* fill {key}, {key:lc} and {key:pl:one|few|many} from get(key) (undefined = leave the marker) */
   function fill(src, get) {
-    return src.replace(/\{(\w+)(?::(lc)|:pl:([^|}]*)\|([^|}]*)\|([^}]*))?\}/g, (m, k, lc, a, b, c) => {
+    return src.replace(/\{(\w+)(?::(lc)|:pl:([^|}]*)\|([^|}]*)\|([^}]*))?\}/g, (m, k, lc, a, b, c, off, all) => {
       if (k === "g" && a == null && !lc) return m;
-      const x = get(k); if (x === undefined) return m;
+      let x = get(k); if (x === undefined) return m;
       if (a != null) return plural(x, a, b, c);
+      if (typeof x === "string" && CASES[x]) x = placeCase(x, all.slice(Math.max(0, off - 20), off));
       return lc ? String(x).toLowerCase() : String(x);
     });
   }
@@ -461,5 +476,5 @@ const I18N = (() => {
   });
 
   if (typeof window !== "undefined" && typeof document !== "undefined") start();
-  return { lang, tr, t, add, settingRow, pref: setPref, PL, SKILLS, story, plural, setSex, sex, name, names, NAMES, fin, canvas: cvText, _mut: onMut, pats };
+  return { lang, tr, t, add, settingRow, pref: setPref, PL, SKILLS, story, plural, setSex, sex, name, names, NAMES, fin, canvas: cvText, _mut: onMut, pats, cases, CASES };
 })();

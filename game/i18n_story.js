@@ -2150,7 +2150,7 @@ const I18N_STORY = {
 ],
 [
 "· the Ebony Blade drinks (+{0})",
-"· Hebanowe Ostrze pije (+{0})"
+"· Ebonowe Ostrze pije (+{0})"
 ],
 [
 "Wabbajack: {0} turns into a cheese wheel for a moment (−30%)",
