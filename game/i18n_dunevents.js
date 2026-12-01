@@ -15,8 +15,8 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     "he knows a way past the next rooms": "zna drogę obok następnych komnat", "no fight": "bez walki", "you strike first": "uderzasz pierwszy",
     "a blessing for the rest of this dungeon": "błogosławieństwo do końca tych podziemi", "gold, maybe a curse": "złoto, może klątwa",
   };
-  const SK = { Lockpicking: "Otwieranie zamków", "One-Handed": "Broń jednoręczna", "Two-Handed": "Broń dwuręczna", Athletics: "Atletyka", Sneak: "Skradanie się",
-    Restoration: "Przywrócenie", Speechcraft: "Elokwencja", Alteration: "Przemiana", "Light Armor": "Lekki pancerz", Archery: "Łucznictwo", Luck: "Szczęście" };
+  const SK = { Lockpicking: "Otwieranie zamków", "One-Handed": "Broń jednoręczna", "Two-Handed": "Broń dwuręczna", Athletics: "Atletyka", Sneak: "Skradanie",
+    Restoration: "Przywracanie", Speechcraft: "Retoryka", Alteration: "Przemiana", "Light Armor": "Lekki pancerz", Archery: "Łucznictwo", Luck: "Szczęście" };
   Object.assign(I18N_EXTRA.words, {
     // titles and plain choices
     "Sealed passage": "Zamknięte przejście", "Collapsed tunnel": "Zawalony tunel", "Wounded traveller": "Ranny podróżny", "Patrol": "Patrol",
@@ -81,7 +81,7 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
       "Porażka nigdy cię nie blokuje: tracisz trochę zdrowia, następny wróg słyszy, że idziesz, albo trafiasz na walkę po drodze. Klątwa znika, gdy wychodzisz.",
     "In a party the whole party votes, and the best of you at that skill makes the attempt. Everyone sees how it went.":
       "W drużynie głosuje cała drużyna, a próbę podejmuje ten, kto jest w tej umiejętności najlepszy. Wszyscy widzą, jak poszło.",
-    "Patient Shadow (Sneak) now also makes these checks 10% easier.": "Cierpliwy cień (Skradanie się) ułatwia teraz też te próby o 10%.",
+    "Patient Shadow (Sneak) now also makes these checks 10% easier.": "Cierpliwy cień (Skradanie) ułatwia teraz też te próby o 10%.",
   });
   const LBL = Object.keys(LABEL).map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|");
   I18N_EXTRA.pat.push(

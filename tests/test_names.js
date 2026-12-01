@@ -42,15 +42,16 @@ ok(total > 300, "registry is filled from the game data: " + total);
 for (const t of ["town", "hold", "region", "faction", "race", "god", "foe", "item"]) ok(N.ids(t).length > 0, "has entries of type " + t);
 
 // nothing visible changes: places, holds, regions show their id; items, races show the game's own name
-for (const id of Object.keys(en.WORLD.places)) { ok(N.place(id) === id, "place shows its id: " + id); ok(NP.local(id, { type: N.entry(id, "town") ? "town" : "place" }) === id, "place keeps its name in Polish: " + id); }
+for (const id of Object.keys(en.WORLD.places)) { ok(N.place(id) === id, "place shows its id: " + id); ok(NP.local(id, { type: N.entry(id, "town") ? "town" : "place" }) === (pl.I18N.tr(id) ?? id), "place takes the translator's Polish name: " + id); }
 for (const id of Object.keys(en.WORLD.holds)) ok(N.hold(id) === id, "hold shows its id: " + id);
 for (const [id, it] of Object.entries(en.D.ITEMS)) if (!id.startsWith("ench|")) ok(N.item(id) === it.name, "item name unchanged: " + id);
 for (const [id, r] of Object.entries(en.D.RACES)) ok(N.race(id) === r.name, "race name unchanged: " + id);
 // Polish comes from the i18n tables (one source of truth)
 ok(NP.get("The Pale", { type: "hold", lang: "pl" }) === pl.I18N.tr("The Pale"), "Polish hold name is the translator's: " + NP.get("The Pale", { type: "hold", lang: "pl" }));
 ok(NP.get("Sea of Ghosts", { type: "region", lang: "pl" }) === "Morze Duchów", "Polish region from i18n");
-ok(NP.get("Windhelm", { type: "town", lang: "pl", case: "gen" }) === "Windhelmu", "Polish genitive");
-ok(NP.get("Windhelm", { type: "town", lang: "pl", case: "loc" }) === "Windhelm", "missing case falls back to the name");
+ok(NP.get("Windhelm", { type: "town", lang: "pl", case: "gen" }) === "Wichrowego Tronu", "Polish genitive");
+ok(NP.get("Windhelm", { type: "town", lang: "pl", case: "loc" }) === "Wichrowym Tronie", "Polish locative");
+ok(NP.get("Tel Mithryn", { type: "town", lang: "pl", case: "loc" }) === "Tel Mithryn", "missing case falls back to the name");
 const someFoe = Object.keys(pl.I18N_FOES ? pl.I18N_FOES.NAMES : {})[0];
 if (someFoe) ok(NP.foe(someFoe, { lang: "pl" }) === pl.I18N.tr(someFoe), "Polish foe name from i18n_foes: " + someFoe);
 // unknown ids fall back to the id (no crash), type prefix stripped

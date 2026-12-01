@@ -9,8 +9,10 @@ const FIGHTHOLD = (() => {
   const DOM = typeof document !== "undefined";
   const els = new Set(), waits = new Set();
   let timer = 0, paused = [];
+  const MAXHOLD = 15000;   // [fight-stuck] no minigame lasts this long (the party deadline is shorter): a hold older than this is a leftover
   function check() {
-    for (const el of els) if (!el.isConnected || el._fin) els.delete(el);   // a minigame that resolved (its grade showing) lets go at once
+    const now = Date.now();
+    for (const el of els) if (!el.isConnected || el._fin || (el.classList && el.classList.contains("hit")) || now - (el._holdAt || now) > MAXHOLD || (el.getClientRects && !el.getClientRects().length)) els.delete(el);   // a minigame that resolved (its grade showing) lets go at once; [fight-stuck] so does one left behind hidden or up far longer than any minigame lasts
     if (els.size) return true;
     end(); return false;
   }
@@ -24,7 +26,7 @@ const FIGHTHOLD = (() => {
   }
   function hold(el) {
     if (!DOM || !el) return;
-    els.add(el);
+    el._holdAt = Date.now(); els.add(el);
     if (!timer && typeof setInterval === "function") timer = setInterval(check, 250);   // an overlay removed by someone else still lets go
     /* every animation on the page under it (the fight's glows and pulses, the HUD's, the weather icon's) holds its frame;
        the minigame's own keep running. Its speed goes to 0 (not pause(): a paused one would stop following the CSS) */

@@ -14,7 +14,7 @@ Object.assign(I18N_EXTRA.words, {
   "In a party dungeon vote, your vote counts twice. [OURS]": "W głosowaniu drużyny w podziemiach twój głos liczy się podwójnie. [NASZE]",
   "In a party dungeon vote, your vote counts twice.": "W głosowaniu drużyny w podziemiach twój głos liczy się podwójnie.",
   "New Speech perk, Voice of Reason (needs Persuasion): in a party dungeon vote, your vote counts twice.":
-    "Nowy atut Elokwencji, Głos rozsądku (wymaga Perswazji): w głosowaniu drużyny w podziemiach twój głos liczy się podwójnie.",
+    "Nowy atut Retoryki, Głos rozsądku (wymaga Perswazji): w głosowaniu drużyny w podziemiach twój głos liczy się podwójnie.",
   // patch note
   "The whole party votes in dungeons": "Cała drużyna głosuje w podziemiach",
   "In a party dungeon everyone gets a say now: which way to go at a fork, and what to do in each room (fight, sneak past, run, pick the lock, rest, read the book...). Tap a choice to vote.":

@@ -16,7 +16,7 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
   const TIER = { Normal: "Normalny", Veteran: "Weteran", Legendary: "Legendarny", Mythic: "Mityczny" };
   const MOD = {
     "Frozen Depths": ["Zamarznięte głębiny", "Mróz osiada na tobie co turę i wysysa wytrzymałość; przy 5 warstwach kąsa za 5% zdrowia. Zaklęcia ognia cię rozmrażają."],
-    "Restless Dead": ["Niespokojni zmarli", "Nieumarli wstają jeszcze raz z jedną trzecią zdrowia, chyba że dobijesz ich ogniem albo magią Przywrócenia."],
+    "Restless Dead": ["Niespokojni zmarli", "Nieumarli wstają jeszcze raz z jedną trzecią zdrowia, chyba że dobijesz ich ogniem albo magią Przywracania."],
     "Dwemer Overcharge": ["Przeciążenie Dwemerów", "Krasnoludzkie maszyny co trzecią turę wyładowują się: wstrząs, który omija pancerz i wysysa magię."],
     "Blood Moon": ["Krwawy księżyc", "Krwawienie jest silniejsze po obu stronach: twoje krwawienia ranią o 50% mocniej, a ciosy, które cię trafią, też otwierają rany."],
     "Arcane Instability": ["Niestabilność magii", "Co czwarte zaklęcie ma skutek uboczny: wzmocnienie, odrzut, utratę magii albo odrobinę leczenia."],
