@@ -2130,7 +2130,7 @@ const I18N_STORY = {
 ],
 [
 "Hero of {0}!",
-"Bohater z {0}!"
+"Bohater {0:gen}!"
 ],
 [
 "For you, {0}% off.",

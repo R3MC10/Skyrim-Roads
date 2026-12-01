@@ -74,7 +74,8 @@ const I18N = (() => {
   }
   /* place names in the right case. CASES: English or Polish name → [nom, gen, dat, acc, ins, loc] (filled by I18N.cases(), from
      i18n_names_places.js). A filled-in {marker} that is a known place takes the case the word before it asks for:
-     "w {town}" → "w Białej Grani", "do {place}" → "do Samotni", "koło {p}" → "koło Wichrowego Tronu". */
+     "w {town}" → "w Białej Grani", "do {place}" → "do Samotni", "koło {p}" → "koło Wichrowego Tronu". With no word before it
+     to go by, ask for a case: "Jarl {hold:gen}" → "Jarl Białej Grani" (nom gen dat acc ins loc). */
   const CASES = {};
   function cases(map) { for (const [en, f] of Object.entries(map || {})) { CASES[en] = f; CASES[f[0]] = f; } cache.clear(); }
   const PREP = { gen: /^(do|z|ze|od|koło|obok|spod|u|dla|blisko|wokół|niedaleko|bez|sprzed|znad|zza|naprzeciw|poniżej|powyżej|wzdłuż|zamiast|około)$/i,
@@ -88,11 +89,11 @@ const I18N = (() => {
   }
   /* fill {key}, {key:lc} and {key:pl:one|few|many} from get(key) (undefined = leave the marker) */
   function fill(src, get) {
-    return src.replace(/\{(\w+)(?::(lc)|:pl:([^|}]*)\|([^|}]*)\|([^}]*))?\}/g, (m, k, lc, a, b, c, off, all) => {
-      if (k === "g" && a == null && !lc) return m;
+    return src.replace(/\{(\w+)(?::(lc)|:(nom|gen|dat|acc|ins|loc)|:pl:([^|}]*)\|([^|}]*)\|([^}]*))?\}/g, (m, k, lc, cs, a, b, c, off, all) => {
+      if (k === "g" && a == null && !lc && !cs) return m;
       let x = get(k); if (x === undefined) return m;
       if (a != null) return plural(x, a, b, c);
-      if (typeof x === "string" && CASES[x]) x = placeCase(x, all.slice(Math.max(0, off - 20), off));
+      if (typeof x === "string" && CASES[x]) x = cs ? CASES[x][CI[cs]] || CASES[x][0] : placeCase(x, all.slice(Math.max(0, off - 20), off));
       return lc ? String(x).toLowerCase() : String(x);
     });
   }

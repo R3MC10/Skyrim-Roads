@@ -150,10 +150,14 @@ const I18N_PLACE_CASES = {
   // names.js: Polish names and cases for NAMES.local / NAMES.get(id, {lang: "pl", case})
   if (typeof NAMES !== "undefined" && NAMES.entry) {
     const K = { gen: 1, loc: 5 };
+    const OV = (NAMES.TABLES && NAMES.TABLES.OVERRIDE) || {};
     for (const t of ["town", "place", "hold"]) for (const id of NAMES.ids(t)) {
       const e = NAMES.entry(id, t), pl = P[id]; if (!e || !pl) continue;
-      e.pl.name = pl;
-      const f = I18N_PLACE_CASES[id]; if (f) for (const [k, i] of Object.entries(K)) e.pl[k] = f[i];
+      const f = I18N_PLACE_CASES[id], o = { name: pl };
+      if (f) for (const [k, i] of Object.entries(K)) o[k] = f[i];
+      Object.assign(e.pl, o);
+      // NAMES.apply() rebuilds places from WORLD at start-up: the override table keeps our Polish through that
+      if (OV[t]) OV[t][id] = { pl: Object.assign({}, (OV[t][id] || {}).pl, o), ...(OV[t][id] && OV[t][id].en ? { en: OV[t][id].en } : {}) };
     }
   }
 })();

@@ -139,7 +139,7 @@ const I18N_SWEEP2 = (() => {
     [/^Recommended level (\d+)$/, (m) => `Zalecany poziom ${m[1]}`], [/^Reward: (.+)$/, (m) => `Nagroda: ${m[1].split(", ").map(T).join(", ")}`],
     [/^(.+) \(from level (\d+)\)$/, (m) => { const w = T(m[1]); return `${w !== m[1] ? w : m[1].split(", ").map(T).join(", ")} (od poziomu ${m[2]})`; }],   // "Sam Guevenne, the Bannered Mare, Whiterun": piece by piece
     // the inn and the market
-    [/^The inn, (\d+) people inside$/, (m) => `Karczma, osób w środku: ${m[1]}`], [/^Steward of (.+)$/, (m) => `Zarządca: ${m[1]}`], [/^Jarl of (.+)$/, (m) => `Jarl: ${m[1]}`],
+    [/^The inn, (\d+) people inside$/, (m) => `Karczma, osób w środku: ${m[1]}`], [/^Steward of (.+)$/, (m) => `Zarządca ${((x) => { try { const f = I18N.CASES && I18N.CASES[x]; return f ? f[1] : x; } catch (e) { return x; } })(m[1])}`], [/^Jarl of (.+)$/, (m) => `Jarl ${((x) => { try { const f = I18N.CASES && I18N.CASES[x]; return f ? f[1] : x; } catch (e) { return x; } })(m[1])}`],
     [/^No player stalls in (.+) right now\.$/, (m) => `Teraz nie ma tu straganów graczy (${m[1]}).`],
     [/^Own a house in (.+), or a hall here with a shop counter, to run your own stall\.$/, (m) => `Żeby prowadzić własny stragan, musisz mieć dom w: ${m[1]} albo tutejszą halę z ladą.`],
     [/^(.+) · shops, inn and more in the Area tab$/, (m) => `${m[1]} · sklepy, karczma i więcej na karcie Okolica`],
