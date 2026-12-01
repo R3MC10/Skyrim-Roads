@@ -26,7 +26,7 @@ c.window = c; c.globalThis = c;
 vm.createContext(c);
 const html = fs.readFileSync(W + "index.html", "utf8");
 const files = [...html.matchAll(/<script src="([^"]+)"/g)].map((m) => m[1]).filter((f) => !/^http/.test(f) && f !== "ui.js" && f !== "store.js");
-ok(files[0] === "vrand.js", "vrand.js loads before every other script");
+ok(files[0] === "vrand.js" || (files[0] === "gameicons.js" && files[1] === "vrand.js"), "vrand.js loads before every other script (after gameicons.js, which must be first and draws no random)");
 for (const f of files) { try { vm.runInContext(fs.readFileSync(W + f, "utf8").replace(/^const (\w+) =/m, "var $1 ="), c, { filename: f }); } catch (e) { /* page-only module */ } }
 const tbsrc = fs.readFileSync(path.join(__dirname, "test_tbfight.js"), "utf8");
 vm.runInContext(tbsrc.slice(tbsrc.indexOf("const LEVELS"), tbsrc.indexOf("if (!process.env.SIMONLY)")), c);

@@ -69,7 +69,7 @@ const ICN = " ";
 for (const [en, re] of [["The draugr falls.", /^Draugr pada\.$/], ["Room 1 of 6", /^Komnata 1 z 6$/], ["Battle Cry: the Bandit chief flees in terror", /Herszt bandytów ucieka/],
   [ICN + "you burn for 4", /płoniesz: 4$/], [ICN + "the draugr burns for 4", /Draugr płonie: 4$/], ["Draugr hits 14 (power attack) (critical)", /\(potężny atak\) \(krytyczne\)$/],
   ["He wolfs it down, then trots off and comes back with a muddy purse: 12 gold. Good dog.", /^Pożera .*12 złota\. Dobry pies\.$/],
-  ["Beside a cold campfire lies a waterlogged book: \"The Black Arrow\".", /^Obok zimnego ogniska .*„The Black Arrow”\.$/], ["\"No.\" It lunges.", /^„Nie\.” Rzuca się/]])
+  ["Beside a cold campfire lies a waterlogged book: \"The Black Arrow\".", /^Obok zimnego ogniska .*„(The Black Arrow|Czarna strzała)”\.$/], ["\"No.\" It lunges.", /^„Nie\.” Rzuca się/]])
   ok(re.test(P(en) || ""), `dungeon / road line in Polish: ${en} → ${P(en)}`);
 const lockLines = [0, 1, 2, 3, 4].map((t) => vm.runInContext(`lockLooks(${t})`, g));
 ok(lockLines.every((x) => typeof x === "string" && !/looks (novice|apprentice|adept|expert|master)\b/.test(x)), "lock lines read naturally: " + lockLines.join(" | "));

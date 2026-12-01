@@ -5,7 +5,7 @@ const __GAME = process.env.W || require("path").join(__dirname, "../game/");
 const fs = require("fs"), path = require("path"), assert = require("assert");
 const W = __GAME;
 const GI = require(path.join(W, "gameicons.js"));
-const ALLOW = new Set(["gameicons.js", "patchnotes.js"]);
+const ALLOW = new Set(["gameicons.js", "patchnotes.js", "i18n_patchnotes_pl.js", "i18n_fightlog.js"]);   // patch-note text; the fight-log translator matches the old emoji prefixes of saved log lines
 const EMO = /\p{Extended_Pictographic}/u;
 
 // 1) no emoji in game code or the page
