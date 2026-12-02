@@ -280,6 +280,7 @@ const TOWNS = (() => {
   const baseOf = (id) => (id.startsWith("ench|") ? id.split("|")[1] : id);
   function ingotFor(id) {
     const b = baseOf(id);
+    const nc = typeof NCGEAR !== "undefined" ? NCGEAR.ingotFor(id) : null; if (nc) return nc;   // [nc-gear] new materials and named uniques
     if (/dwarven/.test(b)) return "mat_dwarven"; if (/elven/.test(b)) return "mat_moonstone"; if (/^steel|ancient_nord/.test(b)) return "mat_steel";
     if (/hide|leather|forsworn/.test(b)) return "mat_leather"; if (/hunting_bow|long_bow/.test(b)) return "mat_firewood"; return "mat_iron";
   }
@@ -289,6 +290,7 @@ const TOWNS = (() => {
     if (/chainmail/.test(id)) return "advanced_armors"; return null;
   }
   function temperInfo(s, row) {
+    if (typeof NCGEAR !== "undefined") { const mw = NCGEAR.temperHook(s, row); if (mw) return mw; }   // [nc-gear] the Masterwork step past +6 (new campaign)
     const it = D.ITEMS[row.item];
     if (!(it.slot === "weapon" || G.ARMOR_SLOTS.includes(it.slot)) || it.type === "cloth") return null;
     const mat = material(row.item);
@@ -306,6 +308,7 @@ const TOWNS = (() => {
     const r = G.invRow(s, rowId), info = r && temperInfo(s, r);
     if (!info) return "That can't be improved.";
     if (info.block) return info.block;
+    if (info.mw && typeof NCGEAR !== "undefined") return NCGEAR.masterwork(s, r, info);   // [nc-gear]
     const ing = s.inv.find((x) => x.item === info.ingot);
     if (!ing) return `You need 1 ${D.ITEMS[info.ingot].name}.`;
     G.take(s, ing.id); r.tq = info.q + 1; r.temper = (r.temper || 0) + info.per;
