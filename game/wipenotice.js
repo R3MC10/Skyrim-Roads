@@ -12,7 +12,7 @@ const WIPENOTICE = (() => {
   const ls = () => (typeof localStorage !== "undefined" ? localStorage : null);
   const dayOf = (t) => new Date(t + 3600e3).toISOString().slice(0, 10);   // Amsterdam date (UTC+1 in December; no DST then)
   const pl = () => { try { return typeof I18N !== "undefined" && I18N.lang && I18N.lang() === "pl"; } catch (e) { return false; } };
-  function released() { try { return typeof NCRELEASE !== "undefined" && !!NCRELEASE.config().wipe; } catch (e) { return false; } }
+  function released() { try { if (typeof NCRELEASE === "undefined") return false; const c = NCRELEASE.config(); return !!(c.wipe || c.live); } catch (e) { return false; } }
   function show(now = Date.now()) {
     if (now >= GONE_AT || released()) return false;
     try { if (ls() && ls().getItem(KEY) === dayOf(now)) return false; } catch (e) { /* storage blocked: just show it */ }

@@ -205,6 +205,7 @@ const TRINKETS = (() => {
     if (cat === "artifact") { poly([[20, 5], [31, 16], [26, 34], [14, 34], [9, 16]], "#6a3a8a"); poly([[20, 10], [26, 17], [23, 28], [17, 28], [14, 17]], "#c890f0"); circ(20, 19, 2.6, "#fff4c8"); }
     else if (cat === "keepsake") { g.beginPath(); g.moveTo(14, 6); g.quadraticCurveTo(20, 2, 26, 6); st(1.2); g.stroke(); circ(20, 22, 11, "#d8b060"); circ(20, 22, 6.5, "#f0dca0"); g.beginPath(); g.moveTo(20, 26); g.bezierCurveTo(13, 20, 17, 15, 20, 19); g.bezierCurveTo(23, 15, 27, 20, 20, 26); g.fillStyle = "#b8403a"; g.fill(); }
     else if (cat === "token") { poly([[20, 4], [33, 10], [31, 26], [20, 36], [9, 26], [7, 10]], "#4a5a6a"); poly([[20, 10], [27, 13], [26, 24], [20, 30], [14, 24], [13, 13]], "#c8a046"); circ(20, 19, 3, "#f4e8c0"); }
+    else if (typeof P1ART !== "undefined" && P1ART.trophyIcon) { try { P1ART.trophyIcon(g, 40, 40); } catch (e) { /* plain fang */ } }   // [p1art] a fang on a cord
     else { poly([[11, 34], [15, 8], [21, 4], [24, 12], [21, 34]], "#e8dcc0"); g.beginPath(); g.moveTo(16, 16); g.lineTo(21, 15); g.moveTo(15, 23); g.lineTo(21, 22); st(1); g.stroke(); poly([[23, 34], [27, 20], [31, 22], [29, 34]], "#a8986a"); }
   }
   if (typeof ARTTODO !== "undefined") {
