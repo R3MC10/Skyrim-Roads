@@ -66,7 +66,7 @@ SETUP = r"""(late)=>{ const S=window.__dbg.save(); S.dungeon=null; S.trip=null; 
   S.nc2f=S.nc2f||{}; S.nc2f.midpoint=1; if (late) { S.nc2f.ending=1; S.nc2f.epilogue=1; }
   try { if (typeof NCEMBER!=='undefined') for (const id of Object.keys(NCEMBER.POWERS||{})) NCEMBER.unlock(S,id); } catch(e){}
   try { if (typeof NCREG!=='undefined') { NCREG.unlock(S,'deepvault'); NCREG.unlock(S,'vaalheim'); NCREG.unlock(S,'farnorth'); NCREG.setAct(S,4); } } catch(e){}
-  try { if (typeof TRINKETS!=='undefined') { const ids=Object.keys(TRINKETS.ALL||TRINKETS.defs||{}).slice(0,4); for (const id of ids) G.give(S,id,1); } } catch(e){}
+  try { if (typeof TRINKETS!=='undefined') { const ids=Object.keys(TRINKETS.DEFS||{}).slice(0,4); for (const id of ids) { if (G.give) G.give(S,id,1); else (S.inv=S.inv||[]).push({id:'tk'+id,item:id,qty:1}); } } } catch(e){}
   try { if (typeof NCFAC!=='undefined' && NCFAC.join) for (const f of Object.keys(NCFAC.FACTIONS||NCFAC.LIST||{}).slice(0,4)) NCFAC.join(S,f); } catch(e){}
   try { if (typeof NCSTORY!=='undefined' && NCSTORY.start) NCSTORY.start(S); } catch(e){}
   S.location='Whiterun'; [S.x,S.y]=WORLD.places.Whiterun.slice(0,2); G.setHealth(S,G.maxHealth(S)); return true; }"""
@@ -215,6 +215,7 @@ async def run(p, vw, vh, lang="en"):
         if await open_fight(pg, START_FIGHT):
             await pg.wait_for_timeout(1200)
             await shot(pg, tag, "fight", "#tbf")
+            ok(await pg.evaluate("!!document.querySelector('#tbf [data-tba^=\"ember:\"]')"), f"[{tag}] Ember powers are on the fight bar")
         else: notes.append(f"[{tag}] fight did not open")
         ok(not errs, f"[{tag}] no page errors" + ("" if not errs else ": " + " | ".join(errs[:4])))
     finally:

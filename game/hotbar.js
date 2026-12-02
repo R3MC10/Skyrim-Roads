@@ -183,6 +183,7 @@ const HOTBAR = (() => {
     if (k === "shout") { const w = typeof POWERS !== "undefined" && POWERS.SHOUTS[arg]?.[1]?.[0]; return w || names(s, f, a); }
     if (a === "power_attack") return "Power";
     if (a === "bash") return "Bash";
+    if (k === "ember" && typeof NCEMBER !== "undefined" && NCEMBER.shortOf) return NCEMBER.shortOf(a);   // [nc-screens]
     return names(s, f, a);
   }
   const CATS = [["weapons", "Weapons"], ["spells", "Spells"], ["shouts", "Shouts"], ["items", "Items"], ["abilities", "Abilities"]];

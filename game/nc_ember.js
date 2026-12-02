@@ -160,6 +160,9 @@ const NCEMBER = (() => {
   if (typeof ARTTODO !== "undefined") for (const id of IDS) ARTTODO.add(`icon-ember-${id}`, { size: "128×128", file: `icon-ember-${id}.webp`, what: `Painted icon for the Ember power ${id.replace("_", " ")} (a hearth flame, hand-drawn style)`, where: "nc_ember.js icon(): Magic list, hotbar, fight bar power slot" });
   /* [nc-screens] the hotbar's name for an Ember slot */
   const nameOf = (a) => { const P = POWERS[String(a).split(":")[1]]; return P ? L(P.name) : String(a); };
-  return { icon, nameOf, POWERS, IDS, COST_SP, detail, on, known, list, unlock, strength, retired, affordable, act, preview, describe, ACTIONS, numbers, addPerk };
+  /* [nc-screens] the hotbar's short label (a slot is ~80 px: "Hearthlight" broke mid-word) */
+  const SHORT = { hearthlight: { en: "Hearth", pl: "Blask" }, speak_name: { en: "The Name", pl: "Imię" }, kindle: { en: "Kindle", pl: "Roznieć" } };
+  const shortOf = (a) => { const k = String(a).split(":")[1]; return SHORT[k] ? L(SHORT[k]) : nameOf(a); };
+  return { icon, nameOf, shortOf, POWERS, IDS, COST_SP, detail, on, known, list, unlock, strength, retired, affordable, act, preview, describe, ACTIONS, numbers, addPerk };
 })();
 if (typeof module !== "undefined") module.exports = NCEMBER;

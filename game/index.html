@@ -6411,6 +6411,9 @@ body:has(#modal) .ncside,body:has(#dlg2) .ncside,body:has(#scene) .ncside,body:h
 .nce-sheet .nce-tiers .btn{width:auto;margin-top:0}
 /* [nc-screens] realm rows: the text gets the whole width, the Go button sits under it (it squeezed the text to one word a line) */
 .nce-sheet .item.nce-realm{flex-wrap:wrap;align-items:stretch}.nce-sheet .nce-realm .t{flex:1 1 100%;min-width:0}.nce-sheet .nce-realm .t::first-letter{text-transform:uppercase}.nce-sheet .nce-realm>.btn{flex:1 1 100%;min-height:44px}.nce-sheet .nce-tiers .btn{min-height:40px}
+
+/* [nc-screens] the rarity tag in item lists: its "Unique" word kept the list's `.t span` look (block, big) and wrapped the tag */
+.item .t .rar span,.item .t .rar .rar-u{display:inline;font:inherit;margin:0;padding:0;color:var(--q-unique)}
 </style>
 <script src="gameicons.js"></script>
 <script src="vrand.js"></script>
