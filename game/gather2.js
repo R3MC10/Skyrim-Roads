@@ -60,15 +60,17 @@ var GATHER2 = (() => {
   function build() {
     NODES = []; BY = new Map(); IDX = new Map();
     const regions = [[0, "s"]]; if (typeof WORLD !== "undefined" && WORLD.SOL_OY) regions.push([WORLD.SOL_OY, "o"]);
+    if (typeof NCRLIFE !== "undefined" && NCRLIFE.ON && typeof WORLD !== "undefined") for (const [lid, oy] of Object.entries(WORLD.LAYERS || {})) if (lid === "deepvault" || lid === "farnorth") regions.push([oy, lid[0]]);   // [nc-regpol] the new layers
     const CELL = 22;   // the same grid size as the plant patches
     for (const [oy, tag] of regions) for (let gy = 0; gy < MH / CELL; gy++) for (let gx = 0; gx < MW / CELL; gx++) {
-      const salt = tag === "o" ? 7919 : 0, r0 = hash(gx * 11 + 301 + salt, gy * 19 + 57);
+      const salt = tag === "o" ? 7919 : tag === "d" ? 4111 : tag === "f" ? 6007 : 0, r0 = hash(gx * 11 + 301 + salt, gy * 19 + 57);
       const x = (gx + 0.2 + 0.6 * hash(gx * 5 + 91 + salt, gy * 3 + 11)) * CELL / MW, y = oy + (gy + 0.2 + 0.6 * hash(gx * 13 + 7, gy * 7 + 29 + salt)) * CELL / MH;
       const pos = [+x.toFixed(4), +y.toFixed(4)];
       let ty; try { ty = Terrain.typeAtPos(pos); } catch (e) { continue; }
       let n = null;
       if ((ty === TY.ROCKY || ty === TY.MOUNTAIN || ty === TY.VOLCANIC) && r0 < 0.3) n = { id: `v:${tag}${gx}-${gy}`, kind: "vein", pos, item: pickW(ORE_BY_HOLD[holdOf(pos)] || ORE_DEFAULT, hash(gx * 29 + 3 + salt, gy * 31 + 5)) };
       else if ((ty === TY.FOREST || ty === TY.PINE || ty === TY.AUTUMN) && r0 < 0.7) n = { id: `w:${tag}${gx}-${gy}`, kind: "wood", pos, item: "mat_firewood" };
+      if (n && typeof NCRLIFE !== "undefined" && NCRLIFE.ON) n = NCRLIFE.node(n, hash(gx * 37 + 5 + salt, gy * 41 + 3));   // [nc-regpol] region ores and wood
       if (!n || !D.ITEMS[n.item]) continue;
       NODES.push(n); IDX.set(n.id, n);
       const k = bkey(pos); if (!BY.has(k)) BY.set(k, []); BY.get(k).push(n);

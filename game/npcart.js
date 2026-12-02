@@ -331,6 +331,7 @@ const NPCART = (() => {
     wizard: "It's late. Some spells keep better till morning.", alchemist: "Shop's closed. The good herbs wake up with the sun.", guard: "It's dark. Stay out of trouble.", steward: "The Jarl sleeps. Come back in the morning." };
   function greeting(n, s) {
     try {
+      const ncg = typeof NCRLIFE !== "undefined" ? NCRLIFE.greet(n, s) : null; if (ncg) return ncg;   // [nc-regpol] the new regions' own people
       const hr = G.clock().hour, day = G.clock().day, role = n.role;
       const bounty = s && n.hold && typeof TOWNS !== "undefined" ? TOWNS.bounty(s, n.hold) : 0;
       if (bounty && role === "guard") return `Wait. You're wanted in ${n.hold}. ${bounty} gold. Pay up, or come quietly.`;
