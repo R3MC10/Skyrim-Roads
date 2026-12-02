@@ -41,7 +41,7 @@ const TRINKETS = (() => {
   const isOn = (s) => typeof CAMPAIGN2 !== "undefined" && CAMPAIGN2.on(s);
   /* plain words go through the dictionary (I18N.tr); lines with {values} through the templates (I18N.t) */
   const T = (t, v) => (typeof I18N === "undefined" ? String(t).replace(/\{(\w+)\}/g, (m, k) => (v && v[k] != null ? v[k] : m))
-    : !v && I18N.tr ? I18N.tr(t) : I18N.t ? I18N.t(t, v) : t);
+    : !v && I18N.tr && I18N.lang && I18N.lang() === "pl" ? I18N.tr(t) : I18N.t ? I18N.t(t, v) : t);
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
   function define(d) {
