@@ -52,6 +52,9 @@ const SIDEQ = (() => {
   /* start it (level 20+, no side yet); finish it quietly if you already have a side. Returns a note or null */
   function sync(s) {
     if (typeof SIDES === "undefined" || !s) return null;
+    // the new campaign retires the Civil War side pick (nc_retire.js). QUESTS.ensure/check call this function
+    // directly, so the SIDEQ.sync wrapper there never sees those calls: check the switch here too.
+    try { if (typeof CAMPAIGN2 !== "undefined" && CAMPAIGN2.on(s)) return null; } catch (e) { /* no switch */ }
     const x = v(s);
     if (SIDES.mine(s)) { if (x && !x.done) { x.done = true; x.stage = 1; } return null; }
     if (x || (s.level || 1) < SIDES.MIN_LEVEL) return null;
