@@ -205,7 +205,7 @@ const I18N = (() => {
     [/^Health: (.+)$/, (m) => `Zdrowie: ${m[1]}`], [/^Magicka: (.+)$/, (m) => `Magia: ${m[1]}`], [/^Stamina: (.+)$/, (m) => `Wytrzymałość: ${m[1]}`],
     [/^Achievements · (.+)$/, (m) => `Osiągnięcia · ${m[1]}`], [/^Show all (\d+)$/, (m) => `Pokaż wszystkie ${m[1]}`], [/^Show all (\d+) places$/, (m) => `Pokaż wszystkie ${m[1]} miejsc`],
     [/^Your friends · (\d+)$/, (m) => `Twoi przyjaciele · ${m[1]}`], [/^(\d+) perk points?$/, (m) => `Punkty atutów: ${m[1]}`], [/^Delete (.+)$/, (m) => `Usuń: ${m[1]}`],
-    [/^You're in (.+)$/, (m) => `Jesteś w: ${m[1]}`], [/^Go to (.+)$/, (m) => `Idź do: ${m[1]}`], [/^Begin in (.+)$/, (m) => `Zacznij w: ${m[1]}`],
+    [/^You're in (.+)$/, (m) => `Jesteś w: ${m[1]}`], [/^Go to (.+)$/, (m) => `Idź do: ${name("place", m[1], m[1])}`], [/^Begin in (.+)$/, (m) => `Zacznij w: ${m[1]}`],
     [/^Continue to (.+)$/, (m) => `Dalej do: ${m[1]}`], [/^(\d+) of (\d+)$/, (m) => `${m[1]} z ${m[2]}`], [/^Level (\d+): (\d+)% to the next level$/, (m) => `Poziom ${m[1]}: ${m[2]}% do następnego`],
     [/^(\d+)\/(\d+) toward level (\d+)$/, (m) => `${m[1]}/${m[2]} do poziomu ${m[3]}`], [/^~(\d+) min$/, (m) => `~${m[1]} min`],
     [/^the title (.+)$/, (m) => `tytuł ${PL[m[1]] ?? m[1]}`],

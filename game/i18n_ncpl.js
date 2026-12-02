@@ -19,4 +19,7 @@
     "A man in a coat of melted coins smiles at you. \"Everything has a price. You're very cheap.\"": "Mężczyzna w płaszczu z przetopionych monet uśmiecha się do ciebie. „Wszystko ma swoją cenę. Ty jesteś bardzo tani”.",
     "A pale figure at a workbench turns around. It's wearing your face, badly, and apologises for the fit.": "Blada postać przy warsztacie odwraca się. Nosi twoją twarz, źle dopasowaną, i przeprasza, że nie leży.",
   });
+  // live-game leftovers the nc crawler saw (they show with the switch off too)
+  I18N.add({ "Hunting grounds": "Tereny łowieckie", "HUNTING GROUNDS": "TERENY ŁOWIECKIE" }, null);
+  if (I18N.pats) I18N.pats([["{fest} festival week", "Tydzień święta: {fest}"]]);
 })();

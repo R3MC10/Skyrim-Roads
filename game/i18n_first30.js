@@ -55,7 +55,7 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
   });
   I18N_EXTRA.pat.push(
     [/^Step (\d+) of (\d+)$/, (m) => `Krok ${m[1]} z ${m[2]}`],
-    [/^Go to ([A-Z][\w' -]+)$/, (m) => `Idź do: ${m[1]}`],
+    [/^Go to ([A-Z][\w' -]+)$/, (m) => `Idź do: ${I18N.name("place", m[1], m[1])}`],
     [/^On the way to (.+?)( · about (\d+) min)?$/, (m) => `W drodze do: ${m[1]}${m[3] ? ` · ok. ${m[3]} min` : ""}`],
     [/^about (\d+) min$/, (m) => `ok. ${m[1]} min`],
     [/^Play the opening quest with (.+)$/, (m) => `Zagraj w zadanie na start jako ${m[1]}`],
