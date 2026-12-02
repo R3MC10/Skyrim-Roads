@@ -154,7 +154,7 @@
     stages: [
       { title: t("A Captain Without a Ship", "Kapitan bez statku"), text: t("A tattooed sailor is singing badly to the ice.", "Wytatuowana żeglarka fatalnie śpiewa do lodu."),
         talk: "start", nodes: {
-          a: { say: t("See that? Out on the Mirror Floes? That's my ship, the Sólskin, in a block of ice the size of a temple. Forty lads aboard. Something guards it now. I can't go alone. I've tried. Twice. I'm good at running.", "Widzisz to? Tam, na Lustrzanej Krze? To mój statek, »Sólskin«, w bryle lodu wielkości świątyni. Czterdziestu chłopców na pokładzie. Teraz coś go pilnuje. Sama nie dam rady. Próbowałam. Dwa razy. Dobra jestem w uciekaniu."),
+          a: { say: t("See that? Out on the Mirror Floes? That's my ship, the Sólskin, in a block of ice the size of a temple. Forty lads aboard. Something guards it now. I can't go alone. I've tried. Twice. I'm good at running.", "Widzisz to? Tam, na Lustrzanych Krach? To mój statek, »Sólskin«, w bryle lodu wielkości świątyni. Czterdziestu chłopców na pokładzie. Teraz coś go pilnuje. Sama nie dam rady. Próbowałam. Dwa razy. Dobra jestem w uciekaniu."),
             opts: [
               { text: t("I'll go with you.", "Pójdę z tobą."), adv: true },
               { text: t("What happened?", "Co się stało?"), go: "b" },
@@ -162,7 +162,7 @@
           b: { say: t("I was ashore. Winning at cards. First time ever. The ice came in one night, all at once, like a hand closing. They must have died cursing me.", "Byłam na lądzie. Wygrywałam w karty. Pierwszy raz w życiu. Lód przyszedł jednej nocy, naraz, jak zaciskająca się dłoń. Pewnie umierali, przeklinając mnie."),
             opts: [{ text: t("Let's go and see.", "Chodźmy zobaczyć."), adv: true }] },
         } },
-      { title: t("The Mirror Floes", "Lustrzana Kra"), text: t("Clear the Mirror Floes and reach the Sólskin.", "Oczyść Lustrzaną Krę i dotrzyj do »Sólskina«."), clear: "Mirror Floes" },
+      { title: t("The Mirror Floes", "Lustrzane Kry"), text: t("Clear the Mirror Floes and reach the Sólskin.", "Oczyść Lustrzaną Krę i dotrzyj do »Sólskina«."), clear: "Mirror Floes" },
       { title: t("The Last Log", "Ostatni wpis"), text: t("Tell Sela what you found in the captain's cabin.", "Powiedz Seli, co jest w kajucie kapitańskiej."),
         talk: "end", at: "Rime Landing", nodes: {
           a: { say: t("You hand her the ship's log. The last line is shaky, written as the ice closed: 'Captain ashore. Thank the gods, at least she's safe.' Sela reads it, and reads it again, and doesn't sing for a long time.", "Podajesz jej dziennik pokładowy. Ostatnia linijka jest roztrzęsiona, pisana, gdy zamykał się lód: »Kapitan na lądzie. Dzięki bogom, przynajmniej ona jest bezpieczna.« Sela czyta, czyta jeszcze raz i długo nie śpiewa."),

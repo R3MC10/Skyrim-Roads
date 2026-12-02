@@ -183,7 +183,7 @@
     who: { say: t("Others have come up the road behind you, without being asked: people who owe you, people you stood with.", "Za tobą drogą przyszli inni, nieproszeni: ludzie, którzy są ci winni, ludzie, z którymi stałeś ramię w ramię."), opts: [
       { text: t("[Gate Wardens] Brenna's people are here.", "[Strażnicy Wyrw] Są tu ludzie Brenny."), if: joined("wardens"), go: "wardens" },
       { text: t("[Companions] The Circle sent a shield-sister.", "[Towarzysze] Krąg przysłał siostrę tarczy."), if: joined("companions"), go: "comp" },
-      { text: t("[College] Winterhold sent its worst-tempered mage.", "[Kolegium] Zimowa Twierdza przysłała swojego najbardziej wybuchowego maga."), if: joined("college"), go: "college" },
+      { text: t("[College] Winterhold sent its worst-tempered mage.", "[Akademia] Zimowa Twierdza przysłała swojego najbardziej wybuchowego maga."), if: joined("college"), go: "college" },
       { text: t("[Lodge] The Monster Hunters' Lodge sent three people and a dog.", "[Loża] Loża Łowców Potworów przysłała trzy osoby i psa."), if: joined("lodge"), go: "lodge" },
       { text: t("Then let's write it down.", "To spiszmy to."), go: "sign" } ] },
     wardens: { say: t("The Wardens plant their lanterns along the line between the banners, one every ten paces. \"Nobody crosses this to hurt anyone,\" their sergeant says. \"Everyone crosses it to help.\"", "Strażnicy stawiają latarnie wzdłuż linii między chorągwiami, jedną co dziesięć kroków. „Nikt jej nie przekracza, żeby komuś zrobić krzywdę” — mówi ich sierżant. — „Każdy ją przekracza, żeby pomóc.”"), opts: [ { text: t("Then let's write it down.", "To spiszmy to."), go: "sign" } ] },

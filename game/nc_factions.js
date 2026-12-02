@@ -39,7 +39,7 @@ const NCFAC = (() => {
       token: { id: "tk_fac_bracer", name: t("Shield-Sibling's Bracer", "Karwasz Tarczowego Brata"), value: 600,
         desc: t("Old leather, a dozen names burned into it. With friends at your side it turns blows aside.", "Stara skóra z tuzinem imion wypalonych w środku. Gdy obok stoją przyjaciele, odbija ciosy."),
         pfx: [["in", -0.05, {}]], on: [{ ev: "turn", ch: 0.25, do: { guard: 1 }, say: "the bracer tightens" }] } },
-    college: { kind: "guild", name: t("The College of Winterhold", "Kolegium Zimowej Twierdzy"), hall: "Winterhold", retire: ["college"],
+    college: { kind: "guild", name: t("The College of Winterhold", "Akademia w Zimowej Twierdzy"), hall: "Winterhold", retire: ["college"],
       ranks: [t("Apprentice", "Uczeń"), t("Scholar", "Uczony"), t("Hearth-Weaver", "Tkacz Ogniska"), t("Master-Wizard", "Mistrz Magii"), t("Arch-Mage", "Arcymag")],
       r: { 2: [["regenmp", 0.08, {}]], 4: [["scost", 0.06, {}]], 5: [["scost", 0.06, {}], ["out", 0.04, { magic: 1 }]] },
       token: { id: "tk_fac_archseal", name: t("Arch-Mage's Seal", "Pieczęć Arcymaga"), value: 900,

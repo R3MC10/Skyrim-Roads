@@ -34,7 +34,7 @@
       pfx: [["ember", 0.06, {}]], on: [{ ev: "cast", ch: 0.3, do: { mp: 6 }, say: "the brush remembers" }] });
   }
   if (typeof I18N !== "undefined" && I18N.add) I18N.add(null, {
-    "Spider-Silk Map": "Mapa z pajęczego jedwabiu", "Frostbite silk, folded twelve times. Unfold it in the dark and it shows the Deepvault's roads in faint silver threads.": "Jedwab mroźnych pająków, złożony dwanaście razy. Rozłóż go w ciemności, a pokaże drogi Głębokiego Skarbca bladymi srebrnymi nićmi.",
+    "Spider-Silk Map": "Mapa z pajęczego jedwabiu", "Frostbite silk, folded twelve times. Unfold it in the dark and it shows the Deepvault's roads in faint silver threads.": "Jedwab mroźnych pająków, złożony dwanaście razy. Rozłóż go w ciemności, a pokaże drogi Głębin bladymi srebrnymi nićmi.",
     "The Unburned Book": "Niespalona księga", "A children's book of hearth-rhymes, scorched at one corner. The flyleaf says: For Asgerd, so you'll know her. — Grandmother.": "Dziecięca książeczka z rymowankami o palenisku, nadpalona w jednym rogu. Na wyklejce: Dla Asgerd, żebyś ją znała. — Babcia.",
     "Painted Hollow Mural Set": "Zestaw malowideł z Malowanej Groty", "Rubbings of the Falmer murals on tanned chaurus hide. The clearest pictures of Hjarta in the world. Also, somehow, of you.": "Odbitki falmerskich malowideł na wyprawionej skórze chaurusa. Najwyraźniejsze wizerunki Hjarty na świecie. A także, jakimś cudem, twoje.",
     "Keepsake: A Thread Home": "Pamiątka: Nić do domu", "One silver thread from the spiders' map. It always points down.": "Jedna srebrna nić z pajęczej mapy. Zawsze wskazuje w dół.", "the thread tugs gently": "nić delikatnie ciągnie",

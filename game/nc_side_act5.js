@@ -76,7 +76,7 @@
       end("Welcome to the Moot, councillor.", "Witaj w Moocie, radna.", { do: [{ flag: "nc_sqpm_seat" }] }) ] },
   } });
   NCQ.add("nc_sq_piratemoot", {
-    name: t("The Pirate Moot", "Piracki Moot"), giver: t("Erikur's clerk, Solitude", "Skryba Erikura, Samotnia"), rec: [24, 25, 25],
+    name: t("The Pirate Moot", "Piracki Wiec"), giver: t("Erikur's clerk, Solitude", "Skryba Erikura, Samotnia"), rec: [24, 25, 25],
     hook: { place: "Solitude", dlg: "nc_sqpm_hook", need: { flag: "nc_act3_done" }, lead: t("Pirates in Brinewater Grotto have sent the Moot a letter demanding a seat. Solitude wants somebody to go and say no, firmly.", "Piraci z Groty Słonych Wód wysłali do Mootu list z żądaniem miejsca. Samotnia chce, żeby ktoś poszedł i stanowczo odmówił.") },
     stages: [
       { title: t("A Hold Without Land", "Kraina bez ziemi"), text: t("Go down to Brinewater Grotto and meet the 'pirates'.", "Zejdź do Groty Słonych Wód i poznaj „piratów”."),
