@@ -45,7 +45,8 @@ const NCSIDE = (() => {
     "You drop the quest. Its giver may still be around.": "Porzucasz zadanie. Zleceniodawca pewnie jeszcze gdzieś tu jest.",
     "something with a story": "coś z historią", "gold": "złota", "Talk": "Porozmawiaj", "On the road": "W drodze",
     "The Reach": "Pogranicze", "Haafingar": "Haafingar", "Hjaalmarch": "Hjaalmarch", "The Pale": "Biel", "Winterhold": "Zimowa Twierdza",
-    "Eastmarch": "Wschodnia Marchia", "The Rift": "Rift" };
+    "Eastmarch": "Wschodnia Marchia", "The Rift": "Rift",
+    "The Deepvault": "Głębiec", "Vaalheim": "Vaalheim", "The Far-North": "Daleka Północ", "The Ashfold": "Popielisko" };
   /* own strings: fixed Polish here (patterns with {0} aren't in I18N's word list); anything else through I18N.t */
   const T = (t, v) => {
     let s = String(t);
@@ -209,6 +210,51 @@ const NCSIDE = (() => {
     return DIALOGUE2.start(S, h.talk);
   }
 
+  // ---------------------------------------------------------------- a named boss at the end of a `clear` stage
+  /* stage: { clear: "Dungeon", boss: { name: {en,pl}, foe?: DUNGEONS.ENEMY key, hollow?: NCHOLLOW id, prof?: NCBOSS id,
+              hp?: ×health, dmg?: ×damage, text?: {en,pl}, ep?: {en,pl} } } — the dungeon's last room holds this one instead */
+  function bossFor(S, place) {
+    if (!S || !on(S)) return null;
+    for (const [id, s] of Object.entries(all(S))) {
+      const q = Q[id]; if (!q || s.done != null) continue;
+      const g = q.stages[s.st]; if (g && g.clear === place && g.boss) return g.boss;
+    }
+    return null;
+  }
+  function makeBoss(S, b, base) {
+    const lvl = (typeof G !== "undefined" && G.fightLevel ? G.fightLevel(S) : S.level) || 1;
+    let e = null;
+    try {
+      if (b.hollow && typeof NCHOLLOW !== "undefined") e = NCHOLLOW.make(b.hollow, lvl, { boss: true });
+      else if (b.foe && typeof DUNGEONS !== "undefined" && DUNGEONS.ENEMY[b.foe] && typeof G !== "undefined" && G.scaleEnemy) e = G.scaleEnemy({ ...DUNGEONS.ENEMY[b.foe] }, lvl);
+    } catch (err) { e = null; }
+    e = e || base; if (!e) return base;
+    e.health = Math.round(e.health * (b.hp || 1.25)); e.hp = e.health;
+    e.damage = Math.round(e.damage * (b.dmg || 1) * 10) / 10;
+    e.name = EN(b.name); e.boss = true; e.ncsqBoss = true;
+    if (b.prof) e.bossProf = b.prof;
+    if (b.ep) e.epithet = EN(b.ep);
+    if (b.text) e.text = EN(b.text);
+    plWords({ [EN(b.name)]: b.name && b.name.pl, [EN(b.ep)]: b.ep && b.ep.pl, [EN(b.text)]: b.text && b.text.pl });
+    return e;
+  }
+  function hookDungeons() {
+    if (typeof DUNGEONS === "undefined" || DUNGEONS.enterRoom._ncside) return;
+    const enter0 = DUNGEONS.enterRoom;
+    DUNGEONS.enterRoom = function (s, col) {
+      const r = enter0.apply(this, arguments);
+      try {
+        const d = s && s.dungeon, room = d && d.room;
+        if (!r && room && room.type === "boss" && room.enemy && !room.enemy.ncsqBoss) {
+          const b = bossFor(s, d.place);
+          if (b) { room.enemy = makeBoss(s, b, room.enemy); room.text = EN(b.text) || room.enemy.text || room.text; }
+        }
+      } catch (e) { /* the dungeon's own boss stays */ }
+      return r;
+    };
+    DUNGEONS.enterRoom._ncside = true;
+  }
+
   // ---------------------------------------------------------------- Journal (npctasks.js)
   function tasks(S) {
     if (!S || !on(S)) return [];
@@ -219,7 +265,7 @@ const NCSIDE = (() => {
       const where = g.go || g.clear || (g.talk ? g.at || giverPlace(S, q) : null);
       const here = talksHere(S).find((x) => x.id === id);
       out.push({
-        key: "ncsq:" + id, title: L(q.name), giver: L(q.giver), from: T(regionName(q.region)),
+        key: "ncsq:" + id, title: L(q.name), giver: L(q.giver), from: q.arc ? L(q.arc) : T(regionName(q.region)),
         objective: L(g.title), text: L(g.text), place: where && where !== "*town" ? where : null, tab: "active",
         reward: rewardLine(q),
         act: here ? { label: T("Talk"), run: (S2) => talk(S2, id) } : null,
@@ -234,7 +280,8 @@ const NCSIDE = (() => {
     if (r.gold) bits.push(`${r.gold} ${T("gold")}`);
     return bits.join(", ");
   }
-  const REG = { reach: "The Reach", haafingar: "Haafingar", hjaalmarch: "Hjaalmarch", pale: "The Pale", winterhold: "Winterhold", eastmarch: "Eastmarch", rift: "The Rift", roaming: "On the road" };
+  const REG = { reach: "The Reach", haafingar: "Haafingar", hjaalmarch: "Hjaalmarch", pale: "The Pale", winterhold: "Winterhold", eastmarch: "Eastmarch", rift: "The Rift", roaming: "On the road",
+    deepvault: "The Deepvault", vaalheim: "Vaalheim", farnorth: "The Far-North", ashfold: "The Ashfold" };
   const regionName = (r) => REG[r] || r || "";
 
   // ---------------------------------------------------------------- page: the chip and the tick hook
@@ -254,6 +301,7 @@ const NCSIDE = (() => {
   }
   function install() {
     if (typeof NPCTASKS !== "undefined") NPCTASKS.register("ncside", tasks);
+    hookDungeons();
     if (typeof IMM !== "undefined" && IMM.tick && !IMM.tick._ncside) {
       const tick0 = IMM.tick;
       IMM.tick = function (s, ...rest) {
@@ -275,6 +323,6 @@ const NCSIDE = (() => {
     } catch (e) { /* English only */ }
   }
   install();
-  return { Q, ORDER, add, available, startQ, advance, jump, finish, abandon, tick, talksHere, talk, session, tasks, stage, st, uiTick, tid, L };
+  return { Q, ORDER, add, available, bossFor, makeBoss, startQ, advance, jump, finish, abandon, tick, talksHere, talk, session, tasks, stage, st, uiTick, tid, L };
 })();
 if (typeof module !== "undefined") module.exports = NCSIDE;
