@@ -1,5 +1,5 @@
 /* nc_act2.js: ACT II of the new campaign, "The Hungry Holds" (CAMPAIGN2.md §6.4). [OURS] Hidden behind CAMPAIGN2.
-   One main path, 16 stages: the Reach (Ourgrim's rot), Hjaalmarch (Morthal swings to the Accord), the Pale (trolls keep
+   One main path, 15 stages: the Reach (Ourgrim's rot), Hjaalmarch (Morthal swings to the Accord), the Pale (trolls keep
    memories in jars, first word of "the Quiet"), the Rift (a hooded order burns books), Morrowane's counting table (your page is
    blank) and the Larder Below under Markarth (Ourgrim's Steward, Mother Mawl). Act-end twist: the hooded order is the Ash
    Vigil; they open small gates on purpose, and Torvar, your guide out of Helgen, wears their ring.
@@ -19,19 +19,17 @@
 
   // ---------------------------------------------------------------- foes
   const FOES = {
-    gluttons: F(t("Miners Who Won't Stop Eating", "Górnicy, którzy nie przestają jeść"), 260, 17, ["demon", "humanoid"], { hollow: "glutton",
+    gluttons: F(t("Miners Who Won't Stop Eating", "Górnicy, którzy nie przestają jeść"), 190, 15, ["demon", "humanoid"], { hollow: "glutton",
       text: t("Six miners at a table of raw silver ore. They're chewing it. Their bellies are empty.", "Sześciu górników przy stole z surową srebrną rudą. Żują ją. Ich brzuchy są puste.") }),
-    gnawhounds: F(t("Gnawhounds", "Ogary Gryzienia"), 240, 17, ["demon", "beast"], { hollow: "gnawhound",
-      text: t("The hounds have been gnawing the mine's support beams. The ceiling creaks every time they swallow.", "Ogary obgryzały stemple w kopalni. Strop trzeszczy za każdym razem, gdy przełykają.") }),
-    councillor: F(t("The Councillor's Other Face", "Druga twarz radnego"), 280, 19, ["demon", "humanoid", "elite"], { hollow: "smiler",
+    councillor: F(t("The Councillor's Other Face", "Druga twarz radnego"), 230, 18, ["demon", "humanoid", "elite"], { hollow: "smiler",
       text: t("Councillor Hroki takes off his hat. Under it is the face of the Jarl's dead husband, smiling.", "Radny Hroki zdejmuje kapelusz. Pod nim jest twarz zmarłego męża jarlini, uśmiechnięta.") }),
-    jarguards: F(t("Troll Jar-Keepers", "Trolle, strażnicy dzbanów"), 330, 20, ["beast", "troll"], {
+    jarguards: F(t("Troll Jar-Keepers", "Trolle, strażnicy dzbanów"), 380, 22, ["beast", "troll"], {
       text: t("Two trolls stand in front of a wall of clay jars, arms spread, like parents in front of children.", "Dwa trolle stoją przed ścianą glinianych dzbanów z rozłożonymi ramionami, jak rodzice przed dziećmi.") }),
-    burners: F(t("Hooded Book-Burners", "Zakapturzeni palacze ksiąg"), 300, 19, ["humanoid", "mage"], {
+    burners: F(t("Hooded Book-Burners", "Zakapturzeni palacze ksiąg"), 170, 14, ["humanoid", "mage"], {
       text: t("Grey hoods, iron rings, a cart of books. They're not angry. They're careful. That's worse.", "Szare kaptury, żelazne pierścienie, wóz pełen ksiąg. Nie są wściekli. Są staranni. To gorzej.") }),
-    tallymen: F(t("Tallymen of the Counting House", "Rachmistrze Domu Rachunków"), 320, 19, ["demon", "humanoid"], { hollow: "tallyman",
+    tallymen: F(t("Tallymen of the Counting House", "Rachmistrze Domu Rachunków"), 260, 18, ["demon", "humanoid"], { hollow: "tallyman",
       text: t("Clerks without eyes look up from their ledgers. \"You're overdue,\" they say, all together.", "Urzędnicy bez oczu podnoszą wzrok znad ksiąg. „Zalegasz” — mówią wszyscy naraz.") }),
-    mawl: F(t("Mother Mawl", "Matka Mawl"), 760, 33, ["demon", "humanoid", "elite"], { hollow: "glutton", boss: true, bossProf: "ncb_herald_ourgrim", epithet: "Steward of Ourgrim",
+    mawl: F(t("Mother Mawl", "Matka Mawl"), 380, 22, ["demon", "humanoid", "elite"], { hollow: "glutton", boss: true, bossProf: "ncb_herald_ourgrim", epithet: "Steward of Ourgrim",
       text: t("\"Sit, sit, you look starved,\" says the vast woman at the head of the table. \"Everyone does. That's the nice thing about me.\"", "„Siadaj, siadaj, wyglądasz na zagłodzonego” — mówi ogromna kobieta u szczytu stołu. — „Wszyscy wyglądają. To we mnie najmilsze.”") }),
   };
 
@@ -208,7 +206,7 @@
   NCQ.add("nc_act2", {
     main: true, story: "claw",
     name: t("The Hungry Holds", "Głodne twierdze"), giver: t("The map in the mask", "Mapa z maski"),
-    rec: [12, 12, 13, 13, 14, 14, 15, 15, 15, 16, 16, 17, 17, 18, 19, 19],
+    rec: [12, 12, 13, 13, 14, 14, 15, 15, 15, 16, 16, 17, 17, 18, 19],
     stages: [
       { title: t("A Hand You Know", "Pismo, które znasz"), scene: "nc2_open",
         text: t("Odalys has been comparing the mask's map with old gate reports. She's found the same hand. Talk to her in Whiterun.", "Odalys porównuje mapę z maski ze starymi raportami o wyrwach. Znalazła to samo pismo. Porozmawiaj z nią w Białej Grani."),
