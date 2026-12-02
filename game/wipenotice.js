@@ -44,6 +44,15 @@ const WIPENOTICE = (() => {
       dismiss(); const n = b.closest(".wipenote"); if (n) n.remove();
     }, true);
   } catch (e) { /* no page (node tests) */ }
-  return { show, dismiss, text, html, RELEASE_AT, GONE_AT, dayOf };
+  /* in the game itself: the same card floating at the top once a day (many players skip the title menu) */
+  function float(now = Date.now()) {
+    try {
+      if (typeof document === "undefined" || !show(now) || document.querySelector(".wipenote.wnfloat")) return false;
+      const d = document.createElement("div"); d.innerHTML = html(now);
+      const n = d.firstElementChild; if (!n) return false;
+      n.classList.add("wnfloat"); document.body.appendChild(n); return true;
+    } catch (e) { return false; }
+  }
+  return { show, dismiss, text, html, float, RELEASE_AT, GONE_AT, dayOf };
 })();
 if (typeof module !== "undefined") module.exports = WIPENOTICE;
