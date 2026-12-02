@@ -10,7 +10,8 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
-    { id: "b439-roadart", build: 439, date: "3 Dec 2026", title: "Pictures for three road meetings", items: [
+    { id: "b439-roadart", build: 439, date: "3 Dec 2026", title: "World news and road pictures fixed", items: [
+      "World news (the event notices and the news drawer) shows up again when you open World → World news, and once world events open at your level, without restarting the game.",
       "Meeko finding you again, the werewolf howling under the moon and the Ashen Court's black carriage now show a picture like every other road meeting."] },
     { id: "b436-beastbar", build: 436, date: "3 Dec 2026", title: "Werewolves and vampires can change in fights again", items: [
       "Beast Form, Vampire Lord and a vampire's powers are back on the fight screen, next to Magic and Items. Since the quick bar arrived they had no button.",
