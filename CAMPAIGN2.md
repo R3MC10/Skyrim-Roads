@@ -397,6 +397,28 @@ Ranks: each faction has 5 ranks with a title, a perk-like bonus (real effect, `p
 
 ---
 
+### 9.3 Solstheim (kept as a region, story rewritten)
+Miraak's story (the old Dragonborn DLC: cultists, the six All-Maker Stones freed with Bend Will, Hermaeus Mora) is retired with the switch on (`nc_retire.js`). The island, its places, Raven Rock, the Skaal, Neloth, stalhrim and the boat from Windhelm stay. Its new story lives in `game/nc_side_solstheim.js` (NCSIDE, region `solstheim`).
+
+**The idea.** The Ash Vigil never reached Solstheim. The Skaal kept the goddess under another name, *the All-Maker*, and said it by the fire every night for twelve centuries. So on this island alone the warmth still holds and no gate has ever opened. The six **All-Maker Stones** are her oldest hearthstones. Now they're going cold, and the Quiet has noticed.
+
+**Arc: "The Unburied Hearth"** (optional, after the midpoint: needs `S.nc2f.midpoint`; level 24–27; chapters open 30 real minutes apart)
+| # | Quest | Where | Surprise |
+|---|---|---|---|
+| 1 | Warm Ash | Raven Rock (Lleril Morvayn) | hearths burn with no wood; no gate has ever opened on the island |
+| 2 | The All-Maker's Name | Skaal Village (Storn) → Earth Stone → White Ridge Barrow | the All-Maker *is* Hjarta; the stone-scraper (boss, an Eraser) wears the face of Finna, a missing Skaal girl |
+| 3 | Grey Hands at Frostmoth | Fort Frostmoth | the cold is the Ash Vigil's doing (to hide the island from Nhal); the Blanks only followed it. Talk / sneak / fight (Warden Ulla Grey-Hand) |
+| 4 | Neloth's Blank Books | Tel Mithryn | the blank books washing ashore are from Nhal's library; Neloth has already forgotten Varona's name |
+| 5 | The Unspeaking | Temple of Miraak (needs 3 and 4) | the Vigil's first Speaker, Eydis Ash-Tongue, sealed alive 1,200 years ago for refusing to make the Skaal forget; boss **The Quiet in Eydis** (`ncb_sol_eydis`); she cut out her own tongue so no one could use her mouth |
+| 6 | Six Fires | the five other stones | Ulla waits at the Tree Stone to light it with you: the Vigil's first change of heart |
+| 7 | The All-Maker's Night | Skaal Village → Castle Karstaag | the whole island says the name at once; Nhal sends a **Whelp of the Unmaking** (`ncb_sol_whelp`); Eydis writes HJARTA across the sky in fire. Sets `S.nc2f.nc_sol_done`, gives the **Skaal Hearthstone** artifact |
+
+**Side quests:** Bloodskal's Grudge (the sword's ghost wants to be forgotten), The Empty Chair at Thirsk (the "kidnapped" chief joined the rieklings because they still say his name right), The Mine Sings (a buried hearth-mural of the goddess under Raven Rock Mine).
+
+**Uniques** (adopted into NCGEAR): Finna's Rime Bow, Neloth's Self-Signing Ring, Hood of the Unspeaking, the Grudge-Blade; trinkets: Grey-Hand Rite-Book, Skaal Hearthstone, Riekling Soup-Bowl Crown, Miner's Hearth-Lamp.
+
+**Other old Skyrim story retired with the switch on** (`nc_retire.js`, besides §15.6): Dawnguard (both sides; our vampire arc *Thirst Ledger* replaces it), the Dwemer Lexicon, the Stormcloak/Legion/Dominion side pick (the Moot replaces it), the Thalmor patrol and High Hrothgar pilgrim road encounters, "Dragonborn" and Thalmor guard barks, and loading tips about any of it. Switch off: everything as before (`tests/test_ncretire2.js`).
+
 ## 10. Side quests
 
 ### 10.1 Rules (every writer follows these)

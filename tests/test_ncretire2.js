@@ -63,9 +63,42 @@ for (const id of ["masks", "dragonborn", "cw_choice"]) ok([...R.lines()].include
 {
   sw(true); const t = hero(10); R.note(t);
   const bad = IM.TIPS.filter((x) => !R.tipOk(x));
-  ok(bad.length > 0 && bad.every((x) => /dragon|Words? of Power|shout/i.test(x)), "switch on: tips about dragon souls / shouts are held back (" + bad.length + ")");
+  ok(bad.length > 0 && bad.every((x) => R.OLD_TIP.test(x)), "switch on: tips about the old story (dragon souls, shouts, Dawnguard…) are held back (" + bad.length + ")");
   ok(IM.TIPS.filter(R.tipOk).length > 20, "switch on: plenty of other tips left");
   sw(false); const s = hero(10); R.note(s); ok(IM.TIPS.every(R.tipOk), "switch off: every tip shows");
+}
+// ---- [nc-solstheim] Dawnguard, the Dwemer Lexicon, the side pick, Thalmor/pilgrim encounters, guard barks
+{
+  const DG = c.DAWNGUARD, SD = c.SIDES, EN = c.ENC, IMB = IM.BARKS;
+  ok(DG && SD && EN && IMB, "Dawnguard / sides / encounters / barks load");
+  sw(true);
+  for (const id of [...DG.LINES, "dw_lexicon"]) ok(R.lines().has(id), "switch on: " + id + " is retired");
+  { const t = hero(30); t.location = "Fort Dawnguard"; R.note(t);
+    ok(!Q.canJoin(t, "dg_awakening") && typeof Q.join(t, "dg_awakening") === "string" && !t.quests.dg_awakening, "switch on: Dawnguard: Awakening can't be joined");
+    t.quests.dg_awakening = { stage: 0, t: 1, done: true }; t.location = "Castle Volkihar";
+    ok(!Q.canJoin(t, "dg_volkihar") && !DG.canChoose(t, "dg_volkihar"), "switch on: no side in the vampire war (old save)");
+    DG.choose(t, "volkihar"); ok(!t.quests.dg_volkihar, "switch on: DAWNGUARD.choose does nothing");
+    t.quests.dg_dawnguard = { stage: 2, t: 1 };
+    ok(!Q.active(t).some((x) => /^dg_/.test(x.id)), "switch on: an old save's Dawnguard quests stay out of the Journal");
+    t.location = "Markarth"; ok(!Q.canJoin(t, "dw_lexicon") && !Q.active(t).some((x) => x.id === "dw_lexicon"), "switch on: no Dwemer Lexicon");
+  }
+  { const t = hero(25); R.note(t);
+    ok(SD.shouldPrompt(t) === false && SD.needsPick(t) === false, "switch on: no Stormcloak/Legion/Dominion side prompt");
+    const r = SD.pick(t, "stormcloak"); ok(r && r.err && !t.side, "switch on: picking a side is refused");
+  }
+  { const t = hero(25); R.note(t);
+    for (const id of ["thalmor", "pilgrims"]) { const d = EN.L.find((x) => x.id === id); ok(d && d.when && d.when(t, {}) === false, "switch on: road encounter " + id + " retired"); }
+    ok(IMB.dragon.every((x) => !/Dragonborn/.test(x)) && IMB.elf.every((x) => !/Thalmor/.test(x)), "switch on: guard barks don't say Dragonborn or Thalmor");
+  }
+  sw(false);
+  { const s = hero(30); s.location = "Fort Dawnguard"; R.note(s);
+    ok(!R.lines().has("dg_awakening") || !R.retired(s, "dg_awakening"), "switch off: Dawnguard not retired");
+    ok(Q.canJoin(s, "dg_awakening"), "switch off: Dawnguard: Awakening can be joined at Fort Dawnguard");
+    ok(SD.needsPick(hero(25)) === true, "switch off: the side pick still comes at level 20+");
+    const d = EN.L.find((x) => x.id === "thalmor"); ok(!d.when || d.when(s, {}) !== false, "switch off: Thalmor encounter as before");
+    ok(IMB.dragon.some((x) => /Dragonborn/.test(x)), "switch off: the old Dragonborn barks");
+    s.location = "Markarth"; s.level = 20; ok(Q.canJoin(s, "dw_lexicon"), "switch off: Dwemer Lexicon can be joined in Markarth");
+  }
 }
 console.log(fails ? `${fails} of ${n} FAILED` : `ncretire2 ok (${n} checks)`);
 process.exit(fails ? 1 : 0);
