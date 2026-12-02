@@ -101,7 +101,7 @@ async def can_play(pg, tag):
 
 async def boot(ctx, tag, nc=False, errs=None):
     pg = await ctx.new_page(); pg.on("pageerror", lambda e: errs.append(f"{tag}: {e}"))
-    url = f"http://localhost:{PORT}/index.html?net=bc&notut&tb&games&p=intr{tag}" + ("&nc2=1" if nc else "")
+    url = f"http://localhost:{PORT}/index.html?flk&net=bc&notut&tb&games&p=intr{tag}" + ("&nc2=1" if nc else "")
     await pg.goto(url); await pg.wait_for_selector(".press", timeout=30000); await pg.wait_for_timeout(500)
     await pg.click(".press"); await pg.click(".mi[data-t=new]"); await pg.wait_for_timeout(600)
     for _ in range(16):
@@ -305,7 +305,7 @@ STORYHERE = """() => { const S = window.__dbg.save(); if (S.intro) S.intro.done 
 
 async def phone(ctx, tag, name, errs):
     pg = await ctx.new_page(); pg.on("pageerror", lambda e: errs.append(tag + " " + str(e)))
-    await pg.goto(f"http://localhost:{PORT}/index.html?net=bc&notut&tb&nc2=1&p=intrp{tag}"); await pg.wait_for_selector(".press", timeout=30000); await pg.wait_for_timeout(600)
+    await pg.goto(f"http://localhost:{PORT}/index.html?flk&net=bc&notut&tb&nc2=1&p=intrp{tag}"); await pg.wait_for_selector(".press", timeout=30000); await pg.wait_for_timeout(600)
     await pg.click(".press"); await pg.click(".mi[data-t=new]"); await pg.wait_for_timeout(600)
     for _ in range(16):
         if await pg.evaluate("!!(window.__dbg && window.__dbg.save && window.__dbg.save())"): break

@@ -81,7 +81,7 @@ async def start(b, vp, tag, errs):
     bad = []; pg.on("requestfailed", lambda r: bad.append(r.url) if "127.0.0.1" in r.url else None)
     for attempt in range(8):
         bad.clear(); errs.clear()
-        await pg.goto(f"http://127.0.0.1:{PORT}/index.html?net=bc&notut&assets&p=mpn{tag}"); await pg.wait_for_timeout(2500)
+        await pg.goto(f"http://127.0.0.1:{PORT}/index.html?locscene&net=bc&notut&assets&p=mpn{tag}"); await pg.wait_for_timeout(2500)
         if not bad and not errs:
             try: await pg.wait_for_selector(".press", timeout=15000); break
             except Exception: pass

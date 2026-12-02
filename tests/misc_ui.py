@@ -25,7 +25,7 @@ async def main():
         # finish the trade step -> it ticks in the guide
         await pg.evaluate("()=>GUIDE.mark(window.__dbg.save(),'trade')")
         await pg.evaluate("document.querySelectorAll('#modal').forEach(m=>m.remove())")
-        await pg.click("#sndBtn"); await pg.wait_for_timeout(300); await pg.click("#modal [data-act=guide]"); await pg.wait_for_timeout(300)
+        await pg.evaluate("(b=>{b.dataset.mhSettings=1;b.click();delete b.dataset.mhSettings;document.querySelectorAll('#modal details').forEach(d=>d.open=true)})(document.getElementById('sndBtn'))")   # Settings straight (the Menu button opens the hub); await pg.wait_for_timeout(300); await pg.click("#modal [data-act=guide]"); await pg.wait_for_timeout(300)
         ticked = await pg.evaluate("[...document.querySelectorAll('.gstep.done')].map(e=>e.innerText.split('\\n')[0])")
         print("progress:", (await pg.inner_text("#modal p.sub"))[-14:], "| ticked:", ticked)
         if not any("Buy and sell" in x for x in ticked): fails.append("trade step not ticked")

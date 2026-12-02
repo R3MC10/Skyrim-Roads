@@ -43,9 +43,9 @@
     bailiffs: F(t("The Collector's Bailiffs", "Komornicy Poborcy"), 250, 19, ["demon", "humanoid"], { hollow: "oathbound",
       text: t("Three knights in debt-silver sit at Rorikstead's empty tables, counting chairs. They stand when you come in, the way creditors stand.", "Trzech rycerzy w srebrze długu siedzi przy pustych stołach Rorikstead i liczy krzesła. Wstają, gdy wchodzisz, tak jak wstają wierzyciele.") }),
     assayer: F(t("Kaelhurn's Assayer", "Probierz Kaelhurna"), 300, 21, ["demon", "humanoid", "elite"], { hollow: "cinder_brute", boss: true, bossProf: "ncb_assayer", epithet: "Assayer of the Gilded Kiln",
-      text: t("A thin man made of cooling gold, scales in one hand, a jeweller's loupe in his eye. He looks at you the way a buyer looks at a horse.", "Chudy mężczyzna z stygnącego złota, z wagą w jednej ręce i lupą jubilera w oku. Patrzy na ciebie tak, jak kupiec patrzy na konia.") }),
+      text: t("A thin man made of cooling gold, scales in one hand, a jeweller's loupe in his eye. He looks at you the way a buyer looks at a horse.", "Chudy mężczyzna ze stygnącego złota, z wagą w jednej ręce i lupą jubilera w oku. Patrzy na ciebie tak, jak kupiec patrzy na konia.") }),
     inquisitors: F(t("Vigil Inquisitors", "Inkwizytorzy Czuwania"), 200, 16.5, ["humanoid", "mage"], {
-      text: t("Grey hoods with lamps. They don't want to kill you. They want you to forget. They have the tools for it.", "Szare kaptury z lampami. Nie chcą cię zabić. Chcą, żebyś zapomniał. Mają do tego narzędzia.") }),
+      text: t("Grey hoods with lamps. They don't want to kill you. They want you to forget. They have the tools for it.", "Szare kaptury z lampami. Nie chcą cię zabić. Chcą, żebyś {g:zapomniał|zapomniała}. Mają do tego narzędzia.") }),
     tallymen: F(t("Morrowane's Tallymen", "Rachmistrze Morrowane"), 200, 15, ["demon", "humanoid", "elite"], { hollow: "tallyman",
       text: t("They come through the wall of the fort as if it were a page being turned. Each one holds a pen. Each pen is pointed at you.", "Przechodzą przez mur fortu, jakby był przewracaną kartką. Każdy trzyma pióro. Każde pióro wskazuje na ciebie.") }),
   };
@@ -86,8 +86,8 @@
   SC({ id: "nc4_open", title: t("The Remembering", "Pamiętanie"), mood: "night", shots: [
     { kind: "still", art: "nc4-white-map", paint: "night", pan: "in", what: "Odalys Varn's tower room in Whiterun at night: a huge map of Skyrim pinned to the wall, white paper patches glued over towns, ink-stained hands, too many rings, candles burned down",
       lines: [t("Odalys has pinned a map of the north to her wall and glued white paper over every place that has lost its name. There's a lot of white.", "Odalys przypięła do ściany mapę północy i nakleiła białe kartki na każde miejsce, które straciło nazwę. Jest dużo bieli."),
-        t("\"Every day there's more,\" she says. \"And every day, somewhere, someone lights an old fire and one of them peels off. We're racing him. I'd like us to win.\"", "„Codziennie jest ich więcej” — mówi. — „I codziennie gdzieś ktoś rozpala stary ogień i jedna z nich odkleja się. Ścigamy się z nim. Wolałabym, żebyśmy wygrali.”")] },
-    { kind: "card", title: t("Act IV: The Remembering", "Akt IV: Pamiętanie"), text: t("A god lives as long as someone says her name.", "Bóg żyje, dopóki ktoś wypowiada jego imię.") },
+        t("\"Every day there's more,\" she says. \"And every day, somewhere, someone lights an old fire and one of them peels off. We're racing him. I'd like us to win.\"", "„Codziennie jest ich więcej” — mówi. — „I codziennie gdzieś ktoś rozpala stary ogień i jedna kartka się odkleja. Ścigamy się z nim. Wolałabym, żebyśmy wygrali.”")] },
+    { kind: "card", title: t("Act IV: The Remembering", "Akt IV: Pamiętanie"), text: t("A god lives as long as someone says her name.", "Bogini żyje, dopóki ktoś wypowiada jej imię.") },
   ] });
   SC({ id: "nc4_priest", title: t("The Priest by the Fire", "Kapłan przy ogniu"), mood: "dungeon", shots: [
     { kind: "still", art: "nc4-priest-mural", paint: "cave", pan: "left", what: "A freshly restored Nordic mural: Hjarta as a woman of hearth-light by a fire, and beside her a hooded priest holding an open ledger, an iron ring on his finger; the priest's face is the only part never scraped",
@@ -99,7 +99,7 @@
       fx: [{ type: "reveal", at: [0.64, 0.69], r: [0.0, 0.05], t0: 600, t1: 3600 }, { type: "glow", at: [0.64, 0.69], color: "255,214,140", r: 0.05, t0: 1400, t1: 3800 }, { type: "pin", at: [0.64, 0.69], label: t("Vaalheim", "Vaalheim"), t0: 2600, t1: 3800 }],
       lines: [t("Behind the Throat of the World, where every map has always shown only rock, a gap opens in the white.", "Za Gardłem Świata, tam gdzie każda mapa zawsze pokazywała tylko skałę, w bieli otwiera się szczelina.")] },
     { kind: "still", art: "nc4-vaalheim", paint: "dawn", pan: "out", sfx: "page", what: "WOW reveal: from a snowy mountain pass, a hidden green summer valley in the middle of winter: meadows, a lake, a village where every chimney smokes, golden sheep, snow walls all around",
-      lines: [t("You come over the pass out of a blizzard, and it's summer.", "Wychodzisz z zamieci na przełęcz, a tam jest lato."),
+      lines: [t("You come over the pass out of a blizzard, and it's summer.", "Wychodzisz z zamieci na przełęcz, a tam panuje lato."),
         t("Green fields. A lake you could swim in. Sheep the colour of honey. And every chimney in the village below is smoking, as if nobody here ever heard that fires go out.", "Zielone pola. Jezioro, w którym dałoby się pływać. Owce w kolorze miodu. I z każdego komina we wsi w dole leci dym, jakby nikt tu nigdy nie słyszał, że ogień może zgasnąć.")] },
     { kind: "card", title: t("Vaalheim", "Vaalheim"), text: t("The valley that never forgot", "Dolina, która nigdy nie zapomniała") },
   ] });
@@ -128,8 +128,8 @@
     { kind: "map", cam: [{ at: 0, x: 0.5, y: 0.5, z: 1.0 }, { at: 3600, x: 0.5, y: 0.5, z: 1.3 }], land: true,
       fx: [{ type: "tint", color: "200,206,220", a: [0, 0.2], t0: 0, t1: 3600 }, { type: "pin", at: [0.36, 0.2], label: t("The Far-North", "Daleka Północ"), t0: 1800, t1: 3600 }],
       lines: [t("Across the north, on every road, a Tallyman steps out of nowhere and opens a ledger at the same page.", "Na całej północy, na każdej drodze, z nicości wychodzi Rachmistrz i otwiera księgę na tej samej stronie."),
-        t("Somewhere far to the north, under the ice, is the proof that the debt was signed under a lie. You'll have to go and get it.", "Gdzieś daleko na północy, pod lodem, jest dowód, że dług podpisano pod fałszywym pretekstem. Trzeba będzie po niego pójść.")] },
-    { kind: "card", title: t("End of Act IV: The Remembering", "Koniec aktu IV: Pamiętanie"), text: t("You are owed. Morrowane has come to collect.", "Jesteś należnością. Morrowane przyszedł ściągnąć dług.") },
+        t("Somewhere far to the north, under the ice, is the proof that the debt was signed under a lie. You'll have to go and get it.", "Gdzieś daleko na północy, pod lodem, jest dowód, że dług podpisano kłamstwem. Trzeba będzie po niego pójść.")] },
+    { kind: "card", title: t("End of Act IV: The Remembering", "Koniec aktu IV: Pamiętanie"), text: t("You are owed. Morrowane has come to collect.", "To ty jesteś długiem. Morrowane przyszedł go ściągnąć.") },
   ] });
 
   // ---------------------------------------------------------------- talks
@@ -141,14 +141,14 @@
       { text: t("[Torvar] Tell her what the Vigil will do.", "[Torvar] Powiedz jej, co zrobi Czuwanie."), if: { comp: "nc_torvar" }, go: "vigil" } ] },
     fast: { say: t("She pins a thread to the map and pulls it. \"Here's yesterday. Here's today. If nobody does anything, Riverwood has no name by midsummer.\" She lets go of the thread. \"So. Somebody does something.\"", "Przypina nitkę do mapy i ją napina. „Tu jest wczoraj. Tu dzisiaj. Jeśli nikt nic nie zrobi, Rzeczna Puszcza do przesilenia straci nazwę.” Puszcza nitkę. „Więc ktoś coś zrobi.”"), opts: [
       { text: t("Where do I start?", "Od czego mam zacząć?"), go: "fires" } ] },
-    vigil: { say: t("Torvar shifts on his stool. \"They'll put the fires out behind you. Quietly. They think every time someone says her name, they're ringing a dinner bell.\" Odalys stares at him. \"Are they right?\" \"I hope not,\" he says.", "Torvar wierci się na stołku. „Będą gasić ognie za tobą. Po cichu. Myślą, że za każdym razem, gdy ktoś wymawia jej imię, bije się w dzwon na obiad.” Odalys się w niego wpatruje. „Mają rację?” „Mam nadzieję, że nie” — mówi."), opts: [
+    vigil: { say: t("Torvar shifts on his stool. \"They'll put the fires out behind you. Quietly. They think every time someone says her name, they're ringing a dinner bell.\" Odalys stares at him. \"Are they right?\" \"I hope not,\" he says.", "Torvar wierci się na stołku. „Będą gasić ognie za tobą. Po cichu. Myślą, że za każdym razem, gdy ktoś wymawia jej imię, ktoś dzwoni na obiad.” Odalys się w niego wpatruje. „Mają rację?” „Mam nadzieję, że nie” — mówi."), opts: [
       { text: t("Then we're faster than them.", "To będziemy szybsi od nich."), go: "fires" } ] },
     fires: { say: t("Fires, murals, tales. Any old hearth with firewood. Any scraped mural with patience. Any inn with a story that stops halfway. Five of them and something in you will wake up, I'd bet my rings on it.", "Ognie, malunki, opowieści. Każde stare palenisko z drewnem na opał. Każdy zdrapany malunek z cierpliwością. Każda karczma z opowieścią urwaną w połowie. Pięć takich i coś się w tobie obudzi, założę się o moje pierścienie."), opts: [
       end("Five. Then more.", "Pięć. Potem więcej.", { do: [{ flag: "nc4_open" }] }) ] },
   } });
   // 2 · the shepherd who talks about summer
   R("nc4_shepherd", { who: who(t("Old Bersi", "Stary Bersi"), t("shepherd, Ivarstead", "pasterz, Ivarstead")), party: true, tags: ["story", "kind"], start: "a", nodes: {
-    a: { say: t("You're the one lighting the old fires? Then you'll want to hear this, and you'll think I'm mad. Every spring my ewes go missing. Every autumn they come back fat. Behind the mountain. Where there's nothing but rock.", "To ty rozpalasz stare ognie? To zechcesz to usłyszeć i uznasz mnie za wariata. Co wiosnę ginęły mi owce. Co jesień wracają tłuste. Zza góry. Tam, gdzie jest tylko skała."), opts: [
+    a: { say: t("You're the one lighting the old fires? Then you'll want to hear this, and you'll think I'm mad. Every spring my ewes go missing. Every autumn they come back fat. Behind the mountain. Where there's nothing but rock.", "To ty rozpalasz stare ognie? To zechcesz to usłyszeć i uznasz mnie za wariata. Co wiosnę giną mi owce. Co jesień wracają tłuste. Zza góry. Tam, gdzie jest tylko skała."), opts: [
       { text: t("Where exactly?", "Gdzie dokładnie?"), go: "where" },
       { text: t("[Speech] What aren't you telling me?", "[Retoryka] Czego mi nie mówisz?"), check: { skill: "Speech", dc: 40 }, ok: "secret", fail: "where" } ] },
     secret: { say: t("He pulls a tuft of wool out of his pocket. It's the colour of honey and warm, as if it's just come off a sheep in the sun. \"Snow everywhere for a hundred miles. And my ewes come back smelling of clover.\"", "Wyciąga z kieszeni kłębek wełny. Ma kolor miodu i jest ciepły, jakby przed chwilą zdjęto go z owcy na słońcu. „Wszędzie śnieg na sto mil. A moje owce wracają, pachnąc koniczyną.”"), opts: [
@@ -165,7 +165,7 @@
       { text: t("Tell me about the chair.", "Opowiedz mi o krześle."), go: "chair" } ] },
     chair: { say: t("She takes you to the long hall. At the head of the table, one chair nobody has ever sat in, dusted every day. Carved into its back, in a hand you know from a letter with no sender: 'For whoever comes back.'", "Prowadzi cię do długiej sali. U szczytu stołu jedno krzesło, na którym nikt nigdy nie siedział, odkurzane codziennie. Na oparciu wyryto, pismem, które znasz z listu bez nadawcy: „Dla tego, kto wróci”."), opts: [
       { text: t("Sit down.", "Usiądź."), go: "sit" },
-      { text: t("I don't deserve it.", "Nie zasłużyłem na to."), go: "deserve" } ] },
+      { text: t("I don't deserve it.", "Nie {g:zasłużyłem|zasłużyłam} na to."), go: "deserve" } ] },
     deserve: { say: t("\"Nobody deserves a chair, child,\" Sigrún says. \"You just sit in it, and then you're home. Sit.\"", "„Nikt nie zasługuje na krzesło, dziecko” — mówi Sigrún. — „Po prostu się w nim siada i wtedy jest się w domu. Siadaj.”"), opts: [
       { text: t("Sit down.", "Usiądź."), go: "sit" } ] },
     sit: { say: t("You sit. Somewhere in the valley, someone starts to sing, then everyone. Sigrún wipes her eyes with a floury hand. \"Now. The old rites. You've been lighting fires like a soldier. I'll teach you to light them like a daughter. Three hearths, the old way. Then come back.\"", "Siadasz. Gdzieś w dolinie ktoś zaczyna śpiewać, potem wszyscy. Sigrún ociera oczy dłonią w mące. „A teraz stare obrzędy. Rozpalasz ognie jak żołnierz. Nauczę cię je rozpalać jak córka. Trzy paleniska, po staremu. Potem wróć.”"), opts: [
@@ -174,7 +174,7 @@
   // 8 · the Long Truce at the foot of the mountain
   R("nc4_truce", { who: who(t("Jarl's Steward and Accord Speaker", "Zarządca jarla i rzeczniczka Przymierza"), t("the foot of High Hrothgar", "podnóże Wysokiego Hrothgaru")), party: true, tags: ["story", "war"], start: "a", nodes: {
     a: { say: t("Grey iron on one side of the frozen field, green and gold on the other. They've been shouting for an hour. When you walk in, they stop. \"You were in Rorikstead,\" says the League's steward. \"Tell them what you saw.\"", "Szare żelazo po jednej stronie zamarzniętego pola, zieleń i złoto po drugiej. Krzyczą od godziny. Kiedy wchodzisz, milkną. „Byłeś w Rorikstead” — mówi zarządca Ligi. — „Powiedz im, co widziałeś.”"), opts: [
-      { text: t("Supper on the tables. Nobody to eat it.", "Kolację na stołach. Nikogo, kto by ją zjadł."), go: "seen" },
+      { text: t("Supper on the tables. Nobody to eat it.", "Kolacja na stołach. I nikogo, kto by ją zjadł."), go: "seen" },
       { text: t("[Speech] It doesn't care what banner you fly. It counts heads.", "[Retoryka] Jemu wszystko jedno, pod jaką chorągwią stoicie. On liczy głowy."), check: { skill: "Speech", dc: 50 }, ok: "heads", fail: "seen" } ] },
     heads: { say: t("Silence. Then an old Accord woman laughs, once, ugly. \"Then we'd better have fewer heads to count,\" she says, and walks across the field, and holds out her hand to the steward. He takes it.", "Cisza. Potem stara kobieta z Przymierza śmieje się raz, brzydko. „To lepiej, żeby miał mniej głów do liczenia” — mówi, przechodzi przez pole i wyciąga rękę do zarządcy. On ją ujmuje."), opts: [
       { text: t("Look who else came.", "Zobacz, kto jeszcze przyszedł."), go: "who" } ] },
@@ -197,7 +197,7 @@
       end("It's a start.", "To jest jakiś początek.", { do: [{ flag: "nc4_truce" }, { flag: "nc4_brenna_torvar" }] }) ] },
   } });
   // 9 · gold in the snow
-  R("nc4_gold", { who: who(t("Jarl Skald's Housecarl", "Huskarl jarla Skalda"), t("Dawnstar", "Gwiazda Zaranna")), party: true, tags: ["story", "crime"], start: "a", nodes: {
+  R("nc4_gold", { who: who(t("Jarl Hroald's Housecarl", "Huskarl jarla Hroalda"), t("Dawnstar", "Gwiazda Zaranna")), party: true, tags: ["story", "crime"], start: "a", nodes: {
     a: { say: t("Don't pick it up! Don't... ah. You did. Put it down. Put it DOWN. It makes you want more. The jarl wanted more. That's how this started.", "Nie podnoś tego! Nie... ach. Podniosłeś. Odłóż. ODŁÓŻ. Od tego chce się więcej. Jarl chciał więcej. Od tego się zaczęło."), opts: [
       { text: t("Where's the jarl?", "Gdzie jest jarl?"), go: "jarl" },
       { text: t("[Smithing] This gold's been melted down. From what?", "[Kowalstwo] To złoto przetopiono. Z czego?"), check: { skill: "Smithing", dc: 45 }, ok: "crown", fail: "jarl" } ] },
@@ -255,7 +255,7 @@
         text: t("Odalys Varn has been mapping the white patches from her tower in Whiterun. She says there's a race on, and you're in it.", "Odalys Varn mapuje białe plamy ze swojej wieży w Białej Grani. Mówi, że trwa wyścig, a ty w nim biegniesz."),
         obj: { talk: "Whiterun", label: t("Visit Odalys's tower", "Odwiedź wieżę Odalys"), dlg: "nc4_odalys", done: "nc4_open" }, reward: { gold: 150 } },
       { title: t("Five Names", "Pięć imion"),
-        text: t("Remember her five times: relight old hearths (Firewood), restore scraped murals in ruins, retell unfinished tales in inns. Five things remembered, anywhere in the north.", "Przypomnij ją pięć razy: rozpalaj stare paleniska (drewno na opał), odnawiaj zdrapane malunki w ruinach, opowiadaj na nowo urwane opowieści w karczmach. Pięć przypomnianych rzeczy, gdziekolwiek na północy."),
+        text: t("Remember her five times: relight old hearths (Firewood), restore scraped murals in ruins, retell unfinished tales in inns. Five things remembered, anywhere in the north.", "Przywróć ją pamięci pięć razy: rozpalaj stare paleniska (drewno na opał), odnawiaj zdrapane malunki w ruinach, opowiadaj na nowo urwane opowieści w karczmach. Pięć przypomnianych rzeczy, gdziekolwiek na północy."),
         obj: { test: (S) => score(S).total >= 5 },
         reward: { gold: 300, flags: ["nc4_five", "nc4_priest_seen"], run: (S) => { embr(S, "speak_name"); NCSTORY.queueScene(S, "nc4_priest");
           return pl() ? "Żarzewie się budzi: nowa moc walki, Wypowiedz Imię. Na odnowionym malunku obok Hjarty stoi kapłan z pierścieniem Czuwania." : "The Ember stirs: new fight power, Speak the Name. On a restored mural, a priest with the Vigil's ring stands beside Hjarta."; } } },
@@ -295,14 +295,14 @@
           win: t("The Assayer's scale tips and stays down. \"I offered you the price the Vigil paid,\" he says, cracking like cooling metal. \"Somebody will pay it.\" The gold stops falling over Dawnstar.", "Waga Probierza przechyla się i już nie wraca. „Zaoferowałem ci cenę, którą zapłaciło Czuwanie” — mówi, pękając jak stygnący metal. — „Ktoś ją zapłaci.” Nad Gwiazdą Zaranną przestaje padać złoto.") },
         reward: { gold: 600, items: ["tk_nc_heart_of_want", "nc_assayer_loupe"], flags: ["nc4_assayer_won"] } },
       { title: t("The North Remembers", "Północ pamięta"),
-        text: t("Keep remembering her, in at least three different holds. Twelve things remembered and something in you will catch fire.", "Przypominaj ją dalej, w co najmniej trzech różnych krainach. Dwanaście przypomnianych rzeczy i coś w tobie zapłonie."),
+        text: t("Keep remembering her, in at least three different holds. Twelve things remembered and something in you will catch fire.", "Przywracaj ją pamięci dalej, w co najmniej trzech różnych krainach. Dwanaście przypomnianych rzeczy i coś w tobie zapłonie."),
         obj: { test: (S) => score(S).total >= 12 && holds(S) >= 3 },
         reward: { gold: 400, flags: ["nc4_kindle"], run: (S) => { embr(S, "kindle"); return pl() ? "Żarzewie płonie: nowa moc walki, Rozpal." : "The Ember catches: new fight power, Kindle."; } } },
       { title: t("The Vigil's Summons", "Wezwanie Czuwania"), scene: "nc4_trial",
-        text: t("A letter in grey wax: the Ash Vigil has taken Torvar to Fort Kastav and will try him for treason. Unless you come in his place. They'd like you to come.", "List w szarym wosku: Popielne Czuwanie zabrało Torvara do Fortu Kastav i osądzi go za zdradę. Chyba że przyjdziesz na jego miejsce. Bardzo by chcieli, żebyś przyszedł."),
+        text: t("A letter in grey wax: the Ash Vigil has taken Torvar to Fort Kastav and will try him for treason. Unless you come in his place. They'd like you to come.", "List w szarym wosku: Popielne Czuwanie zabrało Torvara do Fortu Kastav i osądzi go za zdradę. Chyba że przyjdziesz na jego miejsce. Bardzo by chcieli, żebyś {g:przyszedł|przyszła}."),
         obj: { talk: "Fort Kastav", label: t("Stand trial", "Stań przed sądem"), dlg: "nc4_trial", done: "nc4_trial" }, reward: { gold: 120 } },
       { title: t("Breaking Out", "Ucieczka"),
-        text: t("The vote went against you. Torvar is out of his chains. The inquisitors are coming down the hall with their lamps. Break out without killing them: Torvar asks.", "Głosowanie poszło przeciw tobie. Torvar uwolnił się z łańcuchów. Inkwizytorzy idą korytarzem z lampami. Wyrwij się, nie zabijając ich: Torvar prosi."),
+        text: t("The vote went against you. Torvar is out of his chains. The inquisitors are coming down the hall with their lamps. Torvar asks you not to kill them. Break out without spilling blood.", "Głosowanie poszło przeciw tobie. Torvar uwolnił się z łańcuchów. Inkwizytorzy idą korytarzem z lampami. Torvar prosi, żeby nikogo nie zabijać. Wyrwij się bez rozlewu krwi."),
         obj: { talk: "Fort Kastav", label: t("Fight your way out", "Przebij się na zewnątrz"), fight: FOES.inquisitors, allies: [TV], nonlethal: true,
           win: t("The last lamp rolls across the floor. Torvar picks it up and turns it up as high as it goes. \"That's my vote,\" he says. \"I'm Vigil. I keep watch. I'm watching her now.\"", "Ostatnia lampa toczy się po posadzce. Torvar podnosi ją i podkręca tak wysoko, jak się da. „To mój głos” — mówi. — „Jestem z Czuwania. Pilnuję. Teraz pilnuję jej.”") },
         reward: { gold: 340, flags: ["nc4_torvar_stood"] } },
@@ -312,7 +312,7 @@
       { title: t("The Tallymen Come", "Rachmistrze przychodzą"), night: true,
         text: t("The walls of Fort Kastav are turning like pages. Morrowane's Tallymen have come to collect. Don't be collected.", "Mury Fortu Kastav przewracają się jak kartki. Rachmistrze Morrowane przyszli ściągnąć dług. Nie daj się ściągnąć."),
         obj: { talk: "Fort Kastav", label: t("Hold the top of the fort", "Utrzymaj szczyt fortu"), fight: FOES.tallymen, allies: [TV],
-          win: t("The Tallymen fold back into the walls like closed books. On the stones where they stood, ink: 'Account open. Interest accrues.' Valdemar is gone, and so is his age: on his chair, a pile of grey dust and a single iron ring.", "Rachmistrze składają się z powrotem w mury jak zamknięte księgi. Na kamieniach, gdzie stali, atrament: „Rachunek otwarty. Odsetki narastają.” Valdemara nie ma, a z nim jego wieku: na krześle kupka szarego pyłu i jeden żelazny pierścień.") },
+          win: t("The Tallymen fold back into the walls like closed books. On the stones where they stood, ink: 'Account open. Interest accrues.' Valdemar is gone, and so is his age: on his chair, a pile of grey dust and a single iron ring.", "Rachmistrze składają się z powrotem w mury jak zamknięte księgi. Na kamieniach, gdzie stali, atrament: „Rachunek otwarty. Odsetki narastają.” Valdemara nie ma, a razem z nim jego lat: na krześle kupka szarego pyłu i jeden żelazny pierścień.") },
         reward: { gold: 800, flags: ["nc_act4_done"], run: (S) => { act(S, 5); NCSTORY.queueScene(S, "nc4_end"); return NCQ.DEFS.nc_act5 ? NCQ.start(S, "nc_act5") : ""; } } },   // Act V (when written) starts here
     ],
     done: (S) => (pl() ? "Koniec aktu IV. Morrowane chce cię ściągnąć jak dług. Dowód, że umowę podpisano pod fałszem, leży gdzieś pod lodem Dalekiej Północy." : "End of Act IV. Morrowane means to collect you like a debt. The proof that the bargain was signed under a lie lies somewhere under the ice of the Far-North."),

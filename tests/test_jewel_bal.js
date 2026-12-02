@@ -79,7 +79,9 @@ for (const b of ["warrior", "archer", "mage"]) for (const L of [10, 25, 40]) {
     else for (const [kind] of KINDS) {   // what "trivialised" means: a strong foe that used to be a fight is now a walkover
       const r = row[kind], o = base[kind];
       if (r.turns < Math.max(2, o.turns * 0.5)) bad.push(b + " " + L + " " + stack + " " + kind + ": turns " + o.turns + " -> " + r.turns);
-      if (o.win < 50 && r.win - o.win > 45) bad.push(b + " " + L + " " + stack + " " + kind + ": win " + o.win + "% -> " + r.win + "%");
+      // a big jump in wins only counts as a walkover when the fight also got easy (much shorter, or you end it barely
+      // scratched): the right resistance against a dragon's breath is meant to turn a lost fight into a hard win
+      if (o.win < 50 && r.win - o.win > 45 && (r.turns < o.turns * 0.75 || r.hp >= 75)) bad.push(b + " " + L + " " + stack + " " + kind + ": win " + o.win + "% -> " + r.win + "% (" + o.turns + " -> " + r.turns + " turns, " + r.hp + "% health left)");
     }
     console.log((b + " " + L).padEnd(11) + (stack || "none").padEnd(11) + KINDS.map(([k]) => (row[k].win + "% " + row[k].hp + "% " + row[k].turns + "t").padEnd(20)).join(""));
   }

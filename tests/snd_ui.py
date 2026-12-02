@@ -21,7 +21,7 @@ async def main():
         print("voices after spam:", v)
         # sliders and mute through the real settings UI
         await pg.evaluate("document.querySelectorAll('#modal').forEach(m=>m.remove())")
-        await pg.click("#sndBtn"); await pg.wait_for_timeout(300)
+        await pg.evaluate("(b=>{b.dataset.mhSettings=1;b.click();delete b.dataset.mhSettings;document.querySelectorAll('#modal details').forEach(d=>d.open=true)})(document.getElementById('sndBtn'))")   # Settings straight (the Menu button opens the hub); await pg.wait_for_timeout(300)
         for vv in ["0", "100", "40"]:
             await pg.fill("#snd_music", vv) if False else await pg.evaluate(f"(()=>{{const e=document.querySelector('#snd_music'); e.value={vv}; e.dispatchEvent(new Event('input',{{bubbles:true}})); e.dispatchEvent(new Event('change',{{bubbles:true}}));}})()")
             await pg.wait_for_timeout(150)

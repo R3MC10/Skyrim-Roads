@@ -1,3 +1,5 @@
+**RELEASED 2 Dec 2026 ~22:00 (Europe/Berlin) through the game build itself: `game/release_build.js` sets `window.ROTN_RELEASE = {id:'nc2-r1', wipe:true, live:true, build:true}` (Remigiusz: release now, full wipe confirmed; his PC was off so Railway wasn't touched). A server without `NC_RELEASE` can't switch it off. ROLLBACK: set live/wipe false in that file (or remove it) and ship an update.**
+
 # Releasing the new campaign — runbook
 
 The new campaign (CAMPAIGN2.md) is finished but hidden. This is how it gets switched on for everyone, and how to undo it.

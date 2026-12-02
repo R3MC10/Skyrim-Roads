@@ -69,11 +69,55 @@ const WORLDNAMES = (() => {
     const tail = nom.slice(i);
     return f.map((x) => x + tail).join("|");
   }
+  /* a one-word Polish name given only in the nominative gets its six singular cases by the usual endings
+     (Fjalgrund → Fjalgrundu, Fjalgrundowi, Fjalgrund, Fjalgrundem, Fjalgrundzie; Torfowo → Torfowa…; -a/-ia like nouns) */
+  const LOC = [["st", "ście"], ["zd", "ździe"], ["sł", "śle"], ["sn", "śnie"], ["d", "dzie"], ["t", "cie"], ["r", "rze"], ["ł", "le"], ["n", "nie"], ["m", "mie"], ["s", "sie"], ["z", "zie"],
+    ["w", "wie"], ["p", "pie"], ["b", "bie"], ["f", "fie"], ["v", "vie"]];
+  const PALA = [["ra", "rze"], ["da", "dzie"], ["ta", "cie"], ["ła", "le"], ["na", "nie"], ["ma", "mie"], ["sa", "sie"], ["wa", "wie"], ["ka", "ce"], ["ga", "dze"], ["ba", "bie"], ["pa", "pie"], ["za", "zie"], ["la", "li"], ["fa", "fie"]];
+  function autoCases(nom) {
+    if (!nom || /\s|\|/.test(nom) || !/^[A-ZĄĆĘŁŃÓŚŹŻ][a-ząćęłńóśźż'-]+$/.test(nom)) return null;
+    if (/(ia|ja)$/.test(nom)) { const st = nom.slice(0, -1); return [nom, st, st, st + "ę", st + "ą", st].join("|"); }
+    if (/a$/.test(nom)) {
+      const st = nom.slice(0, -1); let dl = st + "ie"; for (const [a, b] of PALA) if (nom.endsWith(a)) { dl = nom.slice(0, -a.length) + b; break; }
+      const gen = /[kgl]a$/.test(nom) ? st + "i" : st + "y";
+      return [nom, gen, dl, st + "ę", st + "ą", dl].join("|");
+    }
+    if (/o$/.test(nom)) { const st = nom.slice(0, -1); let l = st + "ie"; for (const [a, b] of LOC) if (st.endsWith(a)) { l = st.slice(0, -a.length) + b; break; } if (/[kgh]$/.test(st)) l = st + "u"; return [nom, st + "a", st + "u", nom, st + "em", l].join("|"); }
+    if (/[aeiouyąęó]$/.test(nom) || /(ń|ś|ź|ć|j|l|cz|sz|rz|ż|dż|x)$/.test(nom)) return null;   // soft or vowel endings: leave as is
+    let loc = nom + "ie";
+    if (/(k|g|ch|h)$/.test(nom)) loc = nom + "u";
+    else if (/(ll|rr|lr|dr|tr)$/.test(nom)) loc = nom + "u";
+    else for (const [a, b] of LOC) if (nom.endsWith(a)) { loc = nom.slice(0, -a.length) + b; break; }
+    return [nom, nom + "u", nom + "owi", nom, nom + (/[kg]$/.test(nom) ? "iem" : "em"), loc].join("|");
+  }
+  /* grammatical gender of a Polish nominative (m, f, n) or null when unsure (plurals, soft endings) */
+  function genderOf(nom) {
+    if (!nom) return null;
+    const w = nom.split(/\s+/);
+    const adjF = /^[a-ząćęłńóśźż-]+(a)$/i, adjM = /^[a-ząćęłńóśźż-]+(y|i)$/i, adjN = /^[a-ząćęłńóśźż-]+(o)$/i;
+    if (w.length > 1 && /^\p{Lu}/u.test(w[1] || "") && /(ski|cki|ny|wy|ły|ty|ry|owy|ni|ki|ga|na|wa|ła|ta|ra|ka|ska|cka|owa|nia|cia|sza)$/i.test(w[0])) {
+      if (adjF.test(w[0])) return "f"; if (adjM.test(w[0])) return "m"; return null;
+    }
+    const h = w[0];
+    if (/(ść|ń)$/.test(h)) return null;
+    if (/a$/.test(h)) return "f";
+    if (/o$/.test(h) || /um$/.test(h)) return "n";
+    if (/[eiyąęó]$/.test(h)) return null;
+    if (/[bcdfghjklłmnprstwzż]$/.test(h)) return "m";
+    return null;
+  }
   function build() {
     for (const d of DATA) {
       let [kind, oldEn, newEn, oldPl, newPl, note, flags] = d;
       if (!oldPl) oldPl = oldPolish(oldEn);
+      // Polish keeps some old names as they are ("Fort Dunstad"): decline them by their head word too
+      if (!oldPl && kind === "place" && HEAD[oldEn.split(" ")[0]]) oldPl = oldEn.split("/")[0];
       if (kind === "place") { oldPl = placeCases(oldPl); newPl = placeCases(newPl); }
+      if (!flags || !flags.includes("noauto")) {
+        const np0 = split(newPl);
+        const same = np0.length === 6 && np0.every((x) => x === np0[0]) && /^(place|town|hold|land|faction)$/.test(kind);
+        if ((np0.length <= 1 || same) && kind !== "people" && kind !== "god") { const a = autoCases(np0[0] || (/^[A-Z][a-z]+$/.test(newEn) ? newEn : "")); if (a) newPl = a; }
+      }
       const e = { kind, oldEn, newEn, oldPl: oldPl || "", newPl: newPl || "", note: note || "", flags: flags || "" };
       ENTRIES.push(e);
       const oe = split(oldEn.replace(/\//g, "|")), ne = split(newEn.replace(/\//g, "|"));
@@ -91,7 +135,7 @@ const WORLDNAMES = (() => {
         for (const x of o.split(",")) {
           const f = x.trim(); if (!f || f === nf[i]) continue;
           let rec = PLF.get(f);
-          if (!rec) { rec = { nf, slots: [] }; PLF.set(f, rec); PL.set(f, nf[i]); }
+          if (!rec) { rec = { nf, slots: [], og: genderOf((op[0] || "").split(",")[0].trim()), ng: genderOf(nf[0]) }; PLF.set(f, rec); PL.set(f, nf[i]); }
           if (rec.nf === nf && !rec.slots.includes(i)) rec.slots.push(i);
         }
       }
@@ -105,6 +149,9 @@ const WORLDNAMES = (() => {
   }
   /* one regex per language: longest first; first letter case-free (sentence starts, lowercase creature words) unless the
      word is case-sensitive (Blades, Companions…); ALL CAPS map labels match too; whole words only (Unicode letters) */
+  /* old Polish names that are also everyday words ("biel" = whiteness, "pogranicze" = borderland): only the
+     capitalised form is a name, so "zdrapywać malunki do bieli" stays whiteness */
+  for (const w of ["Biel", "Bieli", "Bielą", "Pogranicze", "Pogranicza", "Pograniczu", "Pograniczem", "Lod", "Loda", "Lodowi", "Lodem", "Lodzie", "Lodu"]) CS.add(w);
   const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   function rx(keys) {
     const parts = [];
@@ -188,14 +235,34 @@ const WORLDNAMES = (() => {
   /* Polish: an old form that stands for several cases (Zimowej Twierdzy = of / to / in) takes the case the word before
      it asks for: w/na/o/przy/po → locative, do/z/od/dla/u/bez… → genitive, ku/dzięki → dative, nad/pod/przed/za → instrumental */
   const PREP = { 5: /^(w|we|na|o|przy|po)$/i, 1: /^(do|z|ze|od|dla|bez|u|obok|koło|spod|zza|wokół|podczas|według|wzdłuż|naprzeciw|blisko|znad|sprzed|spoza|około|wśród|spośród|zamiast|dookoła)$/i, 2: /^(ku|dzięki|przeciw|przeciwko|wbrew)$/i, 4: /^(nad|pod|przed|za|między|pomiędzy)$/i, 3: /^(przez|na|w|o|za)$/i };
+  const MOTION = new RegExp("(?<![\\p{L}])(?:jedź|idź|płyń|popłyń|wróć|wracaj|ruszaj|udaj|pojedź|wyrusz|dotrzyj|leć|przenieś|zabierz|odpłyń|pożegluj|wybierz się|trafisz|wiedzie|prowadzi|płynie|statek|rejs|zjedź)(?![\\p{L}])", "iu");
+  /* a motion verb right before the preposition ("popłyń na X", "zjedź w X") asks for the accusative, not the locative */
+  function motionBefore(str, off) {
+    const m = str.slice(Math.max(0, off - 40), off).match(/((?:\p{L}+[\s\u00a0]+){1,3})$/u); if (!m) return false;
+    const ws = m[1].trim().split(/[\s\u00a0]+/); ws.pop();          // drop the preposition itself
+    return ws.slice(-2).some((x) => MOTION.test(x));
+  }
+  function prepWord(str, off) { const b = str.slice(Math.max(0, off - 30), off).match(/(\p{L}+)[\s\u00a0]+(?:(?:cał\p{L}*|sam\p{L}*|dawn\p{L}*|star\p{L}*|nasz\p{L}*|moim|mojej)[\s\u00a0]+)?$/u); return b && b[1]; }
   function plCase(m, off, str) {
     const rec = PLF.get(m) || PLF.get(m[0].toUpperCase() + m.slice(1)) || PLF.get(m[0].toLowerCase() + m.slice(1));
-    if (!rec || rec.slots.length < 2) return null;
-    const before = str.slice(Math.max(0, off - 30), off).match(/(\p{L}+)[\s\u00a0]+(?:(cał\p{L}*|sam\p{L}*|dawn\p{L}*|star\p{L}*|nasz\p{L}*|moim|mojej)[\s\u00a0]+)?$/u);
-    const w = before && before[1];
+    if (!rec) return null;
+    const w = prepWord(str, off);
+    if (rec.slots.length < 2) {
+      // an old name that didn't decline ("z Morthal", "na Solstheim"): the case its preposition asks for
+      if (!(rec.slots[0] === 0 && w)) return null;
+      const amb = /^(w|we|na|o|za)$/i.test(w) && motionBefore(str, off);
+      if (amb) return null;
+      for (const k of [5, 1, 2, 4]) if (PREP[k].test(w) && rec.nf[k]) return rec.nf[k];
+      return null;
+    }
     let slot = rec.slots[0];
-    /* an old name the old text left undeclined ("od Morthal"): the preposition still decides the new name's case */
-    if (w) for (const k of [5, 1, 2, 4, 3]) if ((rec.slots.includes(k) || rec.slots.includes(0)) && PREP[k].test(w)) { slot = k; break; }
+    if (w && rec.slots.includes(0)) {
+      // the old form is the nominative (the old name didn't decline: "z Morthal", "w Morthal"): follow the preposition
+      const motion = motionBefore(str, off);
+      if (/^(w|we|na|o)$/i.test(w) && !motion && !rec.slots.includes(5)) return rec.nf[5];
+      for (const k of [1, 2, 4]) if (PREP[k].test(w) && !rec.slots.includes(k)) return rec.nf[k];
+    }
+    if (w) for (const k of [5, 1, 2, 4, 3]) if (rec.slots.includes(k) && PREP[k].test(w)) { slot = k; break; }
     return rec.nf[slot];
   }
   function fitCase(m, v) {
@@ -235,50 +302,106 @@ const WORLDNAMES = (() => {
     const key = L + "\u0001" + text;
     const hit = cache.get(key); if (hit !== undefined) return hit;
     let out = text;
+    const META = [];
+    /* every new Polish name is wrapped in markers while renaming, so the words around it can be fixed afterwards */
+    const mark = (v, meta) => { if (L !== "pl" || !v || v === "") return v; META.push(meta || {}); return "\u0004" + (META.length - 1) + "\u0006" + v + "\u0005"; };
     if (L === "pl") {
       if (IX_PL) out = scan(out, IX_PL, (m, off, str) => {
-        const c = plCase(m, off, str); if (c) return fitCase(m, c);
-        if (PL.has(m) || lookup(PL, m) != null) return swap(PL, PLU, m);
+        const rec = PLF.get(m) || PLF.get(m[0].toUpperCase() + m.slice(1)) || PLF.get(m[0].toLowerCase() + m.slice(1));
+        const c = plCase(m, off, str); if (c) return mark(fitCase(m, c), rec && c === rec.nf[0] && rec.slots.includes(0) ? { og: rec.og, ng: rec.ng } : {});
+        if (PL.has(m) || lookup(PL, m) != null) { const v = swap(PL, PLU, m); return mark(v, rec && rec.slots.includes(0) && v.toLowerCase() === String(rec.nf[0]).toLowerCase() ? { og: rec.og, ng: rec.ng } : {}); }
         if (PLU.has(m) && upper(m)) return PLU.get(m);
         const nf = PLENF.get(m) || PLENF.get(m[0].toUpperCase() + m.slice(1));
         if (nf && !upper(m)) {   // an English name inside Polish: the case the preposition before it asks for
-          const before = str.slice(Math.max(0, off - 30), off).match(/(\p{L}+)[\s\u00a0]+(?:(cał\p{L}*|sam\p{L}*|dawn\p{L}*|star\p{L}*|nasz\p{L}*|moim|mojej)[\s\u00a0]+)?$/u);
-          const w = before && before[1];
-          if (w) for (const k of [5, 1, 2, 4, 3]) if (PREP[k].test(w) && nf[k]) return fitCase(m, nf[k]);
+          const w = prepWord(str, off);
+          const amb = w && /^(w|we|na|o|za)$/i.test(w) && motionBefore(str, off);
+          if (w && !amb) for (const k of [5, 1, 2, 4]) if (PREP[k].test(w) && nf[k]) return mark(fitCase(m, nf[k]));
         }
-        return swap(PLEN, PLENU, m);
+        return mark(swap(PLEN, PLENU, m));
       });
     }
-    else if (RX_EN) {
-      const flips = new Set();
-      out = out.replace(RX_EN, (m) => { const v = swap(EN, ENU, m); if (v !== m && /^[aeiou]/i.test(v) !== /^[aeiou]/i.test(m)) flips.add(v); return v; });
-      /* "a Daedric shrine" → "an Abyssal shrine" (and back), only in front of a swapped name whose first sound changed */
-      for (const v of flips) out = out.replace(new RegExp(`(^|[^\\p{L}])([Aa])(n?) (?=${esc(v)}(?![\\p{L}]))`, "gu"), (all, pre, a, n) => {
-        const want = /^[aeiou]/i.test(v) ? "n" : "";
-        return n === want ? all : pre + a + want + " ";
-      });
-;
-    }
+    else if (RX_EN) out = out.replace(RX_EN, (m) => swap(EN, ENU, m));
     if (L === "pl" && STEM_RX) out = out.replace(STEM_RX, (m, stem, suf, off, str) => {
       const rec = STEM.get(stem[0].toUpperCase() + stem.slice(1)); if (!rec) return m;
       const low = stem[0] !== stem[0].toUpperCase();
       const base = rec.nf[0] && !/\s/.test(rec.nf[0]) ? rec.nf[0] : rec.newEn;         // one-word new Polish name, else the English one
       if (/\s/.test(base)) return m;
       const sf = suf.replace(/^y(?=c)/, "");
-      if (ADJ.test(sf)) { const st = base.replace(/[aeiouy]$/i, ""); const w = st + (/[kgc]$/.test(st) ? "" : "") + "s" + sf.slice(1); return low ? w[0].toLowerCase() + w.slice(1) : w; }
+      if (ADJ.test(sf)) { const st = base.replace(/[aeiouy]$/i, ""); const w = st + "s" + sf.slice(1); return mark(low ? w[0].toLowerCase() + w.slice(1) : w); }
       if (stem.length < 5 && (FEM.test(sf) || PERS.test(sf))) return m;
-      if (FEM.test(sf)) { const w = base + "ijk" + sf.slice(1); return w; }
-      if (PERS.test(sf)) { const w = base + "czyk" + sf.slice(4); return w; }
+      if (FEM.test(sf)) {   // a woman of a people: Grul → Grulka, Bagnianin → Bagnianka, a vowel-ending name stays (Mharra)
+        if (/[aeiouy]$/i.test(base)) return mark(base);
+        const st = base.replace(/anin$/, "an").replace(/czyk$/, "").replace(/ec$/, "");
+        return mark(st + "k" + sf.slice(1));
+      }
+      if (PERS.test(sf)) { const w = base + "czyk" + sf.slice(4); return mark(w); }
       // a case ending: the new name's form for that case (prepositions decide gen/loc for -u)
       let slot = null; for (const [e, k] of SUF) if (sf === e) { slot = k; break; }
       if (slot === null) return m;
       if (sf === "u") { const b = str.slice(Math.max(0, off - 14), off).match(/(\p{L}+)[\s\u00a0]+$/u); if (b && PREP[5].test(b[1])) slot = 5; }
       const v = rec.nf[slot] || rec.nf[slot >= 6 ? 6 : 0] || base;
-      return low ? v[0].toLowerCase() + v.slice(1) : v;
+      return mark(low ? v[0].toLowerCase() + v.slice(1) : v);
     });
+    if (L === "pl" && META.length) out = fixAround(out, META);
     if (cache.size > 30000) cache.clear();
     cache.set(key, out);
     return out;
+  }
+  /* after renaming (Polish): the preposition before a new name follows the new name's sound (z/ze, w/we, od/ode, przez/przeze…),
+     and a past-tense verb right after a renamed subject follows the new name's gender ("Biała Grań upadła" → "Kornhald upadł") */
+  const VOW = /[aąeęioóuy]/i;
+  function prepFor(base, word) {
+    const w = word.toLowerCase(), c0 = w[0] || "", c1 = w[1] || "", c2 = w[2] || "";
+    const cons1 = c1 && !VOW.test(c1);
+    switch (base) {
+      case "w": return ("wf".includes(c0) && cons1) || w.startsWith("mn") ? "we" : "w";
+      case "z": return ("sśzźż".includes(c0) && cons1) || (w.startsWith("rz") && c2 && !VOW.test(c2)) || w.startsWith("mn") ? "ze" : "z";
+      case "od": return w.startsWith("mn") || w.startsWith("wsz") ? "ode" : "od";
+      case "przez": return w.startsWith("mn") ? "przeze" : "przez";
+      case "nad": case "pod": case "przed": return w.startsWith("mn") || w.startsWith("wsz") ? base + "e" : base;
+      case "bez": return w.startsWith("mn") ? "beze" : "bez";
+      default: return null;
+    }
+  }
+  const PREPS = { w: "w", we: "w", z: "z", ze: "z", od: "od", ode: "od", przez: "przez", przeze: "przez", nad: "nad", nade: "nad", pod: "pod", pode: "pod", przed: "przed", przede: "przed", bez: "bez", beze: "bez" };
+  const FILL = /^(się|nie|już|też|jeszcze|wtedy|nagle|znowu|kiedyś|naprawdę|zawsze|nigdy|dawno|wreszcie|chyba)$/i;
+  /* past tense with a vowel change: mógł / mogła / mogło, szedł / szła / szło (and prefixed forms) */
+  const IRR = [["mógł", "mogła", "mogło"], ["niósł", "niosła", "niosło"], ["rósł", "rosła", "rosło"], ["wiózł", "wiozła", "wiozło"], ["szedł", "szła", "szło"],
+    ["wszedł", "weszła", "weszło"], ["zszedł", "zeszła", "zeszło"], ["poszedł", "poszła", "poszło"], ["przyszedł", "przyszła", "przyszło"], ["odszedł", "odeszła", "odeszło"],
+    ["wyszedł", "wyszła", "wyszło"], ["doszedł", "doszła", "doszło"], ["zaszedł", "zaszła", "zaszło"], ["przeszedł", "przeszła", "przeszło"], ["nadszedł", "nadeszła", "nadeszło"],
+    ["upiekł", "upiekła", "upiekło"], ["piekł", "piekła", "piekło"], ["pomógł", "pomogła", "pomogło"], ["zdołał", "zdołała", "zdołało"]];
+  function verbTo(v, g) {
+    const gi = g === "m" ? 0 : g === "f" ? 1 : 2, lv = v.toLowerCase();
+    for (const row of IRR) { const j = row.indexOf(lv); if (j >= 0) { const r = row[gi]; return v[0] === v[0].toUpperCase() ? r[0].toUpperCase() + r.slice(1) : r; } }
+    const m = v.match(/^(\p{L}+?)(ął|ęła|ęło|ł|ła|ło)$/u); if (!m) return null;
+    const [, st, end] = m;
+    if (/(ął|ęła|ęło)$/.test(end)) return st + (g === "m" ? "ął" : g === "f" ? "ęła" : "ęło");
+    if (!/[aiyeurdtz]$/i.test(st) || st.length < 2) return null;         // by-ł, zrobi-ł, umar-ł, upad-ł; not stół/anioł/orzeł
+    if (/[dtz]$/i.test(st) && !/(pad|kład|kradł|siad|jad|gnieci|grz|marz|wiód|wiódł|zad|ład)/i.test(st) && !/[aeiouy][dtz]$/i.test(st)) return null;
+    if (/^(pó|ko|sto|do|ka|po|wa|za|u|pa|kana|zapa|upa|materia|kawa)$/i.test(st)) return null;   // nouns that end in -ł
+    return st + (g === "m" ? "ł" : g === "f" ? "ła" : "ło");
+  }
+  function fixAround(out, META) {
+    // prepositions right before a new name
+    out = out.replace(/(?<![\p{L}\p{N}_])(\p{L}{1,6})([\s\u00a0]+)\u0004(\d+)\u0006([^\u0005]*)\u0005/gu, (all, p, sp, i, v) => {
+      const base = PREPS[p.toLowerCase()]; if (!base) return all;
+      const want = prepFor(base, v.replace(/^[^\p{L}]+/u, "")); if (!want || want === p.toLowerCase()) return all;
+      const np = p === p.toUpperCase() && p.length > 1 ? want.toUpperCase() : p[0] === p[0].toUpperCase() ? want[0].toUpperCase() + want.slice(1) : want;
+      return np + sp + "\u0004" + i + "\u0006" + v + "\u0005";
+    });
+    // a past-tense verb after a renamed subject whose gender changed
+    out = out.replace(/\u0004(\d+)\u0006([^\u0005]*)\u0005((?:[\s\u00a0]+\p{L}+){1,4})/gu, (all, i, v, tail) => {
+      const meta = META[+i] || {}; if (!meta.ng || !meta.og || meta.ng === meta.og) return all;
+      const ws = tail.match(/[\s\u00a0]+\p{L}+/gu);
+      for (let k = 0; k < ws.length; k++) {
+        const w = ws[k].trim();
+        const nv = verbTo(w, meta.ng);
+        if (nv && nv !== w) { ws[k] = ws[k].replace(w, nv); return "\u0004" + i + "\u0006" + v + "\u0005" + ws.join(""); }
+        if (!FILL.test(w)) break;
+      }
+      return all;
+    });
+    return out.replace(/\u0004\d+\u0006/g, "").replace(/\u0005/g, "");
   }
   let LANG = null;
   function curLang() {
@@ -350,7 +473,7 @@ const WORLDNAMES = (() => {
   start();
   const list = () => { init(); return ENTRIES.slice(); };
   const maps = () => { init(); return { EN, PL, PLEN, RX_EN, RX_PL }; };
-  return { rn, on, list, maps, init, PLF, protect, _lang: (l) => { LANG = l; cache.clear(); } };
+  return { rn, on, list, maps, init, PLF, protect, autoCases, genderOf, _lang: (l) => { LANG = l; cache.clear(); } };
 })();
 if (typeof globalThis !== "undefined") globalThis.WORLDNAMES = WORLDNAMES;
 if (typeof module !== "undefined") module.exports = WORLDNAMES;

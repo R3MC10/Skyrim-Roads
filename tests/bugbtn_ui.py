@@ -112,7 +112,7 @@ async def main():
                 f = pg.locator("#modal [data-act=ev][data-c=fight]")
                 if await f.count(): await f.first.click()
             try:
-                await pg.wait_for_selector("#tbf", timeout=30000); await pg.wait_for_timeout(2500)
+                await pg.wait_for_selector("#tbf", timeout=30000); await pg.wait_for_timeout(4000)   # the button re-checks its spot every 3 s on busy screens (ncperf)
                 r9 = await pg.evaluate(BOX); ok(r9 and r9["shown"], f"{tag}: shows in a fight ({r9})")
                 u = await pg.evaluate(UNDER); ok(u == "ok", f"{tag}: covers no fight button ({u})")
                 await pg.screenshot(path=f"{OUT}{tag}_fight.png")

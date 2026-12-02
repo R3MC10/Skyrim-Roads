@@ -904,7 +904,15 @@
     Store.watch("hall", (docs) => { HALL.setDonors(docs, S); if (tab === "town") bump(); });
     Store.watch("hallchest", (docs) => { HALL.setChest(docs); if (tab === "town") bump(); });
     Store.watch("ladder", (docs) => { ladderDocs = docs; if ((tab === "log" || tab === "social")) bump(); });
-    Store.watchPlayers((ps) => { realOthers = ps; others = typeof FAKEPLAY !== "undefined" ? fpSafe(() => FAKEPLAY.merge(ps, S), ps) : ps; if (typeof WORLDNAMES !== "undefined" && WORLDNAMES.on()) try { WORLDNAMES.protect(others.map((o) => o && o.name)); } catch { /* names are display only */ } if (typeof SIDES !== "undefined") SIDES.setCards(ps); if ((tab === "log" || tab === "social")) bump(); });
+    let fpWarm = false;   // [perf] the first time, the AI travellers' roads are worked out after the game is on screen (~0.4 s on a slow phone)
+    const protectNames = () => { if (typeof WORLDNAMES !== "undefined" && WORLDNAMES.on()) try { WORLDNAMES.protect(others.map((o) => o && o.name)); } catch { /* names are display only */ } };
+    Store.watchPlayers((ps) => {
+      realOthers = ps;
+      if (typeof FAKEPLAY !== "undefined" && !fpWarm) { others = ps; fpWarm = true; setTimeout(() => { others = fpSafe(() => FAKEPLAY.merge(realOthers, S), realOthers); protectNames(); if ((tab === "log" || tab === "social")) bump(); }, 1500); }
+      else others = typeof FAKEPLAY !== "undefined" ? fpSafe(() => FAKEPLAY.merge(ps, S), ps) : ps;
+      protectNames();
+      if (typeof SIDES !== "undefined") SIDES.setCards(ps); if ((tab === "log" || tab === "social")) bump();
+    });
     if (typeof FAKEPLAY !== "undefined") setInterval(() => {   // [fakeplay] AI travellers move on, log on and off, chat; your companion leaves; outlaws on the road
       if (!S || (typeof document !== "undefined" && document.hidden)) return;
       fpSafe(() => { others = FAKEPLAY.merge(realOthers, S); FAKEPLAY.tick(S, fpCtx()); onChat(chatRaw); if (tab === "social" || tab === "log") bump(); }, null);
@@ -2880,11 +2888,12 @@
   const myClan = () => (S ? CLANS.of(S.id, S) : null);
   const myChannels = () => ["world", ...(party ? [party.id] : []), ...(myClan() ? ["clan:" + myClan().id] : [])];
   const curChannel = () => (chatCh === "clan" && myClan() ? "clan:" + myClan().id : chatCh !== "world" && chatCh !== "clan" && party ? party.id : "world");
-  const chatUnread = () => chatDocs.filter((d) => d.from !== S?.id && d.t > chatSeen && myChannels().includes(d.ch)).length;
+  const chatUnread = () => { const ch = myChannels(); return chatDocs.filter((d) => d.from !== S?.id && d.t > chatSeen && ch.includes(d.ch)).length; };   // [perf] channels once, not per message
   function onChat(docs) {
     chatRaw = docs;
     const mixed = typeof FAKECHAT !== "undefined" && typeof FAKEPLAY !== "undefined" && S ? fpSafe(() => { const t = G.now(), rc = FAKEPLAY.realOnline(realOthers, t);   // [fakeplay] the travellers' world chat
-      return FAKECHAT.mix(docs, FAKEPLAY.online(t, rc), t, typeof I18N !== "undefined" ? I18N.lang() : "en", (tt) => FAKEPLAY.online(tt, rc)); }, docs) : docs;
+      const at = (tt) => FAKEPLAY.online(tt, rc); at.key = rc;   // [perf] key: past chat lines are kept per real-player count
+      return FAKECHAT.mix(docs, FAKEPLAY.online(t, rc), t, typeof I18N !== "undefined" ? I18N.lang() : "en", at); }, docs) : docs;
     chatDocs = mixed.filter(chatOk).sort((a, b) => a.t - b.t);
     for (const d of chatDocs) {
       if (chatSeenIds.has(d.id)) continue;

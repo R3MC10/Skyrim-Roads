@@ -5,10 +5,22 @@ const PATCHNOTES = (() => {
   const LIST = [
     /* nc2: true = hidden until the new campaign is released (CAMPAIGN2.on()); then it moves to the top (RELEASE.md) */
     { id: "nc2-newcampaign", build: 0, date: "4 Dec 2026", nc2: true, title: "A new story begins", items: [
-      "The north is forgetting — and someone sent you a letter with no sender.",
-      "A brand-new campaign: new regions, companions, factions, demon gates and 150+ new quests.",
-      "The world has its own names now: every land, town and creature got a new name. Same map, same places.",
-      "Everyone starts fresh: make your new hero!",
+      "The north is forgetting — and someone has sent you a letter with no sender.",
+      "A brand-new campaign: a long main story, four new regions, 19 companions with their own stories, new factions, demon gates and over 200 new quests.",
+      "The land has new names. Same roads, same snow — a different story.",
+      "Everyone starts fresh: break out of your cell and make your new hero!",
+    ] },
+    { id: "b436-beastbar", build: 436, date: "3 Dec 2026", title: "Werewolves and vampires can change in fights again", items: [
+      "Beast Form, Vampire Lord and a vampire's powers are back on the fight screen, next to Magic and Items. Since the quick bar arrived they had no button.",
+      "When you beat a boss, its \"Boss defeated\" card stays up instead of being swapped for the plain victory banner.",
+      "Town lists in Polish: the level unlock lines are Polish again."] },
+    { id: "b435-faster", build: 435, date: "3 Dec 2026", title: "Faster on phones", items: [
+      "The game reaches the title screen much sooner, and gets into the world faster.",
+      "The Journal opens quicker and the world chat no longer makes the game stutter every few seconds.",
+    ] },
+    { id: "b434-balance", build: 434, date: "3 Dec 2026", title: "Fairer dragon raids and followers", items: [
+      "A dragon attacking the town splits its fury over everyone gathered: at most two attacks a round at you, and only one once it crashes down badly hurt. Archers who bring it down no longer get torn apart in the last rounds.",
+      "Two-handed followers hit a little softer, so they help a lot without winning tough fights on their own.",
     ] },
     { id: "b433-fixes", build: 433, date: "3 Dec 2026", title: "Small fixes", items: [
       "The big-update notice in the game now sits under the top bar, so the bar stays usable, and fades away after a short while.",

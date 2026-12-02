@@ -36,6 +36,17 @@
     "Tier": "Poziom", "How it works": "Jak to działa", "Ancient dragon": "Pradawny smok", "Seasonal hunt": "Sezonowe łowy",
     "Each Prince's realm opens at a rift in its hold. Fight through 10–14 rooms and break the Prince's avatar. Beat a tier to open the next one. Two modifiers change every Monday. Rewards: gold, shards, realm set pieces and the Prince's artifacts.":
       "Królestwo każdego Księcia otwiera się w szczelinie w jego włości. Przebij się przez 10–14 komnat i rozbij awatara Księcia. Pokonaj poziom, żeby otworzyć następny. Dwa modyfikatory zmieniają się w każdy poniedziałek. Nagrody: złoto, odłamki, części zestawu królestwa i artefakty Księcia." });
+  /* [editor4] new-campaign loading tips (immerse.js NC_TIPS) */
+  I18N.add({
+    "A gate left open grows into an outpost, then a fortress. Close it early, with friends if you can.": "Otwarta brama rośnie w placówkę, a potem w twierdzę. Zamknij ją wcześnie, najlepiej z przyjaciółmi.",
+    "Someone with a ! over their head wants a word. Most of the best stories start that way.": "Ktoś z ! nad głową chce zamienić słowo. Tak zaczyna się większość najlepszych historii.",
+    "Only one companion walks with you, but the others don't forget you. Send one away and they'll wait in town.": "Idzie z tobą tylko jeden towarzysz, ale reszta o tobie nie zapomina. Odeślesz kogoś, a poczeka w mieście.",
+    "Trinkets are small and strange. Two of them can change how you fight.": "Talizmany są małe i dziwne. Dwa z nich potrafią zmienić to, jak walczysz.",
+    "Prepare before a monster contract: the right oil makes a named beast a lot less scary.": "Przygotuj się przed zleceniem na potwora: właściwy olej sprawia, że nawet słynna bestia jest dużo mniej straszna.",
+    "Read the murals in old ruins. Some of them are about someone the north forgot.": "Oglądaj malowidła w starych ruinach. Niektóre opowiadają o kimś, o kim północ zapomniała.",
+    "Lost? Track a quest in the Journal and the compass will point the way.": "Zgubiłeś się? Śledź zadanie w Dzienniku, a kompas wskaże drogę.",
+    "The letter in your pack doesn't go away. Read it whenever you're ready.": "List w twoim plecaku nigdzie nie ucieknie. Przeczytaj go, kiedy {g:będziesz gotów|będziesz gotowa}.",
+  }, null);
 })();
 /* trinkets (trinkets.js describe/detailLines) and the trinket picker (dollart.js) */
 I18N.add({

@@ -8,15 +8,18 @@
 var I18N_NAMES_PUT = (kind, map, o = {}) => {
   if (typeof I18N === "undefined") return;
   const add = {};
-  for (const [en, pl] of Object.entries(map)) if (pl && (o.force || I18N.tr(en) == null)) add[en] = pl;
+  /* [perf] in English nobody reads these lines yet: an exact-dictionary check is enough there (the full translator runs
+     every pattern for each of ~1100 names, ~1 s on a slow phone). In Polish keep the full check. */
+  const en0 = !(I18N.lang && I18N.lang() === "pl"), has = (en) => (I18N.trLoad || I18N.tr)(en) != null;
+  for (const [en, pl] of Object.entries(map)) if (pl && (o.force || !has(en))) add[en] = pl;
   I18N.add(null, add);
   const byId = {};
   const src = o.src && typeof o.src === "object" ? o.src : null;
   if (src) for (const [id, x] of Object.entries(src)) {
     const en = typeof x === "string" ? x : x && (x.name || x.n);
-    if (en && en in map) byId[id] = I18N.tr(en) ?? map[en];
+    if (en && en in map) byId[id] = (en0 ? I18N.PL[en] : I18N.tr(en)) ?? map[en];
   }
-  for (const en of Object.keys(map)) byId[en] = I18N.tr(en) ?? map[en];
+  for (const en of Object.keys(map)) byId[en] = (en0 ? I18N.PL[en] : I18N.tr(en)) ?? map[en];
   I18N.names(kind, byId);
 };
 
@@ -155,7 +158,8 @@ const I18N_NAMES_ITEMS = (() => {
   const all = {};
   if (D0 && D0.ITEMS) for (const [id, it] of Object.entries(D0.ITEMS)) if (it && it.name && !id.startsWith("ench|")) all[id] = it.name;
   const built = {};
-  for (const en of Object.values(all)) if (!(en in ITEMS) && I18N.tr(en) == null) { const pl = gearName(en); if (pl) built[en] = pl; }
+  const plNow = I18N.lang && I18N.lang() === "pl";   // [perf] English: exact dictionary only (see I18N_NAMES_PUT)
+  for (const en of Object.values(all)) if (!(en in ITEMS) && (plNow ? I18N.tr(en) : I18N.PL[en]) == null) { const pl = gearName(en); if (pl) built[en] = pl; }
   I18N_NAMES_PUT("item", Object.assign(built, ITEMS), { src: all });
   I18N_NAMES_PUT("item", { "Ebony Blade": "Ebonowe Ostrze" }, { force: true, src: all });   // the older line said "Hebanowe"
   // patterns for names made on the fly: enchanted gear, spell tomes, scrolls, recipes

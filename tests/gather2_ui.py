@@ -36,7 +36,7 @@ async def start(b, w, h, phone, lang="en"):
     await pg.add_init_script("try{localStorage.setItem('rotn_showall','1')}catch(e){}")   # a veteran: no 'New feature' / unlock cards over the test
     if lang == "pl": await pg.add_init_script("try{const p=JSON.parse(localStorage.getItem('rotn_prefs')||'{}');p.lang='pl';localStorage.setItem('rotn_prefs',JSON.stringify(p));localStorage.setItem('rotn_lang','pl')}catch(e){}")
     for _ in range(3):   # a busy local server sometimes drops a script: load again
-        errs.clear(); await pg.goto(f"http://localhost:{PORT}/index.html?net=bc&notut&gather2&p=g2{w}{lang}"); await pg.wait_for_timeout(2000)
+        errs.clear(); await pg.goto(f"http://localhost:{PORT}/index.html?flk&net=bc&notut&gather2&p=g2{w}{lang}"); await pg.wait_for_timeout(2000)
         if not errs and await pg.evaluate("typeof GATHER2!=='undefined' && typeof GATHER!=='undefined'"): break
     await pg.wait_for_selector(".press", timeout=60000); await pg.click(".press"); await pg.wait_for_timeout(500); await pg.click(".mi[data-t=new]"); await pg.wait_for_selector("#nm"); await pg.fill("#nm", "Zbieracz"); await pg.click("#begin"); await pg.wait_for_timeout(1200)
     await pg.evaluate("document.querySelectorAll('#modal').forEach(m=>m.remove())")

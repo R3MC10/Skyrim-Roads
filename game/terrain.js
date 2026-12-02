@@ -222,5 +222,12 @@ function makeTerrain(W, opts = {}) {
   return { T, NAMES, SPEED, GW, GH, grid, hgrid, typeAtPos, speedAt, heightAt, typeAt, fbm, vnoise, route, moveAlong, secondsLeft, lineDist, inPoly, land, border, ranges, rivers, roads };
 }
 const Terrain = makeTerrain(WORLD);
+/* [perf] a region's ground grid built the first time something reads it (Solstheim, the new campaign's layers):
+   building one costs ~0.3 s on a slow phone, and most sessions never go there */
+function lazyTerrain(build) {
+  let t = null; const get = () => t || (t = build());
+  return new Proxy({}, { get: (_, k) => get()[k], has: (_, k) => k in get(), ownKeys: () => Reflect.ownKeys(get()),
+    getOwnPropertyDescriptor: (_, k) => { const d = Object.getOwnPropertyDescriptor(get(), k); if (d) d.configurable = true; return d; } });
+}
 Terrain.heightAtPos = (pos) => Terrain.heightAt([pos[0] * 1000, pos[1] * 700]);   // the same height from a 0..1 map position (the road view, fpreal.js)
 if (typeof module !== "undefined") module.exports = Terrain;

@@ -138,7 +138,7 @@ const FEATLOCK = (() => {
   }
   /* [introfix] no "New:" cards while the escape runs or the world map is being revealed */
   const quietNow = (s) => {
-    try { if (typeof INTRO !== "undefined" && INTRO.active && INTRO.active(s)) return true; } catch { /* no intro */ }
+    try { if (typeof INTRO !== "undefined" && ((INTRO.active && INTRO.active(s)) || (INTRO.revealing && INTRO.revealing()))) return true; } catch { /* no intro */ }
     return DOM && !!document.getElementById("ixreveal");
   };
   const ORDER = ["town", "skills", "magic", "social"];
@@ -147,6 +147,22 @@ const FEATLOCK = (() => {
     if (!s || !s.flk || !Array.isArray(s.flk.held) || !s.flk.held.length || quietNow(s)) return false;
     const held = s.flk.held.slice(); delete s.flk.held;
     held.sort((a, b) => (ORDER.indexOf(a.id) + 99) % 99 - (ORDER.indexOf(b.id) + 99) % 99);
+    if (held.length > 1 && DOM) {   // [firsthour] several things opened during the escape: ONE calm card listing them, not a pile of cards
+      s.flk.seen = s.flk.seen || {};
+      const fresh = held.filter((h) => !s.flk.seen[h.id]);
+      try { if (typeof window !== "undefined" && window.__ui && window.__ui.save) setTimeout(() => window.__ui.save(), 50); } catch { /* the next autosave keeps it */ }   // [firsthour] seen now, not again after a restart
+      for (const h of fresh) { s.flk.seen[h.id] = 1; for (const [k, fn] of subs.slice()) if (k === "*" || k === h.id) { try { fn({ s, id: h.id, name: h.name, why: h.why }); } catch { /* never breaks play */ } } }
+      if (!fresh.length) return true;
+      const tr = (x) => { try { return typeof I18N !== "undefined" && I18N.tr && I18N.lang && I18N.lang() === "pl" ? (I18N.tr(x) ?? x) : x; } catch { return x; } };
+      setTimeout(() => {
+        try {
+          if (typeof REWARDS !== "undefined" && REWARDS.push) REWARDS.push({ kind: "unlock", key: "fl:batch:" + fresh.map((h) => h.id).join("+"), kicker: "New",
+            title: fresh.map((h) => tr(h.name)).join(" · "), line: fresh.map((h) => tr(h.line || "")).filter(Boolean).join(" ") });
+        } catch { /* cards are optional */ }
+        glow([].concat(...fresh.map((h) => h.sel || [])));
+      }, 600);
+      return true;
+    }
     held.forEach((h, i) => setTimeout(() => announce(s, h.id, h.name, h.line, h.sel, h.why), 600 + i * 900));   // one after another, not all at once
     return true;
   }

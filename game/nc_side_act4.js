@@ -55,7 +55,7 @@
       { text: t("[Enchanting] Is it enchanted?", "[Zaklinanie] Czy jest zaklęta?"), check: { skill: "Enchanting", dc: 45 }, ok: "ench", fail: "read" } ] },
     ench: { say: t("No. That's the strange part. It isn't magic at all. It's just remembering, the way paper remembers a hand that pressed on it a thousand years ago. Your hand. Hers.", "Nie. I to jest dziwne. To w ogóle nie jest magia. To po prostu pamiętanie, tak jak papier pamięta dłoń, która nacisnęła na niego tysiąc lat temu. Twoją dłoń. Jej."), opts: [ { text: t("Read on.", "Czytaj dalej."), go: "read" } ] },
     read: { say: t("'Before the Nine were prayed to here, there was a hearth, and a woman who kept it.' It goes on for three hundred pages. By the end your fingers are warm and the book is full.", "„Zanim modlono się tu do Dziewiątki, było palenisko i kobieta, która go strzegła.” Ciągnie się to przez trzysta stron. Pod koniec palce masz ciepłe, a księga jest pełna."), opts: [
-      end("Take it to Urtha.", "Zanieś ją Urthcie.", { do: [{ flag: "nc_sqsi_read" }] }) ] },
+      end("Take it to Urtha.", "Zanieś ją do Urthy.", { do: [{ flag: "nc_sqsi_read" }] }) ] },
   } });
   NCQ.add("nc_sq_index", {
     name: t("Shalidor's Index", "Indeks Shalidora"), giver: t("Librarian Urtha, Winterhold", "Bibliotekarka Urtha, Zimowa Twierdza"), rec: [24, 25, 25],
@@ -91,7 +91,7 @@
     name: t("The Orphan Who Remembers", "Sierota, która pamięta"), giver: t("Runa, Riften", "Runa, Pęknina"), rec: [26, 26, 27],
     hook: { place: "Riften", dlg: "nc_sqor_hook", need: { flag: "nc4_open" }, lead: t("A little orphan in Riften remembers everybody's forgotten birthday. The Ash Vigil has started asking about her.", "Mała sierota z Pękniny pamięta zapomniane urodziny wszystkich. Popielne Czuwanie zaczęło o nią wypytywać.") },
     stages: [
-      { title: t("Grey Hoods at Honorhall", "Szare kaptury w sierocińcu"), night: true, text: t("The Vigil means to take Runa tonight and make her forget. Be there first.", "Czuwanie chce dziś w nocy zabrać Runę i sprawić, żeby zapomniała. Bądź tam pierwszy."),
+      { title: t("Grey Hoods at Honorhall", "Szare kaptury w sierocińcu"), night: true, text: t("The Vigil means to take Runa tonight and make her forget. Be there first.", "Czuwanie chce dziś w nocy zabrać Runę i sprawić, żeby zapomniała. Bądź tam {g:pierwszy|pierwsza}."),
         obj: { talk: "Riften", label: t("Wait for the hoods", "Zaczekaj na kaptury"), fight: F(t("Vigil Forgetters", "Zapominacze Czuwania"), 115, 11, ["humanoid", "mage"],
           { text: t("Two grey hoods at the orphanage door with a lamp and a little silver bowl of something that smells of nothing at all.", "Dwa szare kaptury przy drzwiach sierocińca, z lampą i srebrną miseczką czegoś, co nie pachnie zupełnie niczym.") }), nonlethal: true,
           win: t("The hoods run. One drops the silver bowl. Runa picks it up, sniffs it, and pours it into the canal. \"Rude,\" she says.", "Kaptury uciekają. Jeden upuszcza srebrną miseczkę. Runa ją podnosi, wącha i wylewa do kanału. „Niegrzeczni” — mówi.") },

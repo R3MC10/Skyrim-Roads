@@ -229,13 +229,17 @@ const I18N = (() => {
     return STP;
   }
   /* a filled-in {marker}: a known word, a number pattern, or (if shorter) a sentence of its own */
-  const fillWord = (v, s, d) => PL[v] ?? ST.ex[v] ?? pat(v) ?? (d < 3 && v.length < s.length && /[a-z]{2} [a-z]/i.test(v) ? sentence(v, d + 1) : null) ?? v;
+  const fillWord0 = (v, s, d) => PL[v] ?? ST.ex[v] ?? pat(v) ?? (d < 3 && v.length < s.length && /[a-z]{2} [a-z]/i.test(v) ? sentence(v, d + 1) : null);
+  /* [firsthour] "the Lone wolf" in a Polish sentence: Polish has no "the"; try the name without it */
+  const fillWord = (v, s, d) => fillWord0(v, s, d) ?? (/^the [A-Z]/i.test(v) ? (fillWord0(v.slice(4), s, d) ?? v.slice(4)) : null) ?? v;
   /* a list of them ("200 gold, Dawnguard Rune Axe"): each piece on its own */
   const fillList = (v, s, d) => (PL[v] == null && ST.ex[v] == null && v.includes(", ")) ? v.split(", ").map((x) => fillWord(x, s, d)).join(", ") : fillWord(v, s, d);
   const QUOTE = /^([“"„«]?)([\s\S]*?)([”"»]?)$/;
   function sentence(s, d = 0) {
     const ex = ST.ex[s] ?? PL[s];
     if (ex != null) return ex;
+    { const ic0 = d < 3 && s.match(/^([^\p{L}\p{N}\s"“„«(]{1,4}\s+)(.+)$/su);   // [firsthour] "✓ Trouble at the Mill": an icon + a known title wins over loose story patterns
+      if (ic0) { const ex0 = ST.ex[ic0[2]] ?? PL[ic0[2]]; if (ex0 != null) return ic0[1] + ex0; } }
     for (const p of storyPats()) {
       if (p.lead && !s.startsWith(p.lead)) continue;
       const m = s.match(p.re); if (!m) continue;
@@ -517,5 +521,8 @@ const I18N = (() => {
   });
 
   if (typeof window !== "undefined" && typeof document !== "undefined") start();
-  return { lang, tr, t, add, settingRow, pref: setPref, PL, SKILLS, story, plural, setSex, sex, name, names, NAMES, fin, canvas: cvText, _mut: onMut, pats, cases, CASES, placeCase };
+  /* [perf] for the i18n_names_* loaders at startup: in Polish the full translator, in English only the exact dictionary
+     (nobody reads these Polish names until the language is switched, and switching reloads the game) */
+  const trLoad = (en) => (lang() === "pl" ? tr(en) : PL[en] ?? null);
+  return { lang, tr, trLoad, t, add, settingRow, pref: setPref, PL, SKILLS, story, plural, setSex, sex, name, names, NAMES, fin, canvas: cvText, _mut: onMut, pats, cases, CASES, placeCase };
 })();

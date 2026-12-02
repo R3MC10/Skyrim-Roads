@@ -511,7 +511,7 @@ Columns: **Title — Hook → Surprise → Ending / reward ↺ sequel.**
 46. **Gunnhild's Village** — Old Gunnhild (companion recruit) → her whole village forgot her → reward: companion.
 47. **The Icebreaker** — a ship stuck in the ice since winter → the crew aged 40 years in a week (Ithrael) → reward: ship lead for Far-North.
 48. **The Snow Bear Census** — count snow bears for a scholar → the bears are counting *you* → reward: bear ally summon scroll.
-49. **Frostmere's Price** — the lake demands a sacrifice → it means a song, not a life → reward: *Frostmere Lute*.
+49. **Rimemere's Price** — the lake demands a sacrifice → it means a song, not a life → reward: *Rimemere Lute*.
 50. **The Miner Who Won't Leave** — a miner lives in the mine → he found a Coin-Wyrm egg → hatch it or destroy it (pet with gold-eating habit).
 51. **Hrothmund's Grudge** — a draugr king wants an apology from a family 900 years later → the family's youngest gives it → reward: *Royal Draugr Cloak*.
 52. **The Whiteout Inn** — an inn appears only in blizzards → the innkeeper is Ithrael's lost servant → reward: room that freezes time (rested bonus 2×).
@@ -1085,7 +1085,7 @@ All 120 quests of §10.3 are in the game (hidden behind CAMPAIGN2). Four were fo
 | 46 | Gunnhild's Village | `nc_comps_more.js`, `nc_side_comps.js` |
 | 47 | The Icebreaker | `nc_regionlife.js`, `nc_regionsworld.js`, `nc_side_farnorth.js` |
 | 48 | The Snow Bear Census | `nc_side_b3_north.js` |
-| 49 | Frostmere's Price | `nc_side_b3_north.js` |
+| 49 | Rimemere's Price | `nc_side_b3_north.js` |
 | 50 | The Miner Who Won't Leave | `nc_side_b3_north.js` |
 | 51 | Hrothmund's Grudge | `nc_side_pale.js` |
 | 52 | The Whiteout Inn | `nc_side_b3_north.js` |

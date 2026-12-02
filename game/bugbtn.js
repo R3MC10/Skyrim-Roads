@@ -54,7 +54,7 @@ const BUGBTN = (() => {
   /* [fixes1] keep clear of what's on the screen: the button sat over headings ("Market" on the Area screen) and the map's
      place cards. What a spot covers: buttons/links/inputs/headings cost a lot, list rows and cards a little. Checked with
      elementsFromPoint at 5 points of the button's box (no layout reads of the page itself). */
-  const HARD = "button,a[href],input,select,textarea,[data-act],[role=button],[role=tab],h1,h2,h3,h4,h5,[role=heading],legend,summary,.ls-gh,.chip,.tab,.ncg-strip,.nce-strip,#ncrem>*,[data-ncg],[data-nce],[data-ncr],.ncside,.wipenote";   // [nc-screens] new-campaign strips are tappable cards
+  const HARD = "button,a[href],input,select,textarea,[data-act],[role=button],[role=tab],h1,h2,h3,h4,h5,[role=heading],legend,summary,.ls-gh,.cgsexl,.ix-guide,.ix-goal,.ix-scene,.chip,.tab,.ncg-strip,.nce-strip,#ncrem>*,[data-ncg],[data-nce],[data-ncr],.ncside,.wipenote";   // [nc-screens] new-campaign strips are tappable cards
   const SOFT = ".item,.card,.pcard,.placecard,.panel>p,.sub,.num,.t";
   function covers(x, y) {
     if (typeof document.elementsFromPoint !== "function") return 0;
@@ -119,7 +119,7 @@ const BUGBTN = (() => {
     const now = Date.now();
     if (!relookFirst) relookFirst = now;
     clearTimeout(relookT);
-    const wait = now - relookFirst > 1500 ? 0 : 350;   // a page that keeps changing still gets looked at every ~1.5 s
+    const wait = now - relookFirst > 3000 ? 0 : 350;   // a page that keeps changing still gets looked at every ~3 s ([perf] was 1.5 s: the map redraws its cards every second)
     relookT = setTimeout(() => { relookFirst = 0; if (el && !drag && !menu) place(); }, wait);
   }
   function build() {
@@ -150,6 +150,8 @@ const BUGBTN = (() => {
     for (const c of document.body.children) {
       if (c === el || c === menu) continue;
       if (c.id === "bugrep" || c.classList?.contains("modal") || c.getAttribute?.("aria-modal") === "true") return true;
+      /* story scenes and the world-map reveal are cinematics: no buttons floating on top of them */
+      if (c.classList?.contains("sc") || c.id === "ixcold" || c.id === "ixreveal") return true;
     }
     return false;
   }

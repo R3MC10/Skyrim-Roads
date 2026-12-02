@@ -107,7 +107,7 @@ async def run(p, style, kind, reduce=False):
     for _ in range(60):
         if await pg.evaluate("!!document.querySelector('#tbf [data-tba=attack]') || TB.session.done"): break
         await pg.wait_for_timeout(200)
-    await pg.evaluate("()=>{ const sess=TB.session, f=sess.f; f.bf.phase=f.bf.th.length; f.ehp=1; f.hp=G.maxHealth(f.s); f.dStance=null; TB.redraw(sess,{turn:'me'}); }")
+    await pg.evaluate("()=>{ const sess=TB.session, f=sess.f; f.bf.phase=f.bf.th.length; f.bf.phR=-99; f.ehp=1; f.hp=G.maxHealth(f.s); f.dStance=null; TB.redraw(sess,{turn:'me'}); }")
     await pg.wait_for_timeout(300)
     for _ in range(4):
         if await pg.evaluate("TB.session.done"): break

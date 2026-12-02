@@ -360,8 +360,11 @@ const GATES = (() => {
     if (S.location === L.g.site && !S.trip?.status) return `<button class="btn sm danger" data-ncg="enter" data-id="${L.g.id}">Step through</button>`;
     return `<button class="btn sm" data-act="go" data-place="${esc(L.g.site)}">Go</button>`;
   }
+  /* [firsthour] a brand-new hero (just out of the escape) doesn't get demon-gate strips yet: the story's "The First
+     Gate" (Act I, step 2) or level 5 brings them; the map markers still hint that something is out there */
+  const ready = (S) => { try { const q = (S.quests || {}).nc_act1; return (S.level || 1) >= 5 || (q && (q.done || q.stage >= 1)) || !!(S.nc2 && S.nc2.gates && Object.keys(S.nc2.gates).length); } catch { return true; } };
   function cardHTML(S, t = nowS()) {
-    if (!on(S)) return "";
+    if (!on(S) || !ready(S)) return "";
     const L = live(S, t).filter((x) => !x.st.closed || claimable(S, x.g, t));
     if (!L.length) return "";
     return `<div class="ncg-card">${L.map((x) => `<div class="ncg-strip ncg-${x.g.realm}" data-ncg="open" data-id="${x.g.id}">${pic(x.g, x.st.tier, 56, 40)}

@@ -2,7 +2,7 @@
 // health that grows with the number of heroes, fleeing, and a balance sim for raid fights. node test_dragons.js
 const fs = require("fs"), vm = require("vm"), path = require("path");
 const W = process.env.W || path.join(__dirname, "../game/");
-const c = vm.createContext({ process: { env: process.env }, console, Math, Date, JSON, Float64Array, Float32Array, Uint8Array, Int32Array, Uint16Array, Int16Array, Object, Array, Set, Map, Proxy, Number, String, RUNS: 10, structuredClone });
+const c = vm.createContext({ process: { env: process.env }, console, Math: require("./seedmath")(+(process.env.SEED || 20261202)), Date, JSON, Float64Array, Float32Array, Uint8Array, Int32Array, Uint16Array, Int16Array, Object, Array, Set, Map, Proxy, Number, String, RUNS: 10, structuredClone });
 // the same game files and hero builds as the turn-based balance sim (test_tbfight.js), plus dragons.js
 const TBT = fs.readFileSync(path.join(__dirname, "test_tbfight.js"), "utf8");
 const FILES = JSON.parse(TBT.match(/for \(const f of (\[[^\]]+\])\)/)[1]).filter((f) => f !== "tbfight.js").concat(["dragons.js", "initiative.js", "tbfight.js"]);

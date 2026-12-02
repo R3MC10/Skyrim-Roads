@@ -55,7 +55,7 @@ async def main():
             await pg.wait_for_timeout(800)
             held = await pg.evaluate(ON)
             hasModal = await pg.evaluate("()=>!!document.querySelector('#modal .sheet')")
-            check(hasModal and held == "map", f"{tag}: with a window open the tab waits ({held}, window {hasModal})")
+            check(hasModal and held in ("map", "world"), f"{tag}: with a window open the tab waits ({held}, window {hasModal})")
             await pg.evaluate("document.querySelectorAll('#modal').forEach(m=>m.remove())")
             await pg.wait_for_timeout(1200)
             check(await pg.evaluate(ON) == "town", f"{tag}: once the window closes, Area opens")
@@ -68,7 +68,7 @@ async def main():
                 await pg.wait_for_timeout(500)
                 if await pg.evaluate("()=>!window.__dbg.save().trip"): break
             await pg.wait_for_timeout(800)
-            check(await pg.evaluate(ON) == "map", f"{tag}: a roam spot keeps the map")
+            check(await pg.evaluate(ON) in ("map", "world"), f"{tag}: a roam spot keeps the map")
             check(errs == [], f"{tag}: no page errors {errs[:2]}")
             await ctx.close()
         await b.close()

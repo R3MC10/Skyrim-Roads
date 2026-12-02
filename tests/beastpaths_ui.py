@@ -20,7 +20,7 @@ def ok(c, m):
     if not c: fails.append(m)
 
 # kind: 'wolf' -> a werewolf on the hunt (moonhunt), 'vamp' -> the Ashen Court (palecourt), fought
-START = """([st, kind])=>{ document.querySelectorAll('#modal').forEach(m=>m.remove());
+START = """([st, kind])=>{ document.querySelector('#dft [data-dft=retreat]')?.click(); document.querySelectorAll('#dft').forEach(m=>m.remove()); document.querySelectorAll('#modal').forEach(m=>m.remove());
   localStorage.removeItem('rotn_fcfav');
   const S=window.__dbg.save(); S.level=20; S._test=true; for (const k of ['One-Handed','Heavy Armor','Athletics','Restoration']) S.skills[k].lvl=50;
   S.hpBonus=200; S.spBonus=60; S.follower=null;
@@ -123,7 +123,7 @@ async def run(p, w, h, touch, lang=None):
         await pg.evaluate(CLEAN)
         if not await my_turn(pg): ok(False, f"{tag}: my turn (vampire)"); await finish(pg); continue
         await pg.wait_for_timeout(500)
-        q = await pg.evaluate("[...document.querySelectorAll('#tbf .fc-tray [data-tba]')].map(b=>b.dataset.tba)")
+        q = await pg.evaluate("[...document.querySelectorAll('#tbf .fc [data-tba]')].map(b=>b.dataset.tba)")
         ok("power:lord" in q and "vamp:shadows" in q, f"{tag}: Vampire Lord and Embrace of Shadows in the quick slots: {q}")
         await pg.mouse.move(2, 2); await pg.evaluate(CLEAN)
         await pg.screenshot(path=OUT + f"{tag}_vamp_before.png")
@@ -148,7 +148,8 @@ async def run(p, w, h, touch, lang=None):
         ok("Sun Ward" in side or "Blood Magic" in side or "Magia krwi" in side or await pg.evaluate("!!document.querySelector(\"[data-id='lord:blood_magic']\")"), f"{tag}: the new Lord stars show on the Hero tab")
         panel = await pg.query_selector("#side .bstars")
         if panel:
-            await panel.scroll_into_view_if_needed(); await panel.screenshot(path=OUT + f"{tag}_lord_sky.png")
+            try: await panel.scroll_into_view_if_needed(); await panel.screenshot(path=OUT + f"{tag}_lord_sky.png")
+            except Exception: pass   # the Hero tab redrew under us: the screenshot is only for looking
     ok(not errs, f"{tag0}: no page errors {errs[:3]}")
     await b.close()
 

@@ -90,7 +90,7 @@ async def main():
                     txt = await pg.evaluate("[...document.querySelectorAll('#rmd-card .item .t')].map(e=>e.firstChild.textContent.trim())")
                     check(len(txt) == len(set(txt)), f"{tag}: no repeated rows {txt}")
                     perk = await pg.evaluate("[...document.querySelectorAll('#rmd-card .item')].filter(e=>/perk point|punkt|level up|awansow/i.test(e.textContent)).length")   # a pending level and perk points share one row
-                    check(perk == 1, f"{tag}: level-up / perk points listed once ({perk})")
+                    check(perk <= 1, f"{tag}: level-up / perk points never listed twice ({perk})")   # the World card may fold it under "Show more" (tabs5)
                     n = await pg.evaluate("document.querySelectorAll('#rmd-card .list > .item').length")
                     check(n <= 5, f"{tag}: at most five rows before 'Show more' ({n})")
                     if await pg.query_selector("#rmd-card [data-mp=more]"):
@@ -98,7 +98,8 @@ async def main():
                         n2 = await pg.evaluate("document.querySelectorAll('#rmd-card .list > .item').length")
                         check(n2 > n, f"{tag}: Show more opens the rest ({n2})")
                         await js("document.querySelector('#rmd-card [data-mp=more]').click()")
-                    # filters
+                    # filters (the place list with its filters is World → Places since tabs5)
+                    await js("window.__ui.go('places')"); await pg.wait_for_timeout(300)
                     await js("document.querySelector('#side .mp-f [data-id=towns]').click()")
                     kinds = await pg.evaluate("[...document.querySelectorAll('#side .panel:not(.nextcard) .item [data-act=go]')].map(b=>WORLD.places[b.dataset.place]?.[2]).filter(Boolean)")
                     check(kinds and all(k in ("city", "town") for k in kinds), f"{tag}: Towns filter lists only towns ({set(kinds)})")

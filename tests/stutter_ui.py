@@ -19,7 +19,7 @@ JOUT = sys.argv[sys.argv.index("--json") + 1] if "--json" in sys.argv else None
 RATE = float(os.environ.get("PERF_RATE", "4"))
 SECS = float(os.environ.get("PERF_SECS", "5"))
 CHROME = os.environ.get("CHROME") or ("/usr/bin/google-chrome" if os.path.exists("/usr/bin/google-chrome") else None)
-BASE = f"http://localhost:{PORT}/index.html?net=bc&notut"
+BASE = f"http://localhost:{PORT}/index.html?locscene&net=bc&notut"
 
 # Budgets per scene (generous: a regression, not a wobble, should trip them). loops = distinct rAF loops running;
 # timer_ms = setInterval/setTimeout callback ms per second (at x4 CPU); saves = localStorage KB per second;
