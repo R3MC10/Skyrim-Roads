@@ -27,7 +27,7 @@
    level 5 · Bleak Falls Barrow, Riverwood after dark or Whiterun · 6 hours of play · you read the letter (Journal → Misc).
 
    ---- SCENES ----
-   SCENEHOOK.play(def, S, onDone): through scenes.js (SCENES) when it's there, otherwise a plain title card. Scene defs use
+   SCENEHOOK.play(def, S, onDone): plays through scenes.js (SCENES); a plain title card only if SCENES can't (node, old page). Scene defs use
    the SCENES shape (scenes.js header). A stage's scene plays the next quiet moment after the stage begins.
 
    NCSTORY.hooks({ toast, persist, render }) is called once by ui.js. NCSTORY.talk(S, id) is the Journal's talk button. */
@@ -56,11 +56,11 @@ const SCENEHOOK = (() => {
   function play(def, S, onDone) {
     if (typeof def === "string") def = get(def);
     if (!def) { onDone && onDone(); return false; }
-    try { if (typeof SCENES !== "undefined" && SCENES.play) { SCENES.play(def.id, { S, onDone }); return true; } } catch (e) { /* card */ }
+    try { if (typeof SCENES !== "undefined" && SCENES.play) { if (!SCENES.get(def.id)) SCENES.define(def); if (SCENES.play(def.id, { S, onDone })) return true; } } catch (e) { /* card */ }
     card(def, onDone);
     return true;
   }
-  const busy = () => DOM && !!(document.getElementById("modal") || document.getElementById("dlg2") || document.getElementById("tbf") || document.getElementById("nc2card") || document.querySelector(".scn, #scenes, .intro-ov"));
+  const busy = () => DOM && !!((typeof SCENES !== "undefined" && SCENES.playing) || document.getElementById("modal") || document.getElementById("dlg2") || document.getElementById("tbf") || document.getElementById("nc2card") || document.querySelector(".scn, #scenes, .intro-ov"));
   return { define, get, play, card, busy, DEFS };
 })();
 
@@ -68,7 +68,9 @@ const NCQ = (() => {
   const DEFS = {};
   const PL = {};
   const EN = (x) => (x == null ? "" : typeof x === "string" ? x : x.en ?? "");
-  const pair = (x) => { if (x && typeof x === "object" && x.en && x.pl) PL[x.en] = x.pl; return EN(x); };
+  const pair = (x) => { if (x && typeof x === "object" && x.en) { const pl = x._pl ?? x.pl; if (pl) PL[x.en] = pl; } return EN(x); };
+  /* a text pair whose Polish is finished for the hero when it's read: {g:man|woman} and -łeś → -łaś (i18n.js fin) */
+  const t = (en, pl) => ({ en, _pl: pl, get pl() { try { return typeof I18N !== "undefined" && I18N.fin ? I18N.fin(pl) : pl; } catch (e) { return pl; } } });
   const flag = (S, f) => !!(S && S.nc2f && S.nc2f[f]);
   const setFlag = (S, f) => { (S.nc2f = S.nc2f || {})[f] = 1; };
   /* a foe for a quest fight (same shape quests.js uses) */
@@ -149,7 +151,7 @@ const NCQ = (() => {
   const started = (S, id) => !!(S && S.quests && S.quests[id]);
   const doneQ = (S, id) => !!(S && S.quests && S.quests[id] && S.quests[id].done);
   const stage = (S, id) => (S && S.quests && S.quests[id] ? (S.quests[id].done ? DEFS[id].stages.length : S.quests[id].stage) : -1);
-  return { add, start, started, done: doneQ, stage, register, foe, flag, setFlag, pair, DEFS, PL, get registered() { return registered; } };
+  return { add, start, started, done: doneQ, stage, register, foe, flag, setFlag, pair, t, DEFS, PL, get registered() { return registered; } };
 })();
 
 const NCSTORY = (() => {
