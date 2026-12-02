@@ -455,7 +455,7 @@
       ${bkNote ? `<p class="sub" role="status">${esc(bkNote)}</p>` : ""}`;
   }
   /* automatic copies + the copies kept when the new campaign was released (ncrelease.js) */
-  const bkAll = () => BACKUP.autoList().concat(typeof NCRELEASE !== "undefined" ? NCRELEASE.backups().map((b) => ({ ...b, where: "before the new campaign" })) : []);
+  const bkAll = () => BACKUP.autoList().concat(typeof NCRELEASE !== "undefined" ? NCRELEASE.backups().map((b) => ({ ...b, where: typeof I18N !== "undefined" && I18N.lang && I18N.lang() === "pl" ? "sprzed nowej kampanii" : "before the new campaign" })) : []);
   function restoreHTML() {
     const auto = bkAll();
     return `<p>Paste a backup code below. ${S ? `<b>This replaces ${esc(S.name)} (level ${S.level}) on this phone.</b> Back them up first if you want to keep them.` : ""}</p>

@@ -6414,6 +6414,9 @@ body:has(#modal) .ncside,body:has(#dlg2) .ncside,body:has(#scene) .ncside,body:h
 
 /* [nc-screens] the rarity tag in item lists: its "Unique" word kept the list's `.t span` look (block, big) and wrapped the tag */
 .item .t .rar span,.item .t .rar .rar-u{display:inline;font:inherit;margin:0;padding:0;color:var(--q-unique)}
+/* [nc-final] title Restore list: title buttons are full width, which squeezed each backup's name/date to nothing */
+#title .list .item .t{flex:1;min-width:0}
+#title .list .item .btn{width:auto;flex:none;min-width:88px}
 </style>
 <script src="gameicons.js"></script>
 <script src="vrand.js"></script>
