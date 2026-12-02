@@ -30,7 +30,7 @@
     tallymen: F(t("Tallymen of the Counting House", "Rachmistrze Domu Rachunków"), 225, 16, ["demon", "humanoid"], { hollow: "tallyman",
       text: t("Clerks without eyes look up from their ledgers. \"You're overdue,\" they say, all together.", "Urzędnicy bez oczu podnoszą wzrok znad ksiąg. „Zalegasz” — mówią wszyscy naraz.") }),
     mawl: F(t("Mother Mawl", "Matka Mawl"), 380, 22, ["demon", "humanoid", "elite"], { hollow: "glutton", boss: true, bossProf: "ncb_herald_ourgrim", epithet: "Steward of Ourgrim",
-      text: t("\"Sit, sit, you look starved,\" says the vast woman at the head of the table. \"Everyone does. That's the nice thing about me.\"", "„Siadaj, siadaj, wyglądasz na zagłodzonego” — mówi ogromna kobieta u szczytu stołu. — „Wszyscy wyglądają. To we mnie najmilsze.”") }),
+      text: t("\"Sit, sit, you look starved,\" says the vast woman at the head of the table. \"Everyone does. That's the nice thing about me.\"", "„Siadaj, siadaj, wyglądasz na {g:zagłodzonego|zagłodzoną}” — mówi ogromna kobieta u szczytu stołu. — „Wszyscy wyglądają. To we mnie najmilsze.”") }),
   };
 
   // ---------------------------------------------------------------- rewards
@@ -110,16 +110,16 @@
   } });
   // 1 · the rot in Markarth
   R("nc2_miners", { who: who(t("Nana Ildene", "Babcia Ildene"), t("miners' widow, Markarth", "wdowa po górniku, Markart")), party: true, tags: ["story", "kind"], start: "a", nodes: {
-    a: { say: t("My Kolfinn eats from dawn to dark. Bread, salt, candle-ends. He's thinner every day. So are all the men in Left Hand Mine.", "Mój Kolfinn je od świtu do zmroku. Chleb, sól, ogarki świec. Codziennie jest chudszy. Jak wszyscy chłopi w Kopalni Lewej Ręki."), opts: [
+    a: { say: t("My Kolfinn eats from dawn to dark. Bread, salt, candle-ends. He's thinner every day. So are all the men in Left Hand Mine.", "Mój Kolfinn je od świtu do zmroku. Chleb, sól, ogarki świec. Codziennie jest chudszy. Jak każdy chłop z Kopalni Lewej Ręki."), opts: [
       { text: t("When did it start?", "Kiedy to się zaczęło?"), go: "when" },
       { text: t("[Alchemy] Let me smell his bread.", "[Alchemia] Daj mi powąchać jego chleb."), check: { skill: "Alchemy", dc: 30 }, ok: "bread", fail: "when" } ] },
     bread: { say: t("You sniff it and gag. Under the yeast: something sweet and rotten, like fruit left in a cellar for a hundred years.", "Wąchasz i robi ci się niedobrze. Pod drożdżami: coś słodkiego i zgniłego, jak owoce zostawione w piwnicy na sto lat."), do: [{ flag: "nc2_rot_clue" }], opts: [{ text: t("When did it start?", "Kiedy to się zaczęło?"), go: "when" }] },
-    when: { say: t("When they broke into an old tunnel under the silver seam. The men say it smells like a feast down there.", "Kiedy przebili się do starego tunelu pod żyłą srebra. Chłopi mówią, że pachnie tam jak na uczcie."), opts: [
+    when: { say: t("When they broke into an old tunnel under the silver seam. The men say it smells like a feast down there.", "Kiedy przebili się do starego tunelu pod żyłą srebra. Górnicy mówią, że pachnie tam jak na uczcie."), opts: [
       end("I'll go down.", "Zejdę tam.", { do: [{ flag: "nc2_miners" }] }) ] },
   } });
   // 3 · the hagraven matron's price
   R("nc2_matron", { who: who(t("Old Nettle", "Stara Pokrzywa"), t("hagraven matron, Hag Rock", "matrona wiedźmokruków, Wiedźmia Skała")), party: true, tags: ["story", "daedra"], start: "a", nodes: {
-    a: { say: t("Oh, it's the little door-closer. Sit. Don't eat anything. You'll have noticed the Gnawing King has guests in your mines.", "O, to ten mały zamykacz drzwi. Siadaj. Niczego nie jedz. Pewnie już zauważono, że Gryzący Król ma gości w waszych kopalniach."), opts: [
+    a: { say: t("Oh, it's the little door-closer. Sit. Don't eat anything. You'll have noticed the Gnawing King has guests in your mines.", "O, to ten mały zamykacz drzwi. Siadaj. Niczego nie jedz. Pewnie już zauważyłeś, że Gryzący Król ma gości w waszych kopalniach."), opts: [
       { text: t("You serve him.", "Służysz mu."), go: "serve" },
       { text: t("[Intimidate] Talk, or I burn your feathers.", "[Zastraszanie] Gadaj, albo spalę ci pióra."), check: { skill: "Speech", dc: 40, kind: "intimidate" }, ok: "truth", fail: "serve" } ] },
     serve: { say: t("Serve? I feed him. Feeding is not serving, any more than a fisherman serves his worms.", "Służę? Ja go karmię. Karmienie to nie służba, tak jak rybak nie służy robakom."), opts: [{ text: t("What are you fishing for?", "Na co łowisz?"), go: "truth" }] },
@@ -127,7 +127,7 @@
       { text: t("And the miners starve for it.", "A górnicy głodują przez to."), go: "deal" } ] },
     deal: { say: t("Then shut his larder, door-closer, and I'll find another way. Promise to get my sisters out, and I'll tell you where his door is.", "To zamknij jego spiżarnię, zamykaczu drzwi, a znajdę inny sposób. Obiecaj, że wyciągniesz moje siostry, a powiem ci, gdzie są jego drzwi."), opts: [
       end("I promise to look into it. Where's the door?", "Obiecuję, że się tym zajmę. Gdzie są drzwi?", { do: [{ flag: "nc2_matron_deal" }, { flag: "nc2_matron" }] }),
-      end("No deals. I'll find it myself.", "Żadnych umów. Sam to znajdę.", { do: [{ flag: "nc2_matron" }, { flag: "nc2_matron_no" }] }) ] },
+      end("No deals. I'll find it myself.", "Żadnych umów. {g:Sam|Sama} to znajdę.", { do: [{ flag: "nc2_matron" }, { flag: "nc2_matron_no" }] }) ] },
   } });
   // 4 · the swing of Morthal
   R("nc2_morthal", { who: who(t("Jarl Idgrod", "Jarlini Idgrod"), t("Morthal", "Morthal")), party: true, tags: ["story", "law", "war"], start: "a", nodes: {
@@ -157,8 +157,8 @@
     a: { say: t("Not eat. Keep.", "Nie jeść. Trzymać."), opts: [
       { text: t("You speak?", "Ty mówisz?"), go: "speak" },
       { text: t("Then why take them?", "To czemu je zabieracie?"), go: "why" } ] },
-    speak: { say: t("Hermit teach. Kaskar. Hermit dead. Kaskar keep his talk in jar too.", "Pustelnik uczyć. Kaskar. Pustelnik martwy. Kaskar trzyma jego gadanie w dzbanie też."), opts: [{ text: t("Why take the village's memories?", "Czemu zabraliście wspomnienia wioski?"), go: "why" }] },
-    why: { say: t("Quiet coming. Quiet eat what nobody hold. Kaskar hold. Jars hold.", "Cisza idzie. Cisza zjada, czego nikt nie trzyma. Kaskar trzyma. Dzbany trzymają."), opts: [
+    speak: { say: t("Hermit teach. Kaskar. Hermit dead. Kaskar keep his talk in jar too.", "Pustelnik uczyć. Kaskar. Pustelnik martwy. Kaskar trzymać jego gadanie w dzbanie też."), opts: [{ text: t("Why take the village's memories?", "Czemu zabraliście wspomnienia wioski?"), go: "why" }] },
+    why: { say: t("Quiet coming. Quiet eat what nobody hold. Kaskar hold. Jars hold.", "Cisza idzie. Cisza zjada, czego nikt nie trzyma. Kaskar trzymać. Dzbany trzymać."), opts: [
       { text: t("The Quiet? What is it?", "Cisza? Co to jest?"), go: "quiet" },
       { text: t("[Restoration] Let me listen to a jar.", "[Przywracanie] Daj mi posłuchać dzbana."), check: { skill: "Restoration", dc: 30 }, ok: "listen", fail: "quiet" } ] },
     listen: { say: t("The jar hums a lullaby, off-key on purpose. A boy laughing. You put it down very gently.", "Dzban nuci kołysankę, celowo fałszując. Chłopiec się śmieje. Odstawiasz go bardzo delikatnie."), do: [{ flag: "nc2_heard_jar" }], opts: [{ text: t("What is the Quiet?", "Czym jest Cisza?"), go: "quiet" }] },
@@ -168,7 +168,7 @@
   } });
   // 9 · the Vigil's fire: a witness in Riften
   R("nc2_ottar", { who: who(t("Brother Ottar", "Brat Ottar"), t("priest of Arkay, Riften", "kapłan Arkaya, Pęknina")), party: true, tags: ["story", "pious"], start: "a", nodes: {
-    a: { say: t("You're the one asking about the burned archive. Shh. Not in the temple. The walls have... well, they have me, and I talk too much.", "To ty pytasz o spalone archiwum. Ciii. Nie w świątyni. Ściany mają... no, mają mnie, a ja za dużo gadam."), opts: [
+    a: { say: t("You're the one asking about the burned archive. Shh. Not in the temple. The walls have... well, they have me, and I talk too much.", "To ty pytasz o spalone archiwum. Ciii. Nie w świątyni. Ściany mają uszy... no, mają mnie, a ja za dużo gadam."), opts: [
       { text: t("You saw who burned it.", "Widziałeś, kto je spalił."), go: "saw" } ] },
     saw: { say: t("Grey hoods. Iron rings. They burned every book with a mural in it. One of them hummed a hymn while he did it. I knew the hymn.", "Szare kaptury. Żelazne pierścienie. Spalili każdą księgę, w której był jakiś malunek. Jeden nucił przy tym hymn. Znałem ten hymn."), opts: [
       { text: t("How?", "Skąd?"), go: "how" },
@@ -179,7 +179,7 @@
   } });
   // 12 · the Counting House: your page
   R("nc2_page", { who: who(t("A clerk without eyes", "Urzędnik bez oczu"), t("the Counting House", "Dom Rachunków")), party: true, tags: ["story", "daedra"], start: "a", nodes: {
-    a: { say: t("Ah. The overdue one. Every soul in the north has a page. Every page has a sum. Would you like to see yours?", "Ach. Zalegający. Każda dusza na północy ma swoją stronę. Każda strona ma swoją sumę. Chcesz zobaczyć swoją?"), opts: [
+    a: { say: t("Ah. The overdue one. Every soul in the north has a page. Every page has a sum. Would you like to see yours?", "Ach. {g:Zalegający|Zalegająca}. Każda dusza na północy ma swoją stronę. Każda strona ma swoją sumę. Chcesz zobaczyć swoją?"), opts: [
       { text: t("Show me.", "Pokaż."), go: "page" },
       { text: t("[Speech] First tell me who you work for.", "[Retoryka] Najpierw powiedz, dla kogo pracujesz."), check: { skill: "Speech", dc: 40 }, ok: "who", fail: "page" } ] },
     who: { say: t("For the Keeper of the Thousand Debts. Morrowane never takes. Only collects. Now, your page.", "Dla Strażnika Tysiąca Długów. Morrowane nigdy nie bierze. Tylko pobiera. A teraz twoja strona."), do: [{ flag: "nc2_morrowane_named" }], opts: [{ text: t("Show me.", "Pokaż."), go: "page" }] },
@@ -193,7 +193,7 @@
     a: { say: t("The burner from the Ratway finally talked. They call themselves the Ash Vigil. They open small gates. On purpose.", "Palacz ze Szczurzej Nory w końcu przemówił. Nazywają siebie Popielnym Czuwaniem. Otwierają małe wyrwy. Celowo."), opts: [
       { text: t("Why would anyone do that?", "Po co ktokolwiek miałby to robić?"), go: "why" } ] },
     why: { say: t("To feed the Princes a village now and then. Keep them busy. Keep them away from \"the buried one\". He wouldn't say what that is.", "Żeby co jakiś czas rzucić Książętom wioskę. Zająć ich. Trzymać z dala od „zakopanego”. Nie chciał powiedzieć, co to jest."), opts: [
-      { text: t("[Speech] Brenna. Greenspring was one of theirs.", "[Retoryka] Brenno. Jar Zielone Źródło był ich robotą."), check: { skill: "Speech", dc: 30 }, ok: "green", fail: "door" },
+      { text: t("[Speech] Brenna. Greenspring Hollow was one of theirs.", "[Retoryka] Brenno. Jar Zielone Źródło to była ich robota."), check: { skill: "Speech", dc: 30 }, ok: "green", fail: "door" },
       { text: t("Someone's at the door.", "Ktoś jest pod drzwiami."), go: "door" } ] },
     green: { say: t("Brenna goes very still. \"Eight years I've blamed myself for holding that door. Somebody opened it for me.\"", "Brenna nieruchomieje. „Osiem lat obwiniam się, że trzymałam te drzwi. Ktoś mi je otworzył.”"), do: [{ loyal: ["nc_brenna", 10] }, { flag: "nc2_brenna_green" }], opts: [{ text: t("Someone's at the door.", "Ktoś jest pod drzwiami."), go: "door" }] },
     door: { say: t("Torvar, from the Helgen cells, stamping snow off his boots. On his hand, an iron ring. \"I was told to watch you,\" he says. \"I was never told why.\"", "Torvar, z cel w Helgen, otrzepuje śnieg z butów. Na dłoni żelazny pierścień. „Kazano mi cię pilnować” — mówi. — „Nigdy mi nie powiedziano, czemu.”"), opts: [
@@ -224,7 +224,7 @@
         obj: { talk: "Hag Rock Redoubt", label: t("Talk to the matron", "Porozmawiaj z matroną"), dlg: "nc2_matron", done: "nc2_matron" },
         reward: { gold: 80, run: (S) => { if (NCQ.flag(S, "nc2_matron_deal")) { const m = NCQ.start(S, "nc_sq_sisters"); return m; } return ""; } } },
       { title: t("The Swing of Morthal", "Przechył Morthalu"),
-        text: t("Morthal hasn't chosen between the League and the Accord. Its Jarl dreams of her dead husband voting. Go before the council meets.", "Morthal nie wybrał między Ligą a Porozumieniem. Jarlini śni o zmarłym mężu, który głosuje. Idź, zanim zbierze się rada."),
+        text: t("Morthal hasn't chosen between the League and the Accord. Its Jarl dreams of her dead husband voting. Go before the council meets.", "Rada Morthalu wciąż nie wybrała między Ligą a Porozumieniem. Jarlini śni o zmarłym mężu, który głosuje. Idź, zanim zbierze się rada."),
         obj: { talk: "Morthal", label: t("Speak with Jarl Idgrod", "Porozmawiaj z jarlinią Idgrod"), dlg: "nc2_morthal", done: "nc2_morthal" },
         reward: { gold: 100, run: (S) => {
           if (NCQ.flag(S, "nc2_morthal_exposed")) { S.gold = (S.gold || 0) + 150; return pl() ? "Jarlini dziękuje ci złotem i tytułem: Tan Morthalu." : "The Jarl thanks you with gold and a title: Thane of Morthal."; }
