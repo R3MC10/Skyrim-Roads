@@ -29,6 +29,13 @@ async function run(store, label) {
   const h = await call("GET", "/api/health");
   ok(h.status === 200 && h.ok && h.store === store.kind, L("health answers with the store kind"));
 
+  // ---- new-campaign release flag on /api/version (NC_RELEASE env; RELEASE.md). GitHub isn't reachable in tests: the flag still answers.
+  { const keep = process.env.NC_RELEASE;
+    delete process.env.NC_RELEASE; let v = await call("GET", "/api/version"); ok(!v.ncRelease, L("release flag unset: no ncRelease in /api/version"));
+    process.env.NC_RELEASE = "nc2-r1:wipe"; v = await call("GET", "/api/version"); ok(v.ncRelease && v.ncRelease.id === "nc2-r1" && v.ncRelease.wipe === true, L("NC_RELEASE=nc2-r1:wipe → ncRelease { id, wipe: true }"));
+    process.env.NC_RELEASE = "nc2-r1"; v = await call("GET", "/api/version"); ok(v.ncRelease && v.ncRelease.wipe === false, L("NC_RELEASE=nc2-r1 → announced, no wipe"));
+    if (keep == null) delete process.env.NC_RELEASE; else process.env.NC_RELEASE = keep; }
+
   // ---- register
   let r = await call("POST", "/api/register", { username: "Remi", password: "dragonborn1", deviceId: "phone-1", deviceName: "Remi's phone" });
   ok(r.status === 200 && r.token && r.account.username === "Remi" && !("passHash" in r.account), L("register gives a token and the account, never the hash"));
