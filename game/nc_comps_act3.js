@@ -114,7 +114,7 @@
       ],
       ability: { name: t("Echo Sight", "Wzrok Echa"), type: "strike", val: 0.25, desc: t("hears through Hush and silence: strikes the foe hiding in the quiet and shows you what it plans", "słyszy przez Uciszenie i ciszę: uderza wroga ukrytego w ciszy i pokazuje ci, co planuje") },
       gear: { id: "nc_veyla_hammer", item: { name: "The Apology Hammer", pl: "Młot Przeprosin", slot: "weapon", hands: 1, skill: "One-Handed", damage: 13, weight: 14, value: 850 } } },
-    keepsake: { id: "tk_nc_warm_stone", name: t("Keepsake: Warm Stone", "Pamiątka: Ciepły kamień"), desc: t("A path-stone from the Deepvault. It has been warm for twelve hundred years and sees no reason to stop.", "Kamień ze ścieżki w Głębokim Skarbcu. Jest ciepły od tysiąca dwustu lat i nie widzi powodu, żeby przestać."), value: 330,
+    keepsake: { id: "tk_nc_warm_stone", name: t("Keepsake: Warm Stone", "Pamiątka: Ciepły kamień"), desc: t("A path-stone from the Deepvault. It has been warm for twelve hundred years and sees no reason to stop.", "Kamień ze ścieżki w Głębinach. Jest ciepły od tysiąca dwustu lat i nie widzi powodu, żeby przestać."), value: 330,
       pfx: [["ember", 0.05, {}]], on: [{ ev: "turn", ch: 0.25, do: { healPct: 0.03 }, say: "the stone is warm in your pocket" }] },
   });
 

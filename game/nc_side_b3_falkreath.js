@@ -185,7 +185,7 @@
           a: { say: t("I fished one out. There's writing inside the paper. \"Tell Signy I found the ring.\" Signy's my sister. Her husband drowned in '02.", "Wyłowiłem jedną. Na papierze w środku jest pismo. \"Powiedz Signy, że znalazłem pierścień\". Signy to moja siostra. Jej mąż utonął w drugim roku."),
             opts: [{ text: t("Let's find where they come from.", "Sprawdźmy, skąd przypływają."), adv: true }] },
         } },
-      { title: t("Ilinalta's Deep", "Głębina Ilinalty"), text: t("Dive the ruin under the lake where the lanterns rise.", "Zanurz się w ruinach pod jeziorem, skąd wypływają latarnie."), clear: "Ilinalta's Deep" },
+      { title: t("Ilinalta's Deep", "Głębia Ilinalty"), text: t("Dive the ruin under the lake where the lanterns rise.", "Zanurz się w ruinach pod jeziorem, skąd wypływają latarnie."), clear: "Ilinalta's Deep" },
       { title: t("A Lantern for Signy", "Latarnia dla Signy"), text: t("Bring the message to Signy in Falkreath.", "Zanieś wiadomość Signy w Falkrecie."),
         talk: "end", at: "Falkreath", who: { name: t("Signy", "Signy") }, nodes: {
           a: { say: t("At the bottom, a drowned man had been writing on lantern paper with lake-ink. His last one is a map, folded small. And the ring.", "Na dnie utopiony pisał jeziornym atramentem na papierze latarni. Ostatnia kartka to mapa, mocno złożona. I pierścień."),

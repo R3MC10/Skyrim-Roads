@@ -245,7 +245,7 @@
 
   Q("vigil", "sq:vigil:grey_ring", {
     level: 32, place: "Shearpoint", art: "npc-fac-mother-ash", giver: ASH,
-    name: t("The Grey Ring", "Szary pierścień"),
+    name: t("The Grey Ring", "Szary Krąg"),
     surprise: "Mother Ash is the Vigil watcher who was once assigned to watch you; she's been doing it again, kindly, the whole time",
     stages: [
       { title: t("A Confession", "Spowiedź"), text: t("Mother Ash has something to tell you.", "Matka Popiół ma ci coś do powiedzenia."),

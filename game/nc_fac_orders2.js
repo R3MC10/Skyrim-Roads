@@ -185,7 +185,7 @@
     reward: { gold: 240, xp: ["Sneak", 35] },
     ways: { farewell: { xp: ["Speechcraft", 40] }, coal: { gold: 100 }, rest: { items: ["tk_fac_warm_stone"] } },
     trinkets: [{ id: "tk_fac_warm_stone", name: t("A Stone From Mama's Ring", "Kamień z kręgu mamy"), cat: "keepsake", value: 650, weight: 0.4,
-      desc: t("The girl gave it to you when it was over. It stays warm, and when you're hurt it warms a little more.", "Dziewczynka dała ci go, gdy było po wszystkim. Jest wciąż ciepły, a kiedy jesteś ranny, robi się odrobinę cieplejszy."),
+      desc: t("The girl gave it to you when it was over. It stays warm, and when you're hurt it warms a little more.", "Dziewczynka dała ci go, gdy było po wszystkim. Jest wciąż ciepły, a kiedy jesteś {g:ranny|ranna}, robi się odrobinę cieplejszy."),
       pfx: [["regenhp", 0.01, {}]], on: [{ ev: "turn", ch: 0.15, do: { healPct: 0.03 }, say: "a warm hand" }] }],
   });
   NCFAC2.insertBefore("hearth", "sq:hearth:first_hearth", ["sq:hearth:village_gone_cold", "sq:hearth:ember_thief"]);

@@ -30,7 +30,7 @@
               { text: t("[Sneak] Back off and leave her be.", "[Skradanie] Wycofaj się i zostaw ją w spokoju."), check: { skill: "Sneak", dc: 30 }, okFin: "sneak", fail: "b" },
               { text: t("Count her.", "Policz ją."), go: "b" },
             ] },
-          b: { say: t("She rears up, roaring, then drops back and adds one more mark. You've been counted.", "Staje na tylnych łapach i ryczy, a potem opada i dopisuje jeszcze jedną kreskę. Zostałeś policzony."),
+          b: { say: t("She rears up, roaring, then drops back and adds one more mark. You've been counted.", "Staje na tylnych łapach i ryczy, a potem opada i dopisuje jeszcze jedną kreskę. Zostałeś {g:policzony|policzona}."),
             opts: [{ text: t("Go tell Quintus.", "Idź powiedzieć Kwintusowi."), fin: "fight" }] },
           calm: { say: t("She sniffs your hands, then scratches a different mark: a circle. Later Quintus will find that circle on every tree near his tent.", "Obwąchuje twoje dłonie, potem drapie inny znak: kółko. Później Kwintus znajdzie to kółko na każdym drzewie wokół namiotu."),
             opts: [{ text: t("A friend mark.", "Znak przyjaciela."), fin: "talk" }] },
@@ -154,7 +154,7 @@
   A("npc-sq3-enthir", "Enthir, a sly Bosmer mage, burnt fingertips, staring at a pile of gold coins that glow like embers");
   NCSIDE.add("sq:winterhold:enthir_investment", {
     batch: B, region: "winterhold", level: 13, place: "Winterhold", art: "npc-sq3-enthir",
-    giver: t("Enthir, a College 'merchant'", "Enthir, \"kupiec\" z Kolegium"),
+    giver: t("Enthir, a College 'merchant'", "Enthir, \"kupiec\" z Akademii"),
     name: t("Enthir's Bad Investment", "Zła inwestycja Enthira"),
     surprise: "Enthir invested in a gold scheme that pays 300% because the gold is Kaelhurn's: it grows in your purse and makes you want more until you'd sell anything",
     stages: [
@@ -167,10 +167,10 @@
             ] },
           know: { say: t("The coins are warm, and the warmth crawls up your arm, whispering \"more\". This isn't gold. It's a hook.", "Monety są ciepłe, a ciepło pełznie ci po ręce, szepcząc \"więcej\". To nie złoto. To haczyk."),
             opts: [{ text: t("Where's the seller?", "Gdzie jest sprzedawca?"), go: "b" }] },
-          b: { say: t("\"A charming Breton with burnt gloves. Hob's Fall Cave. He has a vault.\"", "\"Uroczy Breton w przypalonych rękawiczkach. Jaskinia Upadku Hoba. Ma tam skarbiec\"."),
+          b: { say: t("\"A charming Breton with burnt gloves. Hob's Fall Cave. He has a vault.\"", "\"Uroczy Breton w przypalonych rękawiczkach. Jaskinia Hoba. Ma tam skarbiec\"."),
             opts: [{ text: t("Stay away from your purse.", "Trzymaj się z dala od sakiewki."), adv: true }] },
         } },
-      { title: t("The Vault", "Skarbiec"), text: t("Shut down the gold scheme in Hob's Fall Cave.", "Zlikwiduj złoty interes w Jaskini Upadku Hoba."), clear: "Hob's Fall Cave" },
+      { title: t("The Vault", "Skarbiec"), text: t("Shut down the gold scheme in Hob's Fall Cave.", "Zlikwiduj złoty interes w Jaskini Hoba."), clear: "Hob's Fall Cave" },
       { title: t("Cold Coins", "Zimne monety"), text: t("Return to Enthir.", "Wróć do Enthira."),
         talk: "end", at: "Winterhold", nodes: {
           a: { say: t("With the vault broken, Enthir's coins go cold. He looks sick, then relieved. \"I owe you. At COST. Never say I said that.\"", "Gdy skarbiec padł, monety Enthira stygną. Wygląda na chorego, a potem na ulżonego. \"Mam u ciebie dług. Po KOSZTACH. Nigdy nie mów, że to powiedziałem\"."),

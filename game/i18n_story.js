@@ -759,7 +759,7 @@ const I18N_STORY = {
 "Azura's priestess says her prince's Star was stolen and twisted.": "Kapłanka Azury mówi, że Gwiazda jej księżniczki została skradziona i wypaczona.",
 "A mage in Winterhold knows more.": "Mag w Zimowej Twierdzy wie więcej.",
 "Go to Winterhold.": "Idź do Zimowej Twierdzy.",
-"The Star lies with a dead necromancer in Ilinalta's Deep, a sunken fort on the lake.": "Gwiazda leży przy martwym nekromancie w Głębinie Ilinalty, zatopionym forcie na jeziorze.",
+"The Star lies with a dead necromancer in Ilinalta's Deep, a sunken fort on the lake.": "Gwiazda leży przy martwym nekromancie w Głębi Ilinalty, zatopionym forcie na jeziorze.",
 "Clear it.": "Oczyść go.",
 "Bring the Star back to Azura's shrine and let her cleanse it.": "Zanieś Gwiazdę z powrotem do kapliczki Azury i pozwól jej ją oczyścić.",
 "Give the Star to Azura": "Oddaj Gwiazdę Azurze",

@@ -123,7 +123,7 @@
       place: { "Hob's Fall Cave": [t("Home. Jars gone. Good.", "Dom. Dzbany odeszły. Dobrze.")] },
       choice: { kind: [t("Kaskar like you.", "Kaskar cię lubić.")], cruel: [t("Hermit not like that.", "Pustelnik tego nie lubić.")] },
     },
-    interject: [{ tags: ["beast"], line: t("Kaskar talk to it. Maybe.", "Kaskar z tym gadać. Może.") }, { tags: ["kind"], line: t("Be kind. Kind is strong.", "Bądź dobry. Dobry jest silny.") }],
+    interject: [{ tags: ["beast"], line: t("Kaskar talk to it. Maybe.", "Kaskar z tym gadać. Może.") }, { tags: ["kind"], line: t("Be kind. Kind is strong.", "Bądź {g:dobry|dobra}. Dobroć jest silna.") }],
     pairs: {
       nc_brenna: [[t("Brenna cook stew?", "Brenna gotować gulasz?"), t("Not for you, Kaskar. I like you too much.", "Nie dla ciebie, Kaskar. Za bardzo cię lubię.")]],
       nc_torb: [[t("Small man scared of doors. Kaskar carry door away.", "Mały człowiek bać się drzwi. Kaskar zabrać drzwi."), t("That's... honestly the kindest thing anyone's offered.", "To... szczerze mówiąc, najmilsza rzecz, jaką mi zaproponowano.")]],

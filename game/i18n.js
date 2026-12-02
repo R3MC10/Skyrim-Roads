@@ -62,7 +62,7 @@ const I18N = (() => {
   const sex = () => { if (SEXO) return SEXO; try { return typeof window !== "undefined" && window.__dbg?.save?.()?.sex === "f" ? "f" : "m"; } catch { return "m"; } };
   function setSex(x) { SEXO = x && typeof x === "object" ? (x.sex === "f" ? "f" : "m") : x === "f" || x === "m" ? x : null; }
   /* man's past-tense "you" forms → woman's: znalazłeś→znalazłaś, mógłbyś→mogłabyś, poszedłeś→poszłaś, wszedłeś→weszłaś */
-  const FEM = [[/wszedł(?=eś|byś)/g, "weszł"], [/szedł(?=eś|byś)/g, "szł"], [/ógł(?=eś|byś)/g, "ogł"], [/ósł(?=eś|byś)/g, "osł"],
+  const FEM = [[/(?<!\p{L})([Zz]|[Oo]d|[Pp]od|[Oo]b|[Nn]ad|[Rr]oz)szedł(?=eś|byś)/gu, "$1eszł"], [/wszedł(?=eś|byś)/g, "weszł"], [/szedł(?=eś|byś)/g, "szł"], [/ógł(?=eś|byś)/g, "ogł"], [/ósł(?=eś|byś)/g, "osł"],
     [/łeś(?!\p{L})/gu, "łaś"], [/łbyś(?!\p{L})/gu, "łabyś"]];
   const femme = (s) => { for (const [re, to] of FEM) s = s.replace(re, to); return s; };
   /* finish a Polish string: {g:man|woman} and the woman's past tense */
@@ -205,7 +205,7 @@ const I18N = (() => {
     [/^Health: (.+)$/, (m) => `Zdrowie: ${m[1]}`], [/^Magicka: (.+)$/, (m) => `Magia: ${m[1]}`], [/^Stamina: (.+)$/, (m) => `Wytrzymałość: ${m[1]}`],
     [/^Achievements · (.+)$/, (m) => `Osiągnięcia · ${m[1]}`], [/^Show all (\d+)$/, (m) => `Pokaż wszystkie ${m[1]}`], [/^Show all (\d+) places$/, (m) => `Pokaż wszystkie ${m[1]} miejsc`],
     [/^Your friends · (\d+)$/, (m) => `Twoi przyjaciele · ${m[1]}`], [/^(\d+) perk points?$/, (m) => `Punkty atutów: ${m[1]}`], [/^Delete (.+)$/, (m) => `Usuń: ${m[1]}`],
-    [/^You're in (.+)$/, (m) => `Jesteś w: ${m[1]}`], [/^Go to (.+)$/, (m) => `Idź do: ${m[1]}`], [/^Begin in (.+)$/, (m) => `Zacznij w: ${m[1]}`],
+    [/^You're in (.+)$/, (m) => `Jesteś w: ${m[1]}`], [/^Go to (.+)$/, (m) => `Idź do: ${name("place", m[1], m[1])}`], [/^Begin in (.+)$/, (m) => `Zacznij w: ${m[1]}`],
     [/^Continue to (.+)$/, (m) => `Dalej do: ${m[1]}`], [/^(\d+) of (\d+)$/, (m) => `${m[1]} z ${m[2]}`], [/^Level (\d+): (\d+)% to the next level$/, (m) => `Poziom ${m[1]}: ${m[2]}% do następnego`],
     [/^(\d+)\/(\d+) toward level (\d+)$/, (m) => `${m[1]}/${m[2]} do poziomu ${m[3]}`], [/^~(\d+) min$/, (m) => `~${m[1]} min`],
     [/^the title (.+)$/, (m) => `tytuł ${PL[m[1]] ?? m[1]}`],
@@ -517,5 +517,5 @@ const I18N = (() => {
   });
 
   if (typeof window !== "undefined" && typeof document !== "undefined") start();
-  return { lang, tr, t, add, settingRow, pref: setPref, PL, SKILLS, story, plural, setSex, sex, name, names, NAMES, fin, canvas: cvText, _mut: onMut, pats, cases, CASES };
+  return { lang, tr, t, add, settingRow, pref: setPref, PL, SKILLS, story, plural, setSex, sex, name, names, NAMES, fin, canvas: cvText, _mut: onMut, pats, cases, CASES, placeCase };
 })();

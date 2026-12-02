@@ -170,7 +170,7 @@
     region: "arc", arc: MASK, level: 14, place: "Solitude", art: "npc-arc-spymaster",
     after: { q: "sq:arc:mask_2", wait: WAIT },
     giver: t("Spymaster Hrefna", "Szefowa szpiegów Hrefna"),
-    name: t("The Smiling Chancellor", "Uśmiechnięty kanclerz"),
+    name: t("The Smiling Chancellor", "Uśmiechnięty Kanclerz"),
     surprise: "the one counting the dream-votes is the spymaster's own deputy, a Smiler for ten years; he's wearing Hrefna's face when you arrive at Northwatch",
     stages: [
       { title: t("Two Hrefnas", "Dwie Hrefny"), text: t("You come back to the spymaster's office. There are two of her.", "Wracasz do biura szefowej szpiegów. Są dwie."),
@@ -210,7 +210,7 @@
     name: t("Names in the Margins", "Imiona na marginesach"),
     surprise: "the undead rising around Winterhold aren't attacking: they're queueing to have their names written in the College's books, because the books are the only things the Quiet hasn't eaten yet",
     stages: [
-      { title: t("A Queue of Dead", "Kolejka umarłych"), text: t("Draugr and skeletons are lining up outside the College. Politely.", "Draugry i szkielety ustawiają się w kolejce przed Kolegium. Grzecznie."),
+      { title: t("A Queue of Dead", "Kolejka umarłych"), text: t("Draugr and skeletons are lining up outside the College. Politely.", "Draugry i szkielety ustawiają się w kolejce przed Akademią. Grzecznie."),
         talk: "start", nodes: {
           a: { say: t("They want their names written down. In our books. Before they're forgotten for good. The Arch-Mage is not pleased.", "Chcą, żeby zapisać ich imiona. W naszych książkach. Zanim zostaną zapomniani na dobre. Arcymag nie jest zachwycony."),
             opts: [{ text: t("Why now?", "Czemu teraz?"), go: "b" }] },
@@ -223,7 +223,7 @@
           a: { say: t("One name is left: ULFR, ARCHIVIST. It's fresh. Someone has been writing it again every night.", "Zostało jedno imię: ULFR, ARCHIWISTA. Świeże. Ktoś co noc pisze je od nowa."),
             opts: [
               { text: t("[Conjuration] Call whoever writes it.", "[Przywołanie] Wezwij tego, kto je pisze."), check: { skill: "Conjuration", dc: 45 }, okFin: "called", fail: "b" },
-              { text: t("Copy the name and take it to the College.", "Przepisz imię i zanieś je do Kolegium."), go: "b" },
+              { text: t("Copy the name and take it to the College.", "Przepisz imię i zanieś je do Akademii."), go: "b" },
             ] },
           b: { say: t("A dry voice behind you: \"Leave my name alone. It's the only one I have left.\" Nobody is there.", "Suchy głos za tobą: „Zostaw moje imię. To jedyne, jakie mi zostało.” Nikogo tam nie ma."),
             opts: [{ text: t("Ulfr. We'll talk.", "Ulfr. Porozmawiamy."), fin: "heard" }] },
@@ -239,9 +239,9 @@
     name: t("The Archivist's Catalogue", "Katalog archiwisty"),
     surprise: "Ulfr isn't eating names: he's copying them into his own body, to keep them safe; but a catalogue of a thousand dead is turning him into a monster of a thousand voices",
     stages: [
-      { title: t("Ulfr's Rooms", "Komnaty Ulfra"), text: t("The College's records say Ulfr was an archivist who never left Ironbind Barrow.", "Zapiski Kolegium mówią, że Ulfr był archiwistą, który nigdy nie opuścił Kurhanu Żelaznej Więzi."),
+      { title: t("Ulfr's Rooms", "Komnaty Ulfra"), text: t("The College's records say Ulfr was an archivist who never left Ironbind Barrow.", "Zapiski Akademii mówią, że Ulfr był archiwistą, który nigdy nie opuścił Kurhanu Żelaznej Więzi."),
         talk: "start", nodes: {
-          a: { say: t("Ironbind. He was cataloguing the dead there when the College forgot about him. Two hundred years ago.", "Żelazna Więź. Katalogował tam zmarłych, kiedy Kolegium o nim zapomniało. Dwieście lat temu."),
+          a: { say: t("Ironbind. He was cataloguing the dead there when the College forgot about him. Two hundred years ago.", "Żelazna Więź. Katalogował tam zmarłych, kiedy Akademia o nim zapomniała. Dwieście lat temu."),
             opts: [{ text: t("Then he'll be there.", "To tam będzie."), adv: true }] },
         } },
       { title: t("Ironbind Barrow", "Kurhan Żelaznej Więzi"), text: t("Clear Ironbind Barrow and find Ulfr's catalogue.", "Oczyść Kurhan Żelaznej Więzi i znajdź katalog Ulfra."), clear: "Ironbind Barrow" },
@@ -249,8 +249,8 @@
         talk: "cat", who: { name: t("Ulfr's catalogue", "Katalog Ulfra") }, nodes: {
           a: { say: t("Every page is a name, and every name is speaking. Under them all, one tired voice: \"Help me carry them.\"", "Każda strona to imię, a każde imię mówi. Pod nimi wszystkimi jeden zmęczony głos: „Pomóż mi je nieść.”"),
             opts: [
-              { text: t("[Speech] Ulfr, let the College carry them with you.", "[Retoryka] Ulfrze, niech Kolegium niesie je razem z tobą."), check: { skill: "Speech", dc: 50 }, okFin: "shared", fail: "b" },
-              { text: t("Take the catalogue to the College.", "Zanieś katalog do Kolegium."), go: "b" },
+              { text: t("[Speech] Ulfr, let the College carry them with you.", "[Retoryka] Ulfrze, niech Akademia niesie je razem z tobą."), check: { skill: "Speech", dc: 50 }, okFin: "shared", fail: "b" },
+              { text: t("Take the catalogue to the College.", "Zanieś katalog do Akademii."), go: "b" },
             ] },
           b: { say: t("The voices rise into a scream and the catalogue slams shut. Far away, in Labyrinthian, something with a thousand mouths answers.", "Głosy wznoszą się do krzyku i katalog zatrzaskuje się. Daleko, w Labiryncie, coś z tysiącem ust odpowiada."),
             opts: [{ text: t("Labyrinthian, then.", "W takim razie Labirynt."), fin: "labyrinth" }] },
@@ -266,18 +266,18 @@
     name: t("The Unforgotten", "Niezapomniany"),
     surprise: "beating Ulfr doesn't destroy the names: they pour out and settle into the College's blank books, and the 'blank books' plague in Winterhold ends with every page full of the dead",
     stages: [
-      { title: t("Labyrinthian", "Labirynt"), text: t("Ulfr has become something else in Labyrinthian.", "Ulfr stał się w Labiryncie czymś innym."),
+      { title: t("Labyrinthian", "Labiryntian"), text: t("Ulfr has become something else in Labyrinthian.", "Ulfr stał się w Labiryntianie czymś innym."),
         talk: "start", nodes: {
-          a: { say: t("He's become the catalogue. Thousand mouths, thousand names. If we lose him, we lose them all. If we don't stop him, he eats the College's names next.", "Stał się katalogiem. Tysiąc ust, tysiąc imion. Jeśli go stracimy, stracimy ich wszystkich. Jeśli go nie zatrzymamy, następne zje imiona Kolegium."),
+          a: { say: t("He's become the catalogue. Thousand mouths, thousand names. If we lose him, we lose them all. If we don't stop him, he eats the College's names next.", "Stał się katalogiem. Tysiąc ust, tysiąc imion. Jeśli go stracimy, stracimy ich wszystkich. Jeśli go nie zatrzymamy, następne zje imiona Akademii."),
             opts: [{ text: t("I'll bring the blank books. Names need somewhere to go.", "Wezmę puste księgi. Imiona muszą mieć dokąd pójść."), adv: true }] },
         } },
       { title: t("Free the Names", "Uwolnij imiona"), text: t("Defeat Archivist Ulfr, the Unforgotten, in Labyrinthian.", "Pokonaj archiwistę Ulfra, Niezapomnianego, w Labiryncie."), clear: "Labyrinthian",
         boss: { name: t("Ulfr the Unforgotten", "Ulfr Niezapomniany"), foe: "lich", prof: "ncb_arc_archivist", hp: 1.45, dmg: 1.05,
           ep: t("Keeper of the Unforgotten", "Strażnik Niezapomnianych"),
           text: t("A lich made of pages turns toward you. Every page has a name, and every name screams.", "Licz z kartek odwraca się do ciebie. Każda kartka ma imię, a każde imię krzyczy.") } },
-      { title: t("Full Pages", "Pełne strony"), text: t("Return to the College with the books.", "Wróć do Kolegium z księgami."),
+      { title: t("Full Pages", "Pełne strony"), text: t("Return to the College with the books.", "Wróć do Akademii z księgami."),
         talk: "end", nodes: {
-          a: { say: t("Every blank book in the College is full. Names, thousands. And on the last page, in neat handwriting: \"Ulfr, Archivist. Remembered.\"", "Każda pusta księga w Kolegium jest pełna. Imiona, tysiące. A na ostatniej stronie, starannym pismem: „Ulfr, archiwista. Zapamiętany.”"),
+          a: { say: t("Every blank book in the College is full. Names, thousands. And on the last page, in neat handwriting: \"Ulfr, Archivist. Remembered.\"", "Każda pusta księga w Akademii jest pełna. Imiona, tysiące. A na ostatniej stronie, starannym pismem: „Ulfr, archiwista. Zapamiętany.”"),
             opts: [{ text: t("Remembered.", "Zapamiętany."), fin: "fight" }] },
         } },
     ],

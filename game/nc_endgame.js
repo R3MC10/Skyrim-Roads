@@ -386,7 +386,8 @@ const NCEND = (() => {
   // ---------------------------------------------------------------- artifacts and trophies as trinkets
   function defineTrophies() {
     if (typeof TRINKETS === "undefined" || !TRINKETS.define) return;
-    const def = (spec) => { if (TRINKETS.DEFS && TRINKETS.DEFS[spec.id]) return; TRINKETS.define({ ...spec, name: L(spec.name) === spec.name ? spec.name : spec.name.en, desc: spec.desc && spec.desc.en ? spec.desc.en : spec.desc }); };
+    const addPl = (x) => { try { if (x && typeof x === "object" && x.en && x.pl && x.en !== x.pl && typeof I18N !== "undefined" && I18N.add) I18N.add({ [x.en]: x.pl }, { [x.en]: x.pl }); } catch (e) { /* English only */ } };
+    const def = (spec) => { addPl(spec.name); addPl(spec.desc); if (TRINKETS.DEFS && TRINKETS.DEFS[spec.id]) return; TRINKETS.define({ ...spec, name: L(spec.name) === spec.name ? spec.name : spec.name.en, desc: spec.desc && spec.desc.en ? spec.desc.en : spec.desc }); };
     for (const a of DT.ARTIFACTS) def(a);
     for (const d of Object.values(DT.DRAGONS)) def(d.trophy);
     for (const s of Object.values(DT.SEASONS)) if (s.trophy) def(s.trophy);

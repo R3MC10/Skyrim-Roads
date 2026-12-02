@@ -59,9 +59,9 @@
   } });
   NCQ.add("nc_sq_index", {
     name: t("Shalidor's Index", "Indeks Shalidora"), giver: t("Librarian Urtha, Winterhold", "Bibliotekarka Urtha, Zimowa Twierdza"), rec: [24, 25, 25],
-    hook: { place: "Winterhold", dlg: "nc_sqsi_hook", need: { flag: "midpoint" }, lead: t("The College has found Shalidor's lost index to every book ever written. Something is eating it, and one entry is for a book nobody has.", "Kolegium odnalazło zaginiony Indeks Shalidora, spis wszystkich ksiąg. Coś go zjada, a jeden wpis dotyczy księgi, której nikt nie ma.") },
+    hook: { place: "Winterhold", dlg: "nc_sqsi_hook", need: { flag: "midpoint" }, lead: t("The College has found Shalidor's lost index to every book ever written. Something is eating it, and one entry is for a book nobody has.", "Akademia odnalazła zaginiony Indeks Shalidora, spis wszystkich ksiąg. Coś go zjada, a jeden wpis dotyczy księgi, której nikt nie ma.") },
     stages: [
-      { title: t("The Index-Eater", "Zjadacz indeksu"), text: t("Follow the chewed pages down into the Midden, under the College.", "Idź za nadgryzionymi stronami w dół, do Gnojownika pod Kolegium."),
+      { title: t("The Index-Eater", "Zjadacz indeksu"), text: t("Follow the chewed pages down into the Midden, under the College.", "Idź za nadgryzionymi stronami w dół, do Gnojownika pod Akademią."),
         obj: { talk: "The Midden", label: t("Find what's eating the index", "Znajdź to, co zjada indeks"), fight: F(t("The Eraser in the Midden", "Wymazywacz w Gnojowniku"), 150, 13, ["demon", "humanoid"], { hollow: "eraser",
           text: t("A faceless thing curled up in a nest of white pages, chewing slowly, like a cow.", "Bezwłosa, bezimienna rzecz zwinięta w gnieździe z białych kartek, żuje powoli jak krowa.") }),
           win: t("The Eraser comes apart into blank paper. Behind its nest, on a shelf nobody has dusted in a thousand years, is a single book.", "Wymazywacz rozpada się na czysty papier. Za jego gniazdem, na półce, której nikt nie odkurzał od tysiąca lat, stoi jedna księga.") },

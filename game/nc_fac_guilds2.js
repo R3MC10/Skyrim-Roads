@@ -12,7 +12,7 @@
   const A = (k, what) => { try { if (typeof ARTTODO !== "undefined") ARTTODO.add(k, { size: "512×512", file: k + ".webp", what, where: "nc_fac_guilds2.js (faction quest talk portrait)" }); } catch (e) { /* list only */ } };
   const Q = NCFAC.quest;
   const KOD = t("Kodlak Whitemane, the Companions", "Kodlak Białogrzywy, Towarzysze");
-  const EDDA = t("Master Edda Whitequill, the College", "Mistrzyni Edda Białopióra, Kolegium");
+  const EDDA = t("Master Edda Whitequill, the College", "Mistrzyni Edda Białopióra, Akademia");
   const NEVA = t("Neva Coldcoin, the Thieves Guild", "Neva Zimnomoneta, Gildia Złodziei");
   const VELKA = t("Velka the Quiet, the Dark Brotherhood", "Velka Cicha, Mroczne Bractwo");
   const ALDIS = t("Aldis Reedsong, the Bards College", "Aldis Trzcinowa Pieśń, Kolegium Bardów");
@@ -144,7 +144,7 @@
 
   // ================================================================ THE COLLEGE OF WINTERHOLD
   A("npc-fac-tolfdir", "Old Tolfdir with three pairs of spectacles on his forehead, holding a book that is clearly holding him back");
-  const TOLF = t("Tolfdir, the College", "Tolfdir, Kolegium");
+  const TOLF = t("Tolfdir, the College", "Tolfdir, Akademia");
   Q("college", "sq:college:footnote_that_bites", {
     level: 15, place: "Winterhold", art: "npc-fac-tolfdir", giver: TOLF,
     name: t("The Footnote That Bites", "Przypis, który gryzie"),
@@ -155,7 +155,7 @@
           a: { say: t("Brelyna said \"I think the answer is\" and then nothing, for an hour. I found a footnote on her desk that wasn't there yesterday. It was… chewing.", "Brelyna powiedziała „Wydaje mi się, że odpowiedź to” i potem nic, przez godzinę. Na jej biurku znalazłem przypis, którego wczoraj nie było. On… przeżuwał."),
             opts: [o("Let me see the book.", "Pokaż mi tę książkę.", { adv: true }), o("[Illusion] Words can be lured. Bait it.", "[Iluzja] Słowa da się zwabić. Zastawmy przynętę.", { check: { skill: "Illusion", dc: 35 }, okTo: 2, failAdv: true })] },
         } },
-      { title: t("Hob's Fall Cave", "Jaskinia Upadku Hoba"), text: t("The footnote fled into a book a student lent a hermit. Find it in Hob's Fall Cave.", "Przypis uciekł do książki, którą student pożyczył pustelnikowi. Znajdź ją w Jaskini Upadku Hoba."), clear: "Hob's Fall Cave" },
+      { title: t("Hob's Fall Cave", "Jaskinia Hoba"), text: t("The footnote fled into a book a student lent a hermit. Find it in Hob's Fall Cave.", "Przypis uciekł do książki, którą student pożyczył pustelnikowi. Znajdź ją w Jaskini Hoba."), clear: "Hob's Fall Cave" },
       { title: t("What It Was Saying", "Co próbował powiedzieć"), text: t("Bring the footnote back to Tolfdir.", "Zanieś przypis Tolfdirowi."),
         talk: "end", nodes: {
           a: { say: t("Under the glass it whispers the same three words over and over, stolen from a dozen students: \"remember… my… n-\". It never gets further. Tolfdir takes off all three pairs of spectacles.", "Pod szkłem w kółko szepcze te same trzy słowa, ukradzione tuzinowi studentów: „pamiętajcie… moje… i-”. Nigdy nie dochodzi dalej. Tolfdir zdejmuje wszystkie trzy pary okularów."),
@@ -176,18 +176,18 @@
     name: t("The Exam Nobody Set", "Egzamin, którego nikt nie zadał"),
     surprise: "the impossible exam paper that appeared on every desk was set by the College itself, three hundred years ago, for the day its books started going blank: the questions are the instructions",
     stages: [
-      { title: t("Question One", "Pytanie pierwsze"), text: t("Every desk in the College has the same exam paper on it. Nobody set it.", "Na każdym biurku w Kolegium leży ta sama kartka egzaminacyjna. Nikt jej nie zadał."),
+      { title: t("Question One", "Pytanie pierwsze"), text: t("Every desk in the College has the same exam paper on it. Nobody set it.", "Na każdym biurku w Akademii leży ta sama kartka egzaminacyjna. Nikt jej nie zadał."),
         talk: "start", nodes: {
           a: { say: t("\"Question one: when the shelves fall silent, where does the fire sleep?\" The ink is three centuries old. The paper is from yesterday. I hate it.", "„Pytanie pierwsze: gdy półki milkną, gdzie śpi ogień?” Atrament ma trzy wieki. Papier jest wczorajszy. Nienawidzę tego."),
             opts: [o("Then let's answer it.", "To na nie odpowiedzmy.", { adv: true }), o("[Alteration] The paper's been charmed to age backwards.", "[Przemiana] Ten papier zaczarowano, żeby starzał się wstecz.", { check: { skill: "Alteration", dc: 35 }, ok: "aged", fail: "go" })] },
-          aged: { say: t("So it was written for now. By someone then. Fine. Question one says the fire sleeps where the College drowned. The old city. Under the sea cliffs.", "Czyli napisano go na teraz. Ktoś wtedy. Dobrze. Pytanie pierwsze mówi, że ogień śpi tam, gdzie Kolegium utonęło. Stare miasto. Pod klifami."),
+          aged: { say: t("So it was written for now. By someone then. Fine. Question one says the fire sleeps where the College drowned. The old city. Under the sea cliffs.", "Czyli napisano go na teraz. Ktoś wtedy. Dobrze. Pytanie pierwsze mówi, że ogień śpi tam, gdzie Akademia utonęła. Stare miasto. Pod klifami."),
             opts: [o("The Drowned Stacks. I'm going.", "Zatopione Regały. Idę.", { adv: true })] },
           go: { say: t("Don't be clever at me before breakfast. Just go and find out where a fire sleeps.", "Nie mądrz się przy mnie przed śniadaniem. Po prostu idź i sprawdź, gdzie śpi ogień."), opts: [o("Fine.", "Dobrze.", { adv: true })] },
         } },
       { title: t("Where the Fire Sleeps", "Gdzie śpi ogień"), text: t("Answer question one: search the sea caves at Yngvild.", "Odpowiedz na pytanie pierwsze: przeszukaj morskie jaskinie Yngvildu."), clear: "Yngvild" },
       { title: t("Marking the Paper", "Ocena"), text: t("Bring Edda what was hidden in Yngvild.", "Przynieś Eddzie to, co było ukryte w Yngvildzie."),
         talk: "end", nodes: {
-          a: { say: t("A cold brazier, carved with the College seal and a seventh name I can't read. The exam's next question appeared the moment you set it down. It just says: \"Light it.\"", "Zimny kosz na żar z pieczęcią Kolegium i siódmym imieniem, którego nie potrafię odczytać. Następne pytanie pojawiło się, gdy tylko go postawiłeś. Brzmi po prostu: „Rozpal go.”"),
+          a: { say: t("A cold brazier, carved with the College seal and a seventh name I can't read. The exam's next question appeared the moment you set it down. It just says: \"Light it.\"", "Zimny kosz na żar z pieczęcią Akademii i siódmym imieniem, którego nie potrafię odczytać. Następne pytanie pojawiło się, gdy tylko go postawiłeś. Brzmi po prostu: „Rozpal go.”"),
             opts: [
               o("Light it in the Hall of Elements, for everyone.", "Rozpal go w Sali Żywiołów, dla wszystkich.", { fin: "light" }),
               o("Hand in the paper unanswered. Some exams are traps.", "Oddaj kartkę bez odpowiedzi. Niektóre egzaminy to pułapki.", { fin: "refuse" }) ] },
@@ -209,9 +209,9 @@
     name: t("The Corrector", "Korektor"),
     surprise: "the thing crossing out the College's books doesn't erase knowledge: it 'corrects' it, and every correction rewrites a little of Winterhold's history into a world where the College was never built",
     stages: [
-      { title: t("Red Ink", "Czerwony atrament"), text: t("Corrections in red ink are spreading through the College library.", "Poprawki czerwonym atramentem rozlewają się po bibliotece Kolegium."),
+      { title: t("Red Ink", "Czerwony atrament"), text: t("Corrections in red ink are spreading through the College library.", "Poprawki czerwonym atramentem rozlewają się po bibliotece Akademii."),
         talk: "start", nodes: {
-          a: { say: t("Every book has corrections now. Small ones. \"College\" crossed out, \"ruin\" written above. Urag says the shelves are lighter every morning.", "Każda książka ma teraz poprawki. Drobne. „Kolegium” skreślone, nad spodem dopisane „ruina”. Urag mówi, że półki co rano są lżejsze."),
+          a: { say: t("Every book has corrections now. Small ones. \"College\" crossed out, \"ruin\" written above. Urag says the shelves are lighter every morning.", "Każda książka ma teraz poprawki. Drobne. „Akademia” skreślona, nad spodem dopisane „ruina”. Urag mówi, że półki co rano są lżejsze."),
             opts: [o("Who's holding the pen?", "Kto trzyma pióro?", { adv: true })] },
         } },
       { title: t("Snow Veil Sanctum", "Sanktuarium Śnieżnej Zasłony"), text: t("The red ink trails to Snow Veil Sanctum. Find the corrector.", "Czerwony atrament prowadzi do Sanktuarium Śnieżnej Zasłony. Znajdź korektora."), clear: "Snow Veil Sanctum", boss: "ncfb2_inkwight" },
@@ -223,7 +223,7 @@
               o("Keep the scars. Write 'stet' in the margin: let it stand.", "Zostaw blizny. Dopisz na marginesie „stet”: niech zostanie.", { fin: "scar" }) ] },
         } },
     ],
-    scene: { paint: "night", pan: "out", lines: [t("In the Arcanaeum, a hundred red corrections fade at once, like breath on cold glass.", "W Arcanaeum sto czerwonych poprawek blednie naraz, jak oddech na zimnej szybie."), t("Somewhere a pen snaps. The College is still standing. For now, that's the whole answer.", "Gdzieś łamie się pióro. Kolegium wciąż stoi. Na razie to cała odpowiedź.")] },
+    scene: { paint: "night", pan: "out", lines: [t("In the Arcanaeum, a hundred red corrections fade at once, like breath on cold glass.", "W Arcanaeum sto czerwonych poprawek blednie naraz, jak oddech na zimnej szybie."), t("Somewhere a pen snaps. The College is still standing. For now, that's the whole answer.", "Gdzieś łamie się pióro. Akademia wciąż stoi. Na razie to cała odpowiedź.")] },
     reward: { gold: 280, xp: ["Destruction", 50] },
     ways: { restore: { xp: ["Enchanting", 40] }, scar: { items: ["tk_fac_stet_ring"] } },
     trinkets: [{ id: "tk_fac_stet_ring", name: t("Ring of Stet", "Pierścień Stet"), cat: "keepsake", value: 800, weight: 0.1,
@@ -236,7 +236,7 @@
     name: t("The Apprentices' Strike", "Strajk uczniów"),
     surprise: "the apprentices aren't striking over wages or rooms: they're refusing to read aloud, because every spell read aloud in the College now feeds the shelf that's swallowing their names",
     stages: [
-      { title: t("No More Reading", "Koniec z czytaniem"), text: t("The College apprentices have stopped reading aloud. All of them.", "Uczniowie Kolegium przestali czytać na głos. Wszyscy."),
+      { title: t("No More Reading", "Koniec z czytaniem"), text: t("The College apprentices have stopped reading aloud. All of them.", "Uczniowie Akademii przestali czytać na głos. Wszyscy."),
         talk: "start", nodes: {
           a: { say: t("A strike. In my day we struck for warmer blankets. They've written their demands on a slate and won't say a word. Go and talk to them, would you? You're less… old.", "Strajk. Za moich czasów strajkowało się o cieplejsze koce. Napisali żądania na tabliczce i nie mówią ani słowa. Porozmawiasz z nimi? Jesteś mniej… stary."),
             opts: [o("I'll talk to them.", "Porozmawiam z nimi.", { adv: true })] },
@@ -248,13 +248,13 @@
               o("Then we find where the names go. Hold the strike.", "To znajdźmy, dokąd idą imiona. Trzymajcie strajk.", { adv: true }),
               o("[Speech] Strikes don't stop shelves. Come back to class and help me.", "[Retoryka] Strajki nie zatrzymują półek. Wróćcie na zajęcia i pomóżcie mi.", { check: { skill: "Speech", dc: 40 }, okAdv: true, failFin: "strike" }) ] },
         } },
-      { title: t("Where Names Go", "Dokąd idą imiona"), text: t("Follow the lost names to the drowned old College at Bleakcoast Cave.", "Idź za zgubionymi imionami do zatopionego starego Kolegium w Jaskini Ponurego Wybrzeża."), clear: "Bleakcoast Cave" },
+      { title: t("Where Names Go", "Dokąd idą imiona"), text: t("Follow the lost names to the drowned old College at Bleakcoast Cave.", "Idź za zgubionymi imionami do zatopionego starego Akademii w Jaskini Ponurego Wybrzeża."), clear: "Bleakcoast Cave" },
       { title: t("Jordis", "Jordis"), text: t("Tell Tolfdir what you found.", "Powiedz Tolfdirowi, co znalazłeś."),
         talk: "end", nodes: {
           a: { say: t("A girl asleep in the sea cave, wrapped in pages of her own name. Jordis. She's in the infirmary, and the register has her back. The apprentices are reading again. Quietly.", "W morskiej jaskini spała dziewczyna owinięta kartkami z własnym imieniem. Jordis. Leży w lecznicy, a rejestr znów ją ma. Uczniowie znowu czytają. Po cichu."),
             opts: [
               o("Make it a rule: names are read aloud at every meal.", "Niech to będzie zasada: imiona czyta się na głos przy każdym posiłku.", { fin: "names" }),
-              o("Give the apprentices a vote in the College. They earned it.", "Daj uczniom głos w Kolegium. Zasłużyli.", { fin: "vote" }) ] },
+              o("Give the apprentices a vote in the College. They earned it.", "Daj uczniom głos w Akademii. Zasłużyli.", { fin: "vote" }) ] },
         } },
     ],
     reward: { gold: 240, xp: ["Speechcraft", 40] },
@@ -578,7 +578,7 @@
     name: t("The Silent Choirmaster", "Mistrz cichego chóru"),
     surprise: "the choirmaster raising a mouthless choir was the College's own beloved teacher, presumed dead, who believes silence is the only song the Quiet can't take",
     stages: [
-      { title: t("Missing Voices", "Brakujące głosy"), text: t("Bodies are missing from Solitude's catacombs, and the College's old choir robes are gone.", "Z katakumb Samotni znikają ciała, a z Kolegium zniknęły stare szaty chóru."),
+      { title: t("Missing Voices", "Brakujące głosy"), text: t("Bodies are missing from Solitude's catacombs, and the College's old choir robes are gone.", "Z katakumb Samotni znikają ciała, a z Akademii zniknęły stare szaty chóru."),
         talk: "start", nodes: {
           a: { say: t("Robes from the old choir cupboard, gone. Bodies from the catacombs, gone. And at night, from the hills, singing with no sound. You feel it in your teeth.", "Szaty ze starej szafy chóru, zniknęły. Ciała z katakumb, zniknęły. A nocą ze wzgórz śpiew bez dźwięku. Czuje się go w zębach."),
             opts: [o("Volskygge. Something up there hums.", "Volskygge. Coś tam na górze brzęczy.", { adv: true })] },
@@ -604,9 +604,9 @@
     name: t("The Festival of Names", "Święto Imion"),
     surprise: "the festival nobody remembers organising was organised by the forgotten themselves: every guest who shows up is someone erased, coming home for one night to be sung about",
     stages: [
-      { title: t("An Invitation", "Zaproszenie"), text: t("Posters all over Solitude announce a Festival of Names. Nobody at the College made them.", "Plakaty w całej Samotni ogłaszają Święto Imion. Nikt w Kolegium ich nie zrobił."),
+      { title: t("An Invitation", "Zaproszenie"), text: t("Posters all over Solitude announce a Festival of Names. Nobody at the College made them.", "Plakaty w całej Samotni ogłaszają Święto Imion. Nikt w Akademii ich nie zrobił."),
         talk: "start", nodes: {
-          a: { say: t("A festival. At the College. Tonight. Posters in my own handwriting, which I did not write. Half of me wants to cancel. The other half has already tuned the lutes.", "Święto. W Kolegium. Dziś w nocy. Plakaty moim własnym pismem, którego nie napisałem. Połowa mnie chce to odwołać. Druga połowa już nastroiła lutnie."),
+          a: { say: t("A festival. At the College. Tonight. Posters in my own handwriting, which I did not write. Half of me wants to cancel. The other half has already tuned the lutes.", "Święto. W Akademii. Dziś w nocy. Plakaty moim własnym pismem, którego nie napisałem. Połowa mnie chce to odwołać. Druga połowa już nastroiła lutnie."),
             opts: [o("Let it happen. I'll keep watch.", "Niech się odbędzie. Będę czuwać.", { adv: true }), o("[Sneak] I'll watch who comes in, unseen.", "[Skradanie] Będę patrzeć, kto przychodzi, niezauważony.", { check: { skill: "Sneak", dc: 35 }, okAdv: true, failAdv: true })] },
         } },
       { title: t("Dusk", "Zmierzch"), text: t("Wait for the festival to begin.", "Poczekaj, aż święto się zacznie."), wait: 1200 },
@@ -615,10 +615,10 @@
           a: { say: t("The hall fills with people whose faces you can't quite hold onto. A smith. A mother. A boy with a kite. Each one hands you a scrap of paper with a name, and waits.", "Sala wypełnia się ludźmi, których twarzy nie da się do końca zapamiętać. Kowal. Matka. Chłopiec z latawcem. Każde podaje ci skrawek papieru z imieniem i czeka."),
             opts: [
               o("Sing every name. All night, until your voice goes.", "Zaśpiewaj każde imię. Całą noc, aż stracisz głos.", { fin: "sing" }),
-              o("[Speech] Get the whole College to sing them with you.", "[Retoryka] Namów całe Kolegium, żeby śpiewało je z tobą.", { check: { skill: "Speech", dc: 40 }, okFin: "choir", failFin: "sing" }) ] },
+              o("[Speech] Get the whole College to sing them with you.", "[Retoryka] Namów całą Akademię, żeby śpiewała je z tobą.", { check: { skill: "Speech", dc: 40 }, okFin: "choir", failFin: "sing" }) ] },
         } },
     ],
-    scene: { paint: "hall", pan: "in", lines: [t("Name after name, the blurred guests grow clearer, smile, and are gone by dawn.", "Imię po imieniu rozmazani goście stają się wyraźniejsi, uśmiechają się i o świcie już ich nie ma."), t("On the College's long table, a stack of paper scraps, every one of them sung.", "Na długim stole Kolegium leży stos skrawków papieru, każdy z nich zaśpiewany.")] },
+    scene: { paint: "hall", pan: "in", lines: [t("Name after name, the blurred guests grow clearer, smile, and are gone by dawn.", "Imię po imieniu rozmazani goście stają się wyraźniejsi, uśmiechają się i o świcie już ich nie ma."), t("On the College's long table, a stack of paper scraps, every one of them sung.", "Na długim stole Akademii leży stos skrawków papieru, każdy z nich zaśpiewany.")] },
     reward: { gold: 260, xp: ["Speechcraft", 50] },
     ways: { sing: { xp: ["Restoration", 30] }, choir: { items: ["nc_fac_name_scraps"] } },
     items: { nc_fac_name_scraps: { name: t("A Bundle of Sung Names", "Pęk zaśpiewanych imion"), slot: "misc", weight: 0.3, value: 500,

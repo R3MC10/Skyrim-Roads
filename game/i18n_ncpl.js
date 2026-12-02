@@ -1,0 +1,25 @@
+/* i18n_ncpl.js: Polish for new-campaign lines that the other nc files left English-only (nc-polish2 sweep).
+   Loaded after i18n.js (only calls I18N.add). tests/test_nc_pl.js keeps this list from growing again. */
+(function () {
+  if (typeof I18N === "undefined") return;
+  I18N.add(null, {
+    // boss phase lines
+    "{0} takes your face and smiles back at you": "{0} zabiera twoją twarz i uśmiecha się nią do ciebie",
+    "{0} howls at a moon that isn't up yet": "{0} wyje do księżyca, którego jeszcze nie ma",
+    "{0} melts the coins at his feet": "{0} topi monety u swoich stóp",
+    // trinkets
+    "Artifact: Vial of Last Breath (sample)": "Artefakt: Fiolka Ostatniego Tchnienia (próbka)",
+    "A foe hesitates at your borrowed smile.": "Wróg waha się na widok twojego pożyczonego uśmiechu.",
+    // Hollow creatures
+    "Something laughs in the dark with your mother's voice. Then it runs at you.": "Coś śmieje się w ciemności głosem twojej matki. Potem rzuca się na ciebie.",
+    "A flame that looks at your weapon the way a thief looks at a purse.": "Płomień, który patrzy na twoją broń tak, jak złodziej patrzy na sakiewkę.",
+    "A dog that nobody ever named. It makes no sound at all.": "Pies, któremu nikt nigdy nie dał imienia. Nie wydaje żadnego dźwięku.",
+    // faction bosses
+    "A hound the size of a horse turns its grinning face to you. Every mouth in its fur laughs at once.": "Ogar wielkości konia zwraca ku tobie wyszczerzony pysk. Każda paszcza w jego sierści śmieje się naraz.",
+    "A man in a coat of melted coins smiles at you. \"Everything has a price. You're very cheap.\"": "Mężczyzna w płaszczu z przetopionych monet uśmiecha się do ciebie. „Wszystko ma swoją cenę. Ty jesteś bardzo tani”.",
+    "A pale figure at a workbench turns around. It's wearing your face, badly, and apologises for the fit.": "Blada postać przy warsztacie odwraca się. Nosi twoją twarz, źle dopasowaną, i przeprasza, że nie leży.",
+  });
+  // live-game leftovers the nc crawler saw (they show with the switch off too)
+  I18N.add({ "Hunting grounds": "Tereny łowieckie", "HUNTING GROUNDS": "TERENY ŁOWIECKIE" }, null);
+  if (I18N.pats) I18N.pats([["{fest} festival week", "Tydzień święta: {fest}"]]);
+})();
