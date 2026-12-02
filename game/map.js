@@ -571,7 +571,9 @@ const WorldMap = (() => {
   function slide(g, c, x, y, w, h) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, w, h); g.imageSmoothingEnabled = false; g.drawImage(c, x, y); g.restore(); }
   function draw(canvas, v) {
     // Solstheim has its own painted map (solart.js); its places sit SOL_OY map-heights below Skyrim's
-    const SV = v.region === "solstheim" && typeof SOLART !== "undefined" ? SOLART : null, OY = SV ? WORLD.SOL_OY : 0, OYH = OY * H;
+    // [nc-regions] the new campaign's map layers (the Deepvault, the Far-North) paint the same way (nc_regionart.js)
+    const SV = v.region === "solstheim" && typeof SOLART !== "undefined" ? SOLART : v.region && v.region !== "skyrim" && typeof NCART !== "undefined" ? NCART.art(v.region) : null;
+    const OY = SV ? (WORLD.LAYERS && WORLD.LAYERS[v.region]) || WORLD.SOL_OY : 0, OYH = OY * H, LAYER = SV ? v.region : "skyrim";
     // a hand-painted map (paintedmap.js, ASSETS "map-world") replaces the procedural ground; while it is still loading
     // the procedural one is not built at all (saves memory and start-up time on phones)
     const PM = !SV && typeof PAINTEDMAP !== "undefined" ? PAINTEDMAP : null, painted = PM ? PM.image(v.zoom) : null;
@@ -660,9 +662,9 @@ const WorldMap = (() => {
     g.save(); g.beginPath(); g.rect(0, 0, W, H); g.clip();   // clouds, mist and light stay on the map itself
     const rec = GPU ? GLMAP.recorder() : null;   // [glmap] the ambience is recorded and drawn by the GPU, under the fog
     const dark = SV ? SV.ambient(g, v, s, W, H, viewBox) : MA ? MA.ambient(rec || g, v, s, W, H, viewBox) : 0;   // water glints, cloud shadows, birds (under the fog)   // water glints, cloud shadows, birds (under the fog)
-    const seen = [...v.explored, ...v.discovered.map((n) => WORLD.places[n])].filter((p) => p && WORLD.isSol(p) === !!SV);
+    const seen = [...v.explored, ...v.discovered.map((n) => WORLD.places[n])].filter((p) => p && WORLD.regionOf(p) === LAYER);
     const VI = typeof VISION !== "undefined" && v.cones?.length ? VISION : null;
-    const fogImg = fogFor(OY ? seen.map((p) => [p[0], p[1] - OY]) : seen, SV ? "sol" : "");
+    const fogImg = fogFor(OY ? seen.map((p) => [p[0], p[1] - OY]) : seen, SV ? (LAYER === "solstheim" ? "sol" : LAYER) : "");
     const veilImg = VI ? VI.veil(fogImg, fogKey, v.cones, W, H, OYH) : fogImg;   // your cone of sight cuts through the fog (vision.js)
     const rulers = v.rulers?.length && !SV ? v.rulers : null;
     const veil = (gx) => {
@@ -767,6 +769,7 @@ const WorldMap = (() => {
       g.strokeStyle = "rgba(170,40,28,.9)"; g.lineWidth = 3.2 * s; g.lineCap = "round"; g.lineJoin = "round";
       g.beginPath(); v.trail.forEach((p, i) => { const [x, y] = P(p); i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.lineTo(px, py); g.stroke();
     }
+    if (v.nc && !SV && typeof NCART !== "undefined") NCART.drawMap(g, P, s, v);   // [nc-regions] the Ashfold's grey and the found valley of Vaalheim
     if (v.route?.length) {
       const MO = typeof MOTION !== "undefined" ? MOTION : null, rt = MO ? MO.routeT(v.dest ? `${v.dest.name}|${v.dest.pos}` : null) : 1;   // a new route draws itself out from you
       const rpts = rt < 1 ? MO.cutPath([[px, py], ...v.route.map(P)], rt) : [[px, py], ...v.route.map(P)];
@@ -790,7 +793,7 @@ const WorldMap = (() => {
     }
     // places: icons when discovered; labels by zoom level, skipping any that would overlap
     const RANK = { city: 0, town: 1, landmark: 2, farm: 4 };
-    const shown = v.discovered.filter((n) => WORLD.places[n] && WORLD.isSol(WORLD.places[n]) === !!SV).map((n) => [n, ...WORLD.places[n]]).sort((a, b) => (a[0] === v.selected ? -1 : b[0] === v.selected ? 1 : (RANK[a[3]] ?? 3) - (RANK[b[3]] ?? 3)));
+    const shown = v.discovered.filter((n) => WORLD.places[n] && WORLD.regionOf(WORLD.places[n]) === LAYER).map((n) => [n, ...WORLD.places[n]]).sort((a, b) => (a[0] === v.selected ? -1 : b[0] === v.selected ? 1 : (RANK[a[3]] ?? 3) - (RANK[b[3]] ?? 3)));
     // zoomed out, the many small spots shrink so cities and towns stay easy to see
     const small = v.zoom < 1.5 && shown.length > 60 ? 0.72 : 1;
     // light and atmosphere over the painted ground, under the markers (lightfx.js; Settings → Graphics → Lighting)

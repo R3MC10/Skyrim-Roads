@@ -1203,7 +1203,8 @@ const G = (() => {
     let r = Math.random() * Object.values(w).reduce((a, b) => a + b), danger = "low";
     for (const [k, v] of Object.entries(w)) { if (r < v) { danger = k; break; } r -= v; }
     const ground = Terrain.NAMES[Terrain.typeAtPos([s.x, s.y])];
-    const inHold = (e) => (e.holds ? e.holds.includes(hold) : hold !== "Solstheim");   // Solstheim has its own creatures (solworld.js)
+    const zone = (typeof NCREGIONS !== "undefined" && NCREGIONS.ON && NCREGIONS.zoneAt([s.x, s.y], s)) || hold;   // [nc-regions] the new campaign's Deepvault, Far-North, Ashfold
+    const inHold = (e) => (e.holds ? e.holds.includes(zone) : !(WORLD.OWN_FOES || ["Solstheim"]).includes(zone));   // Solstheim (and the new regions) have their own creatures
     let pool = D.ENCOUNTERS.filter((e) => e.danger === danger && inHold(e) && (night || !e.night));
     const onGround = pool.filter((e) => !e.terrain || e.terrain.includes(ground));
     if (onGround.length) pool = onGround;
@@ -1263,6 +1264,7 @@ const G = (() => {
   function startTrip(s, destName, dest, t = now()) {
     if (s.trip?.status === "encounter") return "Deal with the encounter first.";
     if (s.dungeon) return `You're inside ${s.dungeon.place}. Leave it first.`;
+    if (!WORLD.same([s.x, s.y], dest) && typeof NCREG !== "undefined" && NCREG.crossMsg(s, dest)) return NCREG.crossMsg(s, dest);   // [nc-regions]
     if (!WORLD.same([s.x, s.y], dest)) return WORLD.isSol(dest) ? "Solstheim is across the sea. Take the Northern Maiden from the Windhelm docks (Area tab)." : "Skyrim is across the sea. Take the boat from the Raven Rock docks (Area tab).";
     const path = Terrain.route([s.x, s.y], dest);
     s.trip = { destName, dest, origin: s.location || "the wilds", start: [s.x, s.y], path, idx: 0, trail: [[s.x, s.y]],
