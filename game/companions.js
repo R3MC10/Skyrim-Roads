@@ -39,6 +39,8 @@ const COMPANIONS = (() => {
     const pl = {};
     const pair = (x) => { if (x && typeof x === "object" && x.en && x.pl) pl[x.en] = x.pl; return EN(x); };
     for (const c of D_().LIST) installOne(c, pl, pair);
+    Object.assign(pl, { "{0} waits in {1}.": "{0} czeka w: {1}.", "{0} waits in {1}": "{0} czeka w: {1}", "Go to {0} to travel together again.": "Idź do: {0}, żeby znów ruszyć razem.",
+      "Travel together": "Ruszajcie razem", "{0} goes back to {1}. Find them there when you want to travel together again.": "{0} wraca do: {1}. Czeka tam, aż zechcesz znów ruszyć razem." });
     try { if (typeof I18N !== "undefined" && I18N.add) I18N.add(null, pl); } catch (e) { /* English only */ }
     hookGame();
     if (typeof DIALOGUE2 !== "undefined") DIALOGUE2.interject(interjections);
@@ -169,6 +171,36 @@ const COMPANIONS = (() => {
     return F("{0} joins you.", L(c.name));
   }
 
+  // ---- parted ways: a recruited companion waits in a town and can always come back (test_softlock.js)
+  /* where they wait: their meeting place if it's a town or city, else the nearest town to it (Whiterun as a last resort) */
+  function waitPlace(S, c) {
+    if (typeof WORLD === "undefined") return null;
+    const p = c.wait || c.recruit?.place, P = p && WORLD.places[p];
+    const kind = P ? P[2] : null;
+    if (P && (kind === "city" || kind === "town")) return p;
+    let best = "Whiterun", bd = Infinity;
+    if (P) for (const [n, q] of Object.entries(WORLD.places)) {
+      if (q[2] !== "city" && q[2] !== "town") continue;
+      if (WORLD.layerOf && WORLD.layerOf(q) !== WORLD.layerOf(P)) continue;
+      const d = (q[0] - P[0]) ** 2 + (q[1] - P[1]) ** 2; if (d < bd) { bd = d; best = n; }
+    }
+    return best;
+  }
+  /* a companion you parted with: the town where they wait (null while they're with you or before you met) */
+  function findable(S, id) {
+    const c = comp(id), s = c && S && S.companions?.met?.[id];
+    if (!c || !s || !s.rec || (S.follower && S.follower.id === id)) return null;
+    return waitPlace(S, c);
+  }
+  /* parted companions waiting right where you stand */
+  const waiting = (S) => (on(S) && S && !S.trip && !S.dungeon ? D_().LIST.filter((c) => findable(S, c.id) === S.location) : []);
+  function rejoin(S, id) {
+    const c = comp(id), p = findable(S, id);
+    if (!c || !p) return "";
+    if (S.location !== p || S.trip || S.dungeon) return F("{0} waits in {1}.", L(c.short), T(p));
+    return recruit(S, id);
+  }
+
   // ---- sagas
   const sagaDone = (S, id) => !!st(S, id).saga?.done;
   function sagaState(S, id) {
@@ -187,7 +219,8 @@ const COMPANIONS = (() => {
     const c = comp(id), s = st(S, id); if (!c?.saga) return "";
     if (!s.saga) sagaStart(S, id);
     if (s.saga.done) return "";
-    s.saga.st = to === "next" ? s.saga.st + 1 : Math.max(s.saga.st, +to);
+    const cur = c.saga.stages[s.saga.st];   // a talk stage that "sets" its own index means: this talk is done (test_softlock.js)
+    s.saga.st = to === "next" || (+to === s.saga.st && cur && cur.kind === "talk") ? s.saga.st + 1 : Math.max(s.saga.st, +to);
     s.saga.t0 = now();
     if (s.saga.st >= c.saga.stages.length) return finish(S, c);
     return "";
@@ -300,7 +333,10 @@ const COMPANIONS = (() => {
       if (ss.k === "on") out.push({ key: "nc2saga:" + c.id, title: L(c.saga.title), giver: L(c.name), objective: L(ss.stage.obj), text: L(ss.stage.text),
         place: ss.stage.place || null, prog: { have: ss.i, need: c.saga.stages.length }, reward: L(c.saga.ability?.name),
         act: ss.stage.kind === "talk" ? { label: T("Talk"), run: (S2) => (typeof DIALOGUE2 !== "undefined" ? DIALOGUE2.open(S2, ss.stage.dlg) : "") } : null });
-      else if (!s.rec && c.recruit?.hint && (c.recruit.how !== "quest" || (typeof DIALOGUE2 !== "undefined" && DIALOGUE2.cond(S, c.recruit.need))))
+      if (s.rec && findable(S, c.id)) { const p = findable(S, c.id);
+        out.push({ key: "nc2wait:" + c.id, tab: "misc", title: F("{0} waits in {1}", L(c.short), T(p)), giver: L(c.name), objective: F("Go to {0} to travel together again.", T(p)), place: p,
+          act: S.location === p && !S.trip && !S.dungeon && !S.follower ? { label: T("Travel together"), run: (S2) => rejoin(S2, c.id) } : null }); }
+      if (ss.k !== "on" && !s.rec && c.recruit?.hint && (c.recruit.how !== "quest" || (typeof DIALOGUE2 !== "undefined" && DIALOGUE2.cond(S, c.recruit.need))))
         out.push({ key: "nc2lead:" + c.id, tab: "misc", title: F("Someone in {0}", T(c.recruit.place)), giver: "", objective: L(c.recruit.hint), place: c.recruit.place,
           act: meetOk(S, c) ? { label: T("Talk"), run: (S2) => (typeof DIALOGUE2 !== "undefined" ? DIALOGUE2.open(S2, c.recruit.dlg || `${c.id}_meet`) : "") } : null });
     }
@@ -321,15 +357,26 @@ const COMPANIONS = (() => {
   function uiTick(S) {
     rowsOn(S);
     if (typeof document === "undefined") return;
-    const m = meetable(S)[0];
+    const m = meetable(S)[0] || waiting(S)[0];
     let el = document.getElementById("nc2meet");
     if (!m || (typeof DIALOGUE2 !== "undefined" && DIALOGUE2.isOpen())) { if (el) el.remove(); return; }
-    if (!el) { el = document.createElement("button"); el.id = "nc2meet"; el.className = "nc2meet"; document.body.appendChild(el); el.addEventListener("click", () => { const c = comp(el.dataset.id); if (c && curS) DIALOGUE2.open(curS, c.recruit.dlg || `${c.id}_meet`); el.remove(); }); }
+    if (!el) { el = document.createElement("button"); el.id = "nc2meet"; el.className = "nc2meet"; document.body.appendChild(el); el.addEventListener("click", () => { const c = comp(el.dataset.id); if (c && curS) { if (findable(curS, c.id)) { const m = rejoin(curS, c.id); if (m && typeof G !== "undefined" && G.note) G.note(curS, " " + m); } else DIALOGUE2.open(curS, c.recruit.dlg || `${c.id}_meet`); } el.remove(); }); }
     if (el.dataset.id !== m.id) { el.dataset.id = m.id; el.innerHTML = `${portrait(m.id, 34)}<span>${esc(F("Talk to {0}", L(m.name)))}</span>`; }
   }
 
   // ---- hooks into the game (same pattern as followerbonds.js: wrap, never rewrite)
   function hookGame() {
+    /* parting ways: say where they'll wait (the old line said "heads home", and home is nowhere for them) */
+    if (typeof TOWNS !== "undefined" && TOWNS.dismiss && !TOWNS.dismiss._nc2) {
+      const dis0 = TOWNS.dismiss;
+      TOWNS.dismiss = function (s, ...rest) {
+        const id = s && s.follower && s.follower.id, c = isComp(id) && on(s) ? comp(id) : null;
+        const r = dis0.call(this, s, ...rest);
+        if (c) { s.companions = s.companions || { met: {}, active: null }; s.companions.active = null; return F("{0} goes back to {1}. Find them there when you want to travel together again.", L(c.short), T(waitPlace(s, c))); }
+        return r;
+      };
+      TOWNS.dismiss._nc2 = true;
+    }
     if (typeof G !== "undefined") {
       if (G.advance) {
         const adv0 = G.advance;
@@ -404,7 +451,7 @@ const COMPANIONS = (() => {
   }
 
   install();
-  return { HOME, install, rowsOn, def, comp, isComp, st, loyalty, addLoyalty, meetable, meetOk, recruit, sagaState, sagaStart, sagaStep, sagaTick, sagaDone,
+  return { HOME, install, rowsOn, def, comp, isComp, st, loyalty, addLoyalty, meetable, meetOk, recruit, waitPlace, findable, waiting, rejoin, sagaState, sagaStart, sagaStep, sagaTick, sagaDone,
     event, say, family, crossLine, crossTick, interjections, tasks, portrait, uiTick, setMates: (m) => { mates = m || []; }, get curS() { return curS; }, set curS(v) { curS = v; } };
 })();
 if (typeof module !== "undefined") module.exports = COMPANIONS;

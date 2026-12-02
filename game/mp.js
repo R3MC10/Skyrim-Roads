@@ -112,7 +112,7 @@ const MP = (() => {
     giveGold = Math.max(0, Math.floor(+giveGold || 0)); askGold = Math.max(0, Math.floor(+askGold || 0));
     // worn gear never goes in an offer: the whole offer is refused (a pair with one worn offers the spare one)
     if (rowIds.some((id) => G.invRow(s, id) && G.freeQty(s, id) <= 0)) return { text: "You're wearing that. Take it off first." };
-    const rows = rowIds.map((id) => G.invRow(s, id)).filter((r) => r && !D.ITEMS[r.item]?.noTrade).map((r) => ({ r, n: G.freeQty(s, r.id) }));   // dragon priest masks are bound to you
+    const rows = rowIds.map((id) => G.invRow(s, id)).filter((r) => r && !D.ITEMS[r.item]?.noTrade && !D.ITEMS[r.item]?.quest).map((r) => ({ r, n: G.freeQty(s, r.id) }));   // dragon priest masks are bound to you
     if (!rows.length && !giveGold) return { text: "Put something in the offer: items or gold." };
     if (giveGold > s.gold) return { text: `You only have ${s.gold} gold.` };
     const items = rows.map(({ r, n }) => ({ ...rowCopy(r), qty: n }));

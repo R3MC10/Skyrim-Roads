@@ -1524,7 +1524,7 @@ const G = (() => {
     const r = invRow(s, id);
     if (!r || r.qty < qty) return "You don't have that.";
     if (qty > freeQty(s, id)) return "You're wearing that. Take it off first.";   // [OURS] worn gear is never sold
-    if (D.ITEMS[r.item].noTrade) return `The ${D.ITEMS[r.item].name} is bound to you. No merchant will take it.`;
+    if (D.ITEMS[r.item].noTrade || D.ITEMS[r.item].quest) return `The ${D.ITEMS[r.item].name} is bound to you. No merchant will take it.`;   // quest things never leave you (test_softlock.js)
     const price = lotPrice(s, r.item, qty, "sell", r), name = D.ITEMS[r.item].name, item = r.item;
     const wasStolen = !!invRow(s, id)?.stolen;
     take(s, id, qty); s.gold += price;

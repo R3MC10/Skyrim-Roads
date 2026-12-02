@@ -48,7 +48,7 @@
   } });
   R("nc_brenna_s2", { who: { name: t("A young Warden", "Młody Strażnik"), title: t("Greenspring", "Jar Zielone Źródło") }, party: true, tags: ["saga"], start: "a", nodes: {
     a: { say: t("You're Oakhollow? The one who held the gate? My captain says you're a legend. I'm from here, you know. Was.", "To ty jesteś Dębowa Dziupla? Ta, która trzymała wyrwę? Mój kapitan mówi, że jesteś legendą. Jestem stąd, wiesz. Byłem."), opts: [{ text: t("Brenna, look at him.", "Brenno, spójrz na niego."), go: "b" }] },
-    b: { say: t("\"That's my son,\" Brenna whispers. \"He doesn't know it was me who chose. And I won't tell him today.\"", "„To mój syn” — szepcze Brenna. — „Nie wie, że to ja wybrałam. I dziś mu nie powiem.”"), opts: [end("Then tell him when you're ready.", "To powiesz mu, gdy będziesz gotowa.", { do: [{ saga: ["nc_brenna", 2] }, { loyal: ["nc_brenna", 10] }] })] },
+    b: { say: t("\"That's my son,\" Brenna whispers. \"He doesn't know it was me who chose. And I won't tell him today.\"", "„To mój syn” — szepcze Brenna. — „Nie wie, że to ja wybrałam. I dziś mu nie powiem.”"), opts: [end("Then tell him when you're ready.", "To powiesz mu, gdy będziesz gotowa.", { do: [{ saga: ["nc_brenna", 3] }, { loyal: ["nc_brenna", 10] }] })] },
   } });
   R("nc_odalys_s1", { who: { name: ODALYS, comp: "nc_odalys" }, party: true, tags: ["saga", "magic"], start: "a", nodes: {
     a: { say: t("I write to a man in Riverwood every week. He doesn't answer. A Smiler wore his face for a year, and when it left, I left with it.", "Co tydzień piszę do mężczyzny z Rzecznej Puszczy. Nie odpisuje. Przez rok jego twarz nosił Uśmiechacz, a kiedy odszedł, zabrał też mnie."), opts: [{ text: t("Out of his memory.", "Z jego pamięci."), go: "b" }] },
@@ -56,21 +56,21 @@
   } });
   R("nc_odalys_s2", { who: { name: t("Joran", "Joran"), title: t("carpenter, Riverwood", "cieśla, Rzeczna Puszcza") }, party: true, tags: ["saga", "kind"], start: "a", nodes: {
     a: { say: t("Can I help you, miss? You look like someone I... no. Sorry. I have a box of letters I never sent. To a woman I keep dreaming about.", "Mogę w czymś pomóc, pani? Wygląda pani jak ktoś, kogo... nie. Przepraszam. Mam skrzynkę listów, których nigdy nie wysłałem. Do kobiety, która mi się śni."), opts: [{ text: t("Odalys?", "Odalys?"), go: "b" }] },
-    b: { say: t("Odalys takes one letter, reads the first line, and laughs and cries at once. \"He spells my name wrong. He always did.\"", "Odalys bierze jeden list, czyta pierwszą linijkę i śmieje się i płacze naraz. „Źle pisze moje imię. Zawsze pisał.”"), opts: [end("Stay a while.", "Zostań na chwilę.", { do: [{ saga: ["nc_odalys", 2] }, { loyal: ["nc_odalys", 10] }] })] },
+    b: { say: t("Odalys takes one letter, reads the first line, and laughs and cries at once. \"He spells my name wrong. He always did.\"", "Odalys bierze jeden list, czyta pierwszą linijkę i śmieje się i płacze naraz. „Źle pisze moje imię. Zawsze pisał.”"), opts: [end("Stay a while.", "Zostań na chwilę.", { do: [{ saga: ["nc_odalys", 3] }, { loyal: ["nc_odalys", 10] }] })] },
   } });
   R("nc_saska_s1", { who: { name: SASKA, comp: "nc_saska" }, party: true, tags: ["saga", "greed"], start: "a", nodes: {
     a: { say: t("Saska's betrothed sold her caravan to men who pay in burning gold. The wagons are at Darkwater Crossing. Saska wants them back. And maybe him. Maybe.", "Narzeczony Saski sprzedał jej karawanę ludziom, którzy płacą płonącym złotem. Wozy stoją w Czarnym Ruczaju. Saska chce je odzyskać. I może jego. Może."), opts: [end("Let's get your wagons.", "Odzyskajmy twoje wozy.", { do: [{ saga: ["nc_saska", 1] }] }), end("Later.", "Później.")] },
   } });
   R("nc_saska_s2", { who: { name: t("Rhazir", "Rhazir"), title: t("Saska's betrothed", "narzeczony Saski") }, party: true, tags: ["saga", "greed"], start: "a", nodes: {
     a: { say: t("Saska! I sold the wagons to pay your debts. You never knew you had debts, did you? The men with the gold made sure.", "Saska! Sprzedałem wozy, żeby spłacić twoje długi. Nie wiedziałaś, że je masz, prawda? Ludzie od złota tego dopilnowali."), opts: [{ text: t("Saska?", "Saska?"), go: "b" }] },
-    b: { say: t("\"Saska is a fool,\" she says, and kisses him, and then takes back the lead wagon anyway.", "„Saska jest głupia” — mówi, całuje go, a potem i tak zabiera pierwszy wóz."), opts: [end("Of course she does.", "No jasne.", { do: [{ saga: ["nc_saska", 2] }, { loyal: ["nc_saska", 10] }] })] },
+    b: { say: t("\"Saska is a fool,\" she says, and kisses him, and then takes back the lead wagon anyway.", "„Saska jest głupia” — mówi, całuje go, a potem i tak zabiera pierwszy wóz."), opts: [end("Of course she does.", "No jasne.", { do: [{ saga: ["nc_saska", 3] }, { loyal: ["nc_saska", 10] }] })] },
   } });
   R("nc_torb_s1", { who: { name: TORB, comp: "nc_torb" }, party: true, tags: ["saga"], start: "a", nodes: {
     a: { say: t("My daughter was six when I walked through that door. She'd be twenty-six. She lives in Rorikstead, they say. I'm too old-fashioned to knock.", "Moja córka miała sześć lat, kiedy przeszedłem przez te drzwi. Teraz miałaby dwadzieścia sześć. Podobno mieszka w Rorikstead. Jestem zbyt staromodny, żeby zapukać."), opts: [end("I'll knock for you.", "Zapukam za ciebie.", { do: [{ saga: ["nc_torb", 1] }] }), end("Later.", "Później.")] },
   } });
   R("nc_torb_s2", { who: { name: t("Ingeborg", "Ingeborg"), title: t("Rorikstead", "Rorikstead") }, party: true, tags: ["saga", "kind"], start: "a", nodes: {
     a: { say: t("A man in a twenty-year-old hat keeps staring at my door. Is he lost? He has my drawing. The one I made for my father.", "Mężczyzna w kapeluszu sprzed dwudziestu lat gapi się na moje drzwi. Zgubił się? Ma mój rysunek. Ten, który zrobiłam dla taty."), opts: [{ text: t("He is your father.", "To jest twój ojciec."), go: "b" }] },
-    b: { say: t("...Then he's late for supper. Twenty years late. Come in, both of you, before it gets cold.", "...To spóźnił się na kolację. Dwadzieścia lat. Wejdźcie obaj, zanim wystygnie."), opts: [end("We'll come in.", "Wejdziemy.", { do: [{ saga: ["nc_torb", 2] }, { loyal: ["nc_torb", 10] }] })] },
+    b: { say: t("...Then he's late for supper. Twenty years late. Come in, both of you, before it gets cold.", "...To spóźnił się na kolację. Dwadzieścia lat. Wejdźcie obaj, zanim wystygnie."), opts: [end("We'll come in.", "Wejdziemy.", { do: [{ saga: ["nc_torb", 3] }, { loyal: ["nc_torb", 10] }] })] },
   } });
 
   // ---------------------------------------------------------------- the companions

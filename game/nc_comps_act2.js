@@ -44,7 +44,7 @@
   } });
   R("nc_nilsa_s2", { who: { name: t("Klimmek", "Klimmek"), title: t("Ivarstead", "Ivarstead") }, party: true, tags: ["saga", "kind"], start: "a", nodes: {
     a: { say: t("A clerk wants to burn a page in front of the inn? For our harvests? ...Can I hold the match?", "Urzędniczka chce spalić kartkę przed karczmą? Za nasze zbiory? ...Mogę potrzymać zapałkę?"), opts: [{ text: t("Nilsa?", "Nilso?"), go: "b" }] },
-    b: { say: t("The page goes up blue. Nilsa doesn't apologise to anyone for a whole hour. Then she apologises to the fire.", "Kartka płonie na niebiesko. Nilsa przez całą godzinę nikogo nie przeprasza. Potem przeprasza ogień."), opts: [end("Good fire.", "Dobry ogień.", { do: [{ saga: ["nc_nilsa", 2] }, { loyal: ["nc_nilsa", 10] }] })] },
+    b: { say: t("The page goes up blue. Nilsa doesn't apologise to anyone for a whole hour. Then she apologises to the fire.", "Kartka płonie na niebiesko. Nilsa przez całą godzinę nikogo nie przeprasza. Potem przeprasza ogień."), opts: [end("Good fire.", "Dobry ogień.", { do: [{ saga: ["nc_nilsa", 3] }, { loyal: ["nc_nilsa", 10] }] })] },
   } });
   R("nc_kaskar_s1", { who: { name: KASKAR, comp: "nc_kaskar" }, party: true, tags: ["saga", "beast"], start: "a", nodes: {
     a: { say: t("Kaskar tribe still take jars. Not keep: trade. Quiet pay them. Kaskar go stop. You come? Kaskar bring cheese.", "Plemię Kaskara wciąż zabierać dzbany. Nie trzymać: handlować. Cisza im płacić. Kaskar iść zatrzymać. Ty iść? Kaskar wziąć ser."), opts: [
@@ -52,7 +52,7 @@
   } });
   R("nc_kaskar_s2", { who: { name: t("Grandmother Moss", "Babcia Mech"), title: t("troll elder, Red Road Pass", "starsza trolli, Przełęcz Czerwonej Drogi") }, party: true, tags: ["saga", "beast"], start: "a", nodes: {
     a: { say: t("A huge grey troll sniffs Kaskar's pot for a long time. Then she cuffs him, gently, and roars something the others repeat.", "Ogromna szara trollica długo wącha garnek Kaskara. Potem trzepie go łapą, delikatnie, i ryczy coś, co inne powtarzają."), opts: [{ text: t("Kaskar, what did she say?", "Kaskar, co powiedziała?"), go: "b" }] },
-    b: { say: t("\"Pot head come home. Tribe keep jars. Not sell.\" Kaskar's voice is very small. \"She is mother. Kaskar not know before.\"", "„Głowa-garnek wrócić. Plemię trzymać dzbany. Nie sprzedawać.” Głos Kaskara jest bardzo cichy. „Ona matka. Kaskar nie wiedzieć wcześniej.”"), opts: [end("Stay as long as you like.", "Zostań, ile chcesz.", { do: [{ saga: ["nc_kaskar", 2] }, { loyal: ["nc_kaskar", 10] }] })] },
+    b: { say: t("\"Pot head come home. Tribe keep jars. Not sell.\" Kaskar's voice is very small. \"She is mother. Kaskar not know before.\"", "„Głowa-garnek wrócić. Plemię trzymać dzbany. Nie sprzedawać.” Głos Kaskara jest bardzo cichy. „Ona matka. Kaskar nie wiedzieć wcześniej.”"), opts: [end("Stay as long as you like.", "Zostań, ile chcesz.", { do: [{ saga: ["nc_kaskar", 3] }, { loyal: ["nc_kaskar", 10] }] })] },
   } });
   R("nc_hessa_s1", { who: { name: HESSA, comp: "nc_hessa" }, party: true, tags: ["saga", "law"], start: "a", nodes: {
     a: { say: t("Mister Dues was a clerk. Clerks have a boss. The boss signed my name away. He drinks in Kynesgrove. Top of my list.", "Pan Należność był urzędnikiem. Urzędnicy mają szefa. Szef podpisał oddanie mojego imienia. Pije w Kynesgrove. Pierwszy na mojej liście."), opts: [
@@ -60,7 +60,7 @@
   } });
   R("nc_hessa_s2", { who: { name: t("Old Ledgerman Brisk", "Stary Księgowy Brisk"), title: t("Kynesgrove", "Kynesgrove") }, party: true, tags: ["saga", "law"], start: "a", nodes: {
     a: { say: t("An old man with ink on his fingers and nothing in his eyes. \"I only signed. I was owed a favour. Morrowane collects, I don't.\"", "Stary człowiek z atramentem na palcach i niczym w oczach. „Ja tylko podpisałem. Należała mi się przysługa. To Morrowane pobiera, nie ja.”"), opts: [{ text: t("Hessa?", "Hesso?"), go: "b" }] },
-    b: { say: t("Hessa looks at him for a long time. Then she writes his name on her list, under 'paid', and walks out. \"Revenge costs more than he's worth.\"", "Hessa długo na niego patrzy. Potem wpisuje jego imię na listę, w rubrykę »zapłacone«, i wychodzi. „Zemsta kosztuje więcej, niż on jest wart.”"), opts: [end("Good call.", "Dobra decyzja.", { do: [{ saga: ["nc_hessa", 2] }, { loyal: ["nc_hessa", 10] }] })] },
+    b: { say: t("Hessa looks at him for a long time. Then she writes his name on her list, under 'paid', and walks out. \"Revenge costs more than he's worth.\"", "Hessa długo na niego patrzy. Potem wpisuje jego imię na listę, w rubrykę »zapłacone«, i wychodzi. „Zemsta kosztuje więcej, niż on jest wart.”"), opts: [end("Good call.", "Dobra decyzja.", { do: [{ saga: ["nc_hessa", 3] }, { loyal: ["nc_hessa", 10] }] })] },
   } });
   R("nc_ottar_s1", { who: { name: OTTAR, comp: "nc_ottar" }, party: true, tags: ["saga", "pious"], start: "a", nodes: {
     a: { say: t("The man who paid me in honey cakes is still alive. Retired, near Forelhost. I'd like to ask him why. Politely. With a loaf.", "Człowiek, który płacił mi miodowymi ciastkami, wciąż żyje. Na emeryturze, koło Forelhost. Chciałbym go zapytać, czemu. Grzecznie. Z bochenkiem."), opts: [
@@ -68,7 +68,7 @@
   } });
   R("nc_ottar_s2", { who: { name: t("Grey Aldous", "Szary Aldous"), title: t("retired Vigil burner", "emerytowany palacz Czuwania") }, party: true, tags: ["saga", "pious"], start: "a", nodes: {
     a: { say: t("Little Ottar! Still asking questions? I burned books so that something old would stay forgotten. Forgetting was the kindness, boy.", "Mały Ottar! Wciąż zadajesz pytania? Paliłem księgi, żeby coś starego pozostało zapomniane. Zapomnienie było łaską, chłopcze."), opts: [{ text: t("Ottar?", "Ottarze?"), go: "b" }] },
-    b: { say: t("Ottar puts the loaf on the table. \"Then I'll remember for both of us,\" he says, and for once he doesn't apologise.", "Ottar kładzie bochenek na stole. „To ja zapamiętam za nas obu” — mówi i raz w życiu nie przeprasza."), opts: [end("Let's go, Ottar.", "Chodźmy, Ottarze.", { do: [{ saga: ["nc_ottar", 2] }, { loyal: ["nc_ottar", 10] }] })] },
+    b: { say: t("Ottar puts the loaf on the table. \"Then I'll remember for both of us,\" he says, and for once he doesn't apologise.", "Ottar kładzie bochenek na stole. „To ja zapamiętam za nas obu” — mówi i raz w życiu nie przeprasza."), opts: [end("Let's go, Ottar.", "Chodźmy, Ottarze.", { do: [{ saga: ["nc_ottar", 3] }, { loyal: ["nc_ottar", 10] }] })] },
   } });
 
   // ---------------------------------------------------------------- the companions
