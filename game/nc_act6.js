@@ -37,13 +37,13 @@
 
   // ---------------------------------------------------------------- foes
   const FOES = {
-    hounds: F(t("A pack of Hush Hounds", "Sfora Psów Ciszy"), 360, 23, ["demon", "beast"], { hollow: "hush_hound",
+    hounds: F(t("A pack of Hush Hounds", "Sfora Psów Ciszy"), 330, 22, ["demon", "beast"], { hollow: "hush_hound",
       text: t("Dogs nobody ever named come over the ash in a long grey line. None of them makes a sound. Neither, suddenly, do you.", "Psy, którym nikt nigdy nie dał imion, idą przez popiół długą szarą linią. Żaden nie wydaje dźwięku. Ty nagle też nie.") }),
-    unmaking: F(t("The Unmaking", "Rozpisanie"), 330, 20, ["demon", "giant", "elite"], { hollow: "the_unmaking", boss: true, bossProf: "ncb_the_unmaking", epithet: "Siege horror of the Quiet That Eats",
+    unmaking: F(t("The Unmaking", "Rozpisanie"), 430, 25, ["demon", "giant", "elite"], { hollow: "the_unmaking", boss: true, bossProf: "ncb_the_unmaking", epithet: "Siege horror of the Quiet That Eats",
       text: t("A hole in the world, walking. Where it steps, the chalk on the fields goes blank, and on your map the names of places flicker and go out.", "Dziura w świecie, która chodzi. Tam, gdzie stąpa, kreda na polach robi się pusta, a na twojej mapie nazwy miejsc migoczą i gasną.") }),
-    blanks: F(t("The Regiment Nobody Remembers", "Pułk, którego nikt nie pamięta"), 430, 27, ["demon", "humanoid"], { hollow: "blank",
+    blanks: F(t("The Regiment Nobody Remembers", "Pułk, którego nikt nie pamięta"), 250, 17, ["demon", "humanoid"], { hollow: "blank",
       text: t("Soldiers without faces march out of the shelves in perfect step, carrying banners with nothing on them. Somewhere, once, they died for something. Nobody wrote down what.", "Żołnierze bez twarzy wychodzą spomiędzy regałów równym krokiem, niosąc chorągwie, na których nic nie ma. Kiedyś, gdzieś, zginęli za coś. Nikt nie zapisał za co.") }),
-    nhal: F(t("Nhal, the Quiet That Eats", "Nhal, Cisza Która Pożera"), 640, 31, ["demon", "elite"], { hollow: "eraser", boss: true, bossProf: "ncb_nhal", epithet: "The Quiet That Eats",
+    nhal: F(t("Nhal, the Quiet That Eats", "Nhal, Cisza Która Pożera"), 660, 32, ["demon", "elite"], { hollow: "eraser", boss: true, bossProf: "ncb_nhal", epithet: "The Quiet That Eats",
       text: t("He has no face, no shape, no edge. He is the white space at the end of every book. When he turns toward you, you forget for a moment what you were about to say.", "Nie ma twarzy, kształtu ani krawędzi. Jest białym miejscem na końcu każdej księgi. Kiedy się do ciebie odwraca, na chwilę zapominasz, co chciałeś powiedzieć.") }),
   };
 
@@ -325,7 +325,8 @@
     nc_unnamed: [t("The Unnamed picks a real name at last and tells only you what it is. You promise not to forget it, and you don't.", "Bezimienny w końcu wybiera sobie prawdziwe imię i mówi je tylko tobie. Obiecujesz, że go nie zapomnisz, i nie zapominasz."),
       t("The Unnamed keeps walking the chalk roads. Every now and then, somebody waves.", "Bezimienny wciąż chodzi kredowymi drogami. Od czasu do czasu ktoś do niego macha.")],
   };
-  const metComp = (S, id) => { try { return typeof COMPANIONS !== "undefined" && COMPANIONS.st && !!(S.companions && S.companions.met && S.companions.met[id]); } catch (e) { return false; } };
+  /* met = recruited at least once or a saga begun (other code makes empty records just by asking about a companion) */
+  const metComp = (S, id) => { const m = S && S.companions && S.companions.met && S.companions.met[id]; return !!(m && (m.rec || m.saga)); };
   const sagaOk = (S, id) => { try { return typeof COMPANIONS !== "undefined" && COMPANIONS.sagaDone && COMPANIONS.sagaDone(S, id); } catch (e) { return false; } };
   /* the fates of the companions you met, in the order you met them (a saga finished → the first line) */
   function fates(S) {

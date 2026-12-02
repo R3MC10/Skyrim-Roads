@@ -26,7 +26,10 @@ const NCEND = (() => {
   const T = (x) => { try { if (pl()) { const r = I18N.tr(String(x)); if (r != null) return r; } } catch (e) { /* English */ } return x; };
   const nowS = () => (typeof G !== "undefined" && G.now ? G.now() : Date.now() / 1000);
   const on = (S) => typeof CAMPAIGN2 !== "undefined" && CAMPAIGN2.on(S);
-  const unlocked = (S) => !!(S && on(S) && S.nc2f && (S.nc2f.ending || S.nc2f.epilogue || S.nc2f.endgame));
+  /* [nc-act6] the epilogue "A Name Again" hands over at its thaw stage (S.nc2f.epilogue/endgame); a hero who has the
+     ending flag but no epilogue running (old test saves, a skipped epilogue) opens at once */
+  const epiRunning = (S) => !!(S.quests && S.quests.nc_epilogue && !S.quests.nc_epilogue.done);
+  const unlocked = (S) => !!(S && on(S) && S.nc2f && (S.nc2f.epilogue || S.nc2f.endgame || (S.nc2f.ending && !epiRunning(S))));
   const hash = (str) => { let x = 2166136261; for (const c of String(str)) x = Math.imul(x ^ c.charCodeAt(0), 16777619) >>> 0; x ^= x >>> 16; x = Math.imul(x, 0x85ebca6b); x ^= x >>> 13; x = Math.imul(x, 0xc2b2ae35); x ^= x >>> 16; return (x >>> 0) / 4294967296; };
   const esc = (x) => String(x ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const capN = (v, max) => (Number.isFinite(+v) ? Math.max(0, Math.min(max, +v)) : 0);
