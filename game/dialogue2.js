@@ -31,11 +31,11 @@
    Checks roll d100 against your skill: chance = 50 + skill - dc (+10 for a matching perk-ish bonus), 5–95%. The roll is
    seeded by the hero, the talk and the step, so every phone that watches sees the same dice.
 
-   DIALOGUE2.hooks({ save, state, party }) is called once by ui.js. DIALOGUE2.open(S, id) shows it. */
+   DIALOGUE2.hooks({ save, state, party, cards }) is called once by ui.js. DIALOGUE2.open(S, id) shows it. */
 const DIALOGUE2 = (() => {
   const TALKS = {};
   const INTER = [];   // interjection providers: (S, talk, node, sess) => [{ who, line, opt? }]
-  let H = { save: null, state: null, party: null };
+  let H = { save: null, state: null, party: null, cards: null };
   let cur = null;     // the open session
   const lang = () => { try { return typeof I18N !== "undefined" && I18N.lang && I18N.lang() === "pl" ? "pl" : "en"; } catch (e) { return "en"; } };
   const L = (x) => (x == null ? "" : typeof x === "string" ? x : lang() === "pl" ? FINPL(x.pl ?? x.en ?? "") : x.en ?? "");   // [nc-pl] Polish gets the heroine forms (-łaś, {g:…|…})
@@ -171,7 +171,9 @@ const DIALOGUE2 = (() => {
   function watchCards(S, cards) {
     if (typeof document === "undefined") return;
     const pi = partyInfo(); if (!pi || pi.leader) return;
-    const lc = (cards || []).find((c) => c.id === pi.party.leader && c.dlg);
+    // [nc-final] the teammates' cards straight from ui.js: the list companions.js passes is only filled while travelling
+    let all = []; try { all = (H.cards && H.cards()) || []; } catch (e) { all = []; }
+    const lc = [...all, ...(cards || [])].find((c) => c.id === pi.party.leader && c.dlg);
     const el = document.getElementById("dlg2watch");
     if (!lc || lc.dlg.end) { if (el) el.remove(); return; }
     const t = get(lc.dlg.id);

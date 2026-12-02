@@ -617,7 +617,7 @@
   }
 
   // ------------------------------------------------------------ main screen
-  if (typeof DIALOGUE2 !== "undefined") DIALOGUE2.hooks({ save: () => persist(), state: () => S, party: () => party });
+  if (typeof DIALOGUE2 !== "undefined") DIALOGUE2.hooks({ save: () => persist(), state: () => S, party: () => party, cards: () => others });   // cards: [nc-final] teammates' cards, so the read-only talk shows in towns too
   if (typeof NCSTORY !== "undefined") NCSTORY.hooks({ toast: (x) => toast(x), persist: () => persist(true), render: () => renderPanel(true) });   // [nc-act1] new-campaign story (hidden)   // [nc-comps] new-campaign talks (hidden)
   window.__dbg = { save: () => S, fightResult: (r) => showFightResult(r), view: () => view, openEvent: (n) => openEvent(n), openEncounter: (n) => openEncounter(n), tally: (k, n) => tally(k, n), message: (t, x, b) => showMessage(t, x, b), toast: (t) => toast(t), publish: () => publishCard(), others: () => others, party: () => party, pp: () => ppUI, coopRuns: () => coopUI?.runs || [], setView: (z, cn) => { zoom = z; if (cn) center = cn; follow = false; kickMap(); } };   // for testing in the browser console
   /* phone back button: close what's on top, step back to the map, and only then leave the app */
