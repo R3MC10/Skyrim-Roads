@@ -1049,6 +1049,7 @@
           SOUND.fx("arrive"); tally("arrivals"); festCount("arrive"); if (typeof EXPEDITION !== "undefined") EXPEDITION.hook("arrive", { place: out.arrived });
           if (typeof IMM !== "undefined") IMM.bark(S, out.arrived);
           if (typeof NCRLIFE !== "undefined" && NCRLIFE.ON) { const nr = NCRLIFE.arrive(S, out.arrived); if (nr) { persist(true); if (nr.msg) setTimeout(() => toast(nr.msg), 1800); } }   // [nc-regpol] viewpoints and finds in the new regions
+          if (typeof NCGEAR !== "undefined" && NCGEAR.on(S)) { const ng = NCGEAR.arrive(S, out.arrived); if (ng) { persist(true); setTimeout(() => toast(ng.msg), 2600); } }   // [nc-gear] hidden uniques and recipe pages
           if (!WORLD.places[out.arrived]) {   // free roam or a pin: say what's around
             const near = ROAM.around(S), msg = `You stop in ${ROAM.isRoam(out.arrived) ? out.arrived : `the spot you marked (${out.arrived})`}. ${Terrain.NAMES[Terrain.typeAtPos([S.x, S.y])]} all around.${near.length ? ` Nearby: ${near.join(", ")}.` : " Nothing you know of nearby."}`;
             G.note(S, " " + msg); toast(msg);
@@ -2040,6 +2041,7 @@
     if (r.cv != null && it.slot !== "potion") lines.push(`You made this. Shops pay no more than its materials were worth${r.nm ? "" : ", but you can give it a name"}.`);
     if (typeof TREASURE !== "undefined") lines.push(...TREASURE.detailLines(S, r));   // treasure maps and relics (treasure.js)
     if (typeof TRINKETS !== "undefined") lines.push(...TRINKETS.detailLines(S, r));   // [nc-trinkets] what a trinket does
+    if (typeof NCGEAR !== "undefined") lines.push(...NCGEAR.detailLines(S, r));   // [nc-gear] a unique's story, effect, set and masterwork trait
     const acts = [];
     const onMain = eq && !(G.loadout(S).equipment.offhand === r.id && G.loadout(S).equipment[it.slot] !== r.id);
     if (G.SLOTS.includes(it.slot)) acts.push(onMain ? `<button class="btn" data-act="uneq" data-slot="${it.slot}" data-id="${r.id}">Unequip</button>` : `<button class="btn pri" data-act="eq" data-id="${r.id}">Equip${G.canOffhand(it) ? " (right hand)" : ""}</button>`);
@@ -3791,6 +3793,7 @@
           <p class="sub" style="margin-top:6px">${pv ? `Result: ${esc(effName(enchDraft.eff))}. ${esc(ENCH.describe ? ENCH.describe(enchDraft.eff, pv.mag) : String(pv.mag))}${ENCH.WEAPON[enchDraft.eff] ? ` ${pv.cap} charge.` : ""}` : ""}</p>
           <button class="btn pri" data-act="enchant" style="width:100%" ${pv ? "" : "disabled"}>Enchant</button>`
           : CQ ? CQ.enchMissing(blanks.length, known.length, gems.length) : `<p class="sub">You need an unenchanted weapon, armor, ring or amulet, a known effect, and a filled soul gem (court wizards sell them).</p>`}`;
+      if (typeof NCGEAR !== "undefined" && NCGEAR.on(S)) body += NCGEAR.enchanterHTML(S);   // [nc-gear] combine / upgrade / re-roll (new campaign, hidden)
     } else if ((townShop === "festival" || townShop === "pit") && typeof TOURNEYUI !== "undefined") {
       ({ note, body } = TOURNEYUI.townHTML(S, townShop, l));
     } else if ((townShop === "ncjobs" || townShop === "nclodge") && typeof NCJOBS !== "undefined") {
@@ -4120,6 +4123,7 @@
       case "skyclose": closeMenu(); break;
       case "skyperks": closeMenu(); perkSkill = b.dataset.id; tab = "hero"; bump(); renderTabs(); renderPanel(true); setTimeout(() => $("#side").scrollIntoView({ block: "start" }), 50); break;
       case "disench": say(ENCH.disenchant(S, +b.dataset.id)); break;
+      case "ncgear": { const m = NCGEAR.act(S, b.dataset.op, b.dataset.id); persist(true); renderPanel(true); showMessage("Arcane enchanter", m); publishCard(); break; }   // [nc-gear] combine / upgrade / re-roll
       case "enchant": { const d = { ...enchDraft }, ok = (ENCH.atEnchanter ? ENCH.atEnchanter(S) : ENCH.hasEnchanter(S.location)) && ENCH.preview(S, d.item, d.eff, d.gem);
         const go = (g) => { const m = CG.enchant(S, d.item, d.eff, d.gem, g); persist(true); renderPanel(true); showMessage("Arcane enchanter", m); publishCard(); };
         if (ok) CG.run("rune", { skill: G.skill(S, "Enchanting"), skillName: "Enchanting", what: `${ENCH.ARMOR[d.eff]?.[0] || ENCH.WEAPON[d.eff]?.[0] || ""} on ${D.ITEMS[G.invRow(S, d.item).item].name}` }, go); else go(CG.QUICK); break; }

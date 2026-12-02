@@ -60,6 +60,16 @@ const TRINKETS = (() => {
     for (const sl of SLOTS) { const r = eq && eq[sl], it = r && D.ITEMS[r.item]; if (isTrinket(it)) out.push(it); }
     return out;
   }
+  /* [nc-gear] other worn things with trinket-shaped effects (named uniques, set bonuses, masterwork traits: nc_gear.js).
+     A source is fn(s, f) -> [{ name, tfx: { pfx, on }, noLore? }]. Only used with the campaign on. */
+  const EXTRA = [];
+  function addSource(fn) { if (typeof fn === "function" && !EXTRA.includes(fn)) EXTRA.push(fn); }
+  function allItems(s, f) {
+    const out = wornItems(s, f);
+    if (!EXTRA.length || !s || !isOn(s)) return out;
+    for (const fn of EXTRA) { try { out.push(...(fn(s, f) || [])); } catch (e) { /* a broken source never breaks a fight */ } }
+    return out;
+  }
   /* Trinket Lore (Enchanting): +20/40% to every trinket number */
   const lore = (s) => (typeof PERKS !== "undefined" ? 1 + [0, 0.2, 0.4][Math.min(2, PERKS.rank(s, "trinket_lore") || 0)] : 1) * (typeof NCLEGEND !== "undefined" && NCLEGEND.trinketMul ? NCLEGEND.trinketMul(s) : 1);   // [nc-remember] Legendary skills: +10% a tier
 
@@ -67,7 +77,7 @@ const TRINKETS = (() => {
   function pfx(s, f) {
     if (f && f._tkPfx) return f._tkPfx;
     const k = lore(s), list = [];
-    for (const it of wornItems(s, f)) for (const [key, v, c] of it.tfx.pfx) list.push([key, typeof v === "number" ? v * k : v, c || {}]);
+    for (const it of allItems(s, f)) { const kk = it.noLore ? 1 : k; for (const [key, v, c] of it.tfx.pfx) list.push([key, typeof v === "number" ? v * kk : v, c || {}]); }
     if (f) f._tkPfx = list;
     return list;
   }
@@ -86,9 +96,10 @@ const TRINKETS = (() => {
      nothing happened). rnd: the fight's dice (Math.random during fights), injectable for tests. */
   function fire(f, ev, x = {}, rnd = Math.random) {
     const s = f && f.s; if (!s || !isOn(s)) return "";
-    const items = wornItems(s, f); if (!items.length) return "";
-    const k = lore(s), said = [];
+    const items = allItems(s, f); if (!items.length) return "";
+    const k0 = lore(s), said = [];
     for (const it of items) for (const e of it.tfx.on) {
+      const k = it.noLore ? 1 : k0;
       if (e.ev !== ev || !match(s, f, e.if, x)) continue;
       if (e.ch != null && !(rnd() < Math.min(1, e.ch * k))) continue;
       const bits = apply(f, e.do || {}, k, x);
@@ -241,6 +252,6 @@ const TRINKETS = (() => {
     try { if (typeof ENCH !== "undefined" && ENCH.JEWEL_SLOTS && !ENCH.JEWEL_SLOTS.includes("trinket")) ENCH.JEWEL_SLOTS.push("trinket"); } catch (e) { /* enchanting optional */ }
   }
   init();
-  return { SLOTS, CATS, EVENTS, DEFS, SAMPLES, define, isTrinket, wornItems, pfx, fire, turn, lore, detailLines, describe, cardBits, cardText, dollRow, drawIcon, hookEquip, addPerk };
+  return { SLOTS, CATS, EVENTS, DEFS, SAMPLES, define, addSource, allItems, isTrinket, wornItems, pfx, fire, turn, lore, detailLines, describe, cardBits, cardText, dollRow, drawIcon, hookEquip, addPerk };
 })();
 if (typeof module !== "undefined") module.exports = TRINKETS;

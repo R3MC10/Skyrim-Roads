@@ -1001,3 +1001,11 @@ Balance (sim, solo, mixed builds): plain Hollowborn win 95–100%, 5–7 rounds;
 - **Ember powers** (`nc_ember.js`, `NCEMBER`): actions `ember:hearthlight | ember:speak_name | ember:kindle` (15 stamina, 1 AP, once a fight, deterministic). Unlock: `POWERS[id].unlock = { flag: "midpoint" } | { remembered: n }` (defaults: midpoint / 5 / 12), or `S.nc2f["ember:<id>"]`, or `NCEMBER.unlock(S, id)`. Strength ×(1 + 1.5% per remembered, max +50% + PFX "ember": Ember Warmth perk, legend picks); after `S.nc2f.ending` ×0.6. With CAMPAIGN2 on, `shout:*` is unaffordable everywhere and the fight bar's power place lists Ember powers (+ racial power).
 - **Legend track** (`nc_legend.js`, `NCLEGEND`): opens at `S.nc2f.epilogue` / `S.nc2f.legend` or level 50; legend level = levels since; each offers 3 of 8 bonuses (`offer(S, n)`, fixed rotation), `pick(S, id)` → PFX keys (carry, gold, trinket, allies, out, price, travel, ember) via perkfx.js; titles at 5/10/25/50; `known(S)` (0..1 after the ending: how much of your name the north remembers); Legendary skills → `tiers(S)` (+1 per 3 stars, max 2, +10% trinket numbers each).
 
+
+### 15.12 Gear (nc_gear.js / nc_gear_data.js) — data shapes
+- **Unique:** `NCGEARDATA.UNIQUES` row `[id, slot, stats, {en,pl} name, {en,pl} story, fx, src]`. `fx = { p: [[PFX key, value, cond]], on: [{ ev, ch, if, do, say }] }` (trinket shape). `src = { k: "dungeon"|"secret"|"view"|"recipe", at: place, need?: { skill, lvl }, mats? (recipe) }`.
+- **Adopting** a unique a quest already gives: `NCGEARDATA.ADOPT[id] = [where from, fx|null]` (the quest keeps giving it; the registry adds the effect).
+- **Sets:** `SETS[id] = { name, story, b: { 2: fx, 4: fx, 5: fx }, pieces: [[id, stats, name, src]] }`; realm sets `REALM_SETS[id] = { prince, …, pieces: [[id, stats, name]] }` drop from that Prince's gate heralds (35%).
+- **Masterwork:** the 7th forge step (row.tq 7): Smithing 90 (80 with Masterwork Hands), a page from `MW_PAGES`, one of `MW_MATS`; chance 40% + 2%/point over 90 (+20% perk, max 90%); trait from `TRAITS` picked by the item id.
+- **Enchanting:** combined items are `ench|base|eff|mag|cap|eff2:mag2` (second effect worn-type, 75%); `NCGEAR.combine / upgrade / reroll`.
+- **State:** `S.nc2.gear = { got: { id: t }, rec: [page ids] }`.
