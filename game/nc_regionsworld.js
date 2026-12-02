@@ -128,7 +128,8 @@ const NCREGIONS = (() => {
   let cur = { act: 0, since: null, open: {}, day: 0, border: null, key: "" };
   function view(S, day = dayNow()) {
     const r = st(S) || {};
-    const act = r.act | 0, since = r.since ?? null, key = `${day}|${act}|${since}`;
+    const ended = !!(S && S.nc2f && S.nc2f.ending);   // [nc-act6] after the ending the Ashfold falls back to its first size and stops crawling
+    const act = ended ? Math.min(4, r.act | 0) : r.act | 0, since = ended ? null : r.since ?? null, key = `${day}|${act}|${since}`;
     if (key !== cur.key) cur = { act, since, open: { ...(r.open || {}) }, day, border: ashBorder(day, act, since), key };
     else cur.open = { ...(r.open || {}) };
     return cur;
