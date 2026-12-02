@@ -231,7 +231,7 @@ const PCMAP = (() => {
     const a = zAnim, z0 = ctx.view().zoom;
     let z = now ? a.target : z0 + (a.target - z0) * 0.24;
     if (Math.abs(a.target - z) < 0.002) z = a.target;
-    const oy = ctx.view().center[1] >= 1.5 ? 2 : 0;   // Solstheim sits two map-heights down (WORLD.SOL_OY)
+    const oy = WORLD.layerOY ? WORLD.layerOY(ctx.view().center) : ctx.view().center[1] >= 1.5 ? 2 : 0;   // Solstheim sits two map-heights down (WORLD.SOL_OY)
     ctx.setView(z, clampCenter(anchorCenter(a.m, a.f, z, a.cw, a.ch), z, a.cw, a.ch, oy));
     a.raf = 0;
     if (z === a.target) { zAnim = null; return; }

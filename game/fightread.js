@@ -146,6 +146,7 @@ const FIGHTREAD = (() => {
       out.push(o);
     }
     const tagged = typeof FOEINTENT !== "undefined" ? FOEINTENT.tag(sess, out) : out;   // foeintent.js: who each one goes for
+    if (f.ncVeil > 0 && typeof NCHUSH !== "undefined") NCHUSH.veilIntents(f, tagged);   // [nc-foes] veiled by the Hush: blank shapes (nc_hush.js)
     return nOv === undefined ? unseen(f, tagged) : tagged;
   }
   /* [intents-sts] you're invisible: the next foe moves can't find you (magic.js beforeEnemy), in the order they come */
