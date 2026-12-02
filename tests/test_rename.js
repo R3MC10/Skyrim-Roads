@@ -90,8 +90,15 @@ const S = [
   ["en", "your companions", "your companions"],
   ["pl", "twoi towarzysze", "twoi towarzysze"],
   ["en", "Blades and axes", "Blades and axes"],
+  ["pl", "w całym Skyrimie", "w całym Skarnvaldzie"],
+  ["pl", "Nordka z Windhelmu", "Varnijka z Burzowej Korony"],
+  ["pl", "Zabijaka z Bannered Mare", "Zabijaka z Gospody pod Malowaną Klaczą"],
+  ["pl", "twoi towarzysze", "twoi towarzysze"],
 ];
 for (const [l, a, b] of S) { const r = (l === "pl" ? pl : en).WORLDNAMES.rn(a, l); OK(r === b, `sample ${l}: "${a}" → "${r}", wanted "${b}"`); }
+// speed: the screen layer runs this on every text node
+{ const t = Date.now(); for (let i = 0; i < 3000; i++) pl.WORLDNAMES.rn("Idź do Białej Grani, jarl " + i + " czeka w Skyrimie.", "pl");
+  const ms = (Date.now() - t) / 3000; OK(ms < 0.5, "Polish rename is fast enough: " + ms.toFixed(3) + " ms a line"); }
 // switch off: the screen layer never starts (rn is pure, the page hook checks on())
 OK(off.WORLDNAMES.on() === false, "switch off: nothing renamed on screen");
 console.log(`checked ${checkedEn} English + ${checkedPl} Polish strings, ${OLD_EN.size} old English names, ${OLD_PL.size} old Polish forms`);
