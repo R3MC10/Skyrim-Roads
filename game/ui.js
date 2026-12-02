@@ -614,7 +614,8 @@
   }
 
   // ------------------------------------------------------------ main screen
-  if (typeof DIALOGUE2 !== "undefined") DIALOGUE2.hooks({ save: () => persist(), state: () => S, party: () => party });   // [nc-comps] new-campaign talks (hidden)
+  if (typeof DIALOGUE2 !== "undefined") DIALOGUE2.hooks({ save: () => persist(), state: () => S, party: () => party });
+  if (typeof NCSTORY !== "undefined") NCSTORY.hooks({ toast: (x) => toast(x), persist: () => persist(true), render: () => renderPanel(true) });   // [nc-act1] new-campaign story (hidden)   // [nc-comps] new-campaign talks (hidden)
   window.__dbg = { save: () => S, fightResult: (r) => showFightResult(r), view: () => view, openEvent: (n) => openEvent(n), openEncounter: (n) => openEncounter(n), tally: (k, n) => tally(k, n), message: (t, x, b) => showMessage(t, x, b), toast: (t) => toast(t), publish: () => publishCard(), others: () => others, party: () => party, pp: () => ppUI, coopRuns: () => coopUI?.runs || [], setView: (z, cn) => { zoom = z; if (cn) center = cn; follow = false; kickMap(); } };   // for testing in the browser console
   /* phone back button: close what's on top, step back to the map, and only then leave the app */
   /* opts.esc: the PC's Esc key (desktop.js). It walks the same steps, except that the compass isn't "home" on a PC and
@@ -799,6 +800,7 @@
     if (typeof ONBOARD !== "undefined") ONBOARD.mount({ S: () => S, persist, toast, renderPanel, click: onPanelClick, party: () => party, invites: () => invites });   // first-time tips (onboard.js)
     if (typeof WORLDEV !== "undefined") WORLDEV.mount({ S: () => S, persist, toast, showFightResult, showMessage, openModal, closeModal, postNews, click: onPanelClick });   // world events (worldevents.js)
     if (typeof GATES !== "undefined") GATES.mount({ S: () => S, persist, toast, showMessage, openModal, closeModal, postNews, click: onPanelClick, party: () => party, enterDungeon: () => { selected = null; renderPicked(); dunNote = null; persist(true); renderDungeon(); } });   // demon gates (nc_gates.js; new campaign, hidden behind CAMPAIGN2)
+    if (typeof NCREM !== "undefined") NCREM.mount({ S: () => S, persist, toast, showMessage, openModal, closeModal });   // the Remembering + legend picks (nc_remember.js, nc_legend.js; new campaign, hidden)
     if (typeof SIDEUI !== "undefined") SIDEUI.mount({ S: () => S, persist, toast, showMessage, openModal, closeModal, render: () => renderPanel(true), party: () => party, click: onPanelClick });   // pick a side: letters, recruiters, the Faction tab (sideui.js)
     if (typeof AFFL !== "undefined") AFFL.mount({ S: () => S, party: () => party, cardOf });   // afflictions: party mates (afflictions.js)
     if (typeof DWEMER !== "undefined") DWEMER.mount({ S: () => S, persist, toast, showMessage, renderPanel });   // the lexicon and valve puzzles (dwemer.js)
@@ -2094,8 +2096,10 @@
     if (S.werewolf) out.push({ id: "power:beast", cat: "powers", name: "Beast Form", cost: null, sub: CURSE.beastReady(S) ? "Ready" : "Used today" });
     if (S.vampire && CURSE.lordReady) out.push({ id: "power:lord", cat: "powers", name: "Vampire Lord", cost: null, sub: CURSE.lordReady(S) ? "Ready" : "Used today" });
     if (POWERS.stoneHasPower(S)) out.push({ id: "power:stone", cat: "powers", name: POWERS.STONES[S.stone][0], cost: null, sub: POWERS.powerReady(S, "stone") ? "Ready" : "Used today" });
-    for (const [id, [name, words]] of Object.entries(POWERS.SHOUTS)) if (words.some((w) => POWERS.known(S, w))) out.push({ id: `shout:${id}`, cat: "shouts", name, cost: null, sub: words.map((w) => POWERS.known(S, w) ? (POWERS.unlocked(S, w) ? w : w + "") : "···").join(" ") });
-    if (sky.cat === "shouts") {   // the shouts still out there, with where to look (shouts2.js), and your dragon souls
+    const ncRet = typeof NCEMBER !== "undefined" && NCEMBER.retired(S);   // [nc-remember] new campaign: shouts retired, Ember powers listed instead
+    if (ncRet) for (const id of NCEMBER.list(S)) out.push({ id: `ember:${id}`, cat: "powers", name: NCEMBER.describe(`ember:${id}`).split(":")[0], cost: null, sub: "Ember · once a fight" });
+    if (!ncRet) for (const [id, [name, words]] of Object.entries(POWERS.SHOUTS)) if (words.some((w) => POWERS.known(S, w))) out.push({ id: `shout:${id}`, cat: "shouts", name, cost: null, sub: words.map((w) => POWERS.known(S, w) ? (POWERS.unlocked(S, w) ? w : w + "") : "···").join(" ") });
+    if (sky.cat === "shouts" && !ncRet) {   // the shouts still out there, with where to look (shouts2.js), and your dragon souls
       out.unshift({ id: "fx:souls", cat: "shouts", name: `Dragon souls: ${S.souls || 0}`, cost: null, sub: `Words known ${(S.words || []).length} · unlocked ${(S.unlocked || []).length}` });
       for (const [id, [name]] of Object.entries(POWERS.SHOUTS)) if (!POWERS.SHOUTS[id][1].some((w) => POWERS.known(S, w)) && id !== "bend_will") out.push({ id: `shout:${id}`, cat: "shouts", name: `${name} · not learned`, cost: null, sub: "··· ··· ···" });
     }
@@ -2127,6 +2131,9 @@
       desc = `${sh[3]} ${lv ? `You can shout ${lv} word${lv > 1 ? "s" : ""}; cooldown ${typeof SHOUTS !== "undefined" ? SHOUTS.cd(S, arg, lv) : sh[2][lv - 1]} s.` : sh[1].some((w) => POWERS.known(S, w)) ? "Unlock its first word with a dragon soul." : "You don't know any of its words yet."}${findIt}`;
       acts.push(...sh[1].filter((w) => POWERS.known(S, w) && !POWERS.unlocked(S, w)).map((w) => `<button class="btn" data-act="unlock" data-id="${w}" ${(S.souls || 0) > 0 ? "" : "disabled"}>Unlock ${w} (dragon soul: ${S.souls || 0})</button>`));
       if ((typeof SHOUTS !== "undefined" ? SHOUTS.outside(arg) : POWERS.ROAD_SHOUTS.includes(arg)) && lv) acts.push(`<button class="btn pri" data-act="roadshout" data-id="${arg}" ${POWERS.voiceReady(S) ? "" : "disabled"}>Shout now</button>`);
+    } else if (kind === "ember" && typeof NCEMBER !== "undefined" && NCEMBER.detail(S, arg)) {   // [nc-retire] Ember powers get a real card
+      const d = NCEMBER.detail(S, arg);
+      return `<div class="sky-detail"><h3>${esc(d.name)}</h3><p class="sub">${esc(d.desc)}</p><p class="sub">${esc(d.nums)}</p><p class="sub">${esc(d.cost)} · ${esc(d.strength)}</p><p class="sub">${esc(d.how)}</p></div>`;
     } else return `<div class="sky-detail"><h3>${esc(row.name)}</h3><p class="sub">${esc(row.sub)}</p></div>`;
     return `<div class="sky-detail">${magicIcon(row.id, 64) ? `<div class="sky-ico">${magicIcon(row.id, 64)}</div>` : ""}<h3>${esc(row.name)}</h3><p class="sub">${esc(desc)}</p>${spellNums}<div class="sky-acts">${acts.join("")}</div></div>`;
   }
@@ -2335,7 +2342,7 @@
     SOUND.fx(/off|run/.test(r.text) ? "click" : "coin");
     showMessage(id === "thieves" ? "Thieves Guild" : "Dark Brotherhood", text);
   }
-  function questTalk(id) { tbCall(() => QUESTS.talk(S, id), (r) => questDone(id, r)); }
+  function questTalk(id) { if (typeof NCSTORY !== "undefined" && NCSTORY.talk(S, id)) return; tbCall(() => QUESTS.talk(S, id), (r) => questDone(id, r)); }   // [nc-act1] a story talk opens the conversation (nc_story.js)
   function questDone(id, r) {
     if (r.bag) Store.addBag(r.bag);
     persist(true); renderPanel(true);
@@ -3988,7 +3995,7 @@
       body += `<p class="sub" style="margin-top:8px">☆ Track a quest to show it on the compass, the map's gold diamond and the “What to do next” card.</p>`;
     } else if (jTab === "misc") {
       body = [TK ? TK.shelf(S, "misc", tkNm) : "", miscQ.map((a) => questCard(a.id, a, false)).join(""), work ? `<div class="list">${work}</div>` : "", maps].join("");
-      const extra = [...(typeof MENUS !== "undefined" ? [] : [["rumours", typeof RUMOURS !== "undefined" ? RUMOURS.panel(S) : ""], ["wev", typeof WORLDEV !== "undefined" ? WORLDEV.journal() : ""], ["ncg", typeof GATES !== "undefined" ? GATES.journal() : ""], ["event", festPanel()]]), ["bounty", bountyPanel()], ["caravan", caravanJobPanel()], ["guide", guideCard()]].filter(([, h]) => h && h.trim()).map(([id, h]) => idPanel(id, h)).join("");
+      const extra = [...(typeof MENUS !== "undefined" ? [] : [["rumours", typeof RUMOURS !== "undefined" ? RUMOURS.panel(S) : ""], ["wev", typeof WORLDEV !== "undefined" ? WORLDEV.journal() : ""], ["ncg", typeof GATES !== "undefined" ? GATES.journal() : ""], ["ncr", typeof NCREM !== "undefined" ? NCREM.journal() : ""], ["ncl", typeof NCLEGEND !== "undefined" ? NCLEGEND.journal(S) : ""], ["event", festPanel()]]), ["bounty", bountyPanel()], ["caravan", caravanJobPanel()], ["guide", guideCard()]].filter(([, h]) => h && h.trim()).map(([id, h]) => idPanel(id, h)).join("");
       body = body || (extra ? "" : `<p class="sub">No miscellaneous tasks right now.</p>`); after = extra;
     } else {
       const tkDone = TK ? TK.doneShelf(S) : "";

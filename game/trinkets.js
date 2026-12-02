@@ -61,7 +61,7 @@ const TRINKETS = (() => {
     return out;
   }
   /* Trinket Lore (Enchanting): +20/40% to every trinket number */
-  const lore = (s) => (typeof PERKS !== "undefined" ? 1 + [0, 0.2, 0.4][Math.min(2, PERKS.rank(s, "trinket_lore") || 0)] : 1);
+  const lore = (s) => (typeof PERKS !== "undefined" ? 1 + [0, 0.2, 0.4][Math.min(2, PERKS.rank(s, "trinket_lore") || 0)] : 1) * (typeof NCLEGEND !== "undefined" && NCLEGEND.trinketMul ? NCLEGEND.trinketMul(s) : 1);   // [nc-remember] Legendary skills: +10% a tier
 
   /* the always-on part, read by PFX.each (perkfx.js) like a perk: [[key, value, cond]] */
   function pfx(s, f) {

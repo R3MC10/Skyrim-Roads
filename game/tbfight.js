@@ -118,6 +118,7 @@ const TB = (() => {
       return { mp: c, hp: dark ? DARK_HP * G.maxHealth(s) : 0, eng: { mp: c } };
     }
     if (k === "shout") return { sp: SHOUT_SP };
+    if (k === "ember" && typeof NCEMBER !== "undefined") return { sp: NCEMBER.COST_SP, eng: { sp: NCEMBER.COST_SP } };   // [nc-remember] the power pays itself
     return {};
   }
   /* [threeap] how many of your 3 AP a move takes: { ap, perk } (perk: "pa" / "sp" when a once-a-fight perk makes it
@@ -179,6 +180,7 @@ const TB = (() => {
         out.heal = Math.round((typeof G.spellHeal === "function" ? G.spellHeal(f.s, sp) : sp.amount || 0) * (k === "dual" ? ((typeof MAGIC !== "undefined" && MAGIC.DUAL_POWER) || 2.2) : 1));
       }
     }
+    else if (k === "ember" && typeof NCEMBER !== "undefined") { const p = NCEMBER.preview(f, a); lo = p.lo; hi = p.hi; out.heal = p.heal || 0; if (p.note) out.note = p.note; }   // [nc-remember]
     if (hi > 0 && typeof FOEKIT !== "undefined" && FOEKIT.soften) { [lo, hi] = FOEKIT.soften(f, a, lo, hi); out.soft = !!f.kit && !!(f.kit.guard || f.kit.ward || f.kit.evade); }   // [intents-sts] its raised shield / ward / sidestep
     lo = Math.max(lo > 0 ? 1 : 0, Math.round(lo)); hi = Math.max(lo, Math.round(hi));
     out.raw = [lo, hi];
@@ -1021,7 +1023,7 @@ const TB = (() => {
   const SELF_KINDS = new Set(["heal", "armor", "ward", "summon", "cloak", "support", "invis", "bound", "light", "circle", "rune", "utility"]);
   function zoneOf(a) {
     if (typeof BEASTPATH !== "undefined" && BEASTPATH.zone(a)) return BEASTPATH.zone(a);
-    if (a === "attack" || a === "power_attack" || a === "bash" || /^(shout|power):/.test(a)) return "foe";
+    if (a === "attack" || a === "power_attack" || a === "bash" || /^(shout|power):/.test(a) || /^ember:(speak_name|kindle)$/.test(a)) return "foe";
     if (a === "block" || /^(potion|poison):/.test(a)) return "self";
     if (a === "rx:oil" || a === "rx:mark") return "foe";
     const sp = spellOf(a);
@@ -1103,6 +1105,11 @@ const TB = (() => {
       <button class="tbact end" data-tba="end"${typeof TBTIPS !== "undefined" ? ` data-tip="${esc(TBTIPS.action(f, "end", 0))}"` : ""}><span class="ic" aria-hidden="true">${ICON.end}</span><b>End turn</b><small>${guardTxt(sess)}</small></button></div>`;
   }
   function shoutsFor(f) {
+    if (typeof NCEMBER !== "undefined" && f && f.s && NCEMBER.retired(f.s)) {   // [nc-remember] new campaign: the power place holds Ember powers, not shouts
+      const out = NCEMBER.ACTIONS(f);
+      try { if (f.pw && f.affordable("power:racial")) out.push(["power:racial", "Racial power"]); } catch (e) { /* no racial power */ }
+      return out.slice(0, 3);
+    }
     if (typeof POWERS === "undefined" || !f.pw) return [];
     const out = [];
     for (const a of ["shout:fus", "shout:yol", "shout:fo", "power:racial"]) { try { if (f.affordable(a)) out.push([a, a.startsWith("shout") ? "Shout " + a.split(":")[1].toUpperCase() : "Racial power"]); } catch (e) { /* not known */ } }

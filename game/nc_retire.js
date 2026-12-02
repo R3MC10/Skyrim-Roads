@@ -1,0 +1,66 @@
+/* nc_retire.js: what the NEW CAMPAIGN retires while its switch is on (CAMPAIGN2.md §15.6). [OURS] Hidden behind CAMPAIGN2.
+   With CAMPAIGN2.on(S) false nothing here changes a thing: every wrapper hands straight through to the old code.
+   With it on:
+     - the Dragonborn main quest ("main"), the Civil War (CIVILWAR.LINES) and the Daedric quests (DAEDRIC.LINES) never start,
+       can't be joined, and stay out of the Journal (QUESTS.ensure / active / canJoin / join / visible in quests.js ask here);
+     - dragons are gone from the early game: no dragon town raids (WEVENTS.activeRaid/nextRaid), no dragon migrations or
+       Daedric invasions (WORLDEV.active/upcoming), no dragons on the road (engine.js rollEncounter, ENC "dragonfly"),
+       until the endgame flag: S.nc2f.ending / .epilogue / .dragons (§12.6, the thaw);
+     - dragon-shout progression stops: Word Walls teach nothing (SHOUTS2.readWall, POWERS.nextWord), POWERS.learnWord
+       is a no-op, the Word Wall rumour and the Civil War prisoner escort never show on the road. Shouts can't be used
+       (nc_ember.js). Old shout perks stay as hold-overs (perk ids never change; the launch wipe refunds them anyway).
+     - mainStage(S): the old "main quest stage" the teaching code (campaign.js lessons, featlock.js) used, worked out from
+       the new story (Act I, nc_act1) so features still open as the player moves through the new campaign.
+   Server-wide events have no hero: they read the last hero seen by QUESTS.ensure (note()). */
+const NCRETIRE = (() => {
+  const on = (S) => typeof CAMPAIGN2 !== "undefined" && CAMPAIGN2.on(S);
+  let lastS = null;
+  const note = (S) => { if (S) lastS = S; };
+  const flag = (S, k) => !!(S && S.nc2f && S.nc2f[k]);
+  const awake = (S) => flag(S, "ending") || flag(S, "epilogue") || flag(S, "dragons");   // the thaw wakes the dragons (§12.6)
+  const noDragons = (S) => on(S || lastS) && !awake(S || lastS);
+  function lines() {
+    const out = new Set(["main"]);
+    try { if (typeof CIVILWAR !== "undefined") for (const id of CIVILWAR.LINES || Object.keys(CIVILWAR.L || {})) out.add(id); } catch (e) { /* not loaded */ }
+    try { if (typeof DAEDRIC !== "undefined") for (const id of DAEDRIC.LINES || Object.keys(DAEDRIC.L || {})) out.add(id); } catch (e) { /* not loaded */ }
+    return out;
+  }
+  /* is this quest line retired for this hero? */
+  const retired = (S, id) => on(S) && lines().has(id);
+  /* the new story's progress as the old main stage (0..6, -1 before the story starts): Act I stage thresholds per old stage */
+  const MAP = [1, 3, 4, 5, 8, 10];   // old 1 Area · 2 magic · 3 (shouts: skipped) · 4 followers/horses · 5 dungeons · 6 enchanting
+  function mainStage(S) {
+    const v = S && S.quests && S.quests.nc_act1;
+    if (!v) return -1;
+    const n = v.done ? 99 : +v.stage || 0;
+    let k = 0; for (const t of MAP) if (n >= t) k++;
+    return k;
+  }
+  const RETIRED_ENC = new Set(["dragonfly", "wordrumour", "escort"]);
+  let wrapped = false;
+  function wrap() {
+    if (wrapped) return; wrapped = true;
+    const W = (o, k, fn) => { try { if (o && typeof o[k] === "function") { const f0 = o[k]; o[k] = fn(f0); } } catch (e) { /* fine */ } };
+    if (typeof QUESTS !== "undefined") { const v0 = QUESTS.visible; QUESTS.visible = (s, id) => !retired(s, id) && (v0 ? v0(s, id) : true); }   // the Journal's "can join" list
+    if (typeof WEVENTS !== "undefined") {
+      W(WEVENTS, "activeRaid", (f0) => (t) => (noDragons() ? null : f0(t)));
+      W(WEVENTS, "nextRaid", (f0) => (t) => (noDragons() ? null : f0(t)));
+    }
+    if (typeof WORLDEV !== "undefined") {
+      const keep = (ev) => !(ev && (ev.kind === "mig" || ev.kind === "inv"));
+      W(WORLDEV, "active", (f0) => (...a) => { const r = f0(...a); return noDragons() ? r.filter(keep) : r; });
+      W(WORLDEV, "upcoming", (f0) => (...a) => { const r = f0(...a); return noDragons() ? r.filter(keep) : r; });
+    }
+    if (typeof POWERS !== "undefined") {
+      W(POWERS, "learnWord", (f0) => (s, w) => (on(s) ? undefined : f0(s, w)));
+      W(POWERS, "nextWord", (f0) => (s, ...a) => (on(s) ? null : f0(s, ...a)));
+    }
+    if (typeof SHOUTS2 !== "undefined") W(SHOUTS2, "readWall", (f0) => (s, p) => (on(s) ? null : f0(s, p)));
+    if (typeof ENC !== "undefined" && Array.isArray(ENC.L)) for (const d of ENC.L) if (d && RETIRED_ENC.has(d.id)) {
+      const w0 = d.when; d.when = (s, c) => (on(s) ? false : w0 ? w0(s, c) : true);
+    }
+  }
+  wrap();
+  return { on, note, awake, noDragons, retired, lines, mainStage, wrap, MAP, RETIRED_ENC };
+})();
+if (typeof module !== "undefined") module.exports = NCRETIRE;
