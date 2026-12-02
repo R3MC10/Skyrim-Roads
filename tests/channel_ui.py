@@ -110,9 +110,11 @@ async def main():
             await caster.bring_to_front()
             if outcome == "cancel":
                 await caster.wait_for_timeout(500); await caster.evaluate("() => typeof CHANNEL !== 'undefined' && CHANNEL.cancelMine(TB.session, 'test')")
-            # fail: let the rune fizzle out
+            # fail: let the rune fizzle out. The watcher is a real phone in someone's hand: keep it in front while the result comes
+            # (a background test page gets no animation frames, so its bar can't update)
+            await watcher.bring_to_front()
             res = None
-            for _ in range(40):
+            for _ in range(60):
                 r = await watcher.evaluate(BAR, cname)
                 if r and r["st"] == "end": res = r; break
                 await watcher.wait_for_timeout(150)
