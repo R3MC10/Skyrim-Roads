@@ -68,7 +68,7 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     "Every attack, guard and spell is a quick minigame: tap in the bright zone, time your block, draw your bow or trace a rune. Perfect adds a stack of something nasty, a miss is weaker. Turn it off in Settings → Minigames if you'd rather not.":
       "Każdy atak, garda i czar to szybka minigra: stuknij w jasnej strefie, wyczuj moment bloku, naciągnij łuk albo narysuj runę. Idealnie dokłada stos czegoś paskudnego, pudło jest słabsze. Możesz to wyłączyć w Ustawieniach → Minigry.",
     "New perk effects for stacks: enchanted weapons add an extra stack, and resist perks take a stack off what's put on you.":
-      "Nowe efekty perków dla stosów: zaklęta broń dokłada dodatkowy stos, a perki odporności zdejmują jeden stos z tego, co na ciebie nałożono.",
+      "Nowe efekty atutów dla stosów: zaklęta broń dokłada dodatkowy stos, a atuty odporności zdejmują jeden stos z tego, co na ciebie nałożono.",
     // patch note
     "No more action points: you choose your turn": "Koniec z punktami akcji: sam wybierasz swoją turę",
     "Statuses stack, and every move is a minigame": "Statusy się kumulują, a każdy ruch to minigra",

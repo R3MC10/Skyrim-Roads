@@ -52,6 +52,7 @@ addEventListener("load", () => {
 
 async def main():
     found = {}   # text -> {kind, screens:set}
+    cand = {}    # STRICT: every line with two+ Latin words and nothing Polish in it, for a human look (candidates.json)
     errs = []
     async with async_playwright() as p:
         exe = os.environ.get("CHROME") or ("/usr/bin/google-chrome" if os.path.exists("/usr/bin/google-chrome") else None)
@@ -64,6 +65,7 @@ async def main():
             try: items = await pg.evaluate(COLLECT)
             except Exception as e: errs.append(f"{screen}: {e}"[:160]); return
             for kind, t, where in items:
+                if STRICT and not PLCH.search(t) and re.search(r"[A-Za-z]{3,} [A-Za-z]{2,}", t) and not any(w in PLW for w in re.findall(r"[a-z']+", t.lower())): cand.setdefault(t, screen)
                 if kind != "known" and not english(t): continue
                 e = found.setdefault(t, {"kind": kind, "screens": set(), "where": where})
                 e["screens"].add(screen)
@@ -206,6 +208,7 @@ async def main():
     print("wrote", os.path.join(OUT, "untranslated.json"))
     json.dump(sorted(found), open(os.path.join(OUT, "screen_english.json"), "w"), ensure_ascii=False, indent=1)
     if STRICT:
+        json.dump(cand, open(os.path.join(OUT, "candidates.json"), "w"), ensure_ascii=False, indent=1)
         print("English on screen:", len(found))
         for t in sorted(found)[:60]: print("  ", repr(t[:100]), sorted(found[t]["screens"])[:2])
         if found: sys.exit(1)
