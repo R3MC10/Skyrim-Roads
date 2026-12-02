@@ -6291,6 +6291,31 @@ html.a11y-still .bugbtn{transition:none}html.a11y-still .bugbtn.bbdrag{transform
 @media (pointer:coarse){.tbtime .mgk{min-width:26px;height:26px}}
 /* [nc-trinkets] the two trinket slots under the jewellery (new campaign, hidden) */
 .djewel.dtrink{margin-top:-2px}.djewel.dtrink .dslot{border-color:#7a5a9a}.djewel.dtrink .dsl{color:#d8c4f0}
+/* [nc-scenes] scenes.js: story scenes (stills, rig puppets, close-ups, cards, map cinematics) */
+.sc{position:fixed;inset:0;z-index:9100;background:#000;overflow:hidden;color:#efe3c3;touch-action:none;user-select:none;-webkit-user-select:none;animation:tfade .5s ease both}
+.sc.out{opacity:0;transition:opacity .45s}
+.sc-pic{position:absolute;inset:0;overflow:hidden}
+.sc-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 50%;will-change:transform}
+@media (max-aspect-ratio:1/1){.sc[data-kind=still] .sc-img{object-fit:contain}.sc-cap{bottom:16vh}}
+.sc-rig{position:absolute;inset:0;width:100%;height:100%}
+.sc-bar{position:absolute;left:0;right:0;height:11vh;background:#000;z-index:2}.sc-bar.t{top:0}.sc-bar.b{bottom:0}
+.sc-cap{position:absolute;left:0;right:0;bottom:12vh;z-index:3;margin:0;padding:0 8vw;text-align:center;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:clamp(18px,3.4vw,28px);line-height:1.35;color:#efe3c3;text-shadow:0 2px 6px #000}
+.sc-skip{position:absolute;right:12px;top:calc(env(safe-area-inset-top) + 12px);z-index:5;min-height:44px;background:rgba(0,0,0,.5);border:1px solid #6b5e46;color:#cfc4ab;border-radius:4px;padding:8px 14px;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.sc-n{position:absolute;left:14px;top:calc(env(safe-area-inset-top) + 18px);z-index:5;color:#8f8673;font-size:12px}
+.sc-watch{position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 18px);transform:translateX(-50%);z-index:5;color:#e9c87a;font-size:12px;white-space:nowrap}
+.sc-map{position:absolute;inset:0;overflow:hidden;background:#0b0a09}
+.sc-world{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.sc-mapimg,.sc-fx{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sc-tint{position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:0}
+.sc-card{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:0 8vw;background:radial-gradient(60% 50% at 50% 50%,#1a1512,#000)}
+.sc-card h1{margin:0;font-family:"Cinzel",Georgia,serif;letter-spacing:.24em;font-size:clamp(30px,7vw,58px);color:#efe3c3;text-shadow:0 0 18px rgba(233,200,122,.45);animation:tfade 1.2s ease .2s both}
+.sc-card p{margin:14px 0 0;font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(17px,2.6vw,22px);color:#cfc4ab;animation:tfade 1.2s ease 1s both}
+.sc-talk{position:absolute;inset:0;display:flex;align-items:flex-end;gap:4vw;padding:0 6vw calc(env(safe-area-inset-bottom) + 10vh);background:radial-gradient(70% 60% at 30% 40%,#2a221b,#050403)}
+.sc-face{width:min(42vw,320px);height:min(42vw,320px);border-radius:50%;border:2px solid #8e7a52;background:#15110e;flex:none;box-shadow:0 0 30px rgba(0,0,0,.6)}
+.sc-say{flex:1;padding-bottom:4vh}.sc-say b{font-family:"Cinzel",Georgia,serif;letter-spacing:.12em;color:#e9c87a;font-size:clamp(15px,2.4vw,20px)}
+.sc-say .sc-cap{position:static;padding:0;text-align:left;margin-top:8px}
+@media (max-aspect-ratio:1/1){.sc-talk{flex-direction:column;align-items:center;justify-content:center;text-align:center}.sc-say .sc-cap{text-align:center}}
+@media (prefers-reduced-motion:reduce){.sc,.sc-card h1,.sc-card p{animation:none!important}}
 </style>
 <script src="gameicons.js"></script>
 <script src="vrand.js"></script>
@@ -6339,6 +6364,7 @@ html.a11y-still .bugbtn{transition:none}html.a11y-still .bugbtn.bbdrag{transform
 <script src="quests.js"></script>
 <script src="first30.js"></script>
 <script src="introart.js"></script>
+<script src="scenes.js"></script>
 <script src="intro.js"></script>
 <script src="guilds.js"></script>
 <script src="priests.js"></script>
