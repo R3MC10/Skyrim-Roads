@@ -133,11 +133,15 @@ const FOEINTENT = (() => {
   /* the key of whoever is looking at this screen */
   const myKey = (sess) => (sess && sess.mirror ? "p:" + sess.me : HOST);
   /* "you", "Lydia", "Alfa" (first name only, it sits on a small chip) */
+  /* [shotfix] the target word in Polish ("→ ciebie"), other words through the dictionary */
+  const isPl = () => { try { return typeof I18N !== "undefined" && I18N.lang && I18N.lang() === "pl"; } catch (e) { return false; } };
+  const trw = (t) => { try { if (isPl()) { const r = I18N.tr(String(t)); if (r != null) return r; } } catch (e) { /* English */ } return t; };
+  const YOU = () => (isPl() ? "ciebie" : "you");
   function label(d, sess) {
     if (!d) return "";
-    if (d.k === myKey(sess)) return "you";
-    if (d.kind === "row" || d.kind === "foe") return String(d.n || "");   // [rows] "front row", "Spellcaster"
-    return String(d.n || "ally").split(" ")[0];
+    if (d.k === myKey(sess)) return YOU();
+    if (d.kind === "row" || d.kind === "foe") return trw(String(d.n || ""));   // [rows] "front row", "Spellcaster"
+    return d.n ? String(d.n).split(" ")[0] : trw("ally");
   }
   /* rough damage a blow does to an ally: the engine's sums for them (engine.js, followerai.js hitSummon, coop.js hitAlly),
      without dice. A foe's special moves hit an ally like a plain blow (foekit.js scales only blows on you). */
@@ -278,7 +282,7 @@ const FOEINTENT = (() => {
     TIP.register("intent", (id) => {
       const sess = typeof TB !== "undefined" ? TB.session : null; if (!sess || typeof FIGHTREAD === "undefined") return null;
       const it = FIGHTREAD.intents(sess)[+id || 0]; if (!it) return null;
-      return `<b class="tt-h">${esc(it.ic)} ${esc(it.label)}</b><p>${esc(rangeOf(it))}${it.tgt ? ` → ${esc(it.tgt.me ? "you" : it.tgt.n)}` : ""}</p>${it.tgt?.why && WHY[it.tgt.why] ? `<p class="tt-hint">${esc(WHY[it.tgt.why](it.tgt))}</p>` : ""}`;
+      return `<b class="tt-h">${esc(it.ic)} ${esc(it.label)}</b><p>${esc(rangeOf(it))}${it.tgt ? ` → ${esc(it.tgt.me ? YOU() : it.tgt.n)}` : ""}</p>${it.tgt?.why && WHY[it.tgt.why] ? `<p class="tt-hint">${esc(WHY[it.tgt.why](it.tgt))}</p>` : ""}`;
     });
   }
 

@@ -29,4 +29,11 @@
     ["{n} of the Empty Nest", "{n} z Pustego Gniazda"],
     ["The dragon is gone from its perch. {n} has made the nest its own, and the bones are new.", "Smoka nie ma na grani. {n} zrobił z gniazda swój dom, a kości są świeże."],
   ]);
+  // [shotfix] endgame sheets (nc_endgame.js T())
+  I18N.add(null, { "Realm runs": "Wyprawy do królestw", "Realm runs score": "Wynik wypraw do królestw", "Best this week": "Najlepszy w tym tygodniu",
+    "Locked": "Zamknięte", "This week": "W tym tygodniu", "Claim your reward": "Odbierz nagrodę", "Dragon hunts": "Łowy na smoki",
+    "Gates closed": "Zamknięte bramy", "Hunt it": "Zapoluj", "Nothing to claim yet.": "Na razie nie ma czego odebrać.", "Endgame": "Gra po kampanii",
+    "Tier": "Poziom", "How it works": "Jak to działa", "Ancient dragon": "Pradawny smok", "Seasonal hunt": "Sezonowe łowy",
+    "Each Prince's realm opens at a rift in its hold. Fight through 10–14 rooms and break the Prince's avatar. Beat a tier to open the next one. Two modifiers change every Monday. Rewards: gold, shards, realm set pieces and the Prince's artifacts.":
+      "Królestwo każdego Księcia otwiera się w szczelinie w jego włości. Przebij się przez 10–14 komnat i rozbij awatara Księcia. Pokonaj poziom, żeby otworzyć następny. Dwa modyfikatory zmieniają się w każdy poniedziałek. Nagrody: złoto, odłamki, części zestawu królestwa i artefakty Księcia." });
 })();
