@@ -156,7 +156,8 @@ const NCART = (() => {
       g.restore();
       g.save(); g.strokeStyle = "rgba(245,244,240,.85)"; g.lineWidth = 1.4 * s; if (g.setLineDash) g.setLineDash([2 * s, 4 * s]);
       g.beginPath(); pts.forEach((p, i) => (i ? g.lineTo(...p) : g.moveTo(...p))); g.closePath(); g.stroke(); g.restore();
-      if (v.zoom >= 1.4) { g.save(); g.font = FONT(13 * s, 700, "italic"); g.textAlign = "center"; g.fillStyle = "rgba(70,66,62,.75)"; g.fillText(LX("The Ashfold"), cx, cy); g.restore(); }
+      if (v.zoom >= 1.4) { const at = typeof NCRLIFE !== "undefined" ? NCRLIFE.labelSpot(pts, P, s, v.discovered) : [cx, cy];   // [nc-regpol] a spot free of places and gathering marks
+        g.save(); g.font = FONT(12 * s, 700, "italic"); g.textAlign = "center"; g.lineWidth = 3 * s; g.strokeStyle = "rgba(240,238,232,.75)"; g.strokeText(LX("The Ashfold"), at[0], at[1]); g.fillStyle = "rgba(70,66,62,.85)"; g.fillText(LX("The Ashfold"), at[0], at[1]); g.restore(); }
     }
     if (nc.open && nc.open.vaalheim) {
       const pts = R.VALLEY.map(P);

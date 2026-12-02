@@ -75,6 +75,7 @@ const AREAUI = (() => {
         case "stables": return S.horse ? (typeof HORSES !== "undefined" && HORSES.downed(S) ? { text: "Horse downed", warn: true } : { text: S.horse.name || "Your horse" }) : null;
         case "streets": { const b = TOWNS.bounty(S, o.hold); return b ? { text: `Bounty ${b} gold`, warn: true } : null; }
         case "festival": case "pit": return typeof TOURNEYUI !== "undefined" ? TOURNEYUI.status(S, l, id) : null;
+        case "docks": return typeof NCRLIFE !== "undefined" ? NCRLIFE.dockStatus(l) : null;   // [nc-regpol] Stair / Lift / Ship
         case "temple": return typeof PERKRESET !== "undefined" ? PERKRESET.status(S) : null;   // perkreset.js
         default: return null;
       }
