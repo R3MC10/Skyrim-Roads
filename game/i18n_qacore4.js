@@ -190,7 +190,7 @@ const I18N_QACORE4 = (() => {
     [/^The ([a-z][\w' ,-]*) falls\.$/, (m) => { const x = T(cap(m[1])); return x == null ? null : `${x} pada.`; }],
     // the dungeon screen
     [/^You're inside (.+)$/, (m) => `Jesteś w środku: ${m[1]}`],
-    [/^(.+) is cleared$/, (m) => `${m[1]}: oczyszczone`],
+    [/^(.+) is cleared$/, (m) => `${typeof I18N !== "undefined" && I18N.name ? I18N.name("place", m[1], m[1]) : m[1]}: oczyszczone`],
     [/^hits for ~(\d+)$/, (m) => `trafia za ~${m[1]}`],
     [/^Room (\d+) of (\d+)$/, (m) => `Komnata ${m[1]} z ${m[2]}`],
     [/^found (\d+) gold(?: and (\d+) items?)?$/, (m) => `znaleziono ${m[1]} złota${m[2] ? ` i ${m[2]} ${plural(m[2], "przedmiot", "przedmioty", "przedmiotów")}` : ""}`],

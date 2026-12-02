@@ -24,10 +24,10 @@ async def play(b, tag, vp, lang):
     await pg.wait_for_selector("#ixcold", timeout=8000)
     ok(True, f"[{tag}{lang}] cold open plays")
     await pg.wait_for_timeout(1600)
-    cap = await pg.evaluate("document.querySelector('#ixcold .ixc-cap')?.innerText || ''")
+    cap = await pg.evaluate("document.querySelector('#ixcold .sc-cap')?.innerText || ''")
     ok(len(cap) > 3, f"[{tag}{lang}] captions appear word by word: {cap[:40]!r}")
     await pg.screenshot(path=f"{SHOTS}intro_cold_{tag}{lang}.png")
-    await pg.click("#ixcold .ixc-skip"); await pg.wait_for_timeout(900)
+    await pg.click("#ixcold .sc-skip"); await pg.wait_for_timeout(900)
     await pg.wait_for_function("!!document.querySelector('#nm') && !document.querySelector('#ixcold')", timeout=15000)
     await pg.fill("#nm", "Asta"); await pg.click("#begin"); await pg.wait_for_timeout(1600)
     for _ in range(30):   # a first-time card (an unlock, a tip) may come up first: close it like a player

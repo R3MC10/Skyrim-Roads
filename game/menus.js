@@ -129,7 +129,7 @@ const MENUS = (() => {
       ach: () => x.ach ? x.ach() : "",
       library: () => typeof EXPLORE !== "undefined" ? idp("finds", EXPLORE.panel(S)) : `<div class="panel"><p class="sub">Nothing found yet.</p></div>`,
       world: () => {
-        const h = [["rumours", typeof RUMOURS !== "undefined" ? RUMOURS.panel(S) : ""], ["wev", typeof WORLDEV !== "undefined" ? WORLDEV.journal() : ""], ["event", x.fest ? x.fest() : ""]]
+        const h = [["rumours", typeof RUMOURS !== "undefined" ? RUMOURS.panel(S) : ""], ["wev", typeof WORLDEV !== "undefined" ? WORLDEV.journal() : ""], ["ncg", typeof GATES !== "undefined" ? GATES.journal() : ""], ["event", x.fest ? x.fest() : ""]]
           .filter(([, v]) => v && v.trim()).map(([id, v]) => idp(id, v)).join("");
         return `<div class="panel mn-intro"><h2>World news</h2><p class="sub">What's going on in Skyrim: rumours you've heard, your good name in each hold, world events everyone shares, and festivals.</p></div>${h || `<div class="panel"><p class="sub">Nothing is happening right now.</p></div>`}`;
       },

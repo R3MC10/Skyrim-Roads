@@ -416,6 +416,11 @@ const INTRO = (() => {
   ];
   function coldOpen(onDone) {
     if (!DOM) return onDone && onDone();
+    if (typeof SCENES !== "undefined") {   // [nc-scenes] the shared story player (scenes.js): pans, letterbox, word-by-word captions, skip
+      const c = SCENES.play({ id: "intro_cold", title: { en: "Story. Tap to go on." }, shots: SHOTS.map(([art, lines, snd], i) => ({ kind: "still", art, lines, sfx: snd, sfxAt: 200, pan: i % 2 ? "out" : "in" })) },
+        { id: "ixcold", onDone: () => onDone && onDone() });
+      if (c) return () => c.skip();
+    }
     let i = 0, timers = [], over = false;
     const c = document.createElement("div"); c.id = "ixcold"; c.className = "ix-cold"; c.setAttribute("role", "dialog"); c.setAttribute("aria-label", T("Story. Tap to go on."));
     const clear = () => { timers.forEach(clearTimeout); timers = []; };
@@ -425,7 +430,7 @@ const INTRO = (() => {
       if (i >= SHOTS.length) return finish();
       const [key, lines, snd] = SHOTS[i];
       c.innerHTML = `<div class="ixc-bar t"></div><div class="ixc-pic${reduce() ? "" : " pan" + (i % 2)}">${typeof INTROART !== "undefined" ? INTROART.html(key, "ixc-img", 1280, 720) : ""}</div><div class="ixc-bar b"></div>
-        <p class="ixc-cap" aria-live="polite"></p><button class="ixc-skip" data-ixc="skip">${esc(T("Skip"))}</button><span class="ixc-n">${i + 1}/${SHOTS.length}</span>`;
+        <p class="ixc-cap sc-cap" aria-live="polite"></p><button class="ixc-skip sc-skip" data-ixc="skip">${esc(T("Skip"))}</button><span class="ixc-n">${i + 1}/${SHOTS.length}</span>`;
       if (typeof INTROART !== "undefined") INTROART.paint(c);
       sfx(snd, 0.2);
       const cap = c.querySelector(".ixc-cap");
