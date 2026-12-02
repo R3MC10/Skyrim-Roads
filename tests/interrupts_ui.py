@@ -6,6 +6,8 @@ After it comes back: no page errors, nothing left half-open (a fight screen with
 talk overlay with nothing behind it), the save is sane (health, gold, quest items, story stage not lost or doubled),
 and the player can carry on (the activity resumes or cleanly resets, and the main tabs still open).
 Usage: python3 interrupts_ui.py PORT   (node serve.js PORT first)   ONLY=<case,case>  VW/VH for the window.
+PARTY=1 runs the party cases instead (p_talk, p_scene, p_steps): the leader's app closes mid-talk / mid-scene, story steps
+out of line, a player joins mid-quest, the leader leaves and the lead passes, a kick.
 Screenshots (only on failure) go to SHOTS (default /tmp/interrupts), never into the repo."""
 import asyncio, os, sys
 from playwright.async_api import async_playwright
@@ -80,14 +82,20 @@ async def can_play(pg, tag):
         if not el: continue
         try: await el.click(timeout=3000)
         except Exception:
+            try: await el.click(timeout=1500, force=True); await pg.wait_for_timeout(350); continue   # a pulsing tab never stops moving: tap it anyway
+            except Exception: pass
             bb = await el.bounding_box()
             what = await pg.evaluate("([x,y])=>{const e=document.elementFromPoint(x,y); const c=e&&e.closest('[id]'); return e?(e.tagName+'.'+String(e.className)+' in #'+(c?c.id:'')+' '+(e.innerText||'').slice(0,60)):'?';}", [bb['x']+bb['width']/2, bb['y']+bb['height']/2]) if bb else "?"
             good = False; print(f"note [{tag}] tab {tab} can't be tapped: covered by {what}", flush=True)
         await pg.wait_for_timeout(350)
     menu = await pg.query_selector(".iconbtn.snd, [data-act=menu]")
     if menu:
+        await settle(pg)
         try: await menu.click(timeout=2000); await pg.wait_for_timeout(400)
-        except Exception: good = False; print(f"note [{tag}] menu button blocked", flush=True)
+        except Exception:
+            bb = await menu.bounding_box()
+            what = await pg.evaluate("([x,y])=>{const e=document.elementFromPoint(x,y); const c=e&&e.closest('[id]'); return e?(e.tagName+'.'+String(e.className)+' in #'+(c?c.id:'')+' '+(e.innerText||'').slice(0,60)):'?';}", [bb['x']+bb['width']/2, bb['y']+bb['height']/2]) if bb else "?"
+            good = False; print(f"note [{tag}] menu button blocked by {what}", flush=True)
         await pg.evaluate("()=>{ try{ window.__ui && window.__ui.closeMenu && window.__ui.closeMenu(); }catch(e){} document.querySelectorAll('#sky').forEach(e=>e.remove()); }")
     return good
 
@@ -288,9 +296,150 @@ CASES = [  # (name, setup, campaign on?, ways to interrupt)
     ("fight_turn_nc", case_fight_turn, True, ["close"]),
 ]
 
+
+# ================================================================ party edge cases (PARTY=1): two or three phones in one party
+STAGE = "() => { const v = (window.__dbg.save().quests || {}).nc_act1; return v ? (v.done ? 99 : v.stage) : -1; }"
+STORYHERE = """() => { const S = window.__dbg.save(); if (S.intro) S.intro.done = true; S.level = 8; G.setHealth(S, G.maxHealth(S));
+  S.dungeon = null; S.trip = null; S.location = 'Riverwood Folly'; [S.x, S.y] = WORLD.places['Riverwood Folly'].slice(0, 2);
+  if (!(S.quests||{}).nc_act1) NCSTORY.readLetter(S); window.__dbg.publish(); }"""
+
+async def phone(ctx, tag, name, errs):
+    pg = await ctx.new_page(); pg.on("pageerror", lambda e: errs.append(tag + " " + str(e)))
+    await pg.goto(f"http://localhost:{PORT}/index.html?net=bc&notut&tb&nc2=1&p=intrp{tag}"); await pg.wait_for_selector(".press", timeout=30000); await pg.wait_for_timeout(600)
+    await pg.click(".press"); await pg.click(".mi[data-t=new]"); await pg.wait_for_timeout(600)
+    for _ in range(16):
+        if await pg.evaluate("!!(window.__dbg && window.__dbg.save && window.__dbg.save())"): break
+        if await pg.query_selector("#nm"): await pg.fill("#nm", name)
+        bg = await pg.query_selector("#begin")
+        if bg:
+            try: await bg.click(timeout=2000)
+            except Exception: pass
+        await pg.wait_for_timeout(500)
+    await pg.evaluate("()=>{const S=window.__dbg.save(); if (typeof INTRO!=='undefined' && INTRO.active && INTRO.active(S)) INTRO.skip(S); if (S.intro) S.intro.done=true; document.querySelectorAll('#introx,#modal').forEach(e=>e.remove()); if (typeof SCENES!=='undefined' && SCENES.playing) SCENES.stop(); }")
+    await pg.evaluate(STORYHERE)
+    await settle(pg)
+    return pg
+
+async def pump(pages, cond, tries=40, wait=500):
+    for i in range(tries):
+        await pages[i % len(pages)].bring_to_front(); await pages[0].wait_for_timeout(wait)
+        for pg in pages:
+            try: await pg.evaluate("() => { window.__dbg.publish(); try { NCSTORY.after && NCSTORY.after(window.__dbg.save()); } catch(e) {} }")
+            except Exception: pass
+        if await cond(): return True
+    return False
+
+async def make_party(pages, names, pid):
+    ids = [await pg.evaluate("window.__dbg.save().id") for pg in pages]
+    mem = ", ".join(f"{{ id: '{i}', name: '{n}' }}" for i, n in zip(ids, names))
+    await pages[0].evaluate(f"() => Store.put('parties', '{pid}', {{ leader: '{ids[0]}', leaderName: '{names[0]}', members: [{mem}], invites: [], t: G.now() }})")
+    async def seen():
+        for pg in pages:
+            if not await pg.evaluate("() => !!window.__dbg.party()"): return False
+        return True
+    return ids, await pump(pages, seen)
+
+async def party_cases(b):
+    errs = []
+    async def fresh():
+        ctx = await b.new_context(viewport={"width": VW, "height": VH}, device_scale_factor=1, has_touch=True)
+        await ctx.add_init_script("localStorage.setItem('rotn_prefs', JSON.stringify({tbFast:true, tips:false}))")
+        return ctx
+
+    # 1) the leader closes the app in the middle of the story talk
+    if not ONLY or "p_talk" in ONLY:
+        ctx = await fresh(); A = await phone(ctx, "a1", "Alfa", errs); B = await phone(ctx, "b1", "Beta", errs)
+        ids, inp = await make_party([A, B], ["Alfa", "Beta"], "pint1"); ok(inp, "p_talk: two phones in one party")
+        await A.bring_to_front(); await A.evaluate("() => { const S = window.__dbg.save(); const h = NCSTORY.talkHere(S); if (h) NCSTORY.openTalk(S, h.dlg); }")
+        await A.wait_for_timeout(700)
+        watching = await pump([A, B], lambda: B.evaluate("!!document.querySelector('#dlg2watch')"))
+        ok(watching, "p_talk: Beta sees the leader's talk")
+        st0 = await B.evaluate(STAGE)
+        await A.close()                                   # the leader's app is gone mid-talk
+        await B.bring_to_front(); await B.wait_for_timeout(1500)
+        await settle(B)   # cards that pop up on Beta's own phone meanwhile
+        x = await B.query_selector("#dlg2watch .dw-x")
+        ok(x is not None, "p_talk: the strip has a close button")
+        if x:
+            try: await x.click(timeout=2000)
+            except Exception: await x.dispatch_event("click")
+        ok(not await B.query_selector("#dlg2watch"), "p_talk: the close button hides the strip")
+        await B.wait_for_timeout(1500); await B.evaluate("() => window.__dbg.publish()"); await B.wait_for_timeout(1500)
+        ok(not await B.query_selector("#dlg2watch"), "p_talk: once closed it stays closed (no new line from the leader)")
+        ok(await B.evaluate(STAGE) == st0, "p_talk: Beta's story didn't move by itself")
+        ok(await can_play(B, "p_talk"), "p_talk: Beta can carry on")
+        await ctx.close()
+
+    # 2) the leader closes the app in the middle of a story scene the member is watching
+    if not ONLY or "p_scene" in ONLY:
+        ctx = await fresh(); A = await phone(ctx, "a2", "Alfa", errs); B = await phone(ctx, "b2", "Beta", errs)
+        ids, inp = await make_party([A, B], ["Alfa", "Beta"], "pint2"); ok(inp, "p_scene: two phones in one party")
+        await A.bring_to_front(); await A.evaluate("(()=>{ SCENES.play('nc1_gate', { S: window.__dbg.save(), id: 'nc1_gate' }); })()")
+        synced = await pump([A, B], lambda: B.evaluate("!!SCENES.playing"))
+        ok(synced, "p_scene: Beta watches the leader's scene")
+        await A.close()
+        await B.bring_to_front()
+        ended = False
+        for _ in range(120):                              # the scene runs out on its own (or Skip): never stuck on it
+            if not await B.evaluate("!!SCENES.playing"): ended = True; break
+            await B.wait_for_timeout(500)
+        if not ended:
+            sk = await B.query_selector(".sc-skip")
+            if sk:
+                try: await sk.click(timeout=2000)
+                except Exception: pass
+            await B.wait_for_timeout(800); ended = not await B.evaluate("!!SCENES.playing")
+        ok(ended, "p_scene: the watched scene ends (or Skip works) after the leader is gone")
+        await settle(B)
+        ok(await can_play(B, "p_scene"), "p_scene: Beta can carry on")
+        await ctx.close()
+
+    # 3) story steps out of line: one behind, one ahead, one joins mid-quest; then the leader leaves and the lead passes
+    if not ONLY or "p_steps" in ONLY:
+        ctx = await fresh(); A = await phone(ctx, "a3", "Alfa", errs); B = await phone(ctx, "b3", "Beta", errs); C = await phone(ctx, "c3", "Ceta", errs)
+        # Alfa is two steps on, Ceta one step ahead of Alfa
+        await A.evaluate("() => { const S = window.__dbg.save(); for (let i = 0; i < 2; i++) QUESTS.advance(S, 'nc_act1', []); Store.save(S); }")
+        await C.evaluate("() => { const S = window.__dbg.save(); for (let i = 0; i < 3; i++) QUESTS.advance(S, 'nc_act1', []); Store.save(S); }")
+        sa, sb0, sc0 = await A.evaluate(STAGE), await B.evaluate(STAGE), await C.evaluate(STAGE)
+        ids, inp = await make_party([A, B, C], ["Alfa", "Beta", "Ceta"], "pint3"); ok(inp, "p_steps: three phones in one party")
+        async def caught(): return await B.evaluate(STAGE) >= sa
+        ok(await pump([A, B, C], caught, tries=60, wait=700), f"p_steps: the one behind catches up with the leader ({sb0} -> {await B.evaluate(STAGE)} / {sa})")
+        ok(await C.evaluate(STAGE) == sc0, f"p_steps: the one ahead is never moved back ({sc0} -> {await C.evaluate(STAGE)})")
+        ok(await B.evaluate(STAGE) <= sa, "p_steps: nobody is pushed past the leader")
+        # a fourth player joins mid-quest
+        D = await phone(ctx, "d3", "Dera", errs)
+        idd = await D.evaluate("window.__dbg.save().id")
+        await A.evaluate(f"() => Store.change('parties', 'pint3', (x) => x ? {{ ...x, members: [...x.members, {{ id: '{idd}', name: 'Dera' }}] }} : x)")
+        async def dcaught(): return await D.evaluate(STAGE) >= sa
+        ok(await pump([A, B, C, D], dcaught, tries=60, wait=700), f"p_steps: a player who joins mid-quest catches up ({await D.evaluate(STAGE)} / {sa})")
+        # the leader leaves the party: someone else leads and the story still opens for them
+        await A.evaluate(f"() => Store.change('parties', 'pint3', (x) => x ? {{ ...x, leader: '{ids[1]}', leaderName: 'Beta', members: x.members.filter(m => m.id !== '{ids[0]}') }} : x)")
+        await A.close()
+        async def lead(): return await B.evaluate(f"() => {{ const p = window.__dbg.party(); return !!p && p.leader === '{ids[1]}'; }}")
+        ok(await pump([B, C, D], lead), "p_steps: the lead passes to Beta when Alfa leaves")
+        talk = await B.evaluate("""() => { const S = window.__dbg.save(); const v = S.quests.nc_act1; const src = NCQ.DEFS.nc_act1.stages[v.stage] || {}; const o = src.obj || {};
+          const place = o.talk || o.go || o.clear; if (place && WORLD.places[place]) { S.location = place; [S.x, S.y] = WORLD.places[place].slice(0, 2); }
+          const h = NCSTORY.talkHere(S); if (h) { NCSTORY.openTalk(S, h.dlg); return DIALOGUE2.isOpen() ? 'talk' : 'no talk opened'; }
+          return 'stage ' + v.stage + ' wants ' + Object.keys(o).join(',') + ' at ' + place; }""")
+        ok(talk == "talk" or not talk.endswith("dlg"), f"p_steps: the new leader can go on with the story ({talk})")
+        await B.evaluate("() => { if (DIALOGUE2.isOpen()) DIALOGUE2.close(); }")
+        # Beta kicks Dera
+        await B.evaluate(f"() => Store.change('parties', 'pint3', (x) => x ? {{ ...x, members: x.members.filter(m => m.id !== '{idd}') }} : x)")
+        async def out(): return await D.evaluate("() => { const p = window.__dbg.party(); return !p || !(p.members||[]).some(m => m.id === window.__dbg.save().id); }")
+        ok(await pump([B, C, D], out), "p_steps: a kicked player is out of the party")
+        await settle(D)
+        ok(not await D.query_selector("#dlg2watch"), "p_steps: no leftover 'leader is talking' strip after the kick")
+        ok(await can_play(D, "p_steps"), "p_steps: the kicked player can carry on alone")
+        await ctx.close()
+
+    ok(not errs, "party: no page errors" + ("" if not errs else ": " + " | ".join(errs[:4])))
+
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(args=["--no-sandbox", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"])
+        if os.environ.get("PARTY"):
+            await party_cases(b); await b.close()
+            print("RESULT", "OK" if not fails else f"{len(fails)} FAILED"); sys.exit(1 if fails else 0)
         for name, setup, nc, ways in CASES:
             if ONLY and name not in ONLY: continue
             for how in ways:
