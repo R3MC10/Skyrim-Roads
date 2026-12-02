@@ -203,7 +203,7 @@ const DIALOGUE2 = (() => {
         <div class="dlg2-hero">${portrait("hero")}${comp}</div></div>
       <div class="dlg2-box"><div class="dlg2-hist">${hist}</div>
         ${cur.rolling ? `<div class="dlg2-dice"><span>${cur.rolling}</span></div>` : ""}
-        <div class="dlg2-opts">${cur.watch ? `<div class="dl dl-note">${esc(T("Your leader does the talking."))}</div>` : opts.map((o) => `<button class="dlg2-o${o.comp ? " c" : ""}" data-o="${o.i}">${o.check ? `<span class="chk">[${esc(T(o.check.skill))} ${o.check.pct}%]</span> ` : ""}${esc(o.text)}</button>`).join("")}
+        <div class="dlg2-opts">${cur.watch ? `<div class="dl dl-note">${esc(T("Your leader does the talking."))}</div>` : opts.map((o) => `<button class="dlg2-o${o.comp ? " c" : ""}" data-o="${o.i}">${o.check ? `<span class="chk">[${esc(T(o.check.skill))} ${o.check.pct}%]</span> ` : ""}${esc(o.check ? String(o.text).replace(/^\s*\[[^\]]*\]\s*/, "") : o.text)}</button>`).join("")}
           ${cur.sess.ended || cur.watch || !opts.length ? `<button class="dlg2-o end" data-x="1">${esc(T("Leave"))}</button>` : ""}</div></div>`;
   }
   function onClick(ev) {
