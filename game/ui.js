@@ -444,7 +444,6 @@
       ${typeof BUGREPORT !== "undefined" ? BUGREPORT.settingsHTML() : ""}${typeof BUGBTN !== "undefined" ? BUGBTN.settingsHTML(seg) : ""}
       ${typeof GATHER2 !== "undefined" ? GATHER2.settingsHTML(seg, S) : ""}
       <h3>Crafting</h3><div class="setrow"><span>When you craft</span>${seg("craftGame", [[true, "Mini-games"], [false, "Quick craft"]], getPref("craftGame", true))}</div>${typeof LOCKGAME !== "undefined" ? `<div class="setrow"><span>When you pick a lock</span>${seg("lockGame", [[true, "Mini-game"], [false, "Quick pick"]], getPref("lockGame", true))}</div>` : ""}
-      ${S && typeof WFX !== "undefined" ? `<h3>Survival</h3><div class="setrow"><span>Cold meter</span>${seg("survival", [[true, "On (gentle)"], [false, "Off"]], S.survival !== false)}</div>` : ""}
       <h3>Map</h3><div class="setrow"><span>Map opens</span>${seg("zoomFar", [[false, "Close up"], [true, "All Skyrim"]], getPref("zoomFar", false))}</div>${typeof PCMAP !== "undefined" ? PCMAP.settingsHTML(seg) : ""}
       ${APP ? `<h3>Phone</h3><div class="setrow"><span>Notifications</span>${seg("notify", [[true, "On"], [false, "Off"]], getPref("notify", true))}</div>${typeof REMIND !== "undefined" ? REMIND.settingsHTML(seg) : ""}
       <p class="mute" style="font-size:13px">Updates download and install by themselves, at a quiet moment (never mid-fight, in a dungeon or a trade).</p>` : ""}`;
@@ -471,7 +470,6 @@
     if (typeof FASTQOL !== "undefined" && FASTQOL.pref(k, b.dataset.v)) { SOUND.fx("click"); return true; }   // replay speed, carry on after road events
     if (typeof DIFF !== "undefined" && DIFF.pref(k, b.dataset.v, S)) { SOUND.fx("click"); if (S) persist(gameStarted); return true; }   // Fights → Difficulty (difficulty.js)
     if (typeof GATHER2 !== "undefined" && GATHER2.prefTap(k, v, S)) { SOUND.fx("click"); if (S) persist(); return true; }   // Gathering → mini-games, pick as you pass (gather2.js)
-    if (k === "survival") { if (S) { S.survival = v; if (!v) S.coldV = 0; persist(); try { renderPanel(true); } catch { /* title */ } } SOUND.fx("click"); return true; }
     if (typeof PAINTEDMAP !== "undefined" && PAINTEDMAP.pref(k, b.dataset.v)) { SOUND.fx("click"); if (S) { try { renderPanel(true); } catch { /* title screen */ } } return true; }   // Graphics → Roads on the map (paintedmap.js)
     if (typeof LOCINTRO !== "undefined" && LOCINTRO.pref(k, b.dataset.v)) { SOUND.fx("click"); return true; }
     if (typeof DIORAMA !== "undefined" && DIORAMA.pref(k, b.dataset.v)) { SOUND.fx("click"); return true; }   // Look → Road view: Diorama / Classic (diorama.js)   // Look → Location introductions (locintro.js)
@@ -851,6 +849,7 @@
     if (typeof NCEND !== "undefined") NCEND.mount({ S: () => S, persist, toast, showMessage, showFightResult, openModal, closeModal, postNews, party: () => party, enterDungeon: () => { selected = null; renderPicked(); dunNote = null; persist(true); renderDungeon(); } });   // the endgame: realm runs, ancient dragons, seasonal villains (nc_endgame.js; new campaign, hidden)
     if (typeof NCREM !== "undefined") NCREM.mount({ S: () => S, persist, toast, showMessage, openModal, closeModal });   // the Remembering + legend picks (nc_remember.js, nc_legend.js; new campaign, hidden)
     if (typeof SIDEUI !== "undefined") SIDEUI.mount({ S: () => S, persist, toast, showMessage, openModal, closeModal, render: () => renderPanel(true), party: () => party, click: onPanelClick });   // pick a side: letters, recruiters, the Faction tab (sideui.js)
+    if (typeof SURV !== "undefined") SURV.mount({ S: () => S, party: () => party, cardOf });   // shared camps and meals (survival.js)
     if (typeof AFFL !== "undefined") AFFL.mount({ S: () => S, party: () => party, cardOf });   // afflictions: party mates (afflictions.js)
     if (typeof DWEMER !== "undefined") DWEMER.mount({ S: () => S, persist, toast, showMessage, renderPanel });   // the lexicon and valve puzzles (dwemer.js)
     if (typeof TREASURE !== "undefined") TREASURE.mount({ S: () => S, persist, toast, showMessage, renderPanel, openModal, closeModal, party: () => party, Store: typeof Store !== "undefined" ? Store : null, splitGold: (g, w) => (ppUI && ppUI.splitGold ? ppUI.splitGold(g, w) : null), enterDungeon: () => { selected = null; renderPicked(); dunNote = null; renderDungeon(); } });   // treasure maps and relics (treasure.js)
@@ -1091,6 +1090,7 @@
     if (S.remake) remakeCheck();   // [remake] once per old hero
     if (typeof LIVING !== "undefined") { const lm = LIVING.tick(S, t); if (lm) { toast(lm); bump(); } }   // deeds remembered, whispers come true, the party leader's world (livingworld.js)
     if (typeof IMM !== "undefined") { IMM.tick(S); if (S.lastSeen && t - S.lastSeen > 3600 && !S.trip?.status) IMM.loading("Welcome back to Skyrim"); S.lastSeen = t; }
+    if (typeof SURV !== "undefined") { const sm = SURV.tick(S, t); if (sm) { toast(sm); persist(); } }   // warmth, food, drink, rest (survival.js)
     if (typeof FIGHTWARM !== "undefined") FIGHTWARM.tick(S);   // [fightwarm] get the next fight's pictures and figures ready in idle time
     if (S.trip?.status === "travel") {
       const wasFollow = !!S.trip.follow && party?.leader !== S.id;   // following the party leader (arrivearea.js)
@@ -2115,7 +2115,7 @@
     if (it.slot === "potion") acts.push(`<button class="btn pri" data-act="drinkrow" data-id="${r.id}">Drink</button>`);
     if (it.slot === "poison") acts.push(`<button class="btn pri" data-act="poison" data-id="${r.id}">Coat weapon</button>`);
     if (it.slot === "ingredient") acts.push(`<button class="btn" data-act="eat" data-id="${r.id}">Eat</button>`);
-    if (it.slot === "food" && r.item !== "fishing_rod") acts.push(`<button class="btn pri" data-act="eatfood" data-id="${r.id}">Eat${it.dish ? "" : " (raw)"}</button>`);
+    if (it.slot === "food" && r.item !== "fishing_rod") acts.push(`<button class="btn pri" data-act="eatfood" data-id="${r.id}">${it.drink ? "Drink" : `Eat${it.dish || it.ready ? "" : " (raw)"}`}</button>`);
     if (it.dish) lines.push(`${it.desc}. A new meal replaces the last one's effect.`);
     if (it.enchant || it.staff) acts.push(...gems.map((g) => `<button class="btn" data-act="recharge" data-id="${r.id}" data-gem="${g.id}">Recharge (${esc(D.ITEMS[g.item].name.split(" (")[0])})</button>`));
     if (canShop && G.freeQty(S, r.id) > 0) acts.push(`<button class="btn" data-act="sell" data-id="${r.id}">Sell · ${G.sellPrice(S, r)} gold</button>`);   // worn gear is never sold
@@ -2759,8 +2759,8 @@
     if (S.trip?.status === "travel" || S.trip?.status === "encounter" || S.dungeon) return "";
     const lit = COOK.campLit(S), water = COOK.waterNear(livePos());
     return `<div class="panel"><h2>Camp</h2>
-      ${lit ? `<p class="sub">Your fire crackles. ${Math.ceil((S.camp.until - G.now()) / 60)} minutes of warmth left.</p>${cookList()}` : `<div class="item"><div class="t">\uE104 Make a campfire<span>Uses 1 Firewood · lets you cook here for ${COOK.CAMP_MIN} minutes</span></div><button class="btn sm" data-act="camp">Light</button></div>`}
-      ${water ? fishCard() : ""}${huntCard()}</div>`;
+      ${!lit && typeof SURV !== "undefined" && SURV.partyFire(S) ? cookList() : ""}${lit ? `<p class="sub">Your fire crackles. ${Math.ceil((S.camp.until - G.now()) / 60)} minutes of warmth left.</p>${cookList()}` : `<div class="item"><div class="t">\uE104 Make a campfire<span>Uses 1 Firewood · lets you cook here for ${COOK.CAMP_MIN} minutes</span></div><button class="btn sm" data-act="camp">Light</button></div>`}
+      ${typeof SURV !== "undefined" ? SURV.campHTML(S) : ""}${water ? fishCard() : ""}${huntCard()}</div>`;
   }
   /* fishing.js: cast, wait for the bite, reel with the tension meter */
   function openFishing() {
@@ -4365,7 +4365,9 @@
       case "huntgo": GUIDE.mark?.(S, "hunt"); openHunt(); break;
       case "huntroad": openHunt(true); break;
       case "cook": GUIDE.mark(S, "cook"); say(COOK.cook(S, b.dataset.id)); SOUND.fx("potion"); break;
-      case "camp": say(COOK.makeCamp(S)); break;
+      case "camp": say(COOK.makeCamp(S)); publishCard(); break;
+      case "survinfo": openModal(SURV.infoHTML(S)); break;
+      case "surv": { const m = SURV.act(S, b.dataset.k); persist(); publishCard(); if (m) toast(m); if ($("#modal") && $("#modal .svsheet")) openModal(SURV.infoHTML(S)); renderPanel(true); break; }
       case "eatfood": say(COOK.eatFood(S, +b.dataset.id)); if ($("#sky")) renderMenu(); break;
       case "giftgold": sendGift("gold", +b.dataset.id); break;
       case "giftitem": sendGift("item", +b.dataset.id); break;

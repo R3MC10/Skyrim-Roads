@@ -29,7 +29,7 @@ async def main():
         try:
             ctx = await b.new_context(viewport={"width": 412, "height": 915}, has_touch=True)
             pg = await ctx.new_page(); errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
-            await pg.goto(f"http://localhost:{PORT}/index.html?net=bc&nosamples&p=tleak"); await pg.wait_for_timeout(3000)
+            await pg.goto(f"http://localhost:{PORT}/index.html?net=bc&nosamples&released&p=tleak"); await pg.wait_for_timeout(3000)
             await pg.click(".press"); await pg.wait_for_timeout(600); await pg.click(".mi[data-t=new]"); await pg.wait_for_timeout(3000)
             if await pg.query_selector("#ixcold .sc-skip"): await pg.click("#ixcold .sc-skip")
             await pg.wait_for_selector("[data-preset]", timeout=20000); await pg.click("[data-preset]"); await pg.wait_for_timeout(800)
@@ -59,7 +59,7 @@ async def main():
             await ctx.close()
             # the tests' own page still has the fixtures
             ctx = await b.new_context(viewport={"width": 412, "height": 915}); pg = await ctx.new_page()
-            await pg.goto(f"http://localhost:{PORT}/index.html?net=bc&p=tleak2"); await pg.wait_for_timeout(3000)
+            await pg.goto(f"http://localhost:{PORT}/index.html?net=bc&released&p=tleak2"); await pg.wait_for_timeout(3000)
             g = await pg.evaluate(GONE)
             ok(g["comps"] == 3 and g["trinkets"] >= 12 and g["demo"], f"the test server still gives tests their samples: {g}")
             await ctx.close()

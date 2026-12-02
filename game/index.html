@@ -6442,6 +6442,26 @@ body:has(.ncside) #side::after{content:"";display:block;height:calc(130px + env(
 .cgpre{position:relative}
 .cgpre .cgpf{float:left;width:40px;height:40px;margin:0 8px 0 0;border-radius:50%;overflow:hidden;border:1px solid rgba(214,190,130,.45);background:#1a140e}
 .cgpre .cgpf .bustslot,.cgpre .cgpf img,.cgpre .cgpf svg,.cgpre .cgpf canvas{width:40px;height:40px;display:block;object-fit:cover}
+
+/* survival.js: the warmth / food / drink / rest strip (SkyUI-style thin meters) and its sheet */
+.svhud{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;width:100%;margin:0 0 10px;padding:5px 9px;border:1px solid rgba(200,190,160,.28);border-radius:6px;background:rgba(10,12,16,.72);color:#e4dccb;font:inherit;font-size:.72rem;text-align:left;cursor:pointer}
+.svc{flex:1 1 0;min-width:58px;display:flex;flex-direction:column;gap:2px}
+.svc b{font-weight:600;letter-spacing:.04em;text-transform:uppercase;font-size:.62rem;opacity:.8}
+.svc i,.svrow i{display:block;height:3px;background:rgba(255,255,255,.12);border-radius:2px;overflow:hidden}
+.svc u,.svrow u{display:block;height:100%;background:linear-gradient(90deg,#c9b98f,#f2ead6);text-decoration:none;transition:width .4s}
+.svc em{font-style:normal;font-size:.62rem;opacity:.7}
+.svc.low u,.svrow.low u{background:linear-gradient(90deg,#c98a3a,#f0c070)}
+.svc.bad u,.svrow.bad u{background:linear-gradient(90deg,#a83a2a,#e07050)}
+.svc.low em,.svc.bad em{opacity:1;color:#f0c070}
+.svchip{padding:1px 6px;border-radius:9px;font-size:.62rem;border:1px solid rgba(255,255,255,.25)}
+.svchip.wet{color:#9cc8ee;border-color:rgba(140,190,235,.5)}
+.svchip.hot{color:#f0a070;border-color:rgba(235,150,110,.5)}
+.svsheet .svrow{display:grid;grid-template-columns:5.5em 1fr auto;align-items:center;gap:8px;margin:8px 0}
+.svsheet .svrow i{height:5px}
+.svsheet .svrow .sub{grid-column:1/-1;margin:0}
+.svsheet .svwarm{margin:12px 0 0;display:flex;justify-content:space-between}
+.svsheet .svfx{margin:10px 0;color:#f0c070;font-size:.85rem}
+.svsheet .svacts{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
 </style>
 <script src="gameicons.js"></script>
 <script src="vrand.js"></script>
@@ -6509,6 +6529,7 @@ body:has(.ncside) #side::after{content:"";display:block;height:calc(130px + env(
 <script src="bounty.js"></script>
 <script src="visits.js"></script>
 <script src="cooking.js"></script>
+<script src="survival.js"></script>
 <script src="arena.js"></script>
 <script src="achievements.js"></script>
 <script src="clans.js"></script>
@@ -6865,6 +6886,7 @@ body:has(.ncside) #side::after{content:"";display:block;height:calc(130px + env(
 <script src="i18n_netsync.js"></script>
 <script src="i18n_fightsync.js"></script>
 <script src="i18n_npctasks.js"></script>
+<script src="i18n_survival.js"></script>
 <script src="i18n_perfload.js"></script>
 <script src="i18n_netfix.js"></script>
 <script src="i18n_pcmap.js"></script>

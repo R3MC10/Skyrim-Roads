@@ -41,7 +41,10 @@ const server = http.createServer((req, res) => {
         const loc = `if(!/[?&]locscene/.test(location.search)){const g=Storage.prototype.getItem;Storage.prototype.getItem=function(k){const v=g.call(this,k);return v==null&&/^ux_locmode_/.test(k)?"list":v};}`;
         // …and plays the touch mini-games (the tests press their keys/taps), unless a test asks for Auto/PC with ?mgauto.
         const mg = `if(!/[?&]mgauto/.test(location.search)){const p=JSON.parse(localStorage.getItem("rotn_prefs")||"{}");if(!p.tbGamesCtl){p.tbGamesCtl="phone";localStorage.setItem("rotn_prefs",JSON.stringify(p));}}`;
-        const inj = `<script>try{${loc}${mg}${flk}}catch(e){}</script>`;
+        // The new campaign is RELEASED (release_build.js), so a real player has it on. Older screen tests were written for the
+        // classic game: they run with the campaign off unless they ask for it (?nc2=1, ?released, or set rotn_nc2 themselves).
+        const nc2 = `if(/[?&](nc2=1|released)/.test(location.search)){if(localStorage.getItem("rotn_nc2_t")){localStorage.removeItem("rotn_nc2");localStorage.removeItem("rotn_nc2_t");}}else if(localStorage.getItem("rotn_nc2")==null){localStorage.setItem("rotn_nc2","0");localStorage.setItem("rotn_nc2_t","1");}`;
+        const inj = `<script>try{${nc2}${loc}${mg}${flk}}catch(e){}</script>`;
         // …and gets the test-only samples (testsamples.js: sample companions, trinkets, the demo scene) that tests use
         // as fixtures; players never load that file. ?nosamples (or NOSAMPLES=1) shows the page exactly as players get it.
         const smp = process.env.NOSAMPLES || /[?&]nosamples/.test(req.url) ? "" : '<script src="testsamples.js"></script>';
