@@ -51,13 +51,76 @@ const BUGBTN = (() => {
     try { const t = document.getElementById("tabs"); if (t && !t.classList.contains("hide")) { const r = t.getBoundingClientRect(); if (r.height && r.top > vh() / 2) bottom = Math.min(bottom, r.top - 10); } } catch (e) { /* no tab bar */ }
     return { top, bottom: Math.max(top + SIZE, bottom - SIZE) };
   }
+  /* [fixes1] keep clear of what's on the screen: the button sat over headings ("Market" on the Area screen) and the map's
+     place cards. What a spot covers: buttons/links/inputs/headings cost a lot, list rows and cards a little. Checked with
+     elementsFromPoint at 5 points of the button's box (no layout reads of the page itself). */
+  const HARD = "button,a[href],input,select,textarea,[data-act],[role=button],[role=tab],h1,h2,h3,h4,.chip,.tab";
+  const SOFT = ".item,.card,.pcard,.placecard,.panel>p,.sub,.num,.t";
+  function covers(x, y) {
+    if (typeof document.elementsFromPoint !== "function") return 0;
+    let cost = 0;
+    const m = 3, pts = [[x + SIZE / 2, y + SIZE / 2], [x + m, y + m], [x + SIZE - m, y + m], [x + m, y + SIZE - m], [x + SIZE - m, y + SIZE - m]];
+    for (const [px, py] of pts) {
+      let hit = 0;
+      for (const n of document.elementsFromPoint(px, py)) {
+        if (n === el || (el && el.contains(n)) || n === menu || n === document.body || n === document.documentElement) continue;
+        if (n.closest?.("#bugbtn,#bugbtnmenu")) continue;
+        if (n.closest?.(HARD)) { hit = 10; break; }
+        if (!hit && n.closest?.(SOFT)) hit = 1;
+      }
+      cost += hit;
+    }
+    return cost;
+  }
+  let shownY = null;
+  function spot(side, want, b, hardOnly) {
+    const x = side === "l" ? EDGE : vw() - EDGE - SIZE;
+    let best = null;
+    for (let k = 0; k < 48; k++) {
+      const off = (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 12;
+      const y = want + off;
+      if (y < b.top || y > b.bottom) { if (Math.abs(off) > b.bottom - b.top) break; continue; }
+      let c = covers(x, y); if (hardOnly && c < 10) c = 0;
+      const score = c * 100 + Math.abs(off);
+      if (!best || score < best.score) best = { y, c, score };
+      if (c === 0) break;   // nearest free spot to where it should be
+    }
+    return best;
+  }
   function place() {
     if (!el) return;
-    const b = band(), y = Math.round(b.top + cur.y * (b.bottom - b.top));
+    const b = band(), want = Math.round(b.top + cur.y * (b.bottom - b.top));
+    let side = cur.side, y = want;
+    if (HAS_DOM && !drag && !el.classList.contains("bbhide")) {
+      const prevPE = el.style.pointerEvents; el.style.pointerEvents = "none";
+      try {
+        const xOf = (sd) => (sd === "r" ? vw() - EDGE - SIZE : EDGE);
+        const cost = (sd, yy) => { const c = covers(xOf(sd), yy); return cur.moved && c < 10 ? 0 : c; };
+        const nowSide = el.classList.contains("bbr") ? "r" : "l";
+        if (popupOpen()) { if (shownY != null) { side = nowSide; y = shownY; } throw 0; }   // a popup covers the page: nothing to judge
+        if (cost(side, want) === 0) throw 0;                                                  // where it belongs is clear
+        if (shownY != null && Math.abs(shownY - want) <= 120 && (!cur.moved || nowSide === side) && cost(nowSide, shownY) === 0) { side = nowSide; y = shownY; throw 0; }   // still clear where it is
+        /* a spot the player chose only moves off a button; the default one keeps clear of headings and cards too */
+        const s1 = spot(side, want, b, cur.moved);
+        if (s1) y = s1.y;
+        if (!cur.moved && s1 && s1.c >= 10) { const s2 = spot(side === "l" ? "r" : "l", want, b, false); if (s2 && s2.c < s1.c) { side = side === "l" ? "r" : "l"; y = s2.y; } }
+      } catch (e) { /* keep the saved spot (or the still-clear one) */ }
+      el.style.pointerEvents = prevPE;
+    }
+    shownY = y;
     el.style.top = y + "px";
-    el.style.left = cur.side === "l" ? EDGE + "px" : "";
-    el.style.right = cur.side === "r" ? EDGE + "px" : "";
-    el.classList.toggle("bbr", cur.side === "r");
+    el.style.left = side === "l" ? EDGE + "px" : "";
+    el.style.right = side === "r" ? EDGE + "px" : "";
+    el.classList.toggle("bbr", side === "r");
+  }
+  /* screens change without a resize: look again a moment after the page settles (debounced, no loop) */
+  let relookT = 0, relookFirst = 0;
+  function relook() {
+    const now = Date.now();
+    if (!relookFirst) relookFirst = now;
+    clearTimeout(relookT);
+    const wait = now - relookFirst > 1500 ? 0 : 350;   // a page that keeps changing still gets looked at every ~1.5 s
+    relookT = setTimeout(() => { relookFirst = 0; if (el && !drag && !menu) place(); }, wait);
   }
   function build() {
     if (!HAS_DOM || el || !document.body) return;
@@ -95,6 +158,9 @@ const BUGBTN = (() => {
     if (mo || typeof MutationObserver === "undefined" || !document.body) return;
     mo = new MutationObserver(() => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; syncCover(); }); });
     mo.observe(document.body, { childList: true });
+    /* [fixes1] a new screen (any part of the page swapped) → find a clear spot again */
+    const mo2 = new MutationObserver((recs) => { for (const r of recs) if (r.target !== el && !(el && el.contains(r.target)) && r.target !== menu) { relook(); return; } });
+    mo2.observe(document.body, { childList: true, subtree: true });
   }
 
   // ---------------------------------------------------------------- tap, drag, hold
@@ -194,6 +260,6 @@ const BUGBTN = (() => {
     addEventListener("storage", (e) => { if (e.key === KEY) { cur = read(); show(); place(); } });
   }
   return { KEY, read, settingsHTML, pref, setHidden, hidden, openReport, reset, place, popupOpen,
-    _state: () => ({ ...cur }), _reload() { cur = read(); show(); place(); } };
+    _state: () => ({ ...cur, shownY }), _covers: covers, _reload() { cur = read(); show(); place(); } };
 })();
 if (typeof module !== "undefined") module.exports = BUGBTN;

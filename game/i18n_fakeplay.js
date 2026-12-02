@@ -41,5 +41,11 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     "Say hello, trade with them, ask them to travel with you, or answer when someone calls for help in chat. They remember how you treated them.": "Przywitaj się, pohandluj, zaproś ich do wspólnej drogi albo odpowiedz, gdy ktoś woła o pomoc na czacie. Pamiętają, jak ich traktowałeś.",
     "Watch out for outlaws on the roads: they don't kill, but they take a cut. Beat them later to win it back (it shows in the Journal).": "Uważaj na wyjętych spod prawa na drogach: nie zabijają, ale biorą swoje. Pokonaj ich później, żeby to odzyskać (widać to w Dzienniku).",
   };
+  // the Travellers list (ui.js): distance and small labels
+  Object.assign(WORDS, { "Help with the troll": "Pomóż z trollem", "Help find the ring": "Pomóż znaleźć pierścień", "Walk with them": "Odprowadź ich", "Help with the wolves": "Pomóż z wilkami", "Accept the duel": "Przyjmij pojedynek", "Skeever nest": "Gniazdo szczurów", here: "tutaj", nearby: "w pobliżu", "＋ Friend": "＋ Znajomy", offline: "poza grą", "with you": "z tobą" });
   Object.assign(I18N_EXTRA.words, WORDS);
+  const dur = (x) => x.replace(/under a minute/, "niecała minuta");
+  I18N_EXTRA.pat.push(
+    [/^~(under a minute|\d+ min|\d+ h \d+ min) away$/, (m) => `~${dur(m[1])} stąd`],
+    [/^about (under a minute|\d+ min|\d+ h \d+ min) away$/, (m) => `około ${dur(m[1])} stąd`]);
 })();

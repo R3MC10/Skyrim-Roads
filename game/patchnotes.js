@@ -3,6 +3,11 @@
    one-time "What's new" popup keys on. */
 const PATCHNOTES = (() => {
   const LIST = [
+    { id: "b425-fixes1", build: 425, date: "2 Dec 2026", title: "Small fixes", items: [
+      "The bug report button now finds a clear spot on each screen, so it no longer sits on headings, place cards or buttons. If you dragged it somewhere yourself, it only moves when it would cover a button.",
+      "In Polish, the Travellers list shows how far people are in Polish too, and the help buttons for travellers' requests are translated.",
+      "Krev the Skinner, the first bandit chief, is a bit tougher now: a real fight, still very winnable.",
+    ] },
     { id: "b424-qanewplayer", build: 424, date: "1 Dec 2026", title: "Smoother first hour", items: [
       "The tutorial's travel time now matches the road band, and losing to the first bandit says so plainly.",
       "Enemies fight in the style their card shows (an archer shoots, a mage casts).",

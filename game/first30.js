@@ -20,7 +20,7 @@ const FIRST30 = (() => {
   /* quest foes, tuned with tests/test_first30.js (every race wins, nobody is one-shot either way) */
   const FOE = (name, health, damage, tags, extra = {}) => ({ name, health, damage, tags, level: 1, danger: "medium", gold: [0, 0], text: "", qboss: tags.includes("elite"), ...extra });
   const LOOKOUT = FOE("Bandit lookout", 85, 6, ["humanoid"], { teach: "windup", noGroup: true, text: "A bandit is shaking down the mill workers." });
-  const CHIEF = FOE("Krev the Skinner", 85, 12, ["humanoid", "elite"], { arch: "brute", archLabel: "brute", noGroup: true, text: "\"Whiterun sends a pup?\" The bandit chief hefts a heavy axe." });
+  const CHIEF = FOE("Krev the Skinner", 100, 12, ["humanoid", "elite"], { arch: "brute", archLabel: "brute", noGroup: true, text: "\"Whiterun sends a pup?\" The bandit chief hefts a heavy axe." });
   const chestArmor = (s) => { try { const r = G.equipment(s).chest; return r ? (D.ITEMS[r.item]?.armor || 0) : 0; } catch { return 0; } };
   const owns = (s, item) => (s.inv || []).some((r) => r.item === item);
   const FIGHT_SKILLS = ["One-Handed", "Two-Handed", "Archery", "Destruction", "Block"];

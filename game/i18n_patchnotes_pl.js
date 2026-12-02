@@ -7,6 +7,11 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b425-fixes1": ["Drobne poprawki",
+      "Przycisk zgłaszania błędów sam znajduje teraz wolne miejsce na każdym ekranie, więc nie zasłania nagłówków, kart miejsc ani przycisków. Jeśli sam go gdzieś przeciągnąłeś, przesunie się tylko wtedy, gdy zakrywałby przycisk.",
+      "Po polsku lista Podróżnych pokazuje odległość też po polsku, a przyciski próśb podróżnych są przetłumaczone.",
+      "Krev Obdzieracz, pierwszy herszt bandytów, jest teraz trochę twardszy: prawdziwa walka, ale wciąż do wygrania.",
+    ],
     "b424-qanewplayer": ["Płynniejsza pierwsza godzina",
       "Czas podróży w samouczku zgadza się teraz z paskiem drogi, a przegrana z pierwszym bandytą mówi to wprost.",
       "Wrogowie walczą tak, jak pokazuje ich karta (łucznik strzela, mag rzuca czary).",
