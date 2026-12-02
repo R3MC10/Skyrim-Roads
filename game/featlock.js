@@ -152,7 +152,7 @@ const FEATLOCK = (() => {
       const fresh = held.filter((h) => !s.flk.seen[h.id]);
       for (const h of fresh) { s.flk.seen[h.id] = 1; for (const [k, fn] of subs.slice()) if (k === "*" || k === h.id) { try { fn({ s, id: h.id, name: h.name, why: h.why }); } catch { /* never breaks play */ } } }
       if (!fresh.length) return true;
-      const tr = (x) => { try { return typeof I18N !== "undefined" && I18N.t ? I18N.t(x) : x; } catch { return x; } };
+      const tr = (x) => { try { return typeof I18N !== "undefined" && I18N.tr ? I18N.tr(x) : x; } catch { return x; } };
       setTimeout(() => {
         try {
           if (typeof REWARDS !== "undefined" && REWARDS.push) REWARDS.push({ kind: "unlock", key: "fl:batch:" + fresh.map((h) => h.id).join("+"), kicker: "New",

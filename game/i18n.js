@@ -236,6 +236,8 @@ const I18N = (() => {
   function sentence(s, d = 0) {
     const ex = ST.ex[s] ?? PL[s];
     if (ex != null) return ex;
+    { const ic0 = d < 3 && s.match(/^([^\p{L}\p{N}\s"“„«(]{1,4}\s+)(.+)$/su);   // [firsthour] "✓ Trouble at the Mill": an icon + a known title wins over loose story patterns
+      if (ic0) { const ex0 = ST.ex[ic0[2]] ?? PL[ic0[2]]; if (ex0 != null) return ic0[1] + ex0; } }
     for (const p of storyPats()) {
       if (p.lead && !s.startsWith(p.lead)) continue;
       const m = s.match(p.re); if (!m) continue;
