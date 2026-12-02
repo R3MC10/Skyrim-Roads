@@ -149,7 +149,7 @@ async def run(p, vw, vh, lang="en"):
             await shot(pg, tag, "remember")
             if await pg.evaluate("!!document.querySelector('#ncrem [data-ncr=restore]')"):
                 await pg.evaluate("document.querySelector('#ncrem [data-ncr=restore]').click()"); await pg.wait_for_timeout(500)
-                await shot(pg, tag, "restoregame")
+                await shot(pg, tag, "restoregame", "#modal" if await pg.evaluate("!!document.querySelector('#modal')") else None)
             await pg.evaluate("(()=>{ const S=window.__dbg.save(); S.location='Whiterun'; [S.x,S.y]=WORLD.places.Whiterun.slice(0,2); })()")
         # Journal: every tab
         await go(pg, "log")
@@ -208,7 +208,7 @@ async def run(p, vw, vh, lang="en"):
         await pg.evaluate(SETUP, True)
         await go(pg, "map"); await pg.evaluate("scrollTo(0,0)"); await shot(pg, tag, "endgame-map")
         sheet = await pg.evaluate("(()=>{ const b=document.querySelector('#ncend [data-nce=realms]'); if (b) { b.click(); return true; } return false; })()")
-        if sheet: await pg.wait_for_timeout(600); await shot(pg, tag, "endgame-sheet")
+        if sheet: await pg.wait_for_timeout(600); await shot(pg, tag, "endgame-sheet", "#modal")
         await go(pg, "social", soc="ladder"); await shot(pg, tag, "ladder")
         # a fight with Ember powers
         await pg.evaluate(CLEAN)
