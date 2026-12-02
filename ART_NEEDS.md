@@ -12,10 +12,10 @@ Everything the game still shows as a placeholder tagged "to replace" (`ARTTODO`)
 - **Priority:** P1 = seen by every player in the first hour of the new campaign, plus Remigiusz's top asks (realm + gate art,
   new region map paintings); P2 = Acts II–III; P3 = everything else.
 
-Totals: **367** pictures — P1 **91**, P2 **19**, P3 **257**
-(287 of them show only a code-drawn stand-in today; within each tier those come first).
+Totals: **368** pictures — P1 **92**, P2 **19**, P3 **257**
+(288 of them show only a code-drawn stand-in today; within each tier those come first).
 
-## P1 — first hour, realms, gates, new regions (91)
+## P1 — first hour, realms, gates, new regions (92)
 
 | Key | Deliver as | Size | What to paint | Where it shows | Today it borrows |
 |---|---|---|---|---|---|
@@ -38,6 +38,7 @@ Totals: **367** pictures — P1 **91**, P2 **19**, P3 **257**
 | `map-deepvault` | `map-deepvault.webp` | 2000×1400 (same grid as map-world) | The Deepvault's map: a cavern bigger than a hold, glowing light rivers, stone pillars, a Falmer city on a giant mushroom, Dwemer roads | nc_regionart.js (map layer, new campaign) | code-drawn placeholder |
 | `map-farnorth` | `map-farnorth.webp` | 2000×1400 | The Far-North's map: ice islands and the Stilled Sea, waves frozen into glass mountains, ships stuck mid-sink | nc_regionart.js (map layer, new campaign) | code-drawn placeholder |
 | `map-vaalheim` | `map-vaalheim.webp` | 2048×2048 inset | Vaalheim, the lost valley: a green summer bowl inside the winter mountains behind the Throat of the World, a village of hearths | nc_regionart.js (Skyrim map overlay) | code-drawn placeholder |
+| `map-world-hd` | `map-world-hd.webp` | 8000×5600 (exactly 4× map-world, 10:7, tiled) | map-world HD painting (8000x5600, tiled): the same world map as map-world.webp, repainted at four times the size with real brushwork at close range (trees, rocks, ridges, shores, snow), same layout, same colours. Run scripts/map_tiles.py map-world-hd.webp to cut it into the mapt-* tiles (the big file itself does not ship) | maptiles.js (the world map, zoomed in) | code-drawn placeholder |
 | `nc1-letter` | `nc1-letter.webp` | 1600×900 | A sealed letter on a traveller's knee by a small campfire; the wax seal glows like an ember | nc_act1.js scene nc1_letter | code-drawn placeholder |
 | `nc1-mask-map` | `nc1-mask-map.webp` | 1600×900 | Inside a cracked mirror mask: a hand-drawn map of Skyrim with little doors inked where gates later opened, Nordic runes in the margin | nc_act1.js scene nc1_end | code-drawn placeholder |
 | `prisoner-rags` | `rig-<who>-rags-<part>.webp` | rig part sheet like rig-nordm-leather-* | Gear look for Prisoner's Rags (rig chest part): torn grey roughspun tunic and trousers, bare feet | introart.js / intro.js (the escape intro) | code-drawn placeholder |
