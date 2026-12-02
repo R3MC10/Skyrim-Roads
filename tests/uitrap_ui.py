@@ -35,11 +35,12 @@ def trap(cfg, start, seed, kind, detail, log):
 # ---------- page-side helpers ----------
 HELPERS = r"""
 window.__ut = (() => {
-  const SEL = 'button, [data-act], [data-tbx], [data-ix], [data-ncr], [data-tab], [role=button], a[href], input, select, textarea, .tab, .mi, .press, .dnode, .sc-skip, .dlg2-o';
+  const SEL = 'button, [data-act], [data-tbx], [data-ix], [data-ncr], [data-tab], [role=button], a[href], input, select, textarea, .tab, .mi, .press, .dnode, .sc-skip, .dlg2-o, summary, label[for], [tabindex]:not([tabindex="-1"])';
   const SKIP = /delete|usu[nń]|wipe|reset|new character|nowa posta|log ?out|wyloguj|quit|wyjd[zź] z gry|to title|title screen|main menu|menu g[lł][oó]wne|ekran tytu|abandon|porzu[cć]|disband|rozwi[aą][zż]|leave clan|opu[sś][cć] klan|back ?up|kopi[aęe] zapas|restore|przywr[oó][cć]|sell all|sprzedaj wszystko|restart|uruchom ponownie|update now|zaktualizuj|aktualizuj teraz|install|zainstaluj|download|pobierz|\bsend\b|wy[sś]lij|polski|english|automatic|automatycznie|sign in|zaloguj|sign out|google|copy code|kopiuj kod|import|export|discord|github|privacy|prywatno/i;
   const vis = (e) => { const r = e.getBoundingClientRect(); if (r.width < 3 || r.height < 3) return false;
     if (r.bottom < 0 || r.right < 0 || r.top > innerHeight || r.left > innerWidth) return false;
     const s = getComputedStyle(e); if (s.visibility === 'hidden' || s.display === 'none' || +s.opacity === 0 || s.pointerEvents === 'none') return false;
+    if (e.closest('details:not([open])') && e.tagName !== 'SUMMARY') return false;
     return !e.disabled && e.getAttribute('aria-disabled') !== 'true'; };
   const label = (e) => ((e.innerText || e.value || e.title || e.getAttribute('aria-label') || '').trim().replace(/\s+/g, ' ').slice(0, 40) + (e.dataset.act ? ' [' + e.dataset.act + ']' : '') + (e.dataset.tbx ? ' {' + e.dataset.tbx + '}' : '') + (e.id ? ' #' + e.id : ''));
   const reach = (e) => { const r = e.getBoundingClientRect(); const x = Math.min(innerWidth - 1, Math.max(0, r.left + r.width / 2)), y = Math.min(innerHeight - 1, Math.max(0, r.top + r.height / 2));
@@ -60,23 +61,26 @@ window.__ut = (() => {
     if (!l.hasS) return '';
     return !(l.modal || l.sky || l.fight || l.watch || l.cg || l.intro || l.talk || l.scene || l.hub || l.bug || l.pause || l.dun || l.mg || l.lvl) ? 'game' : ''; };
   const sig = () => { const l = layers(); const m = document.querySelector('#modal'); const top = topLayer();
-    return JSON.stringify(l) + '|' + (m ? m.innerText.slice(0, 160) : '') + '|' + (top ? (top.id || top.className || '').toString().slice(0, 40) + top.innerText.length : '') + '|' + location.search; };
-  const topLayer = () => { const cand = ['#bugrep', '#pmenu', '.pm-top', '#modal', '#dlg2', '.dlg2', '#scn', '.sc-over', '#tbf', '.cg-over', '#introx:not(.away)', '#sky', '#mhub', '.mh-over', '#dun', '#title', '#side', '#panel', '#app'];
-    let best = null, bz = -1e9; for (const s of cand) for (const e of document.querySelectorAll(s)) { if (!e.getBoundingClientRect().width) continue; const z = +getComputedStyle(e).zIndex || 0; if (z > bz || best === null) { bz = z; best = e; } } return best; };
+    return JSON.stringify(l) + '|' + (m ? m.innerText.slice(0, 160) : '') + '|' + (top ? (top.id || top.getAttribute('class') || '').slice(0, 40) + top.innerText.length : '') + '|' + location.search; };
+  const topLayer = () => { const pts = [[.5,.5],[.5,.25],[.5,.75],[.25,.5],[.75,.5]]; const votes = new Map();
+    for (const [fx, fy] of pts) { let t = document.elementFromPoint(innerWidth * fx, innerHeight * fy); let top = null;
+      for (let e = t; e && e !== document.body; e = e.parentElement) { const p = getComputedStyle(e).position; if (p === 'fixed' || p === 'absolute' && e.parentElement === document.body) top = e; }
+      top = top || document.querySelector('#app') || document.body; votes.set(top, (votes.get(top) || 0) + 1); }
+    let best = null, n = 0; for (const [e, v] of votes) if (v > n) { n = v; best = e; } return best; };
   const step = (kind, rnd) => {
-    if (kind === 'tap') { const els = reachable().filter(safe); if (!els.length) return 'tap: nothing safe'; const e = els[Math.floor(rnd * els.length)]; const n = label(e); e.scrollIntoView({ block: 'nearest' }); e.click(); return 'tap ' + n; }
+    if (kind === 'tap') { const els = reachable().filter(safe); if (!els.length) return 'tap: nothing safe'; const e = els[Math.floor(rnd * els.length)]; const n = label(e); e.scrollIntoView({ block: 'nearest' }); (e.click ? e.click() : e.dispatchEvent(new MouseEvent('click', { bubbles: true }))); return 'tap ' + n; }
     if (kind === 'deep') { const top = topLayer() || document.body; const els = [...top.querySelectorAll(SEL)].filter((e) => { const r = e.getBoundingClientRect(); const s = getComputedStyle(e); return r.width > 2 && r.height > 2 && s.visibility !== 'hidden' && s.display !== 'none' && !e.disabled && safe(e); });
-      if (!els.length) return 'deep: nothing'; const e = els[Math.floor(rnd * els.length)]; e.scrollIntoView({ block: 'center' }); const ok = reach(e); const n = label(e); if (ok) e.click(); return (ok ? 'deep-tap ' : 'deep-unreachable ') + n; }
+      if (!els.length) return 'deep: nothing'; const e = els[Math.floor(rnd * els.length)]; e.scrollIntoView({ block: 'center' }); const ok = reach(e); const n = label(e); if (ok) (e.click ? e.click() : e.dispatchEvent(new MouseEvent('click', { bubbles: true }))); return (ok ? 'deep-tap ' : 'deep-unreachable ') + n; }
     if (kind === 'back') { const r = window.__ui && window.__ui.back(); return 'back -> ' + r; }
     if (kind === 'scrolltop') { const sc = [...document.querySelectorAll('*')].filter((e) => e.scrollHeight > e.clientHeight + 20 && /(auto|scroll)/.test(getComputedStyle(e).overflowY)); for (const e of sc) e.scrollTop = rnd < .5 ? 0 : e.scrollHeight; return 'scroll ' + (rnd < .5 ? 'top' : 'bottom') + ' x' + sc.length; }
     return '?'; };
   const unreachableAfterScroll = () => { const top = topLayer(); if (!top) return [];
     const els = [...top.querySelectorAll('button, [data-act]')].filter((e) => { const s = getComputedStyle(e); const r = e.getBoundingClientRect(); return r.width > 2 && r.height > 2 && s.display !== 'none' && s.visibility !== 'hidden' && !e.closest('details:not([open])'); }).slice(0, 80);
-    const bad = []; for (const e of els) { e.scrollIntoView({ block: 'center' }); const r = e.getBoundingClientRect(); const inView = r.top >= -1 && r.bottom <= innerHeight + 1; if (!inView || !reach(e)) { const t = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); bad.push(label(e) + ' (covered by ' + (t ? (t.id ? '#' + t.id : t.className.toString().slice(0, 30) || t.tagName) : 'nothing') + (inView ? '' : ', off-screen') + ')'); } }
+    const bad = []; for (const e of els) { e.scrollIntoView({ block: 'center' }); const r = e.getBoundingClientRect(); const inView = r.top >= -1 && r.bottom <= innerHeight + 1; if (!inView || !reach(e)) { const t = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); bad.push(label(e) + ' (covered by ' + (t ? (t.id ? '#' + t.id : (t.getAttribute('class')||'').slice(0, 30) || t.tagName) : 'nothing') + (inView ? '' : ', off-screen') + ')'); } }
     for (const e of document.querySelectorAll('*')) if (e.scrollTop) e.scrollTop = 0; return bad; };
   const canvasHash = () => { const c = [...document.querySelectorAll('#tbf canvas, .sc-over canvas, #scn canvas, canvas')].find((c) => c.width > 50 && c.getBoundingClientRect().width > 50); if (!c) return null;
     try { const x = c.getContext('2d'); if (!x) return 'gl'; const d = x.getImageData(0, 0, c.width, c.height).data; let h = 0; for (let i = 0; i < d.length; i += 997) h = (h * 31 + d[i]) | 0; return h; } catch (e) { return 'x'; } };
-  const describe = () => { const top = topLayer(); const R = reachable(); return 'top=' + (top ? (top.id ? '#' + top.id : top.className.toString().slice(0, 40)) : '-') + ' layers=' + JSON.stringify(layers()) + ' reachable=' + R.length + ' visible=' + all().length + ' e.g. ' + R.slice(0, 5).map(label).join(' | '); };
+  const describe = () => { const top = topLayer(); const R = reachable(); return 'top=' + (top ? (top.id ? '#' + top.id : (top.getAttribute('class')||'').slice(0, 40)) : '-') + ' layers=' + JSON.stringify(layers()) + ' reachable=' + R.length + ' visible=' + all().length + ' e.g. ' + R.slice(0, 5).map(label).join(' | '); };
   const exitBtn = () => { const re = /^(×|✕|✖|x|close|zamknij|back|wróć|wstecz|‹|←|done|gotowe|ok|okay|continue|dalej|kontynuuj|leave|wyjdź|odejdź|cancel|anuluj|later|później|skip|pomiń|got it|rozumiem|flee|uciekaj|not now|nie teraz|no|nie)\b/i;
     const R = reachable().filter(safe); return R.find((e) => re.test((e.innerText || e.getAttribute('aria-label') || e.title || '').trim())) || R.find((e) => /close|back|done|leave|skip|cancel|x\b/i.test((e.dataset.act || '') + ' ' + (e.className || ''))) || null; };
   return { SEL, all, reachable, safe, layers, isBase, sig, step, unreachableAfterScroll, canvasHash, describe, exitBtn, topLayer, label };
@@ -159,9 +163,9 @@ async def way_out(pg, cfg, start, seed, log):
         elif i % 3 == 1:
             await pg.keyboard.press("Escape"); log.append("way-out: Esc")
         else:
-            lbl = await pg.evaluate("(()=>{const e=__ut.exitBtn(); if(!e) return null; const n=__ut.label(e); e.click(); return n;})()")
+            lbl = await pg.evaluate("(()=>{const e=__ut.exitBtn(); if(!e) return null; const n=__ut.label(e); (e.click?e.click():e.dispatchEvent(new MouseEvent('click',{bubbles:true}))); return n;})()")
             if lbl is None:   # no obvious exit: a player taps the first safe button on the top layer
-                lbl = await pg.evaluate("(()=>{const t=__ut.topLayer(); const e=__ut.reachable().filter(__ut.safe).find(x=>!t||t.contains(x)); if(!e) return null; const n=__ut.label(e); e.click(); return 'poke '+n;})()")
+                lbl = await pg.evaluate("(()=>{const t=__ut.topLayer(); const e=__ut.reachable().filter(__ut.safe).find(x=>!t||t.contains(x)); if(!e) return null; const n=__ut.label(e); (e.click?e.click():e.dispatchEvent(new MouseEvent('click',{bubbles:true}))); return 'poke '+n;})()")
             log.append(f"way-out: {lbl}")
         await pg.wait_for_timeout(450)
         s1 = await pg.evaluate("__ut.sig()") if await pg.evaluate("!!window.__ut") else "reloaded"
@@ -177,7 +181,8 @@ async def to_base(pg):
     """hard reset between runs (not part of the check)"""
     await pg.evaluate("""()=>{ try{ if(typeof SCENES!=='undefined'&&SCENES.playing) SCENES.stop(); }catch(e){}
       try{ if(typeof DIALOGUE2!=='undefined') DIALOGUE2.close(); }catch(e){} try{ MENUHUB.close() }catch(e){} try{ PAUSEM.isOpen()&&PAUSEM.close() }catch(e){}
-      try{ BUGREPORT.isOpen()&&BUGREPORT.close() }catch(e){}
+      try{ BUGREPORT.isOpen()&&BUGREPORT.close() }catch(e){} try{ LOCINTRO.close() }catch(e){} try{ MAPSHEET.isOpen()&&MAPSHEET.close() }catch(e){} try{ LOCSCREEN.closeSheet() }catch(e){}
+      try{ if(typeof LEVELUP!=='undefined'&&LEVELUP.isOpen) LEVELUP.close() }catch(e){}
       try{ if(typeof TB!=='undefined'&&TB.open&&TB.flee) TB.flee() }catch(e){}
       document.querySelectorAll('#modal,.cg-over,#lockpick,#pickgame,#fishgame,#huntgame,#minegame,#smithgame,#craftgame,#xgame,#rct,#lvlpick').forEach(e=>e.remove());
       try{ window.__ui.closeMenu() }catch(e){} const S=window.__dbg.save(); if(S){ S.dungeon=null; S.trip=null; S.encounter=null; G.setHealth(S,G.maxHealth(S)); S.location='Whiterun'; [S.x,S.y]=WORLD.places.Whiterun; }
@@ -254,7 +259,10 @@ async def run(pg, errs, cfg, w, start, js, seed, steps, nc2):
         if st["v"] > 0 and st["r"] == 0:
             await pg.wait_for_timeout(900)   # a closing animation can cover everything for a moment
             st = await pg.evaluate("(()=>({v:__ut.all().length, r:__ut.reachable().length}))()")
-            if st["v"] > 0 and st["r"] == 0:
+            if st["v"] > 0 and st["r"] == 0:   # a "tap anywhere to go on" overlay is fine if a tap on it does something
+                s0 = await pg.evaluate("__ut.sig()"); await pg.mouse.click(w // 2, (await pg.evaluate("innerHeight")) // 2); await pg.wait_for_timeout(700)
+                if await pg.evaluate("!!window.__utMark") and await pg.evaluate("!!window.__ut") and await pg.evaluate("__ut.sig()") != s0:
+                    log.append(f"{i:02d}+ tap-anywhere overlay closed by a tap"); continue
                 trap(cfg, start, seed, "everything covered", await pg.evaluate("__ut.describe()"), log)
                 await way_out(pg, cfg, start, seed, log); return
         if st["v"] == 0 and not (L["scene"] or L["fight"]):
@@ -267,6 +275,7 @@ async def run(pg, errs, cfg, w, start, js, seed, steps, nc2):
             if h0 is not None and h0 == h1 and h0 not in ("gl", "x") and await pg.query_selector("#tbf") and not await pg.query_selector("#tbf [data-tbx=done]") and not await pg.query_selector("#modal"):
                 trap(cfg, start, seed, "fight frozen", "the fight scene didn't change in 1.3 s", log)
     res = await way_out(pg, cfg, start, seed, log)
+    print(f"   [{cfg}] {start}#{seed}: {steps} steps, way out -> {res or 'NONE'}", flush=True)
     if res == "title":
         log.append("way-out ended on the title"); await recover_page(pg, errs)
 
