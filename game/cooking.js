@@ -85,13 +85,16 @@ const COOK = (() => {
     if (s.trip?.status === "travel" || s.trip?.status === "encounter") return "Stop walking first.";
     if (s.location && TOWNS.isTown(s.location)) return "Use the cooking pot at the inn.";
     if (campLit(s, t)) return "Your fire is already burning.";
-    const wood = s.inv.find((r) => r.item === "mat_firewood");
+    let wood = s.inv.find((r) => r.item === "mat_firewood"), pre = "";
+    // a follower gathers an armful of wood once a day (survival.js)
+    if (!wood && s.follower && (!s.sv || !s.sv.fw || t - s.sv.fw > 2 * 3600)) { G.give(s, "mat_firewood"); if (s.sv) s.sv.fw = t; wood = s.inv.find((r) => r.item === "mat_firewood"); pre = "Your follower gathers an armful of wood. "; }
     if (!wood) return "You need Firewood. Blacksmiths sell it.";
     G.take(s, wood.id, 1);
-    s.camp = { pos: [s.x, s.y], until: t + CAMP_MIN * 60 };
-    return `You build a small fire. It'll burn for about ${CAMP_MIN} minutes.`;
+    const mins = typeof SURV !== "undefined" ? SURV.campMinutes(s) : CAMP_MIN;
+    s.camp = { pos: [s.x, s.y], until: t + mins * 60 };
+    return `${pre}You build a small fire. It'll burn for about ${mins} minutes.`;
   }
-  const canCook = (s) => atInn(s) || campLit(s);
+  const canCook = (s) => atInn(s) || campLit(s) || (typeof SURV !== "undefined" && !!SURV.partyFire(s));   // a party mate's fire counts (survival.js)
   const countOf = (s, id) => (id === "fish" ? s.inv.filter((r) => FISH.includes(r.item) && r.item !== "fish_slaughterfish" && r.item !== "fish_mudcrab").reduce((a, r) => a + r.qty, 0) : s.inv.filter((r) => r.item === id).reduce((a, r) => a + r.qty, 0));
   const missing = (s, id) => RECIPES[id][1].filter(([it, q]) => countOf(s, it) < q).map(([it, q]) => `${q > 1 ? q + " " : ""}${it === "fish" ? "fish" : D.ITEMS[it].name}`);
   function takeN(s, id, q) {

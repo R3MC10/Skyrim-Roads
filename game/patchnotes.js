@@ -10,6 +10,26 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
+    { id: "b440-sounds", build: 440, date: "4 Dec 2026", title: "New sounds: ambience and effects", items: [
+      "The world sounds alive: wind, blizzards, rain and thunder, rivers, the sea, waterfalls, birds by day and crickets and owls at night, frogs in the marsh.",
+      "Towns murmur, inns clink with mugs by the fire, the forge rings, caves drip, the ice up north creaks, ash hisses in the Ashfold and demon gates hum.",
+      "A crackling campfire when you make camp, and footsteps that crunch in snow, squelch in the marsh and clop when you ride.",
+      "New effects: fire, frost and shock spells, critical hits, blocks, arrows, coins, picking things up, gear, lockpicks, chests, doors, the map, quests and level-ups.",
+      "The Ambience volume and Sound effects volume sliders control all of it. With Battery saver on, only the main background sounds play.",
+    ] },
+    { id: "b439-testleak", build: 439, date: "4 Dec 2026", title: "Removed test conversations that showed up by mistake", items: [
+      "Removed test conversations that showed up by mistake: the \"Talk to Sample…\" button that stayed on top of the map, and the sample companions behind it, are gone.",
+      "If one of them was travelling with you, they have left your side.",
+    ] },
+    { id: "b438-survival", build: 438, date: "4 Dec 2026", title: "Survival: warmth, food, drink, rest and camping", items: [
+      "Four small meters at the top show how warm, fed, watered and rested you are. Tap them to eat, drink or see what helps. It's always on, and it's gentle: nothing here can kill you, low meters only give small minuses, and nothing drops while the game is closed.",
+      "Every piece of armour and clothing keeps you warm: fur and hide the most, metal plate barely. The far north is bitter cold, the ash is hot and makes you thirsty, and rain or wading a river gets you wet, which lets the cold in.",
+      "Camp on the road: light a fire, pitch a Hide Tent, cook, dry off and sleep. Drink and fill waterskins at rivers and lakes. Inns serve a hot meal for a few coins.",
+      "In a party you share camps and meals at the fire. Each race copes in its own way (Nords with the cold, Dark Elves with the heat), and five new perks help on the road."] },
+    { id: "b437-newplayer", build: 437, date: "4 Dec 2026", title: "Polish fixes for new heroes", items: [
+      "In Polish, the goal on the map and your level on the hero page are fully in Polish again.",
+      "In Polish, the fight log marks Smart AI moves with [SI], like its legend.",
+    ] },
     { id: "b436-beastbar", build: 436, date: "3 Dec 2026", title: "Werewolves and vampires can change in fights again", items: [
       "Beast Form, Vampire Lord and a vampire's powers are back on the fight screen, next to Magic and Items. Since the quick bar arrived they had no button.",
       "When you beat a boss, its \"Boss defeated\" card stays up instead of being swapped for the plain victory banner.",
@@ -2774,11 +2794,11 @@ const PATCHNOTES = (() => {
   ];
   // Coming next: refresh this list whenever you add a patch note that ships one of its lines (or every few builds).
   // NEXT_AT is the build it was last written for; tests/test_comingnext.js fails once it is 4+ builds behind the newest note.
-  const NEXT_AT = 432;
+  const NEXT_AT = 436;
   const NEXT = [
     "Our own campaign: a long new story with new regions, companions and enemies. It's a surprise, so no details yet",
     "Hand-painted pictures replacing the simple placeholder ones",
-    "More bug fixes from playing the game end to end",
+    "More bug fixes and polish for the new campaign, from your reports and our own playthroughs",
   ];
   /* release: hidden new-campaign entries show (at the top) only once the campaign is on; "Coming next" drops the surprise line */
   try {

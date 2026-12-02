@@ -400,24 +400,7 @@ const SCENES = (() => {
   /* ui.js calls this once the game is up: a story scene cut off by closing the app plays again from its shot */
   function resume(s) { if (s && s.scn && get(s.scn.id) && !cur) play(s.scn.id, { S: s, at: s.scn.i }); }
 
-  /* ------------------------------------------------------------ the test/demo scene (new campaign only) */
-  define({
-    id: "nc_demo", nc2: true, resume: false, title: { en: "A test of the story player", pl: "Próba odtwarzacza scen" },
-    shots: [
-      { kind: "still", art: "sc-demo-hearth", paint: "night", what: "Demo still: a cold hearth in an empty Nord longhouse at night, frost on the beams", pan: "in", sfx: "page",
-        lines: [{ en: "The hearths of the north burn colder this winter.", pl: "Tej zimy paleniska północy grzeją słabiej." }, { en: "Nobody knows why.", pl: "Nikt nie wie dlaczego." }] },
-      { kind: "rig", paint: "dawn", ground: 0.84, actors: [{ who: "party", x: 0.16, moves: [{ at: 0, dur: 2600, to: 0.36, pose: "walk" }] }, { who: "npc", name: { en: "Stranger", pl: "Nieznajomy" }, x: 0.78, flip: true, moves: [{ at: 2800, dur: 900, pose: "cast" }] }],
-        lines: [{ en: "A stranger waits on the road.", pl: "Na drodze czeka nieznajomy." }] },
-      { kind: "talk", who: { name: { en: "Stranger", pl: "Nieznajomy" } }, lines: [{ en: "You don't remember me. That's all right. I remember enough for both of us.", pl: "Nie pamiętasz mnie. Nic nie szkodzi. Ja pamiętam za nas oboje." }] },
-      { kind: "map", sfx: "dragon", cam: [{ at: 0, x: 0.5, y: 0.5, z: 1 }, { at: 3200, x: 0.53, y: 0.62, z: 2.2 }, { at: 5200, x: 0.5, y: 0.5, z: 1.2 }], land: false,
-        fx: [{ type: "tint", color: "#3a1010", a: [0, 0.28], t0: 0, t1: 4000 },
-             { type: "patches", color: "#f4f1ea", at: [[0.45, 0.4], [0.6, 0.55], [0.38, 0.66]], r: [0, 0.05], t0: 800, t1: 4800 },
-             { type: "glow", at: [0.53, 0.62], color: "#ffb35a", r: [0, 0.12], t0: 3000, t1: 5200 },
-             { type: "pin", at: [0.53, 0.62], label: { en: "A cold hearth", pl: "Zimne palenisko" }, t0: 3200 }],
-        lines: [{ en: "Across the north, names begin to fade from the map.", pl: "Na całej północy nazwy zaczynają znikać z mapy." }] },
-      { kind: "card", title: { en: "The Unremembered", pl: "Niezapamiętani" }, text: { en: "A test card. The real story is a surprise.", pl: "Karta próbna. Prawdziwa historia to niespodzianka." } },
-    ],
-  });
+  /* the test/demo scene (nc_demo) lives in testsamples.js, which only the tests load */
   const demo = (o) => play("nc_demo", o || {});
 
   /* ui.js mounts it with the page's S, party, others, Store, persist and the live map's setView (scenes.js loads before them) */

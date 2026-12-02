@@ -395,6 +395,18 @@ const SOUND = (() => {
   // loudness trims, measured offline so effects sit together: interface ticks quiet, blows medium, big moments louder
   const TRIM = { click: 1.7, ui: 1.7, page: 0.7, chat: 1.7, hit: 0.55, clang: 2.2, swing: 3.9, spell: 1.45, coin: 1.95, potion: 1.5, levelup: 1, quest: 1.25, arrive: 2.05, victory: 1.9, death: 0.87, shout: 0.72, dragon: 1 };
   const lastAt = {};
+  /* [sfxgen] names some screens use that have no sound of their own: play the nearest one we have (our pack's file, or the
+     old procedural sound when files aren't loaded) */
+  const ALIAS = { fire: "spell-fire", frost: "spell-frost", shock: "spell-shock", shield: "block", dodge: "miss", swoosh: "miss",
+    block: "clang", miss: "swing", arrow: "swing", trap: "clang", knockdown: "hit", lockpick: "click", "lockpick-break": "clang",
+    "lock-open": "coin", chest: "click", door: "page", map: "page", pickup: "click", equip: "click", "quest-add": "quest",
+    "gate-open": "spell", "gate-close": "spell", "gather-herb": "click", "gather-ore": "clang", camp: "click", eat: "click",
+    drink: "potion", ember: "spell" };
+  Object.assign(GAP, { lockpick: 0.06, door: 0.6, chest: 0.6, map: 0.4, equip: 0.15, pickup: 0.1, "gate-open": 2, "gate-close": 2, camp: 1, eat: 0.6, drink: 0.6, knockdown: 0.8, "quest-add": 0.8, block: 0.08, miss: 0.08 });
+  function resolve(name) {
+    for (let i = 0; i < 4 && name; i++) { if (chain(name).some((n) => FX[n] || sfxBuf[n]?.length) || !ALIAS[name]) return name; name = ALIAS[name]; }
+    return name;
+  }
   /* "spell-fire" → ["spell-fire", "spell"]: a specific name falls back to its general one */
   function chain(name) { const out = []; let n = name; while (n) { out.push(n); const i = n.lastIndexOf("-"); n = i > 0 ? n.slice(0, i) : ""; } return out; }
   function fire(name, t) {
@@ -415,6 +427,8 @@ const SOUND = (() => {
      file never costs a request. No audio.json → everything stays procedural, exactly as before.
        sfx-<name>.mp3, sfx-<name>-2.mp3 …  an effect (numbered files are random variants). <name> is any SOUND.fx name;
                                            a longer name like "hit-axe" or "spell-fire" falls back to "hit" / "spell".
+       amb-bed-<name>.mp3                  [sfxgen] a seamless ambience loop (wind-calm, rain-heavy, town, cave …): loaded the first time a
+                                           scene wants it, then it plays instead of the procedural bed (see fileWants)
        amb-<event>.mp3                     replaces an ambience one-shot (wolf, owl, thunder, …); amb-step-<ground>.mp3
                                            replaces footsteps (snow, grass, stone, marsh, hoof).
        mus-<track>.mp3, mus-<track>-2.mp3  a music piece (numbered ones take turns): title, town, inn, dungeon, combat, boss, night, explore, or a
@@ -425,12 +439,18 @@ const SOUND = (() => {
   const FILE_VOL = { click: 0.3, page: 0.35, chat: 0.35, coin: 0.4, potion: 0.45, swing: 0.45, hit: 0.55, clang: 0.5, equip: 0.45,
     spell: 0.5, levelup: 0.5, quest: 0.5, arrive: 0.5, victory: 0.55, death: 0.55, shout: 0.65, dragon: 0.65,
     "turn-me": 0.45, "turn-foe": 0.5, round: 0.4, windup: 0.5, dot: 0.4, heal: 0.4, heartbeat: 0.55,
-    ui: 0.45, "ui-confirm": 0.5, "ui-tick": 0.3, "ui-grind": 0.32, "ui-hover": 0.4, "ui-deny": 0.45 };   // menu sounds: per-file loudness (a name beats its family)
+    ui: 0.45, "ui-confirm": 0.5, "ui-tick": 0.3, "ui-grind": 0.32, "ui-hover": 0.4, "ui-deny": 0.45,
+    // [sfxgen] our own pack (tools/sfxgen.py): every file peaks at the same level, these set how loud each plays
+    "spell-fire": 0.5, "spell-frost": 0.55, "spell-shock": 0.6, "spell-ward": 0.45, "spell-summon": 0.55, ember: 0.55, "hit-crit": 0.55,
+    "death-shatter": 0.6, block: 0.5, miss: 0.35, arrow: 0.45, trap: 0.5, knockdown: 0.55, pickup: 0.4, lockpick: 0.3,
+    "lockpick-break": 0.45, "lock-open": 0.45, chest: 0.5, door: 0.5, map: 0.4, "quest-add": 0.45, "gate-open": 0.6, "gate-close": 0.6,
+    "gather-herb": 0.45, "gather-ore": 0.45, camp: 0.45, eat: 0.45, drink: 0.45 };   // menu sounds: per-file loudness (a name beats its family)
   const FILE_SEND = { hit: "lo", clang: "lo", swing: "lo", spell: "lo", shout: "lo", dragon: "lo" };   // recordings carry their own room; UI stays dry
   const MUS_FILE_VOL = 0.6;
   const REGION = { Whiterun: "tundra", Falkreath: "pineforest", "The Pale": "snowfield", Winterhold: "snowfield", Hjaalmarch: "marsh",
     "The Reach": "reach", "The Rift": "rift", Eastmarch: "hotsprings", Haafingar: "coast", Solstheim: "ashlands" };
   const sfxBuf = {}, musFile = {}, tracks = {}, badTrack = {}, badFile = {};
+  const bedFile = {}, bedBuf = {}, bedAsk = {};   // [sfxgen] ambience loops (amb-bed-<name>.mp3): fetched only when first needed
   let filesAsked = false, filesReady = false, curTrack = null, lastSync = 0;
   function decode(ab) {   // both the old callback form (older WebViews) and the promise form
     return new Promise((res, rej) => { try { const p = ctx.decodeAudioData(ab, res, rej); if (p && p.then) p.then(res, rej); } catch (e) { rej(e); } });
@@ -447,11 +467,12 @@ const SOUND = (() => {
       for (const f of Array.isArray(list) ? list : []) {
         const m = typeof f === "string" && f.match(/^(sfx|amb|mus)-([a-z0-9-]+?)(?:-(\d+))?\.(mp3|ogg|m4a)$/);
         if (!m) continue;
-        if (m[1] === "mus") { (musFile[m[2]] ||= []).push(f); continue; }   // mus-explore-1.mp3, mus-explore-2.mp3 … all play as "explore"
+        if (m[1] === "mus") { (musFile[m[2]] ||= []).push(f); continue; }
+        if (m[1] === "amb" && m[2].startsWith("bed-")) { bedFile[m[2].slice(4)] = f; continue; }   // lazy: see wantBedFile   // mus-explore-1.mp3, mus-explore-2.mp3 … all play as "explore"
         const key = (m[1] === "amb" ? "amb-" : "") + m[2];
         fetch(f).then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(f)))).then(decode).then((b) => { (sfxBuf[key] ||= []).push(b); }).catch(() => { /* that file stays procedural */ });
       }
-    }).catch(() => { /* no list: all procedural */ }).then(done);
+    }).catch(() => { /* no list: all procedural */ }).then(() => { done(); try { applyAmb(); } catch (e) { /* never break the game */ } });   // the loops this scene wants can load now
   }
   /* play a decoded recording; base = the effect it stands in for (loudness, reverb) */
   function playFile(name, t, base, dest) {
@@ -629,14 +650,74 @@ const SOUND = (() => {
   };
   // how loud each bed sits (before ambBus), tuned offline so the layer stays even
   const BED_VOL = { wind: 0.5, rain: 0.07, water: 0.3, crowd: 0.3, hearth: 0.26, cave: 0.12 };
+
+  /* [sfxgen] recorded loops from our own pack (tools/sfxgen.py), all made at the same loudness. When one is loaded it
+     plays instead of the procedural bed it covers (and the one-shots it already contains); until then, or with no file,
+     the procedural bed plays as before. A file is fetched the first time a scene wants it, never before the first tap. */
+  const FILE_BED_VOL = { "wind-calm": 0.5, "wind-strong": 0.55, blizzard: 0.6, "rain-light": 0.5, "rain-heavy": 0.6, campfire: 0.55,
+    hearth: 0.45, river: 0.45, waterfall: 0.45, sea: 0.55, ice: 0.5, cave: 0.55, "forest-day": 0.5, "forest-night": 0.5, town: 0.5,
+    tavern: 0.55, forge: 0.5, marsh: 0.5, ashwind: 0.6, gate: 0.55, realm: 0.55 };
+  const FILE_COVERS = {   // file bed → [procedural beds it replaces, ambience one-shots it already has]
+    "wind-calm": [["wind"], []], "wind-strong": [["wind"], []], blizzard: [["wind"], []], ashwind: [["wind"], []],
+    "rain-light": [["rain"], []], "rain-heavy": [["rain"], []], river: [["water"], []], sea: [["water"], []],
+    town: [["crowd"], ["hammer"]], tavern: [["crowd"], ["clink", "crackle"]], hearth: [["hearth"], ["crackle"]],
+    forge: [["hearth"], ["anvil", "bellows"]], cave: [["cave"], ["drip"]], realm: [["cave"], ["drip", "rumble", "gears"]],
+    "forest-day": [[], ["bird"]], "forest-night": [[], ["cricket"]], campfire: [[], []],
+  };
+  let evCovered = {};
+  function wantBedFile(n) {
+    if (bedBuf[n] || bedAsk[n] || !bedFile[n] || typeof fetch === "undefined") return;
+    bedAsk[n] = 1;
+    fetch(bedFile[n]).then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(n)))).then(decode).then((b) => {
+      // skip the encoder's silent lead-in / tail so the loop has no gap
+      const d = b.getChannelData(0), len = d.length, lim = 1e-3, max = Math.min(len >> 2, 8192);
+      let a = 0, e = len - 1;
+      while (a < max && Math.abs(d[a]) < lim) a++;
+      while (e > len - max && Math.abs(d[e]) < lim) e--;
+      bedBuf[n] = { b, ls: a / b.sampleRate, le: (e + 1) / b.sampleRate };
+      try { applyAmb(); } catch (err) { /* never break the game */ }
+    }).catch(() => { /* stays procedural */ });
+  }
+  function playBedFile(g, n) {
+    const B = bedBuf[n], s = ctx.createBufferSource();
+    s.buffer = B.b; s.loop = true; s.loopStart = B.ls; s.loopEnd = B.le; s.connect(g);
+    s.start(0, B.ls + (typeof VRAND === "function" ? VRAND() : Math.random()) * (B.le - B.ls));
+    return [s];
+  }
+  /* the scene → which recorded loops it would like, and how loud (0..1) */
+  function fileWants(w) {
+    const o = {}, add = (k, l) => { if (l > 0) o[k] = Math.max(o[k] || 0, l); };
+    const out = w.scene !== "dungeon" && w.scene !== "inn", wild = w.scene === "wild", town = w.scene === "town";
+    if (out) {
+      if (w.weather === "blizzard") add("blizzard", 1);
+      else if (w.weather === "ashstorm" || w.ash) add("ashwind", w.weather === "ashstorm" ? 1 : 0.7);
+      else if (w.weather === "storm" || w.weather === "snow") add("wind-strong", 0.85);
+      else if (w.coldLand) add("wind-strong", town ? 0.35 : 0.6);
+      else add("wind-calm", town ? 0.35 : 0.8);
+      if (w.weather === "rain") add("rain-light", 1);
+      if (w.weather === "storm") add("rain-heavy", 1);
+      if (w.water) add(w.sea ? "sea" : "river", town ? 0.5 : 1);
+      if (w.ice) add("ice", 0.6);
+      if (w.gate) add("gate", 0.8);
+    }
+    if (wild && w.leafy && !w.wet) add(w.tod === "night" ? (w.coldLand ? "" : "forest-night") : "forest-day", 0.8);
+    if (wild && w.ground === "marsh" && !w.coldLand && !w.wet) add("marsh", 0.8);
+    if (wild && w.camp) add("campfire", 0.9);
+    if (town) add("town", w.tod === "night" ? 0.4 : 1);
+    if (w.scene === "inn") { add("tavern", 1); add("hearth", 0.6); }
+    if (w.scene === "forge") add("forge", 1);
+    if (w.scene === "dungeon") { add(w.realm ? "realm" : "cave", 1); if (w.water && !w.realm) add("waterfall", 0.4); }
+    delete o[""];
+    return o;
+  }
   function setBed(name, level, opts, keyExtra = "") {
     const id = name + keyExtra, b = beds[id], t = ctx.currentTime;
     if (level <= 0) { if (b && b.target > 0) { b.g.gain.setTargetAtTime(0, t, 0.6); b.target = 0; b.die = t + 4.5; } return; }
-    const vol = BED_VOL[name] * level;
+    const fileBed = name.startsWith("f:"), vol = (fileBed ? FILE_BED_VOL[name.slice(2)] ?? 0.55 : BED_VOL[name]) * level;
     if (b) { if (Math.abs(b.target - vol) > 0.001) { b.g.gain.setTargetAtTime(vol, t, 0.6); b.target = vol; b.die = 0; } return; }
     const g = ctx.createGain(); g.gain.value = 0; g.connect(ambBus);
     let nodes = [];
-    try { nodes = BEDS[name](g, opts || {}); } catch (e) { return; }
+    try { nodes = fileBed ? playBedFile(g, name.slice(2)) : BEDS[name](g, opts || {}); } catch (e) { return; }
     g.gain.setTargetAtTime(vol, t, 0.6);   // fades in over ~2 s
     beds[id] = { g, nodes, target: vol, die: 0, name };
   }
@@ -700,7 +781,7 @@ const SOUND = (() => {
     if (t - lastSync > 3) { lastSync = t; try { syncMusic(); } catch (e) { /* never break the game */ } }   // region / boss changes
     if (!(cfg.amb > 0) || cfg.mute || w.scene === "title") return;
     for (const [name, ev] of Object.entries(EVENTS)) {
-      if (!ev.when(w)) { nextAt[name] = 0; continue; }
+      if (!ev.when(w) || evCovered[name]) { nextAt[name] = 0; continue; }
       if (!nextAt[name]) { nextAt[name] = t + rnd(0.3, 1) * ev.every; continue; }
       if (t >= nextAt[name]) { try { if (sfxBuf["amb-" + name]?.length) playFile("amb-" + name, t + 0.05, name, ambBus); else ev.play(t + 0.05, w); } catch (e) { /* never break the game */ } nextAt[name] = t + ev.every * rnd(0.6, 1.5); }
     }
@@ -715,18 +796,29 @@ const SOUND = (() => {
     if (!ctx || !ambWant) return;
     if (!(cfg.amb > 0) || cfg.mute || ambWant.scene === "title") { for (const b of Object.values(beds)) setBed(b.name, 0, null, Object.keys(beds).find((k) => beds[k] === b).slice(b.name.length)); return; }
     const w = ambWant, out = w.scene !== "dungeon" && w.scene !== "inn";
+    // [sfxgen] recorded loops first: whatever is loaded plays and silences the procedural bed it covers
+    let want = fileWants(w);
+    if (typeof PERFMODE !== "undefined" && PERFMODE.saver?.()) want = Object.fromEntries(Object.entries(want).sort((a, b) => b[1] - a[1]).slice(0, 2));   // battery saver: the two main loops only
+    const covered = new Set(); evCovered = {};
+    for (const [k, lv] of Object.entries(want)) {
+      if (!bedBuf[k]) { wantBedFile(k); continue; }
+      setBed("f:" + k, lv);
+      const c = FILE_COVERS[k]; if (c) { c[0].forEach((n) => covered.add(n)); c[1].forEach((n) => (evCovered[n] = 1)); }
+    }
+    for (const id of Object.keys(beds)) if (id.startsWith("f:") && !want[id.slice(2)]) setBed(id, 0);
+    const setBed0 = setBed, setBedP = (name, level, opts, extra) => setBed0(name, covered.has(name) ? 0 : level, opts, extra);
     const windLv = !out ? 0 : w.weather === "blizzard" || w.weather === "ashstorm" ? 0.8 : w.weather === "snow" ? 0.75 : w.weather === "storm" ? 0.55 : w.weather === "rain" ? 0.4 : w.scene === "town" ? 0.3 : w.coldLand ? 0.9 : 0.7;
-    setBed("wind", windLv, { cold: w.coldLand, howl: w.weather === "blizzard" }, w.weather === "blizzard" ? "+howl" : w.coldLand ? "+cold" : "");
+    setBedP("wind", windLv, { cold: w.coldLand, howl: w.weather === "blizzard" }, w.weather === "blizzard" ? "+howl" : w.coldLand ? "+cold" : "");
     // a wind bed built for a different weather fades out
-    for (const id of Object.keys(beds)) if (beds[id].name === "wind" && id !== "wind" + (w.weather === "blizzard" ? "+howl" : w.coldLand ? "+cold" : "")) setBed("wind", 0, null, id.slice(4));
-    setBed("rain", out && (w.weather === "rain" || w.weather === "storm") ? (w.weather === "storm" ? 1.4 : 1) : 0);
-    setBed("water", out && w.water ? (w.scene === "town" ? 0.5 : 1) : 0, { sea: w.sea }, w.sea ? "+sea" : "");
-    for (const id of Object.keys(beds)) if (beds[id].name === "water" && id !== "water" + (w.sea ? "+sea" : "")) setBed("water", 0, null, id.slice(5));
-    setBed("crowd", w.scene === "town" ? (w.tod === "night" ? 0.35 : 1) : w.scene === "inn" ? 0.5 : w.scene === "forge" ? 0.15 : 0, { inn: w.scene === "inn" }, w.scene === "inn" ? "+inn" : "");
-    for (const id of Object.keys(beds)) if (beds[id].name === "crowd" && id !== "crowd" + (w.scene === "inn" ? "+inn" : "")) setBed("crowd", 0, null, id.slice(5));
-    setBed("hearth", w.scene === "inn" ? 1 : w.scene === "forge" ? 0.8 : 0);
-    setBed("cave", w.scene === "dungeon" ? 1 : 0, { dwemer: w.dwemer }, w.dwemer ? "+dw" : "");
-    for (const id of Object.keys(beds)) if (beds[id].name === "cave" && id !== "cave" + (w.dwemer ? "+dw" : "")) setBed("cave", 0, null, id.slice(4));
+    for (const id of Object.keys(beds)) if (beds[id].name === "wind" && id !== "wind" + (w.weather === "blizzard" ? "+howl" : w.coldLand ? "+cold" : "")) setBedP("wind", 0, null, id.slice(4));
+    setBedP("rain", out && (w.weather === "rain" || w.weather === "storm") ? (w.weather === "storm" ? 1.4 : 1) : 0);
+    setBedP("water", out && w.water ? (w.scene === "town" ? 0.5 : 1) : 0, { sea: w.sea }, w.sea ? "+sea" : "");
+    for (const id of Object.keys(beds)) if (beds[id].name === "water" && id !== "water" + (w.sea ? "+sea" : "")) setBedP("water", 0, null, id.slice(5));
+    setBedP("crowd", w.scene === "town" ? (w.tod === "night" ? 0.35 : 1) : w.scene === "inn" ? 0.5 : w.scene === "forge" ? 0.15 : 0, { inn: w.scene === "inn" }, w.scene === "inn" ? "+inn" : "");
+    for (const id of Object.keys(beds)) if (beds[id].name === "crowd" && id !== "crowd" + (w.scene === "inn" ? "+inn" : "")) setBedP("crowd", 0, null, id.slice(5));
+    setBedP("hearth", w.scene === "inn" ? 1 : w.scene === "forge" ? 0.8 : 0);
+    setBedP("cave", w.scene === "dungeon" ? 1 : 0, { dwemer: w.dwemer }, w.dwemer ? "+dw" : "");
+    for (const id of Object.keys(beds)) if (beds[id].name === "cave" && id !== "cave" + (w.dwemer ? "+dw" : "")) setBedP("cave", 0, null, id.slice(4));
   }
   function startAmb() {
     if (!ctx || ambTimer || typeof setInterval === "undefined") return;
@@ -769,6 +861,7 @@ const SOUND = (() => {
   const ready = () => ctx && unlocked && !cfg.mute && !hidden && ctx.state === "running";
   return {
     fx(name, delay = 0) {
+      name = resolve(name);
       if (!ready() || !cfg.sfx || !chain(name).some((n) => FX[n] || sfxBuf[n]?.length)) return;
       fire(name, ctx.currentTime + 0.02 + delay);
     },

@@ -226,33 +226,8 @@ const TRINKETS = (() => {
     PFX.FX.trinket_lore = [["trinket", [0.2, 0.4], {}]];
   }
 
-  // ---- ~12 sample trinkets (generic placeholders; the real campaign's artifacts come with the design doc)
-  const SAMPLES = [
-    { id: "tk_s_troll_heart", name: "Trophy: Troll Heart (sample)", cat: "trophy", desc: "Still warm. Still beating.", value: 450,
-      pfx: [["regensp", 0.15, {}]], on: [{ ev: "turn", if: { hpBelow: 50 }, do: { healPct: 0.05 }, say: "it beats faster" }] },
-    { id: "tk_s_wolf_fang", name: "Trophy: Pack Leader's Fang (sample)", cat: "trophy", desc: "Hunts with you.", value: 300,
-      on: [{ ev: "hit", ch: 0.25, do: { bleed: 4 } }] },
-    { id: "tk_s_bear_claw", name: "Trophy: Cave Bear Claw (sample)", cat: "trophy", desc: "Heavy blows land heavier.", value: 320,
-      on: [{ ev: "hit", if: { power: 1 }, do: { dmgPct: 0.25 }, say: "the claw tears" }] },
-    { id: "tk_s_hourglass", name: "Artifact: Sandless Hourglass (sample)", cat: "artifact", desc: "Time stumbles around you.", value: 2400,
-      on: [{ ev: "turn", ch: 0.2, do: { ap: 1 }, say: "a moment stands still" }] },
-    { id: "tk_s_ember_crown", name: "Artifact: Ember Circlet (sample)", cat: "artifact", desc: "Fire answers fire.", value: 2200,
-      pfx: [["out", 0.1, { el: "fire" }]], on: [{ ev: "cast", if: { act: "^(spell|dual):" }, do: { mp: 8 }, say: "embers flow back" }] },
-    { id: "tk_s_mirror_eye", name: "Artifact: Mirror Eye (sample)", cat: "artifact", desc: "It sees the blow before it comes.", value: 2600,
-      on: [{ ev: "intent", ch: 0.15, do: { stagger: true }, say: "it stares the foe down" }] },
-    { id: "tk_s_last_breath", name: "Artifact: Vial of Last Breath (sample)", cat: "artifact", desc: "Every ending feeds you.", value: 2000,
-      on: [{ ev: "kill", do: { healPct: 0.15, sp: 20 }, say: "you breathe in" }] },
-    { id: "tk_s_iron_ribbon", name: "Keepsake: Iron Ribbon (sample)", cat: "keepsake", desc: "A friend's gift: stand your ground.", value: 150,
-      on: [{ ev: "block", do: { guard: 0.1, sp: 10 } }] },
-    { id: "tk_s_mothers_locket", name: "Keepsake: Locket (sample)", cat: "keepsake", desc: "A small portrait, a smaller lock of hair.", value: 120,
-      on: [{ ev: "heal", do: { heal: 8 }, say: "you think of home" }] },
-    { id: "tk_s_storm_sigil", name: "Artifact: Storm Sigil (sample)", cat: "artifact", desc: "When it rains, it pours.", value: 2300,
-      pfx: [["splash", 0.25, {}]], on: [{ ev: "area", do: { dmg: 6 }, say: "thunder rolls" }] },
-    { id: "tk_s_road_badge", name: "Token: Wayfarers' Badge (sample)", cat: "token", rank: 1, desc: "Doors open, roads shorten.", value: 200,
-      pfx: [["travel", 0.06, {}], ["enctalk", 0.08, {}]] },
-    { id: "tk_s_guild_seal", name: "Token: Crafters' Seal (sample)", cat: "token", rank: 2, desc: "Proof you learned from the best.", value: 260,
-      pfx: [["alch", 0.1, {}], ["temper", 1, {}], ["prospect", 1, {}], ["gyield", 0.25, {}]] },
-  ];
+  // ---- sample trinkets live in testsamples.js (tests only); production ships none until the real artifacts land
+  const SAMPLES = [];
   function init() {
     for (const d of SAMPLES) define(d);
     hookEquip();
