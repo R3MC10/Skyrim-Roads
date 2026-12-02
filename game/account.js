@@ -173,11 +173,11 @@ const ACCOUNT = (() => {
     note = "Loading your character…"; ctx.rerender();
     const r = await api("GET", "/api/characters/" + encodeURIComponent(id));
     if (!r.ok) { note = r.message || "Couldn't load that character."; ctx.rerender(); return false; }
-    if (typeof NCRELEASE !== "undefined" && (await NCRELEASE.incoming(r.character.data))) {   // [OURS] from before the new campaign: shelved, not loaded; it stays on the account too (ncrelease.js)
+    if (typeof NCRELEASE !== "undefined" && (await NCRELEASE.incoming(r.character.data))) {   // [OURS] from before the new campaign: full wipe, not loaded; an owner-only copy is kept and the account copy stays (ncrelease.js)
       const nm = r.character.name || r.character.data?.name || "";
       note = typeof I18N !== "undefined" && I18N.lang && I18N.lang() === "pl"
-        ? `${nm} jest sprzed nowej kampanii. Znajdziesz tę postać w Ustawienia → Przywróć („sprzed nowej kampanii”), a na koncie zostaje bez zmian.`
-        : `${nm} is from before the new campaign. You'll find them in Settings → Restore ("before the new campaign"), and they stay on your account as they are.`;
+        ? `${nm} jest sprzed nowej kampanii i nie da się już tą postacią grać. Wszyscy zaczynają od nowa: stwórz nowego bohatera!`
+        : `${nm} is from before the new campaign and can't be played anymore. Everyone starts fresh: make a new hero!`;
       await refresh(); ctx.rerender(); return false;
     }
     await flush(); await keepCopy();

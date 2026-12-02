@@ -1,6 +1,6 @@
 // nc-wipe: the new-campaign release wipe is ACCOUNT-SAFE (ncrelease.js + store.js + account.js + companions.js).
-//  - an old character arriving from the account (play / use the account's copy) is shelved into the release backups, not loaded,
-//    and nothing is written to the server; a kept (restored on purpose) old character loads normally
+//  - FULL WIPE: an old character arriving from the account (play / use the account's copy) is not loaded; an owner-only copy is
+//    kept (not in the player's automatic copies) and nothing is written to the server; only the owner's keep() lets one back in
 //  - after the boot wipe the account link is cleared, so the fresh hero never writes over the old account character; the fresh
 //    hero is uploaded as a NEW account character on its first save (signed in), and offline it tries again later
 //  - Store.wipe({ archive }) never deletes the shared-mode server copy without archiving it first; newIdentity gives a new id
@@ -59,15 +59,16 @@ const oldHero = (id = "acc-old") => ({ id, name: "Ragna", level: 23, gold: 900, 
     const srv = fakeServer(chars), c = world(true, srv);
     const R = c.NCRELEASE;
     OK((await R.incoming(oldHero())) === true, "release on: an old account character is shelved, not loaded");
-    OK(R.backups().length === 1 && R.backups()[0].from === "account" && R.backups()[0].name === "Ragna", "shelved into the release backups, marked as from the account");
+    OK(R.backups().length === 1 && R.backups()[0].from === "account" && R.backups()[0].name === "Ragna", "an owner-only copy is kept, marked as from the account");
+    OK(c.BACKUP.autoList().length === 0, "full wipe: it is not in the player's automatic copies");
     OK((await R.incoming(oldHero())) === true && R.backups().length === 1, "the same character twice: one backup, not two");
     OK(srv.puts.length === 0, "shelving writes nothing to the server");
     OK(chars["acc-old"].version === 4 && chars["acc-old"].data.name === "Ragna", "the account copy is untouched");
     const kept = R.keep(oldHero());
-    OK((await R.incoming(kept)) === false && !R.isOld(kept), "a character restored on purpose (kept) loads normally");
+    OK((await R.incoming(kept)) === false && !R.isOld(kept), "owner path: a character the owner kept (NCRELEASE.keep) loads normally");
     OK((await R.incoming({ ...oldHero(), nc2rel: "nc2-r1" })) === false, "a character made after the release loads normally");
     const back = await R.undo();
-    OK(back && back.name === "Ragna" && back.gold === 900, "the shelved account character can be restored exactly");
+    OK(back && back.name === "Ragna" && back.gold === 900, "owner path: NCRELEASE.undo() gives the shelved character back exactly");
   }
   // 2) release OFF: nothing is shelved
   {
@@ -161,6 +162,27 @@ const oldHero = (id = "acc-old") => ({ id, name: "Ragna", level: 23, gold: 900, 
     OK(ids.every((id) => !vm.runInContext(`TOWNS.FOLLOWERS[${JSON.stringify(id)}]`, c)), "switch off: no companion is in the followers table");
     vm.runInContext(`COMPANIONS.rowsOn({ dev: { nc2: true } })`, c);
     OK(ids.every((id) => vm.runInContext(`TOWNS.FOLLOWERS[${JSON.stringify(id)}] && TOWNS.FOLLOWERS[${JSON.stringify(id)}][7] === "nc2"`, c)), "campaign on: every companion gets its follower row");
+  }
+  // 8) the title notice (live before the release): shows until Friday evening, daily dismiss, gone after release / when the flag is on
+  {
+    const store = fakeStorage();
+    const c = { console, Math, Date, JSON, Object, Array, Set, Map, Promise, Number, String, Uint8Array, TextEncoder, TextDecoder, setTimeout, clearTimeout, localStorage: store };
+    c.window = c; c.globalThis = c; vm.createContext(c);
+    load(c, ["backup.js", "ncrelease.js", "wipenotice.js"]);
+    const WN = c.WIPENOTICE, D = (s) => Date.parse(s);
+    OK(WN.RELEASE_AT === D("2026-12-04T17:00:00Z"), "release time: Fri 4 Dec 2026, 18:00 Amsterdam");
+    const wed = D("2026-12-02T20:00:00Z"), fri = D("2026-12-04T09:00:00Z"), friLate = D("2026-12-04T19:00:00Z"), sat = D("2026-12-05T12:00:00Z");
+    OK(WN.show(wed) && /Friday 4 December/.test(WN.html(wed)) && /start fresh/.test(WN.html(wed)), "Wednesday: the notice shows, Friday 4 December, everyone starts fresh");
+    OK(/Tonight/.test(WN.html(fri)), "Friday morning: 'Tonight'");
+    OK(/any moment/.test(WN.html(friLate)), "Friday after 18:00 without the flag yet: 'any moment now'");
+    OK(!WN.show(sat) && WN.html(sat) === "", "after the release window it's gone");
+    WN.dismiss(wed); OK(!WN.show(wed + 3600e3), "'Got it' hides it for the rest of that day");
+    OK(WN.show(D("2026-12-03T08:00:00Z")), "…and it comes back the next day");
+    OK(!/\b(Act [IV]+|Hollow|letter|Nhal|goddess|demon)\b/i.test(WN.html(fri)), "no campaign spoilers in the notice");
+    c.I18N = { lang: () => "pl" };
+    OK(/piątek 4 grudnia/.test(WN.html(D("2026-12-03T08:00:00Z"))) && /od nowa/.test(WN.html(D("2026-12-03T08:00:00Z"))) && /Jasne/.test(WN.html(D("2026-12-03T08:00:00Z"))), "Polish: piątek 4 grudnia, wszyscy od nowa, 'Jasne'");
+    c.NCRELEASE.config({ wipe: true });
+    OK(!WN.show(D("2026-12-03T08:00:00Z")), "gone as soon as the server switches the release on");
   }
   console.log(fails ? `${fails} FAILED of ${n}` : `ncwipe ok (${n} checks)`);
   process.exit(fails ? 1 : 0);

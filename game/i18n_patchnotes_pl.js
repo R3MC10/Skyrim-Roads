@@ -7,6 +7,9 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b427-bigupdate": ["Uwaga: wielka aktualizacja w piątek",
+      "W piątek 4 grudnia wieczorem wjeżdża zupełnie nowa kampania. Wtedy wszystkie postacie zaczną od nowa, więc baw się swoim bohaterem do piątku!",
+      "Do tego czasu codziennie przypomni o tym notka w menu głównym. Stuknij „Jasne”, żeby ukryć ją na ten dzień."],
     "b426-plmonths": ["Polskie daty",
       "Po polsku daty mają teraz polskie nazwy miesięcy, na przykład „13 Gwiazdy Porannej” zamiast „13 Morning Star”: na górnym pasku, na ekranach miejsc, w menu i przy sezonach Areny.",
     ],
