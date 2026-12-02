@@ -31,7 +31,10 @@ const server = http.createServer((req, res) => {
         // …and, like a veteran, see every feature (featlock.js "Show all features"), so tests of a screen don't trip over
         // the new-player unlock order. Tests of the unlock order itself use ?flk… (or SHOW_UNLOCKS=1).
         const flk = process.env.SHOW_UNLOCKS ? "" : `if(!/[?&]flk/.test(location.search)&&localStorage.getItem("rotn_showall")==null)localStorage.setItem("rotn_showall","1");`;
-        const inj = `<script>try{if(!/[?&]p=wn/.test(location.search))localStorage.setItem("rotn_wipenotice_seen",new Date(Date.now()+3600e3).toISOString().slice(0,10));${flk}}catch(e){}</script>`;
+        // …and sees a town as the plain list, not the full-screen place scene (locscreen.js), unless the test asks
+        // for the scene with ?locscene. Only an unset choice is answered; a test that picks a mode keeps it.
+        const loc = `if(!/[?&]locscene/.test(location.search)){const g=Storage.prototype.getItem;Storage.prototype.getItem=function(k){const v=g.call(this,k);return v==null&&/^ux_locmode_/.test(k)?"list":v};}`;
+        const inj = `<script>try{${loc}if(!/[?&]p=wn/.test(location.search))localStorage.setItem("rotn_wipenotice_seen",new Date(Date.now()+3600e3).toISOString().slice(0,10));${flk}}catch(e){}</script>`;
         const out = Buffer.from(html.replace(/<head([^>]*)>/i, (m) => m + inj), "utf8");
         res.writeHead(200, { "Content-Type": type, "Content-Length": out.length, "Cache-Control": "no-store" });
         res.end(req.method === "HEAD" ? undefined : out);

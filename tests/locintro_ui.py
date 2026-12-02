@@ -31,7 +31,7 @@ async def main():
             await ctx.add_init_script("try{const p=JSON.parse(localStorage.getItem('rotn_prefs')||'{}');p.lang='en';localStorage.setItem('rotn_prefs',JSON.stringify(p));}catch(e){}")
             pg = await ctx.new_page(); errs = []
             pg.on("pageerror", lambda e: errs.append(str(e)))
-            await pg.goto(f"http://localhost:{PORT}/index.html?net=bc&p=li{tag}&notut&locintro"); await pg.wait_for_timeout(1500)
+            await pg.goto(f"http://localhost:{PORT}/index.html?locscene&net=bc&p=li{tag}&notut&locintro"); await pg.wait_for_timeout(1500)
             await pg.click(".press"); await pg.click(".mi[data-t=new]"); await pg.fill("#nm", "Remi"); await pg.click("#begin"); await pg.wait_for_timeout(1500)
             await pg.evaluate("document.querySelectorAll('#modal').forEach(m=>m.remove())")
             await pg.evaluate("document.querySelector('[data-tab=world]').click()"); await pg.wait_for_timeout(400)
