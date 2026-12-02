@@ -541,6 +541,68 @@ var WORLDNAMES_DATA = (() => {
     ["Shalidor", "Halvidor", I("Shalidor"), I("Halvidor"), "an old arch-mage"],
     ["Skyforge", "Wyrmforge", I("Skyforge"), I("Wyrmforge"), "the ancient forge in Kornhald"],
   ]);
+  // ------------------------------------------------------------------ the calendar (months and days; dates use the genitive)
+  add("calendar", [
+    ["Morning Star", "Firstlight", "Gwiazda Poranna|Gwiazdy Porannej|Gwieździe Porannej|Gwiazdę Poranną|Gwiazdą Poranną|Gwieździe Porannej", "Pierwszy Brzask|Pierwszego Brzasku|Pierwszemu Brzaskowi|Pierwszy Brzask|Pierwszym Brzaskiem|Pierwszym Brzasku", "month 1: the first light after the long night"],
+    ["Sun's Dawn", "Thawmoon", "Wschód Słońca|Wschodu Słońca|Wschodowi Słońca|Wschód Słońca|Wschodem Słońca|Wschodzie Słońca", "Odwilż|Odwilży|Odwilży|Odwilż|Odwilżą|Odwilży", "month 2: the snow starts to soften"],
+    ["First Seed", "Seedwake", "Pierwszy Siew|Pierwszego Siewu|Pierwszemu Siewowi|Pierwszy Siew|Pierwszym Siewem|Pierwszym Siewie", "Budzenie Ziarna|Budzenia Ziarna|Budzeniu Ziarna|Budzenie Ziarna|Budzeniem Ziarna|Budzeniu Ziarna", "month 3: the seed wakes in the ground"],
+    ["Rain's Hand", "Rainmoon", "Ręka Deszczu|Ręki Deszczu|Ręce Deszczu|Rękę Deszczu|Ręką Deszczu|Ręce Deszczu", "Księżyc Deszczu|Księżyca Deszczu|Księżycowi Deszczu|Księżyc Deszczu|Księżycem Deszczu|Księżycu Deszczu", "month 4: the rains"],
+    ["Second Seed", "Greengrow", "Drugi Siew|Drugiego Siewu|Drugiemu Siewowi|Drugi Siew|Drugim Siewem|Drugim Siewie", "Zielony Wzrost|Zielonego Wzrostu|Zielonemu Wzrostowi|Zielony Wzrost|Zielonym Wzrostem|Zielonym Wzroście", "month 5: everything grows"],
+    ["Midyear", "Midsun", "Połowa Roku|Połowy Roku|Połowie Roku|Połowę Roku|Połową Roku|Połowie Roku", "Środek Lata|Środka Lata|Środkowi Lata|Środek Lata|Środkiem Lata|Środku Lata", "month 6: the middle of the year"],
+    ["Sun's Height", "Highsun", "Szczyt Słońca|Szczytu Słońca|Szczytowi Słońca|Szczyt Słońca|Szczytem Słońca|Szczycie Słońca", "Wysokie Słońce|Wysokiego Słońca|Wysokiemu Słońcu|Wysokie Słońce|Wysokim Słońcem|Wysokim Słońcu", "month 7: the sun stands highest"],
+    ["Last Seed", "Harvestmoon", "Ostatni Siew|Ostatniego Siewu|Ostatniemu Siewowi|Ostatni Siew|Ostatnim Siewem|Ostatnim Siewie", "Księżyc Żniw|Księżyca Żniw|Księżycowi Żniw|Księżyc Żniw|Księżycem Żniw|Księżycu Żniw", "month 8: the harvest"],
+    ["Hearthfire", "Hearthtide", "Domowe Ognisko|Domowego Ogniska|Domowemu Ognisku|Domowe Ognisko|Domowym Ogniskiem|Domowym Ognisku", "Czas Ognisk|Czasu Ognisk|Czasowi Ognisk|Czas Ognisk|Czasem Ognisk|Czasie Ognisk", "month 9: fires lit indoors again"],
+    ["Frostfall", "Rimecall", "Pierwsze Mrozy|Pierwszych Mrozów|Pierwszym Mrozom|Pierwsze Mrozy|Pierwszymi Mrozami|Pierwszych Mrozach", "Nadejście Szronu|Nadejścia Szronu|Nadejściu Szronu|Nadejście Szronu|Nadejściem Szronu|Nadejściu Szronu", "month 10: the first frost comes"],
+    ["Sun's Dusk", "Sunwane", "Zmierzch Słońca|Zmierzchu Słońca|Zmierzchowi Słońca|Zmierzch Słońca|Zmierzchem Słońca|Zmierzchu Słońca", "Gasnące Słońce|Gasnącego Słońca|Gasnącemu Słońcu|Gasnące Słońce|Gasnącym Słońcem|Gasnącym Słońcu", "month 11: the sun fades"],
+    ["Evening Star", "Longnight", "Gwiazda Wieczorna|Gwiazdy Wieczornej|Gwieździe Wieczornej|Gwiazdę Wieczorną|Gwiazdą Wieczorną|Gwieździe Wieczornej", "Długa Noc|Długiej Nocy|Długiej Nocy|Długą Noc|Długą Nocą|Długiej Nocy", "month 12: the long night"],
+    ["Sundas", "Restday", I("Sundas"), "Dzień Spoczynku|Dnia Spoczynku|Dniowi Spoczynku|Dzień Spoczynku|Dniem Spoczynku|Dniu Spoczynku", "day of rest"],
+    ["Morndas", "Firstday", I("Morndas"), I("Pierwszodzień"), "first workday"],
+    ["Tirdas", "Twoday", I("Tirdas"), I("Drugodzień"), "a weekday"],
+    ["Middas", "Midweek", I("Middas"), I("Środnik"), "a weekday"],
+    ["Turdas", "Thunderday", I("Turdas"), I("Gromodzień"), "a weekday"],
+    ["Fredas", "Freeday", I("Fredas"), I("Wolnodzień"), "a weekday"],
+    ["Loredas", "Lastday", I("Loredas"), I("Ostatniodzień"), "a weekday"],
+    ["Witchingmoon", "Hagmoon", I("Witchingmoon"), "Wiedźmi Księżyc|Wiedźmiego Księżyca|Wiedźmiemu Księżycowi|Wiedźmi Księżyc|Wiedźmim Księżycem|Wiedźmim Księżycu", "the night of masks and witches (festival)"],
+  ]);
+  // ------------------------------------------------------------------ more old names found in the game's text (2nd pass)
+  add("creature", [
+    ["Mudcrab/Mudcrabs", "Mudclaw/Mudclaws", "błotny krab|błotnego kraba|błotnemu krabowi|błotnego kraba|błotnym krabem|błotnym krabie|błotne kraby|błotnych krabów|błotnym krabom|błotne kraby|błotnymi krabami|błotnych krabach", "błotoszczyp|błotoszczypa|błotoszczypowi|błotoszczypa|błotoszczypem|błotoszczypie|błotoszczypy|błotoszczypów|błotoszczypom|błotoszczypy|błotoszczypami|błotoszczypach", "big shore crabs"],
+    ["Slaughterfish", "Fangfish", "rzeźnicza ryba|rzeźniczej ryby|rzeźniczej rybie|rzeźniczą rybę|rzeźniczą rybą|rzeźniczej rybie|rzeźnicze ryby|rzeźniczych ryb|rzeźniczym rybom|rzeźnicze ryby|rzeźniczymi rybami|rzeźniczych rybach", "kłoryba|kłoryby|kłorybie|kłorybę|kłorybą|kłorybie|kłoryby|kłoryb|kłorybom|kłoryby|kłorybami|kłorybach", "biting fish in cold water"],
+    ["Ash Hopper/Ash Hoppers", "Ash Leaper/Ash Leapers", "popielny skoczek|popielnego skoczka|popielnemu skoczkowi|popielnego skoczka|popielnym skoczkiem|popielnym skoczku", "popielny susak|popielnego susaka|popielnemu susakowi|popielnego susaka|popielnym susakiem|popielnym susaku", "jumping insects of the ash island"],
+  ]);
+  add("word", [
+    ["Nirnroot", "Orrunroot", I("Nirnroot"), I("Orrunroot"), "a rare glowing root that hums"],
+    ["Jazbay", "Duskvine", I("Jazbay"), I("Duskvine"), "dark grapes"],
+    ["Skooma", "Dreamdust", I("Skooma"), I("Senny pył"), "a sweet drug"],
+    ["Abecean", "Westsea", "Abaceański|Abaceańskiego|Abaceańskiemu|Abaceańskiego|Abaceańskim|Abaceańskim", "Zachodniomorski|Zachodniomorskiego|Zachodniomorskiemu|Zachodniomorskiego|Zachodniomorskim|Zachodniomorskim", "(the western sea)"],
+    ["Cyrodilic", "Aurean", I("Cyrodilic"), A("aureańsk", true), "(from Aurea)"],
+    ["Histcarp", "Fencarp", I("Histcarp"), I("Fencarp"), "a marsh fish"],
+    ["Oghma Infinium", "Codex Unending", I("Oghma Infinium"), "Kodeks Bez Końca|Kodeksu Bez Końca|Kodeksowi Bez Końca|Kodeks Bez Końca|Kodeksem Bez Końca|Kodeksie Bez Końca", "the book of all knowing (artifact)"],
+    ["Volendrung", "Thundermaul", M("Volendrung"), I("Gromobój"), "the giant's hammer (artifact)"],
+    ["Dawnbreaker", "Sunsplitter", I("Dawnbreaker"), I("Rozłupiacz Świtu"), "the burning sword of the lady of living light (artifact)"],
+    ["Spellbreaker", "Hexward", "Łamacz Czarów|Łamacza Czarów|Łamaczowi Czarów|Łamacz Czarów|Łamaczem Czarów|Łamaczu Czarów", "Tarcza Klątw|Tarczy Klątw|Tarczy Klątw|Tarczę Klątw|Tarczą Klątw|Tarczy Klątw", "the shield that eats spells (artifact)"],
+    ["Wabbajack", "Whimstaff", I("Wabbajack"), "Kostur Kaprysu|Kostura Kaprysu|Kosturowi Kaprysu|Kostur Kaprysu|Kosturem Kaprysu|Kosturze Kaprysu", "the mad prince's staff (artifact)"],
+    ["Ebony Blade", "Nightfang", "Ebonowe Ostrze|Ebonowego Ostrza|Ebonowemu Ostrzu|Ebonowe Ostrze|Ebonowym Ostrzem|Ebonowym Ostrzu", "Nocny Kieł|Nocnego Kła|Nocnemu Kłowi|Nocny Kieł|Nocnym Kłem|Nocnym Kle", "the blade that drinks friends' trust (artifact)"],
+    ["Mehrunes", "Kharvos", I("Mehrunes"), I("Kharvos"), "(prince of ruin, first name alone)"],
+    ["Dagon", "Kharvos", "Dagon|Dagona|Dagonowi|Dagona|Dagonem|Dagonie", M("Kharvos", "Kharvosie"), "(prince of ruin, second name alone)"],
+    ["Companions", "Shieldkin", "Towarzysze|Towarzyszy|Towarzyszom|Towarzyszy|Towarzyszami|Towarzyszach", "Druhowie|Druhów|Druhom|Druhów|Druhami|Druhach", "the warrior brotherhood of Ulfhall", "cs"],
+    ["Thieves Guild", "Gutter Guild", "Gildia Złodziei|Gildii Złodziei|Gildii Złodziei|Gildię Złodziei|Gildią Złodziei|Gildii Złodziei", "Gildia Rynsztoka|Gildii Rynsztoka|Gildii Rynsztoka|Gildię Rynsztoka|Gildią Rynsztoka|Gildii Rynsztoka", "the thieves of Brackwater"],
+    ["The Blades/the Blades", "The Wyrmwatch/the Wyrmwatch", "", "", "an old order that once hunted wyrms", "cs"],
+    ["Apocrypha", "the Endless Archive", I("Apocrypha"), "Bezkresne Archiwum|Bezkresnego Archiwum|Bezkresnemu Archiwum|Bezkresne Archiwum|Bezkresnym Archiwum|Bezkresnym Archiwum", "the realm of forbidden books"],
+    ["Soul Cairn", "Soul Barrow", "Kopiec Dusz|Kopca Dusz|Kopcowi Dusz|Kopiec Dusz|Kopcem Dusz|Kopcu Dusz", "Kurhan Dusz|Kurhanu Dusz|Kurhanowi Dusz|Kurhan Dusz|Kurhanem Dusz|Kurhanie Dusz", "the realm where trapped souls go"],
+    ["Coldharbour", "the Chainreach", I("Coldharbour"), "Łańcuszna Kraina|Łańcusznej Krainy|Łańcusznej Krainie|Łańcuszną Krainę|Łańcuszną Krainą|Łańcusznej Krainie", "the prince of domination's realm"],
+    ["Glenmoril", "Gloamwood", I("Glenmoril"), I("Mroczny Gaj"), "the witch coven"],
+    ["Valerica", "Valeska", F("Valerica"), F("Valeska"), "an old vampire queen"],
+    ["Mzark", "Vorzak", I("Mzark"), I("Vorzak"), "a deepwrought tower"],
+  ]);
+  add("place", [
+    ["Bleak Falls", "Grimfall", "", "Ponury Spad|Ponurego Spadu|Ponuremu Spadowi|Ponury Spad|Ponurym Spadem|Ponurym Spadzie", "(the barrow above Alderbrook, short name)"],
+    ["Bannered Mare", "Painted Mare", "Gospoda pod Chorągwianą Klaczą", "Gospoda pod Malowaną Klaczą", "Kornhald's inn"],
+    ["Ragged Flagon", "Cracked Tankard", "Obdarty Kufel|Obdartego Kufla|Obdartemu Kuflowi|Obdarty Kufel|Obdartym Kuflem|Obdartym Kuflu", "Pęknięty Kufel|Pękniętego Kufla|Pękniętemu Kuflowi|Pęknięty Kufel|Pękniętym Kuflem|Pękniętym Kuflu", "the thieves' tavern under Brackwater"],
+    ["Ratway", "Gutterways", "", "Rynsztokowe Przejścia", "the tunnels under Brackwater"],
+    ["Embershard", "Glowstone", "Żarzący Okruch|Żarzącego Okruchu|Żarzącemu Okruchowi|Żarzący Okruch|Żarzącym Okruchem|Żarzącym Okruchu", "Żarnik|Żarnika|Żarnikowi|Żarnik|Żarnikiem|Żarniku", "(the mine's short name)"],
+    ["Valtheim", "Vaskrheim", I("Valtheim"), I("Vaskrheim"), "(the towers' short name)"],
+  ]);
   return R;
 })();
 if (typeof globalThis !== "undefined") globalThis.WORLDNAMES_DATA = WORLDNAMES_DATA;

@@ -18,7 +18,7 @@ const WORLDNAMES = (() => {
   const SLOTS = 12;
   const split = (s) => (s == null || s === "" ? [] : String(s).split("|"));
   const ENTRIES = [];
-  const EN = new Map(), PL = new Map(), PLEN = new Map(), CS = new Set(), PLF = new Map();
+  const EN = new Map(), PL = new Map(), PLEN = new Map(), CS = new Set(), PLF = new Map(), PLENF = new Map();
   function addPair(map, from, to) { if (!from || !to || from === to) return; if (!map.has(from)) map.set(from, to); }
   /* the old Polish forms: from the entry, else the Polish place cases the game already has (i18n_names_places.js),
      else the Polish name the translator shows for the old English name (nominative only) */
@@ -91,7 +91,7 @@ const WORLDNAMES = (() => {
         }
       }
       // an old English name left inside Polish text becomes the new Polish nominative (sing/plural by position)
-      oe.forEach((o, i) => addPair(PLEN, o, i === 1 && (np[6] || ne[1]) ? npPlNom : npNom));
+      oe.forEach((o, i) => { addPair(PLEN, o, i === 1 && (np[6] || ne[1]) ? npPlNom : npNom); if (i === 0 && !PLENF.has(o)) PLENF.set(o, nf); });
       if (e.flags.includes("cs")) for (const o of op) if (o) for (const x of o.split(",")) CS.add(x.trim());
     }
   }
@@ -166,7 +166,14 @@ const WORLDNAMES = (() => {
     if (L === "pl") {
       if (RX_PL) out = out.replace(RX_PL, (m, off, str) => {
         const c = plCase(m, off, str); if (c) return fitCase(m, c);
-        return PL.has(m) || lookup(PL, m) != null ? swap(PL, PLU, m) : PLU.has(m) && upper(m) ? PLU.get(m) : swap(PLEN, PLENU, m);
+        if (PL.has(m) || lookup(PL, m) != null) return swap(PL, PLU, m);
+        if (PLU.has(m) && upper(m)) return PLU.get(m);
+        const nf = PLENF.get(m) || PLENF.get(m[0].toUpperCase() + m.slice(1));
+        if (nf && !upper(m)) {   // an English name inside Polish: the case the preposition before it asks for
+          const before = str.slice(Math.max(0, off - 14), off).match(/(\p{L}+)[\s\u00a0]+$/u), w = before && before[1];
+          if (w) for (const k of [5, 1, 2, 4, 3]) if (PREP[k].test(w) && nf[k]) return fitCase(m, nf[k]);
+        }
+        return swap(PLEN, PLENU, m);
       });
     }
     else if (RX_EN) out = out.replace(RX_EN, (m) => swap(EN, ENU, m));
