@@ -22,6 +22,8 @@ const CAMPAIGN2 = (() => {
     try { if (!on && typeof localStorage !== "undefined" && localStorage.getItem("rotn_nc2") === "1") on = true; } catch (e) { /* storage blocked */ }
     /* RELEASED: the server's flag (cached by ncrelease.js in rotn_ncrelease) turns the campaign on for everyone at the
        next start, so the release needs no app update (RELEASE.md). Read straight from storage: this file loads first. */
+    /* released in the build itself (release_build.js) */
+    try { if (!on && typeof window !== "undefined" && window.ROTN_RELEASE && window.ROTN_RELEASE.live) on = true; } catch (e) { /* no window */ }
     try { if (!on && typeof localStorage !== "undefined") { const r = JSON.parse(localStorage.getItem("rotn_ncrelease") || "null"); if (r && r.live) on = true; } } catch (e) { /* ignore */ }
     cached = on;
     return on;
