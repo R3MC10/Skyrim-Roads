@@ -24,8 +24,10 @@ for (const cd of COMPDATA.LIST) {
   OK(TOWNS.FOLLOWERS[cd.id] && TOWNS.FOLLOWERS[cd.id][1] === CP.HOME && TOWNS.FOLLOWERS[cd.id][7] === "nc2", cd.id + " is a follower row no hire board lists");
   OK(FOL2.INFO[cd.id] && FOL2.ARCH[FOL2.INFO[cd.id][0]], cd.id + " has a real archetype");
   OK((cd.kit || []).every((k) => D.ITEMS[k]), cd.id + " kit items exist");
-  OK(WORLD.places[cd.recruit.place], cd.id + " meets you at a real place");
-  for (const g of cd.saga.stages) if (g.place) OK(WORLD.places[g.place], cd.id + " saga place exists: " + g.place);
+  /* the new regions' places only join the world when the campaign is on while scripts load; this test loads it off */
+  const ncPlace = (p) => typeof NCREGIONS !== "undefined" && !!(NCREGIONS.VAAL_PLACES[p] || NCREGIONS.ASH_PLACES[p] || NCREGIONS.STAIR[p] || Object.values(NCREGIONS.LAYERS || {}).some((l) => l && l.places && l.places[p]));
+  OK(WORLD.places[cd.recruit.place] || ncPlace(cd.recruit.place), cd.id + " meets you at a real place");
+  for (const g of cd.saga.stages) if (g.place) OK(WORLD.places[g.place] || ncPlace(g.place), cd.id + " saga place exists: " + g.place);
   OK(D.ITEMS[cd.saga.gear.id], cd.id + " saga gear registered");
   OK(DG.get(cd.recruit.dlg || cd.id + "_meet"), cd.id + " has a meeting talk");
   OK(BONDS.P[cd.id] && BONDS.P[cd.id].road.length, cd.id + " has a bond with road lines");
