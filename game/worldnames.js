@@ -191,10 +191,11 @@ const WORLDNAMES = (() => {
   function plCase(m, off, str) {
     const rec = PLF.get(m) || PLF.get(m[0].toUpperCase() + m.slice(1)) || PLF.get(m[0].toLowerCase() + m.slice(1));
     if (!rec || rec.slots.length < 2) return null;
-    const before = str.slice(Math.max(0, off - 14), off).match(/(\p{L}+)[\s\u00a0]+$/u);
+    const before = str.slice(Math.max(0, off - 30), off).match(/(\p{L}+)[\s\u00a0]+(?:(cał\p{L}*|sam\p{L}*|dawn\p{L}*|star\p{L}*|nasz\p{L}*|moim|mojej)[\s\u00a0]+)?$/u);
     const w = before && before[1];
     let slot = rec.slots[0];
-    if (w) for (const k of [5, 1, 2, 4, 3]) if (rec.slots.includes(k) && PREP[k].test(w)) { slot = k; break; }
+    /* an old name the old text left undeclined ("od Morthal"): the preposition still decides the new name's case */
+    if (w) for (const k of [5, 1, 2, 4, 3]) if ((rec.slots.includes(k) || rec.slots.includes(0)) && PREP[k].test(w)) { slot = k; break; }
     return rec.nf[slot];
   }
   function fitCase(m, v) {
@@ -241,13 +242,23 @@ const WORLDNAMES = (() => {
         if (PLU.has(m) && upper(m)) return PLU.get(m);
         const nf = PLENF.get(m) || PLENF.get(m[0].toUpperCase() + m.slice(1));
         if (nf && !upper(m)) {   // an English name inside Polish: the case the preposition before it asks for
-          const before = str.slice(Math.max(0, off - 14), off).match(/(\p{L}+)[\s\u00a0]+$/u), w = before && before[1];
+          const before = str.slice(Math.max(0, off - 30), off).match(/(\p{L}+)[\s\u00a0]+(?:(cał\p{L}*|sam\p{L}*|dawn\p{L}*|star\p{L}*|nasz\p{L}*|moim|mojej)[\s\u00a0]+)?$/u);
+          const w = before && before[1];
           if (w) for (const k of [5, 1, 2, 4, 3]) if (PREP[k].test(w) && nf[k]) return fitCase(m, nf[k]);
         }
         return swap(PLEN, PLENU, m);
       });
     }
-    else if (RX_EN) out = out.replace(RX_EN, (m) => swap(EN, ENU, m));
+    else if (RX_EN) {
+      const flips = new Set();
+      out = out.replace(RX_EN, (m) => { const v = swap(EN, ENU, m); if (v !== m && /^[aeiou]/i.test(v) !== /^[aeiou]/i.test(m)) flips.add(v); return v; });
+      /* "a Daedric shrine" → "an Abyssal shrine" (and back), only in front of a swapped name whose first sound changed */
+      for (const v of flips) out = out.replace(new RegExp(`(^|[^\\p{L}])([Aa])(n?) (?=${esc(v)}(?![\\p{L}]))`, "gu"), (all, pre, a, n) => {
+        const want = /^[aeiou]/i.test(v) ? "n" : "";
+        return n === want ? all : pre + a + want + " ";
+      });
+;
+    }
     if (L === "pl" && STEM_RX) out = out.replace(STEM_RX, (m, stem, suf, off, str) => {
       const rec = STEM.get(stem[0].toUpperCase() + stem.slice(1)); if (!rec) return m;
       const low = stem[0] !== stem[0].toUpperCase();

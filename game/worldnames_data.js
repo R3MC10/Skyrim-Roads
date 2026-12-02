@@ -41,6 +41,7 @@ var WORLDNAMES_DATA = (() => {
     ["Valenwood", "Thornwild", I("Valenwood"), "Cierniowy Gąszcz|Cierniowego Gąszczu|Cierniowemu Gąszczowi|Cierniowy Gąszcz|Cierniowym Gąszczem|Cierniowym Gąszczu", "the forest land far south"],
     ["Elsweyr", "Sandmere", I("Elsweyr"), "Sandmere|Sandmere|Sandmere|Sandmere|Sandmere|Sandmere", "the dry plains far south"],
     ["Black Marsh", "the Drowned Fens", "Czarne Bagno|Czarnego Bagna|Czarnemu Bagnu|Czarne Bagno|Czarnym Bagnem|Czarnym Bagnie", "Utopione Moczary|Utopionych Moczarów|Utopionym Moczarom|Utopione Moczary|Utopionymi Moczarami|Utopionych Moczarach", "the swamp land far south-east"],
+    ["the Summerset Isles", "the Gilded Isles", "", "", "(longer form first, so it isn't 'the The Gilded Isles Isles')"],
     ["Summerset", "the Gilded Isles", I("Summerset"), "Złote Wyspy|Złotych Wysp|Złotym Wyspom|Złote Wyspy|Złotymi Wyspami|Złotych Wyspach", "the elves' islands"],
     ["Akavir", "the Far Shore", I("Akavir"), "Daleki Brzeg|Dalekiego Brzegu|Dalekiemu Brzegowi|Daleki Brzeg|Dalekim Brzegiem|Dalekim Brzegu", "lands across the eastern ocean"],
     ["Sovngarde", "Valgard", I("Sovngarde"), "Valgard|Valgardu|Valgardowi|Valgard|Valgardem|Valgardzie", "the hall of the honoured dead"],
@@ -119,6 +120,7 @@ var WORLDNAMES_DATA = (() => {
     ["Stendarr", "Clemund", M("Stendarr", "Stendarrze"), M("Clemund", "Clemundzie"), "god of mercy"],
     ["Zenithar", "Goldvar", M("Zenithar", "Zenitharze"), M("Goldvar", "Goldvarze"), "god of work and trade"],
     ["Talos", "Hjalmund", M("Talos", "Talosie"), M("Hjalmund", "Hjalmundzie"), "the hero who became a god", "cs"],
+    ["Nine Divines", "Nine Lights", "", "", "(longer form first, so it isn't 'Nine Nine Lights')", "cs"],
     ["Divines", "Nine Lights", "Bóstwa|Bóstw|Bóstwom|Bóstwa|Bóstwami|Bóstwach", "Dziewięć Świateł|Dziewięciu Świateł|Dziewięciu Światłom|Dziewięć Świateł|Dziewięcioma Światłami|Dziewięciu Światłach", "the nine gods of the temples", "cs"],
     ["Aedra", "the Lights", "", "Światła", "the gods who made the world", "cs"],
     ["Azura", "Lumira", F("Azura"), F("Lumira"), "princess of dusk and dawn (old prince, background)"],
@@ -171,6 +173,7 @@ var WORLDNAMES_DATA = (() => {
   ]);
   // Polish-only words made from old names (a Nord woman, the Nordic adjective, Thalmor agents, a Skyrim NPC)
   add("race", [
+    ["#pl:sprigganka", "Barkwight woman", "sprigganka|sprigganki|spriggance|spriggankę|sprigganką|spriggance|sprigganki|sprigganek|spriggankom|sprigganki|spriggankami|spriggankach", "korowica|korowicy|korowicy|korowicę|korowicą|korowicy|korowice|korowic|korowicom|korowice|korowicami|korowicach", "(Polish: a female barkwight)"],
     ["#pl:nordka", "Varn woman", "Nordka|Nordki|Nordce|Nordkę|Nordką|Nordce|Nordki|Nordek|Nordkom|Nordki|Nordkami|Nordkach", "Varnijka|Varnijki|Varnijce|Varnijkę|Varnijką|Varnijce|Varnijki|Varnijek|Varnijkom|Varnijki|Varnijkami|Varnijkach", "(Polish: a woman of the Varn)"],
     ["#pl:nordic", "Varnish (adj.)", A("nordyck", true), A("varnijsk", true), "(Polish adjective of the Varn)"],
     ["#pl:thalmorczyk", "Gilded Eye agent", "Thalmorczyk|Thalmorczyka|Thalmorczykowi|Thalmorczyka|Thalmorczykiem|Thalmorczyku|Thalmorczycy|Thalmorczyków|Thalmorczykom|Thalmorczyków|Thalmorczykami|Thalmorczykach", "agent Złotego Oka|agenta Złotego Oka|agentowi Złotego Oka|agenta Złotego Oka|agentem Złotego Oka|agencie Złotego Oka|agenci Złotego Oka|agentów Złotego Oka|agentom Złotego Oka|agentów Złotego Oka|agentami Złotego Oka|agentach Złotego Oka", "(Polish: a Gilded Eye agent)"],
