@@ -1,26 +1,34 @@
-/* gates.js: demon gates, a server-wide world event of the NEW campaign. [OURS] Hidden: nothing shows unless CAMPAIGN2.on().
-   Remigiusz's survey (v2-28/36/37/62/63): demon gates open on the map for everyone; corruption spreads around them;
-   inside is a short realm dungeon ending with a gate boss; a gate nobody closes grows into a fortress, then a citadel.
+/* nc_gates.js: demon gates, a server-wide world event of the NEW campaign. [OURS] Hidden: nothing shows unless CAMPAIGN2.on(S).
+   CAMPAIGN2.md §12.1 + Remigiusz's survey (v2-28/36/37/62/63): gates (wyrwy) of the six Hollow Princes tear open on the map
+   for everyone; corruption spreads around them; inside is a short realm dungeon (3–6 rooms of that Prince's realm) ending
+   with a herald (gate boss) guarding the gate's anchor; a gate nobody closes grows into an outpost, then a fortress.
 
-   - Timetable from the real clock, like worldevents.js: one gate opens in every 14-hour block (a random hour in the first
-     4), at a wild place (farm, fort, camp, stone, shrine, landmark) in a random hold, from a random realm (gatedata.js).
-     Every phone works out the same gates without a server.
-   - Growth: Gate (0–8 h) → Fortress (8–20 h) → Citadel (20–36 h); a citadel nobody closed burns out after 36 h.
-     Each step: more rooms, a tougher boss, more points to close it, a wider ring of corruption, bigger rewards.
+   - Timetable from the real clock, like worldevents.js: one gate in every 48-hour block (at a random hour in its first 12),
+     at a wild place (farm, fort, camp, stone, shrine, landmark) in a random hold, from a random Prince (not Nhal until the
+     story lets him out: GATES.kind("nhal", { late: false })). Every phone works out the same gates without a server.
+     With a 5-day life that keeps 1–3 gates open at a time.
+   - Growth (§12.1): gate (0–24 h) → Hollow Outpost (24–72 h) → Hollow Fortress (72–120 h, its boss a young siege horror);
+     a fortress nobody closed collapses after 120 h. Each step: more rooms, a tougher boss, more points to close it,
+     a wider ring of corruption, bigger rewards. Hold corruption 0..5: GATES.corruption(hold) (gate 1, outpost 2, fortress 3).
    - Corruption: a tinted ring around the gate on the map that widens over time (and shrinks for an hour once closed).
-     Road fights inside it are often demon-touched beasts and people of the local kind ("Ash-touched wolf"): a bit
-     tougher, and they drop the realm's shard. Standing inside it tints the map red (body.nc2-corrupt).
-   - Closing: every won fight inside counts (2, elites 4), the boss counts big (12/20/30). Points of everyone add up
-     ("wevents" world-sync collection, record id dg-<block>-<uid>, each player writes only their own, like worldevents.js).
-     Need = tier need + more per extra player. The one whose points close it marks it closed (c, ct = tier, ca = time).
-   - Rewards (claim once it's closed or burnt out): gold by tier and your share, the realm's shards, a Gate Heart for a
-     fortress/citadel boss, titles Gatewarden / Fortress-breaker / Citadel-breaker.
-   - Party: the boss gets more health for every party member (no one-shots: damage grows only a little).
+     Road fights inside it are often demon-touched versions of the local creatures ("Gnawed wolf", "Masked bandit"):
+     a bit tougher, and they drop the Prince's shard. Standing inside it tints the map (body.nc2-corrupt).
+   - Closing: every won fight inside counts (2, elites 4), the herald counts big (12/20/30) and you take back the anchor.
+     Everyone's points add up (the "wevents" world-sync collection, record id dg-<block>-<uid>, each player writes only
+     their own, like worldevents.js). Need = stage need + more per extra player; whoever's points close it marks it closed.
+   - Rewards (claim once it's closed or collapsed): gold by stage and your share, the Prince's shards, a Hollow Heart for an
+     outpost/fortress boss, titles Gatewarden / Outpost-breaker / Fortress-breaker.
+   - Party: the herald gets more health for every party member (its damage barely grows: no one-shots).
+   Bible API (§15.3): GATES.kind(id, def) · GATES.list(now) → [{ id, prince, place, opened, stage, anchor, hp, … }] ·
+   GATES.enter(S) → dungeon run (standing at the gate) · GATES.close(id, S) · GATES.corruption(hold) → 0..5
    Hooks: engine.js rollEncounter → GATES.roadFoe, rollLoot → GATES.loot; map.js → GATES.drawMap; ui.js → GATES.mount;
-   dungeons.js (enterRoom/act are wrapped here, like gather.js and dwemer.js do). Data: gatedata.js. Polish: i18n_gates.js. */
+   menus.js/ui.js Journal → GATES.journal; dungeons.js enterRoom/act wrapped here (like gather.js, dwemer.js).
+   Data: nc_gatedata.js. Polish: i18n_gates.js (+ the data file's own pl texts). Tests: tests/test_gates.js, tests/gates_ui.py. */
 const GATES = (() => {
   const GD = GATEDATA;
-  const HOUR = 3600, DAY = 86400, BLOCK = 14 * HOUR, OPEN_SPREAD = 4 * HOUR, LIFE = GD.LIFE * HOUR;
+  const HOUR = 3600, DAY = 86400, BLOCK = 48 * HOUR, OPEN_SPREAD = 12 * HOUR, LIFE = GD.LIFE * HOUR;
+  const pl = () => { try { return typeof I18N !== "undefined" && I18N.lang && I18N.lang() === "pl"; } catch (e) { return false; } };
+  const L = (x) => (x && typeof x === "object" ? (pl() && x.pl) || x.en : x);   // {en, pl} text from nc_gatedata.js
   const nowS = () => (typeof G !== "undefined" ? G.now() : Date.now() / 1000);
   const on = (S) => typeof CAMPAIGN2 !== "undefined" && CAMPAIGN2.on(S);
   const hash = (str) => { let x = 2166136261; for (const c of String(str)) x = Math.imul(x ^ c.charCodeAt(0), 16777619) >>> 0; x ^= x >>> 16; x = Math.imul(x, 0x85ebca6b); x ^= x >>> 13; x = Math.imul(x, 0xc2b2ae35); x ^= x >>> 16; return (x >>> 0) / 4294967296; };
@@ -28,7 +36,7 @@ const GATES = (() => {
   const esc = (x) => String(x ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const T = (x) => { try { if (typeof I18N !== "undefined" && I18N.lang && I18N.lang() === "pl") { const r = I18N.tr(String(x)); if (r != null) return r; } } catch (e) { /* English */ } return x; };
   const capN = (v, max) => (Number.isFinite(+v) ? Math.max(0, Math.min(max, +v)) : 0);
-  const REALM_IDS = Object.keys(GD.REALMS);
+  let KIND_IDS = Object.keys(GD.KINDS).filter((k) => !GD.KINDS[k].late);   // Nhal's gates wait for the story (CAMPAIGN2.md §4.2)
   const HOLDS = ["Haafingar", "Hjaalmarch", "The Pale", "Winterhold", "Eastmarch", "Whiterun", "The Reach", "Falkreath", "The Rift"];
   const SITE_KINDS = ["farm", "fort", "camp", "stone", "shrine", "landmark"];
 
@@ -45,11 +53,12 @@ const GATES = (() => {
   /* the gate of block b (always exists; it may not be open at a given time) */
   function gateIn(b) {
     const start = b * BLOCK + Math.floor(hash("ncg-t:" + b) * OPEN_SPREAD);
-    const realm = REALM_IDS[Math.floor(hash("ncg-r:" + b) * REALM_IDS.length)];
+    const realm = KIND_IDS[Math.floor(hash("ncg-r:" + b) * KIND_IDS.length)], K2 = GD.KINDS[realm];
     let hold = HOLDS[Math.floor(hash("ncg-h:" + b) * HOLDS.length)], sites = sitesIn(hold);
     for (let k = 1; !sites.length && k < HOLDS.length; k++) { hold = HOLDS[(HOLDS.indexOf(hold) + 1) % HOLDS.length]; sites = sitesIn(hold); }
     const site = sites[Math.floor(hash("ncg-s:" + b) * sites.length)];
-    return { id: "dg-" + b, b, realm, hold, site, start, end: start + LIFE };
+    const anchor = K2.anchors[Math.floor(hash("ncg-a:" + b) * K2.anchors.length)];
+    return { id: "dg-" + b, b, realm, prince: realm, hold, site, place: site, start, end: start + LIFE, opened: start, anchor: anchor.id };
   }
   const blockAt = (t) => Math.floor(t / BLOCK);
   const MAXBACK = Math.ceil(LIFE / BLOCK) + 1;
@@ -63,7 +72,7 @@ const GATES = (() => {
   function recent(t = nowS()) { const out = [], b = blockAt(t); for (let x = b - MAXBACK - 3; x <= b; x++) { const g = gateIn(x); if (g.end <= t && g.end > t - 2 * DAY) out.push(g); } return out; }
   function byId(id) { const m = /^dg-(-?\d+)$/.exec(String(id || "")); return m ? gateIn(+m[1]) : null; }
   /* which step of growth the clock says (0 gate, 1 fortress, 2 citadel) */
-  function timeTier(g, t) { const h = (t - g.start) / HOUR; let k = 0; for (const T2 of GD.TIERS) if (h >= T2.from) k = T2.id; return k; }
+  function timeTier(g, t) { const h = (t - g.start) / HOUR; let k = 0; for (const T2 of GD.STAGES) if (h >= T2.from) k = T2.id; return k; }
 
   // ---------------------------------------------------------------- shared records ("wevents", ev = dg-<block>)
   let docs = [], ver = 0;
@@ -81,19 +90,20 @@ const GATES = (() => {
     const closer = rs.filter((d) => d.c && Number.isFinite(+d.ca)).sort((a, b) => a.ca - b.ca)[0];
     const people = rs.filter((d) => +d.p > 0).length;
     const tier = closer ? clamp(+closer.ct || 0, 0, 2) : timeTier(g, t);
-    const T2 = GD.TIERS[tier];
+    const T2 = GD.STAGES[tier];
     const total = Math.round(rs.reduce((a, d) => a + capN(d.p, 400), 0));
     const need = T2.need + T2.per * Math.max(0, people - 1);
     return { tier, total, need, people, closed: !!closer, closedAt: closer ? +closer.ca : null, burnt: !closer && t >= g.end, names: rs.filter((d) => !d.me && +d.p > 0).map((d) => d.name) };
   }
-  const realmOf = (g) => GD.REALMS[g.realm];
-  const nameOf = (g, tier) => { const R = realmOf(g); return tier >= 2 ? R.citadel : tier === 1 ? R.fort : R.name; };
+  const realmOf = (g) => GD.KINDS[g.realm];
+  const nameOf = (g, tier) => { const R = realmOf(g); return (tier >= 2 ? R.fortress : tier === 1 ? R.outpost : R.gate).en; };   // English inside; the translator shows the Polish
+  const anchorOf = (g) => realmOf(g).anchors.find((a) => a.id === g.anchor) || realmOf(g).anchors[0];
 
   // ---------------------------------------------------------------- corruption
   /* radius (map units) of the corruption around a gate at time t; 0 once it has faded */
   function radius(g, st, t = nowS()) {
     if (t < g.start) return 0;
-    const T2 = GD.TIERS[st.tier], next = GD.TIERS[st.tier + 1];
+    const T2 = GD.STAGES[st.tier], next = GD.STAGES[st.tier + 1];
     if (st.closed) {   // it pulls back over an hour once the gate is shut
       const at = st.closedAt || t, from = T2.radius[1];
       return Math.max(0, from * (1 - (t - at) / HOUR));
@@ -117,6 +127,12 @@ const GATES = (() => {
     stCache = { k, v: out };
     return out;
   }
+  /* a hold's corruption 0..5 from its open gates (a gate adds 1, an outpost 2, a fortress 3) — CAMPAIGN2.md §12.1 */
+  function corruption(hold, s, t = nowS()) {
+    let n = 0;
+    for (const L of live(s, t)) if (!L.st.closed && L.g.hold === hold) n += GD.STAGES[L.st.tier].heat;
+    return Math.min(5, n);
+  }
   /* the corruption you're standing in (the strongest), or null */
   function corruptAt(pos, s, t = nowS()) {
     let best = null;
@@ -131,13 +147,13 @@ const GATES = (() => {
     const L = corruptAt([s.x, s.y], s, t); if (!L) return e;
     if (Math.random() >= 0.35 + 0.1 * L.st.tier) return e;   // [OURS] more of them the bigger the gate
     const R = realmOf(L.g);
-    e.name = `${R.touched} ${String(e.name || "").charAt(0).toLowerCase()}${String(e.name || "").slice(1)}`;
+    e.name = `${R.touched.en} ${String(e.name || "").charAt(0).toLowerCase()}${String(e.name || "").slice(1)}`;
     const k = 1.12 + 0.04 * L.st.tier;
     e.health = Math.round((e.health || 50) * k); if (e.hp != null) e.hp = e.health;
     e.damage = Math.round((e.damage || 8) * (1.06 + 0.02 * L.st.tier) * 10) / 10;
     e.tags = [...new Set([...(e.tags || []), "demontouched"])];
     e.gateMat = R.mat; e.gateId = L.g.id;
-    e.text = `${e.text || ""} ${R.touched.split("-")[0]} drifts off it; its eyes burn with the gate's light.`.trim();
+    e.text = `${e.text || ""} The Hollow clings to it; its eyes burn with the gate's light.`.trim();
     return e;
   }
   /* engine.js rollLoot: a demon-touched foe (or a creature from inside a gate) may drop the realm's shard */
@@ -153,20 +169,21 @@ const GATES = (() => {
     if (typeof DUNGEONS === "undefined" || registerThemes.done) return;
     registerThemes.done = true;
     for (const [k, v] of Object.entries(GD.CREATURES)) if (!DUNGEONS.ENEMY[k]) DUNGEONS.ENEMY[k] = { ...v };
-    for (const R of Object.values(GD.REALMS)) {
+    for (const R of Object.values(GD.KINDS)) {
       const c = R.creatures;
-      DUNGEONS.THEMES[themeKey(R.id)] = { name: R.realm, foes: [[c.soldier, 4], [c.hound, 3], [c.trickster, 2]], elite: [c.knight, c.trickster], boss: R.boss.slice(), loot: [R.mat], puzzle: true, traps: R.traps.slice(), gate: R.id };
+      DUNGEONS.THEMES[themeKey(R.id)] = { name: R.realm.en, foes: [[c.soldier, 4], [c.hound, 3], [c.trickster, 2]], elite: [c.knight, c.trickster], boss: R.boss.slice(), loot: [R.mat], puzzle: true, traps: R.traps.slice(), gate: R.id };
     }
     if (typeof DUNART !== "undefined" && DUNART.TH) {   // the parchment chart in the realm's colours
-      const col = { ash: ["#1f1410", "#3a2218", "#5a3220", "#8a4a2a", "#ff9a4a"], frost: ["#141c24", "#22303c", "#34485a", "#7a9ab2", "#cfe9ff"], rot: ["#161a10", "#273018", "#3a4622", "#6a7a3a", "#b7d36a"],
-        mirror: ["#1c1822", "#2e2838", "#463c54", "#9a8ab2", "#efe2ff"], storm: ["#15132a", "#25213e", "#383060", "#7a6ab2", "#c7b8ff"] };
+      const col = { vaskareth: ["#1c1a19", "#2e2a27", "#46403b", "#9a9088", "#f2e6c8"], ourgrim: ["#161a10", "#273018", "#3a4622", "#6a7a3a", "#c9d97a"],
+        morrowane: ["#1e1a10", "#332b18", "#4a3e22", "#8a7440", "#f0d890"], kaelhurn: ["#1f1410", "#3a2218", "#5a3220", "#8a4a2a", "#ffcf6a"],
+        ithrael: ["#141c24", "#22303c", "#34485a", "#7a9ab2", "#dff3ff"], nhal: ["#1e1e1c", "#3a3a36", "#55554f", "#b8b8ae", "#ffffff"] };
       for (const [id, [bg, rock, corr, node, acc]] of Object.entries(col)) DUNART.TH[themeKey(id)] = { bg, rock, corr, node, edge: rock, acc };
     }
-    if (typeof DUNFX !== "undefined" && DUNFX.KIND) Object.assign(DUNFX.KIND, { gate_ash: "embers", gate_frost: "dust", gate_rot: "drips", gate_mirror: "dust", gate_storm: "embers" });
+    if (typeof DUNFX !== "undefined" && DUNFX.KIND) Object.assign(DUNFX.KIND, { gate_vaskareth: "dust", gate_ourgrim: "drips", gate_morrowane: "dust", gate_kaelhurn: "embers", gate_ithrael: "dust", gate_nhal: "dust" });
   }
   /* rooms: row 0 a fight, one puzzle, one elite, a breather before the boss; 1–2 rooms per row (short and readable) */
   function layout(tier, seed) {
-    const n = GD.TIERS[tier].rows, rows = [];
+    const n = GD.STAGES[tier].rows, rows = [];
     let k = 0; const r = () => hash(seed + ":" + k++);
     const puzzleRow = 1 + Math.floor(r() * Math.max(1, n - 2)), eliteRow = n >= 4 ? (puzzleRow === n - 2 ? 1 : n - 2) : -1;
     for (let i = 0; i < n; i++) {
@@ -200,27 +217,27 @@ const GATES = (() => {
     if (s.trip?.status) return "Finish your trip first.";
     if (s.dungeon) return "You're already inside somewhere.";
     registerThemes();
-    const tier = L.st.tier, T2 = GD.TIERS[tier], R = realmOf(L.g);
+    const tier = L.st.tier, T2 = GD.STAGES[tier], R = realmOf(L.g);
     s.dungeon = { place: nameOf(L.g, tier), theme: themeKey(R.id), tier: T2.dtier, rows: layout(tier, L.g.id + ":" + s.id + ":" + Math.floor(t / 600)), row: -1, col: 0, room: null, found: [], gold: 0, t,
       boss: R.boss[tier], gate: { id: L.g.id, tier, realm: R.id } };
     if (typeof DUNEVENTS !== "undefined") DUNEVENTS.clear(s);
     G.setHealth(s, G.curHealth(s, t), t);
-    G.note(s, ` Stepped through the ${nameOf(L.g, tier)} into ${R.realm}`);
+    G.note(s, ` Stepped through the ${nameOf(L.g, tier)} into ${R.realm.en}`);
     return null;
   }
   let partySize = () => 1;
   /* a fresh room inside a gate: the realm's toughness on top, the boss grows with the party (dungeons.js enterRoom) */
   function dressRoom(s) {
     const d = s.dungeon, r = d?.room, gt = d?.gate; if (!gt || !r) return;
-    const R = GD.REALMS[gt.realm], T2 = GD.TIERS[gt.tier];
+    const R = GD.KINDS[gt.realm], T2 = GD.STAGES[gt.tier];
     if (r.type === "trap" && !r.gateText) { r.gateText = true; }
-    if (r.type === "puzzle" && !r.gateText) { r.gateText = true; r.text = `Three pillars of ${R.id === "mirror" ? "glass" : "black stone"} bar the way, each carved with a beast. ${r.text.replace(/^Three rotating pillars stand before a sealed gate\. /, "")}`; }
+    if (r.type === "puzzle" && !r.gateText) { r.gateText = true; r.text = `Three pillars of ${R.id === "vaskareth" || R.id === "ithrael" ? "glass" : "black stone"} bar the way, each carved with a beast. ${r.text.replace(/^Three rotating pillars stand before a sealed gate\. /, "")}`; }
     const e = r.enemy; if (!e || e.gateDressed) return;
     e.gateDressed = true; e.demon = true; e.gateMat = R.mat;
     const k = T2.foe * (r.type === "boss" ? 1 + 0.55 * Math.max(0, partySize() - 1) : 1);   // [OURS] more health for every extra player
     const kd = T2.foe * (r.type === "boss" ? 1 + 0.06 * Math.max(0, partySize() - 1) : 1);   // damage barely moves: never one-shots
     e.health = Math.round(e.health * k); e.hp = e.health; e.damage = Math.round(e.damage * kd * 10) / 10;
-    if (r.type === "boss") { e.boss = true; r.text = `${e.text} ${GD.TIERS[gt.tier].key === "gate" ? "It guards the way home." : "The whole place shakes with its anger."}`; }
+    if (r.type === "boss") { e.boss = true; r.text = `${e.text} ${GD.STAGES[gt.tier].key === "gate" ? "It guards the way home." : "The whole place shakes with its anger."} Behind it, the gate's anchor: ${anchorOf(byId(gt.id) || { realm: gt.realm }).en}.`; }
   }
   /* after a choice inside: points for the gate, the boss closes it (dungeons.js act) */
   function afterAct(s, before, res, t = nowS()) {
@@ -237,7 +254,7 @@ const GATES = (() => {
     let extra = ` The gate weakens (+${pts}).`;
     if (!before0.closed && after.total >= after.need) {
       m.c = 1; m.ct = before0.tier; m.ca = t;
-      extra = ` With a sound like the sky tearing, the ${nameOf(g, before0.tier)} collapses. You're thrown back out into the North.`;
+      extra = ` You take back the anchor. With a sound like the sky tearing, the ${nameOf(g, before0.tier)} collapses. You're thrown back out into the North.`;
       res.gateClosed = { id: g.id, name: nameOf(g, before0.tier), site: g.site };
       if (s.dungeon) s.dungeon.done = true;
     } else if (res.cleared) extra = ` The keeper falls, but the gate still holds (${after.total}/${after.need}). Others' fights count too.`;
@@ -266,21 +283,21 @@ const GATES = (() => {
   }
   function claim(s, id, t = nowS()) {
     const g = byId(id); if (!g || !claimable(s, g, t)) return null;
-    const m = mine(s, g), st = state(g, s, t), T2 = GD.TIERS[st.tier], R = realmOf(g);
+    const m = mine(s, g), st = state(g, s, t), T2 = GD.STAGES[st.tier], R = realmOf(g);
     m.claimed = true;
     const parts = [];
     if (!st.closed) {   // it burnt out on its own: something for trying
       const gold = 50; s.gold += gold; G.give(s, R.mat); parts.push(`${gold} gold`, D.ITEMS[R.mat].name);
-      return ` The ${nameOf(g, st.tier)} burnt out before anyone could close it. For your trouble: ${parts.join(", ")}.`;
+      return ` The ${nameOf(g, st.tier)} collapsed before anyone could close it. For your trouble: ${parts.join(", ")}.`;
     }
     const share = Math.min(1, m.p / Math.max(1, st.need / Math.max(1, st.people)));
     const gold = Math.round(T2.gold * (0.5 + 0.5 * share)); s.gold += gold; parts.push(`${gold} gold`);
     const sh = Math.max(1, Math.round(T2.shards * (0.5 + 0.5 * share))); G.give(s, R.mat, sh); parts.push(`${D.ITEMS[R.mat].name} ×${sh}`);
     if (T2.heart && (m.b || 0) > 0) { G.give(s, "mat_gate_heart", T2.heart); parts.push(`${D.ITEMS.mat_gate_heart.name}${T2.heart > 1 ? " ×" + T2.heart : ""}`); }
-    const title = ["Gatewarden", "Fortress-breaker", "Citadel-breaker"][st.tier];
+    const title = ["Gatewarden", "Outpost-breaker", "Fortress-breaker"][st.tier];
     if (addTitle(s, title)) parts.push(`the title ${title}`);
     s.ncgStats = s.ncgStats || { closed: 0 }; s.ncgStats.closed++;
-    return ` The ${nameOf(g, st.tier)} is gone and ${R.realm} lets go of the land. Your share: ${parts.join(", ")}.`;
+    return ` The ${nameOf(g, st.tier)} is gone and ${R.realm.en} lets go of the land. Your share: ${parts.join(", ")}.`;
   }
   function prune(s, t = nowS()) { if (s.ncg) for (const [k, v] of Object.entries(s.ncg)) if (!v || !(v.end > t - 3 * DAY)) delete s.ncg[k]; }
 
@@ -289,7 +306,7 @@ const GATES = (() => {
   function sprite(key, w, h, draw) { if (!spriteCache[key]) spriteCache[key] = typeof ART !== "undefined" ? ART.canvas(w, h, draw) : null; return spriteCache[key]; }
   /* placeholder gate marker (to replace: gate-<realm> painting): a jagged black arch with the realm's light inside */
   function gateSprite(realm, tier, closed) {
-    const R = GD.REALMS[realm];
+    const R = GD.KINDS[realm];
     return sprite(`ncg-${realm}-${tier}-${closed ? 0 : 1}`, 48, 48, (g) => {
       if (!closed) { const gl = g.createRadialGradient(24, 28, 2, 24, 28, 22); gl.addColorStop(0, R.glow); gl.addColorStop(0.55, `rgba(${R.tint},.85)`); gl.addColorStop(1, `rgba(${R.tint},0)`); g.fillStyle = gl; g.beginPath(); g.ellipse(24, 28, 12, 17, 0, 0, 7); g.fill(); }
       g.fillStyle = closed ? "#5e5a56" : "#1a1210"; g.strokeStyle = "#0b0705"; g.lineWidth = 1.3;
@@ -324,7 +341,7 @@ const GATES = (() => {
   /* placeholder picture of a gate (to replace: gate-<realm>[-fortress|-citadel] 1600×900 paintings) */
   function pic(g, tier, w, h) {
     if (typeof ART === "undefined") return "";
-    const key = `gate-${g.realm}${tier ? "-" + GD.TIERS[tier].key : ""}`;
+    const key = `gate-${g.realm}${tier ? "-" + GD.STAGES[tier].key : ""}`;
     const image = typeof ASSETS === "undefined" ? null : ASSETS.img(key);
     const R = realmOf(g);
     const draw = image ? (c) => ASSETS.cover(c, image, w, h) : (c) => {
@@ -335,7 +352,7 @@ const GATES = (() => {
     return ART.html(w, h, draw, { key: image ? key + "-painted" : `ncgpic-${g.realm}-${tier}-${w}`, cls: "ncg-pic", alt: "", painted: !!image });
   }
   const leftOf = (g, t) => { const s = Math.max(0, g.end - t), h = Math.floor(s / HOUR), mi = Math.floor((s % HOUR) / 60); return h ? `${h} h ${mi} min` : `${mi} min`; };
-  const growIn = (g, st, t) => { const nx = GD.TIERS[st.tier + 1]; if (!nx || st.closed) return ""; const s = Math.max(0, g.start + nx.from * HOUR - t), h = Math.floor(s / HOUR), mi = Math.floor((s % HOUR) / 60); return h ? `${h} h ${mi} min` : `${mi} min`; };
+  const growIn = (g, st, t) => { const nx = GD.STAGES[st.tier + 1]; if (!nx || st.closed) return ""; const s = Math.max(0, g.start + nx.from * HOUR - t), h = Math.floor(s / HOUR), mi = Math.floor((s % HOUR) / 60); return h ? `${h} h ${mi} min` : `${mi} min`; };
   function lineOf(L) { const { g, st } = L; return st.closed ? "Closed" : `${nameOf(g, st.tier)} · ${st.total}/${st.need} to close`; }
   function button(S, L, t) {
     if (claimable(S, L.g, t)) return `<button class="btn sm pri" data-ncg="claim" data-id="${L.g.id}">Claim</button>`;
@@ -356,13 +373,14 @@ const GATES = (() => {
       : st.closed ? "" : S.location === g.site && !S.trip?.status ? `<button class="btn danger ncg-wide" data-ncg="enter" data-id="${g.id}">Step through the gate</button>`
       : `<button class="btn ncg-wide" data-act="go" data-place="${esc(g.site)}">Travel to ${esc(g.site)}</button>`;
     return `<div class="ncg-sheet">${pic(g, st.tier, 320, 120)}<h2>${esc(nameOf(g, st.tier))}</h2>
-      <p class="sub">${esc(g.site)}, ${esc(g.hold)} · ${st.closed ? "Closed" : `${leftOf(g, t)} until it burns out`}</p>
-      <p>${esc(R.enter)}</p>
+      <p class="sub">${esc(g.site)}, ${esc(g.hold)} · ${st.closed ? "Closed" : `${leftOf(g, t)} until it collapses`}</p>
+      <p>${esc(L(R.style))} ${esc(L(R.enter))}</p>
+      <p class="sub ncg-anchor">${esc(T("Its anchor:"))} ${esc(L(anchorOf(g)))}</p>
       <p class="sub">${st.total}/${st.need} to close${m.p ? ` · you: ${m.p}` : ""}${st.names.length ? ` · with you: ${st.names.slice(0, 6).map(esc).join(", ")}` : ""}</p>
       <div class="bar ncg-bar"><i style="width:${Math.round(100 * Math.min(1, st.total / st.need))}%"></i></div>
       ${gi ? `<p class="sub ncg-grow">If nobody closes it, it grows into the ${esc(nameOf(g, st.tier + 1))} in ${gi}.</p>` : ""}
       ${btn}
-      <details class="ncg-rules"><summary class="sub">How it works</summary><p class="sub">Step through, fight your way across ${esc(R.realm)} and bring down its keeper. Every fight anyone wins inside weakens the gate; when enough of you have, it collapses. Left alone it grows: a fortress after 8 hours, a citadel after 20, with tougher keepers and bigger rewards. Around it the land turns, and beasts on the roads there come out demon-touched.</p></details>
+      <details class="ncg-rules"><summary class="sub">How it works</summary><p class="sub">Step through, fight your way across ${esc(R.realm.en)} and bring down its herald. Take back the anchor that holds the gate open. Every fight anyone wins inside weakens the gate; when enough of you have, it collapses. Left alone it grows: an outpost after a day, a fortress after three, with tougher heralds and bigger rewards. Around it the land turns, and creatures on the roads there come out touched by the Hollow.</p></details>
       <button class="btn ncg-wide" data-act="close">Close</button></div>`;
   }
   function journal() {
@@ -439,15 +457,27 @@ const GATES = (() => {
 
   // placeholder art the painters should replace (gate + realm art is top priority)
   if (typeof ARTTODO !== "undefined") {
-    for (const R of Object.values(GD.REALMS)) {
-      ARTTODO.add(`gate-${R.id}`, { size: "1600×900", file: `gate-${R.id}.webp`, what: `The ${R.name}: a jagged demon gate standing in the wild, ${R.realm} glowing inside (new campaign)`, where: "gates.js (gate card, sheet)" });
-      ARTTODO.add(`gate-${R.id}-fortress`, { size: "1600×900", file: `gate-${R.id}-fortress.webp`, what: `The ${R.fort}: the gate grown into a walled demon fortress`, where: "gates.js" });
-      ARTTODO.add(`gate-${R.id}-citadel`, { size: "1600×900", file: `gate-${R.id}-citadel.webp`, what: `The ${R.citadel}: a towering demon citadel over a corrupted land`, where: "gates.js" });
-      ARTTODO.add(`room-x-gate_${R.id}`, { size: "1600×900", file: `room-<fight|elite|trap|treasure|puzzle|rest|boss>-gate_${R.id}.webp`, what: `Rooms inside ${R.realm} (one painting per room type; borrows temple rooms until then)`, where: "dunrooms.js via gates.js" });
+    for (const R of Object.values(GD.KINDS)) {
+      ARTTODO.add(`gate-${R.id}`, { size: "1600×900", file: `gate-${R.id}.webp`, what: `${R.gate.en} (${R.prince.en}): ${R.style.en}`, where: "nc_gates.js (gate card, sheet)" });
+      ARTTODO.add(`gate-${R.id}-outpost`, { size: "1600×900", file: `gate-${R.id}-outpost.webp`, what: `${R.outpost.en}: the gate grown into a Hollow outpost (camp, walls of ${R.realm.en})`, where: "nc_gates.js" });
+      ARTTODO.add(`gate-${R.id}-fortress`, { size: "1600×900", file: `gate-${R.id}-fortress.webp`, what: `${R.fortress.en}: a towering Hollow fortress over a corrupted land`, where: "nc_gates.js" });
+      ARTTODO.add(`room-x-gate_${R.id}`, { size: "1600×900", file: `room-<fight|elite|trap|treasure|puzzle|rest|boss>-gate_${R.id}.webp`, what: `Rooms inside ${R.realm.en}: ${R.enter.en} (one painting per room type; borrows temple rooms until then)`, where: "dunrooms.js via nc_gates.js" });
     }
   }
 
+  /* the bible's names (CAMPAIGN2.md §15.3): a live gate as a plain record, the list, closing by id, adding a Prince's kind */
+  function asRecord(L) { const { g, st } = L; return { id: g.id, prince: g.prince, place: g.site, hold: g.hold, opened: g.start, stage: GD.STAGES[st.tier].key, anchor: g.anchor, hp: Math.max(0, st.need - st.total), need: st.need, closed: st.closed }; }
+  function list(t = nowS(), s = me()) { return live(s, t).map(asRecord); }
+  function close(id, s, t = nowS()) { const g = byId(id); if (!g || !s) return false; const m = mine(s, g), st = state(g, s, t); if (st.closed) return true; m.c = 1; m.ct = st.tier; m.ca = t; publish(s, g); return true; }
+  /* add or change a Prince's gate kind (the story can add one, or let Nhal's gates out after the midpoint: kind("nhal", { late: false })) */
+  function kind(id, def) {
+    GD.KINDS[id] = Object.assign(GD.KINDS[id] || { id }, def || {});
+    KIND_IDS = Object.keys(GD.KINDS).filter((k) => !GD.KINDS[k].late);
+    registerThemes.done = false; registerThemes(); stCache.k = "";
+    return GD.KINDS[id];
+  }
+
   return { on, gateIn, active, upcoming, recent, byId, timeTier, setDocs, record, rows, state, radius, live, corruptAt, roadFoe, loot, layout, here, enter, dressRoom, afterAct,
-    claimable, claim, prune, drawMap, cardHTML, detailHTML, journal, mount, registerThemes, wrapDungeons, nameOf, BLOCK, LIFE, _setParty: (f) => { partySize = f; } };
+    claimable, claim, prune, corruption, list, close, kind, asRecord, drawMap, cardHTML, detailHTML, journal, mount, registerThemes, wrapDungeons, nameOf, BLOCK, LIFE, _setParty: (f) => { partySize = f; } };
 })();
 if (typeof module !== "undefined") module.exports = GATES;

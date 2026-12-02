@@ -3,9 +3,9 @@
    goes through ART/HEROART/ICONART/UIART so everything is cached. [OURS] */
 const DOLL = (() => {
   const LEFT = ["head", "chest", "hands", "feet"], RIGHT = ["weapon", "shield"], JEWEL = ["amulet", "ring", "ring2"];
-  const SLOT_NAMES = { weapon: "Weapon", shield: "Shield", head: "Head", chest: "Chest", hands: "Hands", feet: "Feet", ammo: "Ammo", amulet: "Amulet", ring: "Ring", ring2: "Ring" };
-  const itemSlot = (slot) => (slot === "ring2" ? "ring" : slot);   // both ring fingers take rings
-  const isJewel = (slot) => JEWEL.includes(slot);
+  const SLOT_NAMES = { weapon: "Weapon", shield: "Shield", head: "Head", chest: "Chest", hands: "Hands", feet: "Feet", ammo: "Ammo", amulet: "Amulet", ring: "Ring", ring2: "Ring", trinket: "Trinket", trinket2: "Trinket" };
+  const itemSlot = (slot) => (slot === "ring2" ? "ring" : slot === "trinket2" ? "trinket" : slot);   // both ring fingers take rings
+  const isJewel = (slot) => JEWEL.includes(slot) || slot === "trinket" || slot === "trinket2";
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
   /* the one number that matters for a piece in its slot: damage for weapons, armor for everything else */
@@ -22,7 +22,7 @@ const DOLL = (() => {
   }
   /* every item you could put in a slot, best first; the worn one is marked */
   function candidates(s, slot) {
-    const eq = G.equipment(s), worn = eq[slot], other = slot === "ring" ? eq.ring2 : slot === "ring2" ? eq.ring : null;
+    const eq = G.equipment(s), worn = eq[slot], other = slot === "ring" ? eq.ring2 : slot === "ring2" ? eq.ring : slot === "trinket" ? eq.trinket2 : slot === "trinket2" ? eq.trinket : null;
     return s.inv.filter((r) => D.ITEMS[r.item]?.slot === itemSlot(slot) && !(other && other.id === r.id))
       .map((r) => ({ row: r, worn: !!worn && worn.id === r.id, cmp: compare(r, worn) }))
       .sort((a, b) => b.worn - a.worn || b.cmp.val - a.cmp.val || D.ITEMS[a.row.item].name.localeCompare(D.ITEMS[b.row.item].name));
@@ -43,6 +43,8 @@ const DOLL = (() => {
         ammo: () => { P([[10, 30], [30, 10]]); P([[30, 10], [25, 11]]); P([[30, 10], [29, 15]]); P([[10, 30], [14, 30]]); },
         ring: () => { g.beginPath(); g.ellipse(20 * k, 24 * k, 9 * k, 8 * k, 0, 0, Math.PI * 2); g.stroke(); P([[16, 15], [20, 9], [24, 15]]); },
         ring2: () => { g.beginPath(); g.ellipse(20 * k, 24 * k, 9 * k, 8 * k, 0, 0, Math.PI * 2); g.stroke(); P([[16, 15], [20, 9], [24, 15]]); },
+        trinket: () => { P([[20, 6], [30, 16], [26, 32], [14, 32], [10, 16], [20, 6]]); g.beginPath(); g.arc(20 * k, 19 * k, 3 * k, 0, Math.PI * 2); g.stroke(); },
+        trinket2: () => { P([[20, 6], [30, 16], [26, 32], [14, 32], [10, 16], [20, 6]]); g.beginPath(); g.arc(20 * k, 19 * k, 3 * k, 0, Math.PI * 2); g.stroke(); },
         amulet: () => { g.beginPath(); g.moveTo(9 * k, 7 * k); g.quadraticCurveTo(20 * k, 30 * k, 31 * k, 7 * k); g.stroke(); P([[20, 24], [15, 29], [20, 35], [25, 29], [20, 24]]); },
       }[slot] || (() => {}))();
       g.globalAlpha = 1;
@@ -72,7 +74,7 @@ const DOLL = (() => {
       <div class="dfig">${figure(s)}${typeof AVATAR !== "undefined" ? AVATAR.badge(s, 50) : ""}</div>
       <div class="dcol">${RIGHT.map((sl) => slotBtn(s, sl, eq)).join("")}</div>
     </div>
-    <div class="djewel" aria-label="Amulet and rings">${JEWEL.map((sl) => slotBtn(s, sl, eq, 40)).join("")}</div>${ammoRow}
+    <div class="djewel" aria-label="Amulet and rings">${JEWEL.map((sl) => slotBtn(s, sl, eq, 40)).join("")}</div>${typeof TRINKETS !== "undefined" ? TRINKETS.dollRow(s, eq, slotBtn) : ""}${ammoRow}
     <div class="dsum"><span> Armor <b class="num">${stats.armor}</b></span><span> Damage <b class="num">${stats.dmg}</b></span><span> <b class="num">${stats.carried}</b>/${stats.cap}</span></div>`;
   }
   /* the picker sheet for one slot */
@@ -80,7 +82,12 @@ const DOLL = (() => {
     const list = candidates(s, slot), worn = G.equipment(s)[slot];
     const arrow = (c) => c.dir === "up" ? `<b class="dup">▲ ${c.diff}</b>` : c.dir === "down" ? `<b class="ddown">▼ ${-c.diff}</b>` : `<b class="dsame">=</b>`;
     const unit = slot === "weapon" ? "damage" : "armor", jw = isJewel(slot);
-    const fx = (row) => { const it = D.ITEMS[row.item]; return typeof ENCH !== "undefined" && ENCH.lines ? ENCH.lines(it).join(" ") : ""; };
+    const fx = (row) => { const it = D.ITEMS[row.item]; const t = typeof ENCH !== "undefined" && ENCH.lines ? ENCH.lines(it).join(" ") : ""; return it && it.slot === "trinket" && typeof TRINKETS !== "undefined" ? [TRINKETS.describe(it).join(" · "), t].filter(Boolean).join(" · ") : t; };
+    if (slot === "trinket" || slot === "trinket2") return `<h2>${SLOT_NAMES[slot]}</h2><p class="sub">${worn ? `Wearing ${esc(D.ITEMS[worn.item].name)}.` : "Nothing here."} You can wear two trinkets: artifacts, trophies of named monsters, keepsakes and faction tokens. Builds grow around them.</p>
+      <div class="list dpick">${list.length ? list.map((c) => { const it = D.ITEMS[c.row.item], t = fx(c.row);
+        return `<button class="item ${c.worn ? "on" : ""}" data-act="${c.worn ? "dolloff" : "dolleq"}" data-id="${c.row.id}" data-slot="${slot}">${ICONART.item(c.row.item, 36, c.row)}<div class="t">${rarN(c.row, it.name)}${c.worn ? " ✓" : ""}<span>${esc(t || it.desc || "")} · ${it.weight} wt</span></div>
+          <span class="dcmp">${c.worn ? `<i>worn</i>` : ""}</span></button>`; }).join("") : `<p class="sub">You have no trinkets yet. Named monsters, demon princes, friends and factions give them.</p>`}</div>
+      <div class="evc">${worn ? `<button class="btn" data-act="dolloff" data-slot="${slot}">Take it off</button>` : ""}<button class="btn" data-act="close">Close</button></div>`;
     if (jw) return `<h2>${SLOT_NAMES[slot]}${slot === "ring2" ? " (second hand)" : slot === "ring" ? " (first hand)" : ""}</h2><p class="sub">${worn ? `Wearing ${esc(D.ITEMS[worn.item].name)}.` : "Nothing here."} You can wear one amulet and two rings. Their magic is what counts: enchant plain ones at an arcane enchanter.</p>
       <div class="list dpick">${list.length ? list.map((c) => { const it = D.ITEMS[c.row.item], t = fx(c.row);
         return `<button class="item ${c.worn ? "on" : ""}" data-act="${c.worn ? "dolloff" : "dolleq"}" data-id="${c.row.id}" data-slot="${slot}">${ICONART.item(c.row.item, 36, c.row)}<div class="t">${rarN(c.row, it.name)}${c.worn ? " ✓" : ""}<span>${esc(t || "No enchantment yet")} · ${it.weight} wt</span></div>

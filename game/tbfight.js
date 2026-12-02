@@ -361,6 +361,7 @@ const TB = (() => {
       this._pre = null;
       if (this.f.bf && typeof BOSSFIGHT !== "undefined") BOSSFIGHT.plan(this);   // a boss shows its big attacks a turn ahead
       if (typeof REACT !== "undefined" && !this.field) REACT.retarget(this);   // covering your friends: its blows come to you (foefield.js plan does it per foe)
+      if (typeof TRINKETS !== "undefined") { const tk = TRINKETS.fire(this.f, "intent", { sess: this }); if (tk) this.emit("tick", tk.replace(/^ · /, ""), "tick"); }   // [nc-trinkets] a trinket that spoils a planned blow
     }
     /* the foe gets a free action first (you were spotted, or fled and got caught) */
     begin() {
@@ -479,6 +480,7 @@ const TB = (() => {
       if (w) this.emit("tick", w.replace(/^ · /, ""), "tick");
       if (typeof REACT !== "undefined") REACT.beginTurn(this.f);   // Cover allies drops when your turn comes back
       if (this.f.kit) this.f.kit.myTurns = (this.f.kit.myTurns || 0) + 1;   // [first30] a teaching foe waits for your answer to its wind-up (foekit.js)
+      if (typeof TRINKETS !== "undefined") { const tk = TRINKETS.turn(this); if (tk) this.emit("tick", tk.replace(/^ · /, ""), "tick"); }   // [nc-trinkets] trinkets that act when your turn starts
     }
     /* why you can't do a move now ("" = you can) */
     why(a) {
@@ -567,7 +569,9 @@ const TB = (() => {
       if (typeof STACKS !== "undefined" && f.ehp < before) text += STACKS.after(f, a, before);   // Vulnerable, Sunder, Might
       text += this.capFoe(before);
       if (f.ehp < before) { text += this.flank(before); this.hitters++; }
-      if (this.field && typeof FOEFIELD !== "undefined" && FOEFIELD.heroArea) text += FOEFIELD.heroArea(this, a, before - f.ehp);   // [foes-at-once] a shout or a Sweep reaches the others too
+      const tkArea = this.field && typeof FOEFIELD !== "undefined" && FOEFIELD.heroArea ? FOEFIELD.heroArea(this, a, before - f.ehp) : "";   // [foes-at-once] a shout or a Sweep reaches the others too
+      text += tkArea;
+      if (typeof TRINKETS !== "undefined") text += this.trinketEvents(a, before, myBefore, tkArea);   // [nc-trinkets] hit, cast, kill, block, heal, area
       if (typeof DRAGONS !== "undefined") DRAGONS.check(f, this);
       this.pay(a, price);
       if (typeof STACKS !== "undefined") STACKS.sync(f);
@@ -580,6 +584,18 @@ const TB = (() => {
       if (typeof REACT !== "undefined" && REACT.ends(a)) return this.endTurn(true);   // Cover allies is a stance
       if (this.myActs >= this.st.acts || !this.anyAffordable()) return this.endTurn(true);
       return { turn: "me" };
+    }
+    /* [nc-trinkets] the events a move can set off for the trinkets you wear (trinkets.js) */
+    trinketEvents(a, before, myBefore, areaText) {
+      const f = this.f, x = { a, sess: this, dealt: Math.max(0, before - f.ehp) };
+      let t = "";
+      if (/^(spell|dual|scroll):/.test(String(a))) { const id = String(a).split(":")[1], sp = D.SPELLS && D.SPELLS[id]; t += TRINKETS.fire(f, "cast", { ...x, school: sp && sp.school, kind: sp && sp.kind }); }
+      if (f.ehp < before) t += TRINKETS.fire(f, "hit", { ...x, power: a === "power_attack" ? 1 : 0, dealt: Math.max(0, before - f.ehp) });
+      if (areaText) t += TRINKETS.fire(f, "area", x);
+      if (a === "block") t += TRINKETS.fire(f, "block", x);
+      if (f.hp > myBefore) t += TRINKETS.fire(f, "heal", { ...x, kind: "heal" });
+      if (before > 0 && f.ehp <= 0) t += TRINKETS.fire(f, "kill", x);
+      return t;
     }
     /* the AI's pick can't be paid (a 2 AP move with 1 AP left, no magicka): the hardest-hitting move you can still pay
        for, a plain blow or a damage spell (a mage's fists aren't worth a turn's last AP when a firebolt is there) */
