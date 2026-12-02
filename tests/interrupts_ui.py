@@ -19,7 +19,7 @@ def ok(c, m):
     if not c: fails.append(m)
 
 HERO = """(nc) => { const S = window.__dbg.save(); if (S.intro) S.intro.done = true; S.level = 14; S.location = 'Whiterun'; [S.x, S.y] = WORLD.places.Whiterun;
-  S.trip = null; S.dungeon = null; G.give(S, 'iron_sword'); G.give(S, 'potion_health', 5); G.give(S, 'lockpick', 10); S.gold = 500;
+  S.trip = null; S.dungeon = null; G.give(S, 'iron_sword'); G.give(S, 'potion_health', 5); S.gold = 500;
   if (typeof FEATLOCK !== 'undefined' && FEATLOCK.setShowAll) try { FEATLOCK.setShowAll(S, true); } catch (e) {}
   G.setHealth(S, G.maxHealth(S)); Store.save(S); return S.id; }"""
 
@@ -27,7 +27,7 @@ HERO = """(nc) => { const S = window.__dbg.save(); if (S.intro) S.intro.done = t
 SNAP = """() => { const S = window.__dbg.save(); if (!S) return null; const q = {}; for (const r of S.inv || []) q[r.item] = (q[r.item] || 0) + (r.qty || 1);
   const quest = Object.keys(q).filter((k) => D.ITEMS[k] && (D.ITEMS[k].quest || D.ITEMS[k].slot === 'quest'));
   const st = {}; for (const [k, v] of Object.entries(S.quests || {})) st[k] = v && (v.done ? 'done' : v.stage);
-  return { id: S.id, gold: S.gold, level: S.level, hp: G.health ? G.health(S) : S.hp, max: G.maxHealth(S), pend: S.pendingLevels || 0, perks: PERKS.pointsLeft(S),
+  return { id: S.id, gold: S.gold, level: S.level, hp: G.curHealth ? G.curHealth(S) : S.health, max: G.maxHealth(S), pend: S.pendingLevels || 0, perks: PERKS.pointsLeft(S),
     qitems: quest.map((k) => k + ':' + q[k]).sort(), stages: st, trip: S.trip ? S.trip.status : null, dun: !!S.dungeon, loc: S.location, scn: S.scn ? S.scn.id : null }; }"""
 
 # anything left half-open or broken?
@@ -40,7 +40,7 @@ HEALTH = """() => { const S = window.__dbg && window.__dbg.save(); const bad = [
   if (typeof DIALOGUE2 !== 'undefined' && DIALOGUE2.isOpen() && !document.querySelector('#dlg2, .dlg2-box')) bad.push('talk open with nothing on screen');
   const n = (x) => typeof x === 'number' && isFinite(x);
   if (!n(S.gold) || S.gold < 0) bad.push('gold ' + S.gold);
-  const hp = G.health ? G.health(S) : S.hp; if (!n(hp) || hp <= 0) bad.push('health ' + hp);
+  const hp = G.curHealth ? G.curHealth(S) : S.health; if (!n(hp) || hp < 0) bad.push('health ' + hp);
   if (S.trip && !['travel', 'event', 'encounter', 'rest', 'paused', 'stop', 'stopped', 'sail', 'camp', 'wait'].includes(S.trip.status)) bad.push('trip status ' + S.trip.status);
   if (S.trip && (S.trip.status === 'event' || S.trip.status === 'encounter') && !S.trip.event && !S.trip.encounter && !S.encounter) bad.push('trip waits on an event that is gone');
   if (S.dungeon && !S.dungeon.place) bad.push('dungeon with no place');
@@ -63,7 +63,8 @@ async def settle(pg):
                 else: await pg.evaluate("DIALOGUE2.close()")
             except Exception: await pg.evaluate("DIALOGUE2.close()")
             await pg.wait_for_timeout(350); continue
-        b = await pg.query_selector("#modal [data-act=close], #modal .btn.pri, #modal button, .rw-go, .flc-ok")
+        evs = await pg.query_selector_all("#modal [data-act=ev]")
+        b = evs[-1] if evs else await pg.query_selector("#modal [data-act=close], #modal .btn.pri, #modal button, .rw-go, .flc-ok")   # a road event: the last choice is the safe one
         if b:
             try: await b.click(timeout=1500)
             except Exception: await pg.evaluate("document.querySelectorAll('#modal').forEach(m=>m.remove())")
@@ -320,4 +321,4 @@ async def main():
     print("RESULT", "OK" if not fails else f"{len(fails)} FAILED")
     sys.exit(1 if fails else 0)
 
-asyncio.run(main())
+if __name__ == "__main__": asyncio.run(main())

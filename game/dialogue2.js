@@ -168,6 +168,7 @@ const DIALOGUE2 = (() => {
     return { id: cur.sess.id, node: cur.sess.node, h: h.map((x) => [x.who, String(x.text).slice(0, 160)]), end: !!cur.sess.ended };
   }
   /* teammates' cards: if the leader is talking, show it read-only */
+  let watchHidden = null;
   function watchCards(S, cards) {
     if (typeof document === "undefined") return;
     const pi = partyInfo(); if (!pi || pi.leader) return;
@@ -175,11 +176,14 @@ const DIALOGUE2 = (() => {
     let all = []; try { all = (H.cards && H.cards()) || []; } catch (e) { all = []; }
     const lc = [...all, ...(cards || [])].find((c) => c.id === pi.party.leader && c.dlg);
     const el = document.getElementById("dlg2watch");
-    if (!lc || lc.dlg.end) { if (el) el.remove(); return; }
+    // [stuck3] a leader who closed the app mid-talk leaves an old card behind: don't keep "Your leader is talking" up for ever
+    const gone = (c) => { try { if (typeof SOCIAL !== "undefined" && SOCIAL.status) return !SOCIAL.status(c).online; } catch (e) { /* below */ } return c.updated && Date.now() - c.updated > 90000; };
+    if (!lc || lc.dlg.end || gone(lc) || watchHidden === lc.dlg.id + "|" + (lc.dlg.h || []).length) { if (el) el.remove(); return; }
     const t = get(lc.dlg.id);
-    const html = `<div class="dw-h">${esc(T("Your leader is talking"))}${t ? " · " + esc(L(t.who?.name)) : ""}</div>` +
+    const html = `<button class="dw-x" data-dwx="${esc(lc.dlg.id + "|" + (lc.dlg.h || []).length)}" aria-label="${esc(T("Hide"))}">×</button><div class="dw-h">${esc(T("Your leader is talking"))}${t ? " · " + esc(L(t.who?.name)) : ""}</div>` +
       lc.dlg.h.map(([w, x]) => `<div class="dw-l dw-${esc(w)}">${esc(x)}</div>`).join("");
-    if (el) el.innerHTML = html; else { const d = document.createElement("div"); d.id = "dlg2watch"; d.className = "dlg2watch"; d.innerHTML = html; document.body.appendChild(d); }
+    if (el) el.innerHTML = html; else { const d = document.createElement("div"); d.id = "dlg2watch"; d.className = "dlg2watch"; d.innerHTML = html; document.body.appendChild(d);
+      d.addEventListener("click", (e) => { const x = e.target.closest && e.target.closest("[data-dwx]"); if (x) { watchHidden = x.dataset.dwx; d.remove(); } }); }   // [stuck3] the strip can be closed; it comes back with the leader's next line
   }
 
   // ---- the screen (BG3 close-up + Skyrim topic list)
