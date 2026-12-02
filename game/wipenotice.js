@@ -50,7 +50,15 @@ const WIPENOTICE = (() => {
       if (typeof document === "undefined" || !show(now) || document.querySelector(".wipenote.wnfloat")) return false;
       const d = document.createElement("div"); d.innerHTML = html(now);
       const n = d.firstElementChild; if (!n) return false;
-      n.classList.add("wnfloat"); document.body.appendChild(n); return true;
+      n.classList.add("wnfloat");
+      // sit just under the top bar (name, level, Search/Menu) so that bar stays usable
+      let top = 0;
+      try { const bar = document.querySelector(".top"); const r = bar && bar.getBoundingClientRect(); if (r && r.height) top = Math.max(0, r.bottom); } catch (e) { /* no bar yet */ }
+      if (top) n.style.top = (top + 8) + "px";
+      document.body.appendChild(n);
+      // it's a heads-up, not a wall: it fades on its own after a while (and counts as seen for today)
+      setTimeout(() => { try { if (n.isConnected) { dismiss(); n.classList.add("wngone"); setTimeout(() => n.remove(), 400); } } catch (e) { /* ignore */ } }, 20000);
+      return true;
     } catch (e) { return false; }
   }
   return { show, dismiss, text, html, float, RELEASE_AT, GONE_AT, dayOf };
