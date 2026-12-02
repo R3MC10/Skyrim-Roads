@@ -1227,6 +1227,7 @@ const G = (() => {
     e.hold = hold;
     if (typeof GATES !== "undefined") GATES.roadFoe(s, e, t);   // new campaign (hidden): demon-touched foes near a demon gate (nc_gates.js)
     if (typeof NCHOLLOW !== "undefined") NCHOLLOW.adopt(e);   // [nc-foes] a demon-touched foe fights with its prince's moves
+    if (typeof NCDEBT !== "undefined") { const d = NCDEBT.roadFoe(s, e, t); if (d) return d; }   // [nc-act6] Act V: Morrowane's Tallymen collect on the road (nc_act5_debt.js)
     return e;
   }
 

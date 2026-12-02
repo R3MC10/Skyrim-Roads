@@ -17,7 +17,8 @@ const NCRETIRE = (() => {
   let lastS = null;
   const note = (S) => { if (S) lastS = S; };
   const flag = (S, k) => !!(S && S.nc2f && S.nc2f[k]);
-  const awake = (S) => flag(S, "ending") || flag(S, "epilogue") || flag(S, "dragons");   // the thaw wakes the dragons (§12.6)
+  const epiRunning = (S) => !!(S && S.quests && S.quests.nc_epilogue && !S.quests.nc_epilogue.done);   // [nc-act6] the epilogue wakes them at its thaw
+  const awake = (S) => flag(S, "epilogue") || flag(S, "dragons") || (flag(S, "ending") && !epiRunning(S));   // the thaw wakes the dragons (§12.6)
   const noDragons = (S) => on(S || lastS) && !awake(S || lastS);
   function lines() {
     const out = new Set(["main"]);
