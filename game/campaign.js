@@ -236,7 +236,7 @@ body.reduce-motion .cg-jnew,body.reduce-motion .cg-pointme{animation:none;box-sh
     const st = document.createElement("style"); st.id = "campaign-css"; st.textContent = css(); document.head.appendChild(st);
     document.addEventListener("click", (e) => {
       const t = e.target && e.target.closest ? e.target : null; if (!t || !lastS) return;
-      if (t.closest('[data-act="qtrack"]')) { const m = tracked(lastS); if (m) setTimeout(() => { try { if (typeof REWARDS !== "undefined") REWARDS.push({ kind: "goal", title: "Quest tracked", text: m }); } catch { /* fine */ } }, 300); }
+      if (t.closest('[data-act="qtrack"]')) { const m = tracked(lastS); if (m) setTimeout(() => { try { if (typeof REWARDS !== "undefined") REWARDS.push({ kind: "goal", title: "Quest tracked", text: "+25 gold" }); if (window.__dbg && window.__dbg.toast) window.__dbg.toast(m); } catch { /* fine */ } }, 300); }
       if (t.closest(JSEL.join(","))) { journalSeen(lastS); paintJournal(lastS); }
     }, true);
     setInterval(partyTick, 3000);

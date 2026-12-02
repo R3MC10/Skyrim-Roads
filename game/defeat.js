@@ -176,7 +176,7 @@ const DEFEAT = (() => {
     if (!DOM || !cur) return;
     const o = cur, s = o.S, v = o.vote, d = el();
     d.style.display = "";
-    const foe = o.f ? (G.theFoe ? G.theFoe(o.f.e, true) : o.f.e?.name) : o.foe || "";
+    const foe = o.f ? (G.theFoe ? G.theFoe(o.f.e) : o.f.e?.name) : o.foe || "";
     const whyL = o.why || "", tipL = o.tip || "";
     let body;
     if (v) {   // a party vote (leader or member)
