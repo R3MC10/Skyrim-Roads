@@ -7,12 +7,15 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b437-newplayer": ["Poprawki polskiej wersji dla nowych bohaterów",
+      "Po polsku cel na mapie i twój poziom na stronie bohatera znów są w całości po polsku.",
+      "Po polsku przebieg walki oznacza ruchy Sprytnej SI jako [SI], tak jak jego legenda."],
     "nc2-newcampaign": ["Zaczyna się nowa historia",
       "Północ zapomina — a ktoś przysłał ci list bez nadawcy.",
       "Zupełnie nowa kampania: długa główna opowieść, cztery nowe krainy, 19 towarzyszy z własnymi historiami, nowe frakcje, demoniczne bramy i ponad 200 nowych zadań.",
       "Kraina ma nowe nazwy. Te same drogi, ten sam śnieg — inna historia.",
       "Wszyscy zaczynają od nowa: wyrwij się z celi i stwórz nowego bohatera!"],
-    "b437-survival": null,   // Polish in i18n_survival.js
+    "b438-survival": null,   // Polish in i18n_survival.js
     "b436-beastbar": ["Wilkołaki i wampiry znów przemieniają się w walce",
       "Forma bestii, Wampirzy Lord i moce wampira wróciły na ekran walki, obok Magii i Przedmiotów. Odkąd pojawił się szybki pasek, nie miały przycisku.",
       "Po pokonaniu bossa karta „Boss pokonany” zostaje na ekranie zamiast znikać pod zwykłym banerem zwycięstwa.",
@@ -1086,6 +1089,7 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     "Our own campaign: a long new story with new regions, companions and enemies. It's a surprise, so no details yet": "Nasza własna kampania: długa nowa historia z nowymi krainami, towarzyszami i wrogami. To niespodzianka, więc na razie bez szczegółów",
     "Hand-painted pictures replacing the simple placeholder ones": "Ręcznie malowane obrazy zamiast prostych zastępczych",
     "More bug fixes from playing the game end to end": "Kolejne poprawki błędów z przejścia całej gry",
+    "More bug fixes and polish for the new campaign, from your reports and our own playthroughs": "Kolejne poprawki i szlify nowej kampanii, z waszych zgłoszeń i naszych przejść gry",
   };
   const W = I18N_EXTRA.words;
   const put = (en, pl) => { if (en && pl && !(en in W)) W[en] = pl; };

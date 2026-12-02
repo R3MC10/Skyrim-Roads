@@ -347,10 +347,10 @@
     const inner = $("#tinner"); if (!inner) return;
     if (!$("#thead")) { inner.innerHTML = `<div id="thead" style="display:flex;flex-direction:column;align-items:center">${typeof TITLELOGO !== "undefined" ? TITLELOGO.html() : EMBLEM + "<h1>Roads of the North</h1>"}<div class="tag">A shared journey across Skyrim</div></div><div id="tbody" style="display:flex;flex-direction:column;align-items:center;width:100%;flex:1"></div>`; if (typeof TITLELOGO !== "undefined") TITLELOGO.mount(inner.querySelector(".tlogo")); }
     let body = "";
-    if (titlePage === "press") body = `${typeof WIPENOTICE !== "undefined" ? WIPENOTICE.html() : ""}<button class="press" data-t="menu">Tap to begin</button>`;
+    if (titlePage === "press") body = `<button class="press" data-t="menu">Tap to begin</button>`;
     else if (titlePage === "menu") {
       const item = (t, label, sub = "", badge = "") => `<button class="mi" data-t="${t}"><span class="lbl">${label}${badge ? `<span class="badge">${badge}</span>` : ""}</span>${sub ? `<small>${esc(sub)}</small>` : ""}</button>`;
-      body = `${typeof WIPENOTICE !== "undefined" ? WIPENOTICE.html() : ""}<nav class="menu" aria-label="Main menu">
+      body = `<nav class="menu" aria-label="Main menu">
         ${S ? item("continue", "Continue", `${S.name} · Level ${S.level} ${NM.race(S.race)} · ${S.location ? NM.place(S.location) : NM.hold(G.holdAt([S.x, S.y]))}`) : ""}
         ${item("new", S ? "New Character" : "Begin")}
         ${typeof ACCOUNT !== "undefined" && ACCOUNT.on() ? item("account", ACCOUNT.signedIn() ? "Account" : "Sign in", ACCOUNT.menuSub()) : ""}
@@ -420,7 +420,7 @@
       default: titlePage = t; renderTitle();
     }
   }
-  function startGame() { if (gameStarted) return; gameStarted = true; start(); if (typeof WIPENOTICE !== "undefined" && WIPENOTICE.float) setTimeout(() => WIPENOTICE.float(), 1500); if (typeof NICK !== "undefined" && NICK.needs(S)) NICK.prompt(S, (n) => { persist(true); toast(`Welcome, ${n}.`); try { renderTop(); } catch { /* top bar redraws later */ } }); }
+  function startGame() { if (gameStarted) return; gameStarted = true; start(); if (typeof NICK !== "undefined" && NICK.needs(S)) NICK.prompt(S, (n) => { persist(true); toast(`Welcome, ${n}.`); try { renderTop(); } catch { /* top bar redraws later */ } }); }
 
   // ---- settings (title page and in-game sheet share these)
   function settingsHTML() {

@@ -22,10 +22,15 @@ const server = http.createServer((req, res) => {
   fs.stat(f, (err, st) => {
     if (err || !st.isFile()) { res.writeHead(404); return res.end(); }
     const type = TYPES[path.extname(f).toLowerCase()] || "application/octet-stream";
-    if (path.basename(f) === "index.html" && !process.env.SHOW_WIPENOTICE) {
-      // Screen tests play as a returning player who already dismissed today's "big update" notice
-      // (wipenotice.js), so the floating card doesn't cover the HUD. Real players are unaffected: only this
-      // test server adds the line. Tests that check the notice itself use ?p=wn… (or SHOW_WIPENOTICE=1).
+    if (path.basename(f) === "release_build.js" && (process.env.PRERELEASE || /[?&]prerelease/.test(req.headers.referer || ""))) {
+      // Test-only: play the game as it was BEFORE the release (the previous builds had no release_build.js), e.g. to
+      // make an "old" hero for the wipe tests. Page URL ?prerelease (seen here through the Referer) or PRERELEASE=1.
+      const out = Buffer.from("/* release_build.js skipped by the test server (?prerelease) */\n", "utf8");
+      res.writeHead(200, { "Content-Type": type, "Content-Length": out.length, "Cache-Control": "no-store" });
+      return res.end(req.method === "HEAD" ? undefined : out);
+    }
+    if (path.basename(f) === "index.html") {
+      // Screen tests get a few test-only defaults added to the page (real players are unaffected: only this test server does it).
       return fs.readFile(f, "utf8", (e, html) => {
         if (e) { res.writeHead(500); return res.end(); }
         // …and, like a veteran, see every feature (featlock.js "Show all features"), so tests of a screen don't trip over
@@ -36,7 +41,7 @@ const server = http.createServer((req, res) => {
         const loc = `if(!/[?&]locscene/.test(location.search)){const g=Storage.prototype.getItem;Storage.prototype.getItem=function(k){const v=g.call(this,k);return v==null&&/^ux_locmode_/.test(k)?"list":v};}`;
         // …and plays the touch mini-games (the tests press their keys/taps), unless a test asks for Auto/PC with ?mgauto.
         const mg = `if(!/[?&]mgauto/.test(location.search)){const p=JSON.parse(localStorage.getItem("rotn_prefs")||"{}");if(!p.tbGamesCtl){p.tbGamesCtl="phone";localStorage.setItem("rotn_prefs",JSON.stringify(p));}}`;
-        const inj = `<script>try{${loc}${mg}if(!/[?&]p=wn/.test(location.search))localStorage.setItem("rotn_wipenotice_seen",new Date(Date.now()+3600e3).toISOString().slice(0,10));${flk}}catch(e){}</script>`;
+        const inj = `<script>try{${loc}${mg}${flk}}catch(e){}</script>`;
         const out = Buffer.from(html.replace(/<head([^>]*)>/i, (m) => m + inj), "utf8");
         res.writeHead(200, { "Content-Type": type, "Content-Length": out.length, "Cache-Control": "no-store" });
         res.end(req.method === "HEAD" ? undefined : out);
