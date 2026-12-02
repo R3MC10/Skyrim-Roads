@@ -21,7 +21,7 @@
   // ---------------------------------------------------------------- items and trinkets
   if (typeof D !== "undefined") Object.assign(D.ITEMS, {
     nc_hearth_before_nine: { name: "The Hearth Before the Nine", slot: "misc", weight: 1, value: 1500, unique: true, desc: "A book that was blank when you opened it. Now it's full, in your handwriting, and you don't remember writing a word. It's about her." },
-    nc_runa_cake: { name: "Runa's Birthday Bun", slot: "misc", weight: 0.2, value: 5, unique: true, desc: "Lopsided, honey-glazed, with a single candle stub. 'For the day you were born. You don't know it, so I picked one.'" },
+    nc_runa_cake: { name: "Runa's Birthday Bun", slot: "misc", weight: 0.2, value: 5, unique: true, rarity: "rare", desc: "Lopsided, honey-glazed, with a single candle stub. 'For the day you were born. You don't know it, so I picked one.'" },
     nc_old_ember_letter: { name: "A Letter, Three Hundred Years Late", slot: "misc", weight: 0, value: 0, noTrade: true, quest: true, desc: "Wax the colour of embers. Your name on the front in a stranger's hand. Inside: 'From one spark to the next.'" },
   });
   if (typeof TRINKETS !== "undefined") {

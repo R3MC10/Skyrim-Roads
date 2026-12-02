@@ -47,6 +47,10 @@ const COMPANIONS = (() => {
   function installOne(c, pl, pair) {
     {
       if (typeof TOWNS !== "undefined" && !TOWNS.FOLLOWERS[c.id]) TOWNS.FOLLOWERS[c.id] = [pair(c.name), HOME, 0, c.hp || 140, c.dmg || 11, pair(c.personality), undefined, "nc2"];
+      if (typeof NPCART !== "undefined" && NPCART.FOLLOWER_LOOK && !NPCART.FOLLOWER_LOOK[c.id]) {   // [nc-final] follower portraits: their own race, sex and kit, not the default Nord
+        const a = c.arch || "warrior", role = /mage|wizard|caster|scholar/.test(a) ? "wizard" : /ranger|archer|hunter|thief|rogue|scout/.test(a) ? "ranger" : /healer|priest/.test(a) ? "priest" : "warrior";
+        NPCART.FOLLOWER_LOOK[c.id] = [c.race || "nord", c.sex === "f" ? "f" : "m", role, role === "warrior" ? "steel" : undefined];
+      }
       if (typeof FOL2 !== "undefined" && FOL2.INFO && !FOL2.INFO[c.id]) FOL2.INFO[c.id] = [c.arch || "warrior", c.cap || 50, c.race || "nord", (c.kit || []).filter((k) => typeof D === "undefined" || D.ITEMS[k])];
       if (typeof BONDS !== "undefined" && BONDS.P && !BONDS.P[c.id]) {
         const b = c.banter || {};

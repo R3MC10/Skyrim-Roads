@@ -46,6 +46,8 @@ const TRINKETS = (() => {
     if (!d || !d.id) return null;
     const it = { name: d.name, slot: "trinket", cat: CATS[d.cat] ? d.cat : "trophy", desc: d.desc || "", value: d.value || 100, weight: d.weight ?? 0.5,
       owner: d.owner || null, rank: d.rank || null, tfx: { pfx: d.pfx || [], on: d.on || [] }, unique: true };
+    const rar = d.rarity || (d.cat === "keepsake" ? "rare" : null);   // [nc-final] a keepsake is priceless to you even if a trader won't pay for it
+    if (rar) it.rarity = rar;
     DEFS[d.id] = it;
     if (typeof D !== "undefined" && D.ITEMS) D.ITEMS[d.id] = it;
     return it;

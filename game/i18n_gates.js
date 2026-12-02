@@ -47,7 +47,7 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     [/^\s*The (.+) near (.+) has been closed\.$/, (m) => `${tr(m[1])} koło miejsca ${tr(m[2])} została zamknięta.`],
     [/^\s*The gate weakens \(\+(\d+)\)\.$/, (m) => `Wyrwa słabnie (+${m[1]}).`],
     [/^\s*With a sound like the sky tearing, the (.+) collapses\.$/, (m) => `Z dźwiękiem jak rozdzierane niebo ${tr(m[1])} się zapada.`],
-    [/^\s*⚔ (A fortress|An outpost) is made for groups: bring friends \(2\+ players\) or a strong follower\.$/, (m) => `⚔ ${m[1] === "A fortress" ? "Twierdza jest" : "Placówka jest"} dla drużyn: weź znajomych (2+ graczy) albo silnego towarzysza.`],
+    [/^\s*\uE101 (A fortress|An outpost) is made for groups: bring friends \(2\+ players\) or a strong follower\.$/, (m) => `\uE101 ${m[1] === "A fortress" ? "Twierdza jest" : "Placówka jest"} dla drużyn: weź znajomych (2+ graczy) albo silnego towarzysza.`],
     [/^\s*The keeper falls, but the gate still holds \((\d+)\/(\d+)\)\.$/, (m) => `Herold pada, ale wyrwa wciąż trzyma (${m[1]}/${m[2]}).`],
     [/^\s*Behind it, the gate's anchor: (.+)\.$/, (m) => `Za nim kotwica wyrwy: ${tr(m[1])}.`],
     [/^\s*The (.+) is gone and (.+) lets go of the land\. Your share: (.+)\.$/, (m) => `${tr(m[1])} zniknęła, a ${tr(m[2])} puszcza tę ziemię. Twój udział: ${parts(m[3])}.`],

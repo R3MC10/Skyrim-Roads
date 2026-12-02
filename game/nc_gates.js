@@ -378,7 +378,7 @@ const GATES = (() => {
       <p class="sub ncg-anchor">${esc(T("Its anchor:"))} ${esc(L(anchorOf(g)))}</p>
       <p class="sub">${st.total}/${st.need} to close${m.p ? ` · you: ${m.p}` : ""}${st.names.length ? ` · with you: ${st.names.slice(0, 6).map(esc).join(", ")}` : ""}</p>
       <div class="bar ncg-bar"><i style="width:${Math.round(100 * Math.min(1, st.total / st.need))}%"></i></div>
-      ${st.tier >= 1 && !st.closed ? `<p class="sub ncg-group">⚔ ${st.tier >= 2 ? "A fortress" : "An outpost"} is made for groups: bring friends (2+ players) or a strong follower.</p>` : ""}
+      ${st.tier >= 1 && !st.closed ? `<p class="sub ncg-group">\uE101 ${st.tier >= 2 ? "A fortress" : "An outpost"} is made for groups: bring friends (2+ players) or a strong follower.</p>` : ""}
       ${gi ? `<p class="sub ncg-grow">If nobody closes it, it grows into the ${esc(nameOf(g, st.tier + 1))} in ${gi}.</p>` : ""}
       ${btn}
       <details class="ncg-rules"><summary class="sub">How it works</summary><p class="sub">Step through, fight your way across ${esc(R.realm.en)} and bring down its herald. Take back the anchor that holds the gate open. Every fight anyone wins inside weakens the gate; when enough of you have, it collapses. Left alone it grows: an outpost after a day, a fortress after three, with tougher heralds and bigger rewards. Around it the land turns, and creatures on the roads there come out touched by the Hollow.</p></details>
