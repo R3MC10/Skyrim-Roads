@@ -1211,6 +1211,7 @@ const G = (() => {
     const zone = (typeof NCREGIONS !== "undefined" && NCREGIONS.ON && NCREGIONS.zoneAt([s.x, s.y], s)) || hold;   // [nc-regions] the new campaign's Deepvault, Far-North, Ashfold
     const inHold = (e) => (e.holds ? e.holds.includes(zone) : !(WORLD.OWN_FOES || ["Solstheim"]).includes(zone));   // Solstheim (and the new regions) have their own creatures
     let pool = D.ENCOUNTERS.filter((e) => e.danger === danger && inHold(e) && (night || !e.night));
+    if (typeof NCRETIRE !== "undefined" && NCRETIRE.noDragons(s)) { const nd = pool.filter((e) => !(e.tags || []).includes("dragon")); if (nd.length) pool = nd; }   // [nc-retire] no dragons before the thaw
     const onGround = pool.filter((e) => !e.terrain || e.terrain.includes(ground));
     if (onGround.length) pool = onGround;
     const filtered = pool.filter((e) => !e.rare || Math.random() < 0.25);

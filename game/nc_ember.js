@@ -119,6 +119,18 @@ const NCEMBER = (() => {
     if (id === "kindle" && n.still) out.note = L({ en: "breaks its Stillness", pl: "łamie jego Bezruch" });
     return out;
   }
+  /* [nc-retire] the Magic list's detail card: what it does, how strong it is now, its cost and how you got it */
+  function detail(S, id) {
+    const P = POWERS[id]; if (!P) return null;
+    const k = strength(S), lvl = (S && S.level) || 1, pl = lang() === "pl";
+    const nums = id === "hearthlight" ? (pl ? `Leczy ok. ${Math.round(14 * k)}% zdrowia tobie i sojusznikom.` : `Heals about ${Math.round(14 * k)}% health for you and your allies.`)
+      : id === "kindle" ? (pl ? `Ok. ${Math.round((8 + lvl * 0.9) * k)} obrażeń od ognia (wroga osłona je pochłania).` : `About ${Math.round((8 + lvl * 0.9) * k)} fire damage (a foe's ward soaks it).`)
+      : (pl ? "Na wroga ze skradzioną twarzą: też ok. 10% jego zdrowia." : "On a foe wearing a stolen face: also about 10% of its health.");
+    const u = P.unlock || {};
+    const how = u.remembered != null ? (pl ? `Budzi się, gdy Północ pamięta ${u.remembered} rzeczy.` : `Wakes when the north remembers ${u.remembered} things.`) : (pl ? "Obudziło się w tobie." : "It woke in you.");
+    return { name: L(P.name), desc: L(P.desc), nums, cost: pl ? `${COST_SP} wytrzymałości · raz na walkę` : `${COST_SP} stamina · once a fight`, how,
+      strength: pl ? `Siła: ${Math.round(k * 100)}%` : `Strength: ${Math.round(k * 100)}%` };
+  }
   const describe = (a) => { const P = POWERS[String(a).split(":")[1]]; return P ? `${L(P.name)}: ${L(P.desc)}` : a; };
   /* the fight bar's power place: Ember powers instead of shouts (racial power stays) */
   function ACTIONS(f) { return IDS.filter((id) => affordable(f, id)).map((id) => ["ember:" + id, L(POWERS[id].name)]); }
@@ -137,6 +149,6 @@ const NCEMBER = (() => {
 
   if (typeof ARTTODO !== "undefined") ARTTODO.add("icon-ember", { size: "128x128", file: "icon-ember-<hearthlight|speak_name|kindle>.webp", what: "Fight-bar icons for the three Ember powers (a warm hearth glow, a spoken word as sparks, a flame in ice)", where: "nc_ember.js (fight bar power place)" });
 
-  return { POWERS, IDS, COST_SP, on, known, list, unlock, strength, retired, affordable, act, preview, describe, ACTIONS, numbers, addPerk };
+  return { POWERS, IDS, COST_SP, detail, on, known, list, unlock, strength, retired, affordable, act, preview, describe, ACTIONS, numbers, addPerk };
 })();
 if (typeof module !== "undefined") module.exports = NCEMBER;

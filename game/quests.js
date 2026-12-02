@@ -70,8 +70,10 @@ const QUESTS = (() => {
   const recOf = (id, i) => (REC[id] || [])[i] ?? (L[id]?.stages[i]?.rec || 0);
   const foeFor = (s, id, i, def) => G.scaleQuestFoe({ ...def }, G.fightLevel ? G.fightLevel(s) : s.level, recOf(id, i));
   const q = (s) => (s.quests = s.quests || {});
+  const RET = (s, id) => typeof NCRETIRE !== "undefined" && NCRETIRE.retired(s, id);   // [nc-retire] new campaign: old lines retired (nc_retire.js)
   function ensure(s) {
-    if (!q(s).main && !(q(s).opening && !q(s).opening.done)) q(s).main = { stage: 0, t: G.now(), bf: 1 };   // everyone is on the main quest (after the opening, first30.js)
+    if (typeof NCRETIRE !== "undefined") NCRETIRE.note(s);
+    if (!RET(s, "main") && !q(s).main && !(q(s).opening && !q(s).opening.done)) q(s).main = { stage: 0, t: G.now(), bf: 1 };   // everyone is on the main quest (after the opening, first30.js)
     const m = q(s).main;   // Bleak Falls Barrow became two stages (clear it, then tell Farengar): later stages of old saves move up one
     if (m && !m.bf) { m.bf = 1; if (!m.done && m.stage >= 2) m.stage++; }
     const th = q(s).thieves;   // the Thieves Guild line grew from 4 to 10 stages: finished old runs pick up the new chapters
@@ -79,8 +81,8 @@ const QUESTS = (() => {
     if (th && !th.v2) { th.v2 = true; if (th.done) { th.done = false; th.stage = 3; th.t = G.now(); G.note(s, " Brynjolf has more work for you: the Thieves Guild story goes on (Journal)."); } }
   }
   const stageOf = (s, id, v) => { const st = L[id].stages[v.stage]; return typeof PRIESTS !== "undefined" ? PRIESTS.stageFor(s, st) : st; };   // masks: the next ruin filled in
-  const active = (s) => Object.entries(q(s)).filter(([id, v]) => !v.done && L[id]).map(([id, v]) => ({ id, ...v, def: L[id], st: stageOf(s, id, v) }));
-  const canJoin = (s, id) => L[id].start && !q(s)[id] && s.location === L[id].start;
+  const active = (s) => Object.entries(q(s)).filter(([id, v]) => !v.done && L[id] && !RET(s, id)).map(([id, v]) => ({ id, ...v, def: L[id], st: stageOf(s, id, v) }));
+  const canJoin = (s, id) => L[id].start && !q(s)[id] && s.location === L[id].start && !RET(s, id);
   function join(s, id) {
     if (!canJoin(s, id)) return "You can only join where they are.";
     q(s)[id] = { stage: 0, t: G.now(), base: { ...(s.stats || {}) } };

@@ -17,6 +17,11 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     "The Jarl names you Thane: Lydia is yours to command, and High Hrothgar is far — take a horse.": "Jarl mianuje cię tanem: Lydia jest pod twoimi rozkazami, a Wysoki Hrothgar jest daleko — weź konia.",
     "Ustengrav is a proper dungeon: elite rooms and better loot.": "Ustengrav to prawdziwy loch: elitarne komnaty i lepsze łupy.",
     "Delphine shows you how to put magic on your gear.": "Delphine pokazuje ci, jak nałożyć magię na ekwipunek.",
+    "The roads are quiet and the herbs grow thick: worth picking what you pass.": "Drogi są ciche, a zioła gęste: warto zbierać, co mijasz.",
+    "A little magic, for what's coming. Someone left a tome with your name on it.": "Trochę magii na to, co nadchodzi. Ktoś zostawił księgę z twoim imieniem.",
+    "You don't have to walk this alone: hire a sword arm, and buy a horse for the long roads.": "Nie musisz iść {g:sam|sama}: najmij kogoś z mieczem i kup konia na długie drogi.",
+    "The ruins here go deeper than they should: elite rooms and better loot.": "Tutejsze ruiny sięgają głębiej, niż powinny: elitarne komnaty i lepsze łupy.",
+    "Old runes on a gate taught you how magic sits on steel. Try it on your own gear.": "Stare runy na bramie pokazały ci, jak magia osiada na stali. Spróbuj na własnym ekwipunku.",
     // trainer quests
     "Hot Iron": "Gorące żelazo", "Make Something": "Wykuj coś", "A Pinch of This": "Szczypta tego", "Brew a Potion": "Uwarz miksturę",
     "What the Land Gives": "Co daje ziemia", "Pick Three": "Zbierz trzy", "Sparks and Spells": "Iskry i zaklęcia", "Cast in a Fight": "Rzuć zaklęcie w walce",
