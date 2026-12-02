@@ -136,10 +136,19 @@ const CHARGEN = (() => {
   }
   /* [chargenstart] Quick start: ready-made heroes (CGORIGIN.PRESETS). One tap sets race, look, origin, calling and stone,
      then jumps to Finish so only the name is left */
+  /* [artkeep] each ready-made hero shows its painted race bust (bustart.js), the drawn face until it loads */
+  function presetFace(p) {
+    try {
+      const f = HEROART.portrait({ race: p.race, id: "preset-" + p.id }, 40);
+      if (typeof BUSTART === "undefined") return `<span class="cgpf">${f}</span>`;
+      const id = BUSTART.idFor(p.race, p.sx === "f" ? "f" : "m") || p.race;
+      return `<span class="cgpf">${BUSTART.pick(id, f)}</span>`;
+    } catch (e) { return ""; }
+  }
   function presetStrip() {
     if (st.mode !== "create" || !HAS_ORIGINS() || !(CGORIGIN.PRESETS || []).length) return "";
     return `<div class="cgquick"><h4>${esc(L("Quick start"))}</h4><p class="sub">${esc(L("Want to play right away? Pick a ready-made hero, then give them a name."))}</p>
-      <div class="cgpres">${CGORIGIN.PRESETS.map((p) => `<button class="cgpre" data-preset="${p.id}"><span class="cgci" aria-hidden="true">${(CGORIGIN.CALLINGS[p.calling] || {}).icon || ""}</span><b>${esc(L(p.name))}</b><span>${esc(L((CGORIGIN.ORIGINS[p.origin] || {}).name || ""))}</span></button>`).join("")}</div>
+      <div class="cgpres">${CGORIGIN.PRESETS.map((p) => `<button class="cgpre" data-preset="${p.id}">${presetFace(p)}<span class="cgci" aria-hidden="true">${(CGORIGIN.CALLINGS[p.calling] || {}).icon || ""}</span><b>${esc(L(p.name))}</b><span>${esc(L((CGORIGIN.ORIGINS[p.origin] || {}).name || ""))}</span></button>`).join("")}</div>
       <h4>${esc(L("Or make your own"))}</h4></div>`;
   }
   function usePreset(id) {

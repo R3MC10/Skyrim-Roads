@@ -187,12 +187,31 @@ const DIALOGUE2 = (() => {
   }
 
   // ---- the screen (BG3 close-up + Skyrim topic list)
+  /* [artkeep] real faces first: your own portrait (painted bust / drawn face), the companion's or NPC's face in the
+     game's NPC style (npcart.js; a painted portrait when one lands), and only for things with no face (a coin, a
+     voice, a creature) a plain drawn silhouette, never a letter */
+  const SIL = `<svg class="dlg2-sil" viewBox="0 0 40 40" aria-hidden="true"><defs><radialGradient id="dlg2silg" cx="50%" cy="30%" r="75%"><stop offset="0" stop-color="#5a4a36"/><stop offset="1" stop-color="#1c150e"/></radialGradient></defs><rect width="40" height="40" rx="5" fill="url(#dlg2silg)"/><circle cx="20" cy="15" r="7" fill="#0f0b07" opacity=".85"/><path d="M6 38c1.5-9 7-13 14-13s12.5 4 14 13z" fill="#0f0b07" opacity=".85"/></svg>`;
   function portrait(kind, who) {
-    try { if (kind === "hero" && typeof AVATAR !== "undefined" && AVATAR.html) return AVATAR.html(H.state && H.state(), 96); } catch (e) { /* drawn */ }
-    try { if (who?.comp && typeof COMPANIONS !== "undefined") return COMPANIONS.portrait(who.comp, 96); } catch (e) { /* drawn */ }
-    try { if (who?.art && typeof NPCART !== "undefined") return NPCART.portrait(who.art, 96); } catch (e) { /* drawn */ }
-    const n = kind === "hero" ? (H.state && H.state()?.name) || "?" : L(who?.name) || "?";
-    return `<div class="dlg2-ph">${esc(n.charAt(0).toUpperCase())}</div>`;
+    if (kind === "hero") {
+      try {
+        const S = H.state && H.state();
+        if (S && typeof AVATAR !== "undefined") return AVATAR.portrait(S, 96, typeof HEROART !== "undefined" ? HEROART.portrait(S, 96) : undefined);
+        if (S && typeof HEROART !== "undefined") return HEROART.portrait(S, 96);
+      } catch (e) { /* silhouette */ }
+      return SIL;
+    }
+    try { if (who?.comp && typeof COMPANIONS !== "undefined") { const p = COMPANIONS.portrait(who.comp, 96); if (p) return p; } } catch (e) { /* next */ }
+    try {
+      if (typeof NPCART !== "undefined") {
+        if (who?.art && typeof who.art === "object") return NPCART.portrait(who.art, 96);
+        const name = L(who?.name) || "";
+        const enName = (who?.name && (who.name.en || who.name)) || "";
+        const thing = /^(a|an)\s/i.test(String(enName)) && !/\b(man|woman|girl|boy|stranger|guard|traveller|hunter|smith|priest|bard|soldier|old)\b/i.test(String(enName));
+        const p = typeof ARTFALL !== "undefined" && !thing ? ARTFALL.npc(who?.art || "", name, { race: who?.race, sex: who?.sex, role: who?.role }) : null;
+        if (p) return NPCART.portrait(p, 96);
+      }
+    } catch (e) { /* silhouette */ }
+    return SIL;
   }
   function render() {
     if (typeof document === "undefined" || !cur) return;

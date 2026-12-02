@@ -72,6 +72,7 @@ our own marked [OURS]; plain-language UI; phone first.
 - Smart AI combat (default; custom tactics optional), crafting mini-games, motion design (63)
 
 ## In progress (write your name before you start)
+- [x] **Remi's Claude — artkeep**: keep the real art; placeholders only where art is missing. `game/artfall.js` (ARTFALL: placeholder key → real painting), wired into intro rooms, chargen backdrops + origin cards + preset busts, treasure chest, map ore/wood markers, trinket icons, scene stills, new-region backdrops, gate pictures, companion/NPC talk faces (npcart drawn faces, silhouette instead of a letter); `tests/test_artkeep.js`.
 - Claude (Remi): `stuck1` — no-softlock fuzzer `tests/test_softlock.js` (200 seeds CI, FULL=1 2000); fixes: parted companions wait in a town and can rejoin, 10 story companions' sagas could never finish, quest items can't be sold/traded (PR open).
 - [x] **Remi's Claude — stuck3**: interruption + party edge-case tests (`tests/interrupts_ui.py`, `tests/test_interrupts.js`); fixes: stale "leader is talking" strip, votes held by a leaver (b428).
 - Claude: **new campaign: old story retired, Solstheim rewritten (hidden)** (nc-solstheim, claude/ncsolstheim): nc_retire.js also retires Dawnguard, the Dwemer Lexicon, the side pick, Thalmor/pilgrim encounters and old barks/tips; game/nc_side_solstheim.js — Solstheim arc "The Unburied Hearth" (7 chapters after the midpoint, 2 NCBOSS bosses) + 3 side quests (CAMPAIGN2.md §9.3). Tests: test_ncsolstheim.js, test_ncretire2.js.

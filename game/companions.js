@@ -346,6 +346,15 @@ const COMPANIONS = (() => {
   // ---- portrait (placeholder until the painted one lands: ARTTODO "comp-<id>")
   function portrait(id, size = 96) {
     const c = comp(id); if (!c) return "";
+    /* [artkeep] the painted portrait once it lands (comp-<id>.webp); until then the game's own drawn NPC face in the
+       companion's race, sex and fighting style (npcart.js), not a stand-in letter */
+    try {
+      if (typeof ARTTODO !== "undefined" && !ARTTODO.has("comp-" + id) && typeof ASSETS !== "undefined" && ASSETS.url("comp-" + id)) return `<img class="comp-pt" src="${ASSETS.url("comp-" + id)}" width="${size}" height="${size}" alt="${esc(L(c.name))}">`;
+      if (typeof NPCART !== "undefined") {
+        const role = { warrior: "warrior", twohand: "warrior", tank: "warrior", archer: "ranger", ranger: "ranger", thief: "thief", mage: "wizard", healer: "priest" }[c.arch] || "warrior";
+        return `<span class="comp-pt">${NPCART.portrait({ name: L(c.name), race: c.race || "nord", sex: c.sex === "f" ? "f" : "m", role }, size)}</span>`;
+      }
+    } catch (e) { /* the drawn shield below */ }
     const h = hash(id), hue = h % 360, n = (L(c.short) || "?").charAt(0);
     return `<svg class="comp-pt" width="${size}" height="${size}" viewBox="0 0 100 100" aria-label="${esc(L(c.name))}"><defs><radialGradient id="cg${h}" cx="50%" cy="35%" r="70%"><stop offset="0" stop-color="hsl(${hue},35%,42%)"/><stop offset="1" stop-color="hsl(${hue},30%,14%)"/></radialGradient></defs>`
       + `<path d="M50 4 L92 18 L86 64 Q76 86 50 96 Q24 86 14 64 L8 18 Z" fill="url(#cg${h})" stroke="#c9b07a" stroke-width="3"/>`
