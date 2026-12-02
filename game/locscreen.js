@@ -167,7 +167,7 @@ const LOCSCREEN = (() => {
   function tod(hour) { return hour >= 21 || hour < 5 ? "night" : hour < 8 ? "dawn" : hour >= 18 ? "dusk" : "day"; }
   function sky(l, hold) {
     const h = safe(() => G.clock().hour, 12), wx = safe(() => WEVENTS.weatherAt(hold || G.holdAt(WORLD.places[l])), null);
-    return { tod: tod(h), clock: safe(() => { const dt = WEVENTS.date(); return `${dt.day} ${dt.month}, ${G.clockText(G.now()).split(", ")[1]}`; }, safe(() => G.clockText(G.now()), "")), wx: wx ? wx.id : "clear", wxName: wx ? wx.name : "" };
+    return { tod: tod(h), clock: safe(() => { const dt = WEVENTS.date(); return `${WEVENTS.dateText()}, ${G.clockText(G.now()).split(", ")[1]}`; }, safe(() => G.clockText(G.now()), "")), wx: wx ? wx.id : "clear", wxName: wx ? wx.name : "" };
   }
 
   // ------------------------------------------------------------ the scene

@@ -6,7 +6,7 @@
 const ARENA = (() => {
   const TOWN = "Windhelm", START = 1000, K = 32, MAX_STAKE = 5000, OPEN_MIN = 30;
   const season = (t = Date.now()) => { const d = new Date(t); return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}`; };
-  const seasonName = (id = season()) => { const [y, m] = id.split("-"); return `${["Morning Star", "Sun's Dawn", "First Seed", "Rain's Hand", "Second Seed", "Midyear", "Sun's Height", "Last Seed", "Hearthfire", "Frostfall", "Sun's Dusk", "Evening Star"][+m - 1]} ${y}`; };   // Skyrim's month names
+  const seasonName = (id = season()) => { const [y, m] = id.split("-"); const mn = ["Morning Star", "Sun's Dawn", "First Seed", "Rain's Hand", "Second Seed", "Midyear", "Sun's Height", "Last Seed", "Hearthfire", "Frostfall", "Sun's Dusk", "Evening Star"][+m - 1]; return `${typeof WEVENTS !== "undefined" && WEVENTS.monthName ? WEVENTS.monthName(mn) : mn} ${y}`; };   // Skyrim's month names
   function me(s) { if (!s.arena || s.arena.season !== season()) s.arena = { season: season(), rating: START, w: 0, l: 0 }; return s.arena; }
   const expected = (a, b) => 1 / (1 + Math.pow(10, (b - a) / 400));
   function rate(s, oppRating, won) {

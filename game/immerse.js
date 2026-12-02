@@ -301,7 +301,7 @@ const IMM = (() => {
     if (Date.now() - lastLoad < 4000) return;
     lastLoad = Date.now();
     document.querySelector("#loadcard")?.remove();
-    const tip = TIPS[Math.floor(Math.random() * TIPS.length)];
+    const tips = typeof NCRETIRE !== "undefined" && NCRETIRE.tipOk ? TIPS.filter(NCRETIRE.tipOk) : TIPS, tip = tips[Math.floor(Math.random() * tips.length)];   // [fixes2] new campaign: no tips about retired things
     const ids = SPIN.filter((i) => typeof D !== "undefined" && D.ITEMS[i]);
     const id = ids[Math.floor(Math.random() * ids.length)];
     const pic = id && typeof ICONART !== "undefined" ? ICONART.item(id, 150) : "";
