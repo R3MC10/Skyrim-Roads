@@ -106,6 +106,18 @@ const NCQ = (() => {
     if (st.night || o.night) out.need = (S) => (typeof G !== "undefined" && G.isNight && !G.isNight(G.now()) ? (typeof I18N !== "undefined" && I18N.lang && I18N.lang() === "pl" ? "Wróć po zmroku." : "Come back after dark.") : null);
     return out;
   }
+  /* [OURS] the main story teaches as you go (CAMPAIGN2.md §15.14, level curve): from Act IV each main stage grows your three
+     most-trained skills by part of a level, so a player who follows the story stays at the recommended level for Acts V–VI.
+     STORY_XP[act] = fraction of a skill level per stage, for each of the three skills. */
+  const STORY_XP = { 4: 0.6, 5: 0.9, 6: 1.1 };
+  function storyXp(S, id) {
+    const act = +((/^nc_act(\d)$/.exec(id) || [])[1] || 0), frac = STORY_XP[act];
+    if (!frac || !S || !S.skills || typeof G === "undefined" || !G.useSkill || typeof F === "undefined" || !F.skillXpNeeded) return "";
+    const top = Object.entries(S.skills).filter(([k, v]) => k !== "Athletics" && v && v.lvl < 100).sort((a, b) => b[1].lvl - a[1].lvl).slice(0, 3);
+    const ups = []; try { for (const [k, v] of top) { v.xp = (+v.xp || 0) + frac * F.skillXpNeeded(k, v.lvl); ups.push(...G.useSkill(S, k, 0)); } } catch (e) { return ""; }
+    const head = pair({ en: "What you've lived through sharpens your skills.", pl: "To, co przeżyłeś, wyostrza twoje umiejętności." });
+    return ups.length ? head + " " + ups.join(". ") + "." : head;
+  }
   function add(id, d) {
     d = { ...d, id };
     DEFS[id] = d;
@@ -121,6 +133,7 @@ const NCQ = (() => {
             let txt = "";
             try { if (r.run) txt = r.run(S) || ""; } catch (e) { /* a reward never breaks the quest */ }
             if (r.start) { const m = start(S, r.start); if (m) txt += " " + m; }
+            if (d.main) { const m = storyXp(S, id); if (m) txt += " " + m; }
             const next = d.stages[i + 1];
             if (next && next.scene) NCSTORY.queueScene(S, next.scene);
             return txt ? " " + txt.trim() : "";
@@ -164,7 +177,7 @@ const NCQ = (() => {
   const started = (S, id) => !!(S && S.quests && S.quests[id]);
   const doneQ = (S, id) => !!(S && S.quests && S.quests[id] && S.quests[id].done);
   const stage = (S, id) => (S && S.quests && S.quests[id] ? (S.quests[id].done ? DEFS[id].stages.length : S.quests[id].stage) : -1);
-  return { add, start, started, done: doneQ, stage, register, foe, flag, setFlag, pair, t, DEFS, PL, get registered() { return registered; } };
+  return { add, start, started, done: doneQ, stage, register, foe, flag, setFlag, pair, t, DEFS, PL, storyXp, STORY_XP, get registered() { return registered; } };
 })();
 
 const NCSTORY = (() => {

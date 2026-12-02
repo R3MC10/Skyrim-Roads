@@ -118,7 +118,7 @@
             opts: [{ text: t("After it.", "Za nim."), adv: true }] },
         } },
       { title: t("The Stolen Clicks", "Skradzione kliknięcia"), text: t("Hunt the Hush Hound into the Glowsteel Seam.", "Wytrop Ogara Ciszy w Żyle Jaśniostali."), clear: "Glowsteel Seam",
-        boss: { name: t("The Click-Eater", "Zjadacz Kliknięć"), hollow: "hush_hound", hp: 1.3, text: t("A hound made of quiet, its belly full of stolen sounds.", "Ogar z ciszy, z brzuchem pełnym skradzionych dźwięków.") } },
+        boss: { name: t("The Click-Eater", "Zjadacz Kliknięć"), hollow: "hush_hound", hp: 1.8, dmg: 1.25, text: t("A hound made of quiet, its belly full of stolen sounds.", "Ogar z ciszy, z brzuchem pełnym skradzionych dźwięków.") } },
       { title: t("Back to the Pastures", "Z powrotem na pastwiska"), text: t("Tell Sketh the herd will click again.", "Powiedz Skethowi, że stado znów zacznie klikać."),
         talk: "end", nodes: {
           a: { say: t("Listen. Twenty-one, clicking. The twenty-second was never mine. Take this, the herd shed it for you.", "Posłuchaj. Dwadzieścia jeden, klikają. Dwudziesty drugi nigdy nie był mój. Weź to, stado zrzuciło to dla ciebie."),

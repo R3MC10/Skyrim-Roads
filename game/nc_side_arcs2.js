@@ -12,8 +12,8 @@
     if (typeof NCBOSS !== "undefined") {
       NCBOSS.def("ncb_arc_debtengine", { ep: ["The Engine That Owes"], th: [0.65, 0.3], tele: [["steam"], ["steam", "collect"], ["collect", "storm"]],
         ph: [null, { fx: ["adds"], say: "{0} opens its hatches and spheres roll out", add: "Debt-spheres", adds: 2, party: ["enrageTimer"] }, { fx: ["element", "arena"], say: "{0} vents its boiler into the hall", el: "fire", hz: "Scalding steam" }] });
-      NCBOSS.def("ncb_arc_chancellor", { ep: ["Chancellor of Smiles"], th: [0.65, 0.35], tele: [["slam"], ["curtain"], ["curtain", "doom"]],
-        ph: [null, { fx: ["mirror"], say: "{0} takes your face and smiles back at you", party: ["enrageTimer"] }, { fx: ["adds", "arena"], say: "{0} calls the masked court to dance", add: "Masked courtiers", adds: 2, hz: "Spinning dancers" }] });
+      NCBOSS.def("ncb_arc_chancellor", { ep: ["Chancellor of Smiles"], th: [0.55, 0.3], tele: [["slam"], ["curtain"], ["curtain", "doom"]],
+        ph: [null, { fx: ["mirror"], say: "{0} takes your face and smiles back at you", party: ["enrageTimer"] }, { fx: ["adds", "arena"], say: "{0} calls the masked court to dance", add: "Masked courtiers", adds: 1, hz: "Spinning dancers" }] });
       NCBOSS.def("ncb_arc_archivist", { ep: ["Keeper of the Unforgotten"], th: [0.65, 0.3], tele: [["hex"], ["soul", "hex"], ["unwrite", "soul"]],
         ph: [null, { fx: ["adds"], say: "{0} reads the names of the dead and they answer", add: "Remembered dead", adds: 2, party: ["enrageTimer"] }, { fx: ["hush", "enrage"], say: "{0} shushes the whole library", turns: 2 }] });
       NCBOSS.def("ncb_arc_packmother", { ep: ["Mother of the Laughing Pack"], th: [0.6, 0.3], tele: [["pounce"], ["pounce", "sweep"], ["curtain", "pounce"]],
@@ -90,7 +90,7 @@
             opts: [{ text: t("Then we go.", "To idziemy."), adv: true }] },
         } },
       { title: t("Stop the Count", "Zatrzymaj rachunek"), text: t("Defeat the Debt Engine in the Hearth Under the World.", "Pokonaj Maszynę Długów w Palenisku Pod Światem."), clear: "The Hearth Under the World",
-        boss: { name: t("The Debt Engine", "Maszyna Długów"), foe: "centurion", prof: "ncb_arc_debtengine", hp: 1.5, dmg: 1.05,
+        boss: { name: t("The Debt Engine", "Maszyna Długów"), foe: "centurion", prof: "ncb_arc_debtengine", hp: 1.3, dmg: 0.95,
           ep: t("The Engine That Owes", "Maszyna, która jest winna"),
           text: t("A Dwemer engine the size of a hall clicks through four thousand years of interest. It looks up from its ledger.", "Dwemerska maszyna wielka jak sala przelicza cztery tysiące lat odsetek. Podnosi wzrok znad księgi.") } },
       { title: t("Account Closed", "Rachunek zamknięty"), text: t("Return to Merel at Vigil's Landing.", "Wróć do Merel w Przystani Straży."),
@@ -184,7 +184,7 @@
             opts: [{ text: t("After it!", "Za nią!"), adv: true }] },
         } },
       { title: t("The Chancellor of Smiles", "Kanclerz Uśmiechów"), text: t("Defeat the Smiling Chancellor at Northwatch Keep.", "Pokonaj Uśmiechniętego Kanclerza w Twierdzy Północnej Straży."), clear: "Northwatch Keep",
-        boss: { name: t("The Smiling Chancellor", "Uśmiechnięty Kanclerz"), hollow: "smiler", prof: "ncb_arc_chancellor", hp: 1.5, dmg: 1.0,
+        boss: { name: t("The Smiling Chancellor", "Uśmiechnięty Kanclerz"), hollow: "smiler", prof: "ncb_arc_chancellor", hp: 1.3, dmg: 0.9,
           ep: t("Chancellor of Smiles", "Kanclerz Uśmiechów"),
           text: t("It wears ten years of stolen faces like a cloak. All of them are smiling.", "Nosi dziesięć lat skradzionych twarzy jak płaszcz. Wszystkie się uśmiechają.") } },
       { title: t("One Face Each", "Każdy z jedną twarzą"), text: t("Report back to the one real Hrefna.", "Zdaj raport jedynej prawdziwej Hrefnie."),

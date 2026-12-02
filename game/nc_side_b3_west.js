@@ -77,7 +77,7 @@
             opts: [{ text: t("After him.", "Za nim."), adv: true }] },
         } },
       { title: t("The Larder", "Spiżarnia"), text: t("Hunt the Glutton in Kilkreath Ruins.", "Dopadnij Żarłoka w Ruinach Kilkreath."), clear: "Kilkreath Ruins",
-        boss: { name: t("The Glutton Host", "Gospodarz-Żarłok"), hollow: "glutton", hp: 1.4, dmg: 1.0 } },
+        boss: { name: t("The Glutton Host", "Gospodarz-Żarłok"), hollow: "glutton", hp: 1.25, dmg: 0.92 } },
       { title: t("Breakfast", "Śniadanie"), text: t("Return to Markarth.", "Wróć do Markartu."),
         talk: "end", at: "Markarth", nodes: {
           a: { say: t("The guests eat plain porridge, slowly, remembering things. Rhiada brings you the host's recipe book, still warm.", "Goście jedzą zwykłą owsiankę, powoli, przypominając sobie różne rzeczy. Rhiada przynosi ci książkę kucharską gospodarza, jeszcze ciepłą."),

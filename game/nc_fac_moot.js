@@ -127,7 +127,7 @@
   });
 
   A("boss-fac-twofaced", "Two Banners, One Face: a Smiler wearing a League captain's face on one side and an Accord marshal's on the other");
-  NCFAC.boss("ncfb_twofaced", { base: "justiciar", name: "The Face Between Banners", namePl: "Twarz między Chorągwiami", health: 420, damage: 22, tags: ["humanoid", "hollow", "elite"],
+  NCFAC.boss("ncfb_twofaced", { base: "justiciar", name: "The Face Between Banners", namePl: "Twarz między Chorągwiami", health: 380, damage: 20.5, tags: ["humanoid", "hollow", "elite"],
     text: "It wears a League captain's face on the left and an Accord marshal's on the right. Both smile." },
     { ep: ["Herald of the Hollow Smile"], th: [0.6, 0.3], tele: [["sweep"], ["curtain", "sweep"], ["curtain", "doom"]],
       ph: [null, { fx: ["adds"], say: "{0} calls soldiers of both banners, and they fight each other and you", add: "Masked soldiers", adds: 2, party: ["enrageTimer"] }, { fx: ["veil", "enrage"], say: "{0} drops both faces" }] });

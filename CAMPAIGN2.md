@@ -1169,13 +1169,27 @@ avatars / dragons / seasons). `FULL=1` = 20 fights a row + win-rate bands; CI ru
 |---|---|---|---|---|---|
 | Story (normal) | 34 | 97% | 80 | 100 | 7.8 |
 | Story bosses | 9 | 89% | 60 | 100 | 12.2 |
-| Side / arc / faction bosses | 28 | 73% | 40 | 100 | 10.7 |
+| Side / arc / faction bosses (incl. Solstheim) | 32 | 74% | 60 | 90 | 11.0 |
 | Lodge contracts (prepared) | 12 | 93% | 70 | 100 | 8.4 |
-| Gate bosses (gate L15 / outpost L25 / fortress L35, solo) | 15 | 69% | 45 | 100 | 11.1 |
+| Gate bosses (gate L15 / outpost L25 / fortress L35, solo) | 15 | 73% | 60 | 95 | 11.5 |
 | Endgame (avatars T1/T5 at 40, dragons 40, seasons 35) | 20 | 78% | 40 | 100 | 17.3 |
 
 Tuned in this pass: Lady Never 600/30 → 540/25; Count Velmar dmg ×0.9 → ×0.75; four faction finales (Many-Faced, Face
 Between Banners, Gilded Broker, Blank Librarian) less damage; gate-tier bosses of Vaskareth/Ourgrim/Kaelhurn and Morrowane's
 Auditor less damage; named contracts +~25% health (prepared hunters won in 2 rounds); Ithrael and Nhal realm avatars +15% health.
 Level curve: recommended levels run 3 → 12 (Act I), 12 → 19, 19 → 26, 26 → 33, 33 → 38, 39 → 45 (Act VI), smooth and monotonic;
-how fast real play gets there (XP per hour) isn't simulated yet. Outposts/fortresses at their level are meant for 2+ players.
+Outposts/fortresses at their level are meant for 2+ players; their sheet now says so ("made for groups: bring friends").
+
+Follow-up (`claude/ncbalance2`): side/arc/faction outliers tuned into 60–80% — Matron Crowskin, Debt Engine, Smiling Chancellor
+(shorter mirror phase, 1 courtier), Glutton Host, Grey Tide, Gilded Broker, Face Between Banners down; Count Velmar down (archers
+still struggle vs him, ~25%: a matchup, not a bug); the too-easy ones up (Moon-Clerk, Click-Eater, Unsinger, Hjalmund, Mask-Maker);
+Solstheim bosses (Quiet in Eydis, Whelp of the Unmaking, Scraper, Ulla Grey-Hand) simmed in at 60–75%. `PICK=regex` /
+`BUILDS=a,b` filter rows when tuning.
+
+**Level curve** (`ONLY=curve`): levels come from skill use, so the sim plays seeded "typical hours" — 5 real road fights
+(their real skill XP via TB.simulate at your level), 1.5 smithing, 2 potions, 0.4 enchants, 3 sneaks, 1.5 locks, 2 sales,
+4 talks, 15 min running, ~half the side-quest XP rewards, and the main story's stages — over ~150 h (100 h main + half of the
+side content), six acts of ~25 h. Without help the late game lagged (Act V start avg L30, Act VI L35, end L38), so from Act IV
+every main stage grows your three most-trained skills by part of a level (`nc_story.js` STORY_XP = {4: 0.6, 5: 0.9, 6: 1.1},
+"What you've lived through sharpens your skills."). Result (avg of 5 builds, act start levels): Act I 1 · II 14 · III 20.6 ·
+IV 25.2 · V 32.8 · VI 39.8 · end 45.8 — within ±3 of the recommended starts (3/12/19/26/33/39) and ending in Act VI's band.

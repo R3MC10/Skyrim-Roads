@@ -132,7 +132,7 @@
             opts: [{ text: t("Too late now.", "Teraz już za późno."), adv: true }] },
         } },
       { title: t("The Deep Bones", "Głębokie kości"), text: t("Clear the Whale Graveyard of what wakes the bones.", "Oczyść Cmentarzysko wielorybów z tego, co budzi kości."), clear: "The Whale Graveyard",
-        boss: { name: t("The Grey Tide", "Szary Przypływ"), hollow: "glutton", hp: 1.35, text: t("A Hollow glutton has been gnawing the whale bones from the inside.", "Żarłok z Pustki obgryzał kości wielorybów od środka.") } },
+        boss: { name: t("The Grey Tide", "Szary Przypływ"), hollow: "glutton", hp: 1.2, dmg: 0.92, text: t("A Hollow glutton has been gnawing the whale bones from the inside.", "Żarłok z Pustki obgryzał kości wielorybów od środka.") } },
       { title: t("Back to Yrsa", "Powrót do Yrsy"), text: t("Return to Rime Landing.", "Wróć do Lodowej Przystani."),
         talk: "end", nodes: {
           a: { say: t("The hagraven's still there? And singing? Well. If the bones stay still, I can carve them. Here.", "Kruczyca dalej tam jest? I śpiewa? No cóż. Jeśli kości będą leżeć spokojnie, mogę je rzeźbić. Masz."),
