@@ -159,16 +159,21 @@ async def main():
                 await pg.evaluate("()=>{ try { TB.close(); } catch {} document.querySelectorAll('#modal,#tbf').forEach(x=>x.remove()); }")
                 await pg.wait_for_timeout(300)
                 print("   remake state:", await pg.evaluate("[TB.open, __ui.safeToUpdate(), [...document.querySelectorAll('#modal,#tbf,#tbwatch,#lvlpick,#nickbox,.cg-over')].map(e=>e.id||e.className)]"))
-                old = "()=>{ const S=__dbg.save(); delete S.rmkV; delete S.remake; G.migrate(S); return S.remake; }"
+                old = "()=>{ const S=__dbg.save(); delete S.rmkV; delete S.remake; G.migrate(S); S.dungeon={ place:'Embershard Mine', theme:'mine', tier:1, rows:[[{type:'fight',links:[]}]], row:0, col:0, room:null, found:[], gold:0, t:G.now() }; return S.remake; }"   # flag + dungeon in one step (the game ticks in between otherwise)
                 ok(await pg.evaluate(old) == 1, f"{tag}: an old save gets the remake flag on load")
                 # in a dungeon: it waits
                 await pg.evaluate("()=>{ const S=__dbg.save(); S.dungeon={ place:'Embershard Mine', theme:'mine', tier:1, rows:[[{type:'fight',links:[]}]], row:0, col:0, room:null, found:[], gold:0, t:G.now() }; }")
                 await pg.wait_for_timeout(2500)
-                ok(await pg.evaluate("!document.querySelector('.cg-remake')"), f"{tag}: no remake in a dungeon")
+                rd = await pg.evaluate("!document.querySelector('.cg-remake')")
+                if not rd: print("   remake debug (dungeon):", await pg.evaluate("[!!__dbg.save().dungeon, !!__dbg.save().remake]"))
+                ok(rd, f"{tag}: no remake in a dungeon")
                 await pg.evaluate("__dbg.save().dungeon=null")
-                try: await pg.wait_for_selector(".cg-remake", timeout=6000)
-                except Exception: pass
-                ok(await pg.evaluate("!!document.querySelector('.cg-remake')"), f"{tag}: remake opens back on the map")
+                for _ in range(10):   # unlock cards ("New: Magic") come first; the remake waits for a calm screen, like a player tapping Got it
+                    if await pg.evaluate("!!document.querySelector('.cg-remake')"): break
+                    await pg.evaluate("(()=>{const b=document.querySelector('#modal [data-rw=close], #modal [data-act=close]'); if (b) b.click();})()"); await pg.wait_for_timeout(900)
+                rm = await pg.evaluate("!!document.querySelector('.cg-remake')")
+                if not rm: print("   remake debug:", await pg.evaluate("[__ui.safeToUpdate(), !!__dbg.save().remake, !!__dbg.save().dungeon, [...document.querySelectorAll('#modal,#tbf,.cg-over,#nc2card,#tkadd')].map(e=>e.id+':'+(e.dataset.nq||'')+':'+e.innerText.slice(0,40))]"))
+                ok(rm, f"{tag}: remake opens back on the map")
                 await pg.wait_for_timeout(600)
                 info = json.loads(await pg.evaluate("""JSON.stringify({ h:document.querySelector('.cg-remake h2')?.textContent, p:document.querySelector('.cg-remake .cghead p')?.textContent,
                   tabs:[...document.querySelectorAll('.cg-remake .cgtab')].map(t=>t.dataset.tab).join(), nm:document.querySelector('.cg-remake #rmknm')?.value, me:__dbg.save().name,

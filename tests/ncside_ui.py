@@ -32,6 +32,7 @@ async def main():
             if el:
                 txt = await el.inner_text()
                 ok(("chce zamienić słowo" in txt) if lang == "pl" else ("wants a word" in txt), f"[{tag}] chip text in the right language: {txt!r}")
+                await pg.evaluate("document.querySelectorAll('#modal,.toast,.pbanner').forEach(e=>e.remove())"); await pg.wait_for_timeout(300)   # the chip hides under windows (nc-screens)
                 bb = await el.bounding_box(); ok(bb and bb["height"] >= 40, f"[{tag}] chip is thumb-sized")
                 await pg.screenshot(path=f"{SHOTS}ncside_chip_{tag}.png")
                 await pg.evaluate("document.querySelectorAll('#modal,.toast,.pbanner').forEach(e=>e.remove()); document.getElementById('ncside').click()"); await pg.wait_for_timeout(500)
