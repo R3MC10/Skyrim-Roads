@@ -21,7 +21,7 @@
     smiler: F(t("Smiler", "Uśmiechacz"), 145, 14, ["demon", "humanoid"], { hollow: "smiler", text: t("Old Hjalmar puts his mug down and smiles. A beat too late.", "Stary Hjalmar odstawia kufel i się uśmiecha. O chwilę za późno.") }),
     hounds: F(t("Laughing Hounds", "Śmiejące się Ogary"), 210, 16, ["demon", "beast"], { hollow: "laughing_hound", text: t("Somewhere in the reeds a child calls for its mother. Then it laughs.", "Gdzieś w trzcinach dziecko woła matkę. Potem się śmieje.") }),
     diggers: F(t("Grave-robbing Smilers", "Uśmiechacze-hieny"), 400, 21, ["demon", "humanoid"], { hollow: "smiler", text: t("Three mourners with shovels. Their faces belong to the dead.", "Trzech żałobników z łopatami. Ich twarze należą do zmarłych.") }),
-    never: F(t("Lady Never", "Pani Nigdy"), 600, 30, ["demon", "humanoid", "mage", "elite"], { hollow: "smiler", boss: true, text: t("\"You were never invited,\" says the lady in the mirror mask. \"And yet, here you are. Dance.\"", "„Nigdy cię nie zaproszono” — mówi dama w lustrzanej masce. — „A jednak jesteś. Tańcz.”"), epithet: "Herald of Vaskareth" }),
+    never: F(t("Lady Never", "Pani Nigdy"), 540, 25, ["demon", "humanoid", "mage", "elite"], { hollow: "smiler", boss: true, text: t("\"You were never invited,\" says the lady in the mirror mask. \"And yet, here you are. Dance.\"", "„Nigdy cię nie zaproszono” — mówi dama w lustrzanej masce. — „A jednak jesteś. Tańcz.”"), epithet: "Herald of Vaskareth" }),
   };
 
   // ---------------------------------------------------------------- rewards

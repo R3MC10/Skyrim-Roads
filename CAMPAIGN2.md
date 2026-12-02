@@ -1157,3 +1157,25 @@ All 120 quests of §10.3 are in the game (hidden behind CAMPAIGN2). Four were fo
 | 118 | Mapmaker's Last Map | `nc_side_b3_roaming.js` |
 | 119 | The Lie Market | `nc_side_b3_roaming.js` |
 | 120 | Ten Thousand Steps | `nc_side_b3_roaming.js` |
+
+### 15.14 Balance (whole campaign) — `tests/test_ncbalance.js` (`claude/ncbalance`)
+One loader (full game, switch on), seeded dice (`tests/seedmath.js`, same numbers every run), 5 builds (warrior, two-hander,
+archer, mage, spellsword; `make()` from test_tbfight) at each fight's own level, real build paths (quest fights with their
+allies, NCSIDE bosses, faction finales and gate bosses as dungeon end-bosses ×0.8, prepared Lodge contracts, endgame realm
+avatars / dragons / seasons). `FULL=1` = 20 fights a row + win-rate bands; CI runs 5 a row and checks the hard rules
+(no hit over 60% of max health, no boss won in ≤2 rounds, readable log).
+
+| Category | Rows | Avg win | Min | Max | Avg rounds |
+|---|---|---|---|---|---|
+| Story (normal) | 34 | 97% | 80 | 100 | 7.8 |
+| Story bosses | 9 | 89% | 60 | 100 | 12.2 |
+| Side / arc / faction bosses | 28 | 73% | 40 | 100 | 10.7 |
+| Lodge contracts (prepared) | 12 | 93% | 70 | 100 | 8.4 |
+| Gate bosses (gate L15 / outpost L25 / fortress L35, solo) | 15 | 69% | 45 | 100 | 11.1 |
+| Endgame (avatars T1/T5 at 40, dragons 40, seasons 35) | 20 | 78% | 40 | 100 | 17.3 |
+
+Tuned in this pass: Lady Never 600/30 → 540/25; Count Velmar dmg ×0.9 → ×0.75; four faction finales (Many-Faced, Face
+Between Banners, Gilded Broker, Blank Librarian) less damage; gate-tier bosses of Vaskareth/Ourgrim/Kaelhurn and Morrowane's
+Auditor less damage; named contracts +~25% health (prepared hunters won in 2 rounds); Ithrael and Nhal realm avatars +15% health.
+Level curve: recommended levels run 3 → 12 (Act I), 12 → 19, 19 → 26, 26 → 33, 33 → 38, 39 → 45 (Act VI), smooth and monotonic;
+how fast real play gets there (XP per hour) isn't simulated yet. Outposts/fortresses at their level are meant for 2+ players.
