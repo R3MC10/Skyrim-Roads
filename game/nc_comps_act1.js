@@ -23,7 +23,7 @@
   R("nc_odalys_meet", { who: { name: ODALYS, comp: "nc_odalys" }, tags: ["meet", "magic"], start: "a", nodes: {
     a: { say: t("The Jarl says I need fresh air. I say I need a subject. You'll do for both.", "Jarl mówi, że potrzebuję świeżego powietrza. Ja mówię, że potrzebuję obiektu badań. Nadajesz się do obu."), opts: [
       { text: t("A subject?", "Obiektu badań?"), go: "sub" }, { text: t("Come with me.", "Chodź ze mną."), do: [{ recruit: "nc_odalys" }], end: true }, end("Not now.", "Nie teraz.") ] },
-    sub: { say: t("You walked into a gate and came out the same shape. Do you know how rare that is? I'm taking notes.", "Weszło się w wyrwę i wyszło w tym samym kształcie. Wiesz, jakie to rzadkie? Robię notatki."), opts: [{ text: t("Fine. Come along.", "Dobra. Chodź."), do: [{ recruit: "nc_odalys" }], end: true }, end("Not now.", "Nie teraz.")] },
+    sub: { say: t("You walked into a gate and came out the same shape. Do you know how rare that is? I'm taking notes.", "{g:Wszedłeś|Weszłaś} w wyrwę i {g:wyszedłeś|wyszłaś} w tym samym kształcie. Wiesz, jakie to rzadkie? Robię notatki."), opts: [{ text: t("Fine. Come along.", "Dobra. Chodź."), do: [{ recruit: "nc_odalys" }], end: true }, end("Not now.", "Nie teraz.")] },
   } });
   R("nc_saska_meet", { who: { name: SASKA, comp: "nc_saska" }, tags: ["meet", "theft"], start: "a", nodes: {
     a: { say: t("Nice purse. Well. It was.", "Ładna sakiewka. No. Była."), opts: [
@@ -43,10 +43,10 @@
 
   // ---------------------------------------------------------------- saga talks
   R("nc_brenna_s1", { who: { name: BRENNA, comp: "nc_brenna" }, party: true, tags: ["saga"], start: "a", nodes: {
-    a: { say: t("Eight years ago a gate opened above Greenspring. My boy was inside. I held it open to get him out.", "Osiem lat temu nad Jarem Zielone Źródło otworzyła się wyrwa. Mój chłopak był w środku. Trzymałam ją otwartą, żeby go wyciągnąć."), opts: [{ text: t("And?", "I?"), go: "b" }] },
+    a: { say: t("Eight years ago a gate opened above Greenspring Hollow. My boy was inside. I held it open to get him out.", "Osiem lat temu nad Jarem Zielone Źródło otworzyła się wyrwa. Mój chłopak był w środku. Trzymałam ją otwartą, żeby go wyciągnąć."), opts: [{ text: t("And?", "I?"), go: "b" }] },
     b: { say: t("He came out. The village didn't. Nineteen houses. I'd like to see the place. With someone.", "On wyszedł. Wioska nie. Dziewiętnaście domów. Chciałabym zobaczyć to miejsce. Z kimś."), opts: [end("Let's go together.", "Chodźmy razem.", { do: [{ saga: ["nc_brenna", 1] }, { loyal: ["nc_brenna", 5] }] }), end("Not yet.", "Jeszcze nie.")] },
   } });
-  R("nc_brenna_s2", { who: { name: t("A young Warden", "Młody Strażnik"), title: t("Greenspring", "Jar Zielone Źródło") }, party: true, tags: ["saga"], start: "a", nodes: {
+  R("nc_brenna_s2", { who: { name: t("A young Warden", "Młody Strażnik"), title: t("Greenspring Hollow", "Jar Zielone Źródło") }, party: true, tags: ["saga"], start: "a", nodes: {
     a: { say: t("You're Oakhollow? The one who held the gate? My captain says you're a legend. I'm from here, you know. Was.", "To ty jesteś Dębowa Dziupla? Ta, która trzymała wyrwę? Mój kapitan mówi, że jesteś legendą. Jestem stąd, wiesz. Byłem."), opts: [{ text: t("Brenna, look at him.", "Brenno, spójrz na niego."), go: "b" }] },
     b: { say: t("\"That's my son,\" Brenna whispers. \"He doesn't know it was me who chose. And I won't tell him today.\"", "„To mój syn” — szepcze Brenna. — „Nie wie, że to ja wybrałam. I dziś mu nie powiem.”"), opts: [end("Then tell him when you're ready.", "To powiesz mu, gdy będziesz gotowa.", { do: [{ saga: ["nc_brenna", 3] }, { loyal: ["nc_brenna", 10] }] })] },
   } });

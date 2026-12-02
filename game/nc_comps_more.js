@@ -157,7 +157,7 @@
     danger: { say: t("For me? Child, I'm the dangerous thing on the road. I once insulted a bandit so hard he became a farmer.", "Dla mnie? Dziecko, to ja jestem niebezpieczną rzeczą na drodze. Raz tak obraziłam bandytę, że został rolnikiem."), opts: [join("nc_gunnhild"), later()] },
   } });
   R("nc_gunnhild_s1", { who: { name: GUNN, comp: "nc_gunnhild" }, party: true, tags: ["saga", "kind"], start: "a", nodes: {
-    a: { say: t("I never told you why they forgot me. Ten winters ago my boy Sven drowned. The whole village grieved so hard the fishing stopped. Something whispered: give me the grief. They did. It took Sven, and me with him. I'm the only one who kept him. Take me to his marker at Windward Ruins.", "Nigdy ci nie powiedziałam, czemu mnie zapomnieli. Dziesięć zim temu utonął mój chłopak, Sven. Cała wioska tak go opłakiwała, że przestali łowić ryby. Coś szepnęło: oddajcie mi żal. Oddali. Zabrało Svena, a ze Svenem mnie. Tylko ja go zachowałam. Zaprowadź mnie do jego kamienia przy Ruinach Windward."), opts: [
+    a: { say: t("I never told you why they forgot me. Ten winters ago my boy Sven drowned. The whole village grieved so hard the fishing stopped. Something whispered: give me the grief. They did. It took Sven, and me with him. I'm the only one who kept him. Take me to his marker at Windward Ruins.", "Nigdy ci nie powiedziałam, czemu mnie zapomnieli. Dziesięć zim temu utonął mój chłopak, Sven. Cała wioska tak go opłakiwała, że przestali łowić ryby. Coś szepnęło: oddajcie mi żal. Oddali. Zabrało Svena, a ze Svenem mnie. Tylko ja go zachowałam. Zaprowadź mnie do jego kamienia przy Ruinach od Wichru."), opts: [
       end("I'll take you.", "Zaprowadzę cię.", { do: [{ saga: ["nc_gunnhild", 1] }, { loyal: ["nc_gunnhild", 5] }] }), later() ] },
   } });
   R("nc_gunnhild_s3", { who: { name: GUNN, comp: "nc_gunnhild" }, party: true, tags: ["saga", "kind"], start: "a", nodes: {
@@ -196,7 +196,7 @@
     saga: { title: t("The Last Who Remembers", "Ostatnia, która pamięta"), at: 50,
       stages: [
         { kind: "talk", dlg: "nc_gunnhild_s1", obj: t("Ask Gunnhild why her village forgot her.", "Zapytaj Gunnhild, czemu wioska ją zapomniała."), text: t("She's knitting something very small.", "Robi na drutach coś bardzo małego.") },
-        { kind: "go", place: "Windward Ruins", obj: t("Go with Gunnhild to Sven's marker at Windward Ruins.", "Idź z Gunnhild do kamienia Svena przy Ruinach Windward."), text: t("A rock that doesn't look like a seal.", "Skała, która nie wygląda jak foka.") },
+        { kind: "go", place: "Windward Ruins", obj: t("Go with Gunnhild to Sven's marker at Windward Ruins.", "Idź z Gunnhild do kamienia Svena przy Ruinach od Wichru."), text: t("A rock that doesn't look like a seal.", "Skała, która nie wygląda jak foka.") },
         { kind: "talk", dlg: "nc_gunnhild_s3", obj: t("Talk to Gunnhild at Sven's rock.", "Porozmawiaj z Gunnhild przy skale Svena."), text: t("She could make them remember.", "Mogłaby sprawić, że sobie przypomną.") },
       ],
       ability: { name: t("Scold", "Bura"), type: "guard", val: 0.35, desc: t("tells a foe exactly what she thinks of it; it hits her instead of you, and she barely notices", "mówi wrogowi dokładnie, co o nim myśli; wróg bije ją zamiast ciebie, a ona ledwo to zauważa") },
