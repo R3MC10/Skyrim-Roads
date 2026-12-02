@@ -65,7 +65,7 @@
     },
     interject: [{ tags: ["story"], line: t("The Vigil would lie here. Ask again.", "Czuwanie by tu skłamało. Zapytaj jeszcze raz.") }, { tags: ["war"], line: t("Let me talk. They know my face.", "Daj mi mówić. Znają moją twarz.") }],
     pairs: {
-      nc_brenna: [[t("You opened the gate at Greenspring, Brenna? No. We did. I'm sorry.", "Otworzyłaś wyrwę w Zielonym Źródle, Brenno? Nie. To my. Przepraszam."), t("Don't. Not yet. Ask me again in a year.", "Nie. Jeszcze nie. Zapytaj mnie za rok.")]],
+      nc_brenna: [[t("You opened the gate at Greenspring Hollow, Brenna? No. We did. I'm sorry.", "Myślisz, że to ty otworzyłaś wyrwę nad Jarem Zielone Źródło, Brenno? Nie. To my. Przepraszam."), t("Don't. Not yet. Ask me again in a year.", "Nie. Jeszcze nie. Zapytaj mnie za rok.")]],
       nc_veyla: [[t("How do you know where we're going? It's pitch dark.", "Skąd wiesz, dokąd idziemy? Jest ciemno choć oko wykol."), t("I'm blind, Torvar. It's always pitch dark. You'll get used to it.", "Jestem ślepa, Torvarze. Zawsze jest ciemno. Przyzwyczaisz się.")]],
       nc_ottar: [[t("You burned books for the Vigil too?", "Ty też paliłeś księgi dla Czuwania?"), t("For honey cakes. You?", "Za miodowe ciastka. A ty?"), t("For my father's approval. Worse deal.", "Za aprobatę ojca. Gorszy interes.")]],
       nc_kaskar: [[t("You keep memories in jars. I kept a person under watch. Same thing?", "Ty trzymasz wspomnienia w dzbanach. Ja trzymałem człowieka pod obserwacją. To samo?"), t("No. Jar not mind.", "Nie. Dzban się nie gniewać.")]],

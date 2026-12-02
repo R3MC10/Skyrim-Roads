@@ -147,10 +147,10 @@
     stages: [
       { title: t("Where Are the Real Ones?", "Gdzie są prawdziwi?"), text: t("If two delegates are Smilers, where are the real ones?", "Skoro dwóch delegatów to Uśmiechnięci, to gdzie są prawdziwi?"),
         talk: "start", nodes: {
-          a: { say: t("My people followed a cart of 'wine' to Kilkreath. Wine doesn't snore.", "Moi ludzie śledzili wóz z „winem” do Kilkreath. Wino nie chrapie."),
+          a: { say: t("My people followed a cart of 'wine' to Kelmoor. Wine doesn't snore.", "Moi ludzie śledzili wóz z „winem” do Kelmoor. Wino nie chrapie."),
             opts: [{ text: t("I'll get them out.", "Wydostanę ich."), adv: true }] },
         } },
-      { title: t("The Ruins of Kilkreath", "Ruiny Kilkreath"), text: t("Clear Kilkreath Ruins.", "Oczyść ruiny Kilkreath."), clear: "Kilkreath Ruins" },
+      { title: t("The Ruins of Kelmoor", "Ruiny Kelmoor"), text: t("Clear Kilkreath Ruins.", "Oczyść ruiny Kelmoor."), clear: "Kilkreath Ruins" },
       { title: t("Sleeping Voters", "Śpiący wyborcy"), text: t("The real delegates sleep, smiling, hands raised to vote.", "Prawdziwi delegaci śpią z uśmiechem, z rękami uniesionymi do głosowania."),
         talk: "wake", at: "Kilkreath Ruins", who: { name: t("The sleeping delegates", "Śpiący delegaci") }, nodes: {
           a: { say: t("\"Aye,\" mumbles one in his sleep. \"Aye,\" says the other. They're voting on something. Right now.", "„Za” — mamrocze jeden przez sen. „Za” — mówi drugi. Głosują nad czymś. Właśnie teraz."),
@@ -171,7 +171,7 @@
     after: { q: "sq:arc:mask_2", wait: WAIT },
     giver: t("Spymaster Hrefna", "Szefowa szpiegów Hrefna"),
     name: t("The Smiling Chancellor", "Uśmiechnięty Kanclerz"),
-    surprise: "the one counting the dream-votes is the spymaster's own deputy, a Smiler for ten years; he's wearing Hrefna's face when you arrive at Northwatch",
+    surprise: "the one counting the dream-votes is the spymaster's own deputy, a Smiler for ten years; he's wearing Hrefna's face when you arrive at Gullwatch",
     stages: [
       { title: t("Two Hrefnas", "Dwie Hrefny"), text: t("You come back to the spymaster's office. There are two of her.", "Wracasz do biura szefowej szpiegów. Są dwie."),
         talk: "start", nodes: {
@@ -241,7 +241,7 @@
     stages: [
       { title: t("Ulfr's Rooms", "Komnaty Ulfra"), text: t("The College's records say Ulfr was an archivist who never left Ironbind Barrow.", "Zapiski Akademii mówią, że Ulfr był archiwistą, który nigdy nie opuścił Kurhanu Żelaznej Więzi."),
         talk: "start", nodes: {
-          a: { say: t("Ironbind. He was cataloguing the dead there when the College forgot about him. Two hundred years ago.", "Żelazna Więź. Katalogował tam zmarłych, kiedy Akademia o nim zapomniała. Dwieście lat temu."),
+          a: { say: t("Chainbound. He was cataloguing the dead there when the College forgot about him. Two hundred years ago.", "Żelazna Więź. Katalogował tam zmarłych, kiedy Akademia o nim zapomniała. Dwieście lat temu."),
             opts: [{ text: t("Then he'll be there.", "To tam będzie."), adv: true }] },
         } },
       { title: t("Ironbind Barrow", "Kurhan Żelaznej Więzi"), text: t("Clear Ironbind Barrow and find Ulfr's catalogue.", "Oczyść Kurhan Żelaznej Więzi i znajdź katalog Ulfra."), clear: "Ironbind Barrow" },

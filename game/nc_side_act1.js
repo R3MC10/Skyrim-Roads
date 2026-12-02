@@ -110,7 +110,7 @@
     name: t("The Honest Guard", "Uczciwy strażnik"), giver: t("Brandr, Whiterun", "Brandr, Biała Grań"), rec: [6, 6],
     hook: { place: "Whiterun", dlg: "nc_sqh_hook", need: { flag: "nc_act1:0" }, lead: t("A Whiterun guard has stopped taking bribes. The other guards think he's ill.", "Strażnik w Białej Grani przestał brać łapówki. Pozostali myślą, że choruje.") },
     stages: [
-      { title: t("The Man With the Abacus", "Człowiek z liczydłem"), text: t("Brandr met a polite stranger with an abacus at Honningbrew Meadery. Find him.", "Brandr spotkał w Miodosytni Honningbrew uprzejmego nieznajomego z liczydłem. Znajdź go."),
+      { title: t("The Man With the Abacus", "Człowiek z liczydłem"), text: t("Brandr met a polite stranger with an abacus at Honningbrew Meadery. Find him.", "Brandr spotkał w Miodosytni Złoty Plaster uprzejmego nieznajomego z liczydłem. Znajdź go."),
         obj: { talk: "Honningbrew Meadery", label: t("Look for the man with the abacus", "Szukaj człowieka z liczydłem"), fight: F(t("Tallyman", "Rachmistrz"), 150, 13, ["demon", "humanoid"], { hollow: "tallyman", text: t("A polite man with an abacus. \"Just collecting. You won't miss it.\"", "Uprzejmy pan z liczydłem. „Tylko pobieram. Nie zauważysz braku.”") }),
           win: t("The abacus spills. Every bead is a small sound: a laugh, a lullaby, a lie. One of them sounds like Brandr.", "Liczydło się rozsypuje. Każdy koralik to mały dźwięk: śmiech, kołysanka, kłamstwo. Jeden brzmi jak Brandr.") }, reward: { gold: 70 } },
       { title: t("A Lie Returned", "Zwrócone kłamstwo"), text: t("Bring Brandr his bead.", "Zanieś Brandrowi jego koralik."),
