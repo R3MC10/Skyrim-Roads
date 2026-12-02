@@ -20,12 +20,18 @@ const NCRETIRE = (() => {
   const epiRunning = (S) => !!(S && S.quests && S.quests.nc_epilogue && !S.quests.nc_epilogue.done);   // [nc-act6] the epilogue wakes them at its thaw
   const awake = (S) => flag(S, "epilogue") || flag(S, "dragons") || (flag(S, "ending") && !epiRunning(S));   // the thaw wakes the dragons (§12.6)
   const noDragons = (S) => on(S || lastS) && !awake(S || lastS);
+  const RETIRED_MSG = "That old story isn't told in these days. The north has other troubles now.";
+  const SIDES_MSG = "The old war of banners is over. The holds argue at the Moot now.";
   function lines() {
     const out = new Set(["main", "masks", "dragonborn", "cw_choice"]);   // [fixes2] + Masks of the Dragon Priests, Miraak's "Dragonborn", the Civil War's "Pick a Side"
     try { if (typeof CIVILWAR !== "undefined") for (const id of CIVILWAR.LINES || Object.keys(CIVILWAR.L || {})) out.add(id); } catch (e) { /* not loaded */ }
     try { if (typeof DAEDRIC !== "undefined") for (const id of DAEDRIC.LINES || Object.keys(DAEDRIC.L || {})) out.add(id); } catch (e) { /* not loaded */ }
+    try { if (typeof DAWNGUARD !== "undefined") for (const id of DAWNGUARD.LINES || []) out.add(id); } catch (e) { /* not loaded */ }   // [nc-solstheim] the vampire war: our own vampire arc (Thirst Ledger) replaces it
+    for (const id of OLD_LINES) out.add(id);
     return out;
   }
+  /* [nc-solstheim] other old-Skyrim story lines: the Dwemer Lexicon (Calcelmo's Elder Scroll errand) */
+  const OLD_LINES = ["dw_lexicon"];
   /* is this quest line retired for this hero? */
   const retired = (S, id) => on(S) && lines().has(id);
   /* the new story's progress as the old main stage (0..6, -1 before the story starts): Act I stage thresholds per old stage */
@@ -37,7 +43,7 @@ const NCRETIRE = (() => {
     let k = 0; for (const t of MAP) if (n >= t) k++;
     return k;
   }
-  const RETIRED_ENC = new Set(["dragonfly", "wordrumour", "escort"]);
+  const RETIRED_ENC = new Set(["dragonfly", "wordrumour", "escort", "thalmor", "pilgrims"]);   // [nc-solstheim] + the Thalmor patrol, the High Hrothgar pilgrims
   let wrapped = false;
   function wrap() {
     if (wrapped) return; wrapped = true;
@@ -76,14 +82,36 @@ const NCRETIRE = (() => {
       const d = LIVING.WH.dragon, w0 = d.where;
       try { Object.defineProperty(d, "where", { get: () => (noDragons() ? [] : w0), configurable: true }); } catch (e) { /* frozen */ }
     }
+    /* [nc-solstheim] retired lines can't be joined by any path (Dawnguard's side lines bypass QUESTS.canJoin's own check) */
+    if (typeof QUESTS !== "undefined") {
+      W(QUESTS, "canJoin", (f0) => (s, id) => (retired(s, id) ? false : f0(s, id)));
+      W(QUESTS, "join", (f0) => (s, id) => (retired(s, id) ? RETIRED_MSG : f0(s, id)));
+    }
+    if (typeof DAWNGUARD !== "undefined") {
+      W(DAWNGUARD, "canChoose", (f0) => (s, ...a) => (on(s) ? false : f0(s, ...a)));
+      W(DAWNGUARD, "choose", (f0) => (s, ...a) => (on(s) ? RETIRED_MSG : f0(s, ...a)));
+    }
+    /* [nc-solstheim] the Stormcloak / Legion / Dominion side pick (the old Civil War's meta) is over: the Moot replaces it */
+    if (typeof SIDES !== "undefined") {
+      W(SIDES, "shouldPrompt", (f0) => (s, ...a) => (on(s) ? false : f0(s, ...a)));
+      W(SIDES, "needsPick", (f0) => (s, ...a) => (on(s) ? false : f0(s, ...a)));
+      W(SIDES, "pick", (f0) => (s, ...a) => (on(s) ? { err: SIDES_MSG } : f0(s, ...a)));
+    }
+    /* [nc-solstheim] guard barks: no "Dragonborn!", no Thalmor talk while the new campaign is on */
+    if (typeof IMM !== "undefined" && IMM.BARKS) {
+      const B = IMM.BARKS;
+      const swap = (k, mine) => { const v0 = B[k]; if (!v0) return; try { Object.defineProperty(B, k, { get: () => (on(lastS) ? mine : v0), configurable: true, enumerable: true }); } catch (e) { /* frozen */ } };
+      swap("dragon", ["You're the one who brought down a dragon? I'd buy you a drink if I weren't on duty.", "Dragon-slayer. Never thought I'd say that to anyone.", "The skies are full of wings again. Glad you're on our side."]);
+      swap("elf", ["Keep your elven magic to yourself.", "Long way from home, elf. Mind the cold."]);
+    }
     if (typeof ENC !== "undefined" && Array.isArray(ENC.L)) for (const d of ENC.L) if (d && RETIRED_ENC.has(d.id)) {
       const w0 = d.when; d.when = (s, c) => (on(s) ? false : w0 ? w0(s, c) : true);
     }
   }
   wrap();
   /* [fixes2] loading-card tips about retired things (dragon souls, Words of Power, shouts) stay off while they're retired */
-  const OLD_TIP = /dragon|Words? of Power|shout|Greybeard|Civil War|Stormcloak|Daedric shrine/i;
+  const OLD_TIP = /dragon|Words? of Power|shout|Greybeard|Civil War|Stormcloak|Daedric shrine|Dawnguard|Harkon|Volkihar|Miraak|Thalmor|Blades|Paarthurnax|Alduin/i;
   const tipOk = (tip) => !(noDragons() && OLD_TIP.test(String(tip || "")));
-  return { on, note, awake, noDragons, retired, lines, mainStage, wrap, tipOk, OLD_TIP, MAP, RETIRED_ENC };
+  return { on, note, awake, noDragons, retired, lines, OLD_LINES, RETIRED_MSG, SIDES_MSG, mainStage, wrap, tipOk, OLD_TIP, MAP, RETIRED_ENC };
 })();
 if (typeof module !== "undefined") module.exports = NCRETIRE;
