@@ -269,13 +269,14 @@ const NCRLIFE = (() => {
   function backdrop(l) {
     const reg = regionOf(l); if (!reg) return null;
     const out = ["place-" + reg];   // the painting when it lands (ARTTODO: place-deepvault …)
+    if (typeof ARTFALL !== "undefined") for (const k of ARTFALL.keys("place-" + reg)) if (!out.includes(k)) out.push(k);   // [artkeep] then a real biome painting that fits
     const url = bgURL(reg); if (url) out.push(url);
     return out;
   }
   /* placeart.js: a 360×160 picture for a place, drawn with our backdrop (null = not ours) */
   function sceneHTML(name, W, H) {
     const reg = regionOf(name); if (!reg || typeof ART === "undefined" || typeof document === "undefined") return null;
-    const pic = typeof ASSETS !== "undefined" ? ASSETS.img("place-" + reg) : null;
+    const pic = typeof ASSETS !== "undefined" ? (ASSETS.img("place-" + reg) || (typeof ARTFALL !== "undefined" ? ARTFALL.img("place-" + reg) : null)) : null;   // [artkeep] a real biome painting before the drawn backdrop
     return ART.html(W, H, (g, Hh, w, h) => {
       if (pic) ASSETS.cover(g, pic, w, h, 0.5, 0.55);
       else { const c = paint(reg, w * 2, h * 2); if (c) g.drawImage(c, 0, 0, w, h); }

@@ -7,6 +7,12 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b431-artkeep": ["Prawdziwe obrazy wracają tam, gdzie je mieliśmy",
+      "Tam, gdzie nowy ekran czekał na własny obraz, pokazujemy teraz prawdziwy obraz, który gra już miała, zamiast prostego szkicu.",
+      "Tworzenie postaci: tło za bohaterem i karty Pochodzenia to znów malowane sceny (fort, Zimowa Twierdza, Pęknina, kopalnia, świątynia…).",
+      "Gotowi bohaterowie w Szybkim starcie pokazują swoje malowane portrety ras.",
+      "Ucieczka z Helgen pokazuje malowane komnaty (cele, salę z zagadką, skarbiec…), a Torvar ma prawdziwą twarz.",
+      "Żyły rudy i chrust na mapie mają malowane obrazki rudy i drewna, a wykopana skrzynia ze skarbem to malowana skrzynia."],
     "b429-uitrap": ["Nigdy nie utkniesz na ekranie",
       "Puściliśmy automatycznego testera, który klika po każdym ekranie jak ciekawski gracz (menu, miasta, walki, lochy, rozmowy, okna) na telefonach i na PC, i sprawdza, czy zawsze da się wrócić.",
       "Długie okna (jak Notatki zielarza albo Stan krainy) trzymają przycisk Zamknij na widoku, gdy przewijasz.",

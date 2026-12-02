@@ -136,10 +136,22 @@ const SCENES = (() => {
     cave: ["#0b0a09", "#2b241e", "#0e0b09"], hall: ["#2a211b", "#5a4532", "#18120d"], dawn: ["#3b3a55", "#d79a6a", "#2a2219"],
     ash: ["#2a2626", "#7d6f69", "#3a3431"], void: ["#e9e6df", "#f6f4ef", "#d9d5cc"],
   };
+  /* [artkeep] a real painting from the game that fits the still (its own when painted, ARTFALL's match, else one that
+     fits the mood: snow, cave, hall, ash, dawn), drawn before the plain gradient stand-in */
+  const MOODART = { snow: ["biome-snowfield"], cave: ["biome-cave"], hall: ["room-rest-barrow"], ash: ["biome-ashlands"], dawn: ["biome-tundra"] };
+  function realPic(key, hint) {
+    try {
+      if (typeof ARTFALL !== "undefined" && key) { const p = ARTFALL.img(key); if (p) return p; }
+      if (typeof ASSETS !== "undefined") for (const k of MOODART[hint] || []) { const p = ASSETS.img(k); if (p) return p; }
+    } catch (e) { /* stand-in */ }
+    return null;
+  }
   function paintBackdrop(cv, key, hint) {
     const g = cv.getContext && cv.getContext("2d"); if (!g) return;
     const w = cv.width, h = cv.height;
     if (typeof INTROART !== "undefined" && INTROART.keys().includes(key)) { INTROART.drawTo(cv, key); return; }
+    const pic = realPic(key, hint);
+    if (pic) { try { if (ASSETS.cover) ASSETS.cover(g, pic, w, h); else g.drawImage(pic, 0, 0, w, h); cv.dataset.screal = "1"; return; } catch (e) { /* stand-in */ } }
     const [a, b, c] = PAINT[hint] || PAINT.dawn;
     const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, a); gr.addColorStop(0.62, b); gr.addColorStop(1, c);
     g.fillStyle = gr; g.fillRect(0, 0, w, h);
@@ -153,6 +165,7 @@ const SCENES = (() => {
   }
   function artHTML(sh, cls) {
     let u = ""; try { u = sh.art && typeof ASSETS !== "undefined" && ASSETS.url ? ASSETS.url(sh.art) : ""; } catch { /* below */ }
+    if (!u) try { u = (sh.art && typeof ARTFALL !== "undefined" ? ARTFALL.url(sh.art) : "") || ""; } catch { /* below */ }
     if (u) return `<img class="${cls}" src="${esc(u)}" alt="" draggable="false">`;
     return `<canvas class="${cls}" data-scart="${esc(sh.art || "")}" data-scpaint="${esc(sh.paint || "")}" width="1280" height="720" aria-hidden="true"></canvas>`;
   }
@@ -242,6 +255,7 @@ const SCENES = (() => {
       <button class="sc-skip" data-sc="skip">${esc(T(me.watch ? "Leave scene" : "Skip"))}</button><span class="sc-n">${i + 1}/${n}</span>${me.watch ? `<span class="sc-watch">${esc(T("Your party leader is watching this"))}</span>` : ""}`;
     me.el.dataset.kind = kind; me.el.dataset.shot = String(i);
     for (const cv of me.el.querySelectorAll("canvas[data-scart]")) paintBackdrop(cv, cv.dataset.scart, cv.dataset.scpaint);
+    if (!paintBackdrop.hooked && typeof ASSETS !== "undefined" && ASSETS.on) { paintBackdrop.hooked = 1; ASSETS.on(() => { try { for (const cv of document.querySelectorAll("canvas[data-scart]:not([data-screal])")) if (realPic(cv.dataset.scart, cv.dataset.scpaint)) paintBackdrop(cv, cv.dataset.scart, cv.dataset.scpaint); } catch (e) { /* fine */ } }); }
     if (sh.sfx) me.timers.push(setTimeout(() => sfx(sh.sfx), sh.sfxAt || 200));
     const cap = kind === "talk" ? null : me.el.querySelector(".sc-cap");
     if (cap) for (const w of tl.words) me.timers.push(setTimeout(() => { if (w.w === "¶") cap.insertAdjacentHTML("beforeend", "<br>"); else cap.insertAdjacentText("beforeend", (cap.textContent && !cap.innerHTML.endsWith("<br>") ? " " : "") + w.w); }, reduce() ? 0 : w.at));

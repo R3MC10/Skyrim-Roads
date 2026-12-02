@@ -93,7 +93,7 @@ const NCSIDE = (() => {
       nodes[nid] = { ...n, opts: (n.opts || []).map((o) => wire(q, o)) };
     }
     DIALOGUE2.register(tid(q.id, st.talk), {
-      who: st.who || { name: q.giver, art: q.art || null },
+      who: st.who ? { ...(st.who.name && q.giver && (st.who.name.en || st.who.name) === (q.giver.en || q.giver) ? { art: q.art || null } : {}), ...st.who } : { name: q.giver, art: q.art || null },   // [artkeep] the giver speaking in a later stage keeps the quest's portrait note
       party: true, tags: st.tags || ["sidequest", q.region], start: st.start || Object.keys(st.nodes)[0], nodes,
       interject: st.interject || {},
     });

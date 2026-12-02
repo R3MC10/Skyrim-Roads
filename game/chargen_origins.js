@@ -64,7 +64,11 @@ const CGORIGIN = (() => {
     ARTTODO.add("origin-bard", { size: "800×450", file: "origin-bard.webp", what: "Painted Origin card, Wandering bard: You've sung for jarls and for drunks, and the drunks paid better. Every inn in Skyrim knows your face, for good or bad.", where: "chargen_origins.js (character creation → Origin cards)" });
     ARTTODO.add("origin-acolyte", { size: "800×450", file: "origin-acolyte.webp", what: "Painted Origin card, Temple acolyte: You tended the sick at the Temple of Kynareth in Whiterun. Now the priestess has asked you to carry her care out onto the roads.", where: "chargen_origins.js (character creation → Origin cards)" });
   }
-  const cardArt = (id) => (typeof ARTTODO === "undefined" || ARTTODO.has("origin-" + id) ? null : "origin-" + id + ".webp");
+  /* [artkeep] its own painting, else a real one from the game that fits (ARTFALL), else the drawn scene thumbnail */
+  const cardArt = (id) => {
+    if (typeof ARTTODO !== "undefined" && !ARTTODO.has("origin-" + id)) return "origin-" + id + ".webp";
+    return (typeof ARTFALL !== "undefined" && ARTFALL.url("origin-" + id)) || null;
+  };
   const has = (id) => !!ORIGINS[id];
   const okCalling = (id) => !!CALLINGS[id];
   /* the custom skills: three different real skills */

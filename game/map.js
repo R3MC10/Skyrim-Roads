@@ -975,7 +975,15 @@ const WorldMap = (() => {
         g.globalAlpha = n.ripe ? 1 : 0.45;
         g.fillStyle = "rgba(20,16,8,.55)"; g.beginPath(); g.arc(x, y, r * 1.55, 0, 7); g.fill();
         g.strokeStyle = n.ripe ? (n.kind === "vein" ? "#c9b48a" : "#a8834e") : "#7d7a6e"; g.lineWidth = 1.4 * s; g.stroke();
-        if (n.kind === "vein") {   // a lumpy grey rock with glints of its ore
+        /* [artkeep] the game's painted ore / firewood pictures when they're loaded; the drawn rock and log otherwise */
+        const pic = typeof ASSETS === "undefined" ? null : n.kind === "vein"
+          ? (ASSETS.img("ore-" + String(n.item || "").replace(/^ore_/, "")) || (typeof ARTFALL !== "undefined" ? ARTFALL.img("gnode-vein") : null))
+          : (typeof ARTFALL !== "undefined" ? ARTFALL.img("gnode-wood") : null);
+        if (pic) {
+          const d = r * 2.5, k = d / Math.max(pic.naturalWidth || d, pic.naturalHeight || d), pw = (pic.naturalWidth || d) * k, ph = (pic.naturalHeight || d) * k;
+          if (!n.ripe) g.globalAlpha = 0.45;
+          g.drawImage(pic, x - pw / 2, y - ph / 2, pw, ph);
+        } else if (n.kind === "vein") {   // a lumpy grey rock with glints of its ore
           g.fillStyle = n.ripe ? "#7b7b78" : "#6a6862"; g.strokeStyle = "#1c1a16"; g.lineWidth = 1 * s;
           g.beginPath(); g.moveTo(x - r * 1.05, y + r * 0.6); g.lineTo(x - r * 0.8, y - r * 0.35); g.lineTo(x - r * 0.2, y - r * 0.85); g.lineTo(x + r * 0.55, y - r * 0.6); g.lineTo(x + r * 1.05, y + r * 0.1); g.lineTo(x + r * 0.8, y + r * 0.7); g.closePath(); g.fill(); g.stroke();
           g.fillStyle = n.ripe ? (ORE[n.item] || "#c98a3a") : "#8d8a80";

@@ -32,6 +32,7 @@ Every merge to `main` builds a new APK release; phones that already have build 6
 - Parties hold up to **8 players**; followers don't count. In a party, dungeon choices are voted by everyone (majority, tie → leader; `partyvote.js`); on the road the leader decides; loot is voted at the end of a dungeon, gold split evenly.
 - Balance with sims; fights shouldn't end too quickly; no one-shots on strong foes.
 - **Missing art → placeholder tagged "to replace".** Never block a feature on art: draw a simple hand-drawn placeholder in code right away and register it with `ARTTODO.add(key, {size, file, what, where})` (`game/arttodo.js`). `node tests/test_arttodo.js` prints the list for Kacper's Claude; remove the entry when the real picture lands.
+- **Keep the real art we have.** Placeholders only where a picture is really missing: if the game already has a painting that fits (dungeon rooms, towns, biomes, raids, race busts, painted foes, painted icons, NPC faces from `npcart.js`), use it before drawing a stand-in. Map a new placeholder key to its real fallback in `game/artfall.js` (`ARTFALL.img/url(key)`); `node tests/test_artkeep.js` guards this. Never show a letter instead of a face.
 - Never commit secrets (signing password, API keys). The signing key is stored encrypted; its password lives in GitHub secrets.
 
 ## Running tests locally
