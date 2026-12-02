@@ -110,6 +110,8 @@ const WORLDNAMES = (() => {
     for (const d of DATA) {
       let [kind, oldEn, newEn, oldPl, newPl, note, flags] = d;
       if (!oldPl) oldPl = oldPolish(oldEn);
+      // Polish keeps some old names as they are ("Fort Dunstad"): decline them by their head word too
+      if (!oldPl && kind === "place" && HEAD[oldEn.split(" ")[0]]) oldPl = oldEn.split("/")[0];
       if (kind === "place") { oldPl = placeCases(oldPl); newPl = placeCases(newPl); }
       if (!flags || !flags.includes("noauto")) {
         const np0 = split(newPl);
@@ -147,6 +149,9 @@ const WORLDNAMES = (() => {
   }
   /* one regex per language: longest first; first letter case-free (sentence starts, lowercase creature words) unless the
      word is case-sensitive (Blades, Companions…); ALL CAPS map labels match too; whole words only (Unicode letters) */
+  /* old Polish names that are also everyday words ("biel" = whiteness, "pogranicze" = borderland): only the
+     capitalised form is a name, so "zdrapywać malunki do bieli" stays whiteness */
+  for (const w of ["Biel", "Bieli", "Bielą", "Pogranicze", "Pogranicza", "Pograniczu", "Pograniczem", "Lod", "Loda", "Lodowi", "Lodem", "Lodzie", "Lodu"]) CS.add(w);
   const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   function rx(keys) {
     const parts = [];
