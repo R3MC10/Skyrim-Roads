@@ -68,22 +68,24 @@ const PARTYVOTE = (() => {
     return tied.includes(lv) ? lv : tied[0];
   }
   /* is it time to settle? online: ids of players who are connected right now (the leader always counts) */
-  function due(pv, online, t = now()) {
+  function due(pv, online, t = now(), run = null) {
     if (!isOpen(pv) || !voted(pv)) return false;
     if (t >= pv.ends) return true;
-    const on = new Set([...(online || []), pv.leader]);
-    return pv.who.filter((id) => on.has(id)).every((id) => pv.votes?.[id] != null);
+    const lead = run && run.leader ? run.leader : pv.leader;
+    const on = new Set([...(online || []), lead]);
+    const still = run ? new Set(actives(run).map((m) => m.id)) : null;   // [stuck3] someone who left the run (the old leader too) never blocks it
+    return pv.who.filter((id) => on.has(id) && (!still || still.has(id))).every((id) => pv.votes?.[id] != null);
   }
   /* the leader settles the vote (inside Store.change): writes the result with the next sequence number.
      force: the leader's "Decide now" (still needs at least one vote). */
   function settle(run, leaderId, online, t = now(), force = false) {
     const pv = run?.pv;
     if (!pv || run.leader !== leaderId || !isOpen(pv)) return run;
-    if (!force && !due(pv, online, t)) return run;
+    if (!force && !due(pv, online, t, run)) return run;
     const key = winner(pv);
     if (key == null) return run;
     const seq = (run.pvSeq || 0) + 1, tl = tally(pv), o = pv.opts.find((x) => x[0] === key);
-    return { ...run, pvSeq: seq, pv: { ...pv, res: { key, label: o ? o[1] : key, seq, votes: tl[key].length, of: voted(pv), forced: !!force && !due(pv, online, t), t } } };
+    return { ...run, pvSeq: seq, pv: { ...pv, res: { key, label: o ? o[1] : key, seq, votes: tl[key].length, of: voted(pv), forced: !!force && !due(pv, online, t, run), t } } };
   }
   /* a phone applies each result once: returns the result if it is newer than the last one this phone saw */
   const fresh = (run, seen) => (run?.pv?.res && run.pv.res.seq > (seen || 0) ? run.pv.res : null);
@@ -232,7 +234,7 @@ const PARTYVOTE = (() => {
     async function tryClose(force = false) {
       const r = run();
       if (!isLeader(r) || !isOpen(r?.pv)) return;
-      if (!force && !due(r.pv, onlineIds(r))) return;
+      if (!force && !due(r.pv, onlineIds(r), now(), r)) return;
       const on = onlineIds(r);
       await change((x) => settle(x, me(), on, now(), force));
       apply();
