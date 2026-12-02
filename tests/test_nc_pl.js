@@ -61,6 +61,15 @@ const en = load("en");
 OK(en.I18N.lang() === "en", "English mode is English");
 { const s = "A dog that nobody ever named. It makes no sound at all."; OK(en.I18N.t(s) === s, "English mode shows English lines"); OK(pl.I18N.tr(s) !== s, "Polish mode shows Polish lines"); }
 { let polishLeak = 0; walk(en, (o) => { if (typeof o.pl === "string" && en.I18N.t(o.en) === o.pl && o.pl !== o.en) polishLeak++; }, () => {}); OK(polishLeak === 0, "English mode never shows the Polish of a pair: " + polishLeak); }
+// Heroine forms: every new-campaign module hands its Polish through I18N.fin (-łeś → -łaś, {g:man|woman})
+for (const f of fs.readdirSync(W).filter((f) => /^(nc_.*|ncjobs|dialogue2|companions|scenes)\.js$/.test(f))) {
+  const src = fs.readFileSync(W + f, "utf8");
+  OK(!/x\[lang\(\)\] \?\? x\.en/.test(src), f + ": picks Polish without I18N.fin (heroine forms)");
+}
+pl.I18N.setSex("f");
+OK(pl.I18N.fin("Jesteś {g:ranny|ranna}. Zszedłeś schodami.") === "Jesteś ranna. Zeszłaś schodami.", "heroine forms work: " + pl.I18N.fin("Jesteś {g:ranny|ranna}. Zszedłeś schodami."));
+OK(pl.I18N.fin("Odszedłeś, podszedłeś, przyszedłeś, wszedłeś.") === "Odeszłaś, podeszłaś, przyszłaś, weszłaś.", "heroine forms of -szedł: " + pl.I18N.fin("Odszedłeś, podszedłeś, przyszedłeś, wszedłeś."));
+pl.I18N.setSex("m");
 if (bad.length) console.log(bad.join("\n"));
 console.log(fails ? `nc_pl FAILED ${fails} of ${n}` : `nc_pl ok (${pairs} pairs, ${lines} lines, ${n} checks)`);
 process.exit(fails ? 1 : 0);

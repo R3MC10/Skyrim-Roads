@@ -360,7 +360,7 @@
     stages: [
       { title: t("A Name in the Dark", "Imię w ciemności"), text: t("A Brotherhood Speaker in Dawnstar has a contract and no killer.", "Mówczyni Bractwa w Gwiaździe Zarannej ma zlecenie, ale nie ma zabójcy."),
         talk: "start", nodes: {
-          a: { say: t("The Mother whispered a name: Hrolfa Brightsmile, in Morthal. You're here, you're quiet, you'll do. Kill her and you're family.", "Matka szepnęła imię: Hrolfa Jasnouśmiecha, w Morthal. Jesteś tutaj, jesteś cichy, nadasz się. Zabij ją, a będziesz rodziną."),
+          a: { say: t("The Mother whispered a name: Hrolfa Brightsmile, in Morthal. You're here, you're quiet, you'll do. Kill her and you're family.", "Matka szepnęła imię: Hrolfa Jasnouśmiecha, w Morthal. Jesteś tutaj, jesteś {g:cichy|cicha}, nadasz się. Zabij ją, a będziesz rodziną."),
             opts: [o("Who paid?", "Kto zapłacił?", { go: "who" }), o("Consider it done.", "Uznaj to za zrobione.", { adv: true })] },
           who: { say: t("A man called Orri. He paid in old coin and cried the whole time. Clients cry. Go.", "Mężczyzna imieniem Orri. Zapłacił starymi monetami i płakał cały czas. Klienci płaczą. Idź."),
             opts: [o("Going.", "Idę.", { adv: true })] },

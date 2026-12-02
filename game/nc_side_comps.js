@@ -201,7 +201,7 @@
               { text: t("Mirri, he's happy. Let him be.", "Mirri, on jest szczęśliwy. Zostaw go."), go: "let" } ] },
           stay: { say: t("Fennick shakes his head, gently. \"This is home now.\" Mirri stares at him for a long time. Then: \"...Fine. FINE. But I'm not staying here to watch you be happy. I'm going with the tall one.\"", "Fennick łagodnie kręci głową. „Teraz tu jest dom.” Mirri długo się w niego wpatruje. Potem: „...Dobra. DOBRA. Ale nie zostanę tu patrzeć, jak jesteś szczęśliwy. Idę z tym wysokim.”"),
             opts: [{ text: t("Welcome, Mirri. And Duchess.", "Witaj, Mirri. I Duchess."), fin: "talk" }] },
-          let: { say: t("Mirri hits Fennick in the shoulder, hard, then hugs him harder. \"Write to me. Through a sheep, if you have to.\" She turns to you. \"You. You're tall. I'm coming with you.\"", "Mirri wali Fennicka w ramię, mocno, a potem jeszcze mocniej go przytula. „Pisz do mnie. Przez owcę, jeśli trzeba.” Odwraca się do ciebie. „Ty. Jesteś wysoki. Idę z tobą.”"),
+          let: { say: t("Mirri hits Fennick in the shoulder, hard, then hugs him harder. \"Write to me. Through a sheep, if you have to.\" She turns to you. \"You. You're tall. I'm coming with you.\"", "Mirri wali Fennicka w ramię, mocno, a potem jeszcze mocniej go przytula. „Pisz do mnie. Przez owcę, jeśli trzeba.” Odwraca się do ciebie. „Ty. Jesteś {g:wysoki|wysoka}. Idę z tobą.”"),
             opts: [{ text: t("Welcome, Mirri. And Duchess.", "Witaj, Mirri. I Duchess."), fin: "kind" }] },
         } },
     ],

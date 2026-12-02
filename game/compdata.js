@@ -40,7 +40,7 @@ const COMPDATA = (() => {
     recruit: { how: "quest", place: "Whiterun", need: { flag: "nc_sample_quest" }, dlg: "nc_veteran_meet",
       hint: t("An old soldier waits at the Bannered Mare. Someone said he asked about you.", "Stary żołnierz czeka w Gospodzie pod Chorągwią. Podobno o ciebie pytał.") },
     banter: {
-      road: [t("Keep your shield up. The road doesn't care how tired you are.", "Tarcza w górę. Drogę nie obchodzi, jak bardzo jesteś zmęczony."), t("We marched this road in the war. Fewer potholes back then.", "Szliśmy tą drogą na wojnie. Było mniej dziur.")],
+      road: [t("Keep your shield up. The road doesn't care how tired you are.", "Tarcza w górę. Drogę nie obchodzi, jak bardzo jesteś {g:zmęczony|zmęczona}."), t("We marched this road in the war. Fewer potholes back then.", "Szliśmy tą drogą na wojnie. Było mniej dziur.")],
       town: [t("Too many people. Too many pockets.", "Za dużo ludzi. Za dużo kieszeni.")],
       inn: [t("Mead. Then sleep. Then more mead.", "Miód. Potem sen. Potem więcej miodu.")],
       camp: [t("I'll take first watch. I don't sleep much anyway.", "Wezmę pierwszą wartę. I tak mało śpię.")],

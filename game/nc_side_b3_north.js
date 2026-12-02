@@ -30,7 +30,7 @@
               { text: t("[Sneak] Back off and leave her be.", "[Skradanie] Wycofaj się i zostaw ją w spokoju."), check: { skill: "Sneak", dc: 30 }, okFin: "sneak", fail: "b" },
               { text: t("Count her.", "Policz ją."), go: "b" },
             ] },
-          b: { say: t("She rears up, roaring, then drops back and adds one more mark. You've been counted.", "Staje na tylnych łapach i ryczy, a potem opada i dopisuje jeszcze jedną kreskę. Zostałeś policzony."),
+          b: { say: t("She rears up, roaring, then drops back and adds one more mark. You've been counted.", "Staje na tylnych łapach i ryczy, a potem opada i dopisuje jeszcze jedną kreskę. Zostałeś {g:policzony|policzona}."),
             opts: [{ text: t("Go tell Quintus.", "Idź powiedzieć Kwintusowi."), fin: "fight" }] },
           calm: { say: t("She sniffs your hands, then scratches a different mark: a circle. Later Quintus will find that circle on every tree near his tent.", "Obwąchuje twoje dłonie, potem drapie inny znak: kółko. Później Kwintus znajdzie to kółko na każdym drzewie wokół namiotu."),
             opts: [{ text: t("A friend mark.", "Znak przyjaciela."), fin: "talk" }] },

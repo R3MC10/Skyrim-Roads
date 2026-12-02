@@ -62,7 +62,7 @@ const I18N = (() => {
   const sex = () => { if (SEXO) return SEXO; try { return typeof window !== "undefined" && window.__dbg?.save?.()?.sex === "f" ? "f" : "m"; } catch { return "m"; } };
   function setSex(x) { SEXO = x && typeof x === "object" ? (x.sex === "f" ? "f" : "m") : x === "f" || x === "m" ? x : null; }
   /* man's past-tense "you" forms → woman's: znalazłeś→znalazłaś, mógłbyś→mogłabyś, poszedłeś→poszłaś, wszedłeś→weszłaś */
-  const FEM = [[/wszedł(?=eś|byś)/g, "weszł"], [/szedł(?=eś|byś)/g, "szł"], [/ógł(?=eś|byś)/g, "ogł"], [/ósł(?=eś|byś)/g, "osł"],
+  const FEM = [[/(?<!\p{L})([Zz]|[Oo]d|[Pp]od|[Oo]b|[Nn]ad|[Rr]oz)szedł(?=eś|byś)/gu, "$1eszł"], [/wszedł(?=eś|byś)/g, "weszł"], [/szedł(?=eś|byś)/g, "szł"], [/ógł(?=eś|byś)/g, "ogł"], [/ósł(?=eś|byś)/g, "osł"],
     [/łeś(?!\p{L})/gu, "łaś"], [/łbyś(?!\p{L})/gu, "łabyś"]];
   const femme = (s) => { for (const [re, to] of FEM) s = s.replace(re, to); return s; };
   /* finish a Polish string: {g:man|woman} and the woman's past tense */

@@ -153,7 +153,7 @@ const NCRLIFE = (() => {
   const BARKS = {
     deepvault: [L("Mind the light rivers. Don't drink from them, whatever they show you.", "Uważaj na rzeki światła. Nie pij z nich, cokolwiek ci pokażą."),
       L("Down here, night is just a rumour.", "Tu na dole noc to tylko plotka."), L("The Falmer trade fair, if you don't stare.", "Falmerzy handlują uczciwie, jeśli się nie gapisz."),
-      L("You came down the stair? Then you're either brave or lost.", "Zszedłeś schodami? To albo jesteś odważny, albo się zgubiłeś."),
+      L("You came down the stair? Then you're either brave or lost.", "Zszedłeś schodami? To albo jesteś {g:odważny|odważna}, albo się zgubiłeś."),
       L("If the Under-Moon goes dark, run.", "Jeśli Podksiężyc zgaśnie, uciekaj."), L("Keep to the lantern posts.", "Trzymaj się latarń.")],
     farnorth: [L("Don't step on the smooth ice. It's never as thick as it looks.", "Nie stawaj na gładkim lodzie. Nigdy nie jest tak gruby, jak wygląda."),
       L("Everyone up here came north for a reason. Don't ask mine.", "Każdy tu przybył na północ z jakiegoś powodu. Nie pytaj o mój."),
@@ -342,7 +342,7 @@ const NCRLIFE = (() => {
   const CHAIN_LEN = {}; for (const f of FINDS) if (f.chain) CHAIN_LEN[f.chain] = Math.max(CHAIN_LEN[f.chain] || 0, f.n);
   const st = (S) => { S.nc2 = S.nc2 || {}; return (S.nc2.life = S.nc2.life || { seen: {}, views: {} }); };
   const scenesOK = () => typeof SCENES !== "undefined" && typeof document !== "undefined";
-  const lineText = (x) => (typeof x === "string" ? tr(x) : x && (lang() === "pl" ? x.pl || x.en : x.en));
+  const lineText = (x) => (typeof x === "string" ? tr(x) : x && (lang() === "pl" ? ((s) => { try { return I18N.fin ? I18N.fin(s) : s; } catch (e) { return s; } })(x.pl || x.en) : x.en));   // [nc-pl] heroine forms
   function defineScenes() {
     if (!ON || typeof SCENES === "undefined") return;
     for (const v of Object.values(VIEWS)) SCENES.define({ id: v.id, nc2: true, title: v.shots[1].title, shots: v.shots.map((s, i) => (i ? s : { ...s, art: v.art, what: v.what })) });
