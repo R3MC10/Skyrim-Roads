@@ -217,6 +217,7 @@ const INTRO = (() => {
     return msg || "You learned Flames.";
   }
   /* out of the keep: the rest of your things, your spells, the opening quest from "On to Whiterun" */
+  let revealing = false;   // [firsthour] from "Step outside" until the map reveal closes: unlock cards wait (featlock asks)
   function finish(s, opts = {}) {
     const o = st(s); if (!o || o.done) return false;
     const t = now();
@@ -394,14 +395,14 @@ const INTRO = (() => {
       case "lever": { const r = pull(s); if (r.ok) { advance(s); persist(); toast("The door grinds open."); } else { persist(); toast("Darts hiss out of the wall! Wrong order. Look at the carving again."); } return render(); }
       case "tome": { const m = readTome(s); advance(s); persist(); toast(m); sfx("spell"); return render(); }
       case "journal": away(beat.goal, "journal"); try { api.ui().jump({ tab: "log" }); } catch { /* ok */ } return;
-      case "exit": mark(s, "exit"); finish(s); persist(); close(); return void afterDone(s, false);
+      case "exit": revealing = true; mark(s, "exit"); finish(s); persist(); close(); return void afterDone(s, false);
     }
   }
   /* the world opens: map, zoom-out, title card, and what's next */
   function afterDone(s, skipped) {
     try { api.ui().jump({ tab: "map" }); } catch { /* ok */ }
     try { localStorage.setItem("rotn_introdone", "1"); } catch { /* ok */ }
-    if (skipped || !DOM) return;
+    if (skipped || !DOM) { revealing = false; return; }
     reveal(s);
   }
   function reveal(s) {
@@ -416,7 +417,10 @@ const INTRO = (() => {
     document.body.appendChild(o);
     const mw = document.getElementById("mapwrap"); if (mw && !reduce()) { mw.classList.remove("ix-zoom"); void mw.offsetWidth; mw.classList.add("ix-zoom"); setTimeout(() => mw.classList.remove("ix-zoom"), 4200); }
     sfx("dragon", 0.6); sfx("arrive", 1.4);
-    const end = () => { o.classList.add("out"); setTimeout(() => o.remove(), 400); };
+    const end = () => {
+      revealing = false; o.classList.add("out"); setTimeout(() => o.remove(), 400);
+      try { window.scrollTo(0, 0); for (const e of document.querySelectorAll("#app, main, .tabbody, .scroll")) e.scrollTop = 0; } catch { /* fine */ }   // [firsthour] land on the map itself, not halfway down the page
+    };
     o.addEventListener("click", (e) => { if (e.target.closest("[data-ixr]") || e.target === o) end(); });
     setTimeout(() => { if (o.isConnected) o.classList.add("show"); }, 50);
   }
@@ -478,7 +482,7 @@ const INTRO = (() => {
     if (s && active(s)) setTimeout(() => { if (active(S())) { if (blocking()) away(beatOf(S()).goal); else render(); } }, 400);
   }
   /* party invites etc. ask: is this hero still in the cell? */
-  return { QID, GUIDE, BEATS, QLINE, PILLARS, begin, active, done, beatOf, ready, advance, loot, wearOld, takeBack, solution, turnPillar, pull, readTome, finish, skip, mark,
+  return { revealing: () => revealing, QID, GUIDE, BEATS, QLINE, PILLARS, begin, active, done, beatOf, ready, advance, loot, wearOld, takeBack, solution, turnPillar, pull, readTome, finish, skip, mark,
     mount, render, close, coldOpen, wantCold, wantPlay, optionHTML, skipPicked, reveal };
 })();
 if (typeof module !== "undefined") module.exports = INTRO;

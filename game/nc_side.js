@@ -153,7 +153,8 @@ const NCSIDE = (() => {
   function endNote(S, id) {
     const s = st(S, id), q = Q[id]; if (!s || s.done == null) return "";
     const got = s.got || [];
-    return T("Quest done: {0}.", [L(q.name)]) + (got.length ? " " + T("You get {0}.", [got.join(", ")]) : "");
+    const tg = (x) => { try { return typeof I18N !== "undefined" && I18N.lang() === "pl" && I18N.tr ? (I18N.tr(String(x)) ?? x) : x; } catch (e) { return x; } };   // [firsthour] item names in the player's language
+    return T("Quest done: {0}.", [L(q.name)]) + (got.length ? " " + T("You get {0}.", [got.map(tg).join(", ")]) : "");
   }
   function give(S, r) {
     const out = [];

@@ -253,6 +253,7 @@ const NCREM = (() => {
   let api = null, loopT = null, lastSig = "";
   const me = () => (api ? api.S() : null);
   function cardHTML(S) {
+    if (!(S && ((S.level || 1) >= 3 || (S.nc2f && S.nc2f.midpoint) || ((S.quests || {}).nc_act1 || {}).stage >= 1))) return "";   // [firsthour] not in a new hero's face right after the escape
     const ops = options(S);
     if (!ops.length) return "";
     const ic = { mural: "", tale: "", hearth: "" };
