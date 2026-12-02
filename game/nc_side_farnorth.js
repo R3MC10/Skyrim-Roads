@@ -101,7 +101,7 @@
         } },
     ],
     trinkets: [{ id: "tk_sq_candle", name: t("The Unmelting Candle", "Nietopniejąca świeca"), cat: "artifact", value: 1500, weight: 0.5,
-      desc: t("It burns and never gets shorter. Its warmth keeps you going when you should already be down.", "Pali się i nigdy nie robi się krótsza. Jej ciepło trzyma cię na nogach, kiedy już dawno powinieneś leżeć."),
+      desc: t("It burns and never gets shorter. Its warmth keeps you going when you should already be down.", "Pali się i nigdy nie robi się krótsza. Jej ciepło trzyma cię na nogach, kiedy już dawno {g:powinieneś|powinnaś} leżeć."),
       pfx: [["in", -0.08, { magic: 1 }]], on: [{ ev: "turn", ch: 0.2, do: { healPct: 0.05 } }] }],
     reward: { gold: 90 },
     ways: { lit: { items: ["tk_sq_candle"], flag: "nc_rem_candleisle" }, left: { gold: 50, xp: ["Restoration", 20] } },
@@ -163,7 +163,7 @@
             opts: [{ text: t("I'll look.", "Popatrzę."), adv: true }] },
         } },
       { title: t("A Sail on the Ice", "Żagiel na lodzie"), text: t("Look for the Sólrún from the Icebreaker.", "Wypatruj Sólrún z Lodołamacza."), go: "The Icebreaker" },
-      { title: t("What You Saw", "Co zobaczyłeś"), text: t("Tell the captain what you saw.", "Powiedz kapitanowi, co zobaczyłeś."),
+      { title: t("What You Saw", "Co widać"), text: t("Tell the captain what you saw.", "Powiedz kapitanowi, co zobaczyłeś."),
         talk: "end", nodes: {
           a: { say: t("Well? Is she coming?", "No i? Płynie?"),
             opts: [
@@ -203,19 +203,19 @@
   // ---------------------------------------------------------------- #102 Moment Thieves
   NCSIDE.add("sq:farnorth:moment_thieves", {
     region: "farnorth", level: 30, place: "Rimehaven",
-    giver: t("Innkeeper Gerdur", "Karczmarka Gerdur"),
+    giver: t("Innkeeper Toril", "Karczmarka Toril"),
     name: t("Moment Thieves", "Złodzieje chwil"),
     surprise: "the guests keep living the same supper twice: tricksters from the Last Frost steal moments and sell them back; the only way to catch them is in a mirror, where they can't rewind",
     stages: [
       { title: t("Supper, Again", "Kolacja, znowu"), text: t("Rimehaven's inn keeps serving the same supper twice.", "Karczma w Rimehaven ciągle podaje tę samą kolację dwa razy."),
         talk: "start", nodes: {
           a: { say: t("You've asked me that already. Twice. And I've answered twice. And the stew's gone twice. Somebody's stealing our evenings.", "Już mnie o to pytałeś. Dwa razy. I dwa razy odpowiedziałam. I gulasz zniknął dwa razy. Ktoś kradnie nam wieczory."),
-            opts: [{ text: t("I'll catch them.", "Złapię ich."), adv: true }, { text: t("Have I asked you that already?", "Czy ja już cię o to pytałem?"), go: "b" }] },
+            opts: [{ text: t("I'll catch them.", "Złapię ich."), adv: true }, { text: t("Have I asked you that already?", "Czy ja już cię o to {g:pytałem|pytałam}?"), go: "b" }] },
           b: { say: t("Yes.", "Tak."), opts: [{ text: t("…I'll catch them.", "…Złapię ich."), adv: true }] },
         } },
       { title: t("The Mirror Floes", "Lustrzane Kry"), text: t("Lure the thieves into the Mirror Floes, where reflections can't be rewound.", "Zwab złodziei do Lustrzanych Kier, gdzie odbić nie da się cofnąć."), clear: "Mirror Floes",
         boss: { name: t("Twice-Told", "Dwakroć Opowiedziany"), hollow: "moment_thief", hp: 1.4, text: t("A thief made of a moment you already lived. It knows what you'll do. It saw you do it.", "Złodziej z chwili, którą już przeżyłeś. Wie, co zrobisz. Widział, jak to robisz.") } },
-      { title: t("A Single Supper", "Jedna kolacja"), text: t("Tell Gerdur the evenings are safe.", "Powiedz Gerdur, że wieczory są bezpieczne."),
+      { title: t("A Single Supper", "Jedna kolacja"), text: t("Tell Toril the evenings are safe.", "Powiedz Toril, że wieczory są bezpieczne."),
         talk: "end", nodes: {
           a: { say: t("Stew's still here! Only once! Sit, eat. And take this, it fell out of one of them.", "Gulasz dalej jest! Tylko raz! Siadaj, jedz. I weź to, wypadło któremuś z nich."),
             opts: [{ text: t("Gladly. Once.", "Chętnie. Raz."), fin: "fight" }] },

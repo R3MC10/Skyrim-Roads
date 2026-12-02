@@ -80,7 +80,7 @@
   ] });
   SC({ id: "nc3_first_sight", title: t("First Sight", "Pierwszy widok"), mood: "dungeon", shots: [
     { kind: "still", art: "nc3-first-sight", paint: "cave", pan: "out", sfx: "page", what: "The Deepvault seen from the bottom of the Vigil's Stair: a cavern bigger than a hold, rivers of light, pillars like mountains, a Falmer city on a giant glowing mushroom far away",
-      lines: [t("The stair ends. The roof goes up and up and doesn't stop. Somewhere far off, a river made of light is running uphill.", "Schody się kończą. Sklepienie idzie w górę i w górę i nie przestaje. Gdzieś daleko rzeka zrobiona ze światła płynie pod górę."),
+      lines: [t("The stair ends. The roof goes up and up and doesn't stop. Somewhere far off, a river made of light is running uphill.", "Schody się kończą. Sklepienie wznosi się coraz wyżej i nie ma końca. Gdzieś daleko rzeka ze światła płynie pod górę."),
         t("Torvar takes his helmet off, the way people do in temples.", "Torvar zdejmuje hełm, jak ludzie w świątyniach.")] },
     { kind: "card", title: t("The Deepvault", "Głębiny"), text: t("The forgotten below", "Zapomniane w dole") },
   ] });
@@ -104,7 +104,7 @@
         t("She is Hjarta, the First Hearth, the warmth that holds a home together. The north forgot her on purpose. To hide her, the Ash Vigil burned her name out of every book.", "To Hjarta, Pierwsze Ognisko, ciepło, które trzyma dom w całości. Północ zapomniała o niej celowo. Żeby ją ukryć, Popielne Czuwanie wypaliło jej imię z każdej księgi."),
         t("As she faded, she put the last spark of herself into someone born with no past, so no Prince could read it out of their memory.", "Gasnąc, włożyła ostatnią iskrę siebie w kogoś, kto urodził się bez przeszłości, żeby żaden Książę nie mógł jej wyczytać z pamięci."),
         t("Your missing past isn't missing. You never had one. You are her Ember.", "Twoja przeszłość nie zaginęła. Nigdy jej nie było. Jesteś jej Żarzewiem.")] },
-    { kind: "card", title: t("The Ember", "Żarzewie"), text: t("You remembered her name. Something else heard it too.", "Przypomniano sobie jej imię. Usłyszało je też coś innego.") },
+    { kind: "card", title: t("The Ember", "Żarzewie"), text: t("You remembered her name. Something else heard it too.", "Jej imię wróciło. Usłyszało je też coś innego.") },
   ] });
   SC({ id: "nc3_white", title: t("The Quiet Heard", "Cisza usłyszała"), mood: "night", shots: [
     { kind: "map", cam: [{ at: 0, x: 0.5, y: 0.5, z: 1.4 }, { at: 3600, x: 0.5, y: 0.5, z: 1.0 }], land: true,
@@ -155,7 +155,7 @@
   } });
   // 6 · the Dwemer Ledger
   R("nc3_ledger", { who: who(t("The Dwemer Ledger", "Dwemerska księga"), t("Glowsteel Seam", "Żyła Jaśniostali")), party: true, tags: ["story", "daedra"], start: "a", nodes: {
-    a: { say: t("Bronze pages, chained to the broken guardian. Dwemer script, and under it, in ink that moves when you aren't looking, a second hand you've seen before: the Counting House's.", "Brązowe karty, przykute do rozbitego strażnika. Pismo dwemerskie, a pod nim, atramentem, który się porusza, kiedy nie patrzysz, drugie pismo, które już widziano: pismo Domu Rachunków."), opts: [
+    a: { say: t("Bronze pages, chained to the broken guardian. Dwemer script, and under it, in ink that moves when you aren't looking, a second hand you've seen before: the Counting House's.", "Brązowe karty, przykute do rozbitego strażnika. Pismo dwemerskie, a pod nim, atramentem, który się porusza, kiedy nie patrzysz, i drugie, które już znasz: pismo Domu Rachunków."), opts: [
       { text: t("Read the top.", "Przeczytaj górę."), go: "top" },
       { text: t("[Enchanting] Read the moving ink.", "[Zaklinanie] Przeczytaj ruchomy atrament."), check: { skill: "Enchanting", dc: 40 }, ok: "ink", fail: "top" } ] },
     ink: { say: t("The moving ink is a clause: \"Collateral: the warmth beneath. To be collected later, from whoever carries it.\" The ink stops moving while you read it, as if embarrassed.", "Ruchomy atrament to klauzula: „Zabezpieczenie: ciepło pod spodem. Do pobrania później, od tego, kto je nosi.” Atrament przestaje się ruszać, gdy go czytasz, jakby się zawstydził."), do: [{ flag: "nc3_collateral" }], opts: [{ text: t("Read the top.", "Przeczytaj górę."), go: "top" }] },
@@ -169,7 +169,7 @@
     a: { say: t("Torvar. You had one order. And you've brought it all the way down here, to the one place it must never be.", "Torvar. Miałeś jeden rozkaz. A przyprowadziłeś to aż tutaj, w jedyne miejsce, gdzie nigdy nie może się znaleźć."), opts: [
       { text: t("I'm standing right here.", "Stoję tutaj."), go: "it" },
       { text: t("[Speech] What happens if I reach the hearth?", "[Retoryka] Co się stanie, jeśli dojdę do paleniska?"), check: { skill: "Speech", dc: 45 }, ok: "truth", fail: "it" } ] },
-    truth: { say: t("\"Then you'll learn a name, and something that has been looking for that name for twelve hundred years will hear you learn it.\" He says it quietly, like a prayer he doesn't like.", "„Wtedy poznasz imię, a coś, co szuka tego imienia od tysiąca dwustu lat, usłyszy, że je poznano.” Mówi to cicho, jak modlitwę, której nie lubi."), do: [{ flag: "nc3_father_warned" }], opts: [{ text: t("And you'd kill me to stop it.", "A ty zabiłbyś mnie, żeby to powstrzymać."), go: "it" }] },
+    truth: { say: t("\"Then you'll learn a name, and something that has been looking for that name for twelve hundred years will hear you learn it.\" He says it quietly, like a prayer he doesn't like.", "„Wtedy poznasz imię, a coś, co szuka tego imienia od tysiąca dwustu lat, usłyszy, jak je poznajesz.” Mówi to cicho, jak modlitwę, której nie lubi."), do: [{ flag: "nc3_father_warned" }], opts: [{ text: t("And you'd kill me to stop it.", "I zabiłbyś mnie, żeby to powstrzymać."), go: "it" }] },
     it: { say: t("The hearth must stay cold. That is the whole of the Vigil. Torvar, step away from it.", "Palenisko musi zostać zimne. Na tym polega całe Czuwanie. Torvarze, odsuń się od tego."), opts: [
       { text: t("[Torvar] Let him answer.", "[Torvar] Niech on odpowie."), if: { comp: "nc_torvar" }, go: "son" },
       end("Torvar stays with me.", "Torvar zostaje ze mną.", { do: [{ flag: "nc3_father" }] }) ] },
@@ -206,7 +206,7 @@
     rec: [19, 19, 20, 20, 21, 21, 22, 22, 23, 23, 24, 25, 25, 25, 26],
     stages: [
       { title: t("Torvar's Silence", "Milczenie Torvara"), scene: "nc3_open",
-        text: t("Torvar, the Vigil's watcher, has gone to ground in Riften. He has an order about you. Find him before someone else does.", "Torvar, obserwator Czuwania, zaszył się w Pękninie. Ma co do ciebie rozkaz. Znajdź go, zanim zrobi to ktoś inny."),
+        text: t("Torvar, the Vigil's watcher, has gone to ground in Riften. He has an order about you. Find him before someone else does.", "Torvar, obserwator Czuwania, zaszył się w Pękninie. Ma rozkaz w twojej sprawie. Znajdź go, zanim zrobi to ktoś inny."),
         obj: { talk: "Riften", label: t("Find Torvar on the docks", "Znajdź Torvara na przystani"), dlg: "nc3_torvar", done: "nc3_torvar" },
         reward: { gold: 80, run: (S) => { act(S, 3); return ""; } } },
       { title: t("The Order's Knife", "Nóż Zakonu"), night: true,
@@ -237,9 +237,9 @@
         text: t("The missing Vigil are camped under the Under-Moon, the false moon in the cavern roof. Captain Eirik leads them. He's Torvar's father.", "Zaginione Czuwanie obozuje pod Podksiężycem, fałszywym księżycem w sklepieniu jaskini. Prowadzi ich kapitan Eirik. To ojciec Torvara."),
         obj: { talk: "The Under-Moon", label: t("Speak with Captain Eirik", "Porozmawiaj z kapitanem Eirikiem"), dlg: "nc3_father", done: "nc3_father" }, reward: { gold: 100 } },
       { title: t("The Grey Ring", "Szary Krąg"),
-        text: t("Eirik's guard won't let you pass. Torvar asks you not to kill his father. Fight your way through without that.", "Straż Eirika nie przepuści cię. Torvar prosi, żeby nie zabijać jego ojca. Przebij się bez tego."),
+        text: t("Eirik's guard won't let you pass. Torvar asks you to spare his father. Fight your way through without killing him.", "Straż Eirika cię nie przepuści. Torvar prosi, żeby oszczędzić jego ojca. Przebij się, nie zabijając go."),
         obj: { talk: "The Under-Moon", label: t("Break the grey ring", "Rozbij szary krąg"), fight: FOES.vigil, allies: [TV], nonlethal: true,
-          win: t("Eirik's guard lies groaning, alive. The old man sits down on a rock and doesn't get up. \"Go on, then,\" he says to his son. \"Show her the hearth. I hope I'm wrong. I've hoped that for forty years.\"", "Straż Eirika leży i jęczy, żywa. Stary siada na kamieniu i już nie wstaje. „No to idź” — mówi do syna. — „Pokaż temu palenisko. Mam nadzieję, że się mylę. Mam ją od czterdziestu lat.”") },
+          win: t("Eirik's guard lies groaning, alive. The old man sits down on a rock and doesn't get up. \"Go on, then,\" he says to his son. \"Take them to the hearth. I hope I'm wrong. I've hoped that for forty years.\"", "Straż Eirika leży i jęczy, żywa. Stary siada na kamieniu i już nie wstaje. „No to idź” — mówi do syna. — „Zaprowadź wędrowca do paleniska. Mam nadzieję, że się mylę. Mam tę nadzieję od czterdziestu lat.”") },
         reward: { gold: 260, flags: ["nc3_father_spared"] } },
       { title: t("The Path of Warm Stones", "Ścieżka ciepłych kamieni"),
         text: t("Veyla's people mark the way down with stones that stay warm. Follow them along the Light Rivers.", "Lud Veyli znaczy drogę w dół kamieniami, które pozostają ciepłe. Idź za nimi wzdłuż Świetlistych Rzek."),
@@ -250,7 +250,7 @@
           win: t("They don't fight like soldiers. They fight like a held breath. When the last one falls, the silence stays.", "Nie walczą jak żołnierze. Walczą jak wstrzymany oddech. Kiedy pada ostatni, cisza zostaje.") },
         reward: { gold: 280 } },
       { title: t("The Last Warden", "Ostatni Strażnik"),
-        text: t("Haldor the Unsleeping, last Warden of an old pact, sits on the edge of the cold hearth. The cold has got into him. He won't let you near it.", "Haldor Bezsenny, ostatni Strażnik dawnego paktu, siedzi na skraju zimnego paleniska. Chłód wszedł w niego. Nie dopuści cię do niego."),
+        text: t("Haldor the Unsleeping, last Warden of an old pact, sits on the edge of the cold hearth. The cold has got into him. He won't let you near it.", "Haldor Bezsenny, ostatni Strażnik dawnego paktu, siedzi na skraju zimnego paleniska. Chłód wszedł mu w kości. Nikogo nie dopuszcza do paleniska."),
         obj: { talk: "The Hearth Under the World", label: t("Approach the Warden", "Podejdź do Strażnika"), fight: FOES.haldor, allies: [TV, VY],
           win: t("Haldor's poker rings on the stone. He sits down in the ash, smiling for the first time in a very long time. \"Good,\" he says. \"Good. Come closer. I have something to say before I go.\"", "Pogrzebacz Haldora dźwięczy o kamień. Siada w popiele i uśmiecha się pierwszy raz od bardzo dawna. „Dobrze” — mówi. — „Dobrze. Podejdź bliżej. Muszę coś powiedzieć, zanim odejdę.”") },
         reward: { gold: 500, items: ["nc_haldor_key"], flags: ["nc3_haldor_won"] } },

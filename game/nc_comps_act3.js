@@ -24,7 +24,7 @@
     a: { say: t("I would like to see the surface. I am told it has no ceiling, which seems careless. Take me, and I will tell you which way the warm stones point.", "Chciałabym zobaczyć powierzchnię. Mówią, że nie ma sufitu, co wydaje się niedbałe. Weź mnie, a powiem ci, w którą stronę wskazują ciepłe kamienie."), opts: [
       { text: t("Come with me.", "Chodź ze mną."), do: [{ recruit: "nc_veyla" }], end: true },
       { text: t("How do you see?", "Jak widzisz?"), go: "see" }, end("Not now.", "Nie teraz.") ] },
-    see: { say: t("Echoes. Warmth. Which people are lying, mostly. You are not lying. You are just very loud.", "Echo. Ciepło. Głównie to, kto kłamie. Ty nie kłamiesz. Jesteś po prostu bardzo głośny."), opts: [{ text: t("Come with me.", "Chodź ze mną."), do: [{ recruit: "nc_veyla" }], end: true }, end("Not now.", "Nie teraz.")] },
+    see: { say: t("Echoes. Warmth. Which people are lying, mostly. You are not lying. You are just very loud.", "Echo. Ciepło. Głównie to, kto kłamie. Ty nie kłamiesz. Jesteś po prostu bardzo {g:głośny|głośna}."), opts: [{ text: t("Come with me.", "Chodź ze mną."), do: [{ recruit: "nc_veyla" }], end: true }, end("Not now.", "Nie teraz.")] },
   } });
 
   // ---------------------------------------------------------------- saga talks
@@ -68,7 +68,7 @@
       nc_brenna: [[t("You opened the gate at Greenspring Hollow, Brenna? No. We did. I'm sorry.", "Myślisz, że to ty otworzyłaś wyrwę nad Jarem Zielone Źródło, Brenno? Nie. To my. Przepraszam."), t("Don't. Not yet. Ask me again in a year.", "Nie. Jeszcze nie. Zapytaj mnie za rok.")]],
       nc_veyla: [[t("How do you know where we're going? It's pitch dark.", "Skąd wiesz, dokąd idziemy? Jest ciemno choć oko wykol."), t("I'm blind, Torvar. It's always pitch dark. You'll get used to it.", "Jestem ślepa, Torvarze. Zawsze jest ciemno. Przyzwyczaisz się.")]],
       nc_ottar: [[t("You burned books for the Vigil too?", "Ty też paliłeś księgi dla Czuwania?"), t("For honey cakes. You?", "Za miodowe ciastka. A ty?"), t("For my father's approval. Worse deal.", "Za aprobatę ojca. Gorszy interes.")]],
-      nc_kaskar: [[t("You keep memories in jars. I kept a person under watch. Same thing?", "Ty trzymasz wspomnienia w dzbanach. Ja trzymałem człowieka pod obserwacją. To samo?"), t("No. Jar not mind.", "Nie. Dzban się nie gniewać.")]],
+      nc_kaskar: [[t("You keep memories in jars. I kept a person under watch. Same thing?", "Ty trzymasz wspomnienia w dzbanach. Ja trzymałem człowieka pod obserwacją. To samo?"), t("No. Jar not mind.", "Nie. Dzban się nie gniewa.")]],
     },
     saga: { title: t("Watch", "Warta"), at: 50,
       stages: [

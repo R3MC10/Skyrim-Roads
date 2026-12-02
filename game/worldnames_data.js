@@ -608,7 +608,7 @@ var WORLDNAMES_DATA = (() => {
     ["Apocrypha", "the Endless Archive", I("Apocrypha"), "Bezkresne Archiwum|Bezkresnego Archiwum|Bezkresnemu Archiwum|Bezkresne Archiwum|Bezkresnym Archiwum|Bezkresnym Archiwum", "the realm of forbidden books"],
     ["Soul Cairn", "Soul Barrow", "Kopiec Dusz|Kopca Dusz|Kopcowi Dusz|Kopiec Dusz|Kopcem Dusz|Kopcu Dusz", "Kurhan Dusz|Kurhanu Dusz|Kurhanowi Dusz|Kurhan Dusz|Kurhanem Dusz|Kurhanie Dusz", "the realm where trapped souls go"],
     ["Coldharbour", "the Chainreach", I("Coldharbour"), "Łańcuszna Kraina|Łańcusznej Krainy|Łańcusznej Krainie|Łańcuszną Krainę|Łańcuszną Krainą|Łańcusznej Krainie", "the prince of domination's realm"],
-    ["Glenmoril", "Gloamwood", I("Glenmoril"), I("Mroczny Gaj"), "the witch coven"],
+    ["Glenmoril", "Gloamwood", I("Glenmoril"), "Mroczny Gaj|Mrocznego Gaju|Mrocznemu Gajowi|Mroczny Gaj|Mrocznym Gajem|Mrocznym Gaju", "the witch coven"],
     ["Valerica", "Valeska", F("Valerica"), F("Valeska"), "an old vampire queen"],
     ["Mzark", "Vorzak", I("Mzark"), I("Vorzak"), "a deepwrought tower"],
   ]);
