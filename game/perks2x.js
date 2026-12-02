@@ -45,7 +45,7 @@ const PERKS2X = (() => {
   const anyArmor = (s, f) => { if (!PX) return false; const w = PX.worn(s, f); return !w.bare; };
   const strong = (f) => { const e = f.e || {}; return !!(e.boss || e.qboss || e.danger === "high" || f.bf || (f.tags && (f.tags.has("elite") || f.tags.has("dragon") || f.tags.has("boss")))); };
   const noCull = (f) => { const e = f.e || {}; return !!(e.boss || e.qboss || f.bf || e.player || e.pvp || e.friendly); };
-  const caster = (f) => !!(f.tags && (f.tags.has("mage") || f.tags.has("dragon"))) || !!(f.fp && f.fp.caster) || !!f.eMagic;
+  const caster = (f) => (typeof MAGIC !== "undefined" && MAGIC.isCaster ? MAGIC.isCaster(f) : false) || !!(f.tags && (f.tags.has("mage") || f.tags.has("dragon"))) || !!(f.fp && f.fp.caster) || !!f.eMagic;
 
   /* [skill, id, name, ranks, req by rank, needs (any one), desc, fx, Polish name, Polish desc, style group] */
   const H = ["humanoid"], UNDEAD = ["undead"], CONSTRUCT = ["construct"];
@@ -293,7 +293,7 @@ const PERKS2X = (() => {
     const desc = desc0 + " [OURS]";
     tree.push([id, name, ranks, req, needs, desc]);
     PERKS.BY_ID[id] = { id, name, ranks, req, needs, desc, skill: sk, style: grp ? sk + "|" + grp : null };
-    PX.FX[id] = fx;
+    PX.FX[id] = ranks > 1 ? fx.map(([k, v, c]) => [k, Array.isArray(v) ? v : Array(ranks).fill(v), c]) : fx;   // a plain number stays the same at every rank (perkfx.js would multiply it)
     if (grp) STYLE[id] = sk + "|" + grp;
     ADDED.push(id);
     if (plName) PL_NAMES[name] = plName;
@@ -448,6 +448,15 @@ const PERKS2X = (() => {
     return o;
   }
 
+  /* small chips for the fight screen: side "me" (momentum, fury, grit, focus) or "foe" (marked, dented guard) */
+  const ICONS = { mom: "»", rage: "✶", grit: "◆", focus: "◎", mark: "⌖", sund: "✕" };
+  const TIPS = { mom: "Momentum: hits in a row hit harder. A blow on you resets it.", rage: "Fury: every blow you take makes you hit harder. Cools on quiet turns.", grit: "Grit: every blow you take hardens you. Softens on quiet turns.", focus: "Focus: the same element again hits harder.", mark: "Marked: your hits on it do more, for a few turns.", sund: "Guard dented: its blows on you are weaker." };
+  function chipsHTML(f, side) {
+    const foeSide = side === "foe";
+    const h = status(f).filter((x) => (x.k === "mark" || x.k === "sund") === foeSide).map((x) => `<i class="st p2x p2x-${x.k}" data-tip="${esc(T(TIPS[x.k]))}" aria-label="${esc(T(x.text))} ${x.n}">${ICONS[x.k]}${x.n}</i>`).join("");
+    return h && !foeSide ? `<div class="tbst p2x-me">${h}</div>` : h;
+  }
+
   // ------------------------------------------------------------ the free reset after this update
   const RESPEC_KEY = "p2x1";
   const respecOpen = (s) => !!s && !!s.perks && Object.values(s.perks).some((v) => v > 0) && !(s.perkFree && s.perkFree[RESPEC_KEY]);
@@ -480,6 +489,6 @@ const PERKS2X = (() => {
   }
 
   const count = () => ADDED.length;
-  return { LIST, ADDED, STYLE, PL_NAMES, PL_DESC, count, styleTaken, onHit, beforeHit, onMiss, afterHurt, tick, spellMult, onSpell, healMult, onHeal, onSummon, status, respec, respecOpen, card, RESPEC_KEY };
+  return { LIST, ADDED, STYLE, PL_NAMES, PL_DESC, count, styleTaken, onHit, beforeHit, onMiss, afterHurt, tick, spellMult, onSpell, healMult, onHeal, onSummon, status, chipsHTML, respec, respecOpen, card, RESPEC_KEY };
 })();
 if (typeof module !== "undefined") module.exports = PERKS2X;
