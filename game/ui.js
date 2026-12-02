@@ -614,7 +614,8 @@
   }
 
   // ------------------------------------------------------------ main screen
-  if (typeof DIALOGUE2 !== "undefined") DIALOGUE2.hooks({ save: () => persist(), state: () => S, party: () => party });   // [nc-comps] new-campaign talks (hidden)
+  if (typeof DIALOGUE2 !== "undefined") DIALOGUE2.hooks({ save: () => persist(), state: () => S, party: () => party });
+  if (typeof NCSTORY !== "undefined") NCSTORY.hooks({ toast: (x) => toast(x), persist: () => persist(true), render: () => renderPanel(true) });   // [nc-act1] new-campaign story (hidden)   // [nc-comps] new-campaign talks (hidden)
   window.__dbg = { save: () => S, fightResult: (r) => showFightResult(r), view: () => view, openEvent: (n) => openEvent(n), openEncounter: (n) => openEncounter(n), tally: (k, n) => tally(k, n), message: (t, x, b) => showMessage(t, x, b), toast: (t) => toast(t), publish: () => publishCard(), others: () => others, party: () => party, pp: () => ppUI, coopRuns: () => coopUI?.runs || [], setView: (z, cn) => { zoom = z; if (cn) center = cn; follow = false; kickMap(); } };   // for testing in the browser console
   /* phone back button: close what's on top, step back to the map, and only then leave the app */
   /* opts.esc: the PC's Esc key (desktop.js). It walks the same steps, except that the compass isn't "home" on a PC and
@@ -2335,7 +2336,7 @@
     SOUND.fx(/off|run/.test(r.text) ? "click" : "coin");
     showMessage(id === "thieves" ? "Thieves Guild" : "Dark Brotherhood", text);
   }
-  function questTalk(id) { tbCall(() => QUESTS.talk(S, id), (r) => questDone(id, r)); }
+  function questTalk(id) { if (typeof NCSTORY !== "undefined" && NCSTORY.talk(S, id)) return; tbCall(() => QUESTS.talk(S, id), (r) => questDone(id, r)); }   // [nc-act1] a story talk opens the conversation (nc_story.js)
   function questDone(id, r) {
     if (r.bag) Store.addBag(r.bag);
     persist(true); renderPanel(true);

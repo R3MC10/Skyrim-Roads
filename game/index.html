@@ -6369,6 +6369,11 @@ body.nc2-corrupt #mapwrap::after{content:"";position:absolute;inset:0;pointer-ev
 .ncside{position:fixed;left:12px;bottom:calc(150px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;align-items:center;gap:8px;max-width:min(78vw,360px);padding:8px 14px 8px 8px;border-radius:22px;border:1px solid #c9b07a;background:rgba(20,16,10,.92);color:#f1e4c0;font:600 14px/1.2 var(--font-ui,serif);box-shadow:0 4px 14px rgba(0,0,0,.5);cursor:pointer}
 .ncside b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#c9b07a;color:#1b140b;font-size:16px}
 .ncside span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* [nc-act1] new-campaign story (nc_story.js): the story-talk chip looks like the side quests' chip, one row above it; fallback scene card */
+.ncside.nc2story{bottom:calc(206px + env(safe-area-inset-bottom,0px));top:auto;right:auto;min-height:44px}
+.nc2card{position:fixed;inset:0;z-index:9600;display:flex;align-items:center;justify-content:center;background:rgba(4,3,2,.94);color:#f1e4c0;padding:24px;cursor:pointer}
+.nc2card-in{max-width:560px;text-align:center}.nc2card-in h2{font-size:22px;letter-spacing:.08em;margin:0 0 12px}.nc2card-in p{font-size:17px;line-height:1.5}.nc2card-in small{opacity:.6}
 </style>
 <script src="gameicons.js"></script>
 <script src="vrand.js"></script>
@@ -6982,6 +6987,10 @@ body.nc2-corrupt #mapwrap::after{content:"";position:absolute;inset:0;pointer-ev
 <script src="nc_hush.js"></script>
 <script src="nc_hollow.js"></script>
 <script src="nc_bossphases.js"></script>
+<script src="nc_story.js"></script>
+<script src="nc_act1.js"></script>
+<script src="nc_side_act1.js"></script>
+<script src="nc_comps_act1.js"></script>
 <script src="ncjobsdata.js"></script>
 <script src="ncjobs.js"></script>
 <script src="ui.js"></script>
