@@ -10,6 +10,11 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
+    { id: "b437-survival", build: 437, date: "4 Dec 2026", title: "Survival: warmth, food, drink, rest and camping", items: [
+      "Four small meters at the top show how warm, fed, watered and rested you are. Tap them to eat, drink or see what helps. It's always on, and it's gentle: nothing here can kill you, low meters only give small minuses, and nothing drops while the game is closed.",
+      "Every piece of armour and clothing keeps you warm: fur and hide the most, metal plate barely. The far north is bitter cold, the ash is hot and makes you thirsty, and rain or wading a river gets you wet, which lets the cold in.",
+      "Camp on the road: light a fire, pitch a Hide Tent, cook, dry off and sleep. Drink and fill waterskins at rivers and lakes. Inns serve a hot meal for a few coins.",
+      "In a party you share camps and meals at the fire. Each race copes in its own way (Nords with the cold, Dark Elves with the heat), and five new perks help on the road."] },
     { id: "b436-beastbar", build: 436, date: "3 Dec 2026", title: "Werewolves and vampires can change in fights again", items: [
       "Beast Form, Vampire Lord and a vampire's powers are back on the fight screen, next to Magic and Items. Since the quick bar arrived they had no button.",
       "When you beat a boss, its \"Boss defeated\" card stays up instead of being swapped for the plain victory banner.",
