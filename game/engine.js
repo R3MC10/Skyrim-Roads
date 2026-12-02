@@ -1184,6 +1184,7 @@ const G = (() => {
     if (typeof JEWELRY !== "undefined") got.push(...JEWELRY.loot(s, e));   // rings and amulets, often enchanted (jewelry.js)   // venison and hides from game (hunting.js)
     if (typeof TREASURE !== "undefined") got.push(...TREASURE.loot(s, e));   // treasure maps, old journals, torn map pieces (treasure.js)
     if (typeof GATHER !== "undefined") got.push(...GATHER.creatureParts(s, e));   // [Skyrim] claws, teeth, eggs, jelly (gather.js)
+    if (typeof GATES !== "undefined") got.push(...GATES.loot(s, e));   // realm shards from demon-touched foes (gates.js, hidden)
     return got;
   }
   function rollEncounter(s, t) {
@@ -1217,6 +1218,7 @@ const G = (() => {
     const e = scaleEnemy(pick(pool), fightLevel(s));
     if (witching) e.gold = [Math.round(e.gold[0] * 1.5), Math.round(e.gold[1] * 1.5)];
     e.hold = hold;
+    if (typeof GATES !== "undefined") GATES.roadFoe(s, e, t);   // new campaign (hidden): demon-touched foes near a demon gate (gates.js)
     return e;
   }
 
