@@ -256,11 +256,11 @@ async def story(b, lang):
     ok(eg, f"[{tag}] the endgame opens after the epilogue")
     # Ember power on the fight bar after the midpoint
     await settle(pg)
-    up = await open_fight(pg, """()=>{const S=window.__dbg.save(); S.follower=null; S.dungeon=null; S.trip=null; S.location='Whiterun'; [S.x,S.y]=WORLD.places.Whiterun; S.location=null;
+    up = await open_fight(pg, """()=>{const S=window.__dbg.save(); G.setHealth(S,G.maxHealth(S)); S.follower=null; S.dungeon=null; S.trip=null; S.location='Whiterun'; [S.x,S.y]=WORLD.places.Whiterun; S.location=null;
       G.startTrip(S,'Riverwood',WORLD.places.Riverwood.slice(0,2)); const d=ENC.byId.banditToll; S.trip.status='event'; S.trip.event={id:d.id,title:d.title,enc:true,...d.make(S,ENC.ctx(S))}; window.__dbg.openEvent(); }""")
     ok(up, f"[{tag}] a road fight opens after the story")
     if up:
-        await pg.wait_for_timeout(1500)
+        await pg.wait_for_timeout(600)
         has = await pg.evaluate("[...document.querySelectorAll('#tbf [data-tba]')].some(b=>/ember:/.test(b.dataset.tba))")
         ok(has, f"[{tag}] Ember powers are on the fight bar")
         await pg.screenshot(path=f"{OUT}/{tag}_ember_fight.png")
@@ -311,13 +311,16 @@ async def old_save(b):
     back = await pg.evaluate("(async()=>{ const s=await NCRELEASE.undo(); return s && s.name; })()")
     ok(back == name0, f"[{tag}] release on: undo gives {name0} back")
     await pg.click(".press"); await pg.wait_for_timeout(500)
-    r = await pg.query_selector("[data-bk=openrestore], .mi[data-t=restore]")
+    st_ = await pg.query_selector(".mi[data-t=settings], [data-t=settings]")
+    if st_: await pg.evaluate("document.querySelector('.mi[data-t=settings], [data-t=settings]').click()"); await pg.wait_for_timeout(600)
+    r = await pg.query_selector("[data-bk=openrestore]")
     if r:
-        await r.click(); await pg.wait_for_timeout(700)
+        await pg.evaluate("document.querySelector('[data-bk=openrestore]').click()"); await pg.wait_for_timeout(700)
+    if r:
         txt = await pg.evaluate("document.body.innerText")
         ok("before the new campaign" in txt, f"[{tag}] Restore lists the copy kept 'before the new campaign'")
         await pg.screenshot(path=f"{OUT}/{tag}_restore.png")
-    else: ok(True, f"[{tag}] (no Restore entry on this title page; checked through NCRELEASE)")
+    else: ok(False, f"[{tag}] title Settings has 'Restore from a backup' when there's no character")
     ok(not errs, f"[{tag}] release step: no page errors" + ("" if not errs else ": " + " | ".join(errs[:4])))
     await ctx.close()
 
