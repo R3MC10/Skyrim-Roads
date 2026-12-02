@@ -104,8 +104,14 @@ const MENUS = (() => {
   /* after the subnav is drawn, keep the chosen sub-tab in view */
   function afterPanel() {
     if (!live) return;
-    for (const on of document.querySelectorAll("#side .mn-sub button.on, #twbar .twbar-t.on")) { const row = on.parentElement; row.scrollLeft = Math.max(0, on.offsetLeft - row.offsetLeft - (row.clientWidth - on.offsetWidth) / 2); }
-    for (const row of document.querySelectorAll("#side .mn-sub, #twbar .twbar-tabs")) edges(row);
+    /* [perf] the panel redraws every second on some screens: only measure a strip when it's new or its chosen tab
+       changed (each measure forces a page layout) */
+    for (const on of document.querySelectorAll("#side .mn-sub button.on, #twbar .twbar-t.on")) {
+      const row = on.parentElement, key = (on.dataset.id || on.textContent) + "|" + row.childElementCount;
+      if (row.dataset.mnon === key) continue; row.dataset.mnon = key;
+      row.scrollLeft = Math.max(0, on.offsetLeft - row.offsetLeft - (row.clientWidth - on.offsetWidth) / 2);
+    }
+    for (const row of document.querySelectorAll("#side .mn-sub, #twbar .twbar-tabs")) if (!row.dataset.mnfade) edges(row);
   }
   /* a strip wider than the screen fades out at the end(s) that hide more tabs (layout-3) */
   function edges(row) {

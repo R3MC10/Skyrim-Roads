@@ -2857,7 +2857,7 @@
   const myClan = () => (S ? CLANS.of(S.id, S) : null);
   const myChannels = () => ["world", ...(party ? [party.id] : []), ...(myClan() ? ["clan:" + myClan().id] : [])];
   const curChannel = () => (chatCh === "clan" && myClan() ? "clan:" + myClan().id : chatCh !== "world" && chatCh !== "clan" && party ? party.id : "world");
-  const chatUnread = () => chatDocs.filter((d) => d.from !== S?.id && d.t > chatSeen && myChannels().includes(d.ch)).length;
+  const chatUnread = () => { const ch = myChannels(); return chatDocs.filter((d) => d.from !== S?.id && d.t > chatSeen && ch.includes(d.ch)).length; };   // [perf] channels once, not per message
   function onChat(docs) {
     chatRaw = docs;
     const mixed = typeof FAKECHAT !== "undefined" && typeof FAKEPLAY !== "undefined" && S ? fpSafe(() => { const t = G.now(), rc = FAKEPLAY.realOnline(realOthers, t);   // [fakeplay] the travellers' world chat
