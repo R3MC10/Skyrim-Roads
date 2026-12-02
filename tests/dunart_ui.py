@@ -14,8 +14,14 @@ async def main():
             await pg.wait_for_timeout(400)
             async def clear():
                 await pg.evaluate("document.querySelectorAll('#modal').forEach(m=>m.remove())")
-            await clear(); await pg.click("[data-tab=world]"); await pg.wait_for_timeout(300); await clear()
-            await pg.click("[data-act=enter]"); await pg.wait_for_timeout(500)
+            async def tap(sel):   # a level-up card ("... unlocked", rewards.js) can pop a moment later on a slow machine: clear it and tap again
+                for _ in range(6):
+                    await clear()
+                    try: await pg.click(sel, timeout=4000); return
+                    except Exception: await pg.wait_for_timeout(500)
+                await pg.click(sel)
+            await tap("[data-tab=world]"); await pg.wait_for_timeout(300); await clear()
+            await tap("[data-act=enter]"); await pg.wait_for_timeout(500)
             # a known layout: fight → treasure → trap → rest → boss
             await pg.evaluate("()=>{ const d=window.__dbg.save().dungeon; d.rows=[[{type:'fight',links:[0,1]},{type:'trap',links:[1]}],[{type:'treasure',links:[0]},{type:'elite',links:[0,1]}],[{type:'trap',links:[0]},{type:'puzzle',links:[0]}],[{type:'rest',links:[0]}],[{type:'boss',links:[]}]]; }")
             # re-render via the room choice: first node
