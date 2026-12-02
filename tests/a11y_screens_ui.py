@@ -58,7 +58,7 @@ async def main():
                     await shot(f"{cname}_{t}")
                     await pg.evaluate(CLEAR)
                 await pg.evaluate("document.querySelector('[data-tab=world]')?.click()"); await pg.wait_for_timeout(250)
-                await pg.evaluate("document.getElementById('sndBtn').click()")   # on a PC the top strip is hidden (pcmap.js menu does the same); await pg.wait_for_timeout(300)
+                await pg.evaluate("(b=>{b.dataset.mhSettings=1;b.click();delete b.dataset.mhSettings})(document.getElementById('sndBtn'))")   # on a PC the top strip is hidden (pcmap.js menu does the same); await pg.wait_for_timeout(300)
                 await pg.evaluate("[...document.querySelectorAll('#modal h3')].find(h=>/Accessibility/.test(h.textContent))?.scrollIntoView({block:'start'})")
                 await shot(f"{cname}_settings")
                 if mode != "none":
@@ -72,7 +72,8 @@ async def main():
                 print(vname, cname, "ok")
             await pg.evaluate("ACCESS.pref('a11yText','0'); ACCESS.pref('a11yColour','none')")
             # Easy timing: tap it in Settings, then the mining band is wider than without
-            await pg.evaluate("document.getElementById('sndBtn').click()"); await pg.wait_for_timeout(300)
+            await pg.evaluate("(b=>{b.dataset.mhSettings=1;b.click();delete b.dataset.mhSettings})(document.getElementById('sndBtn'))"); await pg.wait_for_timeout(300)
+            await pg.evaluate("(()=>{const b=document.querySelector('#modal [data-k=a11yTiming][data-v=true]'); const d=b&&b.closest('details'); if(d) d.open=true; b&&b.scrollIntoView({block:'center'});})()")   # Settings sections fold away (menu hub)
             await pg.click("#modal [data-k=a11yTiming][data-v=true]"); await pg.wait_for_timeout(200)
             if not await pg.evaluate("A11Y.timingEase()===1.5 && JSON.parse(localStorage.getItem('rotn_prefs')).a11yTiming===true"): fails.append(f"{vname}: Easy timing tap did not stick")
             await pg.evaluate(CLEAR)
