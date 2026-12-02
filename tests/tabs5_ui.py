@@ -57,7 +57,7 @@ async def run(b, w, h, lvl, fails):
     ctx = await b.new_context(viewport={"width": w, "height": h}, device_scale_factor=1, has_touch=w < 900)
     pg = await ctx.new_page(); errs = []; pg.set_default_timeout(6000)
     pg.on("pageerror", lambda e: errs.append(str(e)))
-    await pg.goto(f"http://localhost:{PORT}/index.html?net=bc&notut&hub=0&p=t5{w}{lvl}"); await pg.wait_for_timeout(1500)
+    await pg.goto(f"http://localhost:{PORT}/index.html?locscene&net=bc&notut&hub=0&p=t5{w}{lvl}"); await pg.wait_for_timeout(1500)
     await pg.click(".press"); await pg.click(".mi[data-t=new]"); await pg.fill("#nm", "Sigrid"); await pg.click("#begin"); await pg.wait_for_timeout(1800)
     await pg.evaluate(CLEAR)
     if lvl > 1:

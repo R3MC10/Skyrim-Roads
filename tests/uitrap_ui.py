@@ -144,7 +144,7 @@ async def new_page(b, w, h, nc2, tag):
     pg.on("console", lambda m: errs.append("console: " + m.text[:240]) if m.type == "error" and "favicon" not in m.text and "net::" not in m.text and "Failed to load resource" not in m.text else None)
     pg.on("dialog", lambda d: asyncio.ensure_future(d.dismiss()))
     await pg.add_init_script("try { localStorage.setItem('rotn_prefs', JSON.stringify({ tbFast: true, tips: false })); } catch (e) {}")
-    await pg.goto(f"http://127.0.0.1:{PORT}/index.html?net=bc&notut{'&nc2=1' if nc2 else ''}&p=ut{tag}")
+    await pg.goto(f"http://127.0.0.1:{PORT}/index.html?locscene&net=bc&notut{'&nc2=1' if nc2 else ''}&p=ut{tag}")
     await pg.wait_for_selector(".press", timeout=30000); await pg.wait_for_timeout(600)
     await pg.evaluate(HELPERS)
     return ctx, pg, errs
@@ -350,7 +350,7 @@ async def config(b, ci):
         if await pg.evaluate("!!(window.__dbg && window.__dbg.save())"): break
     if errs: [trap(cfg, "title", 0, "JS error", e, log) for e in errs]; errs.clear()
     # back to a clean title, then a real hero
-    await pg.goto(f"http://127.0.0.1:{PORT}/index.html?net=bc&notut{'&nc2=1' if nc2 else ''}&p=ut{cfg}b"); await pg.wait_for_selector(".press", timeout=30000)
+    await pg.goto(f"http://127.0.0.1:{PORT}/index.html?locscene&net=bc&notut{'&nc2=1' if nc2 else ''}&p=ut{cfg}b"); await pg.wait_for_selector(".press", timeout=30000)
     await pg.wait_for_timeout(500); await make_hero(pg, cfg)
     # 2) a FRESH hero (features still locked, campaign cards) for a few runs
     await pg.evaluate("window.__utMark=1")

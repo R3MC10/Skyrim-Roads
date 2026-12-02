@@ -52,7 +52,9 @@ async def main():
                 async def shot(name, el=None):
                     if el: await pg.evaluate(HIDE)
                     path = os.path.join(OUT, f"daedric_{tag}_{name}.png")
-                    if el: await el.screenshot(path=path)
+                    if el:
+                        try: await el.screenshot(path=path)
+                        except Exception: await pg.screenshot(path=path)   # the row redrew under us: the page shot will do
                     else: await pg.screenshot(path=path)
                     shots.append(path)
                     if el: await pg.evaluate(UNHIDE)

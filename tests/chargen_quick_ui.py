@@ -20,7 +20,7 @@ async def main():
             pg = await ctx.new_page(); errs = []
             pg.on("pageerror", lambda e: errs.append(str(e)))
             await pg.add_init_script(f"try{{localStorage.setItem('rotn_prefs',JSON.stringify({{lang:'{LANG}'}}))}}catch(e){{}}")
-            await pg.goto(f"http://127.0.0.1:{PORT}/index.html?assets&net=bc&notut&tb&p=cgq{tag}"); await pg.wait_for_timeout(1500)
+            await pg.goto(f"http://127.0.0.1:{PORT}/index.html?flk&assets&net=bc&notut&tb&p=cgq{tag}"); await pg.wait_for_timeout(1500)
             await pg.wait_for_selector(".press", state="attached", timeout=20000); await pg.evaluate("document.querySelector('.press').click()"); await pg.wait_for_timeout(500)
             await pg.wait_for_selector(".mi[data-t=new]", state="attached", timeout=10000); await pg.evaluate("document.querySelector('.mi[data-t=new]').click()")
             await pg.wait_for_selector(".cgpre", timeout=15000)

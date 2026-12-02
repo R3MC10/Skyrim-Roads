@@ -28,7 +28,15 @@ const server = http.createServer((req, res) => {
       // test server adds the line. Tests that check the notice itself use ?p=wn… (or SHOW_WIPENOTICE=1).
       return fs.readFile(f, "utf8", (e, html) => {
         if (e) { res.writeHead(500); return res.end(); }
-        const inj = `<script>try{if(!/[?&]p=wn/.test(location.search))localStorage.setItem("rotn_wipenotice_seen",new Date(Date.now()+3600e3).toISOString().slice(0,10))}catch(e){}</script>`;
+        // …and, like a veteran, see every feature (featlock.js "Show all features"), so tests of a screen don't trip over
+        // the new-player unlock order. Tests of the unlock order itself use ?flk… (or SHOW_UNLOCKS=1).
+        const flk = process.env.SHOW_UNLOCKS ? "" : `if(!/[?&]flk/.test(location.search)&&localStorage.getItem("rotn_showall")==null)localStorage.setItem("rotn_showall","1");`;
+        // …and sees a town as the plain list, not the full-screen place scene (locscreen.js), unless the test asks
+        // for the scene with ?locscene. Only an unset choice is answered; a test that picks a mode keeps it.
+        const loc = `if(!/[?&]locscene/.test(location.search)){const g=Storage.prototype.getItem;Storage.prototype.getItem=function(k){const v=g.call(this,k);return v==null&&/^ux_locmode_/.test(k)?"list":v};}`;
+        // …and plays the touch mini-games (the tests press their keys/taps), unless a test asks for Auto/PC with ?mgauto.
+        const mg = `if(!/[?&]mgauto/.test(location.search)){const p=JSON.parse(localStorage.getItem("rotn_prefs")||"{}");if(!p.tbGamesCtl){p.tbGamesCtl="phone";localStorage.setItem("rotn_prefs",JSON.stringify(p));}}`;
+        const inj = `<script>try{${loc}${mg}if(!/[?&]p=wn/.test(location.search))localStorage.setItem("rotn_wipenotice_seen",new Date(Date.now()+3600e3).toISOString().slice(0,10));${flk}}catch(e){}</script>`;
         const out = Buffer.from(html.replace(/<head([^>]*)>/i, (m) => m + inj), "utf8");
         res.writeHead(200, { "Content-Type": type, "Content-Length": out.length, "Cache-Control": "no-store" });
         res.end(req.method === "HEAD" ? undefined : out);

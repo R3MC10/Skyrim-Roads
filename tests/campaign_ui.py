@@ -26,7 +26,7 @@ async def run(p, name, vp, mobile):
     ctx = await b.new_context(viewport=vp, device_scale_factor=1, has_touch=mobile)
     errs = []
     pg = await ctx.new_page(); pg.on("pageerror", lambda e: errs.append(str(e)))
-    await pg.goto(f"http://{HOST}:{PORT}/index.html?assets&net=bc&notut&hub=0&p=cg{name}"); await pg.wait_for_timeout(1500)
+    await pg.goto(f"http://{HOST}:{PORT}/index.html?flk&assets&net=bc&notut&hub=0&p=cg{name}"); await pg.wait_for_timeout(1500)
     for _ in range(120):
         if await pg.query_selector("#nm"): break
         await pg.evaluate("(document.querySelector('.mi[data-t=new]')||document.querySelector('.press')||document.querySelector('#title'))?.click()"); await pg.wait_for_timeout(500)
