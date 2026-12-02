@@ -18,11 +18,11 @@
   /* the arc's boss: Eydis's Quiet, three phases (nc_bossphases.js) */
   try {
     if (typeof NCBOSS !== "undefined") {
-      NCBOSS.def("ncb_sol_eydis", { ep: ["The Quiet in the Unspeaking"], th: [0.66, 0.33], tele: [["erase"], ["erase", "hush_howl"], ["hush_howl", "veil"]],
+      NCBOSS.def("ncb_sol_eydis", { ep: ["The Quiet in the Unspeaking"], th: [0.66, 0.33], tele: [["unwrite"], ["unwrite", "hex"], ["hex", "curtain"]],
         ph: [null,
           { fx: ["hush", "adds"], say: "{0} opens a mouth that has no voice, and the temple goes silent", add: "Blank acolytes", adds: 2, party: ["enrageTimer"] },
           { fx: ["veil", "hearthlight"], say: "{0} reaches for a name it can't say. Somewhere far away, the Skaal sing it anyway" }] });
-      NCBOSS.def("ncb_sol_whelp", { ep: ["Whelp of the Unmaking"], th: [0.6, 0.3], tele: [["erase"], ["erase", "veil"], ["veil", "storm"]],
+      NCBOSS.def("ncb_sol_whelp", { ep: ["Whelp of the Unmaking"], th: [0.6, 0.3], tele: [["unwrite"], ["unwrite", "pounce"], ["pounce", "storm"]],
         ph: [null,
           { fx: ["adds", "arena"], say: "{0} chews a hole in the hall's names. The banners go blank", add: "Hush Hounds", adds: 2, party: ["enrageTimer"] },
           { fx: ["enrage", "hearthlight"], say: "{0} howls without sound. Every Skaal voice in the village answers it with one word" }] });
@@ -86,7 +86,7 @@
         } },
       { title: t("The Scraper", "Skrobiący"), text: t("Clear White Ridge Barrow and find what scrapes the stones.", "Oczyść Kurhan Białej Grani i znajdź to, co skrobie kamienie."), clear: "White Ridge Barrow",
         boss: { name: t("The Scraper", "Skrobiąca"), hollow: "eraser", hp: 1.25, text: t("A small figure in Skaal furs, holding a flat stone like a chisel. Half her face is smooth and blank.", "Mała postać w futrach Skaalów, z płaskim kamieniem jak dłuto w ręku. Połowa jej twarzy jest gładka i pusta.") } },
-      { title: t("Finna", "Finna"), text: t("The Scraper wore the face of a Skaal girl. Take what's left of her name back to Storn.", "Skrobiąca nosiła twarz dziewczyny ze Skaalów. Zanieś Stornowi to, co zostało z jej imienia."),
+      { title: t("Finna's Name", "Imię Finny"), text: t("The Scraper wore the face of a Skaal girl. Take what's left of her name back to Storn.", "Skrobiąca nosiła twarz dziewczyny ze Skaalów. Zanieś Stornowi to, co zostało z jej imienia."),
         talk: "end", nodes: {
           a: { say: t("Finna. She went hunting a month ago and forgot the way home. Then she forgot home. The Quiet found an empty place in her and moved in. ...Thank you for not leaving her face to it.", "Finna. Miesiąc temu poszła na polowanie i zapomniała drogi do domu. Potem zapomniała dom. Cisza znalazła w niej puste miejsce i się wprowadziła. ...Dziękuję, że nie zostawił{g:eś|aś} jej twarzy na pastwę."),
             opts: [{ text: t("We'll say her name tonight, too.", "Dziś wieczorem powiemy też jej imię."), fin: "talk" }, { text: t("Who taught the Quiet to come here?", "Kto nauczył Ciszę tu przychodzić?"), fin: "fight" }] },
@@ -111,7 +111,7 @@
           a: { say: t("Fort Frostmoth's been empty for a hundred years. Now there's smoke there every night, grey smoke, and the guards who go to look come back with grey hands and can't say what they saw.", "Fort Frostmoth stoi pusty od stu lat. A teraz co noc jest tam dym, szary dym, a strażnicy, którzy idą zobaczyć, wracają z szarymi dłońmi i nie umieją powiedzieć, co widzieli."),
             opts: [{ text: t("Grey hands. I know that ash.", "Szare dłonie. Znam ten popiół."), adv: true }] },
         } },
-      { title: t("Fort Frostmoth", "Fort Frostmoth"), text: t("Go to Fort Frostmoth.", "Idź do Fortu Frostmoth."), go: "Fort Frostmoth" },
+      { title: t("To Fort Frostmoth", "Do Fortu Frostmoth"), text: t("Go to Fort Frostmoth.", "Idź do Fortu Frostmoth."), go: "Fort Frostmoth" },
       { title: t("The Last Cell", "Ostatnia komórka"), text: t("The Ash Vigil is here. Their warden wants to talk before anyone draws a blade.", "Popielna Straż tu jest. Jej strażniczka chce porozmawiać, zanim ktoś dobędzie miecza."),
         talk: "ulla", at: "Fort Frostmoth", who: { name: t("Warden Ulla Grey-Hand", "Strażniczka Ulla Szaroręka") }, nodes: {
           a: { say: t("Twelve hundred years we kept her secret on the mainland. This island never learned to forget, so every night those Skaal shout her name into the dark like a beacon. We're cooling the stones. Quietly. If the island goes cold, Nhal stops listening.", "Przez tysiąc dwieście lat strzegliśmy jej sekretu na lądzie. Ta wyspa nigdy nie nauczyła się zapominać, więc co noc ci Skaalowie wykrzykują jej imię w ciemność jak latarnię. Studzimy kamienie. Po cichu. Jeśli wyspa wystygnie, Nhal przestanie słuchać."),
