@@ -77,7 +77,7 @@ const QUESTS = (() => {
     const m = q(s).main;   // Bleak Falls Barrow became two stages (clear it, then tell Farengar): later stages of old saves move up one
     if (m && !m.bf) { m.bf = 1; if (!m.done && m.stage >= 2) m.stage++; }
     const th = q(s).thieves;   // the Thieves Guild line grew from 4 to 10 stages: finished old runs pick up the new chapters
-    if (!q(s).masks && L.masks && typeof PRIESTS !== "undefined" && PRIESTS.shouldStart(s)) { q(s).masks = { stage: 0, t: G.now() }; G.note(s, " New quest: Masks of the Dragon Priests (Journal)."); }   // [Skyrim] the dragon priests
+    if (!q(s).masks && L.masks && !RET(s, "masks") && typeof PRIESTS !== "undefined" && PRIESTS.shouldStart(s)) { q(s).masks = { stage: 0, t: G.now() }; G.note(s, " New quest: Masks of the Dragon Priests (Journal)."); }   // [Skyrim] the dragon priests
     if (th && !th.v2) { th.v2 = true; if (th.done) { th.done = false; th.stage = 3; th.t = G.now(); G.note(s, " Brynjolf has more work for you: the Thieves Guild story goes on (Journal)."); } }
   }
   const stageOf = (s, id, v) => { const st = L[id].stages[v.stage]; return typeof PRIESTS !== "undefined" ? PRIESTS.stageFor(s, st) : st; };   // masks: the next ruin filled in
