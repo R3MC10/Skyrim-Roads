@@ -17,10 +17,10 @@
 
   // ---------------------------------------------------------------- foes (names match the gates' Hollowborn, nc_gatedata.js)
   const FOES = {
-    knight: F(t("Masked Knight", "Zamaskowany Rycerz"), 175, 17, ["demon", "humanoid", "elite"], { hollow: "masked_knight", boss: true, epithet: "Keeper of the First Gate", text: t("A knight whose mask turns with a click: a new face, a new stance.", "Rycerz, którego maska obraca się z kliknięciem: nowa twarz, nowa postawa.") }),
+    knight: F(t("Masked Knight", "Zamaskowany Rycerz"), 215, 18, ["demon", "humanoid", "elite"], { hollow: "masked_knight", boss: true, epithet: "Keeper of the First Gate", text: t("A knight whose mask turns with a click: a new face, a new stance.", "Rycerz, którego maska obraca się z kliknięciem: nowa twarz, nowa postawa.") }),
     smiler: F(t("Smiler", "Uśmiechacz"), 145, 14, ["demon", "humanoid"], { hollow: "smiler", text: t("Old Hjalmar puts his mug down and smiles. A beat too late.", "Stary Hjalmar odstawia kufel i się uśmiecha. O chwilę za późno.") }),
     hounds: F(t("Laughing Hounds", "Śmiejące się Ogary"), 210, 16, ["demon", "beast"], { hollow: "laughing_hound", text: t("Somewhere in the reeds a child calls for its mother. Then it laughs.", "Gdzieś w trzcinach dziecko woła matkę. Potem się śmieje.") }),
-    diggers: F(t("Grave-robbing Smilers", "Uśmiechacze-hieny"), 290, 18, ["demon", "humanoid"], { hollow: "smiler", text: t("Three mourners with shovels. Their faces belong to the dead.", "Trzech żałobników z łopatami. Ich twarze należą do zmarłych.") }),
+    diggers: F(t("Grave-robbing Smilers", "Uśmiechacze-hieny"), 350, 20, ["demon", "humanoid"], { hollow: "smiler", text: t("Three mourners with shovels. Their faces belong to the dead.", "Trzech żałobników z łopatami. Ich twarze należą do zmarłych.") }),
     never: F(t("Lady Never", "Pani Nigdy"), 600, 30, ["demon", "humanoid", "mage", "elite"], { hollow: "smiler", boss: true, text: t("\"You were never invited,\" says the lady in the mirror mask. \"And yet, here you are. Dance.\"", "„Nigdy cię nie zaproszono” — mówi dama w lustrzanej masce. — „A jednak jesteś. Tańcz.”"), epithet: "Herald of Vaskareth" }),
   };
 
@@ -179,7 +179,7 @@
   } });
 
   // ---------------------------------------------------------------- the act
-  const BR = [BRENNA, 10], OD = [ODALYS, 9];
+  const BR = [BRENNA, 8], OD = [ODALYS, 7];
   NCQ.add("nc_act1", {
     main: true, story: "claw",
     name: t("Ash on the Wind", "Popiół na wietrze"), giver: t("A letter with no sender", "List bez nadawcy"),
@@ -240,7 +240,7 @@
       { title: t("A Map Drawn Before", "Mapa narysowana wcześniej"),
         text: t("Something rattles inside Lady Never's broken mask. Bring it to Odalys in Falkreath before you look.", "W pękniętej masce Pani Nigdy coś grzechocze. Zanieś ją Odalys w Falkrecie, zanim zajrzysz."),
         obj: { talk: "Falkreath", label: t("Open the mask with Odalys", "Otwórz maskę z Odalys"), dlg: "nc1_mask", done: "nc1_act1_end" },
-        reward: { gold: 500, items: ["tk_nc_second_smile"], flags: ["nc_act1_done"], run: (S) => { NCSTORY.queueScene(S, "nc1_end"); return ""; } } },
+        reward: { gold: 500, items: ["tk_nc_second_smile"], flags: ["nc_act1_done"], start: "nc_act2", run: (S) => { NCSTORY.queueScene(S, "nc1_end"); return ""; } } },
     ],
     done: (S) => (typeof I18N !== "undefined" && I18N.lang && I18N.lang() === "pl" ? "Koniec aktu I. Ktoś w Skyrim otwiera drzwi." : "End of Act I. Someone in Skyrim is opening the doors."),
   });
