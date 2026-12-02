@@ -77,7 +77,12 @@ const WORLDNAMES = (() => {
       const e = { kind, oldEn, newEn, oldPl: oldPl || "", newPl: newPl || "", note: note || "", flags: flags || "" };
       ENTRIES.push(e);
       const oe = split(oldEn.replace(/\//g, "|")), ne = split(newEn.replace(/\//g, "|"));
-      oe.forEach((o, i) => { addPair(EN, o, ne[i] || ne[0]); if (e.flags.includes("cs")) CS.add(o); });
+      oe.forEach((o, i) => {
+        const n = ne[i] || ne[0];
+        addPair(EN, o, n); if (e.flags.includes("cs")) CS.add(o);
+        // "The Lord Stone" is also written "Lord Stone" / "the Lord Stone": the name without its article too
+        if (/^the /i.test(o) && o.split(" ").length > 2) { addPair(EN, o.slice(4), n.replace(/^the /i, "")); addPair(PLEN, o.slice(4), ""); PLEN.delete(o.slice(4)); }
+      });
       const op = oldPl ? split(oldPl) : [], np = newPl ? split(newPl) : [];
       const npNom = np[0] || ne[0], npPlNom = np[6] || np[0] || ne[1] || ne[0];
       const nf = []; for (let i = 0; i < Math.max(SLOTS, op.length); i++) nf[i] = np[i] || (i < 6 || i >= SLOTS ? npNom : npPlNom);

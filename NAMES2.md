@@ -2,7 +2,7 @@
 
 Remigiusz, 2 Dec 2026: same map, same places and creatures, only new **original** names. They show only with the new campaign on (CAMPAIGN2), from `game/worldnames.js`; ids, saves and quest keys keep the old names.
 
-Generated from `game/worldnames_data.js` by `node tests/make_names2.js` — edit the data file, not this one. 535 names.
+Generated from `game/worldnames_data.js` by `node tests/make_names2.js` — edit the data file, not this one. 538 names.
 Polish column: the nominative; the data file has every case.
 
 ## The land and the lands around it (17)
@@ -27,7 +27,7 @@ Polish column: the nominative; the data file has every case.
 | Oblivion | the Abyss | Bezdeń | the outer planes of the old princes |
 | Aetherius | the Upper Light | Wyższe Światło | the realm above the sky |
 
-## Holds (6)
+## Holds (9)
 
 | Old (Skyrim) | Ours (EN) | Ours (PL) | Note |
 |---|---|---|---|
@@ -37,6 +37,9 @@ Polish column: the nominative; the data file has every case.
 | Eastmarch | Vardmarch | Wardmarchia | the hot-spring march in the east ('ward' = watch) |
 | The Rift/the Rift | The Amberdale/the Amberdale | Bursztynowa Dolina | the golden autumn valley in the south-east |
 | The Reach/the Reach | The Crags/the Crags | Turnie | the stone-and-copper hold in the west |
+| (Polish only) | Amberdale | Bursztynowa Dolina | (Polish text only) |
+| (Polish only) | Crags | Turnie | (Polish text only) |
+| (Polish only) | Frostfells | Szronne Wzgórza | (Polish text only) |
 
 ## Towns and cities (29)
 
@@ -205,7 +208,7 @@ Polish column: the nominative; the data file has every case.
 | Dagon | Kharvos | Kharvos | (prince of ruin, second name alone) |
 | Companions | Shieldkin | Druhowie | the warrior brotherhood of Ulfhall |
 | Thieves Guild | Gutter Guild | Gildia Rynsztoka | the thieves of Brackwater |
-| The Blades/the Blades | The Wyrmwatch/the Wyrmwatch | The Wyrmwatch/the Wyrmwatch | an old order that once hunted wyrms |
+| The Blades/the Blades | The Wyrmwatch/the Wyrmwatch | Zakon Smoczej Straży | an old order that once hunted wyrms |
 | Apocrypha | the Endless Archive | Bezkresne Archiwum | the realm of forbidden books |
 | Soul Cairn | Soul Barrow | Kurhan Dusz | the realm where trapped souls go |
 | Coldharbour | the Chainreach | Łańcuszna Kraina | the prince of domination's realm |

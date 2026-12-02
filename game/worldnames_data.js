@@ -163,6 +163,12 @@ var WORLDNAMES_DATA = (() => {
         ["Gray-Mane", "Ashmane", "", "", "an old Kornhald clan"],
         ["Snow-Shod", "Frostfoot", "", "", "a Brackwater family"],
   ]);
+  // bare hold names left in English inside Polish text ("Wyzwolenie Rift"): Polish only, so English "rift"/"reach" stay words
+  add("hold", [
+    ["#pl:rift", "Amberdale", "Rift", "Bursztynowa Dolina", "(Polish text only)"],
+    ["#pl:reach", "Crags", "Reach", "Turnie", "(Polish text only)"],
+    ["#pl:pale", "Frostfells", "Pale", "Szronne Wzgórza", "(Polish text only)"],
+  ]);
   // Polish-only extra forms (adjectives and singulars of the groups above); the English key never appears in text
   add("faction", [
     ["#pl:stormcloak-adj", "Frostmantle (adj.)", A("gromowładn"), A("szronopłaszczn"), "Polish adjective forms of the Frostmantles"],
@@ -587,7 +593,7 @@ var WORLDNAMES_DATA = (() => {
     ["Dagon", "Kharvos", "Dagon|Dagona|Dagonowi|Dagona|Dagonem|Dagonie", M("Kharvos", "Kharvosie"), "(prince of ruin, second name alone)"],
     ["Companions", "Shieldkin", "Towarzysze|Towarzyszy|Towarzyszom|Towarzyszy|Towarzyszami|Towarzyszach", "Druhowie|Druhów|Druhom|Druhów|Druhami|Druhach", "the warrior brotherhood of Ulfhall", "cs"],
     ["Thieves Guild", "Gutter Guild", "Gildia Złodziei|Gildii Złodziei|Gildii Złodziei|Gildię Złodziei|Gildią Złodziei|Gildii Złodziei", "Gildia Rynsztoka|Gildii Rynsztoka|Gildii Rynsztoka|Gildię Rynsztoka|Gildią Rynsztoka|Gildii Rynsztoka", "the thieves of Brackwater"],
-    ["The Blades/the Blades", "The Wyrmwatch/the Wyrmwatch", "", "", "an old order that once hunted wyrms", "cs"],
+    ["The Blades/the Blades", "The Wyrmwatch/the Wyrmwatch", "Zakon Ostrzy|Zakonu Ostrzy|Zakonowi Ostrzy|Zakon Ostrzy|Zakonem Ostrzy|Zakonie Ostrzy", "Zakon Smoczej Straży|Zakonu Smoczej Straży|Zakonowi Smoczej Straży|Zakon Smoczej Straży|Zakonem Smoczej Straży|Zakonie Smoczej Straży", "an old order that once hunted wyrms", "cs"],
     ["Apocrypha", "the Endless Archive", I("Apocrypha"), "Bezkresne Archiwum|Bezkresnego Archiwum|Bezkresnemu Archiwum|Bezkresne Archiwum|Bezkresnym Archiwum|Bezkresnym Archiwum", "the realm of forbidden books"],
     ["Soul Cairn", "Soul Barrow", "Kopiec Dusz|Kopca Dusz|Kopcowi Dusz|Kopiec Dusz|Kopcem Dusz|Kopcu Dusz", "Kurhan Dusz|Kurhanu Dusz|Kurhanowi Dusz|Kurhan Dusz|Kurhanem Dusz|Kurhanie Dusz", "the realm where trapped souls go"],
     ["Coldharbour", "the Chainreach", I("Coldharbour"), "Łańcuszna Kraina|Łańcusznej Krainy|Łańcusznej Krainie|Łańcuszną Krainę|Łańcuszną Krainą|Łańcusznej Krainie", "the prince of domination's realm"],
