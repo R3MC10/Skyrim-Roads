@@ -6289,6 +6289,30 @@ html.a11y-still .bugbtn{transition:none}html.a11y-still .bugbtn.bbdrag{transform
 .tbtime .mgx-dir{fill:none;stroke:#ffd36a;stroke-width:1.6;stroke-linecap:round;opacity:.8}
 .tbtime.mg-pc.noisy .mgx-lid{stroke:var(--ember)}
 @media (pointer:coarse){.tbtime .mgk{min-width:26px;height:26px}}
+
+/* [nc-comps] new-campaign talks (dialogue2.js): BG3-style close-up + Skyrim topic list; companion chip (companions.js) */
+.dlg2{position:fixed;inset:0;z-index:9500;display:flex;flex-direction:column;justify-content:flex-end;font-family:inherit}
+.dlg2-veil{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,rgba(30,24,16,.55),rgba(0,0,0,.92))}
+.dlg2-stage{position:relative;display:flex;justify-content:space-between;align-items:flex-end;padding:0 6vw;flex:1;min-height:0}
+.dlg2-npc,.dlg2-hero{display:flex;flex-direction:column;align-items:center;gap:6px;filter:drop-shadow(0 6px 14px #000)}
+.dlg2-npc svg,.dlg2-npc img,.dlg2-npc .dlg2-ph{width:min(34vw,180px);height:min(34vw,180px)}
+.dlg2-hero{position:relative}.dlg2-hero>svg,.dlg2-hero>img,.dlg2-hero>.dlg2-ph{width:min(22vw,110px);height:min(22vw,110px);opacity:.92}
+.dlg2-comp{position:absolute;left:-46px;bottom:0}
+.dlg2-ph{display:flex;align-items:center;justify-content:center;border:2px solid #c9b07a;border-radius:50%;background:#2a2219;color:#f1e4c0;font-size:44px;font-family:serif}
+.dlg2-nm{color:#f1e4c0;font-variant:small-caps;letter-spacing:.06em;text-align:center;font-size:17px}.dlg2-nm small{display:block;font-size:12px;opacity:.7}
+.dlg2-box{position:relative;margin:0 auto;width:min(760px,100%);background:rgba(12,10,8,.9);border-top:1px solid #8d7a52;padding:10px 14px calc(14px + env(safe-area-inset-bottom));max-height:62vh;display:flex;flex-direction:column;gap:8px}
+.dlg2-hist{overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:5px;font-size:15px;line-height:1.35;color:#e6dcc6}
+.dl b{color:#d9b866;font-weight:600}.dl-hero{opacity:.75;font-style:italic}.dl-comp{color:#bcd3e8}.dl-note{color:#b5a98e;font-size:13px}
+.dl-roll{font-size:13px;letter-spacing:.04em}.dl-roll.good{color:#9fd58a}.dl-roll.bad{color:#e08a7a}
+.dlg2-dice{align-self:center;width:54px;height:54px;border:2px solid #d9b866;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#f1e4c0;font-size:22px;animation:dlg2spin .3s linear infinite}
+@keyframes dlg2spin{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
+.dlg2-opts{display:flex;flex-direction:column;gap:4px}
+.dlg2-o{text-align:left;background:none;border:0;border-left:2px solid transparent;color:#efe6d0;padding:9px 10px;min-height:44px;font:inherit;font-size:15px;cursor:pointer}
+.dlg2-o:hover,.dlg2-o:focus-visible{background:rgba(217,184,102,.12);border-left-color:#d9b866;outline:none}
+.dlg2-o .chk{color:#d9b866;font-size:13px}.dlg2-o.c{color:#bcd3e8}.dlg2-o.end{opacity:.75}
+.dlg2watch{position:fixed;left:8px;right:8px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:9400;background:rgba(12,10,8,.88);border:1px solid #8d7a52;border-radius:8px;padding:8px 10px;color:#e6dcc6;font-size:13px;max-width:520px;margin:0 auto}
+.dlg2watch .dw-h{color:#d9b866;font-variant:small-caps;margin-bottom:4px}.dlg2watch .dw-hero{font-style:italic;opacity:.8}
+.nc2meet{position:fixed;right:10px;top:calc(120px + env(safe-area-inset-top));z-index:900;display:flex;align-items:center;gap:6px;background:rgba(12,10,8,.9);border:1px solid #c9b07a;border-radius:22px;color:#f1e4c0;padding:4px 12px 4px 4px;min-height:44px;font:inherit;font-size:14px;cursor:pointer}
 </style>
 <script src="gameicons.js"></script>
 <script src="vrand.js"></script>
@@ -6873,6 +6897,11 @@ html.a11y-still .bugbtn{transition:none}html.a11y-still .bugbtn.bbdrag{transform
 <script src="fakememory.js"></script>
 <script src="fakechat.js"></script>
 <script src="fakeplay.js"></script>
+<script src="campaign2.js"></script>
+<script src="dialogue2.js"></script>
+<script src="compdata.js"></script>
+<script src="companions.js"></script>
+<script src="i18n_comps.js"></script>
 <script src="ui.js"></script>
 </body>
 </html>

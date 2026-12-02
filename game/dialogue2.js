@@ -1,0 +1,240 @@
+/* dialogue2.js: conversations for the new campaign (hidden behind CAMPAIGN2.on). [OURS]
+   Survey: "Skyrim-style list of topics + BG3-style portraits and close-up + companions interject; skill checks with Speech
+   and any skill (Alchemy spots poison, Smithing judges a blade); in a party the leader talks, the others watch; text only."
+
+   ---- DATA FORMAT (for content authors; every text is either "English" or { en: "…", pl: "…" }) ----
+   DIALOGUE2.register("id", {
+     who: { name: {en,pl}, title?: {en,pl}, comp?: "companionId", art?: "npcKey" },   // who you talk to (left portrait)
+     party?: true,                     // a story talk: in a party only the leader speaks, the others watch
+     tags?: ["town", "crime"],         // what the talk is about; companions' interjections match these
+     start: "hello",                   // first node (or a function S => nodeId)
+     nodes: {
+       hello: {
+         say: {en,pl},                 // what they say (the {hero} and {name} placeholders are filled in)
+         do?: [effects],               // effects run when the node is reached
+         tags?: ["bribe"],             // extra tags for interjections at this node
+         opts: [{
+           text: {en,pl},              // the topic / reply in the list
+           if?: cond,                  // hidden unless true
+           check?: { skill: "Speech", dc: 40, kind: "persuade" | "intimidate" | "bribe" | any },   // a roll
+           go?: "node", ok?: "node", fail?: "node",   // where it leads (ok/fail for checks)
+           do?: [effects], okDo?: [effects], failDo?: [effects],
+           end?: true                  // closes the talk after this option
+         }]
+       }
+     }
+   });
+   cond: { flag, notFlag, skill: ["Smithing", 30], level, gold, item: "id", comp: "id" (that companion is with you),
+           loyal: ["id", 60], race: "nord", any: [cond…], all: [cond…], not: cond }
+   effects: { flag }, { unflag }, { gold: ±n }, { item: "id", qty }, { loyal: ["id"|"*", ±n] }, { recruit: "id" },
+            { saga: ["id", "next"|stageIndex] }, { xp: ["Speech", n] }, { note: {en,pl} }, { fn: (S) => … }
+   Checks roll d100 against your skill: chance = 50 + skill - dc (+10 for a matching perk-ish bonus), 5–95%. The roll is
+   seeded by the hero, the talk and the step, so every phone that watches sees the same dice.
+
+   DIALOGUE2.hooks({ save, state, party }) is called once by ui.js. DIALOGUE2.open(S, id) shows it. */
+const DIALOGUE2 = (() => {
+  const TALKS = {};
+  const INTER = [];   // interjection providers: (S, talk, node, sess) => [{ who, line, opt? }]
+  let H = { save: null, state: null, party: null };
+  let cur = null;     // the open session
+  const lang = () => { try { return typeof I18N !== "undefined" && I18N.lang && I18N.lang() === "pl" ? "pl" : "en"; } catch (e) { return "en"; } };
+  const L = (x) => (x == null ? "" : typeof x === "string" ? x : x[lang()] ?? x.en ?? "");
+  const T = (x) => { try { if (lang() === "pl" && typeof I18N !== "undefined" && I18N.tr) { const r = I18N.tr(String(x)); if (r != null) return r; } } catch (e) { /* English */ } return x; };
+  const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const hash = (str) => { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
+  const fill = (S, t) => String(t).replace(/\{hero\}/g, S?.name || "you").replace(/\{name\}/g, S?.name || "you");
+
+  function register(id, def) { TALKS[id] = { id, ...def }; return TALKS[id]; }
+  const get = (id) => TALKS[id] || null;
+  function interject(fn) { if (typeof fn === "function") INTER.push(fn); }
+  function hooks(h) { H = { ...H, ...(h || {}) }; }
+
+  // ---- conditions and effects
+  const ALIAS = { Speech: "Speechcraft", Persuasion: "Speechcraft", Intimidation: "Speechcraft" };
+  const skName = (n) => ALIAS[n] || n || "Speechcraft";
+  const skill = (S, n) => {
+    n = skName(n);
+    try { if (typeof G !== "undefined" && G.skill && S.skills?.[n]) return G.skill(S, n); } catch (e) { /* plain number below */ }
+    const v = S?.skills?.[n]; return typeof v === "number" ? v : v?.lvl ?? 15;
+  };
+  const hasItem = (S, id) => (S.inv || []).some((r) => (r.item || r.id) === id && (r.qty ?? 1) > 0);
+  function cond(S, c) {
+    if (!c) return true;
+    if (typeof c === "function") { try { return !!c(S); } catch (e) { return false; } }
+    const fl = S.nc2f || {};
+    if (c.flag && !fl[c.flag]) return false;
+    if (c.notFlag && fl[c.notFlag]) return false;
+    if (c.skill && skill(S, c.skill[0]) < c.skill[1]) return false;
+    if (c.level && (S.level || 1) < c.level) return false;
+    if (c.gold && (S.gold || 0) < c.gold) return false;
+    if (c.item && !hasItem(S, c.item)) return false;
+    if (c.comp && S.follower?.id !== c.comp) return false;
+    if (c.loyal && (typeof COMPANIONS !== "undefined" ? COMPANIONS.loyalty(S, c.loyal[0]) : 0) < c.loyal[1]) return false;
+    if (c.race && S.race !== c.race) return false;
+    if (c.any && !c.any.some((x) => cond(S, x))) return false;
+    if (c.all && !c.all.every((x) => cond(S, x))) return false;
+    if (c.not && cond(S, c.not)) return false;
+    return true;
+  }
+  function effects(S, list, out = []) {
+    for (const e of list || []) {
+      try {
+        if (e.flag) (S.nc2f = S.nc2f || {})[e.flag] = 1;
+        if (e.unflag && S.nc2f) delete S.nc2f[e.unflag];
+        if (e.gold) S.gold = Math.max(0, (S.gold || 0) + e.gold);
+        if (e.item) { if (typeof G !== "undefined" && G.give && typeof D !== "undefined" && D.ITEMS[e.item]) G.give(S, e.item, e.qty || 1); else (S.inv = S.inv || []).push({ item: e.item, qty: e.qty || 1 }); }
+        if (e.loyal && typeof COMPANIONS !== "undefined") COMPANIONS.addLoyalty(S, e.loyal[0] === "*" ? S.follower?.id : e.loyal[0], e.loyal[1]);
+        if (e.recruit && typeof COMPANIONS !== "undefined") { const m = COMPANIONS.recruit(S, e.recruit); if (m) out.push(m); }
+        if (e.saga && typeof COMPANIONS !== "undefined") { const m = COMPANIONS.sagaStep(S, e.saga[0], e.saga[1]); if (m) out.push(m); }
+        if (e.xp && typeof G !== "undefined" && G.useSkill) G.useSkill(S, skName(e.xp[0]), e.xp[1]);
+        if (e.note) out.push(L(e.note));
+        if (e.fn) { const r = e.fn(S); if (typeof r === "string") out.push(r); }
+      } catch (err) { /* one bad effect never breaks the talk */ }
+    }
+    return out;
+  }
+
+  // ---- checks: a seeded d100
+  function chance(S, ch) {
+    const sk = skill(S, ch.skill || "Speech");
+    let bonus = 0;
+    if (ch.kind === "bribe") bonus += Math.min(15, Math.floor((S.gold || 0) / 200));
+    if (ch.kind === "intimidate" && (S.level || 1) >= 20) bonus += 5;
+    return Math.max(5, Math.min(95, Math.round(50 + sk - (ch.dc || 40) + bonus)));
+  }
+  function roll(S, sess, key) { return (hash(`${S?.id || S?.name || "hero"}|${sess.id}|${key}|${sess.n}`) % 100) + 1; }
+
+  // ---- sessions (pure: tests drive these without a page)
+  function start(S, id) {
+    const t = get(id); if (!t) return null;
+    const node = typeof t.start === "function" ? t.start(S) : t.start;
+    const sess = { id, node, n: 0, hist: [], last: null, ended: false };
+    enter(S, sess, node);
+    return sess;
+  }
+  function enter(S, sess, nodeId) {
+    const t = get(sess.id), n = t?.nodes?.[nodeId];
+    if (!n) { sess.ended = true; return; }
+    sess.node = nodeId;
+    const said = effects(S, n.do);
+    sess.hist.push({ who: "npc", text: fill(S, L(n.say)) });
+    for (const x of said) sess.hist.push({ who: "note", text: x });
+    sess.inter = interjections(S, t, n, sess);
+    for (const i of sess.inter) if (i.line) sess.hist.push({ who: "comp", name: i.who, text: i.line });
+  }
+  function interjections(S, t, n, sess) {
+    const out = [];
+    for (const fn of INTER) { try { for (const x of fn(S, t, n, sess) || []) if (x) out.push(x); } catch (e) { /* skip */ } }
+    return out.slice(0, 2);
+  }
+  function options(S, sess) {
+    const t = get(sess.id), n = t?.nodes?.[sess.node]; if (!n || sess.ended) return [];
+    const list = (n.opts || []).map((o, i) => ({ o, i })).filter(({ o }) => cond(S, o.if));
+    const extra = (sess.inter || []).filter((x) => x.opt).map((x, j) => ({ o: x.opt, i: 1000 + j, comp: x.who }));
+    return [...list, ...extra].map(({ o, i, comp }) => ({ i, text: fill(S, L(o.text)), check: o.check ? { ...o.check, pct: chance(S, o.check) } : null, end: !!o.end, comp: comp || null }));
+  }
+  function choose(S, sess, i) {
+    const t = get(sess.id), n = t?.nodes?.[sess.node]; if (!n || sess.ended) return null;
+    const o = i >= 1000 ? (sess.inter || []).filter((x) => x.opt)[i - 1000]?.opt : (n.opts || [])[i];
+    if (!o || !cond(S, o.if)) return null;
+    sess.n++;
+    sess.hist.push({ who: "hero", text: fill(S, L(o.text)) });
+    const res = { ok: true, roll: null };
+    const notes = effects(S, o.do);
+    let next = o.go;
+    if (o.check) {
+      const pct = chance(S, o.check), r = roll(S, sess, `${sess.node}#${i}`);
+      res.roll = { r, pct, ok: r <= pct, skill: o.check.skill || "Speech" };
+      res.ok = res.roll.ok;
+      notes.push(...effects(S, res.ok ? o.okDo : o.failDo));
+      next = (res.ok ? o.ok : o.fail) || o.go;
+      if (res.ok && typeof G !== "undefined" && G.useSkill) { try { G.useSkill(S, skName(o.check.skill), 2); } catch (e) { /* xp is a bonus */ } }
+      sess.hist.push({ who: "roll", text: `${T(o.check.skill || "Speech")} ${res.roll.r} / ${pct} — ${res.ok ? T("Success") : T("Failed")}`, ok: res.ok });
+    }
+    for (const x of notes) sess.hist.push({ who: "note", text: x });
+    sess.last = res;
+    if (o.end || !next) sess.ended = true; else enter(S, sess, next);
+    return res;
+  }
+
+  // ---- party: the leader speaks, the others watch (shared through the player card, no extra network)
+  function partyInfo() { try { const p = H.party && H.party(); const S = H.state && H.state(); return p && S ? { party: p, leader: p.leader === S.id } : null; } catch (e) { return null; } }
+  function shareState() {
+    if (!cur || cur.watch) return null;
+    const h = cur.sess.hist.slice(-4);
+    return { id: cur.sess.id, node: cur.sess.node, h: h.map((x) => [x.who, String(x.text).slice(0, 160)]), end: !!cur.sess.ended };
+  }
+  /* teammates' cards: if the leader is talking, show it read-only */
+  function watchCards(S, cards) {
+    if (typeof document === "undefined") return;
+    const pi = partyInfo(); if (!pi || pi.leader) return;
+    const lc = (cards || []).find((c) => c.id === pi.party.leader && c.dlg);
+    const el = document.getElementById("dlg2watch");
+    if (!lc || lc.dlg.end) { if (el) el.remove(); return; }
+    const t = get(lc.dlg.id);
+    const html = `<div class="dw-h">${esc(T("Your leader is talking"))}${t ? " · " + esc(L(t.who?.name)) : ""}</div>` +
+      lc.dlg.h.map(([w, x]) => `<div class="dw-l dw-${esc(w)}">${esc(x)}</div>`).join("");
+    if (el) el.innerHTML = html; else { const d = document.createElement("div"); d.id = "dlg2watch"; d.className = "dlg2watch"; d.innerHTML = html; document.body.appendChild(d); }
+  }
+
+  // ---- the screen (BG3 close-up + Skyrim topic list)
+  function portrait(kind, who) {
+    try { if (kind === "hero" && typeof AVATAR !== "undefined" && AVATAR.html) return AVATAR.html(H.state && H.state(), 96); } catch (e) { /* drawn */ }
+    try { if (who?.comp && typeof COMPANIONS !== "undefined") return COMPANIONS.portrait(who.comp, 96); } catch (e) { /* drawn */ }
+    try { if (who?.art && typeof NPCART !== "undefined") return NPCART.portrait(who.art, 96); } catch (e) { /* drawn */ }
+    const n = kind === "hero" ? (H.state && H.state()?.name) || "?" : L(who?.name) || "?";
+    return `<div class="dlg2-ph">${esc(n.charAt(0).toUpperCase())}</div>`;
+  }
+  function render() {
+    if (typeof document === "undefined" || !cur) return;
+    const S = cur.S, t = get(cur.sess.id), who = t.who || {};
+    let el = document.getElementById("dlg2");
+    if (!el) { el = document.createElement("div"); el.id = "dlg2"; el.className = "dlg2"; document.body.appendChild(el); el.addEventListener("click", onClick); }
+    const opts = cur.watch ? [] : options(S, cur.sess);
+    const hist = cur.sess.hist.slice(-6).map((x) => {
+      const nm = x.who === "npc" ? L(who.name) : x.who === "hero" ? S.name : x.who === "comp" ? x.name : "";
+      return `<div class="dl dl-${x.who}${x.ok === false ? " bad" : x.ok ? " good" : ""}">${nm ? `<b>${esc(nm)}</b> ` : ""}${esc(x.text)}</div>`;
+    }).join("");
+    const comp = S.follower && typeof COMPANIONS !== "undefined" && COMPANIONS.isComp(S.follower.id) ? `<div class="dlg2-comp">${COMPANIONS.portrait(S.follower.id, 56)}</div>` : "";
+    el.innerHTML = `<div class="dlg2-veil"></div>
+      <div class="dlg2-stage"><div class="dlg2-npc">${portrait("npc", who)}<div class="dlg2-nm">${esc(L(who.name))}${who.title ? `<small>${esc(L(who.title))}</small>` : ""}</div></div>
+        <div class="dlg2-hero">${portrait("hero")}${comp}</div></div>
+      <div class="dlg2-box"><div class="dlg2-hist">${hist}</div>
+        ${cur.rolling ? `<div class="dlg2-dice"><span>${cur.rolling}</span></div>` : ""}
+        <div class="dlg2-opts">${cur.watch ? `<div class="dl dl-note">${esc(T("Your leader does the talking."))}</div>` : opts.map((o) => `<button class="dlg2-o${o.comp ? " c" : ""}" data-o="${o.i}">${o.check ? `<span class="chk">[${esc(T(o.check.skill))} ${o.check.pct}%]</span> ` : ""}${esc(o.text)}</button>`).join("")}
+          ${cur.sess.ended || cur.watch || !opts.length ? `<button class="dlg2-o end" data-x="1">${esc(T("Leave"))}</button>` : ""}</div></div>`;
+  }
+  function onClick(ev) {
+    const b = ev.target.closest("button"); if (!b || !cur || cur.rolling) return;
+    if (b.dataset.x) { close(); return; }
+    const i = +b.dataset.o; const S = cur.S;
+    const o = options(S, cur.sess).find((x) => x.i === i); if (!o) return;
+    const finish = () => { cur.rolling = null; choose(S, cur.sess, i); try { H.save && H.save(); } catch (e) { /* saved later */ } render(); };
+    if (o.check && !reduced()) {   // a short dice roll so the check feels like one
+      let k = 0; cur.rolling = "…"; render();
+      const spin = () => { if (!cur) return; k++; cur.rolling = String(1 + ((k * 37) % 100)); render(); if (k < 8) setTimeout(spin, 55); else finish(); };
+      setTimeout(spin, 55);
+    } else finish();
+  }
+  const reduced = () => { try { return document.body.classList.contains("reduce-motion") || matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; } };
+  function open(S, id, o = {}) {
+    if (typeof CAMPAIGN2 !== "undefined" && !CAMPAIGN2.on(S) && !o.force) return "";
+    const t = get(id); if (!t || !S) return "";
+    const pi = partyInfo();
+    const watch = !!(t.party && pi && !pi.leader);
+    cur = { S, sess: watch ? { id, node: t.start, n: 0, hist: [{ who: "note", text: T("Your leader does the talking.") }], ended: false } : start(S, id), watch, onClose: o.onClose };
+    render();
+    return "open";
+  }
+  function close() {
+    if (!cur) return false;
+    const c = cur; cur = null;
+    if (typeof document !== "undefined") document.getElementById("dlg2")?.remove();
+    try { c.onClose && c.onClose(c.sess); } catch (e) { /* closed anyway */ }
+    try { H.save && H.save(); } catch (e) { /* later */ }
+    return true;
+  }
+  const isOpen = () => !!cur;
+  return { register, get, interject, hooks, cond, effects, chance, start, options, choose, open, close, isOpen, render, shareState, watchCards, L, TALKS };
+})();
+if (typeof module !== "undefined") module.exports = DIALOGUE2;
