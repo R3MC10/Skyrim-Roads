@@ -800,6 +800,7 @@
     if (typeof ONBOARD !== "undefined") ONBOARD.mount({ S: () => S, persist, toast, renderPanel, click: onPanelClick, party: () => party, invites: () => invites });   // first-time tips (onboard.js)
     if (typeof WORLDEV !== "undefined") WORLDEV.mount({ S: () => S, persist, toast, showFightResult, showMessage, openModal, closeModal, postNews, click: onPanelClick });   // world events (worldevents.js)
     if (typeof GATES !== "undefined") GATES.mount({ S: () => S, persist, toast, showMessage, openModal, closeModal, postNews, click: onPanelClick, party: () => party, enterDungeon: () => { selected = null; renderPicked(); dunNote = null; persist(true); renderDungeon(); } });   // demon gates (nc_gates.js; new campaign, hidden behind CAMPAIGN2)
+    if (typeof NCFAC2 !== "undefined") NCFAC2.mount({ S: () => S });   // faction tokens on the map (nc_fac_extra.js; new campaign, hidden)
     if (typeof NCREM !== "undefined") NCREM.mount({ S: () => S, persist, toast, showMessage, openModal, closeModal });   // the Remembering + legend picks (nc_remember.js, nc_legend.js; new campaign, hidden)
     if (typeof SIDEUI !== "undefined") SIDEUI.mount({ S: () => S, persist, toast, showMessage, openModal, closeModal, render: () => renderPanel(true), party: () => party, click: onPanelClick });   // pick a side: letters, recruiters, the Faction tab (sideui.js)
     if (typeof AFFL !== "undefined") AFFL.mount({ S: () => S, party: () => party, cardOf });   // afflictions: party mates (afflictions.js)
@@ -1147,7 +1148,7 @@
     near.sort((a, b) => a.d - b.d); unk.sort((a, b) => a.d - b.d);
     const qp = questPos(), qa = qp ? QUESTS.tracked(S) : null;
     const raid = WEVENTS.activeRaid();
-    HUD.compass({ pos, target, W, H, places: [...near.slice(0, 8), ...unk.slice(0, 3)],
+    HUD.compass({ pos, target, W, H, places: [...near.slice(0, 8), ...unk.slice(0, 3)], extra: typeof NCFAC2 !== "undefined" ? NCFAC2.compassExtra(S, pos) : [],
       players: others.filter((o) => !o.hiding && sameMap(o) && seesHero(o)).map((o) => ({ name: typeof GREET !== "undefined" ? GREET.label(S, o, party) : o.name, pos: otherPos(o) })).filter((o) => G.pxDist(pos, o.pos) < 220).slice(0, 8),
       quest: qp ? { pos: qp, name: qa ? QUESTS.target(qa.st) : "" } : null,
       raid: raid && WORLD.places[raid.town] ? { town: raid.town, pos: WORLD.places[raid.town] } : null,

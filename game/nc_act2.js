@@ -272,7 +272,7 @@
       { title: t("What the Burner Said", "Co powiedział palacz"),
         text: t("The Wardens have been questioning the burner from the Ratway at Fort Greymoor. Brenna says he's ready to talk.", "Strażnicy przesłuchują palacza ze Szczurzej Nory w Forcie Szara Przystań. Brenna mówi, że jest gotów mówić."),
         obj: { talk: "Fort Greymoor", label: t("Hear the burner out", "Wysłuchaj palacza"), dlg: "nc2_vigil", done: "nc2_vigil_named" },
-        reward: { gold: 500, items: ["tk_nc_gnawing_ring"], flags: ["nc_act2_done"], run: (S) => { NCSTORY.queueScene(S, "nc2_end"); return ""; } } },
+        reward: { gold: 500, items: ["tk_nc_gnawing_ring"], flags: ["nc_act2_done"], start: "nc_act3", run: (S) => { NCSTORY.queueScene(S, "nc2_end"); return ""; } } },
     ],
     done: (S) => (pl() ? "Koniec aktu II. Popielne Czuwanie otwiera wyrwy, a Torvar nosi ich pierścień." : "End of Act II. The Ash Vigil opens the gates, and Torvar wears their ring."),
   });
