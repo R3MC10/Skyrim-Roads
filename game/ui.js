@@ -2861,7 +2861,8 @@
   function onChat(docs) {
     chatRaw = docs;
     const mixed = typeof FAKECHAT !== "undefined" && typeof FAKEPLAY !== "undefined" && S ? fpSafe(() => { const t = G.now(), rc = FAKEPLAY.realOnline(realOthers, t);   // [fakeplay] the travellers' world chat
-      return FAKECHAT.mix(docs, FAKEPLAY.online(t, rc), t, typeof I18N !== "undefined" ? I18N.lang() : "en", (tt) => FAKEPLAY.online(tt, rc)); }, docs) : docs;
+      const at = (tt) => FAKEPLAY.online(tt, rc); at.key = rc;   // [perf] key: past chat lines are kept per real-player count
+      return FAKECHAT.mix(docs, FAKEPLAY.online(t, rc), t, typeof I18N !== "undefined" ? I18N.lang() : "en", at); }, docs) : docs;
     chatDocs = mixed.filter(chatOk).sort((a, b) => a.t - b.t);
     for (const d of chatDocs) {
       if (chatSeenIds.has(d.id)) continue;

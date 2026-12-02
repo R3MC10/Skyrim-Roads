@@ -16,7 +16,7 @@ OUT = sys.argv[2] if len(sys.argv) > 2 else None
 RATE = float(os.environ.get("PERF_RATE", "4")); DPR = float(os.environ.get("PERF_DPR", "2"))
 VW, VH = (412, 915) if DPR >= 3 else (360, 800)
 SECS = float(os.environ.get("PERF_SECS", "4"))
-URL = f"http://localhost:{PORT}/index.html?net=bc&notut&p=perfprobe"
+URL = f"http://localhost:{PORT}/index.html?net=bc&notut&p=perfprobe" + ("&nc2=1" if os.environ.get("NC2") == "1" else "")
 PROBE = PINIT + r"""
 (() => {
   const C = window.__pc = { reset() { for (const k of Object.keys(this)) if (typeof this[k] !== 'function') delete this[k]; this.html = {}; this.durl = {}; this.di = 0; this.dipx = 0; this.dibig = {}; },

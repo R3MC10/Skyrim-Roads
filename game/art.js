@@ -78,7 +78,8 @@ const ART = (() => {
   let boxPx = 0, boxAt = -1e9, boxW = 0;
   function screenPx() {
     const t = typeof performance !== "undefined" ? performance.now() : Date.now();
-    if (boxPx && innerWidth === boxW && t - boxAt < 2000) return boxPx;
+    if (boxPx && innerWidth === boxW && t - boxAt < 15000) return boxPx;   // [perf] a resize clears it at once (below); the rest of the time 15 s is plenty
+    if (!screenPx.hooked && typeof addEventListener === "function") { screenPx.hooked = true; addEventListener("resize", () => { boxPx = 0; }, { passive: true }); }
     const z = parseFloat(getComputedStyle(document.documentElement).zoom) || 1, d = (typeof devicePixelRatio !== "undefined" && devicePixelRatio) || 1;
     const side = innerWidth >= 1100 ? document.getElementById("side") : null, sw = side ? side.getBoundingClientRect().width : 0;
     const box = innerWidth >= 1100 ? Math.max(sw, Math.min(innerWidth * 0.5, 980) * z) : Math.min(innerWidth, 640) * z;   // screen px the picture may fill

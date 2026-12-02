@@ -81,9 +81,22 @@ var FAKECHAT = (() => {
     return humanize(fill(tpl, v, lang), U(f.id, "typo", slot));
   }
   /* online: [{ f, card }] of travellers on right now (same list on every phone) */
+  /* [perf] a slot's line never changes once its minute has passed (same seed, same people on): kept, so the 3-hour
+     window isn't worked out again every 20 s. The key includes how many real players are on (onlineAt.key). */
+  const slotMemo = new Map();
   function lines(online, from, to, lang = "en", onlineAt) {
-    const out = [];
+    const out = [], mk = onlineAt && onlineAt.key != null ? `|${lang}|${onlineAt.key}` : null;
     for (let s = Math.floor(from / SLOT); s <= Math.floor(to / SLOT); s++) {
+      if (mk) {
+        const k = s + mk;
+        if (slotMemo.has(k)) { const d = slotMemo.get(k); if (d && d.t >= from && d.t <= to) out.push(d); continue; }
+        const t = s * SLOT + Math.floor(B().U("chat-off", s) * SLOT * 0.8);
+        if (t > to) continue;   // not typed yet: work it out when its time comes
+        const one = lines(online, s * SLOT, (s + 1) * SLOT - 1, lang, (tt) => onlineAt(tt))[0] || null;
+        if (slotMemo.size > 2000) slotMemo.clear();
+        slotMemo.set(k, one); if (one && one.t >= from) out.push(one);
+        continue;
+      }
       const t = s * SLOT + Math.floor(B().U("chat-off", s) * SLOT * 0.8);
       if (t > to || t < from) continue;
       const who = onlineAt ? onlineAt(t) : online;
