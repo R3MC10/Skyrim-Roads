@@ -309,7 +309,7 @@ const FERRAND = (() => {
   const ico = (item, r) => (typeof ICONART !== "undefined" ? ICONART.item(item, 24, r) : "");
   function rowHTML(r, sel, op, esc, extra = "") {
     const it = itemOf(r), w = (it?.weight || 0) * r.qty;
-    return `<div class="fe-row ${sel ? "sel" : ""}"><button class="sky-row fe-pick" data-act="fol2" data-op="${op}" data-id="${r.id}" aria-pressed="${sel}"><span class="nm">${sel ? "☑ " : "☐ "}${ico(r.item, r)}${esc(iname(r))}${r.qty > 1 ? ` <i>(${r.qty})</i>` : ""}${r.stolen ? ' <i class="stolen">stolen</i>' : ""}<small>${fmtW(w)} wt · ${it?.value || 0} gold each${extra}</small></span></button>${r.qty > 1 ? `<button class="btn sm fe-one" data-act="fol2" data-op="${op === "fesel" ? "feone" : "feone"}" data-side="${ui.side}" data-id="${r.id}">1</button>` : ""}</div>`;
+    return `<div class="fe-row ${sel ? "sel" : ""}"><button class="sky-row fe-pick" data-act="fol2" data-op="${op}" data-id="${r.id}" aria-pressed="${sel}"><span class="nm">${sel ? "\uE120 " : "☐ "}${ico(r.item, r)}${esc(iname(r))}${r.qty > 1 ? ` <i>(${r.qty})</i>` : ""}${r.stolen ? ' <i class="stolen">stolen</i>' : ""}<small>${fmtW(w)} wt · ${it?.value || 0} gold each${extra}</small></span></button>${r.qty > 1 ? `<button class="btn sm fe-one" data-act="fol2" data-op="${op === "fesel" ? "feone" : "feone"}" data-side="${ui.side}" data-id="${r.id}">1</button>` : ""}</div>`;
   }
   function bagView(s, f, esc) {
     const mine = ui.side === "yours";

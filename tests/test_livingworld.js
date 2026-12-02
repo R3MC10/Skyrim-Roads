@@ -8,7 +8,7 @@ let FAKE = Date.now();
 class FakeDate extends Date { static now() { return FAKE; } }
 const c = { console, Math, Date: FakeDate, JSON, Float64Array, Float32Array, Uint8Array, Int32Array, Uint16Array, Int16Array, Object, Array, Set, Map, Proxy, Number, String, URLSearchParams, setNow: (ms) => { FAKE = ms; } };
 vm.createContext(c);
-for (const f of ["data.js", "world.js", "terrain.js", "formulas.js", "perks.js", "perkfx.js", "powers.js", "engine.js", "events.js", "dungeons.js", "towns.js", "wevents.js", "enchanting.js", "quests.js", "guilds.js", "immerse.js", "rumours.js", "livingworld.js", "i18n_story.js", "i18n_living.js", "i18n_bonds.js", "i18n.js"])
+for (const f of ["data.js", "world.js", "terrain.js", "formulas.js", "perks.js", "perkfx.js", "powers.js", "engine.js", "events.js", "dungeons.js", "towns.js", "wevents.js", "enchanting.js", "quests.js", "guilds.js", "immerse.js", "rumours.js", "livingworld.js", "i18n_story.js", "i18n_living.js", "i18n_bonds.js", "i18n_glossary.js", "i18n.js", "i18n_names_items.js", "i18n_names_places.js"])
   vm.runInContext(fs.readFileSync(W + f, "utf8").replace(/^const (\w+) =/m, "var $1 ="), c);
 vm.runInContext(`
 let n = 0; const ok = (cnd, m) => { n++; if (!cnd) throw new Error("FAIL " + m); };
@@ -161,7 +161,7 @@ atHour(19);
   s.level = 40; s.hpBonus = 6000; G.setHealth(s, G.maxHealth(s));
   const g1 = s.gold, a = LIVING.act(s, x.id);
   ok(!a.err && (a.died || (s.gold > g1 && x.st === "done" && LIVING.st(s).deeds.some((d) => d.k === "event"))), "dealt with it: " + (a.text || a.err));
-  ok(LIVING.act(s, x.id).err, "only once");
+  ok(a.died || LIVING.act(s, x.id).err, "only once (a hero knocked down may try again)");
   // live events go after two days
   const y = LIVING.st(s).wh.find((w) => w.st === "live"); if (y) { later(LIVING.LIVE_H + 1); LIVING.advance(s); ok(y.st === "gone", "moved on"); }
 }
@@ -320,12 +320,12 @@ atHour(19);
   ok(I18N.tr("Whispers of things to come") === "Szepty o tym, co nadejdzie", "heading");
   ok(I18N.tr("Make amends · 64") === "Zadośćuczyń · 64", "button with a price");
   ok(I18N.tr("Doors in Whiterun") === "Drzwi w Białej Grani", "doors heading");
-  ok(/^Smok znad Riverwood/.test(I18N.tr("The dragon over Riverwood flew on north. Nobody's seen it since.")), "a whisper that came to nothing");
+  ok(/^Smok znad (Riverwood|Rzecznej Puszczy)/.test(I18N.tr("The dragon over Riverwood flew on north. Nobody's seen it since.")), "a whisper that came to nothing");
   ok(/^Stali bywalcy nachylają się: „Pasterze widzieli smoka/.test(I18N.tr("The regulars lean in: “Shepherds saw a dragon circling over Riverwood. Round and round, like it's looking for somewhere to land.” Give it about 9 h and see.")), "a whisper, quoted");
   ok(I18N.tr("2 days 3 h ago") === "2 dni 3 h temu" && I18N.tr("5 h ago") === "5 h temu", "time ago");
   ok(I18N.tr("Mikael the bard") === "Mikael, bard" && I18N.tr("The trader is asleep.") === "Kupiec śpi.", "townsfolk");
   ok(I18N.tr("guarded 2 caravans · 1 dragon slain here") === "ochronione karawany: 2 · smoki zabite tutaj: 1", "deeds list");
-  ok(I18N.tr("Lydia dealt with a dragon's roost at Riverwood.") === "Lydia zajął się smoczym gniazdem w Riverwood.", "news with a title inside");
+  ok(I18N.tr("Lydia dealt with a dragon's roost at Riverwood.") === "Lydia zajął się smoczym gniazdem w Rzecznej Puszczy.", "news with a title inside");
 }
 console.log("livingworld ok · " + n + " checks");
 `, c);

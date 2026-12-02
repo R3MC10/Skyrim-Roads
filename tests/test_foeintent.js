@@ -129,13 +129,19 @@ if (!process.env.SIMONLY) {
     }
     if (r.turn === "wait") {
       f.foeTgts = [{ k: FI.keyOf(B), n: "Beta", kind: "player" }, { k: "host", n: "Alfa", kind: "you" }];
+      const forced = f.foeTgts.map((t) => ({ ...t })), plan0 = FI.plan; FI.plan = () => forced.map((t) => ({ ...t }));   // a re-plan (fightread.js preplan) rolls targets again: keep the forced ones
+      if (ss._pre) ss._pre.tgts = f.foeTgts.map((t) => ({ ...t }));   // the round's rolled targets are cached (fightread.js): force them there too
       const d = { id: "fid1", owner: "p1", ...TB.fightState(ss) };
       const s2 = fresh("mage", 20); s2.id = "p2"; s2.name = "Beta";
       const m = SHAREDFIGHT.build(s2, d, () => {});
       OK(Array.isArray(m.f.foeTgts) && m.f.foeTgts.map((x) => x.k).join() === f.foeTgts.map((x) => x.k).join(), "Beta's phone has the same targets: " + JSON.stringify(m.f.foeTgts));
       const mi = FIGHTREAD.intents(m), hi = FIGHTREAD.intents(ss);
-      OK(!mi[0]?.tgt || (mi[0].tgt.label === "you" && mi[0].tgt.me), "on Beta's phone the blow at Beta reads '→ you'");
-      OK(!hi[0]?.tgt || (hi[0].tgt.label === "Beta" && !hi[0].tgt.me), "on Alfa's phone it reads '→ Beta': " + JSON.stringify(hi[0]));
+      // with foes-at-once the first plate may be any foe of the group: compare the same intent on both phones
+      const pairs = mi.map((a, i) => [a, hi[i]]).filter(([a, b]) => a?.tgt && b?.tgt);
+      OK(pairs.every(([a, b]) => a.tgt.k === b.tgt.k), "both phones show the same target for every move: " + JSON.stringify(pairs.map(([a, b]) => [a.label, a.tgt.k, b.tgt.k, b.tgt.why || ""])));
+      const atB = pairs.find(([a]) => a.tgt.k === FI.keyOf(B));
+      OK(!atB || (atB[0].tgt.label === "you" && atB[0].tgt.me && atB[1].tgt.label === "Beta" && !atB[1].tgt.me), "a blow at Beta reads '→ you' on Beta's phone and '→ Beta' on Alfa's");
+      FI.plan = plan0;
       OK(!mi[1]?.tgt || mi[1].tgt.label === "Alfa", "and the blow at Alfa reads '→ Alfa' on Beta's phone");
       OK(FI.refresh(m) === false && m.f.foeTgts[0].k === FI.keyOf(B), "a teammate's phone never re-rolls targets");
     } else OK(false, "the party fight reached Beta's turn"); }

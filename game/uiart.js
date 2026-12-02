@@ -317,7 +317,7 @@ const UIART = (() => {
   };
   // ---- public: <img> HTML, cached per style
   const box = (size, key, draw, alt = "", cls = "uico") => ART.html(size, size, (g, H, w) => { g.scale(w / 40, w / 40); draw(g, H); }, { key, cls: "ico " + cls, alt });
-  if (typeof QUESTS !== "undefined") for (const [id, d] of Object.entries(QUESTS.L)) if (!QUEST[id] && d.emblem) QUEST[id] = d.emblem;   // emblems drawn by the quest modules (civilwar.js, daedric.js)
+  if (typeof QUESTS !== "undefined") for (const [id, d] of Object.entries(QUESTS.L)) if (!QUEST[id] && (d.emblem || QUEST[d.icon])) QUEST[id] = d.emblem || QUEST[d.icon];   // or the emblem of the line it belongs to (icon: "main" → the escape intro)   // emblems drawn by the quest modules (civilwar.js, daedric.js)
   if (!QUEST.opening) QUEST.opening = QUEST.main;   // "Before the Storm" (first30.js) leads into the main quest: same dragon
   return {
     LEVELS, SCHOOL, GROUP, SKILL, CONST, QUEST, ACH, GUIDE,

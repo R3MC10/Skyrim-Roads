@@ -61,14 +61,15 @@ for (const L of [1, 3, 4, 5]) for (const base of dun) {
   ok(P(nm) != null, "Polish for a deeper-level boss: " + nm);
 }
 // the fight log with them
-for (const [en, re] of [["Imperial escort hits 12", /^Cesarska eskorta trafia: 12$/], ["Flame atronach misses", /^Ognisty atronach: pudło$/], ["Bandit chief is staggered", /^Herszt bandytów traci równowagę$/]])
-  ok(re.test(P(en) || ""), `fight log in Polish: ${en} → ${P(en)}`);
+// (the fight-log wording itself belongs to i18n_fightlog.js and may change; here: the foe name is Polish and nothing stays English)
+for (const [en, re] of [["Imperial escort hits 12", /^Cesarska eskorta \S.*12/], ["Flame atronach misses", /^Ognisty atronach\b(?!.*misses)/], ["Bandit chief is staggered", /^Herszt bandytów\b(?!.*staggered)/]])
+  ok(re.test(P(en) || "") && P(en) !== en, `fight log in Polish: ${en} → ${P(en)}`);
 // dungeon screens, fight log endings and road lines from the batch-4 sweep
 const ICN = " ";
 for (const [en, re] of [["The draugr falls.", /^Draugr pada\.$/], ["Room 1 of 6", /^Komnata 1 z 6$/], ["Battle Cry: the Bandit chief flees in terror", /Herszt bandytów ucieka/],
   [ICN + "you burn for 4", /płoniesz: 4$/], [ICN + "the draugr burns for 4", /Draugr płonie: 4$/], ["Draugr hits 14 (power attack) (critical)", /\(potężny atak\) \(krytyczne\)$/],
   ["He wolfs it down, then trots off and comes back with a muddy purse: 12 gold. Good dog.", /^Pożera .*12 złota\. Dobry pies\.$/],
-  ["Beside a cold campfire lies a waterlogged book: \"The Black Arrow\".", /^Obok zimnego ogniska .*„The Black Arrow”\.$/], ["\"No.\" It lunges.", /^„Nie\.” Rzuca się/]])
+  ["Beside a cold campfire lies a waterlogged book: \"The Black Arrow\".", /^Obok zimnego ogniska .*„(The Black Arrow|Czarna strzała)”\.$/], ["\"No.\" It lunges.", /^„Nie\.” Rzuca się/]])
   ok(re.test(P(en) || ""), `dungeon / road line in Polish: ${en} → ${P(en)}`);
 const lockLines = [0, 1, 2, 3, 4].map((t) => vm.runInContext(`lockLooks(${t})`, g));
 ok(lockLines.every((x) => typeof x === "string" && !/looks (novice|apprentice|adept|expert|master)\b/.test(x)), "lock lines read naturally: " + lockLines.join(" | "));

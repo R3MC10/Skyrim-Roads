@@ -19,7 +19,7 @@ async def run(b, w, h, phone, bad):
     tag = f"[{'phone' if phone else 'pc'} {w}x{h}]"
     name = "phone" if phone else "pc"
     ok = lambda c, m: (print(("ok   " if c else "FAIL ") + tag + " " + m), None if c else bad.append(tag + " " + m))
-    ctx = await b.new_context(viewport={"width": w, "height": h}, has_touch=phone, is_mobile=phone)
+    ctx = await b.new_context(viewport={"width": w, "height": h}, has_touch=phone, is_mobile=phone); await ctx.add_init_script("try{localStorage.setItem('rotn_showall','1')}catch(e){}")   # new heroes start with gathering locked (featlock.js); this test needs it open
     pg = await ctx.new_page(); errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
     for _ in range(3):   # a busy local server sometimes drops a script: load again
         errs.clear(); await pg.goto(f"http://localhost:{PORT}/index.html?net=bc&notut&assets&p=hv{w}"); await pg.wait_for_timeout(2000)
@@ -83,7 +83,7 @@ async def polish(b, w, h, phone, bad):
     """In Polish the Gathering card and the road prompt read in Polish (distance, weight, how to pick)."""
     tag = f"[pl {'phone' if phone else 'pc'}]"
     ok = lambda c, m: (print(("ok   " if c else "FAIL ") + tag + " " + m), None if c else bad.append(tag + " " + m))
-    ctx = await b.new_context(viewport={"width": w, "height": h}, has_touch=phone, is_mobile=phone, locale="pl-PL")
+    ctx = await b.new_context(viewport={"width": w, "height": h}, has_touch=phone, is_mobile=phone, locale="pl-PL"); await ctx.add_init_script("try{localStorage.setItem('rotn_showall','1')}catch(e){}")   # new heroes start with gathering locked (featlock.js); this test needs it open
     pg = await ctx.new_page(); errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
     for _ in range(3):
         errs.clear(); await pg.goto(f"http://localhost:{PORT}/index.html?net=bc&notut&p=hvpl{w}"); await pg.wait_for_timeout(2000)

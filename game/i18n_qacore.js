@@ -343,7 +343,7 @@ const I18N_QACORE = (() => {
   }
   const T = (x) => { if (typeof I18N === "undefined" || !x) return x; const r = I18N.tr(x); return r == null ? x : r; };
   I18N_EXTRA.pat.push(
-    [/^You set off (for|into) (.+)\. About (.+)\.$/, (m) => `Wyruszasz ${m[1] === "into" ? "w" : "do"} ${m[2]}. Około ${m[3]}.`],
+    [/^You set off (for|into) (.+)\. About (.+)\.$/, (m) => { const C = typeof I18N !== "undefined" && I18N.CASES && I18N.CASES[m[2]], into = m[1] === "into"; return `Wyruszasz ${into ? "w" : "do"} ${C ? C[into ? 3 : 1] || C[0] : m[2]}. Około ${m[3]}.`; }],   // the place in its case: "do Białej Grani"
     [/^(.+) \(level (\d+)\) and everything they carry will be gone for good\. Other players' worlds aren't affected\.$/, (m) => `${m[1]} (poziom ${m[2]}) i wszystko, co ta postać niesie, zniknie na zawsze. Światy innych graczy się nie zmienią.`],
     [/^(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{4})$/, (m) => `${m[1]} ${{ Jan: "sty", Feb: "lut", Mar: "mar", Apr: "kwi", May: "maj", Jun: "cze", Jul: "lip", Aug: "sie", Sep: "wrz", Oct: "paź", Nov: "lis", Dec: "gru" }[m[2]]} ${m[3]}`],
     [/^needs (.+?) (\d+)(?: and (.+))?$/, (m) => `wymaga: ${T(m[1])} ${m[2]}${m[3] ? ` i ${T(m[3])}` : ""}`],

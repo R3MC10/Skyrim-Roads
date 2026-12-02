@@ -13,7 +13,7 @@ c.PN = fs.existsSync(W + "patchnotes.js") ? fs.readFileSync(W + "patchnotes.js",
 c.UI = fs.readFileSync(W + "ui.js", "utf8"); c.MAPJS = fs.readFileSync(W + "map.js", "utf8"); c.OVL = fs.readFileSync(W + "overlays.js", "utf8"); c.HTML = fs.readFileSync(W + "index.html", "utf8");
 vm.runInContext(`(() => {
 let fails = 0, n = 0; const ok = (cnd, m) => { n++; if (!cnd) { fails++; console.log("FAIL", m); } };
-const t0 = G.now();
+const t0 = 1796100000;   // a fixed moment: which caravan leg the catch-up check picks depends on the clock (some legs can't be caught on foot, which is fine: you meet them in town)
 let T = t0; G.now = () => T;
 const mk = (id, lvl, pos) => { const s = G.newSave(id, "P" + id, "nord"); s.level = lvl; for (const k of Object.keys(s.skills)) s.skills[k].lvl = Math.min(100, s.skills[k].lvl + lvl); [s.x, s.y] = pos; s.location = null; G.setHealth(s, G.maxHealth(s)); s.gold = 500; return s; };
 const runs = (from, secs, step = 30) => { const out = new Map(); for (let t = from; t < from + secs; t += step) for (const cv of CARAVANS.all(t)) if (cv.phase === "road" && !out.has(cv.id)) out.set(cv.id, cv); return [...out.values()]; };

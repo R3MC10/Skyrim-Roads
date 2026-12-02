@@ -75,7 +75,10 @@ const foesIn = (ord) => ord.filter((o) => o.side === "foe");
     const ss = g2.ss; ss.begin();
     let k = 0; while (!ss.done && ss.round < 3 && k++ < 100) { const r = ss.advance(); if (r && r.turn === "me") ss.act("end"); }
     const per = {}; for (const e of ss.ev) if (e.kind === "round") per[e.round] = e.order.filter((o) => /^foe/.test(o.id)).map((o) => o.fi);
-    ok(Object.values(per).every((l) => new Set(l).size === Math.min(2, l.length) && l.length >= 2 || l.length === 1), "both foes have turns every round (" + JSON.stringify(per) + ")");
+    // while both stand, both get a turn every round; once one falls, only the other is left (and may get both of the group's moves)
+    const rounds = Object.keys(per).map(Number).sort((a, b) => a - b).map((r) => new Set(per[r]).size);
+    const firstSolo = rounds.findIndex((n) => n < 2);
+    ok(rounds.length && rounds[0] === 2 && (firstSolo < 0 || rounds.slice(firstSolo).every((n) => n === 1)), "both foes have turns every round while both stand (" + JSON.stringify(per) + ")");
     ok(!ss.ev.some((e) => /steps in!|more behind it/.test(e.text)), "nobody 'steps in': both were there from the start");
     ok(TB.fightState(ss).left === FF.alive(ss).length, "the watch view says how many stand (no counter)");
   }

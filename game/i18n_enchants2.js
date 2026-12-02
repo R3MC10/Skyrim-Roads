@@ -38,7 +38,7 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
 
   // what each effect does: one sentence each, {m} is the number
   const PATS = [
-    ["{m} shock damage on a hit, then the bolt jumps back for half that, and 30% of the time jumps once more.", "{m} obrażeń od porażenia przy trafieniu, potem piorun przeskakuje z powrotem za połowę tego, a w 30% przypadków skacze jeszcze raz."],
+    ["{m} shock damage on a hit, then the bolt jumps back for a quarter of that, and 30% of the time jumps once more.", "{m} obrażeń od porażenia przy trafieniu, potem piorun przeskakuje z powrotem za ćwierć tego, a w 30% przypadków skacze jeszcze raz."],
     ["Critical hits heal you for {m}% of the blow, other hits for a quarter of that.", "Trafienia krytyczne leczą cię o {m}% ciosu, pozostałe trafienia o ćwierć tego."],
     ["The blade also finds a critical 10% of the time by itself.", "Ostrze samo trafia krytycznie w 10% przypadków."],
     ["{m} frost damage on a hit.", "{m} obrażeń od mrozu przy trafieniu."],

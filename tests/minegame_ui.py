@@ -12,7 +12,7 @@ async def main():
     os.makedirs(OUT, exist_ok=True)
     async with async_playwright() as p:
         b = await p.chromium.launch(args=["--no-sandbox"])
-        ctx = await b.new_context(viewport={"width": 412, "height": 915}, device_scale_factor=2, has_touch=True)
+        ctx = await b.new_context(viewport={"width": 412, "height": 915}, device_scale_factor=2, has_touch=True); await ctx.add_init_script("try{localStorage.setItem('rotn_showall','1')}catch(e){}")   # new heroes start with gathering locked (featlock.js); this test needs it open
         errs = []
         pg = await ctx.new_page(); pg.on("pageerror", lambda e: errs.append(str(e)))
         await pg.goto(f"http://localhost:{PORT}/index.html?net=bc&notut&minegame&p=mine1"); await pg.wait_for_timeout(1800)

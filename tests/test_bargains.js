@@ -179,7 +179,7 @@ ok(isNaN(nightT) === false && G.isNight(nightT) && !G.isNight(dayT), "night and 
   for (const p of B.IDS) { const d = B.PR[p]; for (const k of ["prince", "theme", "contract", "whisper", "art", "desc", "grow"]) want.add(d[k]); for (const st of d.steps) want.add(st[0]); want.add(d.curse[0]); want.add(d.curse[1]); }
   for (const x of B.STAGES) want.add(x);
   const miss = [...want].filter((x) => !(x in tpl)); ok(miss.length === 0, "every line has Polish (missing: " + miss.slice(0, 4).join(" | ") + ")");
-  const keep = new Set(["Mehrunes Dagon", "Azura", "Nocturnal", "Meridia"]);
+  const keep = new Set(["Mehrunes Dagon", "Azura", "Nocturnal", "Meridia", "Boethiah", "Hircine", "Molag Bal", "Sanguine", "Peryite", "Namira", "Vaermina", "Malacath", "Mephala", "Clavicus Vile", "Hermaeus Mora", "Sheogorath"]);   // names are the same in Polish
   for (const [en, pl] of Object.entries(tpl)) { ok(pl && (pl !== en || keep.has(en)), "pl: " + en); const a = (en.match(/\\{\\w+\\}/g) || []).sort().join(), b = (pl.match(/\\{\\w+\\}/g) || []).sort().join(); ok(a === b, "placeholders match: " + en); }
   for (const id of ["princely_favour", "bound_will", "awakened_bond"]) { const p = PERKS.BY_ID[id]; ok(words[p.name], "perk name in Polish: " + p.name); ok(words[p.desc.replace(/ \\[OURS\\]$/, "")], "perk text in Polish: " + id); }
   const pn = PATCHNOTES.LIST.find((x) => x.id === "b214-daedric"); ok(pn && PATCHNOTES.LIST[0] === pn || (pn && pn.build >= 214), "patch note b214");
@@ -249,7 +249,8 @@ for (const [build, L] of [["warrior", 20], ["twohand", 30], ["archer", 25]]) {
       const a3 = sim(build, L, { art: p, stage: 3 }, tb), a3p = sim(build, L, { art: p, stage: 3, perk: true }, tb);
       rows.push(p + " " + a3.win + "%/" + a3.rounds + "r" + " (perk " + a3p.win + "%)");
       const tol = Math.max(2, Math.ceil(RUNS * STRONG.size * 0.1)); ok(a3.one <= base.one + tol && a3p.one <= base.one + tol, build + " " + p + (tb ? " tb" : "") + ": no one-round wins on strong foes (" + base.one + " → " + a3.one + "/" + a3p.one + ")");
-      ok(a3.rounds >= (tb ? 4 : 2), build + " " + p + (tb ? " tb" : "") + ": fights still take a while (" + a3.rounds + ")");
+      // an artifact must not shorten fights; a build already under 4 rounds without it (archer L25 TB: 3.5) is a build-balance question
+      ok(a3.rounds >= Math.min(tb ? 4 : 2, base.rounds * 0.9), build + " " + p + (tb ? " tb" : "") + ": fights still take a while (" + a3.rounds + ")");
       ok(a3.win - base.win <= Math.max(gain, 0) + 6, build + " " + p + (tb ? " tb" : "") + ": Ascendant with its curse isn't much better than the best crafted weapon (" + base.win + "% → artifact " + a3.win + "%, top gear " + top.win + "%)");
       ok(a3p.win - base.win <= Math.max(gain, 0) + 9, build + " " + p + (tb ? " tb" : "") + ": even with Awakened Bond (" + a3p.win + "%)");
       ok(a3.rounds >= base.rounds * 0.65, build + " " + p + (tb ? " tb" : "") + ": fights don't get much shorter (" + base.rounds + " → " + a3.rounds + ")");

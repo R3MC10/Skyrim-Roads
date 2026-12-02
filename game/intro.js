@@ -82,7 +82,7 @@ const INTRO = (() => {
   ];
 
   // ------------------------------------------------------------------ quest in the Journal
-  const QLINE = { name: "Unbound", giver: "Torvar, Helgen", icon: "main", stages: BEATS.slice(0, -1).map((b, i) => ({ title: b.title, text: b.goal, obj: { test: (s) => !!s.intro && (s.intro.done || s.intro.beat > i) } })) };
+  const QLINE = { name: "Unbound", giver: "Torvar, Helgen", icon: "main", story: "dragonAttack", stages: BEATS.slice(0, -1).map((b, i) => ({ title: b.title, text: b.goal, obj: { test: (s) => !!s.intro && (s.intro.done || s.intro.beat > i) } })) };
   QLINE.stages.push({ title: "Daylight", text: "Step out of Helgen keep.", obj: { test: (s) => !!(s.intro && s.intro.done) } });
   try { if (typeof QUESTS !== "undefined") { QUESTS.L[QID] = QLINE; QUESTS.REC[QID] = QLINE.stages.map(() => 1); } } catch { /* ok */ }
 

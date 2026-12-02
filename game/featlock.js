@@ -15,7 +15,7 @@
         FEATLOCK.sync(S) · FEATLOCK.apply(S) · FEATLOCK.FEATS · FEATLOCK.showAll() / setShowAll(on, S)
    Menus (menus.js, the menus redesign) ask FEATLOCK.isOpen / UNLOCKS.tab; the tab bar and buttons are hidden by body classes. */
 const FEATLOCK = (() => {
-  const DOM = typeof document !== "undefined" && typeof document.createElement === "function";
+  const DOM = typeof document !== "undefined" && typeof document.createElement === "function" && typeof document.addEventListener === "function";
   const KEY = "rotn_showall";
   const lv = (s) => Math.max(1, Math.floor(+(s && s.level) || 1));
   const stageOf = (s, id) => { const v = s && s.quests && s.quests[id]; return !v ? -1 : v.done ? 99 : +v.stage || 0; };

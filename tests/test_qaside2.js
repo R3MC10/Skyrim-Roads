@@ -14,7 +14,7 @@ ok(end > 0 && files.indexOf("i18n_qaside2.js") > 0 && files.indexOf("i18n_qaside
 const c = { console, localStorage: { getItem: () => JSON.stringify({ lang: "pl" }), setItem() {} }, navigator: { language: "pl" } };
 c.window = c; c.globalThis = c;
 vm.createContext(c);
-for (const f of files.slice(0, end + 1).filter((f) => /^i18n/.test(f)))
+for (const f of files.filter((f) => /^i18n/.test(f)))   // all of them: the name files (i18n_names_*.js) load after i18n.js
   vm.runInContext(fs.readFileSync(path.join(W, f), "utf8").replace(/^const (\w+) =/m, "var $1 ="), c, { filename: f });
 const tr = (x) => c.I18N.tr(x);
 const want = {
@@ -24,7 +24,7 @@ const want = {
   "Make as many as you can (10)": /ile się da \(10\)/,
   "Can make now": /Do zrobienia/,
   "You make an Iron Dagger from 1 Iron Ingot, 1 Leather Strips. Masterful work! +1 damage.": /Wykuwasz: Iron Dagger.*Mistrzowska.*obrażeń/,
-  "You smelt 2 Iron Ore into 1 Iron Ingot.": /Przetapiasz 2 Iron Ore na 1 Iron Ingot/,
+  "You smelt 2 Iron Ore into 1 Iron Ingot.": /Przetapiasz 2 (Iron Ore|[Rr]ud[ayi] żelaza) na 1 (Iron Ingot|[Ss]ztab[ayi] żelaza)/,
   // forge levels are "+1".."+6" now (rarity owns Fine / Epic / Legendary)
   "→ +1 (+1 damage) · uses 1 Iron Ingot (you have 4)": /^→ \+1 \(\+1 obrażeń\).*masz 4/,
   "Your Smithing (100) can't improve it past +6.": /Kowalstwo \(100\).*\+6/, "Iron Sword is now +2": /^Iron Sword: teraz \+2$/,
@@ -38,7 +38,7 @@ const want = {
   "○ Mead Hall · 15,000": /Miodosytnia · 15,000/, "Shared chest": /Wspólna skrzynia/, "Rent a room": /Wynajmij/, "Write": /Napisz/,
   "Other players who own Breezehome in their own world. Drop in to see their trophies, or leave a gift.": /^Inni gracze.*Breezehome/,
   "Nobody else has a house here yet.": /^Nikt/, "Falkreath · on now · ends in 1d 13h": /^Falkreath · trwa · koniec za 1d 13h$/,
-  "Great Hunt is on in Falkreath. Ends in 1d 13h.": /trwa teraz \(Falkreath\)/, "40% there": /^40% /, "Type a name": /Wpisz/,
+  "Great Hunt is on in Falkreath. Ends in 1d 13h.": /trwa teraz \((Falkreath|Falkret)\)/, "40% there": /^40% /, "Type a name": /Wpisz/,
 };
 for (const [en, re] of Object.entries(want)) { const r = tr(en); ok(r && r !== en && re.test(r), "pl: " + en + " => " + r); }
 

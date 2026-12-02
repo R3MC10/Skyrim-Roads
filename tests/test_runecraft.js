@@ -165,7 +165,8 @@ const famOf = { damage: "dmg", rune: "dmg", cloak: "dmg", dot: "dmg", heal: "hea
   let got = false;
   for (let i = 0; i < 20 && !got; i++) { const f = fightOf(s, foeOf(CHIEF, 30)), ss = sessOf(f), r = ss.act("spell:" + fire.id); if (r && !r.err && f.rx?.fire?.left > 0) got = true; }
   ok(got, "fire + lingering lays burning ground in turn-by-turn fights");
-  { const f = fightOf(s, foeOf(CHIEF, 30)), ss = sessOf(f); ok(TB.cost(f, "spell:" + frost.id).mp > 0, "crafted spells cost magicka in turn-by-turn fights"); const b = f.ehp; let r; for (let i = 0; i < 6 && f.ehp === b; i++) { f.mp = 1e4; r = ss.act("spell:" + frost.id); } ok(f.ehp < b, "crafted spells hit in turn-by-turn fights"); }
+  { const f = fightOf(s, foeOf(CHIEF, 30)), ss = sessOf(f); ok(TB.cost(f, "spell:" + frost.id).mp > 0, "crafted spells cost magicka in turn-by-turn fights"); let hit = false;   // a fresh turn per try: a 2 AP bolt can be cast once a turn (3 AP)
+    for (let i = 0; i < 6 && !hit; i++) { const g = fightOf(s, foeOf(CHIEF, 30)), gs = sessOf(g), b = g.ehp; g.mp = 1e4; const r = gs.act("spell:" + frost.id); if (r && !r.err && g.ehp < b) hit = true; } ok(hit, "crafted spells hit in turn-by-turn fights"); }
   ok(MAGIC.dualable(D.SPELLS[frost.id]), "crafted bolts can be dual cast");
   // Runic Echo
   const e = mage(60); e.perks = { ...(e.perks || {}), runic_echo: 1, rune_master: 1 }; const ec = R.craft(e, { el: "fire", dl: "cloak" }), er = R.craft(e, { el: "fire", dl: "rune" });

@@ -20,12 +20,13 @@ M.subnav("perks"); ok(M.pick("hero")==="perks","remembers the last sub-tab");
 M.subnav("places"); ok(M.pick("world")==="places","remembers the World sub-tab");
 M.subnav("hero"); M.subnav("map");
 // sub-tab rows
-const sn=M.subnav("stats"); ok((sn.match(/data-act="tabgo"/g)||[]).length===8&&/class="on"[^>]*data-id="stats"/.test(sn),"Hero row "+sn.slice(0,80));
+const sn=M.subnav("stats"); // 7: Settings moved to the Menu hub (menus redesign)
+ok((sn.match(/data-act="tabgo"/g)||[]).length===7&&/class="on"[^>]*data-id="stats"/.test(sn),"Hero row "+sn.slice(0,80));
 ok(/data-id="@items"/.test(sn)&&/data-id="@magic"/.test(sn),"Items and Magic sit in the Hero row");
 ok((M.subnav("log").match(/data-act="tabgo"/g)||[]).length===4,"Journal row: Quests, Discoveries, Achievements, Diary");
 ok((M.subnav("map").match(/data-act="tabgo"/g)||[]).length===3,"World row: Travel, Places, World news");
 ok(M.subnav("town")===""&&M.subnav("social")==="","single screens have no row");
-ok(M.charTabs().map(t=>t[0]).join()==="hero,stars,perks,stats,follower,settings","compass Skills page tabs");
+ok(M.charTabs().map(t=>t[0]).join()==="hero,stars,perks,stats,follower","compass Skills page tabs (Settings is in the Menu hub now)");
 // every screen the tabs lead to is one ui.js can draw
 const drawn=new Set(["stars","perks","ach","library","world","settings"]);
 const m=UI_SRC.match(/\\{ \\.\\.\\.mnp, (.+?)\\}\\[tab\\]/); ok(m,"renderPanel map found");

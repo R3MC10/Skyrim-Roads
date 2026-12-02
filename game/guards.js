@@ -16,7 +16,7 @@ const GUARDS = (() => {
   /* the guard you fight: always your level, a hold's soldier with sword and shield */
   function foe(s, hold) {
     const lv = Math.max(1, s.level || 1);
-    const base = { name: hold ? `${hold} guard` : "City guard", health: 140, damage: 19, tags: ["humanoid", "elite", "guard"], level: lv, rec: lv,
+    const base = { name: hold ? `${hold} guard` : "City guard", health: 140, damage: 23, tags: ["humanoid", "elite", "guard"], level: lv, rec: lv,
       danger: "high", gold: [0, 0], text: "", guard: true, arch: "warrior", hold };
     const e = G.scaleQuestFoe ? G.scaleQuestFoe(base, lv, lv) : G.scaleEnemy(base, lv);
     return Object.assign(e, { guard: true, gold: [0, 0], level: lv });

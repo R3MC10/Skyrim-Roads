@@ -8,7 +8,7 @@ async def rows_layout(b, bad):
     """the Gathering card on the Map side panel: each herb row (and the Auto-pick row) gets its own line, at phone and PC width"""
     os.makedirs(OUT, exist_ok=True)
     for w, h in ((360, 800), (1600, 900)):
-        ctx = await b.new_context(viewport={"width": w, "height": h})
+        ctx = await b.new_context(viewport={"width": w, "height": h}); await ctx.add_init_script("try{localStorage.setItem('rotn_showall','1')}catch(e){}")   # new heroes start with gathering locked (featlock.js); this test needs it open
         pg = await ctx.new_page()
         await pg.goto(f"http://localhost:{PORT}/index.html?net=bc&notut&p=garows{w}"); await pg.wait_for_timeout(1800)
         await pg.click(".press"); await pg.click(".mi[data-t=new]"); await pg.fill("#nm", "Herba"); await pg.click("#begin"); await pg.wait_for_timeout(1000)
@@ -44,7 +44,7 @@ async def main():
         if "--rows" in sys.argv:
             print("RESULT OK" if not bad else "RESULT FAIL " + "; ".join(bad)); await b.close(); return
         for style in ("ink",):
-            ctx = await b.new_context(viewport={"width": 412, "height": 915}, device_scale_factor=2)
+            ctx = await b.new_context(viewport={"width": 412, "height": 915}, device_scale_factor=2); await ctx.add_init_script("try{localStorage.setItem('rotn_showall','1')}catch(e){}")   # new heroes start with gathering locked (featlock.js); this test needs it open
             errs = []
             pg = await ctx.new_page(); pg.on("pageerror", lambda e: errs.append(str(e)))
             await pg.goto(f"http://localhost:{PORT}/index.html?net=bc&notut&p=ga{style}"); await pg.wait_for_timeout(1800)

@@ -82,8 +82,8 @@ function fight(o, eff, mag = 20, s0) {
 }
 const en = (f) => f.weapon.enchant;
 { rand.v = 0.9; const f = fight({}, "chain_lightning", 20); const r = ENCH.onHit(f, en(f), 20, { label: "Attack", dmg: 30 });
-  ok(r.dmg === 30 && f.pendingEl?.[0] === "shock", "chain lightning: 1.5× and a jolt " + r.dmg);
-  rand.v = 0.1; const r2 = ENCH.onHit(f, en(f), 20, { label: "Attack", dmg: 30 }); ok(r2.dmg === 35 && /twice/.test(r2.label), "chain lightning jumps twice " + r2.dmg); }
+  ok(r.dmg === 25 && f.pendingEl?.[0] === "shock", "chain lightning: 1.25× and a jolt " + r.dmg);
+  rand.v = 0.1; const r2 = ENCH.onHit(f, en(f), 20, { label: "Attack", dmg: 30 }); ok(r2.dmg === 30 && /twice/.test(r2.label), "chain lightning jumps twice " + r2.dmg); }
 { rand.v = 0.9; const f = fight({}, "bloodthirst", 30); f.hp = 50;
   ENCH.onHit(f, en(f), 30, { label: "Attack (critical)", dmg: 40 }); ok(f.hp === 62, "bloodthirst crit heals 30% of the blow: " + f.hp);
   f.hp = 50; ENCH.onHit(f, en(f), 30, { label: "Attack", dmg: 40 }); ok(f.hp === 53, "a normal hit heals a quarter of that: " + f.hp);

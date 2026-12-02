@@ -207,4 +207,4 @@ var I18N_SWEEP3_FIX = {
   "[AI] = Smart AI's move": "[SI] = ruch Sprytnej SI", "[n] = your rule fired · [AI] = Smart AI": "[n] = twoja reguła · [SI] = Sprytna SI",
   "the Bannered Mare": "Gospoda pod Chorągwianą Klaczą", "Bannered Mare": "Gospoda pod Chorągwianą Klaczą", "The Bannered Mare": "Gospoda pod Chorągwianą Klaczą",
 };
-if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded", () => { try { I18N.add(null, I18N_SWEEP3_FIX); } catch (e) { /* no Polish */ } });
+if (typeof document !== "undefined" && typeof document.addEventListener === "function") document.addEventListener("DOMContentLoaded", () => { try { I18N.add(null, I18N_SWEEP3_FIX); } catch (e) { /* no Polish */ } });
