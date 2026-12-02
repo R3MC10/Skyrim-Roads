@@ -793,6 +793,7 @@
     { let gn = $("#gnear"); if (!gn) { gn = document.createElement("div"); gn.id = "gnear"; document.body.appendChild(gn); gn.addEventListener("click", onPanelClick); } }   // "Snowberries in reach: Gather" over the map, on the road too
     Store.watch("raids", (docs) => { raidDocs = docs; });
     if (typeof LEVELUP !== "undefined") LEVELUP.mount({ S: () => S, persist, toast, refresh: () => { bump(); renderPanel(true); if ($("#sky")) renderMenu(); }, publishCard: () => publishCard() });   // levelup.js: skill/level notices, the three pillars
+    if (typeof SCENES !== "undefined") { SCENES.mount({ S: () => S, party: () => party, others: () => others, Store, persist: () => persist(true), setView: (z, cn) => { zoom = z; center = cn; follow = false; mapTouchedAt = performance.now(); kickMap(); } }); setTimeout(() => { try { SCENES.resume(S); } catch (e) { console.warn("scenes resume", e); } }, 600); }   // story scenes (scenes.js): party sync, map landing, resume
     if (typeof INTRO !== "undefined") INTRO.mount({ S: () => S, persist: () => persist(true), toast, ui: () => window.__ui });   // the escape intro (intro.js): resumes the room you were in
     if (typeof FIRST30 !== "undefined") FIRST30.mount({ S: () => S, persist, toast, renderPanel, click: onPanelClick, openMenu: (p) => openMenu(p) });   // the opening quest's goal card (first30.js)
     if (typeof ONBOARD !== "undefined") ONBOARD.mount({ S: () => S, persist, toast, renderPanel, click: onPanelClick, party: () => party, invites: () => invites });   // first-time tips (onboard.js)
