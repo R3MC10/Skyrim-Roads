@@ -10,6 +10,15 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
+    { id: "b439-spellsmod", build: 439, date: "4 Dec 2026", title: "A much bigger spellbook: combos, rituals and spell research", items: [
+      "40 new spells across all six schools, from Novice to Master: over 170 in all. Find them at court wizards, at the College and in loot.",
+      "New kinds of magic: hexes that make a foe hit softer, spells that crack its guard, war chants that make you and your friends hit harder, and drains that heal you as they hurt.",
+      "School combos: cast two spells that go together at the same foe (fire then frost, frost then shock, a summon and a heal...) and a combo goes off, with its own banner.",
+      "Six rituals: big, slow spells that need a reagent or the right place, take two rounds of chanting and work once a fight. Worth it.",
+      "Spell research at the College: pick a school, an effect and a shape, pay gold and reagents, and after a while it's your own spell.",
+      "Seven new magic perks for combos, rituals, hexes, drains and research.",
+      "The Magic menu has Favourites (star any spell), Rituals, and search by school or element (try \"frost\"). Each spell shows which combos it's part of.",
+    ] },
     { id: "b438-survival", build: 438, date: "4 Dec 2026", title: "Survival: warmth, food, drink, rest and camping", items: [
       "Four small meters at the top show how warm, fed, watered and rested you are. Tap them to eat, drink or see what helps. It's always on, and it's gentle: nothing here can kill you, low meters only give small minuses, and nothing drops while the game is closed.",
       "Every piece of armour and clothing keeps you warm: fur and hide the most, metal plate barely. The far north is bitter cold, the ash is hot and makes you thirsty, and rain or wading a river gets you wet, which lets the cold in.",

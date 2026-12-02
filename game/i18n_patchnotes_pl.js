@@ -7,6 +7,14 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b439-spellsmod": ["Dużo większa księga zaklęć: kombinacje, obrzędy i badania nad zaklęciami",
+      "40 nowych zaklęć we wszystkich sześciu szkołach, od nowicjusza do mistrza: łącznie ponad 170. Znajdziesz je u nadwornych czarodziejów, w Kolegium i w łupach.",
+      "Nowe rodzaje magii: klątwy, po których wróg bije słabiej, zaklęcia kruszące jego obronę, pieśni wojenne, po których ty i przyjaciele bijecie mocniej, i wysysanie, które leczy, gdy rani.",
+      "Kombinacje szkół: rzuć na tego samego wroga dwa pasujące zaklęcia (ogień, potem mróz, mróz, potem porażenie, przyzwanie i leczenie...), a wybuchnie kombo z własnym banerem.",
+      "Sześć obrzędów: wielkie, powolne zaklęcia, które wymagają składnika albo odpowiedniego miejsca, dwóch rund zaklinania i działają raz na walkę. Warto.",
+      "Badania nad zaklęciami w Kolegium: wybierz szkołę, efekt i kształt, zapłać złotem i składnikami, a po chwili masz własne zaklęcie.",
+      "Siedem nowych atutów magii do kombinacji, obrzędów, klątw, wysysania i badań.",
+      "Menu Magii ma Ulubione (oznacz dowolne zaklęcie gwiazdką), Obrzędy i wyszukiwanie po szkole albo żywiole (wpisz „mróz”). Każde zaklęcie pokazuje, w których kombinacjach bierze udział."],
     "b437-newplayer": ["Poprawki polskiej wersji dla nowych bohaterów",
       "Po polsku cel na mapie i twój poziom na stronie bohatera znów są w całości po polsku.",
       "Po polsku przebieg walki oznacza ruchy Sprytnej SI jako [SI], tak jak jego legenda."],
