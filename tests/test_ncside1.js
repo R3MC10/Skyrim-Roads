@@ -21,7 +21,8 @@ const clone = (o) => JSON.parse(JSON.stringify(o));
 const towns = Object.keys(WORLD.places).filter((p) => ["city", "town"].includes(WORLD.places[p][2]));
 
 // 0. data
-const ids = NCSIDE.ORDER.slice();
+const B1 = new Set(["reach", "haafingar", "hjaalmarch", "pale", "winterhold", "eastmarch", "rift", "roaming"]);   // batch 2 (new regions, arcs) has test_ncside2.js
+const ids = NCSIDE.ORDER.filter((id) => B1.has(id.split(":")[1]));
 OK(ids.length >= 25, "at least 25 side quests: " + ids.length);
 const plOk = (x, where) => { if (x == null) return; if (typeof x === "string") { OK(false, where + " is English only: " + x); return; } OK(x.en && x.pl && x.pl !== x.en, where + " has EN and a real PL"); };
 for (const id of ids) {
