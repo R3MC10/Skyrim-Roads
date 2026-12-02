@@ -110,7 +110,7 @@
     reward: { gold: 260, xp: ["Two-Handed", 50] },
     ways: { honor: { items: ["nc_fac_unsigned_nail"] }, secret: { gold: 160 } },
     items: { nc_fac_unsigned_nail: { name: t("Hjalmund's Jaw-Nail", "Gwóźdź ze szczęki Hjalmunda"), slot: "misc", weight: 0.2, value: 700, unique: true,
-      desc: t("A long iron nail, bent from a jaw that kept trying to speak. Kodlak says it belongs to whoever keeps saying no.", "Długi żelazny gwóźdź, wygięty przez szczękę, która wciąż próbowała mówić. Kodlak twierdzi, że należy do każdego, kto dalej mówi nie.") } },
+      desc: t("A long iron nail, bent from a jaw that kept trying to speak. Kodlak says it belongs to whoever keeps saying no.", "Długi żelazny gwóźdź, wygięty przez szczękę, która wciąż próbowała mówić. Kodlak twierdzi, że należy do każdego, kto wciąż mówi „nie”.") } },
   });
 
   Q("companions", "sq:companions:hunt_without_blood", {
@@ -184,7 +184,7 @@
             opts: [o("The Drowned Stacks. I'm going.", "Zatopione Regały. Idę.", { adv: true })] },
           go: { say: t("Don't be clever at me before breakfast. Just go and find out where a fire sleeps.", "Nie mądrz się przy mnie przed śniadaniem. Po prostu idź i sprawdź, gdzie śpi ogień."), opts: [o("Fine.", "Dobrze.", { adv: true })] },
         } },
-      { title: t("Where the Fire Sleeps", "Gdzie śpi ogień"), text: t("Answer question one: search the sea caves at Yngvild.", "Odpowiedz na pytanie pierwsze: przeszukaj morskie jaskinie Yngvildu."), clear: "Yngvild" },
+      { title: t("Where the Fire Sleeps", "Gdzie śpi ogień"), text: t("Answer question one: search the sea caves at Yngvild.", "Pierwsze pytanie: przeszukaj morskie jaskinie Yngvildu."), clear: "Yngvild" },
       { title: t("Marking the Paper", "Ocena"), text: t("Bring Edda what was hidden in Yngvild.", "Przynieś Eddzie to, co było ukryte w Yngvildzie."),
         talk: "end", nodes: {
           a: { say: t("A cold brazier, carved with the College seal and a seventh name I can't read. The exam's next question appeared the moment you set it down. It just says: \"Light it.\"", "Zimny kosz na żar z pieczęcią Akademii i siódmym imieniem, którego nie potrafię odczytać. Następne pytanie pojawiło się, gdy tylko go postawiłeś. Brzmi po prostu: „Rozpal go.”"),
@@ -238,7 +238,7 @@
     stages: [
       { title: t("No More Reading", "Koniec z czytaniem"), text: t("The College apprentices have stopped reading aloud. All of them.", "Uczniowie Akademii przestali czytać na głos. Wszyscy."),
         talk: "start", nodes: {
-          a: { say: t("A strike. In my day we struck for warmer blankets. They've written their demands on a slate and won't say a word. Go and talk to them, would you? You're less… old.", "Strajk. Za moich czasów strajkowało się o cieplejsze koce. Napisali żądania na tabliczce i nie mówią ani słowa. Porozmawiasz z nimi? Jesteś mniej… stary."),
+          a: { say: t("A strike. In my day we struck for warmer blankets. They've written their demands on a slate and won't say a word. Go and talk to them, would you? You're less… old.", "Strajk. Za moich czasów strajkowało się o cieplejsze koce. Napisali żądania na tabliczce i nie mówią ani słowa. Porozmawiasz z nimi? Jesteś mniej… {g:stary|stara}."),
             opts: [o("I'll talk to them.", "Porozmawiam z nimi.", { adv: true })] },
         } },
       { title: t("The Slate", "Tabliczka"), text: t("Talk to the striking apprentices.", "Porozmawiaj ze strajkującymi uczniami."),

@@ -27,7 +27,17 @@ const INTRO = (() => {
   const QID = "escape";
   const GUIDE = "Torvar";
   const esc = (x) => String(x ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const T = (s, o) => { if (typeof I18N !== "undefined" && I18N.t) try { return I18N.t(s, o); } catch { /* fall through */ } return o ? String(s).replace(/\{(\w+)\}/g, (m, k) => (o[k] ?? m)) : s; };
+  /* [editor4] in the new campaign there are no dragons before the endgame: what broke Helgen was a gate tearing open
+     (the Hollow), and the story starts with the letter, not the Jarl. Same beats, other words (EN here, PL in i18n_intro.js). */
+  const NCX = {
+    "Easy, easy. The roof came down on you when the dragon hit the keep. I'm Torvar. The guards ran and the bandits are picking the place clean. We're getting out. Together.":
+      "Easy, easy. The roof came down on you when the sky tore open over the keep. I'm Torvar. The guards ran and the bandits are picking the place clean. We're getting out. Together.",
+    "Fresh air. Skyrim. Listen: the Jarl of Whiterun has to hear about that dragon. Go north. I'll find you on the road.":
+      "Fresh air. Skyrim. Listen: whatever tore Helgen open, it wasn't weather. Keep your head down, find your feet. I'll find you on the road.",
+    "Next: warn the Jarl of Whiterun about the dragon.": "Next: the road is yours. Find your feet, and keep an eye on your pack.",
+  };
+  const ncOn = () => { try { return typeof CAMPAIGN2 !== "undefined" && CAMPAIGN2.on(); } catch { return false; } };
+  const T = (s0, o) => { const s = ncOn() && NCX[s0] ? NCX[s0] : s0; if (typeof I18N !== "undefined" && I18N.t) try { return I18N.t(s, o); } catch { /* fall through */ } return o ? String(s).replace(/\{(\w+)\}/g, (m, k) => (o[k] ?? m)) : s; };
   const sfx = (n, d) => { try { if (typeof SOUND !== "undefined") SOUND.fx(n, d); } catch { /* sound is optional */ } };
   const now = () => (typeof G !== "undefined" && G.now ? G.now() : Math.floor(Date.now() / 1000));
   const reduce = () => DOM && matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;

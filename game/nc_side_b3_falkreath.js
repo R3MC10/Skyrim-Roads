@@ -29,20 +29,20 @@
         } },
       { title: t("The Mask Workshop", "Warsztat masek"), text: t("Confront the mask-maker in Falkreath.", "Rozmów się z twórczynią masek w Falkrecie."),
         talk: "shop", who: { name: t("Ysolde", "Ysolde") }, nodes: {
-          a: { say: t("\"The Hollow eats the forgotten. I'm making sure nobody here is forgotten. Every face, every name, written on the back.\"", "\"Pustka pożera zapomnianych. Pilnuję, żeby nikt tu nie został zapomniany. Każda twarz, każde imię, zapisane z tyłu\"."),
+          a: { say: t("\"The Hollow eats the forgotten. I'm making sure nobody here is forgotten. Every face, every name, written on the back.\"", "„Pustka pożera zapomnianych. Pilnuję, żeby nikt tu nie został zapomniany. Każda twarz, każde imię, zapisane z tyłu”."),
             opts: [
               { text: t("[Speech] Ask the families first. Then nobody minds.", "[Retoryka] Najpierw zapytaj rodziny. Wtedy nikt nie będzie miał żalu."), check: { skill: "Speech", dc: 35 }, okFin: "talk", fail: "b" },
               { text: t("You're robbing graves. Stop.", "Okradasz groby. Przestań."), go: "b" },
               { text: t("Let me help you carry the masks.", "Pomogę ci nosić maski."), fin: "help" },
             ] },
-          b: { say: t("\"Then they'll vanish, and you'll have helped.\" She clutches a mask of a little boy to her chest.", "\"To znikną, a ty w tym pomożesz\". Przyciska do piersi maskę małego chłopca."),
+          b: { say: t("\"Then they'll vanish, and you'll have helped.\" She clutches a mask of a little boy to her chest.", "„To znikną, a ty w tym pomożesz”. Przyciska do piersi maskę małego chłopca."),
             opts: [{ text: t("...Whose is that one?", "...Czyja to maska?"), go: "c" }] },
-          c: { say: t("\"Mine. My son. I couldn't remember his face anymore, so I started.\"", "\"Moja. Mojego syna. Przestałam pamiętać jego twarz, więc zaczęłam\"."),
+          c: { say: t("\"Mine. My son. I couldn't remember his face anymore, so I started.\"", "„Moja. Mojego syna. Przestałam pamiętać jego twarz, więc zaczęłam”."),
             opts: [{ text: t("Then keep going. Gently.", "To rób to dalej. Delikatnie."), fin: "help" }, { text: t("[Speech] I'll speak to Runil for you.", "[Retoryka] Porozmawiam za ciebie z Runilem."), check: { skill: "Speech", dc: 20 }, okFin: "talk", failFin: "help" }] },
         } },
     ],
     trinkets: [{ id: "tk_sq3_plaster_face", name: t("A Plaster Face, Named", "Gipsowa twarz z imieniem"), cat: "keepsake", value: 300, weight: 0.5,
-      desc: t("Ysolde made one of you, \"just in case\". The Lantern Road knows your face now.", "Ysolde zrobiła jedną z ciebie, \"na wszelki wypadek\". Szlak Latarni zna teraz twoją twarz."),
+      desc: t("Ysolde made one of you, \"just in case\". The Lantern Road knows your face now.", "Ysolde zrobiła jedną z ciebie, „na wszelki wypadek”. Szlak Latarni zna teraz twoją twarz."),
       pfx: [["curseres", 0.1, {}]] }],
     reward: { gold: 60, items: ["tk_sq3_plaster_face"], xp: ["Speech", 25] },
     ways: { talk: { flag: "nc_lantern_favour" }, help: { flag: "nc_lantern_favour", xp: ["Restoration", 20] } },
@@ -58,19 +58,19 @@
     stages: [
       { title: t("A Coffin Due", "Trumna na termin"), text: t("Falkreath's undertaker is building a coffin his own size.", "Grabarz z Falkretu zbija trumnę na swój rozmiar."),
         talk: "start", nodes: {
-          a: { say: t("Years ago I promised a stranger \"the next coffin I make\" for a loan. Today a letter came. It says the coffin is due. Filled.", "Lata temu obiecałem obcemu \"następną trumnę, jaką zrobię\" za pożyczkę. Dziś przyszedł list. Że trumna jest wymagalna. Pełna."),
+          a: { say: t("Years ago I promised a stranger \"the next coffin I make\" for a loan. Today a letter came. It says the coffin is due. Filled.", "Lata temu obiecałem obcemu „następną trumnę, jaką zrobię” za pożyczkę. Dziś przyszedł list. Że trumna jest wymagalna. Pełna."),
             opts: [
               { text: t("Who comes to collect?", "Kto przyjdzie ją odebrać?"), go: "b" },
               { text: t("[Speech] Read me the exact words.", "[Retoryka] Przeczytaj mi dokładne słowa."), check: { skill: "Speech", dc: 35 }, ok: "loophole", fail: "b" },
             ] },
-          loophole: { say: t("\"The next coffin I make.\" Not \"a coffin with me in it\". You see Ulf realise it at the same moment you do.", "\"Następna trumna, jaką zrobię\". Nie \"trumna ze mną w środku\". Widzisz, że Ulf zrozumiał to w tej samej chwili co ty."),
+          loophole: { say: t("\"The next coffin I make.\" Not \"a coffin with me in it\". You see Ulf realise it at the same moment you do.", "„Następna trumna, jaką zrobię”. Nie „trumna ze mną w środku”. Widzisz, że Ulf zrozumiał to w tej samej chwili co ty."),
             opts: [{ text: t("Then we give him exactly that.", "To dajmy mu dokładnie to."), adv: true }] },
-          b: { say: t("\"A Tallyman. At sundown, by the graveyard gate.\"", "\"Rachmistrz. O zachodzie, przy bramie cmentarza\"."),
+          b: { say: t("\"A Tallyman. At sundown, by the graveyard gate.\"", "„Rachmistrz. O zachodzie, przy bramie cmentarza”."),
             opts: [{ text: t("I'll be there.", "Będę tam."), adv: true }] },
         } },
       { title: t("Sundown", "Zachód słońca"), text: t("Meet the Tallyman at Falkreath's graveyard gate.", "Spotkaj Rachmistrza przy bramie cmentarza w Falkrecie."),
         talk: "collect", who: { name: t("The Tallyman", "Rachmistrz") }, nodes: {
-          a: { say: t("A thin grey man with an abacus. \"One coffin. Filled. Debts are debts.\"", "Chudy szary człowiek z liczydłem. \"Jedna trumna. Pełna. Dług to dług\"."),
+          a: { say: t("A thin grey man with an abacus. \"One coffin. Filled. Debts are debts.\"", "Chudy szary człowiek z liczydłem. „Jedna trumna. Pełna. Dług to dług”."),
             opts: [
               { text: t("[Speech] The contract says the next coffin he makes. Here it is. Empty, as written.", "[Retoryka] Umowa mówi o następnej trumnie, jaką zrobi. Proszę. Pusta, jak napisano."), check: { skill: "Speech", dc: 45 }, okFin: "talk", fail: "angry" },
               { text: t("[Alchemy] Give him a coffin filled with a sleeping-draught Ulf. A fake.", "[Alchemia] Daj mu trumnę z Ulfem po wywarze nasennym. Na niby."), check: { skill: "Alchemy", dc: 40 }, okFin: "trick", fail: "angry" },
@@ -121,7 +121,7 @@
       { title: t("The Witches' Price", "Cena wiedźm"), text: t("Get the cure or the collar from Glenmoril Coven.", "Zdobądź lek albo obrożę w Kowenie Glenmoril."), clear: "Glenmoril Coven" },
       { title: t("Hakon's Choice", "Wybór dla Hakona"), text: t("Return to Half-Moon Mill.", "Wróć do Młyna Półksiężyca."),
         talk: "end", nodes: {
-          a: { say: t("Dagny holds the cure in one hand and the collar in the other. \"As a man he'll remember the war. As a wolf he's... happy.\"", "Dagny trzyma lek w jednej ręce, a obrożę w drugiej. \"Jako człowiek będzie pamiętał wojnę. Jako wilk jest... szczęśliwy\"."),
+          a: { say: t("Dagny holds the cure in one hand and the collar in the other. \"As a man he'll remember the war. As a wolf he's... happy.\"", "Dagny trzyma lek w jednej ręce, a obrożę w drugiej. „Jako człowiek będzie pamiętał wojnę. Jako wilk jest... szczęśliwy”."),
             opts: [
               { text: t("Give him the cure.", "Daj mu lek."), fin: "cure" },
               { text: t("The collar. Let him choose each night.", "Obroża. Niech co noc sam wybiera."), fin: "collar" },
@@ -157,11 +157,11 @@
               { text: t("[Speech] Bjarni, talk to him. To yourself.", "[Retoryka] Bjarni, porozmawiaj z nim. Ze sobą."), check: { skill: "Speech", dc: 40 }, ok: "peace", fail: "b" },
               { text: t("Get Bjarni out of here.", "Zabierz stąd Bjarniego."), go: "b" },
             ] },
-          b: { say: t("Bjarni raises his bow at his own ghost. His hands stop shaking. \"So that's how. Well. Not today.\"", "Bjarni unosi łuk na własnego ducha. Ręce przestają mu drżeć. \"Więc to tak. No cóż. Nie dziś\"."),
+          b: { say: t("Bjarni raises his bow at his own ghost. His hands stop shaking. \"So that's how. Well. Not today.\"", "Bjarni unosi łuk na własnego ducha. Ręce przestają mu drżeć. „Więc to tak. No cóż. Nie dziś”."),
             opts: [{ text: t("Not today.", "Nie dziś."), fin: "fight" }] },
           changed: { say: t("Your arrow knocks the ghost's arrow away. The date on it blurs. The ghost nods and fades, younger.", "Twoja strzała wytrąca duchowi strzałę. Data się rozmywa. Duch kiwa głową i blednie, młodszy."),
             opts: [{ text: t("Fate can miss too.", "Los też potrafi chybić."), fin: "fate" }] },
-          peace: { say: t("The two old men look at each other a long time. \"Was it a good hunt?\" \"The best.\" The ghost goes. Bjarni smiles.", "Dwaj starcy długo na siebie patrzą. \"Udane było polowanie?\" \"Najlepsze\". Duch odchodzi. Bjarni się uśmiecha."),
+          peace: { say: t("The two old men look at each other a long time. \"Was it a good hunt?\" \"The best.\" The ghost goes. Bjarni smiles.", "Dwaj starcy długo na siebie patrzą. „Udane było polowanie?” „Najlepsze”. Duch odchodzi. Bjarni się uśmiecha."),
             opts: [{ text: t("Let's go home.", "Wracajmy do domu."), fin: "talk" }] },
         } },
     ],
@@ -182,7 +182,7 @@
     stages: [
       { title: t("Lights on the Water", "Światła na wodzie"), text: t("Paper lanterns float on Lake Ilinalta every night. Nobody lights them.", "Co noc po Jeziorze Ilinalty płyną papierowe latarnie. Nikt ich nie zapala."),
         talk: "start", nodes: {
-          a: { say: t("I fished one out. There's writing inside the paper. \"Tell Signy I found the ring.\" Signy's my sister. Her husband drowned in '02.", "Wyłowiłem jedną. Na papierze w środku jest pismo. \"Powiedz Signy, że znalazłem pierścień\". Signy to moja siostra. Jej mąż utonął w drugim roku."),
+          a: { say: t("I fished one out. There's writing inside the paper. \"Tell Signy I found the ring.\" Signy's my sister. Her husband drowned in '02.", "Wyłowiłem jedną. Na papierze w środku jest pismo. „Powiedz Signy, że znalazłem pierścień”. Signy to moja siostra. Jej mąż utonął w drugim roku."),
             opts: [{ text: t("Let's find where they come from.", "Sprawdźmy, skąd przypływają."), adv: true }] },
         } },
       { title: t("Ilinalta's Deep", "Głębia Ilinalty"), text: t("Dive the ruin under the lake where the lanterns rise.", "Zanurz się w ruinach pod jeziorem, skąd wypływają latarnie."), clear: "Ilinalta's Deep" },
@@ -196,7 +196,7 @@
         } },
     ],
     items: { nc_sq3_drowned_map: { name: t("A Drowned Man's Map", "Mapa topielca"), slot: "misc", value: 100, weight: 0.1,
-      desc: t("Lake-ink on lantern paper. An X near Bloated Man's Grotto, and \"for Signy's girl\".", "Jeziorny atrament na papierze latarni. Krzyżyk przy Grocie Wzdętego i dopisek \"dla córki Signy\".") } },
+      desc: t("Lake-ink on lantern paper. An X near Bloated Man's Grotto, and \"for Signy's girl\".", "Jeziorny atrament na papierze latarni. Krzyżyk przy Grocie Wzdętego i dopisek „dla córki Signy”.") } },
     reward: { gold: 50, items: ["nc_sq3_drowned_map"], xp: ["Speech", 20] },
     ways: { kind: { xp: ["Speech", 30] } },
   });
@@ -215,7 +215,7 @@
       { title: t("Under the Grotto", "Pod grotą"), text: t("Dig near Bloated Man's Grotto.", "Kop przy Grocie Wzdętego."), go: "Bloated Man's Grotto" },
       { title: t("The Dowry", "Posag"), text: t("Open the box with Asta.", "Otwórz skrzynkę z Astą."),
         talk: "end", at: "Bloated Man's Grotto", nodes: {
-          a: { say: t("Silver, a lot of it, and a note: \"For the girl. Be braver than me.\" Asta counts it, then splits it. \"Half for the other lanterns. Everyone should get their letter.\"", "Srebro, dużo, i liścik: \"Dla dziewczynki. Bądź odważniejsza niż ja\". Asta liczy, potem dzieli. \"Połowa na inne latarnie. Każdy powinien dostać swój list\"."),
+          a: { say: t("Silver, a lot of it, and a note: \"For the girl. Be braver than me.\" Asta counts it, then splits it. \"Half for the other lanterns. Everyone should get their letter.\"", "Srebro, dużo, i liścik: „Dla dziewczynki. Bądź odważniejsza niż ja”. Asta liczy, potem dzieli. „Połowa na inne latarnie. Każdy powinien dostać swój list”."),
             opts: [{ text: t("I'll help deliver them.", "Pomogę je rozdać."), fin: "talk" }, { text: t("Keep it all, Asta. He wanted that.", "Zatrzymaj wszystko, Asto. Tak chciał."), fin: "keep" }] },
         } },
     ],
@@ -233,25 +233,25 @@
     stages: [
       { title: t("A Truce Offered", "Propozycja rozejmu"), text: t("A werewolf messenger brings a torch and a request to parley.", "Wilkołaczy posłaniec przynosi pochodnię i prośbę o rozmowę."),
         talk: "start", nodes: {
-          a: { say: t("\"The alpha will speak to the one who isn't afraid. Moss Mother Cavern. Come alone. Come before the moon is full.\"", "\"Alfa porozmawia z kimś, kto się nie boi. Jaskinia Matki Mchu. Przyjdź sam. Przyjdź przed pełnią\"."),
+          a: { say: t("\"The alpha will speak to the one who isn't afraid. Moss Mother Cavern. Come alone. Come before the moon is full.\"", "„Alfa porozmawia z kimś, kto się nie boi. Jaskinia Matki Mchu. Przyjdź {g:sam|sama}. Przyjdź przed pełnią”."),
             opts: [
               { text: t("I'll come.", "Przyjdę."), adv: true },
               { text: t("[Speech] Why should I trust a wolf?", "[Retoryka] Czemu miałbym ufać wilkowi?"), check: { skill: "Speech", dc: 30 }, ok: "b", fail: "b" },
             ] },
-          b: { say: t("\"Because wolves who want to kill you don't send torches.\"", "\"Bo wilki, które chcą cię zabić, nie wysyłają pochodni\"."),
+          b: { say: t("\"Because wolves who want to kill you don't send torches.\"", "„Bo wilki, które chcą cię zabić, nie wysyłają pochodni”."),
             opts: [{ text: t("Fair. I'll come.", "Słusznie. Przyjdę."), adv: true }] },
         } },
       { title: t("The Alpha", "Alfa"), text: t("Meet the alpha at Moss Mother Cavern.", "Spotkaj alfę w Jaskini Matki Mchu."),
         talk: "alpha", at: "Moss Mother Cavern", who: { name: t("Hjordis", "Hjordis") }, nodes: {
-          a: { say: t("She's huge and very pregnant. \"Grey hounds with no smell hunt us. My pups will be born in three nights. I need somewhere with walls.\"", "Jest ogromna i w zaawansowanej ciąży. \"Szare psy bez zapachu na nas polują. Moje szczenięta urodzą się za trzy noce. Potrzebuję miejsca z murami\"."),
+          a: { say: t("She's huge and very pregnant. \"Grey hounds with no smell hunt us. My pups will be born in three nights. I need somewhere with walls.\"", "Jest ogromna i w zaawansowanej ciąży. „Szare psy bez zapachu na nas polują. Moje szczenięta urodzą się za trzy noce. Potrzebuję miejsca z murami”."),
             opts: [
               { text: t("The Companions take in wolves. Jorrvaskr.", "Towarzysze przyjmują wilki. Jorrvaskr."), go: "comp" },
               { text: t("The Lodge at Kynesgrove knows monsters. They'll guard you.", "Leśnicza Chata w Kynesgrove zna potwory. Będą cię pilnować."), go: "lodge" },
               { text: t("Then we fight the hounds here.", "To walczmy z psami tutaj."), go: "hounds" },
             ] },
-          comp: { say: t("\"Ysgramor's people? They'll want something.\" She thinks. \"Fine. They can have the pups' oath when they're grown.\"", "\"Ludzie Ysgramora? Będą czegoś chcieli\". Zastanawia się. \"Dobrze. Dostaną przysięgę szczeniąt, gdy dorosną\"."),
+          comp: { say: t("\"Ysgramor's people? They'll want something.\" She thinks. \"Fine. They can have the pups' oath when they're grown.\"", "„Ludzie Ysgramora? Będą czegoś chcieli”. Zastanawia się. „Dobrze. Dostaną przysięgę szczeniąt, gdy dorosną”."),
             opts: [{ text: t("Then we go, now.", "To idziemy, już."), fin: "companions" }] },
-          lodge: { say: t("\"The hunters? They'll study my children.\" A long pause. \"Better studied than eaten.\"", "\"Myśliwi? Będą badać moje dzieci\". Długa pauza. \"Lepiej badane niż zjedzone\"."),
+          lodge: { say: t("\"The hunters? They'll study my children.\" A long pause. \"Better studied than eaten.\"", "„Myśliwi? Będą badać moje dzieci”. Długa pauza. „Lepiej badane niż zjedzone”."),
             opts: [{ text: t("Then we go, now.", "To idziemy, już."), fin: "lodge" }] },
           hounds: { say: t("The cave goes silent. The hounds are already here.", "W jaskini zapada cisza. Psy już tu są."),
             opts: [{ text: t("Hold the entrance.", "Utrzymaj wejście."), adv: true }] },
@@ -259,7 +259,7 @@
       { title: t("Hold the Cave", "Utrzymaj jaskinię"), text: t("Clear the Hollow hounds from Moss Mother Cavern.", "Wybij psy Pustki z Jaskini Matki Mchu."), clear: "Moss Mother Cavern" },
       { title: t("Three Pups", "Trzy szczenięta"), text: t("See the alpha one last time.", "Zobacz się z alfą ostatni raz."),
         talk: "end", at: "Moss Mother Cavern", nodes: {
-          a: { say: t("Three pups, eyes still shut. Hjordis presses a moonstone claw into your hand. \"If you ever need a pack, howl.\"", "Trzy szczenięta, jeszcze ślepe. Hjordis wciska ci w dłoń księżycowy pazur. \"Jeśli kiedyś będziesz potrzebować watahy, zawyj\"."),
+          a: { say: t("Three pups, eyes still shut. Hjordis presses a moonstone claw into your hand. \"If you ever need a pack, howl.\"", "Trzy szczenięta, jeszcze ślepe. Hjordis wciska ci w dłoń księżycowy pazur. „Jeśli kiedyś będziesz potrzebować watahy, zawyj”."),
             opts: [{ text: t("Look after them.", "Dbaj o nie."), fin: "fight" }] },
         } },
     ],

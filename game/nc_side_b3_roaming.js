@@ -19,14 +19,14 @@
     stages: [
       { title: t("A Letter for You", "List do ciebie"), text: t("A courier in an old uniform has a letter with your name on it.", "Kurier w starym mundurze ma list z twoim imieniem."),
         talk: "start", nodes: {
-          a: { say: t("\"Finally. Three hundred years, and the roads keep moving. This is yours. Sign here.\" The seal is a hearth.", "\"Nareszcie. Trzysta lat, a drogi ciągle się przesuwają. To twoje. Podpisz tutaj\". Pieczęć ma kształt paleniska."),
+          a: { say: t("\"Finally. Three hundred years, and the roads keep moving. This is yours. Sign here.\" The seal is a hearth.", "„Nareszcie. Trzysta lat, a drogi ciągle się przesuwają. To twoje. Podpisz tutaj”. Pieczęć ma kształt paleniska."),
             opts: [
               { text: t("Sign and open it.", "Podpisz i otwórz."), go: "read" },
               { text: t("[Speech] Who sent you?", "[Retoryka] Kto cię przysłał?"), check: { skill: "Speech", dc: 30 }, ok: "who", fail: "read" },
             ] },
-          who: { say: t("\"A woman with warm hands. She said: 'The next one will need this. Find them.' I didn't think it'd take this long.\"", "\"Kobieta o ciepłych dłoniach. Powiedziała: 'Następny będzie tego potrzebował. Znajdź go'. Nie sądziłem, że to tyle potrwa\"."),
+          who: { say: t("\"A woman with warm hands. She said: 'The next one will need this. Find them.' I didn't think it'd take this long.\"", "„Kobieta o ciepłych dłoniach. Powiedziała: 'Następny będzie tego potrzebował. Znajdź go'. Nie sądziłem, że to tyle potrwa”."),
             opts: [{ text: t("Open it.", "Otwórz."), go: "read" }] },
-          read: { say: t("\"To the next spark. They'll make you forget your name. Write it somewhere they can't reach. I wrote mine under the Throat of the World.\"", "\"Do następnej iskry. Każą ci zapomnieć własne imię. Zapisz je tam, gdzie nie sięgną. Ja zapisałam swoje pod Gardłem Świata\"."),
+          read: { say: t("\"To the next spark. They'll make you forget your name. Write it somewhere they can't reach. I wrote mine under the Throat of the World.\"", "„Do następnej iskry. Każą ci zapomnieć własne imię. Zapisz je tam, gdzie nie sięgną. Ja zapisałam swoje pod Gardłem Świata”."),
             opts: [{ text: t("Under the Throat of the World...", "Pod Gardłem Świata..."), adv: true }] },
         } },
       { title: t("Her Name", "Jej imię"), text: t("Look for the previous Ember's name at High Hrothgar.", "Poszukaj imienia poprzedniej Żarzącej w Wysokim Hrothgarze."), go: "High Hrothgar" },
@@ -54,10 +54,10 @@
     stages: [
       { title: t("One More Delivery", "Jeszcze jedna dostawa"), text: t("The courier is back, and fading.", "Kurier wrócił i blednie."),
         talk: "start", nodes: {
-          a: { say: t("\"I can't stop. Couriers don't stop until the reply's delivered. She never got one. Will you write it?\"", "\"Nie mogę przestać. Kurier nie odpoczywa, dopóki nie doręczy odpowiedzi. Ona nigdy jej nie dostała. Napiszesz?\""),
+          a: { say: t("\"I can't stop. Couriers don't stop until the reply's delivered. She never got one. Will you write it?\"", "„Nie mogę przestać. Kurier nie odpoczywa, dopóki nie doręczy odpowiedzi. Ona nigdy jej nie dostała. Napiszesz?”"),
             opts: [
-              { text: t("\"I found your name. I'll keep it warm.\"", "\"Znalazłem twoje imię. Będę je ogrzewać\"."), fin: "talk" },
-              { text: t("[Speech] \"You were right. Thank you.\"", "[Retoryka] \"Miałaś rację. Dziękuję\"."), check: { skill: "Speech", dc: 25 }, okFin: "kind", failFin: "talk" },
+              { text: t("\"I found your name. I'll keep it warm.\"", "„Znalazłem twoje imię. Będę je ogrzewać”."), fin: "talk" },
+              { text: t("[Speech] \"You were right. Thank you.\"", "[Retoryka] „Miałaś rację. Dziękuję”."), check: { skill: "Speech", dc: 25 }, okFin: "kind", failFin: "talk" },
             ] },
         } },
     ],
@@ -80,15 +80,15 @@
         } },
       { title: t("The Picket", "Pikieta"), text: t("Meet the trolls' spokesman at Valtheim Towers.", "Spotkaj rzecznika trolli przy Wieżach Valtheim."),
         talk: "trolls", at: "Valtheim Towers", who: { name: t("Brother Grunt, troll spokesman", "Brat Chrząk, rzecznik trolli") }, nodes: {
-          a: { say: t("A troll in spectacles reads a list: \"One. Pension. Two. One day off. Three. Stop calling us 'it'.\"", "Troll w okularach czyta listę: \"Raz. Emerytura. Dwa. Jeden dzień wolny. Trzy. Przestańcie mówić o nas 'to'\"."),
+          a: { say: t("A troll in spectacles reads a list: \"One. Pension. Two. One day off. Three. Stop calling us 'it'.\"", "Troll w okularach czyta listę: „Raz. Emerytura. Dwa. Jeden dzień wolny. Trzy. Przestańcie mówić o nas 'to'”."),
             opts: [
               { text: t("[Speech] I'll bring this to the road-wardens.", "[Retoryka] Zaniosę to strażnikom dróg."), check: { skill: "Speech", dc: 40 }, ok: "deal", fail: "b" },
               { text: t("[Mercantile] What if the bridges paid YOU a share?", "[Handel] A gdyby mosty płaciły WAM udział?"), check: { skill: "Mercantile", dc: 40 }, ok: "deal", fail: "b" },
               { text: t("Back to work, or else.", "Wracać do pracy, bo inaczej..."), go: "b" },
             ] },
-          b: { say: t("The trolls link arms. Five trolls linking arms is a wall. \"Solidarity,\" says the one in spectacles.", "Trolle biorą się pod ręce. Pięć trolli pod rękę to mur. \"Solidarność\", mówi ten w okularach."),
+          b: { say: t("The trolls link arms. Five trolls linking arms is a wall. \"Solidarity,\" says the one in spectacles.", "Trolle biorą się pod ręce. Pięć trolli pod rękę to mur. „Solidarność”, mówi ten w okularach."),
             opts: [{ text: t("...Fine. Let's negotiate.", "...Dobra. Negocjujmy."), go: "deal" }] },
-          deal: { say: t("A deal: a tenth of the tolls to a troll pension pot, every Sundas off, and the word \"sir\". The spokesman shakes your hand very carefully.", "Umowa: dziesiąta część opłat do trollowego funduszu emerytalnego, każda Niedziela wolna i słowo \"pan\". Rzecznik bardzo ostrożnie ściska ci dłoń."),
+          deal: { say: t("A deal: a tenth of the tolls to a troll pension pot, every Sundas off, and the word \"sir\". The spokesman shakes your hand very carefully.", "Umowa: dziesiąta część opłat do trollowego funduszu emerytalnego, każda Niedziela wolna i słowo „pan”. Rzecznik bardzo ostrożnie ściska ci dłoń."),
             opts: [{ text: t("Deal.", "Umowa stoi."), fin: "talk" }] },
         } },
     ],
@@ -108,7 +108,7 @@
     stages: [
       { title: t("The Ballad", "Ballada"), text: t("A bard has written a song about you. It's bad.", "Bard napisał o tobie piosenkę. Jest okropna."),
         talk: "start", nodes: {
-          a: { say: t("\"Oh hero brave, oh hero true, you killed a wolf and a bandit too!\" Forty verses! Premiering tonight at the inn!", "\"O bohaterze dzielny, o bohaterze prawy, zabiłeś wilka i bandę z przeprawy!\" Czterdzieści zwrotek! Premiera dziś w karczmie!"),
+          a: { say: t("\"Oh hero brave, oh hero true, you killed a wolf and a bandit too!\" Forty verses! Premiering tonight at the inn!", "„O bohaterze dzielny, o bohaterze prawy, zabiłeś wilka i bandę z przeprawy!” Czterdzieści zwrotek! Premiera dziś w karczmie!"),
             opts: [
               { text: t("[Speech] Let me help with the lyrics.", "[Retoryka] Pomogę ci z tekstem."), check: { skill: "Speech", dc: 35 }, ok: "fix", fail: "worse" },
               { text: t("Please don't.", "Proszę, nie rób tego."), go: "worse" },
@@ -116,7 +116,7 @@
             ] },
           fix: { say: t("You cut it to eight verses and fix the rhyme. It's still bad, but catchy-bad.", "Skracasz do ośmiu zwrotek i poprawiasz rymy. Dalej jest złe, ale chwytliwie złe."),
             opts: [{ text: t("Let's hear it tonight.", "Posłuchajmy dziś wieczorem."), adv: true }] },
-          worse: { say: t("\"You're right! It needs MORE verses!\" He's writing again.", "\"Masz rację! Potrzeba WIĘCEJ zwrotek!\" Już znowu pisze."),
+          worse: { say: t("\"You're right! It needs MORE verses!\" He's writing again.", "„Masz rację! Potrzeba WIĘCEJ zwrotek!” Już znowu pisze."),
             opts: [{ text: t("...I'll come to the premiere.", "...Przyjdę na premierę."), adv: true }] },
         } },
       { title: t("The Premiere", "Premiera"), text: t("Wait a while for the ballad to spread.", "Odczekaj, aż ballada się rozejdzie."), wait: 3600 },
@@ -176,7 +176,7 @@
     stages: [
       { title: t("Finish the Map", "Dokończ mapę"), text: t("A dead mapmaker's daughter wants his last map finished.", "Córka zmarłego kartografa chce dokończyć jego ostatnią mapę."),
         talk: "start", nodes: {
-          a: { say: t("Every place on it is checked off but one: an X by Lake Honrich, \"it will be there\". There's nothing at Lake Honrich. I looked.", "Wszystkie miejsca są odhaczone, z wyjątkiem jednego: krzyżyk przy Jeziorze Honrich, \"będzie tam\". Przy Jeziorze Honrich nic nie ma. Sprawdzałam."),
+          a: { say: t("Every place on it is checked off but one: an X by Lake Honrich, \"it will be there\". There's nothing at Lake Honrich. I looked.", "Wszystkie miejsca są odhaczone, z wyjątkiem jednego: krzyżyk przy Jeziorze Honrich, „będzie tam”. Przy Jeziorze Honrich nic nie ma. Sprawdzałam."),
             opts: [{ text: t("I'll walk there with the map.", "Pójdę tam z mapą."), adv: true }] },
         } },
       { title: t("The X", "Krzyżyk"), text: t("Walk to the X near Lake Honrich, by Riften.", "Dojdź do krzyżyka przy Jeziorze Honrich, koło Rifeten."), go: "Riften" },
@@ -211,9 +211,9 @@
         } },
       { title: t("The Biggest Stall", "Największy stragan"), text: t("Find the market's owner.", "Znajdź właściciela targu."),
         talk: "stall", who: { name: t("The masked merchant", "Zamaskowany kupiec") }, nodes: {
-          a: { say: t("\"One lie, any item. A big lie, a big item. Tell me you're happy, and I'll give you a crown.\" His mask smiles. Under it, so does he.", "\"Jedno kłamstwo, dowolny przedmiot. Duże kłamstwo, duży przedmiot. Powiedz mi, że jesteś {g:szczęśliwy|szczęśliwa}, a dam ci koronę\". Maska się uśmiecha. Pod nią on też."),
+          a: { say: t("\"One lie, any item. A big lie, a big item. Tell me you're happy, and I'll give you a crown.\" His mask smiles. Under it, so does he.", "„Jedno kłamstwo, dowolny przedmiot. Duże kłamstwo, duży przedmiot. Powiedz mi, że jesteś {g:szczęśliwy|szczęśliwa}, a dam ci koronę”. Maska się uśmiecha. Pod nią on też."),
             opts: [
-              { text: t("[Speech] Sell him a lie that ruins him: \"Nobody will ever believe you.\"", "[Retoryka] Sprzedaj mu kłamstwo, które go zrujnuje: \"Nikt ci już nigdy nie uwierzy\"."), check: { skill: "Speech", dc: 55 }, okFin: "talk", fail: "b" },
+              { text: t("[Speech] Sell him a lie that ruins him: \"Nobody will ever believe you.\"", "[Retoryka] Sprzedaj mu kłamstwo, które go zrujnuje: „Nikt ci już nigdy nie uwierzy”."), check: { skill: "Speech", dc: 55 }, okFin: "talk", fail: "b" },
               { text: t("[Sneak] Empty his lie jars into the river.", "[Skradanie] Wylej jego słoje z kłamstwami do rzeki."), check: { skill: "Sneak", dc: 50 }, okFin: "sneak", fail: "b" },
               { text: t("Overturn the stall.", "Przewróć stragan."), go: "b" },
             ] },
@@ -243,13 +243,13 @@
               { text: t("I'll walk beside you.", "Pójdę obok ciebie."), adv: true },
               { text: t("[Restoration] Let me ease your knees.", "[Przywracanie] Pozwól, że ulżę twoim kolanom."), check: { skill: "Restoration", dc: 25 }, okAdv: true, fail: "b" },
             ] },
-          b: { say: t("\"No. It has to hurt, or it doesn't count.\" She keeps climbing.", "\"Nie. Musi boleć, inaczej się nie liczy\". Wspina się dalej."),
+          b: { say: t("\"No. It has to hurt, or it doesn't count.\" She keeps climbing.", "„Nie. Musi boleć, inaczej się nie liczy”. Wspina się dalej."),
             opts: [{ text: t("Then I'll walk beside you.", "To pójdę obok ciebie."), adv: true }] },
         } },
       { title: t("The Climb", "Wspinaczka"), text: t("Walk beside Gerdur up to High Hrothgar.", "Idź obok Gerdur aż do Wysokiego Hrothgaru."), go: "High Hrothgar" },
       { title: t("At the Top", "Na szczycie"), text: t("Stand with her at the top.", "Stań z nią na szczycie."),
         talk: "end", at: "High Hrothgar", nodes: {
-          a: { say: t("At the top she ties her counting cord to the door and says her son's name into the wind, twice. Nothing happens. She smiles anyway. \"Now it's said.\"", "Na szczycie przywiązuje sznur do drzwi i dwa razy wypowiada na wiatr imię syna. Nic się nie dzieje. I tak się uśmiecha. \"Teraz jest wypowiedziane\"."),
+          a: { say: t("At the top she ties her counting cord to the door and says her son's name into the wind, twice. Nothing happens. She smiles anyway. \"Now it's said.\"", "Na szczycie przywiązuje sznur do drzwi i dwa razy wypowiada na wiatr imię syna. Nic się nie dzieje. I tak się uśmiecha. „Teraz jest wypowiedziane”."),
             opts: [{ text: t("Help her back down.", "Pomóż jej zejść."), fin: "talk" }] },
         } },
     ],
@@ -268,9 +268,9 @@
     stages: [
       { title: t("A Man With a Question", "Człowiek z pytaniem"), text: t("A man in Ivarstead has been asking about you.", "W Ivarstead ktoś o ciebie wypytuje."),
         talk: "start", nodes: {
-          a: { say: t("\"I woke up and remembered I have a mother. She climbed a mountain for me on her knees. How do I... what do I say to her?\"", "\"Obudziłem się i przypomniałem sobie, że mam matkę. Wspięła się dla mnie na górę na kolanach. Jak ja... co ja mam jej powiedzieć?\""),
+          a: { say: t("\"I woke up and remembered I have a mother. She climbed a mountain for me on her knees. How do I... what do I say to her?\"", "„Obudziłem się i przypomniałem sobie, że mam matkę. Wspięła się dla mnie na górę na kolanach. Jak ja... co ja mam jej powiedzieć?”"),
             opts: [
-              { text: t("\"Hello, Mother\" is enough.", "\"Dzień dobry, mamo\" wystarczy."), fin: "talk" },
+              { text: t("\"Hello, Mother\" is enough.", "„Dzień dobry, mamo” wystarczy."), fin: "talk" },
               { text: t("[Speech] Go with her up the steps next time. Standing.", "[Retoryka] Następnym razem wejdź z nią po tych stopniach. Na stojąco."), check: { skill: "Speech", dc: 30 }, okFin: "kind", failFin: "talk" },
             ] },
         } },
