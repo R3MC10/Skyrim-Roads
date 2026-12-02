@@ -11,6 +11,7 @@ const PATCHNOTES = (() => {
     ] },
     { id: "b436-beastbar", build: 436, date: "3 Dec 2026", title: "Werewolves and vampires can change in fights again", items: [
       "Beast Form, Vampire Lord and a vampire's powers are back on the fight screen, next to Magic and Items. Since the quick bar arrived they had no button.",
+      "When you beat a boss, its \"Boss defeated\" card stays up instead of being swapped for the plain victory banner.",
       "Town lists in Polish: the level unlock lines are Polish again."] },
     { id: "b435-faster", build: 435, date: "3 Dec 2026", title: "Faster on phones", items: [
       "The game reaches the title screen much sooner, and gets into the world faster.",

@@ -54,6 +54,8 @@ const FIGHTPRES = (() => {
   function show(kind, node) {
     if (!DOM || !node) return true;
     kind = PRI[kind] ? kind : "turn";
+    // a boss's "Boss defeated" card outranks the plain victory banner that comes right after it
+    if (kind === "end" && cur && cur.kind === "end" && up() && cur.node !== node && cur.node.classList && cur.node.classList.contains("bffin")) { drop(node); return false; }
     const d = decide(kind, cur && cur.kind, up());
     if (d === "drop") { drop(node); return false; }
     if (d === "wait") { drop(node); held.push({ kind, node, t: now() }); arm(); return false; }

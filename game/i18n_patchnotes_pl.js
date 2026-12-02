@@ -13,6 +13,7 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
       "Wszyscy zaczynają od nowa: stwórz nowego bohatera!"],
     "b436-beastbar": ["Wilkołaki i wampiry znów przemieniają się w walce",
       "Forma bestii, Wampirzy Lord i moce wampira wróciły na ekran walki, obok Magii i Przedmiotów. Odkąd pojawił się szybki pasek, nie miały przycisku.",
+      "Po pokonaniu bossa karta „Boss pokonany” zostaje na ekranie zamiast znikać pod zwykłym banerem zwycięstwa.",
       "Polskie linie o tym, na którym poziomie coś się otwiera, znów są po polsku."],
     "b435-faster": ["Szybciej na telefonach",
       "Gra dużo szybciej dochodzi do ekranu tytułowego i szybciej wchodzi do świata.",
