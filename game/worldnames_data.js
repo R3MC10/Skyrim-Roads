@@ -155,7 +155,7 @@ var WORLDNAMES_DATA = (() => {
     ["Silver Hand", "Argent Brand", "Srebrna Ręka|Srebrnej Ręki|Srebrnej Ręce|Srebrną Rękę|Srebrną Ręką|Srebrnej Ręce", "Srebrne Piętno|Srebrnego Piętna|Srebrnemu Piętnu|Srebrne Piętno|Srebrnym Piętnem|Srebrnym Piętnie", "the werewolf hunters"],
     ["Penitus Oculatus", "the Veiled Eye", I("Penitus Oculatus"), "Zasłonięte Oko|Zasłoniętego Oka|Zasłoniętemu Oku|Zasłonięte Oko|Zasłoniętym Okiem|Zasłoniętym Oku", "the emperor's spies"],
     ["Psijic", "Tidewise", I("Psijic"), I("Zakon Przypływów"), "the old island mages"],
-    ["Jorrvaskr", "Ulfhall", I("Jorrvaskr") + "|Jorrvaskru|Jorrvaskrowi|Jorrvaskr|Jorrvaskrem|Jorrvaskrze", "Ulfhall|Ulfhallu|Ulfhallowi|Ulfhall|Ulfhallem|Ulfhallu", "the warriors' mead hall in Kornhald"],
+    ["Jorrvaskr", "Ulfhall", "Jorrvaskr|Jorrvaskru,Jorrvaskr|Jorrvaskrowi,Jorrvaskr|Jorrvaskr|Jorrvaskrem,Jorrvaskr|Jorrvaskrze,Jorrvaskr", "Ulfhall|Ulfhallu|Ulfhallowi|Ulfhall|Ulfhallem|Ulfhallu", "the warriors' mead hall in Kornhald"],
     ["Dragonsreach", "Highfang Hall", "", "Wysoki Kieł|Wysokiego Kła|Wysokiemu Kłowi|Wysoki Kieł|Wysokim Kłem|Wysokim Kle", "the jarl's palace of Kornhald"],
     ["Ysgramor", "Ingvarr", M("Ysgramor", "Ysgramorze"), M("Ingvarr", "Ingvarrze"), "the first conqueror from across the sea"],
         ["Black-Briar", "Thornmoor", "Black-Briar|Black-Briara|Black-Briarowi|Black-Briara|Black-Briarem|Black-Briarze|Black-Briarowie|Black-Briarów|Black-Briarom|Black-Briarów|Black-Briarami|Black-Briarach", "Thornmoor|Thornmoora|Thornmoorowi|Thornmoora|Thornmoorem|Thornmoorze|Thornmoorowie|Thornmoorów|Thornmoorom|Thornmoorów|Thornmoorami|Thornmoorach", "the honey-and-poison family of Brackwater"],

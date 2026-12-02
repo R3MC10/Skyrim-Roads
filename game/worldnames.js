@@ -113,7 +113,8 @@ const WORLDNAMES = (() => {
       if (kind === "place") { oldPl = placeCases(oldPl); newPl = placeCases(newPl); }
       if (!flags || !flags.includes("noauto")) {
         const np0 = split(newPl);
-        if (np0.length <= 1 && kind !== "people" && kind !== "god") { const a = autoCases(np0[0] || (/^[A-Z][a-z]+$/.test(newEn) ? newEn : "")); if (a) newPl = a; }
+        const same = np0.length === 6 && np0.every((x) => x === np0[0]) && /^(place|town|hold|land|faction)$/.test(kind);
+        if ((np0.length <= 1 || same) && kind !== "people" && kind !== "god") { const a = autoCases(np0[0] || (/^[A-Z][a-z]+$/.test(newEn) ? newEn : "")); if (a) newPl = a; }
       }
       const e = { kind, oldEn, newEn, oldPl: oldPl || "", newPl: newPl || "", note: note || "", flags: flags || "" };
       ENTRIES.push(e);
@@ -230,6 +231,12 @@ const WORLDNAMES = (() => {
      it asks for: w/na/o/przy/po → locative, do/z/od/dla/u/bez… → genitive, ku/dzięki → dative, nad/pod/przed/za → instrumental */
   const PREP = { 5: /^(w|we|na|o|przy|po)$/i, 1: /^(do|z|ze|od|dla|bez|u|obok|koło|spod|zza|wokół|podczas|według|wzdłuż|naprzeciw|blisko|znad|sprzed|spoza|około|wśród|spośród|zamiast|dookoła)$/i, 2: /^(ku|dzięki|przeciw|przeciwko|wbrew)$/i, 4: /^(nad|pod|przed|za|między|pomiędzy)$/i, 3: /^(przez|na|w|o|za)$/i };
   const MOTION = new RegExp("(?<![\\p{L}])(?:jedź|idź|płyń|popłyń|wróć|wracaj|ruszaj|udaj|pojedź|wyrusz|dotrzyj|leć|przenieś|zabierz|odpłyń|pożegluj|wybierz się|trafisz|wiedzie|prowadzi|płynie|statek|rejs|zjedź)(?![\\p{L}])", "iu");
+  /* a motion verb right before the preposition ("popłyń na X", "zjedź w X") asks for the accusative, not the locative */
+  function motionBefore(str, off) {
+    const m = str.slice(Math.max(0, off - 40), off).match(/((?:\p{L}+[\s\u00a0]+){1,3})$/u); if (!m) return false;
+    const ws = m[1].trim().split(/[\s\u00a0]+/); ws.pop();          // drop the preposition itself
+    return ws.slice(-2).some((x) => MOTION.test(x));
+  }
   function prepWord(str, off) { const b = str.slice(Math.max(0, off - 14), off).match(/(\p{L}+)[\s\u00a0]+$/u); return b && b[1]; }
   function plCase(m, off, str) {
     const rec = PLF.get(m) || PLF.get(m[0].toUpperCase() + m.slice(1)) || PLF.get(m[0].toLowerCase() + m.slice(1));
@@ -238,7 +245,7 @@ const WORLDNAMES = (() => {
     if (rec.slots.length < 2) {
       // an old name that didn't decline ("z Morthal", "na Solstheim"): the case its preposition asks for
       if (!(rec.slots[0] === 0 && w)) return null;
-      const amb = /^(w|we|na|o|za)$/i.test(w) && MOTION.test(str.slice(Math.max(0, off - 40), off));
+      const amb = /^(w|we|na|o|za)$/i.test(w) && motionBefore(str, off);
       if (amb) return null;
       for (const k of [5, 1, 2, 4]) if (PREP[k].test(w) && rec.nf[k]) return rec.nf[k];
       return null;
@@ -246,7 +253,7 @@ const WORLDNAMES = (() => {
     let slot = rec.slots[0];
     if (w && rec.slots.includes(0)) {
       // the old form is the nominative (the old name didn't decline: "z Morthal", "w Morthal"): follow the preposition
-      const motion = MOTION.test(str.slice(Math.max(0, off - 40), off));
+      const motion = motionBefore(str, off);
       if (/^(w|we|na|o)$/i.test(w) && !motion && !rec.slots.includes(5)) return rec.nf[5];
       for (const k of [1, 2, 4]) if (PREP[k].test(w) && !rec.slots.includes(k)) return rec.nf[k];
     }
@@ -302,7 +309,7 @@ const WORLDNAMES = (() => {
         const nf = PLENF.get(m) || PLENF.get(m[0].toUpperCase() + m.slice(1));
         if (nf && !upper(m)) {   // an English name inside Polish: the case the preposition before it asks for
           const w = prepWord(str, off);
-          const amb = w && /^(w|we|na|o|za)$/i.test(w) && MOTION.test(str.slice(Math.max(0, off - 40), off));
+          const amb = w && /^(w|we|na|o|za)$/i.test(w) && motionBefore(str, off);
           if (w && !amb) for (const k of [5, 1, 2, 4]) if (PREP[k].test(w) && nf[k]) return mark(fitCase(m, nf[k]));
         }
         return mark(swap(PLEN, PLENU, m));
