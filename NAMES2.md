@@ -159,7 +159,7 @@ Polish column: the nominative; the data file has every case.
 | Forsworn | Oathless | Bezprzysiężni | the wild clans of the Crags |
 | Silver Hand | Argent Brand | Srebrne Piętno | the werewolf hunters |
 | Penitus Oculatus | the Veiled Eye | Zasłonięte Oko | the emperor's spies |
-| Psijic | Tidewise | Tidewise | the old island mages |
+| Psijic | Tidewise | Zakon Przypływów | the old island mages |
 | Jorrvaskr | Ulfhall | Ulfhall | the warriors' mead hall in Kornhald |
 | Dragonsreach | Highfang Hall | Wysoki Kieł | the jarl's palace of Kornhald |
 | Ysgramor | Ingvarr | Ingvarr | the first conqueror from across the sea |
@@ -188,7 +188,7 @@ Polish column: the nominative; the data file has every case.
 | Atronach/Atronachs | Wrathbound/Wrathbound | gniewiec | summoned elemental bodies of fire, frost and storm |
 | Wispmother | Mistmother | Mglista Matka | a cold spirit that sings in the fog |
 | Frostbite spider/Frostbite spiders | Rime spider/Rime spiders | Rime spider/Rime spiders | big frost spiders (the Polish name is already plain) |
-| Dragon priest/Dragon priests | Wyrm priest/Wyrm priests | Wężowy kapłan | masked undead priests of the old wyrm cult |
+| Dragon priest/Dragon priests | Wyrm priest/Wyrm priests | Kapłan Żmija | masked undead priests of the old wyrm cult |
 | Mudcrab/Mudcrabs | Mudclaw/Mudclaws | błotoszczyp | big shore crabs |
 | Slaughterfish | Fangfish | kłoryba | biting fish in cold water |
 | Ash Hopper/Ash Hoppers | Ash Leaper/Ash Leapers | popielny susak | jumping insects of the ash island |
@@ -205,12 +205,12 @@ Polish column: the nominative; the data file has every case.
 | Thu'um | Voicefire | Głosogień | the old dragon shout (retired) |
 | Elder Scroll/Elder Scrolls | Deep Scroll/Deep Scrolls | Głęboki Zwój | scrolls that read the future |
 | Word Wall/Word Walls | Rune Wall/Rune Walls | Ściana Run | carved walls in old barrows |
-| Nirnroot | Orrunroot | Orrunroot | a rare glowing root that hums |
-| Jazbay | Duskvine | Duskvine | dark grapes |
+| Nirnroot | Orrunroot | Korzeń Orrunu | a rare glowing root that hums |
+| Jazbay | Duskvine | Zmierzchlin | dark grapes |
 | Skooma | Dreamdust | Senny pył | a sweet drug |
 | Abecean | Westsea | Zachodniomorski | (the western sea) |
 | Cyrodilic | Aurean | aureański | (from Aurea) |
-| Histcarp | Fencarp | Fencarp | a marsh fish |
+| Histcarp | Fencarp | Bagiennik | a marsh fish |
 | Oghma Infinium | Codex Unending | Kodeks Bez Końca | the book of all knowing (artifact) |
 | Volendrung | Thundermaul | Gromobój | the giant's hammer (artifact) |
 | Dawnbreaker | Sunsplitter | Rozłupiacz Świtu | the burning sword of the lady of living light (artifact) |
