@@ -2025,14 +2025,14 @@
     misc: '<path d="M12 3l8 4v10l-8 4-8-4V7zM4 7l8 4 8-4M12 11v10"/>', food: '<path d="M4 11h16a8 8 0 01-16 0zM9 7c0-2 2-2 2-4M13 7c0-2 2-2 2-4"/>',
     destruction: '<path d="M12 3c3 4 6 6 6 10a6 6 0 01-12 0c0-3 2-4 3-7 1 2 2 3 3 3 0-2-1-4 0-6z"/>', restoration: '<path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="5"/>',
     alteration: '<path d="M12 3l7 4v10l-7 4-7-4V7z"/>', conjuration: '<circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16"/>', illusion: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>', mysticism: '<circle cx="12" cy="12" r="8"/><path d="M12 7l1.5 3.5L17 12l-3.5 1.5L12 17l-1.5-3.5L7 12l3.5-1.5z"/>', support: '<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>',
-    powers: '<path d="M12 2l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/>', shouts: '<path d="M4 9v6h4l6 5V4L8 9zM17 8a5 5 0 010 8M19 5a9 9 0 010 14"/>', effects: '<path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M5 19l3-3M16 8l3-3"/>',
+    powers: '<path d="M12 2l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/>', shouts: '<path d="M4 9v6h4l6 5V4L8 9zM17 8a5 5 0 010 8M19 5a9 9 0 010 14"/>', effects: '<path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M5 19l3-3M16 8l3-3"/>', favs: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" fill="none" stroke="currentColor" stroke-width="1.6"/>', rites: '<path d="M12 3a9 9 0 100 18 9 9 0 000-18zm0 4l4 7H8z" fill="none" stroke="currentColor" stroke-width="1.6"/>',
     combat: '<path d="M5 19L19 5M14 5h5v5"/>', magic: '<circle cx="12" cy="12" r="8"/><path d="M12 4l2 8-2 8-2-8z"/>', stealth: '<path d="M3 12s4-6 9-6 9 6 9 6-4 6-9 6-9-6-9-6z"/>', other: '<circle cx="12" cy="12" r="2"/><circle cx="5" cy="12" r="2"/><circle cx="19" cy="12" r="2"/>',
   };
   const svgI = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[k] || ICONS.misc}</svg>`;
   const ITEM_CATS = [["gear", "Worn"], ["all", "All"], ["weapons", "Weapons"], ["apparel", "Apparel"], ["potions", "Potions"], ["scrolls", "Scrolls"], ["food", "Food"], ["ingredients", "Ingredients"], ["books", "Books"], ["misc", "Misc"]];
   const catOf = (it) => it.slot === "food" ? "food" : it.slot === "weapon" || it.slot === "ammo" ? "weapons" : G.ARMOR_SLOTS.includes(it.slot) || it.slot === "ring" || it.slot === "amulet" || it.slot === "trinket" ? "apparel" : ["potion", "poison"].includes(it.slot) ? "potions"
     : it.slot === "scroll" ? "scrolls" : it.slot === "tome" || it.slot === "recipe" ? "books" : it.slot === "ingredient" ? "ingredients" : "misc";
-  const MAGIC_CATS = [["all", "All"], ["destruction", "Destruction"], ["restoration", "Restoration"], ["alteration", "Alteration"], ["conjuration", "Conjuration"], ["illusion", "Illusion"], ["mysticism", "Mysticism"], ["support", "Support"], ["powers", "Powers"], ["shouts", "Shouts"], ["effects", "Active effects"]];
+  const MAGIC_CATS = [["all", "All"], ["destruction", "Destruction"], ["restoration", "Restoration"], ["alteration", "Alteration"], ["conjuration", "Conjuration"], ["illusion", "Illusion"], ["mysticism", "Mysticism"], ["favs", "Favourites"], ["support", "Support"], ["rites", "Rituals"], ["powers", "Powers"], ["shouts", "Shouts"], ["effects", "Active effects"]];
   const SKILL_CATS = [["all", "All"], ["combat", "Warrior"], ["magic", "Mage"], ["stealth", "Thief"], ["other", "Other"]];
   const SKILL_GROUP = { combat: "Warrior", magic: "Mage", stealth: "Thief" };
   function openMenu(page = "items") { SOUND.fx("page"); sky = { ...sky, page, cat: page === "items" ? "gear" : "all", sel: null, q: page === sky.page ? sky.q : "" }; renderMenu(); }
@@ -2155,9 +2155,11 @@
     if (k === "ember") return typeof NCEMBER !== "undefined" && NCEMBER.icon ? NCEMBER.icon(a, size) : "";   // [nc-screens] Ember powers had no icon in the Magic list
     return "";
   }
+  /* [spellsmod] a starred spell (unlimited, the Magic menu's Favourites) or one on the favourites wheel */
+  const spellFav = (id) => (S.spellStars || []).includes(id) || (Array.isArray(S.favs) && S.favs.some((e) => e && e.k === "spell" && e.id === id));
   function magicRows() {
     const out = [];
-    for (const id of S.spells) { const sp = D.SPELLS[id]; if (!sp) continue; out.push({ id: `spell:${id}`, cat: sp.school.toLowerCase(), name: sp.name, cost: sp.kind === "utility" ? null : G.spellCost(S, sp), sub: `${sp.school} · ${sp.level || "Novice"}${typeof SPELLBOOK !== "undefined" && SPELLBOOK.SUPPORT.has(sp.kind) ? " · on allies" : ""}`, school: sp.school, el: sp.element, tier: sp.level || "Novice", support: typeof SPELLBOOK !== "undefined" && SPELLBOOK.SUPPORT.has(sp.kind) }); }
+    for (const id of S.spells) { const sp = D.SPELLS[id]; if (!sp) continue; out.push({ id: `spell:${id}`, cat: sp.school.toLowerCase(), name: sp.name, cost: sp.kind === "utility" ? null : G.spellCost(S, sp), sub: `${sp.school} · ${sp.level || "Novice"}${typeof SPELLBOOK !== "undefined" && SPELLBOOK.SUPPORT.has(sp.kind) ? " · on allies" : ""}`, school: sp.school, el: sp.element, tier: sp.level || "Novice", support: typeof SPELLBOOK !== "undefined" && SPELLBOOK.SUPPORT.has(sp.kind), rite: sp.kind === "ritual", fav: spellFav(id), find: `${sp.school} ${sp.element || ""} ${sp.kind}` }); }
     out.push({ id: "power:race", cat: "powers", name: POWERS.RACE[S.race][0], cost: null, sub: POWERS.powerReady(S, "race") ? "Ready" : "Used today" });
     if (S.werewolf) out.push({ id: "power:beast", cat: "powers", name: "Beast Form", cost: null, sub: CURSE.beastReady(S) ? "Ready" : "Used today" });
     if (S.vampire && CURSE.lordReady) out.push({ id: "power:lord", cat: "powers", name: "Vampire Lord", cost: null, sub: CURSE.lordReady(S) ? "Ready" : "Used today" });
@@ -2175,8 +2177,8 @@
     if (G.rested(S)) out.push({ id: "fx:rested", cat: "effects", name: (S.restBonus || 0.05) >= 0.1 ? "Well Rested" : "Rested", cost: null, sub: `${Math.ceil((S.rested - t) / 60)} min` });
     if (S.stone) out.push({ id: "fx:stone", cat: "effects", name: POWERS.STONES[S.stone][0], cost: null, sub: "Standing stone" });
     const tierOk = (r) => !sky.tier || sky.tier === "all" || r.tier === sky.tier;
-    const res = out.filter((r) => (sky.cat === "all" ? !r.id.startsWith("fx:") : sky.cat === "support" ? r.support : r.cat === sky.cat) && tierOk(r));
-    const q = (sky.q || "").trim().toLowerCase(), res2 = q ? res.filter((r) => r.name.toLowerCase().includes(q)) : res;
+    const res = out.filter((r) => (sky.cat === "all" ? !r.id.startsWith("fx:") : sky.cat === "support" ? r.support : sky.cat === "favs" ? r.fav : sky.cat === "rites" ? r.rite : r.cat === sky.cat) && tierOk(r));
+    const q = (sky.q || "").trim().toLowerCase(), res2 = q ? res.filter((r) => r.name.toLowerCase().includes(q) || (typeof I18N !== "undefined" && I18N.lang() === "pl" && String(I18N.tr(r.name) || "").toLowerCase().includes(q)) || (q.length > 2 && String(r.find || "").toLowerCase().includes(q))) : res;   // [spellsmod] by name (also its Polish name), or by school / element / kind
     if (typeof MENUS2 !== "undefined") { const o = MENUS2.sortMagic(res2, sky.msort || "name", sky.mdir || 1); return [...o.filter((r) => r.id === "fx:souls"), ...o.filter((r) => r.id !== "fx:souls")]; }   // menus2.js: Name / Cost / School, ▲▼ (dragon souls stay on top)
     if (sky.msort === "cost") res2.sort((a, b) => (a.cost ?? 1e9) - (b.cost ?? 1e9) || a.name.localeCompare(b.name));
     return res2;
@@ -2189,6 +2191,8 @@
       const fail = MAGIC.failChance(S, arg);
       desc = `${sp.level || "Novice"} ${sp.school}${sp.kind === "utility" ? ` · ${MAGIC.describe(sp)} · no magicka: a short rest between casts` : ""}${fail ? ` ·  above your ${sp.school} (${G.skill(S, sp.school)} of ${MAGIC.REQ[sp.level]}): costs more and fizzles ${Math.round(fail * 100)}% of the time` : ""}`;
       spellNums = sp.kind === "utility" ? "" : MAGIC.infoHTML(S, arg);
+      if (typeof SPELLSMOD !== "undefined") { const cb = SPELLSMOD.combosFor(arg); if (cb.length) spellNums += `<p class="sub sm-combos">Combos: ${esc(cb.join(", "))}</p>`; }   // spellsmod.js: what it pairs with
+      acts.push(`<button class="btn" data-act="spellstar" data-id="${esc(arg)}">${(S.spellStars || []).includes(arg) ? "★ Starred" : "☆ Star"}</button>`);
       if (MAGIC.outOfFight(sp)) { const cd = MAGIC.cdLeft(S, arg); acts.push(`<button class="btn pri" data-act="castout" data-id="${esc(arg)}" ${cd ? "disabled" : ""}>${cd ? `Ready in ${Math.ceil(cd)} s` : "Cast now"}</button>`); }
     } else if (kind === "power") desc = arg === "race" ? POWERS.RACE[S.race][1] + " Once a day." : POWERS.STONES[S.stone][1];
     else if (kind === "shout") {
@@ -3781,7 +3785,7 @@
       body = caravansHTML(l);
     } else if (townShop === "craft") {
       note = "The College's spellwrights can bind effects from spells you know into a spell of your own. It costs a little more magicka than casting the parts on their own.";
-      body = (typeof RUNECRAFT !== "undefined" ? RUNECRAFT.button(S) : "") + craftHTML();   // the Rune table (runecraft.js)
+      body = (typeof RUNECRAFT !== "undefined" ? RUNECRAFT.button(S) : "") + craftHTML() + (typeof SPELLRESEARCH !== "undefined" ? SPELLRESEARCH.html(S) : "");   // spell research (spellresearch.js)   // the Rune table (runecraft.js)
     } else if (townShop === "mine") {
       note = "Dig ore with a pickaxe, then smelt it into ingots at the forge.";
       body = mineHTML(l);
@@ -4083,10 +4087,10 @@
     if (d.err) return `<p class="sub">${esc(d.err)}</p>`;
     const cost = SPELLCRAFT.castCost(S, d), fee = SPELLCRAFT.fee(d);
     return `<div class="item"><div class="t">${esc(craftDraft.name.trim() || SPELLCRAFT.autoName(d))}<span>${esc(d.school)} · ${esc(d.level)} · ${cost} magicka to cast</span><span>${d.parts.map((p) => esc(p.label + (p.amount ? " " + Math.round(p.amount) : ""))).join(" + ")}</span></div><span class="num gold">${fee}</span></div>
-      <button class="btn pri" data-act="craftgo" style="width:100%" ${S.gold >= fee && (S.customSpells || []).length < SPELLCRAFT.MAX ? "" : "disabled"}>Craft for ${fee} gold</button>`;
+      <button class="btn pri" data-act="craftgo" style="width:100%" ${S.gold >= fee && (S.customSpells || []).filter((c) => !c.rs).length < SPELLCRAFT.MAX ? "" : "disabled"}>Craft for ${fee} gold</button>`;
   }
   function craftHTML() {
-    const comps = SPELLCRAFT.components(S), mine = S.customSpells || [];
+    const comps = SPELLCRAFT.components(S), mine = (S.customSpells || []).filter((c) => !c.rs);   // researched spells list themselves (spellresearch.js)
     if (!comps.length) return `<p class="sub">You don't know any spells whose effects can be crafted with. Learn some first (court wizards and the College sell tomes).</p>`;
     const pick = (id, cur) => `<select id="${id}" aria-label="Effect"><option value="">${id === "cfA" ? "Choose an effect" : "(no second effect)"}</option>${comps.map((c) => `<option value="${esc(c.key)}" ${c.key === cur ? "selected" : ""}>${esc(c.name)} · ${esc(c.school)}</option>`).join("")}</select>`;
     const slider = (id, key, val) => { const c = comps.find((x) => x.key === key); return c && c.scales ? `<label class="sub" style="display:block;margin:4px 0 8px">Strength <b id="${id}v">${Math.round(val || c.max)}</b> of ${c.max}<input type="range" id="${id}" min="${c.min}" max="${c.max}" step="1" value="${Math.round(val || c.max)}" style="width:100%"></label>` : ""; };
@@ -4183,6 +4187,7 @@
       }
       case "skytab": if (sky.page !== b.dataset.id) sky.q = ""; sky.page = b.dataset.id; sky.cat = "all"; sky.sel = null; sky.sort = sky.page === "skills" ? "lvl" : "name"; sky.dir = 1; renderMenu(); break;
       case "skycat": sky.cat = b.dataset.id; sky.sel = null; renderMenu(); break;
+      case "spellstar": { const id = b.dataset.id, L = S.spellStars = (S.spellStars || []).filter((x) => D.SPELLS[x]); const i = L.indexOf(id); if (i >= 0) L.splice(i, 1); else L.push(id); toast(i >= 0 ? "Unstarred." : "★ Starred: find it under Favourites."); persist(); renderMenu(); break; }   // [spellsmod] unlimited stars for a big spellbook
       case "skysort": { const k = b.dataset.id; delete S.invSort; sky.dir = sky.sort === k ? -sky.dir : 1; sky.sort = k; renderMenu(); break; }
       case "favtoggle": { if (typeof FAVWHEEL === "undefined") break; const id = isNaN(+b.dataset.id) ? b.dataset.id : +b.dataset.id; const r = FAVWHEEL.toggle(S, id); toast(r.text); if (r.ok) persist(); renderMenu(); break; }
       case "skysel": { const id = isNaN(+b.dataset.id) ? b.dataset.id : +b.dataset.id; sky.sel = sky.sel === id ? null : id; renderMenu(); break; }
@@ -4443,6 +4448,7 @@
       case "craftgo": { const r = SPELLCRAFT.craft(S, craftChoices(), craftDraft.name); if (r.err) return toast(r.err); craftDraft = { a: "", am: 0, b: "", bm: 0, name: "" }; SOUND.fx("coin"); persist(true); say(r.text); renderPanel(true); break; }
       case "runetable": RUNECRAFT.open(S, { save: () => persist(true), say: (m) => toast(m), refresh: () => renderPanel(true) }); break;
       case "craftdel": say(SPELLCRAFT.forget(S, b.dataset.id)); persist(true); renderPanel(true); break;
+      case "srch": { if (typeof SPELLRESEARCH === "undefined") break; const r = SPELLRESEARCH.act(S, b.dataset.k, b.dataset.id); if (r.err) { toast(r.err); break; } if (r.text) { SOUND.fx("coin"); persist(true); say(r.text); } renderPanel(true); break; }   // spellresearch.js
       case "mine": {
         const no = SMITH.mineBlock(S); if (no) { say(no); break; }
         const at = S.location, go = (got) => { if (got === "cancel" || S.location !== at) return; const m = SMITH.mine(S, at, G.now(), got); if (m.startsWith("")) { SOUND.fx("clang"); persist(true); } say(m); renderPanel(true); };

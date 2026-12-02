@@ -31,6 +31,7 @@ function mage(sk = 100, o = {}) {
   for (const k of ["Destruction", "Restoration", "Alteration", "Conjuration", "Illusion", "Mysticism"]) s.skills[k].lvl = sk;
   s.spells = Object.keys(D.SPELLS).filter((k) => !D.SPELLS[k].custom && !D.SPELLS[k].hidden); s.perks = {}; s.follower = null; s.thrall = null;
   for (const L of Object.values(s.loadouts || {})) if (L) L.mode = "custom";
+  for (const [it, k] of [["ing_fire_salts", 3], ["ing_frost_salts", 3], ["ing_void_salts", 3], ["ing_bone_meal", 6], ["ing_glowing_mushroom", 6]]) G.give(s, it, k);   // reagents for the rites (spellsmod.js)
   Object.assign(s, o); G.setHealth(s, G.maxHealth(s)); return s;
 }
 const FOES = {
@@ -276,6 +277,7 @@ for (const id of kinds.courage) {
   const x = castTB(mage(), FOES.bandit(), "spell:" + id, () => [ally()]);
   ok(x.f.allies[0].dmg > 10 && x.f.hp > x.b.hp - 1e-9, id + ": allies fight harder (" + x.f.allies[0].dmg.toFixed(1) + ")", id);
 }
+for (const id of (kinds.invisibility || []).filter((x) => x !== "invisibility")) { mark(id); const x = castTB(mage(), FOES.bandit(), "spell:" + id); ok(x.f.unseen > 0 && x.f.sneakNext, id + ": unseen", id); }
 { const id = "invisibility"; mark(id); const x = castTB(mage(), FOES.bandit(), "spell:" + id); ok(x.f.unseen > 0 && x.f.sneakNext, "invisibility: unseen", id);
   ok(SPELLFX.me(x.f).some((ch) => ch.k === "unseen"), "invisibility: shown on you", id);
   const hp0 = x.f.hp; x.ss.foeAct(""); ok(x.f.hp === hp0 && /can't find you/.test(x.ss.lines.them.join(" ")), "invisibility: the foe can't find you", id); }
@@ -410,6 +412,27 @@ for (const [id, name, spell] of MAGIC.STAFFS) {
   for (const t of ["Bandit lashes out at itself in a frenzy (12)", "It already took 40 from your spells", "Frenzy: it goes mad and turns on itself", "Not enough magicka"]) ok(pl(t), "fight line in Polish: " + t);
   const pn = PATCHNOTES.LIST ? PATCHNOTES.LIST.find((x) => x.id === "b145-spelltest") : null;   // near the top: several features ship in one build, only one note can be first
   if (PATCHNOTES.LIST) { ok(!!pn, "patch note near the top"); if (pn) for (const t of [pn.title, ...pn.items]) ok(pl(t), "patch note in Polish: " + t.slice(0, 40)); }
+}
+
+// ---------------------------------------------------------------- 22c. the spells mod (spellsmod.js): hexes, exposes, might, drains, rites
+for (const id of kinds.hex || []) { mark(id); const x = castTB(mage(), FOES.chief(), "spell:" + id); ok(STACKS.get(x.f, "foe", "weak") >= D.SPELLS[id].amount && STACKS.foeSoften(x.f) > 0 && pl(x.text), id + ": the foe is Weak: " + x.text, id); }
+for (const id of kinds.expose || []) { mark(id); const x = castTB(mage(), FOES.chief(), "spell:" + id); ok(STACKS.get(x.f, "foe", "vuln") >= D.SPELLS[id].amount && STACKS.hitBonus(x.f, "attack") > 0 && pl(x.text), id + ": the foe is Vulnerable: " + x.text, id); }
+for (const id of kinds.empower || []) { mark(id); const x = castTB(mage(), FOES.chief(), "spell:" + id, teammate); ok(STACKS.get(x.f, "me", "might") >= D.SPELLS[id].amount && x.f.allies.some((a) => a.stk && a.stk.might > 0) && pl(x.text), id + ": you and your allies gain Might: " + x.text, id); }
+for (const id of kinds.drain || []) { mark(id); const x = castTB(mage(), FOES.chief(), "spell:" + id, null, (f) => { f.hp = 50; }); ok(x.f.ehp < x.b.ehp && x.f.hp > 50 && pl(x.text), id + ": hurts and heals: " + x.text, id);
+  const d = castTB(mage(), FOES.chief(), "dual:" + id); ok(d.b.ehp - d.f.ehp <= d.b.ehpMax * TB.HIT_CAP + 1, id + ": no one-shot", id); }
+for (const id of kinds.ritual || []) {
+  mark(id); const sp = D.SPELLS[id];
+  const foe = id === "rite_hearthwake" ? FOES.chief : FOES.chief;
+  const x = castTB(mage(), foe(), "spell:" + id, id === "rite_hearthwake" ? teammate : null, (f) => { if (id === "rite_hearthwake") f.hp = 30; });
+  ok(x.f.smChannel && x.f.smRiteUsed && x.r && x.r.turn !== "me" && pl(x.text), id + ": the rite starts and takes the turn: " + x.text, id);
+  const hp0 = x.f.hp, e0 = x.f.ehp; let lands = "";
+  for (let i = 0; i < 3 && !lands; i++) { x.ss.endRound(); lands = x.ss.ev.filter((e) => e.kind === "tick" && e.rx === id).map((e) => e.text).pop() || ""; if (!lands && x.f.smChannel) { x.ss.cur = { id: "me" }; x.ss.beginTurn(); ok(/Chanting/.test(x.ss.why("attack")), id + ": while chanting you can't act", id); } }
+  ok(!!lands && !x.f.smChannel, id + ": the rite lands after its rounds: " + lands.slice(0, 120), id);
+  ok(pl(lands.replace(/^.* · (?=\S+[^·]*$)/, "")) || pl(lands), id + ": rite line in Polish", id);
+  ok(x.f.ehp > 0 && e0 - x.f.ehp <= x.b.ehpMax * 0.3, id + ": strong, no one-shot (" + Math.round(e0 - x.f.ehp) + " of " + x.b.ehpMax + ")", id);
+  const t2 = tb(mage(), FOES.chief()); t2.f.smRiteUsed = true; ok(!t2.ss.canAfford("spell:" + id) && /rite a fight/i.test(t2.ss.why("spell:" + id)), id + ": once a fight", id);
+  const s3 = mage(); s3.inv = s3.inv.filter((r) => r.item !== sp.ritual.item); s3.location = null; s3.dungeon = null; const t3 = tb(s3, FOES.chief());
+  if (!SPELLSMOD.placeOk(t3.f, sp.ritual.place)) ok(!t3.ss.canAfford("spell:" + id) && /needs/i.test(t3.ss.why("spell:" + id)), id + ": needs its reagent: " + t3.ss.why("spell:" + id), id);
 }
 
 // ---------------------------------------------------------------- 23. every spell was really checked
