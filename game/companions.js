@@ -44,9 +44,13 @@ const COMPANIONS = (() => {
     if (typeof DIALOGUE2 !== "undefined") DIALOGUE2.interject(interjections);
     if (typeof NPCTASKS !== "undefined") NPCTASKS.register("nc2comps", tasks);
   }
+  /* the companion's row in the followers table: only while the new campaign is on */
+  function addRow(c) { if (typeof TOWNS !== "undefined" && !TOWNS.FOLLOWERS[c.id]) TOWNS.FOLLOWERS[c.id] = [EN(c.name), HOME, 0, c.hp || 140, c.dmg || 11, EN(c.personality), undefined, "nc2"]; }
+  function rowsOn(S) { if (on(S)) for (const c of D_().LIST) addRow(c); }
   function installOne(c, pl, pair) {
     {
-      if (typeof TOWNS !== "undefined" && !TOWNS.FOLLOWERS[c.id]) TOWNS.FOLLOWERS[c.id] = [pair(c.name), HOME, 0, c.hp || 140, c.dmg || 11, pair(c.personality), undefined, "nc2"];
+      pair(c.name); pair(c.personality);
+      if (on()) addRow(c);   // [nc-wipe] with the campaign off, they never join the followers table (rowsOn adds them later if it turns on)
       if (typeof NPCART !== "undefined" && NPCART.FOLLOWER_LOOK && !NPCART.FOLLOWER_LOOK[c.id]) {   // [nc-final] follower portraits: their own race, sex and kit, not the default Nord
         const a = c.arch || "warrior", role = /mage|wizard|caster|scholar/.test(a) ? "wizard" : /ranger|archer|hunter|thief|rogue|scout/.test(a) ? "ranger" : /healer|priest/.test(a) ? "priest" : "warrior";
         NPCART.FOLLOWER_LOOK[c.id] = [c.race || "nord", c.sex === "f" ? "f" : "m", role, role === "warrior" ? "steel" : undefined];
@@ -153,6 +157,7 @@ const COMPANIONS = (() => {
   }
   const meetable = (S) => (on(S) ? D_().LIST.filter((c) => meetOk(S, c)) : []);
   function recruit(S, id) {
+    rowsOn(S);
     const c = comp(id); if (!c || !on(S)) return "";
     if (S.follower && S.follower.id === id) return F("{0} is already with you.", L(c.short));
     if (S.follower) { const n = typeof TOWNS !== "undefined" && TOWNS.FOLLOWERS[S.follower.id] ? TOWNS.FOLLOWERS[S.follower.id][0] : S.follower.id; return F("{0} is with you. Part ways with them first: only one companion at a time.", T(n)); }
@@ -314,6 +319,7 @@ const COMPANIONS = (() => {
 
   // ---- "someone is here" chip (map/town): tap to talk
   function uiTick(S) {
+    rowsOn(S);
     if (typeof document === "undefined") return;
     const m = meetable(S)[0];
     let el = document.getElementById("nc2meet");
@@ -398,7 +404,7 @@ const COMPANIONS = (() => {
   }
 
   install();
-  return { HOME, install, def, comp, isComp, st, loyalty, addLoyalty, meetable, meetOk, recruit, sagaState, sagaStart, sagaStep, sagaTick, sagaDone,
+  return { HOME, install, rowsOn, def, comp, isComp, st, loyalty, addLoyalty, meetable, meetOk, recruit, sagaState, sagaStart, sagaStep, sagaTick, sagaDone,
     event, say, family, crossLine, crossTick, interjections, tasks, portrait, uiTick, setMates: (m) => { mates = m || []; }, get curS() { return curS; }, set curS(v) { curS = v; } };
 })();
 if (typeof module !== "undefined") module.exports = COMPANIONS;

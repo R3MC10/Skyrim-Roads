@@ -149,7 +149,16 @@
     try { await Promise.race([document.fonts?.ready, new Promise((r) => setTimeout(r, 2500))]); } catch { /* fonts optional */ }
     S = await Store.loadSave();
     if (S) S = G.migrate(S);
-    if (S && typeof NCRELEASE !== "undefined") { const kept = await NCRELEASE.apply(S); if (!kept) { S = null; await Store.wipe(); } }   // [OURS] new-campaign release wipe, OFF until released (ncrelease.js)
+    if (S && typeof NCRELEASE !== "undefined") {   // [OURS] new-campaign release wipe, OFF until released (ncrelease.js)
+      const kept = await NCRELEASE.apply(S);
+      if (!kept) {
+        const old = S;
+        if (await Store.wipe({ archive: true, newId: true })) {   // the server copy is archived, never just deleted; new id → the fresh hero never writes over the old one
+          S = null;
+          if (typeof ACCOUNT !== "undefined" && ACCOUNT.release) ACCOUNT.release(old);   // the old character stays on the account as it is; this device unlinks from it
+        }
+      }
+    }
     if (S && S.tut) delete S.tut;   // the old guided first trip (the opening quest line replaced it, first30.js)
     if (typeof ACCOUNT !== "undefined") ACCOUNT.init({ getSave: () => S, onTitle: () => !!$("#title"), rerender: () => { if ($("#title") && titlePage === "account") renderTitle(); } });   // [OURS] accounts (account.js)
     if (getPref("zoomFar", false)) zoom = 1;
@@ -498,6 +507,7 @@
       if (S && bkArmed !== armKey) { bkArmed = armKey; bkNote = ""; bkRender("restore"); if ($("#rscode") && k === "restore") $("#rscode").value = code; return; }
       if (S) await BACKUP.autoSave(S, true);   // one last copy of the character being replaced
       save = G.migrate(save); save.id = Store.uid;
+      if (typeof NCRELEASE !== "undefined") NCRELEASE.keep(save);   // restored on purpose: the release wipe never takes it again
       Store.save(save); await Store.flush();
       try { sessionStorage.setItem("rotn_open", "menu"); } catch { /* ignore */ }
       location.reload();

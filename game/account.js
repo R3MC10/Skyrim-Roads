@@ -173,12 +173,29 @@ const ACCOUNT = (() => {
     note = "Loading your character…"; ctx.rerender();
     const r = await api("GET", "/api/characters/" + encodeURIComponent(id));
     if (!r.ok) { note = r.message || "Couldn't load that character."; ctx.rerender(); return false; }
+    if (typeof NCRELEASE !== "undefined" && (await NCRELEASE.incoming(r.character.data))) {   // [OURS] from before the new campaign: shelved, not loaded; it stays on the account too (ncrelease.js)
+      const nm = r.character.name || r.character.data?.name || "";
+      note = typeof I18N !== "undefined" && I18N.lang && I18N.lang() === "pl"
+        ? `${nm} jest sprzed nowej kampanii. Znajdziesz tę postać w Ustawienia → Przywróć („sprzed nowej kampanii”), a na koncie zostaje bez zmian.`
+        : `${nm} is from before the new campaign. You'll find them in Settings → Restore ("before the new campaign"), and they stay on your account as they are.`;
+      await refresh(); ctx.rerender(); return false;
+    }
     await flush(); await keepCopy();
     hold = true;
     if (!putLocal(r.character.data, id)) { hold = false; note = "This device has no room to store the character."; ctx.rerender(); return false; }
     set("char", { id, version: r.character.version, name: r.character.name }); set("dirty", null);
     reloadToMenu();
     return true;
+  }
+  /* new-campaign release (ncrelease.js / ui.js boot): this device's old character was backed up and the slot wiped.
+     Forget the link to it so the fresh hero is uploaded as a NEW account character; the old one is never touched. */
+  function release() { clearTimeout(syncT); syncT = 0; lastJson = null; firstDirty = 0; set("char", null); set("dirty", null); set("sent", null); set("playedAt", null); set("relnew", 1); }
+  /* the fresh hero made after a release wipe goes onto the account as a new character by itself (signed-in players) */
+  async function adoptFresh(state) {
+    set("relnew", null);
+    const r = await api("PUT", "/api/characters/" + encodeURIComponent(state.id), { data: state, baseVersion: 0 });
+    if (r.ok) { set("char", { id: state.id, version: r.version, name: state.name }); set("dirty", null); refresh(); }
+    else if (r.status === 0) set("relnew", 1);   // offline: try again on a later save
   }
   /* put this device's character on the account */
   async function upload(force = false) {
@@ -208,6 +225,7 @@ const ACCOUNT = (() => {
   /* called by store.js after every local save */
   function onSave(state, json) {
     const l = linked();
+    if (!l && signedIn() && get("relnew") && state && state.id && state.name) { adoptFresh(state); return; }
     if (!signedIn() || !l || !state || state.id !== l.id || conflict) return;
     lastJson = json || JSON.stringify(state);
     set("dirty", Date.now()); set("playedAt", { id: state.id, at: Date.now() });
@@ -416,7 +434,7 @@ const ACCOUNT = (() => {
   /* servernet.js: the session token for the world connection, and what to do when the server closes it for good */
   const token = () => get("token");
   function lostSession(j) { if (get("token")) lost(j || { error: "signed_out" }); }
-  return { on, init, holding, token, lostSession, signedIn, user, linked, server, deviceName, menuSub, pageHTML, newCharText, newCharacter, onSave, flush, refresh,
+  return { on, init, release, holding, token, lostSession, signedIn, user, linked, server, deviceName, menuSub, pageHTML, newCharText, newCharacter, onSave, flush, refresh,
     _state: () => ({ ask, note, chars, conflict, syncNote, lastSync, form }) };
 })();
 if (typeof module !== "undefined") module.exports = ACCOUNT;
