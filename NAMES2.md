@@ -2,7 +2,7 @@
 
 Remigiusz, 2 Dec 2026: same map, same places and creatures, only new **original** names. They show only with the new campaign on (CAMPAIGN2), from `game/worldnames.js`; ids, saves and quest keys keep the old names.
 
-Generated from `game/worldnames_data.js` by `node tests/make_names2.js` — edit the data file, not this one. 543 names.
+Generated from `game/worldnames_data.js` by `node tests/make_names2.js` — edit the data file, not this one. 655 names.
 Polish column: the nominative; the data file has every case.
 
 ## The land and the lands around it (17)
@@ -109,7 +109,7 @@ Polish column: the nominative; the data file has every case.
 | Dibella | Liora | Liora | goddess of beauty |
 | Julianos | Veritan | Veritan | god of wisdom and law |
 | Kynareth | Vindra | Vindra | goddess of sky and wind |
-| Mara | Hulda | Hulda | mother goddess of love |
+| Mara | Eira | Eira | mother goddess of love |
 | Stendarr | Clemund | Clemund | god of mercy |
 | Zenithar | Goldvar | Goldvar | god of work and trade |
 | Talos | Hjalmund | Hjalmund | the hero who became a god |
@@ -219,7 +219,7 @@ Polish column: the nominative; the data file has every case.
 | Valerica | Valeska | Valeska | an old vampire queen |
 | Mzark | Vorzak | Vorzak | a deepwrought tower |
 
-## Places on the map (260)
+## Places on the map (280)
 
 | Old (Skyrim) | Ours (EN) | Ours (PL) | Note |
 |---|---|---|---|
@@ -483,8 +483,28 @@ Polish column: the nominative; the data file has every case.
 | Ratway | Gutterways | Rynsztokowe Przejścia | the tunnels under Brackwater |
 | Embershard | Glowstone | Żarnik | (the mine's short name) |
 | Valtheim | Vaskrheim | Vaskrheim | (the towers' short name) |
+| Breezehome | Gustholm | Gustholm | a house, inn or shop |
+| Honeyside | Mead Cottage | Miodowa Chata | a house, inn or shop |
+| Proudspire Manor | Highgable Manor | Dwór Wysokiego Szczytu | a house, inn or shop |
+| Hjerim | Kaldhus | Kaldhus | a house, inn or shop |
+| Vlindrel Hall | Stonecleft Hall | Dwór Kamiennej Szczeliny | a house, inn or shop |
+| Warmaiden's | Hearthiron | Hearthiron | a house, inn or shop |
+| Arcadia's Cauldron | Ardith's Cauldron | Kocioł Ardith | a house, inn or shop |
+| Drunken Huntsman | Tipsy Stag | Pijany Jeleń | a house, inn or shop |
+| Sleeping Giant Inn | Dozing Ox Inn | Gospoda pod Drzemiącym Wołem | a house, inn or shop |
+| Candlehearth Hall | Tallowfire Hall | Sala Łojowego Ognia | a house, inn or shop |
+| Bee and Barb | Hive and Hook | Ul i Haczyk | a house, inn or shop |
+| Silver-Blood Inn | Copper-Vein Inn | Gospoda Miedzianej Żyły | a house, inn or shop |
+| Frozen Hearth | Cold Embers | Zimny Żar | a house, inn or shop |
+| Windpeak Inn | Gale Rest Inn | Gospoda Wichrowy Postój | a house, inn or shop |
+| Moorside Inn | Fenside Inn | Gospoda nad Moczarem | a house, inn or shop |
+| Dead Man's Drink | Last Cup | Ostatni Kubek | a house, inn or shop |
+| Braidwood Inn | Plaitwood Inn | Gospoda Plecionego Lasu | a house, inn or shop |
+| Frostfruit Inn | Rimeberry Inn | Gospoda pod Szronową Jagodą | a house, inn or shop |
+| Vilemyr Inn | Vellmere Inn | Gospoda Vellmere | a house, inn or shop |
+| Four Shields Tavern | Three Oars Tavern | Tawerna Trzech Wioseł | a house, inn or shop |
 
-## People (89)
+## People (181)
 
 | Old (Skyrim) | Ours (EN) | Ours (PL) | Note |
 |---|---|---|---|
@@ -522,7 +542,7 @@ Polish column: the nominative; the data file has every case.
 | Proventus | Severio | Severio | steward of Kornhald |
 | Irileth | Saryth | Saryth | the jarl's Cindran housecarl |
 | Idgrod | Gudrid | Gudrid | jarl of Fenholt |
-| Laila | Lisbet | Lisbet | jarl of Brackwater |
+| Laila | Linnea | Linnea | jarl of Brackwater |
 | Igmund | Erland | Erland | jarl of Dvergholm |
 | Siddgeir | Ketil | Ketil | jarl of Gravenholt |
 | Dengeir | Alrik | Alrik | old jarl of Gravenholt |
@@ -577,6 +597,98 @@ Polish column: the nominative; the data file has every case.
 | Kyne | Vindra | Vindra | the old northern name of the sky goddess |
 | Shalidor | Halvidor | Halvidor | an old arch-mage |
 | Skyforge | Wyrmforge | Wyrmforge | the ancient forge in Kornhald |
+| Alvor | Bjarke | Bjarke | a townsman |
+| Sven | Arvid | Arvid | a townsman |
+| Delvin | Dellan | Dellan | a townsman |
+| Aerin | Arlen | Arlen | a townsman |
+| Olfrid | Osvald | Osvald | a townsman |
+| Mikael | Matthis | Matthis | a townsman |
+| Kematu | Kasimo | Kasimo | a townsman |
+| Vignar | Vidar | Vidar | a townsman |
+| Amren | Amrel | Amrel | a townsman |
+| Skjor | Skuli | Skuli | a townsman |
+| Athis | Athren | Athren | a townsman |
+| Benor | Bennar | Bennar | a townsman |
+| Barbas | Grizzle | Grizzle | a townsman |
+| Stenvar | Stigr | Stigr | a townsman |
+| Belrand | Beldric | Beldric | a townsman |
+| Vorstag | Vorgar | Vorgar | a townsman |
+| Onmund | Ormund | Ormund | a townsman |
+| Urag | Urgol | Urgol | a townsman |
+| Drevis | Drevan | Drevan | a townsman |
+| Phinis | Phineas | Phineas | a townsman |
+| Bjorlam | Bjornar | Bjornar | a townsman |
+| Beirand | Beiran | Beiran | a townsman |
+| Geimund | Geirmund | Geirmund | a townsman |
+| Nurelion | Nurelan | Nurelan | a townsman |
+| Ulundil | Ulvandil | Ulvandil | a townsman |
+| Jorleif | Jorund | Jorund | a townsman |
+| Hilund | Hilmar | Hilmar | a townsman |
+| Balimund | Baldmund | Baldmund | a townsman |
+| Elgrim | Elgar | Elgar | a townsman |
+| Kleppr | Kolbein | Kolbein | a townsman |
+| Cedran | Cedwin | Cedwin | a townsman |
+| Raerek | Raegar | Raegar | a townsman |
+| Rustleif | Rustvald | Rustvald | a townsman |
+| Thoring | Thorvin | Thorvin | a townsman |
+| Dagur | Dagfinn | Dagfinn | a townsman |
+| Korir | Korvald | Korvald | a townsman |
+| Falion | Falandor | Falandor | a townsman |
+| Solaf | Solvi | Solvi | a townsman |
+| Lod | Lodin | Lodin | a townsman |
+| Orgnar | Orgrim | Orgrim | a townsman |
+| Wilhelm | Wilmar | Wilmar | a townsman |
+| Mralki | Mrakel | Mrakel | a townsman |
+| Gerdur | Solveig | Solveig | a townswoman |
+| Vex | Vessa | Vessa | a townswoman |
+| Astrid | Ragna | Ragna | a townswoman |
+| Grelka | Gruzka | Gruzka | a townswoman |
+| Danica | Dalia | Dalia | a townswoman |
+| Hulda | Gunnvor | Gunnvor | a townswoman |
+| Fralia | Freydis | Freydis | a townswoman |
+| Dagny | Dagrun | Dagrun | a townswoman |
+| Gerda | Gerdis | Gerdis | a townswoman |
+| Njada | Njala | Njala | a townswoman |
+| Jenassa | Jessavel | Jessavel | a townswoman |
+| Borgakh | Borzha | Borzha | a townswoman |
+| Iona | Ilsa | Ilsa | a townswoman |
+| Brelyna | Bralyn | Bralyn | a townswoman |
+| Faralda | Farielle | Farielle | a townswoman |
+| Colette | Cosette | Cosette | a townswoman |
+| Arcadia | Ardith | Ardith | a townswoman |
+| Sayma | Saida | Saida | a townswoman |
+| Wylandriah | Wylandra | Wylandra | a townswoman |
+| Keerava | Keeriva | Keeriva | a townswoman |
+| Tonilia | Tonia | Tonia | a townswoman |
+| Anuriel | Aneriel | Aneriel | a townswoman |
+| Lisbet | Lisette | Lisette | a townswoman |
+| Bothela | Bothild | Bothild | a townswoman |
+| Frida | Fridrun | Fridrun | a townswoman |
+| Madena | Madlen | Madlen | a townswoman |
+| Birna | Berna | Berna | a townswoman |
+| Jonna | Jorunn | Jorunn | a townswoman |
+| Lami | Lumi | Lumi | a townswoman |
+| Nenya | Nenna | Nenna | a townswoman |
+| Faida | Fadia | Fadia | a townswoman |
+| Iddra | Iddun | Iddun | a townswoman |
+| Lucan Valerius | Lucio Varrin | Lucio Varrin | a person of the north |
+| Aventus Aretino | Aurelio Venti | Aurelio Venti | a person of the north |
+| Erik the Slayer | Eskil the Slayer | Eskil the Slayer | a person of the north |
+| Marcurio | Marcellin | Marcellin | a person of the north |
+| J'zargo | Ja'vasso | Ja'vasso | a person of the north |
+| Sybille Stentor | Sabine Stellor | Sabine Stellor | a person of the north |
+| Corpulus Vinius | Corvinus Vell | Corvinus Vell | a person of the north |
+| Angeline Morrard | Angelique Morel | Angelique Morel | a person of the north |
+| Falk Firebeard | Falke Emberbeard | Falke Emberbeard | a person of the north |
+| Revyn Sadri | Revan Sadrel | Revan Sadrel | a person of the north |
+| Wuunferth the Unliving | Wynfrith the Unliving | Wynfrith the Unliving | a person of the north |
+| Milore Ienth | Milaye Ienne | Milaye Ienne | a person of the north |
+| Glover Mallory | Glen Mallard | Glen Mallard | a person of the north |
+| Geldis Sadri | Geldren Sadrel | Geldren Sadrel | a person of the north |
+| Adril Arano | Adren Aranel | Adren Aranel | a person of the north |
+| Elynea Mothren | Elyse Mothrel | Elyse Mothrel | a person of the north |
+| Skald the Elder | Hroald the Elder | Hroald the Elder | a person of the north |
+| Valga Vinicia | Valka Vincenza | Valka Vincenza | a person of the north |
 
 ## Calendar (20)
 
