@@ -30,7 +30,7 @@ const SPELLSMOD = (() => {
     // ---- Destruction
     ["ember_needle", "Ember Needle", "Destruction", "Novice", 22, "damage", 10, { element: "fire" }],
     ["rime_dart", "Rime Dart", "Destruction", "Novice", 23, "damage", 10, { element: "frost" }],
-    ["arc_whip", "Arc Whip", "Destruction", "Apprentice", 55, "damage", 28, { element: "shock" }],
+    ["arc_whip", "Arc Whip", "Destruction", "Apprentice", 58, "damage", 20, { element: "shock", area: true }],
     ["cinderfall", "Cinderfall", "Destruction", "Adept", 140, "damage", 44, { element: "fire", area: true }],
     ["glacier_lance", "Glacier Lance", "Destruction", "Expert", 150, "damage", 66, { element: "frost" }],
     ["thunderhead", "Thunderhead", "Destruction", "Expert", 210, "dot", 24, { element: "shock", turns: 5 }],
@@ -68,10 +68,10 @@ const SPELLSMOD = (() => {
     // ---- Mysticism
     ["soul_leech", "Soul Leech", "Mysticism", "Novice", 24, "drain", 8, {}],
     ["echo_ward", "Echo Ward", "Mysticism", "Apprentice", 60, "ward", 55, {}],
-    ["spirit_tithe", "Spirit Tithe", "Mysticism", "Apprentice", 58, "drain", 18, {}],
+    ["spirit_tithe", "Spirit Tithe", "Mysticism", "Apprentice", 50, "drain", 22, {}],
     ["void_brand", "Void Brand", "Mysticism", "Adept", 110, "expose", 3, {}],
     ["mana_rift", "Mana Rift", "Mysticism", "Adept", 150, "absorb", 36, {}],
-    ["starless_hunger", "Starless Hunger", "Mysticism", "Expert", 180, "drain", 46, {}],
+    ["starless_hunger", "Starless Hunger", "Mysticism", "Expert", 160, "drain", 50, {}],
     ["abyssal_communion", "Abyssal Communion", "Mysticism", "Master", 400, "drain", 80, {}],
   ];
   /* rituals: [id, name, school, cost, amount, reagent item, how many, place (or null)] */
@@ -404,12 +404,13 @@ const SPELLSMOD = (() => {
   const AI_KINDS = new Set(KINDS_NEW);
   function aiValue(f, p, sp, id, o) {
     const eff = (n) => ((typeof STACKS !== "undefined") ? STACKS.eff(n) : n);
-    const remT = o.remT, k = Math.min(Math.max(1, sp.amount || 1), remT + 1);
+    const remT = o.remT, n0 = Math.max(1, Math.round(sp.amount || 1)), span = Math.min(n0, Math.ceil(remT) + 1);
+    let k = 0; for (let i = 0; i < span; i++) k += eff(n0 - i) / Math.max(1, eff(n0));   // stacks drop by one a round: what's left of them, round by round
     switch (sp.kind) {
       case "hex": { const cur = (typeof STACKS !== "undefined") ? STACKS.get(f, "foe", "weak") : 0; if (cur >= 4) return { v: -1 }; return { v: 0.04 * eff(sp.amount) * k * (p.incNow / Math.max(1, p.inc)) * o.wDef * o.ok - o.mpV, why: "weakens its blows" }; }
       case "expose": { const cur = (typeof STACKS !== "undefined") ? STACKS.get(f, "foe", "vuln") : 0; if (cur >= 4 || remT < 2) return { v: -1 }; return { v: 0.03 * eff(sp.amount) * k * 0.9 * o.ok - o.mpV, why: "opens its guard" }; }
       case "empower": { const cur = (typeof STACKS !== "undefined") ? STACKS.get(f, "me", "might") : 0; if (cur >= 3 || remT < 2) return { v: -1 }; return { v: 0.04 * eff(sp.amount) * k * 0.9 * o.ok - o.mpV, why: "might" }; }
-      case "drain": { const d = o.amt; return { v: o.dmgV(d) * o.ok + o.healV(d * 0.5) - o.mpV, why: "drinks its life" }; }
+      case "drain": { const d = o.amt; return { v: (o.dmgV(d) + o.healV(d * 0.5)) * 0.9 * o.ok - o.mpV, why: "drinks its life" }; }
       case "ritual": {
         if (riteWhy(f, id) || !o.tough || remT < 3 || p.margin < 1.5) return { v: -1 };
         if (id === "rite_hearthwake") return p.missing > G.maxHealth(f.s) * 0.5 ? { v: 1.2 - o.mpV, why: "a great rite to mend everyone" } : { v: -1 };
