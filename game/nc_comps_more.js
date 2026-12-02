@@ -337,11 +337,11 @@
     humour: [t("I can't swim. Never needed to. I'm a captain. Captains float on reputation.", "Nie umiem pływać. Nigdy nie musiałam. Jestem kapitanem. Kapitanowie unoszą się na reputacji."), t("Sing with me! No? Wise.", "Śpiewaj ze mną! Nie? Mądrze.")],
     likes: { brave: 2, kind: 1 }, hates: { careful: 1, cruel: 1 },
     yes: [t("Aye! Full sail!", "Tak jest! Pełne żagle!")], no: [t("That's a leak in the hull, that is.", "To jest dziura w kadłubie, ot co.")],
-    recruit: { how: "quest", place: "Rime Landing", need: { flag: "nc_sela_ok" }, dlg: "nc_sela_meet", hint: t("Sela Brightwater is at Rime Landing, singing to the ice. The ice isn't enjoying it.", "Sela Jasnowoda jest w Szronowej Przystani i śpiewa do lodu. Lód nie jest zachwycony.") },
+    recruit: { how: "quest", place: "Rime Landing", need: { flag: "nc_sela_ok" }, dlg: "nc_sela_meet", hint: t("Sela Brightwater is at Rime Landing, singing to the ice. The ice isn't enjoying it.", "Sela Jasnowoda jest na Szronowym Nabrzeżu i śpiewa do lodu. Lód nie jest zachwycony.") },
     banter: {
       road: [t("Land's too still. I keep waiting for it to roll.", "Ląd jest za spokojny. Ciągle czekam, aż się zakołysze."), t("Wind's from the north-north-east. I can smell it on my left arm.", "Wiatr z północnego północnego wschodu. Czuję go na lewej ręce."),
         t("♪ Oh the whale was big and the ale was small… ♪ No? Fine.", "♪ Ach, wieloryb był duży, a piwo małe… ♪ Nie? Dobra."), t("Forty names. I say them every night. Want to hear? It takes a while.", "Czterdzieści imion. Mówię je co noc. Chcesz posłuchać? Trochę to trwa."),
-        t("This tattoo is the route to Rimehaven. This one's a mermaid. Long story. Bad decisions.", "Ten tatuaż to droga do Szronowego Schronu. Ten to syrena. Długa historia. Złe decyzje."), t("You walk like a landsman. That's not an insult. Mostly.", "Chodzisz jak szczur lądowy. To nie obelga. Prawie."),
+        t("This tattoo is the route to Rimehaven. This one's a mermaid. Long story. Bad decisions.", "Ten tatuaż to droga do Rimehaven. Ten to syrena. Długa historia. Złe decyzje."), t("You walk like a landsman. That's not an insult. Mostly.", "Chodzisz jak szczur lądowy. To nie obelga. Prawie."),
         t("If you see a seal, wave. They're good luck. And they wave back.", "Jak zobaczysz fokę, pomachaj. Przynoszą szczęście. I odmachują."), t("Never won at cards again. Never will. I lose on purpose now.", "Już nigdy nie wygrałam w karty. Nigdy nie wygram. Teraz przegrywam celowo.")],
       town: [t("Where's the harbour? A town without a harbour is just a big tavern with walls.", "Gdzie jest port? Miasto bez portu to po prostu duża karczma z murami.")], inn: [t("Rum. No rum? Then whatever burns.", "Rum. Nie ma rumu? To cokolwiek, co pali.")],
       win: [t("Sunk 'em!", "Zatopione!")], lose: [t("Man overboard. That's me. I'm the man.", "Człowiek za burtą. To ja. Ja jestem tym człowiekiem.")],
@@ -481,10 +481,10 @@
 
   // ================================================================ THE UNNAMED
   R("nc_unnamed_meet", { who: { name: UNN, comp: "nc_unnamed" }, tags: ["meet", "daedra"], start: "a", nodes: {
-    a: { say: t("The faceless figure kneels and writes in the ash with its chalk, in big careful letters, your name. Spelled wrong. Then it points at itself. Then at you. Then it writes: COME?", "Postać bez twarzy klęka i pisze kredą w popiele, wielkimi, starannymi literami, twoje imię. Z błędem. Potem wskazuje na siebie. Potem na ciebie. Potem pisze: IŚĆ?"), opts: [
+    a: { say: t("The faceless figure kneels and writes in the ash with its chalk, in big careful letters, your name. Spelled wrong. Then it points at itself. Then at you. Then it writes: COME?", "Postać bez twarzy klęka i pisze kredą w popiele, wielkimi, starannymi literami, twoje imię. Z błędem. Potem wskazuje na siebie. Potem na ciebie. Potem pisze: IDZIEMY?"), opts: [
       join("nc_unnamed"),
       { text: t("Why my name?", "Czemu moje imię?"), go: "why" }, end("Not now.", "Nie teraz.") ] },
-    why: { say: t("It writes slowly: HEARD IT. LIKED IT. HAD NONE. SORRY. Then, after a moment: CAN GIVE BACK.", "Pisze powoli: USŁYSZAŁ. SPODOBAŁO SIĘ. NIE MIAŁ ŻADNEGO. PRZEPRASZAM. Po chwili: MOGĘ ODDAĆ."), opts: [
+    why: { say: t("It writes slowly: HEARD IT. LIKED IT. HAD NONE. SORRY. Then, after a moment: CAN GIVE BACK.", "Pisze powoli: USŁYSZAŁEM. SPODOBAŁO SIĘ. NIE MIAŁEM ŻADNEGO. PRZEPRASZAM. Po chwili: MOGĘ ODDAĆ."), opts: [
       { text: t("Keep it. Come with me.", "Zatrzymaj je. Chodź ze mną."), do: [{ recruit: "nc_unnamed" }, { loyal: ["nc_unnamed", 5] }], end: true }, end("Not now.", "Nie teraz.") ] },
   } });
   R("nc_unnamed_s1", { who: { name: UNN, comp: "nc_unnamed" }, party: true, tags: ["saga", "daedra"], start: "a", nodes: {
@@ -499,7 +499,7 @@
   } });
   COMPANIONS.def("nc_unnamed", {
     name: UNN, short: t("The Unnamed", "Bezimienny"), race: "nord", sex: "m", arch: "thief", cap: 60, hp: 150, dmg: 12, kit: ["iron_dagger", "leather_armor"],
-    personality: t("A Blank that found a name (yours, misspelled). Faceless and silent; writes in the dirt. Oddly funny in one-word jokes, and fiercely protective.", "Pusty, który znalazł imię (twoje, z błędem). Bez twarzy i milczący; pisze w ziemi. Dziwnie zabawny w jednowyrazowych żartach i zaciekle opiekuńczy."),
+    personality: t("A Blank that found a name (yours, misspelled). Faceless and silent; writes in the dirt. Oddly funny in one-word jokes, and fiercely protective.", "Jeden z Bezimiennych, który znalazł imię (twoje, z błędem). Bez twarzy i milczący; pisze w ziemi. Dziwnie zabawny w jednowyrazowych żartach i zaciekle opiekuńczy."),
     humour: [t("It writes in the dirt: BOO. Then, after a pause: JOKE.", "Pisze w ziemi: BU. Po chwili: ŻART."), t("It writes: NO FACE. NO HELMET NEEDED. RICH.", "Pisze: BEZ TWARZY. HEŁM NIEPOTRZEBNY. OSZCZĘDNOŚĆ.")],
     likes: { kind: 2, careful: 1 }, hates: { cruel: 2, daedra: 1 },
     yes: [t("It writes: GOOD.", "Pisze: DOBRZE.")], no: [t("It writes: NO. Underlined twice.", "Pisze: NIE. Podkreślone dwa razy.")],
@@ -513,7 +513,7 @@
       win: [t("It writes: PROTECTED. Underlined.", "Pisze: OCHRONIONE. Podkreślone.")], lose: [t("It lies in the ash, writes OW, and gets up.", "Leży w popiele, pisze AU i wstaje.")],
       kill: { demon: [t("It writes: NOT FAMILY. NOT ANYMORE.", "Pisze: NIE RODZINA. JUŻ NIE.")] },
       weather: { ash: [t("It writes: HOME WEATHER. It doesn't look happy about it.", "Pisze: DOMOWA POGODA. Nie wygląda na zadowolonego.")], snow: [t("It catches a snowflake and writes: CLEAN.", "Łapie płatek śniegu i pisze: CZYSTE.")] },
-      place: { "Chalk Fields": [t("It touches the chalk marks gently. It writes: SOMEONE CARED.", "Delikatnie dotyka kredowych znaków. Pisze: KOMUŚ ZALEŻAŁO.")], Whiterun: [t("It writes: SO MANY NAMES HERE. It sounds hungry. Not that kind of hungry.", "Pisze: TYLE IMION TUTAJ. Brzmi na głodnego. Nie tak głodnego.")] },
+      place: { "Chalk Fields": [t("It touches the chalk marks gently. It writes: SOMEONE CARED.", "Delikatnie dotyka kredowych znaków. Pisze: KOMUŚ ZALEŻAŁO.")], Whiterun: [t("It writes: SO MANY NAMES HERE. It looks hungry. Not that kind of hungry.", "Pisze: TYLE IMION TUTAJ. Wygląda na głodnego. Nie w tym sensie.")] },
       choice: { kind: [t("It writes: GOOD. And draws a small heart, badly.", "Pisze: DOBRZE. I rysuje małe serce, krzywo.")], cruel: [t("It writes: THAT IS WHAT THE QUIET DOES.", "Pisze: TO WŁAŚNIE ROBI CISZA.")] },
     },
     interject: [{ tags: ["daedra"], line: t("The Unnamed writes in the dirt: LIES. ASK AGAIN.", "Bezimienny pisze w ziemi: KŁAMIE. ZAPYTAJ JESZCZE RAZ.") }, { tags: ["kind"], line: t("The Unnamed writes: BE KIND. IT IS SCARED.", "Bezimienny pisze: BĄDŹ {g:DOBRY|DOBRA}. ON SIĘ BOI.") }],
