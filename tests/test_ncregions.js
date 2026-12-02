@@ -169,7 +169,81 @@ const s = hero();
   const src = fs.readFileSync(W + "i18n_ncregions.js", "utf8");
   for (const nme of [...Object.keys(R.LAYERS.deepvault.places), ...Object.keys(R.LAYERS.farnorth.places), ...Object.keys(R.VAAL_PLACES), ...Object.keys(R.ASH_PLACES), "The Vigil's Stair"])
     OK(src.includes(JSON.stringify(nme).slice(1, -1).replace(/\\"/g, '"')) || src.includes(nme), `Polish name for ${nme}`);
-  for (const e of D.ENCOUNTERS.filter((x) => x.nc2)) OK(src.includes(e.name.replace(/"/g, '\\"')) || src.includes(e.name), `Polish for ${e.name}`);
+  for (const e of D.ENCOUNTERS.filter((x) => x.nc2)) OK(src.includes(e.name.replace(/"/g, '\\"')) || src.includes(e.name) || !!(vm.runInContext("typeof NCRLIFE", c) !== "undefined" && vm.runInContext("NCRLIFE.PL", c)[e.name] && vm.runInContext("NCRLIFE.PL", c)[e.text]), `Polish for ${e.name}`);
+}
+
+// ---- 8. the regions feel lived-in (nc_regionlife.js)
+{
+  const gv = (x) => vm.runInContext(`typeof ${x} === "undefined" ? undefined : ${x}`, c);
+  const L = gv("NCRLIFE");
+  OK(L && L.ON, "region life on");
+  OK(L.regionOf("Vigil's Landing") === "deepvault" && L.regionOf("Rimehaven") === "farnorth" && L.regionOf("Vaalheim") === "vaalheim" && L.regionOf("The Town With No Name") === "ashfold" && L.regionOf("Whiterun") === null, "places know their region");
+  // shops, inns, people
+  OK(D.SHOPS["Vigil's Landing"].includes("blacksmith") && D.SHOPS.Rimehaven.includes("general") && D.SHOPS["The Mushroom Throne"].includes("wizard"), "region towns have shops");
+  OK(gv("TOWNS").INNS.Rimehaven === "The Drowned Lantern" && gv("TOWNS").INNS.Vaalheim === "The Ever-Lit", "region towns have inns");
+  OK(G.shopStock("Rimehaven").includes("mat_whalebone") && G.shopStock("Vigil's Landing").includes("ore_glowsteel"), "region stock in the shops");
+  const smith = gv("NPCART").who("Rimehaven", "blacksmith"), dock = gv("NPCART").who("Rimehaven", "docks");
+  OK(smith && smith.name === "Ingrid Rime-Hammer" && dock && dock.name === "Brann Ice-Eye", "region shopkeepers and skippers have names");
+  // lines: no dragons anywhere in the new regions
+  const allLines = [...Object.values(L.BARKS).flat(), ...Object.values(L.ROLE_LINES).flatMap((r) => Object.values(r).flat()), ...Object.values(L.LINES)];
+  OK(allLines.length > 50 && !allLines.some((x) => /dragon/i.test(x)), "region lines never mention dragons");
+  OK(allLines.every((x) => L.PL[x]), "every region line has Polish");
+  for (const town of ["Vigil's Landing", "Rimehaven", "Vaalheim", "The Town With No Name"]) {
+    const g = L.greet({ name: "X", role: "smith", town }, hero());
+    OK(g && !/dragon/i.test(g), `${town}: own greeting`);
+    const b = L.barks(hero(), town, false);
+    OK(b && b.length >= 4 && !b.some((x) => /dragon/i.test(x)), `${town}: own guard barks`);
+  }
+  OK(L.greet({ name: "X", role: "smith", town: "Whiterun" }, hero()) === null && L.barks(hero(), "Whiterun") === null, "old towns keep their lines");
+  // place lines for every new place
+  for (const nme of [...Object.keys(R.LAYERS.deepvault.places), ...Object.keys(R.LAYERS.farnorth.places), ...Object.keys(R.VAAL_PLACES), ...Object.keys(R.ASH_PLACES)])
+    OK(!!(L.flavour(nme) || NCREG.placeLine(hero(), nme)), `place line for ${nme}`);
+  // docks button names the way
+  OK(/Stair/.test(L.names("The Vigil's Stair").docks) && /Lift/.test(L.names("Markarth Lift").docks) && /Ship/.test(L.names("Dawnstar").docks), "docks button reads Stair / Lift / Ship");
+  OK(L.dockStatus("The Vigil's Stair").text === "Down into the deep" && L.dockStatus("Vigil's Landing").text === "Back up to the Rift", "docks tile says which way");
+  OK(Object.keys(L.names("Whiterun")).length === 0, "other towns keep their docks label");
+  // backdrops (no canvas in node: the picture key comes first, painted once on a page)
+  OK(L.backdrop("Rimehaven")[0] === "place-farnorth" && L.backdrop("Whiterun") === null, "region backdrops on the place screen");
+  // weather per region, the same on every phone
+  const t0 = 1800 * 1000;
+  const w1 = gv("WEVENTS").weatherAt("Deepvault", t0), w2 = gv("WEVENTS").weatherAt("Deepvault", t0);
+  OK(w1.nc === "deepvault" && ["clear", "fog"].includes(w1.id) && w1.id === w2.id && w1.speed === 1, "Deepvault: still air or glow-mist, no snow underground");
+  const ws = new Set(); for (let i = 0; i < 60; i++) ws.add(gv("WEVENTS").weatherAt("Far-North", t0 + i * 1800).id);
+  if (!([...ws].every((x) => ["clear", "snow", "blizzard", "fog"].includes(x)) && ws.size >= 3)) console.log("far-north weather seen:", [...ws]);
+  OK([...ws].every((x) => ["clear", "snow", "blizzard", "fog"].includes(x)) && ws.size >= 3, "Far-North weather: glass-calm, snow, blizzards, sea-smoke");
+  const wa = new Set(); for (let i = 0; i < 60; i++) wa.add(gv("WEVENTS").weather(R.ASH_O, t0 + i * 1800).id);
+  OK([...wa].every((x) => ["ashstorm", "fog", "cloudy"].includes(x)), "Ashfold weather: ashfall and grey haze");
+  OK(gv("WEVENTS").weatherAt("Whiterun", t0).nc === undefined, "Skyrim weather unchanged");
+  // materials, smelting, gathering
+  OK(["ore_glowsteel", "mat_glowsteel", "ore_rimeiron", "mat_rimeiron", "mat_whalebone", "mat_valleyoak", "mat_hearthwool", "mat_ashglass"].every((id) => D.ITEMS[id] && D.ITEMS[id].slot === "material"), "new region materials exist");
+  OK(gv("SMITH").REFINE.some((r) => r[0] === "mat_glowsteel") && gv("SMITH").REFINE.some((r) => r[0] === "mat_rimeiron"), "glowsteel and rime-iron can be smelted");
+  const nodes = gv("GATHER2").nodes();
+  const inL = (id) => nodes.filter((nd) => WORLD.layerOf(nd.pos) === id);
+  OK(inL("deepvault").some((nd) => nd.item === "ore_glowsteel"), "glowsteel veins in the Deepvault");
+  OK(inL("farnorth").length === 0 || inL("farnorth").some((nd) => nd.item === "ore_rimeiron"), "rime-iron veins up north (where there's rock)");
+  OK(!nodes.some((nd) => L.regionAt(nd.pos) === "ashfold" && nd.kind === "wood"), "nothing grows in the Ashfold");
+  OK(L.node({ kind: "wood", pos: [0.64, 0.69], item: "mat_firewood" }, 0.5).item === "mat_valleyoak", "Vaalheim wood is valley oak");
+  OK(L.node({ kind: "vein", pos: [0.5, 0.5], item: "ore_iron" }, 0.5).item === "ore_iron", "Skyrim veins unchanged");
+  // viewpoints and finds: once each, notes chain to a reward
+  const h = hero(); h.gold = 0; h.inv = [];
+  const v1 = L.visit(h, "First Sight"), v2 = L.visit(h, "First Sight");
+  OK(v1 && v1.scene === "ncv_firstsight" && (!v2 || v2.scene !== "ncv_firstsight"), "a viewpoint's wow scene plays once");
+  OK(Object.keys(L.VIEWS).length === 4 && ["First Sight", "The Glass Wave", "The Hidden Pass", "The White Horizon"].every((p) => L.VIEWS[p]), "four viewpoints, one per region");
+  const n1 = L.visit(h, "Vigil's Landing");
+  OK(n1 && n1.chain && n1.chain.got === 1 && n1.chain.need === 3 && !n1.reward, "note 1 of 3: the trail goes on");
+  L.visit(h, "Lift Operator's Post"); const n3 = L.visit(h, "Alftand Lift");
+  OK(n3 && n3.chain.got === 3 && n3.reward && h.gold === 180, "the last note pays out");
+  for (const reg of ["deepvault", "farnorth", "vaalheim", "ashfold"]) {
+    const fs_ = L.FINDS.filter((f) => L.regionOf(f.place) === reg), kinds = new Set(fs_.map((f) => f.kind));
+    OK(fs_.length >= 3 && kinds.has("scene") && kinds.has("echo") && kinds.has("funny"), `${reg}: wordless scene, ghost echo and a funny find`);
+  }
+  OK(["dv_notes", "fn_notes", "af_notes"].every((ch) => L.FINDS.filter((f) => f.chain === ch).length === 3), "three chained-note trails");
+  OK(L.FINDS.every((f) => WORLD.places[f.place] || R.VAAL_PLACES[f.place]), "every find sits at a real place");
+  const pl = (x) => (x && x.pl) || "";
+  OK(L.FINDS.every((f) => (f.lines || [f.text]).every((x) => pl(x).length > 5)) && Object.values(L.VIEWS).every((v) => v.shots.every((sh) => (sh.lines || [sh.text]).every((x) => pl(x).length > 5))), "finds and viewpoints in Polish");
+  OK(gv("SCENES") && gv("SCENES").get("ncv_glasswave") && gv("SCENES").get("ncf_af_echo"), "scenes registered");
+  // road events
+  for (const zone of ["Deepvault", "Far-North", "Ashfold"]) OK(D.ENCOUNTERS.filter((e) => e.nc2 && e.holds.includes(zone) && e.kind === "event").length >= 3, `${zone}: several road events`);
 }
 
 console.log(fails ? `${fails} FAILED (of ${n})` : `ncregions ok (${n} checks)`);

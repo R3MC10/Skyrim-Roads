@@ -6358,9 +6358,13 @@ body.nc2-corrupt #mapwrap::after{content:"";position:absolute;inset:0;pointer-ev
 .sc-say .sc-cap{position:static;padding:0;text-align:left;margin-top:8px}
 @media (max-aspect-ratio:1/1){.sc-talk{flex-direction:column;align-items:center;justify-content:center;text-align:center}.sc-say .sc-cap{text-align:center}}
 @media (prefers-reduced-motion:reduce){.sc,.sc-card h1,.sc-card p{animation:none!important}}
+/* [nc-side] new-campaign side quests (nc_side.js): "<giver> wants a word" chip */
+.ncside{position:fixed;left:12px;bottom:calc(150px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;align-items:center;gap:8px;max-width:min(78vw,360px);padding:8px 14px 8px 8px;border-radius:22px;border:1px solid #c9b07a;background:rgba(20,16,10,.92);color:#f1e4c0;font:600 14px/1.2 var(--font-ui,serif);box-shadow:0 4px 14px rgba(0,0,0,.5);cursor:pointer}
+.ncside b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#c9b07a;color:#1b140b;font-size:16px}
+.ncside span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
-/* [nc-act1] new-campaign story: "a story talk is here" chip + the fallback scene card (nc_story.js) */
-.nc2story{top:calc(170px + env(safe-area-inset-top))}.nc2story .nc2s-i{display:inline-flex;width:34px;height:34px;border-radius:50%;align-items:center;justify-content:center;background:#3a2a14;color:#f3c56b}
+/* [nc-act1] new-campaign story (nc_story.js): the story-talk chip looks like the side quests' chip, one row above it; fallback scene card */
+.ncside.nc2story{bottom:calc(206px + env(safe-area-inset-bottom,0px));top:auto;right:auto;min-height:44px}
 .nc2card{position:fixed;inset:0;z-index:9600;display:flex;align-items:center;justify-content:center;background:rgba(4,3,2,.94);color:#f1e4c0;padding:24px;cursor:pointer}
 .nc2card-in{max-width:560px;text-align:center}.nc2card-in h2{font-size:22px;letter-spacing:.08em;margin:0 0 12px}.nc2card-in p{font-size:17px;line-height:1.5}.nc2card-in small{opacity:.6}
 </style>
@@ -6947,6 +6951,7 @@ body.nc2-corrupt #mapwrap::after{content:"";position:absolute;inset:0;pointer-ev
 <script src="harvest.js"></script>
 <script src="harvestgame.js"></script>
 <script src="gather2.js"></script>
+<script src="nc_regionlife.js"></script>
 <script src="sparks.js"></script>
 <script src="uinordic.js"></script>
 <script src="uisfx.js"></script>
@@ -6963,6 +6968,15 @@ body.nc2-corrupt #mapwrap::after{content:"";position:absolute;inset:0;pointer-ev
 <script src="compdata.js"></script>
 <script src="companions.js"></script>
 <script src="i18n_comps.js"></script>
+<script src="nc_side.js"></script>
+<script src="nc_side_reach.js"></script>
+<script src="nc_side_haafingar.js"></script>
+<script src="nc_side_hjaalmarch.js"></script>
+<script src="nc_side_pale.js"></script>
+<script src="nc_side_winterhold.js"></script>
+<script src="nc_side_eastmarch.js"></script>
+<script src="nc_side_rift.js"></script>
+<script src="nc_side_roaming.js"></script>
 <script src="nc_hush.js"></script>
 <script src="nc_hollow.js"></script>
 <script src="nc_bossphases.js"></script>

@@ -217,6 +217,8 @@ const IMM = (() => {
     const hold = typeof G !== "undefined" ? G.holdAt(WORLD.places[place]) : "";
     const owed = (s.bounty || {})[hold] || 0;
     const night = typeof G !== "undefined" && G.isNight(G.now());
+    const ncb = typeof NCRLIFE !== "undefined" ? NCRLIFE.barks(s, place, night) : null;   // [nc-regpol] the new regions: their own lines, no dragons
+    if (ncb && ncb.length) { const ln = ncb[Math.floor(Math.random() * ncb.length)]; show(ln, typeof NPCART !== "undefined" ? NPCART.who(place, "streets") : null); return ln; }
     const pool = [...BARKS.any];
     if (owed > 0) pool.push(...BARKS.bounty, ...BARKS.bounty);
     if ((s.dragons || 0) > 0) pool.push(...BARKS.dragon, ...BARKS.dragon);

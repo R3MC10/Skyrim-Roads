@@ -261,7 +261,8 @@ const NCSTORY = (() => {
     for (const d of Object.values(NCQ.DEFS)) {
       if (!d.hook || NCQ.started(S, d.id) || d.hook.place !== S.location) continue;
       if (d.hook.need && typeof DIALOGUE2 !== "undefined" && !DIALOGUE2.cond(S, d.hook.need)) continue;
-      return { dlg: d.hook.dlg, label: d.name, qid: d.id, lead: true };
+      const g = L(d.giver).split(",")[0];
+      return { dlg: d.hook.dlg, label: { en: `${g} wants a word`, pl: `${g} chce zamienić słowo` }, qid: d.id, lead: true };
     }
     return null;
   }
@@ -320,11 +321,11 @@ const NCSTORY = (() => {
     const h = talkHere(S);
     if (!h || (typeof DIALOGUE2 !== "undefined" && DIALOGUE2.isOpen()) || SCENEHOOK.busy()) { if (el) el.remove(); return; }
     if (!el) {
-      el = document.createElement("button"); el.id = "nc2story"; el.className = "nc2meet nc2story"; document.body.appendChild(el);
+      el = document.createElement("button"); el.id = "nc2story"; el.className = "ncside nc2story"; document.body.appendChild(el);
       el.addEventListener("click", () => { const x = talkHere(curS); if (x && curS) openTalk(curS, x.dlg); el.remove(); });
     }
     const key = `${h.qid}|${h.dlg}|${lang()}`;
-    if (el.dataset.k !== key) { el.dataset.k = key; el.innerHTML = `<span class="nc2s-i" aria-hidden="true">✦</span><span>${esc(L(h.label))}</span>`; }
+    if (el.dataset.k !== key) { el.dataset.k = key; el.innerHTML = `<b aria-hidden="true">✦</b><span>${esc(L(h.label))}</span>`; }
   }
   function hookTick() {
     if (typeof IMM === "undefined" || !IMM.tick || IMM._nc2story) return;

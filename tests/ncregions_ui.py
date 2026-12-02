@@ -87,6 +87,16 @@ async def run(p, mode, vw, vh):
         reg = await pg.evaluate("window.__dbg.view().region")
         check(reg == "farnorth", f"{tag}: the map shows the Far-North ({reg})")
         await pg.screenshot(path=f"{OUT}/{tag}_2_farnorth.png")
+        # ---- [nc-regpol] the town lives: backdrop, shops, inn, the ship's tile
+        bd = await pg.evaluate("(()=>{ const b=NCRLIFE.backdrop('Rimehaven')||[]; return [b[0]||'', (b[1]||'').slice(0,15)]; })()")
+        check(bd[0] == "place-farnorth" and bd[1].startswith("data:image"), f"{tag}: Rimehaven has its own drawn backdrop ({bd})")
+        await pg.evaluate("()=>{ const t=document.querySelector('[data-tab=town]'); t && t.click(); scrollTo(0,0); }"); await pg.wait_for_timeout(1200); await nomodal(pg)
+        town = await pg.evaluate("(()=>{ const bg=document.querySelector('.ls-bg'); return { bg: bg ? bg.style.backgroundImage.slice(0,60) : '', txt: (document.querySelector('#panel')||document.body).innerText.slice(0,4000) }; })()")
+        await pg.screenshot(path=f"{OUT}/{tag}_2b_rimehaven_town.png")
+        check(("data:image" in town["bg"]) or ("Drowned Lantern" in town["txt"]), f"{tag}: Rimehaven's place screen uses the region look or lists its inn ({town['bg'][:40]!r})")
+        check("dragon" not in town["txt"].lower(), f"{tag}: no dragons in Rimehaven's lines")
+        lbl = await pg.evaluate("NCRLIFE.names('Rimehaven').docks||''")
+        check("Ship" in lbl, f"{tag}: the docks tile reads Ship ({lbl!r})")
         if mode == "classic":
             ice = await pixel(pg, [0.57, 6.76])
             check(bool(ice) and sum(ice) > 450, f"{tag}: the ice is pale ({ice})")
