@@ -110,11 +110,14 @@ function createApp({ store, now = () => Date.now(), origins = null, trustProxy =
 
   const routes = {
     "GET /api/health": async () => ({ ok: true, store: store.kind, time: now() }),
-    "GET /api/version": async () => {
+    "GET /api/version": async (req) => {
       /* new-campaign release step (game/ncrelease.js, RELEASE.md): NC_RELEASE="nc2-r1:wipe" turns the wipe on for every
          phone, "nc2-r1" announces the release without wiping; unset = off. */
       const rel = String(process.env.NC_RELEASE || "").trim(), m = rel.match(/^([\w.-]+)(?::(wipe))?$/);
-      const ncRelease = m ? { id: m[1], wipe: m[2] === "wipe" } : undefined;
+      /* only builds that understand the flag (they ask with ?nc=2: campaign on + wipe together) get it; older builds never
+         wipe without the new campaign, they just see the newer build and update first */
+      let understands = false; try { understands = +new URL(req && req.url || "/", "http://x").searchParams.get("nc") >= 2; } catch (e) { /* no url */ }
+      const ncRelease = m && understands ? { id: m[1], wipe: m[2] === "wipe" } : undefined;
       try { const v = await version.get(); return ncRelease ? { ...v, ncRelease } : v; }
       catch (e) { if (ncRelease) return { build: 0, ncRelease }; fail(503, "no_version", "Couldn't reach GitHub to see the newest build."); }
     },

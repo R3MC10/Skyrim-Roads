@@ -72,7 +72,7 @@ const SAMEVER = (() => {
     const srv = typeof ACCOUNT !== "undefined" && ACCOUNT.server ? ACCOUNT.server() : "";
     if (srv) {
       try {
-        const r = await fetchFn(`${srv}/api/version`, { cache: "no-store", signal: timeout(8000) });
+        const r = await fetchFn(`${srv}/api/version?nc=2`, { cache: "no-store", signal: timeout(8000) });
         if (r.ok) { const j = await r.json(); if (typeof NCRELEASE !== "undefined") NCRELEASE.fromServer(j); if (num(j.build)) return { build: num(j.build), date: j.date || null }; }
       } catch (e) { /* the server is asleep or older: ask GitHub */ }
     }

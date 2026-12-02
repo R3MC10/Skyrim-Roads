@@ -149,6 +149,7 @@
     try { await Promise.race([document.fonts?.ready, new Promise((r) => setTimeout(r, 2500))]); } catch { /* fonts optional */ }
     S = await Store.loadSave();
     if (S) S = G.migrate(S);
+    if (!S && typeof NCRELEASE !== "undefined") await NCRELEASE.apply(null);   // [rehearsal] no character yet: still arm the release, or heroes made now are never stamped and the next start wipes them
     if (S && typeof NCRELEASE !== "undefined") {   // [OURS] new-campaign release wipe, OFF until released (ncrelease.js)
       const kept = await NCRELEASE.apply(S);
       if (!kept) {
@@ -166,6 +167,34 @@
     if (open === "update") { showTitle("update"); checkUpdate(true); }
     else if (open === "settings" && S) { showTitle("press"); closeTitle(); startGame(); setTimeout(() => { try { window.__ui.go("settings"); } catch { /* the map is fine too */ } }, 0); }   // [qa-midgame] a language switch reloads: come back to Settings in the game, not the title screen
     else showTitle(open === "menu" ? "menu" : "press");
+    releaseWatch();
+  }
+  /* [OURS] release rehearsal: every platform asks our server for the new-campaign flag (ncrelease.js poll). When it flips,
+     the change needs a restart (the campaign loads with the page): on the title screen we restart at once, in the game we
+     offer a Restart card (never in a fight; it just waits for a calm moment). */
+  function releaseWatch() {
+    if (typeof NCRELEASE === "undefined" || !NCRELEASE.poll) return;
+    const pl = () => { try { return typeof I18N !== "undefined" && I18N.lang && I18N.lang() === "pl"; } catch { return false; } };
+    let offered = false;
+    const offer = () => {
+      if ($("#title")) { location.reload(); return; }
+      if (offered || $(".ncrel-card")) return;
+      const calm = (() => { try { return !window.__ui?.safeToUpdate || window.__ui.safeToUpdate(); } catch { return true; } })();
+      if (!calm) { setTimeout(offer, 20e3); return; }
+      offered = true;
+      const live = NCRELEASE.live();
+      const d = document.createElement("div");
+      d.className = "wipenote wnfloat ncrel-card"; d.setAttribute("role", "status");
+      d.innerHTML = live
+        ? (pl() ? `<b>Nowa kampania już jest!</b><p>Uruchom grę ponownie, żeby zacząć.</p><button class="btn sm" data-ncrel="go">Uruchom ponownie</button>`
+                : `<b>The new campaign is here!</b><p>Restart the game to begin.</p><button class="btn sm" data-ncrel="go">Restart now</button>`)
+        : (pl() ? `<b>Gra została zaktualizowana</b><p>Uruchom ponownie, żeby wczytać zmiany.</p><button class="btn sm" data-ncrel="go">Uruchom ponownie</button>`
+                : `<b>The game was updated</b><p>Restart to load the change.</p><button class="btn sm" data-ncrel="go">Restart now</button>`);
+      d.querySelector("[data-ncrel]").addEventListener("click", () => { try { persist(true); } catch { /* fine */ } setTimeout(() => location.reload(), 150); });
+      document.body.appendChild(d);
+    };
+    const check = () => NCRELEASE.poll().then((x) => { if (x && x.now !== x.was) offer(); }).catch(() => {});
+    setTimeout(check, 3000); setInterval(check, 20 * 60e3);
   }
 
   function showCreate() {
