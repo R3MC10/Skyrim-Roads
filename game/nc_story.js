@@ -131,7 +131,7 @@ const NCQ = (() => {
       then: (S, msgs) => { try { const t = d.done ? d.done(S) : ""; if (t) msgs.push(" " + t); } catch (e) { /* ended anyway */ } } };
     if (d.hook && d.hook.lead) pair(d.hook.lead);
     d.line = line;
-    if (registered) install(id);
+    if (registered) { install(id); try { if (typeof I18N !== "undefined" && I18N.add) I18N.add(null, PL); } catch (e) { /* English only */ } }   // lines added after the switch came on still get their Polish
     return d;
   }
   let registered = false;
