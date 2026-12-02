@@ -28,10 +28,10 @@ const NCLEGEND = (() => {
     might: ["out", 0.02, { en: "+2% damage", pl: "+2% obrażeń" }],
     price: ["price", 0.02, { en: "Prices 2% better", pl: "Ceny lepsze o 2%" }],
     road: ["travel", 0.02, { en: "Travel 2% faster", pl: "Podróżujesz o 2% szybciej" }],
-    ember: ["ember", 0.04, { en: "+4% to Ember powers' remnant", pl: "+4% do resztek mocy Żarzewia" }],
+    ember: ["ember", 0.04, { en: "+4% to your Ember powers", pl: "+4% do mocy Żarzewia" }],
   };
   const IDS = Object.keys(BONUS);
-  const TITLES = [[5, { en: "Remembered", pl: "Zapamiętany" }], [10, { en: "Hearth-Named", pl: "Nazwany przy Ognisku" }], [25, { en: "Song of the North", pl: "Pieśń Północy" }], [50, { en: "Legend of the North", pl: "Legenda Północy" }]];
+  const TITLES = [[5, { en: "Remembered", pl: "{g:Zapamiętany|Zapamiętana}" }], [10, { en: "Hearth-Named", pl: "{g:Nazwany|Nazwana} przy Ognisku" }], [25, { en: "Song of the North", pl: "Pieśń Północy" }], [50, { en: "Legend of the North", pl: "Legenda Północy" }]];
   const flag = (S, k) => !!(S && S.nc2f && S.nc2f[k]);
   const st = (S) => { S.nc2 = S.nc2 || {}; return S.nc2.legend; };
   function open(S) {
@@ -71,7 +71,7 @@ const NCLEGEND = (() => {
     const tot = pfx(S).map(([k, v]) => { const id = IDS.find((i) => BONUS[i][0] === k); return id ? `<span class="chip">${esc(L(BONUS[id][2]).replace(/[0-9.]+/, (m) => String(Math.round((v / BONUS[id][1]) * +m * 100) / 100)))}</span>` : ""; }).join(" ");
     return `<div class="panel ncl-j"><h2>${esc(L({ en: "Legend", pl: "Legenda" }))} ${lv}</h2>${t ? `<p class="sub">${esc(t)}</p>` : ""}
       ${pend ? `<p><b>${esc(L({ en: "Choose a bonus", pl: "Wybierz premię" }))}</b> (${pend})</p><div class="row ncl-pick">${offer(S, n).map((id) => `<button class="btn sm pri" data-ncl="${id}">${esc(L(BONUS[id][2]))}</button>`).join("")}</div>` : ""}
-      ${tot ? `<p class="sub">${tot}</p>` : `<p class="sub">${esc(L({ en: "Every level from now on: the north remembers you a little more.", pl: "Każdy kolejny poziom: północ pamięta cię trochę lepiej." }))}</p>`}
+      ${tot ? `<p class="sub">${tot}</p>` : `<p class="sub">${esc(L({ en: "Every level from now on: the north remembers you a little more.", pl: "Z każdym kolejnym poziomem północ pamięta cię trochę lepiej." }))}</p>`}
       ${tiers(S) ? `<p class="sub">${esc(L({ en: `Legendary skills: trinkets +${tiers(S) * 10}%`, pl: `Legendarne umiejętności: talizmany +${tiers(S) * 10}%` }))}</p>` : ""}</div>`;
   }
   return { BONUS, IDS, TITLES, OPEN_LEVEL, on, open, level, pending, offer, pick, pfx, tiers, trinketMul, title, known, journal };

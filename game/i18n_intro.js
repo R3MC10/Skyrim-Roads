@@ -77,6 +77,12 @@
     // reveal
     Skyrim: "Skyrim", "The world is open. Your road starts here, at Helgen.": "Świat stoi otworem. Twoja droga zaczyna się tutaj, w Helgen.",
     "Next: warn the Jarl of Whiterun about the dragon.": "Dalej: ostrzeż Jarla Białej Grani przed smokiem.",
+    // [editor4] new-campaign versions (no dragon before the endgame)
+    "Easy, easy. The roof came down on you when the sky tore open over the keep. I'm Torvar. The guards ran and the bandits are picking the place clean. We're getting out. Together.":
+      "Spokojnie, spokojnie. Sufit spadł ci na głowę, kiedy nad twierdzą pękło niebo. Jestem Torvar. Straż uciekła, a bandyci czyszczą to miejsce do zera. Wydostajemy się stąd. Razem.",
+    "Fresh air. Skyrim. Listen: whatever tore Helgen open, it wasn't weather. Keep your head down, find your feet. I'll find you on the road.":
+      "Świeże powietrze. Skyrim. Słuchaj: to, co rozdarło Helgen, to nie była burza. Nie wychylaj się, stań na nogi. Znajdę cię na drodze.",
+    "Next: the road is yours. Find your feet, and keep an eye on your pack.": "Dalej: droga należy do ciebie. Stań na nogi i zaglądaj do plecaka.",
     "Torvar found a satchel with the rest of your things:": "Torvar znalazł torbę z resztą twoich rzeczy:", Begin: "Zacznij",
     // quest
     Unbound: "Wolność", "Torvar, Helgen": "Torvar, Helgen", "Step out of Helgen keep.": "Wyjdź z twierdzy w Helgen.",
