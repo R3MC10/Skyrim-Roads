@@ -343,6 +343,12 @@ const PFX = (() => {
     // ---------------------------------------------------------------- shouts and weather (thuum.js, wxmatters.js, weatherfx.js)
     [ "Speechcraft", "thuum_mastery", "Thu'um Mastery", 2, [75, 95], ["commanding_voice"], "Your voice comes back sooner: every shout cools down another 10/20% (all cooldown cuts together stop at half). [OURS]", [["shoutcd", [0.1, 0.2], {}]]],
     [ "Acrobatics", "weathered_traveller", "Weathered Traveller", 2, [30, 60], ["sure_footed"], "Snow, rain, fog and storms slow your travel 25/50% less, and the cold creeps in 25/50% slower. [OURS]", [["wxslow", [0.25, 0.5], {}], ["coldslow", [0.25, 0.5], {}]]],
+    // ---------------------------------------------------------------- survival: warmth, food, drink, rest, camping (survival.js)
+    [ "Acrobatics", "sv_trail_hardened", "Trail-Hardened", 2, [20, 45], ["sure_footed"], "Hunger, thirst and tiredness creep up 15/30% slower. [OURS]", [["svneeds", [0.15, 0.3], {}]]],
+    [ "Athletics", "sv_campcraft", "Campcraft", 2, [20, 40], ["long_strider"], "Your campfires burn 50/100% longer and warm you up 50/100% faster. [OURS]", [["svfire", [0.5, 1], {}]]],
+    [ "Light Armor", "sv_bundled_up", "Bundled Up", 1, [25], ["agile_defender"], "Your clothes and armour keep you 25% warmer, and wet clothes dry twice as fast. [OURS]", [["svwarm", 0.25, {}], ["svdry", 1, {}]]],
+    [ "Alchemy", "sv_hearty_cook", "Hearty Cook", 1, [20], ["alchemist"], "Cooked meals fill you up twice as much, and a meal a party mate shares with you at the fire does too. [OURS]", [["svmeal", 1, {}]]],
+    [ "Light Armor", "sv_thick_blood", "Thick Blood", 1, [40], ["sv_bundled_up"], "The cold creeps in 25% slower. [OURS]", [["coldslow", 0.25, {}]]],
     [ "Alteration", "starlit_mind", "Starlit Mind", 1, [35], ["apprentice_alteration"], "Under a clear night sky your magicka comes back twice as fast in fights (instead of 50% faster). [OURS]", [["starmp", 0.5, {}]]],
     // ---------------------------------------------------------------- festivals and the Grand Arena (tourney.js)
     [S1, "arena_champion", "Arena Champion", 1, [40], ["armsman"], "In festival duels and the Grand Arena, your foes have 10% less health and hit 10% softer, and your Grand Arena score is 10% higher. [OURS]", [["arenafight", 0.1, {}]]],

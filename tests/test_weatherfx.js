@@ -46,7 +46,7 @@ OK(WFX.coldState(s, t0 + 30 * 60).tier === 2, "tier 2 = freezing");
 OK(G.curHealth(s, t0 + 30 * 60) >= hp0, "cold never hurts health");
 f = new G.Fight(s, foe(), null, t0 + 30 * 60); OK(f.wx.lines.some((l) => /freezing/i.test(l)), "the fight says you're freezing");
 WFX.warmUp(s, 100, t0 + 30 * 60); OK(s.coldV === 0, "a warm bed resets the cold");
-const s2 = mk("Winterhold"); s2.survival = false; s2.coldT = t0; WFX.cold(s2, t0 + 3600); OK(s2.coldV === 0, "Survival off: no cold");
+const s2 = mk("Winterhold"); s2.survival = false; s2.location = null; s2.trip = { status: "travel" }; s2.coldT = t0; WFX.cold(s2, t0 + 3600); OK(s2.coldV > 0, "survival is always on: an old off setting still feels the cold");
 force("clear"); const s3 = mk("Whiterun"); s3.coldV = 50; s3.coldT = t0; s3.location = null; s3.trip = { status: "travel" };
 const tDay = (() => { for (let k = 0; k < 48; k++) { const tt = t0 + k * 600; if (!G.isNight(tt)) return tt; } return t0; })();
 s3.coldT = tDay; WFX.cold(s3, tDay + 10 * 60); OK(s3.coldV < 50, "fair weather in Whiterun: you warm up again " + s3.coldV);

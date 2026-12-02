@@ -7,7 +7,7 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
-    "b438-sounds": ["Nowe dźwięki: tło i efekty",
+    "b439-sounds": ["Nowe dźwięki: tło i efekty",
       "Świat brzmi żywo: wiatr, zamiecie, deszcz i grzmoty, rzeki, morze, wodospady, ptaki za dnia, a nocą świerszcze i sowy, żaby na mokradłach.",
       "Miasta gwarzą, w karczmach przy ogniu stukają kufle, kuźnia dzwoni, w jaskiniach kapie, lód na północy trzeszczy, w Popielisku syczy popiół, a demoniczne bramy buczą.",
       "Trzaskające ognisko, gdy rozbijasz obóz, i kroki, które chrzęszczą w śniegu, chlupią na mokradłach i stukają kopytami, gdy jedziesz konno.",
@@ -21,6 +21,7 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
       "Zupełnie nowa kampania: długa główna opowieść, cztery nowe krainy, 19 towarzyszy z własnymi historiami, nowe frakcje, demoniczne bramy i ponad 200 nowych zadań.",
       "Kraina ma nowe nazwy. Te same drogi, ten sam śnieg — inna historia.",
       "Wszyscy zaczynają od nowa: wyrwij się z celi i stwórz nowego bohatera!"],
+    "b438-survival": null,   // Polish in i18n_survival.js
     "b436-beastbar": ["Wilkołaki i wampiry znów przemieniają się w walce",
       "Forma bestii, Wampirzy Lord i moce wampira wróciły na ekran walki, obok Magii i Przedmiotów. Odkąd pojawił się szybki pasek, nie miały przycisku.",
       "Po pokonaniu bossa karta „Boss pokonany” zostaje na ekranie zamiast znikać pod zwykłym banerem zwycięstwa.",
