@@ -81,6 +81,8 @@ async def start(p, vw, vh, lang):
     ctx = await b.new_context(viewport={"width": vw, "height": vh}, device_scale_factor=2 if vw < 600 else 1, has_touch=vw < 600)
     pg = await ctx.new_page(); errs = []
     pg.on("pageerror", lambda e: errs.append(str(e)))
+    # a returning player who already dismissed today's wipe notice (WIPENOTICE), so it doesn't cover every screen
+    await pg.add_init_script('try { localStorage.setItem("rotn_wipenotice_seen", new Date(Date.now() + 3600e3).toISOString().slice(0, 10)); } catch (e) {}')
     if lang == "pl": await pg.add_init_script('try { localStorage.setItem("rotn_prefs", JSON.stringify({ lang: "pl" })); } catch (e) {}')
     await pg.goto(f"http://localhost:{PORT}/index.html?net=bc&notut&tb&nc2=1&p=ncscr{lang}{vw}")
     await pg.wait_for_selector(".press"); await pg.wait_for_timeout(700)

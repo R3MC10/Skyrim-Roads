@@ -412,7 +412,7 @@ const NCEND = (() => {
       return `<div class="item nce-realm"><div class="t">${esc(cap1(K ? L(K.realm) : p))}<span>${esc(L(DT.REALMS[p].rift))} · ${esc(site || "?")} · ${esc(tierLine(S, p))}</span>
         <span class="sub">${mods.map((m) => `<b>${esc(L(DT.MODS[m].n))}</b>: ${esc(L(DT.MODS[m].d))}`).join(" · ")}</span><span class="nce-tiers">${tiers}</span></div>
         ${atIt ? "" : `<button class="btn sm" data-act="go" data-place="${esc(site || "")}">Go</button>`}</div>`; }).join("")}</div>
-      <details><summary class="sub">${esc(T("How it works"))}</summary><p class="sub">Each Prince's realm opens at a rift in its hold. Fight through 10–14 rooms and break the Prince's avatar. Beat a tier to open the next one. Two modifiers change every Monday. Rewards: gold, shards, realm set pieces and the Prince's artifacts.</p></details>
+      <details><summary class="sub">${esc(T("How it works"))}</summary><p class="sub">${esc(T("Each Prince's realm opens at a rift in its hold. Fight through 10–14 rooms and break the Prince's avatar. Beat a tier to open the next one. Two modifiers change every Monday. Rewards: gold, shards, realm set pieces and the Prince's artifacts."))}</p></details>
       <button class="btn" data-act="close">${esc(T("Close"))}</button></div>`;
   }
   function huntHTML(S, ev, t = nowS()) {
@@ -421,7 +421,7 @@ const NCEND = (() => {
       : s2.done ? "" : S.location === ev.site && !S.trip?.status ? `<button class="btn danger" data-nce="fight" data-id="${ev.id}">${esc(T("Hunt it"))}</button>` : `<button class="btn" data-act="go" data-place="${esc(ev.site)}">Go</button>`;
     return `<div class="nce-sheet"><h2>${esc(huntName(ev))}</h2><p class="sub">${esc(T(ev.kind === "dragon" ? "Ancient dragon" : "Seasonal hunt"))} · ${esc(ev.site)}, ${esc(ev.hold)}</p>
       <p>${esc(L(d.lore))}</p>${d.mech ? `<p class="sub">${esc(L(d.mech))}</p>` : ""}
-      <p class="sub">${s2.total}/${s2.need}${m.p ? ` · you: ${m.p}` : ""}${s2.names.length ? ` · ${s2.names.slice(0, 6).map(esc).join(", ")}` : ""}</p>
+      <p class="sub">${s2.total}/${s2.need}${m.p ? ` · ${pl() ? "ty" : "you"}: ${m.p}` : ""}${s2.names.length ? ` · ${s2.names.slice(0, 6).map(esc).join(", ")}` : ""}</p>
       <div class="bar"><i style="width:${Math.round(100 * Math.min(1, s2.total / s2.need))}%"></i></div>${btn}<button class="btn" data-act="close">${esc(T("Close"))}</button></div>`;
   }
   function journal() {

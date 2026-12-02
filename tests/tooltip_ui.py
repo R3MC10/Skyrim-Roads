@@ -35,6 +35,8 @@ async def take(pg, path, label):
 async def start(b, style, vp, touch, tag, errs):
     ctx = await b.new_context(viewport=vp, device_scale_factor=1 if not touch else 2, has_touch=touch, is_mobile=touch)
     await ctx.add_init_script(f"try{{localStorage.setItem('rotn_prefs', JSON.stringify({{artStyle:'{style}'}}))}}catch(e){{}}")
+    # a returning player who already dismissed today's big-update notice (wipenotice.js), so it doesn't cover the HUD
+    await ctx.add_init_script("try{localStorage.setItem('rotn_wipenotice_seen', new Date(Date.now()+3600e3).toISOString().slice(0,10))}catch(e){}")
     pg = await ctx.new_page(); pg.on("pageerror", lambda e: errs.append(f"{style} {tag} {e}"))
     await pg.goto(f"http://localhost:{PORT}/index.html?net=bc&notut&hub=0&p=tt{RUN}{style}{tag}")
     # the title screen (titlelogo.js) can take a while on a busy machine: wait for it instead of a fixed pause
