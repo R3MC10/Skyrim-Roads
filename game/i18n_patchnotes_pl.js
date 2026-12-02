@@ -10,6 +10,7 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     "nc2-newcampaign": ["Zaczyna się nowa historia",
       "Północ zapomina — a ktoś wysłał ci list bez nadawcy.",
       "Zupełnie nowa kampania: nowe krainy, towarzysze, frakcje, demoniczne bramy i ponad 150 nowych zadań.",
+      "Świat ma teraz własne nazwy: każda kraina, miasto i stwór dostały nowe imię. Ta sama mapa, te same miejsca.",
       "Wszyscy zaczynają od nowa: stwórz nowego bohatera!"],
     "b433-fixes": ["Drobne poprawki",
       "Ogłoszenie o dużej aktualizacji w grze siedzi teraz pod górnym paskiem, więc pasek działa normalnie, a po chwili samo znika.",

@@ -7,6 +7,7 @@ const PATCHNOTES = (() => {
     { id: "nc2-newcampaign", build: 0, date: "4 Dec 2026", nc2: true, title: "A new story begins", items: [
       "The north is forgetting — and someone sent you a letter with no sender.",
       "A brand-new campaign: new regions, companions, factions, demon gates and 150+ new quests.",
+      "The world has its own names now: every land, town and creature got a new name. Same map, same places.",
       "Everyone starts fresh: make your new hero!",
     ] },
     { id: "b433-fixes", build: 433, date: "3 Dec 2026", title: "Small fixes", items: [
