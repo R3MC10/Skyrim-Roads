@@ -100,5 +100,28 @@ for (const id of ["masks", "dragonborn", "cw_choice"]) ok([...R.lines()].include
     s.location = "Markarth"; s.level = 20; ok(Q.canJoin(s, "dw_lexicon"), "switch off: Dwemer Lexicon can be joined in Markarth");
   }
 }
+
+// ---- [lairfix] no dragon foe before the thaw: empty lairs get a Hollow squatter, Blackreach's dragon sleeps
+{
+  const DG = c.DUNGEONS;
+  const places = [];
+  try { const all = (c.WORLD && (c.WORLD.PLACES || c.WORLD.places)) || {}; for (const k of Object.keys(all)) { const i = DG.info(k); if (i && i.theme === "lair") places.push(k); } } catch (e) { /* none */ }
+  for (const k of ["Bonestrewn Crest", "Mount Anthor", "Shearpoint", "Northwind Summit"]) if (!places.includes(k) && DG.info(k)) places.push(k);
+  ok(places.length >= 4, "lair places found (" + places.length + ")");
+  const enter = (S, p) => { S.location = p; S.trip = null; S.cleared = {}; S.dungeon = null; const r = DG.enter(S); return { r, key: S.dungeon && S.dungeon.boss }; };
+  sw(true);
+  for (const p of places) {
+    const S = hero(30); const { r, key } = enter(S, p);
+    const e = key && DG.ENEMY[key];
+    ok(!r && key && key !== "dragon" && e && !(e.tags || []).includes("dragon"), "switch on: " + p + " holds no dragon before the thaw (" + key + ")");
+  }
+  { const S = hero(30); R.note(S); ok(/cold and empty/.test(DG.describe("Bonestrewn Crest")), "switch on: a lair is described as an empty nest"); const { key } = enter(S, "Bonestrewn Crest"); ok(key === "nc_lair_laughing_hound", "Bonestrewn Crest: the laughing hounds' nest"); }
+  { const S = hero(30); const { key } = enter(S, "Mount Anthor"); ok(key === "nc_lair_blank", "Mount Anthor: a Blank on the cairn"); }
+  { const S = hero(45); S.nc2f = { ending: true, epilogue: true, dragons: true }; const { key } = enter(S, "Bonestrewn Crest"); ok(key === "dragon", "switch on, after the thaw: the dragon is back"); }
+  if (c.BLACKREACH) { const S = hero(40); S.location = "Mzark Tower"; ok(c.BLACKREACH.canCall(S) === false, "switch on: Blackreach's dragon can't be called before the thaw"); }
+  sw(false);
+  { const S = hero(30); R.note(S); ok(/dragon lair/i.test(DG.describe("Bonestrewn Crest")), "switch off: the old lair text"); }
+  for (const p of places.slice(0, 3)) { const S = hero(30); const { key } = enter(S, p); ok(key === "dragon", "switch off: " + p + " still has its dragon"); }
+}
 console.log(fails ? `${fails} of ${n} FAILED` : `ncretire2 ok (${n} checks)`);
 process.exit(fails ? 1 : 0);

@@ -151,7 +151,7 @@ const BLACKREACH = (() => {
     return `The vault door swings open: ${g} gold, ${got.join(", ")}.`;
   }
   /* the secret: shout FUS at the great orb, once */
-  const canCall = (s) => here(s) === "mzark" && !R(s).dragon && typeof POWERS !== "undefined" && POWERS.known(s, "FUS");
+  const canCall = (s) => here(s) === "mzark" && !R(s).dragon && typeof POWERS !== "undefined" && POWERS.known(s, "FUS") && !(typeof NCRETIRE !== "undefined" && NCRETIRE.on(s) && !NCRETIRE.awake(s));   // [lairfix] new campaign: the dragons sleep until the thaw
   function callDragon(s, t = G.now()) {
     if (!canCall(s)) return { text: "Nothing answers." };
     if (role(s) === "member") return { text: "In a party only your leader can do that." };

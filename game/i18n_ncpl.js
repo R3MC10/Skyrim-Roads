@@ -22,4 +22,10 @@
   // live-game leftovers the nc crawler saw (they show with the switch off too)
   I18N.add({ "Hunting grounds": "Tereny łowieckie", "HUNTING GROUNDS": "TERENY ŁOWIECKIE" }, null);
   if (I18N.pats) I18N.pats([["{fest} festival week", "Tydzień święta: {fest}"]]);
+  // [lairfix] empty dragon lairs while the dragons sleep
+  I18N.add({ "A dragon's perch, cold and empty. Something else has made the nest its own.": "Smocze gniazdo, zimne i puste. Coś innego zrobiło z niego swój dom." }, null);
+  if (I18N.pats) I18N.pats([
+    ["{n} of the Empty Nest", "{n} z Pustego Gniazda"],
+    ["The dragon is gone from its perch. {n} has made the nest its own, and the bones are new.", "Smoka nie ma na grani. {n} zrobił z gniazda swój dom, a kości są świeże."],
+  ]);
 })();

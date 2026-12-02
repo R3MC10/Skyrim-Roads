@@ -45,6 +45,24 @@ const NCRETIRE = (() => {
   }
   const RETIRED_ENC = new Set(["dragonfly", "wordrumour", "escort", "thalmor", "pilgrims"]);   // [nc-solstheim] + the Thalmor patrol, the High Hrothgar pilgrims
   let wrapped = false;
+  /* [lairfix] who sits in an empty dragon lair while the dragons sleep (story picks first, else one per lair by its name) */
+  const LAIR_DESC = "A dragon's perch, cold and empty. Something else has made the nest its own.";
+  const LAIR_PICK = { "Bonestrewn Crest": "laughing_hound", "Mount Anthor": "blank" };
+  const LAIR_POOL = ["masked_knight", "glutton", "oathbound", "cinder_brute", "stillwraith", "blank"];
+  function lairKey(place) {
+    let id = LAIR_PICK[place];
+    if (!id) { let h = 0; for (const c of String(place)) h = (h * 31 + c.charCodeAt(0)) >>> 0; id = LAIR_POOL[h % LAIR_POOL.length]; }
+    const key = "nc_lair_" + id;
+    if (typeof DUNGEONS !== "undefined" && DUNGEONS.ENEMY && !DUNGEONS.ENEMY[key] && typeof NCHOLLOW !== "undefined") {
+      const t = NCHOLLOW.template(id);
+      if (!t) return "dragon";
+      DUNGEONS.ENEMY[key] = { ...t, name: t.name + " of the Empty Nest", health: Math.round(t.health * 1.6), damage: Math.round(t.damage * 1.1),
+        level: Math.max(t.level || 14, 18), danger: "high", boss: true, bossProf: "ncb_herald_" + t.nc, gold: [100, 260], tags: (t.tags || []).filter((x) => x !== "dragon").concat(["elite"]),
+        text: "The dragon is gone from its perch. " + t.name + " has made the nest its own, and the bones are new." };
+    }
+    return typeof DUNGEONS !== "undefined" && DUNGEONS.ENEMY && DUNGEONS.ENEMY[key] ? key : "dragon";
+  }
+
   function wrap() {
     if (wrapped) return; wrapped = true;
     const W = (o, k, fn) => { try { if (o && typeof o[k] === "function") { const f0 = o[k]; o[k] = fn(f0); } } catch (e) { /* fine */ } };
@@ -63,6 +81,19 @@ const NCRETIRE = (() => {
       W(POWERS, "nextWord", (f0) => (s, ...a) => (on(s) ? null : f0(s, ...a)));
     }
     if (typeof SHOUTS2 !== "undefined") W(SHOUTS2, "readWall", (f0) => (s, p) => (on(s) ? null : f0(s, p)));
+    /* [lairfix] the dragons sleep until the thaw: an empty dragon perch has been taken by something of the Hollow instead.
+       DUNGEONS.enter puts the "dragon" in a lair's one boss room; with the campaign on and the dragons asleep it becomes a lair squatter. */
+    if (typeof DUNGEONS !== "undefined") {
+      W(DUNGEONS, "enter", (f0) => (s, ...a) => {
+        const r = f0(s, ...a);
+        try { if (!r && s && s.dungeon && s.dungeon.boss === "dragon" && on(s) && !awake(s)) s.dungeon.boss = lairKey(s.dungeon.place); } catch (e) { /* the dragon stays */ }
+        return r;
+      });
+      W(DUNGEONS, "describe", (f0) => (name, ...a) => {
+        const i = DUNGEONS.info && DUNGEONS.info(name);
+        return i && i.theme === "lair" && noDragons() ? LAIR_DESC : f0(name, ...a);
+      });
+    }
     /* [fixes2] the old dragon-priest masks quest: never offered, no lair markers, no priest bosses waiting in the lairs */
     if (typeof PRIESTS !== "undefined") {
       W(PRIESTS, "shouldStart", (f0) => (s, ...a) => (on(s) ? false : f0(s, ...a)));
@@ -112,6 +143,6 @@ const NCRETIRE = (() => {
   /* [fixes2] loading-card tips about retired things (dragon souls, Words of Power, shouts) stay off while they're retired */
   const OLD_TIP = /dragon|Words? of Power|shout|Greybeard|Civil War|Stormcloak|Daedric shrine|Dawnguard|Harkon|Volkihar|Miraak|Thalmor|Blades|Paarthurnax|Alduin/i;
   const tipOk = (tip) => !(noDragons() && OLD_TIP.test(String(tip || "")));
-  return { on, note, awake, noDragons, retired, lines, OLD_LINES, RETIRED_MSG, SIDES_MSG, mainStage, wrap, tipOk, OLD_TIP, MAP, RETIRED_ENC };
+  return { lairKey, LAIR_PICK, LAIR_DESC, on, note, awake, noDragons, retired, lines, OLD_LINES, RETIRED_MSG, SIDES_MSG, mainStage, wrap, tipOk, OLD_TIP, MAP, RETIRED_ENC };
 })();
 if (typeof module !== "undefined") module.exports = NCRETIRE;
