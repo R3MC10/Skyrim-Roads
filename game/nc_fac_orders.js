@@ -63,7 +63,7 @@
   });
 
   A("boss-fac-doorwarden", "The Door-Eater: a siege thing made of gates and portcullises chewing on its own hinges");
-  NCFAC.boss("ncfb_dooreater", { base: "centurion", name: "The Door-Eater", namePl: "Pożeracz Drzwi", health: 440, damage: 30, tags: ["hollow", "elite", "big"],
+  NCFAC.boss("ncfb_dooreater", { base: "centurion", name: "The Door-Eater", namePl: "Pożeracz Drzwi", health: 374, damage: 20, tags: ["hollow", "elite", "big"],
     text: "Something built from a hundred stolen gates grinds towards you, its hinges chewing." },
     { ep: ["Hunger at the Threshold"], th: [0.66, 0.33], tele: [["slam"], ["slam", "devour"], ["devour", "doom"]],
       ph: [null, { fx: ["adds"], say: "{0} opens, and things walk out of it", add: "Gate-spawn", adds: 2, party: ["enrageTimer"] }, { fx: ["enrage", "arena"], say: "{0} slams every door at once", hz: "Slamming gates", el: "shock", arena: "gates" }] });

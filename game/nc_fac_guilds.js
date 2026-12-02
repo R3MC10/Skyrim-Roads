@@ -100,7 +100,7 @@
   });
 
   A("boss-fac-packmother", "The Pack-Mother: a hound the size of a horse with a fixed porcelain grin, its fur full of laughing mouths");
-  NCFAC.boss("ncfb_packmother", { base: "deathlord", name: "The Pack-Mother", namePl: "Matka Sfory", health: 420, damage: 30, tags: ["beast", "hollow", "elite", "big"],
+  NCFAC.boss("ncfb_packmother", { base: "deathlord", name: "The Pack-Mother", namePl: "Matka Sfory", health: 420, damage: 20, tags: ["beast", "hollow", "elite", "big"],
     text: "A hound the size of a horse turns its grinning face to you. Every mouth in its fur laughs at once." },
     { ep: ["Mother of the Laughing Hounds"], th: [0.66, 0.33], tele: [["pounce"], ["pounce", "slam"], ["doom", "pounce"]],
       ph: [null, { fx: ["adds"], say: "{0} howls, and the pack answers", add: "Laughing hounds", adds: 2, party: ["enrageTimer"] }, { fx: ["enrage"], say: "{0} stops laughing" }] });
@@ -216,7 +216,7 @@
   });
 
   A("boss-fac-blanklibrarian", "The Blank Librarian: a tall figure of empty pages folded into a robe, with a quill for a hand and no face");
-  NCFAC.boss("ncfb_blanklibrarian", { base: "necroMaster", name: "The Blank Librarian", namePl: "Pusty Bibliotekarz", health: 360, damage: 28, tags: ["humanoid", "hollow", "elite"],
+  NCFAC.boss("ncfb_blanklibrarian", { base: "necroMaster", name: "The Blank Librarian", namePl: "Pusty Bibliotekarz", health: 306, damage: 20, tags: ["humanoid", "hollow", "elite"],
     text: "A figure of folded blank pages turns towards you. Where it looks, words fall off the walls." },
     { ep: ["Keeper of the Unwritten Shelf"], th: [0.6, 0.3], tele: [["storm"], ["storm", "hex"], ["hex", "doom"]],
       ph: [null, { fx: ["hush"], say: "{0} erases your spells from the page", turns: 2, party: ["enrageTimer"] }, { fx: ["enrage", "arena"], say: "{0} tears the room out of the book", hz: "Falling shelves", el: "frost", arena: "library" }] });
@@ -324,7 +324,7 @@
   });
 
   A("boss-fac-broker", "The Gilded Broker: a smiling man in a fur coat made of melted coins, his fingers dripping gold");
-  NCFAC.boss("ncfb_broker", { base: "chief", name: "The Gilded Broker", namePl: "Złocony Pośrednik", health: 380, damage: 28, tags: ["humanoid", "hollow", "elite"],
+  NCFAC.boss("ncfb_broker", { base: "chief", name: "The Gilded Broker", namePl: "Złocony Pośrednik", health: 323, damage: 15, tags: ["humanoid", "hollow", "elite"],
     text: "A man in a coat of melted coins smiles at you. \"Everything has a price. You're very cheap.\"" },
     { ep: ["Agent of the Burning Want"], th: [0.6, 0.3], tele: [["slam"], ["kiln", "slam"], ["kiln", "doom"]],
       ph: [null, { fx: ["element", "arena"], say: "{0} melts the coins at his feet", hz: "Molten gold", el: "fire", arena: "kiln", party: ["enrageTimer"] }, { fx: ["enrage"], say: "{0} wants everything you have" }] });
@@ -437,7 +437,7 @@
   });
 
   A("boss-fac-manyfaced", "The Many-Faced: a tall Smiler wearing dozens of stolen faces sewn into a cloak, one smiling face in the middle");
-  NCFAC.boss("ncfb_manyfaced", { base: "thalmor", name: "The Many-Faced", namePl: "Wielotwarzy", health: 380, damage: 29, tags: ["humanoid", "hollow", "elite"],
+  NCFAC.boss("ncfb_manyfaced", { base: "thalmor", name: "The Many-Faced", namePl: "Wielotwarzy", health: 323, damage: 17, tags: ["humanoid", "hollow", "elite"],
     text: "A cloak of sewn faces turns. One of them is yours, smiling." },
     { ep: ["Voice-Thief of the Hollow Smile"], th: [0.6, 0.3], tele: [["sweep"], ["curtain", "sweep"], ["curtain", "doom"]],
       ph: [null, { fx: ["adds"], say: "{0} sends its borrowed faces at you", add: "Borrowed faces", adds: 2, party: ["enrageTimer"] }, { fx: ["veil", "enrage"], say: "{0} wears your face now. You can't read it" }] });
@@ -547,7 +547,7 @@
   });
 
   A("boss-fac-unsinger", "The Unsinger: a choirmaster of grey ash conducting with a broken baton; every note it beats erases a sound");
-  NCFAC.boss("ncfb_unsinger", { base: "lich", name: "The Unsinger", namePl: "Odśpiewujący", health: 360, damage: 28, tags: ["undead", "hollow", "elite"],
+  NCFAC.boss("ncfb_unsinger", { base: "lich", name: "The Unsinger", namePl: "Odśpiewujący", health: 360, damage: 25, tags: ["undead", "hollow", "elite"],
     text: "A conductor of grey ash raises its baton. Every sound in the hall stops, including your heartbeat, for a moment." },
     { ep: ["Echo of the Quiet That Eats"], th: [0.6, 0.3], tele: [["storm"], ["unwrite"], ["unwrite", "storm"]],
       ph: [null, { fx: ["hush"], say: "{0} beats the bar, and your spells fall silent", turns: 2, party: ["enrageTimer"] }, { fx: ["erase", "enrage"], say: "{0} starts erasing the song from you" }] });

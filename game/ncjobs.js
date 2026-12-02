@@ -227,7 +227,8 @@ const NCJOBS = (() => {
   // ================================================================ monster contracts: the 12 named monsters inside LEGHUNT
   const BEAST = {};
   const isNc = (id) => !!BEAST[id];
-  function stats(b) { return { hp: 270 + 20 * b.lvl, dmg: Math.round(12 + 0.75 * b.lvl), gold: 200 + 25 * b.lvl }; }
+  function stats(b) { return { hp: 330 + 24 * b.lvl,   // [balance] +~25%: prepared hunters won too fast (nc-balance)
+    dmg: Math.round(12 + 0.75 * b.lvl), gold: 200 + 25 * b.lvl }; }
   function addItems() {
     for (const [id, o] of Object.entries(DT.OILS)) if (!D.ITEMS[id]) D.ITEMS[id] = { name: o.en, slot: "misc", weight: 0.3, value: o.value, desc: o.desc.en, oil: true };
     for (const b of DT.BEASTS) {

@@ -52,7 +52,7 @@ const NCHOLLOW = (() => {
     debt_hound: C("Debt-Hound", "morrowane", "beast", 70, 13, ["debt_bite", "pounce"], "wolf", "It always goes for whoever is bleeding most."),
     the_collector: C("The Collector", "morrowane", "siege", 330, 26, ["tally", "debt_bite"], "giant", "A giant with a sack full of stolen villages counts you twice.", { bossProf: "ncb_the_collector" }),
     // Kaelhurn: fire, envy, gold
-    cinder_brute: C("Cinder Brute", "kaelhurn", "soldier", 120, 18, ["ember_blow", "wind_up"], "flameatronach", "A brute of cooling slag. Where it steps, the snow hisses.", { arch: "brute", element: "fire" }),
+    cinder_brute: C("Cinder Brute", "kaelhurn", "soldier", 120, 15, ["ember_blow", "wind_up"], "flameatronach", "A brute of cooling slag. Where it steps, the snow hisses.", { arch: "brute", element: "fire" }),
     coin_wyrm: C("Coin-Wyrm", "kaelhurn", "beast", 80, 13, ["coin_gorge", "maul"], "chaurus", "A worm of fused coins. It grows when gold falls.", { element: "fire" }),
     envy_flame: C("Envy Flame", "kaelhurn", "trickster", 65, 12, ["envy", "bolt"], "flameatronach", "A flame that looks at your weapon the way a thief looks at a purse.", { arch: "mage", element: "fire" }),
     kiln_colossus: C("The Kiln Colossus", "kaelhurn", "siege", 330, 27, ["ember_blow", "envy"], "centurion", "A walking furnace. Its belly door glows white.", { bossProf: "ncb_kiln_colossus", element: "fire" }),

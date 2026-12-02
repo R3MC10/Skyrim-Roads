@@ -200,7 +200,7 @@
   });
 
   A("boss-fac-inkwight", "The Ink-Wight: a lich made of spilled ink, pages for skin, a mouth full of crossed-out words");
-  NCFAC.boss("ncfb2_inkwight", { base: "lich", name: "The Ink-Wight", namePl: "Atramentowy Upiór", health: 360, damage: 26, tags: ["undead", "hollow", "elite"],
+  NCFAC.boss("ncfb2_inkwight", { base: "lich", name: "The Ink-Wight", namePl: "Atramentowy Upiór", health: 306, damage: 21, tags: ["undead", "hollow", "elite"],
     text: "Ink climbs off the walls and stands up. Where its face should be, a sentence crosses itself out." },
     { ep: ["Corrector of the Unwritten"], th: [0.66, 0.33], tele: [["slam"], ["unwrite", "slam"], ["doom"]],
       ph: [null, { fx: ["veil"], say: "{0} blots out the page between you" }, { fx: ["adds"], say: "{0} spills, and the stains stand up", add: "Inkling", adds: 2 }] });
@@ -328,7 +328,7 @@
   });
 
   A("boss-fac-assayer", "The Gilt Assayer: a Dwemer centurion plated in warm living gold, coins sliding off it like sweat");
-  NCFAC.boss("ncfb2_assayer", { base: "centurion", name: "The Gilt Assayer", namePl: "Pozłacany Probierca", health: 420, damage: 28, tags: ["construct", "hollow", "elite", "big"],
+  NCFAC.boss("ncfb2_assayer", { base: "centurion", name: "The Gilt Assayer", namePl: "Pozłacany Probierca", health: 357, damage: 18, tags: ["construct", "hollow", "elite", "big"],
     text: "A centurion plated in warm gold steps out of the dark. Coins slide off it like sweat, and every one of them wants you." },
     { ep: ["Weigher of Wants"], th: [0.5], tele: [["slam"], ["doom", "slam"]],
       ph: [null, { fx: ["adds", "enrage"], say: "{0} melts its own plating and the gold crawls toward you", add: "Living coins", adds: 2 }] });
@@ -451,7 +451,7 @@
   });
 
   A("boss-fac-maskmaker", "The Mask-Maker: a vampire master with a workbench of faces, wearing a new one every minute");
-  NCFAC.boss("ncfb2_maskmaker", { base: "master", name: "The Mask-Maker", namePl: "Twórca Masek", health: 400, damage: 28, tags: ["vampire", "hollow", "elite"],
+  NCFAC.boss("ncfb2_maskmaker", { base: "master", name: "The Mask-Maker", namePl: "Twórca Masek", health: 400, damage: 22, tags: ["vampire", "hollow", "elite"],
     text: "A pale figure at a workbench turns around. It's wearing your face, badly, and apologises for the fit." },
     { ep: ["Tailor of the Many-Faced"], th: [0.66, 0.33], tele: [["pounce"], ["unwrite", "pounce"], ["doom"]],
       ph: [null, { fx: ["mirror"], say: "{0} pulls on the face of someone you love" }, { fx: ["enrage"], say: "{0} tears off every face at once" }] });
@@ -569,7 +569,7 @@
   });
 
   A("boss-fac-conductor", "The Hush Conductor: a necromancer in a choirmaster's robe, conducting a choir of mouthless dead");
-  NCFAC.boss("ncfb2_conductor", { base: "necroMaster", name: "The Hush Conductor", namePl: "Dyrygent Ciszy", health: 360, damage: 25, tags: ["human", "hollow", "elite"],
+  NCFAC.boss("ncfb2_conductor", { base: "necroMaster", name: "The Hush Conductor", namePl: "Dyrygent Ciszy", health: 360, damage: 20, tags: ["human", "hollow", "elite"],
     text: "A choirmaster lifts his baton. Behind him, a choir of the dead opens mouths that have been sewn shut." },
     { ep: ["Master of the Silent Choir"], th: [0.66, 0.33], tele: [["slam"], ["sweep", "slam"], ["doom"]],
       ph: [null, { fx: ["hush", "adds"], say: "{0} raises his baton, and the silent choir stands", add: "Silent chorister", adds: 2 }, { fx: ["enrage"], say: "{0} snaps his baton and conducts with his bare hands" }] });
