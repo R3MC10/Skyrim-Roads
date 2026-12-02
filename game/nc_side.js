@@ -299,6 +299,7 @@ const NCSIDE = (() => {
       }
       const v = top < Infinity ? Math.round(innerHeight - top + 6) + "px" : "";
       if (root.style.getPropertyValue("--chipB") !== v) { if (v) root.style.setProperty("--chipB", v); else root.style.removeProperty("--chipB"); }
+      root.classList.toggle("chipdock", !!v);
     } catch (e) { /* no page */ }
   }
   function uiTick(S) {
