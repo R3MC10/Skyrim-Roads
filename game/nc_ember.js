@@ -19,7 +19,8 @@
 const NCEMBER = (() => {
   const on = (S) => typeof CAMPAIGN2 !== "undefined" && CAMPAIGN2.on(S);
   const lang = () => { try { return typeof I18N !== "undefined" && I18N.lang && I18N.lang() === "pl" ? "pl" : "en"; } catch (e) { return "en"; } };
-  const L = (x) => (x == null ? "" : typeof x === "string" ? x : x[lang()] ?? x.en ?? "");
+  const L = (x) => (x == null ? "" : typeof x === "string" ? x : lang() === "pl" ? FINPL(x.pl ?? x.en ?? "") : x.en ?? "");   // [nc-pl] heroine forms
+  const FINPL = ((s) => { try { return typeof I18N !== "undefined" && I18N.fin ? I18N.fin(s) : s; } catch (e) { return s; } });
   const COST_SP = 15;
   const POWERS = {
     hearthlight: { name: { en: "Hearthlight", pl: "Blask Ogniska" }, target: "self", unlock: { flag: "midpoint" },
@@ -149,6 +150,20 @@ const NCEMBER = (() => {
 
   if (typeof ARTTODO !== "undefined") ARTTODO.add("icon-ember", { size: "128x128", file: "icon-ember-<hearthlight|speak_name|kindle>.webp", what: "Fight-bar icons for the three Ember powers (a warm hearth glow, a spoken word as sparks, a flame in ice)", where: "nc_ember.js (fight bar power place)" });
 
-  return { POWERS, IDS, COST_SP, detail, on, known, list, unlock, strength, retired, affordable, act, preview, describe, ACTIONS, numbers, addPerk };
+  /* [nc-screens] code-drawn Ember marks (placeholders, ARTTODO icon-ember-<id>): a hearth flame in a ring; Speak the Name adds a mouth line, Kindle a spark.
+     Used by the Magic list (ui.js), the hotbar and the fight buttons (fightctl.js). */
+  function icon(id, size = 24) {
+    id = String(id).replace(/^ember:/, "");
+    const extra = id === "speak_name" ? '<path d="M9 17.5q3 1.6 6 0" fill="none" stroke="#f6d6a0" stroke-width="1.3" stroke-linecap="round"/>'
+      : id === "kindle" ? '<path d="M17.6 6.2l1.2-1.4M18.8 8.6l1.6-.4" stroke="#ffb35c" stroke-width="1.3" stroke-linecap="round"/>' : "";
+    return `<svg class="ember-ico" viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true"><circle cx="12" cy="12" r="10.6" fill="#2a160c" stroke="#d98a3d" stroke-width="1.4"/><path d="M12 4.6c.8 2.6 3.9 4 3.9 7.5a3.9 3.9 0 0 1-7.8 0c0-1.7.9-2.6 1.6-3.5.2 1.3.8 2 1.6 2.3-.4-2.2.1-4.3.7-6.3z" fill="#e98a32" stroke="#ffcf7a" stroke-width=".9" stroke-linejoin="round"/>${extra}</svg>`;
+  }
+  if (typeof ARTTODO !== "undefined") for (const id of IDS) ARTTODO.add(`icon-ember-${id}`, { size: "128×128", file: `icon-ember-${id}.webp`, what: `Painted icon for the Ember power ${id.replace("_", " ")} (a hearth flame, hand-drawn style)`, where: "nc_ember.js icon(): Magic list, hotbar, fight bar power slot" });
+  /* [nc-screens] the hotbar's name for an Ember slot */
+  const nameOf = (a) => { const P = POWERS[String(a).split(":")[1]]; return P ? L(P.name) : String(a); };
+  /* [nc-screens] the hotbar's short label (a slot is ~80 px: "Hearthlight" broke mid-word) */
+  const SHORT = { hearthlight: { en: "Hearth", pl: "Blask" }, speak_name: { en: "The Name", pl: "Imię" }, kindle: { en: "Kindle", pl: "Roznieć" } };
+  const shortOf = (a) => { const k = String(a).split(":")[1]; return SHORT[k] ? L(SHORT[k]) : nameOf(a); };
+  return { icon, nameOf, shortOf, POWERS, IDS, COST_SP, detail, on, known, list, unlock, strength, retired, affordable, act, preview, describe, ACTIONS, numbers, addPerk };
 })();
 if (typeof module !== "undefined") module.exports = NCEMBER;

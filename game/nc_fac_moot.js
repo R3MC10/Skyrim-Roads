@@ -102,7 +102,7 @@
   A("npc-fac-collector", "The Collector's empty village: doors open, tables set, nobody there, a ledger left on the well");
   Q("sq:moot:long_truce", {
     level: 18, place: "Whiterun", art: "npc-fac-refugee-reeve", giver: HALLA, minAct: 4,
-    name: t("The Long Truce", "Długi rozejm"),
+    name: t("The Long Truce", "Długi Rozejm"),
     surprise: "the village the Collector took isn't empty: everyone is still there, but nobody can see them because the whole north forgot them at once",
     stages: [
       { title: t("A Village Gone", "Wieś, której nie ma"), text: t("A whole village vanished overnight. Both banners are coming to Whiterun to talk.", "Cała wieś zniknęła w jedną noc. Obie chorągwie zjeżdżają do Białej Grani na rozmowy."),

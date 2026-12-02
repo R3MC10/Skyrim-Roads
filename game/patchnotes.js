@@ -3,6 +3,9 @@
    one-time "What's new" popup keys on. */
 const PATCHNOTES = (() => {
   const LIST = [
+    { id: "b426-plmonths", build: 426, date: "2 Dec 2026", title: "Polish dates", items: [
+      "In Polish, dates now use Polish month names, like \"13 Gwiazdy Porannej\" instead of \"13 Morning Star\": in the top bar, on place screens, in the menu and on Arena seasons.",
+    ] },
     { id: "b425-fixes1", build: 425, date: "2 Dec 2026", title: "Small fixes", items: [
       "The bug report button now finds a clear spot on each screen, so it no longer sits on headings, place cards or buttons. If you dragged it somewhere yourself, it only moves when it would cover a button.",
       "In Polish, the Travellers list shows how far people are in Polish too, and the help buttons for travellers' requests are translated.",

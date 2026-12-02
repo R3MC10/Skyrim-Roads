@@ -106,7 +106,7 @@ const AREAUI = (() => {
     return `<div class="au">${now ? `<div class="au-nowl"><div class="au-gh">Right now</div>${now}</div>` : ""}${groups}</div>`;
   }
   /* the strip on top of an open place: back to the board, its name and what it's for, and its neighbours */
-  const PN = (n) => (typeof NAMES !== "undefined" ? NAMES.place(n) : n);   // the place's shown name (names.js); l stays its id
+  const PN = (n) => { const e = typeof NAMES !== "undefined" ? NAMES.place(n) : n; return typeof I18N !== "undefined" && I18N.name ? I18N.name("place", n, e) : e; };   // the place's shown name (names.js); l stays its id
   function head(o) {
     const { l, sections, names, cur, desc } = o, sibs = siblings(sections, cur);
     const lab = GROUPS.find(([g]) => g === groupOf(cur))?.[1] || "";

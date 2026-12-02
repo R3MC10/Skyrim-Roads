@@ -38,7 +38,8 @@ const DIALOGUE2 = (() => {
   let H = { save: null, state: null, party: null };
   let cur = null;     // the open session
   const lang = () => { try { return typeof I18N !== "undefined" && I18N.lang && I18N.lang() === "pl" ? "pl" : "en"; } catch (e) { return "en"; } };
-  const L = (x) => (x == null ? "" : typeof x === "string" ? x : x[lang()] ?? x.en ?? "");
+  const L = (x) => (x == null ? "" : typeof x === "string" ? x : lang() === "pl" ? FINPL(x.pl ?? x.en ?? "") : x.en ?? "");   // [nc-pl] Polish gets the heroine forms (-łaś, {g:…|…})
+  const FINPL = ((s) => { try { return typeof I18N !== "undefined" && I18N.fin ? I18N.fin(s) : s; } catch (e) { return s; } });
   const T = (x) => { try { if (lang() === "pl" && typeof I18N !== "undefined" && I18N.tr) { const r = I18N.tr(String(x)); if (r != null) return r; } } catch (e) { /* English */ } return x; };
   const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const hash = (str) => { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
@@ -203,7 +204,7 @@ const DIALOGUE2 = (() => {
         <div class="dlg2-hero">${portrait("hero")}${comp}</div></div>
       <div class="dlg2-box"><div class="dlg2-hist">${hist}</div>
         ${cur.rolling ? `<div class="dlg2-dice"><span>${cur.rolling}</span></div>` : ""}
-        <div class="dlg2-opts">${cur.watch ? `<div class="dl dl-note">${esc(T("Your leader does the talking."))}</div>` : opts.map((o) => `<button class="dlg2-o${o.comp ? " c" : ""}" data-o="${o.i}">${o.check ? `<span class="chk">[${esc(T(o.check.skill))} ${o.check.pct}%]</span> ` : ""}${esc(o.text)}</button>`).join("")}
+        <div class="dlg2-opts">${cur.watch ? `<div class="dl dl-note">${esc(T("Your leader does the talking."))}</div>` : opts.map((o) => `<button class="dlg2-o${o.comp ? " c" : ""}" data-o="${o.i}">${o.check ? `<span class="chk">[${esc(T(o.check.skill))} ${o.check.pct}%]</span> ` : ""}${esc(o.check ? String(o.text).replace(/^\s*\[[^\]]*\]\s*/, "") : o.text)}</button>`).join("")}
           ${cur.sess.ended || cur.watch || !opts.length ? `<button class="dlg2-o end" data-x="1">${esc(T("Leave"))}</button>` : ""}</div></div>`;
   }
   function onClick(ev) {

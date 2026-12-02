@@ -431,6 +431,7 @@ const GATES = (() => {
     const S = me(); if (!S) return;
     if (!on(S)) { const el = document.getElementById("ncgates"); if (el && el.innerHTML) el.innerHTML = ""; document.body.classList.remove("nc2-corrupt"); return; }
     if (!document.getElementById("ncgates")) { const after = document.getElementById("wev") || document.getElementById("raid"); if (!after) return; const el = document.createElement("div"); el.id = "ncgates"; after.after(el); el.addEventListener("click", (e) => { if (e.target.closest("[data-act]") && api.click) api.click(e); }); lastSig = ""; }
+    { const dk = document.documentElement.classList.contains("pcmap") && document.getElementById("topcards"), me_ = document.getElementById("ncgates"); if (dk && me_ && me_.parentElement !== dk) dk.appendChild(me_); }   // [nc-screens] on a PC the strips join the left card dock, not the page under the side panel
     try { const t = nowS(); announce(S, t); render(false); tint(S, t); } catch (e) { console.warn("gates", e); }
   }
   function onClick(e) {

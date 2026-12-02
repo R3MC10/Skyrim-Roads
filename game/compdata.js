@@ -40,7 +40,7 @@ const COMPDATA = (() => {
     recruit: { how: "quest", place: "Whiterun", need: { flag: "nc_sample_quest" }, dlg: "nc_veteran_meet",
       hint: t("An old soldier waits at the Bannered Mare. Someone said he asked about you.", "Stary żołnierz czeka w Gospodzie pod Chorągwią. Podobno o ciebie pytał.") },
     banter: {
-      road: [t("Keep your shield up. The road doesn't care how tired you are.", "Tarcza w górę. Drogę nie obchodzi, jak bardzo jesteś zmęczony."), t("We marched this road in the war. Fewer potholes back then.", "Szliśmy tą drogą na wojnie. Było mniej dziur.")],
+      road: [t("Keep your shield up. The road doesn't care how tired you are.", "Tarcza w górę. Drogę nie obchodzi, jak bardzo jesteś {g:zmęczony|zmęczona}."), t("We marched this road in the war. Fewer potholes back then.", "Szliśmy tą drogą na wojnie. Było mniej dziur.")],
       town: [t("Too many people. Too many pockets.", "Za dużo ludzi. Za dużo kieszeni.")],
       inn: [t("Mead. Then sleep. Then more mead.", "Miód. Potem sen. Potem więcej miodu.")],
       camp: [t("I'll take first watch. I don't sleep much anyway.", "Wezmę pierwszą wartę. I tak mało śpię.")],
@@ -65,7 +65,7 @@ const COMPDATA = (() => {
         { kind: "clear", place: "Bleak Falls Barrow", obj: t("Clear Bleak Falls Barrow to recover his old shield.", "Oczyść Kurhan pod Urwiskiem i odzyskaj jego starą tarczę."), text: t("His shield is down there.", "Jego tarcza jest tam na dole.") },
       ],
       ability: { name: t("Shield Wall", "Mur Tarcz"), type: "guard", val: 0.2, desc: t("steps in front of you and you heal a fifth of your health", "staje przed tobą, a ty leczysz piątą część zdrowia") },
-      gear: { id: "nc_veteran_shield", item: { name: "Veteran's Oath-Shield", slot: "shield", type: "heavy", armor: 30, weight: 12, value: 700 } } },
+      gear: { id: "nc_veteran_shield", item: { name: "Veteran's Oath-Shield", pl: "Tarcza Przysięgi Weterana", slot: "shield", type: "heavy", armor: 30, weight: 12, value: 700 } } },
     /* keepsake: a trinket (trinkets.js, cat "keepsake") given when the saga ends; a string = an id defined elsewhere */
     keepsake: { id: "tk_nc_veteran_medal", name: t("Keepsake: Old War Medal (sample)", "Pamiątka: Stary medal wojenny (próbka)"), desc: t("Dented. He says it still counts.", "Wgnieciony. Mówi, że wciąż się liczy."),
       value: 150, pfx: [["in", -0.03]] },
@@ -100,7 +100,7 @@ const COMPDATA = (() => {
         { kind: "talk", dlg: "nc_bard_saga", obj: t("Confront the song thief.", "Rozmów się ze złodziejem piosenki."), text: t("Words, or worse.", "Słowa albo coś gorszego.") },
       ],
       ability: { name: t("Rousing Verse", "Porywająca zwrotka"), type: "heal", val: 0.15, desc: t("a song that gives you back some health", "pieśń, która oddaje ci trochę zdrowia") },
-      gear: { id: "nc_bard_lute", item: { name: "Lute of the Stolen Song", slot: "weapon", hands: 1, skill: "One-Handed", damage: 9, weight: 4, value: 500 } } },
+      gear: { id: "nc_bard_lute", item: { name: "Lute of the Stolen Song", pl: "Lutnia Skradzionej Piosenki", slot: "weapon", hands: 1, skill: "One-Handed", damage: 9, weight: 4, value: 500 } } },
   });
 
   add({
@@ -127,7 +127,7 @@ const COMPDATA = (() => {
         { kind: "talk", dlg: "nc_rival_saga", obj: t("Watch the rematch.", "Obejrzyj rewanż."), text: t("He's nervous. He'd never say so.", "Denerwuje się. Nigdy by tego nie powiedział.") },
       ],
       ability: { name: t("Champion's Swing", "Zamach Mistrza"), type: "strike", val: 1.8, desc: t("a huge swing at 1.8 times his hit", "potężny zamach za 1,8 jego ciosu") },
-      gear: { id: "nc_rival_blade", item: { name: "Rival's Greatsword", slot: "weapon", hands: 2, skill: "Two-Handed", damage: 21, weight: 18, value: 750 } } },
+      gear: { id: "nc_rival_blade", item: { name: "Rival's Greatsword", pl: "Wielki miecz Rywala", slot: "weapon", hands: 2, skill: "Two-Handed", damage: 21, weight: 18, value: 750 } } },
   });
 
   return { LIST, BY, add, t };

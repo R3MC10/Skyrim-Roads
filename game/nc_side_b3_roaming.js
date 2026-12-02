@@ -211,7 +211,7 @@
         } },
       { title: t("The Biggest Stall", "Największy stragan"), text: t("Find the market's owner.", "Znajdź właściciela targu."),
         talk: "stall", who: { name: t("The masked merchant", "Zamaskowany kupiec") }, nodes: {
-          a: { say: t("\"One lie, any item. A big lie, a big item. Tell me you're happy, and I'll give you a crown.\" His mask smiles. Under it, so does he.", "\"Jedno kłamstwo, dowolny przedmiot. Duże kłamstwo, duży przedmiot. Powiedz mi, że jesteś szczęśliwy, a dam ci koronę\". Maska się uśmiecha. Pod nią on też."),
+          a: { say: t("\"One lie, any item. A big lie, a big item. Tell me you're happy, and I'll give you a crown.\" His mask smiles. Under it, so does he.", "\"Jedno kłamstwo, dowolny przedmiot. Duże kłamstwo, duży przedmiot. Powiedz mi, że jesteś {g:szczęśliwy|szczęśliwa}, a dam ci koronę\". Maska się uśmiecha. Pod nią on też."),
             opts: [
               { text: t("[Speech] Sell him a lie that ruins him: \"Nobody will ever believe you.\"", "[Retoryka] Sprzedaj mu kłamstwo, które go zrujnuje: \"Nikt ci już nigdy nie uwierzy\"."), check: { skill: "Speech", dc: 55 }, okFin: "talk", fail: "b" },
               { text: t("[Sneak] Empty his lie jars into the river.", "[Skradanie] Wylej jego słoje z kłamstwami do rzeki."), check: { skill: "Sneak", dc: 50 }, okFin: "sneak", fail: "b" },

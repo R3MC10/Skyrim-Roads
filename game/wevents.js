@@ -15,6 +15,17 @@ const WEVENTS = (() => {
     return { day: d + 1, month: MONTHS[m][0], season: SEASON_OF[m] };
   }
   const season = (t = now()) => date(t).season;
+  /* Polish month names (official Polish Skyrim names, same as the glossary): nominative, and genitive for dates ("13 Gwiazdy Porannej") */
+  const MONTHS_PL = [["Gwiazda Poranna", "Gwiazdy Porannej"], ["Wschód Słońca", "Wschodu Słońca"], ["Pierwszy Siew", "Pierwszego Siewu"],
+    ["Ręka Deszczu", "Ręki Deszczu"], ["Drugi Siew", "Drugiego Siewu"], ["Połowa Roku", "Połowy Roku"], ["Szczyt Słońca", "Szczytu Słońca"],
+    ["Ostatni Siew", "Ostatniego Siewu"], ["Domowe Ognisko", "Domowego Ogniska"], ["Pierwsze Mrozy", "Pierwszych Mrozów"],
+    ["Zmierzch Słońca", "Zmierzchu Słońca"], ["Gwiazda Wieczorna", "Gwiazdy Wieczornej"]];
+  const isPl = () => { try { return typeof I18N !== "undefined" && I18N.lang() === "pl"; } catch (e) { return false; } };
+  const monthIdx = (name) => MONTHS.findIndex((m) => m[0] === name);
+  /* the month's name in the player's language; gen = the form after a day number */
+  function monthName(name, gen) { const i = monthIdx(name); return i < 0 || !isPl() ? name : MONTHS_PL[i][gen ? 1 : 0]; }
+  /* "13 Morning Star" / "13 Gwiazdy Porannej" */
+  function dateText(t = now()) { const d = date(t); return `${d.day} ${monthName(d.month, true)}`; }
 
   // ---- weather: changes every 30 real minutes, per hold ([OURS] effects)
   const W = {
@@ -118,5 +129,5 @@ const WEVENTS = (() => {
     dragon_scales: { name: "Dragon Scales", slot: "trophy", weight: 10, value: 250 },
   });
 
-  return { date, season, weatherAt, weather, activeRaid, nextRaid, tally, needed, lvF, fight, claim, join, phase, kindOf, GATHER, RAID_ROUNDS, SOLO_HP, PER_HERO, W };
+  return { date, dateText, monthName, MONTHS, MONTHS_PL, season, weatherAt, weather, activeRaid, nextRaid, tally, needed, lvF, fight, claim, join, phase, kindOf, GATHER, RAID_ROUNDS, SOLO_HP, PER_HERO, W };
 })();

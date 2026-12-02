@@ -69,6 +69,8 @@ const HOTBAR = (() => {
   }
   const hitSpell = (x) => x.element && x.element !== "none" && x.kind !== "heal";
   function shoutsOf(s) {
+    /* [nc-screens] new campaign: shouts are retired and the power place holds the Ember powers you've woken */
+    if (s && typeof NCEMBER !== "undefined" && NCEMBER.retired && NCEMBER.retired(s)) { try { return NCEMBER.list(s).map((id) => "ember:" + id); } catch { return []; } }
     if (typeof POWERS === "undefined" || !s) return [];
     const out = [];
     try { for (const id of Object.keys(POWERS.SHOUTS)) if (!POWERS.ROAD_SHOUTS.includes(id) && POWERS.level(s, id) > 0) out.push("shout:" + id); } catch { /* none */ }
@@ -166,6 +168,7 @@ const HOTBAR = (() => {
     if (k === "scroll") return D.ITEMS[arg]?.name || "Scroll";
     if (k === "poison") return typeof POISONFX !== "undefined" ? POISONFX.name(s || f?.s, a) : "Poison";
     if (k === "shout") return (typeof POWERS !== "undefined" && POWERS.SHOUTS[arg]?.[0]) || cap(arg);
+    if (k === "ember") return typeof NCEMBER !== "undefined" && NCEMBER.nameOf ? NCEMBER.nameOf(a) : cap(arg);
     if (k === "power") return arg === "race" ? "Racial power" : arg === "stone" ? "Standing stone" : cap(arg);
     if (k === "rx") return ({ oil: "Oil flask", mark: "Mark target", cover: "Cover allies" })[arg] || cap(arg);
     return cap(a.replace(/_/g, " "));
@@ -180,6 +183,7 @@ const HOTBAR = (() => {
     if (k === "shout") { const w = typeof POWERS !== "undefined" && POWERS.SHOUTS[arg]?.[1]?.[0]; return w || names(s, f, a); }
     if (a === "power_attack") return "Power";
     if (a === "bash") return "Bash";
+    if (k === "ember" && typeof NCEMBER !== "undefined" && NCEMBER.shortOf) return NCEMBER.shortOf(a);   // [nc-screens]
     return names(s, f, a);
   }
   const CATS = [["weapons", "Weapons"], ["spells", "Spells"], ["shouts", "Shouts"], ["items", "Items"], ["abilities", "Abilities"]];
@@ -192,7 +196,7 @@ const HOTBAR = (() => {
       const mc = typeof G !== "undefined" && G.spellCost ? Math.round(G.spellCost(s, sp)) : sp.cost;
       R("spells", "spell:" + id, `${sp.level || (typeof TOMES !== "undefined" && TOMES.level ? TOMES.level(id) : "Novice")} · ${mc} magicka`);   // one row a spell: the slot's 1x/2x badge picks dual
     }
-    for (const a of shoutsOf(s)) R("shouts", a, "Shout");
+    for (const a of shoutsOf(s)) R("shouts", a, a.startsWith("ember:") ? (typeof I18N !== "undefined" && I18N.lang && I18N.lang() === "pl" ? "Żarzewie · raz na walkę" : "Ember · once a fight") : "Shout");
     if (typeof POWERS !== "undefined" && s?.race && POWERS.RACE?.[s.race]) R("shouts", "power:race", POWERS.RACE[s.race][0]);
     try { if (typeof POWERS !== "undefined" && POWERS.stoneHasPower && POWERS.stoneHasPower(s)) R("shouts", "power:stone", "Once a day"); } catch { /* none */ }
     for (const r of ["health", "magicka", "stamina"]) R("items", "potion:" + r, `${potCount(s, f, r)} left`);
@@ -208,7 +212,7 @@ const HOTBAR = (() => {
   function known(s, f, a) {
     const [k, arg] = a.split(":");
     if (k === "spell" || k === "dual") return spellsOf(s).some(([id]) => id === arg);   // a 2x slot of a spell that can't be dual cast is known, but dimmed (dualWhy)
-    if (k === "shout") return shoutsOf(s).includes(a);
+    if (k === "shout" || k === "ember") return shoutsOf(s).includes(a);
     if (a === "bash") return hasShield(s, f);
     if (a === "recover") return typeof STRAT !== "undefined";
     if (k === "rx") return typeof REACT !== "undefined";
@@ -238,7 +242,7 @@ const HOTBAR = (() => {
         const why = known(s, f, a) ? dw : "Not known";
         return `<button class="tbact fc-b hb-s hb-gone off${m === 2 ? " hb-dual" : ""}" type="button" disabled data-hbs="${i}" data-tip="${esc(why)}" aria-label="${esc(names(s, f, a))}: ${esc(why)}"><span class="ic" aria-hidden="true">${ui.icon(f, a)}</span><b>${esc(short(s, f, a))}</b><small class="fc-why">${esc(why === "Not known" ? why : "No dual cast")}</small>${mb}<kbd class="fc-k" aria-hidden="true">${k}</kbd></button>`;
       }
-      const extra = "hb-s fc-q" + (/^(shout|power):/.test(a) ? " shout" : "") + (a === "recover" ? " rec" : "") + (a === "power_attack" ? " pw" : "") + (a === "block" || a === "bash" ? " gd" : "") + (m === 2 ? " hb-dual" : "");
+      const extra = "hb-s fc-q" + (/^(shout|power|ember):/.test(a) ? " shout" : "") + (a === "recover" ? " rec" : "") + (a === "power_attack" ? " pw" : "") + (a === "block" || a === "bash" ? " gd" : "") + (m === 2 ? " hb-dual" : "");
       const html = ui.btn(sess, api, a, { label: short(s, f, a), extra, key: k, badge: a.startsWith("potion:") ? potCount(s, f, a.split(":")[1]) : null }).replace("<button ", `<button data-hbs="${i}" `);
       return mb ? html.replace(/<\/button>\s*$/, mb + "</button>") : html;
     }).join("");
@@ -249,7 +253,8 @@ const HOTBAR = (() => {
     if (!cat[tab]?.length) tab = "weapons";
     const where = new Map();   // a spell's row lights up for its 1x or 2x slot
     L.forEach((a, i) => { if (!a) return; const k = mode(a) === 2 ? "spell:" + a.slice(5) : a; if (!where.has(k) || mode(a) === 1) where.set(k, i); });
-    const tabs = CATS.map(([id, label]) => `<button class="hb-tab${tab === id ? " on" : ""}" type="button" data-hbtab="${id}" aria-pressed="${tab === id}">${label}<i>${cat[id].length}</i></button>`).join("");
+    const nc = typeof NCEMBER !== "undefined" && NCEMBER.retired && NCEMBER.retired(s);   // [nc-screens] no shouts in the new campaign: that tab holds powers
+    const tabs = CATS.map(([id, label]) => [id, nc && id === "shouts" ? "Powers" : label]).map(([id, label]) => `<button class="hb-tab${tab === id ? " on" : ""}" type="button" data-hbtab="${id}" aria-pressed="${tab === id}">${label}<i>${cat[id].length}</i></button>`).join("");
     const rows = cat[tab].map((e) => {
       const at = where.get(e.a);
       return `<button class="hb-p${at != null ? " in" : ""}" type="button" data-hbp="${esc(e.a)}" aria-label="${esc(e.name)}${at != null ? `, in slot ${slotKey(at)}` : ""}"><span class="hb-pic" aria-hidden="true">${ui.icon(f, e.a, 26)}</span><span class="hb-pn">${esc(e.name)}<small>${esc(e.sub)}</small></span>${at != null ? `<kbd class="hb-at">${slotKey(at)}</kbd>` : ""}</button>`;
@@ -280,7 +285,7 @@ const HOTBAR = (() => {
   }
   function catOf(a) {
     const k = a.split(":")[0];
-    return k === "spell" || k === "dual" ? "spells" : k === "shout" || k === "power" ? "shouts" : k === "potion" || k === "scroll" || k === "poison" ? "items" : a === "recover" || k === "rx" ? "abilities" : "weapons";
+    return k === "spell" || k === "dual" ? "spells" : k === "shout" || k === "power" || k === "ember" ? "shouts" : k === "potion" || k === "scroll" || k === "poison" ? "items" : a === "recover" || k === "rx" ? "abilities" : "weapons";
   }
   /* true when the click was ours (the caller redraws) */
   function click(b, sess) {

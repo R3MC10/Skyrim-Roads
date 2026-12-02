@@ -21,7 +21,7 @@ const NCRETIRE = (() => {
   const awake = (S) => flag(S, "epilogue") || flag(S, "dragons") || (flag(S, "ending") && !epiRunning(S));   // the thaw wakes the dragons (§12.6)
   const noDragons = (S) => on(S || lastS) && !awake(S || lastS);
   function lines() {
-    const out = new Set(["main"]);
+    const out = new Set(["main", "masks", "dragonborn", "cw_choice"]);   // [fixes2] + Masks of the Dragon Priests, Miraak's "Dragonborn", the Civil War's "Pick a Side"
     try { if (typeof CIVILWAR !== "undefined") for (const id of CIVILWAR.LINES || Object.keys(CIVILWAR.L || {})) out.add(id); } catch (e) { /* not loaded */ }
     try { if (typeof DAEDRIC !== "undefined") for (const id of DAEDRIC.LINES || Object.keys(DAEDRIC.L || {})) out.add(id); } catch (e) { /* not loaded */ }
     return out;
@@ -57,11 +57,33 @@ const NCRETIRE = (() => {
       W(POWERS, "nextWord", (f0) => (s, ...a) => (on(s) ? null : f0(s, ...a)));
     }
     if (typeof SHOUTS2 !== "undefined") W(SHOUTS2, "readWall", (f0) => (s, p) => (on(s) ? null : f0(s, p)));
+    /* [fixes2] the old dragon-priest masks quest: never offered, no lair markers, no priest bosses waiting in the lairs */
+    if (typeof PRIESTS !== "undefined") {
+      W(PRIESTS, "shouldStart", (f0) => (s, ...a) => (on(s) ? false : f0(s, ...a)));
+      W(PRIESTS, "questOn", (f0) => (s, ...a) => (on(s) ? false : f0(s, ...a)));
+      W(PRIESTS, "marker", (f0) => (s, ...a) => (on(s) ? null : f0(s, ...a)));
+      W(PRIESTS, "onEnter", (f0) => (s, ...a) => (on(s) ? undefined : f0(s, ...a)));
+    }
+    /* [fixes2] Skyrim's Daedric princes stay background only: no black-shrine contracts while the new campaign is on */
+    if (typeof BARGAIN !== "undefined") {
+      W(BARGAIN, "canOffer", (f0) => (s, ...a) => (on(s) ? false : f0(s, ...a)));
+      W(BARGAIN, "rollEvent", (f0) => (s, ...a) => (on(s) ? null : f0(s, ...a)));
+    }
+    /* [fixes2] the Civil War's "Pick a Side" courier never comes */
+    if (typeof SIDEQ !== "undefined") W(SIDEQ, "sync", (f0) => (s, ...a) => (on(s) ? null : f0(s, ...a)));
+    /* [fixes2] inn whispers about a dragon roosting nearby wait for the endgame */
+    if (typeof LIVING !== "undefined" && LIVING.WH && LIVING.WH.dragon) {
+      const d = LIVING.WH.dragon, w0 = d.where;
+      try { Object.defineProperty(d, "where", { get: () => (noDragons() ? [] : w0), configurable: true }); } catch (e) { /* frozen */ }
+    }
     if (typeof ENC !== "undefined" && Array.isArray(ENC.L)) for (const d of ENC.L) if (d && RETIRED_ENC.has(d.id)) {
       const w0 = d.when; d.when = (s, c) => (on(s) ? false : w0 ? w0(s, c) : true);
     }
   }
   wrap();
-  return { on, note, awake, noDragons, retired, lines, mainStage, wrap, MAP, RETIRED_ENC };
+  /* [fixes2] loading-card tips about retired things (dragon souls, Words of Power, shouts) stay off while they're retired */
+  const OLD_TIP = /dragon|Words? of Power|shout|Greybeard|Civil War|Stormcloak|Daedric shrine/i;
+  const tipOk = (tip) => !(noDragons() && OLD_TIP.test(String(tip || "")));
+  return { on, note, awake, noDragons, retired, lines, mainStage, wrap, tipOk, OLD_TIP, MAP, RETIRED_ENC };
 })();
 if (typeof module !== "undefined") module.exports = NCRETIRE;

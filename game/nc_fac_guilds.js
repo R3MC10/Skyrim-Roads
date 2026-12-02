@@ -128,13 +128,13 @@
 
   // ================================================================ THE COLLEGE OF WINTERHOLD — the refilling shelf
   A("npc-fac-edda", "Master Edda Whitequill, College librarian, ink to the elbows, holding a book that writes itself");
-  const EDDA = t("Master Edda Whitequill, the College", "Mistrzyni Edda Białopióra, Kolegium");
+  const EDDA = t("Master Edda Whitequill, the College", "Mistrzyni Edda Białopióra, Akademia");
   Q("college", "sq:college:books_write_back", {
     level: 6, place: "Winterhold", art: "npc-fac-edda", giver: EDDA,
     name: t("Books That Write Back", "Książki, które odpisują"),
     surprise: "tonight's new page describes you joining the College, word for word, before you've said yes",
     stages: [
-      { title: t("The Refilling Shelf", "Półka, która się zapełnia"), text: t("A shelf in the College library fills its blank books at night. Edda wants an outsider's eyes.", "Półka w bibliotece Kolegium nocą zapełnia puste księgi. Edda potrzebuje oczu kogoś z zewnątrz."),
+      { title: t("The Refilling Shelf", "Półka, która się zapełnia"), text: t("A shelf in the College library fills its blank books at night. Edda wants an outsider's eyes.", "Półka w bibliotece Akademii nocą zapełnia puste księgi. Edda potrzebuje oczu kogoś z zewnątrz."),
         talk: "start", nodes: {
           a: { say: t("Every night, new pages. Every morning, they're about things that haven't happened yet. Stay a night. Read with me.", "Co noc nowe strony. Co rano opisują rzeczy, które się jeszcze nie wydarzyły. Zostań na noc. Poczytaj ze mną."),
             opts: [o("I'll stay.", "Zostanę.", { adv: true }), o("[Illusion] Could it be a trick?", "[Iluzja] Może to sztuczka?", { check: { skill: "Illusion", dc: 30 }, okAdv: true, failAdv: true })] },
@@ -142,7 +142,7 @@
       { title: t("A Night in the Library", "Noc w bibliotece"), text: t("Wait for the shelf to write.", "Poczekaj, aż półka zacznie pisać."), wait: 1800 },
       { title: t("Tonight's Page", "Dzisiejsza strona"), text: t("Read the new page with Edda.", "Przeczytaj nową stronę z Eddą."),
         talk: "end", nodes: {
-          a: { say: t("It's about you. \"The stranger joins the College at dawn and regrets nothing.\" It's dawn. Well?", "To o tobie. „Nieznajomy dołącza do Kolegium o świcie i niczego nie żałuje.” Jest świt. No i?"),
+          a: { say: t("It's about you. \"The stranger joins the College at dawn and regrets nothing.\" It's dawn. Well?", "To o tobie. „Nieznajomy dołącza do Akademii o świcie i niczego nie żałuje.” Jest świt. No i?"),
             opts: [o("I join. And I regret nothing.", "Dołączam. I niczego nie żałuję.", { fin: "talk" }), o("I join, but I tear out the page first.", "Dołączam, ale najpierw wyrywam tę stronę.", { go: "tear" })] },
           tear: { say: t("The page tears clean. By the time it hits the floor, the book has written it again, with a small addition: \"…and tears a page.\"", "Strona wyrywa się gładko. Zanim spadnie na podłogę, księga pisze ją od nowa, z małym dopiskiem: „…i wyrywa stronę”."),
             opts: [o("…Fine. I'm in.", "…Dobra. Wchodzę w to.", { fin: "tear" })] },
@@ -225,17 +225,17 @@
     name: t("Seal the Shelf", "Zapieczętuj półkę"),
     surprise: "the leak isn't writing the future: it's copying what the Unwritten plan to erase, and the College's next page was blank",
     stages: [
-      { title: t("A Blank Page", "Pusta strona"), text: t("This morning the shelf wrote nothing about the College. Edda is terrified.", "Dziś rano półka nic nie napisała o Kolegium. Edda jest przerażona."),
+      { title: t("A Blank Page", "Pusta strona"), text: t("This morning the shelf wrote nothing about the College. Edda is terrified.", "Dziś rano półka nic nie napisała o Akademii. Edda jest przerażona."),
         talk: "start", nodes: {
-          a: { say: t("Every book this morning, a page about the College, and every page blank. Not missing. Blank. Like there won't be a College to write about.", "W każdej księdze tego ranka strona o Kolegium i każda pusta. Nie brakuje jej. Jest pusta. Jakby nie miało być Kolegium, o którym można pisać."),
+          a: { say: t("Every book this morning, a page about the College, and every page blank. Not missing. Blank. Like there won't be a College to write about.", "W każdej księdze tego ranka strona o Akademii i każda pusta. Nie brakuje jej. Jest pusta. Jakby nie miało być Akademii, o której można pisać."),
             opts: [o("Where does the ink come from now?", "Skąd teraz bierze się atrament?", { go: "where" })] },
           where: { say: t("Labyrinthian. The old mage-city. Something there is reading our future and eating it.", "Labiryntian. Stare miasto magów. Coś tam czyta naszą przyszłość i ją zjada."),
             opts: [o("Then I'll close the book.", "To zamknę tę księgę.", { adv: true })] },
         } },
-      { title: t("Labyrinthian", "Labiryntian"), text: t("Find what is eating the College's future in Labyrinthian.", "Znajdź w Labiryntianie to, co zjada przyszłość Kolegium."), clear: "Labyrinthian", boss: "ncfb_blanklibrarian" },
+      { title: t("Labyrinthian", "Labiryntian"), text: t("Find what is eating the College's future in Labyrinthian.", "Znajdź w Labiryntianie to, co zjada przyszłość Akademii."), clear: "Labyrinthian", boss: "ncfb_blanklibrarian" },
       { title: t("Ink Again", "Znowu atrament"), text: t("Go back to Edda.", "Wróć do Eddy."),
         talk: "end", nodes: {
-          a: { say: t("Look. A page. \"The College stands. Its new Arch-Mage is a stranger with warm hands.\" I think that's you.", "Spójrz. Strona. „Kolegium trwa. Jego nowy Arcymag to nieznajomy o ciepłych dłoniach.” Chyba chodzi o ciebie."),
+          a: { say: t("Look. A page. \"The College stands. Its new Arch-Mage is a stranger with warm hands.\" I think that's you.", "Spójrz. Strona. „Akademia trwa. Jej nowy Arcymag to nieznajomy o ciepłych dłoniach.” Chyba chodzi o ciebie."),
             opts: [o("I'll take the robes.", "Przyjmę szaty.", { fin: "fight" }), o("[Speech] Edda should lead. I'll keep the shelf.", "[Retoryka] To Edda powinna przewodzić. Ja popilnuję półki.", { check: { skill: "Speech", dc: 45 }, okFin: "talk", failFin: "fight" })] },
         } },
     ],
@@ -335,10 +335,10 @@
     stages: [
       { title: t("The Last Debt", "Ostatni dług"), text: t("The Gilded Broker holds every debt but the Guild's. Take them back.", "Złocony Pośrednik ma każdy dług poza długiem Gildii. Odbierz je."),
         talk: "start", nodes: {
-          a: { say: t("He's in Shroud Hearth Barrow, counting. He owns everything in Riften except us. Let's make it nothing.", "Siedzi w Kurhanie Całunowego Paleniska i liczy. Ma wszystko w Riften poza nami. Zróbmy z tego nic."),
+          a: { say: t("He's in Shroud Hearth Barrow, counting. He owns everything in Riften except us. Let's make it nothing.", "Siedzi w Kurhanie Całunnego Paleniska i liczy. Ma wszystko w Riften poza nami. Zróbmy z tego nic."),
             opts: [o("Let's rob a thief.", "Okradnijmy złodzieja.", { adv: true })] },
         } },
-      { title: t("Shroud Hearth Barrow", "Kurhan Całunowego Paleniska"), text: t("Face the Gilded Broker.", "Zmierz się ze Złoconym Pośrednikiem."), clear: "Shroud Hearth Barrow", boss: "ncfb_broker" },
+      { title: t("Shroud Hearth Barrow", "Kurhan Całunnego Paleniska"), text: t("Face the Gilded Broker.", "Zmierz się ze Złoconym Pośrednikiem."), clear: "Shroud Hearth Barrow", boss: "ncfb_broker" },
       { title: t("Riften, Returned", "Riften, odzyskane"), text: t("Bring the ledgers to Neva.", "Zanieś księgi Nevie."),
         talk: "end", nodes: {
           a: { say: t("Every debt in Riften. In our hands. We could own the city. Or… we could lose these somewhere very wet.", "Każdy dług w Riften. W naszych rękach. Moglibyśmy mieć miasto. Albo… zgubić to gdzieś, gdzie bardzo mokro."),
@@ -360,7 +360,7 @@
     stages: [
       { title: t("A Name in the Dark", "Imię w ciemności"), text: t("A Brotherhood Speaker in Dawnstar has a contract and no killer.", "Mówczyni Bractwa w Gwiaździe Zarannej ma zlecenie, ale nie ma zabójcy."),
         talk: "start", nodes: {
-          a: { say: t("The Mother whispered a name: Hrolfa Brightsmile, in Morthal. You're here, you're quiet, you'll do. Kill her and you're family.", "Matka szepnęła imię: Hrolfa Jasnouśmiecha, w Morthal. Jesteś tutaj, jesteś cichy, nadasz się. Zabij ją, a będziesz rodziną."),
+          a: { say: t("The Mother whispered a name: Hrolfa Brightsmile, in Morthal. You're here, you're quiet, you'll do. Kill her and you're family.", "Matka szepnęła imię: Hrolfa Jasnouśmiecha, w Morthal. Jesteś tutaj, jesteś {g:cichy|cicha}, nadasz się. Zabij ją, a będziesz rodziną."),
             opts: [o("Who paid?", "Kto zapłacił?", { go: "who" }), o("Consider it done.", "Uznaj to za zrobione.", { adv: true })] },
           who: { say: t("A man called Orri. He paid in old coin and cried the whole time. Clients cry. Go.", "Mężczyzna imieniem Orri. Zapłacił starymi monetami i płakał cały czas. Klienci płaczą. Idź."),
             opts: [o("Going.", "Idę.", { adv: true })] },
@@ -534,7 +534,7 @@
           a: { say: t("She writes in the dust, never stopping her silent song: \"DON'T MAKE US STOP. IT'S ASLEEP. WE'RE THE LULLABY.\"", "Pisze w kurzu, nie przerywając cichej pieśni: „NIE KAŻ NAM PRZESTAĆ. TO ŚPI. MY JESTEŚMY KOŁYSANKĄ.”"),
             opts: [
               o("Take my place in the circle so one of them can rest.", "Zajmij moje miejsce w kręgu, żeby jedno z nich odpoczęło.", { go: "swap" }),
-              o("[Speech] We'll bring the whole College to sing in shifts.", "[Retoryka] Sprowadzimy całe Kolegium, żeby śpiewać na zmiany.", { check: { skill: "Speech", dc: 40 }, okFin: "talk", failFin: "fight" }),
+              o("[Speech] We'll bring the whole College to sing in shifts.", "[Retoryka] Sprowadzimy całą Akademię, żeby śpiewać na zmiany.", { check: { skill: "Speech", dc: 40 }, okFin: "talk", failFin: "fight" }),
               o("Break the circle. Whatever it is, I'll fight it.", "Przerwij krąg. Cokolwiek to jest, będę z tym walczyć.", { fin: "fight" }) ] },
           swap: { say: t("You stand in the circle and mouth nothing. It's the hardest song you've ever sung. Sigrun sleeps for an hour, and smiles.", "Stajesz w kręgu i bezgłośnie poruszasz ustami. To najtrudniejsza pieśń, jaką kiedykolwiek śpiewałeś. Sigrun śpi godzinę i się uśmiecha."),
             opts: [o("I'll send help.", "Przyślę pomoc.", { fin: "swap" })] },
@@ -562,7 +562,7 @@
             opts: [o("Then I'll sing louder.", "To zaśpiewam głośniej.", { adv: true })] },
         } },
       { title: t("Folgunthur", "Folgunthur"), text: t("Silence the Unsinger in Folgunthur.", "Ucisz Odśpiewującego w Folgunthur."), clear: "Folgunthur", boss: "ncfb_unsinger" },
-      { title: t("The College Sings", "Kolegium śpiewa"), text: t("Go back to Aldis.", "Wróć do Aldisa."),
+      { title: t("The College Sings", "Akademia śpiewa"), text: t("Go back to Aldis.", "Wróć do Aldisa."),
         talk: "end", nodes: {
           a: { say: t("Every verse came back. Every one. The Jarl asked us to keep a song for every name lost this winter. We need a Headmaster for that. You.", "Wróciła każda zwrotka. Każda. Jarl poprosił, żebyśmy prowadzili pieśń dla każdego imienia straconego tej zimy. Do tego potrzebny jest Rektor. Ty."),
             opts: [o("I'll keep the song.", "Będę strzec pieśni.", { fin: "talk" }), o("Make it Sigrun. She sang the silence.", "Niech to będzie Sigrun. To ona śpiewała ciszę.", { fin: "sigrun" })] },

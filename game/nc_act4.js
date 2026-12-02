@@ -183,7 +183,7 @@
     who: { say: t("Others have come up the road behind you, without being asked: people who owe you, people you stood with.", "Za tobą drogą przyszli inni, nieproszeni: ludzie, którzy są ci winni, ludzie, z którymi stałeś ramię w ramię."), opts: [
       { text: t("[Gate Wardens] Brenna's people are here.", "[Strażnicy Wyrw] Są tu ludzie Brenny."), if: joined("wardens"), go: "wardens" },
       { text: t("[Companions] The Circle sent a shield-sister.", "[Towarzysze] Krąg przysłał siostrę tarczy."), if: joined("companions"), go: "comp" },
-      { text: t("[College] Winterhold sent its worst-tempered mage.", "[Kolegium] Zimowa Twierdza przysłała swojego najbardziej wybuchowego maga."), if: joined("college"), go: "college" },
+      { text: t("[College] Winterhold sent its worst-tempered mage.", "[Akademia] Zimowa Twierdza przysłała swojego najbardziej wybuchowego maga."), if: joined("college"), go: "college" },
       { text: t("[Lodge] The Monster Hunters' Lodge sent three people and a dog.", "[Loża] Loża Łowców Potworów przysłała trzy osoby i psa."), if: joined("lodge"), go: "lodge" },
       { text: t("Then let's write it down.", "To spiszmy to."), go: "sign" } ] },
     wardens: { say: t("The Wardens plant their lanterns along the line between the banners, one every ten paces. \"Nobody crosses this to hurt anyone,\" their sergeant says. \"Everyone crosses it to help.\"", "Strażnicy stawiają latarnie wzdłuż linii między chorągwiami, jedną co dziesięć kroków. „Nikt jej nie przekracza, żeby komuś zrobić krzywdę” — mówi ich sierżant. — „Każdy ją przekracza, żeby pomóc.”"), opts: [ { text: t("Then let's write it down.", "To spiszmy to."), go: "sign" } ] },
@@ -210,7 +210,7 @@
   } });
   // 12 · the Vigil's trial
   R("nc4_trial", { who: who(t("The Ash Vigil", "Popielne Czuwanie"), t("Fort Kastav", "Fort Kastav")), party: true, tags: ["story", "law"], start: "a", nodes: {
-    a: { say: t("\"You are charged with remembering,\" says the hood in the middle. \"Every fire you light is a bell rung for the Quiet. You will be made to forget her. It will not hurt. Much.\"", "„Jesteś oskarżony o pamiętanie” — mówi kaptur pośrodku. — „Każdy ogień, który rozpalasz, to dzwon, w który bijesz dla Ciszy. Sprawimy, że o niej zapomnisz. Nie będzie bolało. Bardzo.”"), opts: [
+    a: { say: t("\"You are charged with remembering,\" says the hood in the middle. \"Every fire you light is a bell rung for the Quiet. You will be made to forget her. It will not hurt. Much.\"", "„Jesteś {g:oskarżony|oskarżona} o pamiętanie” — mówi kaptur pośrodku. — „Każdy ogień, który rozpalasz, to dzwon, w który bijesz dla Ciszy. Sprawimy, że o niej zapomnisz. Nie będzie bolało. Bardzo.”"), opts: [
       { text: t("You burned a god's name out of every book. And it didn't stop him.", "Wypaliliście imię bogini z każdej księgi. I to go nie powstrzymało."), go: "argue" },
       { text: t("[Speech] Who among you has actually seen the Quiet?", "[Retoryka] Kto z was naprawdę widział Ciszę?"), check: { skill: "Speech", dc: 50 }, ok: "seen", fail: "argue" } ] },
     seen: { say: t("Silence. Eleven hoods turn to the one in the middle. He doesn't answer. \"We have seen what he leaves behind,\" says someone at the end of the table, an old voice. \"I have also seen what she leaves. I would like to vote.\"", "Cisza. Jedenaście kapturów odwraca się do tego pośrodku. Nie odpowiada. „Widzieliśmy, co po nim zostaje” — mówi ktoś na końcu stołu, starym głosem. — „Widziałem też, co zostaje po niej. Chciałbym zagłosować.”"), opts: [

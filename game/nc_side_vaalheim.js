@@ -155,7 +155,7 @@
     stages: [
       { title: t("A Map for Sale", "Mapa na sprzedaż"), text: t("A cartographer wants to sell a map of Vaalheim to the highest bidder.", "Kartograf chce sprzedać mapę Vaalheimu temu, kto da najwięcej."),
         talk: "start", nodes: {
-          a: { say: t("The only true map of the Lost Valley! The College will pay. The Jarls will pay. Who knows who else.", "Jedyna prawdziwa mapa Zaginionej Doliny! Kolegium zapłaci. Jarlowie zapłacą. Kto wie, kto jeszcze."),
+          a: { say: t("The only true map of the Lost Valley! The College will pay. The Jarls will pay. Who knows who else.", "Jedyna prawdziwa mapa Zaginionej Doliny! Akademia zapłaci. Jarlowie zapłacą. Kto wie, kto jeszcze."),
             opts: [
               { text: t("If the Hollow finds this valley, it dies.", "Jeśli Pustka znajdzie tę dolinę, dolina umrze."), go: "b" },
               { text: t("[Speech] Why sell it at all?", "[Retoryka] Po co w ogóle ją sprzedawać?"), check: { skill: "Speech", dc: 35 }, ok: "c", fail: "b" },

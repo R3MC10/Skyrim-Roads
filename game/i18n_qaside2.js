@@ -94,7 +94,7 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
       "Twój własny dwór: zbuduj kuźnię, kapliczkę, salę trofeów, magazyn i ladę sklepu; urządź go; zatrudnij sklepikarza, zarządcę i strażnika.",
   });
   I18N_EXTRA.pat.push(
-    [/^Buy ([A-Z][\w' ]+)$/, (m) => `Kup: ${m[1]}`],
+    [/^Buy ([A-Z][\w' ]+)$/, (m) => `Kup: ${I18N.name("place", m[1], m[1])}`],
     [/^Buy a hall plot in (.+)$/, (m) => `Kup działkę pod dwór w: ${m[1]}`],
     [/^Other halls in (.+)$/, (m) => `Inne dwory w: ${m[1]}`],
     [/^○ (Camp|Longhouse|Mead Hall|Fortified Hall|Jarl's Keep)( · [\d,. ]+)?$/, (m) => `○ ${HALLT[m[1]]}${m[2] || ""}`],

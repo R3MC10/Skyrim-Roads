@@ -137,7 +137,7 @@
   NCSIDE.add("sq:haafingar:pirate_moot", {
     batch: B, region: "haafingar", level: 13, place: "Solitude", art: "npc-sq3-pirate",
     giver: t("Captain Ingrun Saltjaw", "Kapitan Ingrun Słona Szczęka"),
-    name: t("The Pirate Moot", "Piracki wiec"),
+    name: t("The Pirate Moot", "Piracki Wiec"),
     surprise: "the pirates demanding a seat at the Moot are the only people in Skyrim who've sailed to the Far-North and come back, and they're not lying",
     stages: [
       { title: t("A Seat at the Table", "Miejsce przy stole"), text: t("Pirates want a seat at the Moot. Solitude laughs at them.", "Piraci chcą miejsca na Wiecu. Samotnia się z nich śmieje."),

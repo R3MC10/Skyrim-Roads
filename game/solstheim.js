@@ -56,7 +56,7 @@ const SOL = (() => {
       if (G.pxDist(p, q) <= Math.max(70, G.discoverRadius(q[2]))) s.discovered.push(n);   // you look around as you step off
     }
     const qs = (s.quests = s.quests || {});
-    if (!qs.dragonborn) {
+    if (!qs.dragonborn && !(typeof NCRETIRE !== "undefined" && NCRETIRE.retired(s, "dragonborn"))) {   // [fixes2] Miraak's story is retired in the new campaign
       qs.dragonborn = { stage: 0, t: now(), base: { ...(s.stats || {}) } };
       out.solIntro = "As you step off the boat at Raven Rock, Miraak's cultists in their masks and robes come up the docks. \"The false Dragonborn! You will never take what is Miraak's!\" New quest: Dragonborn (Journal).";
       G.note(s, " New quest: Dragonborn. Miraak's cultists were waiting for you at Raven Rock.");

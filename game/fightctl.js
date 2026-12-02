@@ -116,6 +116,7 @@ const FIGHTCTL = (() => {
       if (a === "items") return UIART.action("potion:health", size);
       const [k, arg] = a.split(":");
       if (k === "spell" || k === "dual") return UIART.spell(arg, size) || `<span class="em">${api.iconOf(f, a)}</span>`;
+      if (k === "ember" && typeof NCEMBER !== "undefined" && NCEMBER.icon) return NCEMBER.icon(arg, size);   // [nc-screens] new-campaign Ember powers
       return UIART.action(a, size);
     } catch { return `<span class="em">${api.iconOf(f, a)}</span>`; }
   }

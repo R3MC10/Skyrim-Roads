@@ -28,7 +28,8 @@ const NCJOBS = (() => {
   const MAXJOBS = 3;
   const on = (S) => { try { return typeof CAMPAIGN2 !== "undefined" && CAMPAIGN2.on(S); } catch (e) { return false; } };
   const lang = () => { try { return typeof I18N !== "undefined" && I18N.lang && I18N.lang() === "pl" ? "pl" : "en"; } catch (e) { return "en"; } };
-  const L = (x) => (x == null ? "" : typeof x === "string" ? x : x[lang()] ?? x.en ?? "");
+  const L = (x) => (x == null ? "" : typeof x === "string" ? x : lang() === "pl" ? FINPL(x.pl ?? x.en ?? "") : x.en ?? "");   // [nc-pl] heroine forms
+  const FINPL = ((s) => { try { return typeof I18N !== "undefined" && I18N.fin ? I18N.fin(s) : s; } catch (e) { return s; } });
   const W = (en, pl) => (lang() === "pl" ? pl : en);
   const esc0 = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const now = () => G.now();
@@ -79,7 +80,9 @@ const NCJOBS = (() => {
   const chiefOf = (r) => DT.CHIEFS[Math.floor(r() * DT.CHIEFS.length)];
   const fill = (x, j) => {
     const chief = j.nc && j.nc.chief ? (lang() === "pl" ? DT.CHIEFS_PL[j.nc.chief] || j.nc.chief : j.nc.chief) : "";
-    return L(x).replace(/\{place\}/g, placeName(j.target || "")).replace(/\{town\}/g, placeName(j.town || "")).replace(/\{chief\}/g, chief).replace(/\{hold\}/g, j.nc ? j.nc.hold || "" : "");
+    // [nc-pl] a place after a Polish preposition takes its case: "do Samotni", "w Białej Grani"
+    const pc = (src, key, nmv) => src.replace(new RegExp("([^{]*?)\\{" + key + "\\}", "g"), (m, before) => before + (lang() === "pl" && typeof I18N !== "undefined" && I18N.placeCase ? I18N.placeCase(nmv, before) : nmv));
+    return pc(pc(L(x), "place", placeName(j.target || "")), "town", placeName(j.town || "")).replace(/\{chief\}/g, chief).replace(/\{hold\}/g, j.nc ? j.nc.hold || "" : "");
   };
 
   // ================================================================ repetition guard
