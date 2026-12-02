@@ -475,6 +475,8 @@ const PFX = (() => {
     if (typeof RACEFX !== "undefined" && s.race) for (const [k, v, c] of RACEFX.fx(s)) if (k === key && ok(s, c, f, x)) fn(v, "race");
     // worn enchantments that work like perks (Resist Fire, Fortify Block, Fortify Critical, Evasion... see enchanting.js PFXMAP)
     if (typeof ENCH !== "undefined" && ENCH.pfxWorn && s.loadouts && s.inv) for (const [k, v, c] of ENCH.pfxWorn(s, f)) if (k === key && ok(s, c, f, x)) fn(v, "ench");
+    // [nc-trinkets] worn trinkets (trinkets.js, new campaign only)
+    if (typeof TRINKETS !== "undefined" && TRINKETS.pfx && s.loadouts && s.inv) for (const [k, v, c] of TRINKETS.pfx(s, f)) if (k === key && ok(s, c, f, x)) fn(v, "trinket");
     // the company longhouse (longhouse.js): forge, library, trophy hall and battle plan lines
     if (typeof LONGHOUSE !== "undefined" && LONGHOUSE.pfx && s.lhId) for (const [k, v, c] of LONGHOUSE.pfx(s, f)) if (k === key && ok(s, c, f, x)) fn(v, "lh");
   }

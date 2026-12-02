@@ -18,8 +18,12 @@
      interject: [{ tags: ["bribe"], talk?: "talk id", line, opt?: dialogue2 option }],   // they speak up in dialogue2 talks
      pairs: { otherCompanionId: [[myLine, theirReply], ...] },                          // co-op: companions talk to each other
      saga: { title, at: loyalty needed to open, stages: [{ kind: "go"|"clear"|"talk"|"loyal", place?, dlg?, n?, obj, text }],
-             ability: { name, type: strike|volley|bleed|heal|guard, val, desc }, gear: { id, item: D.ITEMS entry } },
-   }); */
+             ability: { name, type: strike|volley|bleed|heal|guard, val, desc }, gear?: { id, item: D.ITEMS entry } },
+     keepsake?: trinket id | { id: "tk_…", name, desc, value, pfx, on }   (a TRINKETS keepsake, given when the saga ends)
+   });
+   The bible's shape (CAMPAIGN2.md §15.3: archetype, recruit {quest|place+hidden|rescue|rivalFirst}, saga: [quest ids],
+   ability {id, unlock}, keepsake, banter {road, places, jokes, pairs: {B: [{en, pl, reply}]}}, interject {talkId: line})
+   goes through COMPANIONS.def(id, spec), which converts it to this. */
 const COMPDATA = (() => {
   const LIST = [];
   const BY = {};
@@ -62,6 +66,9 @@ const COMPDATA = (() => {
       ],
       ability: { name: t("Shield Wall", "Mur Tarcz"), type: "guard", val: 0.2, desc: t("steps in front of you and you heal a fifth of your health", "staje przed tobą, a ty leczysz piątą część zdrowia") },
       gear: { id: "nc_veteran_shield", item: { name: "Veteran's Oath-Shield", slot: "shield", type: "heavy", armor: 30, weight: 12, value: 700 } } },
+    /* keepsake: a trinket (trinkets.js, cat "keepsake") given when the saga ends; a string = an id defined elsewhere */
+    keepsake: { id: "tk_nc_veteran_medal", name: t("Keepsake: Old War Medal (sample)", "Pamiątka: Stary medal wojenny (próbka)"), desc: t("Dented. He says it still counts.", "Wgnieciony. Mówi, że wciąż się liczy."),
+      value: 150, pfx: [["in", -0.03]] },
   });
 
   add({

@@ -144,12 +144,44 @@ CAMPAIGN2.set(true);
 }
 {
   // clear stage
-  const s = hero(); s.nc2f = { nc_sample_quest: 1 }; CP.recruit(s, "nc_veteran"); s.folData.nc_veteran.loyal = 70;
+  const s = hero(); s.nc2f = { nc_sample_quest: 1 }; CP.recruit(s, "nc_veteran"); s.folData.nc_veteran.loyal = 70; s.companions.active = "nc_veteran";
   CP.sagaTick(s); CP.sagaTick(s); OK(CP.sagaState(s, "nc_veteran").i === 1, "veteran: go stage done in Whiterun");
   CP.sagaStep(s, "nc_veteran", "next"); OK(CP.sagaState(s, "nc_veteran").stage.kind === "clear", "on the clear stage");
   CP.sagaTick(s); OK(CP.sagaState(s, "nc_veteran").k === "on", "not cleared yet");
   s.cleared = { "Bleak Falls Barrow": G.now() + 1 }; CP.sagaTick(s);
   OK(CP.sagaState(s, "nc_veteran").k === "done" && s.inv.some((r) => r.item === "nc_veteran_shield"), "clearing finishes it");
+  OK(s.inv.some((r) => r.item === "tk_nc_veteran_medal") && D.ITEMS.tk_nc_veteran_medal.cat === "keepsake" && CP.st(s, "nc_veteran").keepsake, "the keepsake trinket is given");
+  OK(s.companions.active === "nc_veteran" && s.companions.met.nc_veteran.approval != null, "state in S.companions (bible shape)");
+}
+
+// 6b. the bible's shapes: COMPANIONS.def + NCD.add
+{
+  const c2 = CP.def("nc_test_brenna", { name: { en: "Test Brenna", pl: "Testowa Brenna" }, race: "nord", sex: "f", archetype: "warrior",
+    recruit: { quest: "nc_main_1_1" }, saga: ["comp_tb_1", "comp_tb_2"], ability: { id: "lanternStand", unlock: "comp_tb_2" }, keepsake: "tk_s_iron_ribbon",
+    banter: { road: [{ en: "Gates. Always gates.", pl: "Wyrwy. Zawsze wyrwy." }], places: { whiterun: [{ en: "Home of bad mead.", pl: "Dom kiepskiego miodu." }] }, jokes: [{ en: "My stew bites back.", pl: "Moja zupa gryzie." }],
+      pairs: { nc_veteran: [{ en: "You again.", pl: "Znowu ty.", reply: "nc_veteran" }] } },
+    interject: { t_doc: { en: "Gate-ash. I'd know it anywhere.", pl: "Popiół z wyrwy. Poznam go wszędzie." } } });
+  OK(TOWNS.FOLLOWERS.nc_test_brenna && FOL2.INFO.nc_test_brenna[0] === "warrior", "def(): a follower with the archetype");
+  OK(c2.recruit.how === "quest" && c2.recruit.need, "def(): recruit by story quest");
+  const s = hero();
+  OK(!CP.meetable(s).some((x) => x.id === "nc_test_brenna"), "story companion has no meeting spot: the story recruits her");
+  OK(/joins/.test(CP.recruit(s, "nc_test_brenna")), "...and the story can recruit her");
+  OK(/bad mead/.test(CP.event(s, "place", { place: "Whiterun" })), "places keyed by slug");
+  s.folData.nc_test_brenna.loyal = 70; CP.sagaTick(s); CP.sagaTick(s);
+  OK(CP.sagaState(s, "nc_test_brenna").i === 0, "saga quest stage waits for its quest");
+  s.nc2f = { comp_tb_1: 1 }; CP.sagaTick(s); s.nc2f.comp_tb_2 = 1; CP.sagaTick(s);
+  OK(CP.sagaState(s, "nc_test_brenna").k === "done" && s.inv.some((r) => r.item === "tk_s_iron_ribbon"), "quest stages done: keepsake given");
+  const x = (() => { for (let b = 0; b < 400; b++) { const r = CP.crossLine(["nc_test_brenna", "nc_veteran"], b); if (r && r.a === "nc_test_brenna") return r; } })();
+  OK(x && x.reply === null, "a pair line without a reply text works");
+  NCD.add("t_doc", { who: "hilde", portrait: "npc-hilde", closeup: true, lines: [
+    { say: { en: "It's a wedding ring.", pl: "To obrączka." }, topics: [{ id: "ask", en: "Can I see it?", pl: "Mogę zobaczyć?" }, { id: "alch", check: { skill: "Alchemy", dc: 30 }, en: "[Alchemy] There's ash on it.", pl: "[Alchemia] Jest na niej popiół." }] },
+    { say: { en: "Take it.", pl: "Weź ją." }, topics: [{ id: "bye", en: "Thanks.", pl: "Dzięki.", end: true }] } ],
+    interject: { nc_test_brenna: { en: "Gate-ash. I'd know it anywhere.", pl: "Popiół z wyrwy. Poznam go wszędzie." } } });
+  const ss = DIALOGUE2.start(s, "t_doc");
+  OK(ss.hist.some((h) => h.who === "comp" && /Gate-ash/.test(h.text)), "NCD.add: the companion interjects by talk id");
+  const al = DIALOGUE2.options(s, ss).find((o) => o.check);
+  OK(al && al.check.skill === "Alchemy", "NCD.add: any-skill check (Alchemy)");
+  DIALOGUE2.choose(s, ss, al.i); OK(ss.node === "l1" && !ss.ended, "pass or fail, the talk goes on (never a dead end)");
 }
 
 // 7. co-op: companions talk to each other, the same on every phone

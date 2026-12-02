@@ -124,6 +124,8 @@ const DIALOGUE2 = (() => {
   }
   function interjections(S, t, n, sess) {
     const out = [];
+    const fid = S?.follower?.id;
+    if (fid && t.interject && t.interject[fid] && !sess.ij) { sess.ij = 1; const nm = typeof COMPANIONS !== "undefined" && COMPANIONS.comp(fid) ? L(COMPANIONS.comp(fid).short || COMPANIONS.comp(fid).name) : fid; out.push({ who: nm, line: L(t.interject[fid]) }); }
     for (const fn of INTER) { try { for (const x of fn(S, t, n, sess) || []) if (x) out.push(x); } catch (e) { /* skip */ } }
     return out.slice(0, 2);
   }
@@ -235,6 +237,23 @@ const DIALOGUE2 = (() => {
     return true;
   }
   const isOpen = () => !!cur;
-  return { register, get, interject, hooks, cond, effects, chance, start, options, choose, open, close, isOpen, render, shareState, watchCards, L, TALKS };
+  /* CAMPAIGN2.md §15.4 shape: { who, portrait, closeup, lines: [{ say, topics: [{ id, en, pl, check?, go?, do?, end? }] }],
+     interject: { companionId: { en, pl } } } -> a normal talk (line i = node "l<i>", a topic goes to the next line unless
+     it names one with go: "l3" or a topic id of a later line's "id") */
+  function fromDoc(id, d) {
+    const nodes = {}, lines = d.lines || [];
+    lines.forEach((ln, i) => {
+      nodes[ln.id || "l" + i] = { say: ln.say, do: ln.do, tags: ln.tags, opts: (ln.topics || []).map((tp) => {
+        const nxt = tp.go || (lines[i + 1] ? (lines[i + 1].id || "l" + (i + 1)) : null);
+        return { text: { en: tp.en, pl: tp.pl }, if: tp.if, check: tp.check, do: tp.do, okDo: tp.okDo, failDo: tp.failDo,
+          go: nxt, ok: tp.ok || nxt, fail: tp.fail || nxt, end: tp.end || !nxt };
+      }) };
+      if (!nodes[ln.id || "l" + i].opts.length) nodes[ln.id || "l" + i].opts = [{ text: { en: "Goodbye.", pl: "Do widzenia." }, end: true }];
+    });
+    const who = typeof d.who === "string" ? { name: d.name || d.who, art: d.portrait || d.who } : { ...(d.who || {}), art: d.portrait || d.who?.art };
+    return register(id, { who, party: d.party, closeup: d.closeup !== false, tags: d.tags, interject: d.interject, start: lines[0]?.id || "l0", nodes });
+  }
+  return { register, fromDoc, get, interject, hooks, cond, effects, chance, start, options, choose, open, close, isOpen, render, shareState, watchCards, L, TALKS };
 })();
+const NCD = { add: (id, d) => DIALOGUE2.fromDoc(id, d), get: (id) => DIALOGUE2.get(id) };   // the bible's name for it
 if (typeof module !== "undefined") module.exports = DIALOGUE2;

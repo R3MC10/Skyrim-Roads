@@ -7,7 +7,9 @@
    levels, archetype perks, backpack and errands, knocked down never killed) and a normal bond (followerbonds.js:
    likes/hates, loyalty, road/town lines, signature move). This file adds what's new: recruitment, sagas, richer banter,
    interjections (dialogue2.js), cross-player banter and the Journal entries. Data lives in compdata.js.
-   State per save: S.nc2c[id] = { met, rec (recruited), loyal (before recruiting), saga: { st, t0, done }, bt (banter time) }. */
+   State per save (CAMPAIGN2.md §15.3): S.companions = { met: { id: { approval (before they join; then the follower's
+   loyalty), saga: { st, t0, done }, keepsake, rec (joined once), bt (banter time) } }, active: id | null }.
+   Content can use COMPANIONS.def(id, spec) with the bible's shape; it is converted to compdata.js's shape. */
 const COMPANIONS = (() => {
   const HOME = "_nc2";                  // their follower row's "town": no hire board ever lists them
   const BANTER_GAP = 90;                // real seconds between two extra lines
@@ -23,7 +25,8 @@ const COMPANIONS = (() => {
   const real = () => Date.now() / 1000;
   const comp = (id) => D_().BY[id] || null;
   const isComp = (id) => !!comp(id);
-  const st = (S, id) => { const a = (S.nc2c = S.nc2c || {}); return (a[id] = a[id] || { met: 0, rec: 0, loyal: 40, saga: null, bt: 0 }); };
+  const st = (S, id) => { const c = (S.companions = S.companions || { met: {}, active: null }); c.met = c.met || {}; return (c.met[id] = c.met[id] || { approval: 40, saga: null, keepsake: false, rec: 0, bt: 0 }); };
+  const slug = (x) => String(x || "").toLowerCase().replace(/[^a-z0-9]+/g, "");
   const T = (x) => { try { if (lang() === "pl" && typeof I18N !== "undefined" && I18N.tr) { const r = I18N.tr(String(x)); if (r != null) return r; } } catch (e) { /* English */ } return x; };
   const F = (tpl, ...a) => T(tpl).replace(/\{(\d)\}/g, (m, i) => (a[+i] ?? ""));
   let curS = null, mates = [];          // last state seen (for the signature getter), teammates' cards (co-op banter)
@@ -34,7 +37,14 @@ const COMPANIONS = (() => {
     if (done) return; done = true;
     const pl = {};
     const pair = (x) => { if (x && typeof x === "object" && x.en && x.pl) pl[x.en] = x.pl; return EN(x); };
-    for (const c of D_().LIST) {
+    for (const c of D_().LIST) installOne(c, pl, pair);
+    try { if (typeof I18N !== "undefined" && I18N.add) I18N.add(null, pl); } catch (e) { /* English only */ }
+    hookGame();
+    if (typeof DIALOGUE2 !== "undefined") DIALOGUE2.interject(interjections);
+    if (typeof NPCTASKS !== "undefined") NPCTASKS.register("nc2comps", tasks);
+  }
+  function installOne(c, pl, pair) {
+    {
       if (typeof TOWNS !== "undefined" && !TOWNS.FOLLOWERS[c.id]) TOWNS.FOLLOWERS[c.id] = [pair(c.name), HOME, 0, c.hp || 140, c.dmg || 11, pair(c.personality), undefined, "nc2"];
       if (typeof FOL2 !== "undefined" && FOL2.INFO && !FOL2.INFO[c.id]) FOL2.INFO[c.id] = [c.arch || "warrior", c.cap || 50, c.race || "nord", (c.kit || []).filter((k) => typeof D === "undefined" || D.ITEMS[k])];
       if (typeof BONDS !== "undefined" && BONDS.P && !BONDS.P[c.id]) {
@@ -42,7 +52,7 @@ const COMPANIONS = (() => {
         const p = { likes: c.likes || {}, hates: c.hates || {}, yes: (c.yes || []).map(pair), no: (c.no || []).map(pair),
           road: [...(b.road || []), ...(c.humour || [])].map(pair), town: (b.town || []).map(pair) };
         /* the signature move follows the saga: followerbonds reads q[8] once bond.sig is set (only when the saga is done) */
-        Object.defineProperty(p, "q", { get: () => (curS && sagaDone(curS, c.id) && c.saga ? [EN(c.saga.title), "", "", "", "", "", "", [], { ...c.saga.ability, name: EN(c.saga.ability.name), desc: EN(c.saga.ability.desc) }, c.saga.gear?.id || null] : null), enumerable: true });
+        Object.defineProperty(p, "q", { get: () => (curS && sagaDone(curS, c.id) && c.saga?.ability?.type ? [EN(c.saga.title), "", "", "", "", "", "", [], { ...c.saga.ability, name: EN(c.saga.ability.name), desc: EN(c.saga.ability.desc) }, c.saga.gear?.id || null] : null), enumerable: true });
         BONDS.P[c.id] = p;
       }
       if (c.saga?.gear && typeof D !== "undefined" && !D.ITEMS[c.saga.gear.id]) D.ITEMS[c.saga.gear.id] = { ...c.saga.gear.item, noTrade: true, desc: "A gift from a companion's saga." };
@@ -55,12 +65,30 @@ const COMPANIONS = (() => {
       if (c.saga) { pair(c.saga.title); pair(c.saga.ability?.name); pair(c.saga.ability?.desc); for (const s of c.saga.stages) { pair(s.obj); pair(s.text); } }
       pair(c.recruit?.hint);
       talks(c);
+      if (c.keepsake && typeof c.keepsake === "object" && typeof TRINKETS !== "undefined" && !(typeof D !== "undefined" && D.ITEMS[c.keepsake.id])) TRINKETS.define({ ...c.keepsake, name: EN(c.keepsake.name), desc: EN(c.keepsake.desc), cat: "keepsake", owner: c.id });
+      if (c.keepsake && typeof c.keepsake === "object") { pair(c.keepsake.name); pair(c.keepsake.desc); }
       if (typeof ARTTODO !== "undefined") ARTTODO.add("comp-" + c.id, { size: "512×512", file: `comp-${c.id}.webp`, what: `Portrait of ${EN(c.name)}: ${EN(c.personality)}`, where: "companions.js (dialogue close-up, journal, chips)" });
     }
-    try { if (typeof I18N !== "undefined" && I18N.add) I18N.add(null, pl); } catch (e) { /* English only */ }
-    hookGame();
-    if (typeof DIALOGUE2 !== "undefined") DIALOGUE2.interject(interjections);
-    if (typeof NPCTASKS !== "undefined") NPCTASKS.register("nc2comps", tasks);
+  }
+  /* the bible's shape (CAMPAIGN2.md §15.3) -> ours. Anything already in our shape passes through. */
+  function def(id, d) {
+    const r = d.recruit || {};
+    const how = r.how || (r.rivalFirst ? "rival" : r.rescue ? "rescue" : r.hidden ? "hidden" : r.quest ? "quest" : "hidden");
+    const flag = r.quest || r.rescue || r.rivalFirst;
+    const b = { ...(d.banter || {}) };
+    if (b.places && !b.place) b.place = b.places;
+    const pairs = {};
+    for (const [o, list] of Object.entries(d.pairs || b.pairs || {})) pairs[o] = list.map((x) => (Array.isArray(x) ? x : [{ en: x.en, pl: x.pl }, x.reply && typeof x.reply === "object" ? x.reply : null]));
+    const inter = Array.isArray(d.interject) ? d.interject : Object.entries(d.interject || {}).map(([talk, line]) => ({ talk, line }));
+    let saga = d.saga;
+    if (Array.isArray(saga)) saga = { title: d.sagaTitle || d.name, at: d.sagaAt || 0, stages: saga.map((q) => ({ kind: "flag", flag: q, obj: { en: q, pl: q }, text: { en: "", pl: "" } })), ability: d.ability, gear: d.gear || null };
+    const c = { ...d, id, arch: d.arch || d.archetype || "warrior", humour: d.humour || b.jokes || [], banter: b, pairs, interject: inter, saga,
+      recruit: { ...r, how, place: r.place || null, need: r.need || (flag ? { any: [{ flag }, { flag: "quest:" + flag }] } : null), dlg: r.dlg || `${id}_meet` } };
+    D_().add(c);
+    const pl = {};
+    installOne(c, pl, (x) => { if (x && typeof x === "object" && x.en && x.pl) pl[x.en] = x.pl; return EN(x); });
+    try { if (typeof I18N !== "undefined" && I18N.add) I18N.add(null, pl); } catch (e) { /* English */ }
+    return c;
   }
 
   // ---- generated talks (a companion that brings its own talk with the same id keeps it)
@@ -102,19 +130,19 @@ const COMPANIONS = (() => {
   }
 
   // ---- loyalty (the follower bond's number once they've joined; before that our own)
-  function loyalty(S, id) { const f = S.folData?.[id]; return f && typeof f.loyal === "number" && st(S, id).rec ? f.loyal : st(S, id).loyal; }
+  function loyalty(S, id) { const f = S.folData?.[id]; return f && typeof f.loyal === "number" && st(S, id).rec ? f.loyal : st(S, id).approval; }
   function addLoyalty(S, id, d) {
     if (!id || !isComp(id)) return;
     const f = S.folData?.[id];
     if (f && st(S, id).rec) f.loyal = Math.max(0, Math.min(100, (f.loyal ?? 50) + d));
-    else st(S, id).loyal = Math.max(0, Math.min(100, st(S, id).loyal + d));
+    else st(S, id).approval = Math.max(0, Math.min(100, st(S, id).approval + d));
   }
 
   // ---- recruitment
   function meetOk(S, c) {
     const r = c.recruit || {}, s = st(S, c.id);
     if (s.rec || !r.place || S.location !== r.place || S.trip || S.dungeon) return false;
-    if (r.how === "quest" && typeof DIALOGUE2 !== "undefined" && !DIALOGUE2.cond(S, r.need)) return false;
+    if ((r.how === "quest" || r.need) && typeof DIALOGUE2 !== "undefined" && !DIALOGUE2.cond(S, r.need)) return false;
     if (r.how === "rescue" && !(S.cleared && S.cleared[r.place])) return false;
     return true;
   }
@@ -123,10 +151,11 @@ const COMPANIONS = (() => {
     const c = comp(id); if (!c || !on(S)) return "";
     if (S.follower && S.follower.id === id) return F("{0} is already with you.", L(c.short));
     if (S.follower) { const n = typeof TOWNS !== "undefined" && TOWNS.FOLLOWERS[S.follower.id] ? TOWNS.FOLLOWERS[S.follower.id][0] : S.follower.id; return F("{0} is with you. Part ways with them first: only one companion at a time.", T(n)); }
-    const s = st(S, id); s.met = 1; s.rec = 1;
+    const s = st(S, id); s.rec = 1;
     const max = typeof TOWNS !== "undefined" ? TOWNS.followerMax(S, id) : c.hp || 140;
     S.follower = { id, hp: max, ts: now() };
-    try { if (typeof FOL2 !== "undefined") { const f = FOL2.st(S, id); if (f) f.loyal = s.loyal; } if (typeof BONDS !== "undefined") { BONDS.bond(S, id); if (!S.bondSnap) S.bondSnap = BONDS.snap(S); } } catch (e) { /* plain follower */ }
+    S.companions.active = id;
+    try { if (typeof FOL2 !== "undefined") { const f = FOL2.st(S, id); if (f) f.loyal = s.approval; } if (typeof BONDS !== "undefined") { BONDS.bond(S, id); if (!S.bondSnap) S.bondSnap = BONDS.snap(S); } } catch (e) { /* plain follower */ }
     return F("{0} joins you.", L(c.name));
   }
 
@@ -160,9 +189,12 @@ const COMPANIONS = (() => {
       const f = typeof FOL2 !== "undefined" ? FOL2.st(S, c.id) : null;
       if (f) { f.bond = f.bond || { log: [] }; f.bond.sig = true; f.bond.q = { done: true, stage: 3, t: now() }; f.loyal = Math.min(100, (f.loyal ?? 50) + 10); }
     } catch (e) { /* the move waits for the bond */ }
+    const kid = typeof c.keepsake === "string" ? c.keepsake : c.keepsake?.id;
+    if (c.keepsake && typeof c.keepsake === "object" && typeof TRINKETS !== "undefined" && typeof D !== "undefined" && !D.ITEMS[kid]) TRINKETS.define({ ...c.keepsake, name: EN(c.keepsake.name), desc: EN(c.keepsake.desc), cat: "keepsake", owner: c.id });
+    if (kid && typeof G !== "undefined" && G.give && typeof D !== "undefined" && D.ITEMS[kid]) { G.give(S, kid, 1); s.keepsake = true; }
     const gid = c.saga.gear?.id;
     if (gid && typeof G !== "undefined" && G.give && typeof D !== "undefined" && D.ITEMS[gid]) G.give(S, gid, 1);
-    const msg = F("{0} complete. {1} learned {2}", L(c.saga.title), L(c.short), L(c.saga.ability?.name)) + (gid ? " " + F("and gave you {0}.", T(D.ITEMS[gid]?.name || gid)) : ".");
+    const msg = F("{0} complete. {1} learned {2}", L(c.saga.title), L(c.short), L(c.saga.ability?.name)) + (gid || s.keepsake ? " " + F("and gave you {0}.", [gid, s.keepsake && kid].filter(Boolean).map((x) => T(D.ITEMS[x]?.name || x)).join(", ")) : ".");
     if (typeof G !== "undefined" && G.note) G.note(S, " " + msg);
     return msg;
   }
@@ -175,7 +207,8 @@ const COMPANIONS = (() => {
     const g = ss.stage, s = st(S, id);
     const ok = (g.kind === "go" && S.location === g.place && !S.trip) ||
       (g.kind === "clear" && S.cleared && (S.cleared[g.place] || 0) >= (s.saga.t0 || 0)) ||
-      (g.kind === "loyal" && loyalty(S, id) >= (g.n || c.saga.at));
+      (g.kind === "loyal" && loyalty(S, id) >= (g.n || c.saga.at)) ||
+      (g.kind === "flag" && !!(S.nc2f && (S.nc2f[g.flag] || S.nc2f["quest:" + g.flag])));
     return ok ? sagaStep(S, id, "next") || F("{0}: {1}", L(c.short), L(g.text)) : "";
   }
 
@@ -205,7 +238,7 @@ const COMPANIONS = (() => {
     if (kind === "fight") {
       if (!data.won) pool = b.lose;
       else { const fam = family(data.name); pool = (fam && b.kill?.[fam]) || b.win; if (data.loot && b.loot && hash(String(data.name)) % 2) pool = b.loot; }
-    } else if (kind === "place") pool = b.place?.[data.place] || null;
+    } else if (kind === "place") pool = b.place?.[data.place] || Object.entries(b.place || {}).find(([k]) => slug(k) === slug(data.place))?.[1] || null;
     else if (kind === "weather") pool = b.weather?.[data.wx] || null;
     else if (kind === "inn") pool = b.inn; else if (kind === "camp") pool = b.camp; else if (kind === "gold") pool = b.gold;
     else if (kind === "choice") { for (const tg of data.tags || []) if (b.choice?.[tg]) { pool = b.choice[tg]; break; } }
@@ -231,7 +264,7 @@ const COMPANIONS = (() => {
     if (s.xb === bucket) return ""; s.xb = bucket;
     const x = crossLine(ids, bucket); if (!x) return "";
     const nm = (id) => L(comp(id).short);
-    const text = `${nm(x.a)}: "${L(x.line)}" — ${nm(x.b)}: "${L(x.reply)}"`;
+    const text = `${nm(x.a)}: "${L(x.line)}"` + (x.reply ? ` — ${nm(x.b)}: "${L(x.reply)}"` : "");
     if (typeof G !== "undefined" && G.note) G.note(S, " " + text);
     return text;
   }
@@ -360,7 +393,7 @@ const COMPANIONS = (() => {
   }
 
   install();
-  return { HOME, install, comp, isComp, st, loyalty, addLoyalty, meetable, meetOk, recruit, sagaState, sagaStart, sagaStep, sagaTick, sagaDone,
+  return { HOME, install, def, comp, isComp, st, loyalty, addLoyalty, meetable, meetOk, recruit, sagaState, sagaStart, sagaStep, sagaTick, sagaDone,
     event, say, family, crossLine, crossTick, interjections, tasks, portrait, uiTick, setMates: (m) => { mates = m || []; }, get curS() { return curS; }, set curS(v) { curS = v; } };
 })();
 if (typeof module !== "undefined") module.exports = COMPANIONS;
