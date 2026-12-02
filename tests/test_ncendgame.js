@@ -167,6 +167,7 @@ function avatarAt(p, tier, L = 40) {
     ok(w / k >= minWin && w / k <= maxWin, `win rate in [${minWin}, ${maxWin}]: ` + row);
   };
   sim("avatar vaskareth T5 (lvl 50)", () => avatarAt("vaskareth", 4, 50), 50, 0, 1);   // no one-shots up there either
+  if (process.env.ONLY) { for (const p of process.env.ONLY.split(",")) { sim("only " + p + " T1", () => avatarAt(p, 0, 40), 40, 0.55, 1); sim("only " + p + " T5", () => avatarAt(p, 4, 40), 40, 0.15, 0.85); } }
   if (process.env.PROBE) { for (const tier of [0, 2, 4]) for (const L of [40, 50]) sim(`probe vaskareth T${tier + 1}`, () => avatarAt("vaskareth", tier, L), L, 0, 1); }
   for (const p of quick ? ["vaskareth", "ithrael"] : Object.keys(DT.REALMS)) {
     sim("avatar " + p + " T1", () => avatarAt(p, 0, 40), 40, 0.55, 1);

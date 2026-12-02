@@ -86,9 +86,9 @@ const NCEND = (() => {
       { fx: ["mirror"], say: "{0} takes your face. It fights the way you fight", party: ["hush"] },
       { fx: ["enrage", "arena"], say: "{0} shows what is under every mask: nothing", hz: "Falling chandeliers", el: "shock", arena: "masquerade" }]);
     D4("ourgrim", "Avatar of the Gnawing King", [["slam"], ["devour"], ["devour", "slam"], ["devour", "sweep"]], [
-      { fx: ["adds"], say: "{0} calls its guests to the table", add: "Starving guests", adds: 3, party: ["enrageTimer"] },
+      { fx: ["adds"], say: "{0} calls its guests to the table", add: "Starving guests", adds: 2, party: ["enrageTimer"] },
       { fx: ["arena"], say: "{0} spills rot across the floor", hz: "Spreading rot", el: "frost", arena: "larder", party: ["adds"] },
-      { fx: ["enrage", "enrageTimer"], say: "{0} eats its own guests and grows", enrageAt: 3 }]);
+      { fx: ["enrageTimer"], say: "{0} eats its own guests and grows", enrageAt: 5 }]);
     D4("morrowane", "Avatar of the Thousand Debts", [["slam"], ["collect"], ["collect", "storm"], ["collect", "doom"]], [
       { fx: ["adds"], say: "{0} sends its clerks to collect", add: "Eyeless clerks", adds: 3, party: ["hush"] },
       { fx: ["arena", "enrageTimer"], say: "{0} reads out your debts. Interest grows every round", hz: "Every debt, all at once", el: "shock", arena: "countinghouse", enrageAt: 4 },
@@ -96,7 +96,7 @@ const NCEND = (() => {
     D4("kaelhurn", "Avatar of the Burning Want", [["kiln"], ["kiln", "slam"], ["kiln", "sweep"], ["kiln", "doom"]], [
       { fx: ["element", "arena"], say: "{0} melts the floor into gold", hz: "Molten gold", el: "fire", arena: "kiln", party: ["enrageTimer"] },
       { fx: ["adds"], say: "{0} pours out burning servants", add: "Cinder servants", adds: 2, party: ["adds"] },
-      { fx: ["enrage", "mirror"], say: "{0} wants your weapon, and makes a copy of it" }]);
+      { fx: ["mirror"], say: "{0} wants your weapon, and makes a copy of it" }]);
     D4("ithrael", "Avatar of the Last Frost", [["stillfall"], ["stillfall", "slam"], ["stillfall", "sweep"], ["stillfall", "doom"]], [
       { fx: ["stillness"], say: "{0} stops the moment you're standing in", party: ["enrageTimer"] },
       { fx: ["arena"], say: "{0} freezes the battlefield", hz: "Glass-ice", el: "frost", arena: "stilledsea", party: ["hush"] },
@@ -167,7 +167,7 @@ const NCEND = (() => {
     }
     if (r.type === "boss") {
       const n = Math.max(1, partySize());
-      hp *= 1 + 0.55 * (n - 1); dmg *= 1 + 0.06 * (n - 1);
+      hp *= (1 + 0.55 * (n - 1)) * (DT.REALMS[rr.p].avHp || 1); dmg *= (1 + 0.06 * (n - 1)) * (DT.REALMS[rr.p].avDmg || 1);
       e.boss = true; e.bossProf = "ncb_avatar_" + rr.p; e.nc = rr.p; e.ncRole = "avatar"; e.element = DT.REALMS[rr.p].avatarEl;
       if (typeof NCHOLLOW !== "undefined" && NCHOLLOW.roleKit) for (const k of NCHOLLOW.roleKit(rr.p, "boss2")) kit.add(k);
       e.epithet = DT.REALMS[rr.p].avatar.en;

@@ -1,7 +1,7 @@
 /* nc_endgame_data.js: the data behind the NEW CAMPAIGN's endgame (nc_endgame.js). [OURS] Hidden behind CAMPAIGN2,
    and only reachable after the story's ending (S.nc2f.ending / epilogue / endgame). CAMPAIGN2.md §12.4–12.6, §4.2–4.3.
 
-   REALMS[prince]  = { rift {en,pl} (the place where the realm can be entered), hold, avatar {en,pl,text,textPl}, avatarEl,
+   REALMS[prince]  = { rift {en,pl} (the place where the realm can be entered), hold, avHp/avDmg (avatar tuning from the sims), avatar {en,pl,text,textPl}, avatarEl,
                        sig (the prince's signature boss effects), mods [the prince's own weekly modifiers] }
    TIERS[i]        = { n {en,pl}, hp, dmg, rows, gold, shards, art (artifact chance on a repeat clear) }
    MODS[id]        = { n {en,pl}, d {en,pl}, kit [FOEKIT moves the foes gain], hp, dmg, room (per room cleared: +dmg), gold, noRest }
@@ -20,7 +20,7 @@ const NCENDDATA = (() => {
       text: t("Vaskareth itself steps out of a mirror: a tall shape in a hundred stolen faces, each one smiling at a different time.",
         "Sam Vaskareth wychodzi z lustra: wysoka postać w stu skradzionych twarzach, a każda uśmiecha się w innym momencie."),
       mods: ["masks", "veiled"] },
-    ourgrim: { hold: "The Pale", avatar: t("Avatar of the Gnawing King", "Awatar Gryzącego Króla"), avatarEl: "frost",
+    ourgrim: { hold: "The Pale", avHp: 0.78, avDmg: 0.92, avatar: t("Avatar of the Gnawing King", "Awatar Gryzącego Króla"), avatarEl: "frost",
       text: t("At the end of the last cellar sits the Gnawing King at a table that never ends. \"Sit,\" it says. \"You are the main course.\"",
         "Na końcu ostatniej piwnicy Gryzący Król siedzi przy stole bez końca. „Siadaj” — mówi. — „Jesteś daniem głównym.”"),
       mods: ["gnawing", "elite_tide"] },
