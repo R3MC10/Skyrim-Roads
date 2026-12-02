@@ -111,6 +111,8 @@ function walk(s, id) {
   OK(s.gold > g0 + 1000, "gold rewards paid");
   OK(s.quests.nc_sq_widow && s.quests.nc_sq_twosons && s.quests.nc_sq_tengraves, "story starts its side quests");
   OK(s.nc2.scn && s.nc2.scn.includes("nc1_end"), "the act-end scene is queued");
+  OK(s.quests.nc_act2 && s.quests.nc_act2.stage === 0, "Act II starts when Act I ends");
+  delete s.quests.nc_act2;   // Act II has its own test (test_ncact2.js); keep this hero's side-quest walk to Act I
   for (const id of ["nc_sq_widow", "nc_sq_twosons", "nc_sq_tengraves"]) walk(s, id);
   for (const id of ["nc_sq_honest", "nc_sq_ghost", "nc_sq_silentmill"]) {
     const d = NCQ.DEFS[id]; at(s, d.hook.place);
