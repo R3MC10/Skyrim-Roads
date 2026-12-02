@@ -365,7 +365,7 @@ const GATES = (() => {
     const L = live(S, t).filter((x) => !x.st.closed || claimable(S, x.g, t));
     if (!L.length) return "";
     return `<div class="ncg-card">${L.map((x) => `<div class="ncg-strip ncg-${x.g.realm}" data-ncg="open" data-id="${x.g.id}">${pic(x.g, x.st.tier, 56, 40)}
-      <div class="ncg-t"><b>${esc(nameOf(x.g, x.st.tier))}</b><span class="sub">${esc(x.g.site)} · ${esc(lineOf(x))}</span><div class="bar ncg-bar"><i style="width:${Math.round(100 * Math.min(1, x.st.total / x.st.need))}%"></i></div></div>${button(S, x, t)}</div>`).join("")}</div>`;
+      <div class="ncg-t"><b>${esc(nameOf(x.g, x.st.tier))}</b><span class="sub">${esc(x.st.closed ? `${x.g.site} · Closed` : `${x.g.site} · ${x.st.total}/${x.st.need} to close`)}</span><div class="bar ncg-bar"><i style="width:${Math.round(100 * Math.min(1, x.st.total / x.st.need))}%"></i></div></div>${button(S, x, t)}</div>`).join("")}</div>`;
   }
   function detailHTML(g, S, t = nowS()) {
     const st = state(g, S, t), R = realmOf(g), m = S.ncg?.[g.id] || {}, gi = growIn(g, st, t);
