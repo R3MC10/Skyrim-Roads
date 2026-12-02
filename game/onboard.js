@@ -13,6 +13,7 @@
      up a huge blow. Each goes away once you use that control (or tap it), all of them at the result card.
    ui.js calls ONBOARD.mount({...}) once, ONBOARD.rows() inside nextCard(), ONBOARD.settingsHTML()/pref() in Settings. */
 const ONBOARD = (() => {
+  const T0 = (x) => { try { return typeof I18N !== "undefined" && I18N.t ? I18N.t(String(x || "")) : String(x || ""); } catch (e) { return String(x || ""); } };   // translate quest lines before gluing them
   const VETERAN = 15;            // from this level on: no ideas, no tips (the fight hints still show: turn-by-turn is new for everyone)
   const PREFS_KEY = "rotn_prefs";
   const DOM = typeof document !== "undefined";
@@ -50,7 +51,7 @@ const ONBOARD = (() => {
     // the main quest, when you're tracking something else (the card's first row already shows the tracked quest)
     if ((typeof QUESTS !== "undefined")) {
       const act = QUESTS.active(s), main = act.find((a) => a.id === "main");
-      if (main && ctx.quest && ctx.quest !== "main") add({ id: "mainq", pri: 60, ico: "", title: "Follow the main quest", sub: `“${esc(main.st.title)}”: ${esc(main.st.text)}`, btn: { label: "Track", act: "qtrack", attrs: `data-id="main"` } });
+      if (main && ctx.quest && ctx.quest !== "main") add({ id: "mainq", pri: 60, ico: "", title: "Follow the main quest", sub: `“${esc(T0(main.st.title))}”: ${esc(T0(main.st.text))}`, btn: { label: "Track", act: "qtrack", attrs: `data-id="main"` } });
     }
     // low level: easy fights on the roads around Whiterun
     if (lv < 5 && foesBeaten(s) < 6 && !moving && !s.dungeon) {
