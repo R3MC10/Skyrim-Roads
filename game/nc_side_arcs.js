@@ -18,7 +18,7 @@
       NCBOSS.def("ncb_arc_moonclerk", { ep: ["Clerk of the Moon-Debt"], th: [0.6, 0.3], tele: [["pounce"], ["pounce", "collect"], ["collect", "sweep"]],
         ph: [null, { fx: ["adds"], say: "{0} howls and the debtors come running on four legs", add: "Moon-debtors", adds: 2, party: ["enrageTimer"] }, { fx: ["enrage", "enrageTimer"], say: "{0} calls the whole debt due" }] });
       NCBOSS.def("ncb_arc_count", { ep: ["Count of the Unpaid Court"], th: [0.65, 0.3], tele: [["slam"], ["soul"], ["soul", "doom"]],
-        ph: [null, { fx: ["adds"], say: "{0} sends his creditors at you", add: "Thralls in debt", adds: 2, party: ["enrageTimer"] }, { fx: ["arena", "enrage"], say: "{0} opens his ledger and the room goes red", hz: "Blood ink" }] });
+        ph: [null, { fx: ["adds"], say: "{0} sends his creditors at you", add: "Thralls in debt", adds: 1, party: ["enrageTimer"] }, { fx: ["arena", "enrage"], say: "{0} opens his ledger and the room goes red", hz: "Blood ink" }] });
     }
   } catch (e) { /* bosses keep the dungeon's own phases */ }
 
@@ -182,7 +182,7 @@
             opts: [{ text: t("Always.", "Zawsze."), adv: true }] },
         } },
       { title: t("The Briar Feast", "Cierniowa uczta"), text: t("Defeat Matron Crowskin at Hag Rock Redoubt.", "Pokonaj Matronę Krucząskórę w Reducie Wiedźmiej Skały."), clear: "Hag Rock Redoubt",
-        boss: { name: t("Matron Crowskin", "Matrona Kruczaskóra"), foe: "hagraven", prof: "ncb_arc_matron", hp: 1.7, dmg: 1.05,
+        boss: { name: t("Matron Crowskin", "Matrona Kruczaskóra"), foe: "hagraven", prof: "ncb_arc_matron", hp: 1.45, dmg: 0.95,
           ep: t("Matron of the Briar Feast", "Matrona Cierniowej Uczty"),
           text: t("She sits at a table of hearts. \"I kept them from HIM, you fool. Who keeps them now?\"", "Siedzi przy stole z sercami. „Chroniłam je przed NIM, głupcze. Kto je teraz przechowa?”") } },
       { title: t("Who Keeps the Hearts", "Kto przechowa serca"), text: t("Decide what to do with the jars, with Seyla.", "Zdecyduj z Seylą, co zrobić ze słojami."),
@@ -272,7 +272,7 @@
             opts: [{ text: t("He gets me.", "Dostanie mnie."), adv: true }] },
         } },
       { title: t("Close the Account", "Zamknij rachunek"), text: t("Defeat the Moon-Clerk at Pinewatch.", "Pokonaj Urzędnika Księżyca w Sosnowej Strażnicy."), clear: "Pinewatch",
-        boss: { name: t("The Moon-Clerk", "Urzędnik Księżyca"), hollow: "debt_hound", prof: "ncb_arc_moonclerk", hp: 1.7, dmg: 1.05,
+        boss: { name: t("The Moon-Clerk", "Urzędnik Księżyca"), hollow: "debt_hound", prof: "ncb_arc_moonclerk", hp: 1.9, dmg: 1.15,
           ep: t("Clerk of the Moon-Debt", "Urzędnik Księżycowego Długu"),
           text: t("A clerk with no eyes and a wolf's grin opens his ledger to your page.", "Urzędnik bez oczu i z wilczym uśmiechem otwiera księgę na twojej stronie.") } },
       { title: t("Debt-Free", "Bez długów"), text: t("The ledger lies open. Decide what the moon is worth.", "Księga leży otwarta. Zdecyduj, ile wart jest księżyc."),
@@ -366,7 +366,7 @@
             opts: [{ text: t("Neither am I, today.", "Ja dziś też nie."), adv: true }] },
         } },
       { title: t("The Count Must Pay", "Hrabia musi zapłacić"), text: t("Defeat Count Velmar at the Bloodlet Throne.", "Pokonaj hrabiego Velmara przy Krwawym Tronie."), clear: "Bloodlet Throne",
-        boss: { name: t("Count Velmar the Unpaid", "Hrabia Velmar Niespłacony"), foe: "master", prof: "ncb_arc_count", hp: 1.15, dmg: 0.75,
+        boss: { name: t("Count Velmar the Unpaid", "Hrabia Velmar Niespłacony"), foe: "master", prof: "ncb_arc_count", hp: 1.0, dmg: 0.56,
           ep: t("Count of the Unpaid Court", "Hrabia Niespłaconego Dworu"),
           text: t("The Count sits with an open ledger and a pen dipped in your neighbour's blood. \"You're late. Interest is due.\"", "Hrabia siedzi z otwartą księgą i piórem zanurzonym we krwi twojego sąsiada. „Spóźniłeś się. Należą się odsetki.”") } },
       { title: t("Paid in Full", "Spłacone w całości"), text: t("Bring the Count's ledger to Ivo.", "Zanieś księgę hrabiego Ivo."),

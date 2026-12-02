@@ -324,7 +324,7 @@
   });
 
   A("boss-fac-broker", "The Gilded Broker: a smiling man in a fur coat made of melted coins, his fingers dripping gold");
-  NCFAC.boss("ncfb_broker", { base: "chief", name: "The Gilded Broker", namePl: "Złocony Pośrednik", health: 380, damage: 21, tags: ["humanoid", "hollow", "elite"],
+  NCFAC.boss("ncfb_broker", { base: "chief", name: "The Gilded Broker", namePl: "Złocony Pośrednik", health: 365, damage: 20.5, tags: ["humanoid", "hollow", "elite"],
     text: "A man in a coat of melted coins smiles at you. \"Everything has a price. You're very cheap.\"" },
     { ep: ["Agent of the Burning Want"], th: [0.6, 0.3], tele: [["slam"], ["kiln", "slam"], ["kiln", "doom"]],
       ph: [null, { fx: ["element", "arena"], say: "{0} melts the coins at his feet", hz: "Molten gold", el: "fire", arena: "kiln", party: ["enrageTimer"] }, { fx: ["enrage"], say: "{0} wants everything you have" }] });
@@ -547,7 +547,7 @@
   });
 
   A("boss-fac-unsinger", "The Unsinger: a choirmaster of grey ash conducting with a broken baton; every note it beats erases a sound");
-  NCFAC.boss("ncfb_unsinger", { base: "lich", name: "The Unsinger", namePl: "Odśpiewujący", health: 360, damage: 28, tags: ["undead", "hollow", "elite"],
+  NCFAC.boss("ncfb_unsinger", { base: "lich", name: "The Unsinger", namePl: "Odśpiewujący", health: 420, damage: 31, tags: ["undead", "hollow", "elite"],
     text: "A conductor of grey ash raises its baton. Every sound in the hall stops, including your heartbeat, for a moment." },
     { ep: ["Echo of the Quiet That Eats"], th: [0.6, 0.3], tele: [["storm"], ["unwrite"], ["unwrite", "storm"]],
       ph: [null, { fx: ["hush"], say: "{0} beats the bar, and your spells fall silent", turns: 2, party: ["enrageTimer"] }, { fx: ["erase", "enrage"], say: "{0} starts erasing the song from you" }] });

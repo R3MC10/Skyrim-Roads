@@ -81,7 +81,7 @@
   });
 
   A("boss-fac-unsigned", "Hjalmund the Unsigned: a draugr in a founder's mail, jaw nailed shut with iron, buried standing up");
-  NCFAC.boss("ncfb2_unsigned", { base: "deathlord", name: "Hjalmund the Unsigned", namePl: "Hjalmund Niepodpisany", health: 380, damage: 27, tags: ["undead", "elite"],
+  NCFAC.boss("ncfb2_unsigned", { base: "deathlord", name: "Hjalmund the Unsigned", namePl: "Hjalmund Niepodpisany", health: 450, damage: 31, tags: ["undead", "elite"],
     text: "A draugr in a founder's mail turns to you. Its jaw is nailed shut. It still tries to say something." },
     { ep: ["The Sixth Founder"], th: [0.5], tele: [["slam"], ["doom", "slam"]],
       ph: [null, { fx: ["enrage"], say: "{0} tears the nails from its jaw and roars a name nobody kept" }] });
@@ -451,7 +451,7 @@
   });
 
   A("boss-fac-maskmaker", "The Mask-Maker: a vampire master with a workbench of faces, wearing a new one every minute");
-  NCFAC.boss("ncfb2_maskmaker", { base: "master", name: "The Mask-Maker", namePl: "Twórca Masek", health: 400, damage: 28, tags: ["vampire", "hollow", "elite"],
+  NCFAC.boss("ncfb2_maskmaker", { base: "master", name: "The Mask-Maker", namePl: "Twórca Masek", health: 460, damage: 31, tags: ["vampire", "hollow", "elite"],
     text: "A pale figure at a workbench turns around. It's wearing your face, badly, and apologises for the fit." },
     { ep: ["Tailor of the Many-Faced"], th: [0.66, 0.33], tele: [["pounce"], ["unwrite", "pounce"], ["doom"]],
       ph: [null, { fx: ["mirror"], say: "{0} pulls on the face of someone you love" }, { fx: ["enrage"], say: "{0} tears off every face at once" }] });

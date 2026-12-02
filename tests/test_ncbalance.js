@@ -11,7 +11,7 @@
 //   node test_ncbalance.js            FULL=1 node test_ncbalance.js            ONLY=story|side|lodge|gates|realm
 const fs = require("fs"), vm = require("vm"), path = require("path");
 const W = process.env.W || path.join(__dirname, "../game/");
-const FULL = !!process.env.FULL, ONLY = process.env.ONLY || "";
+const FULL = !!process.env.FULL, ONLY = process.env.ONLY || "", PICK = process.env.PICK ? new RegExp(process.env.PICK, "i") : null;
 // a seeded Math: every Math.random in the game draws from one stream, so a run is repeatable (no flaky sims)
 function seeded(seed) { let a = seed >>> 0; const M = Object.create(Math); M.random = () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; M.reseed = (s) => { a = s >>> 0; }; return M; }
 const SM = seeded(20261202);
@@ -25,10 +25,10 @@ const TBT = fs.readFileSync(path.join(__dirname, "test_tbfight.js"), "utf8");
 vm.runInContext(TBT.slice(TBT.indexOf("const LEVELS"), TBT.indexOf("{ const TUNE")) + "; this.make = make;", c);
 let fails = 0, n = 0;
 const ok = (v, m) => { n++; if (!v) { fails++; console.log("FAIL " + m); } };
-c.ok = ok; c.FULL = FULL; c.ONLY = ONLY;
+c.ok = ok; c.FULL = FULL; c.ONLY = ONLY; c.PICK = PICK;
 vm.runInContext(`
 NC2_FORCE = undefined; CAMPAIGN2.set(true);
-const BUILDS = ["warrior", "twohand", "archer", "mage", "spellsword"];
+const BUILDS = (typeof process !== "undefined" && process.env.BUILDS ? process.env.BUILDS.split(",") : ["warrior", "twohand", "archer", "mage", "spellsword"]);
 const N = FULL ? 4 : 1;                 // fights per build per row (5 builds → 20 full, 5 fast)
 const bad = (t) => /NaN|undefined|\\[object/.test(String(t));
 const hero = (build, L, loc) => { const s = make(build, L); s.health = G.maxHealth(s); s.healthTs = G.now(); s.id = s.id || "B" + build + L; s.name = s.name || "Hero";
@@ -37,6 +37,7 @@ const ROWS = [];
 // a dungeon's end-room boss is built by dungeons.js foe(…, boss): scaled to you, then ×0.8 health and damage
 const endBoss = (e) => { e.health = Math.round(e.health * 0.8); e.hp = e.health; e.damage = Math.round(e.damage * 0.8 * 10) / 10; return e; };
 function row(cat, label, L, mk, allies, isBoss) {
+  if (PICK && !PICK.test(label)) return null;
   let w = 0, r = 0, k = 0, quick = 0, one = 0, b2 = 0, minR = 1e9;
   for (let i = 0; i < N; i++) for (let bi = 0; bi < BUILDS.length; bi++) {
     Math.reseed(9973 * (ROWS.length + 1) + 31 * i + bi);
@@ -104,7 +105,7 @@ const byCat = {}; for (const x of ROWS) { const k = x.cat + (x.boss ? " boss" : 
 console.log("category".padEnd(14), "rows", "avg win", "min", "max", "avg rounds");
 for (const [k, xs] of Object.entries(byCat)) { const ws = xs.map((x) => x.win); console.log(k.padEnd(14), String(xs.length).padStart(4), String(Math.round(ws.reduce((a, b) => a + b, 0) / ws.length) + "%").padStart(7), String(Math.min(...ws)).padStart(4), String(Math.max(...ws)).padStart(4), (xs.reduce((a, b) => a + b.rounds, 0) / xs.length).toFixed(1).padStart(8)); }
 if (FULL || process.env.ROWS) for (const x of ROWS) console.log(x.cat.padEnd(6), (x.boss ? "B" : " "), ("L" + x.L).padEnd(4), String(x.win).padStart(3) + "%", String(x.rounds).padStart(5), x.label);
-ok(ROWS.length >= 60, "covers the campaign (" + ROWS.length + " rows)");
+if (!PICK) ok(ROWS.length >= 60, "covers the campaign (" + ROWS.length + " rows)");
 `, c);
 console.log(fails ? fails + " FAILED (" + n + " checks)" : "ncbalance ok (" + n + " checks)");
 process.exit(fails ? 1 : 0);
