@@ -96,6 +96,9 @@ const S = [
   ["pl", "twoi towarzysze", "twoi towarzysze"],
 ];
 for (const [l, a, b] of S) { const r = (l === "pl" ? pl : en).WORLDNAMES.rn(a, l); OK(r === b, `sample ${l}: "${a}" → "${r}", wanted "${b}"`); }
+// a player called Lydia keeps her name (the NPC Lydia is renamed only while nobody playing has that name)
+{ const c = load("en", true); c.WORLDNAMES._lang("en"); c.WORLDNAMES.protect(["Lydia"]);
+  OK(c.WORLDNAMES.rn("Lydia waits in Whiterun.", "en") === "Lydia waits in Kornhald.", "a player's own name is never renamed"); }
 // speed: the screen layer runs this on every text node
 { const t = Date.now(); for (let i = 0; i < 3000; i++) pl.WORLDNAMES.rn("Idź do Białej Grani, jarl " + i + " czeka w Skyrimie.", "pl");
   const ms = (Date.now() - t) / 3000; OK(ms < 0.5, "Polish rename is fast enough: " + ms.toFixed(3) + " ms a line"); }

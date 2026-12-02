@@ -204,8 +204,30 @@ const WORLDNAMES = (() => {
     if (c === c.toUpperCase() && c !== c.toLowerCase()) return v[0].toUpperCase() + v.slice(1);
     return v;
   }
+  /* players' own names (the hero, real players, AI travellers) are never renamed: a player called "Lydia" stays Lydia */
+  const PROT = new Set();
+  let protRx = null;
+  function protect(names) {
+    let added = false;
+    for (const n of [].concat(names || [])) { const t = String(n || "").trim(); if (t.length > 1 && !PROT.has(t)) { PROT.add(t); added = true; } }
+    if (added) { protRx = new RegExp(`(?<![\\p{L}\\p{N}_])(?:${[...PROT].sort((a, b) => b.length - a.length).map(esc).join("|")})(?![\\p{L}\\p{N}_])`, "gu"); cache.clear(); }
+  }
+  /* the text with protected names swapped for placeholders while renaming, then put back */
+  function guard(text, fn) {
+    if (!protRx) return fn(text);
+    const keep = []; protRx.lastIndex = 0;
+    const t = text.replace(protRx, (m) => { keep.push(m); return "\u0002" + (keep.length - 1) + "\u0003"; });
+    if (!keep.length) return fn(text);
+    return fn(t).replace(/\u0002(\d+)\u0003/g, (m, i) => keep[+i]);
+  }
   const cache = new Map();
   function rn(text, lang) {
+    if (typeof text !== "string" || text.length < 2) return text;
+    if (protRx) { const L0 = lang || curLang(), k0 = L0 + "\u0001" + text, h0 = cache.get(k0); if (h0 !== undefined) return h0;
+      const r = guard(text, (t) => rn0(t, L0)); cache.set(k0, r); return r; }
+    return rn0(text, lang);
+  }
+  function rn0(text, lang) {
     if (typeof text !== "string" || text.length < 2) return text;
     if (!ready) init();
     const L = lang || curLang();
@@ -317,7 +339,7 @@ const WORLDNAMES = (() => {
   start();
   const list = () => { init(); return ENTRIES.slice(); };
   const maps = () => { init(); return { EN, PL, PLEN, RX_EN, RX_PL }; };
-  return { rn, on, list, maps, init, PLF, _lang: (l) => { LANG = l; cache.clear(); } };
+  return { rn, on, list, maps, init, PLF, protect, _lang: (l) => { LANG = l; cache.clear(); } };
 })();
 if (typeof globalThis !== "undefined") globalThis.WORLDNAMES = WORLDNAMES;
 if (typeof module !== "undefined") module.exports = WORLDNAMES;

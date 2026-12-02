@@ -54,7 +54,7 @@
     if (typeof POLISH !== "undefined") POLISH.toast(el, text);
     clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.add("hide"), 3800);
   }
-  function persist(pub = false) { Store.save(S); if (pub) { publishCard(); publishHome(); publishClan(); publishHall(); publishSide(); } bump(); }
+  function persist(pub = false) { if (S && S.name && typeof WORLDNAMES !== "undefined" && WORLDNAMES.on()) try { WORLDNAMES.protect(S.name); } catch { /* display only */ } Store.save(S); if (pub) { publishCard(); publishHome(); publishClan(); publishHall(); publishSide(); } bump(); }
   let lastClanJson = "";
   function publishClan() {
     const cl = S.clan || S.clanOld || null;   // sides.js: old clan members keep their record (their old guild hall still knows them)
@@ -875,7 +875,7 @@
     Store.watch("hall", (docs) => { HALL.setDonors(docs, S); if (tab === "town") bump(); });
     Store.watch("hallchest", (docs) => { HALL.setChest(docs); if (tab === "town") bump(); });
     Store.watch("ladder", (docs) => { ladderDocs = docs; if ((tab === "log" || tab === "social")) bump(); });
-    Store.watchPlayers((ps) => { realOthers = ps; others = typeof FAKEPLAY !== "undefined" ? fpSafe(() => FAKEPLAY.merge(ps, S), ps) : ps; if (typeof SIDES !== "undefined") SIDES.setCards(ps); if ((tab === "log" || tab === "social")) bump(); });
+    Store.watchPlayers((ps) => { realOthers = ps; others = typeof FAKEPLAY !== "undefined" ? fpSafe(() => FAKEPLAY.merge(ps, S), ps) : ps; if (typeof WORLDNAMES !== "undefined" && WORLDNAMES.on()) try { WORLDNAMES.protect(others.map((o) => o && o.name)); } catch { /* names are display only */ } if (typeof SIDES !== "undefined") SIDES.setCards(ps); if ((tab === "log" || tab === "social")) bump(); });
     if (typeof FAKEPLAY !== "undefined") setInterval(() => {   // [fakeplay] AI travellers move on, log on and off, chat; your companion leaves; outlaws on the road
       if (!S || (typeof document !== "undefined" && document.hidden)) return;
       fpSafe(() => { others = FAKEPLAY.merge(realOthers, S); FAKEPLAY.tick(S, fpCtx()); onChat(chatRaw); if (tab === "social" || tab === "log") bump(); }, null);
