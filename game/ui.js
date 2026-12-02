@@ -149,6 +149,7 @@
     try { await Promise.race([document.fonts?.ready, new Promise((r) => setTimeout(r, 2500))]); } catch { /* fonts optional */ }
     S = await Store.loadSave();
     if (S) S = G.migrate(S);
+    if (!S && typeof NCRELEASE !== "undefined") await NCRELEASE.apply(null);   // [rehearsal] no character yet: still arm the release, or heroes made now are never stamped and the next start wipes them
     if (S && typeof NCRELEASE !== "undefined") {   // [OURS] new-campaign release wipe, OFF until released (ncrelease.js)
       const kept = await NCRELEASE.apply(S);
       if (!kept) {

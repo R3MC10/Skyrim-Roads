@@ -94,7 +94,7 @@ const NCRELEASE = (() => {
     if (!cfg.wipe) return S;
     try { if (typeof CAMPAIGN2 !== "undefined" && !CAMPAIGN2.on()) return S; } catch (e) { /* fine */ }   // never wipe into the old campaign (e.g. emergency rotn_nc2=0 on one phone)
     markAt();
-    if (!isOld(S)) { armed = true; return S; }
+    if (!S || !isOld(S)) { armed = true; return S; }
     if (!(await shelve(S, "device"))) return S;   // the backup didn't stick → never wipe
     armed = true;
     return null;
