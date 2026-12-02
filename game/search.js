@@ -102,7 +102,9 @@ const SEARCH = (() => {
   /* [menus] in Polish the Polish name of a thing is a keyword too ("kowal", "miecz"), so you can search either language */
   const NK = { mine: "item", item: "item", spell: "spell", perk: "perk", skill: "skill", place: "place", quest: "quest", follower: "follower" };
   const plName = (k, id, name) => { if (!has("I18N") || !NK[k]) return ""; try { if (I18N.lang() !== "pl") return ""; const p = I18N.name(NK[k], String(id).replace(/^shout:/, ""), name); return p && p !== name ? p : ""; } catch { return ""; } };
-  const mk = (k, id, name, kw, extra) => ({ k, id, name, n: norm(name), w: words(name), kw: words(`${kw || ""} ${plName(k, id, name)}`), ...extra });
+  /* [rename] with the new campaign on, our own names (WORLDNAMES) are keywords too, in the player's language */
+  const rnName = (s) => { try { if (typeof WORLDNAMES === "undefined" || !WORLDNAMES.on()) return ""; const r = WORLDNAMES.rn(String(s || "")); return r !== s ? r : ""; } catch { return ""; } };
+  const mk = (k, id, name, kw, extra) => { const pn = plName(k, id, name); return { k, id, name, n: norm(name), w: words(name), kw: words(`${kw || ""} ${pn} ${rnName(name)} ${pn ? rnName(pn) : ""}`), ...extra }; };
   function idxKey() {
     try { return [has("I18N") ? I18N.lang() : "en", Object.keys(D.ITEMS).length, Object.keys(D.SPELLS).length, has("QUESTS") ? Object.keys(QUESTS.L).length : 0, has("WORLD") ? Object.keys(WORLD.places).length : 0].join("|"); } catch { return "x"; }
   }
@@ -392,7 +394,7 @@ const SEARCH = (() => {
   function toTown(section) { ui().go?.("town"); if (section) { fire("shop", { id: section }); if (typeof MENUTOP !== "undefined") MENUTOP.top(); } }
   function toHero(text, t = "hero") {
     ui().go?.(t);
-    later(() => { const el = [...document.querySelectorAll("#side .panel")].find((p) => p.textContent.includes(text)); flash(el); });
+    later(() => { const el = [...document.querySelectorAll("#side .panel")].find((p) => p.textContent.includes(text) || (typeof WORLDNAMES !== "undefined" && WORLDNAMES.on() && p.textContent.includes(WORLDNAMES.rn(text)))); flash(el); });
   }
   function pick(e) {
     if (!e) return;
