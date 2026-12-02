@@ -14,7 +14,7 @@ const FOEKIT = (() => {
   const useOf = (f) => USE * (typeof DIFF !== "undefined" ? DIFF.kitUse(f) : 1);   // Story foes use their kit less, Hard foes more (difficulty.js)
   const NEW_W = 2.2;          // moves not used yet this fight weigh this much more
   const MELEE = new Set(["attack", "power_attack", "bash"]);
-  const isSpellA = (a) => /^(spell|dual|scroll|staff):/.test(a || "");
+  const isSpellA = (a) => /^(spell|dual|scroll|staff):/.test(a || "") || a === "ember:kindle";   // [nc-retire] Kindle is fire magic: wards soak it, nobody sidesteps it (preview and hit alike)
   const elOf = (f) => {
     const e = f.e, n = String(e.name || "");
     if (e.element) return e.element;
