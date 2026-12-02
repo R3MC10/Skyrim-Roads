@@ -9,6 +9,10 @@ const PATCHNOTES = (() => {
       "A brand-new campaign: new regions, companions, factions, demon gates and 150+ new quests.",
       "Everyone starts fresh: make your new hero!",
     ] },
+    { id: "b434-balance", build: 434, date: "3 Dec 2026", title: "Fairer dragon raids and followers", items: [
+      "A dragon attacking the town splits its fury over everyone gathered: at most two attacks a round at you, and only one once it crashes down badly hurt. Archers who bring it down no longer get torn apart in the last rounds.",
+      "Two-handed followers hit a little softer, so they help a lot without winning tough fights on their own.",
+    ] },
     { id: "b433-fixes", build: 433, date: "3 Dec 2026", title: "Small fixes", items: [
       "The big-update notice in the game now sits under the top bar, so the bar stays usable, and fades away after a short while.",
       "In Polish, quest goals in What to do next are fully translated now.",

@@ -207,7 +207,7 @@ function landed(build, L, base, prep, a, look, tries = 25) {
 
 // ---- balance: combos on vs off. Fights don't end much faster, no blow takes half a strong foe, bosses ~15 rounds
 {
-  const ROWS = [["twohand", 25, CHIEF, false], ["mage", 25, TROLL, false], ["warrior", 25, CHIEF, "lydia"], ["archer", 40, TROLL, "faendal"], ["warrior", 25, CHIEF, false, true], ["mage", 40, TROLL, "lydia", true], ["twohand", 10, CHIEF, false, true]].filter((r) => !process.env.ONLY || r[0] === process.env.ONLY);
+  const ROWS = [["twohand", 25, CHIEF, false], ["mage", 25, TROLL, false], ["warrior", 25, CHIEF, "lydia"], ["archer", 40, TROLL, "faendal"], ["warrior", 25, CHIEF, false, true], ["mage", 40, TROLL, "lydia", true], ["mage", 40, CHIEF, "lydia", true], ["twohand", 10, CHIEF, false, true]].filter((r) => !process.env.ONLY || r[0] === process.env.ONLY);
   console.log("build      L  foe           fol      boss | off: win rnds | on: win rnds combos/fight  biggest blow");
   let worst = 0;
   /* each fight rolls the same dice with combos on and off (a seeded Math.random), so the two columns compare like with
@@ -235,7 +235,10 @@ function landed(build, L, base, prep, a, look, tries = 25) {
     console.log(`${build.padEnd(10)} ${String(L).padStart(2)} ${base.name.padEnd(13)} ${String(fol || "-").padEnd(8)} ${boss ? "boss" : "    "} |      ${(res.off.w * 100).toFixed(0).padStart(3)}% ${res.off.r.toFixed(1).padStart(4)} |     ${(res.on.w * 100).toFixed(0).padStart(3)}% ${res.on.r.toFixed(1).padStart(4)} ${res.on.cb.toFixed(1).padStart(5)}        ${(res.on.big * 100).toFixed(0)}%`);
     ok(res.on.big < 0.5, `${build} L${L} ${base.name}: no blow takes half its health (${(res.on.big * 100).toFixed(0)}%)`);
     ok(res.on.r >= res.off.r * 0.75 - 0.5, `${build} L${L} ${base.name}: combos don't end fights much faster (${res.off.r.toFixed(1)} → ${res.on.r.toFixed(1)} rounds)`);
-    if (boss && L >= 25) ok(res.on.r >= 9, `${build} L${L} boss still lasts (${res.on.r.toFixed(1)} rounds)`);
+    // a boss lasts ~9+ rounds; bringing what it fears (fire on a troll: "a known weakness means more damage and a shorter
+    // fight", leghunt/i18n_story) is meant to cut that down, but never to a quick kill
+    const weak = base === TROLL && (build === "mage");
+    if (boss && L >= 25) ok(res.on.r >= (weak ? 5 : 9), `${build} L${L} ${base.name} boss still lasts (${res.on.r.toFixed(1)} rounds${weak ? ", fire on a troll" : ""})`);
     if (N >= 8) ok(res.on.w >= res.off.w - 0.25, `${build} L${L} ${base.name}: combos don't make you lose more (${(res.off.w * 100).toFixed(0)}% → ${(res.on.w * 100).toFixed(0)}%)`);
   }
 }

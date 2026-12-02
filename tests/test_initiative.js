@@ -70,8 +70,10 @@ const foesIn = (ord) => ord.filter((o) => o.side === "foe");
   const me = ss.order.find((o) => o.id === "me"), foe = foesIn(ss.order)[0];
   f.stk = f.stk || {}; f.stk.me = { ...(f.stk.me || {}), haste: 1 };
   ok(INIT.speedOf(ss, me) === Math.min(CFG.max, me.spd + CFG.haste), "hasted: speed +2");
+  // [foes-at-once] a foe's speed also carries its archetype (quick rogues +1, slow brutes -1), so compare with its own speed
+  const foe0 = INIT.speedOf(ss, foe);
   f.slowed = 2;
-  ok(INIT.speedOf(ss, foe) === Math.max(CFG.min, INIT.foeSpeed(f) + CFG.slow), "slowed: speed -2");
+  ok(INIT.speedOf(ss, foe) === Math.max(CFG.min, foe0 + CFG.slow), "slowed: speed -2");
   f.slowed = 0; f.stk.me.haste = 0;
   // re-sort: only what's still to come, nobody ahead of the group acting now
   const { f: f2 } = fight(); f2.allies.push(follower("Lydia"), follower("Faendal"));
