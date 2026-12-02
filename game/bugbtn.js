@@ -54,7 +54,7 @@ const BUGBTN = (() => {
   /* [fixes1] keep clear of what's on the screen: the button sat over headings ("Market" on the Area screen) and the map's
      place cards. What a spot covers: buttons/links/inputs/headings cost a lot, list rows and cards a little. Checked with
      elementsFromPoint at 5 points of the button's box (no layout reads of the page itself). */
-  const HARD = "button,a[href],input,select,textarea,[data-act],[role=button],[role=tab],h1,h2,h3,h4,.chip,.tab,.ncg-strip,.nce-strip,#ncrem>*,[data-ncg],[data-nce],[data-ncr],.ncside,.wipenote";   // [nc-screens] new-campaign strips are tappable cards
+  const HARD = "button,a[href],input,select,textarea,[data-act],[role=button],[role=tab],h1,h2,h3,h4,h5,[role=heading],legend,summary,.ls-gh,.chip,.tab,.ncg-strip,.nce-strip,#ncrem>*,[data-ncg],[data-nce],[data-ncr],.ncside,.wipenote";   // [nc-screens] new-campaign strips are tappable cards
   const SOFT = ".item,.card,.pcard,.placecard,.panel>p,.sub,.num,.t";
   function covers(x, y) {
     if (typeof document.elementsFromPoint !== "function") return 0;
