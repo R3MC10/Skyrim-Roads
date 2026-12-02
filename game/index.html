@@ -6358,6 +6358,13 @@ body.nc2-corrupt #mapwrap::after{content:"";position:absolute;inset:0;pointer-ev
 .sc-say .sc-cap{position:static;padding:0;text-align:left;margin-top:8px}
 @media (max-aspect-ratio:1/1){.sc-talk{flex-direction:column;align-items:center;justify-content:center;text-align:center}.sc-say .sc-cap{text-align:center}}
 @media (prefers-reduced-motion:reduce){.sc,.sc-card h1,.sc-card p{animation:none!important}}
+/* ncjobs.js: work & ranks, the Lodge (new campaign, hidden) */
+.ncj-ranks{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:6px 0 10px}
+.ncj-rank{display:flex;flex-direction:column;gap:3px;padding:8px;border:1px solid var(--line);border-radius:10px;background:rgba(40,30,18,.35)}
+.ncj-rank span,.ncj-rank small{font-size:.85em;opacity:.85}
+.ncj-bar{display:block;height:5px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden}.ncj-bar i{display:block;height:100%;background:var(--gold)}
+.ncj-job .t{display:flex;flex-direction:column;gap:3px}.ncj-job.rankup{border-color:var(--gold);box-shadow:inset 0 0 0 1px rgba(226,187,100,.25)}
+.ncj-ru{color:var(--gold)}.ncj-truth{border-color:var(--gold)}
 /* [nc-side] new-campaign side quests (nc_side.js): "<giver> wants a word" chip */
 .ncside{position:fixed;left:12px;bottom:calc(150px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;align-items:center;gap:8px;max-width:min(78vw,360px);padding:8px 14px 8px 8px;border-radius:22px;border:1px solid #c9b07a;background:rgba(20,16,10,.92);color:#f1e4c0;font:600 14px/1.2 var(--font-ui,serif);box-shadow:0 4px 14px rgba(0,0,0,.5);cursor:pointer}
 .ncside b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#c9b07a;color:#1b140b;font-size:16px}
@@ -6975,6 +6982,8 @@ body.nc2-corrupt #mapwrap::after{content:"";position:absolute;inset:0;pointer-ev
 <script src="nc_hush.js"></script>
 <script src="nc_hollow.js"></script>
 <script src="nc_bossphases.js"></script>
+<script src="ncjobsdata.js"></script>
+<script src="ncjobs.js"></script>
 <script src="ui.js"></script>
 </body>
 </html>
