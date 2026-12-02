@@ -3,6 +3,16 @@
    one-time "What's new" popup keys on. */
 const PATCHNOTES = (() => {
   const LIST = [
+    /* nc2: true = hidden until the new campaign is released (CAMPAIGN2.on()); then it moves to the top (RELEASE.md) */
+    { id: "nc2-newcampaign", build: 0, date: "4 Dec 2026", nc2: true, title: "A new story begins", items: [
+      "The north is forgetting — and someone sent you a letter with no sender.",
+      "A brand-new campaign: new regions, companions, factions, demon gates and 150+ new quests.",
+      "Everyone starts fresh: make your new hero!",
+    ] },
+    { id: "b433-fixes", build: 433, date: "3 Dec 2026", title: "Small fixes", items: [
+      "The big-update notice in the game now sits under the top bar, so the bar stays usable, and fades away after a short while.",
+      "In Polish, quest goals in What to do next are fully translated now.",
+    ] },
     { id: "b432-artkeep", build: 432, date: "3 Dec 2026", title: "Real pictures back where we had them", items: [
       "Where a new screen was waiting for its own painting, it now uses a real painting the game already had instead of a simple sketch.",
       "Character creation: the backdrop behind your hero and the Origin cards are painted scenes again (the fort, Winterhold, Riften, the mine, the temple…).",
@@ -2751,12 +2761,19 @@ const PATCHNOTES = (() => {
   ];
   // Coming next: refresh this list whenever you add a patch note that ships one of its lines (or every few builds).
   // NEXT_AT is the build it was last written for; tests/test_comingnext.js fails once it is 4+ builds behind the newest note.
-  const NEXT_AT = 426;
+  const NEXT_AT = 432;
   const NEXT = [
     "Our own campaign: a long new story with new regions, companions and enemies. It's a surprise, so no details yet",
     "Hand-painted pictures replacing the simple placeholder ones",
     "More bug fixes from playing the game end to end",
   ];
+  /* release: hidden new-campaign entries show (at the top) only once the campaign is on; "Coming next" drops the surprise line */
+  try {
+    const nc = typeof CAMPAIGN2 !== "undefined" && CAMPAIGN2.on();
+    const hid = LIST.filter((n) => n.nc2);
+    for (let i = LIST.length - 1; i >= 0; i--) if (LIST[i].nc2) LIST.splice(i, 1);
+    if (nc) { LIST.unshift(...hid); for (let i = NEXT.length - 1; i >= 0; i--) if (/^Our own campaign/.test(NEXT[i])) NEXT.splice(i, 1); }
+  } catch (e) { /* keep the list as it is */ }
   const KEY = "rotn_notes_seen";
   const latest = () => LIST[0];
   function seen() { try { return localStorage.getItem(KEY); } catch { return null; } }
