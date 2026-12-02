@@ -62,7 +62,7 @@ async def main():
                 # the setting
                 if style == "ink":
                     await pg.evaluate("document.getElementById('grbox')?.remove()")
-                    await pg.evaluate("(b=>{b.dataset.mhSettings=1;b.click();delete b.dataset.mhSettings})(document.getElementById('sndBtn'))")   # Settings straight (the Menu button opens the hub); await pg.wait_for_timeout(600)
+                    await pg.evaluate("(b=>{b.dataset.mhSettings=1;b.click();delete b.dataset.mhSettings;document.querySelectorAll('#modal details').forEach(d=>d.open=true)})(document.getElementById('sndBtn'))")   # Settings straight (the Menu button opens the hub); await pg.wait_for_timeout(600)
                     row = await pg.query_selector("button[data-k=gore][data-v=low]")
                     ok(row is not None, f"{dev}: Settings shows Blood and gore Off / Low / Full")
                     if row:

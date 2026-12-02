@@ -52,7 +52,7 @@ async def run(p, style):
     print(style, "second time popup:", bool(pop2), "badge:", repr(badge2)); ok &= not pop2 and badge2 == ""
     await closeall(pg)
     # 3. in-game Settings -> Patch notes
-    await pg.evaluate("(b=>{b.dataset.mhSettings=1;b.click();delete b.dataset.mhSettings})(document.getElementById('sndBtn'))")   # Settings straight (the Menu button opens the hub); await pg.wait_for_timeout(400)
+    await pg.evaluate("(b=>{b.dataset.mhSettings=1;b.click();delete b.dataset.mhSettings;document.querySelectorAll('#modal details').forEach(d=>d.open=true)})(document.getElementById('sndBtn'))")   # Settings straight (the Menu button opens the hub); await pg.wait_for_timeout(400)
     await pg.click("#modal [data-act=notes]"); await pg.wait_for_timeout(400)
     n2 = await pg.evaluate("document.querySelectorAll('#modal .pnotes details').length")
     print(style, "from settings:", n2); ok &= n2 > 5

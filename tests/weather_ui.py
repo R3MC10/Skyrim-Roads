@@ -41,7 +41,7 @@ async def main():
             await pg.evaluate("TABMENU.closeHub && TABMENU.closeHub()"); await pg.wait_for_timeout(400)
             # settings: the Survival switch turns the cold off
             await clean()
-            await pg.evaluate("(b=>{b.dataset.mhSettings=1;b.click();delete b.dataset.mhSettings})(document.getElementById('sndBtn'))")   # Settings straight (the Menu button opens the hub); await pg.wait_for_timeout(600)
+            await pg.evaluate("(b=>{b.dataset.mhSettings=1;b.click();delete b.dataset.mhSettings;document.querySelectorAll('#modal details').forEach(d=>d.open=true)})(document.getElementById('sndBtn'))")   # Settings straight (the Menu button opens the hub); await pg.wait_for_timeout(600)
             row = await pg.evaluate("[...document.querySelectorAll('.setrow')].map(r=>r.innerText).find(t=>t.includes('Cold meter')) || ''")
             ok("Cold meter" in row, f"settings row: {row!r}")
             sw = await pg.query_selector("[data-k=survival][data-v=false]")

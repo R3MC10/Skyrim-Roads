@@ -50,7 +50,7 @@ async def main():
                     if bad: fails.append(f"{tag} {name}: {bad[:6]}")
 
             async def settings():
-                await pg.evaluate(CLEAR); await pg.evaluate("(b=>{b.dataset.mhSettings=1;b.click();delete b.dataset.mhSettings})(document.getElementById('sndBtn'))")   # Settings straight (the Menu button opens the hub); await pg.wait_for_timeout(300)
+                await pg.evaluate(CLEAR); await pg.evaluate("(b=>{b.dataset.mhSettings=1;b.click();delete b.dataset.mhSettings;document.querySelectorAll('#modal details').forEach(d=>d.open=true)})(document.getElementById('sndBtn'))")   # Settings straight (the Menu button opens the hub); await pg.wait_for_timeout(300)
                 await pg.evaluate("document.querySelector('#modal .sheet h3:nth-of-type(1)')")
                 await pg.evaluate("[...document.querySelectorAll('#modal h3')].find(h=>/Accessibility/.test(h.textContent))?.scrollIntoView({block:'start'})")
 
@@ -88,9 +88,9 @@ async def main():
                 if (mode == "none") != (cv == ["#d65a4a", "#c0392b"]): fails.append(f"canvas colour map {mode}: {cv}")
                 print(tag, "colour", mode, "--hp", hp, "canvas", cv)
             await pg.evaluate("ACCESS.pref('a11yColour','deutan')")
-            await pg.evaluate("location.reload()"); await pg.wait_for_timeout(1800)
-            await pg.evaluate("document.querySelector('.press')?.click()"); await pg.wait_for_timeout(200)
-            await pg.evaluate("document.querySelector('.mi[data-t=continue]')?.click()"); await pg.wait_for_timeout(1500)
+            await pg.evaluate("location.reload()"); await pg.wait_for_selector(".press", timeout=30000)   # a busy machine loads slowly
+            await pg.evaluate("document.querySelector('.press')?.click()"); await pg.wait_for_selector(".mi[data-t=continue]", timeout=15000)
+            await pg.evaluate("document.querySelector('.mi[data-t=continue]')?.click()"); await pg.wait_for_selector("#sndBtn", timeout=30000); await pg.wait_for_timeout(800)
             await pg.evaluate(CLEAR); await shot("cb_deutan_reload_map")
             if await pg.evaluate("document.documentElement.dataset.cb") != "deutan": fails.append("colour mode not restored after reload")
             await pg.evaluate("()=>{ ACCESS.pref('a11yColour','none'); }")
@@ -114,7 +114,7 @@ async def main():
                     if (hand == "right") != (x > vw / 2): fails.append(f"{hand}: {s} on the wrong side (x={x})")
                 print(tag, "hand", hand, pos)
             # menu button still opens the menu in one-hand mode
-            await pg.evaluate("(b=>{b.dataset.mhSettings=1;b.click();delete b.dataset.mhSettings})(document.getElementById('sndBtn'))")   # Settings straight (the Menu button opens the hub); await pg.wait_for_timeout(300)
+            await pg.evaluate("(b=>{b.dataset.mhSettings=1;b.click();delete b.dataset.mhSettings;document.querySelectorAll('#modal details').forEach(d=>d.open=true)})(document.getElementById('sndBtn'))")   # Settings straight (the Menu button opens the hub); await pg.wait_for_timeout(300)
             if not await pg.evaluate("!!document.querySelector('#modal')"): fails.append("one-hand Menu button does not open settings")
             await pg.evaluate(CLEAR)
             await pg.evaluate("ACCESS.pref('a11yText','3'); ACCESS.pref('a11yContrast','true'); ACCESS.pref('a11yColour','protan'); ACCESS.pref('a11yHand','right')")
