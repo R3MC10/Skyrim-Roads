@@ -10,6 +10,13 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
+    { id: "b438-sounds", build: 438, date: "4 Dec 2026", title: "New sounds: ambience and effects", items: [
+      "The world sounds alive: wind, blizzards, rain and thunder, rivers, the sea, waterfalls, birds by day and crickets and owls at night, frogs in the marsh.",
+      "Towns murmur, inns clink with mugs by the fire, the forge rings, caves drip, the ice up north creaks, ash hisses in the Ashfold and demon gates hum.",
+      "A crackling campfire when you make camp, and footsteps that crunch in snow, squelch in the marsh and clop when you ride.",
+      "New effects: fire, frost and shock spells, critical hits, blocks, arrows, coins, picking things up, gear, lockpicks, chests, doors, the map, quests and level-ups.",
+      "The Ambience volume and Sound effects volume sliders control all of it. With Battery saver on, only the main background sounds play.",
+    ] },
     { id: "b437-newplayer", build: 437, date: "4 Dec 2026", title: "Polish fixes for new heroes", items: [
       "In Polish, the goal on the map and your level on the hero page are fully in Polish again.",
       "In Polish, the fight log marks Smart AI moves with [SI], like its legend.",

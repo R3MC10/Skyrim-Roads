@@ -7,6 +7,12 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b438-sounds": ["Nowe dźwięki: tło i efekty",
+      "Świat brzmi żywo: wiatr, zamiecie, deszcz i grzmoty, rzeki, morze, wodospady, ptaki za dnia, a nocą świerszcze i sowy, żaby na mokradłach.",
+      "Miasta gwarzą, w karczmach przy ogniu stukają kufle, kuźnia dzwoni, w jaskiniach kapie, lód na północy trzeszczy, w Popielisku syczy popiół, a demoniczne bramy buczą.",
+      "Trzaskające ognisko, gdy rozbijasz obóz, i kroki, które chrzęszczą w śniegu, chlupią na mokradłach i stukają kopytami, gdy jedziesz konno.",
+      "Nowe efekty: czary ognia, mrozu i błyskawic, trafienia krytyczne, bloki, strzały, monety, podnoszenie rzeczy, ekwipunek, wytrychy, skrzynie, drzwi, mapa, zadania i nowe poziomy.",
+      "Suwaki Głośność otoczenia i Głośność efektów sterują tym wszystkim. Z Oszczędzaniem baterii grają tylko główne dźwięki tła."],
     "b437-newplayer": ["Poprawki polskiej wersji dla nowych bohaterów",
       "Po polsku cel na mapie i twój poziom na stronie bohatera znów są w całości po polsku.",
       "Po polsku przebieg walki oznacza ruchy Sprytnej SI jako [SI], tak jak jego legenda."],
