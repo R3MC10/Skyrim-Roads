@@ -150,6 +150,7 @@ const FEATLOCK = (() => {
     if (held.length > 1 && DOM) {   // [firsthour] several things opened during the escape: ONE calm card listing them, not a pile of cards
       s.flk.seen = s.flk.seen || {};
       const fresh = held.filter((h) => !s.flk.seen[h.id]);
+      try { if (typeof window !== "undefined" && window.__ui && window.__ui.save) setTimeout(() => window.__ui.save(), 50); } catch { /* the next autosave keeps it */ }   // [firsthour] seen now, not again after a restart
       for (const h of fresh) { s.flk.seen[h.id] = 1; for (const [k, fn] of subs.slice()) if (k === "*" || k === h.id) { try { fn({ s, id: h.id, name: h.name, why: h.why }); } catch { /* never breaks play */ } } }
       if (!fresh.length) return true;
       const tr = (x) => { try { return typeof I18N !== "undefined" && I18N.tr ? I18N.tr(x) : x; } catch { return x; } };
