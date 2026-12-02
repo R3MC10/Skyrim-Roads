@@ -187,7 +187,9 @@ const FIGHTCTL = (() => {
     const nSp = (s.spells || []).filter((id) => D.SPELLS[id] && D.SPELLS[id].kind !== "utility").length;
     const nPot = ["health", "magicka", "stamina"].reduce((t, k) => t + potCount(f, k), 0);
     const menuB = (m, label, sub, k, ic) => `<button class="tbact menu fc-m" data-tbm="${m}" data-fk="${k}" aria-label="${label}, ${sub}"><span class="ic" aria-hidden="true">${ic}</span><b>${label}</b><small>${sub}</small>${keyLbl(k)}</button>`;
-    const extra = (typeof MOUNTFIGHT !== "undefined" ? MOUNTFIGHT.moves(f) : []).map(([a, n]) => btn(sess, api, a, { label: n, extra: "fc-m mount" })).join("");
+    const extra = (typeof MOUNTFIGHT !== "undefined" ? MOUNTFIGHT.moves(f) : []).map(([a, n]) => btn(sess, api, a, { label: n, extra: "fc-m mount" })).join("")
+      // Beast Form / Vampire Lord / a vampire's powers (beastpaths.js) sit beside Magic and Items, as on the old bar; the hotbar has no slot for them
+      + (typeof BEASTPATH !== "undefined" && BEASTPATH.moves ? (() => { try { const bx = BEASTPATH.moves(f); return bx && !bx.form ? bx.list.map(([a, n]) => btn(sess, api, a, { label: n, extra: "fc-m fc-q beast" })).join("") : ""; } catch { return ""; } })() : "");
     return `<div class="fc fc-hb${enter ? " enter" : ""}" data-fcmode="main">
       ${HOTBAR.bar(sess, api, ui)}
       <div class="hb-side">${menuB("magic", "Magic", `${nSp} spell${nSp === 1 ? "" : "s"}`, "M", iconFor(f, "magic", api, 26))}${menuB("items", "Items", `${nPot} potion${nPot === 1 ? "" : "s"}`, "I", iconFor(f, "items", api, 26))}${extra}${btn(sess, api, "flee", { label: "Flee", extra: "flee fc-m" })}${endBtn(sess, f)}</div>
