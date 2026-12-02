@@ -18,7 +18,7 @@
 
   // ================================================================ THE GATE WARDENS
   A("boss-fac-knocker", "The Knocking Warden: a Warden in rusted plate, half his body grey Hollow-stuff, still holding a door-ram");
-  NCFAC.boss("ncfb2_knocker", { base: "deathlord", name: "The Knocking Warden", namePl: "Pukający Strażnik", health: 380, damage: 21, tags: ["hollow", "elite"],
+  NCFAC.boss("ncfb2_knocker", { base: "deathlord", name: "The Knocking Warden", namePl: "Pukający Strażnik", health: 380, damage: 27, tags: ["hollow", "elite"],
     text: "A Warden in rusted plate turns from the door he's been pounding for twenty years. Half of him is grey, and that half is smiling." },
     { ep: ["Twenty Years at the Door"], th: [0.5], tele: [["slam"], ["doom", "slam"]],
       ph: [null, { fx: ["veil", "enrage"], say: "{0} forgets which side of the door he's on" }] });

@@ -52,7 +52,7 @@ const NCHOLLOW = (() => {
     debt_hound: C("Debt-Hound", "morrowane", "beast", 70, 13, ["debt_bite", "pounce"], "wolf", "It always goes for whoever is bleeding most."),
     the_collector: C("The Collector", "morrowane", "siege", 330, 26, ["tally", "debt_bite"], "giant", "A giant with a sack full of stolen villages counts you twice.", { bossProf: "ncb_the_collector" }),
     // Kaelhurn: fire, envy, gold
-    cinder_brute: C("Cinder Brute", "kaelhurn", "soldier", 120, 15, ["ember_blow", "wind_up"], "flameatronach", "A brute of cooling slag. Where it steps, the snow hisses.", { arch: "brute", element: "fire" }),
+    cinder_brute: C("Cinder Brute", "kaelhurn", "soldier", 120, 18, ["ember_blow", "wind_up"], "flameatronach", "A brute of cooling slag. Where it steps, the snow hisses.", { arch: "brute", element: "fire" }),
     coin_wyrm: C("Coin-Wyrm", "kaelhurn", "beast", 80, 13, ["coin_gorge", "maul"], "chaurus", "A worm of fused coins. It grows when gold falls.", { element: "fire" }),
     envy_flame: C("Envy Flame", "kaelhurn", "trickster", 65, 12, ["envy", "bolt"], "flameatronach", "A flame that looks at your weapon the way a thief looks at a purse.", { arch: "mage", element: "fire" }),
     kiln_colossus: C("The Kiln Colossus", "kaelhurn", "siege", 330, 27, ["ember_blow", "envy"], "centurion", "A walking furnace. Its belly door glows white.", { bossProf: "ncb_kiln_colossus", element: "fire" }),
@@ -153,14 +153,12 @@ const NCHOLLOW = (() => {
   /* a creature at a level (like G.scaleEnemy for any road foe). opts.boss: a gate herald (boss with its prince's phases) */
   function make(id, level, opts = {}) {
     const t = template(id); if (!t) return null;
-    if (opts.boss && !t.boss) { const k = (opts.herald && HERALD_TUNE[t.nc]) || [1, 1]; t.boss = true; t.bossProf = "ncb_herald_" + t.nc; t.health = Math.round(t.health * 1.6 * k[0]); t.damage = Math.round(t.damage * 1.1 * k[1]); t.epithet = "Herald of " + PRINCES[t.nc].name.split(",")[0]; }
+    if (opts.boss && !t.boss) { t.boss = true; t.bossProf = "ncb_herald_" + t.nc; t.health = Math.round(t.health * 1.6); t.damage = Math.round(t.damage * 1.1); t.epithet = "Herald of " + PRINCES[t.nc].name.split(",")[0]; }
     const e = typeof G !== "undefined" && G.scaleEnemy ? G.scaleEnemy(t, level) : t;
     if (opts.boss || e.boss) { e.health = Math.round(e.health * 0.85); e.hp = e.health; }   // like a dungeon's end boss (bossfight.js adds its own bit)
     return e;
   }
-  /* [balance] per-prince herald tuning from the whole-campaign sims (test_ncbalance.js): [health, damage] */
-  const HERALD_TUNE = { kaelhurn: [1, 0.85], ithrael: [1.5, 1.15] };
-  const heraldOf = (prince, level, i = 0) => { const L = HERALDS[prince] || HERALDS.vaskareth; return make(L[i % L.length], level, { boss: true, herald: true }); };
+  const heraldOf = (prince, level, i = 0) => { const L = HERALDS[prince] || HERALDS.vaskareth; return make(L[i % L.length], level, { boss: true }); };
   const byPrince = (prince) => Object.keys(CREATURES).filter((k) => CREATURES[k].prince === prince);
 
   // ------------------------------------------------------------------ Hollow-touched variants of every monster family

@@ -34,6 +34,8 @@ const bad = (t) => /NaN|undefined|\\[object/.test(String(t));
 const hero = (build, L, loc) => { const s = make(build, L); s.health = G.maxHealth(s); s.healthTs = G.now(); s.id = s.id || "B" + build + L; s.name = s.name || "Hero";
   s.nc2 = s.nc2 || {}; s.nc2f = s.nc2f || {}; if (loc && WORLD.places[loc]) { s.location = loc; [s.x, s.y] = WORLD.places[loc]; } return s; };
 const ROWS = [];
+// a dungeon's end-room boss is built by dungeons.js foe(…, boss): scaled to you, then ×0.8 health and damage
+const endBoss = (e) => { e.health = Math.round(e.health * 0.8); e.hp = e.health; e.damage = Math.round(e.damage * 0.8 * 10) / 10; return e; };
 function row(cat, label, L, mk, allies, isBoss) {
   let w = 0, r = 0, k = 0, quick = 0, one = 0, b2 = 0, minR = 1e9;
   for (let i = 0; i < N; i++) for (let bi = 0; bi < BUILDS.length; bi++) {
@@ -61,7 +63,7 @@ if (!ONLY || ONLY === "story") for (const id of Object.keys(NCQ.DEFS)) {
 if (!ONLY || ONLY === "side") for (const id of NCSIDE.ORDER) { const q = NCSIDE.Q[id];
   for (const g of q.stages) { if (!g.boss) continue; const L = (q.level || 10) + 2;
     if (typeof g.boss === "string") { if (typeof NCFAC === "undefined" || !NCFAC.bossDef(g.boss)) continue;
-      row("side", id + " " + (NCFAC.BOSSES[g.boss].e.name || g.boss), L, (s) => G.scaleEnemy(NCFAC.bossDef(g.boss), G.fightLevel(s)), null, true); }
+      row("side", id + " " + (NCFAC.BOSSES[g.boss].e.name || g.boss), L, (s) => endBoss(G.scaleEnemy(NCFAC.bossDef(g.boss), G.fightLevel(s))), null, true); }
     else row("side", id + " " + (g.boss.name && g.boss.name.en || ""), L, (s) => NCSIDE.makeBoss(s, g.boss, null), null, true);
   }
 }
@@ -70,12 +72,15 @@ if ((!ONLY || ONLY === "lodge") && typeof NCJOBS !== "undefined") for (const id 
   const b = NCJOBS.BEAST[id], L = Math.max(10, (LEGHUNT.BY[id] && LEGHUNT.BY[id].lvl) || 20);
   row("lodge", "contract " + id, L, (s) => { NCJOBS.st(s).oil = { id: b.oil, beast: id }; const e = G.scaleEnemy(LEGHUNT.foeFor(s, id, "ambush"), G.fightLevel(s)); e.lhKnown = 1; return e; }, null, true);
 }
-// ---- gates: heralds at each size
-if ((!ONLY || ONLY === "gates") && typeof NCHOLLOW !== "undefined" && typeof GATEDATA !== "undefined") {
-  const sizes = GATEDATA.STAGES.slice(0, 3);
-  for (const pr of Object.keys(NCHOLLOW.PRINCES)) { if (GATEDATA.KINDS[pr] && GATEDATA.KINDS[pr].late) continue;
-    sizes.forEach((T2, ti) => { const L = [15, 25, 35][ti];
-      row("gates", "herald " + pr + " (" + T2.key + ")", L, (s, i) => { const e = NCHOLLOW.heraldOf(pr, G.fightLevel(s), i); e.health = Math.round(e.health * T2.foe); e.hp = e.health; e.damage = Math.round(e.damage * T2.foe * 10) / 10; e.boss = true; return e; }, null, true); });
+// ---- gates: the real gate bosses (GATEDATA.KINDS[p].boss[tier]) as a gate room builds them: scaled to you, × the
+//      stage's toughness (nc_gates.js dressRoom), with their prince's moves (NCHOLLOW.adopt)
+if ((!ONLY || ONLY === "gates") && typeof GATEDATA !== "undefined") {
+  if (typeof GATES !== "undefined" && GATES.install) try { GATES.install(); } catch (e) {}
+  for (const pr of Object.keys(GATEDATA.KINDS)) { const R = GATEDATA.KINDS[pr]; if (R.late) continue;
+    GATEDATA.STAGES.slice(0, 3).forEach((T2, ti) => { const L = [15, 25, 35][ti], key = R.boss[ti];
+      row("gates", "gate boss " + pr + " (" + T2.key + ")", L, (s) => { const def = DUNGEONS.ENEMY[key] || (GATEDATA.CREATURES || {})[key]; if (!def) throw new Error("no " + key);
+        const e = endBoss(G.scaleEnemy({ ...def }, G.fightLevel(s))); e.health = Math.round(e.health * T2.foe); e.hp = e.health; e.damage = Math.round(e.damage * T2.foe * 10) / 10; e.boss = true;
+        if (typeof NCHOLLOW !== "undefined" && NCHOLLOW.adopt) NCHOLLOW.adopt(e); return e; }, null, true); });
   }
 }
 // ---- realm: avatars, dragons, seasons (endgame, after the ending)
