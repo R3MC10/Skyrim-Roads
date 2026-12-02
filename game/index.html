@@ -6358,6 +6358,21 @@ body.nc2-corrupt #mapwrap::after{content:"";position:absolute;inset:0;pointer-ev
 .sc-say .sc-cap{position:static;padding:0;text-align:left;margin-top:8px}
 @media (max-aspect-ratio:1/1){.sc-talk{flex-direction:column;align-items:center;justify-content:center;text-align:center}.sc-say .sc-cap{text-align:center}}
 @media (prefers-reduced-motion:reduce){.sc,.sc-card h1,.sc-card p{animation:none!important}}
+/* [new campaign, hidden] the Remembering (nc_remember.js), legend track (nc_legend.js) */
+.ncr-card{display:flex;flex-direction:column;gap:6px;margin:6px 0}
+.ncr-strip{display:flex;align-items:center;gap:8px;padding:6px 8px;background:rgba(22,14,8,.88);border:1px solid rgba(255,190,110,.35);border-radius:6px}
+.ncr-strip.done{opacity:.7}
+.ncr-strip .ncr-t{flex:1;min-width:0;display:flex;flex-direction:column}
+.ncr-strip .ncr-t .sub{white-space:normal}
+.ncr-ic{width:10px;height:28px;border-radius:5px;background:linear-gradient(#ffcf7a,#c4572e);flex:none}
+.ncr-tale .ncr-ic{background:linear-gradient(#e8d8b0,#8a6a3a)} .ncr-mural .ncr-ic{background:linear-gradient(#cfc6b8,#6b6155)}
+.ncr-brush{text-align:center}
+.ncr-grid{display:grid;grid-template-columns:repeat(3,72px);gap:6px;justify-content:center;margin:10px auto;padding:10px;background:linear-gradient(135deg,#d9c9a8,#b9a37c);border-radius:6px}
+.ncr-cell{width:72px;height:72px;border:0;border-radius:4px;background:rgba(255,236,190,.35);cursor:pointer}
+.ncr-cell.dirt{background:repeating-linear-gradient(45deg,#4a3f33 0 6px,#5e5143 6px 12px)}
+.ncr-cell.dirt.half{opacity:.55}
+.ncr-tales{margin:4px 0 0 18px}
+.ncl-pick{flex-wrap:wrap;gap:6px}
 /* ncjobs.js: work & ranks, the Lodge (new campaign, hidden) */
 .ncj-ranks{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:6px 0 10px}
 .ncj-rank{display:flex;flex-direction:column;gap:3px;padding:8px;border:1px solid var(--line);border-radius:10px;background:rgba(40,30,18,.35)}
@@ -6987,6 +7002,9 @@ body.nc2-corrupt #mapwrap::after{content:"";position:absolute;inset:0;pointer-ev
 <script src="nc_hush.js"></script>
 <script src="nc_hollow.js"></script>
 <script src="nc_bossphases.js"></script>
+<script src="nc_remember.js"></script>
+<script src="nc_ember.js"></script>
+<script src="nc_legend.js"></script>
 <script src="nc_story.js"></script>
 <script src="nc_act1.js"></script>
 <script src="nc_side_act1.js"></script>

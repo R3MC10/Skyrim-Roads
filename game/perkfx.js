@@ -477,6 +477,8 @@ const PFX = (() => {
     if (typeof ENCH !== "undefined" && ENCH.pfxWorn && s.loadouts && s.inv) for (const [k, v, c] of ENCH.pfxWorn(s, f)) if (k === key && ok(s, c, f, x)) fn(v, "ench");
     // [nc-trinkets] worn trinkets (trinkets.js, new campaign only)
     if (typeof TRINKETS !== "undefined" && TRINKETS.pfx && s.loadouts && s.inv) for (const [k, v, c] of TRINKETS.pfx(s, f)) if (k === key && ok(s, c, f, x)) fn(v, "trinket");
+    // [nc-remember] legend-track bonuses (nc_legend.js, new campaign only)
+    if (typeof NCLEGEND !== "undefined" && NCLEGEND.pfx) for (const [k, v, c] of NCLEGEND.pfx(s)) if (k === key && ok(s, c, f, x)) fn(v, "legend");
     // the company longhouse (longhouse.js): forge, library, trophy hall and battle plan lines
     if (typeof LONGHOUSE !== "undefined" && LONGHOUSE.pfx && s.lhId) for (const [k, v, c] of LONGHOUSE.pfx(s, f)) if (k === key && ok(s, c, f, x)) fn(v, "lh");
   }
