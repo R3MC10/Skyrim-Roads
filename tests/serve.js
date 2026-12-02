@@ -42,7 +42,10 @@ const server = http.createServer((req, res) => {
         // …and plays the touch mini-games (the tests press their keys/taps), unless a test asks for Auto/PC with ?mgauto.
         const mg = `if(!/[?&]mgauto/.test(location.search)){const p=JSON.parse(localStorage.getItem("rotn_prefs")||"{}");if(!p.tbGamesCtl){p.tbGamesCtl="phone";localStorage.setItem("rotn_prefs",JSON.stringify(p));}}`;
         const inj = `<script>try{${loc}${mg}${flk}}catch(e){}</script>`;
-        const out = Buffer.from(html.replace(/<head([^>]*)>/i, (m) => m + inj), "utf8");
+        // …and gets the test-only samples (testsamples.js: sample companions, trinkets, the demo scene) that tests use
+        // as fixtures; players never load that file. ?nosamples (or NOSAMPLES=1) shows the page exactly as players get it.
+        const smp = process.env.NOSAMPLES || /[?&]nosamples/.test(req.url) ? "" : '<script src="testsamples.js"></script>';
+        const out = Buffer.from(html.replace(/<head([^>]*)>/i, (m) => m + inj).replace('<script src="compdata.js"></script>', (m) => m + smp), "utf8");
         res.writeHead(200, { "Content-Type": type, "Content-Length": out.length, "Cache-Control": "no-store" });
         res.end(req.method === "HEAD" ? undefined : out);
       });

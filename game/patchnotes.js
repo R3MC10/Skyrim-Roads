@@ -10,6 +10,10 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
+    { id: "b438-testleak", build: 438, date: "4 Dec 2026", title: "Removed test conversations that showed up by mistake", items: [
+      "Removed test conversations that showed up by mistake: the \"Talk to Sample…\" button that stayed on top of the map, and the sample companions behind it, are gone.",
+      "If one of them was travelling with you, they have left your side.",
+    ] },
     { id: "b437-newplayer", build: 437, date: "4 Dec 2026", title: "Polish fixes for new heroes", items: [
       "In Polish, the goal on the map and your level on the hero page are fully in Polish again.",
       "In Polish, the fight log marks Smart AI moves with [SI], like its legend.",
