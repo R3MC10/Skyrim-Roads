@@ -79,8 +79,10 @@ window.__ut = (() => {
     return '?'; };
   const unreachableAfterScroll = () => { const top = topLayer(); if (!top) return [];
     const els = [...top.querySelectorAll('button, [data-act]')].filter((e) => { const s = getComputedStyle(e); const r = e.getBoundingClientRect(); return r.width > 2 && r.height > 2 && s.display !== 'none' && s.visibility !== 'hidden' && !e.disabled && e.getAttribute('aria-disabled') !== 'true' && !e.closest('details:not([open])'); }).slice(0, 80);
+    const lc = document.querySelector('#locs'); const locsOn = !!(lc && lc.querySelector('.ls') && lc.getBoundingClientRect().height > 200 && getComputedStyle(lc).display !== 'none');
     const bad = []; for (const e of els) { let good = false, inView = false, r = null;
       for (const blk of ['center', 'start', 'end', 'nearest']) { e.scrollIntoView({ block: blk }); r = e.getBoundingClientRect(); inView = r.top >= -1 && r.bottom <= innerHeight + 1; if (inView && reachIgn(e)) { good = true; break; } }
+      if (!good && locsOn && !e.closest('#locs') && e.closest('#side')) continue;   // under the town's scene view (it has its own List button)
       if (!good) { const t = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); bad.push(label(e) + ' (covered by ' + (t ? (t.id ? '#' + t.id : (t.getAttribute('class')||'').slice(0, 30) || t.tagName) : 'nothing') + (inView ? '' : ', off-screen') + ')'); } }
     for (const e of document.querySelectorAll('*')) if (e.scrollTop) e.scrollTop = 0; return bad; };
   const canvasHash = () => { const c = [...document.querySelectorAll('#tbf canvas, .sc-over canvas, #scn canvas, canvas')].find((c) => c.width > 50 && c.getBoundingClientRect().width > 50); if (!c) return null;
@@ -305,6 +307,33 @@ async def make_hero(pg, tag):
         await pg.wait_for_timeout(300)
     await ensure_helpers(pg)
 
+async def regressions(pg, cfg, w):
+    """the traps this test found, checked directly"""
+    await to_base(pg)
+    # 1) a long window keeps its Close button on screen (Herbalist's notes: Close used to sit below 100+ rows)
+    await pg.evaluate("window.__ui.go('town')"); await pg.wait_for_timeout(600)
+    opened = await pg.evaluate("(()=>{ const b=document.querySelector('[data-act=gnotes]'); if(!b) return false; b.click(); return true; })()")
+    if opened:
+        await pg.wait_for_timeout(500)
+        vis = await pg.evaluate("(()=>{ const c=document.querySelector('#modal [data-act=close]'); if(!c) return 'no close'; const r=c.getBoundingClientRect(); return r.bottom<=innerHeight+1 && r.top>=0 && (document.elementFromPoint(r.left+r.width/2,r.top+r.height/2)||{}).closest?.('[data-act=close]')===c ? 'ok' : 'off-screen at '+Math.round(r.top); })()")
+        if vis != "ok": trap(cfg, "regress:notes", 0, "Close not in view", vis, [])
+        await pg.evaluate("document.querySelectorAll('#modal').forEach(m=>m.remove())")
+    # 2) the bug button moves off content scrolled under it (Items menu: it sat on the category tabs)
+    await to_base(pg); await pg.evaluate("window.__ui.go('@items')"); await pg.wait_for_timeout(700)
+    await pg.evaluate("(()=>{ for (const e of document.querySelectorAll('#sky, #sky *')) if (e.scrollHeight > e.clientHeight + 20) { e.scrollTop = 40; e.scrollTop = 0; } })()")
+    await pg.wait_for_timeout(2200)
+    over = await pg.evaluate("""(()=>{ const bb=document.getElementById('bugbtn'); if(!bb||!bb.getClientRects().length) return null; const a=bb.getBoundingClientRect();
+      return [...document.querySelectorAll('#sky button, #sky [data-act]')].filter(e=>{const r=e.getBoundingClientRect(); return r.width>2 && r.right>a.left+4 && r.left<a.right-4 && r.bottom>a.top+4 && r.top<a.bottom-4;}).map(e=>(e.innerText||e.dataset.act||'').trim().slice(0,30)); })()""")
+    if over: trap(cfg, "regress:bugbtn", 0, "bug button on a button", ", ".join(over[:4]), [])
+    # 3) PC: the map's "in reach" card stays over the map, clear of Hunt / Sneak and the side panel
+    if w >= 900:
+        await to_base(pg); await pg.evaluate("window.__ui.go('places')"); await pg.wait_for_timeout(2200)
+        bad = await pg.evaluate("""(()=>{ const g=document.querySelector('#gnear'); if(!g||!g.innerHTML.trim()) return null; const a=g.getBoundingClientRect(); const out=[];
+          for (const sel of ['.mapbtns', '#side']) { const e=document.querySelector(sel); if(!e) continue; const r=e.getBoundingClientRect(); if (r.width && r.right>a.left+2 && r.left<a.right-2 && r.bottom>a.top+2 && r.top<a.bottom-2) out.push(sel); } return out; })()""")
+        if bad: await pg.screenshot(path=f"{OUT}/regress_gnear_{cfg}.png"); bad = bad and await pg.evaluate("(()=>{const g=document.querySelector('#gnear'); return g.getAttribute('style')+' '+JSON.stringify(g.getBoundingClientRect())})()")
+        if bad: trap(cfg, "regress:gnear", 0, "map card overlaps", ", ".join(bad), [])
+    await to_base(pg)
+
 async def config(b, ci):
     w, h, nc2 = CONFS[ci]; cfg = f"{w}{'nc' if nc2 else ''}"
     print(f"== config {cfg}", flush=True)
@@ -328,6 +357,8 @@ async def config(b, ci):
     await pg.evaluate(SETUP)
     global SCREENS
     SCREENS = await pg.evaluate("(()=>{try{return MENUS.GROUPS.flatMap(g=>g[3].map(s=>s[0]))}catch(e){return []}})()")
+    try: await regressions(pg, cfg, w)
+    except Exception as e: trap(cfg, "regressions", 0, "test error", str(e).splitlines()[0][:200], [])
     for name, js in starts(nc2):
         if ONLY_START and ONLY_START not in name: continue
         for seed in range(SEEDS):

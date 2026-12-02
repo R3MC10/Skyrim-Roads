@@ -7,6 +7,12 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b429-uitrap": ["Nigdy nie utkniesz na ekranie",
+      "Puściliśmy automatycznego testera, który klika po każdym ekranie jak ciekawski gracz (menu, miasta, walki, lochy, rozmowy, okna) na telefonach i na PC, i sprawdza, czy zawsze da się wrócić.",
+      "Długie okna (jak Notatki zielarza albo Stan krainy) trzymają przycisk Zamknij na widoku, gdy przewijasz.",
+      "Na PC karta „w zasięgu” na mapie (łowisko, rośliny) nie zasłania już przycisków polowania i skradania ani nie wchodzi pod boczny panel.",
+      "Przycisk zgłaszania błędów usuwa się też z drogi, gdy przewiniesz coś pod niego (np. zakładki kategorii w menu Przedmiotów).",
+      "Dymek „chce zamienić słowo” nie zasłania już ostatnich miejsc na liście w mieście: możesz je spod niego wysunąć."],
     "b428-nostuck": ["Przedmioty z zadań zostają przy tobie",
       "Przedmiotów z zadań (jak Złoty Szpon) nie da się już sprzedać, wymienić z innymi graczami ani przez pomyłkę włożyć do skrzyni klanu.",
       "Dodaliśmy duży automatyczny test, który gra na tysiące losowych sposobów, żeby nikt nie utknął w żadnym zadaniu."],
