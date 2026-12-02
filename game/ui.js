@@ -149,7 +149,16 @@
     try { await Promise.race([document.fonts?.ready, new Promise((r) => setTimeout(r, 2500))]); } catch { /* fonts optional */ }
     S = await Store.loadSave();
     if (S) S = G.migrate(S);
-    if (S && typeof NCRELEASE !== "undefined") { const kept = await NCRELEASE.apply(S); if (!kept) { S = null; await Store.wipe(); } }   // [OURS] new-campaign release wipe, OFF until released (ncrelease.js)
+    if (S && typeof NCRELEASE !== "undefined") {   // [OURS] new-campaign release wipe, OFF until released (ncrelease.js)
+      const kept = await NCRELEASE.apply(S);
+      if (!kept) {
+        const old = S;
+        if (await Store.wipe({ archive: true, newId: true })) {   // the server copy is archived, never just deleted; new id → the fresh hero never writes over the old one
+          S = null;
+          if (typeof ACCOUNT !== "undefined" && ACCOUNT.release) ACCOUNT.release(old);   // the old character stays on the account as it is; this device unlinks from it
+        }
+      }
+    }
     if (S && S.tut) delete S.tut;   // the old guided first trip (the opening quest line replaced it, first30.js)
     if (typeof ACCOUNT !== "undefined") ACCOUNT.init({ getSave: () => S, onTitle: () => !!$("#title"), rerender: () => { if ($("#title") && titlePage === "account") renderTitle(); } });   // [OURS] accounts (account.js)
     if (getPref("zoomFar", false)) zoom = 1;
@@ -312,7 +321,7 @@
     if (titlePage === "press") body = `<button class="press" data-t="menu">Tap to begin</button>`;
     else if (titlePage === "menu") {
       const item = (t, label, sub = "", badge = "") => `<button class="mi" data-t="${t}"><span class="lbl">${label}${badge ? `<span class="badge">${badge}</span>` : ""}</span>${sub ? `<small>${esc(sub)}</small>` : ""}</button>`;
-      body = `<nav class="menu" aria-label="Main menu">
+      body = `${typeof WIPENOTICE !== "undefined" ? WIPENOTICE.html() : ""}<nav class="menu" aria-label="Main menu">
         ${S ? item("continue", "Continue", `${S.name} · Level ${S.level} ${NM.race(S.race)} · ${S.location ? NM.place(S.location) : NM.hold(G.holdAt([S.x, S.y]))}`) : ""}
         ${item("new", S ? "New Character" : "Begin")}
         ${typeof ACCOUNT !== "undefined" && ACCOUNT.on() ? item("account", ACCOUNT.signedIn() ? "Account" : "Sign in", ACCOUNT.menuSub()) : ""}
@@ -455,7 +464,9 @@
       ${bkNote ? `<p class="sub" role="status">${esc(bkNote)}</p>` : ""}`;
   }
   /* automatic copies + the copies kept when the new campaign was released (ncrelease.js) */
-  const bkAll = () => BACKUP.autoList().concat(typeof NCRELEASE !== "undefined" ? NCRELEASE.backups().map((b) => ({ ...b, where: typeof I18N !== "undefined" && I18N.lang && I18N.lang() === "pl" ? "sprzed nowej kampanii" : "before the new campaign" })) : []);
+  /* FULL WIPE at the new-campaign release (RELEASE.md): the copies kept at release are an owner-only emergency copy, never listed here,
+     and automatic copies from before the release are hidden too (restoring one would bring an old hero back) */
+  const bkAll = () => BACKUP.autoList().filter((a) => !(typeof NCRELEASE !== "undefined" && NCRELEASE.hidesBackup && NCRELEASE.hidesBackup(a)));
   function restoreHTML() {
     const auto = bkAll();
     return `<p>Paste a backup code below. ${S ? `<b>This replaces ${esc(S.name)} (level ${S.level}) on this phone.</b> Back them up first if you want to keep them.` : ""}</p>
@@ -497,6 +508,10 @@
       try { save = String(code || "").startsWith("RAW.") ? JSON.parse(code.slice(4)) : await BACKUP.read(code); } catch (err) { bkNote = err.message; bkArmed = null; bkRender("restore"); return; }
       if (S && bkArmed !== armKey) { bkArmed = armKey; bkNote = ""; bkRender("restore"); if ($("#rscode") && k === "restore") $("#rscode").value = code; return; }
       if (S) await BACKUP.autoSave(S, true);   // one last copy of the character being replaced
+      if (typeof NCRELEASE !== "undefined" && NCRELEASE.config().wipe && NCRELEASE.isOld(save)) {   // full wipe: a hero from before the new campaign can't come back
+        bkNote = typeof I18N !== "undefined" && I18N.lang && I18N.lang() === "pl" ? "Ta postać jest sprzed nowej kampanii i nie da się jej przywrócić. Wszyscy zaczynają od nowa!" : "That hero is from before the new campaign and can't be restored. Everyone starts fresh!";
+        bkArmed = null; bkRender("restore"); return;
+      }
       save = G.migrate(save); save.id = Store.uid;
       Store.save(save); await Store.flush();
       try { sessionStorage.setItem("rotn_open", "menu"); } catch { /* ignore */ }

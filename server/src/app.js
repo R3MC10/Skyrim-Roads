@@ -110,7 +110,14 @@ function createApp({ store, now = () => Date.now(), origins = null, trustProxy =
 
   const routes = {
     "GET /api/health": async () => ({ ok: true, store: store.kind, time: now() }),
-    "GET /api/version": async () => { try { return await version.get(); } catch (e) { fail(503, "no_version", "Couldn't reach GitHub to see the newest build."); } },
+    "GET /api/version": async () => {
+      /* new-campaign release step (game/ncrelease.js, RELEASE.md): NC_RELEASE="nc2-r1:wipe" turns the wipe on for every
+         phone, "nc2-r1" announces the release without wiping; unset = off. */
+      const rel = String(process.env.NC_RELEASE || "").trim(), m = rel.match(/^([\w.-]+)(?::(wipe))?$/);
+      const ncRelease = m ? { id: m[1], wipe: m[2] === "wipe" } : undefined;
+      try { const v = await version.get(); return ncRelease ? { ...v, ncRelease } : v; }
+      catch (e) { if (ncRelease) return { build: 0, ncRelease }; fail(503, "no_version", "Couldn't reach GitHub to see the newest build."); }
+    },
     "POST /api/register": async (req, b) => {
       if (!registerByIp(ipOf(req))) fail(429, "slow_down", "Too many new accounts from here. Try again later.");
       const { username, password, lc } = checkCreds(b);

@@ -317,11 +317,28 @@ const Store = (() => {
       return true;
     } catch (e) { console.warn(e); return false; }
   }
-  async function wipe() {
-    if (mode === "p2p") { try { localStorage.removeItem(NS + "sk.save"); } catch { /* ignore */ } lastSaveJson = null; localPut("players", uid, { _del: true }); return; }
-    if (mode === "local") { try { localStorage.removeItem(NS + "sk.save"); } catch { /* ignore */ } lastSaveJson = null; return; }
+  /* opts.archive (new-campaign release, ncrelease.js): never lose the server copy — in shared mode it is copied to
+     data/users/<uid>/prerelease first, and nothing is deleted if that copy fails. opts.newId: this device gets a new
+     character id, so a fresh hero never writes over the old one anywhere (account, party cards). */
+  async function wipe(opts = {}) {
+    if (mode === "p2p") { try { localStorage.removeItem(NS + "sk.save"); } catch { /* ignore */ } lastSaveJson = null; localPut("players", uid, { _del: true }); if (opts.newId) newIdentity(); return true; }
+    if (mode === "local") { try { localStorage.removeItem(NS + "sk.save"); } catch { /* ignore */ } lastSaveJson = null; if (opts.newId) newIdentity(); return true; }
+    if (opts.archive) {
+      try {
+        const snap = await db.doc(`data/users/${uid}/save`).get();
+        if (snap.exists) await db.doc(`data/users/${uid}/prerelease`).set({ ...snap.data(), archivedAt: Date.now() });
+      } catch (e) { console.warn("release archive failed, nothing deleted", e); return false; }
+    }
     try { await db.doc(`data/users/${uid}/save`).delete(); await db.doc(`players/${uid}`).delete(); } catch (e) { console.warn(e); }
     lastSaveJson = null; lastPubJson = null;
+    return true;
+  }
+  /* local/p2p: a new character id for this device (the shared mode id is the signed-in user and can't change) */
+  function newIdentity() {
+    if (mode === "shared") return uid;
+    uid = "local-" + Math.random().toString(36).slice(2, 10);
+    ls.set("sk.uid", uid);
+    return uid;
   }
   /* Small shared collections for multiplayer: attacks, parties, chests, news. Local mode keeps them in memory (you're alone anyway). */
   const mem = {}, memL = {};
@@ -364,7 +381,7 @@ const Store = (() => {
       return { before: cur, after: nx };
     } catch (e) { console.warn(e); return null; }
   }
-  return { flush: () => saving || Promise.resolve(), init, loadSave, save, publish, watchPlayers, watchBags, addBag, takeBag, wipe, watch, put, remove, change,
+  return { flush: () => saving || Promise.resolve(), init, loadSave, save, publish, watchPlayers, watchBags, addBag, takeBag, wipe, newIdentity, watch, put, remove, change,
     joinWorld: (code) => joinWorld(String(code).toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 12) || newCode()),
     onStatus: (f) => { statusL.push(f); f({ status: p2pStatus, peers: onlineCount(), code: worldCode }); },
     get online() { return mode === "shared" || mode === "p2p"; }, get worldCode() { return worldCode; }, get peers() { return onlineCount(); }, get direct() { return Math.min(online.size, net?.direct?.() ?? online.size); }, get relayed() { return fb?.open?.() || 0; }, get desyncs() { return desyncs; }, syncNow: sumTick, get mode() { return mode; }, get uid() { return uid; }, get writable() { return writable; } };

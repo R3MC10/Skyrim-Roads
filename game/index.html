@@ -6417,12 +6417,19 @@ body:has(#modal) .ncside,body:has(#dlg2) .ncside,body:has(#scene) .ncside,body:h
 /* [nc-final] title Restore list: title buttons are full width, which squeezed each backup's name/date to nothing */
 #title .list .item .t{flex:1;min-width:0}
 #title .list .item .btn{width:auto;flex:none;min-width:88px}
+
+/* wipenotice.js: heads-up before the new campaign (title main menu) */
+.title .wipenote{margin:0 auto 12px;max-width:420px;padding:10px 14px 12px;border:1px solid rgba(214,190,130,.55);background:rgba(16,13,9,.82);border-radius:4px;text-align:center;box-shadow:0 0 18px rgba(0,0,0,.6)}
+.title .wipenote b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:20px;color:#f1d58a;letter-spacing:.03em}
+.title .wipenote p{margin:6px 0 10px;color:#e8e0cc;font-size:15px;line-height:1.35}
+.title .wipenote .btn{min-height:44px;min-width:120px}
 </style>
 <script src="gameicons.js"></script>
 <script src="vrand.js"></script>
 <script src="arttodo.js"></script>
 <script src="campaign2.js"></script>
 <script src="ncrelease.js"></script>
+<script src="wipenotice.js"></script>
 <script src="pausemenu.js"></script>
 <script src="bugreport.js"></script>
 <script src="bugbtn.js"></script>

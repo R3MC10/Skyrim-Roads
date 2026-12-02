@@ -3,6 +3,10 @@
    one-time "What's new" popup keys on. */
 const PATCHNOTES = (() => {
   const LIST = [
+    { id: "b427-bigupdate", build: 427, date: "3 Dec 2026", title: "Heads-up: big update on Friday", items: [
+      "On Friday 4 December in the evening a brand-new campaign arrives. All characters will start fresh then, so enjoy your hero until Friday!",
+      "A note on the main menu reminds you each day until then. Tap \"Got it\" to hide it for the day.",
+    ] },
     { id: "b426-plmonths", build: 426, date: "2 Dec 2026", title: "Polish dates", items: [
       "In Polish, dates now use Polish month names, like \"13 Gwiazdy Porannej\" instead of \"13 Morning Star\": in the top bar, on place screens, in the menu and on Arena seasons.",
     ] },

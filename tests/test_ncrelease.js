@@ -23,6 +23,7 @@ const hero = () => ({ id: "u1", name: "Ragna", race: "Nord", level: 23, skills: 
   ok(R.config().wipe === false, "release wipe is OFF by default");
   let S = hero(); ok((await R.apply(S)) === S, "off: the old character is kept");
   R.stamp(S); ok(!S.nc2rel, "off: saves are not stamped");
+  ok(!R.hidesBackup({ t: 1, name: "x" }), "off: no backup is hidden");
   ok(R.backups().length === 0, "off: no backup made");
 
   // 2) on (as the server would turn it on): old save → backed up, start fresh, undo gives it back
@@ -35,13 +36,17 @@ const hero = () => ({ id: "u1", name: "Ragna", race: "Nord", level: 23, skills: 
   ok(R.isOld(S), "a save without the release stamp is old");
   ok((await R.apply(S)) === null, "on: old character → start fresh");
   ok(R.backups().length === 1 && R.backup().name === "Ragna", "on: a release backup was kept first");
-  ok(BACKUP.autoList().length === 1, "on: also kept in the 3 automatic copies");
+  ok(BACKUP.autoList().length === 0, "full wipe: the release copy is NOT in the player's automatic copies (owner-only)");
+  ok(R.releasedAt() > 0, "the release time is remembered on this device");
+  ok(R.hidesBackup({ t: R.releasedAt() - 1000, name: "Ragna" }), "automatic copies from before the release are hidden from the player");
+  ok(!R.hidesBackup({ t: Date.now() + 1000, name: "Eir" }), "copies of the new hero after the release stay visible");
   const back = await R.undo();
   ok(back && JSON.stringify(back) === before, "undo gives the exact old character back");
   const nw = { id: "u1", name: "Eir", race: "Imperial", level: 1, skills: {} };
   R.stamp(nw); ok(nw.nc2rel === "nc2-r1", "a new character made after the release is stamped");
   ok((await R.apply(nw)) === nw, "a stamped character is never wiped");
-  R.stamp(back); ok((await R.apply(back)) === back, "a restored old character (saved after the release) stays");
+  ok(R.isOld(back), "full wipe: an old hero is still old (ui.js refuses to restore it for players)");
+  R.keep(back); ok(!R.isOld(back) && (await R.apply(back)) === back, "owner path: NCRELEASE.keep(save) makes the wipe leave it alone");
 
   // 3) on, but the old save was loaded before apply: stamping must not happen until apply ran
   st = fakeStorage(); R = fresh(st, { id: "nc2-r2", wipe: true });

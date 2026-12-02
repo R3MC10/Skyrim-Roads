@@ -8,7 +8,18 @@
        pasting the code in Settings → Backups. Nothing is ever deleted without a backup first.
    How it gets turned on later (any one): the server's GET /api/version answering { ncRelease: { id, wipe: true } }
    (read by NCRELEASE.fromServer), window.ROTN_RELEASE = { id, wipe: true } in a build, or NCRELEASE.config(...) in tests.
-   Characters made after the release carry S.nc2rel = <id> (stamped on every save while wipe is on), so they are never wiped. */
+   Characters made after the release carry S.nc2rel = <id> (stamped on every save while wipe is on), so they are never wiped.
+   ACCOUNT-SAFE (nc-wipe): the wipe never deletes anything on the server.
+     - ui.js boot: after a wipe, this device gets a NEW character id and its account link is cleared (Store.newIdentity,
+       ACCOUNT.release), so the fresh hero becomes a new account character and the old one stays on the account untouched.
+     - account.js play()/usecloud: an old character coming from the account is shelved (incoming) instead of loaded:
+       it goes into this device's release backups (Settings → Restore → "before the new campaign") and stays on the account.
+     - FULL WIPE (Remigiusz, release Fri 4 Dec 2026): players can NOT restore an old hero. The release copies are an
+       owner-only emergency copy: never in the player's Restore list (hidesBackup also hides automatic copies taken before
+       the release), and ui.js refuses to restore any old hero. Owner path: NCRELEASE.undo() in the console gives the
+       save back; NCRELEASE.keep(save) marks it so the wipe leaves it alone (see RELEASE.md). The account copy stays too.
+     - Store.wipe({ archive: true }) in shared mode copies the server save to data/users/<uid>/prerelease before deleting,
+       and doesn't delete at all if that copy fails. */
 const NCRELEASE = (() => {
   let cfg = { id: "nc2-r1", wipe: false };
   try { if (typeof window !== "undefined" && window.ROTN_RELEASE && typeof window.ROTN_RELEASE === "object") cfg = Object.assign({}, cfg, window.ROTN_RELEASE); } catch (e) { /* no window */ }
@@ -18,28 +29,45 @@ const NCRELEASE = (() => {
   const keyOf = () => "rotn_prerelease_" + cfg.id;
   function config(o) { if (o && typeof o === "object") cfg = Object.assign({}, cfg, o); return Object.assign({}, cfg); }
   /* the server can switch it on without an app update; call with the /api/version reply */
-  function fromServer(reply) { try { const r = reply && reply.ncRelease; if (r && r.id) { config({ id: String(r.id), wipe: !!r.wipe }); if (ls()) ls().setItem(CFG_KEY, JSON.stringify({ id: cfg.id, wipe: cfg.wipe })); } } catch (e) { /* ignore */ } return config(); }
-  const isOld = (S) => !!(S && typeof S === "object" && S.nc2rel !== cfg.id);
+  function fromServer(reply) { try { const r = reply && reply.ncRelease; if (r && r.id) { config({ id: String(r.id), wipe: !!r.wipe }); if (ls()) ls().setItem(CFG_KEY, JSON.stringify({ id: cfg.id, wipe: cfg.wipe })); markAt(); } } catch (e) { /* ignore */ } return config(); }
+  const isOld = (S) => !!(S && typeof S === "object" && S.nc2rel !== cfg.id && S.nc2keep !== cfg.id);
+  /* the player chose this old character on purpose (restored a backup): never wipe it */
+  function keep(S) { if (S && typeof S === "object") S.nc2keep = cfg.id; return S; }
   /* every save written while the release is on belongs to the new campaign */
   let armed = false;   // only saves written after apply() ran this start count as new (the old one may still be loaded)
   function stamp(S) { if (cfg.wipe && armed && S && typeof S === "object" && !S.nc2rel) S.nc2rel = cfg.id; return S; }
   /* run once at start, after the save is loaded and migrated: returns the save to play (or null = start fresh) */
+  /* put a copy of S into this device's release backups; true only when it really stuck */
+  async function shelve(S, from) {
+    const store = ls(); if (!store || !S) return false;
+    let code = null;
+    try { if (typeof BACKUP !== "undefined") code = await BACKUP.make(S); } catch (e) { code = null; }   // not in the automatic copies: players can't restore it (full wipe)
+    if (!code) code = "RAW." + JSON.stringify(S);   // no compression available: keep the plain save
+    try {
+      const list = backups();
+      if (!list.some((b) => b.code === code)) list.push({ t: Date.now(), name: S.name, level: S.level, code, from: from || "device" });
+      store.setItem(keyOf(), JSON.stringify(list));
+      return backups().some((b) => b.code === code);
+    } catch (e) { return false; }
+  }
+  /* when this device first learned the release was on: automatic copies older than that are from before it */
+  const AT_KEY = "rotn_nc2rel_at";
+  function markAt() { try { const st = ls(); if (cfg.wipe && st && !st.getItem(AT_KEY)) st.setItem(AT_KEY, String(Date.now())); } catch (e) { /* ignore */ } }
+  function releasedAt() { try { const v = ls() && ls().getItem(AT_KEY); return v ? +v : 0; } catch (e) { return 0; } }
+  /* an automatic backup the player must not see: taken before the release, while the release is on */
+  function hidesBackup(a) { if (!cfg.wipe) return false; const at = releasedAt(); return !at || !a || !(a.t >= at); }
   async function apply(S) {
     if (!cfg.wipe) return S;
+    markAt();
     if (!isOld(S)) { armed = true; return S; }
-    const store = ls();
-    let code = null;
-    try { if (typeof BACKUP !== "undefined") { code = await BACKUP.make(S); await BACKUP.autoSave(S, true); } } catch (e) { code = null; }
-    if (!code) code = "RAW." + JSON.stringify(S);   // no compression available: keep the plain save
-    const entry = { t: Date.now(), name: S.name, level: S.level, code };
-    try {
-      if (!store) return S;
-      const list = backups(); list.push(entry);
-      store.setItem(keyOf(), JSON.stringify(list));
-      if (!backups().some((b) => b.code === code)) return S;   // the backup didn't stick → never wipe
-    } catch (e) { return S; }
+    if (!(await shelve(S, "device"))) return S;   // the backup didn't stick → never wipe
     armed = true;
     return null;
+  }
+  /* a character arriving from the account/cloud while the release is on: true = it was old and is shelved, don't load it */
+  async function incoming(data) {
+    if (!cfg.wipe || !isOld(data)) return false;
+    return await shelve(data, "account");
   }
   /* the backup taken at release on this device: { t, name, level, code } or null */
   function backups() { try { const v = ls() && ls().getItem(keyOf()); const a = v ? JSON.parse(v) : []; return Array.isArray(a) ? a : [a]; } catch (e) { return []; } }
@@ -51,6 +79,6 @@ const NCRELEASE = (() => {
     if (typeof BACKUP !== "undefined") return BACKUP.read(b.code);
     return null;
   }
-  return { config, fromServer, stamp, apply, backup, backups, undo, isOld };
+  return { config, fromServer, stamp, apply, incoming, shelve, keep, backup, backups, undo, isOld, hidesBackup, releasedAt };
 })();
 if (typeof module !== "undefined") module.exports = NCRELEASE;
