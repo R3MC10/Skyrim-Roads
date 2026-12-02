@@ -42,7 +42,7 @@
   /* the reveal line is built from the old English key: make the English read right too */
   try {
     if (typeof INTRO !== "undefined" && typeof document !== "undefined") {
-      const fix = () => { const q = document.querySelector("#ixreveal .ixr-q"); if (q && /about the dragon/.test(q.textContent)) q.textContent = REVEAL[0]; };
+      const fix = () => { const q = document.querySelector("#ixreveal .ixr-q"); if (q && /dragon|smok/i.test(q.textContent)) q.textContent = REVEAL[typeof I18N !== "undefined" && I18N.lang && I18N.lang() === "pl" ? 1 : 0]; };
       new MutationObserver(() => { if (document.getElementById("ixreveal")) fix(); }).observe(document.body || document.documentElement, { childList: true });
     }
   } catch (e) { /* fine */ }

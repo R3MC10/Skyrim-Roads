@@ -10,6 +10,8 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     "Snow: frost spells 10% stronger. Cold without warm clothes.": "Śnieg: zaklęcia mrozu silniejsze o 10%. Bez ciepłych ubrań jest zimno.",
     "Blizzard: frost 20% stronger, fire weaker, arrows fly wild. Without warm clothes you start with less stamina and travel slower.": "Zamieć: mróz silniejszy o 20%, ogień słabszy, strzały latają na oślep. Bez ciepłych ubrań zaczynasz z mniejszą wytrzymałością i podróżujesz wolniej.",
     "Ash storm: fire burns 10% hotter, arrows miss more, and the ash saps stamina unless you're covered up.": "Burza popiołu: ogień pali o 10% mocniej, strzały częściej chybiają, a popiół wysysa wytrzymałość, jeśli nie masz czym się okryć.",
+    "Jarl's Ear": "Ucho jarla", "You reached level 2.": "Masz poziom 2.",
+    "Choose what grows, then spend your perk point on a skill you use.": "Wybierz, co rośnie, a potem wydaj punkt atutu na umiejętność, której używasz.",
     Fog: "Mgła", Rain: "Deszcz", Thunderstorm: "Burza", Snow: "Śnieg", Blizzard: "Zamieć", "Ash storm": "Burza popiołu", Clear: "Pogodnie", Cloudy: "Pochmurno",
   };
   for (const [k, v] of Object.entries(W)) if (!(k in I18N_EXTRA.words)) I18N_EXTRA.words[k] = v;
