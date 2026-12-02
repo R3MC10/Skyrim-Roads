@@ -30,7 +30,7 @@ const SURV = (() => {
   };
   // how filling food is: [food, drink]; anything else from the larder gets the slot default
   const NUTRI = {
-    food_bread: [22, 0], food_dried_meat: [26, -4], food_mead: [6, 30], water_skin: [0, 45],
+    food_bread: [25, 0], food_dried_meat: [30, -4], food_mead: [6, 30], water_skin: [0, 45],
     food_potato: [8, 0], food_leek: [6, 2], food_cabbage: [8, 3], food_carrot: [6, 2], food_tomato: [6, 4], food_salt: [0, -3],
     food_horker: [14, 0], food_venison: [14, 0],
     fish_salmon: [10, 0], fish_perch: [10, 0], fish_betty: [8, 0], fish_histcarp: [10, 0], fish_spadetail: [10, 0], fish_longfin: [12, 0],
@@ -397,6 +397,17 @@ const SURV = (() => {
       TOWNS.eat = used(e0, "ingredient"); TOWNS.drink = used(d0, "potion");
       TOWNS.svHooked = true;
     }
+    // food and drink say how filling they are in shops and the pack
+    if (typeof G !== "undefined" && G.itemStats && !G.itemStats.svWrapped) {
+      const is0 = G.itemStats;
+      G.itemStats = (item) => {
+        const out = is0(item), it = D.ITEMS[item];
+        if (out || !it || it.slot !== "food" || item === "fishing_rod") return out;
+        const [f, d] = nutrition(item);
+        return f > 0 && d > 0 ? `Food +${f} · Drink +${d}` : d > 0 ? `Drink +${d}` : f > 0 ? `Food +${f}` : "";
+      };
+      G.itemStats.svWrapped = true;
+    }
     if (typeof PARTY !== "undefined" && PARTY.cardBits && !PARTY.cardBits.svWrapped) {
       const cb0 = PARTY.cardBits;
       PARTY.cardBits = (s, party, ...rest) => ({ ...cb0(s, party, ...rest), ...cardBits(s) });
@@ -427,7 +438,7 @@ const SURV = (() => {
     const lines = { food: "You're getting hungry. Eat something (tap the meters).", drink: "You're thirsty. Drink some water (tap the meters).", rest: "You're tired. Sleep at an inn, at home or at a camp." };
     for (const k of ["drink", "food", "rest"]) {
       const low = v[k] < 40;
-      if (low && !v.told[k]) { v.told[k] = 1; return lines[k]; }
+      if (low && !v.told[k] && !(t - (v.tw || 0) < 45 * 60)) { v.told[k] = 1; v.tw = t; return lines[k]; }   // at most one heads-up every 45 minutes
       if (!low && v[k] >= 50) v.told[k] = 0;
     }
     return "";

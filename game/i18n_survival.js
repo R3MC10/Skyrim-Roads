@@ -118,6 +118,7 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
       "W drużynie obozy i posiłki przy ognisku są wspólne. Każda rasa radzi sobie po swojemu (Nordowie z zimnem, Mroczne elfy z upałem), a pięć nowych atutów pomaga w drodze.",
   });
   const P = [
+    ["Food +{a} · Drink +{b}", "Jedzenie +{a} · Picie +{b}"], ["Food +{a}", "Jedzenie +{a}"], ["Drink +{b}", "Picie +{b}"],
     ["You eat the {item}.", "Zjadasz: {item}."], ["You drink the {item}.", "Wypijasz: {item}."],
     ["A hot meal costs {n} gold.", "Ciepły posiłek kosztuje {n} {n:pl:sztukę złota|sztuki złota|sztuk złota}."],
     ["Hot meal ({n} gold)", "Ciepły posiłek ({n} zł.)"],
