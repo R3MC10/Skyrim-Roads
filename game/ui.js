@@ -614,7 +614,8 @@
   }
 
   // ------------------------------------------------------------ main screen
-  if (typeof DIALOGUE2 !== "undefined") DIALOGUE2.hooks({ save: () => persist(), state: () => S, party: () => party });   // [nc-comps] new-campaign talks (hidden)
+  if (typeof DIALOGUE2 !== "undefined") DIALOGUE2.hooks({ save: () => persist(), state: () => S, party: () => party });
+  if (typeof NCSTORY !== "undefined") NCSTORY.hooks({ toast: (x) => toast(x), persist: () => persist(true), render: () => renderPanel(true) });   // [nc-act1] new-campaign story (hidden)   // [nc-comps] new-campaign talks (hidden)
   window.__dbg = { save: () => S, fightResult: (r) => showFightResult(r), view: () => view, openEvent: (n) => openEvent(n), openEncounter: (n) => openEncounter(n), tally: (k, n) => tally(k, n), message: (t, x, b) => showMessage(t, x, b), toast: (t) => toast(t), publish: () => publishCard(), others: () => others, party: () => party, pp: () => ppUI, coopRuns: () => coopUI?.runs || [], setView: (z, cn) => { zoom = z; if (cn) center = cn; follow = false; kickMap(); } };   // for testing in the browser console
   /* phone back button: close what's on top, step back to the map, and only then leave the app */
   /* opts.esc: the PC's Esc key (desktop.js). It walks the same steps, except that the compass isn't "home" on a PC and
@@ -799,6 +800,7 @@
     if (typeof ONBOARD !== "undefined") ONBOARD.mount({ S: () => S, persist, toast, renderPanel, click: onPanelClick, party: () => party, invites: () => invites });   // first-time tips (onboard.js)
     if (typeof WORLDEV !== "undefined") WORLDEV.mount({ S: () => S, persist, toast, showFightResult, showMessage, openModal, closeModal, postNews, click: onPanelClick });   // world events (worldevents.js)
     if (typeof GATES !== "undefined") GATES.mount({ S: () => S, persist, toast, showMessage, openModal, closeModal, postNews, click: onPanelClick, party: () => party, enterDungeon: () => { selected = null; renderPicked(); dunNote = null; persist(true); renderDungeon(); } });   // demon gates (nc_gates.js; new campaign, hidden behind CAMPAIGN2)
+    if (typeof NCREM !== "undefined") NCREM.mount({ S: () => S, persist, toast, showMessage, openModal, closeModal });   // the Remembering + legend picks (nc_remember.js, nc_legend.js; new campaign, hidden)
     if (typeof SIDEUI !== "undefined") SIDEUI.mount({ S: () => S, persist, toast, showMessage, openModal, closeModal, render: () => renderPanel(true), party: () => party, click: onPanelClick });   // pick a side: letters, recruiters, the Faction tab (sideui.js)
     if (typeof AFFL !== "undefined") AFFL.mount({ S: () => S, party: () => party, cardOf });   // afflictions: party mates (afflictions.js)
     if (typeof DWEMER !== "undefined") DWEMER.mount({ S: () => S, persist, toast, showMessage, renderPanel });   // the lexicon and valve puzzles (dwemer.js)
@@ -2094,8 +2096,10 @@
     if (S.werewolf) out.push({ id: "power:beast", cat: "powers", name: "Beast Form", cost: null, sub: CURSE.beastReady(S) ? "Ready" : "Used today" });
     if (S.vampire && CURSE.lordReady) out.push({ id: "power:lord", cat: "powers", name: "Vampire Lord", cost: null, sub: CURSE.lordReady(S) ? "Ready" : "Used today" });
     if (POWERS.stoneHasPower(S)) out.push({ id: "power:stone", cat: "powers", name: POWERS.STONES[S.stone][0], cost: null, sub: POWERS.powerReady(S, "stone") ? "Ready" : "Used today" });
-    for (const [id, [name, words]] of Object.entries(POWERS.SHOUTS)) if (words.some((w) => POWERS.known(S, w))) out.push({ id: `shout:${id}`, cat: "shouts", name, cost: null, sub: words.map((w) => POWERS.known(S, w) ? (POWERS.unlocked(S, w) ? w : w + "") : "···").join(" ") });
-    if (sky.cat === "shouts") {   // the shouts still out there, with where to look (shouts2.js), and your dragon souls
+    const ncRet = typeof NCEMBER !== "undefined" && NCEMBER.retired(S);   // [nc-remember] new campaign: shouts retired, Ember powers listed instead
+    if (ncRet) for (const id of NCEMBER.list(S)) out.push({ id: `ember:${id}`, cat: "powers", name: NCEMBER.describe(`ember:${id}`).split(":")[0], cost: null, sub: "Ember · once a fight" });
+    if (!ncRet) for (const [id, [name, words]] of Object.entries(POWERS.SHOUTS)) if (words.some((w) => POWERS.known(S, w))) out.push({ id: `shout:${id}`, cat: "shouts", name, cost: null, sub: words.map((w) => POWERS.known(S, w) ? (POWERS.unlocked(S, w) ? w : w + "") : "···").join(" ") });
+    if (sky.cat === "shouts" && !ncRet) {   // the shouts still out there, with where to look (shouts2.js), and your dragon souls
       out.unshift({ id: "fx:souls", cat: "shouts", name: `Dragon souls: ${S.souls || 0}`, cost: null, sub: `Words known ${(S.words || []).length} · unlocked ${(S.unlocked || []).length}` });
       for (const [id, [name]] of Object.entries(POWERS.SHOUTS)) if (!POWERS.SHOUTS[id][1].some((w) => POWERS.known(S, w)) && id !== "bend_will") out.push({ id: `shout:${id}`, cat: "shouts", name: `${name} · not learned`, cost: null, sub: "··· ··· ···" });
     }
@@ -2335,7 +2339,7 @@
     SOUND.fx(/off|run/.test(r.text) ? "click" : "coin");
     showMessage(id === "thieves" ? "Thieves Guild" : "Dark Brotherhood", text);
   }
-  function questTalk(id) { tbCall(() => QUESTS.talk(S, id), (r) => questDone(id, r)); }
+  function questTalk(id) { if (typeof NCSTORY !== "undefined" && NCSTORY.talk(S, id)) return; tbCall(() => QUESTS.talk(S, id), (r) => questDone(id, r)); }   // [nc-act1] a story talk opens the conversation (nc_story.js)
   function questDone(id, r) {
     if (r.bag) Store.addBag(r.bag);
     persist(true); renderPanel(true);
@@ -3605,10 +3609,10 @@
   }
   /* [menus] what a town offers (its sections and their names): the Area screen and the Menu hub (menuhub.js) both read it */
   function townSectionsAt(l, types = l ? G.shopTypes(l) : []) {
-    return [...types.filter((x) => x !== "stables"), ...(TOWNS.INNS[l] ? ["inn"] : []), ...(TOWNS.TRAINERS[l] ? ["train"] : []), "alchemy", ...(types.includes("blacksmith") || HALLS.hasForge(S, l) || (typeof HSROOMS !== "undefined" && HSROOMS.station(S, "forge")) ? ["forge"] : []), "jobs", "streets", ...(TOWNS.followersHere(S).length || l === "Whiterun" ? ["hire"] : []), ...(TOWNS.carriageFrom(l) ? ["carriage"] : []), ...(TOWNS.HOMES[l] ? ["home", "homes", "market"] : []), ...(SMITH.MINES[l] ? ["mine"] : []), ...(l === SPELLCRAFT.TOWN ? ["craft"] : []), ...(CARAVANS.stopsAt(l) ? ["caravans"] : []), ...(l === HALL.TOWN ? ["hall"] : []), ...(HALLS.plotHere(l) || hallDocs.some((d) => d.town === l) || S.hall?.town === l ? ["halls"] : []), "notice", ...(TOWNS.INNS[l] ? ["cook"] : []), ...(l === ARENA.TOWN ? ["arena"] : []), ...(COOK.waterNear(WORLD.places[l]) ? ["fish"] : []), ...(ENCH.hasEnchanter(l) || (typeof HSROOMS !== "undefined" && HSROOMS.station(S, "enchanter")) ? ["enchanter"] : []), ...(types.includes("stables") ? ["stables"] : []), ...(typeof SOL !== "undefined" ? SOL.sections(l) : []), ...(typeof HOMESTEAD !== "undefined" ? HOMESTEAD.sections(l) : []), ...(typeof LEGHUNT !== "undefined" ? LEGHUNT.sections(l) : []), ...(typeof HEISTS !== "undefined" ? HEISTS.sections(l) : []),...(typeof HUNTGAME !== "undefined" ? HUNTGAME.sections(l) : []), ...(typeof TOURNEYUI !== "undefined" ? TOURNEYUI.sections(l) : []), ...(typeof PERKRESET !== "undefined" ? PERKRESET.sections(l) : [])].filter((x) => typeof UNLOCKS === "undefined" || UNLOCKS.section(S, x));   // unlocks.js: services open as you level
+    return [...types.filter((x) => x !== "stables"), ...(TOWNS.INNS[l] ? ["inn"] : []), ...(TOWNS.TRAINERS[l] ? ["train"] : []), "alchemy", ...(types.includes("blacksmith") || HALLS.hasForge(S, l) || (typeof HSROOMS !== "undefined" && HSROOMS.station(S, "forge")) ? ["forge"] : []), "jobs", "streets", ...(TOWNS.followersHere(S).length || l === "Whiterun" ? ["hire"] : []), ...(TOWNS.carriageFrom(l) ? ["carriage"] : []), ...(TOWNS.HOMES[l] ? ["home", "homes", "market"] : []), ...(SMITH.MINES[l] ? ["mine"] : []), ...(l === SPELLCRAFT.TOWN ? ["craft"] : []), ...(CARAVANS.stopsAt(l) ? ["caravans"] : []), ...(l === HALL.TOWN ? ["hall"] : []), ...(HALLS.plotHere(l) || hallDocs.some((d) => d.town === l) || S.hall?.town === l ? ["halls"] : []), "notice", ...(TOWNS.INNS[l] ? ["cook"] : []), ...(l === ARENA.TOWN ? ["arena"] : []), ...(COOK.waterNear(WORLD.places[l]) ? ["fish"] : []), ...(ENCH.hasEnchanter(l) || (typeof HSROOMS !== "undefined" && HSROOMS.station(S, "enchanter")) ? ["enchanter"] : []), ...(types.includes("stables") ? ["stables"] : []), ...(typeof SOL !== "undefined" ? SOL.sections(l) : []), ...(typeof HOMESTEAD !== "undefined" ? HOMESTEAD.sections(l) : []), ...(typeof LEGHUNT !== "undefined" ? LEGHUNT.sections(l) : []), ...(typeof NCJOBS !== "undefined" ? NCJOBS.sections(S, l) : []), ...(typeof HEISTS !== "undefined" ? HEISTS.sections(l) : []),...(typeof HUNTGAME !== "undefined" ? HUNTGAME.sections(l) : []), ...(typeof TOURNEYUI !== "undefined" ? TOURNEYUI.sections(l) : []), ...(typeof PERKRESET !== "undefined" ? PERKRESET.sections(l) : [])].filter((x) => typeof UNLOCKS === "undefined" || UNLOCKS.section(S, x));   // unlocks.js: services open as you level
   }
   function townNamesAt(l) {
-    return { general: "General goods", blacksmith: "Blacksmith", wizard: "Court wizard", stables: "Stables", fence: "Ragged Flagon (fence)", inn: TOWNS.INNS[l] || "Inn", train: "Trainers", alchemy: "Alchemy lab", forge: "Forge", jobs: "Jobs", streets: "Streets", hire: l === "Whiterun" ? "Dragonsreach & hirelings" : "Hirelings", hall: "⚑ Hall of the North", halls: "\uE119 Halls & shops", notice: "\uE103 Jarl's bounty", homes: "\uE11C Neighbours", market: "\uE133 Market stalls", mine: "\uE12A Mine", craft: "\uE10A Spell crafting", caravans: "\uE13B Caravans", cook: "\uE148 Cooking pot", arena: "\uE101 The Arena", fish: "\uE146 Fishing", hunt: "\uE10C Hunting grounds", carriage: "Carriage", enchanter: "Arcane enchanter", home: TOWNS.home(S, l) ? `\uE11D ${TOWNS.HOMES[l]?.[0]}` : `Buy ${TOWNS.HOMES[l]?.[0]}`, ...(typeof SOL !== "undefined" ? SOL.NAMES : {}), ...(typeof NCRLIFE !== "undefined" ? NCRLIFE.names(l) : {}), ...(typeof HOMESTEAD !== "undefined" ? HOMESTEAD.names(S, l) : {}), ...(typeof TOURNEYUI !== "undefined" ? TOURNEYUI.names(S, l) : {}), ...(typeof LEGHUNT !== "undefined" ? LEGHUNT.names() : {}), ...(typeof HEISTS !== "undefined" ? HEISTS.names() : {}), ...(typeof PERKRESET !== "undefined" ? PERKRESET.names() : {}) };
+    return { general: "General goods", blacksmith: "Blacksmith", wizard: "Court wizard", stables: "Stables", fence: "Ragged Flagon (fence)", inn: TOWNS.INNS[l] || "Inn", train: "Trainers", alchemy: "Alchemy lab", forge: "Forge", jobs: "Jobs", streets: "Streets", hire: l === "Whiterun" ? "Dragonsreach & hirelings" : "Hirelings", hall: "⚑ Hall of the North", halls: "\uE119 Halls & shops", notice: "\uE103 Jarl's bounty", homes: "\uE11C Neighbours", market: "\uE133 Market stalls", mine: "\uE12A Mine", craft: "\uE10A Spell crafting", caravans: "\uE13B Caravans", cook: "\uE148 Cooking pot", arena: "\uE101 The Arena", fish: "\uE146 Fishing", hunt: "\uE10C Hunting grounds", carriage: "Carriage", enchanter: "Arcane enchanter", home: TOWNS.home(S, l) ? `\uE11D ${TOWNS.HOMES[l]?.[0]}` : `Buy ${TOWNS.HOMES[l]?.[0]}`, ...(typeof SOL !== "undefined" ? SOL.NAMES : {}), ...(typeof NCRLIFE !== "undefined" ? NCRLIFE.names(l) : {}), ...(typeof HOMESTEAD !== "undefined" ? HOMESTEAD.names(S, l) : {}), ...(typeof TOURNEYUI !== "undefined" ? TOURNEYUI.names(S, l) : {}), ...(typeof LEGHUNT !== "undefined" ? LEGHUNT.names() : {}), ...(typeof NCJOBS !== "undefined" ? NCJOBS.names() : {}), ...(typeof HEISTS !== "undefined" ? HEISTS.names() : {}), ...(typeof PERKRESET !== "undefined" ? PERKRESET.names() : {}) };
   }
   function panelTown() {
     const l = S.location, types = l ? G.shopTypes(l) : [];
@@ -3785,6 +3789,8 @@
           : CQ ? CQ.enchMissing(blanks.length, known.length, gems.length) : `<p class="sub">You need an unenchanted weapon, armor, ring or amulet, a known effect, and a filled soul gem (court wizards sell them).</p>`}`;
     } else if ((townShop === "festival" || townShop === "pit") && typeof TOURNEYUI !== "undefined") {
       ({ note, body } = TOURNEYUI.townHTML(S, townShop, l));
+    } else if ((townShop === "ncjobs" || townShop === "nclodge") && typeof NCJOBS !== "undefined") {
+      ({ note, body } = NCJOBS.townHTML(S, townShop, esc));   // new campaign: jobs, ranks and the Lodge (ncjobs.js, hidden)
     } else if (townShop === "hunts" && typeof LEGHUNT !== "undefined") {
       ({ note, body } = LEGHUNT.townHTML(S, esc));
     } else if (townShop === "heist" && typeof HEISTS !== "undefined") {
@@ -3986,7 +3992,7 @@
       body += `<p class="sub" style="margin-top:8px">☆ Track a quest to show it on the compass, the map's gold diamond and the “What to do next” card.</p>`;
     } else if (jTab === "misc") {
       body = [TK ? TK.shelf(S, "misc", tkNm) : "", miscQ.map((a) => questCard(a.id, a, false)).join(""), work ? `<div class="list">${work}</div>` : "", maps].join("");
-      const extra = [...(typeof MENUS !== "undefined" ? [] : [["rumours", typeof RUMOURS !== "undefined" ? RUMOURS.panel(S) : ""], ["wev", typeof WORLDEV !== "undefined" ? WORLDEV.journal() : ""], ["ncg", typeof GATES !== "undefined" ? GATES.journal() : ""], ["event", festPanel()]]), ["bounty", bountyPanel()], ["caravan", caravanJobPanel()], ["guide", guideCard()]].filter(([, h]) => h && h.trim()).map(([id, h]) => idPanel(id, h)).join("");
+      const extra = [...(typeof MENUS !== "undefined" ? [] : [["rumours", typeof RUMOURS !== "undefined" ? RUMOURS.panel(S) : ""], ["wev", typeof WORLDEV !== "undefined" ? WORLDEV.journal() : ""], ["ncg", typeof GATES !== "undefined" ? GATES.journal() : ""], ["ncr", typeof NCREM !== "undefined" ? NCREM.journal() : ""], ["ncl", typeof NCLEGEND !== "undefined" ? NCLEGEND.journal(S) : ""], ["event", festPanel()]]), ["bounty", bountyPanel()], ["caravan", caravanJobPanel()], ["guide", guideCard()]].filter(([, h]) => h && h.trim()).map(([id, h]) => idPanel(id, h)).join("");
       body = body || (extra ? "" : `<p class="sub">No miscellaneous tasks right now.</p>`); after = extra;
     } else {
       const tkDone = TK ? TK.doneShelf(S) : "";
@@ -4115,6 +4121,11 @@
         if (ok) CG.run("rune", { skill: G.skill(S, "Enchanting"), skillName: "Enchanting", what: `${ENCH.ARMOR[d.eff]?.[0] || ENCH.WEAPON[d.eff]?.[0] || ""} on ${D.ITEMS[G.invRow(S, d.item).item].name}` }, go); else go(CG.QUICK); break; }
       case "stone": say(POWERS.takeStone(S, b.dataset.id)); publishCard(); break;
       case "sail": { const err = SOL.sail(S); if (err) return toast(err); if (typeof IMM !== "undefined") IMM.loading(`${S.trip.ship[0].toUpperCase() + S.trip.ship.slice(1)} casts off for ${S.trip.destName}…`); SOUND.fx("coin"); persist(true); toast(` You set sail for ${S.trip.destName}. About ${fmtMin(S.trip.total)} at sea.`); tab = "map"; renderTabs(); renderPanel(true); break; }
+      case "ncjact": {   // new campaign jobs, ranks and the Lodge (ncjobs.js)
+        const r = NCJOBS.act(S, b.dataset.id, b.dataset.c); if (r.err) return toast(r.err); persist(true);
+        if (r.talk && typeof DIALOGUE2 !== "undefined") { DIALOGUE2.open(S, r.talk); break; }
+        renderPanel(true); if (r.title) showMessage(r.title, r.text); else if (r.text) toast(r.text); break;
+      }
       case "lhact": {   // legendary hunts (leghunt.js)
         const r = LEGHUNT.act(S, b.dataset.id, b.dataset.c); if (r.err) return toast(r.err); persist(true); renderPanel(true);
         if (r.event) { openEvent(); ppUI?.leaderHalt("event", r.title || "", S.trip?.event?.text || ""); } else if (r.title) showMessage(r.title, r.text); else if (r.text) toast(r.text);

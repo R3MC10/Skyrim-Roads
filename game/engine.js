@@ -461,6 +461,7 @@ const G = (() => {
     if (kind === "potion") return `Drink a ${arg} potion`;
     if (kind === "scroll") return `Read ${D.ITEMS[arg]?.name || arg}`;
     if (kind === "poison") return "Coat your weapon with a poison";
+    if (kind === "ember" && typeof NCEMBER !== "undefined") return NCEMBER.describe(a);
     if ((kind === "power" || kind === "shout") && typeof POWERS !== "undefined") return POWERS.describe(a);
     return a;
   }
@@ -710,6 +711,8 @@ const G = (() => {
       if (a === "power_attack") return this.sp >= this.paCost;
       if (a === "block") return this.sp >= F.BLOCK_STAMINA && !(this.weapon && this.weapon.skill === "Archery");
       const [kind, arg] = a.split(":");
+      if (kind === "shout" && typeof NCEMBER !== "undefined" && NCEMBER.retired(this.s)) return false;   // [nc-remember] new campaign: shouts retired (nc_ember.js)
+      if (kind === "ember") return typeof NCEMBER !== "undefined" && NCEMBER.affordable(this, arg);
       if ((kind === "power" || kind === "shout") && this.pw) return POWERS.affordable(this, kind, arg);
       if (kind === "spell") return this.s.spells.includes(arg) && D.SPELLS[arg] && this.mp >= spellCost(this.s, D.SPELLS[arg]);
       if (kind === "dual") return this.s.spells.includes(arg) && D.SPELLS[arg] && typeof MAGIC !== "undefined" && MAGIC.dualable(D.SPELLS[arg]) && this.mp >= spellCost(this.s, D.SPELLS[arg]) * MAGIC.DUAL_COST * (typeof MOUNTFIGHT !== "undefined" ? MOUNTFIGHT.dualMul(this) : 1);
@@ -930,6 +933,7 @@ const G = (() => {
         return "Raises guard";
       }
       const [kind, arg] = a.split(":");
+      if (kind === "ember" && typeof NCEMBER !== "undefined") return NCEMBER.act(this, arg);   // [nc-remember] Ember powers
       if ((kind === "power" || kind === "shout") && this.pw) return POWERS.act(this, kind, arg);
       if (kind === "spell") return this.cast(arg, false);
       if (kind === "dual") return this.cast(arg, false, true);

@@ -43,6 +43,9 @@ function toMe(ss) { let g = 0; while (!ss.done && g++ < 300) { const r = ss.adva
 // ---------------------------------------------------------------- 1. every foe's moves, with targets
 { const { ss } = party(3, 20, "Bandit outlaw");
   toMe(ss);
+  /* the moves still to come this round can all be wind-ups (no damage) when I act last: wait a few of my turns for one that hits */
+  const hitting = () => IP.all(ss).some((it) => !it.skip && (it.lo || it.hi));
+  for (let k = 0; k < 12 && !ss.done && !hitting(); k++) { try { ss.act("end"); } catch (e) { break; } toMe(ss); }
   const fd = ss.field, live = FF.alive(ss), list = IP.all(ss);
   ok(fd && live.length >= 2, "a group on the field (" + live.length + ")");
   const fis = new Set(list.map((it) => it.fi));
