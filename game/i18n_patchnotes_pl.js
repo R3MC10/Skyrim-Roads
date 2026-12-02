@@ -16,7 +16,7 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     "b428-nostuck": ["Przedmioty z zadań zostają przy tobie",
       "Przedmiotów z zadań (jak Złoty Szpon) nie da się już sprzedać, wymienić z innymi graczami ani przez pomyłkę włożyć do skrzyni klanu.",
       "Dodaliśmy duży automatyczny test, który gra na tysiące losowych sposobów, żeby nikt nie utknął w żadnym zadaniu."],
-    "b428-nostuck": ["Nigdy nie utkniesz w drużynie",
+    "b430-partystuck": ["Nigdy nie utkniesz w drużynie",
       "Jeśli przywódca drużyny zamknie grę w środku rozmowy, pasek „Twój przywódca rozmawia” już nie wisi bez końca: ma ×, żeby go zamknąć, i sam znika, gdy przywódca jest offline.",
       "W głosowaniu w lochu gracz, który już wyszedł z wyprawy, nie wstrzymuje głosowania do końca odliczania."],
     "b427-bigupdate": ["Uwaga: wielka aktualizacja w piątek",
