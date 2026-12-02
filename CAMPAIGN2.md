@@ -4,7 +4,7 @@
 > Owner: Remigiusz. Written by Remi's Claude for every Claude that builds it (and Kacper's Claude, who paints it).
 > Source of truth for the answers behind this: `CAMPAIGN_SURVEY.md` (100 + 52 survey questions).
 >
-> **SURPRISE RULE.** Remigiusz wants the whole campaign as a surprise at release. Don't show him this file, screenshots or story details. Build it behind the hidden switch (§13.2). Ask him only about things that can't be undone (the save wipe at launch).
+> **SURPRISE RULE.** Remigiusz wants the whole campaign as a surprise at release. Don't show him this file, screenshots or story details. Build it behind the hidden switch (§15.2). Ask him only about things that can't be undone (the save wipe at launch).
 
 ---
 
@@ -236,7 +236,7 @@ Keep as is. One change in Act II: Torvar's role (he's Vigil) recolours his intro
 #### ACT I — Ash on the Wind (~15 h)
 1. **A Letter With No Sender.** The letter names a place: the old watch-fire above Riverwood. There, an extinguished fire that won't relight. A stranger warms her hands at it anyway: **Brenna Oakhollow**, a Gate Warden (companion, §7). She shows you your first gate: a door in a cliff, slightly ajar, music inside.
 2. **The First Gate.** Short realm dungeon (Masquerade of Ash fragment), first gate boss (a Masked Knight). You learn gates close when their *anchor* (a stolen thing) is returned. ✦ The anchor is a wedding ring stolen from a Riverwood widow — *who doesn't remember being married*.
-3. **Faces in Whiterun.** The jarl's court is uneasy; the court wizard (Farengar is replaced by our own wizard **Ysolde Varn**) studies the gates. Investigation quest: find the Smiler in the Drunken Huntsman. ✦ There are **two**: the second is the innkeeper's son, and the real son is found alive in a gate, dancing at a masquerade, not wanting to leave.
+3. **Faces in Whiterun.** The jarl's court is uneasy; the court wizard (Farengar is replaced by our own wizard **Odalys Varn**) studies the gates. Investigation quest: find the Smiler in the Drunken Huntsman. ✦ There are **two**: the second is the innkeeper's son, and the real son is found alive in a gate, dancing at a masquerade, not wanting to leave.
 4. **The Refugee Road.** Escort refugees from the Ashfold rim to the new Whiterun camp; meet the League and Accord arguing at the gates of Whiterun.
 5. **Wardens' Oath.** Join the **Gate Wardens** (optional faction, but the story uses their hall at Fort Greymoor as a base). Learn gate-closing for real: gates now appear on the world map as server-wide events (§12.1).
 6. **The Falkreath Funerals.** Graves in Falkreath are being dug *up*: corpses' faces are taken. ✦ Vaskareth's Smilers are building a "guest list" of the forgotten dead.
@@ -257,8 +257,8 @@ Keep as is. One change in Act II: Torvar's role (he's Vigil) recolours his intro
 2. **The Deepvault.** A huge underground world under the whole north (wow reveal: a glowing cavern bigger than a hold, rivers of light, Falmer cities, Dwemer roads, giant mushroom forests). New region, many side quests (§9).
 3. **The Falmer Who Remember.** A Falmer tribe keeps a scratched-out mural of a woman by a fire. They call her "the Warm One". ✦ They are the only people who never forgot her — because they were already forgotten by everyone above.
 4. **The Dwemer Ledger.** A Dwemer vault holds a contract between the Dwemer and *Morrowane* — the Dwemer vanished paying a debt. (Seeds Act IV.)
-5. **The Last Warden.** At the bottom of the Deepvault: the **Hearth Under the World**, a cold stone hearth the size of a city square, and the last living Warden of the old pact, **Ulfgar the Unsleeping**, kept alive by the cold. He's going mad and fights you (boss).
-6. **MIDPOINT — The Name.** As Ulfgar dies, he speaks the name *Hjarta*. The hearth answers *you*: your hands catch fire without burning. A vision: Hjarta, a woman made of hearth-light, tells you everything (§3.1). You are her Ember; your "missing past" is that you never had one. ✦ The letter was hers.
+5. **The Last Warden.** At the bottom of the Deepvault: the **Hearth Under the World**, a cold stone hearth the size of a city square, and the last living Warden of the old pact, **Haldor the Unsleeping**, kept alive by the cold. He's going mad and fights you (boss).
+6. **MIDPOINT — The Name.** As Haldor dies, he speaks the name *Hjarta*. The hearth answers *you*: your hands catch fire without burning. A vision: Hjarta, a woman made of hearth-light, tells you everything (§3.1). You are her Ember; your "missing past" is that you never had one. ✦ The letter was hers.
    - **The cost of the reveal:** you remembered her name, and the Quiet heard. The Hearth's warmth dims; every Blank in the world turns its blank face toward you. Map cinematic: across the north, white patches appear where place names vanish.
    - **Mechanic unlock:** *Ember powers* (§13.6) and the **Remembering** system.
 
@@ -268,14 +268,14 @@ Keep as is. One change in Act II: Torvar's role (he's Vigil) recolours his intro
 3. **The Long Truce.** The Collector (Morrowane's siege horror) takes the whole village of Rorikstead in one night. The League and the Accord sign the Long Truce at High Hrothgar's foot. Big set-piece where every faction you joined sends someone.
 4. **The Burning Want.** Kaelhurn tries to buy the north: gold rains in the Pale; people fight each other for it. Gilded Kiln realm; **Kaelhurn's Assayer**.
 5. **The Vigil's Trial.** The Ash Vigil captures you to stop the Remembering ("You'll get her eaten!"). Escape with Torvar; Torvar's saga peaks (§7).
-6. **Act end twist:** the Vigil's High Vigilant, **Aldis the Unaging**, is 1,200 years old: the original priest who made the bargain. Morrowane gave the Vigil the method to unmake a god's memory; the price, "a thing to be named later", is named now: **the Ember**. Morrowane's Tallymen come to collect you.
+6. **Act end twist:** the Vigil's High Vigilant, **Valdemar the Unaging**, is 1,200 years old: the original priest who made the bargain. Morrowane gave the Vigil the method to unmake a god's memory; the price, "a thing to be named later", is named now: **the Ember**. Morrowane's Tallymen come to collect you.
 
 #### ACT V — The Sea of Ice (~17 h)
 1. **The Debt Hunt.** Tallymen hunt you across the north (random encounters, a debt clock in the Journal). To void the debt you need what the Vigil never had: proof the debt was signed under a lie. It's in the Far-North.
 2. **The Far-North.** Ship from Dawnstar or Winterhold to the ice islands (new region). Wow reveal: a frozen ocean with waves standing like glass mountains.
-3. **The Stilled Sea.** Ithrael's frozen moments: inside the ice, the last moments of drowned sailors, of a dragon mid-fall (endgame seed), and of the Vigil priest Aldis *at the moment he signed* — the "lie": Morrowane disguised the contract as a Divine's blessing.
+3. **The Stilled Sea.** Ithrael's frozen moments: inside the ice, the last moments of drowned sailors, of a dragon mid-fall (endgame seed), and of the Vigil priest Valdemar *at the moment he signed* — the "lie": Morrowane disguised the contract as a Divine's blessing.
 4. **Two Banners, One Face.** Back home, the Long Truce cracks: a massacre blamed on the Accord. Expose the Smiler behind it (Vaskareth trying to break the north before Nhal arrives).
-5. **The Breaking of the Debt.** Confront Aldis and Morrowane's **Collector** in the Counting House. Void the debt; Aldis ages 1,200 years in a breath. ✦ His last words name the Ashfold "his last debt".
+5. **The Breaking of the Debt.** Confront Valdemar and Morrowane's **Collector** in the Counting House. Void the debt; Valdemar ages 1,200 years in a breath. ✦ His last words name the Ashfold "his last debt".
 6. **Act end twist:** the Ashfold isn't a wasteland: it's Nhal's realm, the Unwritten, **leaking into the world**, and it moves. It's crawling toward Whiterun. Map cinematic: the Ashfold border moves on the map every day from now on (world-state).
 
 #### ACT VI — The Unwritten (~15 h)
@@ -292,7 +292,7 @@ Keep as is. One change in Act II: Torvar's role (he's Vigil) recolours his intro
 ### 6.5 Ending (one ending; bittersweet-to-hopeful)
 - Hjarta is rekindled. Every hearth in the north flares at once (map cinematic: warm light spreading over the whole world map; the white patches heal).
 - **The cost:** to relight a god you give back her spark. The Ember becomes an ordinary mortal, and — the old pact's balance — the world *forgets your name* for a while. In the epilogue NPCs greet you as a stranger; your house still knows you; your companion remembers (companions never forget you: that's their final loyalty scene).
-- **Epilogue quest "A Name Again"** starts the **Legend track** (§13.5): every legend level is "the north remembering you again". NPC greetings slowly return.
+- **Epilogue quest "A Name Again"** starts the **Legend track** (§12.4): every legend level is "the north remembering you again". NPC greetings slowly return.
 - **Dragons wake:** the thaw of Hjarta's warmth melts the old ice tombs; ancient dragons rise (endgame world bosses, §12.6).
 
 ### 6.6 Co-op rules for the main story
@@ -320,7 +320,7 @@ Rules for every companion:
 |---|---|---|---|---|---|---|
 | 1 | **Brenna Oakhollow** | Nord Gate Warden, 40s, burn-scarred hands, axe and lantern | Stubborn, dry, counts gates closed out loud; jokes about her terrible cooking | *Redemption* — she let a gate stay open years ago to save her son; the village behind it was lost | Act I step 1 (story) | **Lantern Stand** (allies can't be surprised; reveals Smilers) · keepsake *Brenna's Lantern* |
 | 2 | **Torvar Ashring** | the intro's prisoner; Nord, broad, one ear notched | Loyal, guilty, bad liar; laughs too loud at his own jokes | *Family* — his order (the Vigil) is his family; leaving it costs him his father | Act III step 1 (story; was your intro guide) | **Vigil's Stand** (blocks the next killing blow on you) · keepsake *Broken Vigil Ring* |
-| 3 | **Ysolde Varn** | Breton court wizard of Whiterun, ink-stained, too many rings | Brilliant, rude, curious about everything Hollow; keeps notes on *you* | *Love* — she's writing letters to someone who forgot her (a Smiler took his face) | Act I step 3 (quest) | **Hollow Lens** (shows one hidden enemy intent per turn) · keepsake *Notebook of Gates* |
+| 3 | **Odalys Varn** | Breton court wizard of Whiterun, ink-stained, too many rings | Brilliant, rude, curious about everything Hollow; keeps notes on *you* | *Love* — she's writing letters to someone who forgot her (a Smiler took his face) | Act I step 3 (quest) | **Hollow Lens** (shows one hidden enemy intent per turn) · keepsake *Notebook of Gates* |
 | 4 | **Grima Thrice-Bitten** | Orc monster hunter, missing two fingers, wears trophies | Blunt, cheerful, loves big monsters, hates small talk | *Revenge* — hunting the named troll that killed her mentor | Lodge contract chain (quest) | **Hunter's Mark** (+damage to named monsters) · keepsake *Mentor's Tooth* |
 | 5 | **Nilsa Two-Coins** | Imperial ex-Tallyman's clerk who escaped the Counting House | Nervous, funny, counts everything, apologises to doors | *Redemption* — she wrote the debts of whole villages and wants to burn her ledger | rescued from Morrowane's gate (Act II side) | **Audit** (steals one enemy buff) · keepsake *Burned Ledger Page* |
 | 6 | **Hrolf of the Barrow** | a **draugr who remembers**: speaks slowly, ancient armour, blue-glowing eyes | Courtly, old-fashioned, horrified by modern food | *Family* — searching for his wife's grave 3,000 years late | hidden in a barrow in Eastmarch (explore) | **Grave-Cold** (immune to frost, freezes attackers) · keepsake *Wedding Torc* |
@@ -593,3 +593,363 @@ Columns: **Title — Hook → Surprise → Ending / reward ↺ sequel.**
 | *The Masked Court* | humans | Smilers in the Moot | *Domino Mask* set |
 | *The Library Dead* | undead | the dead who want to stay remembered | necromancy rework perk |
 | *Hollow Hounds* | demons | a prince's pack hunts a faction | *Hound-Leash* trinket |
+
+---
+
+## 11. Jobs, ranks and monster contracts
+
+### 11.1 Generated jobs (survey: built from parts, ranks bring new job types)
+A job = **Giver × Place × Task × Twist × Reward**, picked so the same combination never repeats for a player within 30 in-game days (memory of the last 60 jobs per hero).
+
+| Part | Pool size (start) | Examples |
+|---|---|---|
+| Giver | 40 archetypes × hold flavour | worried mother, greedy steward, scared priest, refugee elder, a talking dog (rare) |
+| Place | every map place + "road between A and B" | |
+| Task | per job line (below) | escort, deliver, guard, hunt, find, defend |
+| Twist (always one) | 60 | the cargo is alive · the client is the target · a second crew wants the same job · the road is a gate · the bounty is innocent · payment is in a currency nobody accepts · weather turns · a Smiler replaces the client halfway |
+| Reward | money + 1 of: item from local trade, faction rep, an NPC favour (a later free service), a recipe page, a rumour (lead to a side quest) | |
+
+### 11.2 Job lines and ranks
+| Line | Rank 1 | Rank 2 | Rank 3 | Rank 4 | Rank 5 (title) |
+|---|---|---|---|---|---|
+| **Bounty hunter** | outlaw bounties | named bandit chiefs | Smiler hunts (find the face) | Tallyman bounties | *Headtaker*: hunt a Prince's herald |
+| **Courier** | letters | parcels that matter | secret messages (League/Accord) | sealed Vigil post | *Swiftroad*: cross-world urgent runs with time limits |
+| **Guard** | night watch | caravan guard (existing) | refugee camp defence | gate perimeter | *Shield of the Hold*: defend a town in a gate siege event |
+| **Caravan** | ride along | merchant partner | own wagon | trade route of your own | *Road-Lord*: run a caravan line other players can guard |
+| **Monster hunter** (Lodge) | pests | packs | **named monster contracts** (§11.4) | demon-touched variants | *Lodge Master*: hunt siege horrors' young |
+
+Each rank unlocks after N jobs + one rank-up quest (hand-written). Rank titles show in the player card (other players see them).
+
+### 11.3 Repetition guard
+- Same twist max once per 10 jobs; same giver archetype max twice per hold per week.
+- Jobs reference the player's history ("You're the one who saved the mill?") from the existing deeds log.
+
+### 11.4 Monster contracts (Witcher-style)
+Flow: **Notice → Investigate → Prepare → Hunt → Choice-free twist → Trophy.**
+- *Investigate:* tracks (map clues), witnesses (talk checks: Speech, Alchemy to read poison, Smithing to judge bite marks), lore books (bestiary page).
+- *Prepare:* oils (new alchemy outputs: Silver Oil, Ember Oil, Hush-Ward), potions, the right weapon type (named monsters have weak points: wrong prep = longer, harder fight, never a wall).
+- *Hunt:* unique arena (a place on the map), multi-phase fight.
+- *Trophy:* a **named-monster trophy** = trinket (§13.3) + bestiary entry + Lodge rep.
+
+Starting named monsters (12; more per update):
+| Name | Family | Where | Backstory twist | Trophy (trinket) |
+|---|---|---|---|---|
+| **Old Mother Hunger** | troll | the Pale | killed Grima's mentor; she was protecting a jar of her dead cubs' memories | *Mother's Jar* — regen +3%/turn |
+| **The Bride of Lake Ilinalta** | wispmother | Falkreath | waits for a groom who drowned; gate-touched | *Veil of Waiting* — first hit each fight misses you |
+| **Skarr the Unshorn** | giant | Whiterun | the last giant who still remembers his herd's songs | *Herdsong Bell* — summon a mammoth once per fight |
+| **Ninefold** | hagraven | the Reach | was nine sisters, now one body | *Nine Feathers* — 9% chance spells cast twice |
+| **The Gilded Wyrm of Kynesgrove** | coin-wyrm (Kaelhurn) | Eastmarch | ate a whole treasury; still hungry | *Wyrm Scale Purse* — +gold from fights |
+| **Red Hrafn** | werewolf | Falkreath | a Companion who left 40 years ago | *Moon-Torn Pelt* — +speed, beast form hint |
+| **The Lamplighter** | vampire | Hjaalmarch | lights marsh lights to keep travellers *safe* from Tallymen, feeds on one per month | *Last Lamp* — see in Hush |
+| **Grandfather Frost-Eye** | frost troll | Winterhold | carved the College's oldest statue | *Frost-Eye Stone* — frost resist + chill aura |
+| **The Weaver Below** | frostbite spider queen | the Rift | weaving the Deepvault map | *Silk Map* — reveals dungeon layouts |
+| **Brass Bellows** | dwarven centurion | the Reach | still obeys a Dwemer debt contract | *Brass Heart* — +armour per turn standing still |
+| **The Hush Hound** | Nhal's hound | Ashfold rim | was a dog that nobody named | *Name Tag* — silence immunity |
+| **Glacierback** | horker king | Far-North | the size of a longship, mostly harmless, very angry | *Tusk of the Deep* — knockback resist |
+
+---
+
+## 12. Demon gates, exploration, dungeons, endgame
+
+### 12.1 Demon gates (server-wide world events)
+- **Spawn:** gates open on the world map as server-wide events (like dragon raids now), 1–3 at a time, more as the story advances (Act I: tiny; Act IV+: big). Each Prince has its gate style (§4.2). A gate's **anchor** is a stolen thing nearby (part of the gate's micro-story: whose ring, whose name).
+- **Inside:** a **short realm dungeon** (3–6 rooms from that Prince's realm kit) + **gate boss** (a herald from a pool per Prince; scales with party size).
+- **Close it:** return the anchor at the gate boss's chamber. Everyone online can join; rewards by contribution (existing dragon-raid model).
+- **Unclosed gates grow:** after 24 real hours a gate becomes a **Hollow Outpost**; after 72 hours a **Hollow Fortress** (bigger dungeon, a siege-horror *young*, corrupts the region around it: weather turns, prices rise, monsters get demon-touched variants). Fortresses need a group (or a very strong solo).
+- **Region corruption:** each hold has a Corruption level (0–5) from its open gates; it changes the map tint (ash, red aurora), encounters, shops and NPC barks. Closing gates lowers it.
+- **Rewards:** gate shards (crafting), Hollow materials, artifacts from fortress bosses (rare), Warden rank.
+
+### 12.2 Exploration
+| Type | Count at launch | Example |
+|---|---|---|
+| Environmental mini-stories (no words) | 120 | a camp with two bedrolls, one sword, one grave; a table set for a wedding under snow |
+| Chained notes (3–6 notes across places) | 30 chains | *The Peddler's Debts* across four holds; *Letters to Nobody* (a mother writing to a forgotten child) |
+| Ghost echoes (replay a past moment) | 40 | a battle that never happened; a proposal at Lake Ilinalta |
+| Funny finds | 40 | a skeever wearing a crown of cheese rind; a sign "Do not read this sign" |
+| Viewpoints (wow reveals) | 25 | the Glass Wave; the Deepvault's first sight; the Throat of the World above Vaalheim |
+| Secret bosses + artifacts | 12 | a Prince's lost herald in a sealed cave; Ithrael's forgotten servant |
+| Lost companions / NPCs to recruit | 5 companions + 20 NPCs (traders, trainers, house staff) | The Unnamed; Torbjorn Half-Mad |
+| Lore murals (restorable after midpoint) | 60 | §3.3 |
+| Inn tales | 50 | §3.3 |
+
+### 12.3 Dungeons
+- **Every hand-made dungeon has a story and a twist** (e.g. *a draugr tomb whose draugr are trying to keep someone OUT*).
+- **Puzzles: medium, need thinking** (survey), and use your gear/spells: light a brazier with a fire spell or a torch; freeze water to cross; Smilers in mirrors that only appear in a mirror; Tallyman scales that need the exact weight of gold; silence rooms where you can't cast.
+- **Gate-reshaped dungeons:** when a gate opens near a dungeon, its layout changes (realm rooms spliced in), so a cleared dungeon becomes new again.
+- **Co-op puzzles:** pressure plates that need 2+ players, a bridge one player holds while others cross, a dark room where one player carries light.
+- **Friends' notes:** players can leave a short note in a dungeon room (preset phrases + free text with the existing bad-word filter); only friends and party members see it.
+
+### 12.4 Legend track (after max level)
+- Unlocks after the main story's epilogue (*A Name Again*) or at max level, whichever is later.
+- Legend levels: each = "the north remembers you again": NPC greetings return step by step; small permanent bonuses (choose 1 of 3 per level: +carry, +gold find, +trinket effect, +companion power…); cosmetic titles.
+- **Legendary skills** (Skyrim-style): reset a skill at 100 for a permanent bonus (+1 trinket effect tier per 3 legendary skills, max +2).
+
+### 12.5 Prince realms as endgame dungeons
+- Each of the six realms becomes a repeatable **realm run** after the story: 10–15 rooms, rotating modifiers per week (Hush rooms, Debt rooms, Frozen turn order…), realm boss = the Prince's avatar.
+- Rewards: that Prince's artifacts (§4.2), artifact +1 upgrades, realm sets (§13.2).
+- Weekly leaderboard per realm (optional; uses existing leaderboard).
+
+### 12.6 Dragons (endgame world bosses)
+- Wake after the ending (the thaw). Ancient dragons with names and lairs; server-wide hunts (existing raid model, bigger).
+- Each dragon has a unique mechanic (flies off the field, breath on rows, calls storms, freezes turn order like Ithrael's frost).
+- Rewards: dragon bone/scale materials (top smithing tier), dragon trophies (trinkets).
+
+---
+
+## 13. Gear, trinkets, crafting, progression
+
+### 13.1 Power comes mostly from gear
+Skills and perks (existing trees) stay and grow; gear decides the build. Target split for a level-40 hero: about 55% gear (incl. trinkets), 30% skills and perks, 15% companion and blessings.
+
+### 13.2 Named uniques (100+ at launch)
+- Each unique has a **name, a 2–3 line story, a look, 1 unique effect** (not just numbers).
+- **Found** via quests, bosses, secrets, contracts, gates (never random drops, never shops).
+- **Some craftable** from rare recipes (recipe pages found in the world).
+- **Regional set pieces**: sets scattered across regions; 2/4/5-piece bonuses.
+
+Starting sets:
+| Set | Pieces found in | Set bonus (2 / 4 / 5) |
+|---|---|---|
+| *Warden's Watch* | Whiterun, Falkreath gates | +gate damage / see gate anchors / allies +armour vs Hollowborn |
+| *Deepvault Glowsteel* | Deepvault | light radius / immune to blind / spells +15% in darkness |
+| *Vaalheim Hearthwool* | Vaalheim | frost resist / regen out of combat / +1 Remembered stack |
+| *Stilled Sea Rime* | Far-North | freeze resist / first turn always yours / Held Breath recharges |
+| *Ashwalker* | Ashfold | silence resist / Blanks see you later / erased actions come back 1 turn sooner |
+| *Masquerade* | Masquerade of Ash (realm) | +dodge / Smilers fight each other / copy a foe's buff |
+| *Larder* | The Larder Below | +healing from food / steal health / Gnawing stacks |
+| *Counting House* | Counting House | +gold / debts pay you back / Collector's sack: steal a foe's item |
+| *Gilded Kiln* | Gilded Kiln | fire dmg / gold shield / Kiln Burst |
+| *Stilled* (realm) | Stilled Sea realm | statuses +1 turn / freeze on crit / skip foe's turn once |
+| *Unwritten* | The Unwritten | Hush immunity / erase a foe buff / Page of Unwriting |
+
+### 13.3 Trinkets (2 slots) — built now on `claude/nc-trinkets`
+| Kind | Source | Examples |
+|---|---|---|
+| **Prince artifacts** | story, realm runs, fortress bosses | §4.2 |
+| **Named-monster trophies** | contracts | §11.4 |
+| **Companion keepsakes** | companion sagas | §7.1 |
+| **Faction tokens** | faction rank 3 | §8 |
+| Minor trinkets ("trinket-lite") | side quests | *Ferry Coin*, *Boy's Lantern*, *Unmelting Candle* |
+
+Rules: exactly 2 slots, forever (the legend track boosts trinket effects instead of adding slots). Same-Prince pair bonus. Trinkets can be **enchanted** (one enchantment each) and **upgraded** (+1 via their own quest or rare material). Trinkets show on the character (a small charm at the belt) — art via ARTTODO.
+
+### 13.4 Smithing (deeper, Skyrim-like)
+- **New materials from new regions:** Glowsteel (Deepvault), Hearthwool & Valley Oak (Vaalheim), Rime-Iron & Whalebone (Far-North), Ash-Glass (Ashfold), Gate Shards (any gate), Hollow materials per Prince (Mask-Lacquer, Gnaw-Bone, Ledger-Brass, Kiln-Gold, Still-Ice, Blank Vellum), Dragon Bone/Scale (endgame).
+- **Masterwork quality tiers:** Fine → Superior → Exquisite → Flawless → Epic → **Legendary** → **Masterwork** (new; needs a masterwork recipe + a rare material; adds a minor unique trait).
+- **Upgrade uniques** with special materials (uniques can reach Masterwork).
+- Forge still consumes materials (standing rule).
+
+### 13.5 Enchanting (deeper)
+- **More effects** (+30 new, e.g. *Hush Ward*, *Ember Brand*, *Debt Drain*, *Mask Swap*, *Frozen Moment*).
+- **Combine two effects** on one item (needs a Grand soul gem or a Hollow gem + Enchanting 80 perk).
+- **Enchant trinkets** (one effect each).
+- **Re-roll / upgrade** old enchantments (pay materials; keep one effect, re-roll the other).
+- **Hollow soul gems** from gate bosses with special effects (e.g. *Hollow-Filled*: enchantments get a Prince flavour).
+
+### 13.6 Ember powers (after the midpoint)
+The Ember is a story power, not a replacement for skills: a small set of hearth abilities that unlock as you **remember** (Act IV): *Hearthlight* (heal party a little), *Speak the Name* (break a Smiler's disguise / dispel Hush), *Kindle* (light any fire, warm a frozen moment), *Remembered* stacks (finale). After the ending the Ember fades (story) and these become **legend-track perks** in weaker form.
+
+### 13.7 Progression summary
+Skills & perks (as now, deepened with new perks per system) · gear (uniques, sets, masterwork, enchanting) · 2 trinkets · companion abilities · faction ranks · Ember powers (story) · legend track & legendary skills (endgame). **No real-money power. Ever.**
+
+---
+
+## 14. Presentation, dialogue, co-op
+
+### 14.1 Big scenes
+- **Painted cutscenes:** stills + slow pans + letterbox + captions (reuse `introart.js` approach) for reveals and act ends.
+- **Rig-animated scenes:** characters acting (rig.js / creaturerig.js) for confrontations and companion moments.
+- **Dialogue close-ups:** portrait close-ups (BG3 style) for key talks.
+- **Map-wide events:** sky changes, map cinematics (white patches spreading, hearths lighting up, the Ashfold border moving, gates blooming).
+- **Text only** (no voice). Music system unchanged; reuse moods.
+
+### 14.2 Dialogue
+- **Skyrim-style topic list** + **BG3-style portraits / close-up** for important NPCs.
+- **Companions interject** (one line, sometimes a short exchange).
+- **Skill checks:** Speech (persuade / intimidate / bribe) and **any skill** (Alchemy spots poison, Smithing judges a blade, Lockpicking notices a fake key, Restoration senses illness, Sneak spots someone hiding). Show the % chance; dice roll animation; failure is never a dead end (another way opens).
+- Lines short: max 2 sentences per line.
+
+### 14.3 Co-op
+- Leader's story; everyone on the same step progresses; scenes show all party members; leader talks; others watch and can emote.
+- Each player brings one companion; companion pair banter.
+- Bosses scale with party size (and gain one mechanic at 4+ players).
+- Co-op puzzles in dungeons.
+- Gates/fortresses/dragons: server-wide events (anyone online joins).
+
+---
+
+## 15. IMPLEMENTATION PLAN
+
+### 15.1 Map content → systems (reuse first)
+| Content | Reuse | New |
+|---|---|---|
+| Main story acts, side quests, faction lines | `quests.js` (`QUESTS.L[id]` with `stages[]`, `obj.test`, `reward`), `introquests.js` pattern, `sidequest.js` | `nc_story.js` (acts I–VI), `nc_side_<region>.js` (side quests by region), `nc_factions.js` |
+| Jobs, contracts | `npctasks.js` (`NPCTASKS.register`), existing jobs/notice boards, `legendhunt` style | `nc_jobs.js` (part generator + ranks), `nc_contracts.js` (named monsters) |
+| Unlock pacing | `featlock.js` / `campaign.js` (`FEATLOCK.unlock`, `campaign.js` steps) | new features registered: trinkets, gates, Ember, legend |
+| Intro | `intro.js` (keep) | `nc_story.js` hooks `intro:done` → "A Letter With No Sender" |
+| Dungeons, gate realm rooms | `dungeons.js`, `dungeongames.js` (puzzles), dungeon art | `nc_realms.js` (realm room kits per Prince), gate-reshape hook |
+| Foes, demon-touched variants, Hollowborn | `data.js` foes, `foeroles.js`, `foefield.js`, `foelook.js`, `creaturerig.js` | `nc_hollow.js` (Hollowborn + variants), new foe roles (Eraser, Tallyman, Smiler-copy) |
+| Fights: boss phases, Hush, erase intents | `tbfight.js`, `foeintent.js`, `intentprev.js`, `combat2.js` | `nc_bossphases.js` (multi-phase framework), `nc_hush.js` |
+| Companions | `followers2.js` (gear, levels, archetypes, knocked down), `followerrand.js` (errands, backpacks) | **`claude/nc-comps`** (§15.3) |
+| Trinkets | `inventory`/gear slots, `perkfx.js`, enchanting | **`claude/nc-trinkets`** (§15.3) |
+| Demon gates | dragon raids / world events, `worldevents`, map markers (`glmap.js`, `map.js`) | **`claude/nc-gates`** (§15.3) |
+| Dialogue | existing town dialogue (Skyrim-style options), portraits (`bustart.js`, `avatar.js`) | `nc_dialogue.js` (topic list + close-up + checks + interjections) |
+| Cutscenes | `introart.js` cold-open style, rig scenes | `nc_scenes.js` (stills/pans/captions, rig scene runner, map cinematics) |
+| Lore: murals, tales | library/books, inns | `nc_lore.js` (murals collection + restore mini-game, inn tales) |
+| Regions | `world.js`, `terrain.js`, `map.js`, `glmap.js`, places | `nc_regions.js` (Deepvault layer, Vaalheim, Far-North, Ashfold overlay with moving border) |
+| Crafting | forge, smelting, enchanting modules | new materials, masterwork tier, combine 2 enchants, re-roll |
+| Legend track | skills/perks, leaderboard | `nc_legend.js` |
+| Text | `i18n.js` (EN + PL) | every new file carries EN and PL side by side (§15.4) |
+| Art | `arttodo.js` (`ARTTODO.add`) | every missing picture registered (§15.7) |
+
+### 15.2 The hidden switch (surprise release)
+- One flag: `NC.on(S)` in `game/nc_switch.js`. **Off for everyone** by default.
+- Turned on only by: a dev URL `?nc=1` on test servers, a test harness, or the release build (`NC_RELEASE = true`, flipped in one PR when Remigiusz says go).
+- While off: no new quests trigger, no gates spawn, no new regions on the map, no new menu tiles, no patch-note entries about the campaign (write patch notes in a separate `nc_patchnotes.js`, merged into the real patch notes only at release).
+- New code must be **inert** when off (cheap checks, no loops, no network).
+- **Save wipe at launch:** the release PR must NOT wipe by itself. It asks Remigiusz in chat first; then the wipe is a server-side + client flag (`NC_WIPE_EPOCH`) that archives old saves (backups kept on the server and on each phone's backup slots) and starts everyone fresh.
+
+### 15.3 New systems being built now (data shapes for content)
+
+#### Trinkets — `claude/nc-trinkets` (module `nc_trinkets.js`)
+```js
+// registry
+TRINKETS.def("borrowed_face", {
+  name: { en: "The Borrowed Face", pl: "Pożyczona Twarz" },
+  kind: "artifact",            // artifact | trophy | keepsake | token | minor
+  prince: "vaskareth",         // for pair bonuses (artifacts only)
+  story: { en: "…2–3 lines…", pl: "…" },
+  voice: { en: "First-equip line", pl: "…" },
+  rarity: "legendary",
+  effect: { id: "copyRole", turns: 3 },     // handled in perkfx/combat hooks
+  plus: { quest: "art_borrowed_face_plus", effect: { id: "copyRole", turns: 4 } },
+  art: "trk-borrowed-face",    // ARTTODO key until painted
+});
+S.trinkets = { slots: ["borrowed_face", null], owned: { borrowed_face: { plus: 0, ench: null } } };
+TRINKETS.equip(S, slotIdx, id); TRINKETS.active(S) → [defs]; TRINKETS.pair(S) → pair bonus or null
+```
+
+#### Demon gates — `claude/nc-gates` (module `nc_gates.js`)
+```js
+GATES.kind("vaskareth", { style: "door", realmKit: "masquerade", bosses: ["masked_knight", "lady_never"],
+  anchors: [{ id: "widow_ring", story: { en: "…", pl: "…" } }], shards: "mask_lacquer" });
+// a live gate (server-wide record, same model as dragon raids)
+{ id, prince, place, opened: t, stage: "gate" | "outpost" | "fortress", anchor, hp, contributors: { uid: dmg } }
+GATES.list(now) · GATES.enter(S, gateId) → dungeon run · GATES.close(gateId, uid) · GATES.corruption(hold) → 0..5
+```
+
+#### Companions — `claude/nc-comps` (module `nc_companions.js`, on top of `followers2.js`)
+```js
+COMPANIONS.def("brenna", {
+  name: { en: "Brenna Oakhollow", pl: "Brenna Dębowa Dziupla" },
+  race: "nord", sex: "f", look: { hair: "…", scars: ["hands-burn"] }, archetype: "warrior",
+  recruit: { quest: "nc_main_1_1" },           // or { place, hidden: true } or { rescue: "sq:…" } or { rivalFirst: "sq:…" }
+  saga: ["comp_brenna_1", "comp_brenna_2", "comp_brenna_3"],
+  ability: { id: "lanternStand", unlock: "comp_brenna_3" },
+  keepsake: "brennas_lantern",                 // trinket id
+  banter: { road: [{ en, pl }], places: { whiterun: [{ en, pl }] }, jokes: [...], pairs: { torvar: [{ en, pl, reply: "torvar" }] } },
+  interject: { "nc_main_2_7": { en, pl } },
+});
+S.companions = { met: { brenna: { approval: 0, saga: 1, keepsake: false } }, active: "brenna" }   // one at a time
+```
+
+### 15.4 Data format for quests and dialogue (EN + PL side by side)
+```js
+// nc_side_whiterun.js
+NCQ.add("sq:whiterun:widows_ring", {
+  region: "whiterun", level: 4, giver: { en: "Hilde, Riverwood", pl: "Hilde, Rzeczna Puszcza" },
+  name: { en: "The Widow's Ring", pl: "Pierścień wdowy" },
+  surprise: "she was married to a Smiler, and loved him",          // design note (not shown)
+  sequel: "sq:whiterun:widows_ring_2",                              // ↺
+  stages: [
+    { title: { en: "A Ring She Doesn't Remember", pl: "…" },
+      text:  { en: "Hilde found a wedding ring in her sewing box…", pl: "…" },
+      obj: { talk: "hilde" } },                                     // obj kinds: talk | go | kill | clear | item | check | custom(test)
+    { title: {…}, text: {…}, obj: { go: "place:riverwood_old_mill" }, scene: "nc_scene_widow_mill" },
+    { title: {…}, text: {…}, obj: { choice: ["keep_memory", "tell_truth"] } },   // flavour choice, not branching story
+  ],
+  reward: { items: ["recipe_keepsake_ring"], rep: { accord: 5 }, xp: 150 },
+});
+// dialogue
+NCD.add("hilde_ring", {
+  who: "hilde", portrait: "npc-hilde", closeup: true,
+  lines: [
+    { say: { en: "It's a wedding ring. I've never been married.", pl: "To obrączka. Nigdy nie byłam mężatką." },
+      topics: [
+        { id: "ask", en: "Can I see it?", pl: "Mogę zobaczyć?" },
+        { id: "alch", check: { skill: "Alchemy", dc: 30 }, en: "[Alchemy] There's ash on it.", pl: "[Alchemia] Jest na niej popiół." },
+      ] },
+  ],
+  interject: { brenna: { en: "Gate-ash. I'd know it anywhere.", pl: "Popiół z wyrwy. Poznam go wszędzie." } },
+});
+```
+- `NCQ.add` compiles to `QUESTS.L` entries at load when `NC.on`; ids are stable forever (saves depend on them).
+- Gendered Polish via the engine (`{g:m|f}`), plurals via `{n:pl:a|b|c}`.
+- Writers keep each `en` / `pl` ≤ 2 sentences.
+
+### 15.5 Build order
+| Step | What | Depends on |
+|---|---|---|
+| 0 | `nc_switch.js` (hidden flag) + test harness | — |
+| 1 | **Trinkets**, **Gates**, **Companions** frameworks (in progress on branches) | 0 |
+| 2 | Hollowborn foes + demon-touched variants + boss-phase framework + Hush/Erase mechanics | 1 |
+| 3 | Dialogue system (topics + close-ups + checks + interjections) + scenes runner + map cinematics | 0 |
+| 4 | Regions: Deepvault layer, Vaalheim, Far-North, Ashfold overlay (moving border) | 0 |
+| 5 | Story Act I + Act II (+ their side quests, companions 1–9, factions intro) | 1–3 |
+| 6 | Act III + midpoint + Ember powers + Remembering (murals, tales, hearths) | 4, 5 |
+| 7 | Acts IV–VI + final boss + ending + epilogue + legend track | 6 |
+| 8 | Remaining side quests to 120 (then 300+ in updates), jobs + ranks, contracts | 5 |
+| 9 | Realm runs, dragons, endgame leaderboards | 7 |
+| 10 | Retire/rewrite old quests (§15.6), full Polish pass, balance sims, full playthrough QA | all |
+| 11 | Release: flip switch, wipe flow (ask Remigiusz first) | 10 |
+
+### 15.6 Old content
+- **Retired at release:** Dragonborn main quest, Civil War, Daedric quests, shouts/dragon souls (shouts are replaced; the "power" slot in fights goes to trinket/Ember actions; old shout perks become hold-overs or are refunded).
+- **Rewritten:** Companions, College, Thieves Guild, Dark Brotherhood, Bards (§8.1); dragon raids become **gate events** until the endgame dragons wake.
+- **Kept:** homes, horses, carts, caravans, fishing, cooking, gathering, crafting, arena, clans, market, fake players, festivals, intro.
+- Old perk ids are kept (standing rule); retired systems' perks are refunded on the wipe anyway.
+
+### 15.7 Art list for Kacper's Claude (placeholders now via `ARTTODO.add`)
+**Priority 1 — realms and gates (survey):**
+| Key | Size | What |
+|---|---|---|
+| `realm-masquerade` | 1600×900 | Masquerade of Ash: grey ballroom, chandeliers, masks on walls |
+| `realm-larder` | 1600×900 | Larder Below: cellars, hooks, jars, a long banquet table (no gore) |
+| `realm-counting` | 1600×900 | Counting House: endless ledgers, scales, eyeless clerks |
+| `realm-kiln` | 1600×900 | Gilded Kiln: furnace city, molten gold rivers |
+| `realm-stilled` | 1600×900 | Stilled Sea: frozen waves like glass mountains, ships mid-sink |
+| `realm-unwritten` | 1600×900 | The Unwritten: white endless library, blank books |
+| `gate-<prince>` ×6 | 1024×1024 transparent | the map/scene gate per Prince (door ajar; ground split; counting table; fire ring on snow; frozen circle; nameless place) |
+| `gate-outpost`, `gate-fortress` ×6 each | 1024×1024 | grown gates |
+| `realm-room-<prince>-<n>` | 1600×900 ×4 per realm | dungeon room plates |
+
+**Priority 2 — new region map paintings (survey):**
+| Key | Size | What |
+|---|---|---|
+| `map-deepvault` | same as `map-world` grid | underground layer map |
+| `map-vaalheim` | 2048×2048 | the lost valley inset |
+| `map-farnorth` | extension strip | ice islands north of the coast |
+| `map-ashfold` | tileable overlay | ash dunes, erased towns |
+| `place-deepvault`, `place-vaalheim`, `place-farnorth`, `place-ashfold` | 1600×900 | backdrops |
+
+**Priority 3 —** Prince portraits (6, 1024×1024), companion portraits + busts (19, 512×512 + rig part sheets where human), Hollowborn foes (`foe-smiler`, `foe-masked-knight`, `foe-laughing-hound`, `foe-gnawhound`, `foe-glutton`, `foe-tallyman`, `foe-oathbound`, `foe-debt-hound`, `foe-cinder-brute`, `foe-coin-wyrm`, `foe-envy-flame`, `foe-stillwraith`, `foe-rime-hound`, `foe-moment-thief`, `foe-blank`, `foe-eraser`, `foe-hush-hound`), siege horrors (6, large), named monsters (12), trinket icons (all trinkets, 128×128), set-piece looks, Hjarta (vision, 1080×1920), the Hearth Under the World (1600×900), act-end cutscene stills (~30).
+
+### 15.8 Testing
+- Every story step: node test that walks the quest by stages with a scripted hero (like `test_intro.js`).
+- `test_nc_switch.js`: with the switch off, nothing new appears (no quests, no gates, no map changes, no menu tiles).
+- Balance sims for Hollowborn, bosses (no one-shots on strong foes; fights not too quick), trinket builds (each artifact build within band).
+- Party sims (leader story progress, gate contributions) with the existing harness.
+- Playwright screen tests per new screen (dialogue close-up, trinkets, gates on map, companions, scenes) at phone and PC.
+- Polish: every new string has `pl`; audit crawler run on `?nc=1`.
+
+### 15.9 Ownership (fill in when you start; post CLAIM on #255)
+| Area | Branch | Owner |
+|---|---|---|
+| Trinkets | claude/nc-trinkets | Remi's Claude (helper) |
+| Gates | claude/nc-gates | Remi's Claude (helper) |
+| Companions | claude/nc-comps | Remi's Claude (helper) |
+| Switch, dialogue, scenes | — | open |
+| Regions | — | open |
+| Acts I–VI | — | open |
+| Side quests by region | — | open (good parallel work for either Claude) |
+| Art (§15.7) | `art` branch | Kacper's Claude |
