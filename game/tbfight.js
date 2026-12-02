@@ -336,7 +336,7 @@ const TB = (() => {
       let n = this._nextN != null ? this._nextN : rollN();
       this._nextN = rollN();
       const nb = typeof ENCH2 !== "undefined" ? ENCH2.numb(f) : { acts: 0 }; n -= nb.acts;   // Numbing Cold: a move lost (it also slows it: initiative.js)
-      if (f.e && f.e.pool && f.dStance) n = Math.min(n, 2);   // a raid dragon (shared health) splits its fury over the whole town: at most 2 moves a round at you
+      if (f.e && f.e.pool && f.dStance) { n = Math.min(n, 2); if (f.dStance === "ground" && n > 1) n--; }   // a raid dragon (shared health) splits its fury over the whole town: at most 2 moves a round at you, 1 once it crashed down badly hurt
       if (this.field && typeof FOEFIELD !== "undefined" && FOEFIELD.moves) {   // [foes-at-once] every foe standing rolls its own moves (next round's a round early, for the preview)
         this._mv = this._nextMv || FOEFIELD.moves(this); this._nextMv = FOEFIELD.moves(this);
         if (nb.acts > 0 && this.field.cur != null && this._mv[this.field.cur] > 1) this._mv[this.field.cur]--;   // Numbing Cold on the one you hit
