@@ -1,6 +1,6 @@
 /* nc_regions.js: getting into and around the new campaign's four regions (hidden: CAMPAIGN2.on()). [OURS]
    The ground and places are in nc_regionsworld.js (NCREGIONS); the art in nc_regionart.js. This file adds:
-     - the ways between maps: the Vigil's Stair (Rift → Deepvault), the Dwemer lifts (Markarth, Alftand ↔ Deepvault), the
+     - the ways between maps: the Vigil's Stair (Rift → Deepvault), the Dwemer lifts (Markarth, Alftand <-> Deepvault), the
        ships to the Far-North (Dawnstar → Rimehaven, Winterhold → Rime Landing). They ride on Solstheim's docks
        (solstheim.js: "docks" section, the sail action, sailOn in engine.js), so the trip, the timer and saving are shared.
      - free roam on the new layers, and Vaalheim's cliffs (no way in until the hidden pass is found);

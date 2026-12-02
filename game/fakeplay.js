@@ -213,6 +213,7 @@ var FAKEPLAY = (() => {
     return { name: cd.name, health: life, hp: life, damage: cd.dmg, tags: ["humanoid"], red: cd.red, level: cd.level, danger: "high", gold: [0, 0], text: "", look: cd.look || null, player: true };
   }
   /* a fight you start with them: real dice (it's your fight), but nobody dies; a loss knocks you down at a quarter health */
+  const fightCall = (fn, done) => (typeof NOAUTO !== "undefined" ? NOAUTO.call(fn, done) : done(fn()));
   function brawl(S, e, allies, t = now()) {
     const f = new G.Fight(S, e, null, t);
     f.allies = allies || [];
@@ -328,21 +329,23 @@ var FAKEPLAY = (() => {
       }
       case "attack": case "fpreclaim": case "fpfight": {
         if (!isNear && a !== "fpfight") { ctx.toast && ctx.toast(T("Get to the same place first.")); return true; }
-        const { f: fi, skills } = brawl(S, enemyOf(cd), ctx.allies ? ctx.allies() : [], t);
-        const owe = M().owed(S, id);
-        if (fi.won) {
-          let text;
-          if (owe) { const o = M().settle(S, id); S.gold = (S.gold || 0) + (o.gold || 0); for (const x of o.items || []) G.give(S, x.item, x.qty); text = `${f.name} ${T("gives up and hands back what they took")}: ${o.gold || 0} ${T("gold")}${(o.items || []).length ? ", " + o.items.map((x) => D.ITEMS[x.item]?.name).join(", ") : ""}.`; }
-          else { const g = Math.min(cd.gold, 50 + cd.level * 6); S.gold = (S.gold || 0) + g; M().note(S, id, a === "fpfight" ? "youBeat" : "youRobbed", { t }); text = `${f.name} ${T("is knocked down and drops")} ${g} ${T("gold")}.`;
-            if (a === "attack" && typeof TOWNS !== "undefined" && S.location && TOWNS.isTown(S.location)) { TOWNS.addBounty(S, G.holdAt([S.x, S.y]), "assault"); text += ` ${T("The guards saw it.")}`; } }
-          show(ctx, T("You win"), text, fi, skills);
-        } else {
-          M().note(S, id, "beatYou", { t });
-          const took = f.arch === "griefer" || a === "attack" ? stealFrom(S, f, t) : null;
-          show(ctx, T("Knocked down"), `${f.name} ${T("knocks you flat")}${took ? `${T(" and takes")} ${took}. ${T("You can win it back: find them on the map.")}` : `. “${say(f, "generic")}”`}`, fi, skills);
-        }
-        delete S.fpAmb;
-        done(); return true;
+        fightCall(() => brawl(S, enemyOf(cd), ctx.allies ? ctx.allies() : [], t), ({ f: fi, skills }) => {   // [nc-final] the turn-by-turn screen, your moves (noautoplay.js)
+          const owe = M().owed(S, id);
+          if (fi.won) {
+            let text;
+            if (owe) { const o = M().settle(S, id); S.gold = (S.gold || 0) + (o.gold || 0); for (const x of o.items || []) G.give(S, x.item, x.qty); text = `${f.name} ${T("gives up and hands back what they took")}: ${o.gold || 0} ${T("gold")}${(o.items || []).length ? ", " + o.items.map((x) => D.ITEMS[x.item]?.name).join(", ") : ""}.`; }
+            else { const g = Math.min(cd.gold, 50 + cd.level * 6); S.gold = (S.gold || 0) + g; M().note(S, id, a === "fpfight" ? "youBeat" : "youRobbed", { t }); text = `${f.name} ${T("is knocked down and drops")} ${g} ${T("gold")}.`;
+              if (a === "attack" && typeof TOWNS !== "undefined" && S.location && TOWNS.isTown(S.location)) { TOWNS.addBounty(S, G.holdAt([S.x, S.y]), "assault"); text += ` ${T("The guards saw it.")}`; } }
+            show(ctx, T("You win"), text, fi, skills);
+          } else {
+            M().note(S, id, "beatYou", { t });
+            const took = f.arch === "griefer" || a === "attack" ? stealFrom(S, f, t) : null;
+            show(ctx, T("Knocked down"), `${f.name} ${T("knocks you flat")}${took ? `${T(" and takes")} ${took}. ${T("You can win it back: find them on the map.")}` : `. “${say(f, "generic")}”`}`, fi, skills);
+          }
+          delete S.fpAmb;
+          done();
+        });
+        return true;
       }
       case "fppay": {
         const toll = Math.min(S.gold || 0, Math.max(5, Math.round((S.gold || 0) * 0.08)), 150);
@@ -361,11 +364,13 @@ var FAKEPLAY = (() => {
         const foe = { troll: ["Troll", 1.1], wolves: ["Wolf pack", 0.8], escort: ["Bandit", 0.9], ring: ["Skeever nest", 0.5], duel: [null, 1] }[arc.k];
         if (arc.k === "duel") return act(S, "fpfight", id, ctx);
         const life = Math.round((60 + lvl * 9) * foe[1]), e = { name: foe[0], health: life, hp: life, damage: (5 + lvl * 0.9) * foe[1], tags: arc.k === "wolves" ? ["animal"] : ["humanoid"], level: lvl, danger: "medium", gold: [0, 0], text: "" };
-        const { f: fi, skills } = brawl(S, e, [{ name: f.name, dmg: Math.max(2, cd.dmg * 0.7), player: true, look: cd.look }], t);
-        if (fi.won && arc.betray) { const took = stealFrom(S, f, t); M().note(S, id, "betrayed", { t }); show(ctx, T("Betrayed"), `${f.name} ${T("waits until you're catching your breath, then grabs")} ${took} ${T("and runs. You can win it back: find them on the map.")}`, fi, skills); }
-        else if (fi.won) { const g = 40 + lvl * 5; S.gold = (S.gold || 0) + g; G.give(S, "potion_health", 1); M().note(S, id, "helped", { t }); show(ctx, T("Thanks!"), `${f.name}: “${say(f, "thanks")}” ${T("They give you")} ${g} ${T("gold and a Potion of Healing.")}`, fi, skills); }
-        else { M().note(S, id, "helped", { t }); show(ctx, T("Not this time"), `${T("You both get knocked about.")} ${f.name}: “${say(f, "generic")}”`, fi, skills); }
-        done(); return true;
+        fightCall(() => brawl(S, e, [{ name: f.name, dmg: Math.max(2, cd.dmg * 0.7), player: true, look: cd.look }], t), ({ f: fi, skills }) => {   // [nc-final] the turn-by-turn screen, your moves (noautoplay.js)
+          if (fi.won && arc.betray) { const took = stealFrom(S, f, t); M().note(S, id, "betrayed", { t }); show(ctx, T("Betrayed"), `${f.name} ${T("waits until you're catching your breath, then grabs")} ${took} ${T("and runs. You can win it back: find them on the map.")}`, fi, skills); }
+          else if (fi.won) { const g = 40 + lvl * 5; S.gold = (S.gold || 0) + g; G.give(S, "potion_health", 1); M().note(S, id, "helped", { t }); show(ctx, T("Thanks!"), `${f.name}: “${say(f, "thanks")}” ${T("They give you")} ${g} ${T("gold and a Potion of Healing.")}`, fi, skills); }
+          else { M().note(S, id, "helped", { t }); show(ctx, T("Not this time"), `${T("You both get knocked about.")} ${f.name}: “${say(f, "generic")}”`, fi, skills); }
+          done();
+        });
+        return true;
       }
     }
     return false;

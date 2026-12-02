@@ -73,7 +73,7 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
   I18N_EXTRA.pat.push(
     [/^(.+) knocked you down\. You lose nothing: (everything is as it was before the fight, so try again or go another way|you get back up right here and the fight goes on|get your breath back and carry on)\.$/,
       (m) => `Powala cię: ${m[1]}. Nic nie tracisz: ${KO[m[2]]}.`],
-    [/^(.+)'s (.+) did most of the damage \((\d+)%\)\.$/, (m) => `Najwięcej obrażeń zadał ruch „${m[2]}” (${m[1]}): ${m[3]}%.`],
+    [/^(.+)'s (.+) did most of the damage \((\d+)%\)\.$/, (m) => `Najwięcej obrażeń zadał ruch „${typeof I18N !== "undefined" && I18N.tr ? I18N.tr(m[2]) : m[2]}” (${m[1]}): ${m[3]}%.`],
     [/^(.+) landed one huge blow: (\d+) damage at once\.$/, (m) => `Jeden potężny cios (${m[1]}): ${m[2]} obrażeń naraz.`],
     [/^(.+) wore you down over (\d+) rounds?; its hardest blow took (\d+) health\.$/, (m) => `${m[1]} wykańczał cię przez ${R(m[2])}; najmocniejszy cios zabrał ${m[3]} zdrowia.`],
     [/^(.+) outlasted you over (\d+) rounds?\.$/, (m) => `${m[1]} wytrzymał dłużej (${R(m[2])}).`],

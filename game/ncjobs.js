@@ -425,7 +425,7 @@ const NCJOBS = (() => {
     const head = j.title ? `<b class="ncj-ru"> ${esc(j.title)}</b>` : `<b>${d.icon} ${esc(L(d.name))}</b>`;
     const btn = mine ? `<button class="btn sm" data-act="ncjact" data-id="drop" data-c="${esc(j.id)}">${W("Drop", "Porzuć")}</button>`
       : `<button class="btn sm pri" data-act="ncjact" data-id="take" data-c="${esc(j.id)}" ${myJobs(S).length >= MAXJOBS ? "disabled" : ""}>${W("Take", "Weź")}</button>`;
-    return `<div class="item ncj-job${j.title ? " rankup" : ""}"><div class="t">${head}<span>${esc(j.text)}</span><span>${esc(what)} · <b class="gold">${j.reward}</b> ${W("gold", "złota")}${due ? ` · ⏳ ${Math.ceil(due / 60)} min` : ""}</span></div>${btn}</div>`;
+    return `<div class="item ncj-job${j.title ? " rankup" : ""}"><div class="t">${head}<span>${esc(j.text)}</span><span>${esc(what)} · <b class="gold">${j.reward}</b> ${W("gold", "złota")}${due ? ` · \uE150 ${Math.ceil(due / 60)} min` : ""}</span></div>${btn}</div>`;
   }
   function workHTML(S, esc) {
     const mine = myJobs(S), avail = offers(S, S.location);

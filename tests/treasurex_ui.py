@@ -59,8 +59,12 @@ async def run(p, mode, vw, vh):
         xs = await x_screen(pg, "tm1")
         check(bool(xs), f"{tag}: the X is on screen")
         await pg.screenshot(path=f"{OUT}/{tag}_1_x.png")
-        await pg.mouse.click(xs["x"] + 12, xs["y"] + 8)   # a slightly-off finger
-        await pg.wait_for_timeout(700)
+        for _try in range(3):   # a road-event picture can pop up between the clear and the tap, or the map is still settling: tap again
+            await nomodal(pg); await pg.wait_for_timeout(400)
+            xs = await x_screen(pg, "tm1") or xs
+            await pg.mouse.click(xs["x"] + 12, xs["y"] + 8)   # a slightly-off finger
+            await pg.wait_for_timeout(700)
+            if (await panel(pg)).strip(): break
         txt = await panel(pg)
         check("treasure map i\n" in txt.lower() and "go there" in txt.lower() and "show map" in txt.lower(), f"{tag}: tapping the X opens its panel ({txt[:70]!r})")
         await pg.screenshot(path=f"{OUT}/{tag}_2_panel.png")

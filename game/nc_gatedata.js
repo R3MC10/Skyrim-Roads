@@ -70,6 +70,7 @@ const GATEDATA = (() => {
     mat_hollow_kaelhurn: { name: "Kiln Gold", pl: "Złoto z Pieca", slot: "material", weight: 0.5, value: 60 },
     mat_hollow_ithrael: { name: "Stillwater Ice", pl: "Lód Martwej Wody", slot: "material", weight: 0.5, value: 60 },
     mat_hollow_nhal: { name: "Blank Page", pl: "Pusta Karta", slot: "material", weight: 0.1, value: 60 },
+    mat_gate_heart: { name: "Gate Heart", pl: "Serce Bramy", slot: "material", weight: 2, value: 450, desc: "What held a gate open: still warm, still beating faintly. Smiths and enchanters pay well for it." },   // [nc-final] outposts/fortresses give it on claim; it went missing in the rename
     mat_hollow_heart: { name: "Hollow Heart", pl: "Serce Pustki", slot: "material", weight: 2, value: 450 },
   };
 

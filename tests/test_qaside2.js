@@ -34,9 +34,9 @@ const want = {
   "Each improvement uses one piece of the item's material (ingots, leather, firewood, moonstone or dwarven metal).": /^Każde/,
   "Drag on the lock to aim the pick, then hold Turn. If it shakes, let go before the pick snaps.": /./,
   // batch 2: halls, neighbours, the inn, festivals
-  "Buy Breezehome": /^Kup: Breezehome$/, "Buy a hall plot in Whiterun": /działkę.*Whiterun/, "Other halls in Whiterun": /^Inne dwory w: Whiterun$/,
+  "Buy Breezehome": /^Kup: (Breezehome|Wietrzny Dom)$/, "Buy a hall plot in Whiterun": /działkę.*(Whiterun|Białej Grani|Biała Grań)/, "Other halls in Whiterun": /^Inne dwory w: (Whiterun|Biała Grań|Białej Grani)$/,   // [nc-final] place names are official Polish since the final sweep
   "○ Mead Hall · 15,000": /Miodosytnia · 15,000/, "Shared chest": /Wspólna skrzynia/, "Rent a room": /Wynajmij/, "Write": /Napisz/,
-  "Other players who own Breezehome in their own world. Drop in to see their trophies, or leave a gift.": /^Inni gracze.*Breezehome/,
+  "Other players who own Breezehome in their own world. Drop in to see their trophies, or leave a gift.": /^Inni gracze.*(Breezehome|Wietrzny Dom|Wietrznym Domu)/,
   "Nobody else has a house here yet.": /^Nikt/, "Falkreath · on now · ends in 1d 13h": /^Falkreath · trwa · koniec za 1d 13h$/,
   "Great Hunt is on in Falkreath. Ends in 1d 13h.": /trwa teraz \((Falkreath|Falkret)\)/, "40% there": /^40% /, "Type a name": /Wpisz/,
 };

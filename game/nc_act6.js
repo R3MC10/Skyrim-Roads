@@ -61,7 +61,7 @@
     TRINKETS.define({ id: "tk_nc_named_quiet", name: "Artifact: The Named Quiet", cat: "artifact", owner: "nhal", value: 5000,
       desc: "The last of Nhal: a hush you can carry. When you name a thing, it stays named. Foes can't silence you, and the first blow against you in a fight goes quiet.",
       pfx: [["statusshort", 1, {}], ["in", 0.06, {}]], on: [{ ev: "turn", ch: 0.12, do: { guard: 1 }, say: "the Named Quiet hushes the blow" }] });
-    TRINKETS.define({ id: "tk_nc_ember_ash", name: "Keepsake: The Last of the Ember", cat: "keepsake", value: 1, noTrade: true,
+    TRINKETS.define({ id: "tk_nc_ember_ash", name: "Keepsake: The Last of the Ember", cat: "keepsake", rarity: "epic", value: 1, noTrade: true,
       desc: "A pinch of warm ash in a twist of cloth. Everything you were, given back. It still glows a little when someone says your name.",
       pfx: [["enctalk", 0.06, {}], ["ember", 0.1, {}]], on: [{ ev: "heal", do: { healPct: 0.04 }, say: "the last of the Ember glows" }] });
   }

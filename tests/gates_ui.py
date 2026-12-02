@@ -43,7 +43,12 @@ async def to_gate(pg):
     """stand at the newest open gate; returns its id, site and stage name"""
     return await pg.evaluate("""()=>{ const S=window.__dbg.save(); if (S.dungeon) S.dungeon=null; S.trip=null; if (S.intro) S.intro.done=true;
       if (typeof FEATLOCK!=='undefined' && FEATLOCK.unlock) for (const f of ['town','skills','magic','social']) try { FEATLOCK.unlock(S,f); } catch(e) {}
-      const L=GATES.live(S, G.now()).filter(x=>!x.st.closed); if (!L.length) return null; const g=L[0].g;
+      const L=GATES.live(S, G.now()).filter(x=>!x.st.closed).sort((a,b)=>a.st.tier-b.st.tier); if (!L.length) return null; const g=L[0].g;
+      // the timetable runs on the real clock: when only outposts/fortresses are open (made for groups), a friend has already
+      // fought there (their points come in like any player's), so this one solo run can finish it off
+      // the timetable runs on the real clock: when only an outpost/fortress (made for groups) is open, this hero fought there
+      // on an earlier run already, so this one run can finish it off
+      if (L[0].st.tier > 0) window.__gprior = g.id;   // topped up at the boss room (below), so the herald's fall is what closes it
       S.location=g.site; [S.x,S.y]=WORLD.places[g.site]; return { id: g.id, site: g.site, name: GATES.nameOf(g, L[0].st.tier), realm: g.realm, tier: L[0].st.tier }; }""")
 
 async def render_dun(pg):
@@ -71,12 +76,12 @@ async def run(p, vw, vh, lang):
         check(tinted, f"{tag}: standing in the corruption tints the map")
         await pg.screenshot(path=f"{OUT}/{tag}_1_map.png")
         # the sheet
-        await pg.click("#ncgates .ncg-strip .ncg-t"); await pg.wait_for_timeout(600)
+        await nomodal(pg); await pg.click("#ncgates .ncg-strip .ncg-t"); await pg.wait_for_timeout(600)
         sheet = await pg.evaluate("document.querySelector('.ncgsheet')?.innerText||''")
         anchor_word = "kotwica" if lang == "pl" else "anchor"
         check(anchor_word in sheet.lower(), f"{tag}: the sheet tells the gate's anchor ({sheet[:90]!r})")
         await pg.screenshot(path=f"{OUT}/{tag}_2_sheet.png")
-        await pg.click(".ncgsheet [data-ncg=enter]"); await pg.wait_for_timeout(1200)
+        await pg.evaluate("document.querySelector('.ncgsheet [data-ncg=enter]').click()"); await pg.wait_for_timeout(1200)
         inside = await pg.evaluate("(()=>{ const S=window.__dbg.save(); return S.dungeon && S.dungeon.gate ? { place: S.dungeon.place, theme: S.dungeon.theme, rows: S.dungeon.rows.length } : null; })()")
         check(bool(inside) and inside["theme"] == "gate_" + g["realm"], f"{tag}: Step through starts the realm run ({inside})")
         dun = await pg.evaluate("document.getElementById('dun')?.innerText||''")
@@ -86,7 +91,10 @@ async def run(p, vw, vh, lang):
         # walk the run (the turn-by-turn fights are tested elsewhere; here every room is played through the same dungeon code)
         res = await pg.evaluate("""()=>{ const S=window.__dbg.save(), out={cleared:false, closed:null, boss:'', steps:0};
           for (let i=0;i<80 && S.dungeon && !S.dungeon.done;i++) { const d=S.dungeon; out.steps++;
-            if (!d.room) { const ch=DUNGEONS.nextChoices(S); if (!ch.length) break; DUNGEONS.enterRoom(S, ch[0]); if (d.room && d.room.type==='boss') out.boss=d.room.text; continue; }
+            if (!d.room) { const ch=DUNGEONS.nextChoices(S); if (!ch.length) break; DUNGEONS.enterRoom(S, ch[0]);
+              if (d.room && d.room.type==='boss') { out.boss=d.room.text;
+                if (window.__gprior) { const g=GATES.byId(window.__gprior), st=GATES.state(g,S); S.ncg=S.ncg||{}; const m=S.ncg[g.id]=S.ncg[g.id]||{p:0,b:0,end:g.end}; m.p=Math.max(m.p||0, (st.need||0)-(st.total||0)+(m.p||0)-1); } }
+              continue; }
             G.setHealth(S, G.maxHealth(S)); const r=d.room;
             const c = r.enemy ? 'fight' : r.type==='puzzle' ? 'set:'+r.order : r.type==='trap' ? 'walk' : r.type==='rest' ? 'rest' : 'skip';
             const x = DUNGEONS.act(S, c); if (x.cleared) out.cleared=true; if (x.gateClosed) out.closed=x.gateClosed.name; }

@@ -149,6 +149,7 @@
     try { await Promise.race([document.fonts?.ready, new Promise((r) => setTimeout(r, 2500))]); } catch { /* fonts optional */ }
     S = await Store.loadSave();
     if (S) S = G.migrate(S);
+    if (S && typeof NCRELEASE !== "undefined") { const kept = await NCRELEASE.apply(S); if (!kept) { S = null; await Store.wipe(); } }   // [OURS] new-campaign release wipe, OFF until released (ncrelease.js)
     if (S && S.tut) delete S.tut;   // the old guided first trip (the opening quest line replaced it, first30.js)
     if (typeof ACCOUNT !== "undefined") ACCOUNT.init({ getSave: () => S, onTitle: () => !!$("#title"), rerender: () => { if ($("#title") && titlePage === "account") renderTitle(); } });   // [OURS] accounts (account.js)
     if (getPref("zoomFar", false)) zoom = 1;
@@ -453,8 +454,10 @@
       <div class="grid2"><button class="btn pri" data-act="bk" data-bk="copy" ${bkCode ? "" : "disabled"}>Copy</button><button class="btn" data-act="bk" data-bk="share" ${bkCode ? "" : "disabled"}>Share…</button></div>
       ${bkNote ? `<p class="sub" role="status">${esc(bkNote)}</p>` : ""}`;
   }
+  /* automatic copies + the copies kept when the new campaign was released (ncrelease.js) */
+  const bkAll = () => BACKUP.autoList().concat(typeof NCRELEASE !== "undefined" ? NCRELEASE.backups().map((b) => ({ ...b, where: typeof I18N !== "undefined" && I18N.lang && I18N.lang() === "pl" ? "sprzed nowej kampanii" : "before the new campaign" })) : []);
   function restoreHTML() {
-    const auto = BACKUP.autoList();
+    const auto = bkAll();
     return `<p>Paste a backup code below. ${S ? `<b>This replaces ${esc(S.name)} (level ${S.level}) on this phone.</b> Back them up first if you want to keep them.` : ""}</p>
       <textarea id="rscode" class="code" rows="4" placeholder="ROTN1.…" aria-label="Backup code" autocomplete="off" spellcheck="false"></textarea>
       <button class="btn ${bkArmed === "code" ? "danger" : "pri"}" data-act="bk" data-bk="restore" style="width:100%">${bkArmed === "code" ? `Yes, replace ${esc(S?.name || "")}` : "Restore this code"}</button>
@@ -488,10 +491,10 @@
       return;
     }
     if (k === "restore" || k === "auto") {
-      const code = k === "auto" ? BACKUP.autoList()[+b.dataset.i]?.code : $("#rscode")?.value;
+      const code = k === "auto" ? bkAll()[+b.dataset.i]?.code : $("#rscode")?.value;
       const armKey = k === "auto" ? "auto" + b.dataset.i : "code";
       let save;
-      try { save = await BACKUP.read(code); } catch (err) { bkNote = err.message; bkArmed = null; bkRender("restore"); return; }
+      try { save = String(code || "").startsWith("RAW.") ? JSON.parse(code.slice(4)) : await BACKUP.read(code); } catch (err) { bkNote = err.message; bkArmed = null; bkRender("restore"); return; }
       if (S && bkArmed !== armKey) { bkArmed = armKey; bkNote = ""; bkRender("restore"); if ($("#rscode") && k === "restore") $("#rscode").value = code; return; }
       if (S) await BACKUP.autoSave(S, true);   // one last copy of the character being replaced
       save = G.migrate(save); save.id = Store.uid;
@@ -614,7 +617,7 @@
   }
 
   // ------------------------------------------------------------ main screen
-  if (typeof DIALOGUE2 !== "undefined") DIALOGUE2.hooks({ save: () => persist(), state: () => S, party: () => party });
+  if (typeof DIALOGUE2 !== "undefined") DIALOGUE2.hooks({ save: () => persist(), state: () => S, party: () => party, cards: () => others });   // cards: [nc-final] teammates' cards, so the read-only talk shows in towns too
   if (typeof NCSTORY !== "undefined") NCSTORY.hooks({ toast: (x) => toast(x), persist: () => persist(true), render: () => renderPanel(true) });   // [nc-act1] new-campaign story (hidden)   // [nc-comps] new-campaign talks (hidden)
   window.__dbg = { save: () => S, fightResult: (r) => showFightResult(r), view: () => view, openEvent: (n) => openEvent(n), openEncounter: (n) => openEncounter(n), tally: (k, n) => tally(k, n), message: (t, x, b) => showMessage(t, x, b), toast: (t) => toast(t), publish: () => publishCard(), others: () => others, party: () => party, pp: () => ppUI, coopRuns: () => coopUI?.runs || [], setView: (z, cn) => { zoom = z; if (cn) center = cn; follow = false; kickMap(); } };   // for testing in the browser console
   /* phone back button: close what's on top, step back to the map, and only then leave the app */

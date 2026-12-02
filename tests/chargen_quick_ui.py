@@ -38,8 +38,12 @@ async def main():
             await pg.evaluate("(()=>{const S=__dbg.save(); S.location='Whiterun';})()"); await pg.wait_for_timeout(2500)
             s = json.loads(await pg.evaluate("JSON.stringify((S=>({g:S.gold,kit:!!S.startKit,eq:Object.values(S.loadouts.Main.equipment).map(id=>S.inv.find(x=>x.id===id)?.item)}))(__dbg.save()))"))
             ok(not s["kit"] and s["g"] > 0 and "prisoner_rags" not in s["eq"] and "iron_dagger" in s["eq"], f"{tag}: belongings back and worn {s}")
-            msg = await pg.evaluate("(document.querySelector('#modal')||{}).innerText||''")
-            ok(("belongings" in msg.lower()) or ("rzeczy" in msg.lower()), f"{tag}: a card says the belongings are back")
+            msg = ""
+            for _ in range(6):   # an unlock card ("New: The Area tab") may come first; the belongings message waits its turn behind it
+                msg = await pg.evaluate("(document.querySelector('#modal')||{}).innerText||''")
+                if ("belongings" in msg.lower()) or ("rzeczy" in msg.lower()): break
+                await pg.evaluate("(()=>{const b=document.querySelector('#modal [data-rw=close], #modal [data-act=close]'); if (b) b.click();})()"); await pg.wait_for_timeout(1200)
+            ok(("belongings" in msg.lower()) or ("rzeczy" in msg.lower()), f"{tag}: a card says the belongings are back ({msg[:80]!r})")
             await pg.screenshot(path=f"/tmp/rotn_shots/cgquick_kit_{tag}_{LANG}.png")
             # mid-intro layer
             got = await pg.evaluate("""new Promise(res=>{CHARGEN.open({fromIntro:true,toast:()=>{},onDone:o=>res(o)});
