@@ -75,7 +75,7 @@ for (const id of ids) {
         plOk(nd.say, id + ":" + g.talk + ":" + nid + " say");
         for (const o of nd.opts || []) {
           plOk(o.text, id + ":" + g.talk + ":" + nid + " option");
-          OK(!/\\{g:/.test(o.text.pl + nd.say.pl), id + " no {g:} in talk text (dialogue2 shows it raw)");
+          OK(!/\\{g:[^|}]*\$/.test(o.text.pl + nd.say.pl), id + " {g:} in talk text is well formed (dialogue2 runs I18N.fin on it now)");
           for (const k of ["go", "ok", "fail"]) if (o[k]) OK(g.nodes[o[k]], id + " option leads to a real node: " + o[k]);
           if (o.check) OK(o.check.skill === "Speech" || hero().skills[o.check.skill] != null, id + " check skill exists: " + o.check.skill);
           for (const k of ["to", "okTo", "failTo"]) if (o[k] != null) OK(q.stages[o[k]], id + " jump to a real stage " + o[k]);
