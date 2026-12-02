@@ -12,6 +12,13 @@ const I18N_GLOSSARY = {
     "Fire Breath", "Frost Breath", "Become Ethereal", "Clear Skies", "Dragonrend", "Throw Voice", "Aura Whisper", "Marked for Death", "Ice Form", "Slow Time", "Storm Call", "Disarm", "Elemental Fury", "Kyne's Peace", "Animal Allegiance", "Call Dragon", "Dismay", "Call of Valor",
     "Bonemold", "Stalhrim", "Skyforge"],
 
+  /* Months of the Skyrim calendar (dates use the genitive: "13 Gwiazdy Porannej", built in wevents.js WEVENTS.dateText) */
+  months: {
+    "Morning Star": "Gwiazda Poranna", "Sun's Dawn": "Wschód Słońca", "First Seed": "Pierwszy Siew", "Rain's Hand": "Ręka Deszczu",
+    "Second Seed": "Drugi Siew", Midyear: "Połowa Roku", "Sun's Height": "Szczyt Słońca", "Last Seed": "Ostatni Siew",
+    Hearthfire: "Domowe Ognisko", Frostfall: "Pierwsze Mrozy", "Sun's Dusk": "Zmierzch Słońca", "Evening Star": "Gwiazda Wieczorna",
+  },
+
   /* Places: the official names (more, with dungeons and landmarks, in i18n_names_places.js) */
   places: {
     Skyrim: "Skyrim", Whiterun: "Biała Grań", Solitude: "Samotnia", Windhelm: "Wichrowy Tron", Markarth: "Markart", Falkreath: "Falkret",

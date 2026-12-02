@@ -203,7 +203,7 @@ const TABMENU = (() => {
     let where = S.location || "";
     try { if (!where) where = `The wilds of ${G.holdAt(pos)}`; } catch { where = "The wilds"; }
     let when = "", skyI = "";
-    try { const dt = WEVENTS.date(), wx = WEVENTS.weather(pos); when = `${dt.day} ${dt.month} · ${G.clockText().split(", ")[1] || ""} · ${wx.name}`; } catch { /* ignore */ }
+    try { const dt = WEVENTS.date(), wx = WEVENTS.weather(pos); when = `${WEVENTS.dateText()} · ${G.clockText().split(", ")[1] || ""} · ${wx.name}`; } catch { /* ignore */ }
     let fc = ""; try { if (typeof WFX !== "undefined") { fc = WFX.forecast(pos); const cs = WFX.coldState(save()); if (cs.tier) fc += ` · ${cs.icon} ${cs.label}`; } } catch { /* ignore */ }
     try { if (typeof SKY !== "undefined") skyI = SKY.icon(SKY.state(pos), 20); } catch { /* ignore */ }
     return { where, when, skyI, fc };

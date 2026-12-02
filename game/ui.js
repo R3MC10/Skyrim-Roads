@@ -1126,7 +1126,7 @@
     const lb = $("#lvlb"); if (typeof MOTION !== "undefined") MOTION.count(lb, S.level, "", { pop: false }); else if (lb && lb.textContent !== String(S.level)) lb.textContent = S.level;
     if (typeof MOTION !== "undefined") { MOTION.xp($(".top"), S.charXp / F.charXpNeeded(S.level), S.level); }   // arriving somewhere: locintro.js shows the place
     const wx = WEVENTS.weather(livePos()), dt = WEVENTS.date();
-    const clk = $("#clock"), when = `${dt.day} ${dt.month}, ${G.clockText().split(", ")[1]}`;
+    const clk = $("#clock"), when = `${WEVENTS.dateText()}, ${G.clockText().split(", ")[1]}`;
     if (typeof SKY !== "undefined") {   // a small drawn sky: sun or moon phase, clouds, rain, snow
       const st = SKY.state(livePos()), ic = SKY.icon(st, 22);
       if (clk._ic !== ic) { clk._ic = ic; clk.innerHTML = `<span class="skyw">${ic}</span><span class="skyt"></span>`; }
