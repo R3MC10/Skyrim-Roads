@@ -12,6 +12,8 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
       "Zupełnie nowa kampania: długa główna opowieść, cztery nowe krainy, 19 towarzyszy z własnymi historiami, nowe frakcje, demoniczne bramy i ponad 200 nowych zadań.",
       "Kraina ma nowe nazwy. Te same drogi, ten sam śnieg — inna historia.",
       "Wszyscy zaczynają od nowa: wyrwij się z celi i stwórz nowego bohatera!"],
+    "b439-roadart": ["Obrazki dla trzech spotkań na drodze",
+      "Meeko, który znów cię odnajduje, wilkołak wyjący do księżyca i czarny powóz Popielnego Dworu mają teraz obrazek, jak każde inne spotkanie na drodze."],
     "b436-beastbar": ["Wilkołaki i wampiry znów przemieniają się w walce",
       "Forma bestii, Wampirzy Lord i moce wampira wróciły na ekran walki, obok Magii i Przedmiotów. Odkąd pojawił się szybki pasek, nie miały przycisku.",
       "Po pokonaniu bossa karta „Boss pokonany” zostaje na ekranie zamiast znikać pod zwykłym banerem zwycięstwa.",
