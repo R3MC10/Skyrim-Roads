@@ -345,6 +345,7 @@ const TB = (() => {
       this.round++; f.turn = this.round;
       if (this.field && typeof FOEFIELD !== "undefined" && FOEFIELD.arrive) FOEFIELD.arrive(this);   // [foes-at-once] reinforcements step onto the field
       this.order = this.rollOrder(); this.idx = 0; this.hitters = 0;
+      if (typeof NCHUSH !== "undefined" && (f.ncHush || f.ncErased || f.ncVeil)) for (const t of NCHUSH.tick(this)) this.emit("tick", t, "tick");   // [nc-foes] Hush / Erase wear off
       this.lines = { me: [], them: [], a: null };
       this.emit("round", `Round ${this.round}`, "round", { order: this.order.map((o) => ({ id: o.id, name: o.name, init: o.init, u: o.u, slot: o.slot, ...(o.fi != null ? { fi: o.fi } : {}) })) });
       if (this.field && typeof FOEFIELD !== "undefined") FOEFIELD.plan(this);   // [rows] the foe side's moves spread over every foe standing, each with its own plan
@@ -473,6 +474,7 @@ const TB = (() => {
     /* a new turn of yours: nothing used yet (apSet keeps its old name for the modules that check it) */
     beginTurn() {
       const up = typeof INIT !== "undefined" ? INIT.standUp(this.f) : Math.min(1, this.f.kitApLoss || 0);   // knocked down (thrown from the saddle, mountfight.js): 1 AP goes into getting up
+      if (typeof NCHUSH !== "undefined" && this.f.e && this.f.e.nc) NCHUSH.note(this);   // [nc-foes] a running tally for an Eraser
       this.used = {}; this.myActs = up; this.pots = 0; this.apSet = true; this.f.kitApLoss = 0; this.held = null;
       this.f.tbGuard = 0;   // [threeap] the guard you kept lasted until now, your next turn
       if (up) this.emit("tick", "You get back on your feet (1 AP)", "tick");
@@ -486,6 +488,7 @@ const TB = (() => {
     why(a) {
       const f = this.f;
       if (a === "end" || a === "flee") return "";
+      if (typeof NCHUSH !== "undefined" && (f.ncHush > 0 || f.ncErased)) { const w = NCHUSH.why(f, a); if (w) return w; }   // [nc-foes] Hushed / Erased (nc_hush.js, new campaign)
       const spent = this.myActs + (this.held && this.held.a !== a ? this.held.ap : 0);   // AP held for a move whose minigame is running
       if (spent >= this.st.acts) return "No AP left";
       if (/^potion:/.test(a) && this.pots >= this.st.pots) return this.st.pots === 1 ? "1 potion a turn" : `${this.st.pots} potions a turn`;

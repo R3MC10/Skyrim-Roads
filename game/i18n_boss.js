@@ -57,7 +57,7 @@
     "{0} hits you {1}": "{0} trafia cię za {1}", "{0} burns you for {1}": "{0} rani cię za {1}",
     "(the big attack is lost)": "(wielki atak przepada)", "(winded ×{0})": "(zadyszka ×{0})",
     "(you saw it coming: {0})": "(widzisz, co nadchodzi: {0})", "blocked": "zablokowane", "warded": "osłonięte", "dodged": "uniknięte",
-    "(you cut down {0})": "(powalasz: {0})", "({0} takes {1})": "({0} przyjmuje {1})", "(you break its {0}!)": "(przerywasz: {0}!)",
+    "(you cut down {0})": "(powalasz: {0})", "({0} takes {1})": "({0} przyjmuje {1})", "(you break its {0}!)": "(przerywasz: {0}!)", "(+{0} remembered)": "(+{0} zapamiętane)",
     "(it reels and its next turn comes later)": "(zatacza się, a jego następna tura przychodzi później)",
     // cards and the bar
     "Tap to fight": "Dotknij, by walczyć", "takes some of your blows": "przyjmuje część twoich ciosów", "{0}: {1} a round": "{0}: {1} na rundę",
