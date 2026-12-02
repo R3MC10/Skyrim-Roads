@@ -4,10 +4,14 @@
 const PATCHNOTES = (() => {
   const LIST = [
     /* nc2: true = hidden until the new campaign is released (CAMPAIGN2.on()); then it moves to the top (RELEASE.md) */
-    { id: "b433-newcampaign", build: 433, date: "4 Dec 2026", nc2: true, title: "A new story begins", items: [
+    { id: "nc2-newcampaign", build: 0, date: "4 Dec 2026", nc2: true, title: "A new story begins", items: [
       "The north is forgetting — and someone sent you a letter with no sender.",
       "A brand-new campaign: new regions, companions, factions, demon gates and 150+ new quests.",
       "Everyone starts fresh: make your new hero!",
+    ] },
+    { id: "b433-fixes", build: 433, date: "3 Dec 2026", title: "Small fixes", items: [
+      "The big-update notice in the game now sits under the top bar, so the bar stays usable, and fades away after a short while.",
+      "In Polish, quest goals in What to do next are fully translated now.",
     ] },
     { id: "b432-artkeep", build: 432, date: "3 Dec 2026", title: "Real pictures back where we had them", items: [
       "Where a new screen was waiting for its own painting, it now uses a real painting the game already had instead of a simple sketch.",

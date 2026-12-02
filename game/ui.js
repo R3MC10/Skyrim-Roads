@@ -3420,7 +3420,9 @@
       const n = QUESTS.target(a.st), at = n && S.location === n, o = a.st.obj;
       const btn = o.talk && at ? `<button class="btn sm pri" data-act="qtalk" data-id="${a.id}">${esc(o.label)}</button>`
         : n && !at && WORLD.places[n] && !(S.trip && S.trip.destName === n) ? `<button class="btn sm pri" data-act="go" data-place="${esc(n)}">Go</button>` : "";
-      row("◆", `${esc(a.st.title)} <small class="nx-q">${esc(a.def.name)}</small>`, `${esc(a.st.text)}${n && !at && WORLD.places[n] ? ` · ${esc(NM.place(n))} is ~${eta(n)} away` : ""}`, btn, { kind: "quest", key: "quest", place: n && !at ? n : null });
+      // translate the quest's own lines BEFORE gluing the travel time on, or the translator never matches them
+      const qt = (x) => { try { return typeof I18N !== "undefined" && I18N.t ? I18N.t(String(x || "")) : String(x || ""); } catch (e) { return String(x || ""); } };
+      row("◆", `${esc(qt(a.st.title))} <small class="nx-q">${esc(qt(a.def.name))}</small>`, `${esc(qt(a.st.text))}${n && !at && WORLD.places[n] ? ` · ${esc(NM.place(n))} is ~${eta(n)} away` : ""}`, btn, { kind: "quest", key: "quest", place: n && !at ? n : null });
     }
     if ((S.pendingLevels > 0 || PERKS.pointsLeft(S) > 0) && !(MP && typeof REMIND !== "undefined")) row("", S.pendingLevels > 0 ? "You can level up" : `${PERKS.pointsLeft(S)} perk point${PERKS.pointsLeft(S) > 1 ? "s" : ""} to spend`, "Open Hero to choose what grows.", `<button class="btn sm" data-act="uxtab" data-id="hero">Hero</button>`);
     if (S.location && !S.trip && (TOWNS.isTown(S.location) || G.shopTypes(S.location).length)) row("", `You're in ${esc(NM.place(S.location))}`, "Shops, the inn, trainers and jobs are in the Area tab.", `<button class="btn sm" data-act="uxtab" data-id="town">Area</button>`, { kind: "town", key: "town" });

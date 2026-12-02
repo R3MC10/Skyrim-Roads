@@ -215,9 +215,12 @@ async def main():
                 await pg.wait_for_timeout(3000)
                 ok(await pg.evaluate("!document.querySelector('.cg-remake')"), f"{tag}: it doesn't come back")
                 # Keep as is: a second old hero confirms what they have
-                await pg.evaluate(old)
-                try: await pg.wait_for_selector(".cg-remake", timeout=6000)
-                except Exception: pass
+                await pg.evaluate(old); await pg.wait_for_timeout(400)
+                await pg.evaluate("__dbg.save().dungeon=null")   # [fixes3] like the first hero: the remake waits until you're out of the dungeon
+                for _ in range(10):   # [fixes3] unlock cards come first here too; a player taps Got it, then the remake opens
+                    if await pg.evaluate("!!document.querySelector('.cg-remake')"): break
+                    await pg.evaluate("(()=>{const b=document.querySelector('#modal [data-rw=close], #modal [data-act=close]'); if (b) b.click();})()"); await pg.wait_for_timeout(900)
+                if not await pg.evaluate("!!document.querySelector('.cg-remake')"): print("   keep debug:", await pg.evaluate("[__ui.safeToUpdate(), !!__dbg.save().remake, [...document.querySelectorAll('#modal,#tbf,.cg-over,#nc2card,#tkadd,.wipenote')].map(e=>(e.id||e.className)+':'+e.innerText.slice(0,50))]"))
                 before = await pg.evaluate("JSON.stringify((S=>({r:S.race,a:S.app,k:S.skills,n:S.name}))(__dbg.save()))")
                 await pg.click("[data-cg=keep]"); await pg.wait_for_timeout(600)
                 after = await pg.evaluate("JSON.stringify((S=>({r:S.race,a:S.app,k:S.skills,n:S.name}))(__dbg.save()))")

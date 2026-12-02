@@ -88,7 +88,7 @@ async def main():
             cA, A = await phone(); cB, B = await phone(1280, 800); cC, C = await phone()
             a0 = await make_hero(A, "OldPhone"); b0 = await make_hero(B, "OldPC"); c0 = await make_hero(C, "Offline")
             await boot(A); sA = await state(A)
-            ok(sA["notice"] and not sA["nc2"] and sA["top"] != "b433-newcampaign", f"before: notice shows, campaign off, reveal note hidden ({sA})")
+            ok(sA["notice"] and not sA["nc2"] and sA["top"] != "nc2-newcampaign", f"before: notice shows, campaign off, reveal note hidden ({sA})")
 
             # ---- 1) RELEASE: NC_RELEASE=nc2-r1:wipe
             server("nc2-r1:wipe")
@@ -102,7 +102,7 @@ async def main():
                 ok(s["hero"] is None, f"[{tag}] old hero {name} wiped from the slot")
                 ok(name in s["backups"], f"[{tag}] owner-only backup kept ({s['backups']})")
                 ok(not s["notice"], f"[{tag}] the Friday notice is gone")
-                ok(s["top"] == "b433-newcampaign", f"[{tag}] the reveal patch note is the newest entry")
+                ok(s["top"] == "nc2-newcampaign", f"[{tag}] the reveal patch note is the newest entry")
                 await pg.screenshot(path=f"{OUT}/{tag}_released_title.png")
             # Restore doesn't offer the old hero
             await A.click(".press"); await A.wait_for_timeout(500)

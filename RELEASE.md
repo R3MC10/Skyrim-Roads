@@ -34,7 +34,7 @@ also against the bundled `www/` build). Since the rehearsal, **the server flag a
 - the cached flag turns the campaign on at the next start (`CAMPAIGN2`), so step 2 below is no longer needed;
 - on the title screen the game restarts by itself when the flag flips; in the game a "Restart now" card appears (never mid-fight);
 - older builds (no `?nc=2`) never get the flag, so nobody is wiped into the old campaign; they update first as usual;
-- the reveal patch note (`b433-newcampaign`, EN + PL) is already in, hidden until the campaign is on, then it's the newest entry;
+- the reveal patch note (`nc2-newcampaign`, EN + PL) is already in, hidden until the campaign is on, then it's the newest entry;
 - a reply without the flag clears it on the phones (rollback works).
 
 1. **Confirmed:** Fri 4 Dec 2026 evening, full wipe. (If anything changes, ask Remigiusz again before going on.)

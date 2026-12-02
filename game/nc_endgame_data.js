@@ -20,7 +20,7 @@ const NCENDDATA = (() => {
       text: t("Vaskareth itself steps out of a mirror: a tall shape in a hundred stolen faces, each one smiling at a different time.",
         "Sam Vaskareth wychodzi z lustra: wysoka postać w stu skradzionych twarzach, a każda uśmiecha się w innym momencie."),
       mods: ["masks", "veiled"] },
-    ourgrim: { hold: "The Pale", avHp: 0.78, avDmg: 0.92, avatar: t("Avatar of the Gnawing King", "Awatar Gryzącego Króla"), avatarEl: "frost",
+    ourgrim: { hold: "The Pale", avHp: 0.70, avDmg: 0.88, avatar: t("Avatar of the Gnawing King", "Awatar Gryzącego Króla"), avatarEl: "frost",
       text: t("At the end of the last cellar sits the Gnawing King at a table that never ends. \"Sit,\" it says. \"You are the main course.\"",
         "Na końcu ostatniej piwnicy Gryzący Król siedzi przy stole bez końca. „Siadaj” — mówi. — „Jesteś daniem głównym.”"),
       mods: ["gnawing", "elite_tide"] },
