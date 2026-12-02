@@ -219,7 +219,8 @@ const COMPANIONS = (() => {
     const c = comp(id), s = st(S, id); if (!c?.saga) return "";
     if (!s.saga) sagaStart(S, id);
     if (s.saga.done) return "";
-    s.saga.st = to === "next" ? s.saga.st + 1 : Math.max(s.saga.st, +to);
+    const cur = c.saga.stages[s.saga.st];   // a talk stage that "sets" its own index means: this talk is done (test_softlock.js)
+    s.saga.st = to === "next" || (+to === s.saga.st && cur && cur.kind === "talk") ? s.saga.st + 1 : Math.max(s.saga.st, +to);
     s.saga.t0 = now();
     if (s.saga.st >= c.saga.stages.length) return finish(S, c);
     return "";

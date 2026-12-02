@@ -251,7 +251,7 @@ const ACTIONS = [
   [4, "time", (s) => { clock += rnd(4) * 86400 + rnd(86400); tickAll(s); return "ok"; }],
   [3, "level", (s) => { s.level = Math.min(60, (s.level || 1) + rnd(4)); for (const k of Object.keys(s.skills)) if (chance(0.3)) s.skills[k].lvl = Math.min(100, s.skills[k].lvl + rnd(15)); tickAll(s); return s.level; }],
   [2, "lose-fight", (s) => { try { G.die(s, pickOne(["Bandit Chief", "Draugr Deathlord", "Frost Troll"]), clock, true); } catch (e) { return "no-die"; } G.setHealth(s, G.maxHealth(s), clock); s.dead = null; tickAll(s); return "ok"; }],
-  [2, "sell", (s) => { const t = pickOne(towns); at(s, t); const r = pickOne(s.inv || []); if (!r) return "empty"; const it = D.ITEMS[r.item]; const before = JSON.stringify(s.inv); const msg = G.sell(s, r.id, 1, clock + 10 * 3600);
+  [2, "sell", (s) => { const t = pickOne(towns.filter((p) => reachable(s, p))); at(s, t); const r = pickOne(s.inv || []); if (!r) return "empty"; const it = D.ITEMS[r.item]; const before = JSON.stringify(s.inv); const msg = G.sell(s, r.id, 1, clock + 10 * 3600);
     if (it && (it.ncsq || it.quest || it.ncq)) OK(JSON.stringify(s.inv) === before, "quest item " + r.item + " was sold: " + msg); return r.item; }],
   [2, "companion", (s) => { if (s.follower && chance(0.5)) { TOWNS.dismiss(s); return "dismissed"; }
     if (camp(s) && typeof COMPANIONS !== "undefined") { const m = COMPANIONS.meetable(s); if (m.length && !s.follower) { COMPANIONS.recruit(s, pickOne(m).id); return "recruited"; }
@@ -274,12 +274,44 @@ function endCheck(s, tag) {
     if (r === "done") { n++; continue; }
     if (/can't be reached yet/.test(r)) { // fine only if the quest could not have been taken without the region (giver in the same locked layer is fine too)
       const giverOk = NCSIDE.Q[id].place === "*town" || reachable(s, NCSIDE.Q[id].place);
-      OK(!giverOk || NCSIDE.Q[id].region === "roaming" ? true : !giverOk, tag + ": side quest " + id + " " + r + " (giver reachable, target not)"); continue; }
+      if (__VERBOSE) console.log("DBG", id, JSON.stringify(s.nc2 && s.nc2.reg), s.location, JSON.stringify(s.ncsq[id]), s.quests.nc_act5 && JSON.stringify(s.quests.nc_act5));
+    OK(!giverOk, tag + ": side quest " + id + " " + r + " (giver reachable, target not)"); continue; }
     OK(false, tag + ": side quest " + id + ": " + r);
+  }
+  // quests on offer right now must be finishable too (a few per seed)
+  if (camp(s)) {
+    const offer = sideIds().filter((id) => NCSIDE.available(s, id) && NCSIDE.Q[id].place !== "*town" && reachable(s, NCSIDE.Q[id].place));
+    for (let k = 0; k < 3 && offer.length; k++) {
+      const id = offer.splice(rnd(offer.length), 1)[0]; const cp = clone(s); strong(cp, Math.max(cp.level, NCSIDE.Q[id].level || 1));
+      at(cp, NCSIDE.Q[id].place); OK(NCSIDE.talksHere(cp).some((h) => h.id === id && h.fresh), tag + ": offered quest " + id + " isn't offered at its giver");
+      NCSIDE.startQ(cp, id); const r = solveSide(cp, id);
+      OK(r === "done", tag + ": offered quest " + id + ": " + r);
+    }
   }
   const ACTS = camp(s) ? Object.keys(NCQ.DEFS).filter((k) => /^nc_act\\d$|^nc_epilogue$/.test(k)) : [];
   const id = ACTS.find((a) => s.quests[a] && !s.quests[a].done);
   if (id) { const cp = clone(s); for (let k = 0; k < 3 && cp.quests[id] && !cp.quests[id].done; k++) { const r = stepMain(cp, id, false); OK(r === "ok", tag + ": main story stuck: " + r); } }
+  // the live game: its main quest / guild lines move on from here (go / clear / talk stages; flag stages are other tests')
+  if (!camp(s)) for (const a of QUESTS.active(s)) {
+    const o = ((QUESTS.L[a.id].stages[a.stage] || {}).obj) || {}; if (!(o.go || o.clear || o.talk) || typeof o.test === "function" || o.masks) continue;
+    const cp = clone(s); strong(cp, Math.max(cp.level, QUESTS.recOf(a.id, a.stage) || 1)); const r = stepMain(cp, a.id, false);
+    OK(r === "ok", tag + ": live quest " + a.id + " stuck: " + r);
+  }
+  // a companion's saga can be walked from here
+  if (camp(s) && s.follower && COMPANIONS.isComp(s.follower.id)) {
+    const cp = clone(s), cid = cp.follower.id;
+    for (let k = 0; k < 6; k++) {
+      const ss = COMPANIONS.sagaState(cp, cid); if (ss.k === "open") { COMPANIONS.sagaStart(cp, cid); continue; } if (ss.k !== "on") break;
+      const g = ss.stage, before = ss.i;
+      if (g.kind === "go" || g.kind === "clear") { OK(placeOK(g.place), tag + ": " + cid + " saga place '" + g.place + "' doesn't exist"); if (!reachable(cp, g.place)) break; at(cp, g.place); if (g.kind === "clear") { clock += 60; (cp.cleared = cp.cleared || {})[g.place] = clock; } }
+      else if (g.kind === "loyal") COMPANIONS.addLoyalty(cp, cid, 100);
+      else if (g.kind === "talk") { OK(DIALOGUE2.get(g.dlg), tag + ": " + cid + " saga talk missing"); if (g.place) at(cp, g.place); talkUntil(cp, () => g.dlg, (c2) => COMPANIONS.sagaState(c2, cid).i !== before || COMPANIONS.sagaState(c2, cid).k === "done"); }
+      else if (g.kind === "flag") break;   // waits on other content (static check above)
+      COMPANIONS.sagaTick(cp);
+      const ns = COMPANIONS.sagaState(cp, cid);
+      OK(ns.k === "done" || ns.i !== before, tag + ": " + cid + " saga stage " + before + " (" + g.kind + ") doesn't move on");
+    }
+  }
   if (camp(s) && s.follower && COMPANIONS.isComp(s.follower.id)) {
     const cid = s.follower.id, ss = COMPANIONS.sagaState(s, cid);
     if (ss.k === "on") { const g = ss.stage; const p = g.place; if (p) OK(placeOK(p), tag + ": " + cid + " saga stage place '" + p + "' doesn't exist"); if (g.dlg) OK(DIALOGUE2.get(g.dlg), tag + ": " + cid + " saga talk " + g.dlg + " isn't registered"); }
@@ -296,7 +328,7 @@ function endCheck(s, tag) {
     COMPANIONS.recruit(s, cd.id); OK(s.follower && s.follower.id === cd.id, cd.id + " joins");
     const msg = TOWNS.dismiss(s); const p = COMPANIONS.findable(s, cd.id);
     OK(!s.follower && placeOK(p) && ["city", "town"].includes(WORLD.places[p][2]), cd.id + " waits in a town after parting: " + p);
-    OK(msg.includes(p) || msg.includes(T_EN(p)), cd.id + " parting line says where: " + msg);
+    OK(msg.includes(p), cd.id + " parting line says where: " + msg);
     if (s.location !== p) OK(!COMPANIONS.waiting(s).some((c) => c.id === cd.id), cd.id + " isn't waiting where you stand");
     at(s, p); OK(COMPANIONS.waiting(s).some((c) => c.id === cd.id), cd.id + " is found in " + p);
     COMPANIONS.rejoin(s, cd.id); OK(s.follower && s.follower.id === cd.id, cd.id + " travels with you again");
@@ -307,8 +339,29 @@ function endCheck(s, tag) {
     const row = G.give(s, id, 1); const msg = G.sell(s, row, 1, 2e6 + 12 * 3600);
     OK(s.inv.some((r) => r.id === row), "quest item " + id + " can't be sold (" + msg + ")");
   }
+  // 3. every companion's saga can be walked from the first talk to the end (talk / go / clear / loyal / flag stages)
+  for (const cd of COMPDATA.LIST) {
+    if (!cd.saga || /sample/i.test(cd.id)) continue;
+    const s2 = hero("sg_" + cd.id, "nord"); s2.level = 40; s2.companions = { met: {}, active: null }; s2.nc2f = s2.nc2f || {};
+    s2.nc2f.nc_grima_hunger = 1;   // Grima's last talk waits on the Lodge contract kill (covered by test_ncjobs)
+    COMPANIONS.recruit(s2, cd.id); COMPANIONS.addLoyalty(s2, cd.id, 100); COMPANIONS.sagaTick(s2);
+    for (let k = 0; k < 8; k++) {
+      const ss = COMPANIONS.sagaState(s2, cd.id); if (ss.k === "done") break;
+      if (ss.k === "open") { COMPANIONS.sagaStart(s2, cd.id); continue; }
+      OK(ss.k === "on", cd.id + " saga is running: " + ss.k);
+      const g = ss.stage, before = ss.i;
+      if (g.kind === "go" || g.kind === "clear") { OK(placeOK(g.place), cd.id + " saga place " + g.place); at(s2, g.place); if (g.kind === "clear") { clock += 60; (s2.cleared = s2.cleared || {})[g.place] = clock; } }
+      else if (g.kind === "loyal") COMPANIONS.addLoyalty(s2, cd.id, 100);
+      else if (g.kind === "flag") s2.nc2f[g.flag] = 1;   // set by other content (static flag check)
+      else if (g.kind === "talk") { OK(DIALOGUE2.get(g.dlg), cd.id + " saga talk " + g.dlg); if (g.place) at(s2, g.place);
+        OK(talkUntil(s2, () => g.dlg, (c2) => COMPANIONS.sagaState(c2, cd.id).k === "done" || COMPANIONS.sagaState(c2, cd.id).i !== before, 60), cd.id + " saga talk " + g.dlg + " (stage " + before + ") never moves the saga on"); }
+      COMPANIONS.sagaTick(s2);
+      const ns = COMPANIONS.sagaState(s2, cd.id); OK(ns.k === "done" || ns.i > before, cd.id + " saga stage " + before + " (" + g.kind + ") moves on");
+    }
+    OK(COMPANIONS.sagaState(s2, cd.id).k === "done", cd.id + " saga can be finished");
+  }
 })();
-const T_EN = (x) => x;
+
 
 /* --------------------------------------------------------------- run the seeds */
 let steps = 0; const byKind = {};
@@ -336,6 +389,6 @@ for (const seed of __SEEDS) {
 }
 G.isNight = isNight0;
 const uniq = [...new Set(fails.map((f) => f.replace(/seed \\d+ (step \\d+ )?/, "").replace(/\\(SEED=\\d+.*$/, "")))];
-if (fails.length) { console.log(uniq.slice(0, 40).join("\\n")); console.log(fails.length + " FAILED (" + uniq.length + " distinct), " + __SEEDS.length + " seeds, " + steps + " steps"); process.exitCode = 1; }
+if (fails.length) { console.log(uniq.slice(0, 40).map((u) => u + "  <- e.g. " + (fails.find((f) => f.replace(/seed \\d+ (step \\d+ )?/, "").replace(/\\(SEED=\\d+.*$/, "") === u).match(/SEED=(\\d+)/) || [])[1]).join("\\n")); console.log(fails.length + " FAILED (" + uniq.length + " distinct), " + __SEEDS.length + " seeds, " + steps + " steps"); process.exitCode = 1; }
 else console.log("softlock ok (" + n + " checks, " + __SEEDS.length + " seeds, " + steps + " steps; " + JSON.stringify(byKind) + ")");
 `, Object.assign(c, { fs_src: fs.readdirSync(W).filter((f) => /^nc_|^comp|^dialogue2/.test(f) && f.endsWith(".js")).map((f) => fs.readFileSync(W + f, "utf8")).join("\n") }));
