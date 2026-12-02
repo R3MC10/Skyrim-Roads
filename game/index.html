@@ -6392,6 +6392,13 @@ body.nc2-corrupt #mapwrap::after{content:"";position:absolute;inset:0;pointer-ev
 /* [nc-guilds2] faction tokens on the compass (nc_fac_extra.js): open gates (Warden's Brand), secret places (Loupe) */
 .compass .cm.ncgate{color:#e0645a}.compass .cm.ncgate svg{filter:drop-shadow(0 0 2px rgba(0,0,0,.8))}
 .compass .cm.nclou em{color:#f0dca0;font-style:normal;font-weight:700;opacity:.85}
+/* [ncend] the new campaign's endgame (nc_endgame.js, hidden): realm runs, ancient dragons, seasonal villains */
+.nce-card{display:flex;flex-direction:column;gap:6px;margin:6px 0}
+.nce-strip{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:6px 8px;background:rgba(14,10,20,.9);border:1px solid rgba(190,150,255,.35);border-radius:6px;cursor:pointer}
+.nce-strip b{flex:1 1 auto;font-size:.95em}.nce-strip .sub{flex:1 1 100%}.nce-strip .bar{flex:1 1 100%;height:4px}
+.nce-strip.nce-dragon{border-color:rgba(255,150,70,.5)}.nce-strip.nce-season{border-color:rgba(150,210,255,.5)}
+.nce-sheet .btn{width:100%;margin-top:8px}.nce-realm .t{display:flex;flex-direction:column;gap:2px}.nce-tiers{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.nce-sheet .nce-tiers .btn{width:auto;margin-top:0}
 </style>
 <script src="gameicons.js"></script>
 <script src="vrand.js"></script>
@@ -7040,6 +7047,8 @@ body.nc2-corrupt #mapwrap::after{content:"";position:absolute;inset:0;pointer-ev
 <script src="nc_retire.js"></script>
 <script src="nc_gear_data.js"></script>
 <script src="nc_gear.js"></script>
+<script src="nc_endgame_data.js"></script>
+<script src="nc_endgame.js"></script>
 <script src="ui.js"></script>
 </body>
 </html>
