@@ -48,3 +48,15 @@
     "The letter in your pack doesn't go away. Read it whenever you're ready.": "List w twoim plecaku nigdzie nie ucieknie. Przeczytaj go, kiedy {g:będziesz gotów|będziesz gotowa}.",
   }, null);
 })();
+/* trinkets (trinkets.js describe/detailLines) and the trinket picker (dollart.js) */
+I18N.add({
+  "+{n} health": "+{n} zdrowia", "+{n} magicka": "+{n} magii", "+{n} stamina": "+{n} wytrzymałości", "+{n}% health": "+{n}% zdrowia",
+  "{n} more damage": "{n} obrażeń więcej", "{n}% more damage": "{n}% więcej obrażeń", "Trinket · {cat}": "Talizman · {cat}",
+  "Wearing {name}.": "Nosisz: {name}.",
+}, {
+  "Nothing here.": "Nic tu nie ma.",
+  "You can wear two trinkets: artifacts, trophies of named monsters, keepsakes and faction tokens. Builds grow around them.": "Możesz nosić dwa talizmany: artefakty, trofea z nazwanych potworów, pamiątki i odznaki frakcji. Wokół nich rosną buildy.",
+  "You have no trinkets yet. Named monsters, demon princes, friends and factions give them.": "Nie masz jeszcze talizmanów. Dają je nazwane potwory, demoniczni książęta, przyjaciele i frakcje.",
+  "Take it off": "Zdejmij", "worn": "noszony", "wt": "waga",
+});
+

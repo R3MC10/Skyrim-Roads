@@ -242,7 +242,7 @@ const WORLDNAMES = (() => {
     const ws = m[1].trim().split(/[\s\u00a0]+/); ws.pop();          // drop the preposition itself
     return ws.slice(-2).some((x) => MOTION.test(x));
   }
-  function prepWord(str, off) { const b = str.slice(Math.max(0, off - 14), off).match(/(\p{L}+)[\s\u00a0]+$/u); return b && b[1]; }
+  function prepWord(str, off) { const b = str.slice(Math.max(0, off - 30), off).match(/(\p{L}+)[\s\u00a0]+(?:(?:cał\p{L}*|sam\p{L}*|dawn\p{L}*|star\p{L}*|nasz\p{L}*|moim|mojej)[\s\u00a0]+)?$/u); return b && b[1]; }
   function plCase(m, off, str) {
     const rec = PLF.get(m) || PLF.get(m[0].toUpperCase() + m.slice(1)) || PLF.get(m[0].toLowerCase() + m.slice(1));
     if (!rec) return null;

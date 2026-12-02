@@ -55,6 +55,14 @@ walk(pl, (o, p) => {
   OK(t !== v || properName(v), p + ": English-only line not in the dictionary: \"" + v + "\"");
   OK(!(t !== v && EN.test(t) && !PLCH.test(t)), p + ": half-English after translation: \"" + t + "\"");
 });
+// trinket effect lines (trinkets.js describe) are Polish in Polish mode
+if (pl.TRINKETS && pl.D) {
+  const ENW = /\b(more|damage|health|magicka|stamina|faster|when|you|the|foe|guard|chance|stronger|better|cheaper)\b/i;
+  for (const [id, it] of Object.entries(pl.D.ITEMS)) if (it && it.slot === "trinket" && it.tfx) {
+    const line = pl.TRINKETS.describe(it).join(" · ");
+    OK(!ENW.test(line), "trinket " + id + " effect line is Polish: \"" + line + "\"");
+  }
+}
 OK(pairs > 5000, "the campaign has its texts loaded: " + pairs + " pairs");
 // English stays English
 const en = load("en");
