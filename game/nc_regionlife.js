@@ -486,9 +486,9 @@ const NCRLIFE = (() => {
       if (!w || w.scene === "title" || !lastPos) return amb0(w);
       const reg = regionAt(lastPos);
       if (reg === "deepvault") return amb0({ ...w, scene: w.scene === "wild" ? "dungeon" : w.scene, weather: "clear", water: true, sea: false, coldLand: false, leafy: false, dwemer: /Lift/.test(String(w.place || "")) });
-      if (reg === "farnorth") return amb0({ ...w, coldLand: true, water: true, sea: true, leafy: false });
+      if (reg === "farnorth") return amb0({ ...w, coldLand: true, water: true, sea: true, leafy: false, ice: true });
       if (reg === "vaalheim") return amb0({ ...w, coldLand: false, leafy: true });
-      if (reg === "ashfold") return amb0({ ...w, coldLand: false, leafy: false, water: false, sea: false });
+      if (reg === "ashfold") return amb0({ ...w, coldLand: false, leafy: false, water: false, sea: false, ash: true });
       return amb0(w);
     };
   }

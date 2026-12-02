@@ -228,6 +228,7 @@ const NPCTASKS = (() => {
     if (!el) { el = document.createElement("div"); el.id = "tkadd"; el.setAttribute("role", "status"); document.body.appendChild(el); }
     el.innerHTML = `<div class="tka-t"><small>Quest added</small><b>${esc(e.title)}</b><span>${esc(e.giver)}</span></div><button class="btn sm pri" data-tk="track">☆ Track</button><button class="btn sm" data-tk="open">Journal</button>`;
     el.className = "show";
+    try { if (typeof SOUND !== "undefined" && SOUND.fx) SOUND.fx("quest-add"); } catch (x) { /* sound is optional */ }
     el.onclick = (ev) => {
       const b = ev.target.closest("button"); if (!b) return;
       if (b.dataset.tk === "track") { if (!(S.trackQ === TK + e.key)) track(S, e.key); ctx.persist(); ctx.render(); b.textContent = "★ Tracked"; b.disabled = true; }

@@ -7,11 +7,28 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b441-fightui": ["Poprawki ekranu walki",
+      "W drużynie wynik skupianego czaru lub trafienia krytycznego kolegi pokazuje się teraz tak samo na każdym telefonie (na innych telefonach mógł wyglądać na porażkę).",
+      "Małe telefony: karta wroga nie leży już na pustym pasku dziennika walki.",
+      "Ładunek zaklętej broni znów widać na ekranie walki: cienki pasek obok kuli zdrowia."],
+    "b440-sounds": ["Nowe dźwięki: tło i efekty",
+      "Świat brzmi żywo: wiatr, zamiecie, deszcz i grzmoty, rzeki, morze, wodospady, ptaki za dnia, a nocą świerszcze i sowy, żaby na mokradłach.",
+      "Miasta gwarzą, w karczmach przy ogniu stukają kufle, kuźnia dzwoni, w jaskiniach kapie, lód na północy trzeszczy, w Popielisku syczy popiół, a demoniczne bramy buczą.",
+      "Trzaskające ognisko, gdy rozbijasz obóz, i kroki, które chrzęszczą w śniegu, chlupią na mokradłach i stukają kopytami, gdy jedziesz konno.",
+      "Nowe efekty: czary ognia, mrozu i błyskawic, trafienia krytyczne, bloki, strzały, monety, podnoszenie rzeczy, ekwipunek, wytrychy, skrzynie, drzwi, mapa, zadania i nowe poziomy.",
+      "Suwaki Głośność otoczenia i Głośność efektów sterują tym wszystkim. Z Oszczędzaniem baterii grają tylko główne dźwięki tła."],
+    "b439-testleak": ["Usunięto testowe rozmowy, które pojawiły się przez pomyłkę",
+      "Usunięto testowe rozmowy, które pojawiły się przez pomyłkę: przycisk „Porozmawiaj: Próbka…”, który wisiał nad mapą, i próbni towarzysze za nim zniknęli.",
+      "Jeśli któryś z nich z tobą podróżował, odszedł."],
+    "b437-newplayer": ["Poprawki polskiej wersji dla nowych bohaterów",
+      "Po polsku cel na mapie i twój poziom na stronie bohatera znów są w całości po polsku.",
+      "Po polsku przebieg walki oznacza ruchy Sprytnej SI jako [SI], tak jak jego legenda."],
     "nc2-newcampaign": ["Zaczyna się nowa historia",
       "Północ zapomina — a ktoś przysłał ci list bez nadawcy.",
       "Zupełnie nowa kampania: długa główna opowieść, cztery nowe krainy, 19 towarzyszy z własnymi historiami, nowe frakcje, demoniczne bramy i ponad 200 nowych zadań.",
       "Kraina ma nowe nazwy. Te same drogi, ten sam śnieg — inna historia.",
       "Wszyscy zaczynają od nowa: wyrwij się z celi i stwórz nowego bohatera!"],
+    "b438-survival": null,   // Polish in i18n_survival.js
     "b436-beastbar": ["Wilkołaki i wampiry znów przemieniają się w walce",
       "Forma bestii, Wampirzy Lord i moce wampira wróciły na ekran walki, obok Magii i Przedmiotów. Odkąd pojawił się szybki pasek, nie miały przycisku.",
       "Po pokonaniu bossa karta „Boss pokonany” zostaje na ekranie zamiast znikać pod zwykłym banerem zwycięstwa.",
@@ -1085,6 +1102,7 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     "Our own campaign: a long new story with new regions, companions and enemies. It's a surprise, so no details yet": "Nasza własna kampania: długa nowa historia z nowymi krainami, towarzyszami i wrogami. To niespodzianka, więc na razie bez szczegółów",
     "Hand-painted pictures replacing the simple placeholder ones": "Ręcznie malowane obrazy zamiast prostych zastępczych",
     "More bug fixes from playing the game end to end": "Kolejne poprawki błędów z przejścia całej gry",
+    "More bug fixes and polish for the new campaign, from your reports and our own playthroughs": "Kolejne poprawki i szlify nowej kampanii, z waszych zgłoszeń i naszych przejść gry",
   };
   const W = I18N_EXTRA.words;
   const put = (en, pl) => { if (en && pl && !(en in W)) W[en] = pl; };
