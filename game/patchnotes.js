@@ -10,7 +10,7 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
-    { id: "b441-perks", build: 441, date: "4 Dec 2026", title: "Perk overhaul: 175 new perks and fighting styles", items: [
+    { id: "b442-perks", build: 442, date: "4 Dec 2026", title: "Perk overhaul: 175 new perks and fighting styles", items: [
       "Every skill tree grew: 175 new perks, over 600 in all. They change how you fight, not just how hard.",
       "Pick a style in most trees: parry, fury or spellsword with one-handed blades; quick-shot or sniper with a bow; pyromancer, cryomancer or stormcaller in Destruction; lightbringer, necromantic healing or warden of light in Restoration, and many more. One style per tree.",
       "New ways to fight: momentum from hits in a row, fury from the blows you take, marks on a foe, dents in its guard, parries, mirror images, foes who hesitate, spiked armour, a last stand, life-draining spells, echoing spells and elements on your blade. Small marks on the fight screen show what's building up.",

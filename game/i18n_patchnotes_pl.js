@@ -7,7 +7,7 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
-    "b441-perks": ["Przebudowa atutów: 175 nowych atutów i style walki",
+    "b442-perks": ["Przebudowa atutów: 175 nowych atutów i style walki",
       "Każde drzewko urosło: 175 nowych atutów, ponad 600 w sumie. Zmieniają to, jak walczysz, a nie tylko jak mocno.",
       "W większości drzewek wybierasz styl: parowanie, szał albo miecz i czar przy broni jednoręcznej; szybki strzał albo snajper z łukiem; piromanta, kriomanta albo przywoływacz burz w Zniszczeniu; niosący światło, nekromantyczne leczenie albo strażnik światła w Przywracaniu i wiele więcej. Jeden styl na drzewko.",
       "Nowe sposoby walki: rozpęd z kolejnych trafień, szał z przyjętych ciosów, znaki na wrogu, wgniecenia w jego gardzie, parowanie, lustrzane odbicia, wrogowie, którzy się wahają, kolczasta zbroja, ostatni bastion, czary wysysające życie, czary odbijające się echem i żywioły na ostrzu. Małe znaczki na ekranie walki pokazują, co się buduje.",
