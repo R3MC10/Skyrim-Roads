@@ -129,7 +129,7 @@ const SEARCH = (() => {
     // quests
     if (has("QUESTS")) for (const [id, q] of Object.entries(QUESTS.L)) if (q && q.name) push(mk("quest", id, q.name, `quest ${q.giver || ""}`));
     // followers
-    if (has("TOWNS")) for (const [id, f] of Object.entries(TOWNS.FOLLOWERS || {})) push(mk("follower", id, f[0], "follower companion hire housecarl"));
+    if (has("TOWNS")) for (const [id, f] of Object.entries(TOWNS.FOLLOWERS || {})) if (f[7] !== "nc2" || (typeof CAMPAIGN2 !== "undefined" && CAMPAIGN2.on())) push(mk("follower", id, f[0], "follower companion hire housecarl"));
     // recipes: forge, cooking pot, alchemy effects
     if (has("SMITH")) for (const [id, r] of Object.entries(SMITH.RECIPES)) if (D.ITEMS[id]) push(mk("recipe", "smith:" + id, D.ITEMS[id].name, `forge smith smithing make craft ${r.group}`, { rk: "smith", item: id }));
     if (has("COOK")) for (const [id, r] of Object.entries(COOK.RECIPES)) push(mk("recipe", "cook:" + id, r[0], "cook cooking food dish recipe", { rk: "cook", rid: id, item: "dish_" + id }));
