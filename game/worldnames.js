@@ -270,6 +270,12 @@ const WORLDNAMES = (() => {
       const v = rec.nf[slot] || rec.nf[slot >= 6 ? 6 : 0] || base;
       return low ? v[0].toLowerCase() + v.slice(1) : v;
     });
+    // the preposition before a swapped name follows the new name: "z Pękniny" → "ze Słonawy", "ze Samotnego" → "z Samotnego"
+    if (L === "pl" && out !== text) out = out.replace(/(^|[\s„(—-])([Zz]e?|[Ww]e?) (\p{Lu}\p{Ll}*)/gu, (all, pre, p, w) => {
+      const head = p[0];
+      if (head === "Z" || head === "z") { const want = (/^[SZŚŹŻszśźż]/u.test(w) && !/^\p{L}[aeiouyąęó]/u.test(w)) ? "ze" : "z"; return pre + (head === "Z" ? want[0].toUpperCase() + want.slice(1) : want) + " " + w; }
+      const want = (/^[WFwf]/u.test(w) && !/^\p{L}[aeiouyąęó]/u.test(w)) ? "we" : "w"; return pre + (head === "W" ? want[0].toUpperCase() + want.slice(1) : want) + " " + w;
+    });
     if (cache.size > 30000) cache.clear();
     cache.set(key, out);
     return out;
