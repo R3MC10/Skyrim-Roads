@@ -44,7 +44,7 @@ const NCSIDE = (() => {
     "{0} wants a word": "{0} chce zamienić słowo", "Quest done: {0}.": "Zadanie ukończone: {0}.", "You get {0}.": "Dostajesz: {0}.",
     "You drop the quest. Its giver may still be around.": "Porzucasz zadanie. Zleceniodawca pewnie jeszcze gdzieś tu jest.",
     "something with a story": "coś z historią", "gold": "złota", "Talk": "Porozmawiaj", "On the road": "W drodze",
-    "The Reach": "Pogranicze", "Haafingar": "Haafingar", "Hjaalmarch": "Hjaalmarch", "The Pale": "Biel", "Winterhold": "Zimowa Twierdza",
+    "Whiterun Hold": "Biała Grań", "Falkreath Hold": "Falkret", "The Reach": "Pogranicze", "Haafingar": "Haafingar", "Hjaalmarch": "Hjaalmarch", "The Pale": "Biel", "Winterhold": "Zimowa Twierdza",
     "Eastmarch": "Wschodnia Marchia", "The Rift": "Rift",
     "The Deepvault": "Głębiec", "Vaalheim": "Vaalheim", "The Far-North": "Daleka Północ", "The Ashfold": "Popielisko" };
   /* own strings: fixed Polish here (patterns with {0} aren't in I18N's word list); anything else through I18N.t */
@@ -280,7 +280,7 @@ const NCSIDE = (() => {
     if (r.gold) bits.push(`${r.gold} ${T("gold")}`);
     return bits.join(", ");
   }
-  const REG = { reach: "The Reach", haafingar: "Haafingar", hjaalmarch: "Hjaalmarch", pale: "The Pale", winterhold: "Winterhold", eastmarch: "Eastmarch", rift: "The Rift", roaming: "On the road",
+  const REG = { whiterun: "Whiterun Hold", falkreath: "Falkreath Hold", reach: "The Reach", haafingar: "Haafingar", hjaalmarch: "Hjaalmarch", pale: "The Pale", winterhold: "Winterhold", eastmarch: "Eastmarch", rift: "The Rift", roaming: "On the road",
     deepvault: "The Deepvault", vaalheim: "Vaalheim", farnorth: "The Far-North", ashfold: "The Ashfold" };
   const regionName = (r) => REG[r] || r || "";
 
