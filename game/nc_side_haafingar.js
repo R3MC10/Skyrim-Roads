@@ -84,6 +84,29 @@
     reward: { gold: 60, items: ["nc_sq_lisette_lute"], xp: ["Speech", 25] },
   });
 
+  NCSIDE.add("sq:haafingar:second_verse", {
+    region: "haafingar", level: 5, place: "Solitude", after: { q: "sq:haafingar:bard_duel", wait: 10800 }, art: "npc-sq-bard-rival",
+    giver: { en: "Lisette, a bard", pl: "Lisette, bardka" },
+    name: { en: "The Second Verse", pl: "Druga zwrotka" },
+    surprise: "Lisette has won back her other two songs by challenging the ghost again, and wrote a third about you that rhymes 'hero' with 'zero'",
+    stages: [
+      { title: { en: "A New Song", pl: "Nowa piosenka" }, text: { en: "Lisette wants you to hear something.", pl: "Lisette chce, żebyś czegoś posłuchał." },
+        talk: "start", nodes: {
+          a: { say: { en: "I won the other two back! And I wrote a new one. About you. It rhymes 'hero' with 'zero'. Affectionately.", pl: "Odzyskałam pozostałe dwie! I napisałam nową. O tobie. Rymuje się „bohater” z „ciężki kater”. Czule." },
+            opts: [
+              { text: { en: "[Speech] Change one line and it's a deal.", pl: "[Retoryka] Zmień jeden wers i mamy umowę." }, check: { skill: "Speech", dc: 30 }, okFin: "talk", fail: "b" },
+              { text: { en: "Sing it, then.", pl: "No to śpiewaj." }, go: "b" },
+            ] },
+          b: { say: { en: "She sings. The inn roars. By evening, half of Solitude is humming it at you in the street.", pl: "Śpiewa. Karczma ryczy. Do wieczora pół Samotni nuci ci ją na ulicy." },
+            opts: [{ text: { en: "Wonderful. Truly.", pl: "Cudownie. Naprawdę." }, fin: "song" }] },
+        } },
+    ],
+    trinkets: [{ id: "tk_sq_lisette_verse", name: { en: "Lisette's Verse", pl: "Zwrotka Lisette" }, cat: "keepsake", value: 300, weight: 0,
+      desc: { en: "A verse about you, scribbled on a napkin. People hum it, and shopkeepers want to be in the next one.", pl: "Zwrotka o tobie, nabazgrana na serwetce. Ludzie ją nucą, a sklepikarze chcą trafić do następnej." },
+      pfx: [["gold", 0.04, {}], ["enctalk", 0.05, {}]] }],
+    reward: { gold: 40, items: ["tk_sq_lisette_verse"], xp: ["Speech", 15] },
+  });
+
   // ---------------------------------------------------------------- #31 Wolfskull Again
   A("npc-sq-necro-kind", "Brother Ulmar, a gentle necromancer in a patched grey robe, holding a list of names");
   NCSIDE.add("sq:haafingar:wolfskull_again", {

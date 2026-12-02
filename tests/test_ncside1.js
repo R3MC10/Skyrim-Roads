@@ -111,10 +111,10 @@ function talkWalk(s, ss, id, depth, trail, i0) {
 for (const id of ids) {
   const s = hero();
   if (Q[id].after) { // finish the quest it follows first, then wait
-    const p = Q[id].after.q; NCSIDE.Q[p] && (s.ncsq = { [p]: { st: 99, t0: clock, way: "hire", done: clock } });
+    var p = Q[id].after.q; s.ncsq = { [p]: { st: 99, t0: clock, way: "x", done: clock } };
     OK(!NCSIDE.available(s, id) || !Q[id].after.wait, id + " sequel waits after its quest ends");
     clock += (Q[id].after.wait || 0) + 1;
-    s.nc2f = { ncsq_butler_hired: 1, ...(Q[id].flags || {}) };
+    s.nc2f = {}; for (const w of Object.values(Q[p].ways || {})) if (w.flag) s.nc2f[w.flag] = 1;
   }
   at(s, Q[id].place === "*town" ? "Riften" : Q[id].place);
   OK(NCSIDE.available(s, id), id + " is offered to a fitting hero");
