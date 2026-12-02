@@ -1082,6 +1082,7 @@ const WorldMap = (() => {
     const UL = (id) => typeof UNLOCKS === "undefined" || UNLOCKS.openNow(id);   // unlocks.js: world events and bosses show from their level
     if (v.raid && typeof RAIDART !== "undefined" && UL("worldevents")) RAIDART.mapRaid(g, v.raid, P, s, v.t, v.reduceMotion);   // a dragon over a town (raidart.js)
     if (typeof WORLDEV !== "undefined" && UL("worldevents")) WORLDEV.drawMap(g, P, s, v.t, v.reduceMotion);   // gates, dragon flights, the Khajiit market (worldevents.js)
+    if (typeof GATES !== "undefined") GATES.drawMap(g, P, s, v.t, v.reduceMotion);   // demon gates and their corruption (nc_gates.js; new campaign, hidden)
     if (typeof GREATEV !== "undefined" && UL("worldbosses")) GREATEV.drawMap(g, P, s, v.t, v.reduceMotion, gevPlan);
     if (typeof CRISES !== "undefined" && UL("worldevents")) CRISES.drawMap(g, P, s, v.t, v.reduceMotion, dockBoxes, crSigns);   // a hold in crisis: sign and stage pips by its capital, kept clear of the docked cards (crises.js)
     if (typeof LEGHUNT !== "undefined" && !SV && UL("legendary")) LEGHUNT.drawMap(g, P, s, null, v.t, v.reduceMotion);   // legendary hunts: rough search areas, never exact (leghunt.js)   // dragon assaults, rifts, sieges, fairs and what they leave behind (greatevents.js)
