@@ -7,6 +7,9 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b437-newplayer": ["Poprawki polskiej wersji dla nowych bohaterów",
+      "Po polsku cel na mapie i twój poziom na stronie bohatera znów są w całości po polsku.",
+      "Po polsku przebieg walki oznacza ruchy Sprytnej SI jako [SI], tak jak jego legenda."],
     "nc2-newcampaign": ["Zaczyna się nowa historia",
       "Północ zapomina — a ktoś przysłał ci list bez nadawcy.",
       "Zupełnie nowa kampania: długa główna opowieść, cztery nowe krainy, 19 towarzyszy z własnymi historiami, nowe frakcje, demoniczne bramy i ponad 200 nowych zadań.",
