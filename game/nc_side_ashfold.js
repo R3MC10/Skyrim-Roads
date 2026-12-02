@@ -151,7 +151,7 @@
             opts: [{ text: t("Slowly it is.", "Powoli, jasne."), adv: true }] },
         } },
       { title: t("The Last Road", "Ostatnia droga"), text: t("Walk to the Ashfold Rim Camp along the signpost's road.", "Dojdź do obozu na Krawędzi Popieliska drogą drogowskazu."), go: "Ashfold Rim Camp" },
-      { title: t("Arrived", "Dotarłem"), text: t("Return to the signpost and tell it someone arrived.", "Wróć do drogowskazu i powiedz mu, że ktoś dotarł."),
+      { title: t("Someone Arrived", "Ktoś dotarł"), text: t("Return to the signpost and tell it someone arrived.", "Wróć do drogowskazu i powiedz mu, że ktoś dotarł."),
         talk: "end", at: "The Last Signpost", nodes: {
           a: { say: t("Someone arrived? Truly? Then I did one thing right. Here, take my lantern. It always knows the way back.", "Ktoś dotarł? Naprawdę? To jedno zrobiłem dobrze. Weź moją latarnię. Ona zawsze zna drogę powrotną."),
             opts: [{ text: t("Rest now.", "Odpocznij teraz."), fin: "rested" }] },

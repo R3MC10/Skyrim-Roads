@@ -79,12 +79,12 @@
       { title: t("The Earth Stone", "Kamień Ziemi"), text: t("Watch the Earth Stone near Raven Rock after dark.", "Popilnuj Kamienia Ziemi koło Kruczej Skały po zmroku."), go: "Earth Stone" },
       { title: t("Scrape Marks", "Ślady skrobania"), text: t("Someone has been at the stone.", "Ktoś był przy kamieniu."),
         talk: "stone", at: "Earth Stone", who: { name: t("The Earth Stone", "Kamień Ziemi") }, nodes: {
-          a: { say: t("The carvings on the stone are scraped smooth in long, careful lines, the way you'd clean a slate. In the ash: small bare footprints, heading north-west. They stop at White Ridge Barrow.", "Rzeźbienia na kamieniu zeskrobano do gładkości długimi, starannymi liniami, jak przy czyszczeniu tabliczki. W popiele: małe bose ślady stóp, na północny zachód. Kończą się przy Kurhanie Białej Grani."),
+          a: { say: t("The carvings on the stone are scraped smooth in long, careful lines, the way you'd clean a slate. In the ash: small bare footprints, heading north-west. They stop at White Ridge Barrow.", "Rzeźbienia na kamieniu zeskrobano do gładkości długimi, starannymi liniami, jak przy czyszczeniu tabliczki. W popiele: małe bose ślady stóp, na północny zachód. Kończą się przy Kurhanie Białego Grzbietu."),
             opts: [{ text: t("Follow them.", "Idź po śladach."), adv: true }, { text: t("[Sneak] Wait for the scraper to come back.", "[Skradanie] Zaczekaj, aż skrobiący wróci."), check: { skill: "Sneak", dc: 40 }, okTo: 4, fail: "b" }] },
-          b: { say: t("Nobody comes. Whatever it is, it saw you first. The footprints lead to White Ridge Barrow.", "Nikt nie przychodzi. Cokolwiek to jest, zobaczyło cię pierwsze. Ślady prowadzą do Kurhanu Białej Grani."),
+          b: { say: t("Nobody comes. Whatever it is, it saw you first. The footprints lead to White Ridge Barrow.", "Nikt nie przychodzi. Cokolwiek to jest, zobaczyło cię pierwsze. Ślady prowadzą do Kurhanu Białego Grzbietu."),
             opts: [{ text: t("Then the barrow.", "Zatem kurhan."), adv: true }] },
         } },
-      { title: t("The Scraper", "Skrobiący"), text: t("Clear White Ridge Barrow and find what scrapes the stones.", "Oczyść Kurhan Białej Grani i znajdź to, co skrobie kamienie."), clear: "White Ridge Barrow",
+      { title: t("The Scraper", "Skrobiący"), text: t("Clear White Ridge Barrow and find what scrapes the stones.", "Oczyść Kurhan Białego Grzbietu i znajdź to, co skrobie kamienie."), clear: "White Ridge Barrow",
         boss: { name: t("The Scraper", "Skrobiąca"), hollow: "eraser", hp: 1.25, text: t("A small figure in Skaal furs, holding a flat stone like a chisel. Half her face is smooth and blank.", "Mała postać w futrach Skaalów, z płaskim kamieniem jak dłuto w ręku. Połowa jej twarzy jest gładka i pusta.") } },
       { title: t("Finna's Name", "Imię Finny"), text: t("The Scraper wore the face of a Skaal girl. Take what's left of her name back to Storn.", "Skrobiąca nosiła twarz dziewczyny ze Skaalów. Zanieś Stornowi to, co zostało z jej imienia."),
         talk: "end", nodes: {
@@ -103,27 +103,27 @@
     region: "solstheim", arc: ARC, level: 25, place: "Raven Rock", art: "npc-sol-ulla", need: mid,
     after: { q: "sq:sol:allmaker_name", wait: WAIT },
     giver: t("A Raven Rock guard", "Strażnik z Kruczej Skały"),
-    name: t("Grey Hands at Frostmoth", "Szare dłonie we Frostmoth"),
+    name: t("Grey Hands at Frostmoth", "Szare dłonie w Forcie Szronowa Ćma"),
     surprise: "the cold wasn't the Hollow's work: the Ash Vigil's last cell on the island is chilling the stones on purpose, to hide Solstheim from Nhal — the Blanks only followed the cold",
     stages: [
-      { title: t("Lights at Frostmoth", "Światła we Frostmoth"), text: t("Someone has moved into the ruined fort south of Raven Rock.", "Ktoś zamieszkał w ruinach fortu na południe od Kruczej Skały."),
+      { title: t("Lights at Frostmoth", "Światła w Forcie Szronowa Ćma"), text: t("Someone has moved into the ruined fort south of Raven Rock.", "Ktoś zamieszkał w ruinach fortu na południe od Kruczej Skały."),
         talk: "start", nodes: {
           a: { say: t("Fort Frostmoth's been empty for a hundred years. Now there's smoke there every night, grey smoke, and the guards who go to look come back with grey hands and can't say what they saw.", "Fort Frostmoth stoi pusty od stu lat. A teraz co noc jest tam dym, szary dym, a strażnicy, którzy idą zobaczyć, wracają z szarymi dłońmi i nie umieją powiedzieć, co widzieli."),
             opts: [{ text: t("Grey hands. I know that ash.", "Szare dłonie. Znam ten popiół."), adv: true }] },
         } },
-      { title: t("To Fort Frostmoth", "Do Fortu Frostmoth"), text: t("Go to Fort Frostmoth.", "Idź do Fortu Frostmoth."), go: "Fort Frostmoth" },
-      { title: t("The Last Cell", "Ostatnia komórka"), text: t("The Ash Vigil is here. Their warden wants to talk before anyone draws a blade.", "Popielna Straż tu jest. Jej strażniczka chce porozmawiać, zanim ktoś dobędzie miecza."),
+      { title: t("To Fort Frostmoth", "Do Fortu Frostmoth"), text: t("Go to Fort Frostmoth.", "Idź do Fortu Szronowa Ćma."), go: "Fort Frostmoth" },
+      { title: t("The Last Cell", "Ostatnia komórka"), text: t("The Ash Vigil is here. Their warden wants to talk before anyone draws a blade.", "Popielne Czuwanie tu jest. Ich strażniczka chce porozmawiać, zanim ktoś dobędzie miecza."),
         talk: "ulla", at: "Fort Frostmoth", who: { name: t("Warden Ulla Grey-Hand", "Strażniczka Ulla Szaroręka") }, nodes: {
           a: { say: t("Twelve hundred years we kept her secret on the mainland. This island never learned to forget, so every night those Skaal shout her name into the dark like a beacon. We're cooling the stones. Quietly. If the island goes cold, Nhal stops listening.", "Przez tysiąc dwieście lat strzegliśmy jej sekretu na lądzie. Ta wyspa nigdy nie nauczyła się zapominać, więc co noc ci Skaalowie wykrzykują jej imię w ciemność jak latarnię. Studzimy kamienie. Po cichu. Jeśli wyspa wystygnie, Nhal przestanie słuchać."),
-            opts: [{ text: t("[Speech] Your cold is what led the Blanks here. It's not hiding anything.", "[Retoryka] To wasz chłód przyprowadził tu Puste. On niczego nie ukrywa."), check: { skill: "Speech", dc: 50 }, okFin: "talk", fail: "b" },
+            opts: [{ text: t("[Speech] Your cold is what led the Blanks here. It's not hiding anything.", "[Retoryka] To wasz chłód przyprowadził tu Bezimiennych. On niczego nie ukrywa."), check: { skill: "Speech", dc: 50 }, okFin: "talk", fail: "b" },
               { text: t("[Sneak] Slip away and take her rite-book.", "[Skradanie] Wymknij się i zabierz jej księgę obrzędów."), check: { skill: "Sneak", dc: 45 }, okFin: "sneak", fail: "c" },
               { text: t("Then I'll stop you.", "To was powstrzymam."), go: "c" }] },
           b: { say: t("\"You don't understand what we gave up.\" She turns her back. \"Leave, or be cooled with the stones.\"", "„Nie rozumiesz, z czego zrezygnowaliśmy.” Odwraca się plecami. „Odejdź albo wystygniesz razem z kamieniami.”"),
             opts: [{ text: t("Then we fight.", "Zatem walka."), adv: true }] },
-          c: { say: t("Grey ash rises from every corner of the fort. The Vigil's wardens draw their knives.", "Szary popiół wznosi się z każdego kąta fortu. Strażnicy Straży wyciągają noże."),
+          c: { say: t("Grey ash rises from every corner of the fort. The Vigil's wardens draw their knives.", "Szary popiół wznosi się z każdego kąta fortu. Strażnicy Czuwania wyciągają noże."),
             opts: [{ text: t("Fight.", "Walcz."), adv: true }] },
         } },
-      { title: t("Ash and Steel", "Popiół i stal"), text: t("Break the Vigil's hold on Fort Frostmoth.", "Złam władzę Straży nad Fortem Frostmoth."), clear: "Fort Frostmoth",
+      { title: t("Ash and Steel", "Popiół i stal"), text: t("Break the Vigil's hold on Fort Frostmoth.", "Złam władzę Czuwania nad Fortem Szronowa Ćma."), clear: "Fort Frostmoth",
         boss: { name: t("Warden Ulla Grey-Hand", "Strażniczka Ulla Szaroręka"), foe: "chief", hp: 1.2, dmg: 0.88, text: t("She fights like someone who has done terrible things for good reasons, and expects to keep doing them.", "Walczy jak ktoś, kto robił straszne rzeczy w dobrej wierze i spodziewa się robić je dalej.") } },
       { title: t("What She Gave Up", "Z czego zrezygnowała"), text: t("Ulla is beaten. Hear her out.", "Ulla przegrała. Wysłuchaj jej."),
         talk: "after", at: "Fort Frostmoth", who: { name: t("Warden Ulla Grey-Hand", "Strażniczka Ulla Szaroręka") }, nodes: {
@@ -132,7 +132,7 @@
         } },
     ],
     trinkets: [{ id: "tk_sol_rite_book", name: t("Grey-Hand Rite-Book", "Księga obrzędów Szarorękiej"), cat: "keepsake", value: 1100, weight: 1,
-      desc: t("The Ash Vigil's book of cold rites. Read backwards, it's a book of warm ones.", "Księga zimnych obrzędów Popielnej Straży. Czytana od tyłu jest księgą ciepłych."),
+      desc: t("The Ash Vigil's book of cold rites. Read backwards, it's a book of warm ones.", "Księga zimnych obrzędów Popielnego Czuwania. Czytana od tyłu jest księgą ciepłych."),
       pfx: [["in", -0.05, { magic: 1 }]], on: [{ ev: "turn", ch: 0.15, do: { healPct: 0.03 } }] }],
     reward: { gold: 220, items: ["tk_sol_rite_book"], xp: ["Speech", 40] },
     ways: { talk: { gold: 150 }, sneak: { xp: ["Sneak", 60] } },
@@ -149,7 +149,7 @@
     stages: [
       { title: t("Washed Ashore", "Wyrzucone na brzeg"), text: t("Neloth has found something on the beach and, for once, wants a second opinion.", "Neloth znalazł coś na plaży i tym razem chce drugiej opinii."),
         talk: "start", nodes: {
-          a: { say: t("Books. Hundreds of them, washing up on my beach. All blank. Not empty. Blank. There's a difference, which I'd explain if you had the education. I've been writing my name in them. Purely as an experiment.", "Księgi. Setki ich, wyrzucane na moją plażę. Wszystkie puste. Nie niezapisane. Puste. Jest różnica, którą bym wyjaśnił, gdyby{g:ś|ś} miał{g:|a} wykształcenie. Wpisuję w nie swoje imię. Wyłącznie w ramach eksperymentu."),
+          a: { say: t("Books. Hundreds of them, washing up on my beach. All blank. Not empty. Blank. There's a difference, which I'd explain if you had the education. I've been writing my name in them. Purely as an experiment.", "Księgi. Setki ich, wyrzucane na moją plażę. Wszystkie puste. Nie niezapisane. Puste. Jest różnica, którą bym wyjaśnił, gdybyś {g:miał|miała} wykształcenie. Wpisuję w nie swoje imię. Wyłącznie w ramach eksperymentu."),
             opts: [{ text: t("Why your name?", "Czemu swoje imię?"), go: "b" }] },
           b: { say: t("Because when I leave one unsigned on the desk overnight, I forget I ever read it. Fascinating. Mildly alarming. Now, make yourself useful and wait while I read the newest one. Steward! Tea! ...You. Woman. What's your name again?", "Bo jeśli zostawię jedną niepodpisaną na noc na biurku, zapominam, że ją w ogóle czytałem. Fascynujące. Lekko niepokojące. A teraz bądź użyteczn{g:y|a} i zaczekaj, aż przeczytam najnowszą. Zarządczyni! Herbata! ...Ty. Kobieto. Jak ci było na imię?"),
             opts: [{ text: t("I'll wait.", "Zaczekam."), adv: true }] },
@@ -213,7 +213,7 @@
     stages: [
       { title: t("Relight the Stones", "Rozpal kamienie"), text: t("The stones went cold. Storn knows how to wake them.", "Kamienie wystygły. Storn wie, jak je obudzić."),
         talk: "start", nodes: {
-          a: { say: t("A stone wakes the way a hearth does: someone sits by it and says who they are, and who they've lost. Do it at every stone. Eydis will write you the old words. I would go, but my knees are older than the Vigil.", "Kamień budzi się tak jak palenisko: ktoś przy nim siada i mówi, kim jest i kogo stracił. Zrób to przy każdym kamieniu. Eydis spisze ci dawne słowa. Poszedłbym, ale moje kolana są starsze niż Straż."),
+          a: { say: t("A stone wakes the way a hearth does: someone sits by it and says who they are, and who they've lost. Do it at every stone. Eydis will write you the old words. I would go, but my knees are older than the Vigil.", "Kamień budzi się tak jak palenisko: ktoś przy nim siada i mówi, kim jest i kogo stracił. Zrób to przy każdym kamieniu. Eydis spisze ci dawne słowa. Poszedłbym, ale moje kolana są starsze niż Czuwanie."),
             opts: [{ text: t("Five stones. I'll go.", "Pięć kamieni. Idę."), adv: true }] },
         } },
       { title: t("The Water Stone", "Kamień Wody"), text: t("Sit by the Water Stone and say who you are.", "Usiądź przy Kamieniu Wody i powiedz, kim jesteś."), go: "Water Stone" },

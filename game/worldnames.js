@@ -73,6 +73,8 @@ const WORLDNAMES = (() => {
     for (const d of DATA) {
       let [kind, oldEn, newEn, oldPl, newPl, note, flags] = d;
       if (!oldPl) oldPl = oldPolish(oldEn);
+      // Polish keeps some old names as they are ("Fort Dunstad"): decline them by their head word too
+      if (!oldPl && kind === "place" && HEAD[oldEn.split(" ")[0]]) oldPl = oldEn.split("/")[0];
       if (kind === "place") { oldPl = placeCases(oldPl); newPl = placeCases(newPl); }
       const e = { kind, oldEn, newEn, oldPl: oldPl || "", newPl: newPl || "", note: note || "", flags: flags || "" };
       ENTRIES.push(e);
@@ -105,6 +107,9 @@ const WORLDNAMES = (() => {
   }
   /* one regex per language: longest first; first letter case-free (sentence starts, lowercase creature words) unless the
      word is case-sensitive (Blades, Companions…); ALL CAPS map labels match too; whole words only (Unicode letters) */
+  /* old Polish names that are also everyday words ("biel" = whiteness, "pogranicze" = borderland): only the
+     capitalised form is a name, so "zdrapywać malunki do bieli" stays whiteness */
+  for (const w of ["Biel", "Bieli", "Bielą", "Pogranicze", "Pogranicza", "Pograniczu", "Pograniczem", "Lod", "Loda", "Lodowi", "Lodem", "Lodzie", "Lodu"]) CS.add(w);
   const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   function rx(keys) {
     const parts = [];
@@ -264,6 +269,12 @@ const WORLDNAMES = (() => {
       if (sf === "u") { const b = str.slice(Math.max(0, off - 14), off).match(/(\p{L}+)[\s\u00a0]+$/u); if (b && PREP[5].test(b[1])) slot = 5; }
       const v = rec.nf[slot] || rec.nf[slot >= 6 ? 6 : 0] || base;
       return low ? v[0].toLowerCase() + v.slice(1) : v;
+    });
+    // the preposition before a swapped name follows the new name: "z Pękniny" → "ze Słonawy", "ze Samotnego" → "z Samotnego"
+    if (L === "pl" && out !== text) out = out.replace(/(^|[\s„(—-])([Zz]e?|[Ww]e?) (\p{Lu}\p{Ll}*)/gu, (all, pre, p, w) => {
+      const head = p[0];
+      if (head === "Z" || head === "z") { const want = (/^[SZŚŹŻszśźż]/u.test(w) && !/^\p{L}[aeiouyąęó]/u.test(w)) ? "ze" : "z"; return pre + (head === "Z" ? want[0].toUpperCase() + want.slice(1) : want) + " " + w; }
+      const want = (/^[WFwf]/u.test(w) && !/^\p{L}[aeiouyąęó]/u.test(w)) ? "we" : "w"; return pre + (head === "W" ? want[0].toUpperCase() + want.slice(1) : want) + " " + w;
     });
     if (cache.size > 30000) cache.clear();
     cache.set(key, out);
