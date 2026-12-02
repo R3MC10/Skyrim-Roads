@@ -7,6 +7,21 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b441-plfinal": ["Polski: wszystko przetłumaczone",
+      "Po polsku ekran tytułowy brzmi teraz Drogi Północy.",
+      "Perki po polsku nazywają się wszędzie atutami, tak jak w Skyrimie.",
+      "Walki z bossami w nowej opowieści mówią po polsku: każda faza i każdy, kto dołącza do walki.",
+      "Wiadomości z podróży, przypomnienie o zadaniu po przybyciu, wieści o wyrwach i porównania przedmiotów nie są już w połowie po angielsku.",
+      "Nowa nazwa krainy odmienia się teraz po polsku: Synowie Skarnvaldu, cały Skarnvald."],
+    "b440-sounds": ["Nowe dźwięki: tło i efekty",
+      "Świat brzmi żywo: wiatr, zamiecie, deszcz i grzmoty, rzeki, morze, wodospady, ptaki za dnia, a nocą świerszcze i sowy, żaby na mokradłach.",
+      "Miasta gwarzą, w karczmach przy ogniu stukają kufle, kuźnia dzwoni, w jaskiniach kapie, lód na północy trzeszczy, w Popielisku syczy popiół, a demoniczne bramy buczą.",
+      "Trzaskające ognisko, gdy rozbijasz obóz, i kroki, które chrzęszczą w śniegu, chlupią na mokradłach i stukają kopytami, gdy jedziesz konno.",
+      "Nowe efekty: czary ognia, mrozu i błyskawic, trafienia krytyczne, bloki, strzały, monety, podnoszenie rzeczy, ekwipunek, wytrychy, skrzynie, drzwi, mapa, zadania i nowe poziomy.",
+      "Suwaki Głośność otoczenia i Głośność efektów sterują tym wszystkim. Z Oszczędzaniem baterii grają tylko główne dźwięki tła."],
+    "b439-testleak": ["Usunięto testowe rozmowy, które pojawiły się przez pomyłkę",
+      "Usunięto testowe rozmowy, które pojawiły się przez pomyłkę: przycisk „Porozmawiaj: Próbka…”, który wisiał nad mapą, i próbni towarzysze za nim zniknęli.",
+      "Jeśli któryś z nich z tobą podróżował, odszedł."],
     "b437-newplayer": ["Poprawki polskiej wersji dla nowych bohaterów",
       "Po polsku cel na mapie i twój poziom na stronie bohatera znów są w całości po polsku.",
       "Po polsku przebieg walki oznacza ruchy Sprytnej SI jako [SI], tak jak jego legenda."],
@@ -15,6 +30,7 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
       "Zupełnie nowa kampania: długa główna opowieść, cztery nowe krainy, 19 towarzyszy z własnymi historiami, nowe frakcje, demoniczne bramy i ponad 200 nowych zadań.",
       "Kraina ma nowe nazwy. Te same drogi, ten sam śnieg — inna historia.",
       "Wszyscy zaczynają od nowa: wyrwij się z celi i stwórz nowego bohatera!"],
+    "b438-survival": null,   // Polish in i18n_survival.js
     "b436-beastbar": ["Wilkołaki i wampiry znów przemieniają się w walce",
       "Forma bestii, Wampirzy Lord i moce wampira wróciły na ekran walki, obok Magii i Przedmiotów. Odkąd pojawił się szybki pasek, nie miały przycisku.",
       "Po pokonaniu bossa karta „Boss pokonany” zostaje na ekranie zamiast znikać pod zwykłym banerem zwycięstwa.",
