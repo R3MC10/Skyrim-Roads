@@ -173,6 +173,7 @@ const TB = (() => {
         let d = typeof G.spellDamage === "function" ? G.spellDamage(f.s, sp) : sp.amount || 0;
         if (k === "dual") d *= ((MG && MG.DUAL_POWER) || 2.2) * (typeof MOUNTFIGHT !== "undefined" && MOUNTFIGHT.dualPow ? MOUNTFIGHT.dualPow(f) : 1);
         if (MG && MG.elem && sp.element !== "sun" && f.tags) { try { d *= MG.elem(f, sp.element); } catch (e) { /* no foe tags */ } }
+        if (typeof PERKS2X !== "undefined") { try { d *= PERKS2X.spellMult(f, sp, true); } catch (e) { /* only a preview */ } }   // perks2x.js
         if (f.fp && f.fp.ward) d *= 1 - f.fp.ward;
         if (sp.element === "sun" && f.tags && !f.tags.has("undead")) d = 0;
         lo = hi = d;

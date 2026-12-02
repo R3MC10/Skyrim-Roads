@@ -878,15 +878,19 @@ const G = (() => {
         if (sp.school === "Destruction" && P(s, "impact") && Math.random() < 0.3) { this.stagger = true; label += ", staggers"; }
         if (typeof DIFF !== "undefined" && DIFF.ward && DIFF.ward(this)) amt *= 1 - DIFF.ward(this);   // Hard: foes shrug off part of it
         if (this.fp && this.fp.ward) { amt *= 1 - this.fp.ward; label += ` (${this.e.name}'s ward soaks ${Math.round(this.fp.ward * 100)}%)`; }   // Ward Absorb, Magic Resistance, Atronach
+        if (typeof PERKS2X !== "undefined") amt *= PERKS2X.spellMult(this, sp);   // perks2x.js: elemental specialisations, chaos, focus
         if (capBlow(this, amt) < amt) { amt = capBlow(this, amt); label += " (it reels, but stands)"; }   // no one-shots on strong foes
         this.ehp -= amt;
         if (typeof PFX !== "undefined") label += PFX.hitFoe(this, sp.element, amt, "spell");   // fire burns, frost chills, shock jolts
+        if (typeof PERKS2X !== "undefined") label += PERKS2X.onSpell(this, sp, amt);   // perks2x.js: life drain, echoes
         return `${label}: ${Math.round(amt)}`;
       }
       if (sp.kind === "heal") {
         const before = this.hp;
-        const amt = spellHeal(s, sp);
+        const amt = spellHeal(s, sp) * (typeof PERKS2X !== "undefined" ? PERKS2X.healMult(this) : 1);   // perks2x.js: Lightbringer...
+        const over = Math.max(0, this.hp + amt - maxHealth(s));
         this.hp = Math.min(maxHealth(s), this.hp + amt);
+        if (typeof PERKS2X !== "undefined") PERKS2X.onHeal(this, amt, over);   // perks2x.js: overflowing light becomes a ward
         if (P(s, "respite")) this.sp = Math.min(maxStamina(s), this.sp + amt);
         this.addXp("Restoration", this.hp - before);
         return `${sp.name}: +${Math.round(this.hp - before)} health`;
@@ -897,6 +901,7 @@ const G = (() => {
       }
       if (sp.kind === "summon") {
         const sm = spellSummon(s, sp, this); this.summonTurns = sm.turns; this.summonDmg = sm.dmg;
+        if (typeof PERKS2X !== "undefined") PERKS2X.onSummon(this);   // perks2x.js: the summoner's own perks
         const who = summonName(id, sp); this.summonId = id; this.summonName = who;
         return `${sp.name}: ${P(s, "twin_souls") ? `two of them appear (${who})` : `${/^[aeiou]/i.test(who) ? "an" : "a"} ${who} appears`}`;
       }
@@ -1015,8 +1020,10 @@ const G = (() => {
         let back = "";
         if (px && this.ehp > 0 && Math.random() < PFX.sum(s, "counter", this, {})) { const d = this.weaponDamage() * 0.5; this.ehp -= d; back = ` · you punch back ${Math.round(d)}`; }   // Counterpunch
         if (px && Math.random() < PFX.sum(s, "vanish", this, {})) { this.sneakNext = true; back += " · you slip back into the shadows"; }   // Vanish
+        if (px && typeof PERKS2X !== "undefined") back += PERKS2X.onMiss(this);   // perks2x.js
         return `${n} misses${back}`;
       }
+      if (px && typeof PERKS2X !== "undefined") { const pr = PERKS2X.beforeHit(this); if (pr) { this.blocking = false; return pr; } }   // perks2x.js: parry, mirror image, a foe that hesitates
       const bareNow = !Object.values(this.armor).some((a) => ARMOR_SKILL[a.type]), lightNow = Object.values(this.armor).some((a) => a.type === "light");
       if ((typeof CURSE !== "undefined" && CURSE.dodge && CURSE.dodge(this)) || (P(s, "evasion") && Math.random() < 0.1) || (lightNow && P(s, "deft_movement") && Math.random() < 0.1) || (bareNow && P(s, "dodge") && Math.random() < 0.15) || (px && Math.random() < Math.min(0.3, PFX.sum(s, "dodge", this, {})))) {   // + Glancing Blows, Perfect Form, Roll, Nimble...
         if (px && PFX.has(s, "riposte", this, {})) this.riposte = true; this.blocking = false; return `${n} attacks, but you dodge`; }
@@ -1074,6 +1081,7 @@ const G = (() => {
         const ad = PFX.sum(s, "avoiddeath", this, {});   // Avoid Death
         if (ad && !this.avoidUsed && this.hp < 0.1 * maxHealth(s)) { this.avoidUsed = true; this.hp = Math.min(maxHealth(s), Math.max(1, this.hp) + ad); extra += ` · Avoid Death heals you ${ad}`; }
       }
+      if (px && typeof PERKS2X !== "undefined") extra += PERKS2X.afterHurt(this, dmg, wasBlocking, magicHit);   // perks2x.js: spikes, adrenaline, rage, shield counters
       if (this.hp <= 0 && P(s, "shadow_warrior") && !this.shadowUsed) { this.shadowUsed = true; this.hp = 1; this.sneakNext = true; return `${n} hits ${Math.round(dmg)}, but you vanish into the shadows`; }
       if (empty && Math.random() < empty / ARMOR_SLOTS.length) this.addXp("Unarmored", F.UNARMORED_XP_PER_HIT);
       else if (pieces) {
