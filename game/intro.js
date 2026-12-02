@@ -234,7 +234,11 @@ const INTRO = (() => {
   let api = null, el = null, chip = null, watch = 0, busy = false, armedSkip = 0, awayFor = "";
   const S = () => (api ? api.S() : null);
   const blocking = () => DOM && !!document.querySelector("#modal, #sky, .lockpick, #lockpick, .tbf, #tbf, #tbwatch, #lvlpick, .cg-over, #title, .mgame, .xgame");
-  function portrait() { return typeof INTROART !== "undefined" ? INTROART.html("intro-guide", "ix-face", 160, 160) : ""; }
+  /* [artkeep] Torvar's painted portrait when it lands; until then the game's own NPC face (npcart.js), not a stand-in */
+  function portrait() {
+    try { if (typeof ARTTODO !== "undefined" && ARTTODO.has("intro-guide") && typeof NPCART !== "undefined") return `<span class="ix-face">${NPCART.portrait({ name: "Torvar", race: "nord", sex: "m", role: "follower" }, 160)}</span>`; } catch (e) { /* drawn below */ }
+    return typeof INTROART !== "undefined" ? INTROART.html("intro-guide", "ix-face", 160, 160) : "";
+  }
   function glyph(k) {
     const P = { wolf: "M4 20 L8 6 L12 12 L16 12 L20 6 L24 20 L14 26 Z", eagle: "M2 10 Q14 22 26 10 Q20 16 14 14 Q8 16 2 10 Z M12 14 L14 24 L16 14", snake: "M6 22 Q2 16 8 14 Q16 12 12 8 Q8 4 16 4 Q24 6 20 10", whale: "M2 16 Q8 6 18 12 Q22 14 24 10 L26 16 L24 20 Q14 24 2 16 Z" };
     return `<svg class="ix-gl" viewBox="0 0 28 28" aria-hidden="true"><path d="${P[k]}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg>`;

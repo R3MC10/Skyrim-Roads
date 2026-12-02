@@ -3,6 +3,18 @@
    one-time "What's new" popup keys on. */
 const PATCHNOTES = (() => {
   const LIST = [
+    { id: "b432-artkeep", build: 432, date: "3 Dec 2026", title: "Real pictures back where we had them", items: [
+      "Where a new screen was waiting for its own painting, it now uses a real painting the game already had instead of a simple sketch.",
+      "Character creation: the backdrop behind your hero and the Origin cards are painted scenes again (the fort, Winterhold, Riften, the mine, the temple…).",
+      "The ready-made heroes in Quick start show their painted race portraits.",
+      "The escape from Helgen shows painted rooms (cells, the puzzle hall, the treasure store…), and Torvar has a proper face.",
+      "Ore veins and deadwood on the map use the painted ore and firewood pictures, and a dug-up treasure chest is the painted chest.",
+    ] },
+    { id: "b431-tidy", build: 431, date: "3 Dec 2026", title: "Tidier screens", items: [
+      "The bug report button no longer sits on section headings in towns.",
+      "Tips no longer pop up over an open window, or about places behind it.",
+      "In fights, the arrow on an enemy's next move says who it's aimed at in Polish too.",
+    ] },
     { id: "b429-uitrap", build: 429, date: "3 Dec 2026", title: "Never stuck on a screen", items: [
       "We ran an automatic tester that taps around every screen like a curious player (menus, towns, fights, dungeons, talks, windows) on phones and PC, and checks there's always a way back.",
       "Long windows (like the Herbalist's notes or Hold status) keep their Close button in view while you scroll.",

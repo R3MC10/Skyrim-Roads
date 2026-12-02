@@ -7,6 +7,12 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b432-artkeep": ["Prawdziwe obrazy wracają tam, gdzie je mieliśmy",
+      "Tam, gdzie nowy ekran czekał na własny obraz, pokazujemy teraz prawdziwy obraz, który gra już miała, zamiast prostego szkicu.",
+      "Tworzenie postaci: tło za bohaterem i karty Pochodzenia to znów malowane sceny (fort, Zimowa Twierdza, Pęknina, kopalnia, świątynia…).",
+      "Gotowi bohaterowie w Szybkim starcie pokazują swoje malowane portrety ras.",
+      "Ucieczka z Helgen pokazuje malowane komnaty (cele, salę z zagadką, skarbiec…), a Torvar ma prawdziwą twarz.",
+      "Żyły rudy i chrust na mapie mają malowane obrazki rudy i drewna, a wykopana skrzynia ze skarbem to malowana skrzynia."],
     "b429-uitrap": ["Nigdy nie utkniesz na ekranie",
       "Puściliśmy automatycznego testera, który klika po każdym ekranie jak ciekawski gracz (menu, miasta, walki, lochy, rozmowy, okna) na telefonach i na PC, i sprawdza, czy zawsze da się wrócić.",
       "Długie okna (jak Notatki zielarza albo Stan krainy) trzymają przycisk Zamknij na widoku, gdy przewijasz.",
@@ -16,6 +22,10 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     "b428-nostuck": ["Przedmioty z zadań zostają przy tobie",
       "Przedmiotów z zadań (jak Złoty Szpon) nie da się już sprzedać, wymienić z innymi graczami ani przez pomyłkę włożyć do skrzyni klanu.",
       "Dodaliśmy duży automatyczny test, który gra na tysiące losowych sposobów, żeby nikt nie utknął w żadnym zadaniu."],
+    "b431-tidy": ["Porządniejsze ekrany",
+      "Przycisk zgłaszania błędów nie siada już na nagłówkach sekcji w miastach.",
+      "Podpowiedzi nie wyskakują już nad otwartym okienkiem ani o miejscach schowanych pod nim.",
+      "W walce strzałka przy następnym ruchu wroga po polsku też mówi, w kogo celuje."],
     "b430-partystuck": ["Nigdy nie utkniesz w drużynie",
       "Jeśli przywódca drużyny zamknie grę w środku rozmowy, pasek „Twój przywódca rozmawia” już nie wisi bez końca: ma ×, żeby go zamknąć, i sam znika, gdy przywódca jest offline.",
       "W głosowaniu w lochu gracz, który już wyszedł z wyprawy, nie wstrzymuje głosowania do końca odliczania."],

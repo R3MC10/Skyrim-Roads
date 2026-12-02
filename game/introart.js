@@ -185,18 +185,24 @@ const INTROART = (() => {
   function url(key) { try { return typeof ASSETS !== "undefined" && ASSETS.url ? ASSETS.url(key) : ""; } catch { return ""; } }
   /* markup: the painting if it's there, else a canvas painted by paint() */
   function html(key, cls = "ix-pic", w = W, h = H) {
-    const u = url(key);
+    const u = url(key) || (typeof ARTFALL !== "undefined" ? ARTFALL.url(key) : "");   // [artkeep] its own painting, else a real one that fits
     if (u) return `<img class="${cls}" src="${u}" alt="" draggable="false">`;
     return `<canvas class="${cls}" data-ixart="${key}" width="${w}" height="${h}" aria-hidden="true"></canvas>`;
   }
+  /* [artkeep] a real painting that fits (ARTFALL: dungeon rooms, the raid on a town…) before the code drawing */
+  function realPic(key) { try { return typeof ARTFALL !== "undefined" ? ARTFALL.img(key) : null; } catch { return null; } }
   function drawTo(cv, key) {
-    const g = cv.getContext && cv.getContext("2d"); if (!g || !DRAW[key]) return;
-    const w = cv.width, h = cv.height;
+    const g = cv.getContext && cv.getContext("2d"); if (!g) return;
+    const w = cv.width, h = cv.height, pic = realPic(key);
+    if (pic) { try { if (typeof ASSETS !== "undefined" && ASSETS.cover) ASSETS.cover(g, pic, w, h); else g.drawImage(pic, 0, 0, w, h); cv.dataset.ixreal = "1"; return; } catch (e) { /* fall back to the drawing */ } }
+    if (!DRAW[key]) return;
     if (cache.has(key + w + "x" + h)) { g.drawImage(cache.get(key + w + "x" + h), 0, 0); return; }
     try { DRAW[key](g, rnd(key), w, h); } catch (e) { console.warn("introart", key, e); }
     try { const c = document.createElement("canvas"); c.width = w; c.height = h; c.getContext("2d").drawImage(cv, 0, 0); cache.set(key + w + "x" + h, c); } catch { /* no cache */ }
   }
   function paint(root) { if (!DOM || !root) return; for (const cv of root.querySelectorAll("canvas[data-ixart]")) drawTo(cv, cv.dataset.ixart); }
+  /* a painting that arrives later replaces the drawing still on screen */
+  try { if (DOM && typeof ASSETS !== "undefined" && ASSETS.on) ASSETS.on(() => { for (const cv of document.querySelectorAll("canvas[data-ixart]:not([data-ixreal])")) if (realPic(cv.dataset.ixart)) drawTo(cv, cv.dataset.ixart); }); } catch { /* fine */ }
   return { SCENES, html, paint, drawTo, keys: () => Object.keys(DRAW) };
 })();
 if (typeof module !== "undefined") module.exports = INTROART;

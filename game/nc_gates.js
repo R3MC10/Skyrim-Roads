@@ -342,7 +342,7 @@ const GATES = (() => {
   function pic(g, tier, w, h) {
     if (typeof ART === "undefined") return "";
     const key = `gate-${g.realm}${tier ? "-" + GD.STAGES[tier].key : ""}`;
-    const image = typeof ASSETS === "undefined" ? null : ASSETS.img(key);
+    const image = typeof ASSETS === "undefined" ? null : (ASSETS.img(key) || (typeof ARTFALL !== "undefined" ? ARTFALL.img(key) : null));   // [artkeep] a real painting that fits before the drawn gate
     const R = realmOf(g);
     const draw = image ? (c) => ASSETS.cover(c, image, w, h) : (c) => {
       const sky = c.createLinearGradient(0, 0, 0, h); sky.addColorStop(0, "#120c0a"); sky.addColorStop(1, `rgb(${R.tint})`); c.fillStyle = sky; c.fillRect(0, 0, w, h);

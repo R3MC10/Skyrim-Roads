@@ -335,6 +335,7 @@ const NCSTORY = (() => {
     let el = document.getElementById("nc2story");
     const h = talkHere(S);
     if (!h || (typeof DIALOGUE2 !== "undefined" && DIALOGUE2.isOpen()) || SCENEHOOK.busy()) { if (el) el.remove(); return; }
+    try { if (typeof NCSIDE !== "undefined" && NCSIDE.dock) NCSIDE.dock(); } catch (e) { /* no dock */ }
     if (!el) {
       el = document.createElement("button"); el.id = "nc2story"; el.className = "ncside nc2story"; document.body.appendChild(el);
       el.addEventListener("click", () => { const x = talkHere(curS); if (x && curS) openTalk(curS, x.dlg); el.remove(); });

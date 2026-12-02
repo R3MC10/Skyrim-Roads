@@ -93,7 +93,7 @@ const NCSIDE = (() => {
       nodes[nid] = { ...n, opts: (n.opts || []).map((o) => wire(q, o)) };
     }
     DIALOGUE2.register(tid(q.id, st.talk), {
-      who: st.who || { name: q.giver, art: q.art || null },
+      who: st.who ? { ...(st.who.name && q.giver && (st.who.name.en || st.who.name) === (q.giver.en || q.giver) ? { art: q.art || null } : {}), ...st.who } : { name: q.giver, art: q.art || null },   // [artkeep] the giver speaking in a later stage keeps the quest's portrait note
       party: true, tags: st.tags || ["sidequest", q.region], start: st.start || Object.keys(st.nodes)[0], nodes,
       interject: st.interject || {},
     });
@@ -287,9 +287,25 @@ const NCSIDE = (() => {
 
   // ---------------------------------------------------------------- page: the chip and the tick hook
   let curS = null;
+  /* [shotfix] the "wants a word" chips sit in their own band right above the bottom tab bar (phones), not over the
+     cards in the middle of the screen; #app gets that much more room at the bottom so every card can scroll clear */
+  function dock() {
+    try {
+      const root = document.documentElement;
+      let top = Infinity;   // the highest bar along the bottom edge: the tab bar, a town's people strip
+      for (const el of document.querySelectorAll("#tabs, .ls-people")) {
+        const r = el.getBoundingClientRect();
+        if (r.height > 0 && r.width > 0 && r.bottom >= innerHeight - 80 && r.top > innerHeight / 2) top = Math.min(top, r.top);
+      }
+      const v = top < Infinity ? Math.round(innerHeight - top + 6) + "px" : "";
+      if (root.style.getPropertyValue("--chipB") !== v) { if (v) root.style.setProperty("--chipB", v); else root.style.removeProperty("--chipB"); }
+      root.classList.toggle("chipdock", !!v);
+    } catch (e) { /* no page */ }
+  }
   function uiTick(S) {
     if (typeof document === "undefined") return;
     if (S) curS = S;
+    dock();
     const h = talksHere(S)[0];
     let el = document.getElementById("ncside");
     if (!h || (typeof DIALOGUE2 !== "undefined" && DIALOGUE2.isOpen())) { if (el) el.remove(); return; }
@@ -324,6 +340,6 @@ const NCSIDE = (() => {
     } catch (e) { /* English only */ }
   }
   install();
-  return { Q, ORDER, add, available, bossFor, makeBoss, startQ, advance, jump, finish, abandon, tick, talksHere, talk, session, tasks, stage, st, uiTick, tid, L };
+  return { Q, ORDER, add, available, bossFor, makeBoss, startQ, advance, jump, finish, abandon, tick, talksHere, talk, session, tasks, stage, st, uiTick, tid, L, dock };
 })();
 if (typeof module !== "undefined") module.exports = NCSIDE;

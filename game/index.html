@@ -6398,6 +6398,15 @@ body:has(#modal) .ncside,body:has(#dlg2) .ncside,body:has(#scene) .ncside,body:h
 .ncside:hover span,.ncside:focus-visible span{animation:none;max-width:300px}
 @keyframes ncchipmin{0%,80%{max-width:300px}100%{max-width:0}}
 @media (prefers-reduced-motion:reduce){.ncside span{animation:none}}
+/* [shotfix] chips docked in a band right above the bottom tab bar (--chipB set by NCSIDE.dock), #app keeps room so cards scroll clear */
+.ncside{bottom:var(--chipB,calc(150px + env(safe-area-inset-bottom,0px)))}
+.ncside.nc2story{bottom:calc(var(--chipB,calc(150px + env(safe-area-inset-bottom,0px))) + 52px)}
+body:has(.ncside) #app{padding-bottom:calc(190px + 56px + env(safe-area-inset-bottom,0px))}
+body:has(.ncside.nc2story) #app{padding-bottom:calc(190px + 108px + env(safe-area-inset-bottom,0px))}
+/* docked: a full-width strip joined to the bottom bar (like a town's people strip), so it reads as part of the bar, not a pill over cards */
+html.chipdock .ncside{left:0;right:0;max-width:none;width:auto;border-radius:0;border:0;border-top:1px solid rgba(201,176,122,.45);background:rgba(14,11,8,.97);bottom:calc(var(--chipB) - 6px);padding:6px 14px;min-height:48px;box-shadow:0 -6px 14px rgba(0,0,0,.45)}
+html.chipdock .ncside.nc2story{bottom:calc(var(--chipB) - 6px + 48px)}
+html.chipdock .ncside span{animation:none;max-width:none}
 .nc2card{position:fixed;inset:0;z-index:9600;display:flex;align-items:center;justify-content:center;background:rgba(4,3,2,.94);color:#f1e4c0;padding:24px;cursor:pointer}
 .nc2card-in{max-width:560px;text-align:center}.nc2card-in h2{font-size:22px;letter-spacing:.08em;margin:0 0 12px}.nc2card-in p{font-size:17px;line-height:1.5}.nc2card-in small{opacity:.6}
 /* [nc-guilds2] faction tokens on the compass (nc_fac_extra.js): open gates (Warden's Brand), secret places (Loupe) */
@@ -6432,10 +6441,15 @@ body:has(#modal) .ncside,body:has(#dlg2) .ncside,body:has(#scene) .ncside,body:h
 body:has(.ncside) #side::after{content:"";display:block;height:calc(130px + env(safe-area-inset-bottom,0px))}
 /* [uitrap] a long window: its Close button stays at the bottom of the window while you scroll, so there is always a way out in view */
 .modal .sheet>.btn[data-act=close]:last-child,.modal .sheet>div:only-child>.btn[data-act=close]:last-child{position:sticky;bottom:0;z-index:3;box-shadow:0 -10px 18px rgba(0,0,0,.55)}
+/* [artkeep] ready-made heroes show their painted race bust */
+.cgpre{position:relative}
+.cgpre .cgpf{float:left;width:40px;height:40px;margin:0 8px 0 0;border-radius:50%;overflow:hidden;border:1px solid rgba(214,190,130,.45);background:#1a140e}
+.cgpre .cgpf .bustslot,.cgpre .cgpf img,.cgpre .cgpf svg,.cgpre .cgpf canvas{width:40px;height:40px;display:block;object-fit:cover}
 </style>
 <script src="gameicons.js"></script>
 <script src="vrand.js"></script>
 <script src="arttodo.js"></script>
+<script src="artfall.js"></script>
 <script src="campaign2.js"></script>
 <script src="worldnames_data.js"></script>
 <script src="worldnames.js"></script>

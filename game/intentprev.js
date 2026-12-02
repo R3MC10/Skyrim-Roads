@@ -199,7 +199,7 @@ const INTENTPREV = (() => {
   const rng = (it) => (it.lo === it.hi ? `${it.hi}` : `${it.lo}–${it.hi}`);
   /* the plain words for one intent (tooltip) */
   function words(it, who) {
-    const tgt = it.t ? (it.me ? tr("you") : it.t.n) : "";
+    const tgt = it.t ? (it.me ? (I18N?.lang?.() === "pl" ? "ciebie" : "you") : it.t.n) : "";
     const why = it.t && it.t.why === "cover" ? " " + fmt("({0} stepped in front)", it.t.n) : it.t && it.t.why === "down" ? " " + fmt("({0} is down, so it turns to {1})", it.t.from || tr("its target"), it.t.n) : "";
     switch (it.kd) {
       case "skip": return fmt("{0} can't act this turn ({1}).", who, tr(it.l).toLowerCase());
@@ -228,7 +228,7 @@ const INTENTPREV = (() => {
     const kill = list.some((it) => it.kill) ? " kill" : "";
     const tip = list.map((it) => words(it, who)).join(" ");
     return `<span class="ipv k-${first.kd}${first.big ? " big" : ""}${first.me ? " me" : ""}${kill}" data-tip="${esc(tip)}" role="img" aria-label="${esc(tip)}">`
-      + `<sup class="ipo" aria-hidden="true">${esc(ord(first.o + 1))}</sup>${icon(first.kd)}${num ? `<b class="ipn">${esc(num)}</b>` : `<b class="ipw">${esc(tr(first.l))}</b>`}${extra}${t ? `<em class="ipt${first.me ? " me" : ""}">→${esc(t === "you" ? tr("you") : t)}</em>` : ""}</span>`;
+      + `<sup class="ipo" aria-hidden="true">${esc(ord(first.o + 1))}</sup>${icon(first.kd)}${num ? `<b class="ipn">${esc(num)}</b>` : `<b class="ipw">${esc(tr(first.l))}</b>`}${extra}${t ? `<em class="ipt${first.me ? " me" : ""}">→${esc(t === "you" ? (typeof I18N !== "undefined" && I18N.lang?.() === "pl" ? "ciebie" : "you") : t)}</em>` : ""}</span>`;
   }
   /* what each foe's badge said last time this round (so a change mid-round flashes) */
   const sigOf = (list) => list.map((it) => `${it.kd}:${it.mid}:${it.t ? it.t.k : ""}:${it.skip ? 1 : 0}`).join("|");

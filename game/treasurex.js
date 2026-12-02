@@ -95,8 +95,11 @@ const TREASUREX = (() => {
   if (typeof ARTTODO !== "undefined") ARTTODO.add("tx-chest-dug", { size: "480×360", file: "tx-chest-dug.webp",
     what: "Painted: an iron-bound wooden chest half dug out of earth/snow at night, shovel beside it, padlock facing us (hand-drawn style, transparent or dark edges)",
     where: "treasurex.js (treasure map → Dig → the locked chest window)" });
-  const chestArt = () => (typeof ARTTODO !== "undefined" && !ARTTODO.has("tx-chest-dug")
-    ? `<img class="tx-chestimg" src="tx-chest-dug.webp" alt="" width="240" height="180">` : CHEST);
+  const chestArt = () => {
+    if (typeof ARTTODO !== "undefined" && !ARTTODO.has("tx-chest-dug")) return `<img class="tx-chestimg" src="tx-chest-dug.webp" alt="" width="240" height="180">`;
+    const u = typeof ARTFALL !== "undefined" ? ARTFALL.url("tx-chest-dug") : "";   // [artkeep] the painted chest from the lockpicking screen
+    return u ? `<img class="tx-chestimg" src="${u}" alt="" width="240" height="180" style="object-fit:cover">` : CHEST;
+  };
   /* the window after digging (and when you come back to a dug-up chest) */
   function chestHTML(S, id, text) {
     const m = mark(S, id), c = EXPLORE.chest?.(S, id); if (!m || !c) return "";
