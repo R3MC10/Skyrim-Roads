@@ -106,6 +106,7 @@ for (const cid of ["nc_nilsa", "nc_kaskar", "nc_hessa", "nc_ottar"]) {
   // the bounty lead shows only once the Ratway is reached
   at(s, "Riften"); OK(!NPCTASKS.list(s).some((e) => e.key === "nc2lead:nc_sq_bounty"), "bounty lead waits for the Rift");
   walk(s, "nc_act2");
+  OK(s.quests.nc_act3, "Act II starts Act III"); delete s.quests.nc_act3; if (s.nc2 && s.nc2.scn) s.nc2.scn = s.nc2.scn.filter((x) => !/^nc3_/.test(x));   // Act III talks would take the Riften chip
   OK(s.nc2f.nc_act2_done && s.nc2f.nc2_mawl_won && s.nc2f.nc2_vigil_named && s.nc2f.nc2_page_blank, "act flags set");
   OK(s.nc2f.nc2_kaskar_spared && s.nc2f.nc2_nilsa_free && s.nc2f.nc2_ottar_met && s.nc2f.nc2_quiet_named, "story companions + the Quiet named");
   for (const it of ["tk_nc_gnawing_ring", "nc_mawl_ladle", "nc_blank_page", "nc_vigil_ring"]) OK((s.inv || []).some((r) => r.item === it), "act reward " + it);

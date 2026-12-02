@@ -81,6 +81,7 @@ const HUD = (() => {
     for (const o of d.players || []) put("pp", "<i></i>", bearing(d.pos, o.pos, W, H), "", "", o.name);
     if (d.raid) put("raid", svg(DRAGON), bearing(d.pos, d.raid.pos, W, H), "", d.raid.town, `Dragon at ${d.raid.town}`);
     if (d.dest && d.dest.pos) put("dest", svg('<path d="M6 21V3M6 4h11l-3 4 3 4H6"/>'), bearing(d.pos, d.dest.pos, W, H), "", d.dest.name || "", d.dest.name || "");   // where the trip goes (fptravel.js draws it under this marker)
+    for (const x of d.extra || []) if (x && x.pos) put("ncx " + (x.cls || ""), x.svg || "<em>!</em>", bearing(d.pos, x.pos, W, H), "", x.place || "", x.title || "");   // [nc-guilds2] faction tokens: gates, secret places (nc_fac_extra.js)
     if (d.quest) put("quest", svg('<path d="M12 21L5 8h14z"/>'), bearing(d.pos, d.quest.pos, W, H), "", d.quest.name || "", d.quest.name || "Quest");
     const key = Math.round(heading) + "|" + width + "|" + marks.join("").length + "|" + items.join("");
     if (key === lastKey) return;

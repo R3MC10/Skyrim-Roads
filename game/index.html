@@ -6389,6 +6389,9 @@ body.nc2-corrupt #mapwrap::after{content:"";position:absolute;inset:0;pointer-ev
 .ncside.nc2story{bottom:calc(206px + env(safe-area-inset-bottom,0px));top:auto;right:auto;min-height:44px}
 .nc2card{position:fixed;inset:0;z-index:9600;display:flex;align-items:center;justify-content:center;background:rgba(4,3,2,.94);color:#f1e4c0;padding:24px;cursor:pointer}
 .nc2card-in{max-width:560px;text-align:center}.nc2card-in h2{font-size:22px;letter-spacing:.08em;margin:0 0 12px}.nc2card-in p{font-size:17px;line-height:1.5}.nc2card-in small{opacity:.6}
+/* [nc-guilds2] faction tokens on the compass (nc_fac_extra.js): open gates (Warden's Brand), secret places (Loupe) */
+.compass .cm.ncgate{color:#e0645a}.compass .cm.ncgate svg{filter:drop-shadow(0 0 2px rgba(0,0,0,.8))}
+.compass .cm.nclou em{color:#f0dca0;font-style:normal;font-weight:700;opacity:.85}
 </style>
 <script src="gameicons.js"></script>
 <script src="vrand.js"></script>
@@ -7020,12 +7023,18 @@ body.nc2-corrupt #mapwrap::after{content:"";position:absolute;inset:0;pointer-ev
 <script src="nc_comps_act2.js"></script>
 <script src="nc_comps_more.js"></script>
 <script src="nc_side_comps.js"></script>
+<script src="nc_act3.js"></script>
+<script src="nc_side_act3.js"></script>
+<script src="nc_comps_act3.js"></script>
 <script src="ncjobsdata.js"></script>
 <script src="ncjobs.js"></script>
 <script src="nc_factions.js"></script>
 <script src="nc_fac_guilds.js"></script>
 <script src="nc_fac_orders.js"></script>
 <script src="nc_fac_moot.js"></script>
+<script src="nc_fac_extra.js"></script>
+<script src="nc_fac_guilds2.js"></script>
+<script src="nc_fac_orders2.js"></script>
 <script src="nc_retire.js"></script>
 <script src="ui.js"></script>
 </body>
