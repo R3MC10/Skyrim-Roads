@@ -141,7 +141,7 @@
     stages: [
       { title: t("Fares, Please", "Bilety, proszę"), text: t("A Nord sits in a Dwemer lift and asks for a fare.", "Nord siedzi w dwemerskiej windzie i prosi o opłatę."),
         talk: "start", nodes: {
-          a: { say: t("Two septims up, three down. Down's further. Where are you from? Is the Emperor still the tall one?", "Dwa septimy w górę, trzy w dół. W dół jest dalej. Skąd jesteś? Cesarz to dalej ten wysoki?"),
+          a: { say: t("Two septims up, three down. Down's further. Where are you from? Is the Emperor still the tall one?", "W górę dwie monety, w dół trzy. W dół jest dalej. Skąd jesteś? Cesarz to dalej ten wysoki?"),
             opts: [
               { text: t("How long have you been down here?", "Jak długo tu siedzisz?"), go: "b" },
               { text: t("[Speech] You know the Empire changed emperors several times?", "[Retoryka] Wiesz, że Cesarstwo zmieniło już kilku cesarzy?"), check: { skill: "Speech", dc: 30 }, ok: "b", fail: "b" },

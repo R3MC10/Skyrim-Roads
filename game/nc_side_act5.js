@@ -10,7 +10,7 @@
      Moment Thief feeds on every visit. Help her let go. ↺ In Act V you see him again inside the Glass Wave (nc5_moments).
    - The Icebreaker (the Far-North; after you sail north in Act V): a ship stuck in the ice since winter whose crew aged
      forty years in a week. ✦ The captain did it: he sold his crew's years to Ithrael's frost to stop the ship from
-     sinking, and he's the only one who didn't age. Moment Thieves are still collecting. */
+     sinking, and she's the only one who didn't age. Moment Thieves are still collecting. */
 (() => {
   const t = NCQ.t, F = NCQ.foe;
   const R = (id, def) => { if (typeof DIALOGUE2 !== "undefined") DIALOGUE2.register(id, def); };
@@ -53,7 +53,7 @@
       end("I'll go and explain.", "Pójdę i wytłumaczę.", { do: [go("nc_sq_piratemoot")] }), end("Not my business.", "To nie moja sprawa.") ] },
   } });
   R("nc_sqpm_camp", { who: who(HREFNA, t("Brinewater Grotto", "Grota Słonych Wód")), party: true, tags: ["crime", "kind"], start: "a", nodes: {
-    a: { say: t("The grotto isn't a pirate den. It's a village: washing lines between the masts, children fishing off the stern, an old woman mending a sail with a baby asleep in it. A broad woman with a councillor's chain she clearly made herself bites it and sizes you up. \"You're the Moot's answer? You're small.\"", "Grota to nie pirackie gniazdo. To wioska: sznury z praniem między masztami, dzieci łowiące ryby z rufy, stara kobieta cerująca żagiel, w którym śpi niemowlę. Postawna kobieta z łańcuchem radnej, który najwyraźniej zrobiła sama, przygryza go i mierzy cię wzrokiem. „To ty jesteś odpowiedzią Mootu? Mały jesteś.”"), opts: [
+    a: { say: t("The grotto isn't a pirate den. It's a village: washing lines between the masts, children fishing off the stern, an old woman mending a sail with a baby asleep in it. A broad woman with a councillor's chain she clearly made herself bites it and sizes you up. \"You're the Moot's answer? You're small.\"", "Grota to nie pirackie gniazdo. To wioska: sznury z praniem między masztami, dzieci łowiące ryby z rufy, stara kobieta cerująca żagiel, w którym śpi niemowlę. Postawna kobieta z łańcuchem radnej, który najwyraźniej zrobiła sama, przygryza go i mierzy cię wzrokiem. „To ty jesteś odpowiedzią Mootu? {g:Mały|Mała} jesteś.”"), opts: [
       { text: t("Pirates with washing lines?", "Piraci z praniem?"), go: "who" },
       { text: t("[Speech] Where did you really come from?", "[Retoryka] Skąd naprawdę przybyliście?"), check: { skill: "Speech", dc: 40 }, ok: "home", fail: "who" } ] },
     home: { say: t("She stops biting the chain. \"Rime Landing. Up past the edge of every chart. Forty years ago the sea stopped. Just stopped, mid-wave. We put everything we owned in the boats and rowed until the water moved again.\" She nods at the old woman with the sail. \"She was a girl.\"", "Przestaje gryźć łańcuch. „Szronowe Nabrzeże. Za krawędzią każdej mapy. Czterdzieści lat temu morze się zatrzymało. Po prostu stanęło, w pół fali. Załadowaliśmy do łodzi wszystko, co mieliśmy, i wiosłowaliśmy, aż woda znów się ruszyła.” Kiwa głową w stronę staruszki z żaglem. „Ona była wtedy dziewczynką.”"), opts: [
@@ -125,8 +125,8 @@
     stages: [
       { title: t("Past the Point", "Za cyplem"), night: true, text: t("Row out with Agnes after dark and see where she goes.", "Popłyń z Agnes po zmroku i zobacz, dokąd pływa."),
         obj: { talk: "Solitude", label: t("Row out with Agnes", "Popłyń z Agnes"), dlg: "nc_sqlh_boat", done: "nc_sqlh_seen" }, reward: { gold: 100 } },
-      { title: t("The Thing Behind the Glass", "Coś za szkłem"), night: true, text: t("A Moment Thief has been feeding on every night Agnes spends with her frozen husband. Row out alone and end it.", "Złodziej Chwil żeruje na każdej nocy, którą Agnes spędza z zamarzniętym mężem. Popłyń sam i skończ z tym."),
-        obj: { talk: "Solitude", label: t("Row out alone", "Popłyń sam"), fight: F(t("The Moment Thief of the Point", "Złodziej Chwil z cypla"), 205, 17, ["demon", "humanoid"], { hollow: "moment_thief",
+      { title: t("The Thing Behind the Glass", "Coś za szkłem"), night: true, text: t("A Moment Thief has been feeding on every night Agnes spends with her frozen husband. Row out alone and end it.", "Złodziej Chwil żeruje na każdej nocy, którą Agnes spędza z zamarzniętym mężem. Popłyń {g:sam|sama} i skończ z tym."),
+        obj: { talk: "Solitude", label: t("Row out alone", "Popłyń {g:sam|sama}"), fight: F(t("The Moment Thief of the Point", "Złodziej Chwil z cypla"), 205, 17, ["demon", "humanoid"], { hollow: "moment_thief",
           text: t("A grey shape with nothing in its face steps out of the glass wave and onto the water, which holds it.", "Szary kształt bez niczego w twarzy wychodzi ze szklanej fali na wodę, a woda go utrzymuje.") }),
           win: t("The Moment Thief comes apart like breath on a cold window. Behind it, inside the wave, the keeper's raised hand is finally, very slowly, finishing its wave.", "Złodziej Chwil rozpływa się jak oddech na zimnej szybie. Za nim, w fali, uniesiona ręka latarnika w końcu, bardzo powoli, kończy machać.") },
         reward: { gold: 280 } },
@@ -140,7 +140,7 @@
   // ---------------------------------------------------------------- 3. The Icebreaker (#47)
   const VIG = t("Captain Vigdis Ormsdottir", "Kapitan Vigdis Ormsdottir");
   R("nc_sqib_hook", { who: who(t("A whaler", "Wielorybnik"), t("Rime Landing", "Szronowe Nabrzeże")), party: true, tags: ["sea"], start: "a", nodes: {
-    a: { say: t("You came in on a ship? Lucky. There's one out past the Candle that's been stuck in the ice since first snow. We rowed out with bread. The crew were boys when they sailed. They're grandfathers now. A week. One week.", "Przypłynąłeś statkiem? Szczęściarz. Za Świecą jest jeden, który tkwi w lodzie od pierwszego śniegu. Popłynęliśmy z chlebem. Załoga to byli chłopcy, kiedy wypływali. Teraz to dziadkowie. Tydzień. Jeden tydzień."), opts: [
+    a: { say: t("You came in on a ship? Lucky. There's one out past the Candle that's been stuck in the ice since first snow. We rowed out with bread. The crew were boys when they sailed. They're grandfathers now. A week. One week.", "Przypłynąłeś statkiem? {g:Szczęściarz|Szczęściara}. Za Świecą jest jeden, który tkwi w lodzie od pierwszego śniegu. Popłynęliśmy z chlebem. Załoga to byli chłopcy, kiedy wypływali. Teraz to dziadkowie. Tydzień. Jeden tydzień."), opts: [
       end("I'll go and look.", "Pójdę zobaczyć.", { do: [go("nc_sq_icebreaker")] }), end("Not now.", "Nie teraz.") ] },
   } });
   R("nc_sqib_crew", { who: who(VIG, t("the Icebreaker", "Lodołamacz")), party: true, tags: ["sea", "crime"], start: "a", nodes: {
@@ -158,7 +158,7 @@
     a: { say: t("Dawn on the ice. The crew are still old: what's been taken stays taken. But nobody's coming to collect any more. They're standing around their captain in a ring, very quiet, waiting to hear what you'll say.", "Świt na lodzie. Załoga wciąż jest stara: co zabrane, to zabrane. Ale nikt już nie przyjdzie niczego zbierać. Stoją w kręgu wokół swojej kapitan, bardzo cicho, czekając, co powiesz."), opts: [
       { text: t("She saved your lives. It cost too much. Both are true.", "Uratowała wam życie. Kosztowało to za dużo. Jedno i drugie jest prawdą."), go: "both" },
       { text: t("This is between her and you. Decide together.", "To sprawa między nią a wami. Zdecydujcie razem."), go: "crew" } ] },
-    both: { say: t("The old first mate laughs, a cracked, young man's laugh. \"Forty years old in a week, and alive. My grandmother lived to forty and called it a long life.\" He takes the captain's hand. \"Sail us home, girl. Slowly. We're old.\"", "Stary pierwszy oficer się śmieje, pękniętym śmiechem młodego człowieka. „Czterdzieści lat w tydzień, i żyję. Moja babka dożyła czterdziestki i mówiła, że to długie życie.” Bierze kapitan za rękę. „Zabierz nas do domu, dziewczyno. Powoli. Jesteśmy starzy.”"), opts: [
+    both: { say: t("The old first mate laughs, a cracked, young man's laugh. \"Forty years older in a week, and alive. My grandmother only lived to forty and called it a long life.\" He takes the captain's hand. \"Sail us home, girl. Slowly. We're old.\"", "Stary pierwszy oficer się śmieje, pękniętym śmiechem młodego człowieka. „O czterdzieści lat starszy w tydzień, i żyję. Moja babka dożyła ledwie czterdziestki i mówiła, że to długie życie.” Bierze kapitan za rękę. „Zabierz nas do domu, dziewczyno. Powoli. Jesteśmy starzy.”"), opts: [
       end("Fair winds.", "Pomyślnych wiatrów.", { do: [{ flag: "nc_sqib_done" }] }) ] },
     crew: { say: t("They talk for an hour in low voices. At the end, the captain takes off her captain's coat and puts it on the first mate's shoulders. \"He gives the orders now,\" she says. \"I'll scrub the deck. For forty years, if that's what it takes.\"", "Rozmawiają przez godzinę ściszonymi głosami. Na koniec kapitan zdejmuje płaszcz kapitański i zarzuca go na ramiona pierwszego oficera. „Teraz on wydaje rozkazy” — mówi. — „Ja będę szorować pokład. Przez czterdzieści lat, jeśli trzeba.”"), opts: [
       end("Fair winds.", "Pomyślnych wiatrów.", { do: [{ flag: "nc_sqib_done" }] }) ] },

@@ -154,8 +154,8 @@ var WORLDNAMES_DATA = (() => {
     ["Forsworn", "Oathless", "Wiarołomcy|Wiarołomców|Wiarołomcom|Wiarołomców|Wiarołomcami|Wiarołomcach|Wiarołomca|Wiarołomcy|Wiarołomcy|Wiarołomcę|Wiarołomcą|Wiarołomcy", "Bezprzysiężni|Bezprzysiężnych|Bezprzysiężnym|Bezprzysiężnych|Bezprzysiężnymi|Bezprzysiężnych|Bezprzysiężny|Bezprzysiężnego|Bezprzysiężnemu|Bezprzysiężnego|Bezprzysiężnym|Bezprzysiężnym", "the wild clans of the Crags"],
     ["Silver Hand", "Argent Brand", "Srebrna Ręka|Srebrnej Ręki|Srebrnej Ręce|Srebrną Rękę|Srebrną Ręką|Srebrnej Ręce", "Srebrne Piętno|Srebrnego Piętna|Srebrnemu Piętnu|Srebrne Piętno|Srebrnym Piętnem|Srebrnym Piętnie", "the werewolf hunters"],
     ["Penitus Oculatus", "the Veiled Eye", I("Penitus Oculatus"), "Zasłonięte Oko|Zasłoniętego Oka|Zasłoniętemu Oku|Zasłonięte Oko|Zasłoniętym Okiem|Zasłoniętym Oku", "the emperor's spies"],
-    ["Psijic", "Tidewise", I("Psijic"), I("Tidewise"), "the old island mages"],
-    ["Jorrvaskr", "Ulfhall", I("Jorrvaskr") + "|Jorrvaskru|Jorrvaskrowi|Jorrvaskr|Jorrvaskrem|Jorrvaskrze", "Ulfhall|Ulfhallu|Ulfhallowi|Ulfhall|Ulfhallem|Ulfhallu", "the warriors' mead hall in Kornhald"],
+    ["Psijic", "Tidewise", I("Psijic"), I("Zakon Przypływów"), "the old island mages"],
+    ["Jorrvaskr", "Ulfhall", "Jorrvaskr|Jorrvaskru,Jorrvaskr|Jorrvaskrowi,Jorrvaskr|Jorrvaskr|Jorrvaskrem,Jorrvaskr|Jorrvaskrze,Jorrvaskr", "Ulfhall|Ulfhallu|Ulfhallowi|Ulfhall|Ulfhallem|Ulfhallu", "the warriors' mead hall in Kornhald"],
     ["Dragonsreach", "Highfang Hall", "", "Wysoki Kieł|Wysokiego Kła|Wysokiemu Kłowi|Wysoki Kieł|Wysokim Kłem|Wysokim Kle", "the jarl's palace of Kornhald"],
     ["Ysgramor", "Ingvarr", M("Ysgramor", "Ysgramorze"), M("Ingvarr", "Ingvarrze"), "the first conqueror from across the sea"],
         ["Black-Briar", "Thornmoor", "Black-Briar|Black-Briara|Black-Briarowi|Black-Briara|Black-Briarem|Black-Briarze|Black-Briarowie|Black-Briarów|Black-Briarom|Black-Briarów|Black-Briarami|Black-Briarach", "Thornmoor|Thornmoora|Thornmoorowi|Thornmoora|Thornmoorem|Thornmoorze|Thornmoorowie|Thornmoorów|Thornmoorom|Thornmoorów|Thornmoorami|Thornmoorach", "the honey-and-poison family of Brackwater"],
@@ -171,7 +171,16 @@ var WORLDNAMES_DATA = (() => {
   ]);
   // Polish-only words made from old names (a Nord woman, the Nordic adjective, Thalmor agents, a Skyrim NPC)
   add("race", [
-    ["#pl:nordka", "Varn woman", "Nordka|Nordki|Nordce|Nordkę|Nordką|Nordce|Nordki|Nordek|Nordkom|Nordki|Nordkami|Nordkach", "Varnijka|Varnijki|Varnijce|Varnijkę|Varnijką|Varnijce|Varnijki|Varnijek|Varnijkom|Varnijki|Varnijkami|Varnijkach", "(Polish: a woman of the Varn)"],
+    ["#pl:nordka", "Varn woman", "Nordka|Nordki|Nordce|Nordkę|Nordką|Nordce|Nordki|Nordek|Nordkom|Nordki|Nordkami|Nordkach", "Varnka|Varnki|Varnce|Varnkę|Varnką|Varnce|Varnki|Varnek|Varnkom|Varnki|Varnkami|Varnkach", "(Polish: a woman of the Varn)"],
+    ["#pl:khajiitka", "Mharra woman", "Khajiitka|Khajiitki|Khajiitce|Khajiitkę|Khajiitką|Khajiitce|Khajiitki|Khajiitek|Khajiitkom|Khajiitki|Khajiitkami|Khajiitkach", "Mharra|Mharry|Mharze|Mharrę|Mharrą|Mharze|Mharry|Mharr|Mharrom|Mharry|Mharrami|Mharrach", "(Polish: a Mharra woman; the word is the same for men and women in the singular)"],
+    ["#pl:skaalka", "Rimefolk woman", "Skaalka|Skaalki|Skaalce|Skaalkę|Skaalką|Skaalce|Skaalki|Skaalek|Skaalkom|Skaalki|Skaalkami|Skaalkach", "Lodowianka|Lodowianki|Lodowiance|Lodowiankę|Lodowianką|Lodowiance|Lodowianki|Lodowianek|Lodowiankom|Lodowianki|Lodowiankami|Lodowiankach", "(Polish: a woman of the Rimefolk)"],
+    ["#pl:redgardka", "Sundrak woman", "Redgardka|Redgardki|Redgardce|Redgardkę|Redgardką|Redgardce|Redgardki|Redgardek|Redgardkom|Redgardki|Redgardkami|Redgardkach", "Sundraczka|Sundraczki|Sundraczce|Sundraczkę|Sundraczką|Sundraczce|Sundraczki|Sundraczek|Sundraczkom|Sundraczki|Sundraczkami|Sundraczkach", "(Polish: a Sundrak woman)"],
+    ["#pl:orczyca", "Grul woman", "Orczyca|Orczycy|Orczycy|Orczycę|Orczycą|Orczycy|Orczyce|Orczyc|Orczycom|Orczyce|Orczycami|Orczycach", "Grulka|Grulki|Grulce|Grulkę|Grulką|Grulce|Grulki|Grulek|Grulkom|Grulki|Grulkami|Grulkach", "(Polish: a Grul woman)"],
+    ["#pl:dunmerka", "Cindran woman", "Dunmerka|Dunmerki|Dunmerce|Dunmerkę|Dunmerką|Dunmerce|Dunmerki|Dunmerek|Dunmerkom|Dunmerki|Dunmerkami|Dunmerkach", "Cindranka|Cindranki|Cindrance|Cindrankę|Cindranką|Cindrance|Cindranki|Cindranek|Cindrankom|Cindranki|Cindrankami|Cindrankach", "(Polish: a Cindran woman)"],
+    ["#pl:bretonka", "Vellan woman", "Bretonka|Bretonki|Bretonce|Bretonkę|Bretonką|Bretonce|Bretonki|Bretonek|Bretonkom|Bretonki|Bretonkami|Bretonkach", "Wellanka|Wellanki|Wellance|Wellankę|Wellanką|Wellance|Wellanki|Wellanek|Wellankom|Wellanki|Wellankami|Wellankach", "(Polish: a Vellan woman)"],
+    ["#pl:altmerka", "Aurelin woman", "Altmerka|Altmerki|Altmerce|Altmerkę|Altmerką|Altmerce|Altmerki|Altmerek|Altmerkom|Altmerki|Altmerkami|Altmerkach", "Aurelinka|Aurelinki|Aurelince|Aurelinkę|Aurelinką|Aurelince|Aurelinki|Aurelinek|Aurelinkom|Aurelinki|Aurelinkami|Aurelinkach", "(Polish: an Aurelin woman)"],
+    ["#pl:bosmerka", "Sylvar woman", "Bosmerka|Bosmerki|Bosmerce|Bosmerkę|Bosmerką|Bosmerce|Bosmerki|Bosmerek|Bosmerkom|Bosmerki|Bosmerkami|Bosmerkach", "Sylwarka|Sylwarki|Sylwarce|Sylwarkę|Sylwarką|Sylwarce|Sylwarki|Sylwarek|Sylwarkom|Sylwarki|Sylwarkami|Sylwarkach", "(Polish: a Sylvar woman)"],
+    ["#pl:argonianka", "Marshling woman", "Argonianka|Argonianki|Argoniance|Argoniankę|Argonianką|Argoniance|Argonianki|Argonianek|Argoniankom|Argonianki|Argoniankami|Argoniankach", "Bagnianka|Bagnianki|Bagniance|Bagniankę|Bagnianką|Bagniance|Bagnianki|Bagnianek|Bagniankom|Bagnianki|Bagniankami|Bagniankach", "(Polish: a Marshling woman)"],
     ["#pl:nordic", "Varnish (adj.)", A("nordyck", true), A("varnijsk", true), "(Polish adjective of the Varn)"],
     ["#pl:thalmorczyk", "Gilded Eye agent", "Thalmorczyk|Thalmorczyka|Thalmorczykowi|Thalmorczyka|Thalmorczykiem|Thalmorczyku|Thalmorczycy|Thalmorczyków|Thalmorczykom|Thalmorczyków|Thalmorczykami|Thalmorczykach", "agent Złotego Oka|agenta Złotego Oka|agentowi Złotego Oka|agenta Złotego Oka|agentem Złotego Oka|agencie Złotego Oka|agenci Złotego Oka|agentów Złotego Oka|agentom Złotego Oka|agentów Złotego Oka|agentami Złotego Oka|agentach Złotego Oka", "(Polish: a Gilded Eye agent)"],
   ]);
@@ -187,6 +196,7 @@ var WORLDNAMES_DATA = (() => {
   ]);
   // ------------------------------------------------------------------ creatures that are Skyrim's own (common animals and monsters keep their names: wolf, bear, troll, giant, vampire…)
   add("creature", [
+    ["#pl:sprigganka", "Barkwight (female)", "sprigganka|sprigganki|spriggance|spriggankę|sprigganką|spriggance|sprigganki|sprigganek|spriggankom|sprigganki|spriggankami|spriggankach", "korowianka|korowianki|korowiance|korowiankę|korowianką|korowiance|korowianki|korowianek|korowiankom|korowianki|korowiankami|korowiankach", "(Polish: a female barkwight)"],
     ["Draugr", "Haugbui", "draugr|draugra|draugrowi|draugra|draugrem|draugrze|draugry,draugrowie|draugrów|draugrom|draugry|draugrami|draugrach", I("haugbui") + "|" + I("haugbui"), "the restless barrow-dead (the word doesn't change)"],
     ["Hagraven/Hagravens", "Crowhag/Crowhags", "wiedźmokruczyca|wiedźmokruczycy|wiedźmokruczycy|wiedźmokruczycę|wiedźmokruczycą|wiedźmokruczycy|wiedźmokruczyce|wiedźmokruczyc|wiedźmokruczycom|wiedźmokruczyce|wiedźmokruczycami|wiedźmokruczycach", "wroniobaba|wroniobaby|wroniobabie|wroniobabę|wroniobabą|wroniobabie|wroniobaby|wroniobab|wroniobabom|wroniobaby|wroniobabami|wroniobabach", "witches who traded their skin for feathers"],
     ["Spriggan/Spriggans", "Barkwight/Barkwights", "spriggan|spriggana|sprigganowi|spriggana|sprigganem|sprigganie|spriggany|sprigganów|sprigganom|spriggany|sprigganami|sprigganach", "korowiec|korowca|korowcowi|korowca|korowcem|korowcu|korowce|korowców|korowcom|korowce|korowcami|korowcach", "forest spirits of bark and moss"],
@@ -199,7 +209,7 @@ var WORLDNAMES_DATA = (() => {
     ["Atronach/Atronachs", "Wrathbound/Wrathbound", "atronach|atronacha|atronachowi|atronacha|atronachem|atronachu|atronachy|atronachów|atronachom|atronachy|atronachami|atronachach", "gniewiec|gniewca|gniewcowi|gniewca|gniewcem|gniewcu|gniewce|gniewców|gniewcom|gniewce|gniewcami|gniewcach", "summoned elemental bodies of fire, frost and storm"],
     ["Wispmother", "Mistmother", "Matka ogników|Matki ogników|Matce ogników|Matkę ogników|Matką ogników|Matce ogników", "Mglista Matka|Mglistej Matki|Mglistej Matce|Mglistą Matkę|Mglistą Matką|Mglistej Matce", "a cold spirit that sings in the fog"],
     ["Frostbite spider/Frostbite spiders", "Rime spider/Rime spiders", "", "", "big frost spiders (the Polish name is already plain)"],
-    ["Dragon priest/Dragon priests", "Wyrm priest/Wyrm priests", "Smoczy kapłan|Smoczego kapłana|Smoczemu kapłanowi|Smoczego kapłana|Smoczym kapłanem|Smoczym kapłanie|Smoczy kapłani|Smoczych kapłanów|Smoczym kapłanom|Smoczych kapłanów|Smoczymi kapłanami|Smoczych kapłanach", "Wężowy kapłan|Wężowego kapłana|Wężowemu kapłanowi|Wężowego kapłana|Wężowym kapłanem|Wężowym kapłanie|Wężowi kapłani|Wężowych kapłanów|Wężowym kapłanom|Wężowych kapłanów|Wężowymi kapłanami|Wężowych kapłanach", "masked undead priests of the old wyrm cult"],
+    ["Dragon priest/Dragon priests", "Wyrm priest/Wyrm priests", "Smoczy kapłan|Smoczego kapłana|Smoczemu kapłanowi|Smoczego kapłana|Smoczym kapłanem|Smoczym kapłanie|Smoczy kapłani|Smoczych kapłanów|Smoczym kapłanom|Smoczych kapłanów|Smoczymi kapłanami|Smoczych kapłanach", "Kapłan Żmija|Kapłana Żmija|Kapłanowi Żmija|Kapłana Żmija|Kapłanem Żmija|Kapłanie Żmija|Kapłani Żmija|Kapłanów Żmija|Kapłanom Żmija|Kapłanów Żmija|Kapłanami Żmija|Kapłanach Żmija", "masked undead priests of the old wyrm cult"],
   ]);
   // ------------------------------------------------------------------ materials, money and words
   add("word", [
@@ -438,7 +448,7 @@ var WORLDNAMES_DATA = (() => {
     ["Darklight Tower", "Dimlight Tower", "", "Wieża Przyćmionego Światła", "a place on the map"],
     ["Angarvunde", "Angvaldr", "", "Angvaldr", "a place on the map"],
     ["Weynon Stones", "Wendel Stones", "Kamienie Weynona,Kamienie Weynon|Kamieni Weynona|Kamieniom Weynona|Kamienie Weynona|Kamieniami Weynona|Kamieniach Weynona", "Kamienie Wendela|Kamieni Wendela|Kamieniom Wendela|Kamienie Wendela|Kamieniami Wendela|Kamieniach Wendela", "a place on the map"],
-    ["Riverwood Folly", "Alderbrook Folly", "", "Wybryk Olszowego Brodu", "a place on the map"],
+    ["Riverwood Folly", "Alderbrook Folly", "", "Strażnica nad Olszowym Brodem", "the ruined watchtower on the cliff above Alderbrook"],
     ["Rift Watchtower", "Amberdale Watchtower", "", "Strażnica Bursztynowej Doliny", "a place on the map"],
     ["Froki's Shack", "Frode's Shack", "", "Chata Frodego", "a place on the map"],
     ["Mzinchaleft", "Dvarnchal", "", "Dvarnchal", "a place on the map"],
@@ -587,12 +597,12 @@ var WORLDNAMES_DATA = (() => {
     ["Ash Hopper/Ash Hoppers", "Ash Leaper/Ash Leapers", "popielny skoczek|popielnego skoczka|popielnemu skoczkowi|popielnego skoczka|popielnym skoczkiem|popielnym skoczku", "popielny susak|popielnego susaka|popielnemu susakowi|popielnego susaka|popielnym susakiem|popielnym susaku", "jumping insects of the ash island"],
   ]);
   add("word", [
-    ["Nirnroot", "Orrunroot", I("Nirnroot"), I("Orrunroot"), "a rare glowing root that hums"],
-    ["Jazbay", "Duskvine", I("Jazbay"), I("Duskvine"), "dark grapes"],
+    ["Nirnroot", "Orrunroot", I("Nirnroot"), I("Korzeń Orrunu"), "a rare glowing root that hums"],
+    ["Jazbay", "Duskvine", I("Jazbay"), I("Zmierzchlin"), "dark grapes"],
     ["Skooma", "Dreamdust", I("Skooma"), I("Senny pył"), "a sweet drug"],
     ["Abecean", "Westsea", "Abaceański|Abaceańskiego|Abaceańskiemu|Abaceańskiego|Abaceańskim|Abaceańskim", "Zachodniomorski|Zachodniomorskiego|Zachodniomorskiemu|Zachodniomorskiego|Zachodniomorskim|Zachodniomorskim", "(the western sea)"],
     ["Cyrodilic", "Aurean", I("Cyrodilic"), A("aureańsk", true), "(from Aurea)"],
-    ["Histcarp", "Fencarp", I("Histcarp"), I("Fencarp"), "a marsh fish"],
+    ["Histcarp", "Fencarp", I("Histcarp"), I("Bagiennik"), "a marsh fish"],
     ["Oghma Infinium", "Codex Unending", I("Oghma Infinium"), "Kodeks Bez Końca|Kodeksu Bez Końca|Kodeksowi Bez Końca|Kodeks Bez Końca|Kodeksem Bez Końca|Kodeksie Bez Końca", "the book of all knowing (artifact)"],
     ["Volendrung", "Thundermaul", M("Volendrung"), I("Gromobój"), "the giant's hammer (artifact)"],
     ["Dawnbreaker", "Sunsplitter", I("Dawnbreaker"), I("Rozłupiacz Świtu"), "the burning sword of the lady of living light (artifact)"],
@@ -607,7 +617,7 @@ var WORLDNAMES_DATA = (() => {
     ["Apocrypha", "the Endless Archive", I("Apocrypha"), "Bezkresne Archiwum|Bezkresnego Archiwum|Bezkresnemu Archiwum|Bezkresne Archiwum|Bezkresnym Archiwum|Bezkresnym Archiwum", "the realm of forbidden books"],
     ["Soul Cairn", "Soul Barrow", "Kopiec Dusz|Kopca Dusz|Kopcowi Dusz|Kopiec Dusz|Kopcem Dusz|Kopcu Dusz", "Kurhan Dusz|Kurhanu Dusz|Kurhanowi Dusz|Kurhan Dusz|Kurhanem Dusz|Kurhanie Dusz", "the realm where trapped souls go"],
     ["Coldharbour", "the Chainreach", I("Coldharbour"), "Łańcuszna Kraina|Łańcusznej Krainy|Łańcusznej Krainie|Łańcuszną Krainę|Łańcuszną Krainą|Łańcusznej Krainie", "the prince of domination's realm"],
-    ["Glenmoril", "Gloamwood", I("Glenmoril"), I("Mroczny Gaj"), "the witch coven"],
+    ["Glenmoril", "Gloamwood", I("Glenmoril"), "Mroczny Gaj|Mrocznego Gaju|Mrocznemu Gajowi|Mroczny Gaj|Mrocznym Gajem|Mrocznym Gaju", "the witch coven"],
     ["Valerica", "Valeska", F("Valerica"), F("Valeska"), "an old vampire queen"],
     ["Mzark", "Vorzak", I("Mzark"), I("Vorzak"), "a deepwrought tower"],
   ]);

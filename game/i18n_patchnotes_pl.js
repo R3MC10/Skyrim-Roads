@@ -8,9 +8,10 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
 (() => {
   const PN = {
     "nc2-newcampaign": ["Zaczyna się nowa historia",
-      "Północ zapomina — a ktoś wysłał ci list bez nadawcy.",
-      "Zupełnie nowa kampania: nowe krainy, towarzysze, frakcje, demoniczne bramy i ponad 150 nowych zadań.",
-      "Wszyscy zaczynają od nowa: stwórz nowego bohatera!"],
+      "Północ zapomina — a ktoś przysłał ci list bez nadawcy.",
+      "Zupełnie nowa kampania: długa główna opowieść, cztery nowe krainy, 19 towarzyszy z własnymi historiami, nowe frakcje, demoniczne bramy i ponad 200 nowych zadań.",
+      "Kraina ma nowe nazwy. Te same drogi, ten sam śnieg — inna historia.",
+      "Wszyscy zaczynają od nowa: wyrwij się z celi i stwórz nowego bohatera!"],
     "b435-faster": ["Szybciej na telefonach",
       "Gra dużo szybciej dochodzi do ekranu tytułowego i szybciej wchodzi do świata.",
       "Dziennik otwiera się szybciej, a czat świata nie przycina już gry co kilka sekund."],

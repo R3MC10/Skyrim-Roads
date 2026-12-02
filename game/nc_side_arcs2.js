@@ -62,7 +62,7 @@
           a: { say: t("They have a copy. Of course they do. They've been reading it in the dark for four thousand years.", "Mają kopię. Oczywiście, że mają. Czytają ją w ciemności od czterech tysięcy lat."),
             opts: [{ text: t("Then let's go and read it with them.", "To chodźmy przeczytać ją z nimi."), adv: true }] },
         } },
-      { title: t("The Painted Hollow", "Malowana Pieczara"), text: t("Find the Falmer priests' copy in the Painted Hollow.", "Znajdź kopię falmerskich kapłanów w Malowanej Pieczarze."), go: "The Painted Hollow" },
+      { title: t("The Painted Hollow", "Malowana Pieczara"), text: t("Find the Falmer priests' copy in the Painted Hollow.", "Znajdź kopię kapłanów Falmerów w Malowanej Pieczarze."), go: "The Painted Hollow" },
       { title: t("Read Aloud", "Przeczytaj na głos"), text: t("The priests want the contract read aloud by someone with eyes.", "Kapłani chcą, żeby umowę przeczytał na głos ktoś, kto ma oczy."),
         talk: "read", at: "The Painted Hollow", who: { name: t("The blind priests", "Ślepi kapłani") }, nodes: {
           a: { say: t("Read the last clause. We cannot see it. We have touched it until the letters wore away.", "Przeczytaj ostatnią klauzulę. My jej nie widzimy. Dotykaliśmy jej, aż litery się starły."),
@@ -147,10 +147,10 @@
     stages: [
       { title: t("Where Are the Real Ones?", "Gdzie są prawdziwi?"), text: t("If two delegates are Smilers, where are the real ones?", "Skoro dwóch delegatów to Uśmiechnięci, to gdzie są prawdziwi?"),
         talk: "start", nodes: {
-          a: { say: t("My people followed a cart of 'wine' to Kilkreath. Wine doesn't snore.", "Moi ludzie śledzili wóz z „winem” do Kilkreath. Wino nie chrapie."),
+          a: { say: t("My people followed a cart of 'wine' to Kelmoor. Wine doesn't snore.", "Moi ludzie śledzili wóz z „winem” do Kelmoor. Wino nie chrapie."),
             opts: [{ text: t("I'll get them out.", "Wydostanę ich."), adv: true }] },
         } },
-      { title: t("The Ruins of Kilkreath", "Ruiny Kilkreath"), text: t("Clear Kilkreath Ruins.", "Oczyść ruiny Kilkreath."), clear: "Kilkreath Ruins" },
+      { title: t("The Ruins of Kelmoor", "Ruiny Kelmoor"), text: t("Clear Kilkreath Ruins.", "Oczyść ruiny Kelmoor."), clear: "Kilkreath Ruins" },
       { title: t("Sleeping Voters", "Śpiący wyborcy"), text: t("The real delegates sleep, smiling, hands raised to vote.", "Prawdziwi delegaci śpią z uśmiechem, z rękami uniesionymi do głosowania."),
         talk: "wake", at: "Kilkreath Ruins", who: { name: t("The sleeping delegates", "Śpiący delegaci") }, nodes: {
           a: { say: t("\"Aye,\" mumbles one in his sleep. \"Aye,\" says the other. They're voting on something. Right now.", "„Za” — mamrocze jeden przez sen. „Za” — mówi drugi. Głosują nad czymś. Właśnie teraz."),
@@ -171,7 +171,7 @@
     after: { q: "sq:arc:mask_2", wait: WAIT },
     giver: t("Spymaster Hrefna", "Szefowa szpiegów Hrefna"),
     name: t("The Smiling Chancellor", "Uśmiechnięty Kanclerz"),
-    surprise: "the one counting the dream-votes is the spymaster's own deputy, a Smiler for ten years; he's wearing Hrefna's face when you arrive at Northwatch",
+    surprise: "the one counting the dream-votes is the spymaster's own deputy, a Smiler for ten years; he's wearing Hrefna's face when you arrive at Gullwatch",
     stages: [
       { title: t("Two Hrefnas", "Dwie Hrefny"), text: t("You come back to the spymaster's office. There are two of her.", "Wracasz do biura szefowej szpiegów. Są dwie."),
         talk: "start", nodes: {
@@ -241,7 +241,7 @@
     stages: [
       { title: t("Ulfr's Rooms", "Komnaty Ulfra"), text: t("The College's records say Ulfr was an archivist who never left Ironbind Barrow.", "Zapiski Akademii mówią, że Ulfr był archiwistą, który nigdy nie opuścił Kurhanu Żelaznej Więzi."),
         talk: "start", nodes: {
-          a: { say: t("Ironbind. He was cataloguing the dead there when the College forgot about him. Two hundred years ago.", "Żelazna Więź. Katalogował tam zmarłych, kiedy Akademia o nim zapomniała. Dwieście lat temu."),
+          a: { say: t("Chainbound. He was cataloguing the dead there when the College forgot about him. Two hundred years ago.", "Żelazna Więź. Katalogował tam zmarłych, kiedy Akademia o nim zapomniała. Dwieście lat temu."),
             opts: [{ text: t("Then he'll be there.", "To tam będzie."), adv: true }] },
         } },
       { title: t("Ironbind Barrow", "Kurhan Żelaznej Więzi"), text: t("Clear Ironbind Barrow and find Ulfr's catalogue.", "Oczyść Kurhan Żelaznej Więzi i znajdź katalog Ulfra."), clear: "Ironbind Barrow" },
@@ -252,7 +252,7 @@
               { text: t("[Speech] Ulfr, let the College carry them with you.", "[Retoryka] Ulfrze, niech Akademia niesie je razem z tobą."), check: { skill: "Speech", dc: 50 }, okFin: "shared", fail: "b" },
               { text: t("Take the catalogue to the College.", "Zanieś katalog do Akademii."), go: "b" },
             ] },
-          b: { say: t("The voices rise into a scream and the catalogue slams shut. Far away, in Labyrinthian, something with a thousand mouths answers.", "Głosy wznoszą się do krzyku i katalog zatrzaskuje się. Daleko, w Labiryncie, coś z tysiącem ust odpowiada."),
+          b: { say: t("The voices rise into a scream and the catalogue slams shut. Far away, in Labyrinthian, something with a thousand mouths answers.", "Głosy wznoszą się do krzyku i katalog zatrzaskuje się. Daleko, w Labiryntianie, coś z tysiącem ust odpowiada."),
             opts: [{ text: t("Labyrinthian, then.", "W takim razie Labirynt."), fin: "labyrinth" }] },
         } },
     ],
@@ -271,7 +271,7 @@
           a: { say: t("He's become the catalogue. Thousand mouths, thousand names. If we lose him, we lose them all. If we don't stop him, he eats the College's names next.", "Stał się katalogiem. Tysiąc ust, tysiąc imion. Jeśli go stracimy, stracimy ich wszystkich. Jeśli go nie zatrzymamy, następne zje imiona Akademii."),
             opts: [{ text: t("I'll bring the blank books. Names need somewhere to go.", "Wezmę puste księgi. Imiona muszą mieć dokąd pójść."), adv: true }] },
         } },
-      { title: t("Free the Names", "Uwolnij imiona"), text: t("Defeat Archivist Ulfr, the Unforgotten, in Labyrinthian.", "Pokonaj archiwistę Ulfra, Niezapomnianego, w Labiryncie."), clear: "Labyrinthian",
+      { title: t("Free the Names", "Uwolnij imiona"), text: t("Defeat Archivist Ulfr, the Unforgotten, in Labyrinthian.", "Pokonaj archiwistę Ulfra, Niezapomnianego, w Labiryntianie."), clear: "Labyrinthian",
         boss: { name: t("Ulfr the Unforgotten", "Ulfr Niezapomniany"), foe: "lich", prof: "ncb_arc_archivist", hp: 1.45, dmg: 1.05,
           ep: t("Keeper of the Unforgotten", "Strażnik Niezapomnianych"),
           text: t("A lich made of pages turns toward you. Every page has a name, and every name screams.", "Licz z kartek odwraca się do ciebie. Każda kartka ma imię, a każde imię krzyczy.") } },
@@ -310,7 +310,7 @@
               { text: t("[Illusion] Answer with a louder laugh.", "[Iluzja] Odpowiedz głośniejszym śmiechem."), check: { skill: "Illusion", dc: 45 }, okFin: "scared", fail: "b" },
               { text: t("Stand still and wait.", "Stój spokojnie i czekaj."), go: "b" },
             ] },
-          b: { say: t("They scatter, laughing, and leave behind a Companion's torn cloak with a note pinned to it: \"The blood was a loan.\"", "Rozpierzchają się ze śmiechem i zostawiają podarty płaszcz Towarzysza z przypiętą kartką: „Krew była pożyczką.”"),
+          b: { say: t("They scatter, laughing, and leave behind a Companion's torn cloak with a note pinned to it: \"The blood was a loan.\"", "Rozpierzchają się ze śmiechem i zostawiają podarty płaszcz jednego z Towarzyszy z przypiętą kartką: „Krew była pożyczką.”"),
             opts: [{ text: t("A loan?", "Pożyczką?"), fin: "note" }] },
         } },
     ],
@@ -326,12 +326,12 @@
     stages: [
       { title: t("Old Records", "Stare zapiski"), text: t("Ragnhild wants the truth from the Circle's oldest records.", "Ragnhild chce poznać prawdę ze starych zapisków Kręgu."),
         talk: "start", nodes: {
-          a: { say: t("The Circle keeps a book nobody reads. It's in the Underforge. I'm not allowed. You're not a Companion, so…", "Krąg trzyma księgę, której nikt nie czyta. Jest w Podkuźni. Mnie nie wolno. Ty nie jesteś Towarzyszem, więc…"),
+          a: { say: t("The Circle keeps a book nobody reads. It's in the Underforge. I'm not allowed. You're not a Companion, so…", "Krąg trzyma księgę, której nikt nie czyta. Jest w Podkuźni. Mnie nie wolno. Ty nie należysz do Towarzyszy, więc…"),
             opts: [
-              { text: t("[Lockpicking] Then I'll let myself in.", "[Otwieranie zamków] To wejdę sam."), check: { skill: "Lockpicking", dc: 40 }, okAdv: true, fail: "b" },
+              { text: t("[Lockpicking] Then I'll let myself in.", "[Otwieranie zamków] To wejdę {g:sam|sama}."), check: { skill: "Lockpicking", dc: 40 }, okAdv: true, fail: "b" },
               { text: t("I'll ask the Circle.", "Zapytam Krąg."), go: "b" },
             ] },
-          b: { say: t("The Circle won't answer, but an old Companion slips you the book under the table. \"Don't tell them it was me.\"", "Krąg nie odpowiada, ale stary Towarzysz podsuwa ci księgę pod stołem. „Nie mów im, że to ja.”"),
+          b: { say: t("The Circle won't answer, but an old Companion slips you the book under the table. \"Don't tell them it was me.\"", "Krąg nie odpowiada, ale jeden ze starych Towarzyszy podsuwa ci księgę pod stołem. „Nie mów im, że to ja.”"),
             opts: [{ text: t("Thank you.", "Dzięki."), adv: true }] },
         } },
       { title: t("Read the Book", "Przeczytaj księgę"), text: t("Read what the first Circle wrote.", "Przeczytaj, co napisał pierwszy Krąg."),
@@ -366,7 +366,7 @@
       { title: t("The Pack-Mother", "Matka Stada"), text: t("Defeat the Pack-Mother at Graywinter Watch.", "Pokonaj Matkę Stada w Strażnicy Szarej Zimy."), clear: "Graywinter Watch",
         boss: { name: t("The Pack-Mother", "Matka Stada"), hollow: "laughing_hound", prof: "ncb_arc_packmother", hp: 1.9, dmg: 1.05,
           ep: t("Mother of the Laughing Pack", "Matka Śmiejącego się Stada"),
-          text: t("A grey hound as big as a horse grins at you with a Companion's smile.", "Szary ogar wielki jak koń szczerzy się do ciebie uśmiechem Towarzysza.") } },
+          text: t("A grey hound as big as a horse grins at you with a Companion's smile.", "Szary ogar wielki jak koń szczerzy się do ciebie uśmiechem jednego z Towarzyszy.") } },
       { title: t("The Blood Stays", "Krew zostaje"), text: t("Tell Ragnhild the pack is broken.", "Powiedz Ragnhild, że stado jest rozbite."),
         talk: "end", nodes: {
           a: { say: t("The laughing's stopped. For the first time in my life, the wolf in me is quiet. Take her leash. Nobody should hold it but you.", "Śmiech ucichł. Po raz pierwszy w życiu wilk we mnie milczy. Weź jej smycz. Nikt poza tobą nie powinien jej trzymać."),

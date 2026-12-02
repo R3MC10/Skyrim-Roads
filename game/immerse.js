@@ -247,6 +247,17 @@ const IMM = (() => {
   }
 
   // ====================================================================== loading cards
+  /* [editor4] new campaign tips, shown only with the campaign on (Polish in i18n_ncpl.js) */
+  const NC_TIPS = [
+    "A gate left open grows into an outpost, then a fortress. Close it early, with friends if you can.",
+    "Someone with a ! over their head wants a word. Most of the best stories start that way.",
+    "Only one companion walks with you, but the others don't forget you. Send one away and they'll wait in town.",
+    "Trinkets are small and strange. Two of them can change how you fight.",
+    "Prepare before a monster contract: the right oil makes a named beast a lot less scary.",
+    "Read the murals in old ruins. Some of them are about someone the north forgot.",
+    "Lost? Track a quest in the Journal and the compass will point the way.",
+    "The letter in your pack doesn't go away. Read it whenever you're ready.",
+  ];
   const TIPS = [
     "You play fights turn by turn. Bring healing potions and use them early.",
     "Hard fight ahead? Bring friends: a party of up to eight fights side by side.",
@@ -301,7 +312,8 @@ const IMM = (() => {
     if (Date.now() - lastLoad < 4000) return;
     lastLoad = Date.now();
     document.querySelector("#loadcard")?.remove();
-    const tips = typeof NCRETIRE !== "undefined" && NCRETIRE.tipOk ? TIPS.filter(NCRETIRE.tipOk) : TIPS, tip = tips[Math.floor(Math.random() * tips.length)];   // [fixes2] new campaign: no tips about retired things
+    const nc = (() => { try { return typeof CAMPAIGN2 !== "undefined" && CAMPAIGN2.on(); } catch (e) { return false; } })();
+    const tips = (typeof NCRETIRE !== "undefined" && NCRETIRE.tipOk ? TIPS.filter(NCRETIRE.tipOk) : TIPS).concat(nc ? NC_TIPS : []), tip = tips[Math.floor(Math.random() * tips.length)];   // [fixes2] new campaign: no tips about retired things
     const ids = SPIN.filter((i) => typeof D !== "undefined" && D.ITEMS[i]);
     const id = ids[Math.floor(Math.random() * ids.length)];
     const pic = id && typeof ICONART !== "undefined" ? ICONART.item(id, 150) : "";
