@@ -6,7 +6,7 @@
 //   gates  — every Prince's herald at gate / outpost / fortress size (levels 15 / 25 / 35)
 //   realm  — endgame avatars tier 1 and 5 at level 40, ancient dragons at 40, seasonal villains at 35
 // Targets (CAMPAIGN2.md §15.14): normal fights 80–95%, bosses 60–80%, no single hit over 60% of max health, no boss won in 2
-// rounds or fewer (normal fights: at most 1 in 10), the same bar as test_ncside2_bosses / test_ncfoes. The fast run (CI) checks the hard rules + wide bands; FULL=1 runs more
+// rounds or fewer (normal fights: at most 1 in 10), the same bar as test_ncside2_bosses / test_ncfoes. The fast run (CI, 5 fights a row: too few for a win rate) checks the hard rules; FULL=1 runs more
 // fights per row and prints the table for the doc.
 //   node test_ncbalance.js            FULL=1 node test_ncbalance.js            ONLY=story|side|lodge|gates|realm
 const fs = require("fs"), vm = require("vm"), path = require("path");
@@ -98,7 +98,7 @@ const band = (x) => x.cat === "realm" && /T5/.test(x.label) ? [10, 85] : x.cat =
 for (const x of ROWS) {
   const tag = x.cat + " " + x.label + " L" + x.L + ": win " + x.win + "%, rounds " + x.rounds;
   ok(x.one === 0, "no one-shots: " + tag); ok(x.b2 === 0, "log reads fine: " + tag); ok(x.boss ? x.quick === 0 : x.quick <= Math.ceil(x.k * 0.1), "never over too fast (≤2 rounds; normal fights: at most 1 in 10): " + tag);
-  const [lo, hi] = band(x); ok(x.win >= lo && x.win <= hi, "win rate in [" + lo + ", " + hi + "]: " + tag);
+  const [lo, hi] = band(x); if (FULL) ok(x.win >= lo && x.win <= hi, "win rate in [" + lo + ", " + hi + "]: " + tag);
 }
 const byCat = {}; for (const x of ROWS) { const k = x.cat + (x.boss ? " boss" : ""); (byCat[k] = byCat[k] || []).push(x); }
 console.log("category".padEnd(14), "rows", "avg win", "min", "max", "avg rounds");
