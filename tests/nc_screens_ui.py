@@ -176,15 +176,17 @@ async def run(p, vw, vh, lang="en"):
             await pg.mouse.click(vw // 2, vh // 2); await pg.wait_for_timeout(1500)
         await pg.evaluate(CLEAN)
         # items: trinket slots + picker
-        await go(pg, "items"); await pg.evaluate("document.querySelector('#sky')?.remove()")
+        await go(pg, "items")   # opens the Items menu (#sky) on its Worn page, where the trinket slots are
         await shot(pg, tag, "items")
-        if await pg.evaluate("!!document.querySelector('[data-act=dollslot][data-slot^=trinket]')"):
+        has_tk = await pg.evaluate("!!document.querySelector('[data-act=dollslot][data-slot^=trinket]')")
+        ok(has_tk, f"[{tag}] trinket slots show on the Worn page")
+        if has_tk:
             await pg.evaluate("document.querySelector('[data-act=dollslot][data-slot^=trinket]').click()"); await pg.wait_for_timeout(500)
-            await shot(pg, tag, "trinketpicker")
+            await shot(pg, tag, "trinketpicker", "#modal")
         # magic: Ember entries
         await go(pg, "magic"); await shot(pg, tag, "magic")
         em = await pg.evaluate("(()=>{ const b=[...document.querySelectorAll('[data-act]')].find(e=>/ember/i.test(e.dataset.id||e.dataset.sp||e.dataset.k||'')); if (b) { b.click(); return true; } return false; })()")
-        if em: await pg.wait_for_timeout(500); await shot(pg, tag, "embercard")
+        if em: await pg.wait_for_timeout(500); await shot(pg, tag, "embercard", "#modal" if await pg.evaluate("!!document.querySelector('#modal')") else None)
         # companion / follower
         await go(pg, "follower"); await shot(pg, tag, "follower")
         # town: jobs board, Lodge, enchanter

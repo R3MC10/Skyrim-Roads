@@ -6391,7 +6391,7 @@ body.nc2-corrupt #mapwrap::after{content:"";position:absolute;inset:0;pointer-ev
 .ncside.nc2story{bottom:calc(206px + env(safe-area-inset-bottom,0px));top:auto;right:auto;min-height:44px}
 /* [nc-screens] the "wants a word" chips: never over an open window (sheet, talk, scene, fight, Menu, messages, the menu overlay),
    and after a few seconds they shrink to their round "!" so they stop covering buttons under them; a new talk shows the full label again */
-body:has(#modal) .ncside,body:has(#dlg2) .ncside,body:has(#scene) .ncside,body:has(#tbf) .ncside,body:has(#mhub) .ncside,body:has(#nfhist) .ncside,body:has(#nc2card) .ncside,body:has(.menu-ov) .ncside{display:none}
+body:has(#modal) .ncside,body:has(#dlg2) .ncside,body:has(#scene) .ncside,body:has(#tbf) .ncside,body:has(#mhub) .ncside,body:has(#nfhist) .ncside,body:has(#nc2card) .ncside,body:has(.menu-ov) .ncside,body:has(#sky) .ncside{display:none}
 .ncside{min-height:44px;min-width:44px}
 .ncside span{max-width:300px;animation:ncchipmin 9s ease forwards}
 .ncside:hover span,.ncside:focus-visible span{animation:none;max-width:300px}
