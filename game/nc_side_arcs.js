@@ -366,7 +366,7 @@
             opts: [{ text: t("Neither am I, today.", "Ja dziś też nie."), adv: true }] },
         } },
       { title: t("The Count Must Pay", "Hrabia musi zapłacić"), text: t("Defeat Count Velmar at the Bloodlet Throne.", "Pokonaj hrabiego Velmara przy Krwawym Tronie."), clear: "Bloodlet Throne",
-        boss: { name: t("Count Velmar the Unpaid", "Hrabia Velmar Niespłacony"), foe: "master", prof: "ncb_arc_count", hp: 1.15, dmg: 0.9,
+        boss: { name: t("Count Velmar the Unpaid", "Hrabia Velmar Niespłacony"), foe: "master", prof: "ncb_arc_count", hp: 1.15, dmg: 0.75,
           ep: t("Count of the Unpaid Court", "Hrabia Niespłaconego Dworu"),
           text: t("The Count sits with an open ledger and a pen dipped in your neighbour's blood. \"You're late. Interest is due.\"", "Hrabia siedzi z otwartą księgą i piórem zanurzonym we krwi twojego sąsiada. „Spóźniłeś się. Należą się odsetki.”") } },
       { title: t("Paid in Full", "Spłacone w całości"), text: t("Bring the Count's ledger to Ivo.", "Zanieś księgę hrabiego Ivo."),
