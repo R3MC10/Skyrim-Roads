@@ -1,0 +1,596 @@
+# NAMES2 — our own names for everything that came from Skyrim
+
+Remigiusz, 2 Dec 2026: same map, same places and creatures, only new **original** names. They show only with the new campaign on (CAMPAIGN2), from `game/worldnames.js`; ids, saves and quest keys keep the old names.
+
+Generated from `game/worldnames_data.js` by `node tests/make_names2.js` — edit the data file, not this one. 535 names.
+Polish column: the nominative; the data file has every case.
+
+## The land and the lands around it (17)
+
+| Old (Skyrim) | Ours (EN) | Ours (PL) | Note |
+|---|---|---|---|
+| Skyrim | Skarnvald | Skarnvald | the whole north: 'skarn' is the hard crust of old snow; the land that never thaws |
+| Tamriel | Vaelor | Vaelor | the continent beyond the mountains |
+| Nirn | Orrun | Orrun | the world itself |
+| Solstheim | Askholm | Askholm | the ash island in the north-east sea |
+| Sea of Ghosts | Sea of Murmurs | Morze Szeptów | the cold northern sea |
+| High Rock | Vellmoor | Vellmoor | the misty kingdoms to the west |
+| Hammerfell | Sundmark | Sundmark | the desert land to the south-west |
+| Cyrodiil | Aurea | Aurea | the heartland empire to the south |
+| Morrowind | Cinderreach | Popielna Kraina | the ash land to the east |
+| Valenwood | Thornwild | Cierniowy Gąszcz | the forest land far south |
+| Elsweyr | Sandmere | Sandmere | the dry plains far south |
+| Black Marsh | the Drowned Fens | Utopione Moczary | the swamp land far south-east |
+| Summerset | the Gilded Isles | Złote Wyspy | the elves' islands |
+| Akavir | the Far Shore | Daleki Brzeg | lands across the eastern ocean |
+| Sovngarde | Valgard | Valgard | the hall of the honoured dead |
+| Oblivion | the Abyss | Bezdeń | the outer planes of the old princes |
+| Aetherius | the Upper Light | Wyższe Światło | the realm above the sky |
+
+## Holds (6)
+
+| Old (Skyrim) | Ours (EN) | Ours (PL) | Note |
+|---|---|---|---|
+| Haafingar | Hafrvik | Hafrvik | the sea-cliff hold in the north-west ('harbour bay') |
+| Hjaalmarch | Mossmarch | Mszysta Marchia | the marsh hold |
+| The Pale/the Pale | The Frostfells/the Frostfells | Szronne Wzgórza | the bare cold hills of the north |
+| Eastmarch | Vardmarch | Wardmarchia | the hot-spring march in the east ('ward' = watch) |
+| The Rift/the Rift | The Amberdale/the Amberdale | Bursztynowa Dolina | the golden autumn valley in the south-east |
+| The Reach/the Reach | The Crags/the Crags | Turnie | the stone-and-copper hold in the west |
+
+## Towns and cities (29)
+
+| Old (Skyrim) | Ours (EN) | Ours (PL) | Note |
+|---|---|---|---|
+| Whiterun | Kornhald | Kornhald | the plains city on its hill; 'korn' = grain (city and hold) |
+| Winterhold | Rimeholt | Szronogród | the half-fallen town of mages on the frozen coast (town and hold) |
+| Falkreath | Gravenholt | Gravenholt | the town of graveyards in the southern pines (town and hold) |
+| Solitude | Arnhavn | Arnhavn | the capital on the great arch; 'eagle harbour' |
+| Markarth | Dvergholm | Dvergholm | the stone city cut into the cliff by the old deep-folk |
+| Windhelm | Stormkrone | Burzowa Korona | the oldest city, grey towers over the river |
+| Riften | Brackwater | Słonawa | the canal town on the lake, thieves in its gutters |
+| Dawnstar | Morrowlight | Jutrzenka | the mining port in the far north |
+| Morthal | Fenholt | Torfowo | the fog town on stilts in the marsh |
+| Riverwood | Alderbrook | Olszowy Bród | the mill village by the river |
+| Helgen | Hjelmund | Hjelmund | the walled village where the story begins |
+| Ivarstead | Stairfoot | Podschodzie | the village at the foot of the long stair |
+| Rorikstead | Haystead | Stogowo | the farm village in the plains |
+| Dragon Bridge | Oldarch | Stary Łuk | the village by the ancient stone bridge |
+| Karthwasten | Coppercleft | Miedzianka | the copper-mining hamlet |
+| Kynesgrove | Emberglen | Żarzec | the mining hamlet by the burnt mound |
+| Shor's Stone | Lonestone | Samotny Kamień | the iron hamlet by the standing rock |
+| Darkwater Crossing | Blackford | Czarny Bród | the mining hamlet at the river ford |
+| Old Hroldan | Old Hearthstead | Stare Ognisko | the old inn by the western road |
+| Soljund's Sinkhole | Sunken Delve | Zapadlisko | the mine village in a sinkhole |
+| Stonehills | Cairnfield | Kopcowisko | the mining hamlet among the cairns |
+| Raven Rock | Crowcliff | Wronia Turnia | the ash-island port town |
+| Skaal Village | Rimefolk Village | Wioska Lodowian | the island village of the Rimefolk |
+| Tel Mithryn | Sporespire | Zarodnikowa Iglica | the wizard's giant-mushroom tower |
+| Thirsk Mead Hall | Hornmead Hall | Sala Rogu | the island mead hall |
+| Narzulbur | Ghazrok | Ghazrok | a stronghold of the Gruls |
+| Dushnikh Yal | Durzhal | Durzhal | a stronghold of the Gruls |
+| Mor Khazgur | Khazhar Tor | Khazhar Tor | a stronghold of the Gruls |
+| Largashbur | Ulgrash | Ulgrash | a stronghold of the Gruls |
+
+## Races (17)
+
+| Old (Skyrim) | Ours (EN) | Ours (PL) | Note |
+|---|---|---|---|
+| Nord/Nords | Varn/Varns | Varn | the people of the north |
+| Imperial/Imperials | Aurean/Aureans | aureański | people and things of the heartland empire (also the adjective) |
+| Breton/Bretons | Vellan/Vellans | Wellańczyk | half-elven people of Vellmoor |
+| Redguard/Redguards | Sundrak/Sundraki | Sundrak | sword-dancers of the desert |
+| Altmer | Aurelin | Aurelin | tall golden elves of the isles |
+| Bosmer | Sylvar | Sylwar | forest elves |
+| Dunmer | Cindran | Cindran | ash-grey elves of Cinderreach |
+| Orsimer | Grul | Grul | the tusked mountain folk |
+| Orc/Orcs | Grul/Gruls | Grul | the tusked mountain folk |
+| Orcish | Grulish | grulowy | made by the Gruls (gear) |
+| Khajiit | Mharra | Mharra | the cat-folk caravaners (the word doesn't change) |
+| Argonian/Argonians | Marshling/Marshlings | Bagnianin | the scaled folk of the Drowned Fens |
+| Skaal | Rimefolk | Lodowianin | the old island people who never forgot |
+| Dwemer | Dverr | Dverr | the vanished deep-folk who built the bronze cities |
+| Dwarven | Deepwrought | głębokuty | made by the Dverr (machines, metal, ruins) |
+| Falmer | Gloamkin | Mroczniak | the blind folk of the deep caves |
+| Snow Elves/Snow Elf | Frost-Elder/Frost-Elders | Frost-Elder/Frost-Elders | the Gloamkin before the dark took their sight |
+
+## Gods and princes (30)
+
+| Old (Skyrim) | Ours (EN) | Ours (PL) | Note |
+|---|---|---|---|
+| Akatosh | Aeldrun | Aeldrun | god of time, first of the Nine |
+| Arkay | Morvald | Morvald | god of birth and burial |
+| Dibella | Liora | Liora | goddess of beauty |
+| Julianos | Veritan | Veritan | god of wisdom and law |
+| Kynareth | Vindra | Vindra | goddess of sky and wind |
+| Mara | Hulda | Hulda | mother goddess of love |
+| Stendarr | Clemund | Clemund | god of mercy |
+| Zenithar | Goldvar | Goldvar | god of work and trade |
+| Talos | Hjalmund | Hjalmund | the hero who became a god |
+| Divines | Nine Lights | Dziewięć Świateł | the nine gods of the temples |
+| Aedra | the Lights | Światła | the gods who made the world |
+| Azura | Lumira | Lumira | princess of dusk and dawn (old prince, background) |
+| Boethiah | Vorgath | Vorgath | prince of plots and betrayal (background) |
+| Clavicus Vile | Grinfellow | Grinfellow | prince of wishes and bad bargains (background) |
+| Hermaeus Mora | Ommurath | Ommurath | prince of forbidden knowledge (background) |
+| Hircine | Varghund | Varghund | prince of the hunt (background) |
+| Malacath | Ghurzag | Ghurzag | prince of the outcast, god of the Gruls (background) |
+| Mehrunes Dagon | Kharvos | Kharvos | prince of ruin (background) |
+| Mephala | Nyssara | Nyssara | princess of webs and whispers (background) |
+| Meridia | Solenne | Solenne | lady of living light (background) |
+| Molag Bal | Khovrak | Khovrak | prince of domination (background) |
+| Namira | Rothilde | Rothilde | lady of decay (background) |
+| Nocturnal | Velnyx | Velnyx | lady of night and luck (background) |
+| Peryite | Pestor | Pestor | prince of plague (background) |
+| Sanguine | Revelor | Revelor | prince of revels (background) |
+| Sheogorath | Jestrel | Jestrel | prince of madness (background) |
+| Vaermina | Somnara | Somnara | princess of nightmares (background) |
+| Daedric Prince/Daedric Princes | Abyssal Prince/Abyssal Princes | Książę Bezdni | the old princes of the Abyss (background) |
+| Daedric | Abyssal | bezdenny | of the Abyss (gear, shrines, artifacts) |
+| Daedra | Abyssals | Bezdeńcy | beings of the Abyss |
+
+## Factions and orders (22)
+
+| Old (Skyrim) | Ours (EN) | Ours (PL) | Note |
+|---|---|---|---|
+| Stormcloaks/Stormcloak | Frostmantles/Frostmantle | Szronopłaszczni | the northern rebels in blue mantles |
+| Imperial Legion | Aurean Legion | Legion Aureański | the heartland empire's army |
+| Thalmor | Gilded Eye | Złote Oko | the elves' watchers and justiciars |
+| Aldmeri Dominion | Gilded Dominion | Złote Dominium | the elves' empire |
+| Dark Brotherhood | Night Pact | Nocny Pakt | the assassins' family |
+| Dawnguard | Morrow Watch | Straż Jutrzni | the old vampire hunters |
+| Volkihar | Vorkhal | Vorkhal | the old vampire court |
+| Greybeards | Stillbeards | Milczący Starcy | the silent old monks on the mountain |
+| Forsworn | Oathless | Bezprzysiężni | the wild clans of the Crags |
+| Silver Hand | Argent Brand | Srebrne Piętno | the werewolf hunters |
+| Penitus Oculatus | the Veiled Eye | Zasłonięte Oko | the emperor's spies |
+| Psijic | Tidewise | Tidewise | the old island mages |
+| Jorrvaskr | Ulfhall | Ulfhall | the warriors' mead hall in Kornhald |
+| Dragonsreach | Highfang Hall | Wysoki Kieł | the jarl's palace of Kornhald |
+| Ysgramor | Ingvarr | Ingvarr | the first conqueror from across the sea |
+| Black-Briar | Thornmoor | Thornmoor | the honey-and-poison family of Brackwater |
+| Battle-Born | Steelborn | Steelborn | an old Kornhald clan |
+| Gray-Mane | Ashmane | Ashmane | an old Kornhald clan |
+| Snow-Shod | Frostfoot | Frostfoot | a Brackwater family |
+| (Polish only) | Frostmantle (adj.) | szronopłaszczny | Polish adjective forms of the Frostmantles |
+| (Polish only) | Oathless (adj.) | bezprzysiężny | Polish adjective forms of the Oathless |
+| (Polish only) | Stillbeard | Milczący Starzec | one of the Stillbeards |
+
+## Creatures (16)
+
+| Old (Skyrim) | Ours (EN) | Ours (PL) | Note |
+|---|---|---|---|
+| Draugr | Haugbui | haugbui | the restless barrow-dead (the word doesn't change) |
+| Hagraven/Hagravens | Crowhag/Crowhags | wroniobaba | witches who traded their skin for feathers |
+| Spriggan/Spriggans | Barkwight/Barkwights | korowiec | forest spirits of bark and moss |
+| Chaurus | Gloomcrawler | mrokopełz | giant cave insects herded by the Gloamkin |
+| Skeever/Skeevers | Gnawrat/Gnawrats | gryzoszczur | big diseased rats |
+| Horker/Horkers | Tuskseal/Tuskseals | kłofoka | fat tusked seals of the coast |
+| Netch | Skyjelly | galaretnik | floating jelly beasts of the ash island |
+| Riekling/Rieklings | Snowimp/Snowimps | śnieżak | small blue goblins of the ice |
+| Dremora | Vharkin | vharkin | armoured soldiers of the Abyss (background) |
+| Atronach/Atronachs | Wrathbound/Wrathbound | gniewiec | summoned elemental bodies of fire, frost and storm |
+| Wispmother | Mistmother | Mglista Matka | a cold spirit that sings in the fog |
+| Frostbite spider/Frostbite spiders | Rime spider/Rime spiders | Rime spider/Rime spiders | big frost spiders (the Polish name is already plain) |
+| Dragon priest/Dragon priests | Wyrm priest/Wyrm priests | Wężowy kapłan | masked undead priests of the old wyrm cult |
+| Mudcrab/Mudcrabs | Mudclaw/Mudclaws | błotoszczyp | big shore crabs |
+| Slaughterfish | Fangfish | kłoryba | biting fish in cold water |
+| Ash Hopper/Ash Hoppers | Ash Leaper/Ash Leapers | popielny susak | jumping insects of the ash island |
+
+## Words, things and artifacts (31)
+
+| Old (Skyrim) | Ours (EN) | Ours (PL) | Note |
+|---|---|---|---|
+| Stalhrim | Frostsilver | mroźsrebro | ice that never melts, worked like metal |
+| Stalhrimowy | Mroźsrebrny | mroźsrebrny | (Polish adjective of Stalhrim) |
+| Septim/Septims | Crown/Crowns | korona | the heartland coin |
+| Dragonborn | Wyrmblood | Smocza Krew | the old prophecy hero (the old story, retired) |
+| Dovahkiin | Wyrmblood | Smocza Krew | the old prophecy hero (the old story, retired) |
+| Thu'um | Voicefire | Głosogień | the old dragon shout (retired) |
+| Elder Scroll/Elder Scrolls | Deep Scroll/Deep Scrolls | Głęboki Zwój | scrolls that read the future |
+| Word Wall/Word Walls | Rune Wall/Rune Walls | Ściana Run | carved walls in old barrows |
+| Nirnroot | Orrunroot | Orrunroot | a rare glowing root that hums |
+| Jazbay | Duskvine | Duskvine | dark grapes |
+| Skooma | Dreamdust | Senny pył | a sweet drug |
+| Abecean | Westsea | Zachodniomorski | (the western sea) |
+| Cyrodilic | Aurean | aureański | (from Aurea) |
+| Histcarp | Fencarp | Fencarp | a marsh fish |
+| Oghma Infinium | Codex Unending | Kodeks Bez Końca | the book of all knowing (artifact) |
+| Volendrung | Thundermaul | Gromobój | the giant's hammer (artifact) |
+| Dawnbreaker | Sunsplitter | Rozłupiacz Świtu | the burning sword of the lady of living light (artifact) |
+| Spellbreaker | Hexward | Tarcza Klątw | the shield that eats spells (artifact) |
+| Wabbajack | Whimstaff | Kostur Kaprysu | the mad prince's staff (artifact) |
+| Ebony Blade | Nightfang | Nocny Kieł | the blade that drinks friends' trust (artifact) |
+| Mehrunes | Kharvos | Kharvos | (prince of ruin, first name alone) |
+| Dagon | Kharvos | Kharvos | (prince of ruin, second name alone) |
+| Companions | Shieldkin | Druhowie | the warrior brotherhood of Ulfhall |
+| Thieves Guild | Gutter Guild | Gildia Rynsztoka | the thieves of Brackwater |
+| The Blades/the Blades | The Wyrmwatch/the Wyrmwatch | The Wyrmwatch/the Wyrmwatch | an old order that once hunted wyrms |
+| Apocrypha | the Endless Archive | Bezkresne Archiwum | the realm of forbidden books |
+| Soul Cairn | Soul Barrow | Kurhan Dusz | the realm where trapped souls go |
+| Coldharbour | the Chainreach | Łańcuszna Kraina | the prince of domination's realm |
+| Glenmoril | Gloamwood | Mroczny Gaj | the witch coven |
+| Valerica | Valeska | Valeska | an old vampire queen |
+| Mzark | Vorzak | Vorzak | a deepwrought tower |
+
+## Places on the map (260)
+
+| Old (Skyrim) | Ours (EN) | Ours (PL) | Note |
+|---|---|---|---|
+| Half-Moon Mill | Crescent Mill | Młyn Sierpa | a place on the map |
+| Katla's Farm | Hedda's Farm | Farma Heddy | a place on the map |
+| Mixwater Mill | Twinstream Mill | Młyn Dwóch Strug | a place on the map |
+| Loreius Farm | Velius Farm | Farma Veliusa | a place on the map |
+| Heartwood Mill | Oakheart Mill | Tartak Dębowe Serce | a place on the map |
+| Fort Greymoor | Fort Ashmere | Fort Popielne Jezioro | a place on the map |
+| Fort Dunstad | Fort Hollum | Fort Hollum | a place on the map |
+| Fort Neugrad | Fort Brekka | Fort Brekka | a place on the map |
+| Fort Hraggstad | Fort Skarvik | Fort Skarvik | a place on the map |
+| Fort Amol | Fort Varrow | Fort Varrow | a place on the map |
+| Fort Dawnguard | Fort Morrow | Fort Jutrzni | a place on the map |
+| Fort Sungard | Fort Solvang | Fort Solvang | a place on the map |
+| Fort Kastav | Fort Ravnsund | Fort Ravnsund | a place on the map |
+| Fort Snowhawk | Fort Rimehawk | Fort Szroniasty Jastrząb | a place on the map |
+| Fort Greenwall | Fort Mossrampart | Fort Omszały Wał | a place on the map |
+| Valtheim Towers | Vaskrheim Towers | Wieże Vaskrheim | a place on the map |
+| Western Watchtower | Westward Spire | Zachodnia Iglica | a place on the map |
+| Northwatch Keep | Gullwatch Keep | Forteca Mewiej Straży | a place on the map |
+| Bleak Falls Barrow | Grimfall Barrow | Kurhan nad Ponurym Spadem | a place on the map |
+| Embershard Mine | Glowstone Mine | Kopalnia Żarnik | a place on the map |
+| Labyrinthian | Skelmaze | Skelmaze | a place on the map |
+| Ustengrav | Harrowgrav | Harrowgrav | a place on the map |
+| Saarthal | Vaardhal | Vaardhal | a place on the map |
+| Ysgramor's Tomb | Ingvarr's Tomb | Grobowiec Ingvarra | a place on the map |
+| Nightcaller Temple | Dreamwake Temple | Świątynia Sennego Głosu | a place on the map |
+| Forelhost | Fjorhold | Fjorhold | a place on the map |
+| Shroud Hearth Barrow | Pallhearth Barrow | Kurhan Żałobnego Ogniska | a place on the map |
+| Volunruud | Valdrunn | Valdrunn | a place on the map |
+| Yngol Barrow | Hrothmar Barrow | Kurhan Hrothmara | a place on the map |
+| Ragnvald | Ragnhallr | Ragnhallr | a place on the map |
+| Dead Men's Respite | Drowned Men's Rest | Spoczynek Topielców | a place on the map |
+| Wolfskull Cave | Fangskull Cave | Jaskinia Kłoczerep | a place on the map |
+| Swindler's Den | Cheat's Hollow | Nora Oszusta | a place on the map |
+| Bloodlet Throne | Redspill Throne | Tron Rozlanej Krwi | a place on the map |
+| Blind Cliff Cave | Eyeless Crag Cave | Jaskinia Ślepej Turni | a place on the map |
+| Deepwood Redoubt | Briarwood Redoubt | Reduta Cierniowego Lasu | a place on the map |
+| Hag's End | Crone's Rest | Koniec Wiedźmy | a place on the map |
+| Folgunthur | Fjalgrund | Fjalgrund | a place on the map |
+| Mzulft | Dvarnhall | Dvarnhall | a place on the map |
+| Raldbthar | Bronzecrag | Brązowa Turnia | a place on the map |
+| Alftand | Rimedeep | Szronogłębia | a place on the map |
+| Lost Valley Redoubt | Hidden Hollow Redoubt | Reduta w Ukrytej Kotlinie | a place on the map |
+| Broken Fang Cave | Snapped Tooth Cave | Jaskinia Ułamanego Zęba | a place on the map |
+| Pinewatch | Firguard | Jodłowa Strażnica | a place on the map |
+| Hillgrund's Tomb | Hallgrim's Tomb | Grobowiec Hallgrima | a place on the map |
+| Halted Stream Camp | Stillbrook Camp | Obóz przy Stojącym Strumieniu | a place on the map |
+| Silent Moons Camp | Quiet Moons Camp | Obóz Milczących Księżyców | a place on the map |
+| Bleakwind Basin | Grimgale Basin | Niecka Posępnego Wichru | a place on the map |
+| Secunda's Kiss | Second Moon's Kiss | Pocałunek Drugiego Księżyca | a place on the map |
+| Sleeping Tree Camp | Dreaming Oak Camp | Obóz Śniącego Dębu | a place on the map |
+| Bilegulch Mine | Gallgorge Mine | Kopalnia Gorzki Jar | a place on the map |
+| Bonestrewn Crest | Ossuary Crest | Kostnicowy Szczyt | a place on the map |
+| Mount Anthor | Mount Arnvik | Góra Arnvik | a place on the map |
+| Lost Tongue Overlook | Silent Tongue Overlook | Szczyt Zamilkłej Mowy | a place on the map |
+| Shearpoint | Shardpoint | Odłamkowa Grań | a place on the map |
+| Bleakcoast Cave | Greyshore Cave | Jaskinia na Szarym Brzegu | a place on the map |
+| Guardian Stones | Wayfarer Stones | Kamienie Wędrowców | a place on the map |
+| The Lover Stone | The Kin Stone | Kamień Bliskich | a place on the map |
+| The Serpent Stone | The Adder Stone | Kamień Żmii | a place on the map |
+| The Steed Stone | The Mare Stone | Kamień Klaczy | a place on the map |
+| The Lord Stone | The Warden Stone | Kamień Strażnika | a place on the map |
+| The Apprentice Stone | The Novice Stone | Kamień Nowicjusza | a place on the map |
+| The Atronach Stone | The Wrath Stone | Kamień Gniewu | a place on the map |
+| The Ritual Stone | The Rite Stone | Kamień Obrzędu | a place on the map |
+| The Shadow Stone | The Dusk Stone | Kamień Zmroku | a place on the map |
+| The Lady Stone | The Matron Stone | Kamień Matrony | a place on the map |
+| The Tower Stone | The Spire Stone | Kamień Iglicy | a place on the map |
+| Shrine of Azura | Shrine of Lumira | Kaplica Lumiry | a place on the map |
+| Shrine of Talos | Shrine of Hjalmund | Kapliczka Hjalmunda | a place on the map |
+| Shrine of Mehrunes Dagon | Shrine of Kharvos | Świątynia Kharvosa | a place on the map |
+| High Hrothgar | Stillspire | Cicha Iglica | a place on the map |
+| Sky Haven Temple | Cloudrest Temple | Świątynia Obłocznego Spoczynku | a place on the map |
+| Eldergleam Sanctuary | Oldglow Sanctuary | Sanktuarium Prastarego Blasku | a place on the map |
+| The Midden | The Dregs | Męty | a place on the map |
+| Thalmor Embassy | Gilded Eye Embassy | Ambasada Złotego Oka | a place on the map |
+| Ironback Hideout | Stoneback Hideout | Kryjówka Kamiennych Pleców | a place on the map |
+| Brinewater Grotto | Saltdeep Grotto | Grota Solnej Głębi | a place on the map |
+| Shadowgreen Cavern | Mossgloom Cavern | Grota Omszałego Mroku | a place on the map |
+| Volskygge | Vardskog | Vardskog | a place on the map |
+| Broken Oar Grotto | Splintered Oar Grotto | Grota Strzaskanych Wioseł | a place on the map |
+| Skyborn Altar | Cloudborn Altar | Obłoczny Ołtarz | a place on the map |
+| Kilkreath Ruins | Kelmoor Ruins | Ruiny Kelmoor | a place on the map |
+| Statue to Meridia | Statue to Solenne | Posąg Solenne | a place on the map |
+| Pinefrost Tower | Firfrost Tower | Wieża Jodłowego Szronu | a place on the map |
+| Lost Echo Cave | Fading Echo Cave | Jaskinia Gasnącego Echa | a place on the map |
+| Hag Rock Redoubt | Crone Rock Redoubt | Reduta Babiej Skały | a place on the map |
+| Movarth's Lair | Morvek's Lair | Leże Morveka | a place on the map |
+| Robber's Cove | Cutpurse Cove | Zatoczka Rzezimieszków | a place on the map |
+| Chillwind Depths | Coldgust Depths | Głębiny Zimnego Podmuchu | a place on the map |
+| Clearspring Tarn | Brightwell Tarn | Staw Jasnej Studni | a place on the map |
+| Orotheim | Oskheim | Oskheim | a place on the map |
+| Kjenstag Ruins | Kjelstad Ruins | Ruiny Kjelstad | a place on the map |
+| Meeko's Shack | Bram's Shack | Chata Brama | a place on the map |
+| Valthume | Valdrum | Valdrum | a place on the map |
+| Steepfall Burrow | Sheerdrop Burrow | Nora Pionowego Urwiska | a place on the map |
+| Ironbind Barrow | Chainbound Barrow | Spętany Kurhan | a place on the map |
+| Dawnstar Sanctuary | Morrowlight Sanctuary | Sanktuarium w Jutrzence | a place on the map |
+| Windward Ruins | Galeside Ruins | Ruiny od Wichru | a place on the map |
+| Duskglow Crevice | Gloamlight Crevice | Szczelina Mrocznego Światła | a place on the map |
+| Red Road Pass | Rust Road Pass | Rdzawa Przełęcz | a place on the map |
+| Frostmere Crypt | Rimemere Crypt | Krypta Szronowego Jeziora | a place on the map |
+| Silverdrift Lair | Silverfrost Lair | Leże Srebrnego Szronu | a place on the map |
+| Irkngthand | Bronzehollow | Brązowa Pustka | a place on the map |
+| Hall of the Vigilant | Hall of the Watchful | Komnata Baczących | a place on the map |
+| Hsaarik Head | Saelrik Head | Głowa Saelrika | a place on the map |
+| Graywinter Watch | Ashwinter Watch | Strażnica Popielnej Zimy | a place on the map |
+| Lund's Hut | Lothar's Hut | Chata Lothara | a place on the map |
+| Anga's Mill | Asa's Mill | Tartak Asy | a place on the map |
+| Bonechill Passage | Marrowfrost Passage | Przejście Szpikowego Mrozu | a place on the map |
+| Blizzard Rest | Whiteout Rest | Spoczynek w Zadymce | a place on the map |
+| Broken Limb Camp | Snapped Bough Camp | Obóz Złamanego Konaru | a place on the map |
+| Night Gate Inn | Dusk Gate Inn | Gospoda przy Zmierzchowej Bramie | a place on the map |
+| Hob's Fall Cave | Tumbler's Cave | Jaskinia Spadającego | a place on the map |
+| Snow Veil Sanctum | Frost Shroud Sanctum | Sanktuarium Szronowego Całunu | a place on the map |
+| Driftshade Refuge | Snowshade Refuge | Śnieżne Schronienie | a place on the map |
+| Frostflow Lighthouse | Rimewater Lighthouse | Latarnia Szronowej Wody | a place on the map |
+| Whistling Mine | Wailing Mine | Kopalnia Zawodzenie | a place on the map |
+| Sightless Pit | Blindpit | Ślepy Szyb | a place on the map |
+| Yngvild | Ylvhold | Ylvhold | a place on the map |
+| Stillborn Cave | Silentborn Cave | Jaskinia Cichych Narodzin | a place on the map |
+| Wayward Pass | Crooked Pass | Kręta Przełęcz | a place on the map |
+| Hollyfrost Farm | Rimeberry Farm | Farma Szronojagoda | a place on the map |
+| Brandy-Mug Farm | Ale-Cup Farm | Farma Piwnego Kubka | a place on the map |
+| Hlaalu Farm | Saryth Farm | Farma Sarytha | a place on the map |
+| Gloombound Mine | Darkbound Mine | Kopalnia Mrokozwój | a place on the map |
+| Uttering Hills Cave | Murmuring Hills Cave | Jaskinia na Szemrzących Wzgórzach | a place on the map |
+| Shrine of Boethiah | Shrine of Vorgath | Sanktuarium Vorgatha | a place on the map |
+| Morvunskar | Morvskal | Morvskal | a place on the map |
+| Bannermist Tower | Flagfog Tower | Wieża Mglistej Chorągwi | a place on the map |
+| Lost Knife Hideout | Dropped Blade Hideout | Kryjówka Zgubionego Ostrza | a place on the map |
+| Bronze Water Cave | Copperwater Cave | Jaskinia Miedzianej Wody | a place on the map |
+| Gallows Rock | Hangman's Rock | Skała Kata | a place on the map |
+| Witchmist Grove | Cronefog Grove | Gaj Babiej Mgły | a place on the map |
+| Cronvangr Hall | Kronvald Hall | Sala Kronvald | a place on the map |
+| Steamcrag Camp | Steamfell Camp | Obóz Parujących Skał | a place on the map |
+| Traitor's Post | Turncoat's Post | Posterunek Odstępcy | a place on the map |
+| Stony Creek Cave | Pebblebrook Cave | Jaskinia Kamyczkowego Strumienia | a place on the map |
+| Ruunvald | Runvaldr | Runvaldr | a place on the map |
+| Kagrenzel | Kaldrenzel | Kaldrenzel | a place on the map |
+| Cragslane Cavern | Ledgeway Cavern | Grota na Półce | a place on the map |
+| Ansilvund | Ansgrund | Ansgrund | a place on the map |
+| Darkwater Pass | Blackford Pass | Przełęcz Czarnego Brodu | a place on the map |
+| Eldersblood Peak | Oldblood Peak | Szczyt Starej Krwi | a place on the map |
+| Cragwallow Slope | Stonewallow Slope | Kamienny Stok | a place on the map |
+| Snapleg Cave | Cracked Shin Cave | Jaskinia Pękniętej Goleni | a place on the map |
+| Shimmermist Cave | Glimmerfog Cave | Jaskinia Migotliwej Mgły | a place on the map |
+| Pelagia Farm | Pellucia Farm | Farma Pellucji | a place on the map |
+| Battle-Born Farm | Steelborn Farm | Farma Stalorodnych | a place on the map |
+| Chillfurrow Farm | Coldfurrow Farm | Farma Zimnej Bruzdy | a place on the map |
+| Honningbrew Meadery | Goldcomb Meadery | Miodosytnia Złoty Plaster | a place on the map |
+| Greenspring Hollow | Mosswell Hollow | Jar Omszałej Studni | a place on the map |
+| Redoran's Retreat | Cindran's Retreat | Ostoja Cindranów | a place on the map |
+| Fellglow Keep | Grimglow Keep | Twierdza Złowrogiego Blasku | a place on the map |
+| Dustman's Cairn | Ashman's Cairn | Kopiec Popielnika | a place on the map |
+| Gjukar's Monument | Gunnar's Monument | Pomnik Gunnara | a place on the map |
+| Hamvir's Rest | Hallvir's Rest | Spoczynek Hallvira | a place on the map |
+| Rannveig's Fast | Ragna's Fast | Post Ragny | a place on the map |
+| White River Watch | Pale Water Watch | Strażnica Bladej Wody | a place on the map |
+| Bleakwind Bluff | Grimgale Bluff | Urwisko Posępnego Wichru | a place on the map |
+| Drelas' Cottage | Drevas' Cottage | Chatka Drevasa | a place on the map |
+| Talking Stone Camp | Whispering Stone Camp | Obóz Szepczącego Kamienia | a place on the map |
+| Guldun Rock | Galdur Rock | Skała Galdura | a place on the map |
+| Stonehill Bluff | Cairnfield Bluff | Urwisko Kopcowiska | a place on the map |
+| Lakeview Manor | Lakewatch Manor | Dwór nad Jeziorem | a place on the map |
+| Moss Mother Cavern | Lichen Mother Cavern | Grota Porostowej Matki | a place on the map |
+| Anise's Cabin | Hilde's Cabin | Domek Hildy | a place on the map |
+| Pinepeak Cavern | Firpeak Cavern | Jodłowa Grota | a place on the map |
+| Bloated Man's Grotto | Swollen Man's Grotto | Grota Opuchlaka | a place on the map |
+| Sunderstone Gorge | Splitrock Gorge | Wąwóz Rozłupanej Skały | a place on the map |
+| Southfringe Sanctum | Southrim Sanctum | Sanktuarium Południowej Krawędzi | a place on the map |
+| Dark Brotherhood Sanctuary | Night Pact Sanctuary | Sanktuarium Nocnego Paktu | a place on the map |
+| Ilinalta's Deep | Ilmara's Deep | Głębia Ilmary | a place on the map |
+| Glenmoril Coven | Gloamvale Coven | Sabat Mrocznej Doliny | a place on the map |
+| Evergreen Grove | Alwaysgreen Grove | Zawszezielony Gaj | a place on the map |
+| Haemar's Shame | Hemmar's Shame | Hańba Hemmara | a place on the map |
+| Ancient's Ascent | Elder's Ascent | Wzniesienie Starszych | a place on the map |
+| Brittleshin Pass | Splintershin Pass | Przełęcz Drzazgowej Piszczeli | a place on the map |
+| Cracked Tusk Keep | Split Tusk Keep | Twierdza Rozszczepionego Kła | a place on the map |
+| Lost Prospect Mine | Last Hope Mine | Kopalnia Ostatnia Nadzieja | a place on the map |
+| Twilight Sepulcher | Dusklight Sepulcher | Grobowiec Zmroku | a place on the map |
+| Falkreath Watchtower | Gravenholt Watchtower | Wieża strażnicza Gravenholtu | a place on the map |
+| Rimerock Burrow | Hoarstone Burrow | Nora Szronowego Głazu | a place on the map |
+| Shriekwind Bastion | Howlgale Bastion | Bastion Wyjącego Wichru | a place on the map |
+| Knifepoint Ridge | Daggerpoint Ridge | Grań Sztyletu | a place on the map |
+| Orphan Rock | Widow Rock | Wdowia Skała | a place on the map |
+| Salvius Farm | Sallus Farm | Farma Sallusa | a place on the map |
+| Left Hand Mine | Crooked Hand Mine | Kopalnia Krzywej Ręki | a place on the map |
+| Kolskeggr Mine | Kolsvartr Mine | Kopalnia Kolsvartr | a place on the map |
+| Druadach Redoubt | Druimach Redoubt | Reduta Druimach | a place on the map |
+| Liar's Retreat | Fibber's Retreat | Ostoja Bajarza | a place on the map |
+| Red Eagle Redoubt | Crimson Hawk Redoubt | Reduta Karmazynowego Jastrzębia | a place on the map |
+| Bthardamz | Dvaldarm | Dvaldarm | a place on the map |
+| Arkngthamz | Arkhvaldr | Arkhvaldr | a place on the map |
+| Broken Tower Redoubt | Fallen Spire Redoubt | Reduta przy Zwalonej Iglicy | a place on the map |
+| Harmugstahl | Hargstall | Hargstall | a place on the map |
+| Karthspire | Coppercleft Spire | Iglica Miedzianki | a place on the map |
+| Rebel's Cairn | Outlaw's Cairn | Kopiec Wyjętego spod Prawa | a place on the map |
+| Reachwater Rock | Cragwater Rock | Skała Turniowej Wody | a place on the map |
+| Dragontooth Crater | Wyrmtooth Crater | Krater Wężowego Zęba | a place on the map |
+| Gloomreach | Murkreach | Mętna Głębia | a place on the map |
+| Bruca's Leap Redoubt | Bran's Leap Redoubt | Reduta Skoku Brana | a place on the map |
+| Ravenscar Hollow | Crowscar Hollow | Jaskinia Wroniej Blizny | a place on the map |
+| Dead Crone Rock | Dead Hag Rock | Martwa Wiedźma | a place on the map |
+| Reachcliff Cave | Cragcliff Cave | Jaskinia Turniowego Urwiska | a place on the map |
+| Snow-Shod Farm | Frostfoot Farm | Farma Szronostopych | a place on the map |
+| Merryfair Farm | Gladmeadow Farm | Farma Wesoła Łąka | a place on the map |
+| Sarethi Farm | Sarvel Farm | Farma Sarvela | a place on the map |
+| Black-Briar Lodge | Thornmoor Lodge | Domek myśliwski Cierniska | a place on the map |
+| Mistwatch | Fogwarden | Strażnica Mgieł | a place on the map |
+| Avanchnzel | Avaldrun | Avaldrun | a place on the map |
+| Geirmund's Hall | Geirvald's Hall | Komnata Geirvalda | a place on the map |
+| Treva's Watch | Trevor's Watch | Warownia Trevora | a place on the map |
+| Crystaldrift Cave | Glassdrift Cave | Jaskinia Szklanej Zaspy | a place on the map |
+| Autumnwatch Tower | Harvestwatch Tower | Wieża Żniwnej Straży | a place on the map |
+| Northwind Summit | Northgale Summit | Szczyt Północnego Wichru | a place on the map |
+| Bthalft | Dvalft | Ruiny Dvalft | a place on the map |
+| Faldar's Tooth | Fjaldar's Tooth | Ząb Fjaldara | a place on the map |
+| Honeystrand Cave | Honeyshore Cave | Jaskinia Złotego Brzegu | a place on the map |
+| Broken Helm Hollow | Cracked Helm Hollow | Jar Strzaskanego Hełmu | a place on the map |
+| Fallowstone Cave | Fieldstone Cave | Jaskinia Polnego Kamienia | a place on the map |
+| Nightingale Hall | Thrush Hall | Komnata Drozda | a place on the map |
+| Tolvald's Cave | Tormund's Cave | Jaskinia Tormunda | a place on the map |
+| Darklight Tower | Dimlight Tower | Wieża Przyćmionego Światła | a place on the map |
+| Angarvunde | Angvaldr | Angvaldr | a place on the map |
+| Weynon Stones | Wendel Stones | Kamienie Wendela | a place on the map |
+| Riverwood Folly | Alderbrook Folly | Wybryk Olszowego Brodu | a place on the map |
+| Rift Watchtower | Amberdale Watchtower | Strażnica Bursztynowej Doliny | a place on the map |
+| Froki's Shack | Frode's Shack | Chata Frodego | a place on the map |
+| Mzinchaleft | Dvarnchal | Dvarnchal | a place on the map |
+| Dimhollow Crypt | Dimvale Crypt | Krypta Mrocznej Doliny | a place on the map |
+| Castle Volkihar | Castle Vorkhal | Zamek Vorkhal | a place on the map |
+| Fort Frostmoth | Fort Rimemoth | Fort Szronowa Ćma | a place on the map |
+| Highpoint Tower | Uppermost Tower | Wieża Najwyższa | a place on the map |
+| Temple of Miraak | Temple of Mhorakh | Świątynia Mhorakha | a place on the map |
+| Kolbjorn Barrow | Kolgrim Barrow | Kurhan Kolgrima | a place on the map |
+| Nchardak | Dvarnak | Dvarnak | a place on the map |
+| Benkongerike | Benkvald | Benkvald | a place on the map |
+| Bloodskal Barrow | Redskal Barrow | Kurhan Redskal | a place on the map |
+| Gyldenhul Barrow | Goldhull Barrow | Kurhan Goldhull | a place on the map |
+| White Ridge Barrow | Pale Ridge Barrow | Kurhan Bladego Grzbietu | a place on the map |
+| Glacial Crevice | Icecleft Crevice | Lodowa Szczelina | a place on the map |
+| Castle Karstaag | Castle Kaldstag | Zamek Kaldstag | a place on the map |
+| Ashfallow Citadel | Cinderfallow Citadel | Cytadela Żużlowego Ugoru | a place on the map |
+| Fahlbtharz | Fahldvar | Fahldvar | a place on the map |
+| Coldcinder Cave | Frostember Cave | Jaskinia Mroźnego Żaru | a place on the map |
+| Vahlok's Tomb | Valdrok's Tomb | Grobowiec Valdroka | a place on the map |
+| Kagrumez | Kaldumez | Kaldumez | a place on the map |
+| Bthar-zel | Dvar-zel | Dvar-zel | a place on the map |
+| Saering's Watch | Saelrik's Watch | Strażnica Saelrika | a place on the map |
+| Raven Rock Mine | Crowcliff Mine | Kopalnia Wroniej Turni | a place on the map |
+| Frossel | Frosvel | Frosvel | a place on the map |
+| Brodir Grove | Brandr Grove | Gaj Brandra | a place on the map |
+| Throat of the World | Spine of the Sky | Grzbiet Nieba | a place on the map |
+| Blackreach | the Lightless Vault | Bezświetlna Krypta | a place on the map |
+| Bleak Falls | Grimfall | Ponury Spad | (the barrow above Alderbrook, short name) |
+| Bannered Mare | Painted Mare | Gospoda pod Malowaną Klaczą | Kornhald's inn |
+| Ragged Flagon | Cracked Tankard | Pęknięty Kufel | the thieves' tavern under Brackwater |
+| Ratway | Gutterways | Rynsztokowe Przejścia | the tunnels under Brackwater |
+| Embershard | Glowstone | Żarnik | (the mine's short name) |
+| Valtheim | Vaskrheim | Vaskrheim | (the towers' short name) |
+
+## People (87)
+
+| Old (Skyrim) | Ours (EN) | Ours (PL) | Note |
+|---|---|---|---|
+| Lydia | Ragnhild | Ragnhild | the jarl's sworn shield-maiden |
+| Balgruuf | Hallvard | Hallvard | jarl of Kornhald |
+| Ulfric | Bjorngar | Bjorngar | the Frostmantle rebel leader, jarl of Stormkrone |
+| Brynjolf | Vesmund | Vesmund | a smooth-talking thief of Brackwater |
+| Delphine | Margit | Margit | an old order's last agent |
+| Esbern | Gorm | Gorm | an old order's scholar |
+| Paarthurnax | Vharrakhul | Vharrakhul | the old wyrm on the mountain |
+| Arngeir | Stilmund | Stilmund | speaker of the Stillbeards |
+| Aela | Ylva | Ylva | the huntress of Ulfhall |
+| Farkas | Thorkel | Thorkel | a big-hearted warrior of Ulfhall |
+| Vilkas | Hakan | Hakan | a sharp-tongued warrior of Ulfhall |
+| Kodlak | Asmund | Asmund | the old Harbinger of Ulfhall |
+| Mercer | Ravn | Ravn | a thieves' guild master |
+| Frey | Hollis | Hollis | (Mercer's family name) |
+| Nazir | Kasim | Kasim | a Night Pact assassin |
+| Cicero | Pellino | Pellino | the jester of the Night Pact |
+| Tolfdir | Halvdan | Halvdan | the kind old teacher at the mages' college |
+| Savos | Aldren | Aldren | arch-mage of the college |
+| Aren | Velis | Velis | (Savos's family name) |
+| Elisif | Svanhild | Svanhild | jarl of Arnhavn |
+| Tullius | Varrus | Varrus | the Aurean general |
+| Ralof | Steinar | Steinar | a Frostmantle soldier |
+| Hadvar | Oddvar | Oddvar | an Aurean soldier |
+| Farengar | Grimolf | Grimolf | Kornhald's court wizard |
+| Belethor | Bellamir | Bellamir | a pushy shopkeeper in Kornhald |
+| Adrianne | Rosalind | Rosalind | Kornhald's blacksmith |
+| Avenicci | Avellini | Avellini | (Adrianne's family name) |
+| Eorlund | Sverre | Sverre | the smith at the Skyforge |
+| Heimskr | Talmund | Talmund | a loud preacher in Kornhald |
+| Proventus | Severio | Severio | steward of Kornhald |
+| Irileth | Saryth | Saryth | the jarl's Cindran housecarl |
+| Idgrod | Gudrid | Gudrid | jarl of Fenholt |
+| Laila | Lisbet | Lisbet | jarl of Brackwater |
+| Igmund | Erland | Erland | jarl of Dvergholm |
+| Siddgeir | Ketil | Ketil | jarl of Gravenholt |
+| Dengeir | Alrik | Alrik | old jarl of Gravenholt |
+| Maven | Ottilie | Ottilie | head of the Thornmoor family |
+| Hemming | Hjalti | Hjalti | Ottilie's son |
+| Ondolemar | Aerindel | Aerindel | a Gilded Eye justiciar in Dvergholm |
+| Elenwen | Silvaine | Silvaine | the Gilded Eye ambassador |
+| Faendal | Faelorn | Faelorn | a Sylvar archer in Alderbrook |
+| Ysolda | Yrsa | Yrsa | a trader-to-be in Kornhald |
+| Uthgerd | Unnbjorg | Unnbjorg | Uthgerd the Unbroken, a brawler |
+| Mjoll | Ragna | Ragna | the Lioness of Brackwater |
+| Bersi | Bodvar | Bodvar | Bodvar Honey-Hand, a Brackwater shopkeeper |
+| Serana | Velmira | Velmira | a vampire's daughter (the old story) |
+| Harkon | Kasimir | Kasimir | the old vampire lord |
+| Isran | Edran | Edran | the old vampire hunter |
+| Miraak | Mhorakh | Mhorakh | the first wyrm-blooded (the old story) |
+| Neloth | Varyth | Varyth | the mushroom-tower wizard of Askholm |
+| Frea | Aud | Aud | a Rimefolk shaman |
+| Storn | Stigr | Stigr | the Rimefolk elder |
+| Teldryn | Teralis | Teralis | a Cindran sellsword |
+| Sero | Varo | Varo | (Teldryn's family name) |
+| Calcelmo | Calvenor | Calvenor | Dvergholm's court wizard and Dverr scholar |
+| Thongvor | Thorleif | Thorleif | a Dvergholm noble |
+| Viarmo | Vianno | Vianno | head of the bards' college |
+| Torygg | Tormod | Tormod | the late high king |
+| Alduin | Vhorvaal | Vhorvaal | the world-eater wyrm (the old story) |
+| Odahviing | Odvaar | Odvaar | a red wyrm |
+| Mirmulnir | Myrrhakul | Myrrhakul | a wyrm |
+| Sahloknir | Saalgrom | Saalgrom | a wyrm |
+| Vulthuryol | Vuldrimor | Vuldrimor | a wyrm |
+| Durnehviir | Durvaskr | Durvaskr | a wyrm of the soul-mist |
+| Hevnoraak | Hjelmvar | Hjelmvar | a wyrm priest |
+| Krosis | Krovan | Krovan | a wyrm priest |
+| Morokei | Morvaal | Morvaal | a wyrm priest |
+| Nahkriin | Naldrin | Naldrin | a wyrm priest |
+| Otar | Ottvar | Ottvar | a wyrm priest |
+| Rahgot | Ragnot | Ragnot | a wyrm priest |
+| Vokun | Vorkun | Vorkun | a wyrm priest |
+| Volsung | Valsgrim | Valsgrim | a wyrm priest |
+| Konahrik | Kungrik | Kungrik | the warlord's mask |
+| Meeko | Bram | Bram | a loyal stray dog |
+| Ancano | Aelvaris | Aelvaris | a Gilded Eye agent at the college |
+| Sebastian Lort | Sebald Lorne | Sebald Lorne | a necromancer |
+| Silus Vesuius | Silas Venn | Silas Venn | a collector of the old prince's relics |
+| Malkoran | Malkvar | Malkvar | a necromancer |
+| Orchendor | Orvendar | Orvendar | a hidden elf mage |
+| Grelod | Grimhild | Grimhild | Grimhild the Kind, cruel orphanage keeper |
+| Hrothgar | Hrothmund | Hrothmund | (old mountain name) |
+| Shor | Thorr | Thorr | the old northern god of the dead |
+| Ysmir | Vindmir | Vindmir | (old title of the hero-god) |
+| Tiber Septim | Tiber Aurelan | Tiber Aurelan | the hero who became a god |
+| Kyne | Vindra | Vindra | the old northern name of the sky goddess |
+| Shalidor | Halvidor | Halvidor | an old arch-mage |
+| Skyforge | Wyrmforge | Wyrmforge | the ancient forge in Kornhald |
+
+## Calendar (20)
+
+| Old (Skyrim) | Ours (EN) | Ours (PL) | Note |
+|---|---|---|---|
+| Morning Star | Firstlight | Pierwszy Brzask | month 1: the first light after the long night |
+| Sun's Dawn | Thawmoon | Odwilż | month 2: the snow starts to soften |
+| First Seed | Seedwake | Budzenie Ziarna | month 3: the seed wakes in the ground |
+| Rain's Hand | Rainmoon | Księżyc Deszczu | month 4: the rains |
+| Second Seed | Greengrow | Zielony Wzrost | month 5: everything grows |
+| Midyear | Midsun | Środek Lata | month 6: the middle of the year |
+| Sun's Height | Highsun | Wysokie Słońce | month 7: the sun stands highest |
+| Last Seed | Harvestmoon | Księżyc Żniw | month 8: the harvest |
+| Hearthfire | Hearthtide | Czas Ognisk | month 9: fires lit indoors again |
+| Frostfall | Rimecall | Nadejście Szronu | month 10: the first frost comes |
+| Sun's Dusk | Sunwane | Gasnące Słońce | month 11: the sun fades |
+| Evening Star | Longnight | Długa Noc | month 12: the long night |
+| Sundas | Restday | Dzień Spoczynku | day of rest |
+| Morndas | Firstday | Pierwszodzień | first workday |
+| Tirdas | Twoday | Drugodzień | a weekday |
+| Middas | Midweek | Środnik | a weekday |
+| Turdas | Thunderday | Gromodzień | a weekday |
+| Fredas | Freeday | Wolnodzień | a weekday |
+| Loredas | Lastday | Ostatniodzień | a weekday |
+| Witchingmoon | Hagmoon | Wiedźmi Księżyc | the night of masks and witches (festival) |
