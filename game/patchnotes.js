@@ -3,6 +3,13 @@
    one-time "What's new" popup keys on. */
 const PATCHNOTES = (() => {
   const LIST = [
+    { id: "b429-uitrap", build: 429, date: "3 Dec 2026", title: "Never stuck on a screen", items: [
+      "We ran an automatic tester that taps around every screen like a curious player (menus, towns, fights, dungeons, talks, windows) on phones and PC, and checks there's always a way back.",
+      "Long windows (like the Herbalist's notes or Hold status) keep their Close button in view while you scroll.",
+      "On PC, the \"in reach\" card on the map (fishing spot, plants) no longer covers the Hunt and Sneak buttons or slides under the side panel.",
+      "The bug report button now also moves out of the way when you scroll something under it (like the Items menu's category tabs).",
+      "A \"wants a word\" chip no longer hides the last places in a town's list: you can scroll them out from under it.",
+    ] },
     { id: "b428-nostuck", build: 428, date: "3 Dec 2026", title: "Quest items stay with you", items: [
       "Quest items (like the Golden Claw) can no longer be sold, traded to other players or put in a clan chest by mistake.",
       "We added a big automatic test that plays the game in thousands of random ways to make sure nobody gets stuck in a quest.",

@@ -6427,6 +6427,11 @@ body:has(#modal) .ncside,body:has(#dlg2) .ncside,body:has(#scene) .ncside,body:h
 .wipenote.wnfloat b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:19px;color:#f1d58a}
 .wipenote.wnfloat p{margin:6px 0 10px;color:#e8e0cc;font-size:15px;line-height:1.35}
 .title .wipenote .btn{min-height:44px;min-width:120px}
+
+/* [uitrap] a "wants a word" chip floats over the bottom of lists: leave room so the last places can scroll out from under it */
+body:has(.ncside) #side::after{content:"";display:block;height:calc(130px + env(safe-area-inset-bottom,0px))}
+/* [uitrap] a long window: its Close button stays at the bottom of the window while you scroll, so there is always a way out in view */
+.modal .sheet>.btn[data-act=close]:last-child,.modal .sheet>div:only-child>.btn[data-act=close]:last-child{position:sticky;bottom:0;z-index:3;box-shadow:0 -10px 18px rgba(0,0,0,.55)}
 </style>
 <script src="gameicons.js"></script>
 <script src="vrand.js"></script>

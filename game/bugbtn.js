@@ -161,6 +161,8 @@ const BUGBTN = (() => {
     /* [fixes1] a new screen (any part of the page swapped) → find a clear spot again */
     const mo2 = new MutationObserver((recs) => { for (const r of recs) if (r.target !== el && !(el && el.contains(r.target)) && r.target !== menu) { relook(); return; } });
     mo2.observe(document.body, { childList: true, subtree: true });
+    /* [uitrap] content scrolled under the button (a menu's category tabs, a list): look again once the scroll stops */
+    document.addEventListener("scroll", (e) => { if (!el || drag || menu || (e.target && e.target.closest && e.target.closest("#bugbtnmenu"))) return; relook(); }, { capture: true, passive: true });
   }
 
   // ---------------------------------------------------------------- tap, drag, hold

@@ -1195,6 +1195,12 @@
     // [nocover] PC: the Gathering card already shows this patch's Gather button, so the prompt would be the same action twice
     if (html && innerWidth >= 900) { const id = (html.match(/data-act="gpick" data-id="([^"]*)"/) || [])[1]; if ([...document.querySelectorAll("[data-act=gpick]")].some((b) => !b.closest("#gnear") && b.getClientRects().length && (!id || b.dataset.id === id))) html = ""; }
     if (el.dataset.html !== html) { el.innerHTML = html; el.dataset.html = html; }
+    // [uitrap] keep the card over the map itself: on a PC it used to centre on the whole window and slide under the side panel and over Hunt / Sneak
+    const mw = html && !document.body.classList.contains("nc-gdock") ? $("#mapwrap") : null, r = mw && mw.getBoundingClientRect();
+    if (!r || r.width < 120) { el.style.left = el.style.right = ""; return; }
+    const mb = mw.querySelector(".mapbtns"), rb = mb && mb.getClientRects().length ? mb.getBoundingClientRect() : null;
+    const rightEdge = Math.min(r.right - 12, rb ? rb.left - 8 : r.right - 72);
+    el.style.left = Math.max(0, Math.round(r.left + 12)) + "px"; el.style.right = Math.max(0, Math.round(innerWidth - rightEdge)) + "px";
   }
   function renderTrip() {
     const el = $("#trip"), tr = S.trip;
