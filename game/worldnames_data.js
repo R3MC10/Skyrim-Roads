@@ -154,7 +154,7 @@ var WORLDNAMES_DATA = (() => {
     ["Forsworn", "Oathless", "Wiarołomcy|Wiarołomców|Wiarołomcom|Wiarołomców|Wiarołomcami|Wiarołomcach|Wiarołomca|Wiarołomcy|Wiarołomcy|Wiarołomcę|Wiarołomcą|Wiarołomcy", "Bezprzysiężni|Bezprzysiężnych|Bezprzysiężnym|Bezprzysiężnych|Bezprzysiężnymi|Bezprzysiężnych|Bezprzysiężny|Bezprzysiężnego|Bezprzysiężnemu|Bezprzysiężnego|Bezprzysiężnym|Bezprzysiężnym", "the wild clans of the Crags"],
     ["Silver Hand", "Argent Brand", "Srebrna Ręka|Srebrnej Ręki|Srebrnej Ręce|Srebrną Rękę|Srebrną Ręką|Srebrnej Ręce", "Srebrne Piętno|Srebrnego Piętna|Srebrnemu Piętnu|Srebrne Piętno|Srebrnym Piętnem|Srebrnym Piętnie", "the werewolf hunters"],
     ["Penitus Oculatus", "the Veiled Eye", I("Penitus Oculatus"), "Zasłonięte Oko|Zasłoniętego Oka|Zasłoniętemu Oku|Zasłonięte Oko|Zasłoniętym Okiem|Zasłoniętym Oku", "the emperor's spies"],
-    ["Psijic", "Tidewise", I("Psijic"), I("Tidewise"), "the old island mages"],
+    ["Psijic", "Tidewise", I("Psijic"), I("Zakon Przypływów"), "the old island mages"],
     ["Jorrvaskr", "Ulfhall", I("Jorrvaskr") + "|Jorrvaskru|Jorrvaskrowi|Jorrvaskr|Jorrvaskrem|Jorrvaskrze", "Ulfhall|Ulfhallu|Ulfhallowi|Ulfhall|Ulfhallem|Ulfhallu", "the warriors' mead hall in Kornhald"],
     ["Dragonsreach", "Highfang Hall", "", "Wysoki Kieł|Wysokiego Kła|Wysokiemu Kłowi|Wysoki Kieł|Wysokim Kłem|Wysokim Kle", "the jarl's palace of Kornhald"],
     ["Ysgramor", "Ingvarr", M("Ysgramor", "Ysgramorze"), M("Ingvarr", "Ingvarrze"), "the first conqueror from across the sea"],
@@ -209,7 +209,7 @@ var WORLDNAMES_DATA = (() => {
     ["Atronach/Atronachs", "Wrathbound/Wrathbound", "atronach|atronacha|atronachowi|atronacha|atronachem|atronachu|atronachy|atronachów|atronachom|atronachy|atronachami|atronachach", "gniewiec|gniewca|gniewcowi|gniewca|gniewcem|gniewcu|gniewce|gniewców|gniewcom|gniewce|gniewcami|gniewcach", "summoned elemental bodies of fire, frost and storm"],
     ["Wispmother", "Mistmother", "Matka ogników|Matki ogników|Matce ogników|Matkę ogników|Matką ogników|Matce ogników", "Mglista Matka|Mglistej Matki|Mglistej Matce|Mglistą Matkę|Mglistą Matką|Mglistej Matce", "a cold spirit that sings in the fog"],
     ["Frostbite spider/Frostbite spiders", "Rime spider/Rime spiders", "", "", "big frost spiders (the Polish name is already plain)"],
-    ["Dragon priest/Dragon priests", "Wyrm priest/Wyrm priests", "Smoczy kapłan|Smoczego kapłana|Smoczemu kapłanowi|Smoczego kapłana|Smoczym kapłanem|Smoczym kapłanie|Smoczy kapłani|Smoczych kapłanów|Smoczym kapłanom|Smoczych kapłanów|Smoczymi kapłanami|Smoczych kapłanach", "Wężowy kapłan|Wężowego kapłana|Wężowemu kapłanowi|Wężowego kapłana|Wężowym kapłanem|Wężowym kapłanie|Wężowi kapłani|Wężowych kapłanów|Wężowym kapłanom|Wężowych kapłanów|Wężowymi kapłanami|Wężowych kapłanach", "masked undead priests of the old wyrm cult"],
+    ["Dragon priest/Dragon priests", "Wyrm priest/Wyrm priests", "Smoczy kapłan|Smoczego kapłana|Smoczemu kapłanowi|Smoczego kapłana|Smoczym kapłanem|Smoczym kapłanie|Smoczy kapłani|Smoczych kapłanów|Smoczym kapłanom|Smoczych kapłanów|Smoczymi kapłanami|Smoczych kapłanach", "Kapłan Żmija|Kapłana Żmija|Kapłanowi Żmija|Kapłana Żmija|Kapłanem Żmija|Kapłanie Żmija|Kapłani Żmija|Kapłanów Żmija|Kapłanom Żmija|Kapłanów Żmija|Kapłanami Żmija|Kapłanach Żmija", "masked undead priests of the old wyrm cult"],
   ]);
   // ------------------------------------------------------------------ materials, money and words
   add("word", [
@@ -597,12 +597,12 @@ var WORLDNAMES_DATA = (() => {
     ["Ash Hopper/Ash Hoppers", "Ash Leaper/Ash Leapers", "popielny skoczek|popielnego skoczka|popielnemu skoczkowi|popielnego skoczka|popielnym skoczkiem|popielnym skoczku", "popielny susak|popielnego susaka|popielnemu susakowi|popielnego susaka|popielnym susakiem|popielnym susaku", "jumping insects of the ash island"],
   ]);
   add("word", [
-    ["Nirnroot", "Orrunroot", I("Nirnroot"), I("Orrunroot"), "a rare glowing root that hums"],
-    ["Jazbay", "Duskvine", I("Jazbay"), I("Duskvine"), "dark grapes"],
+    ["Nirnroot", "Orrunroot", I("Nirnroot"), I("Korzeń Orrunu"), "a rare glowing root that hums"],
+    ["Jazbay", "Duskvine", I("Jazbay"), I("Zmierzchlin"), "dark grapes"],
     ["Skooma", "Dreamdust", I("Skooma"), I("Senny pył"), "a sweet drug"],
     ["Abecean", "Westsea", "Abaceański|Abaceańskiego|Abaceańskiemu|Abaceańskiego|Abaceańskim|Abaceańskim", "Zachodniomorski|Zachodniomorskiego|Zachodniomorskiemu|Zachodniomorskiego|Zachodniomorskim|Zachodniomorskim", "(the western sea)"],
     ["Cyrodilic", "Aurean", I("Cyrodilic"), A("aureańsk", true), "(from Aurea)"],
-    ["Histcarp", "Fencarp", I("Histcarp"), I("Fencarp"), "a marsh fish"],
+    ["Histcarp", "Fencarp", I("Histcarp"), I("Bagiennik"), "a marsh fish"],
     ["Oghma Infinium", "Codex Unending", I("Oghma Infinium"), "Kodeks Bez Końca|Kodeksu Bez Końca|Kodeksowi Bez Końca|Kodeks Bez Końca|Kodeksem Bez Końca|Kodeksie Bez Końca", "the book of all knowing (artifact)"],
     ["Volendrung", "Thundermaul", M("Volendrung"), I("Gromobój"), "the giant's hammer (artifact)"],
     ["Dawnbreaker", "Sunsplitter", I("Dawnbreaker"), I("Rozłupiacz Świtu"), "the burning sword of the lady of living light (artifact)"],
