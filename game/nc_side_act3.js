@@ -94,7 +94,7 @@
     name: t("The Lamp-Keeper's Book", "Księga strażniczki lamp"), giver: t("Asgerd Lamp-Keeper, Vigil's Landing", "Asgerd Strażniczka Lamp, Przystań Czuwania"), rec: [20, 21],
     hook: { place: "Vigil's Landing", dlg: "nc_sqlk_hook", need: { flag: "nc3_landing" }, lead: t("Asgerd, the last lamp-keeper at Vigil's Landing, looks like someone who wants to confess something.", "Asgerd, ostatnia strażniczka lamp w Przystani Czuwania, wygląda, jakby chciała się z czegoś zwierzyć.") },
     stages: [
-      { title: t("Hounds That Don't Bark", "Psy, które nie szczekają"), text: t("Hush Hounds are digging under the great rock at First Sight. Get there first.", "Ogary Ciszy kopią pod wielkim kamieniem przy Pierwszym Widoku. Bądź tam pierwszy."),
+      { title: t("Hounds That Don't Bark", "Psy, które nie szczekają"), text: t("Hush Hounds are digging under the great rock at First Sight. Get there first.", "Ogary Ciszy kopią pod wielkim kamieniem przy Pierwszym Widoku. Bądź tam {g:pierwszy|pierwsza}."),
         obj: { talk: "First Sight", label: t("Drive off the hounds", "Przegoń ogary"), fight: F(t("Hush Hounds at First Sight", "Ogary Ciszy przy Pierwszym Widoku"), 210, 15, ["demon", "beast"], { hollow: "hush_hound" }),
           win: t("Under the rock, wrapped in oilcloth: a small book, scorched at one corner. The hounds had nearly reached it. They hadn't touched a page.", "Pod kamieniem, zawinięta w ceratę: mała książka, nadpalona w jednym rogu. Ogary prawie się do niej dokopały. Nie tknęły ani strony.") },
         reward: { gold: 180, items: ["nc_unburned_book"] } },
