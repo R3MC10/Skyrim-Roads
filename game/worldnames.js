@@ -419,7 +419,11 @@ const WORLDNAMES = (() => {
   function textNode(n) {
     const v = n.nodeValue; if (!v || v.length < 2 || done.get(n) === v) return;
     const p = n.parentElement; if (p && p.closest && p.closest(SKIP)) return;
-    const r = rn(v); done.set(n, r); if (r !== v) n.nodeValue = r;
+    /* [prqa] Polish: translate the English first, then rename. Both layers watch the page; when this one ran
+       first, the English got renamed ("…Jarl of Kornhald…") and the Polish dictionary no longer matched it. */
+    let src = v;
+    if (curLang() === "pl") try { const s = v.trim(); if (s && /[A-Za-z]/.test(s) && typeof I18N !== "undefined" && I18N.tr) { const t = I18N.tr(s); if (t && t !== s) src = v.replace(s, t); } } catch (e) { /* keep English */ }
+    const r = rn(src); done.set(n, r); if (r !== v) n.nodeValue = r;
   }
   function el(e) {
     if (!e.getAttribute) return;
