@@ -45,6 +45,9 @@ window.__ut = (() => {
   const label = (e) => ((e.innerText || e.value || e.title || e.getAttribute('aria-label') || '').trim().replace(/\s+/g, ' ').slice(0, 40) + (e.dataset.act ? ' [' + e.dataset.act + ']' : '') + (e.dataset.tbx ? ' {' + e.dataset.tbx + '}' : '') + (e.id ? ' #' + e.id : ''));
   const reach = (e) => { const r = e.getBoundingClientRect(); const x = Math.min(innerWidth - 1, Math.max(0, r.left + r.width / 2)), y = Math.min(innerHeight - 1, Math.max(0, r.top + r.height / 2));
     const t = document.elementFromPoint(x, y); return !!t && (t === e || e.contains(t) || t.contains(e) && t.closest(SEL) === e); };
+  const IGNORE = '#bugbtn, #bugbtnmenu, #tkadd, .toast, #toast, .nf-toast';   // movable / passing things: not a wall
+  const reachIgn = (e) => { if (reach(e)) return true; const r = e.getBoundingClientRect(); const x = r.left + r.width / 2, y = r.top + r.height / 2;
+    for (const t of document.elementsFromPoint(x, y)) { if (t.closest && t.closest(IGNORE)) continue; return t === e || e.contains(t); } return false; };
   const all = () => [...document.querySelectorAll(SEL)].filter(vis);
   const reachable = () => all().filter(reach);
   const safe = (e) => !SKIP.test(label(e) + ' ' + (e.dataset.c || '') + ' ' + (e.getAttribute('href') || '')) && !(e.tagName === 'A' && /^https?:/.test(e.getAttribute('href') || '')) && !(e.dataset && e.dataset.act === 'pref' && /lang/.test(e.dataset.k || ''));
@@ -77,7 +80,7 @@ window.__ut = (() => {
   const unreachableAfterScroll = () => { const top = topLayer(); if (!top) return [];
     const els = [...top.querySelectorAll('button, [data-act]')].filter((e) => { const s = getComputedStyle(e); const r = e.getBoundingClientRect(); return r.width > 2 && r.height > 2 && s.display !== 'none' && s.visibility !== 'hidden' && !e.disabled && e.getAttribute('aria-disabled') !== 'true' && !e.closest('details:not([open])'); }).slice(0, 80);
     const bad = []; for (const e of els) { let good = false, inView = false, r = null;
-      for (const blk of ['center', 'start', 'end', 'nearest']) { e.scrollIntoView({ block: blk }); r = e.getBoundingClientRect(); inView = r.top >= -1 && r.bottom <= innerHeight + 1; if (inView && reach(e)) { good = true; break; } }
+      for (const blk of ['center', 'start', 'end', 'nearest']) { e.scrollIntoView({ block: blk }); r = e.getBoundingClientRect(); inView = r.top >= -1 && r.bottom <= innerHeight + 1; if (inView && reachIgn(e)) { good = true; break; } }
       if (!good) { const t = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); bad.push(label(e) + ' (covered by ' + (t ? (t.id ? '#' + t.id : (t.getAttribute('class')||'').slice(0, 30) || t.tagName) : 'nothing') + (inView ? '' : ', off-screen') + ')'); } }
     for (const e of document.querySelectorAll('*')) if (e.scrollTop) e.scrollTop = 0; return bad; };
   const canvasHash = () => { const c = [...document.querySelectorAll('#tbf canvas, .sc-over canvas, #scn canvas, canvas')].find((c) => c.width > 50 && c.getBoundingClientRect().width > 50); if (!c) return null;
