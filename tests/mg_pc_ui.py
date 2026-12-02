@@ -59,7 +59,7 @@ async def main():
         pg = await br.new_page(viewport={"width": 1280, "height": 800})
         errs = []
         pg.on("pageerror", lambda e: errs.append(str(e)))
-        await pg.goto(f"http://localhost:{PORT}/index.html?mgpc=1", wait_until="load")
+        await pg.goto(f"http://localhost:{PORT}/index.html?mgauto&mgpc=1", wait_until="load")
         await pg.wait_for_function("typeof MINIGAME !== 'undefined' && MINIGAME.PCREG && Object.keys(MINIGAME.PCREG).length > 20", timeout=60000)
         ok(await pg.evaluate("MINIGAME.pcOn()"), "PC games are on with ?mgpc=1")
         for i, (gid, g) in enumerate(GAMES):
