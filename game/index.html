@@ -6358,6 +6358,13 @@ body.nc2-corrupt #mapwrap::after{content:"";position:absolute;inset:0;pointer-ev
 .sc-say .sc-cap{position:static;padding:0;text-align:left;margin-top:8px}
 @media (max-aspect-ratio:1/1){.sc-talk{flex-direction:column;align-items:center;justify-content:center;text-align:center}.sc-say .sc-cap{text-align:center}}
 @media (prefers-reduced-motion:reduce){.sc,.sc-card h1,.sc-card p{animation:none!important}}
+/* ncjobs.js: work & ranks, the Lodge (new campaign, hidden) */
+.ncj-ranks{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:6px 0 10px}
+.ncj-rank{display:flex;flex-direction:column;gap:3px;padding:8px;border:1px solid var(--line);border-radius:10px;background:rgba(40,30,18,.35)}
+.ncj-rank span,.ncj-rank small{font-size:.85em;opacity:.85}
+.ncj-bar{display:block;height:5px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden}.ncj-bar i{display:block;height:100%;background:var(--gold)}
+.ncj-job .t{display:flex;flex-direction:column;gap:3px}.ncj-job.rankup{border-color:var(--gold);box-shadow:inset 0 0 0 1px rgba(226,187,100,.25)}
+.ncj-ru{color:var(--gold)}.ncj-truth{border-color:var(--gold)}
 </style>
 <script src="gameicons.js"></script>
 <script src="vrand.js"></script>
@@ -6961,6 +6968,8 @@ body.nc2-corrupt #mapwrap::after{content:"";position:absolute;inset:0;pointer-ev
 <script src="nc_hush.js"></script>
 <script src="nc_hollow.js"></script>
 <script src="nc_bossphases.js"></script>
+<script src="ncjobsdata.js"></script>
+<script src="ncjobs.js"></script>
 <script src="ui.js"></script>
 </body>
 </html>
