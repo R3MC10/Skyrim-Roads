@@ -1348,7 +1348,7 @@
     const cones = visionCones(pos);
     view = {
       cones, foe: S.trip?.status === "encounter" && !S.trip.encounter?.prey ? S.trip.encounter?.name : null,
-      region: WORLD.regionOf(pos),
+      region: WORLD.regionOf(pos), nc: typeof NCREG !== "undefined" && NCREG.ON ? NCREG.sync(S) : null,
       raid: raidNow ? raidView(raidNow) : null, fx: fxNow,
       player: pos, me: S.id, party: party ? { leader: party.leader, ids: party.members.map((m) => m.id) } : null, name: S.name, look: myLook(), side: typeof SIDES !== "undefined" ? SIDES.mine(S) : null, moving: S.trip?.status === "travel", pace: S.trip?.status === "travel" ? (G.speed(S) / G.BASE_WALK) * Terrain.speedAt(pos) : 0, trail: S.trip?.trail, dest: S.trip ? { pos: S.trip.dest, name: S.trip.destName, roam: !!S.trip.roam } : null, spot: selected === "__spot" ? roamSpot : null,
       route: S.trip && !S.trip.boat ? (S.trip.status === "travel" ? S.trip.path.slice(S.trip.idx + 1) : [S.trip.dest]) : null,
@@ -1427,7 +1427,7 @@
       const dx = e.clientX - down.x, dy = e.clientY - down.y;
       if (Math.hypot(dx, dy) > 8) { moved = true; clearTimeout(press); }
       if (moved && (zoom > 1 || (typeof PCMAP !== "undefined" && PCMAP.on())) && view.transform) { follow = false; center = [down.c[0] - dx / (WorldMap.W * view.transform.k), down.c[1] - dy / (WorldMap.H * view.transform.k)];
-        if (typeof PCMAP !== "undefined" && PCMAP.on()) center = PCMAP.clampCenter(center, zoom, c.clientWidth, c.clientHeight, center[1] >= 1.5 ? WORLD.SOL_OY : 0); }
+        if (typeof PCMAP !== "undefined" && PCMAP.on()) center = PCMAP.clampCenter(center, zoom, c.clientWidth, c.clientHeight, WORLD.layerOY ? WORLD.layerOY(center) : center[1] >= 1.5 ? WORLD.SOL_OY : 0); }
     });
     const up = (e) => {
       pts.delete(e.pointerId);
