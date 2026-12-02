@@ -5,9 +5,10 @@ const PATCHNOTES = (() => {
   const LIST = [
     /* nc2: true = hidden until the new campaign is released (CAMPAIGN2.on()); then it moves to the top (RELEASE.md) */
     { id: "nc2-newcampaign", build: 0, date: "4 Dec 2026", nc2: true, title: "A new story begins", items: [
-      "The north is forgetting — and someone sent you a letter with no sender.",
-      "A brand-new campaign: new regions, companions, factions, demon gates and 150+ new quests.",
-      "Everyone starts fresh: make your new hero!",
+      "The north is forgetting — and someone has sent you a letter with no sender.",
+      "A brand-new campaign: a long main story, four new regions, 19 companions with their own stories, new factions, demon gates and over 200 new quests.",
+      "The land has new names. Same roads, same snow — a different story.",
+      "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
     { id: "b436-beastbar", build: 436, date: "3 Dec 2026", title: "Werewolves and vampires can change in fights again", items: [
       "Beast Form, Vampire Lord and a vampire's powers are back on the fight screen, next to Magic and Items. Since the quick bar arrived they had no button.",

@@ -43,32 +43,32 @@
   });
   ADOPT("nc_sq3_bear_scroll", { p: [["in", -0.06, { tag: ["animal"] }]] });
 
-  // ---------------------------------------------------------------- #49 Frostmere's Price
+  // ---------------------------------------------------------------- #49 Rimemere's Price
   A("npc-sq3-frostmere", "A frozen lake at night with a pale face just under the ice, and a nervous villager holding a lute");
   NCSIDE.add("sq:pale:frostmere_price", {
     batch: B, region: "pale", level: 11, place: "Dawnstar", art: "npc-sq3-frostmere",
     giver: t("Leigelf, a scared fisherman", "Leigelf, wystraszony rybak"),
-    name: t("Frostmere's Price", "Cena Mroźnego Jeziora"),
+    name: t("Rimemere's Price", "Cena Mroźnego Jeziora"),
     surprise: "the lake demands 'a sacrifice' every year and the village drew lots for who drowns; the lake only ever meant a song, it's lonely and nobody sings to it",
     stages: [
-      { title: t("The Lot Is Drawn", "Wylosowano"), text: t("The village by Frostmere has drawn lots. Leigelf's daughter must walk into the lake.", "Wioska nad Mroźnym Jeziorem ciągnęła losy. Córka Leigelfa ma wejść do jeziora."),
+      { title: t("The Lot Is Drawn", "Wylosowano"), text: t("The village by Rimemere has drawn lots. Leigelf's daughter must walk into the lake.", "Wioska nad Mroźnym Jeziorem ciągnęła losy. Córka Leigelfa ma wejść do jeziora."),
         talk: "start", nodes: {
-          a: { say: t("Every year the ice cracks and the lake whispers \"give\". Every year someone walks in. This year it's my Hilde.", "Co roku lód pęka, a jezioro szepcze \"daj\". Co roku ktoś wchodzi. W tym roku to moja Hilde."),
+          a: { say: t("Every year the ice cracks and the lake whispers \"give\". Every year someone walks in. This year it's my Hilde.", "Co roku lód pęka, a jezioro szepcze „daj”. Co roku ktoś wchodzi. W tym roku to moja Hilde."),
             opts: [{ text: t("Nobody walks in. Let me talk to it.", "Nikt nie wchodzi. Pozwól mi z nim porozmawiać."), adv: true }] },
         } },
       { title: t("The Lake's Voice", "Głos jeziora"), text: t("Go to Frostmere Crypt, where the lake's voice comes from.", "Idź do Krypty Mroźnego Jeziora, skąd dochodzi głos."), clear: "Frostmere Crypt" },
       { title: t("Give", "Daj"), text: t("Answer the lake.", "Odpowiedz jezioru."),
-        talk: "end", at: "Dawnstar", who: { name: t("Frostmere", "Mroźne Jezioro") }, nodes: {
-          a: { say: t("A face under the ice, very old, very lonely. \"Give,\" it whispers. \"A song. Nobody has sung to me in four hundred years.\"", "Twarz pod lodem, bardzo stara i bardzo samotna. \"Daj\", szepcze. \"Pieśń. Od czterystu lat nikt mi nie śpiewał\"."),
+        talk: "end", at: "Dawnstar", who: { name: t("Rimemere", "Mroźne Jezioro") }, nodes: {
+          a: { say: t("A face under the ice, very old, very lonely. \"Give,\" it whispers. \"A song. Nobody has sung to me in four hundred years.\"", "Twarz pod lodem, bardzo stara i bardzo samotna. „Daj”, szepcze. „Pieśń. Od czterystu lat nikt mi nie śpiewał”."),
             opts: [
               { text: t("[Speech] Sing.", "[Retoryka] Zaśpiewaj."), check: { skill: "Speech", dc: 30 }, okFin: "talk", fail: "b" },
               { text: t("Get the whole village to sing.", "Zbierz całą wioskę do śpiewu."), fin: "village" },
             ] },
-          b: { say: t("Your voice cracks like the ice. The lake laughs, a warm sound. \"Again. Worse, if you can.\"", "Głos pęka ci jak lód. Jezioro się śmieje, ciepło. \"Jeszcze raz. Gorzej, jeśli potrafisz\"."),
+          b: { say: t("Your voice cracks like the ice. The lake laughs, a warm sound. \"Again. Worse, if you can.\"", "Głos pęka ci jak lód. Jezioro się śmieje, ciepło. „Jeszcze raz. Gorzej, jeśli potrafisz”."),
             opts: [{ text: t("Sing again, badly, with Hilde.", "Zaśpiewaj jeszcze raz, fałszując, razem z Hilde."), fin: "village" }] },
         } },
     ],
-    items: { nc_sq3_frostmere_lute: { name: t("The Frostmere Lute", "Lutnia Mroźnego Jeziora"), slot: "weapon", hands: 1, skill: "One-Handed", damage: 9, weight: 4, value: 900,
+    items: { nc_sq3_frostmere_lute: { name: t("The Rimemere Lute", "Lutnia Mroźnego Jeziora"), slot: "weapon", hands: 1, skill: "One-Handed", damage: 9, weight: 4, value: 900,
       desc: t("Rose out of the ice the morning after. Its strings are frozen and play perfectly. Bards stop talking when you tune it.", "Wynurzyła się z lodu nazajutrz rano. Struny ma zamarznięte i gra idealnie. Bardowie milkną, gdy ją stroisz.") } },
     reward: { gold: 80, items: ["nc_sq3_frostmere_lute"], xp: ["Speech", 40] },
     ways: { village: { flag: "nc_frostmere_sings" }, talk: { flag: "nc_frostmere_sings" } },
@@ -85,24 +85,24 @@
     stages: [
       { title: t("Thirty Days Down", "Trzydzieści dni pod ziemią"), text: t("A miner in Dawnstar hasn't come up for a month.", "Górnik z Gwiazdy Zarannej od miesiąca nie wyszedł na powierzchnię."),
         talk: "start", nodes: {
-          a: { say: t("Rorlund sends up a note a day: \"Fine. Busy. Send bread.\" And the mine's gold seam is getting thinner. Bring him up.", "Rorlund co dzień przysyła liścik: \"W porządku. Zajęty. Przyślijcie chleb\". A złota żyła w kopalni chudnie. Wyciągnij go stamtąd."),
+          a: { say: t("Rorlund sends up a note a day: \"Fine. Busy. Send bread.\" And the mine's gold seam is getting thinner. Bring him up.", "Rorlund co dzień przysyła liścik: „W porządku. Zajęty. Przyślijcie chleb”. A złota żyła w kopalni chudnie. Wyciągnij go stamtąd."),
             opts: [{ text: t("I'll go down.", "Zejdę."), adv: true }] },
         } },
       { title: t("Down the Shaft", "W dół szybem"), text: t("Find Rorlund in the Whistling Mine.", "Znajdź Rorlunda w Gwiżdżącej Kopalni."), go: "Whistling Mine" },
       { title: t("The Egg", "Jajo"), text: t("Talk to Rorlund.", "Porozmawiaj z Rorlundem."),
         talk: "egg", at: "Whistling Mine", who: { name: t("Rorlund", "Rorlund") }, nodes: {
-          a: { say: t("\"Shh! She's hatching!\" A gold-scaled egg cracks in his blanket. A tiny wyrm pokes out, sees Rorlund, and eats his belt buckle. Lovingly.", "\"Ciii! Wykluwa się!\" W kocu pęka złotołuskie jajo. Wystawia się z niego maleńki smoczek, widzi Rorlunda i zjada mu sprzączkę od pasa. Czule."),
+          a: { say: t("\"Shh! She's hatching!\" A gold-scaled egg cracks in his blanket. A tiny wyrm pokes out, sees Rorlund, and eats his belt buckle. Lovingly.", "„Ciii! Wykluwa się!” W kocu pęka złotołuskie jajo. Wystawia się z niego maleńki smoczek, widzi Rorlunda i zjada mu sprzączkę od pasa. Czule."),
             opts: [
               { text: t("That's a Coin-Wyrm. It'll eat the mine.", "To Monetowy Smoczek. Zje całą kopalnię."), go: "b" },
               { text: t("[Alchemy] Brew it something better than gold.", "[Alchemia] Uwarz mu coś lepszego niż złoto."), check: { skill: "Alchemy", dc: 45 }, ok: "diet", fail: "b" },
               { text: t("Kill it before it grows.", "Zabij go, zanim urośnie."), fin: "fight" },
             ] },
-          b: { say: t("\"She's MINE. She chose me.\" The wyrm burps a coin. It's very cute. It's also eating a nail.", "\"Jest MOJA. Mnie wybrała\". Smoczek beka monetą. Jest bardzo słodki. I właśnie je gwóźdź."),
+          b: { say: t("\"She's MINE. She chose me.\" The wyrm burps a coin. It's very cute. It's also eating a nail.", "„Jest MOJA. Mnie wybrała”. Smoczek beka monetą. Jest bardzo słodki. I właśnie je gwóźdź."),
             opts: [
               { text: t("Then she comes with me, and she eats MY gold.", "To idzie ze mną i je MOJE złoto."), fin: "adopt" },
               { text: t("[Alchemy] Let me try a different diet.", "[Alchemia] Spróbuję innej diety."), check: { skill: "Alchemy", dc: 40 }, ok: "diet", failFin: "adopt" },
             ] },
-          diet: { say: t("Copper filings and iron rust, stewed. She eats it and purrs. Rorlund weeps. \"She'll live up here with me. On scrap.\"", "Opiłki miedzi i rdza żelaza, duszone. Je i mruczy. Rorlund płacze. \"Będzie mieszkać ze mną na górze. Na złomie\"."),
+          diet: { say: t("Copper filings and iron rust, stewed. She eats it and purrs. Rorlund weeps. \"She'll live up here with me. On scrap.\"", "Opiłki miedzi i rdza żelaza, duszone. Je i mruczy. Rorlund płacze. „Będzie mieszkać ze mną na górze. Na złomie”."),
             opts: [{ text: t("Bring her up into the light.", "Wynieś ją na światło."), fin: "talk" }] },
         } },
     ],
@@ -129,14 +129,14 @@
       { title: t("Wait for a Whiteout", "Czekaj na zamieć"), text: t("Go to Blizzard Rest and wait for the storm.", "Idź do Zamieciowego Spoczynku i czekaj na burzę."), go: "Blizzard Rest" },
       { title: t("The Innkeeper", "Karczmarka"), text: t("Step into the inn.", "Wejdź do karczmy."),
         talk: "inn", at: "Blizzard Rest", who: { name: t("Mistress Hrim", "Pani Hrim") }, nodes: {
-          a: { say: t("The innkeeper's breath doesn't steam. \"Sit. Nothing gets old in here. Not the bread, not the guests. Not me. She can't find me here.\"", "Oddech karczmarki nie paruje. \"Siadaj. Nic się tu nie starzeje. Ani chleb, ani goście. Ani ja. Ona mnie tu nie znajdzie\"."),
+          a: { say: t("The innkeeper's breath doesn't steam. \"Sit. Nothing gets old in here. Not the bread, not the guests. Not me. She can't find me here.\"", "Oddech karczmarki nie paruje. „Siadaj. Nic się tu nie starzeje. Ani chleb, ani goście. Ani ja. Ona mnie tu nie znajdzie”."),
             opts: [
-              { text: t("Who's \"she\"?", "Kim jest \"ona\"?"), go: "b" },
+              { text: t("Who's \"she\"?", "Kim jest „ona”?"), go: "b" },
               { text: t("[Illusion] See the inn as it really is.", "[Iluzja] Zobacz karczmę taką, jaka jest naprawdę."), check: { skill: "Illusion", dc: 45 }, ok: "real", fail: "b" },
             ] },
           real: { say: t("A snow cave, a frozen fire, one bed. And a woman in servant's grey, shaking. She's been hiding here for a hundred years.", "Śnieżna jama, zamarznięty ogień, jedno łóżko. I kobieta w szarym stroju służącej, cała drżąca. Ukrywa się tu od stu lat."),
             opts: [{ text: t("You're safe. Tell me.", "Jesteś bezpieczna. Mów."), go: "b" }] },
-          b: { say: t("\"The Last Frost. I poured her tea for a thousand years. One day I let it go cold on purpose. And ran.\"", "\"Ostatni Mróz. Nalewałam jej herbatę przez tysiąc lat. Pewnego dnia celowo pozwoliłam jej ostygnąć. I uciekłam\"."),
+          b: { say: t("\"The Last Frost. I poured her tea for a thousand years. One day I let it go cold on purpose. And ran.\"", "„Ostatni Mróz. Nalewałam jej herbatę przez tysiąc lat. Pewnego dnia celowo pozwoliłam jej ostygnąć. I uciekłam”."),
             opts: [
               { text: t("Keep your inn. I'll keep your secret.", "Zachowaj karczmę. Ja zachowam twój sekret."), fin: "talk" },
               { text: t("[Speech] Come out. The Wardens can hide you better.", "[Retoryka] Wyjdź. Strażnicy ukryją cię lepiej."), check: { skill: "Speech", dc: 50 }, okFin: "wardens", failFin: "talk" },
@@ -154,7 +154,7 @@
   A("npc-sq3-enthir", "Enthir, a sly Bosmer mage, burnt fingertips, staring at a pile of gold coins that glow like embers");
   NCSIDE.add("sq:winterhold:enthir_investment", {
     batch: B, region: "winterhold", level: 13, place: "Winterhold", art: "npc-sq3-enthir",
-    giver: t("Enthir, a College 'merchant'", "Enthir, \"kupiec\" z Akademii"),
+    giver: t("Enthir, a College 'merchant'", "Enthir, „kupiec” z Akademii"),
     name: t("Enthir's Bad Investment", "Zła inwestycja Enthira"),
     surprise: "Enthir invested in a gold scheme that pays 300% because the gold is Kaelhurn's: it grows in your purse and makes you want more until you'd sell anything",
     stages: [
@@ -165,22 +165,22 @@
               { text: t("[Enchanting] Let me look at that gold.", "[Zaklinanie] Pokaż mi to złoto."), check: { skill: "Enchanting", dc: 40 }, ok: "know", fail: "b" },
               { text: t("Who sold you the shares?", "Kto ci sprzedał udziały?"), go: "b" },
             ] },
-          know: { say: t("The coins are warm, and the warmth crawls up your arm, whispering \"more\". This isn't gold. It's a hook.", "Monety są ciepłe, a ciepło pełznie ci po ręce, szepcząc \"więcej\". To nie złoto. To haczyk."),
+          know: { say: t("The coins are warm, and the warmth crawls up your arm, whispering \"more\". This isn't gold. It's a hook.", "Monety są ciepłe, a ciepło pełznie ci po ręce, szepcząc „więcej”. To nie złoto. To haczyk."),
             opts: [{ text: t("Where's the seller?", "Gdzie jest sprzedawca?"), go: "b" }] },
-          b: { say: t("\"A charming Breton with burnt gloves. Hob's Fall Cave. He has a vault.\"", "\"Uroczy Breton w przypalonych rękawiczkach. Jaskinia Hoba. Ma tam skarbiec\"."),
+          b: { say: t("\"A charming Breton with burnt gloves. Hob's Fall Cave. He has a vault.\"", "„Uroczy Breton w przypalonych rękawiczkach. Jaskinia Hoba. Ma tam skarbiec”."),
             opts: [{ text: t("Stay away from your purse.", "Trzymaj się z dala od sakiewki."), adv: true }] },
         } },
       { title: t("The Vault", "Skarbiec"), text: t("Shut down the gold scheme in Hob's Fall Cave.", "Zlikwiduj złoty interes w Jaskini Hoba."), clear: "Hob's Fall Cave" },
       { title: t("Cold Coins", "Zimne monety"), text: t("Return to Enthir.", "Wróć do Enthira."),
         talk: "end", at: "Winterhold", nodes: {
-          a: { say: t("With the vault broken, Enthir's coins go cold. He looks sick, then relieved. \"I owe you. At COST. Never say I said that.\"", "Gdy skarbiec padł, monety Enthira stygną. Wygląda na chorego, a potem na ulżonego. \"Mam u ciebie dług. Po KOSZTACH. Nigdy nie mów, że to powiedziałem\"."),
+          a: { say: t("With the vault broken, Enthir's coins go cold. He looks sick, then relieved. \"I owe you. At COST. Never say I said that.\"", "Gdy skarbiec padł, monety Enthira stygną. Wygląda na chorego, a potem na ulżonego. „Mam u ciebie dług. Po KOSZTACH. Nigdy nie mów, że to powiedziałem”."),
             opts: [{ text: t("At cost. I'll remember.", "Po kosztach. Zapamiętam."), fin: "fight" }] },
         } },
     ],
     reward: { gold: 200, items: ["tk_sq3_cold_coin"], xp: ["Enchanting", 30] },
     ways: { fight: { flag: "nc_enthir_discount" } },
     trinkets: [{ id: "tk_sq3_cold_coin", name: t("A Coin Gone Cold", "Wystygła moneta"), cat: "trophy", value: 600, weight: 0.05,
-      desc: t("Once it whispered \"more\". Now it just reminds you. Greedy merchants find you a hard sell.", "Kiedyś szeptała \"więcej\". Teraz tylko przypomina. Chciwi kupcy mają z tobą ciężko."),
+      desc: t("Once it whispered \"more\". Now it just reminds you. Greedy merchants find you a hard sell.", "Kiedyś szeptała „więcej”. Teraz tylko przypomina. Chciwi kupcy mają z tobą ciężko."),
       pfx: [["price", 0.06, {}]] }],
   });
 
@@ -199,14 +199,14 @@
         } },
       { title: t("Mid-Sentence", "W pół zdania"), text: t("Finish the lecture.", "Dokończ wykład."),
         talk: "room", who: { name: t("Master Aldis", "Mistrz Aldis") }, nodes: {
-          a: { say: t("Frost on every desk. The lecturer is frozen with one finger raised, his last chalk words on the board: \"And the fire that holds a home is called...\"", "Szron na każdej ławce. Wykładowca zamarł z uniesionym palcem, ostatnie słowa kredą na tablicy: \"A ogień, który trzyma dom, nazywa się...\""),
+          a: { say: t("Frost on every desk. The lecturer is frozen with one finger raised, his last chalk words on the board: \"And the fire that holds a home is called...\"", "Szron na każdej ławce. Wykładowca zamarł z uniesionym palcem, ostatnie słowa kredą na tablicy: „A ogień, który trzyma dom, nazywa się...”"),
             opts: [
-              { text: t("[Destruction] \"...flame.\"", "[Zniszczenie] \"...płomień\"."), check: { skill: "Destruction", dc: 40 }, ok: "wrong", fail: "wrong" },
-              { text: t("[Restoration] \"...warmth.\"", "[Przywracanie] \"...ciepło\"."), check: { skill: "Restoration", dc: 40 }, ok: "close", fail: "wrong" },
-              { text: t("\"...home.\"", "\"...dom\"."), go: "close" },
+              { text: t("[Destruction] \"...flame.\"", "[Zniszczenie] „...płomień”."), check: { skill: "Destruction", dc: 40 }, ok: "wrong", fail: "wrong" },
+              { text: t("[Restoration] \"...warmth.\"", "[Przywracanie] „...ciepło”."), check: { skill: "Restoration", dc: 40 }, ok: "close", fail: "wrong" },
+              { text: t("\"...home.\"", "„...dom”."), go: "close" },
             ] },
           wrong: { say: t("The frost thickens on your sleeve. Not that. Something older.", "Szron na twoim rękawie gęstnieje. Nie to. Coś starszego."),
-            opts: [{ text: t("Try again: \"...home.\"", "Jeszcze raz: \"...dom\"."), go: "close" }] },
+            opts: [{ text: t("Try again: \"...home.\"", "Jeszcze raz: „...dom”."), go: "close" }] },
           close: { say: t("The chalk moves by itself and writes one more word, and you can't read it, though it's in your own handwriting. The room thaws.", "Kreda sama się porusza i dopisuje jeszcze jedno słowo, którego nie umiesz przeczytać, choć napisane jest twoim charakterem pisma. Sala taje."),
             opts: [{ text: t("Let the class go home.", "Puść grupę do domu."), fin: "talk" }, { text: t("[Enchanting] Copy the word before it fades.", "[Zaklinanie] Przepisz słowo, zanim zblednie."), check: { skill: "Enchanting", dc: 45 }, okFin: "copy", failFin: "talk" }] },
         } },
@@ -242,7 +242,7 @@
             ] },
           sad: { say: t("It sags into a puddle of frost and chimes very sadly.", "Opada w kałużę szronu i dzwoni bardzo smutno."),
             opts: [{ text: t("Hey. There are others like you, up the pass.", "Hej. Wyżej na przełęczy są inni tacy jak ty."), go: "under" }] },
-          under: { say: t("It chimes once, thoughtful. Then it drops a last gift at your feet, a frozen cloak, \"for the warm one\", and drifts up the pass to sing with its kind.", "Dzwoni raz, zamyślony. Potem rzuca ci pod nogi ostatni prezent, zamrożony płaszcz \"dla ciepłego\", i odpływa wyżej, śpiewać ze swoimi."),
+          under: { say: t("It chimes once, thoughtful. Then it drops a last gift at your feet, a frozen cloak, \"for the warm one\", and drifts up the pass to sing with its kind.", "Dzwoni raz, zamyślony. Potem rzuca ci pod nogi ostatni prezent, zamrożony płaszcz „dla ciepłego”, i odpływa wyżej, śpiewać ze swoimi."),
             opts: [{ text: t("I'll pass it on. Or keep it.", "Przekażę. Albo zatrzymam."), fin: "talk" }] },
         } },
     ],

@@ -27,7 +27,17 @@ const INTRO = (() => {
   const QID = "escape";
   const GUIDE = "Torvar";
   const esc = (x) => String(x ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const T = (s, o) => { if (typeof I18N !== "undefined" && I18N.t) try { return I18N.t(s, o); } catch { /* fall through */ } return o ? String(s).replace(/\{(\w+)\}/g, (m, k) => (o[k] ?? m)) : s; };
+  /* [editor4] in the new campaign there are no dragons before the endgame: what broke Helgen was a gate tearing open
+     (the Hollow), and the story starts with the letter, not the Jarl. Same beats, other words (EN here, PL in i18n_intro.js). */
+  const NCX = {
+    "Easy, easy. The roof came down on you when the dragon hit the keep. I'm Torvar. The guards ran and the bandits are picking the place clean. We're getting out. Together.":
+      "Easy, easy. The roof came down on you when the sky tore open over the keep. I'm Torvar. The guards ran and the bandits are picking the place clean. We're getting out. Together.",
+    "Fresh air. Skyrim. Listen: the Jarl of Whiterun has to hear about that dragon. Go north. I'll find you on the road.":
+      "Fresh air. Skyrim. Listen: whatever tore Helgen open, it wasn't weather. Keep your head down, find your feet. I'll find you on the road.",
+    "Next: warn the Jarl of Whiterun about the dragon.": "Next: the road is yours. Find your feet, and keep an eye on your pack.",
+  };
+  const ncOn = () => { try { return typeof CAMPAIGN2 !== "undefined" && CAMPAIGN2.on(); } catch { return false; } };
+  const T = (s0, o) => { const s = ncOn() && NCX[s0] ? NCX[s0] : s0; if (typeof I18N !== "undefined" && I18N.t) try { return I18N.t(s, o); } catch { /* fall through */ } return o ? String(s).replace(/\{(\w+)\}/g, (m, k) => (o[k] ?? m)) : s; };
   const sfx = (n, d) => { try { if (typeof SOUND !== "undefined") SOUND.fx(n, d); } catch { /* sound is optional */ } };
   const now = () => (typeof G !== "undefined" && G.now ? G.now() : Math.floor(Date.now() / 1000));
   const reduce = () => DOM && matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -207,6 +217,7 @@ const INTRO = (() => {
     return msg || "You learned Flames.";
   }
   /* out of the keep: the rest of your things, your spells, the opening quest from "On to Whiterun" */
+  let revealing = false;   // [firsthour] from "Step outside" until the map reveal closes: unlock cards wait (featlock asks)
   function finish(s, opts = {}) {
     const o = st(s); if (!o || o.done) return false;
     const t = now();
@@ -384,14 +395,14 @@ const INTRO = (() => {
       case "lever": { const r = pull(s); if (r.ok) { advance(s); persist(); toast("The door grinds open."); } else { persist(); toast("Darts hiss out of the wall! Wrong order. Look at the carving again."); } return render(); }
       case "tome": { const m = readTome(s); advance(s); persist(); toast(m); sfx("spell"); return render(); }
       case "journal": away(beat.goal, "journal"); try { api.ui().jump({ tab: "log" }); } catch { /* ok */ } return;
-      case "exit": mark(s, "exit"); finish(s); persist(); close(); return void afterDone(s, false);
+      case "exit": revealing = true; mark(s, "exit"); finish(s); persist(); close(); return void afterDone(s, false);
     }
   }
   /* the world opens: map, zoom-out, title card, and what's next */
   function afterDone(s, skipped) {
     try { api.ui().jump({ tab: "map" }); } catch { /* ok */ }
     try { localStorage.setItem("rotn_introdone", "1"); } catch { /* ok */ }
-    if (skipped || !DOM) return;
+    if (skipped || !DOM) { revealing = false; return; }
     reveal(s);
   }
   function reveal(s) {
@@ -406,7 +417,10 @@ const INTRO = (() => {
     document.body.appendChild(o);
     const mw = document.getElementById("mapwrap"); if (mw && !reduce()) { mw.classList.remove("ix-zoom"); void mw.offsetWidth; mw.classList.add("ix-zoom"); setTimeout(() => mw.classList.remove("ix-zoom"), 4200); }
     sfx("dragon", 0.6); sfx("arrive", 1.4);
-    const end = () => { o.classList.add("out"); setTimeout(() => o.remove(), 400); };
+    const end = () => {
+      revealing = false; o.classList.add("out"); setTimeout(() => o.remove(), 400);
+      try { window.scrollTo(0, 0); for (const e of document.querySelectorAll("#app, main, .tabbody, .scroll")) e.scrollTop = 0; } catch { /* fine */ }   // [firsthour] land on the map itself, not halfway down the page
+    };
     o.addEventListener("click", (e) => { if (e.target.closest("[data-ixr]") || e.target === o) end(); });
     setTimeout(() => { if (o.isConnected) o.classList.add("show"); }, 50);
   }
@@ -468,7 +482,7 @@ const INTRO = (() => {
     if (s && active(s)) setTimeout(() => { if (active(S())) { if (blocking()) away(beatOf(S()).goal); else render(); } }, 400);
   }
   /* party invites etc. ask: is this hero still in the cell? */
-  return { QID, GUIDE, BEATS, QLINE, PILLARS, begin, active, done, beatOf, ready, advance, loot, wearOld, takeBack, solution, turnPillar, pull, readTome, finish, skip, mark,
+  return { revealing: () => revealing, QID, GUIDE, BEATS, QLINE, PILLARS, begin, active, done, beatOf, ready, advance, loot, wearOld, takeBack, solution, turnPillar, pull, readTome, finish, skip, mark,
     mount, render, close, coldOpen, wantCold, wantPlay, optionHTML, skipPicked, reveal };
 })();
 if (typeof module !== "undefined") module.exports = INTRO;

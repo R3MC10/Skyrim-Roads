@@ -282,7 +282,7 @@ const CHARGEN = (() => {
             <button class="btn" data-cg="back" title="${esc(L("Back"))}"><span aria-hidden="true">‹</span> <span>${esc(L("Back"))}</span></button>
             <button class="btn" data-cg="next" title="${esc(L("Next"))}"><span>${esc(L("Next"))}</span> <span aria-hidden="true">›</span></button>
           </div>
-          ${create ? `<button class="btn pri cgbegin" id="begin">${esc(L("Begin in {p}", { p: typeof I18N !== "undefined" && I18N.name ? placeL(D.START_LOCATION) : D.START_LOCATION }))}</button>`
+          ${create ? `<button class="btn pri cgbegin" id="begin">${esc(typeof INTRO !== "undefined" && INTRO.wantPlay && INTRO.wantPlay() && !(INTRO.skipPicked && INTRO.skipPicked()) ? L("Begin") : L("Begin in {p}", { p: typeof I18N !== "undefined" && I18N.name ? placeL(D.START_LOCATION) : D.START_LOCATION }))}</button>`
             : remake ? `<div class="cgbar cgdone"><button class="btn" data-cg="keep">${esc(L("Keep as is"))}</button><button class="btn pri" data-cg="remade">${esc(L("Done"))}</button></div>`
             : `<div class="cgbar cgdone"><button class="btn" data-cg="cancel">${esc(L("Cancel"))}</button><button class="btn pri" data-cg="done">${esc(cost ? L("Done · {g} gold", { g: cost }) : L("Done"))}</button></div>`}
         </div>

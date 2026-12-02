@@ -166,7 +166,7 @@ I18N_EXTRA.pat.push(
 // [chargenbg3] Origin, Calling and Finish (chargen.js, chargen_origins.js)
 Object.assign(I18N_CHARGEN, {
   "Nameless": "{g:Bezimienny|Bezimienna}", "Origin": "Pochodzenie", "Calling": "Powołanie", "Finish": "Na koniec", "Skills": "Umiejętności", "Free perk": "Darmowy atut", "You start with": "Zaczynasz z",
-  "gold": "złota", "Extra spell": "Dodatkowe zaklęcie", "Pick {n} skills": "Wybierz {n} umiejętności", "Begin in {p}": "Zacznij w: {p}", "Female": "Kobieta", "Male": "Mężczyzna",
+  "gold": "złota", "Extra spell": "Dodatkowe zaklęcie", "Pick {n} skills": "Wybierz {n} umiejętności", "Begin in {p}": "Zacznij w: {p}", "Begin": "Zaczynamy", "Female": "Kobieta", "Male": "Mężczyzna",
   "Pick {n} skills for your Custom calling first.": "Najpierw wybierz {n} umiejętności dla własnego powołania.",
   "Where does your story start? Your past gives you skills, a few things in your pack and one free perk.":
     "Gdzie zaczyna się twoja historia? Przeszłość daje ci umiejętności, kilka rzeczy w plecaku i jeden darmowy atut.",

@@ -16,7 +16,7 @@ var FAKECHAT = (() => {
         "my horse just ran into a river", "anyone know where to sell pelts", "gg everyone", "lag or is it just me", "need arrows badly", "sweetroll anyone? :D", "ok one more dungeon then sleep"],
       helper: ["new players: sell your junk at the general store, it adds up", "if you're low lvl stay on the roads, the wilds bite", "tip: track a quest in the Journal and the compass shows the way",
         "anyone need help? i'm around {place}", "free iron ingots in {place}, ask me", "dont fight trolls without fire lol", "the Hall of the North gives free rest btw"],
-      braggart: ["lvl {lvl} already ez", "just solo'd {dun} without a single potion", "who wants a duel? arena in windhelm", "my build is unbeatable rn", "first try {dun} lmao", "anyone above lvl {lvl}? didnt think so"],
+      braggart: ["lvl {lvl} already ez", "just solo'd {dun} without a single potion", "who wants a duel? arena in {arena}", "my build is unbeatable rn", "first try {dun} lmao", "anyone above lvl {lvl}? didnt think so"],
       trader: ["WTS iron ingots, cheap", "buying pelts, any kind", "selling potions of healing, msg me", "WTB flawless garnet", "my stall in {place} has good stuff, check it", "trading leather for ore", "prices at {place} are insane today"],
       griefer: ["whoever is near {hold}... watch your back", "nice gold you got there", "roads at night are mine", "toll on the {hold} road, pay up :)", "dont travel alone lol", "bounty? what bounty"],
       roleplayer: ["*sharpens blade by the fire in {place}*", "the winds speak of a darkness in the north", "{place} inn has the best mead, i swear by Talos", "*bows* well met, travellers", "a bard sang of my deeds today. small deeds. still.", "the night is cold but the hearth is warm"],
@@ -37,7 +37,7 @@ var FAKECHAT = (() => {
         "mój koń wbiegł do rzeki", "gdzie się sprzedaje skóry?", "gg wszystkim", "laguje czy tylko mi?", "potrzebuję strzał", "ktoś chce słodką bułkę? :D", "jeszcze jeden loch i spać"],
       helper: ["nowi: sprzedawajcie graty w sklepie, uzbiera się", "na niskim poziomie trzymajcie się dróg", "tip: śledź zadanie w Dzienniku, kompas pokaże drogę",
         "ktoś potrzebuje pomocy? jestem koło {place}", "mam darmowe sztabki żelaza w {place}, pisać", "na trolle tylko z ogniem xd", "Sala Północy daje darmowy odpoczynek btw"],
-      braggart: ["już {lvl} poziom ez", "przeszedłem {dun} solo bez mikstur", "ktoś na pojedynek? arena w Wichrowym Tronie", "mój build jest nie do pobicia", "{dun} za pierwszym razem xd", "ktoś ma więcej niż {lvl}? tak myślałem"],
+      braggart: ["już {lvl} poziom ez", "przeszedłem {dun} solo bez mikstur", "ktoś na pojedynek? arena, {arena}, czekam", "mój build jest nie do pobicia", "{dun} za pierwszym razem xd", "ktoś ma więcej niż {lvl}? tak myślałem"],
       trader: ["sprzedam sztabki żelaza tanio", "kupię skóry, jakiekolwiek", "sprzedaję mikstury leczenia, piszcie", "kupię bezbłędny granat", "na moim straganie w {place} są dobre rzeczy", "zamienię skórę na rudę", "ceny w {place} dziś kosmos"],
       griefer: ["kto jest koło {hold}... uważajcie", "ładne złoto masz", "drogi w nocy są moje", "myto na drodze, płacić :)", "nie podróżujcie sami xd", "list gończy? jaki list"],
       roleplayer: ["*ostrzy miecz przy ognisku w {place}*", "wiatry szepczą o ciemności na północy", "karczma w {place} ma najlepszy miód, na Talosa", "*kłania się* witajcie, wędrowcy", "bard śpiewał dziś o moich czynach. małych. ale jednak.", "noc zimna, ale ogień ciepły"],
@@ -54,11 +54,37 @@ var FAKECHAT = (() => {
       generic: ["xd", "racja", "też", "haha", "nice", "rip"],
     },
   };
+  /* new campaign (CAMPAIGN2 on): no dragons before the endgame, the escape instead of the cart, and a few lines about what
+     players of the new campaign actually run into (gates, companions, the letter) — the rename layer gives the names */
+  const NC = {
+    en: {
+      any: ["escaped that cell again on my alt lol", "who keeps leaving gates open near {place}", "my companion won't stop talking about the weather", "anyone else get a letter with no sender?",
+        "the map reveal after the escape... wow", "brb food", "back", "lag or is it just me", "need arrows badly", "ok one more gate then sleep", "gg everyone"],
+      helper: ["new players: track the quest in the Journal, the compass does the rest", "closing a gate early is easier than a fortress later, trust me", "talk to people with the ! bubble, they have work",
+        "anyone need help? i'm around {place}", "sell your junk at the general store, it adds up", "low lvl? stay on the roads, the wilds bite"],
+      roleplayer: ["*warms hands at a hearth in {place}*", "the hearths burn lower every night", "*bows* well met, travellers", "a bard sang of my deeds today. small deeds. still.", "the night is cold but the hearth is warm"],
+      dragon: "anyone seen an open gate? need shards",
+    },
+    pl: {
+      any: ["znowu uciekłem z tej celi na alcie xd", "kto zostawia otwarte bramy koło {place}", "mój towarzysz nie przestaje gadać o pogodzie", "ktoś jeszcze dostał list bez nadawcy?",
+        "ta mapa po ucieczce... wow", "zw jem", "jestem", "laguje czy tylko mi?", "potrzebuję strzał", "jeszcze jedna brama i spać", "gg wszystkim"],
+      helper: ["nowi: śledźcie zadanie w Dzienniku, kompas zrobi resztę", "zamknijcie bramę od razu, twierdza potem to masakra", "gadajcie z ludźmi z dymkiem !, mają robotę",
+        "ktoś potrzebuje pomocy? jestem koło {place}", "sprzedawajcie graty w sklepie, uzbiera się", "na niskim poziomie trzymajcie się dróg"],
+      roleplayer: ["*grzeje dłonie przy palenisku w {place}*", "paleniska co noc grzeją słabiej", "*kłania się* witajcie, wędrowcy", "bard śpiewał dziś o moich czynach. małych. ale jednak.", "noc zimna, ale palenisko ciepłe"],
+      dragon: "ktoś widział otwartą bramę? potrzebuję odłamków",
+    },
+  };
+  const ncOn = () => { try { return typeof CAMPAIGN2 !== "undefined" && CAMPAIGN2.on(); } catch (e) { return false; } };
+  const linesFor = (lang) => {
+    const L = LINES[lang] || LINES.en; if (!ncOn()) return L;
+    const n = NC[lang] || NC.en;
+    return Object.assign({}, L, { any: n.any, helper: n.helper, roleplayer: n.roleplayer, goal: Object.assign({}, L.goal, { dragon: n.dragon }) });
+  };
   const DUNS = ["Bleak Falls Barrow", "Embershard Mine", "Ustengrav", "Labyrinthian", "Saarthal", "Dustman's Cairn", "Blackreach", "Volunruud", "Bloated Man's Grotto", "Mzulft"];
   const HOLDS = ["Whiterun", "the Rift", "the Pale", "Eastmarch", "the Reach", "Falkreath", "Haafingar", "Hjaalmarch", "Winterhold"];
   const HOLDS_PL = ["Białej Grani", "Riftu", "Bladej", "Wschodniej Marchii", "Krańca", "Falkret", "Haafingaru", "Hjaalmarchu", "Zimowej Twierdzy"];
   function fill(tpl, v, lang) {
-    return tpl.replace(/\{(\w+)\}/g, (_, k) => (k === "place" || k === "where" ? pn(v[k] || "Whiterun", lang) : k === "dun" ? pn(v.dun, lang) : v[k] != null ? String(v[k]) : ""));
+    return tpl.replace(/\{(\w+)\}/g, (_, k) => (k === "place" || k === "where" ? pn(v[k] || "Whiterun", lang) : k === "arena" ? v.arena : k === "dun" ? pn(v.dun, lang) : v[k] != null ? String(v[k]) : ""));
   }
   /* a typo now and then, like a real thumb on a phone */
   function humanize(s, u) {
@@ -68,8 +94,8 @@ var FAKECHAT = (() => {
   }
   /* one possible line for traveller f at time t */
   function lineFor(f, card, t, lang, slot) {
-    const L = LINES[lang] || LINES.en, b = B(), U = b.U;
-    const v = { place: card.loc || card.near || f.home, lvl: card.level, dun: b.pick(DUNS, f.id, "dun", slot), hold: lang === "pl" ? b.pick(HOLDS_PL, f.id, "h", slot) : b.pick(HOLDS, f.id, "h", slot) };
+    const L = linesFor(lang), b = B(), U = b.U;
+    const v = { place: card.loc || card.near || f.home, arena: pn("Windhelm", lang), lvl: card.level, dun: b.pick(DUNS, f.id, "dun", slot), hold: lang === "pl" ? b.pick(HOLDS_PL, f.id, "h", slot) : b.pick(HOLDS, f.id, "h", slot) };
     const arc = b.arc(f, t);
     const r = U(f.id, "say", slot);
     let tpl;
@@ -117,7 +143,7 @@ var FAKECHAT = (() => {
     where: /\b(where|gdzie)\b/i,
   };
   function replies(realDocs, online, now, lang = "en") {
-    const out = [], L = LINES[lang] || LINES.en, b = B();
+    const out = [], L = linesFor(lang), b = B();
     if (!online.length) return out;
     for (const d of realDocs) {
       if (!d || d.fp || d.ch !== "world" || typeof d.text !== "string" || now - d.t > 1800) continue;
@@ -143,6 +169,6 @@ var FAKECHAT = (() => {
     const real = (docs || []).filter((d) => !d.fp);
     return [...real, ...lines(online, now - 3 * 3600, now, lang, onlineAt), ...replies(real, online, now, lang)];
   }
-  return { lines, replies, mix, lineFor, LINES, SLOT };
+  return { lines, replies, mix, lineFor, LINES, NC, SLOT };
 })();
 if (typeof module !== "undefined") module.exports = FAKECHAT;
