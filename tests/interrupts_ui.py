@@ -75,11 +75,14 @@ async def can_play(pg, tag):
     """the main tabs open and the map is back: the player is not stuck"""
     good = True
     for tab in ("log", "hero", "map"):
+        await settle(pg)   # a card that pops up a moment later (loot, level-up) is tapped through first, like a player would
         el = await pg.query_selector(f".tab[data-tab={tab}]")
         if not el: continue
         try: await el.click(timeout=3000)
         except Exception:
-            good = False; print(f"note [{tag}] tab {tab} can't be tapped", flush=True)
+            bb = await el.bounding_box()
+            what = await pg.evaluate("([x,y])=>{const e=document.elementFromPoint(x,y); const c=e&&e.closest('[id]'); return e?(e.tagName+'.'+String(e.className)+' in #'+(c?c.id:'')+' '+(e.innerText||'').slice(0,60)):'?';}", [bb['x']+bb['width']/2, bb['y']+bb['height']/2]) if bb else "?"
+            good = False; print(f"note [{tag}] tab {tab} can't be tapped: covered by {what}", flush=True)
         await pg.wait_for_timeout(350)
     menu = await pg.query_selector(".iconbtn.snd, [data-act=menu]")
     if menu:
@@ -136,6 +139,23 @@ async def interrupt(pg, how):
         await pg.context.set_offline(False)
         await pg.evaluate("()=>window.dispatchEvent(new Event('online'))")
         await pg.wait_for_timeout(2000)
+
+AUTO = "(()=>{const g=document.querySelector('#tbf .tbgrid')||document.querySelector('#tbf'); if(!g) return; const x=document.createElement('button');x.dataset.tbx='autoall';g.append(x);x.click()})()"
+async def finish_fight(pg, secs=90):
+    """play the fight out like a player who taps Auto (and answers the mini-games), then Done"""
+    for i in range(secs * 4):
+        if not await pg.evaluate("!!document.getElementById('tbf')"): return True
+        d = await pg.query_selector("#tbf [data-tbx=done]")
+        if d:
+            try: await d.click(timeout=2000)
+            except Exception: await pg.evaluate("document.querySelector('#tbf [data-tbx=done]')?.click()")
+            await pg.wait_for_timeout(500); continue
+        if await pg.query_selector(".tbtime:not(.hit)"):
+            await pg.evaluate("(()=>{const t=document.querySelector('.tbtime:not(.hit)'); if(!t) return; const r=t.getBoundingClientRect(); for (const ty of ['pointerdown','pointerup','click']) t.dispatchEvent(new PointerEvent(ty,{bubbles:true,clientX:r.x+r.width/2,clientY:r.y+r.height/2}));})()")
+        elif i % 8 == 0:
+            await pg.evaluate(AUTO)
+        await pg.wait_for_timeout(250)
+    return not await pg.evaluate("!!document.getElementById('tbf')")
 
 # ---------------------------------------------------------------- the moments to interrupt
 FIGHT = """() => { document.querySelectorAll('#modal').forEach(m=>m.remove()); const S=window.__dbg.save(); G.setHealth(S,G.maxHealth(S)); S.dungeon=null;
@@ -289,15 +309,8 @@ async def main():
                     await settle(pg)
                     # a fight that came back: play it out so the game can go on
                     if await pg.evaluate("!!document.getElementById('tbf')"):
-                        await pg.evaluate("(()=>{const g=document.querySelector('#tbf .tbgrid')||document.querySelector('#tbf');const x=document.createElement('button');x.dataset.tbx='autoall';g.append(x);x.click()})()")
-                        for _ in range(80):
-                            d = await pg.query_selector("#tbf [data-tbx=done]")
-                            if d:
-                                try: await d.click(timeout=2000)
-                                except Exception: pass
-                                break
-                            if not await pg.evaluate("!!document.getElementById('tbf')"): break
-                            await pg.wait_for_timeout(250)
+                        fought = await finish_fight(pg)
+                        ok(fought, f"{tag}: the fight that came back can be played to the end")
                         await settle(pg)
                     after = await pg.evaluate(SNAP)
                     bad = await pg.evaluate(HEALTH)
