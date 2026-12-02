@@ -27,7 +27,7 @@
       text: t("Two trolls stand in front of a wall of clay jars, arms spread, like parents in front of children.", "Dwa trolle stoją przed ścianą glinianych dzbanów z rozłożonymi ramionami, jak rodzice przed dziećmi.") }),
     burners: F(t("Hooded Book-Burners", "Zakapturzeni palacze ksiąg"), 170, 14, ["humanoid", "mage"], {
       text: t("Grey hoods, iron rings, a cart of books. They're not angry. They're careful. That's worse.", "Szare kaptury, żelazne pierścienie, wóz pełen ksiąg. Nie są wściekli. Są staranni. To gorzej.") }),
-    tallymen: F(t("Tallymen of the Counting House", "Rachmistrze Domu Rachunków"), 260, 18, ["demon", "humanoid"], { hollow: "tallyman",
+    tallymen: F(t("Tallymen of the Counting House", "Rachmistrze Domu Rachunków"), 225, 16, ["demon", "humanoid"], { hollow: "tallyman",
       text: t("Clerks without eyes look up from their ledgers. \"You're overdue,\" they say, all together.", "Urzędnicy bez oczu podnoszą wzrok znad ksiąg. „Zalegasz” — mówią wszyscy naraz.") }),
     mawl: F(t("Mother Mawl", "Matka Mawl"), 380, 22, ["demon", "humanoid", "elite"], { hollow: "glutton", boss: true, bossProf: "ncb_herald_ourgrim", epithet: "Steward of Ourgrim",
       text: t("\"Sit, sit, you look starved,\" says the vast woman at the head of the table. \"Everyone does. That's the nice thing about me.\"", "„Siadaj, siadaj, wyglądasz na zagłodzonego” — mówi ogromna kobieta u szczytu stołu. — „Wszyscy wyglądają. To we mnie najmilsze.”") }),
