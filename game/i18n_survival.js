@@ -26,7 +26,7 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     "The fire warms you.": "Ogień cię grzeje.", "It's hot: you get thirsty faster.": "Jest gorąco: szybciej chce ci się pić.", "Drying out.": "Schniesz.",
     "Wet clothes let the cold in faster. Dry off by a fire or in town.": "Przez mokre ubranie zimno wchodzi szybciej. Wysusz się przy ogniu albo w mieście.",
     // buttons
-    "Eat something": "Zjedz coś", "Drink at the well": "Napij się ze studni", "Drink from the water": "Napij się wody", "Fill waterskins": "Napełnij bukłaki",
+    "Eat something": "Zjedz coś", "Light a fire": "Rozpal ognisko", "Drink at the well": "Napij się ze studni", "Drink from the water": "Napij się wody", "Fill waterskins": "Napełnij bukłaki",
     "Pack up the tent": "Zwiń namiot", "Pitch the tent": "Rozbij namiot", "Sleep here": "Prześpij się tutaj", "Pack up": "Zwiń", Pitch: "Rozbij", Sleep: "Śpij", Fill: "Napełnij",
     Tent: "Namiot", Water: "Woda",
     // camp card

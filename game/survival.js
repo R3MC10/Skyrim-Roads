@@ -344,6 +344,7 @@ const SURV = (() => {
       v.drink = Math.max(v.drink, 100); apply(s, t);
       return n === 1 ? "You fill your waterskin and drink your fill." : `You fill ${n} waterskins and drink your fill.`;
     }
+    if (k === "fire") return typeof COOK !== "undefined" ? COOK.makeCamp(s, t) : "";
     if (k === "tent") {
       if (travelling(s)) return "Stop walking first.";
       if (!outdoors(s)) return "Pitch your tent out in the wilds.";
@@ -447,11 +448,13 @@ const SURV = (() => {
 
   // ---------------------------------------------------------------- HUD and the details sheet
   const cls = (x) => (x < 15 ? "bad" : x < 40 ? "low" : "");
+  const PL_LBL = { Warmth: "Ciepło", Food: "Jedzenie", Drink: "Picie", Rest: "Sen", Dry: "Suchość" };
+  const lbl = (x) => { try { return typeof I18N !== "undefined" && I18N.lang && I18N.lang() === "pl" && PL_LBL[x] ? PL_LBL[x] : x; } catch { return x; } };
   /* the small strip on the main panel: warmth, food, drink, rest (+ wet / hot when it matters). Tap it for details. */
   function hudHTML(s, t = nowS()) {
     if (!s || s.x == null) return "";
     const v = st(s, t), cold = s.coldV || 0, warm = 100 - cold, hot = heat(s, t) >= 0.5;
-    const cell = (label, val, word) => `<span class="svc ${cls(val)}"><b>${label}</b><i><u style="width:${Math.round(val)}%"></u></i><em>${word}</em></span>`;
+    const cell = (label, val, word) => `<span class="svc ${cls(val)}"><b>${lbl(label)}</b><i><u style="width:${Math.round(val)}%"></u></i><em>${word}</em></span>`;
     const wt = wetTier(v.wet);
     const chips = `${wt >= 2 ? `<span class="svchip wet">${WORD.wet[wt]}</span>` : ""}${hot ? `<span class="svchip hot">Hot</span>` : ""}`;
     return `<button class="svhud" data-act="survinfo" title="Survival">${cell("Warmth", warm, WORD.cold[coldTier(cold)])}${cell("Food", v.food, WORD.food[tierOf("food", v.food)])}${cell("Drink", v.drink, WORD.drink[tierOf("drink", v.drink)])}${cell("Rest", v.rest, WORD.rest[tierOf("rest", v.rest)])}${chips}</button>`;
@@ -465,6 +468,7 @@ const SURV = (() => {
     if (waterHere(s) && !travelling(s)) { out.push(btn("sip", inTown(s) ? "Drink at the well" : "Drink from the water")); if (countOf(s, "water_skin_empty")) out.push(btn("fill", "Fill waterskins")); }
     if (atInn(s)) out.push(btn("meal", `Hot meal (${mealPrice(s)} gold)`, (s.gold || 0) < mealPrice(s)));
     if (outdoors(s) && !travelling(s)) {
+      if (!ownFire(s, t) && (countOf(s, "mat_firewood") || s.follower)) out.push(btn("fire", "Light a fire"));
       if (countOf(s, "sv_tent")) out.push(tentHere(s) ? btn("untent", "Pack up the tent") : btn("tent", "Pitch the tent"));
       const c = canSleep(s, t); if (!c.err) out.push(btn("sleep", "Sleep here"));
     }
@@ -473,7 +477,7 @@ const SURV = (() => {
   function infoHTML(s, t = nowS()) {
     update(s, t);
     const v = st(s, t), cold = s.coldV || 0, w = warmthInfo(s), r = rates(s, t), h = heat(s, t);
-    const row = (label, val, word, tip) => `<div class="svrow ${cls(val)}"><b>${label}</b><i><u style="width:${Math.round(val)}%"></u></i><span>${word}</span>${tip ? `<p class="sub">${tip}</p>` : ""}</div>`;
+    const row = (label, val, word, tip) => `<div class="svrow ${cls(val)}"><b>${lbl(label)}</b><i><u style="width:${Math.round(val)}%"></u></i><span>${word}</span>${tip ? `<p class="sub">${tip}</p>` : ""}</div>`;
     const fx = effectLines(s, t);
     const rn = RACE[s.race] && RACE[s.race].note;
     const where = s.dungeon ? "Indoors: no wind, no weather." : zone(s) === "Far-North" ? "Bitter cold up here, even by day." : zone(s) === "Deepvault" ? "Deep underground the air is still and mild." : h >= 1 ? "The heat dries you out: drink more often." : inTown(s) ? "In town your needs drop slowly." : travelling(s) ? "On the road." : "Out in the wilds.";
