@@ -171,7 +171,16 @@ var WORLDNAMES_DATA = (() => {
   ]);
   // Polish-only words made from old names (a Nord woman, the Nordic adjective, Thalmor agents, a Skyrim NPC)
   add("race", [
-    ["#pl:nordka", "Varn woman", "Nordka|Nordki|Nordce|Nordkę|Nordką|Nordce|Nordki|Nordek|Nordkom|Nordki|Nordkami|Nordkach", "Varnijka|Varnijki|Varnijce|Varnijkę|Varnijką|Varnijce|Varnijki|Varnijek|Varnijkom|Varnijki|Varnijkami|Varnijkach", "(Polish: a woman of the Varn)"],
+    ["#pl:nordka", "Varn woman", "Nordka|Nordki|Nordce|Nordkę|Nordką|Nordce|Nordki|Nordek|Nordkom|Nordki|Nordkami|Nordkach", "Varnka|Varnki|Varnce|Varnkę|Varnką|Varnce|Varnki|Varnek|Varnkom|Varnki|Varnkami|Varnkach", "(Polish: a woman of the Varn)"],
+    ["#pl:khajiitka", "Mharra woman", "Khajiitka|Khajiitki|Khajiitce|Khajiitkę|Khajiitką|Khajiitce|Khajiitki|Khajiitek|Khajiitkom|Khajiitki|Khajiitkami|Khajiitkach", "Mharra|Mharry|Mharze|Mharrę|Mharrą|Mharze|Mharry|Mharr|Mharrom|Mharry|Mharrami|Mharrach", "(Polish: a Mharra woman; the word is the same for men and women in the singular)"],
+    ["#pl:skaalka", "Rimefolk woman", "Skaalka|Skaalki|Skaalce|Skaalkę|Skaalką|Skaalce|Skaalki|Skaalek|Skaalkom|Skaalki|Skaalkami|Skaalkach", "Lodowianka|Lodowianki|Lodowiance|Lodowiankę|Lodowianką|Lodowiance|Lodowianki|Lodowianek|Lodowiankom|Lodowianki|Lodowiankami|Lodowiankach", "(Polish: a woman of the Rimefolk)"],
+    ["#pl:redgardka", "Sundrak woman", "Redgardka|Redgardki|Redgardce|Redgardkę|Redgardką|Redgardce|Redgardki|Redgardek|Redgardkom|Redgardki|Redgardkami|Redgardkach", "Sundraczka|Sundraczki|Sundraczce|Sundraczkę|Sundraczką|Sundraczce|Sundraczki|Sundraczek|Sundraczkom|Sundraczki|Sundraczkami|Sundraczkach", "(Polish: a Sundrak woman)"],
+    ["#pl:orczyca", "Grul woman", "Orczyca|Orczycy|Orczycy|Orczycę|Orczycą|Orczycy|Orczyce|Orczyc|Orczycom|Orczyce|Orczycami|Orczycach", "Grulka|Grulki|Grulce|Grulkę|Grulką|Grulce|Grulki|Grulek|Grulkom|Grulki|Grulkami|Grulkach", "(Polish: a Grul woman)"],
+    ["#pl:dunmerka", "Cindran woman", "Dunmerka|Dunmerki|Dunmerce|Dunmerkę|Dunmerką|Dunmerce|Dunmerki|Dunmerek|Dunmerkom|Dunmerki|Dunmerkami|Dunmerkach", "Cindranka|Cindranki|Cindrance|Cindrankę|Cindranką|Cindrance|Cindranki|Cindranek|Cindrankom|Cindranki|Cindrankami|Cindrankach", "(Polish: a Cindran woman)"],
+    ["#pl:bretonka", "Vellan woman", "Bretonka|Bretonki|Bretonce|Bretonkę|Bretonką|Bretonce|Bretonki|Bretonek|Bretonkom|Bretonki|Bretonkami|Bretonkach", "Wellanka|Wellanki|Wellance|Wellankę|Wellanką|Wellance|Wellanki|Wellanek|Wellankom|Wellanki|Wellankami|Wellankach", "(Polish: a Vellan woman)"],
+    ["#pl:altmerka", "Aurelin woman", "Altmerka|Altmerki|Altmerce|Altmerkę|Altmerką|Altmerce|Altmerki|Altmerek|Altmerkom|Altmerki|Altmerkami|Altmerkach", "Aurelinka|Aurelinki|Aurelince|Aurelinkę|Aurelinką|Aurelince|Aurelinki|Aurelinek|Aurelinkom|Aurelinki|Aurelinkami|Aurelinkach", "(Polish: an Aurelin woman)"],
+    ["#pl:bosmerka", "Sylvar woman", "Bosmerka|Bosmerki|Bosmerce|Bosmerkę|Bosmerką|Bosmerce|Bosmerki|Bosmerek|Bosmerkom|Bosmerki|Bosmerkami|Bosmerkach", "Sylwarka|Sylwarki|Sylwarce|Sylwarkę|Sylwarką|Sylwarce|Sylwarki|Sylwarek|Sylwarkom|Sylwarki|Sylwarkami|Sylwarkach", "(Polish: a Sylvar woman)"],
+    ["#pl:argonianka", "Marshling woman", "Argonianka|Argonianki|Argoniance|Argoniankę|Argonianką|Argoniance|Argonianki|Argonianek|Argoniankom|Argonianki|Argoniankami|Argoniankach", "Bagnianka|Bagnianki|Bagniance|Bagniankę|Bagnianką|Bagniance|Bagnianki|Bagnianek|Bagniankom|Bagnianki|Bagniankami|Bagniankach", "(Polish: a Marshling woman)"],
     ["#pl:nordic", "Varnish (adj.)", A("nordyck", true), A("varnijsk", true), "(Polish adjective of the Varn)"],
     ["#pl:thalmorczyk", "Gilded Eye agent", "Thalmorczyk|Thalmorczyka|Thalmorczykowi|Thalmorczyka|Thalmorczykiem|Thalmorczyku|Thalmorczycy|Thalmorczyków|Thalmorczykom|Thalmorczyków|Thalmorczykami|Thalmorczykach", "agent Złotego Oka|agenta Złotego Oka|agentowi Złotego Oka|agenta Złotego Oka|agentem Złotego Oka|agencie Złotego Oka|agenci Złotego Oka|agentów Złotego Oka|agentom Złotego Oka|agentów Złotego Oka|agentami Złotego Oka|agentach Złotego Oka", "(Polish: a Gilded Eye agent)"],
   ]);
@@ -439,7 +448,7 @@ var WORLDNAMES_DATA = (() => {
     ["Darklight Tower", "Dimlight Tower", "", "Wieża Przyćmionego Światła", "a place on the map"],
     ["Angarvunde", "Angvaldr", "", "Angvaldr", "a place on the map"],
     ["Weynon Stones", "Wendel Stones", "Kamienie Weynona,Kamienie Weynon|Kamieni Weynona|Kamieniom Weynona|Kamienie Weynona|Kamieniami Weynona|Kamieniach Weynona", "Kamienie Wendela|Kamieni Wendela|Kamieniom Wendela|Kamienie Wendela|Kamieniami Wendela|Kamieniach Wendela", "a place on the map"],
-    ["Riverwood Folly", "Alderbrook Folly", "", "Wybryk Olszowego Brodu", "a place on the map"],
+    ["Riverwood Folly", "Alderbrook Folly", "", "Strażnica nad Olszowym Brodem", "the ruined watchtower on the cliff above Alderbrook"],
     ["Rift Watchtower", "Amberdale Watchtower", "", "Strażnica Bursztynowej Doliny", "a place on the map"],
     ["Froki's Shack", "Frode's Shack", "", "Chata Frodego", "a place on the map"],
     ["Mzinchaleft", "Dvarnchal", "", "Dvarnchal", "a place on the map"],

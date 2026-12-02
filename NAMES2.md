@@ -2,7 +2,7 @@
 
 Remigiusz, 2 Dec 2026: same map, same places and creatures, only new **original** names. They show only with the new campaign on (CAMPAIGN2), from `game/worldnames.js`; ids, saves and quest keys keep the old names.
 
-Generated from `game/worldnames_data.js` by `node tests/make_names2.js` — edit the data file, not this one. 655 names.
+Generated from `game/worldnames_data.js` by `node tests/make_names2.js` — edit the data file, not this one. 665 names.
 Polish column: the nominative; the data file has every case.
 
 ## The land and the lands around it (17)
@@ -75,7 +75,7 @@ Polish column: the nominative; the data file has every case.
 | Mor Khazgur | Khazhar Tor | Khazhar Tor | a stronghold of the Gruls |
 | Largashbur | Ulgrash | Ulgrash | a stronghold of the Gruls |
 
-## Races (20)
+## Races (29)
 
 | Old (Skyrim) | Ours (EN) | Ours (PL) | Note |
 |---|---|---|---|
@@ -96,7 +96,16 @@ Polish column: the nominative; the data file has every case.
 | Dwarven | Deepwrought | głębokuty | made by the Dverr (machines, metal, ruins) |
 | Falmer | Gloamkin | Mroczniak | the blind folk of the deep caves |
 | Snow Elves/Snow Elf | Frost-Elder/Frost-Elders | Frost-Elder/Frost-Elders | the Gloamkin before the dark took their sight |
-| (Polish only) | Varn woman | Varnijka | (Polish: a woman of the Varn) |
+| (Polish only) | Varn woman | Varnka | (Polish: a woman of the Varn) |
+| (Polish only) | Mharra woman | Mharra | (Polish: a Mharra woman; the word is the same for men and women in the singular) |
+| (Polish only) | Rimefolk woman | Lodowianka | (Polish: a woman of the Rimefolk) |
+| (Polish only) | Sundrak woman | Sundraczka | (Polish: a Sundrak woman) |
+| (Polish only) | Grul woman | Grulka | (Polish: a Grul woman) |
+| (Polish only) | Cindran woman | Cindranka | (Polish: a Cindran woman) |
+| (Polish only) | Vellan woman | Wellanka | (Polish: a Vellan woman) |
+| (Polish only) | Aurelin woman | Aurelinka | (Polish: an Aurelin woman) |
+| (Polish only) | Sylvar woman | Sylwarka | (Polish: a Sylvar woman) |
+| (Polish only) | Marshling woman | Bagnianka | (Polish: a Marshling woman) |
 | (Polish only) | Varnish (adj.) | varnijski | (Polish adjective of the Varn) |
 | (Polish only) | Gilded Eye agent | agent Złotego Oka | (Polish: a Gilded Eye agent) |
 
@@ -162,10 +171,11 @@ Polish column: the nominative; the data file has every case.
 | (Polish only) | Oathless (adj.) | bezprzysiężny | Polish adjective forms of the Oathless |
 | (Polish only) | Stillbeard | Milczący Starzec | one of the Stillbeards |
 
-## Creatures (16)
+## Creatures (17)
 
 | Old (Skyrim) | Ours (EN) | Ours (PL) | Note |
 |---|---|---|---|
+| (Polish only) | Barkwight (female) | korowianka | (Polish: a female barkwight) |
 | Draugr | Haugbui | haugbui | the restless barrow-dead (the word doesn't change) |
 | Hagraven/Hagravens | Crowhag/Crowhags | wroniobaba | witches who traded their skin for feathers |
 | Spriggan/Spriggans | Barkwight/Barkwights | korowiec | forest spirits of bark and moss |
@@ -448,7 +458,7 @@ Polish column: the nominative; the data file has every case.
 | Darklight Tower | Dimlight Tower | Wieża Przyćmionego Światła | a place on the map |
 | Angarvunde | Angvaldr | Angvaldr | a place on the map |
 | Weynon Stones | Wendel Stones | Kamienie Wendela | a place on the map |
-| Riverwood Folly | Alderbrook Folly | Wybryk Olszowego Brodu | a place on the map |
+| Riverwood Folly | Alderbrook Folly | Strażnica nad Olszowym Brodem | the ruined watchtower on the cliff above Alderbrook |
 | Rift Watchtower | Amberdale Watchtower | Strażnica Bursztynowej Doliny | a place on the map |
 | Froki's Shack | Frode's Shack | Chata Frodego | a place on the map |
 | Mzinchaleft | Dvarnchal | Dvarnchal | a place on the map |
