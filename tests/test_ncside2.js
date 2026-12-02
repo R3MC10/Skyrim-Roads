@@ -26,13 +26,13 @@ NCREG.unlock(hero(), "vaalheim");
 // 0. data: batch 2 only (batch 1 has its own test)
 const B2 = new Set(["deepvault", "vaalheim", "farnorth", "ashfold", "arc"]);
 const ids = NCSIDE.ORDER.filter((id) => B2.has(id.split(":")[1]));
-OK(ids.length >= 1, "at least 30 batch-2 side quests: " + ids.length);
+OK(ids.length >= 40, "at least 40 batch-2 side quests: " + ids.length);
 for (const id of ids.filter((x) => x.startsWith("sq:arc:"))) OK(Q[id].arc && Q[id].arc.en && Q[id].arc.pl, id + " names its arc");
 const arcs = new Set(ids.filter((x) => x.startsWith("sq:arc:")).map((x) => Q[x].arc.en));
-OK(arcs.size >= 0, "at least 6 monster-family arcs: " + arcs.size);
+OK(arcs.size >= 8, "at least 8 monster-family arcs: " + arcs.size);
 for (const a of arcs) OK(ids.filter((x) => Q[x].arc && Q[x].arc.en === a).length >= 3, a + " has 3+ quests");
 const bosses = ids.flatMap((id) => Q[id].stages.filter((g) => g.boss).map((g) => [id, g]));
-OK(bosses.length >= 1, "named bosses: " + bosses.length);
+OK(bosses.length >= 10, "named bosses: " + bosses.length);
 const plOk = (x, where) => { if (x == null) return; if (typeof x === "string") { OK(false, where + " is English only: " + x); return; } OK(x.en && x.pl && x.pl !== x.en, where + " has EN and a real PL"); };
 for (const id of ids) {
   const q = Q[id];
@@ -70,7 +70,7 @@ for (const [id, g] of bosses) {
   OK(g.clear, id + " boss sits at the end of a clear stage");
 }
 const sequels = ids.filter((id) => Q[id].after);
-OK(sequels.length * 6 >= ids.length || ids.length < 30, "about 1 in 3-6 quests has a sequel: " + sequels.length);
+OK(sequels.length * 6 >= ids.length, "about 1 in 3-6 quests has a sequel: " + sequels.length);
 
 // 1. switch off: nothing
 CAMPAIGN2.set(false);
