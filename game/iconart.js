@@ -326,6 +326,7 @@ const ICONART = (() => {
         if (it.unique) { circ(g, 8, 8, 2.2, "#f4dc96", INK, 0.7); }
       }
       else if (slot === "trophy") trophy(g, bid);
+      else if (slot === "trinket" && typeof TRINKETS !== "undefined") TRINKETS.drawIcon(g, it);   // [nc-trinkets] placeholder per category
       else misc(g, bid, it);
       // extras: an enchanted glow, quality pips for improved gear
       if (it.enchant || it.aenchant) { g.globalCompositeOperation = "destination-over"; const gl = g.createRadialGradient(20, 20, 4, 20, 20, 20); gl.addColorStop(0, "rgba(160,130,255,.55)"); gl.addColorStop(1, "rgba(160,130,255,0)"); g.fillStyle = gl; g.fillRect(0, 0, 40, 40); g.globalCompositeOperation = "source-over"; circ(g, 34, 6, 3, "#a98cff", INK, 0.8); }

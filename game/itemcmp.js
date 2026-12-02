@@ -28,6 +28,7 @@ const ITEMCMP = (() => {
     const lo = (() => { try { return G_.loadout ? G_.loadout(s).equipment : {}; } catch { return {}; } })();
     const off = lo.offhand != null ? (s.inv || []).find((x) => x.id === lo.offhand) : null;
     if (it.slot === "ring") { if (!eq.ring || !eq.ring2) return []; return [eq.ring]; }   // a free finger: nothing to give up
+    if (it.slot === "trinket") { if (!eq.trinket || !eq.trinket2) return []; return [eq.trinket]; }   // [nc-trinkets] two trinket slots, like the rings
     if (it.slot === "weapon") {
       const main = eq.weapon ? [eq.weapon] : [];
       if (it.hands === 2) return [...main, ...(eq.shield ? [eq.shield] : off && off.id !== eq.weapon?.id ? [off] : [])];

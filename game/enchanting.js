@@ -23,7 +23,7 @@ const ENCH = (() => {
      perk class (corpus / ward / armor), item-name suffix, what it does ({m} = magnitude)]
      keys: the engine's fxSum keys (max:health, skill:X, dmg:X, cost:X, regen:X, resist, barter, carry...) or pfx:<id>,
      which the fight code reads through PFX (see PFXMAP). Caps stop stacking five pieces from breaking fights. */
-  const J = ["ring", "amulet"];
+  const J = ["ring", "amulet", "trinket"];   // [nc-trinkets] trinkets take one jewellery enchantment (they only exist with the new campaign on)
   const ARMOR = {
     health: ["Fortify Health", "max:health", 40, ["chest", "shield", "head", ...J], 150, "corpus", "Health", "+{m} health."],
     magicka: ["Fortify Magicka", "max:magicka", 40, ["head", "chest", "hands", ...J], 150, "corpus", "Magicka", "+{m} magicka."],

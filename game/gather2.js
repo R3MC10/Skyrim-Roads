@@ -113,6 +113,7 @@ var GATHER2 = (() => {
     if (n.kind === "vein" && !hasPick(s)) return { err: T(NO_PICK), nopick: true };
     let k = 1 + (rnd() < 0.5 ? 1 : 0);
     if (n.kind === "vein" && pnum(s, "prospect") > 0) k += 1;                          // Prospector: one more ore from a wild vein
+    if (rnd() < Math.min(0.5, pnum(s, "gyield"))) k += 1;                                // [nc-trinkets] a trinket's chance of one more
     st(s).took[n.id] = t; st(s).seen[n.id] = 1;
     G.give(s, n.item, k);
     let gem = null;
