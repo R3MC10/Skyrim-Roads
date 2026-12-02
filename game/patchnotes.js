@@ -10,12 +10,16 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
-    { id: "b439-sounds", build: 439, date: "4 Dec 2026", title: "New sounds: ambience and effects", items: [
+    { id: "b440-sounds", build: 440, date: "4 Dec 2026", title: "New sounds: ambience and effects", items: [
       "The world sounds alive: wind, blizzards, rain and thunder, rivers, the sea, waterfalls, birds by day and crickets and owls at night, frogs in the marsh.",
       "Towns murmur, inns clink with mugs by the fire, the forge rings, caves drip, the ice up north creaks, ash hisses in the Ashfold and demon gates hum.",
       "A crackling campfire when you make camp, and footsteps that crunch in snow, squelch in the marsh and clop when you ride.",
       "New effects: fire, frost and shock spells, critical hits, blocks, arrows, coins, picking things up, gear, lockpicks, chests, doors, the map, quests and level-ups.",
       "The Ambience volume and Sound effects volume sliders control all of it. With Battery saver on, only the main background sounds play.",
+    ] },
+    { id: "b439-testleak", build: 439, date: "4 Dec 2026", title: "Removed test conversations that showed up by mistake", items: [
+      "Removed test conversations that showed up by mistake: the \"Talk to Sample…\" button that stayed on top of the map, and the sample companions behind it, are gone.",
+      "If one of them was travelling with you, they have left your side.",
     ] },
     { id: "b438-survival", build: 438, date: "4 Dec 2026", title: "Survival: warmth, food, drink, rest and camping", items: [
       "Four small meters at the top show how warm, fed, watered and rested you are. Tap them to eat, drink or see what helps. It's always on, and it's gentle: nothing here can kill you, low meters only give small minuses, and nothing drops while the game is closed.",

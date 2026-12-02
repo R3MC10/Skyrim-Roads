@@ -7,6 +7,8 @@ const ok = (c, m) => { n++; if (!c) { fails++; console.log("FAIL " + m); } };
 require(W + "arttodo.js");
 global.CAMPAIGN2 = require(W + "campaign2.js");
 const SC = require(W + "scenes.js");
+global.SCENES = SC; require(W + "testsamples.js");   // the demo scene is a test-only sample (players never load it)
+ok(!require("fs").readFileSync(W + "index.html", "utf8").includes("testsamples.js"), "players never load the test samples");
 
 // ---- the demo scene is registered, hidden behind the new-campaign switch
 const demo = SC.get("nc_demo");

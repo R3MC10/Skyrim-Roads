@@ -30,7 +30,7 @@ async def main():
                 await ctx.add_init_script(HOOK)
                 pg = await ctx.new_page(); errs = []
                 pg.on("pageerror", lambda e: errs.append(str(e)))
-                await pg.goto(f"http://localhost:{PORT}/index.html?net=bc&p=nm{tag}&notut"); await pg.wait_for_timeout(1500)
+                await pg.goto(f"http://localhost:{PORT}/index.html?net=bc&p=nm{tag}&notut&locscene"); await pg.wait_for_timeout(1500)
                 await pg.click(".press"); await pg.click(".mi[data-t=new]"); await pg.fill("#nm", "Remi"); await pg.click("#begin"); await pg.wait_for_timeout(1500)
                 async def clear(): await pg.evaluate("document.querySelectorAll('#modal').forEach(m=>m.remove()); document.querySelector('#sky') && window.__ui.back && window.__ui.back()")
                 async def go(place):
@@ -41,7 +41,8 @@ async def main():
                     await pg.evaluate("document.querySelector('[data-tab=town]').click()"); await pg.wait_for_timeout(900); await clear()
                 await go("Whiterun")
                 head = await pg.evaluate("(()=>{const h=document.querySelector('#locs .ls-head'); return h? [h.querySelector('.ls-name')?.textContent, h.querySelector('.ls-hold')?.textContent] : null})()")
-                check(head is not None and head[0] == "Whiterun", f"{tag}: place header shows Whiterun ({head})")
+                want = "Biała Grań" if tag.startswith("pl") else "Whiterun"   # Polish uses the official Polish names since the Polish batches
+                check(head is not None and head[0] == want, f"{tag}: place header shows {want} ({head})")
                 await pg.screenshot(path=os.path.join(OUT, f"names_loc_{tag}.png"))
                 # the map: leave town, open the map tab
                 await pg.evaluate("(()=>{const S=window.__dbg.save(); S.location=null; [S.x,S.y]=WORLD.places['Whiterun']; S.x+=0.02; window.__ui.refresh();})()")
@@ -54,7 +55,7 @@ async def main():
                     await pg.evaluate("window.__ui.go('places')"); await pg.wait_for_timeout(1500)
                 lst = await pg.evaluate("[...document.querySelectorAll('#side .list .item .t')].map(e=>e.firstChild && e.firstChild.textContent).filter(Boolean).slice(0,40)")
                 await pg.screenshot(path=os.path.join(OUT, f"names_places_{tag}.png"))
-                check(any("WHITERUN" in d.upper() for d in drawn), f"{tag}: the map draws place names ({len(drawn)} words)")
+                check(any(("BIAŁA" if tag.startswith("pl") else "WHITERUN") in d.upper() for d in drawn), f"{tag}: the map draws place names ({len(drawn)} words)")
                 has = await pg.evaluate("typeof NAMES !== 'undefined'")
                 if has:
                     same = await pg.evaluate("(()=>Object.keys(WORLD.places).filter(n=>NAMES.get(n)!==n))()")
