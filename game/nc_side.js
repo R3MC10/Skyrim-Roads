@@ -40,7 +40,19 @@ const NCSIDE = (() => {
   const lang = () => { try { return typeof I18N !== "undefined" && I18N.lang && I18N.lang() === "pl" ? "pl" : "en"; } catch (e) { return "en"; } };
   const L = (x) => (x == null ? "" : typeof x === "string" ? x : x[lang()] ?? x.en ?? "");
   const EN = (x) => (x == null ? "" : typeof x === "string" ? x : x.en ?? "");
-  const T = (t, v) => { let s = String(t); try { if (typeof I18N !== "undefined" && I18N.t) s = I18N.t(t, v); } catch (e) { /* English */ } return s.replace(/\{(\w+)\}/g, (m, k) => (v && v[k] != null ? v[k] : m)); };
+  const PL = {
+    "{0} wants a word": "{0} chce zamienić słowo", "Quest done: {0}.": "Zadanie ukończone: {0}.", "You get {0}.": "Dostajesz: {0}.",
+    "You drop the quest. Its giver may still be around.": "Porzucasz zadanie. Zleceniodawca pewnie jeszcze gdzieś tu jest.",
+    "something with a story": "coś z historią", "gold": "złota", "Talk": "Porozmawiaj", "On the road": "W drodze",
+    "The Reach": "Pogranicze", "Haafingar": "Haafingar", "Hjaalmarch": "Hjaalmarch", "The Pale": "Biel", "Winterhold": "Zimowa Twierdza",
+    "Eastmarch": "Wschodnia Marchia", "The Rift": "Rift" };
+  /* own strings: fixed Polish here (patterns with {0} aren't in I18N's word list); anything else through I18N.t */
+  const T = (t, v) => {
+    let s = String(t);
+    if (lang() === "pl" && PL[t]) s = PL[t];
+    else { try { if (lang() === "pl" && typeof I18N !== "undefined" && I18N.t) s = I18N.t(t); } catch (e) { /* English */ } }
+    return s.replace(/\{(\d+)\}/g, (m, k) => (v && v[k] != null ? v[k] : m));
+  };
   const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const now = () => (typeof G !== "undefined" && G.now ? G.now() : Date.now() / 1000);
   const placeKind = (p) => (typeof WORLD !== "undefined" && WORLD.places[p] ? WORLD.places[p][2] : null);
@@ -139,7 +151,7 @@ const NCSIDE = (() => {
   function endNote(S, id) {
     const s = st(S, id), q = Q[id]; if (!s || s.done == null) return "";
     const got = s.got || [];
-    return T("Quest done: {0}.", [L(q.name)]).replace("{0}", L(q.name)) + (got.length ? " " + T("You get {0}.", [got.join(", ")]).replace("{0}", got.join(", ")) : "");
+    return T("Quest done: {0}.", [L(q.name)]) + (got.length ? " " + T("You get {0}.", [got.join(", ")]) : "");
   }
   function give(S, r) {
     const out = [];
@@ -229,6 +241,7 @@ const NCSIDE = (() => {
   let curS = null;
   function uiTick(S) {
     if (typeof document === "undefined") return;
+    if (S) curS = S;
     const h = talksHere(S)[0];
     let el = document.getElementById("ncside");
     if (!h || (typeof DIALOGUE2 !== "undefined" && DIALOGUE2.isOpen())) { if (el) el.remove(); return; }
@@ -237,7 +250,7 @@ const NCSIDE = (() => {
       el.addEventListener("click", () => { const id = el.dataset.id; if (curS && id) talk(curS, id); el.remove(); });
     }
     const key = h.id + "|" + lang();
-    if (el.dataset.k !== key) { el.dataset.k = key; el.dataset.id = h.id; el.innerHTML = `<b>!</b><span>${esc(T("{0} wants a word", [L(h.who)]).replace("{0}", L(h.who)))}</span>`; }
+    if (el.dataset.k !== key) { el.dataset.k = key; el.dataset.id = h.id; el.innerHTML = `<b>!</b><span>${esc(T("{0} wants a word", [L(h.who)]))}</span>`; }
   }
   function install() {
     if (typeof NPCTASKS !== "undefined") NPCTASKS.register("ncside", tasks);
