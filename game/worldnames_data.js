@@ -44,7 +44,7 @@ var WORLDNAMES_DATA = (() => {
     ["Summerset", "the Gilded Isles", I("Summerset"), "Złote Wyspy|Złotych Wysp|Złotym Wyspom|Złote Wyspy|Złotymi Wyspami|Złotych Wyspach", "the elves' islands"],
     ["Akavir", "the Far Shore", I("Akavir"), "Daleki Brzeg|Dalekiego Brzegu|Dalekiemu Brzegowi|Daleki Brzeg|Dalekim Brzegiem|Dalekim Brzegu", "lands across the eastern ocean"],
     ["Sovngarde", "Valgard", I("Sovngarde"), "Valgard|Valgardu|Valgardowi|Valgard|Valgardem|Valgardzie", "the hall of the honoured dead"],
-    ["Oblivion", "the Abyss", "Otchłań|Otchłani|Otchłani|Otchłań|Otchłanią|Otchłani", "Bezdeń|Bezdni|Bezdni|Bezdeń|Bezdnią|Bezdni", "the outer planes of the old princes", "cs"],
+    ["Oblivion", "the Abyss", "Otchłań,Oblivion|Otchłani,Oblivionu|Otchłani|Otchłań|Otchłanią|Otchłani,Oblivionie", "Bezdeń|Bezdni|Bezdni|Bezdeń|Bezdnią|Bezdni", "the outer planes of the old princes", "cs"],
     ["Aetherius", "the Upper Light", I("Aetherius"), "Wyższe Światło|Wyższego Światła|Wyższemu Światłu|Wyższe Światło|Wyższym Światłem|Wyższym Świetle", "the realm above the sky"],
   ]);
   // ------------------------------------------------------------------ the nine holds
@@ -133,7 +133,7 @@ var WORLDNAMES_DATA = (() => {
     ["Molag Bal", "Khovrak", "Molag Bal|Molag Bala|Molag Balowi|Molag Bala|Molag Balem|Molag Balu", M("Khovrak", "Khovraku"), "prince of domination (background)"],
     ["Namira", "Rothilde", F("Namira"), F("Rothilde".replace(/e$/, "a")).split("|").map((x, i) => (i === 0 ? "Rothilde" : x)).join("|"), "lady of decay (background)"],
     ["Nocturnal", "Velnyx", I("Nocturnal"), I("Velnyx"), "lady of night and luck (background)", "cs"],
-    ["Peryite", "Pestor", I("Peryite"), M("Pestor", "Pestorze"), "prince of plague (background)"],
+    ["Peryite", "Pestor", "Peryite|Peryite'a|Peryite'owi|Peryite'a|Peryitem|Peryicie", M("Pestor", "Pestorze"), "prince of plague (background)"],
     ["Sanguine", "Revelor", I("Sanguine"), M("Revelor", "Revelorze"), "prince of revels (background)", "cs"],
     ["Sheogorath", "Jestrel", M("Sheogorath", "Sheogoracie"), M("Jestrel", "Jestrelu"), "prince of madness (background)"],
     ["Vaermina", "Somnara", F("Vaermina"), F("Somnara"), "princess of nightmares (background)"],
@@ -158,8 +158,8 @@ var WORLDNAMES_DATA = (() => {
     ["Jorrvaskr", "Ulfhall", I("Jorrvaskr") + "|Jorrvaskru|Jorrvaskrowi|Jorrvaskr|Jorrvaskrem|Jorrvaskrze", "Ulfhall|Ulfhallu|Ulfhallowi|Ulfhall|Ulfhallem|Ulfhallu", "the warriors' mead hall in Kornhald"],
     ["Dragonsreach", "Highfang Hall", "", "Wysoki Kieł|Wysokiego Kła|Wysokiemu Kłowi|Wysoki Kieł|Wysokim Kłem|Wysokim Kle", "the jarl's palace of Kornhald"],
     ["Ysgramor", "Ingvarr", M("Ysgramor", "Ysgramorze"), M("Ingvarr", "Ingvarrze"), "the first conqueror from across the sea"],
-        ["Black-Briar", "Thornmoor", "", "", "the honey-and-poison family of Brackwater"],
-        ["Battle-Born", "Steelborn", "", "", "an old Kornhald clan"],
+        ["Black-Briar", "Thornmoor", "Black-Briar|Black-Briara|Black-Briarowi|Black-Briara|Black-Briarem|Black-Briarze|Black-Briarowie|Black-Briarów|Black-Briarom|Black-Briarów|Black-Briarami|Black-Briarach", "Thornmoor|Thornmoora|Thornmoorowi|Thornmoora|Thornmoorem|Thornmoorze|Thornmoorowie|Thornmoorów|Thornmoorom|Thornmoorów|Thornmoorami|Thornmoorach", "the honey-and-poison family of Brackwater"],
+        ["Battle-Born", "Steelborn", "Battle-Born|Battle-Borna|Battle-Bornowi|Battle-Borna|Battle-Bornem|Battle-Bornie|Battle-Bornowie|Battle-Bornów|Battle-Bornom|Battle-Bornów|Battle-Bornami|Battle-Bornach", "Steelborn|Steelborna|Steelbornowi|Steelborna|Steelbornem|Steelbornie|Steelbornowie|Steelbornów|Steelbornom|Steelbornów|Steelbornami|Steelbornach", "an old Kornhald clan"],
         ["Gray-Mane", "Ashmane", "", "", "an old Kornhald clan"],
         ["Snow-Shod", "Frostfoot", "", "", "a Brackwater family"],
   ]);
@@ -168,6 +168,16 @@ var WORLDNAMES_DATA = (() => {
     ["#pl:rift", "Amberdale", "Rift", "Bursztynowa Dolina", "(Polish text only)"],
     ["#pl:reach", "Crags", "Reach", "Turnie", "(Polish text only)"],
     ["#pl:pale", "Frostfells", "Pale", "Szronne Wzgórza", "(Polish text only)"],
+  ]);
+  // Polish-only words made from old names (a Nord woman, the Nordic adjective, Thalmor agents, a Skyrim NPC)
+  add("race", [
+    ["#pl:nordka", "Varn woman", "Nordka|Nordki|Nordce|Nordkę|Nordką|Nordce|Nordki|Nordek|Nordkom|Nordki|Nordkami|Nordkach", "Varnijka|Varnijki|Varnijce|Varnijkę|Varnijką|Varnijce|Varnijki|Varnijek|Varnijkom|Varnijki|Varnijkami|Varnijkach", "(Polish: a woman of the Varn)"],
+    ["#pl:nordic", "Varnish (adj.)", A("nordyck", true), A("varnijsk", true), "(Polish adjective of the Varn)"],
+    ["#pl:thalmorczyk", "Gilded Eye agent", "Thalmorczyk|Thalmorczyka|Thalmorczykowi|Thalmorczyka|Thalmorczykiem|Thalmorczyku|Thalmorczycy|Thalmorczyków|Thalmorczykom|Thalmorczyków|Thalmorczykami|Thalmorczykach", "agent Złotego Oka|agenta Złotego Oka|agentowi Złotego Oka|agenta Złotego Oka|agentem Złotego Oka|agencie Złotego Oka|agenci Złotego Oka|agentów Złotego Oka|agentom Złotego Oka|agentów Złotego Oka|agentami Złotego Oka|agentach Złotego Oka", "(Polish: a Gilded Eye agent)"],
+  ]);
+  add("people", [
+    ["Septimus Signus", "Sorrel Vane", I("Septimus Signus"), I("Sorrel Vane"), "a scholar who lives in the ice"],
+    ["Septimus", "Sorrel", "Septimus|Septimusa|Septimusowi|Septimusa|Septimusem|Septimusie", "Sorrel|Sorrela|Sorrelowi|Sorrela|Sorrelem|Sorrelu", "(his first name alone)"],
   ]);
   // Polish-only extra forms (adjectives and singulars of the groups above); the English key never appears in text
   add("faction", [
@@ -472,7 +482,7 @@ var WORLDNAMES_DATA = (() => {
     ["Vilkas", "Hakan", M("Vilkas"), M("Hakan"), "a sharp-tongued warrior of Ulfhall"],
     ["Kodlak", "Asmund", M("Kodlak"), M("Asmund"), "the old Harbinger of Ulfhall"],
     ["Mercer", "Ravn", M("Mercer"), M("Ravn"), "a thieves' guild master"],
-    ["Frey", "Hollis", I("Frey"), I("Hollis"), "(Mercer's family name)", "cs"],
+    ["Frey", "Hollis", "Frey|Freya|Freyowi|Freya|Freyem|Freyu", "Hollis|Hollisa|Hollisowi|Hollisa|Hollisem|Hollisie", "(Mercer's family name)", "cs"],
     ["Nazir", "Kasim", M("Nazir"), M("Kasim"), "a Night Pact assassin"],
     ["Cicero", "Pellino", M("Cicero"), M("Pellino"), "the jester of the Night Pact"],
     ["Tolfdir", "Halvdan", M("Tolfdir"), M("Halvdan"), "the kind old teacher at the mages' college"],
@@ -513,7 +523,7 @@ var WORLDNAMES_DATA = (() => {
     ["Storn", "Stigr", M("Storn"), M("Stigr"), "the Rimefolk elder"],
     ["Teldryn", "Teralis", M("Teldryn"), M("Teralis"), "a Cindran sellsword"],
     ["Sero", "Varo", I("Sero"), I("Varo"), "(Teldryn's family name)", "cs"],
-    ["Calcelmo", "Calvenor", M("Calcelmo"), M("Calvenor"), "Dvergholm's court wizard and Dverr scholar"],
+    ["Calcelmo", "Calvenor", "Calcelmo|Calcelma|Calcelmowi|Calcelma|Calcelmem|Calcelmie", M("Calvenor"), "Dvergholm's court wizard and Dverr scholar"],
     ["Thongvor", "Thorleif", M("Thongvor"), M("Thorleif"), "a Dvergholm noble"],
     ["Viarmo", "Vianno", M("Viarmo"), M("Vianno"), "head of the bards' college"],
     ["Torygg", "Tormod", M("Torygg"), M("Tormod"), "the late high king"],
@@ -540,7 +550,7 @@ var WORLDNAMES_DATA = (() => {
     ["Orchendor", "Orvendar", I("Orchendor"), I("Orvendar"), "a hidden elf mage"],
     ["Grelod", "Grimhild", F("Grelod"), F("Grimhild"), "Grimhild the Kind, cruel orphanage keeper"],
     ["Hrothgar", "Hrothmund", I("Hrothgar"), I("Hrothmund"), "(old mountain name)"],
-    ["Shor", "Thorr", I("Shor"), I("Thorr"), "the old northern god of the dead", "cs"],
+    ["Shor", "Thorr", "Shor|Shora|Shorowi|Shora|Shorem|Shorze", "Thorr|Thorra|Thorrowi|Thorra|Thorrem|Thorrze", "the old northern god of the dead", "cs"],
     ["Ysmir", "Vindmir", I("Ysmir"), I("Vindmir"), "(old title of the hero-god)"],
     ["Tiber Septim", "Tiber Aurelan", I("Tiber Septim"), I("Tiber Aurelan"), "the hero who became a god"],
     ["Kyne", "Vindra", I("Kyne"), I("Vindra"), "the old northern name of the sky goddess", "cs"],

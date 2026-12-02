@@ -2,7 +2,7 @@
 
 Remigiusz, 2 Dec 2026: same map, same places and creatures, only new **original** names. They show only with the new campaign on (CAMPAIGN2), from `game/worldnames.js`; ids, saves and quest keys keep the old names.
 
-Generated from `game/worldnames_data.js` by `node tests/make_names2.js` — edit the data file, not this one. 538 names.
+Generated from `game/worldnames_data.js` by `node tests/make_names2.js` — edit the data file, not this one. 543 names.
 Polish column: the nominative; the data file has every case.
 
 ## The land and the lands around it (17)
@@ -75,7 +75,7 @@ Polish column: the nominative; the data file has every case.
 | Mor Khazgur | Khazhar Tor | Khazhar Tor | a stronghold of the Gruls |
 | Largashbur | Ulgrash | Ulgrash | a stronghold of the Gruls |
 
-## Races (17)
+## Races (20)
 
 | Old (Skyrim) | Ours (EN) | Ours (PL) | Note |
 |---|---|---|---|
@@ -96,6 +96,9 @@ Polish column: the nominative; the data file has every case.
 | Dwarven | Deepwrought | głębokuty | made by the Dverr (machines, metal, ruins) |
 | Falmer | Gloamkin | Mroczniak | the blind folk of the deep caves |
 | Snow Elves/Snow Elf | Frost-Elder/Frost-Elders | Frost-Elder/Frost-Elders | the Gloamkin before the dark took their sight |
+| (Polish only) | Varn woman | Varnijka | (Polish: a woman of the Varn) |
+| (Polish only) | Varnish (adj.) | varnijski | (Polish adjective of the Varn) |
+| (Polish only) | Gilded Eye agent | agent Złotego Oka | (Polish: a Gilded Eye agent) |
 
 ## Gods and princes (30)
 
@@ -481,10 +484,12 @@ Polish column: the nominative; the data file has every case.
 | Embershard | Glowstone | Żarnik | (the mine's short name) |
 | Valtheim | Vaskrheim | Vaskrheim | (the towers' short name) |
 
-## People (87)
+## People (89)
 
 | Old (Skyrim) | Ours (EN) | Ours (PL) | Note |
 |---|---|---|---|
+| Septimus Signus | Sorrel Vane | Sorrel Vane | a scholar who lives in the ice |
+| Septimus | Sorrel | Sorrel | (his first name alone) |
 | Lydia | Ragnhild | Ragnhild | the jarl's sworn shield-maiden |
 | Balgruuf | Hallvard | Hallvard | jarl of Kornhald |
 | Ulfric | Bjorngar | Bjorngar | the Frostmantle rebel leader, jarl of Stormkrone |

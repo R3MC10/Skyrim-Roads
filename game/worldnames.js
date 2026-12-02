@@ -18,7 +18,7 @@ const WORLDNAMES = (() => {
   const SLOTS = 12;
   const split = (s) => (s == null || s === "" ? [] : String(s).split("|"));
   const ENTRIES = [];
-  const EN = new Map(), PL = new Map(), PLEN = new Map(), CS = new Set(), PLF = new Map(), PLENF = new Map();
+  const EN = new Map(), PL = new Map(), PLEN = new Map(), CS = new Set(), PLF = new Map(), PLENF = new Map(), STEM = new Map();
   function addPair(map, from, to) { if (!from || !to || from === to) return; if (!map.has(from)) map.set(from, to); }
   /* the old Polish forms: from the entry, else the Polish place cases the game already has (i18n_names_places.js),
      else the Polish name the translator shows for the old English name (nominative only) */
@@ -98,6 +98,9 @@ const WORLDNAMES = (() => {
       // an old English name left inside Polish text becomes the new Polish nominative (sing/plural by position)
       oe.forEach((o, i) => { addPair(PLEN, o, i === 1 && (np[6] || ne[1]) ? npPlNom : npNom); if (i === 0 && !PLENF.has(o)) PLENF.set(o, nf); });
       if (e.flags.includes("cs")) for (const o of op) if (o) for (const x of o.split(",")) CS.add(x.trim());
+      // foreign one-word names that Polish text bends with its own endings ("Skyrimie", "Miraaka", "dwemerski"):
+      // remembered by their English stem, matched by STEM_RX below
+      if (!e.flags.includes("cs") && !oe[0].startsWith("#")) for (const o of oe) if (/^[A-Z][a-z'-]{3,}$/.test(o) && !STEM.has(o)) STEM.set(o, { nf, newEn: ne[0], kind: e.kind });
     }
   }
   /* one regex per language: longest first; first letter case-free (sentence starts, lowercase creature words) unless the
@@ -123,7 +126,13 @@ const WORLDNAMES = (() => {
   }
   /* ALL CAPS labels: index every key by its upper case too */
   function capsIndex(map) { const u = new Map(); for (const [k, v] of map) { const K = k.toUpperCase(); if (!map.has(K) && !u.has(K)) u.set(K, v.toUpperCase()); } return u; }
-  let ENU, PLU, PLENU, RX_EN, RX_PL, ready = false;
+  let ENU, PLU, PLENU, RX_EN, RX_PL, STEM_RX, ready = false;
+  /* Polish endings on a foreign stem → the case slot of the new name (0-5 singular, 6-11 plural) or a derived word */
+  const SUF = [["owie", 6], ["ów", 7], ["om", 8], ["ami", 10], ["ach", 11], ["owi", 2], ["iem", 4], ["em", 4], ["zie", 5], ["cie", 5], ["rze", 5], ["ie", 5],
+    ["ą", 4], ["ę", 3], ["u", 1], ["a", 1], ["y", 6], ["i", 6], ["zy", 6], ["e", 5]];
+  const ADJ = /^(s|c)(ki|ka|kie|kiego|kiej|kim|ką|kich|kimi|cy)$/;            // dwemer-ski / nordy-cki
+  const FEM = /^(ka|ki|ką|kę|ce|kom|kami)$/;                                   // Nord-ka (a woman)
+  const PERS = /^(czyk|czyka|czycy|czyków|czykiem)$/;                          // Thalmor-czyk
   /* built on first use: by then every script (the Polish place cases, the translator) is loaded */
   function init() {
     if (ready) return; ready = true;
@@ -131,6 +140,8 @@ const WORLDNAMES = (() => {
     ENU = capsIndex(EN); PLU = capsIndex(PL); PLENU = capsIndex(PLEN);
     RX_EN = rx([...EN.keys(), ...ENU.keys()]);
     RX_PL = rx([...PL.keys(), ...PLEN.keys(), ...PLU.keys(), ...PLENU.keys()]);
+    const stems = [...STEM.keys()].sort((a, b) => b.length - a.length).map((k) => `[${k[0]}${k[0].toLowerCase()}]${esc(k.slice(1))}`);
+    STEM_RX = stems.length ? new RegExp(`(?<![\\p{L}\\p{N}_])(${stems.join("|")})(y?(?:c(?:ki|ka|kie|kiego|kiej|kim|ką|kich|kimi|cy)|s(?:ki|ka|kie|kiego|kiej|kim|ką|kich|kimi|cy)|czyk|czyka|czycy|czyków|czykiem|ka|ki|ką|kę|ce|kom|kami|owie|ów|om|ami|ach|owi|iem|em|zie|cie|rze|ie|ą|ę|u|a|y|i|zy|e))(?![\\p{L}\\p{N}_])`, "gu") : null;
   }
   function swap(map, caps, m) {
     if (caps.has(m) && upper(m)) return caps.get(m);
@@ -182,6 +193,23 @@ const WORLDNAMES = (() => {
       });
     }
     else if (RX_EN) out = out.replace(RX_EN, (m) => swap(EN, ENU, m));
+    if (L === "pl" && STEM_RX) out = out.replace(STEM_RX, (m, stem, suf, off, str) => {
+      const rec = STEM.get(stem[0].toUpperCase() + stem.slice(1)); if (!rec) return m;
+      const low = stem[0] !== stem[0].toUpperCase();
+      const base = rec.nf[0] && !/\s/.test(rec.nf[0]) ? rec.nf[0] : rec.newEn;         // one-word new Polish name, else the English one
+      if (/\s/.test(base)) return m;
+      const sf = suf.replace(/^y(?=c)/, "");
+      if (ADJ.test(sf)) { const st = base.replace(/[aeiouy]$/i, ""); const w = st + (/[kgc]$/.test(st) ? "" : "") + "s" + sf.slice(1); return low ? w[0].toLowerCase() + w.slice(1) : w; }
+      if (stem.length < 5 && (FEM.test(sf) || PERS.test(sf))) return m;
+      if (FEM.test(sf)) { const w = base + "ijk" + sf.slice(1); return w; }
+      if (PERS.test(sf)) { const w = base + "czyk" + sf.slice(4); return w; }
+      // a case ending: the new name's form for that case (prepositions decide gen/loc for -u)
+      let slot = null; for (const [e, k] of SUF) if (sf === e) { slot = k; break; }
+      if (slot === null) return m;
+      if (sf === "u") { const b = str.slice(Math.max(0, off - 14), off).match(/(\p{L}+)[\s\u00a0]+$/u); if (b && PREP[5].test(b[1])) slot = 5; }
+      const v = rec.nf[slot] || rec.nf[slot >= 6 ? 6 : 0] || base;
+      return low ? v[0].toLowerCase() + v.slice(1) : v;
+    });
     if (cache.size > 30000) cache.clear();
     cache.set(key, out);
     return out;
