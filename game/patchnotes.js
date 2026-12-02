@@ -14,7 +14,7 @@ const PATCHNOTES = (() => {
       "Quest items (like the Golden Claw) can no longer be sold, traded to other players or put in a clan chest by mistake.",
       "We added a big automatic test that plays the game in thousands of random ways to make sure nobody gets stuck in a quest.",
     ] },
-    { id: "b428-nostuck", build: 428, date: "3 Dec 2026", title: "Never stuck in a party", items: [
+    { id: "b430-partystuck", build: 430, date: "3 Dec 2026", title: "Never stuck in a party", items: [
       "If your party leader closes the game in the middle of a talk, the \"Your leader is talking\" strip no longer hangs around: it has a × to close it, and it goes away by itself once the leader is offline.",
       "In a dungeon vote, a player who already left the run no longer holds the vote up until the timer runs out.",
     ] },
