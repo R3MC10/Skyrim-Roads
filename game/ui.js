@@ -1116,7 +1116,8 @@
           const jm = TOWNS.checkJobs(S); if (jm.length) { tally("jobs", jm.length); persist(); setTimeout(() => toast(jm.join(" ")), 1500); }
           if (TOWNS.guardCheck(S)) openGuard();
           const qa = QUESTS.active(S).find((a) => a.st.obj.talk === out.arrived);
-          if (qa) setTimeout(() => toast(` ${qa.st.title}: "${qa.st.obj.label}" is waiting in the Journal.`), 2500);
+          if (qa) setTimeout(() => toast(typeof I18N !== "undefined" && I18N.lang() === "pl"   // [plfinal] Polish built whole: a story pattern on the title ("Trouble at …") used to eat the line
+            ? ` ${I18N.tr(qa.st.title) ?? qa.st.title}: „${I18N.tr(qa.st.obj.label) ?? qa.st.obj.label}” czeka w Dzienniku.` : ` ${qa.st.title}: "${qa.st.obj.label}" is waiting in the Journal.`), 2500);
           if (out.solIntro) { persist(true); setTimeout(() => showMessage("Quest", out.solIntro), 700); }
           if (typeof ARRIVEAREA !== "undefined") ARRIVEAREA.arrive({ s: S, place: out.arrived, known: !!WORLD.places[out.arrived], follower: wasFollow, tab, menu: !!$("#sky"), go: goArea });   // the Area tab opens (once the screen is clear)
         }

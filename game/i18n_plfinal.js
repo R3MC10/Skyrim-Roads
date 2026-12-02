@@ -4,6 +4,12 @@
   if (typeof I18N === "undefined") return;
   const W = {
     "taken": "wzięty",
+    // travel times under a minute ("You set off for X. About under a minute.")
+    "under a minute": "niecała minuta",
+    "About under a minute.": "Niecała minuta drogi.",
+    "About under a minute": "Niecała minuta",
+    "About under a minute to catch them.": "Dogonisz ich w niecałą minutę.",
+    "About under a minute at sea.": "Niecała minuta na morzu.",
     // who gives the first-hour lessons (campaign.js giver lines in the Journal)
     "Adrianne Avenicci, Warmaiden's": "Adrianne Avenicci, Wojownicza Panna",
     "Arcadia, Arcadia's Cauldron": "Arkadia, Kocioł Arkadii",

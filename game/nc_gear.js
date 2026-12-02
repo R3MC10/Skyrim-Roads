@@ -58,7 +58,7 @@ const NCGEAR = (() => {
   /* Polish for this module's own lines (t() templates) */
   const TPL_PL = {
     "You found a rare page: {n}. You learn it at once.": "Znajdujesz rzadką kartę: {n}. Od razu ją przyswajasz.", "You found {n}.": "Znajdujesz: {n}.",
-    "Something is hidden here, but you'd need {s} {n} to get at it.": "Coś tu jest ukryte, ale żeby się do tego dostać, potrzebujesz {s} {n}.",
+    "Something is hidden here, but you'd need {s} {n} to get at it.": "Coś tu jest ukryte, ale żeby się do tego dostać, potrzebujesz umiejętności {s} na poziomie {n}.",
     "a gate herald of {p}": "herold wyrwy księcia {p}", "forged from a recipe page found at {p}": "wykuwane z karty przepisu znalezionej w: {p}",
     "the end of {p}": "koniec: {p}", "hidden at {p}": "ukryte w: {p}", "the viewpoint at {p}": "punkt widokowy: {p}",
     "It's already a masterwork. Nothing left to give it.": "To już dzieło mistrzowskie. Nie da się mu dać nic więcej.",
