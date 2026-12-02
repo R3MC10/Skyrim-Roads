@@ -163,27 +163,8 @@ const oldHero = (id = "acc-old") => ({ id, name: "Ragna", level: 23, gold: 900, 
     vm.runInContext(`COMPANIONS.rowsOn({ dev: { nc2: true } })`, c);
     OK(ids.every((id) => vm.runInContext(`TOWNS.FOLLOWERS[${JSON.stringify(id)}] && TOWNS.FOLLOWERS[${JSON.stringify(id)}][7] === "nc2"`, c)), "campaign on: every companion gets its follower row");
   }
-  // 8) the title notice (live before the release): shows until Friday evening, daily dismiss, gone after release / when the flag is on
-  {
-    const store = fakeStorage();
-    const c = { console, Math, Date, JSON, Object, Array, Set, Map, Promise, Number, String, Uint8Array, TextEncoder, TextDecoder, setTimeout, clearTimeout, localStorage: store };
-    c.window = c; c.globalThis = c; vm.createContext(c);
-    load(c, ["backup.js", "ncrelease.js", "wipenotice.js"]);
-    const WN = c.WIPENOTICE, D = (s) => Date.parse(s);
-    OK(WN.RELEASE_AT === D("2026-12-04T17:00:00Z"), "release time: Fri 4 Dec 2026, 18:00 Amsterdam");
-    const wed = D("2026-12-02T20:00:00Z"), fri = D("2026-12-04T09:00:00Z"), friLate = D("2026-12-04T19:00:00Z"), sat = D("2026-12-05T12:00:00Z");
-    OK(WN.show(wed) && /Friday 4 December/.test(WN.html(wed)) && /start fresh/.test(WN.html(wed)), "Wednesday: the notice shows, Friday 4 December, everyone starts fresh");
-    OK(/Tonight/.test(WN.html(fri)), "Friday morning: 'Tonight'");
-    OK(/any moment/.test(WN.html(friLate)), "Friday after 18:00 without the flag yet: 'any moment now'");
-    OK(!WN.show(sat) && WN.html(sat) === "", "after the release window it's gone");
-    WN.dismiss(wed); OK(!WN.show(wed + 3600e3), "'Got it' hides it for the rest of that day");
-    OK(WN.show(D("2026-12-03T08:00:00Z")), "…and it comes back the next day");
-    OK(!/\b(Act [IV]+|Hollow|letter|Nhal|goddess|demon)\b/i.test(WN.html(fri)), "no campaign spoilers in the notice");
-    c.I18N = { lang: () => "pl" };
-    OK(/piątek 4 grudnia/.test(WN.html(D("2026-12-03T08:00:00Z"))) && /od nowa/.test(WN.html(D("2026-12-03T08:00:00Z"))) && /Jasne/.test(WN.html(D("2026-12-03T08:00:00Z"))), "Polish: piątek 4 grudnia, wszyscy od nowa, 'Jasne'");
-    c.NCRELEASE.config({ wipe: true });
-    OK(!WN.show(D("2026-12-03T08:00:00Z")), "gone as soon as the server switches the release on");
-  }
+  // 8) the title notice is gone for good: the campaign was released on 2 Dec 2026 (release_build.js)
+  OK(!require("fs").existsSync(W + "wipenotice.js") && !/wipenotice\.js/.test(require("fs").readFileSync(W + "index.html", "utf8")), "released: the 'big update on Friday' notice is removed");
   console.log(fails ? `${fails} FAILED of ${n}` : `ncwipe ok (${n} checks)`);
   process.exit(fails ? 1 : 0);
 })().catch((e) => { console.log("FAIL", e); process.exit(1); });

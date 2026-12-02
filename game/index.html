@@ -6428,15 +6428,11 @@ html.chipdock .ncside span{animation:none;max-width:none}
 #title .list .item .t{flex:1;min-width:0}
 #title .list .item .btn{width:auto;flex:none;min-width:88px}
 
-/* wipenotice.js: heads-up before the new campaign (title main menu) */
-.title .wipenote{margin:0 auto 12px;max-width:420px;padding:10px 14px 12px;border:1px solid rgba(214,190,130,.55);background:rgba(16,13,9,.82);border-radius:4px;text-align:center;box-shadow:0 0 18px rgba(0,0,0,.6)}
-.title .wipenote b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:20px;color:#f1d58a;letter-spacing:.03em}
-.title .wipenote p{margin:6px 0 10px;color:#e8e0cc;font-size:15px;line-height:1.35}
+/* the release "Restart now" card (ui.js ncrel-card) */
 .wipenote.wnfloat{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 96px);transition:opacity .35s;transform:translateX(-50%);z-index:9000;width:min(92vw,420px);padding:10px 14px 12px;border:1px solid rgba(214,190,130,.55);background:rgba(16,13,9,.94);border-radius:4px;text-align:center;box-shadow:0 0 18px rgba(0,0,0,.7)}
 .wipenote.wnfloat b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:19px;color:#f1d58a}
 .wipenote.wnfloat p{margin:6px 0 10px;color:#e8e0cc;font-size:15px;line-height:1.35}
 .wipenote.wnfloat.wngone{opacity:0;pointer-events:none}
-.title .wipenote .btn{min-height:44px;min-width:120px}
 
 /* [uitrap] a "wants a word" chip floats over the bottom of lists: leave room so the last places can scroll out from under it */
 body:has(.ncside) #side::after{content:"";display:block;height:calc(130px + env(safe-area-inset-bottom,0px))}
@@ -6456,7 +6452,6 @@ body:has(.ncside) #side::after{content:"";display:block;height:calc(130px + env(
 <script src="worldnames_data.js"></script>
 <script src="worldnames.js"></script>
 <script src="ncrelease.js"></script>
-<script src="wipenotice.js"></script>
 <script src="pausemenu.js"></script>
 <script src="bugreport.js"></script>
 <script src="bugbtn.js"></script>
