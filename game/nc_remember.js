@@ -172,6 +172,7 @@ const NCREM = (() => {
   }
   function blank(S, n) {
     if (!on(S) || !midpoint(S) || !blankSet().has(n)) return false;
+    if (S.nc2f && S.nc2f.ending) return false;   // [nc-act6] the ending: every hearth flares and the white patches heal
     const r = (S.nc2 && S.nc2.rem) || {};
     if ((r.murals && r.murals[n]) || (r.tales && r.tales[n]) || (r.hearths && r.hearths[n])) return false;
     return (score(S).byHold[holdOf(n)] || 0) < WHITE_HEAL;
