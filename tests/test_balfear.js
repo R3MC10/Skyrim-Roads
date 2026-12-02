@@ -96,7 +96,9 @@ for (const L of [10, 25, 40]) {
   // "most" adds regeneration on top of the 35% cap; with paralysis now capped on elites too (foecap.js) the longest fights run a bit longer
   ok(acc.a.capped <= 0.36 && acc.a.most <= 0.95,`level ${L}: healing spells, potions and drain give at most 35% of its health a fight (${(100 * acc.a.capped).toFixed(0)}%; regeneration and Avoid Death come on top)`);
   ok(acc.a.r >= acc.z.r * 0.8, `level ${L}: mage fights don't suddenly end too quickly`);
-  ok(acc.a.win >= acc.z.win - 0.1 * m && acc.a.win / m <= 0.98 || L >= 40, `level ${L}: mage fights stay fair`);
+  // fair = not much worse than before foecap.js, OR inside the tough-fight target (~70%, CLAUDE.md): the old copy let
+  // fear/paralysis stall elites for 8 turns, which foecap.js removed on purpose, so "before" can be the exploit
+  { const w = acc.a.win / m; ok(L >= 40 || (w <= 0.98 && (acc.a.win >= acc.z.win - 0.1 * m || w >= 0.65)), `level ${L}: mage fights stay fair (win ${(100 * w).toFixed(0)}%, before ${(100 * acc.z.win / m).toFixed(0)}%)`); }
 }
 
 // ---- 3. bosses: Nord players (Battle Cry ready) with the Smart AI; win rate, turns lost, rounds, one-shots
@@ -116,7 +118,8 @@ for (const L of [10, 25, 40]) {
   ok(acc.a.lost / m <= 3, `level ${L}: bosses lose at most 3 turns a fight`);
   ok(acc.a.big < 0.5, `level ${L}: no blow takes half a boss's health`);
   ok(acc.a.win / m <= 0.98 || L >= 40, `level ${L}: bosses aren't trivial`);
-  ok(L < 20 ? acc.a.win >= acc.z.win - 0.12 * m : acc.a.win / m >= 0.4, `level ${L}: bosses stay winnable`);
+  // the before copy stalled bosses 8 turns with Battle Cry (the exploit foecap.js removed), so measure against the boss target instead
+  ok(L < 20 ? (acc.a.win >= acc.z.win - 0.12 * m || acc.a.win / m >= 0.6) : acc.a.win / m >= 0.4, `level ${L}: bosses stay winnable (win ${(100 * acc.a.win / m).toFixed(0)}%)`);
 }
 console.log(fails ? `failed: ${fails}` : `balfear: all ok · ${n} checks`);
 process.exit(fails ? 1 : 0);
