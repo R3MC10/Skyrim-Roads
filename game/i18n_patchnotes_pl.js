@@ -7,6 +7,9 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b433-fixes": ["Drobne poprawki",
+      "Ogłoszenie o dużej aktualizacji w grze siedzi teraz pod górnym paskiem, więc pasek działa normalnie, a po chwili samo znika.",
+      "Po polsku cele zadań w „Co dalej” są teraz w pełni przetłumaczone."],
     "b432-artkeep": ["Prawdziwe obrazy wracają tam, gdzie je mieliśmy",
       "Tam, gdzie nowy ekran czekał na własny obraz, pokazujemy teraz prawdziwy obraz, który gra już miała, zamiast prostego szkicu.",
       "Tworzenie postaci: tło za bohaterem i karty Pochodzenia to znów malowane sceny (fort, Zimowa Twierdza, Pęknina, kopalnia, świątynia…).",
