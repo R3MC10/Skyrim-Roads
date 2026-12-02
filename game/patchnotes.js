@@ -3,6 +3,10 @@
    one-time "What's new" popup keys on. */
 const PATCHNOTES = (() => {
   const LIST = [
+    { id: "b428-nostuck", build: 428, date: "3 Dec 2026", title: "Never stuck in a party", items: [
+      "If your party leader closes the game in the middle of a talk, the \"Your leader is talking\" strip no longer hangs around: it has a × to close it, and it goes away by itself once the leader is offline.",
+      "In a dungeon vote, a player who already left the run no longer holds the vote up until the timer runs out.",
+    ] },
     { id: "b427-bigupdate", build: 427, date: "3 Dec 2026", title: "Heads-up: big update on Friday", items: [
       "On Friday 4 December in the evening a brand-new campaign arrives. All characters will start fresh then, so enjoy your hero until Friday!",
       "A note on the main menu reminds you each day until then. Tap \"Got it\" to hide it for the day.",
