@@ -74,7 +74,19 @@ const NCQ = (() => {
   const flag = (S, f) => !!(S && S.nc2f && S.nc2f[f]);
   const setFlag = (S, f) => { (S.nc2f = S.nc2f || {})[f] = 1; };
   /* a foe for a quest fight (same shape quests.js uses) */
-  const foe = (name, health, damage, tags, extra = {}) => ({ name: EN(name), pl: name?.pl, health, damage, tags, level: 10, danger: "high", gold: [0, 0], text: EN(extra.text || ""), qboss: tags.includes("elite"), nc2: true, ...extra, ...(extra.text ? { text: pair(extra.text) } : {}) });
+  /* extra.hollow: a Hollowborn id (nc_hollow.js) whose moves, look and fighting style the foe borrows (intents and damage
+     previews then know its moves); extra.boss: a story boss with that prince's phases (nc_bossphases.js, e.bossProf) */
+  const foe = (name, health, damage, tags, extra = {}) => {
+    const e = { name: EN(name), pl: name?.pl, health, damage, tags, level: 10, danger: "high", gold: [0, 0], text: EN(extra.text || ""), qboss: tags.includes("elite"), nc2: true, ...extra, ...(extra.text ? { text: pair(extra.text) } : {}) };
+    const h = extra.hollow && typeof NCHOLLOW !== "undefined" && NCHOLLOW.template ? NCHOLLOW.template(extra.hollow) : null;
+    if (h) {
+      Object.assign(e, { nc: h.nc, ncId: h.ncId, ncKit: h.ncKit, ...(h.arch ? { arch: h.arch } : {}), ...(h.element ? { element: h.element } : {}), ...(h.nameless ? { nameless: true } : {}) });
+      if (!e.tags.includes("hollow")) e.tags = [...e.tags, "hollow"];
+      if (extra.boss) { e.boss = true; e.bossProf = extra.bossProf || "ncb_herald_" + h.nc; if (extra.epithet) e.epithet = extra.epithet; }
+    }
+    delete e.hollow;
+    return e;
+  };
   function compileObj(id, i, o, st) {
     const out = {};
     if (o.talk) { out.talk = o.talk; out.label = pair(o.label) || "Talk"; }

@@ -251,6 +251,7 @@ const ASSETS = (() => {
     if (/cave|grotto|mine|den|cavern|hole|lair|pit/.test(all)) return "biome-cave";
     let x = 0.5, y = 0.5; try { x = P[0]; y = P[1]; } catch { /* ignore */ }
     if (typeof WORLD !== "undefined" && WORLD.isSol?.([x, y])) return "biome-ashlands";
+    if (typeof NCART !== "undefined") { const b = NCART.biome([x, y]); if (b) return b; }   // [nc-regions] the new campaign's regions
     let ground = "";
     try { const T = WORLD.isSol?.([x, y]) ? null : (typeof Terrain !== "undefined" ? Terrain : null); if (T) ground = (T.NAMES[T.typeAtPos([x, y])] || "").toLowerCase(); } catch { /* ignore */ }
     if (/forest/.test(ground) && !/pine/.test(ground)) ground = "";
@@ -271,6 +272,7 @@ const ASSETS = (() => {
     return "biome-tundra";
   }
   /* closest foe picture for a foe's name (preferred) or its drawing kind */
+  const FOE_ALIAS = {};   // lower-case foe name → picture slug
   const FOE_RULES = [
     [/bandit (chief|boss|leader)|chief|marauder|highwayman/, "banditchief"], [/death ?lord|draugr (scourge|deathlord)|dragon priest/, "deathlord"],
     [/draugr|restless|skeleton|wight/, "draugr"], [/ice wraith|wraith/, "icewraith"], [/frost troll/, "frosttroll"], [/troll/, "troll"],
@@ -290,8 +292,8 @@ const ASSETS = (() => {
   const FOE_ROLES = new Set(["foe-bandit-archer", "foe-bandit-mage", "foe-forsworn-archer", "foe-draugr-archer"]);
   function foeKey(name, kind, arch) {
     const n = String(name || "").toLowerCase();
-    let k = null;
-    for (const [re, s] of FOE_RULES) if (re.test(n)) { k = "foe-" + s; break; }
+    let k = FOE_ALIAS[n] ? "foe-" + FOE_ALIAS[n] : null;   // [nc-foes] a new foe borrows a picture until its own is painted (nc_hollow.js)
+    if (!k) for (const [re, s] of FOE_RULES) if (re.test(n)) { k = "foe-" + s; break; }
     if (!k) k = KIND[kind] ? "foe-" + KIND[kind] : null;
     const role = String(arch || "").toLowerCase();
     if (k && /^(archer|mage)$/.test(role)) {
@@ -324,5 +326,5 @@ const ASSETS = (() => {
 
   const loading = (i) => img(`bg-loading-${1 + (Math.abs(i | 0) % 4)}`);
   const status = () => [...state].map(([k, r]) => [k, r.st]);
-  return { HI, PAINTED, FOE_ROLES, NPC, img, url, state: stateOf, stateOf, provide, on, enable, placeKey, biomeKey, foeKey, cover, loading, status, slug, CSS_KEYS, get pending() { return pending; } };
+  return { FOE_ALIAS, HI, PAINTED, FOE_ROLES, NPC, img, url, state: stateOf, stateOf, provide, on, enable, placeKey, biomeKey, foeKey, cover, loading, status, slug, CSS_KEYS, get pending() { return pending; } };
 })();

@@ -82,6 +82,7 @@ const BOSSFIGHT = (() => {
   }
   function profileOf(f) {
     const e = f.e, tags = f.tags || new Set(e.tags || []), n = String(e.name || "");
+    if (e.bossProf && PROF[e.bossProf]) return e.bossProf;   // [nc-foes] a boss with its own phases (nc_bossphases.js NCBOSS.def)
     if (tags.has("dragon")) return "dragon";
     if (e.priest || /dragon priest|lich/i.test(n)) return "priest";
     if (tags.has("mage") || /mage|necromancer|hagraven|wizard|warlock|witch|ancano|justiciar|sorcer/i.test(n)) return "mage";
@@ -104,16 +105,17 @@ const BOSSFIGHT = (() => {
     if (!isBoss(f, sess)) { f.bf = null; return null; }
     const prof = profileOf(f), P = PROF[prof], lv = f.e.level ?? f.s?.level ?? 1;
     const three = prof === "dragon" || prof === "priest" || !!f.e.qboss || lv >= 20;   // weaker bosses get two phases
-    const th = three ? (P.th || [0.6, 0.3]).slice() : [0.5];
+    const th = P.custom ? P.th.slice() : three ? (P.th || [0.6, 0.3]).slice() : [0.5];   // [nc-foes] a custom boss keeps all its phases
     if (f.kit && typeof FOEKIT !== "undefined") f.kit.ids = f.kit.ids.filter((id) => !(FOEKIT.MOVES[id] || {}).tele);   // its big blows go through this file instead
     const eps = P.ep;
-    f.bf = { prof, th, phase: 0, tele: null, teleCd: 1, teleN: 0, add: null, hazard: null, rage: 1, el: null, round: 0, ep: f.e.epithet || eps[Math.floor(h01(f.e.name || prof) * eps.length)], broke: 0, landed: 0, answered: 0 };
+    f.bf = { prof, th, rfx: [], big: !!(sess && sess.players >= 3), phase: 0, tele: null, teleCd: 1, teleN: 0, add: null, hazard: null, rage: 1, el: null, round: 0, ep: f.e.epithet || eps[Math.floor(h01(f.e.name || prof) * eps.length)], broke: 0, landed: 0, answered: 0 };
     if (sess && sess.ehpMax && !f.e.pool) { const k = HP_UP; f.ehp = Math.round(f.ehp * k); f.ehp0 = f.ehp; sess.ehpMax = f.ehp; f.e.tbHp = f.ehp; }   // a boss fight lasts a bit longer
     if (sess && typeof sess.emit === "function") sess.emit("foe", say(f, "{0} stands before you. This won't be quick."), "foe", { dmg: 0, bf: true, intro: true });
+    if (P.custom && sess && P.ph[0] && P.ph[0].fx) for (const fx of P.ph[0].fx) if (FX[fx]) { try { FX[fx](sess, f.bf, P.ph[0], 0); } catch (e) { /* skip */ } }   // [nc-foes] a custom boss's first phase can bring its own effect (Nhal: the Hush)
     return f.bf;
   }
   const phasesOf = (b) => b.th.length + 1;
-  const phaseDef = (b) => { const P = PROF[b.prof]; return b.th.length === 1 ? [P.ph[0], P.ph[2]] : P.ph; };
+  const phaseDef = (b) => { const P = PROF[b.prof]; return b.th.length === 1 && P.ph.length > 2 ? [P.ph[0], P.ph[2]] : P.ph; };
 
   // ------------------------------------------------------------------ phases (tbfight.js `over`, so after every blow)
   function check(sess) {
@@ -145,22 +147,25 @@ const BOSSFIGHT = (() => {
         if (!el) { const cur = f.e.element || (typeof FOEKIT !== "undefined" ? FOEKIT.elOf(f) : "fire"); el = ELS[(ELS.indexOf(cur) + 1) % 3]; }
         f.e.element = el; b.el = el; bits.push(fmt("its magic turns to {0}", T(el)));
       }
+      if (FX[fx]) { try { const t = FX[fx](sess, b, d, n); if (t) bits.push(t); } catch (e) { /* a broken custom effect never stops the fight */ } continue; }   // [nc-foes] custom phase effects (nc_bossphases.js)
       if (fx === "hazard") {
         const el = b.el || f.e.element || (b.prof === "dragon" && typeof DRAGONS !== "undefined" ? (DRAGONS.BY[f.e.dKind] || {}).el : null) || "fire";
         const nm = b.prof === "dragon" && el === "frost" ? "Freezing gale" : d.hz || "Hazard";
         b.hazard = { name: nm, el, dmg: base * 0.12 }; bits.push(fmt("{0}: you take damage every round", T(nm)));
       }
     }
-    if (typeof FOEROLES !== "undefined") { const rt = FOEROLES.bossPhase(f, b.prof, n); if (rt) bits.push(rt); }   // [rows] a new role for the new phase: guarding, channelling, rallying...
+    if (b.big && Array.isArray(d.party)) for (const fx of d.party) if (FX[fx]) { try { const t = FX[fx](sess, b, d, n); if (t) bits.push(t); } catch (e) { /* skip */ } }   // [nc-foes] a party of 4+: one more mechanic
+    if (typeof FOEROLES !== "undefined" && !PROF[b.prof].custom) { const rt = FOEROLES.bossPhase(f, b.prof, n); if (rt) bits.push(rt); }   // [rows] a new role for the new phase: guarding, channelling, rallying...
     const text = fmt("Phase {0}: {1}", n + 1, say(f, d.say || "{0} changes"));
-    sess.emit("foe", text + (bits.length ? ` (${bits.join(", ")})` : ""), "foe", { dmg: 0, bf: true, phase: n + 1, banner: text });
+    sess.emit("foe", text + (bits.length ? ` (${bits.join(", ")})` : ""), "foe", { dmg: 0, bf: true, phase: n + 1, banner: text, ...(d.scene ? { ncScene: d.scene } : {}) });
+    for (const fn of HOOKS) try { fn(sess, n, d, b); } catch (e) { /* a scene that can't play doesn't stop the fight */ }   // [nc-foes] phase intro scenes (nc_scenes.js)
     if (b.phase >= b.th.length) b.teleCd = Math.min(b.teleCd, 0);   // the last phase: big attacks come more often
   }
 
   // ------------------------------------------------------------------ the plan for this round (after FIGHTREAD.plan and FOEINTENT.plan)
   const friends = (f) => (f && f.allies || []).filter((a) => a && !a.down && !(a.hp != null && a.hp <= 0) && !a.fsum && !a.summon && !a.summonOf);
   const teleKey = (b, f) => {
-    const L = PROF[b.prof].tele[Math.min(b.phase, 2)] || ["slam"], k = L[b.teleN % L.length];
+    const TL = PROF[b.prof].tele, L = TL[Math.min(b.phase, TL.length - 1)] || ["slam"], k = L[b.teleN % L.length];
     if (TELE[k] && TELE[k].doom && !friends(f).length) return L.find((x) => !(TELE[x] && TELE[x].doom)) || "slam";
     return k;
   };
@@ -231,6 +236,7 @@ const BOSSFIGHT = (() => {
       const d = Math.max(1, Math.min(b.hazard.dmg * (f.ward > 0 ? 0.5 : 1), f.hp - 1));
       f.hp -= d; out.push(fmt("{0} burns you for {1}", T(b.hazard.name), Math.round(d)));
     }
+    for (const k of b.rfx || []) if (ROUNDFX[k]) { try { const t = ROUNDFX[k](sess, b); if (t) out.push(t); } catch (e) { /* skip */ } }   // [nc-foes] effects that pulse every round
     return out.length ? out.join(" · ") + " · " : "";
   }
   const stuck = (f) => f.calmTurns > 0 || f.eParalyzed > 0 || f.stagger || f.fearTurns > 0 || f.unseen > 0;   // afraid or can't find you: no big attack either
@@ -305,6 +311,7 @@ const BOSSFIGHT = (() => {
     const f = sess.f, b = f.bf; if (!b) return "";
     let t = "";
     const dealt = before - f.ehp, mx = Math.max(1, sess.ehpMax || f.ehp0 || 1);
+    if (b.vuln > 0 && dealt > 0 && f.ehp > 0) { const x = dealt * b.vuln; f.ehp -= x; t += " " + fmt("(+{0} remembered)", Math.round(x)); }   // [nc-foes] Hearthlight: it takes more from you
     if (b.add && b.add.hp > 0 && dealt > 0 && f.ehp > 0) {   // the helper takes some of it
       const part = dealt * 0.3; f.ehp += part; b.add.hp -= part * 2;
       if (b.add.hp <= 0) { t += " " + fmt("(you cut down {0})", T(b.add.name)); b.add = null; }
@@ -417,7 +424,12 @@ const BOSSFIGHT = (() => {
     overlay("bfloot", `<div class="bfcard"><small>${esc(say(f, "{0} is beaten"))}</small><h2>${esc(T("Boss loot"))}</h2>${gold ? `<p class="bfgold"> ${esc(fmt("{0} gold", gold))}</p>` : ""}<ul>${li}</ul><em>${esc(T("Tap to close"))}</em></div>`, 0, document.getElementById("tbf"));
   }
 
+  /* [nc-foes] the boss-phase framework (nc_bossphases.js fills these): FX[name](sess, b, phaseDef, n) → a short line for the
+     phase banner; ROUNDFX[name](sess, b) → a log line every round (names kept in b.rfx, so party phones agree);
+     HOOKS: fn(sess, n, phaseDef, b) when a phase begins (scenes) */
+  var FX = {}, ROUNDFX = {}, HOOKS = [];
+  const onPhase = (fn) => { if (typeof fn === "function") HOOKS.push(fn); };
   if (typeof TB !== "undefined" && Array.isArray(TB.FOE_KEYS) && !TB.FOE_KEYS.includes("bf")) TB.FOE_KEYS.push("bf");   // party fights: every phone sees the same boss
-  return { TELE, PROF, HEX, isBoss, profileOf, setup, check, plan, turn, answer, ai, decorate, reveal, hintOf, phasesOf, teleKey, cleanse, cleanses };
+  return { FX, ROUNDFX, onPhase, TELE, PROF, HEX, isBoss, profileOf, setup, check, plan, turn, answer, ai, decorate, reveal, hintOf, phasesOf, teleKey, cleanse, cleanses };
 })();
 if (typeof module !== "undefined") module.exports = BOSSFIGHT;
