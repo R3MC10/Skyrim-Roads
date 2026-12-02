@@ -258,10 +258,10 @@
             opts: [o("I'll find out who.", "Dowiem się, kto.", { go: "join" }), o("[Pickpocket] Let me lift one of those coins.", "[Kradzież] Pozwól, że zwinę jedną z tych monet.", { check: { skill: "Pickpocket", dc: 30 }, ok: "coin", fail: "join" })] },
           coin: { say: t("You lift a coin from a buyer's pouch. It's warm. And you suddenly, badly, want three more.", "Wyciągasz monetę z sakiewki kupca. Jest ciepła. I nagle, bardzo mocno, chcesz jeszcze trzy."),
             opts: [o("…That's not normal.", "…To nie jest normalne.", { go: "join" })] },
-          join: { say: t("Good. You're Guild now. Don't argue, it's cheaper than arguing. The buyers meet in Cragslane Cavern.", "Dobrze. Jesteś teraz w Gildii. Nie kłóć się, to tańsze niż kłótnie. Kupcy spotykają się w Jaskini Cragslane."),
+          join: { say: t("Good. You're Guild now. Don't argue, it's cheaper than arguing. The buyers meet in Cragslane Cavern.", "Dobrze. Jesteś teraz w Gildii. Nie kłóć się, to tańsze niż kłótnie. Kupcy spotykają się w Grocie na Półce."),
             opts: [o("Then I'll pay them a visit.", "To ich odwiedzę.", { adv: true })] },
         } },
-      { title: t("Cragslane", "Cragslane"), text: t("Clear Cragslane Cavern.", "Oczyść Jaskinię Cragslane."), clear: "Cragslane Cavern" },
+      { title: t("Ledgeway", "Grota na Półce"), text: t("Clear Cragslane Cavern.", "Oczyść Grotę na Półce."), clear: "Cragslane Cavern" },
       { title: t("A Ledger That Burns", "Księga, która parzy"), text: t("Bring Neva what you found.", "Zanieś Nevie to, co znalazłeś."),
         talk: "end", nodes: {
           a: { say: t("A ledger. Every debt in Riften, bought. The ink's still smoking. Whoever this is wants to own the whole city.", "Księga. Każdy dług w Riften, wykupiony. Atrament jeszcze dymi. Ktokolwiek to jest, chce mieć na własność całe miasto."),
@@ -523,12 +523,12 @@
     name: t("The Silent Choir", "Milczący chór"),
     surprise: "the missing students are singing silence on purpose: their silent song keeps something asleep under the ruins, and stopping them would wake it",
     stages: [
-      { title: t("Missing Students", "Zaginieni uczniowie"), text: t("Five Bards College students vanished into Kilkreath Ruins.", "Pięcioro uczniów Kolegium Bardów zniknęło w Ruinach Kilkreath."),
+      { title: t("Missing Students", "Zaginieni uczniowie"), text: t("Five Bards College students vanished into Kilkreath Ruins.", "Pięcioro uczniów Kolegium Bardów zniknęło w Ruinach Kelmoor."),
         talk: "start", nodes: {
-          a: { say: t("Five of my students walked into Kilkreath singing and haven't come out. A shepherd says the ruins have been perfectly quiet for a week. Too quiet.", "Pięcioro moich uczniów weszło do Kilkreath, śpiewając, i nie wyszło. Pasterz mówi, że od tygodnia w ruinach jest idealnie cicho. Za cicho."),
+          a: { say: t("Five of my students walked into Kelmoor singing and haven't come out. A shepherd says the ruins have been perfectly quiet for a week. Too quiet.", "Pięcioro moich uczniów weszło do Kelmoor, śpiewając, i nie wyszło. Pasterz mówi, że od tygodnia w ruinach jest idealnie cicho. Za cicho."),
             opts: [o("I'll bring them home.", "Przyprowadzę ich do domu.", { adv: true })] },
         } },
-      { title: t("Kilkreath", "Kilkreath"), text: t("Clear Kilkreath Ruins and find the students.", "Oczyść Ruiny Kilkreath i znajdź uczniów."), clear: "Kilkreath Ruins" },
+      { title: t("Kelmoor", "Kelmoor"), text: t("Clear Kilkreath Ruins and find the students.", "Oczyść Ruiny Kelmoor i znajdź uczniów."), clear: "Kilkreath Ruins" },
       { title: t("The Choir", "Chór"), text: t("The students stand in a circle, mouths moving, no sound. Talk to their leader.", "Uczniowie stoją w kręgu, poruszają ustami, bez dźwięku. Porozmawiaj z ich przewodniczką."),
         talk: "choir", at: "Kilkreath Ruins", who: { name: t("Sigrun, a student", "Sigrun, uczennica") }, nodes: {
           a: { say: t("She writes in the dust, never stopping her silent song: \"DON'T MAKE US STOP. IT'S ASLEEP. WE'RE THE LULLABY.\"", "Pisze w kurzu, nie przerywając cichej pieśni: „NIE KAŻ NAM PRZESTAĆ. TO ŚPI. MY JESTEŚMY KOŁYSANKĄ.”"),

@@ -43,22 +43,22 @@
   });
   ADOPT("nc_sq3_bear_scroll", { p: [["in", -0.06, { tag: ["animal"] }]] });
 
-  // ---------------------------------------------------------------- #49 Frostmere's Price
+  // ---------------------------------------------------------------- #49 Rimemere's Price
   A("npc-sq3-frostmere", "A frozen lake at night with a pale face just under the ice, and a nervous villager holding a lute");
   NCSIDE.add("sq:pale:frostmere_price", {
     batch: B, region: "pale", level: 11, place: "Dawnstar", art: "npc-sq3-frostmere",
     giver: t("Leigelf, a scared fisherman", "Leigelf, wystraszony rybak"),
-    name: t("Frostmere's Price", "Cena Mroźnego Jeziora"),
+    name: t("Rimemere's Price", "Cena Mroźnego Jeziora"),
     surprise: "the lake demands 'a sacrifice' every year and the village drew lots for who drowns; the lake only ever meant a song, it's lonely and nobody sings to it",
     stages: [
-      { title: t("The Lot Is Drawn", "Wylosowano"), text: t("The village by Frostmere has drawn lots. Leigelf's daughter must walk into the lake.", "Wioska nad Mroźnym Jeziorem ciągnęła losy. Córka Leigelfa ma wejść do jeziora."),
+      { title: t("The Lot Is Drawn", "Wylosowano"), text: t("The village by Rimemere has drawn lots. Leigelf's daughter must walk into the lake.", "Wioska nad Mroźnym Jeziorem ciągnęła losy. Córka Leigelfa ma wejść do jeziora."),
         talk: "start", nodes: {
           a: { say: t("Every year the ice cracks and the lake whispers \"give\". Every year someone walks in. This year it's my Hilde.", "Co roku lód pęka, a jezioro szepcze „daj”. Co roku ktoś wchodzi. W tym roku to moja Hilde."),
             opts: [{ text: t("Nobody walks in. Let me talk to it.", "Nikt nie wchodzi. Pozwól mi z nim porozmawiać."), adv: true }] },
         } },
       { title: t("The Lake's Voice", "Głos jeziora"), text: t("Go to Frostmere Crypt, where the lake's voice comes from.", "Idź do Krypty Mroźnego Jeziora, skąd dochodzi głos."), clear: "Frostmere Crypt" },
       { title: t("Give", "Daj"), text: t("Answer the lake.", "Odpowiedz jezioru."),
-        talk: "end", at: "Dawnstar", who: { name: t("Frostmere", "Mroźne Jezioro") }, nodes: {
+        talk: "end", at: "Dawnstar", who: { name: t("Rimemere", "Mroźne Jezioro") }, nodes: {
           a: { say: t("A face under the ice, very old, very lonely. \"Give,\" it whispers. \"A song. Nobody has sung to me in four hundred years.\"", "Twarz pod lodem, bardzo stara i bardzo samotna. „Daj”, szepcze. „Pieśń. Od czterystu lat nikt mi nie śpiewał”."),
             opts: [
               { text: t("[Speech] Sing.", "[Retoryka] Zaśpiewaj."), check: { skill: "Speech", dc: 30 }, okFin: "talk", fail: "b" },
@@ -68,7 +68,7 @@
             opts: [{ text: t("Sing again, badly, with Hilde.", "Zaśpiewaj jeszcze raz, fałszując, razem z Hilde."), fin: "village" }] },
         } },
     ],
-    items: { nc_sq3_frostmere_lute: { name: t("The Frostmere Lute", "Lutnia Mroźnego Jeziora"), slot: "weapon", hands: 1, skill: "One-Handed", damage: 9, weight: 4, value: 900,
+    items: { nc_sq3_frostmere_lute: { name: t("The Rimemere Lute", "Lutnia Mroźnego Jeziora"), slot: "weapon", hands: 1, skill: "One-Handed", damage: 9, weight: 4, value: 900,
       desc: t("Rose out of the ice the morning after. Its strings are frozen and play perfectly. Bards stop talking when you tune it.", "Wynurzyła się z lodu nazajutrz rano. Struny ma zamarznięte i gra idealnie. Bardowie milkną, gdy ją stroisz.") } },
     reward: { gold: 80, items: ["nc_sq3_frostmere_lute"], xp: ["Speech", 40] },
     ways: { village: { flag: "nc_frostmere_sings" }, talk: { flag: "nc_frostmere_sings" } },

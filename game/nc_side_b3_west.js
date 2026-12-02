@@ -76,7 +76,7 @@
           flee: { say: t("The guests drop their forks. Starved of them, the host shrinks and flees into the Dwemer halls below, dragging the tablecloth.", "Goście upuszczają widelce. Bez nich gospodarz kurczy się i ucieka do dwemerskich sal pod miastem, ciągnąc obrus."),
             opts: [{ text: t("After him.", "Za nim."), adv: true }] },
         } },
-      { title: t("The Larder", "Spiżarnia"), text: t("Hunt the Glutton in Kilkreath Ruins.", "Dopadnij Żarłoka w Ruinach Kilkreath."), clear: "Kilkreath Ruins",
+      { title: t("The Larder", "Spiżarnia"), text: t("Hunt the Glutton in Kilkreath Ruins.", "Dopadnij Żarłoka w Ruinach Kelmoor."), clear: "Kilkreath Ruins",
         boss: { name: t("The Glutton Host", "Gospodarz-Żarłok"), hollow: "glutton", hp: 1.25, dmg: 0.92 } },
       { title: t("Breakfast", "Śniadanie"), text: t("Return to Markarth.", "Wróć do Markartu."),
         talk: "end", at: "Markarth", nodes: {

@@ -45,7 +45,7 @@
   SC({ id: "nc1_letter", title: t("A Letter With No Sender", "List bez nadawcy"), mood: "night", shots: [
     { kind: "still", art: "nc1-letter", paint: "fire", pan: "in", what: "A sealed letter on a traveller's knee by a small campfire; the wax seal glows faintly like an ember",
       lines: [t("No name on the outside. Inside, one line, in a hand you somehow know:", "Z zewnątrz żadnego imienia. W środku jedna linijka, pismem, które jakimś cudem znasz:"),
-        t("\"The fire above Riverwood has gone out. Go and see why.\"", "„Ogień nad Rzeczną Puszczą zgasł. Idź i zobacz dlaczego.”")] },
+        t("\"The fire above Riverwood has gone out. Go and see why.\"", "„Ogień nad Rzeczną Puszczą zgasł. Idź i sprawdź, czemu.”")] },
   ] });
   SC({ id: "nc1_gate", title: t("The First Gate", "Pierwsza wyrwa"), mood: "dungeon", shots: [
     { kind: "rig", paint: "night", ground: 0.86, actors: [{ who: "party", x: 0.2, moves: [{ at: 0, dur: 2200, to: 0.36, pose: "walk" }] }, { who: "npc", name: BRENNA, x: 0.74, flip: true, moves: [{ at: 1800, dur: 900, pose: "cast" }] }],
@@ -62,7 +62,7 @@
   ] });
   SC({ id: "nc1_end", title: t("End of Act I", "Koniec aktu I"), mood: "night", shots: [
     { kind: "still", art: "nc1-mask-map", paint: "fire", pan: "in", what: "Inside a cracked mirror mask: a hand-drawn map of Skyrim, small doors inked in where gates later opened, Nordic runes in the margin",
-      lines: [t("Folded inside the mask: a map of Skyrim. Every gate you've seen is drawn on it, small and neat.", "W masce złożona mapa Skyrim. Każda wyrwa, którą widzisz, jest na niej narysowana, mała i staranna."),
+      lines: [t("Folded inside the mask: a map of Skyrim. Every gate you've seen is drawn on it, small and neat.", "W masce złożona mapa Skyrim. Każda wyrwa, którą już znasz, jest na niej narysowana, mała i staranna."),
         t("The ink is old. Older than the gates.", "Atrament jest stary. Starszy niż wyrwy.")] },
     { kind: "map", cam: [{ at: 0, x: 0.5, y: 0.6, z: 1.3 }, { at: 3000, x: 0.5, y: 0.72, z: 2 }], land: true,
       fx: [{ type: "tint", color: "60,40,30", a: [0, 0.3], at: 0, to: 3000 },
@@ -70,7 +70,7 @@
         { type: "pin", at: [0.413, 0.819], label: t("Falkreath", "Falkret"), t0: 1200 },
         { type: "pin", at: [0.551, 0.52], label: t("Whiterun", "Biała Grań"), t0: 1800 }],
       lines: [t("Someone inside Skyrim knew where the doors would open. Someone is opening them.", "Ktoś w Skyrim wiedział, gdzie otworzą się drzwi. Ktoś je otwiera.")] },
-    { kind: "card", title: t("End of Act I: Ash on the Wind", "Koniec aktu I: Popiół na wietrze"), text: t("The holds are hungry. The story goes on.", "Twierdze są głodne. Historia trwa dalej.") },
+    { kind: "card", title: t("End of Act I: Ash on the Wind", "Koniec aktu I: Popiół na wietrze"), text: t("The holds are hungry. The story goes on.", "Twierdze są głodne. Opowieść toczy się dalej.") },
   ] });
 
   // ---------------------------------------------------------------- talks
@@ -85,7 +85,7 @@
     letter: { say: say("A letter? Nobody sends letters up here. Let me see. ...Huh. No seal I know, and the wax is still warm.", "List? Tu nikt nie wysyła listów. Pokaż. ...Hm. Nie znam tej pieczęci, a wosk jest wciąż ciepły."), opts: [
       { text: t("You know who wrote it?", "Wiesz, kto go napisał?"), go: "door" } ] },
     ash: { say: say("Sharp eyes. It's gate-ash. It falls where something came through.", "Bystre oko. To popiół z wyrwy. Opada tam, gdzie coś przeszło."), do: [{ flag: "nc1_ash_clue" }, { loyal: ["nc_brenna", 5] }], opts: [{ text: t("Came through what?", "Przeszło przez co?"), go: "door" }] },
-    noash: { say: say("Ash is ash, friend. Ask me something useful.", "Popiół to popiół, przyjacielu. Zapytaj o coś przydatnego."), opts: [{ text: t("All right. What are you doing here?", "Dobra. Co tu robisz?"), go: "door" }] },
+    noash: { say: say("Ash is ash, friend. Ask me something useful.", "Popiół to popiół, {g:przyjacielu|przyjaciółko}. Zapytaj o coś przydatnego."), opts: [{ text: t("All right. What are you doing here?", "Dobra. Co tu robisz?"), go: "door" }] },
     door: { say: say("There's a door in the cliff below. Warm light, music, and it wasn't there last week.", "W skale poniżej są drzwi. Ciepłe światło, muzyka, a tydzień temu ich tam nie było."), opts: [
       { text: t("Show me.", "Pokaż mi."), do: [{ flag: "nc1_met_brenna" }], end: true },
       { text: t("[Speech] Let me guess. You want me to go first.", "[Retoryka] Niech zgadnę. Chcesz, żebym {g:wszedł pierwszy|weszła pierwsza}."), check: { skill: "Speech", dc: 30 }, okDo: [{ loyal: ["nc_brenna", 5] }, { flag: "nc1_met_brenna" }], failDo: [{ flag: "nc1_met_brenna" }], ok: "first", fail: "first" } ] },
@@ -93,12 +93,12 @@
   } });
   // 2 · the widow who was never married
   R("nc1_hilde", { who: who(t("Hilde", "Hilde"), t("weaver, Riverwood", "tkaczka, Rzeczna Puszcza")), party: true, tags: ["story", "kind"], start: "a", nodes: {
-    a: { say: say("A wedding ring? Not mine, stranger. I've never been married.", "Obrączka? Nie moja, nieznajomy. Nigdy nie byłam mężatką."), opts: [
+    a: { say: say("A wedding ring? Not mine, stranger. I've never been married.", "Obrączka? Nie moja, {g:nieznajomy|nieznajoma}. Nigdy nie byłam mężatką."), opts: [
       { text: t("It has your initial on it.", "Jest na niej twój inicjał."), go: "h" },
       { text: t("[Restoration] Your hands are shaking. Sit down a moment.", "[Przywracanie] Drżą ci ręce. Usiądź na chwilę."), check: { skill: "Restoration", dc: 20 }, ok: "sit", fail: "h" } ] },
     h: { say: say("Plenty of names start with H. ...Why is it warm? Like someone just took it off.", "Wiele imion zaczyna się na H. ...Czemu jest ciepła? Jakby ktoś dopiero co ją zdjął."), opts: [
       { text: t("Try it on.", "Przymierz ją."), go: "fit" } ] },
-    sit: { say: say("I set two cups every morning. I never knew why. I just... do.", "Co rano stawiam dwa kubki. Nigdy nie wiedziałam czemu. Po prostu... stawiam."), do: [{ flag: "nc1_hilde_cups" }], opts: [{ text: t("Try the ring on.", "Przymierz pierścień."), go: "fit" }] },
+    sit: { say: say("I set two cups every morning. I never knew why. I just... do.", "Co rano stawiam dwa kubki. Nigdy nie wiedziałam czemu. Po prostu... stawiam."), do: [{ flag: "nc1_hilde_cups" }], opts: [{ text: t("Try the ring on.", "Przymierz obrączkę."), go: "fit" }] },
     fit: { say: say("It fits. Like it was made for my hand. ...Why am I crying?", "Pasuje. Jakby zrobiono ją na moją dłoń. ...Czemu płaczę?"), opts: [
       end("Keep it. It's yours.", "Zatrzymaj ją. Jest twoja.", { do: [{ flag: "nc1_hilde_ring" }, { flag: "nc1_hilde_kept" }, { loyal: ["nc_brenna", -2] }] }),
       end("I have to take it to the Wardens. I'm sorry.", "Muszę ją zanieść Strażnikom. Przykro mi.", { do: [{ flag: "nc1_hilde_ring" }, { loyal: ["nc_brenna", 3] }] }) ] },
@@ -134,7 +134,7 @@
       { text: t("[Sneak] Watch his hands.", "[Skradanie] Patrz mu na ręce."), check: { skill: "Sneak", dc: 20 }, ok: "late", fail: "late" } ] },
     late: { say: say("...Please don't. He's happier where he is. I'm only keeping his chair warm.", "...Proszę, nie. Jemu jest lepiej tam, gdzie jest. Ja tylko grzeję mu krzesło."), opts: [
       { text: t("Where is the real Eirik?", "Gdzie jest prawdziwy Eirik?"), go: "where" } ] },
-    where: { say: say("Dancing. At the Masquerade. He's never been so happy in his life. Ask him yourself, if you can find the door.", "Tańczy. Na Maskaradzie. Nigdy w życiu nie był tak szczęśliwy. Zapytaj go sam, jeśli znajdziesz drzwi."), opts: [
+    where: { say: say("Dancing. At the Masquerade. He's never been so happy in his life. Ask him yourself, if you can find the door.", "Tańczy. Na Maskaradzie. Nigdy w życiu nie był tak szczęśliwy. Zapytaj go {g:sam|sama}, jeśli znajdziesz drzwi."), opts: [
       end("Get out of his face. Now.", "Zejdź z jego twarzy. Już.", { do: [{ flag: "nc1_second_done" }, { flag: "nc1_second_hard" }] }),
       end("Keep the chair warm. I'll go find him.", "Grzej krzesło. Pójdę go poszukać.", { do: [{ flag: "nc1_second_done" }, { flag: "nc1_second_soft" }] }) ] },
   } });
@@ -164,7 +164,7 @@
     a: { say: say("Nine graves opened this month. Nobody takes the rings or the swords. They take the faces.", "Dziewięć grobów otwartych w tym miesiącu. Nikt nie zabiera pierścieni ani mieczy. Zabierają twarze."), opts: [
       { text: t("Whose graves?", "Czyje groby?"), go: "whose" },
       { text: t("[Restoration] Let me look at one of the bodies.", "[Przywracanie] Pozwól mi obejrzeć jedno z ciał."), check: { skill: "Restoration", dc: 30 }, ok: "body", fail: "whose" } ] },
-    body: { say: say("The cut is clean. Not a knife: a mask-maker's lift. Whoever did this wanted the face whole.", "Cięcie jest czyste. Nie nóż: zdjęcie jak u wytwórcy masek. Ktoś chciał mieć twarz w całości."), do: [{ flag: "nc1_body_clue" }], opts: [{ text: t("Whose graves were they?", "Czyje to były groby?"), go: "whose" }] },
+    body: { say: say("The cut is clean. Not a knife. That's how you lift a mask. Whoever did this wanted the face whole.", "Cięcie jest czyste. To nie nóż. Tak zdejmuje się maskę. Ktoś chciał mieć twarz w całości."), do: [{ flag: "nc1_body_clue" }], opts: [{ text: t("Whose graves were they?", "Czyje to były groby?"), go: "whose" }] },
     whose: { say: say("That's the strange part. Nobody visits them. No family, no flowers, not for years.", "I to jest najdziwniejsze. Nikt ich nie odwiedza. Ani rodziny, ani kwiatów, od lat."), opts: [
       end("Then I'll wait among the graves tonight.", "To dziś w nocy zaczekam między grobami.", { do: [{ flag: "nc1_graves" }] }) ] },
   } });
@@ -175,7 +175,7 @@
       { text: t("[Speech] Who draws a map like that?", "[Retoryka] Kto rysuje taką mapę?"), check: { skill: "Speech", dc: 20 }, ok: "nord", fail: "nord" },
       { text: t("Brenna, is this a Warden's map?", "Brenno, to mapa Strażników?"), go: "brenna" } ] },
     brenna: { say: say("\"No Warden draws a gate before it's there,\" Brenna says, very quietly. \"No one should be able to.\"", "„Żaden Strażnik nie rysuje wyrwy, zanim powstanie” — mówi Brenna bardzo cicho. — „Nikt nie powinien umieć.”"), opts: [{ text: t("Look at the writing.", "Spójrz na pismo."), go: "nord" }] },
-    nord: { say: say("The runes are Nordic. Old style, careful hand. Someone in Skyrim is opening these doors.", "Runy są nordyckie. Stary styl, staranna ręka. Ktoś w Skyrim otwiera te drzwi."), do: [{ flag: "nc1_act1_end" }], opts: [end("Then we find them.", "Więc go znajdziemy.")] },
+    nord: { say: say("The runes are old and northern. A careful hand. Someone in Skyrim is opening these doors.", "Runy są stare, północne. Staranna ręka. Ktoś w Skyrim otwiera te drzwi."), do: [{ flag: "nc1_act1_end" }], opts: [end("Then we find them.", "Więc go znajdziemy.")] },
   } });
 
   // ---------------------------------------------------------------- the act
@@ -186,7 +186,7 @@
     rec: [3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 9, 10, 12, 12],
     stages: [
       { title: t("A Letter With No Sender", "List bez nadawcy"), scene: "nc1_letter",
-        text: t("One line in a hand you somehow know: \"The fire above Riverwood has gone out. Go and see why.\" Climb to Riverwood Folly.", "Jedna linijka pismem, które jakimś cudem znasz: „Ogień nad Rzeczną Puszczą zgasł. Idź i zobacz dlaczego.” Wejdź do Wybryku Rzecznej Puszczy."),
+        text: t("One line in a hand you somehow know: \"The fire above Riverwood has gone out. Go and see why.\" Climb to Riverwood Folly.", "Jedna linijka pismem, które jakimś cudem znasz: „Ogień nad Rzeczną Puszczą zgasł. Idź i sprawdź, czemu.” Wejdź do Wybryku Rzecznej Puszczy."),
         obj: { talk: "Riverwood Folly", label: t("Look at the dead fire", "Obejrzyj wygasły ogień"), dlg: "nc1_watchfire", done: "nc1_met_brenna" }, reward: { gold: 20 } },
       { title: t("The First Gate", "Pierwsza wyrwa"), scene: "nc1_gate",
         text: t("A door hangs in the bare cliff below the folly, slightly ajar. Music and warm light spill out. Brenna says gates close when you take back what holds them open.", "W gołej skale pod ruiną wiszą uchylone drzwi. Wylewa się z nich muzyka i ciepłe światło. Brenna mówi, że wyrwy zamykają się, gdy odbierzesz to, co je trzyma."),
@@ -210,7 +210,7 @@
           win: t("Hjalmar's face slides off like a wet sheet. Behind you the innkeeper's son claps. A beat after everyone else.", "Twarz Hjalmara zsuwa się jak mokre prześcieradło. Za tobą klaszcze syn karczmarza. Chwilę po wszystkich.") },
         reward: { gold: 80 } },
       { title: t("The Second Face", "Druga twarz"),
-        text: t("There were two Smilers. The second wears the innkeeper's son, Eirik. Talk to him before he runs.", "Uśmiechacze byli dwaj. Drugi nosi twarz syna karczmarza, Eirika. Porozmawiaj z nim, zanim ucieknie."),
+        text: t("There were two Smilers. The second wears the innkeeper's son, Eirik. Talk to him before he runs.", "Uśmiechaczy było dwóch. Drugi nosi twarz syna karczmarza, Eirika. Porozmawiaj z nim, zanim ucieknie."),
         obj: { talk: "Whiterun", label: t("Talk to \"Eirik\"", "Porozmawiaj z „Eirikiem”"), dlg: "nc1_second", done: "nc1_second_done" },
         reward: { gold: 40, flags: ["nc1_odalys_open"], start: "nc_sq_twosons" } },
       { title: t("The Refugee Road", "Droga uchodźców"),

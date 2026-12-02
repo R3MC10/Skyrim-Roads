@@ -197,7 +197,7 @@
       end("It's a start.", "To jest jakiś początek.", { do: [{ flag: "nc4_truce" }, { flag: "nc4_brenna_torvar" }] }) ] },
   } });
   // 9 · gold in the snow
-  R("nc4_gold", { who: who(t("Jarl Skald's Housecarl", "Huskarl jarla Skalda"), t("Dawnstar", "Gwiazda Zaranna")), party: true, tags: ["story", "crime"], start: "a", nodes: {
+  R("nc4_gold", { who: who(t("Jarl Hroald's Housecarl", "Huskarl jarla Hroalda"), t("Dawnstar", "Gwiazda Zaranna")), party: true, tags: ["story", "crime"], start: "a", nodes: {
     a: { say: t("Don't pick it up! Don't... ah. You did. Put it down. Put it DOWN. It makes you want more. The jarl wanted more. That's how this started.", "Nie podnoś tego! Nie... ach. Podniosłeś. Odłóż. ODŁÓŻ. Od tego chce się więcej. Jarl chciał więcej. Od tego się zaczęło."), opts: [
       { text: t("Where's the jarl?", "Gdzie jest jarl?"), go: "jarl" },
       { text: t("[Smithing] This gold's been melted down. From what?", "[Kowalstwo] To złoto przetopiono. Z czego?"), check: { skill: "Smithing", dc: 45 }, ok: "crown", fail: "jarl" } ] },
