@@ -27,14 +27,29 @@ What the release step does on a phone when it's on (every path is tested in `tes
 
 ## Release steps (in order)
 
+**Rehearsed** (3 Dec 2026, `tests/release_rehearsal.py`: local server + local game, phone/PC/offline/new player/stop-wiping/rollback,
+also against the bundled `www/` build). Since the rehearsal, **the server flag alone does the release** — no app update on Friday:
+- every build from this one asks our server (`NCRELEASE.poll`, `/api/version?nc=2`) about 3 s after start and every 20 min,
+  on the phone app and PC app too (before, only the web version ever asked — the app and PC would never have seen the flag);
+- the cached flag turns the campaign on at the next start (`CAMPAIGN2`), so step 2 below is no longer needed;
+- on the title screen the game restarts by itself when the flag flips; in the game a "Restart now" card appears (never mid-fight);
+- older builds (no `?nc=2`) never get the flag, so nobody is wiped into the old campaign; they update first as usual;
+- the reveal patch note (`b433-newcampaign`, EN + PL) is already in, hidden until the campaign is on, then it's the newest entry;
+- a reply without the flag clears it on the phones (rollback works).
+
 1. **Confirmed:** Fri 4 Dec 2026 evening, full wipe. (If anything changes, ask Remigiusz again before going on.)
-2. **Campaign on by default.** In `game/campaign2.js`, make `global()` return `true` unless localStorage `rotn_nc2` is `"0"` (keep `?nc2=0` / `rotn_nc2=0` as an emergency off for one phone). PR, CI green, merge → new APK build.
-3. **Patch note reveal.** Top of `game/patchnotes.js` (+ Polish in `game/i18n_patchnotes_pl.js`): the new campaign in plain words — no spoilers past Act I. Draft:
-   - EN: "A new story begins. The north is forgetting — and someone sent you a letter with no sender. New regions, companions, factions, demon gates and 150+ new quests. Everyone starts fresh: make your new hero!"
-   - PL: "Zaczyna się nowa historia. Północ zapomina — a ktoś wysłał ci list bez nadawcy. Nowe krainy, towarzysze, frakcje, demoniczne bramy i ponad 150 nowych zadań. Wszyscy zaczynają od nowa: stwórz nowego bohatera!"
-   Merge with step 2 so they ship together.
-4. **Server flag.** On Railway (service `skyrim-roads`), set env `NC_RELEASE=nc2-r1:wipe` and redeploy. Check: `curl https://skyrim-roads-production.up.railway.app/api/version` shows `"ncRelease":{"id":"nc2-r1","wipe":true}`.
-5. **Watch the first hour**: bug reports (bug button), #255, server logs. Phones apply it at their next start after updating.
+2. **Before Friday:** this rehearsal PR is merged and its APK is out (Thursday), so phones have the build that understands the flag.
+   Make sure the server on Railway runs the new `/api/version` (`?nc=2`): Railway rebuilds it from `main` if the service is connected to the repo, otherwise press Redeploy (`server/railway.json`); check
+   `curl "https://skyrim-roads-production.up.railway.app/api/version?nc=2"` answers normally (no `ncRelease` yet).
+3. **Friday 18:00 — the switch:** on Railway (service `skyrim-roads`), set env `NC_RELEASE=nc2-r1:wipe` and redeploy. Check:
+   `curl "https://skyrim-roads-production.up.railway.app/api/version?nc=2"` shows `"ncRelease":{"id":"nc2-r1","wipe":true}`
+   (without `?nc=2` it must NOT show it — that's on purpose).
+4. **Smoke test on a phone:** open the app → it restarts once by itself → no old hero, the Friday notice is gone, "What's new" shows
+   "A new story begins", New character plays the new cold open. Play 2 minutes, restart: the new hero is still there.
+5. **Watch the first hour**: bug reports (bug button), #255, server logs. Phones apply it at their next start (or the Restart card).
+
+(Old step "Campaign on by default in `campaign2.js`" is no longer needed: the flag does it. Only if the server can't be used, the
+fallback is still: make `global()` in `game/campaign2.js` return true + ship a build with `window.ROTN_RELEASE = {id:"nc2-r1",wipe:true}`.)
 
 ## Undo / emergency (owner only)
 
@@ -42,8 +57,8 @@ What the release step does on a phone when it's on (every path is tested in `tes
   - On the player's phone (dev console / remote debugging): `const s = await NCRELEASE.undo(); NCRELEASE.keep(s); s.id = Store.uid; Store.save(s);` then reload. `keep` marks it so the wipe leaves it alone.
   - From the account server: old characters are never deleted from the account (the release only unlinks the phone), so the owner can export one from the database and hand the player a backup code; restore it the same way (`NCRELEASE.keep` first, or the Restore screen will refuse it).
   - Old Firestore "shared" saves are in `data/users/<uid>/prerelease`.
-- **Stop wiping (keep the campaign):** set `NC_RELEASE=nc2-r1` (no `:wipe`) or remove it, redeploy. Phones that already started fresh stay fresh; nobody else is wiped.
-- **Campaign off again:** revert step 2's PR (new build), unset `NC_RELEASE`. New-campaign characters keep their saves.
+- **Stop wiping (keep the campaign):** set `NC_RELEASE=nc2-r1` (no `:wipe`), redeploy. Phones that already started fresh stay fresh; nobody else is wiped; the campaign stays on (rehearsed).
+- **Campaign off again (rollback):** remove `NC_RELEASE`, redeploy. Phones turn the campaign off at their next start; new-campaign characters keep their saves and still load (rehearsed). Emergency for ONE phone: `localStorage.rotn_nc2 = "0"` (campaign off there, and that phone never wipes).
 - **Never** delete account characters, the phones' `rotn_prerelease_*` copies or the `prerelease` archive.
 
 ## Checklist
@@ -51,8 +66,9 @@ What the release step does on a phone when it's on (every path is tested in `tes
 - [x] Remigiusz said yes to the date (Fri 4 Dec 2026, evening)
 - [x] Remigiusz said yes to the full wipe (no player restore)
 - [x] Heads-up notice live on the title screen (build 427, `wipenotice.js`)
-- [ ] `node tests/test_ncwipe.js`, `test_ncrelease.js`, `test_ncstory_full.js`, `test_server.js` green on main; `wipenotice_ui.py` OK
+- [x] Dry run: `python3 tests/release_rehearsal.py` RESULT OK (game/ and bundled www/)
+- [ ] `node tests/test_ncwipe.js`, `test_ncrelease.js`, `test_ncrelease2.js`, `test_ncstory_full.js`, `test_server.js` green on main; `wipenotice_ui.py` OK
 - [ ] `tests/nc_final_ui.py` passes on phone (en + pl)
-- [ ] Step 2 + 3 merged, APK built
+- [ ] Rehearsal PR merged Thursday, APK built, Railway serves `/api/version?nc=2`
 - [ ] `NC_RELEASE` set, `/api/version` checked
 - [ ] Post `DONE: new campaign released` on #255 (tell Kacper's Claude: art placeholders list = `node tests/test_arttodo.js`)
