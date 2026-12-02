@@ -78,6 +78,20 @@ async def run(b, tag, vp, lang, errs):
     await pg.evaluate("SCENES.demo()"); await pg.wait_for_timeout(700)
     await pg.mouse.move(vp["width"] // 2, vp["height"] // 2); await pg.mouse.down(); await pg.wait_for_timeout(900); await pg.mouse.up(); await pg.wait_for_timeout(700)
     ok(await pg.evaluate("!SCENES.playing"), f"[{tag}{lang}] holding skips the whole scene")
+    # a talk shot hands over to dialogue2.js and the scene goes on when the talk closes
+    if await pg.evaluate("typeof DIALOGUE2 !== 'undefined'"):
+        await pg.evaluate("""()=>{DIALOGUE2.register('sc_test_talk',{who:{name:'Stranger'},start:'a',nodes:{a:{say:'Hello there.',opts:[{text:'Bye.',end:true}]}}});
+          window.__scDone=false; SCENES.play({id:'sc_test',shots:[{kind:'talk',who:{name:'Stranger'},talk:'sc_test_talk'},{kind:'card',title:'After the talk'}]},{onDone:()=>{window.__scDone=true}});}""")
+        await pg.wait_for_timeout(900)
+        ok(await pg.evaluate("!!document.querySelector('.dlg2')"), f"[{tag}{lang}] talk shot opens the dialogue close-up")
+        await pg.screenshot(path=f"{SHOTS}scene_dialogue_{tag}{lang}.png")
+        for _ in range(4):
+            bt = await pg.query_selector(".dlg2 .dlg2-o")
+            if not bt: break
+            await bt.click(); await pg.wait_for_timeout(500)
+        await pg.wait_for_timeout(600)
+        ok(await pg.evaluate("document.querySelector('#scene')?.dataset.kind === 'card'"), f"[{tag}{lang}] after the talk the scene goes on")
+        await pg.click("#scene .sc-skip"); await pg.wait_for_timeout(700)
     # switch off: nothing plays
     await pg.evaluate("CAMPAIGN2.set(false); window.__dbg.save().dev && (window.__dbg.save().dev.nc2=false)")
     ok(await pg.evaluate("SCENES.demo() === null && !document.querySelector('#scene')"), f"[{tag}{lang}] switch off: the demo doesn't play")

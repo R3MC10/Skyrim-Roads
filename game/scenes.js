@@ -18,8 +18,9 @@
        kind "rig":   { art | paint (backdrop), ground: 0.86,
                        actors: [ { who: "hero" | "party" | "npc", look, name, x: 0..1, h: 0.34, flip, pose: "idle",
                                    moves: [ { at: ms, dur: ms, to: x, pose: "walk" | "cast" | "attack" | …, flip } ] } ] }
-       kind "talk":  { who: { name: {en,pl} | "Name", look, art }, topic }   → hooks.talk(shot, ctx, done) if dialogue2.js
-                       registered one; otherwise a portrait close-up with the lines as speech
+       kind "talk":  { who: { name: {en,pl} | "Name", look }, talk: "dialogueId" }   → opens DIALOGUE2 (dialogue2.js) over the
+                       scene and goes on when it closes; without talk (or dialogue2), a portrait close-up with the lines as
+                       speech. SCENES.hooks.talk = (shot, ctx, done) overrides the handoff.
        kind "card":  { title: {en,pl}, text: {en,pl} }                       → a title card (act ends, the world opens)
        kind "map":   { cam: [ { at: ms, x, y, z } ], land: true,               → camera over map-world (x, y 0..1, z ≥ 1)
                        fx: [ { type: "tint", color, a: [0, .35], at, to }   // whole-sky tint
@@ -30,8 +31,8 @@
                              { type: "pin", at: [x, y], label: {en,pl}, t0 } ] }               // a pulsing marker
    SCENES.play(id | def, { S, onDone, id: "dom id", watch }) → { next(), skip(), get i }   ·   SCENES.demo() plays the test scene
    SCENES.timeline(def, lang) / camAt(cam, t) / fxAt(fx, t) / words(lines, lang) are pure (tests/test_scenes.js).
-   Skipping: tap = next shot, hold 0.6 s or Skip = end. Party: the leader drives (p.scn on the party record), members
-   watch the same shot; a member's Skip only closes it for them. Reduce motion: no pans or camera flights, effects at
+   Skipping: tap = next shot, hold 0.6 s or Skip = end. Party: the leader drives (card.scn on the leader's player card,
+   like dialogue2.js: no extra network), members watch the same shot; a member's Skip only closes it for them. Reduce motion: no pans or camera flights, effects at
    their end state. Battery saver: same pictures, fewer frames. No loop runs when no scene is up. */
 const SCENES = (() => {
   const DOM = typeof document !== "undefined";
@@ -160,19 +161,37 @@ const SCENES = (() => {
 
   /* ------------------------------------------------------------ hooks + mount */
   const hooks = { talk: null };   // dialogue2.js: SCENES.hooks.talk = (shot, ctx, done) => { open the close-up; call done() when the talk ends }
+  /* the default close-up handoff: a talk shot with talk: "dialogueId" opens DIALOGUE2 over the scene; the scene goes on when it closes */
+  function talkD2(sh, c, done) {
+    const el = cur && cur.el; if (el) el.classList.add("sc-under");
+    DIALOGUE2.open(c.S, sh.talk, { onClose: () => { if (el) el.classList.remove("sc-under"); done(); } });
+  }
   let ctx = null;   // { S, party, Store, persist, setView } from PARTYPLAY.ui / ui.js
-  function mount(o) { ctx = { ...(ctx || {}), ...o }; startFollow(); }
+  function mount(o) { ctx = { ...(ctx || {}), ...o }; installCard(); startFollow(); }
   const S0 = () => { try { return ctx && ctx.S ? ctx.S() : null; } catch { return null; } };
   const party = () => { try { return ctx && ctx.party ? ctx.party() : null; } catch { return null; } };
   const isLeader = (s, p) => !!(p && s && Array.isArray(p.members) && p.members.length > 1 && p.leader === s.id);
   const inParty = (p) => !!(p && Array.isArray(p.members) && p.members.length > 1);
-  let seq = 0, sent = null;
+  /* party sync rides on the leader's player card (PARTY.cardBits, like dialogue2.js): no extra network writes.
+     card.scn = { id, i, seq, end }; members read it from their teammates' cards (ctx.others()). */
+  let seq = 0, sent = null, sentAt = 0;
   function broadcast(o) {
-    const s = S0(), p = party(); if (!isLeader(s, p) || !ctx.Store) return;
-    seq = Math.max(seq, (p.scn && p.scn.seq) || 0) + 1;
-    const scn = { ...o, seq, by: s.id }; sent = scn;
-    try { ctx.Store.change("parties", p.id, (x) => (x ? { ...x, scn } : x)); } catch { /* offline: the next shot sends again */ }
+    const s = S0(), p = party(); if (!isLeader(s, p)) return;
+    seq += 1; sent = { ...o, seq, by: s.id }; sentAt = Date.now();
   }
+  function installCard() {
+    if (installCard.done || typeof PARTY === "undefined" || !PARTY.cardBits) return; installCard.done = true;
+    const cb0 = PARTY.cardBits;
+    PARTY.cardBits = function (s, p, ...rest) {
+      const r = cb0.call(this, s, p, ...rest) || {};
+      try { if (sent && (cur || Date.now() - sentAt < 20000) && isLeader(s, p)) r.scn = sent; } catch { /* card as before */ }
+      return r;
+    };
+  }
+  const leaderScn = (s, p) => {
+    try { const c = (ctx && ctx.others ? ctx.others() : []).find((x) => x && x.id === p.leader); if (c && c.scn) return c.scn; } catch { /* below */ }
+    return p.scn || null;   // a party record carrying one also works
+  };
 
   /* ------------------------------------------------------------ the player */
   let cur = null;   // { def, i, el, ... } the scene on screen
@@ -241,7 +260,9 @@ const SCENES = (() => {
     const face = me.el.querySelector(".sc-face");
     try { if (face && typeof FIGART !== "undefined") { const g = face.getContext("2d"); g.save(); g.translate(160, 0); g.scale(2.6, 2.6); FIGART.draw(g, sh.who && sh.who.look ? { look: sh.who.look } : S0() || {}, 0, 118, { h: 110, pose: "idle", t: 0 }); g.restore(); } } catch { /* a blank face is fine */ }
     const line = me.el.querySelector(".sc-sayline");
-    if (hooks.talk) { me.waiting = true; try { hooks.talk(sh, { S: S0(), lang: me.lg }, () => { me.waiting = false; show(me, me.i + 1); }); return; } catch (e) { console.warn("scenes talk", e); me.waiting = false; } }
+    const h = hooks.talk || (sh.talk && typeof DIALOGUE2 !== "undefined" && DIALOGUE2.get(sh.talk) ? talkD2 : null);
+    if (h && me.watch) { line.textContent = T("Your leader is talking"); return; }   // dialogue2.js shows the leader's lines read-only; the leader's next shot moves us on
+    if (h) { me.waiting = true; try { h(sh, { S: S0(), lang: me.lg }, () => { me.waiting = false; show(me, me.i + 1); }); return; } catch (e) { console.warn("scenes talk", e); me.waiting = false; } }
     for (const w of tl.words) me.timers.push(setTimeout(() => { if (w.w === "¶") line.insertAdjacentHTML("beforeend", "<br>"); else line.insertAdjacentText("beforeend", (line.textContent && !line.innerHTML.endsWith("<br>") ? " " : "") + w.w); }, reduce() ? 0 : w.at));
     me.timers.push(setTimeout(() => { if (!me.watch) show(me, me.i + 1); }, tl.dur));
   }
@@ -351,11 +372,12 @@ const SCENES = (() => {
     if (!DOM || followT) return;
     followT = setInterval(() => {
       const s = S0(), p = party();
-      if (!inParty(p) || isLeader(s, p) || !p.scn) return;
-      const r = follow(watching, p.scn);
+      if (!inParty(p) || isLeader(s, p)) return;
+      const scn = leaderScn(s, p); if (!scn) return;
+      const r = follow(watching, scn);
       if (r.act === "start" && get(r.id)) { watching = { id: r.id, seq: r.seq }; play(r.id, { watch: true, at: r.i, onDone: () => { watching = { ...(watching || {}), id: null }; } }); }
       else if (r.act === "goto" && cur && cur.watch) { watching.seq = r.seq; show(cur, r.i); }
-      else if (r.act === "end") { watching.seq = p.scn.seq; if (cur && cur.watch) finish(cur, false); }
+      else if (r.act === "end") { watching.seq = scn.seq; if (cur && cur.watch) finish(cur, false); }
       else if (r.seq) watching = { id: null, seq: r.seq };
     }, 1200);
   }
@@ -384,6 +406,6 @@ const SCENES = (() => {
 
   /* ui.js mounts it with the page's S, party, others, Store, persist and the live map's setView (scenes.js loads before them) */
 
-  return { define, get, play, stop, demo, resume, mount, hooks, timeline, words, camAt, fxAt, actorAt, follow, PANS, get playing() { return cur ? { id: cur.def.id, i: cur.i, watch: cur.watch } : null; } };
+  return { define, get, play, stop, demo, resume, mount, hooks, timeline, words, camAt, fxAt, actorAt, follow, PANS, _send: (o) => broadcast(o), _leaderScn: (s, p) => leaderScn(s, p), get playing() { return cur ? { id: cur.def.id, i: cur.i, watch: cur.watch } : null; } };
 })();
 if (typeof module !== "undefined") module.exports = SCENES;

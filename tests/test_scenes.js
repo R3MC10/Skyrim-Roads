@@ -62,6 +62,19 @@ ok(SC.follow({ id: "nc_demo", seq: 4 }, { id: "nc_demo", i: 3, seq: 4 }).act ===
 ok(SC.follow({ id: "nc_demo", seq: 4 }, { id: "nc_demo", i: 3, seq: 5, end: true }).act === "end", "the leader ending it ends it for members");
 ok(SC.follow(null, { id: "nc_demo", seq: 5, end: true }).act === "none", "an ended scene isn't started late");
 
+// ---- party sync rides on the leader's player card (PARTY.cardBits), members read it from the cards
+global.PARTY = { cardBits: () => ({ hp: 1 }) };
+const lead = { id: "L" }, mem = { id: "M" }, P = { id: "p1", leader: "L", members: [{ id: "L" }, { id: "M" }] };
+let me = lead; const cards = [];
+SC.mount({ S: () => me, party: () => P, others: () => cards });
+ok(!PARTY.cardBits(lead, P).scn, "no scene on the card while nothing plays");
+SC._send({ id: "nc_demo", i: 2 });
+const card = { id: "L", ...PARTY.cardBits(lead, P) };
+ok(card.scn && card.scn.id === "nc_demo" && card.scn.i === 2 && card.hp === 1, "the leader's card carries the shot (and keeps its other bits)");
+ok(!PARTY.cardBits(mem, P).scn, "a member's card never carries one");
+cards.push(card); me = mem;
+ok(SC._leaderScn(mem, P).i === 2, "a member reads the leader's shot from the cards");
+
 // ---- define checks
 let threw = false; try { SC.define({ id: "x" }); } catch { threw = true; }
 ok(threw, "a scene needs shots");
