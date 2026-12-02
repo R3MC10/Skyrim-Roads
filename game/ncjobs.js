@@ -80,7 +80,9 @@ const NCJOBS = (() => {
   const chiefOf = (r) => DT.CHIEFS[Math.floor(r() * DT.CHIEFS.length)];
   const fill = (x, j) => {
     const chief = j.nc && j.nc.chief ? (lang() === "pl" ? DT.CHIEFS_PL[j.nc.chief] || j.nc.chief : j.nc.chief) : "";
-    return L(x).replace(/\{place\}/g, placeName(j.target || "")).replace(/\{town\}/g, placeName(j.town || "")).replace(/\{chief\}/g, chief).replace(/\{hold\}/g, j.nc ? j.nc.hold || "" : "");
+    // [nc-pl] a place after a Polish preposition takes its case: "do Samotni", "w Białej Grani"
+    const pc = (src, key, nmv) => src.replace(new RegExp("([^{]*?)\\{" + key + "\\}", "g"), (m, before) => before + (lang() === "pl" && typeof I18N !== "undefined" && I18N.placeCase ? I18N.placeCase(nmv, before) : nmv));
+    return pc(pc(L(x), "place", placeName(j.target || "")), "town", placeName(j.town || "")).replace(/\{chief\}/g, chief).replace(/\{hold\}/g, j.nc ? j.nc.hold || "" : "");
   };
 
   // ================================================================ repetition guard

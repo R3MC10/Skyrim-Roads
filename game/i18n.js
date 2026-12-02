@@ -517,5 +517,5 @@ const I18N = (() => {
   });
 
   if (typeof window !== "undefined" && typeof document !== "undefined") start();
-  return { lang, tr, t, add, settingRow, pref: setPref, PL, SKILLS, story, plural, setSex, sex, name, names, NAMES, fin, canvas: cvText, _mut: onMut, pats, cases, CASES };
+  return { lang, tr, t, add, settingRow, pref: setPref, PL, SKILLS, story, plural, setSex, sex, name, names, NAMES, fin, canvas: cvText, _mut: onMut, pats, cases, CASES, placeCase };
 })();
