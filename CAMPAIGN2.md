@@ -301,3 +301,295 @@ Keep as is. One change in Act II: Torvar's role (he's Vigil) recolours his intro
 - The **leader talks** in dialogues; others watch, can react with emotes.
 - Bosses scale with party size (existing scaling + boss phases gain one extra mechanic at 4+ players).
 - **Many Embers.** Hjarta split her last spark more than once: every player character is an Ember. In co-op, when the party reaches the midpoint together, Hjarta speaks to all of them at once ("So many of you found each other. Good."). This is the only line that changes between solo and co-op.
+
+---
+
+## 7. Companions (19)
+
+Survey: many, each unique; personal sagas (family, revenge, love, redemption); unique ability/gear unlocked; met in quests, hidden in the world, rescued/won over, some rivals first; **one at a time**; current follower systems (gear, levels, archetype perks, knocked down never killed, errands, backpacks); banter; in co-op each player brings one and **companions talk to each other across players**.
+
+Rules for every companion:
+- 1 recruitment quest + a **saga** of 3–5 quests spread over the campaign (unlocked by story act or companion level).
+- **Banter:** 40+ travel lines, 10+ reactions to places, 6+ lines about each other companion (for co-op talk), 5+ jokes. Humour lives here.
+- **Interjections:** they chime in during main-story dialogues (1–3 per act).
+- **Saga reward:** a unique ability (fight action or passive) and a **keepsake** (a trinket, §13.3).
+- **Never forgets you** at the ending (§6.5).
+
+### 7.1 Roster
+| # | Name | Who / look | Personality & humour | Saga (theme) | Recruited | Unlocks |
+|---|---|---|---|---|---|---|
+| 1 | **Brenna Oakhollow** | Nord Gate Warden, 40s, burn-scarred hands, axe and lantern | Stubborn, dry, counts gates closed out loud; jokes about her terrible cooking | *Redemption* — she let a gate stay open years ago to save her son; the village behind it was lost | Act I step 1 (story) | **Lantern Stand** (allies can't be surprised; reveals Smilers) · keepsake *Brenna's Lantern* |
+| 2 | **Torvar Ashring** | the intro's prisoner; Nord, broad, one ear notched | Loyal, guilty, bad liar; laughs too loud at his own jokes | *Family* — his order (the Vigil) is his family; leaving it costs him his father | Act III step 1 (story; was your intro guide) | **Vigil's Stand** (blocks the next killing blow on you) · keepsake *Broken Vigil Ring* |
+| 3 | **Ysolde Varn** | Breton court wizard of Whiterun, ink-stained, too many rings | Brilliant, rude, curious about everything Hollow; keeps notes on *you* | *Love* — she's writing letters to someone who forgot her (a Smiler took his face) | Act I step 3 (quest) | **Hollow Lens** (shows one hidden enemy intent per turn) · keepsake *Notebook of Gates* |
+| 4 | **Grima Thrice-Bitten** | Orc monster hunter, missing two fingers, wears trophies | Blunt, cheerful, loves big monsters, hates small talk | *Revenge* — hunting the named troll that killed her mentor | Lodge contract chain (quest) | **Hunter's Mark** (+damage to named monsters) · keepsake *Mentor's Tooth* |
+| 5 | **Nilsa Two-Coins** | Imperial ex-Tallyman's clerk who escaped the Counting House | Nervous, funny, counts everything, apologises to doors | *Redemption* — she wrote the debts of whole villages and wants to burn her ledger | rescued from Morrowane's gate (Act II side) | **Audit** (steals one enemy buff) · keepsake *Burned Ledger Page* |
+| 6 | **Hrolf of the Barrow** | a **draugr who remembers**: speaks slowly, ancient armour, blue-glowing eyes | Courtly, old-fashioned, horrified by modern food | *Family* — searching for his wife's grave 3,000 years late | hidden in a barrow in Eastmarch (explore) | **Grave-Cold** (immune to frost, freezes attackers) · keepsake *Wedding Torc* |
+| 7 | **Saska Whitepaw** | Khajiit caravan rider, gold teeth, ten bracelets | Charming liar, sings, terrible at cards, too honest when drunk | *Love* — her fiancé sold her caravan to Kaelhurn's people | rival first: she robs you in Act I, then needs your help (rival→friend) | **Quick Paws** (acts twice in the first turn) · keepsake *Pawn Ticket* |
+| 8 | **Old Gunnhild** | Nord grandmother, 70s, cane, the sharpest tongue in the Pale | Blunt and hilarious; insults bandits into retreating | *Family* — she's the only one who remembers her village (all others' memories eaten) | Dawnstar side quest (quest) | **Scold** (taunt: foes target her, she takes half damage) · keepsake *Gunnhild's Knitting Needles* |
+| 9 | **Kaskar** | a **troll** raised by a hermit, wears a cooking pot as a helmet | Says ten words, means all of them; loves cheese | *Family* — returns to his troll tribe to stop them farming memories (Act II tie) | won over: you spare him in the Pale (Act II) | **Troll Hug** (grapple, heals self) · keepsake *The Pot* |
+| 10 | **Veyla of the Deep** | **Falmer** seer who never forgot Hjarta | Calm, eerie, very literal; finds surface people hilarious | *Revenge* — against the Dwemer debt that blinded her people | Deepvault (Act III, story-adjacent) | **Echo Sight** (sees through Hush/silence) · keepsake *Warm Stone* |
+| 11 | **Arnbjorn the Ashborn** | Nord blacksmith from a town eaten by the Ashfold, ash in his beard | Gentle giant, grief-stricken, puns about metal | *Redemption* — he forged the lock the Vigil used on a gate | Ashfold rim refugee camp (quest) | **Field Repairs** (restores gear charges, +armour) · keepsake *Last Horseshoe* |
+| 12 | **Lady Elspeth Coldharbour** | Breton noble duelist in a mask she never removes | Elegant, vain, secretly kind; duels for sport | *Love/identity* — she was a Smiler's copy who chose to stay human | rival first: duels you at Solitude's Bard College; then reveals her secret | **Riposte** (counter the next melee hit) · keepsake *Spare Mask* |
+| 13 | **Torbjorn Half-Mad** | Imperial scholar who's been in a gate for 20 years, still in 20-year-old fashion | Talks to himself, brilliant, terrified of doors | *Family* — his daughter is grown and doesn't know him | rescued inside a Masquerade gate (Act I side) | **Door Sense** (unlocks one locked thing per dungeon, finds secret rooms) · keepsake *Daughter's Drawing* |
+| 14 | **Sela Brightwater** | Redguard sailor, Far-North expert, tattooed charts on her arms | Swaggering, generous, sings shanties badly | *Revenge* — Ithrael froze her ship and crew mid-sinking | Act V (story, ship to the Far-North) | **Sea Legs** (ignores slow/freeze) · keepsake *Frozen Compass* |
+| 15 | **Mirri Underhill** | Bosmer child-sized hedge-mage (adult, very short, very angry about it) | Sarcastic, fierce, pet spider named Duchess | *Family* — looking for her missing brother in the Lost Valley | Vaalheim (Act IV) | **Duchess** (summons spider ally for 3 turns) · keepsake *Duchess's Silk* |
+| 16 | **Brother Ottar** | Nord ex-priest of Arkay, defrocked for asking about the scratched murals | Kind, earnest, terrible at lying, bakes bread | *Redemption* — he burned books for the Vigil as a boy | Riften temple, after Act II (quest) | **Last Rites** (revives knocked-down ally at 40%) · keepsake *Chiselled Shard* |
+| 17 | **Hessa the Unpaid** | Argonian mercenary who never gets paid; works anyway | Deadpan, practical, keeps a list of who owes her | *Revenge* → *redemption* — hunting the Tallyman who took her name | won over: competing bounty in Act II (rival→friend) | **Collect** (+gold from fights, steals one item from a foe) · keepsake *Hessa's List* |
+| 18 | **Ingrid Snow-in-Summer** | Nord girl-turned-woman from Vaalheim, the first in centuries to leave it | Wide-eyed, brave, everything surprises her (chickens, bards, money) | *Love* — her betrothed is still in the valley; she wants to see the world first | Vaalheim (Act IV) | **Hearthsong** (party heals each turn while she stands) · keepsake *Valley Flower* |
+| 19 | **The Unnamed** | a **Blank** that found a name (yours, misspelled) — faceless, silent, writes in the dirt | Silent, oddly funny (writes one-word jokes), protective | *Identity* — it wants a real name before Nhal unwrites it | hidden: follow chalk marks across the Ashfold rim (explore, Act V+) | **Blank Step** (untargetable for a turn) · keepsake *A Chalk Stub* |
+
+### 7.2 Co-op companion talk
+- When two or more players bring companions, the companions get **pair lines** (`banter.pairs[A][B]`) — e.g. Gunnhild scolds Torbjorn's fashion; Kaskar offers Duchess cheese; Hrolf and Torvar argue about which century made better mead.
+- Pair lines fire on the road, at camps (inns) and after fights; max one per 10 min per pair.
+- Rivals among companions exist (Nilsa vs Hessa; Brenna vs Torvar until Act IV).
+
+---
+
+## 8. Factions (join all, like Skyrim)
+
+Survey: Skyrim's guilds kept but rewritten to fit our story + new original factions that fit game and lore; companions and factions stay separate (no faction companions).
+
+### 8.1 Rewritten Skyrim guilds
+| Guild | New story spine (8–10 quests each) | Ties to the campaign | Faction token (trinket) |
+|---|---|---|---|
+| **The Companions** (Jorrvaskr) | The Circle's beast-blood is a gift from a *Hollow hound* centuries ago; the Hound Prince's pack comes to collect it. | Vaskareth's Laughing Hounds | *Shield-Sibling's Bracer* — +armour per ally standing |
+| **The College of Winterhold** | The College's founding library holds blank books that refill at night: an Unwritten leak. Seal it, and learn spell-crafting's lost school, *Hearth-weaving*. | Nhal; Ember powers | *Arch-Mage's Seal* — first spell each fight costs 0 |
+| **The Thieves Guild** (Riften) | Kaelhurn's agents are buying up the Ratway; the Guild must steal back Riften itself, one deed at a time. | Kaelhurn; gold economy | *Nightingale Feather* — first hit from stealth guaranteed crit |
+| **The Dark Brotherhood** | A contract on a *Smiler*: who do you kill when the target wears a hundred faces? The Night Mother whispers names that aren't hers. | Vaskareth | *Shrouded Thread* — kills restore a turn's action points |
+| **The Bards College** | The Song of the North (existing player verses) is being *unsung* by Nhal; the College becomes the keeper of Remembering songs (Act IV system). | Remembering | *Lute-Pick of Olaf* — songs buff the party for 3 turns |
+
+### 8.2 New factions
+| Faction | What they do | Where | Joinable | Story tie | Token |
+|---|---|---|---|---|---|
+| **The Gate Wardens** | Close gates, hunt Hollowborn; rank by gates closed | Fort Greymoor (rebuilt) | Act I | main story base in Act I; server gate events (§12.1) | *Warden's Brand* — +damage vs Hollowborn, gates show on compass |
+| **The Monster Hunters' Lodge** | Contracts on named monsters (§11.4); trophies; bestiary | the Lodge at Kynesgrove | anytime | monster-family arcs | *Lodge Fang* — reveals weak points of named monsters |
+| **The Lantern Road** (cartographers & explorers) | Map the unmapped; viewpoints, lost places, new regions first | Dragon Bridge waystation | anytime | wow reveals, Deepvault and Far-North routes | *Cartographer's Loupe* — secret places show on map nearby |
+| **The Hearthkeepers** | Hjarta's revived faith: relight hearths, restore murals, tell tales | Vaalheim + shrines everywhere | **after the midpoint** | the Remembering (Act IV) | *Hearth Coal* — heals the party a little each turn out of combat; +1 Remembered stack in the finale |
+| **The Ash Vigil (reformed)** | What's left of the Vigil after Act V: guarding the forgotten that *should* stay forgotten (real horrors) | hidden cloister at Shearpoint | **after Act V** | epilogue/endgame | *Grey Ring* — immunity to Hush/silence |
+| **The League & the Accord** | Not guilds: reputation tracks with jobs and a few quests each | capitals | anytime | the conflict (§5) | *Banner Pin* — cheaper prices in that side's holds |
+
+Ranks: each faction has 5 ranks with a title, a perk-like bonus (real effect, `perkfx.js`), and the token at rank 3.
+
+---
+
+## 9. Regions
+
+### 9.1 The nine holds (Skyrim map, our themes)
+| Hold | Mood now | Prince pressure | Monster-family arc (§10.4) | New places |
+|---|---|---|---|---|
+| Whiterun | refugees, politics, first gates | Vaskareth | Giants (*The Last Herd*) | Whiterun refugee camp, Fort Greymoor (Wardens) |
+| Falkreath | graves dug up, fog | Vaskareth | Werewolves (*Moon Debts*) | the Unquiet Cemetery |
+| The Reach | rot in silver mines | Ourgrim | Hagravens & Forsworn (*Briar and Bone*) | the Gnawed Mine |
+| Haafingar | the Moot's capital, spies | Vaskareth | Humans (*The Masked Court*) | Solitude's Hollow Embassy (yes, an embassy) |
+| Hjaalmarch | the swing hold, marsh lights | Morrowane | Vampires (*Thirst Ledger*) | the Counting Table road |
+| The Pale | gold rain, memory jars | Kaelhurn, Nhal (hints) | Trolls (*Kaskar's Kin*) | the Jar Caves |
+| Winterhold | the College's blank books | Nhal | Undead (*The Library Dead*) | the Drowned Stacks |
+| Eastmarch | hot springs boiling over | Kaelhurn | Draugr (*Hrolf's Wedding*) | the Gilded Steam |
+| The Rift | burned archives, Ratway sold | Kaelhurn, the Vigil | Falmer & Dwemer (*The Vault Debt*, links Deepvault) | the Vigil's Ash Archive |
+
+### 9.2 Four new regions
+| Region | Opens | How you get there | Wow reveal | Feel | Map |
+|---|---|---|---|---|---|
+| **The Deepvault** | Act III (story), explorable after | the Vigil's stair under the Rift; later lifts from Markarth and Alftand | a cavern bigger than a hold; rivers of light; a Falmer city on a giant mushroom | glowing, vast, ancient | its own map layer (underground), entered from map points |
+| **Vaalheim, the Lost Valley** | Act IV | a hidden pass behind the Throat of the World (found by Lantern Road or story) | green summer valley inside winter; a village of hearths | warm, rural, safe-feeling, secrets under it | new map area cut into the mountains |
+| **The Far-North** (ice islands + the Stilled Sea) | Act V (story), explorable after | ship from Dawnstar or Winterhold | waves frozen into glass mountains; ships hanging mid-sink | silent, beautiful, deadly | new map extension north of the coast |
+| **The Ashfold** | rim from Act I (camps), deep from Act VI | walk south-east from Whiterun's plains (border moves) | half-erased towns; doors with no houses; the white library horizon | eerie, wrong, grey | a growing overlay on Skyrim's map; border moves daily after Act V |
+
+---
+
+## 10. Side quests
+
+### 10.1 Rules (every writer follows these)
+1. **One surprise minimum** (twist, reveal, odd turn, reversal).
+2. **No fetch quests.** If something must be carried, the carrying is the story (it talks, it's stolen, it's alive…).
+3. **Three ways in** where possible: talk (Speech or another skill check), sneak, fight.
+4. **Rewards that matter:** an item with a story, a trinket, a companion, a place, a perk-like boon, a recipe, a new job rank. Gold only as a side.
+5. **Sequels:** about 1 in 3 quests has a later return (marked ↺): the NPC comes back days later with the next chapter, or the world changed because of what you did.
+6. **Short to read:** dialogue lines ≤ 2 sentences each; no walls of text.
+7. **EN + PL written natively** (not machine translated).
+8. **Fake players never appear** in quests.
+9. **Co-op aware:** leader talks; objectives count for all; rewards for each.
+
+### 10.2 Regional themes
+| Region | Theme for its side quests |
+|---|---|
+| Whiterun | refugees, faces, the price of kindness |
+| Falkreath | the dead and what they leave behind |
+| The Reach | hunger, old grudges, stone |
+| Haafingar | politics, masks, ambition |
+| Hjaalmarch | bargains, lights in the marsh |
+| The Pale | greed, cold, memory |
+| Winterhold | knowledge and what it costs |
+| Eastmarch | heat, war veterans, the old ways |
+| The Rift | secrets, the Vigil, thieves |
+| Deepvault | the forgotten below |
+| Vaalheim | the ones who kept the fire |
+| Far-North | stopped moments |
+| Ashfold | erased things |
+
+### 10.3 The first 120 side quests
+Columns: **Title — Hook → Surprise → Ending / reward ↺ sequel.**
+
+#### Whiterun (10)
+1. **The Widow's Ring** — a widow in Riverwood finds a ring she doesn't remember → she was married to a Smiler, and loved him → let her keep the memory or tell the truth (both end in a keepsake recipe) ↺ the Smiler returns, wanting to stay.
+2. **Two Sons** — the innkeeper's son is back from a gate → he's happier than he ever was; the real son wants to go *back* → help him decide; reward: *Masquerade Shoes* ↺ a letter from inside a gate.
+3. **The Honest Guard** — a Whiterun guard refuses bribes → he can't lie because a Tallyman took his ability → win it back; reward: guard discount + Speech perk book.
+4. **Camp Bread** — refugee bakery out of flour → the flour thief is a starving Gnawhound pup → adopt it (pet) or return it to the wild.
+5. **The Giant's Visitor** — a giant brings a mammoth to Whiterun's gate and sits down → it's waiting for the farmer who saved it as a calf, who now has dementia → reunite them; reward: mammoth-hair cloak.
+6. **League Votes** — count votes at a Moot meeting → one voter is dead and still voting → expose a necromancer clerk; reward: reputation with both sides.
+7. **The Statue That Moved** — Talos statue turned overnight → a child turned it to face her father's grave → reward: blessing; ↺ child becomes a Warden recruit.
+8. **Battle-Born Wedding** — feuding clans' wedding → everyone suspects the bride is a Smiler; it's the *groom's mother* → stop the wedding or save it; reward: family heirloom sword.
+9. **Fort Greymoor's Ghost** — Wardens' fort haunted → the ghost is a Warden who's still on duty, keeping a gate closed by standing on it → relieve him; reward: *Watchman's Shield* ↺ his gate opens later as an event.
+10. **The Hay Maze** — a farmer builds a maze to sell tickets → something lives in the middle and likes it → let it stay (it guards the farm forever).
+
+#### Falkreath (8)
+11. **Dig Them Back** — graves dug up → the faces were taken *to be remembered* by a grieving mask-maker → reward: Lantern Road favour.
+12. **The Undertaker's Debt** — the undertaker owes Morrowane a coffin → the coffin is for himself, today → help him live; reward: *Gravedigger's Spade* (unique, digs treasure faster).
+13. **Wolf at the Door** — a wolf knocks at a door every night → it's a cursed husband who forgot he's a wolf → werewolf cure or a collar of control.
+14. **Hunter's Last Arrow** — an old hunter wants one last hunt → the prey is the hunter's own ghost from the future → reward: *Last Arrow* (unique bow ammo).
+15. **The Lake of Lanterns** — lanterns float on the lake each night → they're messages from drowned people → deliver one: reward: a drowned man's map ↺ treasure.
+16. **Ten Graves, Nine Bodies** — a funeral with an extra grave → it's for the player (Smilers dug it) → fight at your own funeral; reward: *Funeral Shroud* (hide in fights).
+17. **The Silent Mill** — a mill turns with no water → a Blank turns it → first named Blank encounter; reward: *Silent Grindstone* (sharpen gear without noise).
+18. **Mother Moon** — a werewolf pack offers a truce → the alpha is pregnant and wants safety → bring them to the Companions or the Lodge.
+
+#### The Reach (8)
+19. **Silver Hunger** — miners eat ore dust → Ourgrim's rot → cure the mine, or the miners keep eating and find gems in it (comic); reward: rot-resistant ring.
+20. **Briar Bargain** — a Forsworn Briarheart wants his heart back → it's in a jar on Ourgrim's banquet table → reward: *Briarheart Cuirass*.
+21. **The Stone That Weeps** — a weeping rock → a giant's tear-stone with a memory inside → watch it (lore) ; reward: giant's favour.
+22. **Prison Sisters** — hagraven sisters in Cidhna Mine → the matron wants them out (Act II tie) → free them or not (both lead on) ↺ sisters run a shop.
+23. **The Taxed Dead** — Markarth taxes the dead → the dead start paying → expose the steward; reward: *Steward's Seal*.
+24. **The Dwemer Doorbell** — a Dwemer door rings → someone is waiting inside a sealed vault for 3,000 years: an automaton butler → hire him for your house.
+25. **Goat Oracle** — a goat predicts deaths → it's always right, and next is you → avoid it; reward: the goat follows you (pet, 1% dodge).
+26. **The Last Feast** — a noble's feast where food never ends → Ourgrim's Glutton host → reward: *Ever-Bread* recipe.
+
+#### Haafingar (8)
+27. **The Hollow Embassy** — Solitude allows a Hollow "embassy" → the ambassador is honest, and terrified of the other Princes → protect or expose; reward: Hollow lore + contact.
+28. **Masked Court** — a masked ball → three guests are Smilers, one is the host → find them with skill checks; reward: *Domino Mask* (Speech).
+29. **The Pirate Moot** — pirates want a seat at the Moot → they're the only ones who've seen the Far-North → reward: early Far-North map ↺ ship for Act V side.
+30. **Bard Duel** — a bard challenges you to a song-off → loser forgets the song forever → win or lose with grace; reward: song for the Remembering.
+31. **Wolfskull Again** — lights at Wolfskull Cave → necromancers raising *forgotten* soldiers to give them names → help them; reward: *Named Banner*.
+32. **The Blue Palace Cat** — the High Queen's cat is lost → the cat is in a gate, and is now a Prince's favourite → reward: a cat that sees Smilers.
+33. **Executioner's Day Off** — the executioner refuses to work → the condemned is innocent and he knows it → prove it; reward: *Headsman's Axe*.
+34. **The Lighthouse Keeper's Wife** — she rows out every night → to a frozen moment (Ithrael) where her husband is still alive → help her let go ↺ Act V callback.
+
+#### Hjaalmarch (8)
+35. **Marsh Lights** — lights lure travellers → they're Tallymen collecting debts from the drowned → reward: debt forgiven for a town.
+36. **The Swing Vote** — Morthal's council (Act II tie) → one councillor is a Smiler of the jarl's *dead* husband → reward: Morthal's thane title.
+37. **Thirst Ledger** — vampires keep a ledger of blood owed → a vampire wants out of his debt → help him; reward: vampire hunter tools or a vampire ally.
+38. **Bog Wedding** — a spriggan wants to marry a farmer → the farmer says yes → officiate; reward: farm grows forever (gathering bonus).
+39. **The Drowned Choir** — singing under the marsh → a sunken temple of Hjarta (pre-midpoint: "a sunken shrine to someone") → reward: mural (restorable later).
+40. **The Ferryman's Fee** — the ferry wants a memory as payment → the ferryman is Morrowane's clerk → refuse/pay; reward: *Ferry Coin* trinket-lite.
+41. **Twelve Bridges** — a troll under each bridge → they're all the same troll, very busy → help him retire; reward: bridge toll income.
+42. **The Lantern Boy** — a boy with a lantern finds lost people → he's been dead 50 years → help him finish his last walk; reward: *Boy's Lantern* (light radius).
+
+#### The Pale (10)
+43. **Gold Rain** — gold falls from the sky → it burns those who keep it → expose Kaelhurn's Assayer; reward: *Fireproof Purse*.
+44. **Memory Jars** — trolls stack jars (Act II tie) → the jars hold a village's memories → return them; ↺ villagers remember you.
+45. **Dawnstar Nightmares** — everyone dreams the same dream → the dream is a map of a gate → close it; reward: dream-sight potion recipe.
+46. **Gunnhild's Village** — Old Gunnhild (companion recruit) → her whole village forgot her → reward: companion.
+47. **The Icebreaker** — a ship stuck in the ice since winter → the crew aged 40 years in a week (Ithrael) → reward: ship lead for Far-North.
+48. **The Snow Bear Census** — count snow bears for a scholar → the bears are counting *you* → reward: bear ally summon scroll.
+49. **Frostmere's Price** — the lake demands a sacrifice → it means a song, not a life → reward: *Frostmere Lute*.
+50. **The Miner Who Won't Leave** — a miner lives in the mine → he found a Coin-Wyrm egg → hatch it or destroy it (pet with gold-eating habit).
+51. **Hrothmund's Grudge** — a draugr king wants an apology from a family 900 years later → the family's youngest gives it → reward: *Royal Draugr Cloak*.
+52. **The Whiteout Inn** — an inn appears only in blizzards → the innkeeper is Ithrael's lost servant → reward: room that freezes time (rested bonus 2×).
+
+#### Winterhold (8)
+53. **Blank Books** — College books go blank → readers forget their own names → reward: College rank + *Bookmark of Recall* (trinket).
+54. **The Drowned Stacks** — half the old city's library in the sea → swim-dive puzzle → reward: lost spell tome.
+55. **The Apprentice Who Wasn't** — an apprentice nobody hired → a Smiler who wants to learn magic for real → teach him or expel him ↺ he becomes a good mage.
+56. **Enthir's Bad Investment** — a merchant mage invested in Kaelhurn's gold → help him out; reward: discount at the College.
+57. **The Frozen Lecture** — a lecture stopped mid-sentence 30 years ago (Ithrael) → finish the sentence → reward: a perk point.
+58. **The Arch-Mage's Snoring** — the Arch-Mage snores spells → literally → fix it; reward: *Pillow of Peaceful Sleep* (comic item, +rested).
+59. **Ice Wraith Valentine** — an ice wraith loves a student → reward: frost resist cloak.
+60. **Shalidor's Index** — a lost index to every book → it lists one book that doesn't exist: *The Hearth Before the Nine* (post-midpoint payoff) → reward: lore.
+
+#### Eastmarch (10)
+61. **Hrolf's Wedding** — a draugr seeks his wife's grave (companion recruit) → reward: companion.
+62. **The Boiling Springs** — springs boil over → Kaelhurn's Gilded Steam → close the vent; reward: hot-spring house upgrade.
+63. **Veterans' Table** — old soldiers in Windhelm argue about forgotten battles → one battle never happened (Smiler memories) → reward: *Veteran's Medal*.
+64. **Gray Quarter Lanterns** — Dunmer lanterns go out → someone is stealing warmth → reward: Dunmer ash-recipe.
+65. **The Ice Fisher's Catch** — catches a talking fish → it's a cursed prince (not ours, just a man) → reward: fishing rod of luck.
+66. **Snow-Hammer** — the smith wants the perfect hammer → the iron is from a fallen star → reward: masterwork recipe.
+67. **Kynesgrove Lodge** — the Monster Hunters' Lodge opens (faction intro) → reward: first contract.
+68. **The Stormcloak's Widow** — her husband died for a cause nobody remembers → help her remember why; reward: her husband's axe.
+69. **Mzinchaleft Choir** — Dwemer pipes play music → they play a song of Hjarta (lore seed, scraped) → reward: Dwemer instrument.
+70. **The Lost Mammoth** — a mammoth walks into Windhelm and won't leave → it's hiding from a Gnawhound pack → reward: mammoth calf (mount-ish pet).
+
+#### The Rift (10)
+71. **Ashes in the Ratway** — Vigil burns books in the sewers (Act II tie) → reward: Thieves Guild favour.
+72. **Honey and Hunger** — the meadery's bees eat honey and die → Ourgrim's rot → reward: *Black-Briar Reserve* (strong buff drink).
+73. **The Orphan Who Remembers** — an orphan remembers everyone's forgotten birthdays → she's a *Hearthkeeper* descendant (post-midpoint payoff) → reward: ↺ she runs the Hearthkeeper shrine.
+74. **Riften's Two Jarls** — two jarls claim the throne → one is a Smiler; both are horrible → choose who stays; reward: Riften house.
+75. **Fog over Lake Honrich** — fog that speaks → it's a dead fisherman's last weather report → reward: weather-sense perk.
+76. **The Last Tallyman** — Hessa's quarry (companion recruit) → reward: companion.
+77. **The Ash Archive** — the Vigil's secret archive → it holds every erased thing *except* one name (seed) → reward: lore + key.
+78. **Lockpicker's Lament** — a lock no one can pick → it's a lock that only opens for someone with no past (you) → reward: what's inside: *Keyless Key* (unique lockpick).
+79. **Shor's Stone Spiders** — giant spiders in a mine → they're weaving a map of the Deepvault → reward: early Deepvault route.
+80. **Mercer's Mirror** — an old Guildmaster's mirror shows thieves' futures → it lies → break it; reward: mirror shard trinket-lite.
+
+#### The Deepvault (8)
+81. **Mushroom Kings** — a Falmer kingdom on a giant mushroom → the king is a child → reward: Falmer trade.
+82. **The Dwemer Ledger** (story-adjacent) → reward: debt clue.
+83. **Light Rivers** — rivers of light → they're memories flowing down from the surface → walk upstream to a lost memory → reward: Ember insight.
+84. **Chaurus Shepherd** — a Falmer herds chaurus like sheep → a wolf among them is a Hush Hound → reward: chaurus-silk armour.
+85. **The Lift Operator** — a Dwemer lift with a living operator (an old Nord stuck since 4E) → he's charging fares → reward: lift network.
+86. **Echo Hall** — an echo answers questions → it only answers the question you didn't ask → puzzle; reward: *Echo Ring*.
+87. **The Blind Painter** — Veyla's people paint without sight → their murals are the clearest pictures of Hjarta (post-midpoint) → reward: mural set.
+88. **Under-Moon** — a fake moon in the cavern ceiling → a Dwemer machine about to fall → stop it; reward: *Under-Moon Pendant*.
+
+#### Vaalheim (7)
+89. **First Snow in Summer** — snow falls in the valley for the first time → Nhal found it → defend; reward: valley trust.
+90. **Mirri's Brother** — (companion recruit) → reward: companion.
+91. **The Hearth Wedding** — first wedding in Hjarta's rite in 1,200 years → you're the witness; reward: *Hearthbound Ring*.
+92. **Sheep of Gold** — the valley's sheep have golden fleece → Kaelhurn wants them → reward: golden wool (crafting).
+93. **The Valley That Doesn't Exist** — maps don't show it → a cartographer tries to sell the location → stop or let him; reward: Lantern Road rank.
+94. **Grandmother Story** — the oldest woman knows the Long Dark story by heart → listen (lore) → reward: Tale + blessing.
+95. **The Leaving Feast** — Ingrid wants to leave (companion recruit) → reward: companion.
+
+#### The Far-North (8)
+96. **Frozen Crew** — Sela's ship (companion recruit) → reward: companion.
+97. **The Glass Wave** — climb a frozen wave → at the top, a frozen dragon mid-fall (endgame seed) → wow; reward: viewpoint + dragon lore.
+98. **Seal-Folk** — a village of hunters who speak only in songs → reward: song for the Remembering.
+99. **The Unmelting Candle** — a candle frozen mid-flame → light it again (fire puzzle) → reward: *Unmelting Candle* (trinket-lite).
+100. **The Whale Graveyard** — whale bones the size of towns → a hagraven lives in a skull → reward: whalebone set piece.
+101. **Captain Never-Late** — a captain who froze himself to wait for his love → she arrives (Act V later) ↺.
+102. **Moment Thieves** — tricksters rewind your actions → catch them in a mirror maze; reward: *Moment Glass*.
+103. **The Ice Library** — Nhal's books leak here as icicles of text → reward: lore.
+
+#### The Ashfold (7)
+104. **The Door Without a House** — a door stands alone → behind it, the house that was erased, and its family having dinner → help them be remembered; reward: house map.
+105. **Chalk Marks** — chalk marks across the rim (The Unnamed, companion recruit) → reward: companion.
+106. **The Town With No Name** — a town forgets its name → find it in a child's drawing → reward: the town's gratitude, a home.
+107. **Sounds That Stop** — words stop mid-sentence → a bard tries to finish a song before it's eaten → reward: song.
+108. **Arnbjorn's Lock** — (companion recruit) → reward: companion.
+109. **The Last Signpost** — the only signpost left points everywhere → it's a Lantern Road ghost → reward: fast-travel stone.
+110. **Ash Pilgrims** — a cult walks into the Ashfold to be forgotten on purpose → stop them or walk with them (talk check) → reward: cult's relics.
+
+#### Anywhere / roaming (10)
+111. **The Lost Courier** — a courier with your name on a letter, 300 years old → it's from a previous Ember (post-midpoint payoff) ↺.
+112. **Dinner with a Smiler** — a Smiler invites you to dinner, as you → reward: *Your Own Face* (disguise item).
+113. **The Toll Troll's Union** — bridge trolls unionise → mediate; reward: free bridges forever (comic).
+114. **A Bard Writes About You** — a bard writes a terrible song about your deeds → it becomes a hit → reward: fame (prices), fake players hum it in chat (allowed: humour, not story).
+115. **The Coin That Comes Back** — a coin returns to your purse no matter what → it's Morrowane's tracker → get rid of it; reward: *Lucky Coin*.
+116. **Horse Thief** — your horse is stolen → by a child who needs to reach her mother → reward: horse returns with a foal.
+117. **The Long Fishing Line** — a fishing line from the sky → someone fishing from the Hollow → reward: Hollow fish (alchemy).
+118. **Mapmaker's Last Map** — finish a dead mapmaker's map → the last place on it doesn't exist yet: it appears when you arrive (wow) → reward: secret place.
+119. **The Lie Market** — a market where you pay with lies → Vaskareth's stall → reward: *Liar's Tongue* (Speech).
+120. **Ten Thousand Steps** — a pilgrim walks to High Hrothgar on her knees → she's walking for someone who forgot her → reward: blessing ↺ the someone remembers.
+
+(More, up to 300+, are added per update. Quest ids: `sq:<region>:<slug>`.)
+
+### 10.4 Monster-family arcs (optional big arcs, 5–7 quests each)
+| Arc | Family | Spine | Reward |
+|---|---|---|---|
+| *The Last Herd* | giants & mammoths | the last giant herds walk toward the Ashfold to die; why? | Giant-Friend (no giant aggro) + *Herdstone* trinket |
+| *Briar and Bone* | hagravens & Forsworn | the matron and Ourgrim | *Hagraven Talon* trinket |
+| *Moon Debts* | werewolves | Morrowane owns the moon-curse | cure or *Moon-Bound* power |
+| *Thirst Ledger* | vampires | a vampire court in debt | *Sanguine Quill* |
+| *Kaskar's Kin* | trolls | memory-farming trolls | companion saga |
+| *The Vault Debt* | Falmer & Dwemer | the Dwemer's debt to Morrowane | *Dwemer Debt-Gear* set |
+| *Hrolf's Wedding* | draugr | a 3,000-year love | companion saga |
+| *The Masked Court* | humans | Smilers in the Moot | *Domino Mask* set |
+| *The Library Dead* | undead | the dead who want to stay remembered | necromancy rework perk |
+| *Hollow Hounds* | demons | a prince's pack hunts a faction | *Hound-Leash* trinket |
