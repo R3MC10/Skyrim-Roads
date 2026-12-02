@@ -36,7 +36,11 @@ const server = http.createServer((req, res) => {
         const loc = `if(!/[?&]locscene/.test(location.search)){const g=Storage.prototype.getItem;Storage.prototype.getItem=function(k){const v=g.call(this,k);return v==null&&/^ux_locmode_/.test(k)?"list":v};}`;
         // …and plays the touch mini-games (the tests press their keys/taps), unless a test asks for Auto/PC with ?mgauto.
         const mg = `if(!/[?&]mgauto/.test(location.search)){const p=JSON.parse(localStorage.getItem("rotn_prefs")||"{}");if(!p.tbGamesCtl){p.tbGamesCtl="phone";localStorage.setItem("rotn_prefs",JSON.stringify(p));}}`;
-        const inj = `<script>try{${loc}${mg}if(!/[?&]p=wn/.test(location.search))localStorage.setItem("rotn_wipenotice_seen",new Date(Date.now()+3600e3).toISOString().slice(0,10));${flk}}catch(e){}</script>`;
+        // The new campaign is RELEASED in the build (release_build.js), so every page starts with it on. Tests of the
+        // old content would all break, so the test server answers "campaign off" for an unset switch unless the URL asks
+        // for it (?nc2=1, ?nc2rel = the released default) or the test set rotn_nc2 itself. Real players are unaffected.
+        const nc = `if(!/[?&](nc2=1|nc2rel)/.test(location.search)){const g2=Storage.prototype.getItem;Storage.prototype.getItem=function(k){const v=g2.call(this,k);return v==null&&k==="rotn_nc2"?"0":v};}`;
+        const inj = `<script>try{${nc}${loc}${mg}if(!/[?&]p=wn/.test(location.search))localStorage.setItem("rotn_wipenotice_seen",new Date(Date.now()+3600e3).toISOString().slice(0,10));${flk}}catch(e){}</script>`;
         const out = Buffer.from(html.replace(/<head([^>]*)>/i, (m) => m + inj), "utf8");
         res.writeHead(200, { "Content-Type": type, "Content-Length": out.length, "Cache-Control": "no-store" });
         res.end(req.method === "HEAD" ? undefined : out);
