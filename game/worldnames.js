@@ -34,10 +34,46 @@ const WORLDNAMES = (() => {
     } catch (e) { /* fine */ }
     return "";
   }
+  /* place names: the head word declines and the rest stays ("Kurhan pod Urwiskiem" → "Kurhanu pod Urwiskiem"), so a
+     place given only in the nominative gets all six cases from its head word, old and new alike */
+  const HEAD = {};
+  for (const h of ("Kurhan|Kurhanu|Kurhanowi|Kurhan|Kurhanem|Kurhanie;Jaskinia|Jaskini|Jaskini|Jaskinię|Jaskinią|Jaskini;Grota|Groty|Grocie|Grotę|Grotą|Grocie;" +
+    "Kopalnia|Kopalni|Kopalni|Kopalnię|Kopalnią|Kopalni;Fort|Fortu|Fortowi|Fort|Fortem|Forcie;Wieża|Wieży|Wieży|Wieżę|Wieżą|Wieży;Wieże|Wież|Wieżom|Wieże|Wieżami|Wieżach;" +
+    "Świątynia|Świątyni|Świątyni|Świątynię|Świątynią|Świątyni;Reduta|Reduty|Reducie|Redutę|Redutą|Reducie;Krypta|Krypty|Krypcie|Kryptę|Kryptą|Krypcie;" +
+    "Grobowiec|Grobowca|Grobowcowi|Grobowiec|Grobowcem|Grobowcu;Farma|Farmy|Farmie|Farmę|Farmą|Farmie;Obóz|Obozu|Obozowi|Obóz|Obozem|Obozie;" +
+    "Strażnica|Strażnicy|Strażnicy|Strażnicę|Strażnicą|Strażnicy;Twierdza|Twierdzy|Twierdzy|Twierdzę|Twierdzą|Twierdzy;Komnata|Komnaty|Komnacie|Komnatę|Komnatą|Komnacie;" +
+    "Spoczynek|Spoczynku|Spoczynkowi|Spoczynek|Spoczynkiem|Spoczynku;Leże|Leża|Leżu|Leże|Leżem|Leżu;Ruiny|Ruin|Ruinom|Ruiny|Ruinami|Ruinach;" +
+    "Pomnik|Pomnika|Pomnikowi|Pomnik|Pomnikiem|Pomniku;Głębia|Głębi|Głębi|Głębię|Głębią|Głębi;Hańba|Hańby|Hańbie|Hańbę|Hańbą|Hańbie;Jar|Jaru|Jarowi|Jar|Jarem|Jarze;" +
+    "Gaj|Gaju|Gajowi|Gaj|Gajem|Gaju;Nora|Nory|Norze|Norę|Norą|Norze;Chata|Chaty|Chacie|Chatę|Chatą|Chacie;Chatka|Chatki|Chatce|Chatkę|Chatką|Chatce;Domek|Domku|Domkowi|Domek|Domkiem|Domku;" +
+    "Młyn|Młyna|Młynowi|Młyn|Młynem|Młynie;Tartak|Tartaku|Tartakowi|Tartak|Tartakiem|Tartaku;Zamek|Zamku|Zamkowi|Zamek|Zamkiem|Zamku;Kaplica|Kaplicy|Kaplicy|Kaplicę|Kaplicą|Kaplicy;" +
+    "Kapliczka|Kapliczki|Kapliczce|Kapliczkę|Kapliczką|Kapliczce;Posąg|Posągu|Posągowi|Posąg|Posągiem|Posągu;Przełęcz|Przełęczy|Przełęczy|Przełęcz|Przełęczą|Przełęczy;" +
+    "Szczyt|Szczytu|Szczytowi|Szczyt|Szczytem|Szczycie;Skała|Skały|Skale|Skałę|Skałą|Skale;Kamień|Kamienia|Kamieniowi|Kamień|Kamieniem|Kamieniu;" +
+    "Kamienie|Kamieni|Kamieniom|Kamienie|Kamieniami|Kamieniach;Grań|Grani|Grani|Grań|Granią|Grani;Bastion|Bastionu|Bastionowi|Bastion|Bastionem|Bastionie;" +
+    "Kopiec|Kopca|Kopcowi|Kopiec|Kopcem|Kopcu;Ostoja|Ostoi|Ostoi|Ostoję|Ostoją|Ostoi;Zatoczka|Zatoczki|Zatoczce|Zatoczkę|Zatoczką|Zatoczce;" +
+    "Latarnia|Latarni|Latarni|Latarnię|Latarnią|Latarni;Staw|Stawu|Stawowi|Staw|Stawem|Stawie;Głębiny|Głębin|Głębinom|Głębiny|Głębinami|Głębinach;" +
+    "Niecka|Niecki|Niecce|Nieckę|Niecką|Niecce;Przejście|Przejścia|Przejściu|Przejście|Przejściem|Przejściu;Sala|Sali|Sali|Salę|Salą|Sali;" +
+    "Urwisko|Urwiska|Urwisku|Urwisko|Urwiskiem|Urwisku;Wąwóz|Wąwozu|Wąwozowi|Wąwóz|Wąwozem|Wąwozie;Rozpadlina|Rozpadliny|Rozpadlinie|Rozpadlinę|Rozpadliną|Rozpadlinie;" +
+    "Szczelina|Szczeliny|Szczelinie|Szczelinę|Szczeliną|Szczelinie;Warownia|Warowni|Warowni|Warownię|Warownią|Warowni;Forteca|Fortecy|Fortecy|Fortecę|Fortecą|Fortecy;" +
+    "Kryjówka|Kryjówki|Kryjówce|Kryjówkę|Kryjówką|Kryjówce;Sabat|Sabatu|Sabatowi|Sabat|Sabatem|Sabacie;Cytadela|Cytadeli|Cytadeli|Cytadelę|Cytadelą|Cytadeli;" +
+    "Gospoda|Gospody|Gospodzie|Gospodę|Gospodą|Gospodzie;Dwór|Dworu|Dworowi|Dwór|Dworem|Dworze;Miodosytnia|Miodosytni|Miodosytni|Miodosytnię|Miodosytnią|Miodosytni;" +
+    "Ambasada|Ambasady|Ambasadzie|Ambasadę|Ambasadą|Ambasadzie;Iglica|Iglicy|Iglicy|Iglicę|Iglicą|Iglicy;Krater|Krateru|Kraterowi|Krater|Kraterem|Kraterze;" +
+    "Góra|Góry|Górze|Górę|Górą|Górze;Wzniesienie|Wzniesienia|Wzniesieniu|Wzniesienie|Wzniesieniem|Wzniesieniu;Posterunek|Posterunku|Posterunkowi|Posterunek|Posterunkiem|Posterunku;" +
+    "Post|Postu|Postowi|Post|Postem|Poście;Pocałunek|Pocałunku|Pocałunkowi|Pocałunek|Pocałunkiem|Pocałunku;Wybryk|Wybryku|Wybrykowi|Wybryk|Wybrykiem|Wybryku;" +
+    "Głowa|Głowy|Głowie|Głowę|Głową|Głowie;Ząb|Zęba|Zębowi|Ząb|Zębem|Zębie;Kieł|Kła|Kłowi|Kieł|Kłem|Kle;Tron|Tronu|Tronowi|Tron|Tronem|Tronie;Zamek|Zamku|Zamkowi|Zamek|Zamkiem|Zamku").split(";")) {
+    const f = h.split("|"); HEAD[f[0]] = f;
+  }
+  function placeCases(nom) {
+    if (!nom || nom.includes("|")) return nom;
+    const i = nom.indexOf(" "); if (i < 0) return nom;
+    const f = HEAD[nom.slice(0, i)]; if (!f) return nom;
+    const tail = nom.slice(i);
+    return f.map((x) => x + tail).join("|");
+  }
   function build() {
     for (const d of DATA) {
       let [kind, oldEn, newEn, oldPl, newPl, note, flags] = d;
       if (!oldPl) oldPl = oldPolish(oldEn);
+      if (kind === "place") { oldPl = placeCases(oldPl); newPl = placeCases(newPl); }
       const e = { kind, oldEn, newEn, oldPl: oldPl || "", newPl: newPl || "", note: note || "", flags: flags || "" };
       ENTRIES.push(e);
       const oe = split(oldEn.replace(/\//g, "|")), ne = split(newEn.replace(/\//g, "|"));
