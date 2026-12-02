@@ -256,7 +256,7 @@ const NCSTORY = (() => {
     for (const a of QUESTS.active(S)) {
       const o = a.st && a.st.obj; if (!o || !o.dlg || o.talk !== S.location || !NCQ.DEFS[a.id]) continue;
       if (o.need && o.need(S)) continue;
-      return { dlg: o.dlg, label: a.st.obj.label, qid: a.id };
+      const src = NCQ.DEFS[a.id].stages[a.stage]; return { dlg: o.dlg, label: (src && src.obj && src.obj.label) || o.label, qid: a.id };
     }
     for (const d of Object.values(NCQ.DEFS)) {
       if (!d.hook || NCQ.started(S, d.id) || d.hook.place !== S.location) continue;

@@ -37,22 +37,30 @@ async def main():
             if lang == "pl": ok(st["title"] == "Zapieczętowany list", f"[{tag}] letter entry in Polish")
             st = await pg.evaluate("""()=>{const S=window.__dbg.save(); S.level=5; const m=QUESTS.check(S); return {q:!!S.quests.nc_act1, m:m.join(' ')}}""")
             ok(st["q"], f"[{tag}] level 5: Act I starts ({st['m'][:70]!r})")
-            await pg.wait_for_timeout(2600)
-            scn = await pg.evaluate("(typeof SCENES!=='undefined' && SCENES.playing) ? SCENES.playing.id : (document.getElementById('nc2card')?'card':null)")
+            scn = None
+            for _ in range(16):   # unlock cards may come first; the scene waits for a quiet moment
+                scn = await pg.evaluate("()=>{const S=window.__dbg.save(); if (!(typeof SCENES!=='undefined' && SCENES.playing)) { " + CLEAN + "; IMM.tick(S); } return (typeof SCENES!=='undefined' && SCENES.playing) ? SCENES.playing.id : (document.getElementById('nc2card')?'card':null)}")
+                if scn: break
+                await pg.wait_for_timeout(400)
             ok(scn in ("nc1_letter", "card"), f"[{tag}] the opening scene plays ({scn})")
             await pg.screenshot(path=f"{SHOTS}ncact1_letter_{tag}.png")
-            await pg.evaluate("()=>{ if (typeof SCENES!=='undefined' && SCENES.playing) SCENES.stop(true); document.getElementById('nc2card')?.remove(); }")
+            await pg.evaluate("()=>{ const k=document.querySelector('[data-sc=skip]'); if (k) k.click(); else if (typeof SCENES!=='undefined' && SCENES.playing) SCENES.stop(false); document.getElementById('nc2card')?.click(); }")
             await pg.wait_for_timeout(300)
-            await pg.evaluate("()=>{const S=window.__dbg.save(); " + CLEAN + "; IMM.tick(S);}")
-            await pg.wait_for_timeout(500)
-            chip = await pg.query_selector("#nc2story")
-            ok(chip is not None, f"[{tag}] story chip at Riverwood Folly")
-            if chip:
-                txt = await chip.inner_text()
-                ok(("Obejrzyj" in txt) if lang == "pl" else ("dead fire" in txt), f"[{tag}] chip text: {txt!r}")
-                bb = await chip.bounding_box(); ok(bb and bb["height"] >= 44, f"[{tag}] chip is thumb-sized")
-                await chip.click(); await pg.wait_for_timeout(500)
-            ok(await pg.query_selector("#dlg2") is not None, f"[{tag}] the talk opens")
+            ch = None
+            for _ in range(16):
+                ch = await pg.evaluate("()=>{const S=window.__dbg.save(); " + CLEAN + "; IMM.tick(S); return !!document.getElementById('nc2story')}")
+                if ch: break
+                await pg.wait_for_timeout(400)
+            ch = await pg.evaluate("""()=>{const e=document.getElementById('nc2story'); if(!e) return null; const r=e.getBoundingClientRect();
+              return {t:e.innerText, h:r.height, busy:[...document.querySelectorAll('#modal,#dlg2,#tbf,#nc2card,.sc')].map(x=>x.id||x.className)}}""")
+            ok(ch is not None, f"[{tag}] story chip at Riverwood Folly")
+            if ch:
+                ok(("Obejrzyj" in ch["t"]) if lang == "pl" else ("dead fire" in ch["t"]), f"[{tag}] chip text: {ch['t']!r}")
+                ok(ch["h"] >= 44, f"[{tag}] chip is thumb-sized ({ch['h']}px; over: {ch['busy']})")
+                await pg.screenshot(path=f"{SHOTS}ncact1_chip_{tag}.png")
+                await pg.evaluate("()=>{const S=window.__dbg.save(); " + CLEAN + "; IMM.tick(S); document.getElementById('nc2story')?.click();}"); await pg.wait_for_timeout(500)
+            dbg = await pg.evaluate("()=>({open: DIALOGUE2.isOpen(), el: !!document.getElementById('dlg2'), chip: !!document.getElementById('nc2story'), here: JSON.stringify(NCSTORY.talkHere(window.__dbg.save())||null).slice(0,80), loc: window.__dbg.save().location, st: window.__dbg.save().quests.nc_act1.stage, top: [...document.body.children].slice(-4).map(x=>x.id||x.className)})")
+            ok(await pg.query_selector("#dlg2") is not None, f"[{tag}] the talk opens" + ("" if dbg["el"] else f" {dbg}"))
             opts = await pg.evaluate("[...document.querySelectorAll('#dlg2 .dlg2-o')].map(b=>b.innerText)")
             ok(len(opts) >= 3, f"[{tag}] topic list ({len(opts)})")
             ok(any(("Alchemia" in o) if lang == "pl" else ("Alchemy" in o) for o in opts), f"[{tag}] a skill check option with its chance")
