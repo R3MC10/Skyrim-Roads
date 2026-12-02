@@ -47,7 +47,7 @@ const NCSIDE = (() => {
     "something with a story": "coś z historią", "gold": "złota", "Talk": "Porozmawiaj", "On the road": "W drodze",
     "Whiterun Hold": "Biała Grań", "Falkreath Hold": "Falkret", "The Reach": "Pogranicze", "Haafingar": "Haafingar", "Hjaalmarch": "Hjaalmarch", "The Pale": "Biel", "Winterhold": "Zimowa Twierdza",
     "Eastmarch": "Wschodnia Marchia", "The Rift": "Rift",
-    "The Deepvault": "Głębiec", "Vaalheim": "Vaalheim", "The Far-North": "Daleka Północ", "The Ashfold": "Popielisko" };
+    "The Deepvault": "Głębiec", "Solstheim": "Solstheim", "Vaalheim": "Vaalheim", "The Far-North": "Daleka Północ", "The Ashfold": "Popielisko" };
   /* own strings: fixed Polish here (patterns with {0} aren't in I18N's word list); anything else through I18N.t */
   const T = (t, v) => {
     let s = String(t);
@@ -282,7 +282,7 @@ const NCSIDE = (() => {
     return bits.join(", ");
   }
   const REG = { whiterun: "Whiterun Hold", falkreath: "Falkreath Hold", reach: "The Reach", haafingar: "Haafingar", hjaalmarch: "Hjaalmarch", pale: "The Pale", winterhold: "Winterhold", eastmarch: "Eastmarch", rift: "The Rift", roaming: "On the road",
-    deepvault: "The Deepvault", vaalheim: "Vaalheim", farnorth: "The Far-North", ashfold: "The Ashfold" };
+    deepvault: "The Deepvault", vaalheim: "Vaalheim", farnorth: "The Far-North", ashfold: "The Ashfold", solstheim: "Solstheim" };
   const regionName = (r) => REG[r] || r || "";
 
   // ---------------------------------------------------------------- page: the chip and the tick hook
