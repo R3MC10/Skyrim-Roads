@@ -91,11 +91,36 @@ const S = [
   ["pl", "twoi towarzysze", "twoi towarzysze"],
   ["en", "Blades and axes", "Blades and axes"],
   ["pl", "w całym Skyrimie", "w całym Skarnvaldzie"],
-  ["pl", "Nordka z Windhelmu", "Varnijka z Burzowej Korony"],
+  ["pl", "Nordka z Windhelmu", "Varnka z Burzowej Korony"],
+  // the preposition follows the new name's sound (z/ze, w/we)
+  ["pl", "Mała sierota z Riften pamięta.", "Mała sierota ze Słonawy pamięta."],
+  ["pl", "Pająki ze Shor's Stone", "Pająki z Samotnego Kamienia"],
+  ["pl", "Ze sprigganką", "Z korowianką"],
+  ["pl", "jest w Folgunthur.", "jest we Fjalgrundzie."],
+  // an old name that didn't decline takes the case its preposition asks for (and a new one-word name gets its cases)
+  ["pl", "Rolnik z Morthal się żeni.", "Rolnik z Torfowa się żeni."],
+  ["pl", "Mieszkam w Morthal.", "Mieszkam w Torfowie."],
+  ["pl", "Idź do Folgunthur.", "Idź do Fjalgrundu."],
+  ["pl", "Kopalnia na Solstheim ma żyły.", "Kopalnia na Askholmie ma żyły."],
+  ["pl", "Popłyń na Solstheim.", "Popłyń na Askholm."],
+  // a past-tense verb after a renamed subject follows the new gender
+  ["pl", "Biała Grań upadła w nocy.", "Kornhald upadł w nocy."],
+  ["pl", "Biała Grań już się poddała.", "Kornhald już się poddał."],
+  ["pl", "Wichrowy Tron przetrwał.", "Burzowa Korona przetrwała."],
+  ["pl", "Samotnia nie mogła spać.", "Arnhavn nie mógł spać."],
+  ["pl", "Morthal milczał.", "Torfowo milczało."],
+  // women of the peoples
+  ["pl", "Stara Nordka przy kopcu.", "Stara Varnka przy kopcu."],
+  ["pl", "Khajiitka ze złotymi zębami.", "Mharra ze złotymi zębami."],
+  ["pl", "Dunmerka z Wichrowego Tronu.", "Cindranka z Burzowej Korony."],
   ["pl", "Zabijaka z Bannered Mare", "Zabijaka z Gospody pod Malowaną Klaczą"],
   ["pl", "twoi towarzysze", "twoi towarzysze"],
 ];
 for (const [l, a, b] of S) { const r = (l === "pl" ? pl : en).WORLDNAMES.rn(a, l); OK(r === b, `sample ${l}: "${a}" → "${r}", wanted "${b}"`); }
+// no leftover feminine glue like "Varnijka", "Wellańczykijki" in Polish text
+OK(!/ijk/.test(pl.WORLDNAMES.rn("Bretonki, Nordki i Skaalki.", "pl")), "no odd feminine endings: " + pl.WORLDNAMES.rn("Bretonki, Nordki i Skaalki.", "pl"));
+// English stays English: no Polish preposition fixes there
+OK(en.WORLDNAMES.rn("from Riften", "en") === "from Brackwater", "English untouched by the Polish fixes");
 // a player called Lydia keeps her name (the NPC Lydia is renamed only while nobody playing has that name)
 { const c = load("en", true); c.WORLDNAMES._lang("en"); c.WORLDNAMES.protect(["Lydia"]);
   OK(c.WORLDNAMES.rn("Lydia waits in Whiterun.", "en") === "Lydia waits in Kornhald.", "a player's own name is never renamed"); }
