@@ -18,7 +18,7 @@ async def play(b, tag, vp, lang):
     errs = []
     ctx = await b.new_context(viewport=vp, device_scale_factor=2 if tag == "phone" else 1, locale="pl-PL" if lang == "pl" else "en-US")
     pg = await ctx.new_page(); pg.on("pageerror", lambda e: errs.append(str(e)))
-    await pg.goto(f"http://localhost:{PORT}/index.html?net=bc&intro&p=ix{tag}{lang}"); await pg.wait_for_timeout(1800)
+    await pg.goto(f"http://localhost:{PORT}/index.html?flk&net=bc&intro&p=ix{tag}{lang}"); await pg.wait_for_timeout(1800)
     if lang == "pl": await pg.evaluate("()=>{ try { I18N.set && I18N.set('pl'); } catch(e){} }")
     await pg.click(".press"); await pg.click(".mi[data-t=new]")
     await pg.wait_for_selector("#ixcold", timeout=8000)

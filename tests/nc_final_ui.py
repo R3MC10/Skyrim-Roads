@@ -177,7 +177,7 @@ async def new_hero(b, lang, tag):
     pg = await ctx.new_page(); pg.on("pageerror", lambda e: errs.append(str(e)))
     if lang == "pl": await pg.add_init_script('try { localStorage.setItem("rotn_prefs", JSON.stringify({ lang: "pl", tbFast: true })); } catch (e) {}')
     else: await pg.add_init_script('try { localStorage.setItem("rotn_prefs", JSON.stringify({ tbFast: true })); } catch (e) {}')
-    await pg.goto(f"http://localhost:{PORT}/index.html?net=bc&intro&tb&nc2=1&p=ncfin{tag}")
+    await pg.goto(f"http://localhost:{PORT}/index.html?flk&net=bc&intro&tb&nc2=1&p=ncfin{tag}")
     await pg.wait_for_selector(".press", timeout=30000); await pg.wait_for_timeout(800)
     await pg.click(".press"); await pg.click(".mi[data-t=new]")
     try:
@@ -273,7 +273,7 @@ async def old_save(b):
     ctx = await b.new_context(viewport={"width": VW, "height": VH}, device_scale_factor=2, has_touch=True)
     pg = await ctx.new_page(); pg.on("pageerror", lambda e: errs.append(str(e)))
     # an old hero, made with the switch OFF, some progress
-    await pg.goto(f"http://localhost:{PORT}/index.html?net=bc&notut&tb&p=ncold")
+    await pg.goto(f"http://localhost:{PORT}/index.html?flk&net=bc&notut&tb&p=ncold")
     await pg.wait_for_selector(".press", timeout=30000); await pg.wait_for_timeout(700)
     await pg.click(".press"); await pg.click(".mi[data-t=new]"); await pg.wait_for_timeout(600)
     for _ in range(14):
@@ -290,7 +290,7 @@ async def old_save(b):
     await pg.evaluate("()=>{ window.__ui.save && window.__ui.save(); }"); await pg.wait_for_timeout(1500)
     name0 = await pg.evaluate("window.__dbg.save().name")
     # 1) same phone, the campaign switched on (release step OFF): the old hero loads and plays
-    await pg.goto(f"http://localhost:{PORT}/index.html?net=bc&notut&tb&nc2=1&p=ncold")
+    await pg.goto(f"http://localhost:{PORT}/index.html?flk&net=bc&notut&tb&nc2=1&p=ncold")
     await pg.wait_for_selector(".press", timeout=30000); await pg.wait_for_timeout(700)
     await pg.click(".press"); await pg.wait_for_timeout(500)
     c = await pg.query_selector(".mi[data-t=cont], .mi[data-t=continue], .mi[data-t=play]")
@@ -303,7 +303,7 @@ async def old_save(b):
     ok(not errs, f"[{tag}] old save + switch on: no page errors" + ("" if not errs else ": " + " | ".join(errs[:4])))
     # 2) the release step turned on (as the server would): backup, start fresh, backup listed in Restore
     await pg.add_init_script('window.ROTN_RELEASE = { id: "nc2-test", wipe: true };')
-    await pg.goto(f"http://localhost:{PORT}/index.html?net=bc&notut&tb&nc2=1&p=ncold")
+    await pg.goto(f"http://localhost:{PORT}/index.html?flk&net=bc&notut&tb&nc2=1&p=ncold")
     await pg.wait_for_selector(".press", timeout=30000); await pg.wait_for_timeout(900)
     ok(await pg.evaluate("!window.__dbg || !window.__dbg.save()"), f"[{tag}] release on: the old hero is gone from the slot")
     bk = await pg.evaluate("NCRELEASE.backups().map(b=>b.name)")

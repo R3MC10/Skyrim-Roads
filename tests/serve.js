@@ -28,7 +28,10 @@ const server = http.createServer((req, res) => {
       // test server adds the line. Tests that check the notice itself use ?p=wn… (or SHOW_WIPENOTICE=1).
       return fs.readFile(f, "utf8", (e, html) => {
         if (e) { res.writeHead(500); return res.end(); }
-        const inj = `<script>try{if(!/[?&]p=wn/.test(location.search))localStorage.setItem("rotn_wipenotice_seen",new Date(Date.now()+3600e3).toISOString().slice(0,10))}catch(e){}</script>`;
+        // …and, like a veteran, see every feature (featlock.js "Show all features"), so tests of a screen don't trip over
+        // the new-player unlock order. Tests of the unlock order itself use ?flk… (or SHOW_UNLOCKS=1).
+        const flk = process.env.SHOW_UNLOCKS ? "" : `if(!/[?&]flk/.test(location.search)&&localStorage.getItem("rotn_showall")==null)localStorage.setItem("rotn_showall","1");`;
+        const inj = `<script>try{if(!/[?&]p=wn/.test(location.search))localStorage.setItem("rotn_wipenotice_seen",new Date(Date.now()+3600e3).toISOString().slice(0,10));${flk}}catch(e){}</script>`;
         const out = Buffer.from(html.replace(/<head([^>]*)>/i, (m) => m + inj), "utf8");
         res.writeHead(200, { "Content-Type": type, "Content-Length": out.length, "Cache-Control": "no-store" });
         res.end(req.method === "HEAD" ? undefined : out);
