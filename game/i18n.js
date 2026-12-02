@@ -517,5 +517,8 @@ const I18N = (() => {
   });
 
   if (typeof window !== "undefined" && typeof document !== "undefined") start();
-  return { lang, tr, t, add, settingRow, pref: setPref, PL, SKILLS, story, plural, setSex, sex, name, names, NAMES, fin, canvas: cvText, _mut: onMut, pats, cases, CASES, placeCase };
+  /* [perf] for the i18n_names_* loaders at startup: in Polish the full translator, in English only the exact dictionary
+     (nobody reads these Polish names until the language is switched, and switching reloads the game) */
+  const trLoad = (en) => (lang() === "pl" ? tr(en) : PL[en] ?? null);
+  return { lang, tr, trLoad, t, add, settingRow, pref: setPref, PL, SKILLS, story, plural, setSex, sex, name, names, NAMES, fin, canvas: cvText, _mut: onMut, pats, cases, CASES, placeCase };
 })();

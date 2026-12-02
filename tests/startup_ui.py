@@ -19,7 +19,7 @@ LABEL = sys.argv[2] if len(sys.argv) > 2 else ""
 RATE = float(os.environ.get("PERF_RATE", "4"))
 RUNS = int(os.environ.get("RUNS", "2"))
 NET = os.environ.get("PERF_NET")
-URL = f"http://localhost:{PORT}/index.html?net=bc&notut&p=startupui"
+URL = f"http://localhost:{PORT}/index.html?net=bc&notut&p=startupui" + ("&nc2=1" if os.environ.get("NC2") == "1" else "")
 INIT = """
 try { Object.defineProperty(Navigator.prototype, 'webdriver', { get: () => false }); } catch (e) {}
 window.__st = { press: 0, long: [] };

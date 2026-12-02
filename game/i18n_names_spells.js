@@ -35,7 +35,7 @@
   if (D0 && D0.SPELLS) for (const [k, s] of Object.entries(D0.SPELLS)) if (s && s.name) src[s.id || s.name || k] = s.name;
   I18N_NAMES_PUT("spell", OFFICIAL, { force: true, src });
   // every spell, shout and power the game has, under its id (names in Polish from the dictionary)
-  const reg = (kind, list) => { const m = {}; for (const [id, en] of list) { const pl = I18N.tr(en); if (pl) m[id] = pl; } I18N.names(kind, m); };
+  const reg = (kind, list) => { const m = {}; for (const [id, en] of list) { const pl = (I18N.trLoad || I18N.tr)(en); if (pl) m[id] = pl; } I18N.names(kind, m); };
   if (D0 && D0.SPELLS) reg("spell", Object.values(D0.SPELLS).filter((s) => s && s.name).map((s) => [s.name, s.name]));
   if (typeof POWERS !== "undefined") {
     reg("shout", Object.entries(POWERS.SHOUTS || {}).map(([id, x]) => [id, x[0]]));

@@ -115,5 +115,5 @@
   if (typeof PERKS !== "undefined" && PERKS.BY_ID) for (const [id, p] of Object.entries(PERKS.BY_ID)) if (p && p.name) src[id] = p.name;
   I18N_NAMES_PUT("perk", P, { src });
   // every perk under its id, whoever translated it
-  const m = {}; for (const [id, en] of Object.entries(src)) { const pl = I18N.tr(en); if (pl) m[id] = pl; } I18N.names("perk", m);
+  const m = {}; for (const [id, en] of Object.entries(src)) { const pl = (I18N.trLoad || I18N.tr)(en); if (pl) m[id] = pl; } I18N.names("perk", m);
 })();
