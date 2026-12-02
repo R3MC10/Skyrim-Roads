@@ -34,7 +34,7 @@ const NCREGIONS = (() => {
       places: {
         "Vigil's Landing": [0.82, 0.82, "town"], "Markarth Lift": [0.14, 0.42, "town"], "Alftand Lift": [0.62, 0.12, "town"],
         "The Mushroom Throne": [0.26, 0.68, "city"], "Lift Operator's Post": [0.44, 0.22, "landmark"],
-        "First Sight": [0.8, 0.7, "landmark"], "The Light Rivers": [0.49, 0.47, "landmark"], "Chaurus Pastures": [0.72, 0.58, "landmark"],
+        "First Sight": [0.79, 0.76, "landmark"], "The Light Rivers": [0.49, 0.47, "landmark"], "Chaurus Pastures": [0.72, 0.58, "landmark"],
         "Echo Hall": [0.2, 0.22, "dungeon"], "The Painted Hollow": [0.34, 0.82, "dungeon"], "The Under-Moon": [0.6, 0.38, "landmark"],
         "Glowsteel Seam": [0.86, 0.38, "dungeon"], "The Hearth Under the World": [0.52, 0.86, "dungeon"],
       },
@@ -76,7 +76,7 @@ const NCREGIONS = (() => {
   // Vaalheim: a bowl in the mountains behind the Throat of the World (x 0..1, y 0..1 of Skyrim's map)
   const VALLEY = [[0.618, 0.678], [0.628, 0.664], [0.644, 0.662], [0.658, 0.67], [0.664, 0.686], [0.66, 0.703], [0.646, 0.714], [0.628, 0.712], [0.617, 0.698]];
   const VAAL_PLACES = {
-    Vaalheim: [0.64, 0.69, "town"], "The Hidden Pass": [0.626, 0.664, "landmark"], "Sigrún's Hearth": [0.648, 0.683, "landmark"],
+    Vaalheim: [0.64, 0.69, "town"], "The Hidden Pass": [0.628, 0.672, "landmark"], "Sigrún's Hearth": [0.648, 0.683, "landmark"],
     "The Golden Fold": [0.655, 0.699, "farm"], "Hearth Grove": [0.632, 0.704, "landmark"],
   };
   // the Ashfold: where it began, and where it crawls (Whiterun) once it starts to move (Act V on)
@@ -99,12 +99,16 @@ const NCREGIONS = (() => {
     act = Math.max(0, Math.min(6, act | 0));
     const moving = act >= 5 && since != null && day > since ? day - since : 0;
     const R = Math.min(ASH_MAX, ASH_R[act] + ASH_GROW * moving);
-    const k = Math.min(0.85, moving * ASH_DRIFT / Math.hypot(ASH_TO[0] - ASH_O[0], ASH_TO[1] - ASH_O[1]));   // never quite reaches the city
+    const k = Math.min(0.6, moving * ASH_DRIFT / Math.hypot(ASH_TO[0] - ASH_O[0], ASH_TO[1] - ASH_O[1]));   // crawls most of the way, never all of it
     const c = [ASH_O[0] + (ASH_TO[0] - ASH_O[0]) * k, ASH_O[1] + (ASH_TO[1] - ASH_O[1]) * k];
+    // the city itself is never swallowed: the border bends around Whiterun (measured with y squashed back, 10:7 × 1.3)
+    const wx = ASH_TO[0] - c[0], wy = (ASH_TO[1] - c[1]) / 1.3, wd = Math.hypot(wx, wy), wa = Math.atan2(wy, wx);
     const N = 28, out = [], wob = (day | 0) * 0.11;
     for (let i = 0; i < N; i++) {
       const a = i / N * Math.PI * 2;
-      const r = R * (0.72 + 0.42 * noise1(i * 0.9 + wob, 7) + 0.12 * noise1(i * 2.3 - wob * 0.5, 11));
+      let r = R * (0.72 + 0.42 * noise1(i * 0.9 + wob, 7) + 0.12 * noise1(i * 2.3 - wob * 0.5, 11));
+      let da = Math.abs(a - wa) % (Math.PI * 2); if (da > Math.PI) da = Math.PI * 2 - da;
+      if (da < 0.75) r = Math.min(r, Math.max(0.004, (wd - 0.018) / Math.max(0.35, Math.cos(da))));
       out.push([+(c[0] + Math.cos(a) * r).toFixed(5), +(c[1] + Math.sin(a) * r * 1.3).toFixed(5)]);   // 10:7 map: a round blob on screen
     }
     return out;

@@ -152,6 +152,8 @@ const NCREG = (() => {
   SOL.canSail = (s, ...a) => (dockAt(s, s.location) ? canGo(s, dockAt(s, s.location)) : can0(s, ...a));
   SOL.sail = (s, t) => (dockAt(s, s.location) ? go(s, dockAt(s, s.location), t) : sail0(s, t));
   SOL.arrived = (s, name, out = {}) => { arrived0(s, name, out); return lookAround(s, name, out); };
+  const sailOn0 = SOL.sailOn;   // solstheim.js calls its own arrived() after a crossing: look around after ours too
+  SOL.sailOn = (s, t, out) => { const r = sailOn0(s, t, out); if (r && r.arrived && r.boat) lookAround(s, r.arrived, r); return r; };
   SOL.placeLine = (s, l) => placeLine(s, l) || line0(s, l);
 
   /* ---------------------------------------------------------------- free roam on the new maps, Vaalheim's cliffs */
