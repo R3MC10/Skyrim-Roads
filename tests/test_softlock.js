@@ -30,7 +30,7 @@ for (const f of fs.readFileSync(W + "index.html", "utf8").match(/<script src="[^
   if (fs.existsSync(W + f) && !/^(store|ui)\.js$/.test(f)) { try { vm.runInContext(fs.readFileSync(W + f, "utf8").replace(/^const (\w+) =/gm, "var $1 ="), c, { filename: f }); } catch (e) { if (/^nc_/.test(f)) throw e; } }
 vm.runInContext(`
 NC2_FORCE = undefined; CAMPAIGN2.set(true);
-let n = 0; const fails = [];
+let n = 0; const fails = []; const HARD = new Set();
 const OK = (x, m) => { if (!x) throw new Error(m); n++; };
 let clock = 2e6; G.now = () => clock;
 const rnd = (k) => Math.floor(Math.random() * k), pickOne = (a) => a[rnd(a.length)], chance = (p) => Math.random() < p;
@@ -48,7 +48,7 @@ function reachable(s, p) {
   if (L === "skyrim" && typeof NCREGIONS !== "undefined" && NCREGIONS.inValley && NCREGIONS.inValley(q)) return open("vaalheim");
   return true;
 }
-const strong = (s, rec) => { s.level = Math.max(s.level, rec); for (const k of Object.keys(s.skills)) s.skills[k].lvl = Math.max(s.skills[k].lvl, 20 + rec * 2); G.setHealth(s, G.maxHealth(s), clock); s.dead = null; };
+const strong = (s, rec) => { s.level = Math.max(s.level, rec); s.hpBonus = Math.max(s.hpBonus || 0, (s.level - 1) * 6); s.spBonus = Math.max(s.spBonus || 0, (s.level - 1) * 3); s.mpBonus = Math.max(s.mpBonus || 0, (s.level - 1) * 1); /* level-ups raise health, stamina, magicka like a player would */ for (const k of Object.keys(s.skills)) s.skills[k].lvl = Math.max(s.skills[k].lvl, 20 + rec * 2); G.setHealth(s, G.maxHealth(s), clock); s.dead = null; };
 const tickAll = (s) => { try { NCSIDE.tick(s); } catch (e) {} try { if (typeof COMPANIONS !== "undefined") COMPANIONS.sagaTick(s); } catch (e) {} return QUESTS.check(s); };
 const camp = (s) => CAMPAIGN2.on(s);
 
@@ -198,7 +198,12 @@ function stepMain(s, id, weak) {
   nightV = !!(NCQ.DEFS[id] && NCQ.DEFS[id].stages[v.stage].night);
   try {
     if (o.dlg) { if (!talkUntil(s, () => o.dlg, (cp) => cp.nc2f && cp.nc2f[d.done])) return id + "#" + before + " talk never sets " + (d && d.done); }
-    else if (o.fight) { const rec = QUESTS.recOf(id, before) || 5; for (let k = 0; k < (weak ? 1 : 25) && s.quests[id].stage === before && !s.quests[id].done; k++) { if (!weak) strong(s, rec); clock += 3 * 3600; const rr = QUESTS.talk(s, id, clock); if (__VERBOSE && k > 22) console.log("fight:", id, before, rr.text, G.maxHealth(s), s.level); } }
+    else if (o.fight) { const rec = QUESTS.recOf(id, before) || 5;
+      // at the recommended level first; if that keeps failing, the player can always level up (+5, +10): only then is it stuck
+      for (const [extra, tries] of weak ? [[0, 1]] : [[0, 25], [5, 10], [10, 10]]) {
+        for (let k = 0; k < tries && s.quests[id].stage === before && !s.quests[id].done; k++) { if (!weak) strong(s, rec + extra); clock += 3 * 3600; const rr = QUESTS.talk(s, id, clock); if (__VERBOSE && k === tries - 1) console.log("DBGF", id, before, extra, s.race, rr.text, G.maxHealth(s), G.curHealth(s, clock), JSON.stringify(s.follower), (rr.fight && rr.fight.e) ? [rr.fight.e.health, rr.fight.e.damage] : ""); }
+        if (s.quests[id].done || s.quests[id].stage > before) { if (extra && !weak) HARD.add(id + "#" + before + " (" + s.race + ", won only at level " + (rec + extra) + " vs recommended " + rec + ")"); break; }
+      } }
     else if (o.talk) { strong(s, QUESTS.recOf(id, before) || 5); QUESTS.talk(s, id, clock); }
     else if (o.clear) { clock += 60; s.cleared = s.cleared || {}; s.cleared[o.clear] = clock; }
     else if (!o.go) { for (const [want, opts] of REMEMBER) { remember(s, Math.max(want, 0), opts || {}); tickAll(s); if (s.quests[id].done || s.quests[id].stage > before) break; } }
@@ -390,5 +395,6 @@ for (const seed of __SEEDS) {
 G.isNight = isNight0;
 const uniq = [...new Set(fails.map((f) => f.replace(/seed \\d+ (step \\d+ )?/, "").replace(/\\(SEED=\\d+.*$/, "")))];
 if (fails.length) { console.log(uniq.slice(0, 40).map((u) => u + "  <- e.g. " + (fails.find((f) => f.replace(/seed \\d+ (step \\d+ )?/, "").replace(/\\(SEED=\\d+.*$/, "") === u).match(/SEED=(\\d+)/) || [])[1]).join("\\n")); console.log(fails.length + " FAILED (" + uniq.length + " distinct), " + __SEEDS.length + " seeds, " + steps + " steps"); process.exitCode = 1; }
-else console.log("softlock ok (" + n + " checks, " + __SEEDS.length + " seeds, " + steps + " steps; " + JSON.stringify(byKind) + ")");
+if (HARD.size) console.log("note (balance, not stuck): " + [...HARD].slice(0, 12).join("; "));
+if (!fails.length) console.log("softlock ok (" + n + " checks, " + __SEEDS.length + " seeds, " + steps + " steps; " + JSON.stringify(byKind) + ")");
 `, Object.assign(c, { fs_src: fs.readdirSync(W).filter((f) => /^nc_|^comp|^dialogue2/.test(f) && f.endsWith(".js")).map((f) => fs.readFileSync(W + f, "utf8")).join("\n") }));
