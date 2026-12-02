@@ -1183,8 +1183,9 @@ const G = (() => {
     if (e.hunt && typeof HUNT !== "undefined") got.push(...HUNT.loot(s, e));
     if (typeof JEWELRY !== "undefined") got.push(...JEWELRY.loot(s, e));   // rings and amulets, often enchanted (jewelry.js)   // venison and hides from game (hunting.js)
     if (typeof TREASURE !== "undefined") got.push(...TREASURE.loot(s, e));   // treasure maps, old journals, torn map pieces (treasure.js)
-    if (typeof GATHER !== "undefined") got.push(...GATHER.creatureParts(s, e));
-    if (e.nc && typeof NCHOLLOW !== "undefined") got.push(...NCHOLLOW.loot(s, e, give));   // [nc-foes] Hollow materials   // [Skyrim] claws, teeth, eggs, jelly (gather.js)
+    if (typeof GATHER !== "undefined") got.push(...GATHER.creatureParts(s, e));   // [Skyrim] claws, teeth, eggs, jelly (gather.js)
+    if (typeof GATES !== "undefined") got.push(...GATES.loot(s, e));   // realm shards from demon-touched foes (nc_gates.js, hidden)
+    if (e.nc && typeof NCHOLLOW !== "undefined") got.push(...NCHOLLOW.loot(s, e, give));   // [nc-foes] Hollow ash (and a soul gem from a Hollow boss)
     return got;
   }
   function rollEncounter(s, t) {
@@ -1203,7 +1204,8 @@ const G = (() => {
     let r = Math.random() * Object.values(w).reduce((a, b) => a + b), danger = "low";
     for (const [k, v] of Object.entries(w)) { if (r < v) { danger = k; break; } r -= v; }
     const ground = Terrain.NAMES[Terrain.typeAtPos([s.x, s.y])];
-    const inHold = (e) => (e.holds ? e.holds.includes(hold) : hold !== "Solstheim");   // Solstheim has its own creatures (solworld.js)
+    const zone = (typeof NCREGIONS !== "undefined" && NCREGIONS.ON && NCREGIONS.zoneAt([s.x, s.y], s)) || hold;   // [nc-regions] the new campaign's Deepvault, Far-North, Ashfold
+    const inHold = (e) => (e.holds ? e.holds.includes(zone) : !(WORLD.OWN_FOES || ["Solstheim"]).includes(zone));   // Solstheim (and the new regions) have their own creatures
     let pool = D.ENCOUNTERS.filter((e) => e.danger === danger && inHold(e) && (night || !e.night));
     const onGround = pool.filter((e) => !e.terrain || e.terrain.includes(ground));
     if (onGround.length) pool = onGround;
@@ -1218,7 +1220,8 @@ const G = (() => {
     const e = scaleEnemy(pick(pool), fightLevel(s));
     if (witching) e.gold = [Math.round(e.gold[0] * 1.5), Math.round(e.gold[1] * 1.5)];
     e.hold = hold;
-    if (typeof NCHOLLOW !== "undefined") return NCHOLLOW.maybeTouch(s, e, hold);   // [nc-foes] near an open gate: a Hollow-touched one (new campaign, hidden)
+    if (typeof GATES !== "undefined") GATES.roadFoe(s, e, t);   // new campaign (hidden): demon-touched foes near a demon gate (nc_gates.js)
+    if (typeof NCHOLLOW !== "undefined") NCHOLLOW.adopt(e);   // [nc-foes] a demon-touched foe fights with its prince's moves
     return e;
   }
 
@@ -1263,6 +1266,7 @@ const G = (() => {
   function startTrip(s, destName, dest, t = now()) {
     if (s.trip?.status === "encounter") return "Deal with the encounter first.";
     if (s.dungeon) return `You're inside ${s.dungeon.place}. Leave it first.`;
+    if (!WORLD.same([s.x, s.y], dest) && typeof NCREG !== "undefined" && NCREG.crossMsg(s, dest)) return NCREG.crossMsg(s, dest);   // [nc-regions]
     if (!WORLD.same([s.x, s.y], dest)) return WORLD.isSol(dest) ? "Solstheim is across the sea. Take the Northern Maiden from the Windhelm docks (Area tab)." : "Skyrim is across the sea. Take the boat from the Raven Rock docks (Area tab).";
     const path = Terrain.route([s.x, s.y], dest);
     s.trip = { destName, dest, origin: s.location || "the wilds", start: [s.x, s.y], path, idx: 0, trail: [[s.x, s.y]],

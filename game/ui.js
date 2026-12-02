@@ -614,6 +614,7 @@
   }
 
   // ------------------------------------------------------------ main screen
+  if (typeof DIALOGUE2 !== "undefined") DIALOGUE2.hooks({ save: () => persist(), state: () => S, party: () => party });   // [nc-comps] new-campaign talks (hidden)
   window.__dbg = { save: () => S, fightResult: (r) => showFightResult(r), view: () => view, openEvent: (n) => openEvent(n), openEncounter: (n) => openEncounter(n), tally: (k, n) => tally(k, n), message: (t, x, b) => showMessage(t, x, b), toast: (t) => toast(t), publish: () => publishCard(), others: () => others, party: () => party, pp: () => ppUI, coopRuns: () => coopUI?.runs || [], setView: (z, cn) => { zoom = z; if (cn) center = cn; follow = false; kickMap(); } };   // for testing in the browser console
   /* phone back button: close what's on top, step back to the map, and only then leave the app */
   /* opts.esc: the PC's Esc key (desktop.js). It walks the same steps, except that the compass isn't "home" on a PC and
@@ -631,7 +632,8 @@
     back(opts) {
       const escKey = !!(opts && opts.esc);
       if (typeof PAUSEM !== "undefined" && PAUSEM.isOpen()) { PAUSEM.close(); return true; }   // the Esc menu is the very top
-      if (typeof BUGREPORT !== "undefined" && BUGREPORT.isOpen()) { BUGREPORT.close(); return true; }   // the report window sits on top of everything
+      if (typeof BUGREPORT !== "undefined" && BUGREPORT.isOpen()) { BUGREPORT.close(); return true; }
+      if (typeof DIALOGUE2 !== "undefined" && DIALOGUE2.close()) return true;   // [nc-comps] a talk: back leaves it   // the report window sits on top of everything
       if (typeof MENUHUB !== "undefined" && MENUHUB.close()) return true;   // [menus] the Menu hub
       if (typeof NOTIFY !== "undefined" && NOTIFY.closeHist()) return true;   // [notify] the message history
       if (S && typeof CHARGEN !== "undefined" && document.querySelector(".cg-over")) { CHARGEN.close(false); return true; }   // [qa-core] the barber / mirror: back = Cancel, never something hidden under it
@@ -791,10 +793,12 @@
     { let gn = $("#gnear"); if (!gn) { gn = document.createElement("div"); gn.id = "gnear"; document.body.appendChild(gn); gn.addEventListener("click", onPanelClick); } }   // "Snowberries in reach: Gather" over the map, on the road too
     Store.watch("raids", (docs) => { raidDocs = docs; });
     if (typeof LEVELUP !== "undefined") LEVELUP.mount({ S: () => S, persist, toast, refresh: () => { bump(); renderPanel(true); if ($("#sky")) renderMenu(); }, publishCard: () => publishCard() });   // levelup.js: skill/level notices, the three pillars
+    if (typeof SCENES !== "undefined") { SCENES.mount({ S: () => S, party: () => party, others: () => others, Store, persist: () => persist(true), setView: (z, cn) => { zoom = z; center = cn; follow = false; mapTouchedAt = performance.now(); kickMap(); } }); setTimeout(() => { try { SCENES.resume(S); } catch (e) { console.warn("scenes resume", e); } }, 600); }   // story scenes (scenes.js): party sync, map landing, resume
     if (typeof INTRO !== "undefined") INTRO.mount({ S: () => S, persist: () => persist(true), toast, ui: () => window.__ui });   // the escape intro (intro.js): resumes the room you were in
     if (typeof FIRST30 !== "undefined") FIRST30.mount({ S: () => S, persist, toast, renderPanel, click: onPanelClick, openMenu: (p) => openMenu(p) });   // the opening quest's goal card (first30.js)
     if (typeof ONBOARD !== "undefined") ONBOARD.mount({ S: () => S, persist, toast, renderPanel, click: onPanelClick, party: () => party, invites: () => invites });   // first-time tips (onboard.js)
     if (typeof WORLDEV !== "undefined") WORLDEV.mount({ S: () => S, persist, toast, showFightResult, showMessage, openModal, closeModal, postNews, click: onPanelClick });   // world events (worldevents.js)
+    if (typeof GATES !== "undefined") GATES.mount({ S: () => S, persist, toast, showMessage, openModal, closeModal, postNews, click: onPanelClick, party: () => party, enterDungeon: () => { selected = null; renderPicked(); dunNote = null; persist(true); renderDungeon(); } });   // demon gates (nc_gates.js; new campaign, hidden behind CAMPAIGN2)
     if (typeof SIDEUI !== "undefined") SIDEUI.mount({ S: () => S, persist, toast, showMessage, openModal, closeModal, render: () => renderPanel(true), party: () => party, click: onPanelClick });   // pick a side: letters, recruiters, the Faction tab (sideui.js)
     if (typeof AFFL !== "undefined") AFFL.mount({ S: () => S, party: () => party, cardOf });   // afflictions: party mates (afflictions.js)
     if (typeof DWEMER !== "undefined") DWEMER.mount({ S: () => S, persist, toast, showMessage, renderPanel });   // the lexicon and valve puzzles (dwemer.js)
@@ -1348,7 +1352,7 @@
     const cones = visionCones(pos);
     view = {
       cones, foe: S.trip?.status === "encounter" && !S.trip.encounter?.prey ? S.trip.encounter?.name : null,
-      region: WORLD.regionOf(pos),
+      region: WORLD.regionOf(pos), nc: typeof NCREG !== "undefined" && NCREG.ON ? NCREG.sync(S) : null,
       raid: raidNow ? raidView(raidNow) : null, fx: fxNow,
       player: pos, me: S.id, party: party ? { leader: party.leader, ids: party.members.map((m) => m.id) } : null, name: S.name, look: myLook(), side: typeof SIDES !== "undefined" ? SIDES.mine(S) : null, moving: S.trip?.status === "travel", pace: S.trip?.status === "travel" ? (G.speed(S) / G.BASE_WALK) * Terrain.speedAt(pos) : 0, trail: S.trip?.trail, dest: S.trip ? { pos: S.trip.dest, name: S.trip.destName, roam: !!S.trip.roam } : null, spot: selected === "__spot" ? roamSpot : null,
       route: S.trip && !S.trip.boat ? (S.trip.status === "travel" ? S.trip.path.slice(S.trip.idx + 1) : [S.trip.dest]) : null,
@@ -1427,7 +1431,7 @@
       const dx = e.clientX - down.x, dy = e.clientY - down.y;
       if (Math.hypot(dx, dy) > 8) { moved = true; clearTimeout(press); }
       if (moved && (zoom > 1 || (typeof PCMAP !== "undefined" && PCMAP.on())) && view.transform) { follow = false; center = [down.c[0] - dx / (WorldMap.W * view.transform.k), down.c[1] - dy / (WorldMap.H * view.transform.k)];
-        if (typeof PCMAP !== "undefined" && PCMAP.on()) center = PCMAP.clampCenter(center, zoom, c.clientWidth, c.clientHeight, center[1] >= 1.5 ? WORLD.SOL_OY : 0); }
+        if (typeof PCMAP !== "undefined" && PCMAP.on()) center = PCMAP.clampCenter(center, zoom, c.clientWidth, c.clientHeight, WORLD.layerOY ? WORLD.layerOY(center) : center[1] >= 1.5 ? WORLD.SOL_OY : 0); }
     });
     const up = (e) => {
       pts.delete(e.pointerId);
@@ -3981,7 +3985,7 @@
       body += `<p class="sub" style="margin-top:8px">☆ Track a quest to show it on the compass, the map's gold diamond and the “What to do next” card.</p>`;
     } else if (jTab === "misc") {
       body = [TK ? TK.shelf(S, "misc", tkNm) : "", miscQ.map((a) => questCard(a.id, a, false)).join(""), work ? `<div class="list">${work}</div>` : "", maps].join("");
-      const extra = [...(typeof MENUS !== "undefined" ? [] : [["rumours", typeof RUMOURS !== "undefined" ? RUMOURS.panel(S) : ""], ["wev", typeof WORLDEV !== "undefined" ? WORLDEV.journal() : ""], ["event", festPanel()]]), ["bounty", bountyPanel()], ["caravan", caravanJobPanel()], ["guide", guideCard()]].filter(([, h]) => h && h.trim()).map(([id, h]) => idPanel(id, h)).join("");
+      const extra = [...(typeof MENUS !== "undefined" ? [] : [["rumours", typeof RUMOURS !== "undefined" ? RUMOURS.panel(S) : ""], ["wev", typeof WORLDEV !== "undefined" ? WORLDEV.journal() : ""], ["ncg", typeof GATES !== "undefined" ? GATES.journal() : ""], ["event", festPanel()]]), ["bounty", bountyPanel()], ["caravan", caravanJobPanel()], ["guide", guideCard()]].filter(([, h]) => h && h.trim()).map(([id, h]) => idPanel(id, h)).join("");
       body = body || (extra ? "" : `<p class="sub">No miscellaneous tasks right now.</p>`); after = extra;
     } else {
       const tkDone = TK ? TK.doneShelf(S) : "";

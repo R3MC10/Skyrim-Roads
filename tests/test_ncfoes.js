@@ -6,7 +6,7 @@ const W = process.env.W || path.join(__dirname, "../game/");
 const c = vm.createContext({ process: { env: process.env }, console, Math, Date, JSON, Float64Array, Float32Array, Uint8Array, Int32Array, Uint16Array, Int16Array, Object, Array, Set, Map, WeakMap, Proxy, Number, String, RUNS: 10, NC2_FORCE: true });
 const TBT = fs.readFileSync(path.join(__dirname, "test_tbfight.js"), "utf8");
 const FILES = JSON.parse(TBT.match(/for \(const f of (\[[^\]]+\])\)/)[1]).filter((f) => f !== "tbfight.js" && f !== "foeintent.js")
-  .concat(["campaign2.js", "arttodo.js", "dragons.js", "priests.js", "daedric.js", "foekit.js", "fightread.js", "foeintent.js", "initiative.js", "tbfight.js", "bossfight.js", "nc_hush.js", "nc_hollow.js", "nc_bossphases.js"]);
+  .concat(["campaign2.js", "arttodo.js", "dragons.js", "priests.js", "daedric.js", "foekit.js", "fightread.js", "foeintent.js", "initiative.js", "tbfight.js", "bossfight.js", "nc_gatedata.js", "nc_hush.js", "nc_hollow.js", "nc_bossphases.js"]);
 for (const f of [...new Set(FILES)]) if (fs.existsSync(W + f)) vm.runInContext(fs.readFileSync(W + f, "utf8").replace(/^const (\w+) =/m, "var $1 ="), c);
 vm.runInContext(TBT.slice(TBT.indexOf("const LEVELS"), TBT.indexOf("{ const TUNE")) + "; this.make = make;", c);
 let fails = 0, n = 0;
@@ -128,13 +128,36 @@ const bad = (t) => /NaN|undefined|\[object/.test(String(t));
   const got = [];
   const give = (ss, id, q = 1) => got.push([id, q]);
   H.loot(s, H.make("gnawhound", 25), give, () => 0);
-  ok(got.some(([id]) => id === "mat_hollow_ash") && got.some(([id]) => id === "mat_rot_amber"), "a Hollowborn drops ash and its prince's material: " + JSON.stringify(got));
+  ok(got.some(([id]) => id === "mat_hollow_ash") && got.some(([id]) => id === H.PRINCES.ourgrim.mat), "a Hollowborn drops ash and its prince's material: " + JSON.stringify(got));
   got.length = 0; H.loot(s, H.make("glacier_that_walks", 30), give, () => 0.99);
-  ok(got.some(([id]) => id === "soulgem_hollow") && got.some(([id]) => id === "mat_stilled_ice"), "a siege horror always drops a Hollow soul gem: " + JSON.stringify(got));
+  ok(got.some(([id]) => id === "soulgem_hollow") && got.some(([id]) => id === H.PRINCES.ithrael.mat), "a siege horror always drops a Hollow soul gem: " + JSON.stringify(got));
   got.length = 0; H.loot(s, { name: "Wolf" }, give); ok(!got.length, "plain foes drop nothing extra");
   const SM = vm.runInContext("typeof SMITH !== 'undefined' ? SMITH : null", c);
   if (SM) ok(SM.RECIPES.hollowsteel_sword && SM.REFINE.some((r) => r[0] === "mat_hollowsteel") && SM.GROUPS.some((g) => g[0] === "hollow"), "Hollowsteel at the forge and the smelter");
   ok(/magBoost/.test(fs.readFileSync(W + "enchanting.js", "utf8")), "the Hollow soul gem makes stronger enchantments");
+}
+
+// ---- the gates' own Hollowborn (nc_gatedata.js) get their prince's moves and boss phases
+{
+  const GD = vm.runInContext("GATEDATA", c);
+  ok(H.PRINCES.vaskareth.mat === GD.KINDS.vaskareth.mat && !D.ITEMS.mat_mask_lacquer, "one shard per prince, shared with the gates");
+  let n2 = 0;
+  for (const [key, cr] of Object.entries(GD.CREATURES)) {
+    const e = { ...cr, tags: [...cr.tags], boss: /_boss\d$/.test(key) };
+    H.adopt(e);
+    ok(e.nc && e.ncKit.length && e.ncKit.every((k) => FOEKIT.MOVES[k]), `${cr.name} fights with its prince's moves: ${e.ncKit}`);
+    if (e.boss) ok(BOSSFIGHT.PROF[e.bossProf]?.custom, `${cr.name} gets Hollow boss phases: ${e.bossProf}`);
+    n2++;
+  }
+  ok(n2 >= 40, "every gate creature adopted: " + n2);
+  const road = { name: "Masked bandit outlaw", tags: ["humanoid", "demontouched"], health: 80, damage: 12 }; H.adopt(road);
+  ok(road.nc === "vaskareth" && road.ncKit.includes("mimic"), "a demon-touched road foe fights like its prince: " + road.ncKit);
+  const plain = { name: "Bandit outlaw", tags: ["humanoid"] }; H.adopt(plain); ok(!plain.nc && !plain.ncKit, "plain foes are left alone");
+  // through a real fight: the herald's phases come from FOEKIT.setup → adopt → BOSSFIGHT.setup
+  const he = G.scaleEnemy({ ...GD.CREATURES.nhal_boss0, tags: [...GD.CREATURES.nhal_boss0.tags] }, 25); he.boss = true;
+  const hf = fightOf("warrior", 25, he), hs = new TB.Session(hf, { trySneak: false });
+  ok(hf.bf?.prof === "ncb_herald_nhal" && hf.kit.ids.includes("erase"), "a gate herald in a fight: Hollow phases and moves (" + hf.bf?.prof + ", " + hf.kit.ids + ")");
+  const ss = TB.simulate(hf, { trySneak: false }); ok(ss.round >= 4 && !ss.ev.some((x) => bad(x.text)), "and the fight plays out: " + ss.round + " rounds");
 }
 
 // ---- boss phases: custom profiles, Nhal's four phases
@@ -192,7 +215,7 @@ const bad = (t) => /NaN|undefined|\[object/.test(String(t));
   const src = fs.readFileSync(W + "i18n_ncfoes.js", "utf8");
   for (const C of Object.values(H.CREATURES)) ok(src.includes(JSON.stringify(C.name)), "Polish name: " + C.name);
   for (const m of [...Object.values(H.MOVES), ...Object.values(NCHUSH.MOVES)]) ok(src.includes(JSON.stringify(m.label)), "Polish move: " + m.label);
-  for (const it of Object.values(H.ITEMS)) ok(src.includes(JSON.stringify(it.name)), "Polish item: " + it.name);
+  for (const it of Object.values(H.ITEMS)) ok(it.pl || src.includes(JSON.stringify(it.name)), "Polish item: " + it.name);   // the gates' shards carry their own Polish
 }
 console.log(fails ? `${fails}/${n} FAILED` : `ncfoes ok (${n} checks)`);
 process.exit(fails ? 1 : 0);

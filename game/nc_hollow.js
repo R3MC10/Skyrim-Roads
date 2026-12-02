@@ -201,6 +201,47 @@ const NCHOLLOW = (() => {
     return touch(e, pr);
   }
 
+  // ------------------------------------------------------------------ the gates' own Hollowborn (nc_gatedata.js) fight with these moves
+  //  nc_gates.js spawns the creatures (inside a gate, and demon-touched foes on the roads around it); adopt() gives them
+  //  their prince's moves (e.ncKit) and, for its heralds and young siege horrors, this file's boss phases (e.bossProf).
+  let gateNames = null;
+  function gateIndex() {
+    if (gateNames) return gateNames;
+    gateNames = {};
+    const GD = typeof GATEDATA !== "undefined" ? GATEDATA : null; if (!GD || !GD.KINDS || !GD.CREATURES) return gateNames;
+    for (const [pr, K] of Object.entries(GD.KINDS)) {
+      for (const [role, key] of Object.entries(K.creatures || {})) if (GD.CREATURES[key]) gateNames[GD.CREATURES[key].name.toLowerCase()] = { pr, role };
+      (K.boss || []).forEach((key, i) => { if (GD.CREATURES[key]) gateNames[GD.CREATURES[key].name.toLowerCase()] = { pr, role: "boss" + i }; });
+    }
+    return gateNames;
+  }
+  const kitOf = (pr, kind) => { const id = byPrince(pr).find((k) => CREATURES[k].kind === kind); return id ? CREATURES[id].ncKit.slice() : []; };
+  const SIEGE_OF = (pr) => byPrince(pr).find((k) => CREATURES[k].kind === "siege");
+  function roleKit(pr, role) {
+    const P = PRINCES[pr];
+    switch (role) {
+      case "knight": return kitOf(pr, "soldier");
+      case "hound": return kitOf(pr, "beast");
+      case "trickster": return kitOf(pr, "trickster");
+      case "boss0": case "boss1": return [...new Set([...kitOf(pr, "soldier"), kitOf(pr, "trickster")[0], P.move].filter(Boolean))];
+      case "boss2": return CREATURES[SIEGE_OF(pr)] ? CREATURES[SIEGE_OF(pr)].ncKit.slice() : [P.move];
+      default: return [P.move];   // the plain soldier, and demon-touched road foes
+    }
+  }
+  function adopt(e) {
+    if (!e || e.ncKit || e.player || e.ally) return e;
+    let pr = null, role = null;
+    const nm = String(e.name || "").replace(/\s*\(young\)$/i, "").toLowerCase(), hit = gateIndex()[nm] || gateIndex()[String(e.name || "").toLowerCase()];
+    if (e.demon && hit) { pr = hit.pr; role = hit.role; }
+    else if ((e.tags || []).includes("demontouched") && typeof GATEDATA !== "undefined") {
+      for (const [p, K] of Object.entries(GATEDATA.KINDS || {})) if (K.touched && String(e.name || "").startsWith(K.touched.en + " ")) { pr = p; role = "touched"; break; }
+    }
+    if (!pr || !PRINCES[pr]) return e;
+    e.nc = pr; e.ncRole = role; e.ncKit = roleKit(pr, role);
+    if (e.boss && !e.bossProf) e.bossProf = role === "boss2" && CREATURES[SIEGE_OF(pr)] ? CREATURES[SIEGE_OF(pr)].bossProf : "ncb_herald_" + pr;
+    return e;
+  }
+
   // ------------------------------------------------------------------ materials, the soul gem, Hollowsteel and its forge recipes
   const ITEMS = {
     mat_hollow_ash: { name: "Hollow Ash", slot: "material", weight: 0.2, value: 25, desc: "Grey ash that is cold to the touch. It falls where the Hollow comes through." },
@@ -226,8 +267,18 @@ const NCHOLLOW = (() => {
   const REFINE = [["mat_hollowsteel", 1, [["mat_hollow_ash", 2], ["mat_steel", 1]], "smelt"]];
   let installed = false;
   /* add the items and recipes (only with the campaign on, or a test asking for it) */
+  /* the gates (nc_gatedata.js) already have one shard per prince: use those instead of a second set */
+  const OWN_MAT = { vaskareth: "mat_mask_lacquer", ourgrim: "mat_rot_amber", morrowane: "mat_debt_silver", kaelhurn: "mat_kiln_gold", ithrael: "mat_stilled_ice", nhal: "mat_blank_vellum" };
+  function unifyMats() {
+    const GD = typeof GATEDATA !== "undefined" ? GATEDATA : null; if (!GD || !GD.KINDS) return false;
+    const map = {};
+    for (const [pr, own] of Object.entries(OWN_MAT)) { const g = GD.KINDS[pr] && GD.KINDS[pr].mat; if (g) { map[own] = g; PRINCES[pr].mat = g; delete ITEMS[own]; if (GD.ITEMS && GD.ITEMS[g] && !ITEMS[g]) ITEMS[g] = GD.ITEMS[g]; } }   // (nc_gates.js adds the same items; whoever loads first)
+    for (const r of Object.values(RECIPES)) r.mats = r.mats.map(([id, q]) => [map[id] || id, q]);
+    return true;
+  }
   function install(force) {
     if (installed || !(force || on())) return installed;
+    unifyMats();
     if (typeof D !== "undefined" && D.ITEMS) for (const [k, v] of Object.entries(ITEMS)) if (!D.ITEMS[k]) D.ITEMS[k] = { ...v };
     if (typeof SMITH !== "undefined") {
       if (SMITH.GROUPS && !SMITH.GROUPS.some((g) => g[0] === "hollow")) SMITH.GROUPS.push(["hollow", "Hollowsteel"]);
@@ -244,8 +295,8 @@ const NCHOLLOW = (() => {
     const got = [], P = PRINCES[e.nc];
     const add = (id, q = 1) => { if (!D.ITEMS[id]) return; give(s, id, q); got.push(D.ITEMS[id].name + (q > 1 ? ` ×${q}` : "")); };
     add("mat_hollow_ash", e.boss ? 3 : 1 + (rnd() < 0.4 ? 1 : 0));
-    if (P && rnd() < (e.boss ? 1 : e.ncTouched ? 0.35 : 0.5)) add(P.mat, e.boss ? 2 : 1);
-    if (e.boss && rnd() < (CREATURES[e.ncId]?.kind === "siege" ? 1 : 0.5)) add("soulgem_hollow");
+    if (P && !e.gateMat && rnd() < (e.boss ? 1 : e.ncTouched ? 0.35 : 0.5)) add(P.mat, e.boss ? 2 : 1);   // a gate's foes drop its shard through nc_gates.js
+    if (e.boss && rnd() < (CREATURES[e.ncId]?.kind === "siege" || e.ncRole === "boss2" ? 1 : 0.5)) add("soulgem_hollow");
     return got;
   }
 
@@ -262,6 +313,6 @@ const NCHOLLOW = (() => {
 
   registerMoves();
   install();
-  return { PRINCES, CREATURES, HERALDS, MOVES, INTENTS, WIND, ITEMS, RECIPES, REFINE, FAMILIES, template, make, heraldOf, byPrince, familyOf, touch, maybeTouch, loot, install, registerMoves, get installed() { return installed; } };
+  return { adopt, roleKit, gateIndex, unifyMats, PRINCES, CREATURES, HERALDS, MOVES, INTENTS, WIND, ITEMS, RECIPES, REFINE, FAMILIES, template, make, heraldOf, byPrince, familyOf, touch, maybeTouch, loot, install, registerMoves, get installed() { return installed; } };
 })();
 if (typeof module !== "undefined") module.exports = NCHOLLOW;

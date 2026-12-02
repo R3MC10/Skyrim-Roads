@@ -97,6 +97,7 @@ const FOEKIT = (() => {
     const n = String(e.name || ""), tags = new Set(e.tags || []), out = [];
     const add = (...ids) => ids.forEach((id) => { if (!out.includes(id)) out.push(id); });
     if (tags.has("dragon")) return [];   // dragons have their own moves (dragons.js)
+    if (!e.ncKit && (e.demon || (e.tags || []).includes("demontouched")) && typeof NCHOLLOW !== "undefined") NCHOLLOW.adopt(e);   // [nc-foes] a gate's Hollowborn
     if (Array.isArray(e.ncKit)) add(...e.ncKit.filter((id) => MOVES[id]));   // [nc-foes] Hollow foes and Hollow-touched variants carry their own moves (nc_hollow.js)
     if (e.teach === "windup") return ["wind_up"];   // [first30] the first fight: one move to learn (first30.js)
     const arch = e.arch;

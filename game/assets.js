@@ -251,6 +251,7 @@ const ASSETS = (() => {
     if (/cave|grotto|mine|den|cavern|hole|lair|pit/.test(all)) return "biome-cave";
     let x = 0.5, y = 0.5; try { x = P[0]; y = P[1]; } catch { /* ignore */ }
     if (typeof WORLD !== "undefined" && WORLD.isSol?.([x, y])) return "biome-ashlands";
+    if (typeof NCART !== "undefined") { const b = NCART.biome([x, y]); if (b) return b; }   // [nc-regions] the new campaign's regions
     let ground = "";
     try { const T = WORLD.isSol?.([x, y]) ? null : (typeof Terrain !== "undefined" ? Terrain : null); if (T) ground = (T.NAMES[T.typeAtPos([x, y])] || "").toLowerCase(); } catch { /* ignore */ }
     if (/forest/.test(ground) && !/pine/.test(ground)) ground = "";

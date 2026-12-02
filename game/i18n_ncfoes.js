@@ -5,12 +5,12 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
 (() => {
   const WORDS = {
     // ---- Hollowborn
-    "Smiler": "Uśmiechacz", "Masked Knight": "Rycerz w Masce", "Laughing Hound": "Roześmiany Ogar", "The Grand Façade": "Wielka Fasada",
-    "Gnawhound": "Gryzogar", "Glutton": "Żarłok", "Rot-Swarm": "Rój Zgnilizny", "The Swollen Feast": "Napęczniała Uczta",
-    "Tallyman": "Rachmistrz", "Oathbound": "Związany Przysięgą", "Debt-Hound": "Ogar Długów", "The Collector": "Poborca",
-    "Cinder Brute": "Żużlowy Osiłek", "Coin-Wyrm": "Monetowy Czerw", "Envy Flame": "Płomień Zawiści", "The Kiln Colossus": "Kolos z Pieca",
-    "Stillwraith": "Upiór Bezruchu", "Rime Hound": "Szronowy Ogar", "Moment Thief": "Złodziej Chwil", "The Glacier That Walks": "Kroczący Lodowiec",
-    "Blank": "Pustolicy", "Eraser": "Wymazywacz", "Hush Hound": "Ogar Ciszy", "The Unmaking": "Rozpad",
+    "Smiler": "Uśmiechacz", "Masked Knight": "Zamaskowany Rycerz", "Laughing Hound": "Śmiejący się Ogar", "The Grand Façade": "Wielka Fasada",
+    "Gnawhound": "Gryzogar", "Glutton": "Żarłok", "Rot-Swarm": "Rój Zgnilizny", "The Swollen Feast": "Napuchła Uczta",
+    "Tallyman": "Rachmistrz", "Oathbound": "Zaprzysiężony", "Debt-Hound": "Ogar Długów", "The Collector": "Poborca",
+    "Cinder Brute": "Żużlowy Osiłek", "Coin-Wyrm": "Monetowy Czerw", "Envy Flame": "Płomień Zawiści", "The Kiln Colossus": "Kolos Pieca",
+    "Stillwraith": "Zastygła Zjawa", "Rime Hound": "Szronowy Ogar", "Moment Thief": "Złodziej Chwil", "The Glacier That Walks": "Idący Lodowiec",
+    "Blank": "Pustolicy", "Eraser": "Wymazywacz", "Hush Hound": "Ogar Ciszy", "The Unmaking": "Odczynienie",
     "Nhal": "Nhal",
     // ---- princes and titles
     "Vaskareth, the Hollow Smile": "Vaskareth, Pusty Uśmiech", "Ourgrim, the Gnawing King": "Ourgrim, Gryzący Król",

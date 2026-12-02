@@ -968,11 +968,15 @@ NCHOLLOW.make(id, level, { boss? })   // → encounter object, scaled like a roa
 NCHOLLOW.heraldOf(prince, level, i)   // gate boss for a prince (ncb_herald_<prince> phases) — for nc_gates.js
 NCHOLLOW.byPrince(prince) · NCHOLLOW.PRINCES[prince] = { name, mark, mat, move, el }
 NCHOLLOW.touch(e, prince?)            // Hollow-touched copy of any road/dungeon foe: "Troll of Hunger", +25% hp, +15% dmg, +3 lv, tag "hollow", prince move, material drop
-NCHOLLOW.maybeTouch(s, e, hold)       // engine.js rollEncounter: needs GATES.corruption(hold) > 0 (and GATES.princeNear(hold) for the prince)
-NCHOLLOW.loot(s, e, give)             // engine.js rollLoot: Hollow Ash, the prince's material, a Hollow soul gem from bosses
+NCHOLLOW.adopt(e)                     // the GATES' creatures (nc_gatedata.js, spawned by nc_gates.js) and their demon-touched road foes get
+                                      // their prince's moves (e.ncKit) and, for heralds / young siege horrors, these boss phases (e.bossProf).
+                                      // Called from engine.js rollEncounter (after GATES.roadFoe) and FOEKIT.setup (kitFor), so gates need no change.
+NCHOLLOW.maybeTouch(s, e, hold)       // spare road hook (not wired: nc_gates.js GATES.roadFoe owns road variants)
+NCHOLLOW.loot(s, e, give)             // engine.js rollLoot: Hollow Ash; the prince's shard (= GATEDATA.KINDS[p].mat) only for foes the gates didn't
+                                      // tag with gateMat (GATES.loot drops those); a Hollow soul gem from bosses
 ```
 Hollow moves (FOEKIT.MOVES + FIGHTREAD.INTENT, so intents and damage previews work): `mimic lure gnaw swallow rot_cloud tally oath_rage debt_bite ember_blow coin_gorge envy still(→stilled) frost_bite rewind` + `hush_howl erase veil` (nc_hush.js).
-Materials (`mat_hollow_ash`, `mat_mask_lacquer`, `mat_rot_amber`, `mat_debt_silver`, `mat_kiln_gold`, `mat_stilled_ice`, `mat_blank_vellum`), `soulgem_hollow` (enchantments ×1.1 via `magBoost`), `mat_hollowsteel` (smelt: 2 ash + 1 steel) and 4 Hollowsteel pieces (forge group "hollow").
+Materials: `mat_hollow_ash` + the gates' one shard per prince (`mat_hollow_<prince>`, nc_gatedata.js; this file's own six only exist if the gates aren't loaded), `soulgem_hollow` (enchantments ×1.1 via `magBoost`), `mat_hollowsteel` (smelt: 2 ash + 1 steel) and 4 Hollowsteel pieces (forge group "hollow").
 
 **Hush / Erase / Veil** — `nc_hush.js`, statuses on the fight (shared via `TB.FOE_KEYS`):
 `NCHUSH.hush(f, turns)` (no spells/scrolls/staves) · `NCHUSH.erase(f, sess, turns)` (wipes the action you used most, or a buff) · `NCHUSH.veil(f, rounds)` (foe intents show as "???") · `why(f, a)` (tbfight.js) · `tick(sess)` (each round) · `chips(f)`.
