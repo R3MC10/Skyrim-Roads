@@ -36,7 +36,10 @@ const server = http.createServer((req, res) => {
         const loc = `if(!/[?&]locscene/.test(location.search)){const g=Storage.prototype.getItem;Storage.prototype.getItem=function(k){const v=g.call(this,k);return v==null&&/^ux_locmode_/.test(k)?"list":v};}`;
         // …and plays the touch mini-games (the tests press their keys/taps), unless a test asks for Auto/PC with ?mgauto.
         const mg = `if(!/[?&]mgauto/.test(location.search)){const p=JSON.parse(localStorage.getItem("rotn_prefs")||"{}");if(!p.tbGamesCtl){p.tbGamesCtl="phone";localStorage.setItem("rotn_prefs",JSON.stringify(p));}}`;
-        const inj = `<script>try{${loc}${mg}if(!/[?&]p=wn/.test(location.search))localStorage.setItem("rotn_wipenotice_seen",new Date(Date.now()+3600e3).toISOString().slice(0,10));${flk}}catch(e){}</script>`;
+        // The new campaign is RELEASED (release_build.js), so a real player has it on. Older screen tests were written for the
+        // classic game: they run with the campaign off unless they ask for it (?nc2=1, ?released, or set rotn_nc2 themselves).
+        const nc2 = `if(!/[?&](nc2=1|released)/.test(location.search)&&localStorage.getItem("rotn_nc2")==null)localStorage.setItem("rotn_nc2","0");`;
+        const inj = `<script>try{${nc2}${loc}${mg}if(!/[?&]p=wn/.test(location.search))localStorage.setItem("rotn_wipenotice_seen",new Date(Date.now()+3600e3).toISOString().slice(0,10));${flk}}catch(e){}</script>`;
         const out = Buffer.from(html.replace(/<head([^>]*)>/i, (m) => m + inj), "utf8");
         res.writeHead(200, { "Content-Type": type, "Content-Length": out.length, "Cache-Control": "no-store" });
         res.end(req.method === "HEAD" ? undefined : out);
