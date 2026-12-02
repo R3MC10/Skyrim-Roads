@@ -8,10 +8,12 @@ const fs = require("fs"), vm = require("vm"), path = require("path");
 const W = process.env.W || path.join(__dirname, "../game/");
 const c = { console, Math, Date, JSON, Float64Array, Float32Array, Uint8Array, Int32Array, Uint16Array, Int16Array, Object, Array, Set, Map, Proxy, Number, String, process };
 c.localStorage = { getItem: () => null, setItem() {}, removeItem() {} };
+c.NC2_FORCE = true;   // the new regions (Deepvault) only join the world when the campaign is on while scripts load
 vm.createContext(c);
 for (const f of fs.readFileSync(W + "index.html", "utf8").match(/<script src="[^"]+"/g).map((m) => m.slice(13, -1)))
   if (fs.existsSync(W + f) && !/^(store|ui)\.js$/.test(f)) { try { vm.runInContext(fs.readFileSync(W + f, "utf8").replace(/^const (\w+) =/m, "var $1 ="), c, { filename: f }); } catch (e) { /* page-only module */ } }
 vm.runInContext(`
+NC2_FORCE = undefined;
 let n = 0; const OK = (x, m) => { if (!x) throw new Error("FAIL " + m); n++; };
 const CP = COMPANIONS, DG = DIALOGUE2;
 const at = (s, p) => { s.location = p; [s.x, s.y] = WORLD.places[p]; s.trip = null; s.dungeon = null; };
