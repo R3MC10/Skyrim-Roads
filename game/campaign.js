@@ -17,7 +17,10 @@
 const CAMPAIGN = (() => {
   const DOM = typeof document !== "undefined" && typeof document.createElement === "function" && typeof document.addEventListener === "function" && !!document.head;
   const now = () => (typeof G !== "undefined" && G.now ? G.now() : Date.now() / 1000);
-  const stageOf = (s, id) => { const v = s && s.quests && s.quests[id]; return !v ? -1 : v.done ? 99 : +v.stage || 0; };
+  const stageOf = (s, id) => {
+    if (id === "main" && typeof NCRETIRE !== "undefined" && NCRETIRE.retired(s, "main")) return NCRETIRE.mainStage(s);   // [nc-retire] the new story stands in for the old main quest
+    const v = s && s.quests && s.quests[id]; return !v ? -1 : v.done ? 99 : +v.stage || 0;
+  };
   const sk = (s, n) => { const k = s && s.skills && s.skills[n]; return k ? (k.lvl || 0) * 1e4 + (+k.xp || 0) : 0; };
   const picked = (s) => Object.values((s && s.gather && s.gather.got) || {}).reduce((a, b) => a + (+b || 0), 0);
   const MAGIC = ["Destruction", "Restoration", "Alteration", "Illusion", "Conjuration"];
@@ -34,6 +37,14 @@ const CAMPAIGN = (() => {
     5: { grant: ["dungeons"], why: "Ustengrav is a proper dungeon: elite rooms and better loot." },
     6: { grant: ["enchanting"], why: "Delphine shows you how to put magic on your gear." },
   };
+  /* [nc-retire] the same lessons along the new campaign's story (the old main quest is retired there) */
+  const NC_WHY = {
+    1: "The roads are quiet and the herbs grow thick: worth picking what you pass.",
+    2: "A little magic, for what's coming. Someone left a tome with your name on it.",
+    4: "You don't have to walk this alone: hire a sword arm, and buy a horse for the long roads.",
+    5: "The ruins here go deeper than they should: elite rooms and better loot.",
+    6: "Old runes on a gate taught you how magic sits on steel. Try it on your own gear.",
+  };
   function lessonsDue(s) {
     const st = stageOf(s, "main"); if (st < 0) return [];
     return Object.keys(LESSONS).map(Number).filter((i) => i <= st);
@@ -45,8 +56,8 @@ const CAMPAIGN = (() => {
     for (const i of lessonsDue(s)) {
       if (s.flk.les[i]) continue;
       s.flk.les[i] = 1;
-      const L = LESSONS[i];
-      for (const u of L.grant || []) FEATLOCK.grant(s, u, L.why);
+      const L0 = LESSONS[i], ncOn = typeof NCRETIRE !== "undefined" && NCRETIRE.on(s), L = ncOn && NC_WHY[i] ? { ...L0, why: NC_WHY[i] } : L0;
+      for (const u of L.grant || []) { if (u === "shouts" && typeof NCRETIRE !== "undefined" && NCRETIRE.on(s)) continue; FEATLOCK.grant(s, u, L.why); }   // [nc-retire] no shouts in the new campaign
       for (const f of L.feat || []) FEATLOCK.unlock(s, f, L.why);
       if (L.gift && typeof G !== "undefined" && G.give && !(s.spells || []).includes(L.gift.replace(/^tome_/, ""))) { try { G.give(s, L.gift); } catch { /* no such item in this build */ } }
       done.push(i);

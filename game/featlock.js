@@ -18,7 +18,10 @@ const FEATLOCK = (() => {
   const DOM = typeof document !== "undefined" && typeof document.createElement === "function" && typeof document.addEventListener === "function";
   const KEY = "rotn_showall";
   const lv = (s) => Math.max(1, Math.floor(+(s && s.level) || 1));
-  const stageOf = (s, id) => { const v = s && s.quests && s.quests[id]; return !v ? -1 : v.done ? 99 : +v.stage || 0; };
+  const stageOf = (s, id) => {
+    if (id === "main" && typeof NCRETIRE !== "undefined" && NCRETIRE.retired(s, "main")) return NCRETIRE.mainStage(s);   // [nc-retire] the new story stands in for the old main quest
+    const v = s && s.quests && s.quests[id]; return !v ? -1 : v.done ? 99 : +v.stage || 0;
+  };
   const skillXp = (s, n) => { const k = s && s.skills && s.skills[n]; return k ? (k.lvl || 0) * 1e4 + (+k.xp || 0) : 0; };
   const MAGIC_SKILLS = ["Destruction", "Restoration", "Alteration", "Illusion", "Conjuration"];
   const startSpells = () => (typeof D !== "undefined" && Array.isArray(D.START_SPELLS) ? D.START_SPELLS.length : 2);

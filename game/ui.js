@@ -2131,6 +2131,9 @@
       desc = `${sh[3]} ${lv ? `You can shout ${lv} word${lv > 1 ? "s" : ""}; cooldown ${typeof SHOUTS !== "undefined" ? SHOUTS.cd(S, arg, lv) : sh[2][lv - 1]} s.` : sh[1].some((w) => POWERS.known(S, w)) ? "Unlock its first word with a dragon soul." : "You don't know any of its words yet."}${findIt}`;
       acts.push(...sh[1].filter((w) => POWERS.known(S, w) && !POWERS.unlocked(S, w)).map((w) => `<button class="btn" data-act="unlock" data-id="${w}" ${(S.souls || 0) > 0 ? "" : "disabled"}>Unlock ${w} (dragon soul: ${S.souls || 0})</button>`));
       if ((typeof SHOUTS !== "undefined" ? SHOUTS.outside(arg) : POWERS.ROAD_SHOUTS.includes(arg)) && lv) acts.push(`<button class="btn pri" data-act="roadshout" data-id="${arg}" ${POWERS.voiceReady(S) ? "" : "disabled"}>Shout now</button>`);
+    } else if (kind === "ember" && typeof NCEMBER !== "undefined" && NCEMBER.detail(S, arg)) {   // [nc-retire] Ember powers get a real card
+      const d = NCEMBER.detail(S, arg);
+      return `<div class="sky-detail"><h3>${esc(d.name)}</h3><p class="sub">${esc(d.desc)}</p><p class="sub">${esc(d.nums)}</p><p class="sub">${esc(d.cost)} · ${esc(d.strength)}</p><p class="sub">${esc(d.how)}</p></div>`;
     } else return `<div class="sky-detail"><h3>${esc(row.name)}</h3><p class="sub">${esc(row.sub)}</p></div>`;
     return `<div class="sky-detail">${magicIcon(row.id, 64) ? `<div class="sky-ico">${magicIcon(row.id, 64)}</div>` : ""}<h3>${esc(row.name)}</h3><p class="sub">${esc(desc)}</p>${spellNums}<div class="sky-acts">${acts.join("")}</div></div>`;
   }
