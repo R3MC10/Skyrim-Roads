@@ -6290,6 +6290,24 @@ html.a11y-still .bugbtn{transition:none}html.a11y-still .bugbtn.bbdrag{transform
 .tbtime.mg-pc.noisy .mgx-lid{stroke:var(--ember)}
 @media (pointer:coarse){.tbtime .mgk{min-width:26px;height:26px}}
 
+/* [new campaign, hidden] demon gates (nc_gates.js): strip under the map, sheet, corruption tint, realm rooms */
+.ncg-card{display:flex;flex-direction:column;gap:6px;margin:6px 0}
+.ncg-strip{display:flex;align-items:center;gap:8px;padding:6px 8px;background:rgba(18,10,8,.88);border:1px solid rgba(255,140,80,.35);border-radius:6px;cursor:pointer}
+.ncg-strip .ncg-t{flex:1;min-width:0;display:flex;flex-direction:column}
+.ncg-strip .ncg-t b{font-size:.95em}
+.ncg-bar{height:5px;background:rgba(255,255,255,.12);border-radius:3px;overflow:hidden;margin-top:3px}
+.ncg-bar i{display:block;height:100%;background:linear-gradient(90deg,#c4572e,#ff9a4a)}
+.ncg-frost .ncg-bar i{background:linear-gradient(90deg,#6a9ac2,#cfe9ff)} .ncg-rot .ncg-bar i{background:linear-gradient(90deg,#5a7a2a,#b7d36a)}
+.ncg-mirror .ncg-bar i{background:linear-gradient(90deg,#8a7ab2,#efe2ff)} .ncg-storm .ncg-bar i{background:linear-gradient(90deg,#5a4ab2,#c7b8ff)}
+.ncg-sheet .ncg-wide{width:100%;margin-top:8px}
+.ncg-sheet .ncg-grow{color:#ffb38a}
+body.nc2-corrupt #mapwrap::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 45%,var(--ncg-tint,rgba(196,70,40,.22)) 100%);z-index:3}
+.droomart[data-theme^="gate_"]{filter:saturate(.7) contrast(1.08)}
+.droomart[data-theme="gate_ash"]{filter:sepia(.5) hue-rotate(-20deg) saturate(1.4) contrast(1.1)}
+.droomart[data-theme="gate_frost"]{filter:grayscale(.4) hue-rotate(170deg) brightness(1.05)}
+.droomart[data-theme="gate_rot"]{filter:sepia(.4) hue-rotate(40deg) saturate(1.3)}
+.droomart[data-theme="gate_mirror"]{filter:grayscale(.3) hue-rotate(230deg) brightness(1.1)}
+.droomart[data-theme="gate_storm"]{filter:hue-rotate(220deg) saturate(1.3) contrast(1.15)}
 /* [nc-comps] new-campaign talks (dialogue2.js): BG3-style close-up + Skyrim topic list; companion chip (companions.js) */
 .dlg2{position:fixed;inset:0;z-index:9500;display:flex;flex-direction:column;justify-content:flex-end;font-family:inherit}
 .dlg2-veil{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,rgba(34,27,18,.95),rgba(4,3,2,.98))}
@@ -6628,6 +6646,8 @@ html.a11y-still .bugbtn{transition:none}html.a11y-still .bugbtn.bbdrag{transform
 <script src="caravans.js"></script>
 <script src="caravanroad.js"></script>
 <script src="worldevents.js"></script>
+<script src="nc_gatedata.js"></script>
+<script src="nc_gates.js"></script>
 <script src="gevstack.js"></script>
 <script src="greatevents.js"></script>
 <script src="mapdock.js"></script>
@@ -6660,6 +6680,7 @@ html.a11y-still .bugbtn{transition:none}html.a11y-still .bugbtn.bbdrag{transform
 <script src="i18n_treasurex.js"></script>
 <script src="i18n_followerrand.js"></script>
 <script src="i18n_fakeplay.js"></script>
+<script src="i18n_gates.js"></script>
 <script src="i18n_trinkets.js"></script>
 <script src="i18n_campaign.js"></script>
 <script src="i18n_fightrng.js"></script>
