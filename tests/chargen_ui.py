@@ -89,7 +89,7 @@ async def main():
                 if t == "origin":
                     await pg.click("[data-origin=college]"); await pg.wait_for_timeout(400)
                     ok(await pg.evaluate("CHARGEN.state.origin") == "college" and "College" in await pg.evaluate("document.querySelector('.cgpick h3').textContent"), f"{tag}: College apprentice picked")
-                    ok(await pg.evaluate("getComputedStyle(document.querySelector('.cgori')).backgroundImage.includes('data:image')"), f"{tag}: origin cards have their painted picture")
+                    ok(await pg.evaluate("(b=>b.includes('data:image')||/\\.webp/.test(b))(getComputedStyle(document.querySelector('.cgori')).backgroundImage)"), f"{tag}: origin cards have their painted picture")
                 if t == "calling":
                     await pg.click("[data-calling=custom]"); await pg.wait_for_timeout(200)
                     for k in ["Archery", "Sneak", "Alchemy", "Smithing"]: await pg.click(f".cgsk[data-sk='{k}']"); await pg.wait_for_timeout(100)
