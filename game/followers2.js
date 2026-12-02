@@ -233,7 +233,7 @@ const FOL2 = (() => {
       const sk = it.skill || "One-Handed", bow = sk === "Archery";
       const base = (it.damage || 4) + (w.temper || 0) + (bow ? Math.max(0, bestArrow(f) - ARROW()) : 0);
       const wd = typeof F !== "undefined" ? F.weaponDamage(base, skillOf(f, sk), bow) : base * (1 + skillOf(f, sk) / 200);
-      melee = wd * (1 + 0.2 * rank(f, DMG_PERK[sk] || "")) * (it.hands === 2 ? 0.65 : 1);   // [OURS] big weapons and bows swing slower: about the same damage a turn
+      melee = wd * (1 + 0.2 * rank(f, DMG_PERK[sk] || "")) * (it.hands === 2 ? 0.6 : 1);   // [OURS] big weapons and bows swing slower: about the same damage a turn (0.6: a two-hander follower at L20 carried tough fights alone, test_folbuild_sim)
     } else melee = 4 * (1 + skillOf(f, "Hand-to-Hand") / 200);
     if (!a.mage) return melee;
     // [OURS] a follower's spells: about a Firebolt that grows with Destruction, boosted by Augmented Flames/Frost/Shock
