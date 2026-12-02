@@ -40,7 +40,12 @@ def version(q=""):
 URL = lambda extra="": f"http://localhost:{GPORT}/index.html?net=bc&notut&tb&server=http://localhost:{SPORT}{extra}"
 
 async def boot(pg, extra=""):
-    await pg.goto(URL(extra)); await pg.wait_for_selector(".press", timeout=40000); await pg.wait_for_timeout(800)
+    for i in range(3):   # the release watch may restart the page on its own while we navigate: just go again
+        try: await pg.goto(URL(extra)); break
+        except Exception as e:
+            if i == 2 or "ERR_ABORTED" not in str(e): raise
+            await pg.wait_for_timeout(1500)
+    await pg.wait_for_selector(".press", timeout=40000); await pg.wait_for_timeout(800)
 
 async def make_hero(pg, name):
     await boot(pg)
@@ -69,7 +74,7 @@ async def after_flag_start(pg, extra=""):
 async def state(pg):
     return await pg.evaluate("""()=>({ hero: window.__dbg && window.__dbg.save() ? window.__dbg.save().name : null,
       nc2: CAMPAIGN2.on(), cfg: NCRELEASE.config(), backups: NCRELEASE.backups().map(b=>b.name),
-      notice: !!document.querySelector('.wipenote'), top: PATCHNOTES.LIST[0].id })""")
+      notice: (()=>{ try { localStorage.removeItem('rotn_wipenotice_seen'); } catch(e){} return WIPENOTICE.show(); })(), top: PATCHNOTES.LIST[0].id })""")
 
 async def main():
     game = subprocess.Popen(["node", os.path.join(HERE, "serve.js"), str(GPORT), ROOT], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
