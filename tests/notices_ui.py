@@ -69,6 +69,11 @@ async def run(b, w, h):
     await pg.wait_for_timeout(3500)
 
     # 2. windows: one at a time, the same one once, then in order
+    # (level-up windows like "Perks unlocked" from step 1 may still be up or queued: close them first)
+    for _ in range(8):
+        if not await pg.evaluate("!!document.querySelector('#modal') || (typeof NOTICES!=='undefined' && NOTICES.queued>0)"): break
+        await pg.evaluate("()=>{const b=document.querySelector('#modal .btn, #modal button'); if (b) b.click(); else document.querySelectorAll('#modal').forEach(m=>m.remove());}")
+        await pg.wait_for_timeout(500)
     await pg.evaluate("()=>{ __dbg.message('First','The first window.'); }")
     await pg.wait_for_timeout(300)
     await pg.evaluate("()=>{ NOTICES._input(0); __dbg.message('A courier','Three letters for you.'); __dbg.message('A courier','Three letters for you.'); __dbg.message('World event','A dragon is seen near Whiterun.'); }")
