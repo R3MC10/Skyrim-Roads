@@ -18,7 +18,7 @@ async def main():
         b = await p.chromium.launch(args=["--no-sandbox"])
         ctx = await b.new_context(viewport={"width": 412, "height": 915}, device_scale_factor=2, has_touch=True)
         errs = []
-        pg = await ctx.new_page(); pg.on("pageerror", lambda e: errs.append(str(e)))
+        pg = await ctx.new_page(); pg.set_default_timeout(90000); pg.on("pageerror", lambda e: errs.append(str(e)))
         await pg.goto(f"http://localhost:{PORT}/index.html?net=bc&notut&p=dual1&tb&fightanim"); await pg.wait_for_timeout(1800)
         await pg.click(".press"); await pg.click(".mi[data-t=new]"); await pg.fill("#nm", "Twin"); await pg.click("#begin"); await pg.wait_for_timeout(3000)
         await pg.evaluate("document.querySelectorAll('#modal').forEach(m=>m.remove())")
@@ -33,13 +33,18 @@ async def main():
         ok(await pg.evaluate(f"G.loadout(window.__dbg.save()).equipment.offhand=={rid}"), "the axe is in the left hand")
         await pg.evaluate(START); await pg.wait_for_timeout(500)
         await pg.click("#modal [data-act=ev][data-c=fight]"); await pg.wait_for_timeout(900)
+        try: await pg.wait_for_function("TB.open && !!TB.session && !!TB.session.f", timeout=20000)   # a slow machine takes a while to open the fight
+        except Exception: pass
         ok(await pg.evaluate("TB.open && !!TB.session.f.off"), "the fight sees the left-hand axe")
-        for _ in range(40):
+        for _ in range(100):
             if await pg.evaluate("!!document.querySelector('#tbf [data-tba=attack]:not([disabled])')"): break
             await pg.wait_for_timeout(300)
         await pg.evaluate("()=>{ document.querySelectorAll('[data-obt=off],[data-obt=ok]').forEach(b=>b.click()); }")
         await pg.click("#tbf [data-tba=attack]"); await pg.wait_for_timeout(1600)
-        log = await pg.evaluate("(document.querySelector('#tbf .tblog')||document.querySelector('#tbf')).innerText")
+        LOG = "(document.querySelector('#tbf .tblog')||document.querySelector('#tbf')).innerText"
+        try: await pg.wait_for_function(f"({LOG}).includes('left hand')", timeout=15000)
+        except Exception: pass
+        log = await pg.evaluate(LOG)
         ok("left hand" in log, "the log shows the left-hand follow-up")
         await pg.screenshot(path=OUT + "dual_fight.png")
         ok(not errs, f"no page errors {errs}")
