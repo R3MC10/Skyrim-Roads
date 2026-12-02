@@ -22,6 +22,7 @@ const night = (v) => { G.isNight = () => v; };
 night(false);
 const ALL = Object.keys(NCQ.DEFS);
 
+if (typeof NCREG !== "undefined") { const tmp = G.newSave("tmpv", "T", "nord"); NCREG.unlock(tmp, "vaalheim"); }   // Vaalheim's places (Act IV) join the world once found
 // 0. data: every place real, every talk exists, every text has Polish, every reward item exists
 for (const id of ALL) {
   const d = NCQ.DEFS[id];
