@@ -153,14 +153,14 @@ const NCHOLLOW = (() => {
   /* a creature at a level (like G.scaleEnemy for any road foe). opts.boss: a gate herald (boss with its prince's phases) */
   function make(id, level, opts = {}) {
     const t = template(id); if (!t) return null;
-    if (opts.boss && !t.boss) { const k = HERALD_TUNE[t.nc] || [1, 1]; t.boss = true; t.bossProf = "ncb_herald_" + t.nc; t.health = Math.round(t.health * 1.6 * k[0]); t.damage = Math.round(t.damage * 1.1 * k[1]); t.epithet = "Herald of " + PRINCES[t.nc].name.split(",")[0]; }
+    if (opts.boss && !t.boss) { const k = (opts.herald && HERALD_TUNE[t.nc]) || [1, 1]; t.boss = true; t.bossProf = "ncb_herald_" + t.nc; t.health = Math.round(t.health * 1.6 * k[0]); t.damage = Math.round(t.damage * 1.1 * k[1]); t.epithet = "Herald of " + PRINCES[t.nc].name.split(",")[0]; }
     const e = typeof G !== "undefined" && G.scaleEnemy ? G.scaleEnemy(t, level) : t;
     if (opts.boss || e.boss) { e.health = Math.round(e.health * 0.85); e.hp = e.health; }   // like a dungeon's end boss (bossfight.js adds its own bit)
     return e;
   }
   /* [balance] per-prince herald tuning from the whole-campaign sims (test_ncbalance.js): [health, damage] */
   const HERALD_TUNE = { kaelhurn: [1, 0.85], ithrael: [1.5, 1.15] };
-  const heraldOf = (prince, level, i = 0) => { const L = HERALDS[prince] || HERALDS.vaskareth; return make(L[i % L.length], level, { boss: true }); };
+  const heraldOf = (prince, level, i = 0) => { const L = HERALDS[prince] || HERALDS.vaskareth; return make(L[i % L.length], level, { boss: true, herald: true }); };
   const byPrince = (prince) => Object.keys(CREATURES).filter((k) => CREATURES[k].prince === prince);
 
   // ------------------------------------------------------------------ Hollow-touched variants of every monster family
