@@ -15,7 +15,7 @@
   I18N_NAMES_PUT("foe", F);
   // every foe the game names (encounters, the older foe list) under its own name, for I18N.name("foe", name)
   const m = {};
-  const add = (n) => { if (n && !(n in m)) { const pl = I18N.tr(n); if (pl) m[n] = pl; } };
+  const add = (n) => { if (n && !(n in m)) { const pl = (I18N.trLoad || I18N.tr)(n); if (pl) m[n] = pl; } };
   if (typeof D !== "undefined" && D.ENCOUNTERS) for (const e of D.ENCOUNTERS) add(e && e.name);
   if (typeof I18N_FOES !== "undefined") for (const k of Object.keys(I18N_FOES.NAMES || {})) add(k);
   if (typeof FOEKIT !== "undefined" && FOEKIT.MOVES) for (const mv of Object.values(FOEKIT.MOVES)) add(mv && (mv.label || mv.name));

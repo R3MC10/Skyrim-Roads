@@ -119,7 +119,7 @@ const BUGBTN = (() => {
     const now = Date.now();
     if (!relookFirst) relookFirst = now;
     clearTimeout(relookT);
-    const wait = now - relookFirst > 1500 ? 0 : 350;   // a page that keeps changing still gets looked at every ~1.5 s
+    const wait = now - relookFirst > 3000 ? 0 : 350;   // a page that keeps changing still gets looked at every ~3 s ([perf] was 1.5 s: the map redraws its cards every second)
     relookT = setTimeout(() => { relookFirst = 0; if (el && !drag && !menu) place(); }, wait);
   }
   function build() {

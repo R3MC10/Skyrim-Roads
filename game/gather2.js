@@ -56,13 +56,22 @@ var GATHER2 = (() => {
   const ORE_DEFAULT = [["ore_iron", 5], ["ore_corundum", 2]];
   const pickW = (list, r) => { const tot = list.reduce((a, [, w]) => a + w, 0); let x = r * tot; for (const [id, w] of list) { if (x < w) return id; x -= w; } return list[0][0]; };
   const holdOf = (pos) => { try { return WORLD.isSol?.(pos) ? "Solstheim" : WORLD.holdAt ? WORLD.holdAt(pos) : ""; } catch (e) { return ""; } };
-  let NODES = null, BY = null, IDX = null;
-  function build() {
-    NODES = []; BY = new Map(); IDX = new Map();
-    const regions = [[0, "s"]]; if (typeof WORLD !== "undefined" && WORLD.SOL_OY) regions.push([WORLD.SOL_OY, "o"]);
-    if (typeof NCRLIFE !== "undefined" && NCRLIFE.ON && typeof WORLD !== "undefined") for (const [lid, oy] of Object.entries(WORLD.LAYERS || {})) if (lid === "deepvault" || lid === "farnorth") regions.push([oy, lid[0]]);   // [nc-regpol] the new layers
+  /* [perf] built one map region at a time, the first time something looks there (Solstheim and the new layers
+     need their own ground grids, which aren't built until someone goes there) */
+  let NODES = [], BY = new Map(), IDX = new Map(), REG = null;
+  const built = new Set();
+  function regions() {
+    if (REG) return REG;
+    REG = [[0, "s"]]; if (typeof WORLD !== "undefined" && WORLD.SOL_OY) REG.push([WORLD.SOL_OY, "o"]);
+    if (typeof NCRLIFE !== "undefined" && NCRLIFE.ON && typeof WORLD !== "undefined") for (const [lid, oy] of Object.entries(WORLD.LAYERS || {})) if (lid === "deepvault" || lid === "farnorth") REG.push([oy, lid[0]]);
+    return REG;
+  }
+  const regionOfY = (y) => { let best = null; for (const r of regions()) if (y >= r[0] - 0.05 && (!best || r[0] > best[0])) best = r; return best || regions()[0]; };
+  function buildRegion(r) {
+    if (built.has(r[1])) return; built.add(r[1]);
+    const [oy, tag] = r;
     const CELL = 22;   // the same grid size as the plant patches
-    for (const [oy, tag] of regions) for (let gy = 0; gy < MH / CELL; gy++) for (let gx = 0; gx < MW / CELL; gx++) {
+    for (let gy = 0; gy < MH / CELL; gy++) for (let gx = 0; gx < MW / CELL; gx++) {
       const salt = tag === "o" ? 7919 : tag === "d" ? 4111 : tag === "f" ? 6007 : 0, r0 = hash(gx * 11 + 301 + salt, gy * 19 + 57);
       const x = (gx + 0.2 + 0.6 * hash(gx * 5 + 91 + salt, gy * 3 + 11)) * CELL / MW, y = oy + (gy + 0.2 + 0.6 * hash(gx * 13 + 7, gy * 7 + 29 + salt)) * CELL / MH;
       const pos = [+x.toFixed(4), +y.toFixed(4)];
@@ -76,15 +85,16 @@ var GATHER2 = (() => {
       const k = bkey(pos); if (!BY.has(k)) BY.set(k, []); BY.get(k).push(n);
     }
   }
+  function build() { for (const r of regions()) buildRegion(r); }
   const bkey = (pos) => `${Math.floor(pos[0] * MW / BUCKET)}:${Math.floor(pos[1] * MH / BUCKET)}`;
-  function nodes() { if (!NODES) build(); return NODES; }
+  function nodes() { build(); return NODES; }
   function around(pos, px) {
-    nodes();
+    buildRegion(regionOfY(pos[1]));
     const bx = Math.floor(pos[0] * MW / BUCKET), by = Math.floor(pos[1] * MH / BUCKET), reach = Math.ceil(px / BUCKET), out = [];
     for (let dy = -reach; dy <= reach; dy++) for (let dx = -reach; dx <= reach; dx++) for (const n of BY.get(`${bx + dx}:${by + dy}`) || []) if (pxd(pos, n.pos) <= px) out.push(n);
     return out;
   }
-  const byId = (id) => { nodes(); return IDX.get(id) || null; };
+  const byId = (id) => { const m = /^[vw]:([a-z])/.exec(String(id || "")), r = m && regions().find((x) => x[1] === m[1]); if (r) buildRegion(r); else build(); return IDX.get(id) || null; };
   const isOwn = (id) => /^[vw]:/.test(String(id || ""));
 
   // ------------------------------------------------------------------ your record (s.gather2)

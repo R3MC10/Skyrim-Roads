@@ -75,8 +75,13 @@ const MENUS2 = (() => {
   function filterJournal(root) {
     const box = root && root.querySelector("#j-quests"); if (!box) return 0;
     let shown = 0;
-    box.querySelectorAll(".qcard").forEach((c) => { const on = matches(c.innerText || c.textContent, jq); c.classList.toggle("m2-hide", !on); if (on) shown++; });
-    box.querySelectorAll(".list > .item").forEach((c) => c.classList.toggle("m2-hide", !matches(c.innerText || c.textContent, jq)));
+    if (!String(jq || "").trim()) {   // [perf] nothing typed: show everything without reading each card's text (innerText forces a layout)
+      for (const c of box.querySelectorAll(".m2-hide")) c.classList.remove("m2-hide");
+      box.querySelector(".m2-none")?.remove();
+      return box.querySelectorAll(".qcard").length;
+    }
+    box.querySelectorAll(".qcard").forEach((c) => { const on = matches(c.textContent, jq); c.classList.toggle("m2-hide", !on); if (on) shown++; });
+    box.querySelectorAll(".list > .item").forEach((c) => c.classList.toggle("m2-hide", !matches(c.textContent, jq)));
     box.querySelectorAll("h3.qcat").forEach((h) => { let n = h.nextElementSibling, any = false; while (n && !n.matches("h3")) { if (!n.classList.contains("m2-hide") && !(n.matches(".list") && !n.querySelector(".item:not(.m2-hide)"))) any = true; n = n.nextElementSibling; } h.classList.toggle("m2-hide", !!jq && !any); });
     let none = box.querySelector(".m2-none");
     if (jq && !shown && !box.querySelector(".list > .item:not(.m2-hide)")) { if (!none) box.querySelector(".m2-jq")?.insertAdjacentHTML("afterend", `<p class="sub m2-none">No quest matches that.</p>`); }

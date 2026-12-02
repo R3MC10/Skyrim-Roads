@@ -166,7 +166,7 @@ const NCREGIONS = (() => {
   /* ---------------------------------------------------------------- the ground: each layer's own grid */
   if (typeof makeTerrain === "function" && typeof Terrain !== "undefined") {
     const TT = {};
-    for (const [id, L] of Object.entries(LAYERS)) TT[id] = makeTerrain(L, { island: true, snowNoise: 0.1 });
+    for (const [id, L] of Object.entries(LAYERS)) TT[id] = typeof lazyTerrain === "function" ? lazyTerrain(() => makeTerrain(L, { island: true, snowNoise: 0.1 })) : makeTerrain(L, { island: true, snowNoise: 0.1 });   // [perf] built on first use
     const mine = (p) => (p ? TT[WORLD.layerOf(p)] : null);
     const oyOf = (p) => WORLD.LAYERS[WORLD.layerOf(p)] || 0;
     const toL = (p, oy) => [p[0], p[1] - oy], toG = (p, oy) => [p[0], p[1] + oy];
@@ -182,7 +182,7 @@ const NCREGIONS = (() => {
     Terrain.speedAt = (pos) => {
       const M = mine(pos); if (M) return M.speedAt(toL(pos, oyOf(pos)));
       if (cur.open.vaalheim && inValley(pos)) return 1;
-      if (inAsh(pos)) return Math.min(SK.speedAt(pos), TT.deepvault.SPEED[T.ASH]);
+      if (inAsh(pos)) return Math.min(SK.speedAt(pos), (Terrain.SPEED || TT.deepvault.SPEED)[T.ASH]);
       return SK.speedAt(pos);
     };
     if (SK.heightAtPos) Terrain.heightAtPos = (pos) => { const M = mine(pos); return M ? M.heightAt([pos[0] * 1000, (pos[1] - oyOf(pos)) * 700]) : SK.heightAtPos(pos); };

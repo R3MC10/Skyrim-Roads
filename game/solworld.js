@@ -126,7 +126,7 @@ const SOL_THEMES = {
     E("Lurker", "high", 28, ["big", "elite"], 220, 25, [0, 0], "Tentacles burst from the earth: a lurker of Apocrypha, here in the waking world."),
   );
   // ---- the ground: Solstheim's own grid, then every Terrain function looks at which map a point is on
-  const ST = makeTerrain(SOLW, { island: true, snowNoise: 0.2 });   // a ragged snow line, not a ruler
+  const ST = typeof lazyTerrain === "function" ? lazyTerrain(() => makeTerrain(SOLW, { island: true, snowNoise: 0.2 })) : makeTerrain(SOLW, { island: true, snowNoise: 0.2 });   // a ragged snow line, not a ruler
   const toL = (p) => [p[0], p[1] - OY], toG = (p) => [p[0], p[1] + OY], isSol = WORLD.isSol;
   const SK = { typeAtPos: Terrain.typeAtPos, speedAt: Terrain.speedAt, route: Terrain.route, moveAlong: Terrain.moveAlong, secondsLeft: Terrain.secondsLeft };
   Terrain.typeAtPos = (pos) => (isSol(pos) ? ST.typeAtPos(toL(pos)) : SK.typeAtPos(pos));
