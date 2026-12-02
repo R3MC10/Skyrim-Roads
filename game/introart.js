@@ -195,9 +195,10 @@ const INTROART = (() => {
     const g = cv.getContext && cv.getContext("2d"); if (!g) return;
     const w = cv.width, h = cv.height, pic = realPic(key);
     if (pic) { try { if (typeof ASSETS !== "undefined" && ASSETS.cover) ASSETS.cover(g, pic, w, h); else g.drawImage(pic, 0, 0, w, h); cv.dataset.ixreal = "1"; return; } catch (e) { /* fall back to the drawing */ } }
-    if (!DRAW[key]) return;
+    const p1 = typeof P1ART !== "undefined" && P1ART.has(key);   // [p1art] the richer stand-in where there's no painting
+    if (!DRAW[key] && !p1) return;
     if (cache.has(key + w + "x" + h)) { g.drawImage(cache.get(key + w + "x" + h), 0, 0); return; }
-    try { DRAW[key](g, rnd(key), w, h); } catch (e) { console.warn("introart", key, e); }
+    try { if (p1) P1ART.draw(g, w, h, key); else DRAW[key](g, rnd(key), w, h); } catch (e) { console.warn("introart", key, e); }
     try { const c = document.createElement("canvas"); c.width = w; c.height = h; c.getContext("2d").drawImage(cv, 0, 0); cache.set(key + w + "x" + h, c); } catch { /* no cache */ }
   }
   function paint(root) { if (!DOM || !root) return; for (const cv of root.querySelectorAll("canvas[data-ixart]")) drawTo(cv, cv.dataset.ixart); }

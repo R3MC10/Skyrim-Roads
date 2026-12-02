@@ -152,6 +152,7 @@ const SCENES = (() => {
     if (typeof INTROART !== "undefined" && INTROART.keys().includes(key)) { INTROART.drawTo(cv, key); return; }
     const pic = realPic(key, hint);
     if (pic) { try { if (ASSETS.cover) ASSETS.cover(g, pic, w, h); else g.drawImage(pic, 0, 0, w, h); cv.dataset.screal = "1"; return; } catch (e) { /* stand-in */ } }
+    if (typeof P1ART !== "undefined") { try { if (P1ART.has(key)) P1ART.draw(g, w, h, key); else P1ART.mood(g, w, h, hint, key); return; } catch (e) { /* plain stand-in below */ } }   // [p1art]
     const [a, b, c] = PAINT[hint] || PAINT.dawn;
     const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, a); gr.addColorStop(0.62, b); gr.addColorStop(1, c);
     g.fillStyle = gr; g.fillRect(0, 0, w, h);

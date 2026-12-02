@@ -15,8 +15,14 @@ const CAMPAIGN2 = (() => {
     try { if (typeof globalThis !== "undefined" && globalThis.NC2_FORCE != null) return !!globalThis.NC2_FORCE; } catch (e) { /* fine */ }
     if (cached != null) return cached;
     let on = false;
+    /* emergency OFF for one phone: ?nc2=0 or localStorage rotn_nc2 = "0" (wins over everything else) */
+    try { if (typeof location !== "undefined" && /[?&]nc2=0\b/.test(location.search || "")) { cached = false; return false; } } catch (e) { /* no page */ }
+    try { if (typeof localStorage !== "undefined" && localStorage.getItem("rotn_nc2") === "0") { cached = false; return false; } } catch (e) { /* storage blocked */ }
     try { if (typeof location !== "undefined" && /[?&]nc2=1\b/.test(location.search || "")) on = true; } catch (e) { /* no page */ }
     try { if (!on && typeof localStorage !== "undefined" && localStorage.getItem("rotn_nc2") === "1") on = true; } catch (e) { /* storage blocked */ }
+    /* RELEASED: the server's flag (cached by ncrelease.js in rotn_ncrelease) turns the campaign on for everyone at the
+       next start, so the release needs no app update (RELEASE.md). Read straight from storage: this file loads first. */
+    try { if (!on && typeof localStorage !== "undefined") { const r = JSON.parse(localStorage.getItem("rotn_ncrelease") || "null"); if (r && r.live) on = true; } } catch (e) { /* ignore */ }
     cached = on;
     return on;
   }
