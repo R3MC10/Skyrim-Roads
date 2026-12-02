@@ -2720,12 +2720,11 @@ const PATCHNOTES = (() => {
   ];
   // Coming next: refresh this list whenever you add a patch note that ships one of its lines (or every few builds).
   // NEXT_AT is the build it was last written for; tests/test_comingnext.js fails once it is 4+ builds behind the newest note.
-  const NEXT_AT = 419;
+  const NEXT_AT = 426;
   const NEXT = [
-    "Simpler menus: one main menu, search for anything, and less scrolling",
-    "Our own campaign: a long new story with villains who live in the world and remember you",
-    "Fewer bugs: a new player's first hour and the mid-game played through and fixed",
-    "The last bits of English in the Polish version translated",
+    "Our own campaign: a long new story with new regions, companions and enemies. It's a surprise, so no details yet",
+    "Hand-painted pictures replacing the simple placeholder ones",
+    "More bug fixes from playing the game end to end",
   ];
   const KEY = "rotn_notes_seen";
   const latest = () => LIST[0];

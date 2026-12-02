@@ -1039,6 +1039,9 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     "Our own campaign: a long new story with villains who live in the world and remember you": "Nasza własna kampania: długa nowa historia ze złoczyńcami, którzy żyją w świecie i cię pamiętają",
     "Fewer bugs: a new player's first hour and the mid-game played through and fixed": "Mniej błędów: pierwsza godzina nowego gracza i środek gry przegrane i naprawione",
     "The last bits of English in the Polish version translated": "Ostatnie angielskie teksty w polskiej wersji przetłumaczone",
+    "Our own campaign: a long new story with new regions, companions and enemies. It's a surprise, so no details yet": "Nasza własna kampania: długa nowa historia z nowymi krainami, towarzyszami i wrogami. To niespodzianka, więc na razie bez szczegółów",
+    "Hand-painted pictures replacing the simple placeholder ones": "Ręcznie malowane obrazy zamiast prostych zastępczych",
+    "More bug fixes from playing the game end to end": "Kolejne poprawki błędów z przejścia całej gry",
   };
   const W = I18N_EXTRA.words;
   const put = (en, pl) => { if (en && pl && !(en in W)) W[en] = pl; };
