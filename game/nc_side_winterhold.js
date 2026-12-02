@@ -12,7 +12,7 @@
     name: { en: "Blank Books", pl: "Puste księgi" },
     surprise: "the words aren't vanishing: something is reading them so hungrily it eats them, and readers who finish a blank page forget their own names",
     stages: [
-      { title: { en: "Empty Pages", pl: "Puste strony" }, text: { en: "The College's books are going blank.", pl: "Księgi w Kolegium robią się puste." },
+      { title: { en: "Empty Pages", pl: "Puste strony" }, text: { en: "The College's books are going blank.", pl: "Księgi w Akademii robią się puste." },
         talk: "start", nodes: {
           a: { say: { en: "Whole shelves, white. And Tolfdir read one blank page to the end. Now he calls himself 'that old man'.", pl: "Całe półki, białe. A Tolfdir przeczytał jedną pustą stronę do końca. Teraz mówi o sobie „ten stary”." },
             opts: [
@@ -23,7 +23,7 @@
             opts: [{ text: { en: "I'll find what's eating the words.", pl: "Znajdę to, co zjada słowa." }, adv: true }] },
         } },
       { title: { en: "The Hungry Reader", pl: "Głodny czytelnik" }, text: { en: "Clear the vaults of Saarthal.", pl: "Oczyść podziemia Saarthal." }, clear: "Saarthal" },
-      { title: { en: "Names Back", pl: "Imiona z powrotem" }, text: { en: "Return to the College.", pl: "Wróć do Kolegium." },
+      { title: { en: "Names Back", pl: "Imiona z powrotem" }, text: { en: "Return to the College.", pl: "Wróć do Akademii." },
         talk: "end", nodes: {
           a: { say: { en: "The ink came back, all at once, in the wrong books. A cookbook now has a chapter on lightning. But Tolfdir knows his name.", pl: "Atrament wrócił, cały naraz, tylko do złych ksiąg. Książka kucharska ma teraz rozdział o błyskawicach. Ale Tolfdir zna swoje imię." },
             opts: [{ text: { en: "Close enough.", pl: "Wystarczy." }, fin: "fight" }] },
@@ -39,11 +39,11 @@
   A("npc-sq-apprentice", "'Borvi', an over-eager apprentice mage whose smile is half a second too slow, ink on his nose");
   NCSIDE.add("sq:winterhold:apprentice_who_wasnt", {
     region: "winterhold", level: 9, place: "Winterhold", art: "npc-sq-apprentice",
-    giver: { en: "Faralda, a College mage", pl: "Faralda, mag Kolegium" },
+    giver: { en: "Faralda, a College mage", pl: "Faralda, mag Akademii" },
     name: { en: "The Apprentice Who Wasn't", pl: "Uczeń, którego nie było" },
     surprise: "the apprentice nobody hired is a Smiler wearing a borrowed face, and all he wants is to learn magic for real",
     stages: [
-      { title: { en: "An Extra Student", pl: "Dodatkowy uczeń" }, text: { en: "The College has one apprentice too many.", pl: "Kolegium ma o jednego ucznia za dużo." },
+      { title: { en: "An Extra Student", pl: "Dodatkowy uczeń" }, text: { en: "The College has one apprentice too many.", pl: "Akademia ma o jednego ucznia za dużo." },
         talk: "start", nodes: {
           a: { say: { en: "Nobody hired him. No letter, no fee. He's top of the class. Find out who he is, quietly.", pl: "Nikt go nie przyjął. Żadnego listu, żadnej opłaty. Jest najlepszy na roku. Dowiedz się, kim jest. Po cichu." },
             opts: [{ text: { en: "Where is he?", pl: "Gdzie go znajdę?" }, adv: true }] },
@@ -60,7 +60,7 @@
           truth: { say: { en: "I'm… not anyone. I borrowed this face from a sleeping man. But the spells are mine. I learned them. Please.", pl: "Ja… nie jestem nikim. Pożyczyłem tę twarz od śpiącego człowieka. Ale zaklęcia są moje. Nauczyłem się ich. Proszę." },
             opts: [
               { text: { en: "Give the face back. Then study as yourself.", pl: "Oddaj twarz. Potem ucz się jako ty." }, fin: "teach" },
-              { text: { en: "Out. The College isn't for Smilers.", pl: "Wynocha. Kolegium nie jest dla Uśmiechniętych." }, fin: "expel" },
+              { text: { en: "Out. The College isn't for Smilers.", pl: "Wynocha. Akademia nie jest dla Uśmiechniętych." }, fin: "expel" },
             ] },
         } },
     ],
@@ -76,7 +76,7 @@
     name: { en: "The Apprentice Who Was", pl: "Uczeń, który był" },
     surprise: "Borvi, with no face of his own, now wears a mask he made himself, and passes his exams as nobody but himself",
     stages: [
-      { title: { en: "A Face of His Own", pl: "Własna twarz" }, text: { en: "Borvi has news from the College.", pl: "Borvi ma wieści z Kolegium." },
+      { title: { en: "A Face of His Own", pl: "Własna twarz" }, text: { en: "Borvi has news from the College.", pl: "Borvi ma wieści z Akademii." },
         talk: "start", nodes: {
           a: { say: { en: "I made my own face! Well, a mask. Wood and wax. It's terrible. Faralda passed me anyway.", pl: "Zrobiłem sobie własną twarz! No, maskę. Drewno i wosk. Jest okropna. Faralda i tak mnie zaliczyła." },
             opts: [{ text: { en: "It suits you.", pl: "Pasuje ci." }, go: "b" }] },

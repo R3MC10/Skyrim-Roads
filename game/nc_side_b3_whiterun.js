@@ -192,7 +192,7 @@
         talk: "start", nodes: {
           a: { say: t("Look! A Warden's runner badge! They said I'm too small, so I ran up the Cloud District stairs forty times until they said yes.", "Patrz! Odznaka gońca Strażników! Powiedzieli, że jestem za mała, więc czterdzieści razy wbiegłam po schodach Dzielnicy Chmur, aż się zgodzili."),
             opts: [{ text: t("Where are they sending you?", "Dokąd cię wysyłają?"), go: "b" }] },
-          b: { say: t("A message to Fort Greymoor. It's where papa... it's just a message.", "Z wiadomością do Fortu Szarej Mgły. Tam, gdzie tata... to tylko wiadomość."),
+          b: { say: t("A message to Fort Greymoor. It's where papa... it's just a message.", "Z wiadomością do Fortu Szara Przystań. Tam, gdzie tata... to tylko wiadomość."),
             opts: [
               { text: t("I'll walk with you.", "Pójdę z tobą."), adv: true },
               { text: t("[Speech] Let me carry it. You stay.", "[Retoryka] Pozwól, że ja ją zaniosę. Ty zostań."), check: { skill: "Speech", dc: 50 }, okFin: "talk", fail: "c" },
@@ -200,7 +200,7 @@
           c: { say: t("\"No. It's MY message.\" She's already out the gate.", "\"Nie. To MOJA wiadomość\". Już jest za bramą."),
             opts: [{ text: t("Wait for me!", "Zaczekaj na mnie!"), adv: true }] },
         } },
-      { title: t("Fort Greymoor", "Fort Szarej Mgły"), text: t("Keep Sigrid safe on the way to Fort Greymoor.", "Dopilnuj, żeby Sigrid bezpiecznie dotarła do Fortu Szarej Mgły."), clear: "Fort Greymoor" },
+      { title: t("Fort Greymoor", "Fort Szara Przystań"), text: t("Keep Sigrid safe on the way to Fort Greymoor.", "Dopilnuj, żeby Sigrid bezpiecznie dotarła do Fortu Szara Przystań."), clear: "Fort Greymoor" },
       { title: t("The Message", "Wiadomość"), text: t("See what Sigrid does with her message.", "Zobacz, co Sigrid zrobi z wiadomością."),
         talk: "end", at: "Fort Greymoor", nodes: {
           a: { say: t("She hands it over, then stands where her father stood, very straight. \"I'm not scared,\" she says, scared.", "Oddaje ją, a potem staje tam, gdzie stał jej ojciec, bardzo prosto. \"Nie boję się\", mówi przestraszona."),

@@ -35,7 +35,8 @@ const SCENEHOOK = (() => {
   const DOM = typeof document !== "undefined";
   const DEFS = {};
   const lang = () => { try { return typeof I18N !== "undefined" && I18N.lang && I18N.lang() === "pl" ? "pl" : "en"; } catch (e) { return "en"; } };
-  const L = (x) => (x == null ? "" : typeof x === "string" ? x : x[lang()] ?? x.en ?? "");
+  const L = (x) => (x == null ? "" : typeof x === "string" ? x : lang() === "pl" ? FINPL(x.pl ?? x.en ?? "") : x.en ?? "");   // [nc-pl] heroine forms
+  const FINPL = ((s) => { try { return typeof I18N !== "undefined" && I18N.fin ? I18N.fin(s) : s; } catch (e) { return s; } });
   const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   function define(def) { if (def && def.id) { DEFS[def.id] = def; try { if (typeof SCENES !== "undefined" && SCENES.define) SCENES.define(def); } catch (e) { /* card fallback */ } } return def; }
   const get = (id) => DEFS[id] || null;
@@ -170,7 +171,8 @@ const NCSTORY = (() => {
   const DOM = typeof document !== "undefined";
   const on = (S) => typeof CAMPAIGN2 !== "undefined" && CAMPAIGN2.on(S);
   const lang = () => { try { return typeof I18N !== "undefined" && I18N.lang && I18N.lang() === "pl" ? "pl" : "en"; } catch (e) { return "en"; } };
-  const L = (x) => (x == null ? "" : typeof x === "string" ? x : x[lang()] ?? x.en ?? "");
+  const L = (x) => (x == null ? "" : typeof x === "string" ? x : lang() === "pl" ? FINPL(x.pl ?? x.en ?? "") : x.en ?? "");   // [nc-pl] heroine forms
+  const FINPL = ((s) => { try { return typeof I18N !== "undefined" && I18N.fin ? I18N.fin(s) : s; } catch (e) { return s; } });
   const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const nowS = () => (typeof G !== "undefined" && G.now ? G.now() : Date.now() / 1000);
   let H = { toast: null, persist: null, render: null };

@@ -60,7 +60,8 @@ const SCENES = (() => {
   const get = (id) => DEFS.get(id) || null;
 
   /* ------------------------------------------------------------ pure timing (same on every phone) */
-  const pick = (x, lg) => (x == null ? "" : typeof x === "string" ? x : x[lg] || x.en || "");
+  const pick = (x, lg) => (x == null ? "" : typeof x === "string" ? x : lg === "pl" ? FINPL(x.pl || x.en || "") : x[lg] || x.en || "");   // [nc-pl] heroine forms
+  const FINPL = ((s) => { try { return typeof I18N !== "undefined" && I18N.fin ? I18N.fin(s) : s; } catch (e) { return s; } });
   /* captions: words with the time each one appears (ms from the shot start), "¶" = a new line */
   function words(lines, lg = "en") {
     const out = []; let at = 400;

@@ -105,7 +105,7 @@
     a: { say: t("A priest in Windhelm read me an old burial list. 'Ásdís, wife of Ketil the fisher, laid in Shroud Hearth.' Wife of Ketil. ...I should like to see her grave. I should like to see who Ketil was.", "Kapłan w Wichrowym Tronie przeczytał mi starą listę pochówków. »Ásdís, żona Ketila rybaka, złożona w Shroud Hearth.« Żona Ketila. ...Chciałbym zobaczyć jej grób. Chciałbym zobaczyć, kim był Ketil."), opts: [
       end("Let's go to Shroud Hearth.", "Chodźmy do Shroud Hearth.", { do: [{ saga: ["nc_hrolf", 1] }, { loyal: ["nc_hrolf", 5] }] }), later() ] },
   } });
-  R("nc_hrolf_s3", { who: { name: t("Ásdís's grave", "Grób Ásdís"), title: t("Shroud Hearth Barrow", "Kurhan Shroud Hearth") }, party: true, tags: ["saga", "undead", "kind"], start: "a", nodes: {
+  R("nc_hrolf_s3", { who: { name: t("Ásdís's grave", "Grób Ásdís"), title: t("Shroud Hearth Barrow", "Kurhan Całunnego Paleniska") }, party: true, tags: ["saga", "undead", "kind"], start: "a", nodes: {
     a: { say: t("A small stone. On it, a fisherman's knot, and under the knot, in older runes: 'I waited forty winters, Hrolf. Then I lived. Find me by the torc.' A bronze torc lies on the stone, green with age.", "Mały kamień. Na nim węzeł rybacki, a pod węzłem, starszymi runami: »Czekałam czterdzieści zim, Hrolfie. Potem żyłam. Znajdziesz mnie po naszyjniku.« Na kamieniu leży brązowy torkwes, zielony ze starości."), opts: [
       { text: t("Hrolf?", "Hrolfie?"), go: "b" } ] },
     b: { say: t("She lived. She married a fisherman and she lived, and she left me the torc so I would know where she sleeps. ...I am not sad. I did not know a dead man could be this glad.", "Żyła. Wyszła za rybaka i żyła, i zostawiła mi torkwes, żebym wiedział, gdzie śpi. ...Nie jestem smutny. Nie wiedziałem, że martwy człowiek może być taki rad."), opts: [
@@ -186,7 +186,7 @@
       place: { Dawnstar: [t("Smells like fish and regret. I love it.", "Pachnie rybą i żalem. Uwielbiam.")], "Windward Ruins": [t("Sven's rock. Doesn't look like a seal.", "Skała Svena. Nie wygląda jak foka.")] },
       choice: { kind: [t("Good. I raised you well. I didn't raise you, but still.", "Dobrze. Dobrze cię wychowałam. Nie wychowałam cię, ale jednak.")], cruel: [t("Don't make me get the cane.", "Nie każ mi sięgać po laskę.")] },
     },
-    interject: [{ tags: ["bribe"], line: t("Pay him? I'll pay him a slap.", "Zapłacić mu? Zapłacę mu w twarz.") }, { tags: ["crime"], line: t("I knew his mother. She'd be ashamed.", "Znałam jego matkę. Byłoby jej wstyd.") }, { tags: ["kind"], line: t("Be nice, the poor thing looks hungry.", "Bądź miły, biedactwo wygląda na głodne.") }],
+    interject: [{ tags: ["bribe"], line: t("Pay him? I'll pay him a slap.", "Zapłacić mu? Zapłacę mu w twarz.") }, { tags: ["crime"], line: t("I knew his mother. She'd be ashamed.", "Znałam jego matkę. Byłoby jej wstyd.") }, { tags: ["kind"], line: t("Be nice, the poor thing looks hungry.", "Bądź {g:miły|miła}, biedactwo wygląda na głodne.") }],
     pairs: {
       nc_torb: [[t("Twenty years in a gate and you came out in THAT collar?", "Dwadzieścia lat w bramie, a ty wyszedłeś w TYM kołnierzyku?"), t("It was very fashionable in 1-- in my day.", "To było bardzo modne w roku... za moich czasów.")]],
       nc_saska: [[t("Cats shouldn't play cards, dear.", "Koty nie powinny grać w karty, kochana."), t("Saska is a Khajiit, Grandmother. And Saska wins sometimes!", "Saska jest Khajiitką, babciu. I Saska czasem wygrywa!"), t("No you don't.", "Nie, nie wygrywasz.")]],
@@ -403,7 +403,7 @@
       kill: { spider: [t("Sorry, cousin. Duchess says sorry too.", "Przepraszam, kuzynko. Duchess też przeprasza.")], troll: [t("Big ones fall loudest.", "Duzi upadają najgłośniej.")] },
       weather: { rain: [t("Duchess hates rain. I hate rain. We're a team.", "Duchess nienawidzi deszczu. Ja nienawidzę deszczu. Jesteśmy drużyną.")], snow: [t("Snow up to my knees. Which is not very high. Shut up.", "Śnieg po kolana. Co nie jest zbyt wysoko. Cicho.")] },
       place: { Vaalheim: [t("Fennick's sheep. Golden. Show-offs.", "Owce Fennicka. Złote. Popisują się.")], "Hearth Grove": [t("He's here somewhere. Grinning, probably.", "Jest tu gdzieś. Pewnie się szczerzy.")] },
-      choice: { brave: [t("Bold. Duchess likes bold.", "Odważnie. Duchess lubi odwagę.")], careful: [t("You're as careful as my brother. That's not a compliment.", "Jesteś ostrożny jak mój brat. To nie komplement.")] },
+      choice: { brave: [t("Bold. Duchess likes bold.", "Odważnie. Duchess lubi odwagę.")], careful: [t("You're as careful as my brother. That's not a compliment.", "Jesteś {g:ostrożny|ostrożna} jak mój brat. To nie komplement.")] },
     },
     interject: [{ tags: ["beast"], line: t("Let Duchess talk to it. She's very persuasive.", "Niech Duchess z tym pogada. Jest bardzo przekonująca.") }, { tags: ["town"], line: t("He's looking down at me. Literally. I'll handle this.", "Patrzy na mnie z góry. Dosłownie. Ja to załatwię.") }],
     pairs: {
@@ -516,7 +516,7 @@
       place: { "Chalk Fields": [t("It touches the chalk marks gently. It writes: SOMEONE CARED.", "Delikatnie dotyka kredowych znaków. Pisze: KOMUŚ ZALEŻAŁO.")], Whiterun: [t("It writes: SO MANY NAMES HERE. It sounds hungry. Not that kind of hungry.", "Pisze: TYLE IMION TUTAJ. Brzmi na głodnego. Nie tak głodnego.")] },
       choice: { kind: [t("It writes: GOOD. And draws a small heart, badly.", "Pisze: DOBRZE. I rysuje małe serce, krzywo.")], cruel: [t("It writes: THAT IS WHAT THE QUIET DOES.", "Pisze: TO WŁAŚNIE ROBI CISZA.")] },
     },
-    interject: [{ tags: ["daedra"], line: t("The Unnamed writes in the dirt: LIES. ASK AGAIN.", "Bezimienny pisze w ziemi: KŁAMIE. ZAPYTAJ JESZCZE RAZ.") }, { tags: ["kind"], line: t("The Unnamed writes: BE KIND. IT IS SCARED.", "Bezimienny pisze: BĄDŹ DOBRY. ON SIĘ BOI.") }],
+    interject: [{ tags: ["daedra"], line: t("The Unnamed writes in the dirt: LIES. ASK AGAIN.", "Bezimienny pisze w ziemi: KŁAMIE. ZAPYTAJ JESZCZE RAZ.") }, { tags: ["kind"], line: t("The Unnamed writes: BE KIND. IT IS SCARED.", "Bezimienny pisze: BĄDŹ {g:DOBRY|DOBRA}. ON SIĘ BOI.") }],
     pairs: {
       nc_odalys: [[t("It writes: YOU WRITE ABOUT ME?", "Pisze: PISZESZ O MNIE?"), t("Every day. You're fascinating.", "Codziennie. Jesteś fascynujący."), t("It writes: YOU TOO.", "Pisze: TY TEŻ.")]],
       nc_gunnhild: [[t("It writes: GRANDMOTHER?", "Pisze: BABCIA?"), t("Come here, you faceless lump. I'll knit you a face. A nice one.", "Chodź tu, ty bezlicy kluchu. Wydziergam ci twarz. Ładną.")]],
