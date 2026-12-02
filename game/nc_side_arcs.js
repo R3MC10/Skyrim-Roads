@@ -123,10 +123,10 @@
         talk: "start", nodes: {
           a: { say: t("Don't call the guards. I'd rather die than ask a Nord for help. So I'm asking you. Are you a Nord?", "Nie wołaj straży. Wolałabym umrzeć, niż prosić Norda o pomoc. Więc proszę ciebie. Jesteś Nordem?"),
             opts: [{ text: t("Does it matter?", "To ma znaczenie?"), go: "b" }, { text: t("What do you need?", "Czego potrzebujesz?"), go: "b" }] },
-          b: { say: t("The Matron of Hag Rock takes our hearts and gives us briars. Then she sends the hearts somewhere. To feed something.", "Matrona z Wiedźmiej Skały zabiera nam serca i daje ciernie. Potem gdzieś te serca wysyła. Żeby coś nakarmić."),
+          b: { say: t("The Matron of Hag Rock takes our hearts and gives us briars. Then she sends the hearts somewhere. To feed something.", "Matrona z Babiej Skały zabiera nam serca i daje ciernie. Potem gdzieś te serca wysyła. Żeby coś nakarmić."),
             opts: [{ text: t("Show me.", "Pokaż mi."), adv: true }, { text: t("Not my war.", "To nie moja wojna."), end: true }] },
         } },
-      { title: t("Hag Rock", "Wiedźmia Skała"), text: t("Scout Hag Rock Redoubt with Seyla.", "Zbadaj z Seylą Redutę Wiedźmiej Skały."), go: "Hag Rock Redoubt" },
+      { title: t("Hag Rock", "Babia Skała"), text: t("Scout Hag Rock Redoubt with Seyla.", "Zbadaj z Seylą Redutę Babiej Skały."), go: "Hag Rock Redoubt" },
       { title: t("The Heart Road", "Droga serc"), text: t("Watch what the hagravens do with the hearts.", "Zobacz, co kruczyce robią z sercami."),
         talk: "watch", at: "Hag Rock Redoubt", who: { name: t("Seyla, the scout", "Seyla, zwiadowczyni") }, nodes: {
           a: { say: t("Look. Jars, hearts inside, on a cart. Going south. To the old mine where the rock eats.", "Patrz. Słoje, w środku serca, na wozie. Jadą na południe. Do starej kopalni, gdzie skała je."),
@@ -162,7 +162,7 @@
               { text: t("[Alchemy] Keep it beating until we find a healer.", "[Alchemia] Utrzymaj je przy życiu, dopóki nie znajdziemy uzdrowiciela."), check: { skill: "Alchemy", dc: 45 }, okFin: "kept", fail: "b" },
               { text: t("Take it to the Matron and make her undo it.", "Zanieś je do Matrony i zmuś ją, żeby to odwróciła."), go: "b" },
             ] },
-          b: { say: t("Seyla wraps the jar in her cloak. \"The Matron made the briar. The Matron can unmake it. Hag Rock. Tonight.\"", "Seyla owija słój płaszczem. „Matrona zrobiła cierń. Matrona może go odczynić. Wiedźmia Skała. Dziś w nocy.”"),
+          b: { say: t("Seyla wraps the jar in her cloak. \"The Matron made the briar. The Matron can unmake it. Hag Rock. Tonight.\"", "Seyla owija słój płaszczem. „Matrona zrobiła cierń. Matrona może go odczynić. Babia Skała. Dziś w nocy.”"),
             opts: [{ text: t("Tonight.", "Dziś w nocy."), fin: "matron" }] },
         } },
     ],
@@ -181,7 +181,7 @@
           a: { say: t("No more carts. No more briars. Will you come?", "Koniec wozów. Koniec cierni. Pójdziesz ze mną?"),
             opts: [{ text: t("Always.", "Zawsze."), adv: true }] },
         } },
-      { title: t("The Briar Feast", "Cierniowa uczta"), text: t("Defeat Matron Crowskin at Hag Rock Redoubt.", "Pokonaj Matronę Krucząskórę w Reducie Wiedźmiej Skały."), clear: "Hag Rock Redoubt",
+      { title: t("The Briar Feast", "Cierniowa uczta"), text: t("Defeat Matron Crowskin at Hag Rock Redoubt.", "Pokonaj Matronę Kruczaskórę w Reducie Babiej Skały."), clear: "Hag Rock Redoubt",
         boss: { name: t("Matron Crowskin", "Matrona Kruczaskóra"), foe: "hagraven", prof: "ncb_arc_matron", hp: 1.45, dmg: 0.95,
           ep: t("Matron of the Briar Feast", "Matrona Cierniowej Uczty"),
           text: t("She sits at a table of hearts. \"I kept them from HIM, you fool. Who keeps them now?\"", "Siedzi przy stole z sercami. „Chroniłam je przed NIM, głupcze. Kto je teraz przechowa?”") } },
@@ -216,7 +216,7 @@
           b: { say: t("Doesn't matter. There are more of us. All with bills. Glenmoril's witches know who's collecting.", "Nieważne. Jest nas więcej. Wszyscy z rachunkami. Wiedźmy z Glenmoril wiedzą, kto ściąga długi."),
             opts: [{ text: t("Then I'll ask the witches.", "To zapytam wiedźmy."), adv: true }] },
         } },
-      { title: t("The Witches of Glenmoril", "Wiedźmy z Glenmoril"), text: t("Go to Glenmoril Coven.", "Idź do Kowenu Glenmoril."), go: "Glenmoril Coven" },
+      { title: t("The Witches of Glenmoril", "Wiedźmy z Glenmoril"), text: t("Go to Glenmoril Coven.", "Idź do kowenu wiedźm z Glenmoril."), go: "Glenmoril Coven" },
       { title: t("Who Holds the Debt", "Kto trzyma dług"), text: t("The witches will talk, for a price.", "Wiedźmy będą mówić, za opłatą."),
         talk: "witch", at: "Glenmoril Coven", who: { name: t("A Glenmoril witch", "Wiedźma z Glenmoril") }, nodes: {
           a: { say: t("We sold the moon to a clerk with no eyes, long ago. He pays well. Now he collects. What will you pay to know his name?", "Dawno temu sprzedałyśmy księżyc urzędnikowi bez oczu. Dobrze płaci. Teraz ściąga długi. Ile zapłacisz, żeby poznać jego imię?"),
@@ -303,11 +303,11 @@
     name: t("A Vampire in Debt", "Wampir w długach"),
     surprise: "a vampire walks into Morthal asking for a loan; his whole court is in debt to Morrowane, and if they can't pay, the debt-clerks will take the blood of every village they ever fed on",
     stages: [
-      { title: t("A Polite Vampire", "Uprzejmy wampir"), text: t("A vampire asks Morthal's people for a loan. They're too surprised to run.", "Wampir prosi mieszkańców Morthal o pożyczkę. Są zbyt zaskoczeni, żeby uciec."),
+      { title: t("A Polite Vampire", "Uprzejmy wampir"), text: t("A vampire asks Morthal's people for a loan. They're too surprised to run.", "Wampir prosi mieszkańców miasteczka Morthal o pożyczkę. Są zbyt zaskoczeni, żeby uciec."),
         talk: "start", nodes: {
           a: { say: t("I'm not here to bite. I'm here to borrow. My Count owes a… creditor. If we don't pay, he collects from everyone we ever drank from.", "Nie przyszedłem gryźć. Przyszedłem pożyczyć. Mój hrabia jest winien… wierzycielowi. Jeśli nie zapłacimy, ściągnie dług od każdego, z kogo kiedykolwiek piliśmy."),
             opts: [{ text: t("Everyone you drank from?", "Od każdego, z kogo piliście?"), go: "b" }, { text: t("[Speech] Why should Morthal care?", "[Retoryka] Czemu Morthal miałoby to obchodzić?"), check: { skill: "Speech", dc: 30 }, ok: "b", fail: "b" }] },
-          b: { say: t("Half of Morthal. Your grandmothers. They'd sicken, all at once. Look at the ledger. Movarth's Lair. Please.", "Pół Morthal. Wasze babcie. Zachorowałyby wszystkie naraz. Spójrz na księgę. Leże Movartha. Proszę."),
+          b: { say: t("Half of Morthal. Your grandmothers. They'd sicken, all at once. Look at the ledger. Movarth's Lair. Please.", "Pół miasteczka. Wasze babcie. Zachorowałyby wszystkie naraz. Spójrz na księgę. Leże Movartha. Proszę."),
             opts: [{ text: t("Show me the ledger.", "Pokaż mi księgę."), adv: true }, { text: t("Pay your own debts.", "Spłacaj swoje długi sam."), end: true }] },
         } },
       { title: t("The Count's Books", "Księgi hrabiego"), text: t("Go to Movarth's Lair and read the court's ledger.", "Idź do Leża Movartha i przeczytaj księgę dworu."), go: "Movarth's Lair" },
@@ -317,7 +317,7 @@
             opts: [
               { text: t("[Speech] Ivo, who keeps the books?", "[Retoryka] Ivo, kto prowadzi księgi?"), check: { skill: "Speech", dc: 40 }, okFin: "talk", fail: "b" },
               { text: t("[Lockpicking] The ledger has a hidden back cover.", "[Otwieranie zamków] Księga ma ukrytą tylną okładkę."), check: { skill: "Lockpicking", dc: 40 }, okFin: "found", fail: "b" },
-              { text: t("Take the ledger to Morthal's Jarl.", "Zanieś księgę jarlowi Morthal."), go: "b" },
+              { text: t("Take the ledger to Morthal's Jarl.", "Zanieś księgę jarlowi miasteczka Morthal."), go: "b" },
             ] },
           b: { say: t("Ivo goes white, whiter than usual. \"The Count keeps them himself. He's been paying Morrowane with OUR blood and keeping the rest.\"", "Ivo blednie, bardziej niż zwykle. „Hrabia prowadzi je sam. Płacił Morrowane'owi NASZĄ krwią, a resztę zatrzymywał.”"),
             opts: [{ text: t("Then the Count is the thief.", "To hrabia jest złodziejem."), fin: "found" }] },
@@ -334,7 +334,7 @@
     stages: [
       { title: t("They're Early", "Przyszli wcześniej"), text: t("The debt-clerks have reached Rannveig's Fast before the Count could run.", "Urzędnicy od długów dotarli do Postu Rannveig, zanim hrabia zdążył uciec."),
         talk: "start", nodes: {
-          a: { say: t("They took the Fast. The Count is gone. They'll start on Morthal tonight unless someone settles the account.", "Zajęli Post. Hrabia zniknął. Dziś w nocy zaczną od Morthal, jeśli nikt nie ureguluje rachunku."),
+          a: { say: t("They took the Fast. The Count is gone. They'll start on Morthal tonight unless someone settles the account.", "Zajęli Post. Hrabia zniknął. Dziś w nocy zaczną od miasteczka Morthal, jeśli nikt nie ureguluje rachunku."),
             opts: [{ text: t("I'll settle it.", "Ja go ureguluję."), adv: true }] },
         } },
       { title: t("Settle Accounts", "Uregulowanie rachunków"), text: t("Clear the debt-clerks out of Rannveig's Fast.", "Wypędź urzędników od długów z Postu Rannveig."), clear: "Rannveig's Fast" },
