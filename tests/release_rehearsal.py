@@ -41,11 +41,11 @@ URL = lambda extra="": f"http://localhost:{GPORT}/index.html?net=bc&notut&tb&ser
 
 async def boot(pg, extra=""):
     for i in range(3):   # the release watch may restart the page on its own while we navigate: just go again
-        try: await pg.goto(URL(extra)); break
-        except Exception as e:
-            if i == 2 or "ERR_ABORTED" not in str(e): raise
+        try: await pg.goto(URL(extra), wait_until="domcontentloaded", timeout=90000); break
+        except Exception as e:   # busy machine: a slow load is retried too
+            if i == 2 or ("ERR_ABORTED" not in str(e) and "Timeout" not in str(e)): raise
             await pg.wait_for_timeout(1500)
-    await pg.wait_for_selector(".press", timeout=40000); await pg.wait_for_timeout(800)
+    await pg.wait_for_selector(".press", timeout=90000); await pg.wait_for_timeout(800)
 
 async def make_hero(pg, name):
     await boot(pg)
@@ -69,7 +69,7 @@ async def after_flag_start(pg, extra=""):
     try:
         async with pg.expect_navigation(timeout=15000): pass
     except Exception: pass
-    await pg.wait_for_selector(".press", timeout=40000); await pg.wait_for_timeout(900)
+    await pg.wait_for_selector(".press", timeout=90000); await pg.wait_for_timeout(900)
 
 async def state(pg):
     return await pg.evaluate("""()=>({ hero: window.__dbg && window.__dbg.save() ? window.__dbg.save().name : null,
@@ -121,7 +121,7 @@ async def main():
             await boot(A); s = await state(A)
             ok(s["backups"].count(a0) == 1, f"[phone] wiped once (one backup, {s['backups']})")
             # new hero on the released phone: cold open of the new campaign, save sticks and is stamped
-            await A.goto(f"http://localhost:{GPORT}/index.html?net=bc&tb&intro&server=http://localhost:{SPORT}"); await A.wait_for_selector(".press", timeout=40000); await A.wait_for_timeout(800)
+            await A.goto(f"http://localhost:{GPORT}/index.html?net=bc&tb&intro&server=http://localhost:{SPORT}", wait_until="domcontentloaded", timeout=120000); await A.wait_for_selector(".press", timeout=90000); await A.wait_for_timeout(800)
             await A.click(".press"); await A.click(".mi[data-t=new]"); await A.wait_for_timeout(1500)
             cold = await A.query_selector("#ixcold")
             ok(bool(cold), "[phone] New character → the new campaign's cold open plays")
