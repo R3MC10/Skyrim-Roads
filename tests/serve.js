@@ -40,7 +40,11 @@ const server = http.createServer((req, res) => {
         // old content would all break, so the test server answers "campaign off" for an unset switch unless the URL asks
         // for it (?nc2=1, ?nc2rel = the released default) or the test set rotn_nc2 itself. Real players are unaffected.
         const nc = `if(!/[?&](nc2=1|nc2rel)/.test(location.search)){const g2=Storage.prototype.getItem;Storage.prototype.getItem=function(k){const v=g2.call(this,k);return v==null&&k==="rotn_nc2"?"0":v};}`;
-        const inj = `<script>try{${nc}${loc}${mg}if(!/[?&]p=wn/.test(location.search))localStorage.setItem("rotn_wipenotice_seen",new Date(Date.now()+3600e3).toISOString().slice(0,10));${flk}}catch(e){}</script>`;
+        // Chargen starts heroes in prisoner rags and hands the kit back by a "Your belongings" card on the first trip
+        // (no intro with ?notut). That card covers the screen in every test that makes a hero, so the test server skips
+        // the rags start unless the URL asks for it (?kitcard, or ?intro which plays the escape). Players unaffected.
+        const kit = `if(!/[?&](kitcard|intro)/.test(location.search))addEventListener("load",()=>{try{if(typeof CGORIGIN!=="undefined")CGORIGIN.prison=function(){}}catch(e){}});`;
+        const inj = `<script>try{${kit}${nc}${loc}${mg}if(!/[?&]p=wn/.test(location.search))localStorage.setItem("rotn_wipenotice_seen",new Date(Date.now()+3600e3).toISOString().slice(0,10));${flk}}catch(e){}</script>`;
         const out = Buffer.from(html.replace(/<head([^>]*)>/i, (m) => m + inj), "utf8");
         res.writeHead(200, { "Content-Type": type, "Content-Length": out.length, "Cache-Control": "no-store" });
         res.end(req.method === "HEAD" ? undefined : out);

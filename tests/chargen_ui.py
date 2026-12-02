@@ -29,7 +29,7 @@ async def main():
             ctx = await b.new_context(viewport={"width": w, "height": h}, device_scale_factor=dpr)
             pg = await ctx.new_page(); errs = []
             pg.on("pageerror", lambda e: errs.append(str(e) + " @ " + (e.stack or "")[:300]))
-            await pg.goto(f"http://{HOST}:{PORT}/index.html?flk&assets&net=bc&notut&tb&p=cg{tag}"); await pg.wait_for_timeout(1500)
+            await pg.goto(f"http://{HOST}:{PORT}/index.html?flk&assets&net=bc&notut&kitcard&tb&p=cg{tag}"); await pg.wait_for_timeout(1500)
             await pg.wait_for_selector(".press", state="attached", timeout=20000); await pg.evaluate("document.querySelector('.press').click()"); await pg.wait_for_timeout(500)
             await pg.wait_for_selector(".mi[data-t=new]", state="attached", timeout=10000); await pg.evaluate("document.querySelector('.mi[data-t=new]').click()")
             await pg.wait_for_selector(".cg .cgcan", state="attached", timeout=30000); await pg.wait_for_timeout(700)
