@@ -22,6 +22,7 @@
       return todo[key];
     },
     has(key) { return !!todo[key]; },
+    get(key) { return todo[key] || null; },
     done(key) { delete todo[key]; },
     list() { return Object.keys(todo).sort().map((k) => todo[k]); },
   };

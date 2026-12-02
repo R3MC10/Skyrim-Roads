@@ -167,7 +167,14 @@ const CGSCENE = (() => {
   const imgs = {};
   /* the painted picture for a scene, once it exists and has loaded (null until then) */
   function painted(kind) {
-    if (typeof ARTTODO === "undefined" || ARTTODO.has("cg-scene-" + kind) || typeof Image === "undefined") return null;
+    if (typeof Image === "undefined") return null;
+    /* [artkeep] no own painting yet: a real one from the game that fits (Helgen raid, the fort, Winterhold…) */
+    if (typeof ARTTODO === "undefined" || ARTTODO.has("cg-scene-" + kind)) {
+      const pic = typeof ARTFALL !== "undefined" ? ARTFALL.img("cg-scene-" + kind) : null;
+      if (pic) return pic;
+      if (typeof ASSETS !== "undefined" && ASSETS.on && !painted.hooked) { painted.hooked = 1; ASSETS.on(() => { cache.key = ""; }); }
+      return null;
+    }
     let im = imgs[kind];
     if (!im) { im = imgs[kind] = new Image(); im.onload = () => { cache.key = ""; }; im.src = "cg-scene-" + kind + ".webp"; }
     return im.complete && im.naturalWidth ? im : null;
