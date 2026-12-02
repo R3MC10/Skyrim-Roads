@@ -311,6 +311,7 @@ async def old_save(b):
     back = await pg.evaluate("(async()=>{ const s=await NCRELEASE.undo(); return s && s.name; })()")
     ok(back == name0, f"[{tag}] release on: undo gives {name0} back")
     await pg.click(".press"); await pg.wait_for_timeout(500)
+    ok(not await pg.query_selector(".wipenote"), f"[{tag}] release on: the 'big update on Friday' notice is gone")
     st_ = await pg.query_selector(".mi[data-t=settings], [data-t=settings]")
     if st_: await pg.evaluate("document.querySelector('.mi[data-t=settings], [data-t=settings]').click()"); await pg.wait_for_timeout(600)
     r = await pg.query_selector("[data-bk=openrestore]")
@@ -318,7 +319,7 @@ async def old_save(b):
         await pg.evaluate("document.querySelector('[data-bk=openrestore]').click()"); await pg.wait_for_timeout(700)
     if r:
         txt = await pg.evaluate("document.body.innerText")
-        ok("before the new campaign" in txt, f"[{tag}] Restore lists the copy kept 'before the new campaign'")
+        ok("before the new campaign" not in txt and name0 not in txt, f"[{tag}] full wipe: Restore does NOT offer the old hero (owner-only copy)")
         await pg.screenshot(path=f"{OUT}/{tag}_restore.png")
     else: ok(False, f"[{tag}] title Settings has 'Restore from a backup' when there's no character")
     ok(not errs, f"[{tag}] release step: no page errors" + ("" if not errs else ": " + " | ".join(errs[:4])))
