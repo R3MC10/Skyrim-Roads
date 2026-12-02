@@ -250,6 +250,7 @@ const Store = (() => {
   /* Save whenever state changed. One write in flight at a time; bursts collapse into one write. */
   function save(state) {
     if (typeof ACCOUNT !== "undefined" && ACCOUNT.holding()) return;   // [OURS] a character from your account is being put in this slot (account.js)
+    if (typeof NCRELEASE !== "undefined") NCRELEASE.stamp(state);   // [OURS] new-campaign release: saves made after it are never wiped (ncrelease.js)
     if (typeof TB !== "undefined" && TB.safeSave) state = TB.safeSave(state);   // mid turn-by-turn fight: save the game as it was before it
     const json = JSON.stringify(state);
     if (json === lastSaveJson) return;

@@ -73,7 +73,7 @@ const SAMEVER = (() => {
     if (srv) {
       try {
         const r = await fetchFn(`${srv}/api/version`, { cache: "no-store", signal: timeout(8000) });
-        if (r.ok) { const j = await r.json(); if (num(j.build)) return { build: num(j.build), date: j.date || null }; }
+        if (r.ok) { const j = await r.json(); if (typeof NCRELEASE !== "undefined") NCRELEASE.fromServer(j); if (num(j.build)) return { build: num(j.build), date: j.date || null }; }
       } catch (e) { /* the server is asleep or older: ask GitHub */ }
     }
     const r = await fetchFn(`https://api.github.com/repos/${REPO}/releases/latest`, { headers: { Accept: "application/vnd.github+json" }, cache: "no-store", signal: timeout(10000) });
