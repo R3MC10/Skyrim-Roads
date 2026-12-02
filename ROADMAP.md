@@ -71,7 +71,8 @@ our own marked [OURS]; plain-language UI; phone first.
 - Solstheim, Skyrim compass home screen with swipes, constellation perks, clearer screens (62)
 - Smart AI combat (default; custom tactics optional), crafting mini-games, motion design (63)
 
-## In progress (write your name before you start)
+## In progress
+- Remi's Claude — ncperf: faster start and Journal with the new campaign on (lazy region ground grids, lighter name tables in English, gathering spots per region, fake chat memo). (write your name before you start)
 - [Remi's Claude] rename (hidden, new campaign): our own names for everything from Skyrim (map, holds, towns, places, races, gods, factions, creatures, people, calendar, artifacts) in EN + PL with Polish cases — game/worldnames.js + worldnames_data.js, bible NAMES2.md, tests test_rename.js + rename_ui.py.
 - [x] **Remi's Claude — artkeep**: keep the real art; placeholders only where art is missing. `game/artfall.js` (ARTFALL: placeholder key → real painting), wired into intro rooms, chargen backdrops + origin cards + preset busts, treasure chest, map ore/wood markers, trinket icons, scene stills, new-region backdrops, gate pictures, companion/NPC talk faces (npcart drawn faces, silhouette instead of a letter); `tests/test_artkeep.js`.
 - Claude (Remi): `stuck1` — no-softlock fuzzer `tests/test_softlock.js` (200 seeds CI, FULL=1 2000); fixes: parted companions wait in a town and can rejoin, 10 story companions' sagas could never finish, quest items can't be sold/traded (PR open).

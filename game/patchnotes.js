@@ -9,6 +9,10 @@ const PATCHNOTES = (() => {
       "A brand-new campaign: new regions, companions, factions, demon gates and 150+ new quests.",
       "Everyone starts fresh: make your new hero!",
     ] },
+    { id: "b434-faster", build: 434, date: "3 Dec 2026", title: "Faster on phones", items: [
+      "The game reaches the title screen much sooner, and gets into the world faster.",
+      "The Journal opens quicker and the world chat no longer makes the game stutter every few seconds.",
+    ] },
     { id: "b433-fixes", build: 433, date: "3 Dec 2026", title: "Small fixes", items: [
       "The big-update notice in the game now sits under the top bar, so the bar stays usable, and fades away after a short while.",
       "In Polish, quest goals in What to do next are fully translated now.",
