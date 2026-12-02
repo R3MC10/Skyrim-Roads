@@ -108,7 +108,7 @@ async def main():
                 await pg.evaluate("localStorage.setItem('rotn_prefs', JSON.stringify({...JSON.parse(localStorage.getItem('rotn_prefs')||'{}'), fqAutoRoad:false, fightSpeed:1}))")
 
                 # ---- settings rows
-                await pg.click("#sndBtn"); await pg.wait_for_timeout(400)
+                await pg.evaluate("(b=>{b.dataset.mhSettings=1;b.click();delete b.dataset.mhSettings})(document.getElementById('sndBtn'))")   # Settings straight (the Menu button opens the hub); await pg.wait_for_timeout(400)
                 await pg.evaluate("[...document.querySelectorAll('#modal .setrow')].find(r=>/After road events/.test(r.textContent))?.scrollIntoView({block:'center'})")
                 ok(await pg.evaluate("![...document.querySelectorAll('#modal .setrow')].some(r=>/Replay speed|Foe turns/.test(r.textContent)) && [...document.querySelectorAll('#modal .setrow')].some(r=>/After road events/.test(r.textContent))"), f"{tag}: settings rows (no speed rows)")
                 bad = await pg.evaluate(OVERFLOW, "#modal .setrow, #modal .seg, #modal .seg button")

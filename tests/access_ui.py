@@ -50,7 +50,7 @@ async def main():
                     if bad: fails.append(f"{tag} {name}: {bad[:6]}")
 
             async def settings():
-                await pg.evaluate(CLEAR); await pg.click("#sndBtn"); await pg.wait_for_timeout(300)
+                await pg.evaluate(CLEAR); await pg.evaluate("(b=>{b.dataset.mhSettings=1;b.click();delete b.dataset.mhSettings})(document.getElementById('sndBtn'))")   # Settings straight (the Menu button opens the hub); await pg.wait_for_timeout(300)
                 await pg.evaluate("document.querySelector('#modal .sheet h3:nth-of-type(1)')")
                 await pg.evaluate("[...document.querySelectorAll('#modal h3')].find(h=>/Accessibility/.test(h.textContent))?.scrollIntoView({block:'start'})")
 
@@ -114,7 +114,7 @@ async def main():
                     if (hand == "right") != (x > vw / 2): fails.append(f"{hand}: {s} on the wrong side (x={x})")
                 print(tag, "hand", hand, pos)
             # menu button still opens the menu in one-hand mode
-            await pg.click("#sndBtn"); await pg.wait_for_timeout(300)
+            await pg.evaluate("(b=>{b.dataset.mhSettings=1;b.click();delete b.dataset.mhSettings})(document.getElementById('sndBtn'))")   # Settings straight (the Menu button opens the hub); await pg.wait_for_timeout(300)
             if not await pg.evaluate("!!document.querySelector('#modal')"): fails.append("one-hand Menu button does not open settings")
             await pg.evaluate(CLEAR)
             await pg.evaluate("ACCESS.pref('a11yText','3'); ACCESS.pref('a11yContrast','true'); ACCESS.pref('a11yColour','protan'); ACCESS.pref('a11yHand','right')")

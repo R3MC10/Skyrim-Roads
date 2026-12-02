@@ -35,7 +35,7 @@ async def main():
             await pg.evaluate("()=>POLISH.fromText('\ue130 Achievement: \ue144 First Steps')")
             await pg.wait_for_timeout(500); await pg.screenshot(path=_SHOTS + f"pol_{style}_ach.png"); await pg.wait_for_timeout(2600)
             # a modal + toast
-            await pg.evaluate(clear); await pg.click("#sndBtn"); await pg.wait_for_timeout(400); await pg.screenshot(path=_SHOTS + f"pol_{style}_modal.png")
+            await pg.evaluate(clear); await pg.evaluate("(b=>{b.dataset.mhSettings=1;b.click();delete b.dataset.mhSettings})(document.getElementById('sndBtn'))")   # Settings straight (the Menu button opens the hub); await pg.wait_for_timeout(400); await pg.screenshot(path=_SHOTS + f"pol_{style}_modal.png")
             await pg.evaluate(clear)
         print("errors:", errs); print("RESULT", "OK" if not errs else "FAIL")
         await b.close()

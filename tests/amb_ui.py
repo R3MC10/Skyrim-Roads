@@ -65,7 +65,7 @@ async def main():
         st = await state(1000); check("visible resumes", st["ctx"] == "running", st)
         # settings: Ambience slider and mute
         await pg.evaluate("document.querySelectorAll('#modal').forEach(m=>m.remove())")
-        await pg.click("#sndBtn"); await pg.wait_for_timeout(300)
+        await pg.evaluate("(b=>{b.dataset.mhSettings=1;b.click();delete b.dataset.mhSettings})(document.getElementById('sndBtn'))")   # Settings straight (the Menu button opens the hub); await pg.wait_for_timeout(300)
         has = await pg.evaluate("!!document.querySelector('#snd_amb')")
         check("ambience slider present", has)
         for vv in [0, 100, 30]:

@@ -138,7 +138,7 @@ async def run(b, vw, vh, style, fails):
     if await pg.query_selector(".obfoot [data-ob=off]"): await pg.click(".obfoot [data-ob=off]"); await pg.wait_for_timeout(300)
     check(await pg.evaluate("document.querySelectorAll('.obrow').length") == 0, "ideas still shown after turning off")
     if await pg.evaluate("typeof ACCESS!=='undefined'"): await pg.evaluate("ACCESS.pref('a11yText','3')")
-    await clear(); await pg.click("#sndBtn"); await pg.wait_for_timeout(300)
+    await clear(); await pg.evaluate("(b=>{b.dataset.mhSettings=1;b.click();delete b.dataset.mhSettings})(document.getElementById('sndBtn'))")   # Settings straight (the Menu button opens the hub); await pg.wait_for_timeout(300)
     await pg.evaluate("[...document.querySelectorAll('#modal h3')].find(h=>/Help/.test(h.textContent))?.scrollIntoView({block:'start'})")
     await shot("settings_biggest")
     over = await pg.evaluate("[...document.querySelectorAll('#modal .setrow .seg button')].filter(b=>b.getBoundingClientRect().right>innerWidth+1).length")
