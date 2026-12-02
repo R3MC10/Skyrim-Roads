@@ -33,7 +33,7 @@ let total = 0;
   total += c.__n;
 }
 // ---------------------------------------------------------------- 1. switch ON
-const c = load(true);
+const c = load(true); c.load = load; c.vm = vm;
 vm.runInContext(`
 let n = 0, paths = 0; const OK = (x, m) => { if (!x) throw new Error("FAIL " + m); n++; };
 const Q = NCSIDE.Q, DG = DIALOGUE2;
@@ -44,9 +44,16 @@ const clone = (o) => JSON.parse(JSON.stringify(o));
 const ids = NCSIDE.ORDER.filter((id) => Q[id].fac);
 
 // 0. data
-OK(ids.length >= 30, "at least 30 faction quests: " + ids.length);
-for (const f of ["companions", "college", "thieves", "brotherhood", "bards"]) OK(NCFAC.LINES[f].length >= 4, f + " has a questline of 4+");
-for (const f of ["wardens", "lantern", "hearth", "vigil", "accord"]) OK(NCFAC.LINES[f].length >= 2, f + " has a questline");
+OK(ids.length >= 60, "at least 60 faction quests: " + ids.length);
+for (const f of ["companions", "college", "thieves", "brotherhood", "bards"]) OK(NCFAC.LINES[f].length >= 8, f + " has a questline of 8+ (doc: 8–10): " + NCFAC.LINES[f].length);
+// the finale (the quest that makes you leader) stays last; every quest waits for the one before; levels climb to the finale
+for (const [f, fin] of Object.entries({ companions: "laughing_pack", college: "seal_the_shelf", thieves: "steal_back_riften", brotherhood: "face_beneath", bards: "keepers_of_song", wardens: "hold_the_fort", lantern: "road_to_under", hearth: "first_hearth", vigil: "grey_ring", accord: "long_truce" })) {
+  const L = NCFAC.LINES[f]; OK(L.some((q) => q.endsWith(":" + fin)), f + " still has its finale " + fin);
+  if (f !== "accord") OK(L[L.length - 1].endsWith(":" + fin), f + " finale is last: " + L[L.length - 1]);
+  L.forEach((q, i) => { if (i) OK(Q[q].after && Q[q].after.q === L[i - 1], f + " chain: " + q + " waits for " + L[i - 1]); });
+  const fq = Q[L.find((q) => q.endsWith(":" + fin))]; OK(L.slice(0, L.indexOf(fq.id)).every((q) => (Q[q].level || 0) < fq.level), f + " finale's level is above the quests before it");
+}
+for (const [f, n] of Object.entries({ wardens: 5, lantern: 5, hearth: 4, vigil: 4, accord: 7 })) OK(NCFAC.LINES[f].length >= n, f + " has a questline of " + n + "+: " + NCFAC.LINES[f].length);
 const plOk = (x, where) => { if (x == null) return; if (typeof x === "string") { OK(false, where + " is English only: " + x); return; } OK(x.en && x.pl && (x.pl !== x.en || WORLD.places[x.en] || /^[A-Z][a-z]+$/.test(x.en)), where + " has EN and a real PL"); };   // a bare name may stay the same
 for (const f of NCFAC.IDS) { const F = NCFAC.F[f]; plOk(F.name, f + " name"); OK(F.ranks.length === 5, f + " has 5 ranks"); F.ranks.forEach((r, i) => plOk(r, f + " rank " + (i + 1))); if (F.token) { OK(D.ITEMS[F.token.id] && TRINKETS.isTrinket(D.ITEMS[F.token.id]) && D.ITEMS[F.token.id].cat === "token", f + " token is a trinket token"); plOk(F.token.name, f + " token name"); plOk(F.token.desc, f + " token desc"); } }
 for (const id of ids) {
@@ -153,7 +160,8 @@ OK(multi * 4 >= ids.length * 3, "most faction quests end more than one way: " + 
   OK((s.inv || []).some((r) => r.item === "tk_fac_bracer"), "rank 3 gives the token");
   const nTok = s.inv.filter((r) => r.item === "tk_fac_bracer").length; NCFAC.tick(s); OK(s.inv.filter((r) => r.item === "tk_fac_bracer").length === nTok, "the token is given once");
   fin(L[2]); OK(NCFAC.rank(s, "companions") === 4, "three quests: rank 4");
-  fin(L[3]); NCFAC.tick(s); OK(NCFAC.rank(s, "companions") === 5, "line done: rank 5 (Harbinger)");
+  for (const q of L.slice(3, -1)) { fin(q); OK(NCFAC.rank(s, "companions") === 4, "more quests but the line isn't done: still rank 4"); }
+  fin(L[L.length - 1]); NCFAC.tick(s); OK(NCFAC.rank(s, "companions") === 5, "line done: rank 5 (Harbinger)");
   OK((s.titles || []).includes("Harbinger"), "rank 5 gives the title");
   OK(NCFAC.tasks(s).some((e) => e.key === "ncfac:companions"), "Journal shows the faction card");
   // rank effects are real numbers through PFX
@@ -218,6 +226,39 @@ OK(multi * 4 >= ids.length * 3, "most faction quests end more than one way: " + 
   OK(/another way/.test(QUESTS.join(s, "companions")), "on: joining it explains");
   const s2 = hero(); at(s2, "Whiterun"); s2.quests = s2.quests || {}; s2.quests.companions = { stage: 1, t: clock };
   OK(NCFAC.RETIRED.includes("cw_imperial") && NCFAC.RETIRED.includes("brotherhood"), "Civil War and guild lines are on the retired list");
+}
+// 9. tokens that show things: the Loupe (secret places on the map + compass), the Brand (open gates on the compass)
+{
+  const s = hero(); at(s, "Whiterun"); s.discovered = ["Whiterun"];
+  OK(NCFAC2.secrets(s).length === 0, "no Loupe: no secret places shown");
+  G.give(s, "tk_fac_loupe", 1); G.equip(s, s.inv.find((r) => r.item === "tk_fac_loupe").id);
+  OK(NCFAC2.wears(s, "tk_fac_loupe"), "the Loupe is worn");
+  const sec = NCFAC2.secrets(s);
+  OK(sec.length > 0 && sec.every((x) => !s.discovered.includes(x.name) && G.pxDist([s.x, s.y], x.pos) <= NCFAC2.LOUPE_R), "the Loupe shows undiscovered places nearby: " + sec.map((x) => x.name).join(", "));
+  OK(sec.every((x) => !["city", "town"].includes(WORLD.places[x.name][2])), "towns aren't secrets");
+  s.discovered.push(sec[0].name); OK(!NCFAC2.secrets(s).some((x) => x.name === sec[0].name), "found places drop off the list");
+  OK(NCFAC2.compassExtra(s, [s.x, s.y]).some((x) => x.cls === "nclou"), "secret places reach the compass");
+  // the Brand: gates on the compass
+  const w = hero(); at(w, "Whiterun");
+  const open = GATES.list(undefined, w).filter((g) => !g.closed);
+  G.give(w, "tk_fac_brand", 1); OK(NCFAC2.gates(w).length === 0, "the Brand in the pack (not worn) shows nothing");
+  G.equip(w, w.inv.find((r) => r.item === "tk_fac_brand").id);
+  const gs = NCFAC2.gates(w, [w.x, w.y]);
+  OK(gs.length === Math.min(4, open.filter((g) => WORLD.places[g.place] && G.pxDist([w.x, w.y], WORLD.places[g.place]) <= NCFAC2.BRAND_R).length), "the Brand shows the open gates in range (" + gs.length + "/" + open.length + ")");
+  OK(gs.every((g) => open.some((o) => o.id === g.id)), "only real open gates");
+  OK(NCFAC2.compassExtra(w, [w.x, w.y]).filter((x) => x.cls === "ncgate").length === gs.length, "each shown gate gets a compass mark");
+  const off = load(false); OK(vm.runInContext("typeof NCFAC2 === 'undefined' || NCFAC2.compassExtra(G.newSave('o','O','nord'), [0,0]).length === 0", off), "switch off: no compass marks");
+}
+// 10. closing scenes play once when a quest with one ends
+{
+  const s = hero(); const id = "sq:companions:the_unsigned";
+  OK(NCFAC2.sceneDef(id) && NCFAC2.sceneDef(id).shots[0].lines.length >= 2, "the Unsigned has a closing scene");
+  OK(NCFAC2.sceneDef(id).shots[0].lines.every((x) => x.en && x.pl && x.en !== x.pl), "scene lines in EN + PL");
+  s.ncsq = { [id]: { st: 2, t0: clock } }; OK(NCFAC2.pendingScenes(s).length === 0, "not ended yet: no scene");
+  NCSIDE.finish(s, id, "honor"); OK(NCFAC2.pendingScenes(s).join() === id, "ended: its scene is due");
+  OK(NCFAC2.pendingScenes(s).length === 0, "and only once");
+  const withScene = ids.filter((q) => Q[q].scene).length; OK(withScene >= 8, "big moments have closing scenes: " + withScene);
+  for (const q of ids) if (Q[q].scene) OK(NCFAC2.sceneDef(q).shots[0].paint, q + " scene has a painted backdrop");
 }
 globalThis.__n = n; globalThis.__q = ids.length; globalThis.__p = paths;
 `, c);
