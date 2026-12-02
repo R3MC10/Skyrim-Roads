@@ -10,6 +10,10 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
+    { id: "b437-newplayer", build: 437, date: "4 Dec 2026", title: "Polish fixes for new heroes", items: [
+      "In Polish, the goal on the map and your level on the hero page are fully in Polish again.",
+      "In Polish, the fight log marks Smart AI moves with [SI], like its legend.",
+    ] },
     { id: "b436-beastbar", build: 436, date: "3 Dec 2026", title: "Werewolves and vampires can change in fights again", items: [
       "Beast Form, Vampire Lord and a vampire's powers are back on the fight screen, next to Magic and Items. Since the quick bar arrived they had no button.",
       "When you beat a boss, its \"Boss defeated\" card stays up instead of being swapped for the plain victory banner.",
