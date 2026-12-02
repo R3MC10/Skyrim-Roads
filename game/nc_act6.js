@@ -276,9 +276,9 @@
   } });
   // epilogue · your companion remembers
   R("nc6_loyal", { who: who(t("Your companion", "Twój towarzysz"), t("Whiterun, after", "Biała Grań, potem")), party: true, tags: ["story", "kind"], start: "a", nodes: {
-    a: { say: t("Outside the city gate, sitting on the low wall where you always used to meet, someone is waiting for you. They stand up when they see you. They aren't confused. They aren't polite. They grin.", "Za bramą miasta, na niskim murku, gdzie zawsze się spotykaliście, ktoś na ciebie czeka. Wstaje, kiedy cię widzi. Nie jest zdezorientowany. Nie jest grzeczny. Szczerzy się."), opts: [
+    a: { say: t("Outside the city gate, sitting on the low wall where you always used to meet, someone is waiting for you. They stand up when they see you. They aren't confused. They aren't polite. They grin.", "Za bramą miasta, na niskim murku, gdzie zawsze się spotykaliście, ktoś na ciebie czeka. Wstaje, kiedy cię widzi. Żadnego zmieszania. Żadnych grzeczności. Tylko szeroki uśmiech."), opts: [
       { text: t("\"You know me?\"", "„Znasz mnie?”"), go: "know" } ] },
-    know: { say: t("\"Know you? I've walked across the whole north behind you. I've been eaten by a troll's memory jar and set on fire by a god. Of course I know you.\" They say your name, loudly, twice, as if to make sure the world is listening. \"Companions don't forget. That's the whole job.\"", "„Czy cię znam? Przeszedłem za tobą całą północ. Zjadł mnie słój pamięci trolla i podpaliła bogini. Oczywiście, że cię znam.” Wypowiada twoje imię, głośno, dwa razy, jakby chciał się upewnić, że świat słucha. „Towarzysze nie zapominają. Na tym polega cała robota.”"), opts: [
+    know: { say: t("\"Know you? I've walked across the whole north behind you. I've been eaten by a troll's memory jar and set on fire by a god. Of course I know you.\" They say your name, loudly, twice, as if to make sure the world is listening. \"Companions don't forget. That's the whole job.\"", "„Czy cię znam? Cała północ za tobą, krok w krok. Słój pamięci trolla mnie połknął, bogini mnie podpaliła. Jasne, że cię znam.” Wypowiada twoje imię, głośno, dwa razy, jakby sprawdzając, czy świat słucha. „Towarzysze nie zapominają. Na tym polega cała robota.”"), opts: [
       end("Walk with me. The north needs reminding.", "Chodź ze mną. Północy trzeba przypomnieć.", { do: [{ flag: "nc6_loyal" }, { loyal: ["*", 3] }] }),
       end("[Torvar] \"Torvar. Did you find out her name?\"", "[Torvar] „Torvar. Dowiedziałeś się, jak miała na imię?”", { if: { flag: "nc6_torvar_mother" }, do: [{ flag: "nc6_loyal" }, { flag: "nc6_torvar_ylva" }],
         note: t("Torvar: \"Ylva. Her name was Ylva. She's still alive, in Helgen. She has a dog.\"", "Torvar: „Ylva. Miała na imię Ylva. Wciąż żyje, w Helgen. Ma psa.”") }) ] },
@@ -337,7 +337,7 @@
   function fatesScene(S) {
     const f = fates(S);
     const shots = f.length ? f.map((x) => ({ kind: "card", title: t("What became of them", "Co się z nimi stało"), text: x.text }))
-      : [{ kind: "card", title: t("What became of them", "Co się z nimi stało"), text: t("You walked most of the road alone. The road remembers you anyway.", "Większość drogi przeszedłeś sam. Droga i tak cię pamięta.") }];
+      : [{ kind: "card", title: t("What became of them", "Co się z nimi stało"), text: t("You walked most of the road alone. The road remembers you anyway.", "Większość drogi przeszedłeś {g:sam|sama}. Droga i tak cię pamięta.") }];
     return { id: "nc6_fates", nc2: true, title: t("What Became of Them", "Co się z nimi stało"), mood: "dawn", shots };
   }
   /* the ending: flags for everything that waits for it */

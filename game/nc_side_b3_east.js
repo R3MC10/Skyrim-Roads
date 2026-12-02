@@ -25,18 +25,18 @@
             ] },
           know: { say: t("Gold-dust in the water, and something under it pulling heat up like a bellows. Someone is mining the springs.", "Złoty pył w wodzie, a coś pod spodem wyciąga ciepło jak miech. Ktoś drąży źródła."),
             opts: [{ text: t("I'll find the vent.", "Znajdę ujście."), adv: true }] },
-          b: { say: t("\"Steamcrag. Wear a wet cloth over your mouth. Or don't, and come back rich and terrible.\"", "\"Parne Turnie. Zawiąż sobie mokrą szmatę na ustach. Albo nie, i wróć bogaty i okropny\"."),
+          b: { say: t("\"Steamcrag. Wear a wet cloth over your mouth. Or don't, and come back rich and terrible.\"", "„Parne Turnie. Zawiąż sobie mokrą szmatę na ustach. Albo nie, i wróć bogaty i okropny”."),
             opts: [{ text: t("Wet cloth.", "Mokra szmata."), adv: true }] },
         } },
       { title: t("The Gilded Vent", "Złote ujście"), text: t("Shut the gold-cooking vent at Steamcrag Camp.", "Zamknij złote ujście w Obozie Parnych Turni."), clear: "Steamcrag Camp" },
       { title: t("Clean Water", "Czysta woda"), text: t("Report back in Windhelm.", "Zdaj relację w Wichrowym Tronie."),
         talk: "end", at: "Windhelm", nodes: {
-          a: { say: t("Aval's prices drop to normal and he can't remember why he raised them. \"The springs are yours whenever you like. My cousin built a bath-house there. Free.\"", "Ceny Avala wracają do normy, a on nie pamięta, czemu je podniósł. \"Źródła są twoje, kiedy chcesz. Mój kuzyn zbudował tam łaźnię. Za darmo\"."),
+          a: { say: t("Aval's prices drop to normal and he can't remember why he raised them. \"The springs are yours whenever you like. My cousin built a bath-house there. Free.\"", "Ceny Avala wracają do normy, a on nie pamięta, czemu je podniósł. „Źródła są twoje, kiedy chcesz. Mój kuzyn zbudował tam łaźnię. Za darmo”."),
             opts: [{ text: t("A hot bath sounds good.", "Gorąca kąpiel brzmi dobrze."), fin: "fight" }] },
         } },
     ],
     trinkets: [{ id: "tk_sq3_spring_stone", name: t("Bath-House Token", "Żeton łaźni"), cat: "keepsake", value: 400, weight: 0.1,
-      desc: t("A pumice token from the cousin's bath-house. You're always welcome, and you heal a little faster.", "Pumeksowy żeton z łaźni kuzyna. Zawsze jesteś mile widziany i trochę szybciej się leczysz."),
+      desc: t("A pumice token from the cousin's bath-house. You're always welcome, and you heal a little faster.", "Pumeksowy żeton z łaźni kuzyna. Zawsze jesteś {g:mile widziany|mile widziana} i trochę szybciej się leczysz."),
       pfx: [["regenhp", 0.1, {}]] }],
     reward: { gold: 150, items: ["tk_sq3_spring_stone"], xp: ["Alchemy", 30] },
   });
@@ -58,12 +58,12 @@
             ] },
           seen: { say: t("A man in a good coat holds a grey jar to each lantern. The flame slides into it. It's Councilman Arvald.", "Mężczyzna w dobrym płaszczu przykłada do każdej latarni szary słój. Płomień wsuwa się do środka. To radny Arvald."),
             opts: [{ text: t("Confront him.", "Rozmów się z nim."), adv: true }] },
-          b: { say: t("Brunwulf points at the Palace. \"Some on the council want us gone. Cold, we leave. Find proof.\"", "Brunwulf pokazuje na Pałac. \"Niektórzy w radzie chcą, żebyśmy zniknęli. Zmarznięci odejdziemy. Znajdź dowód\"."),
+          b: { say: t("Brunwulf points at the Palace. \"Some on the council want us gone. Cold, we leave. Find proof.\"", "Brunwulf pokazuje na Pałac. „Niektórzy w radzie chcą, żebyśmy zniknęli. Zmarznięci odejdziemy. Znajdź dowód”."),
             opts: [{ text: t("I'll find the thief.", "Znajdę złodzieja."), adv: true }] },
         } },
       { title: t("The Councilman's Jar", "Słój radnego"), text: t("Confront the warmth thief in Windhelm.", "Rozmów się ze złodziejem ciepła w Wichrowym Tronie."),
         talk: "council", who: { name: t("Councilman Arvald", "Radny Arvald") }, nodes: {
-          a: { say: t("\"A grey man pays good silver for every jar. They're refugees! They'll leave! Everyone wins!\"", "\"Szary człowiek dobrze płaci srebrem za każdy słój. To uchodźcy! Odejdą! Wszyscy wygrywają!\""),
+          a: { say: t("\"A grey man pays good silver for every jar. They're refugees! They'll leave! Everyone wins!\"", "„Szary człowiek dobrze płaci srebrem za każdy słój. To uchodźcy! Odejdą! Wszyscy wygrywają!”"),
             opts: [
               { text: t("[Speech] Say that again, in front of the Jarl.", "[Retoryka] Powtórz to przed Jarlem."), check: { skill: "Speech", dc: 45 }, okFin: "talk", fail: "run" },
               { text: t("[Pickpocket] Lift his jars and give the fire back.", "[Kieszonkowstwo] Ukradnij mu słoje i oddaj ogień."), check: { skill: "Pickpocket", dc: 45 }, okFin: "sneak", fail: "run" },
@@ -102,7 +102,7 @@
       { title: t("Something Crawled Out", "Coś wypełzło"), text: t("Find what dragged the star-iron into Broken Helm Hollow.", "Znajdź, co zaciągnęło gwiezdne żelazo do Kotliny Rozbitego Hełmu."), clear: "Broken Helm Hollow" },
       { title: t("The Forging", "Kucie"), text: t("Bring the star-iron to Oengul.", "Zanieś gwiezdne żelazo Oengulowi."),
         talk: "end", at: "Windhelm", nodes: {
-          a: { say: t("Oengul works all night. At dawn the hammer rings like a bell, and he weeps. \"Perfect. I can't keep it. I'd never make anything again. Take it.\"", "Oengul pracuje całą noc. O świcie młot dzwoni jak dzwon, a on płacze. \"Doskonały. Nie mogę go zatrzymać. Już nigdy bym niczego nie zrobił. Weź go\"."),
+          a: { say: t("Oengul works all night. At dawn the hammer rings like a bell, and he weeps. \"Perfect. I can't keep it. I'd never make anything again. Take it.\"", "Oengul pracuje całą noc. O świcie młot dzwoni jak dzwon, a on płacze. „Doskonały. Nie mogę go zatrzymać. Już nigdy bym niczego nie zrobił. Weź go”."),
             opts: [
               { text: t("Take the hammer.", "Weź młot."), fin: "hammer" },
               { text: t("[Smithing] Ask him to teach you how.", "[Kowalstwo] Poproś, żeby nauczył cię, jak to zrobił."), check: { skill: "Smithing", dc: 50 }, okFin: "taught", failFin: "hammer" },
@@ -132,7 +132,7 @@
       { title: t("The Last Stand at Fort Amol", "Ostatnia obrona Fortu Amol"), text: t("Search Fort Amol for what was forgotten.", "Przeszukaj Fort Amol w poszukiwaniu tego, co zapomniano."), clear: "Fort Amol" },
       { title: t("What He Wrote", "Co napisał"), text: t("Bring Helga what you found.", "Zanieś Helgdze to, co znalazłeś."),
         talk: "end", at: "Windhelm", nodes: {
-          a: { say: t("A letter in his pack, half-erased by grey: \"Helga. If they ask why, tell them it wasn't for kings. It was so the boys could go home.\"", "List w jego plecaku, w połowie wymazany szarością: \"Helgo. Jeśli zapytają za co, powiedz im, że nie za królów. Za to, żeby chłopcy mogli wrócić do domu\"."),
+          a: { say: t("A letter in his pack, half-erased by grey: \"Helga. If they ask why, tell them it wasn't for kings. It was so the boys could go home.\"", "List w jego plecaku, w połowie wymazany szarością: „Helgo. Jeśli zapytają za co, powiedz im, że nie za królów. Za to, żeby chłopcy mogli wrócić do domu”."),
             opts: [
               { text: t("Give her the letter.", "Daj jej list."), fin: "talk" },
               { text: t("[Speech] Read it at the veterans' table, so they remember too.", "[Retoryka] Przeczytaj go przy stole weteranów, żeby oni też pamiętali."), check: { skill: "Speech", dc: 35 }, okFin: "remember", failFin: "talk" },
@@ -140,7 +140,7 @@
         } },
     ],
     items: { nc_sq3_widow_axe: { name: t("Lortheim's Axe", "Topór Lortheima"), slot: "weapon", hands: 1, skill: "One-Handed", damage: 13, weight: 11, value: 900,
-      desc: t("\"So the boys could go home.\" It hits harder when someone beside you is hurt.", "\"Żeby chłopcy mogli wrócić do domu\". Uderza mocniej, gdy ktoś obok ciebie jest ranny.") } },
+      desc: t("\"So the boys could go home.\" It hits harder when someone beside you is hurt.", "„Żeby chłopcy mogli wrócić do domu”. Uderza mocniej, gdy ktoś obok ciebie jest ranny.") } },
     reward: { gold: 80, items: ["nc_sq3_widow_axe"], xp: ["Speech", 30] },
     ways: { remember: { flag: "nc_veterans_remember" } },
   });
@@ -193,7 +193,7 @@
         } },
       { title: t("The Court", "Dwór"), text: t("Find out which jarl is real.", "Ustal, który jarl jest prawdziwy."),
         talk: "court", who: { name: t("The two jarls", "Dwóch jarlów") }, nodes: {
-          a: { say: t("Jarl One pardons a thief for a bribe. Jarl Two pardons a thief because \"the city needs more thieves.\" Both laugh. Both are awful.", "Jarl Pierwszy ułaskawia złodzieja za łapówkę. Jarl Drugi ułaskawia złodzieja, bo \"miastu trzeba więcej złodziei\". Obaj się śmieją. Obaj są okropni."),
+          a: { say: t("Jarl One pardons a thief for a bribe. Jarl Two pardons a thief because \"the city needs more thieves.\" Both laugh. Both are awful.", "Jarl Pierwszy ułaskawia złodzieja za łapówkę. Jarl Drugi ułaskawia złodzieja, bo „miastu trzeba więcej złodziei”. Obaj się śmieją. Obaj są okropni."),
             opts: [
               { text: t("[Illusion] Look at their shadows.", "[Iluzja] Spójrz na ich cienie."), check: { skill: "Illusion", dc: 45 }, ok: "found", fail: "b" },
               { text: t("[Speech] Ask them both their mother's name.", "[Retoryka] Zapytaj obu o imię matki."), check: { skill: "Speech", dc: 40 }, ok: "found", fail: "b" },
@@ -213,7 +213,7 @@
       { title: t("The Ratway Chase", "Pościg w Szczurowisku"), text: t("Catch the jarls in the Ratway's old hideout at Broken Helm Hollow.", "Złap jarlów w starej kryjówce w Kotlinie Rozbitego Hełmu."), clear: "Broken Helm Hollow" },
       { title: t("One Throne", "Jeden tron"), text: t("Return to Riften.", "Wróć do Rifeten."),
         talk: "end", at: "Riften", nodes: {
-          a: { say: t("Dragged back, the Smiler confesses and vanishes. The real jarl sulks on one throne. Anuriel slips you a key. \"Honeyside's been empty. Call it thanks.\"", "Przyprowadzony z powrotem Uśmiechacz przyznaje się i znika. Prawdziwy jarl dąsa się na jednym tronie. Anuriel wsuwa ci klucz. \"Miodowy Brzeg stoi pusty. Uznaj to za podziękowanie\"."),
+          a: { say: t("Dragged back, the Smiler confesses and vanishes. The real jarl sulks on one throne. Anuriel slips you a key. \"Honeyside's been empty. Call it thanks.\"", "Przyprowadzony z powrotem Uśmiechacz przyznaje się i znika. Prawdziwy jarl dąsa się na jednym tronie. Anuriel wsuwa ci klucz. „Miodowy Brzeg stoi pusty. Uznaj to za podziękowanie”."),
             opts: [{ text: t("Take the key.", "Weź klucz."), fin: "fight" }] },
         } },
     ],
@@ -238,7 +238,7 @@
               { text: t("[Lockpicking] No lock just means a different lock.", "[Otwieranie zamków] Brak zamka to po prostu inny zamek."), check: { skill: "Lockpicking", dc: 50 }, ok: "open", fail: "b" },
               { text: t("Show me.", "Pokaż."), go: "b" },
             ] },
-          b: { say: t("The door opens for someone who's forgotten something. Vex shrugs. \"So, everyone except me.\"", "Drzwi otwierają się przed kimś, kto o czymś zapomniał. Vex wzrusza ramionami. \"Czyli przed wszystkimi oprócz mnie\"."),
+          b: { say: t("The door opens for someone who's forgotten something. Vex shrugs. \"So, everyone except me.\"", "Drzwi otwierają się przed kimś, kto o czymś zapomniał. Vex wzrusza ramionami. „Czyli przed wszystkimi oprócz mnie”."),
             opts: [{ text: t("Then I'll go in.", "To ja wejdę."), go: "open" }] },
           open: { say: t("The door sighs open. Inside, cold air and the smell of old smoke.", "Drzwi otwierają się z westchnieniem. W środku zimne powietrze i zapach starego dymu."),
             opts: [{ text: t("Go in.", "Wejdź."), adv: true }] },
@@ -281,7 +281,7 @@
               { text: t("[Speech] You're a liar.", "[Retoryka] Kłamiesz."), check: { skill: "Speech", dc: 45 }, ok: "lie", fail: "b" },
               { text: t("Smash it.", "Rozbij je."), fin: "fight" },
             ] },
-          b: { say: t("The mirror shows it again, slower. You feel very tired.", "Lustro pokazuje to jeszcze raz, wolniej. Czujesz się bardzo zmęczony."),
+          b: { say: t("The mirror shows it again, slower. You feel very tired.", "Lustro pokazuje to jeszcze raz, wolniej. Czujesz się {g:bardzo zmęczony|bardzo zmęczona}."),
             opts: [{ text: t("Smash it.", "Rozbij je."), fin: "fight" }, { text: t("Look away and think of a friend.", "Odwróć wzrok i pomyśl o przyjacielu."), go: "lie" }] },
           lie: { say: t("A crack runs across the glass. Behind it, a grey mouth that drinks despair. The image breaks. It was lying to every one of them.", "Przez szkło biegnie pęknięcie. Za nim szare usta, które piją rozpacz. Obraz się rozpada. Okłamywało każdego z nich."),
             opts: [{ text: t("Tell the Guild it lied.", "Powiedz Gildii, że kłamało."), fin: "talk" }] },

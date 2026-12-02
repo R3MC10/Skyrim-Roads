@@ -205,7 +205,7 @@
         } },
       { title: t("Report", "Raport"), text: t("Tell Edda about the dream.", "Opowiedz Eddzie o śnie."),
         talk: "end", nodes: {
-          a: { say: t("Hearth-weaving. A whole school, lost. And she couldn't say her name… like the charter. Like the letter H.", "Tkanie ogniska. Cała szkoła, zaginiona. I nie potrafiła wymówić swojego imienia… jak w akcie. Jak litera H."),
+          a: { say: t("Hearth-weaving. A whole school, lost. And she couldn't say her name… like the charter. Like the letter H.", "Tkanie ognia z paleniska. Cała szkoła magii, zaginiona. A ona nie umiała wymówić własnego imienia… zupełnie jak w akcie założycielskim. Jak ta litera H."),
             opts: [o("We teach it, then. Out loud.", "To uczmy jej. Na głos.", { fin: "talk" }), o("We keep it quiet until we know who erased her.", "Zachowajmy to w tajemnicy, póki nie wiemy, kto ją wymazał.", { fin: "quiet" })] },
         } },
     ],
@@ -335,7 +335,7 @@
     stages: [
       { title: t("The Last Debt", "Ostatni dług"), text: t("The Gilded Broker holds every debt but the Guild's. Take them back.", "Złocony Pośrednik ma każdy dług poza długiem Gildii. Odbierz je."),
         talk: "start", nodes: {
-          a: { say: t("He's in Shroud Hearth Barrow, counting. He owns everything in Riften except us. Let's make it nothing.", "Siedzi w Kurhanie Całunnego Paleniska i liczy. Ma wszystko w Riften poza nami. Zróbmy z tego nic."),
+          a: { say: t("He's in Shroud Hearth Barrow, counting. He owns everything in Riften except us. Let's make it nothing.", "Siedzi w Kurhanie Całunnego Paleniska i liczy. Ma w Riften wszystko poza nami. Zróbmy tak, żeby nie miał nic."),
             opts: [o("Let's rob a thief.", "Okradnijmy złodzieja.", { adv: true })] },
         } },
       { title: t("Shroud Hearth Barrow", "Kurhan Całunnego Paleniska"), text: t("Face the Gilded Broker.", "Zmierz się ze Złoconym Pośrednikiem."), clear: "Shroud Hearth Barrow", boss: "ncfb_broker" },
