@@ -341,6 +341,7 @@ const PLACEART = (() => {
   /* the big picture for a place (360×160), as an <img> string */
   function scene(name, opts = {}) {
     if (!name || !WORLD.places[name]) return "";
+    if (typeof NCRLIFE !== "undefined" && NCRLIFE.ON) { const nh = NCRLIFE.sceneHTML(name, W, HH); if (nh) return nh; }   // [nc-regpol] the new regions
     const d = drawerFor(name), clim = climateOf(name);
     const fest = typeof FXART !== "undefined" && ["town", "city"].includes(kindOf(name)) ? FXART.festId() : null;   // festival decorations (fxart.js)
     const deco = (g, H, w, h) => { if (fest) FXART.festDecor(g, H, w, h, fest, name); };

@@ -41,6 +41,7 @@ const LOCSCREEN = (() => {
   const themeOf = (l) => safe(() => (typeof DUNGEONS !== "undefined" && DUNGEONS.info(l)?.theme) || (WORLD.placeThemes?.[l] || [])[0] || "", "");
   /* picture names for a place, best first (each one a .webp next to index.html) */
   function backdrop(l) {
+    if (typeof NCRLIFE !== "undefined") { const nb = NCRLIFE.backdrop(l); if (nb) return nb; }   // [nc-regpol] the new regions' own backdrops
     const out = [], k = kindOf(l), s = slug(l), th = themeOf(l);
     if (PLACE_PICS.includes(s)) out.push("place-" + s);
     if ((k === "dungeon" || k === "camp" || k === "lair") && THEME_PIC[th]) out.push(THEME_PIC[th]);
@@ -178,7 +179,7 @@ const LOCSCREEN = (() => {
     const sp = spots(o), pos = layout(l, sp.map((x) => x.id), kind), pics = backdrop(l), sk = sky(l, hold);
     const indoor = INDOOR.test(pics.find((p) => !/^place-/.test(p)) || "") && !/^place-/.test(pics[0]);
     if (sheetOpen && !(o.sheets || {})[sheetOpen]) sheetOpen = "";
-    const bg = pics.map((p) => `url("${p}.webp")`).join(",");
+    const bg = pics.map((p) => (/^data:|\//.test(p) ? `url("${p}")` : `url("${p}.webp")`)).join(",");
     const GRP = { inn: "Inn", market: "Market", services: "Services & trainers", work: "Work & jobs", home: "Your home", events: "Events & fun", here: "Here" };
     let lastG = null;
     const pins = sp.map((x) => {
@@ -189,7 +190,7 @@ const LOCSCREEN = (() => {
     const ppl = people(o).map((p) => p.shop ? `<button class="ls-who" data-act="shop" data-id="${esc(p.shop)}" title="${esc(p.sub)}"><span class="ls-wp" aria-hidden="true">${p.pic}</span><span class="ls-wn">${esc(p.name)}</span></button>`
       : `<span class="ls-who${p.player ? " pl" : ""}" title="${esc(p.sub)}"><span class="ls-wp" aria-hidden="true">${p.pic}</span><span class="ls-wn">${esc(p.name)}</span></span>`).join("");
     const sheets = Object.entries(o.sheets || {}).filter(([, h]) => h).map(([id, h]) => `<section class="ls-sheet" data-sheet="${esc(id)}" ${sheetOpen === id ? "" : "hidden"} aria-label="${esc(id)}"><button class="ls-x" data-act="locsheet" data-id="" aria-label="Close">✕</button>${h}</section>`).join("");
-    const flav = FLAVOUR[l] || KIND_LINE[kind] || "";
+    const flav = FLAVOUR[l] || (typeof NCRLIFE !== "undefined" && NCRLIFE.flavour(l)) || (typeof NCREG !== "undefined" && NCREG.placeLine(S, l)) || KIND_LINE[kind] || "";
     return `<div class="ls ls-${esc(kind)} tod-${sk.tod} wx-${esc(sk.wx)}${indoor ? " indoor" : ""}${sheetOpen ? " sheet-on" : ""}" data-place="${esc(l)}" role="region" aria-label="${esc(PN(l))}">
       <div class="ls-stage"><div class="ls-bg" style='background-image:${bg}'></div><div class="ls-tint"></div><div class="ls-wx" aria-hidden="true"></div></div>
       <ul class="ls-spots" role="list">${pins}</ul>
