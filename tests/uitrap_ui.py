@@ -235,6 +235,10 @@ async def run(pg, errs, cfg, w, start, js, seed, steps, nc2):
     if seed == 0:
         bad = await pg.evaluate("__ut.unreachableAfterScroll()")
         if bad: await pg.wait_for_timeout(1200); bad = await pg.evaluate("__ut.unreachableAfterScroll()")   # a panel sliding in covers things for a moment
+        if bad:
+            shot = f"{OUT}/reach_{cfg}_{start.replace(':', '_')}.png"
+            try: await pg.screenshot(path=shot)
+            except Exception: pass
         if bad: trap(cfg, start, seed, "buttons can't be reached", "; ".join(bad[:6]) + (f" (+{len(bad)-6})" if len(bad) > 6 else ""), log)
     for i in range(steps):
         if not await pg.evaluate("!!window.__utMark"):
