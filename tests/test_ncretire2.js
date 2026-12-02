@@ -44,6 +44,10 @@ for (const id of ["masks", "dragonborn", "cw_choice"]) ok([...R.lines()].include
   sw(false); const s = hero(25); const m = SQ.sync(s);
   ok(c.SIDES ? !!s.quests.cw_choice : true, "switch off: the Pick a Side courier comes at level 20+ (" + (m ? "note" : "none") + ")");
   sw(true); const t = hero(25); ok(SQ.sync(t) === null && !t.quests.cw_choice, "switch on: no Pick a Side courier");
+  // [fixes3] QUESTS.ensure/check reach sidequest.js's own sync directly (not through SIDEQ.sync): it must stay quiet too
+  const u = hero(25); Q.ensure(u); const msgs = Q.check(u) || [];
+  ok(!(u.quests && u.quests.cw_choice) && !msgs.some((x) => /Pick a Side/.test(String(x))), "switch on: QUESTS.ensure/check start no Pick a Side quest or note");
+  ok(!c.SIDES || !c.SIDES.shouldPrompt(u), "switch on: no 'Three letters' courier popup");
   sw(false);
 }
 // ---- Daedric black-shrine contracts

@@ -21,7 +21,20 @@ const server = http.createServer((req, res) => {
   if (!f.startsWith(root)) { res.writeHead(403); return res.end(); }
   fs.stat(f, (err, st) => {
     if (err || !st.isFile()) { res.writeHead(404); return res.end(); }
-    res.writeHead(200, { "Content-Type": TYPES[path.extname(f).toLowerCase()] || "application/octet-stream", "Content-Length": st.size, "Cache-Control": "no-store" });
+    const type = TYPES[path.extname(f).toLowerCase()] || "application/octet-stream";
+    if (path.basename(f) === "index.html" && !process.env.SHOW_WIPENOTICE) {
+      // Screen tests play as a returning player who already dismissed today's "big update" notice
+      // (wipenotice.js), so the floating card doesn't cover the HUD. Real players are unaffected: only this
+      // test server adds the line. Tests that check the notice itself use ?p=wn… (or SHOW_WIPENOTICE=1).
+      return fs.readFile(f, "utf8", (e, html) => {
+        if (e) { res.writeHead(500); return res.end(); }
+        const inj = `<script>try{if(!/[?&]p=wn/.test(location.search))localStorage.setItem("rotn_wipenotice_seen",new Date(Date.now()+3600e3).toISOString().slice(0,10))}catch(e){}</script>`;
+        const out = Buffer.from(html.replace(/<head([^>]*)>/i, (m) => m + inj), "utf8");
+        res.writeHead(200, { "Content-Type": type, "Content-Length": out.length, "Cache-Control": "no-store" });
+        res.end(req.method === "HEAD" ? undefined : out);
+      });
+    }
+    res.writeHead(200, { "Content-Type": type, "Content-Length": st.size, "Cache-Control": "no-store" });
     if (req.method === "HEAD") return res.end();
     fs.createReadStream(f).pipe(res);
   });
