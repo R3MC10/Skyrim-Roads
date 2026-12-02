@@ -97,6 +97,7 @@ const FOEKIT = (() => {
     const n = String(e.name || ""), tags = new Set(e.tags || []), out = [];
     const add = (...ids) => ids.forEach((id) => { if (!out.includes(id)) out.push(id); });
     if (tags.has("dragon")) return [];   // dragons have their own moves (dragons.js)
+    if (Array.isArray(e.ncKit)) add(...e.ncKit.filter((id) => MOVES[id]));   // [nc-foes] Hollow foes and Hollow-touched variants carry their own moves (nc_hollow.js)
     if (e.teach === "windup") return ["wind_up"];   // [first30] the first fight: one move to learn (first30.js)
     const arch = e.arch;
     if (arch === "warrior") add("shield_bash", "raise_shield");
@@ -190,7 +191,7 @@ const FOEKIT = (() => {
         const id = pick(f, rnd);
         if (!id) { out.push({ id: "blow" }); continue; }
         sim.cd[id] = MOVES[id].cd; sim.used[id] = (sim.used[id] || 0) + 1;
-        if (id === "wind_up") wind = "smash"; else if (id === "take_aim") wind = "aimed"; else if (id === "channel") wind = "chan";
+        if (id === "wind_up") wind = "smash"; else if (id === "take_aim") wind = "aimed"; else if (id === "channel") wind = "chan"; else if (MOVES[id].wind) wind = MOVES[id].wind;   // [nc-foes] a Hollow wind-up (nc_hollow.js)
         out.push({ id });
       }
     } finally { f.kit = k; }

@@ -1183,7 +1183,8 @@ const G = (() => {
     if (e.hunt && typeof HUNT !== "undefined") got.push(...HUNT.loot(s, e));
     if (typeof JEWELRY !== "undefined") got.push(...JEWELRY.loot(s, e));   // rings and amulets, often enchanted (jewelry.js)   // venison and hides from game (hunting.js)
     if (typeof TREASURE !== "undefined") got.push(...TREASURE.loot(s, e));   // treasure maps, old journals, torn map pieces (treasure.js)
-    if (typeof GATHER !== "undefined") got.push(...GATHER.creatureParts(s, e));   // [Skyrim] claws, teeth, eggs, jelly (gather.js)
+    if (typeof GATHER !== "undefined") got.push(...GATHER.creatureParts(s, e));
+    if (e.nc && typeof NCHOLLOW !== "undefined") got.push(...NCHOLLOW.loot(s, e, give));   // [nc-foes] Hollow materials   // [Skyrim] claws, teeth, eggs, jelly (gather.js)
     return got;
   }
   function rollEncounter(s, t) {
@@ -1217,6 +1218,7 @@ const G = (() => {
     const e = scaleEnemy(pick(pool), fightLevel(s));
     if (witching) e.gold = [Math.round(e.gold[0] * 1.5), Math.round(e.gold[1] * 1.5)];
     e.hold = hold;
+    if (typeof NCHOLLOW !== "undefined") return NCHOLLOW.maybeTouch(s, e, hold);   // [nc-foes] near an open gate: a Hollow-touched one (new campaign, hidden)
     return e;
   }
 

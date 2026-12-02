@@ -159,6 +159,7 @@ const ENCH = (() => {
     if (opt.botch) { G.take(s, gemRowId); const sk = G.useSkill(s, "Enchanting", 0.5); return `The rune breaks and the soul slips out of the gem. The ${it.name} is unharmed, but the soul gem is spent.` + (sk.length ? " " + sk.join(". ") : ""); }
     const p = preview(s, rowId, eff, gemRowId);
     if (opt.boost > 1) p.mag = Math.max(p.mag, Math.round(p.mag * opt.boost));
+    const gb = D.ITEMS[g.item].magBoost; if (gb > 1) p.mag = Math.round(p.mag * gb);   // [nc-foes] a Hollow soul gem: a stronger enchantment
     const id = `ench|${r.item}|${eff}|${p.mag}|${p.cap}`;
     const keep = { temper: r.temper, tq: r.tq };
     G.take(s, rowId); G.take(s, gemRowId);
