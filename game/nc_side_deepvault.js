@@ -50,7 +50,7 @@
     ],
     trinkets: [{ id: "tk_sq_childcrown", name: t("Ilk's Paper Crown", "Papierowa korona Ilka"), cat: "keepsake", value: 600, weight: 0.1,
       desc: t("A crown folded from mushroom paper by a small king. Falmer won't strike first at whoever wears it.", "Korona złożona z grzybowego papieru przez małego króla. Falmerowie nie zaatakują pierwsi tego, kto ją nosi."),
-      pfx: [["prices", -0.05, {}]], on: [{ ev: "turn", ch: 0.2, do: { guard: 1 } }] }],
+      pfx: [["price", 0.05, {}]], on: [{ ev: "turn", ch: 0.2, do: { guard: 1 } }] }],
     reward: { gold: 150, items: ["tk_sq_childcrown"], flag: "nc_falmer_trade" },
     ways: { talk: { gold: 100 }, sneak: { gold: 60 }, fight: { xp: ["One-Handed", 40] } },
   });
@@ -88,7 +88,7 @@
     ],
     trinkets: [{ id: "tk_sq_netglass", name: t("Net-Glass Bead", "Paciorek z sieci"), cat: "keepsake", value: 500, weight: 0.1,
       desc: t("A drop of the light river, set hard. Inside, a girl counts to seven and keeps going.", "Kropla świetlistej rzeki, zastygła. W środku dziewczynka liczy do siedmiu i liczy dalej."),
-      pfx: [["mreg", 0.12, {}]], on: [{ ev: "cast", ch: 0.15, do: { mp: 6 } }] }],
+      pfx: [["regenmp", 0.12, {}]], on: [{ ev: "cast", ch: 0.15, do: { mp: 6 } }] }],
     reward: { gold: 80, xp: ["Restoration", 40] },
     ways: { kept: { items: ["tk_sq_netglass"], flag: "nc_rem_lightriver" }, let: { gold: 120 } },
   });

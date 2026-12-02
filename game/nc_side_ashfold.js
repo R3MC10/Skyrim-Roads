@@ -38,7 +38,7 @@
     ways: { named: { flag: "nc_rem_haldorsson", items: ["tk_sq_ashkey"] }, marked: { gold: 40 } },
     trinkets: [{ id: "tk_sq_ashkey", name: t("Haldorsson House Key", "Klucz do domu Haldorssonów"), cat: "keepsake", value: 650, weight: 0.1,
       desc: t("The key to a house that came back. In the grey, it keeps you from fading.", "Klucz do domu, który wrócił. W szarości chroni cię przed blednięciem."),
-      pfx: [["mreg", 0.08, {}]], on: [{ ev: "turn", ch: 0.15, do: { guard: 1 } }] }],
+      pfx: [["regenmp", 0.08, {}]], on: [{ ev: "turn", ch: 0.15, do: { guard: 1 } }] }],
   });
 
   // ---------------------------------------------------------------- #106 The Town With No Name (+ sequel)

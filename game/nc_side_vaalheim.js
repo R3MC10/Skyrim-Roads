@@ -44,7 +44,7 @@
     ],
     trinkets: [{ id: "tk_sq_snowword", name: t("A Melted Word", "Stopione słowo"), cat: "keepsake", value: 700, weight: 0.1,
       desc: t("A flake that never melted, keeping one name warm. Frost finds you harder to hold.", "Płatek, który nigdy się nie stopił, bo grzeje jedno imię. Mróz trudniej cię chwyta."),
-      pfx: [["rfrost", 0.15, {}]], on: [{ ev: "turn", ch: 0.15, do: { healPct: 0.03 } }] }],
+      pfx: [["in", -0.06, { magic: 1 }]], on: [{ ev: "turn", ch: 0.15, do: { healPct: 0.03 } }] }],
     reward: { gold: 120, items: ["tk_sq_snowword"], flag: "nc_vaal_trust" },
     ways: { talk: { xp: ["Speech", 50] }, warm: { xp: ["Restoration", 50] } },
   });

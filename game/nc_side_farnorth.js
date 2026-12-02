@@ -66,7 +66,7 @@
     ],
     trinkets: [{ id: "tk_sq_sealflute", name: t("Seal-Bone Flute", "Flet z kości foki"), cat: "keepsake", value: 800, weight: 0.2,
       desc: t("The Seal-Folk's thanks. Its one note makes cold things hesitate.", "Podziękowanie od Ludzi Fok. Jego jedyna nuta sprawia, że zimne istoty się wahają."),
-      pfx: [["rfrost", 0.1, {}]], on: [{ ev: "turn", ch: 0.12, do: { stagger: 1 } }] }],
+      pfx: [["in", -0.06, { magic: 1 }]], on: [{ ev: "turn", ch: 0.12, do: { stagger: 1 } }] }],
     reward: { gold: 120, items: ["tk_sq_sealflute"], flag: "nc_song_sealfolk" },
   });
 
@@ -102,7 +102,7 @@
     ],
     trinkets: [{ id: "tk_sq_candle", name: t("The Unmelting Candle", "Nietopniejąca świeca"), cat: "artifact", value: 1500, weight: 0.5,
       desc: t("It burns and never gets shorter. Its warmth keeps you going when you should already be down.", "Pali się i nigdy nie robi się krótsza. Jej ciepło trzyma cię na nogach, kiedy już dawno powinieneś leżeć."),
-      pfx: [["rfrost", 0.2, {}]], on: [{ ev: "turn", ch: 0.2, do: { healPct: 0.05 } }] }],
+      pfx: [["in", -0.08, { magic: 1 }]], on: [{ ev: "turn", ch: 0.2, do: { healPct: 0.05 } }] }],
     reward: { gold: 90 },
     ways: { lit: { items: ["tk_sq_candle"], flag: "nc_rem_candleisle" }, left: { gold: 50, xp: ["Restoration", 20] } },
   });
