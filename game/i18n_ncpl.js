@@ -37,3 +37,15 @@
     "Each Prince's realm opens at a rift in its hold. Fight through 10–14 rooms and break the Prince's avatar. Beat a tier to open the next one. Two modifiers change every Monday. Rewards: gold, shards, realm set pieces and the Prince's artifacts.":
       "Królestwo każdego Księcia otwiera się w szczelinie w jego włości. Przebij się przez 10–14 komnat i rozbij awatara Księcia. Pokonaj poziom, żeby otworzyć następny. Dwa modyfikatory zmieniają się w każdy poniedziałek. Nagrody: złoto, odłamki, części zestawu królestwa i artefakty Księcia." });
 })();
+/* trinkets (trinkets.js describe/detailLines) and the trinket picker (dollart.js) */
+I18N.add({
+  "+{n} health": "+{n} zdrowia", "+{n} magicka": "+{n} magii", "+{n} stamina": "+{n} wytrzymałości", "+{n}% health": "+{n}% zdrowia",
+  "{n} more damage": "{n} obrażeń więcej", "{n}% more damage": "{n}% więcej obrażeń", "Trinket · {cat}": "Talizman · {cat}",
+  "Wearing {name}.": "Nosisz: {name}.",
+}, {
+  "Nothing here.": "Nic tu nie ma.",
+  "You can wear two trinkets: artifacts, trophies of named monsters, keepsakes and faction tokens. Builds grow around them.": "Możesz nosić dwa talizmany: artefakty, trofea z nazwanych potworów, pamiątki i odznaki frakcji. Wokół nich rosną buildy.",
+  "You have no trinkets yet. Named monsters, demon princes, friends and factions give them.": "Nie masz jeszcze talizmanów. Dają je nazwane potwory, demoniczni książęta, przyjaciele i frakcje.",
+  "Take it off": "Zdejmij", "worn": "noszony", "wt": "waga",
+});
+
