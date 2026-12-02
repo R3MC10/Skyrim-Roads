@@ -7,6 +7,9 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b426-plmonths": ["Polskie daty",
+      "Po polsku daty mają teraz polskie nazwy miesięcy, na przykład „13 Gwiazdy Porannej” zamiast „13 Morning Star”: na górnym pasku, na ekranach miejsc, w menu i przy sezonach Areny.",
+    ],
     "b425-fixes1": ["Drobne poprawki",
       "Przycisk zgłaszania błędów sam znajduje teraz wolne miejsce na każdym ekranie, więc nie zasłania nagłówków, kart miejsc ani przycisków. Jeśli sam go gdzieś przeciągnąłeś, przesunie się tylko wtedy, gdy zakrywałby przycisk.",
       "Po polsku lista Podróżnych pokazuje odległość też po polsku, a przyciski próśb podróżnych są przetłumaczone.",
