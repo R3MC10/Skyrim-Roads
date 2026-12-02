@@ -126,7 +126,8 @@ function c_read(k) { return __code.includes('"' + k + '"') || (k === "edgefire" 
   let par = 0; for (let i = 0; i < 400; i++) { const f = fight(s); const r = P2.beforeHit(f); if (r) { par++; ok(f.riposte === true, "parry readies a riposte"); } }
   ok(par > 35 && par < 100, "Parry Master: ~16% parried (" + par + "/400)");
   const t = wear(mk(), ["steel_sword", "steel_shield"]); t.perks = s.perks; ok(avg(200, () => P2.beforeHit(fight(t)) ? 1 : 0) === 0, "…not with a shield");
-  const m = foe(/mage/i); ok(avg(200, () => P2.beforeHit(fight(s, foe(/mage/i))) ? 1 : 0) === 0, "…not against a caster");
+  const mage = () => foe(/bandit outlaw/i, 30, { name: "Bandit mage", tags: ["humanoid", "mage"] });
+  ok(avg(200, () => P2.beforeHit(fight(s, mage())) ? 1 : 0) === 0, "…not against a caster");
 }
 { // mirror image costs magicka; hesitation only for people, never twice in a row
   const s = mk(); s.perks = { novice_alteration: 1, al_blink: 2 }; const f = fight(s); f.mp = 15;
