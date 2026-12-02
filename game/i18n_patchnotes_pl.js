@@ -7,6 +7,10 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b433-newcampaign": ["Zaczyna się nowa historia",
+      "Północ zapomina — a ktoś wysłał ci list bez nadawcy.",
+      "Zupełnie nowa kampania: nowe krainy, towarzysze, frakcje, demoniczne bramy i ponad 150 nowych zadań.",
+      "Wszyscy zaczynają od nowa: stwórz nowego bohatera!"],
     "b432-artkeep": ["Prawdziwe obrazy wracają tam, gdzie je mieliśmy",
       "Tam, gdzie nowy ekran czekał na własny obraz, pokazujemy teraz prawdziwy obraz, który gra już miała, zamiast prostego szkicu.",
       "Tworzenie postaci: tło za bohaterem i karty Pochodzenia to znów malowane sceny (fort, Zimowa Twierdza, Pęknina, kopalnia, świątynia…).",

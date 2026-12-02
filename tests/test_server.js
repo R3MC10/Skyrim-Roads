@@ -32,8 +32,9 @@ async function run(store, label) {
   // ---- new-campaign release flag on /api/version (NC_RELEASE env; RELEASE.md). GitHub isn't reachable in tests: the flag still answers.
   { const keep = process.env.NC_RELEASE;
     delete process.env.NC_RELEASE; let v = await call("GET", "/api/version"); ok(!v.ncRelease, L("release flag unset: no ncRelease in /api/version"));
-    process.env.NC_RELEASE = "nc2-r1:wipe"; v = await call("GET", "/api/version"); ok(v.ncRelease && v.ncRelease.id === "nc2-r1" && v.ncRelease.wipe === true, L("NC_RELEASE=nc2-r1:wipe → ncRelease { id, wipe: true }"));
-    process.env.NC_RELEASE = "nc2-r1"; v = await call("GET", "/api/version"); ok(v.ncRelease && v.ncRelease.wipe === false, L("NC_RELEASE=nc2-r1 → announced, no wipe"));
+    process.env.NC_RELEASE = "nc2-r1:wipe"; v = await call("GET", "/api/version?nc=2"); ok(v.ncRelease && v.ncRelease.id === "nc2-r1" && v.ncRelease.wipe === true, L("NC_RELEASE=nc2-r1:wipe → ncRelease { id, wipe: true }"));
+    v = await call("GET", "/api/version"); ok(!v.ncRelease, L("older builds (no ?nc=2) never get the release flag"));
+    process.env.NC_RELEASE = "nc2-r1"; v = await call("GET", "/api/version?nc=2"); ok(v.ncRelease && v.ncRelease.wipe === false, L("NC_RELEASE=nc2-r1 → announced, no wipe"));
     if (keep == null) delete process.env.NC_RELEASE; else process.env.NC_RELEASE = keep; }
 
   // ---- register

@@ -21,7 +21,7 @@
      - Store.wipe({ archive: true }) in shared mode copies the server save to data/users/<uid>/prerelease before deleting,
        and doesn't delete at all if that copy fails. */
 const NCRELEASE = (() => {
-  let cfg = { id: "nc2-r1", wipe: false };
+  let cfg = { id: "nc2-r1", wipe: false, live: false };   // live = the server says the new campaign is released (also turns CAMPAIGN2 on)
   try { if (typeof window !== "undefined" && window.ROTN_RELEASE && typeof window.ROTN_RELEASE === "object") cfg = Object.assign({}, cfg, window.ROTN_RELEASE); } catch (e) { /* no window */ }
   const ls = () => (typeof localStorage !== "undefined" ? localStorage : null);
   const CFG_KEY = "rotn_ncrelease";   // the server's last answer, so the next start can act before the network answers
@@ -29,7 +29,41 @@ const NCRELEASE = (() => {
   const keyOf = () => "rotn_prerelease_" + cfg.id;
   function config(o) { if (o && typeof o === "object") cfg = Object.assign({}, cfg, o); return Object.assign({}, cfg); }
   /* the server can switch it on without an app update; call with the /api/version reply */
-  function fromServer(reply) { try { const r = reply && reply.ncRelease; if (r && r.id) { config({ id: String(r.id), wipe: !!r.wipe }); if (ls()) ls().setItem(CFG_KEY, JSON.stringify({ id: cfg.id, wipe: cfg.wipe })); markAt(); } } catch (e) { /* ignore */ } return config(); }
+  /* rehearsal fix: a reply WITHOUT ncRelease means the flag is off on the server (never released, or rolled back), so the
+     cached flag is cleared too; otherwise a rollback would never reach phones that already saw the flag. */
+  function fromServer(reply) {
+    try {
+      if (!reply || typeof reply !== "object") return config();
+      const r = reply.ncRelease;
+      if (r && r.id) config({ id: String(r.id), wipe: !!r.wipe, live: true });
+      else config({ wipe: false, live: false });
+      if (ls()) ls().setItem(CFG_KEY, JSON.stringify({ id: cfg.id, wipe: cfg.wipe, live: cfg.live }));
+      markAt();
+    } catch (e) { /* ignore */ }
+    return config();
+  }
+  /* ask our server directly (every platform: the phone app and PC app update through their own updater and never
+     reached samever's web path, so before this they never heard about the release). ?nc=2 tells the server this build
+     understands the release flag (campaign on + wipe); older builds don't send it and never get the flag. */
+  let polling = null;
+  async function poll(fetchFn) {
+    if (polling) return polling;
+    polling = (async () => {
+      try {
+        const srv = typeof ACCOUNT !== "undefined" && ACCOUNT.server ? ACCOUNT.server() : "";
+        const f = fetchFn || (typeof fetch !== "undefined" ? fetch : null);
+        if (!srv || !f) return null;
+        const was = !!cfg.live;
+        const r = await f(`${srv}/api/version?nc=2`, { cache: "no-store" });
+        if (!r || !r.ok) return null;
+        const j = await r.json();
+        fromServer(j);
+        return { was, now: !!cfg.live };
+      } catch (e) { return null; } finally { polling = null; }
+    })();
+    return polling;
+  }
+  const live = () => !!cfg.live;
   const isOld = (S) => !!(S && typeof S === "object" && S.nc2rel !== cfg.id && S.nc2keep !== cfg.id);
   /* the player chose this old character on purpose (restored a backup): never wipe it */
   function keep(S) { if (S && typeof S === "object") S.nc2keep = cfg.id; return S; }
@@ -58,6 +92,7 @@ const NCRELEASE = (() => {
   function hidesBackup(a) { if (!cfg.wipe) return false; const at = releasedAt(); return !at || !a || !(a.t >= at); }
   async function apply(S) {
     if (!cfg.wipe) return S;
+    try { if (typeof CAMPAIGN2 !== "undefined" && !CAMPAIGN2.on()) return S; } catch (e) { /* fine */ }   // never wipe into the old campaign (e.g. emergency rotn_nc2=0 on one phone)
     markAt();
     if (!isOld(S)) { armed = true; return S; }
     if (!(await shelve(S, "device"))) return S;   // the backup didn't stick → never wipe
@@ -79,6 +114,6 @@ const NCRELEASE = (() => {
     if (typeof BACKUP !== "undefined") return BACKUP.read(b.code);
     return null;
   }
-  return { config, fromServer, stamp, apply, incoming, shelve, keep, backup, backups, undo, isOld, hidesBackup, releasedAt };
+  return { config, fromServer, poll, live, stamp, apply, incoming, shelve, keep, backup, backups, undo, isOld, hidesBackup, releasedAt };
 })();
 if (typeof module !== "undefined") module.exports = NCRELEASE;
