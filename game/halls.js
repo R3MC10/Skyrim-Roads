@@ -281,7 +281,7 @@ const HALLS = (() => {
     const free = G.freeQty ? G.freeQty(s, rowId) : r.qty;   // worn gear stays on you; a pair with one worn puts the spare away
     if (free <= 0) return { err: "Take it off first." };
     if (wall && !trophyOk(r)) return { err: "Only trophies and treasures go on the wall." };
-    if (isClan(h) && (r.stolen || D.ITEMS[r.item].noTrade)) return { err: "Stolen and bound things stay with you." };
+    if (isClan(h) && (r.stolen || D.ITEMS[r.item].noTrade || D.ITEMS[r.item].quest)) return { err: "Stolen and bound things stay with you." };
     const qty = wall ? 1 : free, copy = { ...r, qty, by: s.name }; delete copy.id;
     G.take(s, rowId, qty);
     h[list].push(copy);
