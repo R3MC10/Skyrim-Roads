@@ -10,6 +10,10 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
+    { id: "b439-testleak", build: 439, date: "4 Dec 2026", title: "Removed test conversations that showed up by mistake", items: [
+      "Removed test conversations that showed up by mistake: the \"Talk to Sample…\" button that stayed on top of the map, and the sample companions behind it, are gone.",
+      "If one of them was travelling with you, they have left your side.",
+    ] },
     { id: "b438-survival", build: 438, date: "4 Dec 2026", title: "Survival: warmth, food, drink, rest and camping", items: [
       "Four small meters at the top show how warm, fed, watered and rested you are. Tap them to eat, drink or see what helps. It's always on, and it's gentle: nothing here can kill you, low meters only give small minuses, and nothing drops while the game is closed.",
       "Every piece of armour and clothing keeps you warm: fur and hide the most, metal plate barely. The far north is bitter cold, the ash is hot and makes you thirsty, and rain or wading a river gets you wet, which lets the cold in.",

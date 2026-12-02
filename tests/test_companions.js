@@ -10,7 +10,7 @@ const c = { console, Math, Date, JSON, Float64Array, Float32Array, Uint8Array, I
 c.localStorage = { getItem: () => null, setItem() {}, removeItem() {} };
 c.NC2_FORCE = true;   // the new regions (Deepvault) only join the world when the campaign is on while scripts load
 vm.createContext(c);
-for (const f of fs.readFileSync(W + "index.html", "utf8").match(/<script src="[^"]+"/g).map((m) => m.slice(13, -1)))
+for (const f of fs.readFileSync(W + "index.html", "utf8").match(/<script src="[^"]+"/g).map((m) => m.slice(13, -1)).flatMap((f) => (f === "compdata.js" ? [f, "testsamples.js"] : [f])))   // + the test-only samples
   if (fs.existsSync(W + f) && !/^(store|ui)\.js$/.test(f)) { try { vm.runInContext(fs.readFileSync(W + f, "utf8").replace(/^const (\w+) =/m, "var $1 ="), c, { filename: f }); } catch (e) { /* page-only module */ } }
 vm.runInContext(`
 NC2_FORCE = undefined;

@@ -7,6 +7,9 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b439-testleak": ["Usunięto testowe rozmowy, które pojawiły się przez pomyłkę",
+      "Usunięto testowe rozmowy, które pojawiły się przez pomyłkę: przycisk „Porozmawiaj: Próbka…”, który wisiał nad mapą, i próbni towarzysze za nim zniknęli.",
+      "Jeśli któryś z nich z tobą podróżował, odszedł."],
     "b437-newplayer": ["Poprawki polskiej wersji dla nowych bohaterów",
       "Po polsku cel na mapie i twój poziom na stronie bohatera znów są w całości po polsku.",
       "Po polsku przebieg walki oznacza ruchy Sprytnej SI jako [SI], tak jak jego legenda."],
