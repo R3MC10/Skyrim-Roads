@@ -57,7 +57,7 @@ AUDIT = r"""(sel)=>{
   return [...new Set(out)].slice(0, 25);
 }"""
 
-CLEAN = "()=>{ document.querySelectorAll('#modal,.toast,.pbanner,#scene,#nc2card,#tkadd').forEach(e=>e.remove()); if (typeof DIALOGUE2!=='undefined') try{DIALOGUE2.close()}catch(e){} if (typeof MENUHUB!=='undefined') try{MENUHUB.close(true)}catch(e){} }"
+CLEAN = "()=>{ if (typeof SCENES!=='undefined' && SCENES.playing) try{SCENES.stop()}catch(e){} document.querySelectorAll('#modal,.toast,.pbanner,#scene,#nc2card,#tkadd').forEach(e=>e.remove()); if (typeof DIALOGUE2!=='undefined') try{DIALOGUE2.close()}catch(e){} if (typeof MENUHUB!=='undefined') try{MENUHUB.close(true)}catch(e){} }"
 
 SETUP = r"""(late)=>{ const S=window.__dbg.save(); S.dungeon=null; S.trip=null; S.encounter=null; if (S.intro) S.intro.done=true;
   try { const p=JSON.parse(localStorage.getItem('rotn_prefs')||'{}'); p.tbFast=true; p.tips=false; p.hints=false; localStorage.setItem('rotn_prefs', JSON.stringify(p)); } catch(e){}
@@ -82,7 +82,7 @@ async def start(p, vw, vh, lang):
     pg = await ctx.new_page(); errs = []
     pg.on("pageerror", lambda e: errs.append(str(e)))
     if lang == "pl": await pg.add_init_script('try { localStorage.setItem("rotn_prefs", JSON.stringify({ lang: "pl" })); } catch (e) {}')
-    await pg.goto(f"http://localhost:{PORT}/index.html?net=bc&notut&nc2=1&p=ncscr{lang}{vw}")
+    await pg.goto(f"http://localhost:{PORT}/index.html?net=bc&notut&tb&nc2=1&p=ncscr{lang}{vw}")
     await pg.wait_for_selector(".press"); await pg.wait_for_timeout(700)
     await pg.click(".press"); await pg.click(".mi[data-t=new]"); await pg.wait_for_timeout(500)
     await pg.evaluate("()=>{for (const el of document.querySelectorAll('input[type=checkbox]')) if (/escape|ucieczk/i.test((el.closest('label')||el.parentNode||{}).innerText||'')) el.checked=true;}")
@@ -106,7 +106,7 @@ async def settle(pg):
     """windows that pop up by themselves (unlock cards, 'quest added', story letters) are closed, so the screen under them is checked"""
     quiet = 0
     for _ in range(12):
-        n = await pg.evaluate("(()=>{ const l=document.querySelectorAll('#modal,#tkadd,#nc2card,.toast'); l.forEach(e=>e.remove()); return l.length; })()")
+        n = await pg.evaluate("(()=>{ if (typeof SCENES!=='undefined' && SCENES.playing) try{SCENES.stop()}catch(e){} const l=document.querySelectorAll('#modal,#tkadd,#nc2card,.toast,#scene'); l.forEach(e=>e.remove()); return l.length; })()")
         quiet = quiet + 1 if not n else 0
         if quiet >= 2: return
         await pg.wait_for_timeout(250)
@@ -137,6 +137,7 @@ async def run(p, vw, vh, lang="en"):
         await go(pg, "map"); await pg.evaluate("scrollTo(0,0)")
         await shot(pg, tag, "map")
         # gate sheet
+        await settle(pg)
         if await pg.evaluate("!!document.querySelector('#ncgates .ncg-strip .ncg-t')"):
             await pg.evaluate("document.querySelector('#ncgates .ncg-strip .ncg-t').click()"); await pg.wait_for_timeout(500)
             await shot(pg, tag, "gatesheet", ".ncgsheet")

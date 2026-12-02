@@ -2091,8 +2091,16 @@
     if (k === "shout") return UIART.shout(a, size);
     if (k === "power") return a === "stone" && S.stone ? UIART.stone(S.stone, size) : a === "race" ? (UIART.racePower ? UIART.racePower(S.race, size) : UIART.power(S.race, size)) : UIART.action(a === "lord" ? "power:lord" : "power:beast", size);
     if (k === "fx" && a === "stone" && S.stone) return UIART.stone(S.stone, size);
+    if (k === "ember") return emberIcon(a, size);   // [nc-screens] Ember powers had no icon in the Magic list
     return "";
   }
+  /* [nc-screens] code-drawn Ember marks (placeholders, ARTTODO icon-ember-<id>): a hearth flame in a ring; Speak the Name adds a mouth line, Kindle a spark */
+  function emberIcon(id, size = 24) {
+    const extra = id === "speak_name" ? '<path d="M9 17.5q3 1.6 6 0" fill="none" stroke="#f6d6a0" stroke-width="1.3" stroke-linecap="round"/>'
+      : id === "kindle" ? '<path d="M17.6 6.2l1.2-1.4M18.8 8.6l1.6-.4" stroke="#ffb35c" stroke-width="1.3" stroke-linecap="round"/>' : "";
+    return `<svg class="ember-ico" viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true"><circle cx="12" cy="12" r="10.6" fill="#2a160c" stroke="#d98a3d" stroke-width="1.4"/><path d="M12 4.6c.8 2.6 3.9 4 3.9 7.5a3.9 3.9 0 0 1-7.8 0c0-1.7.9-2.6 1.6-3.5.2 1.3.8 2 1.6 2.3-.4-2.2.1-4.3.7-6.3z" fill="#e98a32" stroke="#ffcf7a" stroke-width=".9" stroke-linejoin="round"/>${extra}</svg>`;
+  }
+  if (typeof ARTTODO !== "undefined") for (const id of ["hearthlight", "speak_name", "kindle"]) ARTTODO.add(`icon-ember-${id}`, { size: "128×128", file: `icon-ember-${id}.webp`, what: `Painted icon for the Ember power ${id.replace("_", " ")} (a hearth flame, hand-drawn style)`, where: "ui.js magicIcon (Magic list), fight bar power slot" });
   function magicRows() {
     const out = [];
     for (const id of S.spells) { const sp = D.SPELLS[id]; if (!sp) continue; out.push({ id: `spell:${id}`, cat: sp.school.toLowerCase(), name: sp.name, cost: sp.kind === "utility" ? null : G.spellCost(S, sp), sub: `${sp.school} · ${sp.level || "Novice"}${typeof SPELLBOOK !== "undefined" && SPELLBOOK.SUPPORT.has(sp.kind) ? " · on allies" : ""}`, school: sp.school, el: sp.element, tier: sp.level || "Novice", support: typeof SPELLBOOK !== "undefined" && SPELLBOOK.SUPPORT.has(sp.kind) }); }
