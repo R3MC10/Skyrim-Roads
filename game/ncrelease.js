@@ -26,6 +26,7 @@ const NCRELEASE = (() => {
   const ls = () => (typeof localStorage !== "undefined" ? localStorage : null);
   const CFG_KEY = "rotn_ncrelease";   // the server's last answer, so the next start can act before the network answers
   try { const v = ls() && ls().getItem(CFG_KEY); if (v) cfg = Object.assign({}, cfg, JSON.parse(v)); } catch (e) { /* ignore */ }
+  try { if (typeof window !== "undefined" && window.ROTN_RELEASE && window.ROTN_RELEASE.build) cfg = Object.assign({}, cfg, window.ROTN_RELEASE); } catch (e) { /* no window */ }
   const keyOf = () => "rotn_prerelease_" + cfg.id;
   function config(o) { if (o && typeof o === "object") cfg = Object.assign({}, cfg, o); return Object.assign({}, cfg); }
   /* the server can switch it on without an app update; call with the /api/version reply */
@@ -35,7 +36,9 @@ const NCRELEASE = (() => {
     try {
       if (!reply || typeof reply !== "object") return config();
       const r = reply.ncRelease;
+      const B = (typeof window !== "undefined" && window.ROTN_RELEASE && window.ROTN_RELEASE.build) ? window.ROTN_RELEASE : null;
       if (r && r.id) config({ id: String(r.id), wipe: !!r.wipe, live: true });
+      else if (B) config({ id: B.id, wipe: !!B.wipe, live: !!B.live });   // released in the build: a server without the flag can't switch it off
       else config({ wipe: false, live: false });
       if (ls()) ls().setItem(CFG_KEY, JSON.stringify({ id: cfg.id, wipe: cfg.wipe, live: cfg.live }));
       markAt();
