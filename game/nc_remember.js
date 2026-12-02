@@ -280,10 +280,19 @@ const NCREM = (() => {
     if (!on(S)) { const el = document.getElementById("ncrem"); if (el && el.innerHTML) { el.innerHTML = ""; lastSig = ""; } return; }
     if (!document.getElementById("ncrem")) { const after = document.getElementById("ncgates") || document.getElementById("wev") || document.getElementById("raid"); if (!after) return; const el = document.createElement("div"); el.id = "ncrem"; after.after(el); lastSig = ""; }
     try { render(false); } catch (e) { console.warn("ncrem", e); }
+    try {   // a new legend level waiting for a pick: say so once
+      if (typeof NCLEGEND !== "undefined") { const p = NCLEGEND.pending(S); if (p > (loop.lp || 0) && api.toast) api.toast(L({ en: "Legend level up: pick a bonus in the Journal.", pl: "Nowy poziom legendy: wybierz premię w Dzienniku." })); loop.lp = p; }
+    } catch (e) { /* legend optional */ }
   }
   function say(title, body) { if (api && api.showMessage) api.showMessage(title, body); }
   function onClick(e) {
     if (!api) return;
+    const lb = e.target.closest("[data-ncl]");   // a legend-track pick (nc_legend.js)
+    if (lb && typeof NCLEGEND !== "undefined") {
+      const S = me(); if (!S || !NCLEGEND.pick(S, lb.dataset.ncl)) return;
+      api.persist(true); const pane = lb.closest(".ncl-j"); if (pane) pane.outerHTML = NCLEGEND.journal(S);
+      return api.toast(L({ en: "The north remembers you a little more.", pl: "Północ pamięta cię trochę lepiej." }));
+    }
     const cell = e.target.closest("[data-ncrb]");
     if (cell) {
       const S = me(), grid = cell.closest(".ncr-grid"); if (!S || !grid) return;
