@@ -293,7 +293,7 @@ const FIGHTREAD = (() => {
       const s = summary(sess, e.round - 1);
       return { cls: "round", t: `Round ${e.round}`, sub: s ? `Last round: you dealt <b class="d">${s.dealt}</b> · took <b class="t">${s.took}</b>${s.healed ? ` · healed <b class="h">${s.healed}</b>` : ""}` : "" };
     }
-    if (e.kind === "foe" && e.act && !e.wave) return { cls: "foe act" + (e.act.big ? " big" : ""), t: `${e.act.ic} ${tr(e.act.name)}${e.act.tgt ? ` → ${e.act.tgt === "you" ? tr("you") : e.act.tgt}` : ""}`, sub: `${esc(sess.f.e?.name || "Foe")}${e.act.stk ? ` · ${esc(e.act.stk)}` : ""}` };
+    if (e.kind === "foe" && e.act && !e.wave) return { cls: "foe act" + (e.act.big ? " big" : ""), t: `${e.act.ic} ${tr(e.act.name)}${e.act.tgt ? ` → ${e.act.tgt === "you" ? (typeof I18N !== "undefined" && I18N.lang?.() === "pl" ? "ciebie" : "you") : e.act.tgt}` : ""}`, sub: `${esc(sess.f.e?.name || "Foe")}${e.act.stk ? ` · ${esc(e.act.stk)}` : ""}` };
     if (e.kind === "foe" && !(prev && prev.kind === "foe") && !e.wave) return { cls: "foe", t: `${sess.f.e?.name || "Foe"}'s turn` };
     return null;
   }
