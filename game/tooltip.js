@@ -412,6 +412,13 @@ const TIP = (() => {
   function show(hit, rect = null) {
     if (!DOM) return;
     if (gate && hit?.el && !rect) { let ok = true; try { ok = gate(hit.el) !== false; } catch { ok = true; } if (!ok) return hide(); }
+    /* [shotfix] an open window (sheet, talk, scene) owns the screen: no tips for what's behind it, and inside it no
+       "Something nearby" tip on a Go button (it covered the realm-runs sheet and told nothing new) */
+    if (hit?.el && !rect) {
+      const open = document.querySelector("#modal, #dlg2, #scene, [aria-modal=true]");
+      if (open && !open.contains(hit.el) && !hit.el.closest?.("#tip")) return hide();
+      if (open && /^place:/.test(hit.k || "") && hit.el.matches?.("[data-act=go]")) { try { const s = state(), n = String(hit.k).slice(6); if (s && !(s.discovered || []).includes(n)) return hide(); } catch { /* show it */ } }
+    }
     const main = hit.k ? html(hit.k) : hit.t ? `<p class="tt-plain">${esc(hit.t)}</p>` : null;
     const body = main && hit.note ? `<p class="tt-note">${esc(hit.note)}</p>` + main : main;
     if (!body) return hide();
