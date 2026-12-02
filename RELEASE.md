@@ -1,76 +1,56 @@
-**RELEASED 2 Dec 2026 ~22:00 (Europe/Berlin) through the game build itself: `game/release_build.js` sets `window.ROTN_RELEASE = {id:'nc2-r1', wipe:true, live:true, build:true}` (Remigiusz: release now, full wipe confirmed; his PC was off so Railway wasn't touched). A server without `NC_RELEASE` can't switch it off. ROLLBACK: set live/wipe false in that file (or remove it) and ship an update.**
+# The new campaign — release record and runbook
 
-# Releasing the new campaign — runbook
+## Status: RELEASED (2 Dec 2026, about 22:30 Europe/Berlin, build 243)
 
-The new campaign (CAMPAIGN2.md) is finished but hidden. This is how it gets switched on for everyone, and how to undo it.
+Remigiusz asked to release right away (it had been planned for Fri 4 Dec 18:00) and confirmed the **full wipe**: every character
+starts fresh, players can **not** restore their old hero; owner-only emergency copies are kept. Friends lists, clans, the market
+and leaderboards were **not** reset. His PC was off, so Railway wasn't touched: the release ships **inside the game build**.
 
-**Decided (Remigiusz, 3 Dec 2026): release on Friday 4 December 2026, evening (18:00 Europe/Amsterdam), with a FULL WIPE:**
-every character starts fresh and players can **not** restore their old hero. Copies are kept only as an owner-only emergency copy.
-Friends lists, clans, the market and leaderboards are **not** reset.
-A heads-up notice is already live on the title screen (`game/wipenotice.js`, build 427) and disappears on its own after release.
-
-## What exists already
-
-| Piece | Where | Default |
+| Piece | Where | Now |
 |---|---|---|
-| Campaign switch | `game/campaign2.js` — `CAMPAIGN2.on(S)`: `?nc2=1`, localStorage `rotn_nc2=1`, `S.dev.nc2`, `NC2_FORCE` (tests) | **off** |
-| Release step (backup + fresh start) | `game/ncrelease.js` — reads `/api/version` → `ncRelease`, or `window.ROTN_RELEASE` | **off** (`wipe: false`) |
-| Server flag | `server/src/app.js` — env `NC_RELEASE` (`nc2-r1:wipe` = wipe, `nc2-r1` = announce only, unset = off) | **unset** |
+| Release flag (primary) | `game/release_build.js` — `window.ROTN_RELEASE = { id: "nc2-r1", wipe: true, live: true, build: true }`, loaded before `campaign2.js` | **on** |
+| Campaign switch | `game/campaign2.js` — on when `ROTN_RELEASE.live` (also `?nc2=1`, localStorage `rotn_nc2=1`, `S.dev.nc2`, `NC2_FORCE` in tests) | **on** |
+| Release step (backup + fresh start) | `game/ncrelease.js` — config from the build flag; a server reply **without** `ncRelease` can't switch a build release off | **wipe on** |
+| Server flag (secondary) | `server/src/app.js` — env `NC_RELEASE` (`nc2-r1:wipe` = wipe, `nc2-r1` = no wipe, unset = no server flag) | **unset** |
+| Heads-up notice | `game/wipenotice.js` — **removed** after the release (its job is done) | gone |
 
-What the release step does on a phone when it's on (every path is tested in `tests/test_ncwipe.js` + `tests/test_ncrelease.js`):
-- A character made before the release is **backed up first** into an owner-only copy on that phone (localStorage `rotn_prerelease_<id>`; not in the player's automatic copies). If the backup doesn't stick, **nothing is wiped**.
-- Then the slot is cleared, the phone gets a **new character id**, and its account link is cleared. The fresh hero is uploaded as a **new** account character on its first save (signed-in players; offline it retries). **The old character stays on the account untouched.**
-- An old character pulled from the account later (Play, "use the account's copy") is **not loaded** ("can't be played anymore"); an owner-only copy is kept and it stays on the account.
-- **No player restore:** Settings → Restore hides automatic copies taken before the release and refuses any old hero code ("can't be restored").
-- Old Firestore "shared" mode: the server save is copied to `data/users/<uid>/prerelease` before deleting, and nothing is deleted if the copy fails.
-- Two devices: each phone backs up and starts fresh on its own first start after it updates; the account keeps every old character. Offline phones act on the last flag they saw (`rotn_ncrelease` in localStorage) and pick up the change at the next start online.
-- Parties: phones on an older build can't party with updated ones (`samever.js`), so old characters never meet the new campaign in a party; a player who restored (kept) an old hero can party normally.
-- PC app and phone run the same code.
+What happens on a phone/PC at its first start on build 243+ (tested in `tests/test_ncwipe.js`, `test_ncrelease.js`, `test_ncrelease2.js`, `release_rehearsal.py`):
+- A character made before the release (no `S.nc2rel` stamp) is **backed up first** into an owner-only copy on that device
+  (localStorage `rotn_prerelease_nc2-r1`; not in the player's Restore list). If the backup doesn't stick, **nothing is wiped**.
+- Then the slot is cleared, the device gets a **new character id** and its account link is cleared. The fresh hero uploads as a
+  **new** account character on its first save; the old character stays on the account untouched.
+- An old character pulled from the account later is **not loaded** ("can't be played anymore"); an owner-only copy is kept.
+- **No player restore:** Settings → Restore hides copies taken before the release and refuses any old hero code.
+- Heroes made after the release are stamped `S.nc2rel = "nc2-r1"` and are never wiped. The wipe happens once per device.
+- It works **offline too** (the flag is in the build, not on the server).
+- Older builds (before 243) keep playing the old campaign until they update; they can't party with updated players (`samever.js`).
 
-## Release steps (in order)
+## Rollback / emergency (owner only)
 
-**Rehearsed** (3 Dec 2026, `tests/release_rehearsal.py`: local server + local game, phone/PC/offline/new player/stop-wiping/rollback,
-also against the bundled `www/` build). Since the rehearsal, **the server flag alone does the release** — no app update on Friday:
-- every build from this one asks our server (`NCRELEASE.poll`, `/api/version?nc=2`) about 3 s after start and every 20 min,
-  on the phone app and PC app too (before, only the web version ever asked — the app and PC would never have seen the flag);
-- the cached flag turns the campaign on at the next start (`CAMPAIGN2`), so step 2 below is no longer needed;
-- on the title screen the game restarts by itself when the flag flips; in the game a "Restart now" card appears (never mid-fight);
-- older builds (no `?nc=2`) never get the flag, so nobody is wiped into the old campaign; they update first as usual;
-- the reveal patch note (`nc2-newcampaign`, EN + PL) is already in, hidden until the campaign is on, then it's the newest entry;
-- a reply without the flag clears it on the phones (rollback works).
+- **Campaign off again (rollback):** in `game/release_build.js` set `live: false, wipe: false` (or delete the file and its
+  `<script>` tag in `index.html`) and ship an update. Devices turn the campaign off at their next start; new-campaign characters
+  keep their saves and still load. Emergency for ONE device: `localStorage.rotn_nc2 = "0"` (campaign off there, never wipes).
+- **Stop wiping but keep the campaign:** `release_build.js` → `wipe: false` (keep `live: true`), ship an update. Devices that already
+  started fresh stay fresh; nobody else is wiped.
+- **Bring one player's old hero back:** on that device (dev console / remote debugging):
+  `const s = await NCRELEASE.undo(); NCRELEASE.keep(s); s.id = Store.uid; Store.save(s);` then reload.
+  `keep` marks it so the wipe leaves it alone. Old characters are also still on the account (never deleted): the owner can export
+  one from the database and give the player a backup code (restore it the same way, `NCRELEASE.keep` first).
+  Old Firestore "shared" saves are in `data/users/<uid>/prerelease`.
+- **Never** delete account characters, the devices' `rotn_prerelease_*` copies or the `prerelease` archive.
 
-1. **Confirmed:** Fri 4 Dec 2026 evening, full wipe. (If anything changes, ask Remigiusz again before going on.)
-2. **Before Friday:** this rehearsal PR is merged and its APK is out (Thursday), so phones have the build that understands the flag.
-   Make sure the server on Railway runs the new `/api/version` (`?nc=2`): Railway rebuilds it from `main` if the service is connected to the repo, otherwise press Redeploy (`server/railway.json`); check
-   `curl "https://skyrim-roads-production.up.railway.app/api/version?nc=2"` answers normally (no `ncRelease` yet).
-3. **Friday 18:00 — the switch:** on Railway (service `skyrim-roads`), set env `NC_RELEASE=nc2-r1:wipe` and redeploy. Check:
-   `curl "https://skyrim-roads-production.up.railway.app/api/version?nc=2"` shows `"ncRelease":{"id":"nc2-r1","wipe":true}`
-   (without `?nc=2` it must NOT show it — that's on purpose).
-4. **Smoke test on a phone:** open the app → it restarts once by itself → no old hero, the Friday notice is gone, "What's new" shows
-   "A new story begins", New character plays the new cold open. Play 2 minutes, restart: the new hero is still there.
-5. **Watch the first hour**: bug reports (bug button), #255, server logs. Phones apply it at their next start (or the Restart card).
+### The server switch (secondary, still works)
 
-(Old step "Campaign on by default in `campaign2.js`" is no longer needed: the flag does it. Only if the server can't be used, the
-fallback is still: make `global()` in `game/campaign2.js` return true + ship a build with `window.ROTN_RELEASE = {id:"nc2-r1",wipe:true}`.)
+Builds 243+ also ask our server (`NCRELEASE.poll`, `/api/version?nc=2`) about 3 s after start and every 20 min. With the build flag
+on, the server can only **add** to it (a reply with `ncRelease` wins), never switch it off. For a future release done from the server
+instead of a build: set `NC_RELEASE=<id>:wipe` on Railway (service `skyrim-roads`) and redeploy; check
+`/api/version?nc=2` shows `"ncRelease":{"id":"<id>","wipe":true}` (without `?nc=2` it must NOT show it — older builds never get it).
 
-## Undo / emergency (owner only)
+## Tests
 
-- **Players can't restore old heroes** (full wipe). Only the owners can, in an emergency:
-  - On the player's phone (dev console / remote debugging): `const s = await NCRELEASE.undo(); NCRELEASE.keep(s); s.id = Store.uid; Store.save(s);` then reload. `keep` marks it so the wipe leaves it alone.
-  - From the account server: old characters are never deleted from the account (the release only unlinks the phone), so the owner can export one from the database and hand the player a backup code; restore it the same way (`NCRELEASE.keep` first, or the Restore screen will refuse it).
-  - Old Firestore "shared" saves are in `data/users/<uid>/prerelease`.
-- **Stop wiping (keep the campaign):** set `NC_RELEASE=nc2-r1` (no `:wipe`), redeploy. Phones that already started fresh stay fresh; nobody else is wiped; the campaign stays on (rehearsed).
-- **Campaign off again (rollback):** remove `NC_RELEASE`, redeploy. Phones turn the campaign off at their next start; new-campaign characters keep their saves and still load (rehearsed). Emergency for ONE phone: `localStorage.rotn_nc2 = "0"` (campaign off there, and that phone never wipes).
-- **Never** delete account characters, the phones' `rotn_prerelease_*` copies or the `prerelease` archive.
-
-## Checklist
-
-- [x] Remigiusz said yes to the date (Fri 4 Dec 2026, evening)
-- [x] Remigiusz said yes to the full wipe (no player restore)
-- [x] Heads-up notice live on the title screen (build 427, `wipenotice.js`)
-- [x] Dry run: `python3 tests/release_rehearsal.py` RESULT OK (game/ and bundled www/)
-- [ ] `node tests/test_ncwipe.js`, `test_ncrelease.js`, `test_ncrelease2.js`, `test_ncstory_full.js`, `test_server.js` green on main; `wipenotice_ui.py` OK
-- [ ] `tests/nc_final_ui.py` passes on phone (en + pl)
-- [ ] Rehearsal PR merged Thursday, APK built, Railway serves `/api/version?nc=2`
-- [ ] `NC_RELEASE` set, `/api/version` checked
-- [ ] Post `DONE: new campaign released` on #255 (tell Kacper's Claude: art placeholders list = `node tests/test_arttodo.js`)
+- `node tests/test_ncwipe.js`, `test_ncrelease.js`, `test_ncrelease2.js`, `test_ncstory_full.js`, `test_server.js`
+- `python3 tests/release_rehearsal.py [GPORT] [SPORT]` — the released build: old heroes (made with `?prerelease`) wiped once with
+  an owner-only backup, offline too, Restore can't bring them back, new hero stamped and kept, brand-new player, owner undo, a server
+  without the flag can't switch it off; plus the secondary server switch on the pre-release path (flag, stop wiping, rollback).
+- Test-only opt-out: the test server (`tests/serve.js`) serves `release_build.js` empty when the page URL has `?prerelease`
+  (or `PRERELEASE=1`), to play the game as it was before the release. Players never get this.

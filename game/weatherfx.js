@@ -25,12 +25,13 @@ const WFX = (() => {
   };
   const of = (id) => FX[id] || FX.clear;
   const pnum = (s, k) => (typeof PFX !== "undefined" && s ? PFX.num(s, k) : 0);
-  const on = (s) => s && s.survival !== false;
+  const on = (s) => !!s;   // survival is always on now (survival.js); an old "off" setting no longer counts
   const wxAt = (s, t) => (typeof WEVENTS !== "undefined" && s && s.x != null ? WEVENTS.weather([s.x, s.y], t) : { id: "clear", name: "Clear", icon: "" });
 
   // ---- warm clothes: hide and fur keep the cold out; a fur cloak in your pack counts as one more piece
   const WARM = /hide|fur|pelt|stalhrim|nordic|ancient_nord|skaal|stormcloak|bear|wolf_armor|forsworn|guard/;
   function warmth(s) {
+    if (typeof SURV !== "undefined") return SURV.warmth(s);   // every piece of armour and clothing has a warmth value (survival.js)
     let n = 0;
     try { const eq = G.equipment(s); for (const sl of ["chest", "head", "hands", "feet"]) if (eq[sl] && WARM.test(eq[sl].item)) n += sl === "chest" ? 2 : 1; } catch { /* no gear */ }
     if ((s.inv || []).some((r) => r.item === "fur_cloak")) n += 2;
@@ -49,8 +50,9 @@ const WFX = (() => {
     if (pos[1] < 0.42 && G.isNight(t)) r += 0.5;
     if (wx === "snow") r += 0.6; else if (wx === "blizzard") r += 1.6; else if (wx === "ashstorm") r += 0.4; else if (wx === "rain" || wx === "storm") r += 0.2;
     try { const ty = Terrain.typeAtPos(pos); if (ty === Terrain.T.SNOW || ty === Terrain.T.MOUNTAIN || ty === Terrain.T.PEAK) r += 0.6; } catch { /* no terrain in tests */ }
-    if (!r) return 0;
     if (souped(s, t)) return 0;
+    if (typeof SURV !== "undefined") return SURV.exposure(s, t, r);   // regions, wet clothes, tents, races, perks (survival.js)
+    if (!r) return 0;
     return r * (1 - 0.7 * warmth(s)) * (1 - Math.min(0.75, pnum(s, "coldslow")));   // points per real minute (Weathered Traveller: slower)
   }
   const sheltered = (s) => !!(s.location && !s.trip && (G.shopTypes(s.location).length || (typeof TOWNS !== "undefined" && TOWNS.INNS && TOWNS.INNS[s.location])));
@@ -61,6 +63,7 @@ const WFX = (() => {
     let v = s.coldV || 0;
     if (mins > 0) {
       if (sheltered(s)) v -= 20 * mins;
+      else if (typeof SURV !== "undefined" && SURV.fireNear(s, t)) v -= SURV.fireWarm(s, t) * mins;   // a campfire (yours or your party's)
       else { const e = exposure(s, t); v += e ? e * 2 * mins : -3 * mins; }
     }
     s.coldV = Math.max(0, Math.min(100, Math.round(v * 10) / 10));
@@ -121,6 +124,7 @@ const WFX = (() => {
   }
   function coldHTML(s, t = now()) {
     if (!on(s)) return "";
+    if (typeof SURV !== "undefined") return SURV.hudHTML(s, t);   // the warmth / food / drink / rest strip
     const c = coldState(s, t);
     if (!c.tier && c.v < 15) return "";
     return `<div class="wxcold t${c.tier}" title="Cold: ${Math.round(c.v)}/100"><span>${c.icon || ""} ${c.label}</span><i style="width:${Math.round(c.v)}%"></i></div>`;

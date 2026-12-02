@@ -22,10 +22,15 @@ const server = http.createServer((req, res) => {
   fs.stat(f, (err, st) => {
     if (err || !st.isFile()) { res.writeHead(404); return res.end(); }
     const type = TYPES[path.extname(f).toLowerCase()] || "application/octet-stream";
-    if (path.basename(f) === "index.html" && !process.env.SHOW_WIPENOTICE) {
-      // Screen tests play as a returning player who already dismissed today's "big update" notice
-      // (wipenotice.js), so the floating card doesn't cover the HUD. Real players are unaffected: only this
-      // test server adds the line. Tests that check the notice itself use ?p=wn… (or SHOW_WIPENOTICE=1).
+    if (path.basename(f) === "release_build.js" && (process.env.PRERELEASE || /[?&]prerelease/.test(req.headers.referer || ""))) {
+      // Test-only: play the game as it was BEFORE the release (the previous builds had no release_build.js), e.g. to
+      // make an "old" hero for the wipe tests. Page URL ?prerelease (seen here through the Referer) or PRERELEASE=1.
+      const out = Buffer.from("/* release_build.js skipped by the test server (?prerelease) */\n", "utf8");
+      res.writeHead(200, { "Content-Type": type, "Content-Length": out.length, "Cache-Control": "no-store" });
+      return res.end(req.method === "HEAD" ? undefined : out);
+    }
+    if (path.basename(f) === "index.html") {
+      // Screen tests get a few test-only defaults added to the page (real players are unaffected: only this test server does it).
       return fs.readFile(f, "utf8", (e, html) => {
         if (e) { res.writeHead(500); return res.end(); }
         // …and, like a veteran, see every feature (featlock.js "Show all features"), so tests of a screen don't trip over
@@ -39,7 +44,7 @@ const server = http.createServer((req, res) => {
         // The new campaign is RELEASED (release_build.js), so a real player has it on. Older screen tests were written for the
         // classic game: they run with the campaign off unless they ask for it (?nc2=1, ?released, or set rotn_nc2 themselves).
         const nc2 = `if(/[?&](nc2=1|released)/.test(location.search)){if(localStorage.getItem("rotn_nc2_t")){localStorage.removeItem("rotn_nc2");localStorage.removeItem("rotn_nc2_t");}}else if(localStorage.getItem("rotn_nc2")==null){localStorage.setItem("rotn_nc2","0");localStorage.setItem("rotn_nc2_t","1");}`;
-        const inj = `<script>try{${nc2}${loc}${mg}if(!/[?&]p=wn/.test(location.search))localStorage.setItem("rotn_wipenotice_seen",new Date(Date.now()+3600e3).toISOString().slice(0,10));${flk}}catch(e){}</script>`;
+        const inj = `<script>try{${nc2}${loc}${mg}${flk}}catch(e){}</script>`;
         const out = Buffer.from(html.replace(/<head([^>]*)>/i, (m) => m + inj), "utf8");
         res.writeHead(200, { "Content-Type": type, "Content-Length": out.length, "Cache-Control": "no-store" });
         res.end(req.method === "HEAD" ? undefined : out);

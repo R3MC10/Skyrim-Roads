@@ -14,6 +14,7 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     "Choose what grows, then spend your perk point on a skill you use.": "Wybierz, co rośnie, a potem wydaj punkt atutu na umiejętność, której używasz.",
     Fog: "Mgła", Rain: "Deszcz", Thunderstorm: "Burza", Snow: "Śnieg", Blizzard: "Zamieć", "Ash storm": "Burza popiołu", Clear: "Pogodnie", Cloudy: "Pochmurno",
   };
+  W["[AI]"] = "[SI]";   // [prqa] the badge under the turn number in the fight log (the legend already says [SI])
   for (const [k, v] of Object.entries(W)) if (!(k in I18N_EXTRA.words)) I18N_EXTRA.words[k] = v;
   /* the translator doesn't call itself from inside a pattern: look the pieces up here */
   const LEG = { "[AI] = Smart AI's move": "[SI] = ruch Sprytnej SI", "[n] = your rule fired · [AI] = Smart AI": "[n] = twoja reguła · [SI] = Sprytna SI", "[n] is the tactic rule that fired": "[n] to reguła taktyki, która zadziałała" };
