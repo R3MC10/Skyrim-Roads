@@ -3,10 +3,13 @@ test hooks (__ui, __dbg, MENUS, encounters, events, menus, settings, guide, patc
 is still on screen: visible text, title/placeholder/aria-label, and text drawn on canvas. Then it merges what the static
 scan found (node i18n_audit.js, run first if static.json is missing) into tests/out_i18n/untranslated.json, grouped by area.
 Usage: node serve.js 8899 &  python3 i18n_audit_ui.py 8899
-Exit code is 0 unless the page breaks (this is an audit, not a pass/fail test)."""
+Exit code is 0 unless the page breaks (this is an audit, not a pass/fail test).
+STRICT=1: the real thing a player gets. Serve the built app (node serve.js 8899 ../www, after node scripts/build.mjs) so the
+bundle and the campaign (release_build.js) are on, play as a new player (no veteran show-all), and exit 1 on any English."""
 import asyncio, sys, os, json, re, subprocess
 from playwright.async_api import async_playwright
 PORT = sys.argv[1] if len(sys.argv) > 1 else "8899"
+STRICT = os.environ.get("STRICT") == "1"
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "out_i18n")
 os.makedirs(OUT, exist_ok=True)
@@ -69,7 +72,10 @@ async def main():
                 await pg.evaluate("document.querySelectorAll('#modal').forEach(m=>m.remove())")
                 await pg.evaluate(js); await grab(screen)
             except Exception as e: errs.append(f"{screen}: {str(e)[:140]}")
-        await pg.goto(f"http://127.0.0.1:{PORT}/index.html?net=bc&notut&p=i18naudit"); await pg.wait_for_timeout(1800)
+        await pg.goto(f"http://127.0.0.1:{PORT}/index.html?net=bc&notut&p=i18naudit" + ("&flk" if STRICT else "")); await pg.wait_for_timeout(1800)
+        if STRICT:
+            ok = await pg.evaluate("!!document.querySelector('script[src*=bundle]') && !!(window.ROTN_RELEASE && window.ROTN_RELEASE.live) && typeof I18N!=='undefined' && Object.keys(I18N.PL).length>1000")
+            if not ok: print("STRICT: not the bundled release build (serve ../www after node scripts/build.mjs)"); sys.exit(2)
         await grab("title")
         await pg.click(".press"); await pg.wait_for_timeout(300); await grab("title-menu")
         await pg.click(".mi[data-t=new]"); await pg.wait_for_timeout(500); await grab("chargen")
@@ -82,7 +88,15 @@ async def main():
                     await step(f"chargen:{tb}:{attr}:{i}", f"document.querySelector('[data-{attr}=\"{i}\"]')?.click()")
         await step("chargen:presets", "document.querySelector('[data-tab=race]')?.click()")
         await pg.evaluate("(()=>{document.querySelector('[data-tab=calling]')?.click(); document.querySelector('[data-calling]')?.click(); document.querySelector('[data-tab=origin]')?.click(); document.querySelector('[data-origin]')?.click(); document.querySelector('[data-tab=start]')?.click();})()"); await pg.wait_for_timeout(300)
-        await pg.fill("#nm", "Ola"); await pg.click("#begin"); await pg.wait_for_function("window.__dbg && window.__dbg.save()", timeout=20000); await pg.wait_for_timeout(1500)
+        await pg.fill("#nm", "Ola"); await pg.evaluate("document.querySelector('#begin').click()"); await pg.wait_for_timeout(2500)
+        # the opening a new player really sees (cold open, escape, letter, first steps): read, then press the main button
+        for k in range(30 if STRICT else 0):
+            await grab(f"opening:{k}")
+            more = await pg.evaluate("""(()=>{ const vis=e=>e&&e.offsetParent!==null; const bs=[...document.querySelectorAll('#modal button, .cold button, [id*=intro] button, [class*=intro] button, [class*=cold] button, .btn.pri')].filter(vis);
+                const b=bs.find(x=>/pri|next|go|ok/.test(x.className+x.id+(x.dataset.act||'')))||bs[0]; if(!b) return ''; const t=b.textContent.trim().slice(0,30); b.click(); return t; })()""")
+            await pg.wait_for_timeout(900)
+            if not more: break
+        await pg.wait_for_function("window.__dbg && window.__dbg.save()", timeout=20000); await pg.wait_for_timeout(1500)
         await grab("start")
         await pg.evaluate("""()=>{const S=__dbg.save(); S.sex='f'; S.gold=900; S.level=12; S.location='Whiterun'; [S.x,S.y]=WORLD.places.Whiterun; S.discovered.push('Whiterun','Riverwood','Solitude');
           for (const id of ['iron_sword','steel_sword','potion_health','tome_firebolt','iron_armor','hide_boots']) { try { G.give(S,id,2) } catch(e){} } }""")
@@ -190,4 +204,9 @@ async def main():
         print(a.ljust(26), str(v["static"]).rjust(7), str(v["runtime"]).rjust(7))
     print("page errors:", len(errs), errs[:5])
     print("wrote", os.path.join(OUT, "untranslated.json"))
+    json.dump(sorted(found), open(os.path.join(OUT, "screen_english.json"), "w"), ensure_ascii=False, indent=1)
+    if STRICT:
+        print("English on screen:", len(found))
+        for t in sorted(found)[:60]: print("  ", repr(t[:100]), sorted(found[t]["screens"])[:2])
+        if found: sys.exit(1)
 asyncio.run(main())
