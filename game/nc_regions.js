@@ -103,7 +103,10 @@ const NCREG = (() => {
   function setAct(S, act) {
     if (!S) return null;
     const r = reg(S); r.act = Math.max(0, Math.min(6, act | 0));
-    if (r.act >= 5 && r.since == null) r.since = R.dayNow();   // the Ashfold starts to crawl (Act V's end twist)
+    /* the Ashfold starts to crawl at Act V's end twist (CAMPAIGN2.md §6.4): reaching Act V in the story (Act IV done,
+       Act V not yet) only moves the act; nc_act5.js calls setAct again once nc_act5_done is set */
+    const f = S.nc2f || {}, inActV = !!(f.nc_act4_done && !f.nc_act5_done);
+    if ((r.act >= 6 || (r.act >= 5 && !inActV)) && r.since == null) r.since = R.dayNow();
     R.view(S);
     return r.act;
   }
