@@ -4,7 +4,7 @@
 // node test_ncendgame.js [--quick]
 const fs = require("fs"), vm = require("vm"), path = require("path");
 const W = process.env.W || path.join(__dirname, "../game/");
-const c = vm.createContext({ process: { env: process.env }, console, Math, Date, JSON, Float64Array, Float32Array, Uint8Array, Int32Array, Uint16Array, Int16Array, Object, Array, Set, Map, WeakMap, Proxy, Number, String, RegExp, RUNS: 10, NC2_FORCE: true, I18N_EXTRA: { words: {}, pat: [] } });
+const c = vm.createContext({ process: { env: process.env }, console, Math: require("./seedmath")(+(process.env.SEED || 20261202)), Date, JSON, Float64Array, Float32Array, Uint8Array, Int32Array, Uint16Array, Int16Array, Object, Array, Set, Map, WeakMap, Proxy, Number, String, RegExp, RUNS: 10, NC2_FORCE: true, I18N_EXTRA: { words: {}, pat: [] } });
 const TBT = fs.readFileSync(path.join(__dirname, "test_tbfight.js"), "utf8");
 const FILES = JSON.parse(TBT.match(/for \(const f of (\[[^\]]+\])\)/)[1]).filter((f) => f !== "tbfight.js" && f !== "foeintent.js")
   .concat(["campaign2.js", "arttodo.js", "dragons.js", "priests.js", "daedric.js", "foekit.js", "fightread.js", "foeintent.js", "initiative.js", "tbfight.js", "bossfight.js",
