@@ -948,8 +948,46 @@ NCD.add("hilde_ring", {
 | Trinkets | claude/nc-trinkets | Remi's Claude (helper) |
 | Gates | claude/nc-gates | Remi's Claude (helper) |
 | Companions | claude/nc-comps | Remi's Claude (helper) |
+| Hollow foes, variants, Hush/Erase, boss phases | claude/ncfoes | Remi's Claude (helper) — built, see §15.10 |
 | Switch, dialogue, scenes | — | open |
 | Regions | — | open |
 | Acts I–VI | — | open |
 | Side quests by region | — | open (good parallel work for either Claude) |
 | Art (§15.7) | `art` branch | Kacper's Claude |
+
+### 15.10 Hollow foes, variants, Hush/Erase, boss phases — built (`claude/ncfoes`)
+All hidden: sources ask `CAMPAIGN2.on(S)`; items/recipes are only added when the switch is on at load. Tests: `tests/test_ncfoes.js` (data, every move, statuses, switch, loot, Nhal's phases, balance sims).
+
+**Hollowborn** — `nc_hollow.js`, 24 creatures (per prince: soldier, beast, trickster, siege horror):
+```js
+NCHOLLOW.CREATURES.gnawhound = { name: "Gnawhound", prince: "ourgrim", kind: "beast",   // soldier | beast | trickster | siege
+  health: 72, damage: 12, ncKit: ["gnaw", "maul"],    // FOEKIT move ids (Hollow moves + any existing ones)
+  art: "wolf",                                        // Skyrim picture it borrows until foe-gnawhound is painted (ARTTODO)
+  text: "…", arch?, element?, bossProf? /* siege */, nameless? };
+NCHOLLOW.make(id, level, { boss? })   // → encounter object, scaled like a road foe; {boss:true} = a gate herald
+NCHOLLOW.heraldOf(prince, level, i)   // gate boss for a prince (ncb_herald_<prince> phases) — for nc_gates.js
+NCHOLLOW.byPrince(prince) · NCHOLLOW.PRINCES[prince] = { name, mark, mat, move, el }
+NCHOLLOW.touch(e, prince?)            // Hollow-touched copy of any road/dungeon foe: "Troll of Hunger", +25% hp, +15% dmg, +3 lv, tag "hollow", prince move, material drop
+NCHOLLOW.maybeTouch(s, e, hold)       // engine.js rollEncounter: needs GATES.corruption(hold) > 0 (and GATES.princeNear(hold) for the prince)
+NCHOLLOW.loot(s, e, give)             // engine.js rollLoot: Hollow Ash, the prince's material, a Hollow soul gem from bosses
+```
+Hollow moves (FOEKIT.MOVES + FIGHTREAD.INTENT, so intents and damage previews work): `mimic lure gnaw swallow rot_cloud tally oath_rage debt_bite ember_blow coin_gorge envy still(→stilled) frost_bite rewind` + `hush_howl erase veil` (nc_hush.js).
+Materials (`mat_hollow_ash`, `mat_mask_lacquer`, `mat_rot_amber`, `mat_debt_silver`, `mat_kiln_gold`, `mat_stilled_ice`, `mat_blank_vellum`), `soulgem_hollow` (enchantments ×1.1 via `magBoost`), `mat_hollowsteel` (smelt: 2 ash + 1 steel) and 4 Hollowsteel pieces (forge group "hollow").
+
+**Hush / Erase / Veil** — `nc_hush.js`, statuses on the fight (shared via `TB.FOE_KEYS`):
+`NCHUSH.hush(f, turns)` (no spells/scrolls/staves) · `NCHUSH.erase(f, sess, turns)` (wipes the action you used most, or a buff) · `NCHUSH.veil(f, rounds)` (foe intents show as "???") · `why(f, a)` (tbfight.js) · `tick(sess)` (each round) · `chips(f)`.
+
+**Boss-phase framework** — `nc_bossphases.js` on top of `bossfight.js` (intro, phase bar, telegraphed big attacks, phase floors = no one-shots):
+```js
+NCBOSS.def("ncb_my_boss", { ep: ["title"], th: [0.75, 0.5, 0.25],          // marks → phases = marks + 1
+  tele: [["slam"], ["unwrite"], …],                                        // big attacks per phase (BOSSFIGHT.TELE; new: unwrite devour collect kiln stillfall curtain)
+  ph: [ { fx: ["veil"] } /* phase 1 may have effects too */,
+        { fx: ["adds", "arena"], say: "{0} …", add: "Masked guests", adds: 2, hz: "…", el: "shock", arena: "masquerade",
+          party: ["enrageTimer"],   // + one mechanic at 4+ players
+          scene: "nc_scene_id",     // BOSSFIGHT.onPhase(fn) hooks get it (nc_scenes.js); the phase event carries ncScene
+          enrageAt: 6, turns: 2 }, … ] });
+// a foe uses it with e.boss = true, e.bossProf = "ncb_my_boss"
+```
+Phase effects: built-in `enrage add element hazard` + `adds arena hush veil erase mirror hearthlight enrageTimer stillness` (BOSSFIGHT.FX / ROUNDFX; per-round ones listed in `f.bf.rfx`).
+Defined: `ncb_herald_<prince>` ×6 (gate bosses), siege horrors `ncb_grand_facade ncb_swollen_feast ncb_the_collector ncb_kiln_colossus ncb_glacier ncb_the_unmaking`, and the final boss **`ncb_nhal`** (The Hush → Unwriting → The Mirror Page → Hearthlight; Hearthlight reads `S.nc2.remembered` (count or array) for its bonus — the Remembering system should write it there).
+Balance (sim, solo, mixed builds): plain Hollowborn win 95–100%, 5–7 rounds; heralds 85–93%, 10–16 rounds; siege horrors solo ~50% at 25–40 (they're world bosses for groups); no single hit over 60% of health.
