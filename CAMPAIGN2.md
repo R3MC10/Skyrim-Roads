@@ -1009,3 +1009,129 @@ Balance (sim, solo, mixed builds): plain Hollowborn win 95–100%, 5–7 rounds;
 - **Masterwork:** the 7th forge step (row.tq 7): Smithing 90 (80 with Masterwork Hands), a page from `MW_PAGES`, one of `MW_MATS`; chance 40% + 2%/point over 90 (+20% perk, max 90%); trait from `TRAITS` picked by the item id.
 - **Enchanting:** combined items are `ench|base|eff|mag|cap|eff2:mag2` (second effect worn-type, 75%); `NCGEAR.combine / upgrade / reroll`.
 - **State:** `S.nc2.gear = { got: { id: t }, rec: [page ids] }`.
+
+### 15.13 Side quests: the list of 120 → where each lives (batch 3, `claude/ncside3`)
+All 120 quests of §10.3 are in the game (hidden behind CAMPAIGN2). Four were folded into other content (marked). Hand-written side quests in total (not counting faction questlines or the main story): **155** — 140 on the NCSIDE engine (`nc_side_*.js`, incl. sequels, monster-family arcs and companion recruit quests) + 15 story-linked ones on NCQ (`nc_side_act*.js`). `tests/test_ncside3.js` checks that every title below is present.
+
+| # | Quest | File |
+|---|---|---|
+| 1 | The Widow's Ring | `nc_side_act1.js` |
+| 2 | Two Sons | `nc_side_act1.js` |
+| 3 | The Honest Guard | `nc_side_act1.js` |
+| 4 | Camp Bread | `nc_side_b3_whiterun.js` |
+| 5 | The Giant's Visitor | `nc_side_b3_whiterun.js` |
+| 6 | League Votes | `nc_side_b3_whiterun.js` |
+| 7 | The Statue That Moved | `nc_side_b3_whiterun.js` |
+| 8 | Battle-Born Wedding | `nc_side_b3_whiterun.js` |
+| 9 | Fort Greymoor's Ghost | `nc_side_act1.js` |
+| 10 | The Hay Maze | `nc_side_b3_whiterun.js` |
+| 11 | Dig Them Back | `nc_side_b3_falkreath.js` |
+| 12 | The Undertaker's Debt | `nc_side_b3_falkreath.js` |
+| 13 | Wolf at the Door | `nc_side_b3_falkreath.js` |
+| 14 | Hunter's Last Arrow | `nc_side_b3_falkreath.js` |
+| 15 | The Lake of Lanterns | `nc_side_b3_falkreath.js` |
+| 16 | Ten Graves, Nine Bodies | `nc_side_act1.js` |
+| 17 | The Silent Mill | `nc_side_act1.js` |
+| 18 | Mother Moon | `nc_side_b3_falkreath.js` |
+| 19 | Silver Hunger | `nc_side.js`, `nc_side_reach.js` |
+| 20 | Briar Bargain | `nc_side_reach.js` |
+| 21 | The Stone That Weeps | `nc_side_b3_west.js` |
+| 22 | Prison Sisters | `nc_act2.js`, `nc_side_act2.js` |
+| 23 | The Taxed Dead | `nc_side_reach.js` |
+| 24 | The Dwemer Doorbell | `nc_side_reach.js` |
+| 25 | Goat Oracle | `nc_side_reach.js` |
+| 26 | The Last Feast | `nc_side_b3_west.js` |
+| 27 | The Hollow Embassy | `nc_side_b3_west.js` |
+| 28 | Masked Court | `nc_side_arcs2.js`, `nc_side_haafingar.js` |
+| 29 | The Pirate Moot | `nc_side_b3_west.js` |
+| 30 | Bard Duel | `nc_side_haafingar.js` |
+| 31 | Wolfskull Again | `nc_side_haafingar.js` |
+| 32 | The Blue Palace Cat | `nc_side_b3_west.js` |
+| 33 | Executioner's Day Off | `nc_side_haafingar.js` |
+| 34 | The Lighthouse Keeper's Wife | `nc_side_b3_west.js` |
+| 35 | Marsh Lights | `nc_side_hjaalmarch.js` |
+| 36 | The Swing Vote | `nc_act2.js` (folded into an Act II main stage) |
+| 37 | Thirst Ledger | `nc_side_arcs.js` |
+| 38 | Bog Wedding | `nc_side_hjaalmarch.js` |
+| 39 | The Drowned Choir | `nc_side_b3_west.js` |
+| 40 | The Ferryman's Fee | `nc_side_b3_west.js` |
+| 41 | Twelve Bridges | `nc_side_hjaalmarch.js` |
+| 42 | The Lantern Boy | `nc_side_hjaalmarch.js` |
+| 43 | Gold Rain | `nc_act4.js`, `nc_side_pale.js` |
+| 44 | Memory Jars | `nc_act2.js`, `nc_side_act2.js` |
+| 45 | Dawnstar Nightmares | `nc_side_pale.js` |
+| 46 | Gunnhild's Village | `nc_comps_more.js`, `nc_side_comps.js` |
+| 47 | The Icebreaker | `nc_regionlife.js`, `nc_regionsworld.js`, `nc_side_farnorth.js` |
+| 48 | The Snow Bear Census | `nc_side_b3_north.js` |
+| 49 | Frostmere's Price | `nc_side_b3_north.js` |
+| 50 | The Miner Who Won't Leave | `nc_side_b3_north.js` |
+| 51 | Hrothmund's Grudge | `nc_side_pale.js` |
+| 52 | The Whiteout Inn | `nc_side_b3_north.js` |
+| 53 | Blank Books | `nc_side_winterhold.js` |
+| 54 | The Drowned Stacks | `nc_fac_guilds2.js` |
+| 55 | The Apprentice Who Wasn't | `nc_side_winterhold.js` |
+| 56 | Enthir's Bad Investment | `nc_side_b3_north.js` |
+| 57 | The Frozen Lecture | `nc_side_b3_north.js` |
+| 58 | The Arch-Mage's Snoring | `nc_side_winterhold.js` |
+| 59 | Ice Wraith Valentine | `nc_side_b3_north.js` |
+| 60 | Shalidor's Index | `nc_side_act4.js` |
+| 61 | Hrolf's Wedding | `nc_comps_more.js`, `nc_side_comps.js` |
+| 62 | The Boiling Springs | `nc_side_b3_east.js` |
+| 63 | Veterans' Table | `nc_side_eastmarch.js` |
+| 64 | Gray Quarter Lanterns | `nc_side_b3_east.js` |
+| 65 | The Ice Fisher's Catch | `nc_side_eastmarch.js` |
+| 66 | Snow-Hammer | `nc_side_b3_east.js` |
+| 67 | Kynesgrove Lodge | `ncjobs.js` / `ncjobsdata.js` (Monster Hunters' Lodge at Kynesgrove) |
+| 68 | The Stormcloak's Widow | `nc_side_b3_east.js` |
+| 69 | Mzinchaleft Choir | `nc_side_b3_east.js` |
+| 70 | The Lost Mammoth | `nc_side_eastmarch.js` |
+| 71 | Ashes in the Ratway | `nc_act2.js` (folded into an Act II main stage) |
+| 72 | Honey and Hunger | `nc_side_rift.js` |
+| 73 | The Orphan Who Remembers | `nc_side_act4.js` |
+| 74 | Riften's Two Jarls | `nc_side_b3_east.js` |
+| 75 | Fog over Lake Honrich | `nc_side_rift.js` |
+| 76 | The Last Tallyman | `nc_side_act2.js` (as "The Bounty Twice Claimed", Hessa's recruit) |
+| 77 | The Ash Archive | `nc_side_b3_east.js` |
+| 78 | Lockpicker's Lament | `nc_side_rift.js` |
+| 79 | Shor's Stone Spiders | `nc_side_act3.js` |
+| 80 | Mercer's Mirror | `nc_side_b3_east.js` |
+| 81 | Mushroom Kings | `nc_side_deepvault.js` |
+| 82 | The Dwemer Ledger | `nc_act3.js` |
+| 83 | Light Rivers | `nc_act3.js`, `nc_comps_act3.js`, `nc_regions.js`, `nc_regionsworld.js`, `nc_side_deepvault.js` |
+| 84 | Chaurus Shepherd | `nc_side_deepvault.js` |
+| 85 | The Lift Operator | `nc_side_deepvault.js` |
+| 86 | Echo Hall | `nc_regionlife.js`, `nc_regionsworld.js`, `nc_side_deepvault.js` |
+| 87 | The Blind Painter | `nc_side_act3.js` |
+| 88 | Under-Moon | `nc_act3.js`, `nc_act4.js`, `nc_comps_act3.js`, `nc_regionlife.js`, `nc_regionsworld.js`, `nc_side_deepvault.js` |
+| 89 | First Snow in Summer | `nc_side_vaalheim.js` |
+| 90 | Mirri's Brother | `nc_comps_more.js`, `nc_side_comps.js` |
+| 91 | The Hearth Wedding | `nc_side_vaalheim.js` |
+| 92 | Sheep of Gold | `nc_side_vaalheim.js` |
+| 93 | The Valley That Doesn't Exist | `nc_side_vaalheim.js` |
+| 94 | Grandmother Story | `nc_side_vaalheim.js` |
+| 95 | The Leaving Feast | `nc_comps_more.js`, `nc_side_comps.js` |
+| 96 | Frozen Crew | `nc_comps_more.js`, `nc_side_comps.js` |
+| 97 | The Glass Wave | `nc_regionlife.js`, `nc_regions.js`, `nc_regionsworld.js`, `nc_side_farnorth.js` |
+| 98 | Seal-Folk | `nc_regionlife.js`, `nc_regionsworld.js`, `nc_side_farnorth.js` |
+| 99 | The Unmelting Candle | `nc_side_farnorth.js` |
+| 100 | The Whale Graveyard | `nc_regionlife.js`, `nc_regionsworld.js`, `nc_side_farnorth.js` |
+| 101 | Captain Never-Late | `nc_side_farnorth.js` |
+| 102 | Moment Thieves | `nc_side_farnorth.js` |
+| 103 | The Ice Library | `nc_regionlife.js`, `nc_regionsworld.js`, `nc_side_farnorth.js` |
+| 104 | The Door Without a House | `nc_regionlife.js`, `nc_regions.js`, `nc_regionsworld.js`, `nc_side_ashfold.js` |
+| 105 | Chalk Marks | `nc_side_comps.js` |
+| 106 | The Town With No Name | `nc_regionlife.js`, `nc_regions.js`, `nc_regionsworld.js`, `nc_side_ashfold.js` |
+| 107 | Sounds That Stop | `nc_side_ashfold.js` |
+| 108 | Arnbjorn's Lock | `nc_comps_more.js`, `nc_side_comps.js` |
+| 109 | The Last Signpost | `nc_regionlife.js`, `nc_regionsworld.js`, `nc_side_ashfold.js`, `nc_side_comps.js` |
+| 110 | Ash Pilgrims | `nc_side_ashfold.js` |
+| 111 | The Lost Courier | `nc_side_b3_roaming.js` |
+| 112 | Dinner with a Smiler | `nc_side_roaming.js` |
+| 113 | The Toll Troll's Union | `nc_side_b3_roaming.js` |
+| 114 | A Bard Writes About You | `nc_side_b3_roaming.js` |
+| 115 | The Coin That Comes Back | `nc_side_roaming.js` |
+| 116 | Horse Thief | `nc_side_roaming.js` |
+| 117 | The Long Fishing Line | `nc_side_b3_roaming.js` |
+| 118 | Mapmaker's Last Map | `nc_side_b3_roaming.js` |
+| 119 | The Lie Market | `nc_side_b3_roaming.js` |
+| 120 | Ten Thousand Steps | `nc_side_b3_roaming.js` |
