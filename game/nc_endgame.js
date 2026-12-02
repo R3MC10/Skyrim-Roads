@@ -394,6 +394,7 @@ const NCEND = (() => {
   }
 
   // ---------------------------------------------------------------- screens: a card under the gates, sheets, the Journal
+  const cap1 = (t) => { t = String(t || ""); return t.charAt(0).toUpperCase() + t.slice(1); };   // [nc-screens] realm names start a line ("the Masquerade of Ash")
   const tierLine = (S, p) => { const e = st(S), b = e.best[p], tp = e.top[p]; return `${T("Best this week")}: ${b != null ? L(DT.TIERS[b].n) : "—"}${tp != null ? ` · ${T("Tier")} ${tp + 1}/${DT.TIERS.length}` : ""}`; };
   function cardHTML(S, t = nowS()) {
     if (!unlocked(S)) return "";
@@ -408,7 +409,7 @@ const NCEND = (() => {
     return `<div class="nce-sheet"><h2>${esc(T("Realm runs"))}</h2><div class="list">${PRINCES.map((p) => {
       const K = KIND(p), site = riftSite(p), atIt = S.location === site && !S.trip?.status, mods = modsFor(p, wk);
       const tiers = DT.TIERS.map((ti, i) => tierOpen(S, p, i) ? `<button class="btn sm ${atIt ? "danger" : ""}" ${atIt ? "" : "disabled"} data-nce="enter" data-p="${p}" data-tier="${i}">${esc(L(ti.n))}</button>` : `<button class="btn sm" disabled>${esc(T("Locked"))}</button>`).join("");
-      return `<div class="item nce-realm"><div class="t">${esc(K ? L(K.realm) : p)}<span>${esc(L(DT.REALMS[p].rift))} · ${esc(site || "?")} · ${esc(tierLine(S, p))}</span>
+      return `<div class="item nce-realm"><div class="t">${esc(cap1(K ? L(K.realm) : p))}<span>${esc(L(DT.REALMS[p].rift))} · ${esc(site || "?")} · ${esc(tierLine(S, p))}</span>
         <span class="sub">${mods.map((m) => `<b>${esc(L(DT.MODS[m].n))}</b>: ${esc(L(DT.MODS[m].d))}`).join(" · ")}</span><span class="nce-tiers">${tiers}</span></div>
         ${atIt ? "" : `<button class="btn sm" data-act="go" data-place="${esc(site || "")}">Go</button>`}</div>`; }).join("")}</div>
       <details><summary class="sub">${esc(T("How it works"))}</summary><p class="sub">Each Prince's realm opens at a rift in its hold. Fight through 10–14 rooms and break the Prince's avatar. Beat a tier to open the next one. Two modifiers change every Monday. Rewards: gold, shards, realm set pieces and the Prince's artifacts.</p></details>
@@ -426,7 +427,7 @@ const NCEND = (() => {
   function journal() {
     const S = me(); if (!S || !unlocked(S)) return "";
     const e = st(S), t = nowS();
-    return `<div class="panel nce-j"><h2>${esc(T("Endgame"))}</h2><div class="list">${PRINCES.map((p) => `<div class="item"><div class="t">${esc(KIND(p) ? L(KIND(p).realm) : p)}<span>${esc(tierLine(S, p))}</span></div></div>`).join("")}
+    return `<div class="panel nce-j"><h2>${esc(T("Endgame"))}</h2><div class="list">${PRINCES.map((p) => `<div class="item"><div class="t">${esc(cap1(KIND(p) ? L(KIND(p).realm) : p))}<span>${esc(tierLine(S, p))}</span></div></div>`).join("")}
       ${huntsAt(t).map((ev) => `<div class="item"><div class="t">${esc(huntName(ev))}<span>${esc(ev.site)}</span></div><button class="btn sm" data-nce="hunt" data-id="${ev.id}">…</button></div>`).join("")}</div>
       <p class="sub">${esc(T("Dragon hunts"))}: ${e.dh || 0} · ${esc(T("Gates closed"))}: ${S.ncgStats?.closed || 0}</p></div>`;
   }
@@ -458,6 +459,7 @@ const NCEND = (() => {
     const S = me(); if (!S) return;
     if (!unlocked(S)) { const el = document.getElementById("ncend"); if (el && el.innerHTML) el.innerHTML = ""; return; }
     if (!document.getElementById("ncend")) { const after = document.getElementById("ncgates") || document.getElementById("wev") || document.getElementById("raid"); if (!after) return; const el = document.createElement("div"); el.id = "ncend"; after.after(el); }
+    { const dk = document.documentElement.classList.contains("pcmap") && document.getElementById("topcards"), me_ = document.getElementById("ncend"); if (dk && me_ && me_.parentElement !== dk) dk.appendChild(me_); }   // [nc-screens] on a PC the strips join the left card dock, not the page under the side panel
     try { announce(S, nowS()); render(false); } catch (e) { console.warn("ncend", e); }
   }
   function onClick(ev0) {

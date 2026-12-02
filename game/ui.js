@@ -2091,6 +2091,7 @@
     if (k === "shout") return UIART.shout(a, size);
     if (k === "power") return a === "stone" && S.stone ? UIART.stone(S.stone, size) : a === "race" ? (UIART.racePower ? UIART.racePower(S.race, size) : UIART.power(S.race, size)) : UIART.action(a === "lord" ? "power:lord" : "power:beast", size);
     if (k === "fx" && a === "stone" && S.stone) return UIART.stone(S.stone, size);
+    if (k === "ember") return typeof NCEMBER !== "undefined" && NCEMBER.icon ? NCEMBER.icon(a, size) : "";   // [nc-screens] Ember powers had no icon in the Magic list
     return "";
   }
   function magicRows() {

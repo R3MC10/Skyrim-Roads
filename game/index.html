@@ -6295,6 +6295,8 @@ html.a11y-still .bugbtn{transition:none}html.a11y-still .bugbtn.bbdrag{transform
 .ncg-strip{display:flex;align-items:center;gap:8px;padding:6px 8px;background:rgba(18,10,8,.88);border:1px solid rgba(255,140,80,.35);border-radius:6px;cursor:pointer}
 .ncg-strip .ncg-t{flex:1;min-width:0;display:flex;flex-direction:column}
 .ncg-strip .ncg-t b{font-size:.95em}
+/* [nc-screens] the strips' Go buttons are a full finger wide */
+.ncg-strip .btn.sm,.nce-strip .btn.sm,#ncrem .btn.sm,.lh-poster .btn.sm{min-width:48px;min-height:44px}
 .ncg-bar{height:5px;background:rgba(255,255,255,.12);border-radius:3px;overflow:hidden;margin-top:3px}
 .ncg-bar i{display:block;height:100%;background:linear-gradient(90deg,#c4572e,#ff9a4a)}
 .ncg-frost .ncg-bar i{background:linear-gradient(90deg,#6a9ac2,#cfe9ff)} .ncg-rot .ncg-bar i{background:linear-gradient(90deg,#5a7a2a,#b7d36a)}
@@ -6387,6 +6389,14 @@ body.nc2-corrupt #mapwrap::after{content:"";position:absolute;inset:0;pointer-ev
 
 /* [nc-act1] new-campaign story (nc_story.js): the story-talk chip looks like the side quests' chip, one row above it; fallback scene card */
 .ncside.nc2story{bottom:calc(206px + env(safe-area-inset-bottom,0px));top:auto;right:auto;min-height:44px}
+/* [nc-screens] the "wants a word" chips: never over an open window (sheet, talk, scene, fight, Menu, messages, the menu overlay),
+   and after a few seconds they shrink to their round "!" so they stop covering buttons under them; a new talk shows the full label again */
+body:has(#modal) .ncside,body:has(#dlg2) .ncside,body:has(#scene) .ncside,body:has(#tbf) .ncside,body:has(#mhub) .ncside,body:has(#nfhist) .ncside,body:has(#nc2card) .ncside,body:has(.menu-ov) .ncside,body:has(#sky) .ncside{display:none}
+.ncside{min-height:44px;min-width:44px}
+.ncside span{max-width:300px;animation:ncchipmin 9s ease forwards}
+.ncside:hover span,.ncside:focus-visible span{animation:none;max-width:300px}
+@keyframes ncchipmin{0%,80%{max-width:300px}100%{max-width:0}}
+@media (prefers-reduced-motion:reduce){.ncside span{animation:none}}
 .nc2card{position:fixed;inset:0;z-index:9600;display:flex;align-items:center;justify-content:center;background:rgba(4,3,2,.94);color:#f1e4c0;padding:24px;cursor:pointer}
 .nc2card-in{max-width:560px;text-align:center}.nc2card-in h2{font-size:22px;letter-spacing:.08em;margin:0 0 12px}.nc2card-in p{font-size:17px;line-height:1.5}.nc2card-in small{opacity:.6}
 /* [nc-guilds2] faction tokens on the compass (nc_fac_extra.js): open gates (Warden's Brand), secret places (Loupe) */
@@ -6399,6 +6409,11 @@ body.nc2-corrupt #mapwrap::after{content:"";position:absolute;inset:0;pointer-ev
 .nce-strip.nce-dragon{border-color:rgba(255,150,70,.5)}.nce-strip.nce-season{border-color:rgba(150,210,255,.5)}
 .nce-sheet .btn{width:100%;margin-top:8px}.nce-realm .t{display:flex;flex-direction:column;gap:2px}.nce-tiers{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
 .nce-sheet .nce-tiers .btn{width:auto;margin-top:0}
+/* [nc-screens] realm rows: the text gets the whole width, the Go button sits under it (it squeezed the text to one word a line) */
+.nce-sheet .item.nce-realm{flex-wrap:wrap;align-items:stretch}.nce-sheet .nce-realm .t{flex:1 1 100%;min-width:0}.nce-sheet .nce-realm .t::first-letter{text-transform:uppercase}.nce-sheet .nce-realm>.btn{flex:1 1 100%;min-height:44px}.nce-sheet .nce-tiers .btn{min-height:40px}
+
+/* [nc-screens] the rarity tag in item lists: its "Unique" word kept the list's `.t span` look (block, big) and wrapped the tag */
+.item .t .rar span,.item .t .rar .rar-u{display:inline;font:inherit;margin:0;padding:0;color:var(--q-unique)}
 </style>
 <script src="gameicons.js"></script>
 <script src="vrand.js"></script>

@@ -281,6 +281,7 @@ const NCREM = (() => {
     const S = me(); if (!S) return;
     if (!on(S)) { const el = document.getElementById("ncrem"); if (el && el.innerHTML) { el.innerHTML = ""; lastSig = ""; } return; }
     if (!document.getElementById("ncrem")) { const after = document.getElementById("trip") || document.getElementById("raid"); if (!after) return; const el = document.createElement("div"); el.id = "ncrem"; after.after(el); lastSig = ""; }   // [nc-retire] right under the trip line, above the gate strips: it's about where you stand, so it shows first on a phone
+    { const dk = document.documentElement.classList.contains("pcmap") && document.getElementById("topcards"), me_ = document.getElementById("ncrem"); if (dk && me_ && me_.parentElement !== dk) dk.appendChild(me_); }   // [nc-screens] on a PC the strips join the left card dock, not the page under the side panel
     try { render(false); } catch (e) { console.warn("ncrem", e); }
     try {   // a new legend level waiting for a pick: say so once
       if (typeof NCLEGEND !== "undefined") { const p = NCLEGEND.pending(S); if (p > (loop.lp || 0) && api.toast) api.toast(L({ en: "Legend level up: pick a bonus in the Journal.", pl: "Nowy poziom legendy: wybierz premię w Dzienniku." })); loop.lp = p; }
