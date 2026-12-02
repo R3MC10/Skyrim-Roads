@@ -75,14 +75,20 @@ window.__ut = (() => {
     if (kind === 'scrolltop') { const sc = [...document.querySelectorAll('*')].filter((e) => e.scrollHeight > e.clientHeight + 20 && /(auto|scroll)/.test(getComputedStyle(e).overflowY)); for (const e of sc) e.scrollTop = rnd < .5 ? 0 : e.scrollHeight; return 'scroll ' + (rnd < .5 ? 'top' : 'bottom') + ' x' + sc.length; }
     return '?'; };
   const unreachableAfterScroll = () => { const top = topLayer(); if (!top) return [];
-    const els = [...top.querySelectorAll('button, [data-act]')].filter((e) => { const s = getComputedStyle(e); const r = e.getBoundingClientRect(); return r.width > 2 && r.height > 2 && s.display !== 'none' && s.visibility !== 'hidden' && !e.closest('details:not([open])'); }).slice(0, 80);
-    const bad = []; for (const e of els) { e.scrollIntoView({ block: 'center' }); const r = e.getBoundingClientRect(); const inView = r.top >= -1 && r.bottom <= innerHeight + 1; if (!inView || !reach(e)) { const t = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); bad.push(label(e) + ' (covered by ' + (t ? (t.id ? '#' + t.id : (t.getAttribute('class')||'').slice(0, 30) || t.tagName) : 'nothing') + (inView ? '' : ', off-screen') + ')'); } }
+    const els = [...top.querySelectorAll('button, [data-act]')].filter((e) => { const s = getComputedStyle(e); const r = e.getBoundingClientRect(); return r.width > 2 && r.height > 2 && s.display !== 'none' && s.visibility !== 'hidden' && !e.disabled && e.getAttribute('aria-disabled') !== 'true' && !e.closest('details:not([open])'); }).slice(0, 80);
+    const bad = []; for (const e of els) { let good = false, inView = false, r = null;
+      for (const blk of ['center', 'start', 'end', 'nearest']) { e.scrollIntoView({ block: blk }); r = e.getBoundingClientRect(); inView = r.top >= -1 && r.bottom <= innerHeight + 1; if (inView && reach(e)) { good = true; break; } }
+      if (!good) { const t = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); bad.push(label(e) + ' (covered by ' + (t ? (t.id ? '#' + t.id : (t.getAttribute('class')||'').slice(0, 30) || t.tagName) : 'nothing') + (inView ? '' : ', off-screen') + ')'); } }
     for (const e of document.querySelectorAll('*')) if (e.scrollTop) e.scrollTop = 0; return bad; };
   const canvasHash = () => { const c = [...document.querySelectorAll('#tbf canvas, .sc-over canvas, #scn canvas, canvas')].find((c) => c.width > 50 && c.getBoundingClientRect().width > 50); if (!c) return null;
     try { const x = c.getContext('2d'); if (!x) return 'gl'; const d = x.getImageData(0, 0, c.width, c.height).data; let h = 0; for (let i = 0; i < d.length; i += 997) h = (h * 31 + d[i]) | 0; return h; } catch (e) { return 'x'; } };
   const describe = () => { const top = topLayer(); const R = reachable(); return 'top=' + (top ? (top.id ? '#' + top.id : (top.getAttribute('class')||'').slice(0, 40)) : '-') + ' layers=' + JSON.stringify(layers()) + ' reachable=' + R.length + ' visible=' + all().length + ' e.g. ' + R.slice(0, 5).map(label).join(' | '); };
-  const exitBtn = () => { const re = /^(×|✕|✖|x|close|zamknij|back|wróć|wstecz|‹|←|done|gotowe|ok|okay|continue|dalej|kontynuuj|leave|wyjdź|odejdź|cancel|anuluj|later|później|skip|pomiń|got it|rozumiem|flee|uciekaj|not now|nie teraz|no|nie)\b/i;
-    const R = reachable().filter(safe); return R.find((e) => re.test((e.innerText || e.getAttribute('aria-label') || e.title || '').trim())) || R.find((e) => /close|back|done|leave|skip|cancel|x\b/i.test((e.dataset.act || '') + ' ' + (e.className || ''))) || null; };
+  const EXIT = /^(×|✕|✖|x|ok|okay|no|nie)$|\b(close|zamknij|back|wróć|wstecz|done|gotowe|continue|dalej|kontynuuj|leave|wyjdź|odejdź|move on|goodbye|ruszaj|cancel|anuluj|later|później|skip|pomiń|got it|rozumiem|flee|uciekaj|not now|nie teraz)\b|^[‹←]/i;
+  const exitBtn = () => { const isX = (e) => EXIT.test((e.innerText || e.getAttribute('aria-label') || e.title || '').trim()) || /(^|[-_ ])(close|back|done|leave|skip|cancel|x)([-_ ]|$)/i.test((e.dataset.act || '') + ' ' + (e.getAttribute('class') || ''));
+    const R = reachable().filter(safe); const hit = R.find(isX); if (hit) return hit;
+    const top = topLayer(); if (!top) return null;   // a player scrolls down to find the way out
+    for (const e of [...top.querySelectorAll(SEL)].filter((x) => safe(x) && !x.disabled && getComputedStyle(x).display !== 'none' && isX(x))) { e.scrollIntoView({ block: 'center' }); if (reach(e)) return e; }
+    return null; };
   return { SEL, all, reachable, safe, layers, isBase, sig, step, unreachableAfterScroll, canvasHash, describe, exitBtn, topLayer, label };
 })();"""
 
@@ -223,6 +229,7 @@ async def run(pg, errs, cfg, w, start, js, seed, steps, nc2):
     # every button on the start screen's top layer is reachable once scrolled to
     if seed == 0:
         bad = await pg.evaluate("__ut.unreachableAfterScroll()")
+        if bad: await pg.wait_for_timeout(1200); bad = await pg.evaluate("__ut.unreachableAfterScroll()")   # a panel sliding in covers things for a moment
         if bad: trap(cfg, start, seed, "buttons can't be reached", "; ".join(bad[:6]) + (f" (+{len(bad)-6})" if len(bad) > 6 else ""), log)
     for i in range(steps):
         if not await pg.evaluate("!!window.__utMark"):

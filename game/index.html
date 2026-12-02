@@ -6423,6 +6423,9 @@ body:has(#modal) .ncside,body:has(#dlg2) .ncside,body:has(#scene) .ncside,body:h
 .title .wipenote b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:20px;color:#f1d58a;letter-spacing:.03em}
 .title .wipenote p{margin:6px 0 10px;color:#e8e0cc;font-size:15px;line-height:1.35}
 .title .wipenote .btn{min-height:44px;min-width:120px}
+
+/* [uitrap] a "wants a word" chip floats over the bottom of lists: leave room so the last places can scroll out from under it */
+body:has(.ncside) #side::after{content:"";display:block;height:calc(130px + env(safe-area-inset-bottom,0px))}
 </style>
 <script src="gameicons.js"></script>
 <script src="vrand.js"></script>
