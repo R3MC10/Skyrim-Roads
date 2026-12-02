@@ -6448,6 +6448,10 @@ body:has(.ncside) #side::after{content:"";display:block;height:calc(130px + env(
 .cgpre .cgpf .bustslot,.cgpre .cgpf img,.cgpre .cgpf svg,.cgpre .cgpf canvas{width:40px;height:40px;display:block;object-fit:cover}
 /* [fightui] an empty fight log is hidden: the scroll-back log's display:block (foepanel) left it as a thin strip under the foe's card on small phones */
 #tbf .tblog[hidden],#tbf.c2 .c2ov .tblog[hidden]{display:none!important}
+/* [fightui] the weapon charge meter beside your health orb: one thin line, under your name and statuses */
+#tbf.c2 .tbu.me>.tbbar.ch.c2ch{display:block;height:11px;margin:0 0 6px;border-radius:6px;background:rgba(8,10,14,.6);box-shadow:inset 0 0 0 1px rgba(180,156,255,.35)}
+#tbf.c2 .tbu.me>.tbbar.ch.c2ch .num{font-size:9px}
+#tbf.c2 .tbu.me>.tbbar.ch.c2ch.cb-empty{box-shadow:inset 0 0 0 1px rgba(212,72,58,.6)}
 </style>
 <script src="gameicons.js"></script>
 <script src="vrand.js"></script>
