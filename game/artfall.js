@@ -40,6 +40,8 @@ const ARTFALL = (() => {
     "hm-lodge": ["road-hunters", "mg-hunting-bg"],
     // gear mod: the Hall of Finds (museum.js)
     "museum-hall": ["room-treasure-barrow", "shop-hall"],
+    // the jobs mod (jobsmod.js): the bard on the road and the inn, the merchants' fair
+    "jm-bard": ["road-bard", "shop-inn"], "jm-trade": ["wev-fest-merchants", "shop-market"],
     "nc-mural": ["room-puzzle-barrow"], "nc3-falmer-mural": ["biome-falmercave"], "nc4-priest-mural": ["room-elite-barrow"],
   };
   /* key patterns (gates per prince: gate-<p>, gate-<p>-outpost/-fortress, gate room backdrops) */

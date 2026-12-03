@@ -7,6 +7,13 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b466-jobsmod": ["Mod zajęć: zostań bardem, kupcem albo myśliwym",
+      "Bard: wstąp do Sali Głosów w Solitude i graj w każdej karczmie (Okolica → Scena barda). Występ to szybka gra rytmiczna: na telefonie stukasz w tory, na PC klawisze D F J K. Dobra gra, trudniejsze pieśni i większe sceny to więcej napiwków i sławy. Zbieraj karty z pieśniami i lepsze instrumenty z drogi. Sława otwiera karczmy w wielkich miastach, scenę Sali i cotygodniowy Festiwal Głosów, a pokoje i ceny są tańsze. Twoja drużyna może grać z tobą za większe napiwki.",
+      "Kupiec: skrzynie 12 towarów w faktorii w 14 miastach. Kupuj tam, gdzie się je robi, sprzedawaj tam, gdzie ich chcą; ceny zmieniają się co dzień, przy świętach, atakach smoków i zimą, a także od twojego handlu. Ulepszaj od stelaża na plecy do wozu kupieckiego, prowadź księgę handlową, podpisuj kontrakty karawanowe (uważaj na rabusiów na drodze), a na szczycie kup udział w domu handlowym.",
+      "Myśliwy: chata myśliwych ma teraz drabinę rang, od Trapera do Starszego chaty. Liczą się zlecenia chaty, skórowanie i legendarne bestie, a każda ranga daje prawdziwy bonus.",
+      "Każde zajęcie ma pięć rang i własne roboty, które rzadko się powtarzają. Widać je w Dzienniku i można je śledzić.",
+      "Nowi bohaterowie odkrywają je po drodze: scenę barda po wieczorze w karczmie albo wizycie w Solitude (lub na 6. poziomie), faktorię, gdy spotkasz karawanę albo kupisz wóz (lub na 5. poziomie), rangi myśliwego po oskórowaniu kilku zwierząt albo wzięciu zlecenia chaty (lub na 4. poziomie). Starsi bohaterowie i „Pokaż wszystkie funkcje” mają je od razu.",
+      "Cztery nowe atuty: Ulubieniec tłumu (Retoryka), Mistrz wozu i Wyczucie rynku (Handel), Weteran chaty (Łucznictwo)."],
     "b465-dungeonsmod": ["Podziemia, które się zmieniają, i dużo więcej na drodze",
       "Zwykłe podziemia zmieniają się teraz między wizytami: za każdym razem nowa mapa, z rozwidleniami, ślepymi zaułkami i zagrożeniami na niektórych korytarzach. Karta komnaty ostrzega cię, zanim wybierzesz drogę.",
       "Zmieniają się też lokatorzy: wprowadzają się bandyci, zajmują je bestie, powstają umarli, osiedla się kult albo wampiry. Zależy to od krainy, twojego poziomu, nocy i tego, co dzieje się w księstwie.",

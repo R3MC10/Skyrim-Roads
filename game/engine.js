@@ -1200,7 +1200,8 @@ const G = (() => {
     if (typeof TREASURE !== "undefined") got.push(...TREASURE.loot(s, e));   // treasure maps, old journals, torn map pieces (treasure.js)
     if (typeof GATHER !== "undefined") got.push(...GATHER.creatureParts(s, e));   // [Skyrim] claws, teeth, eggs, jelly (gather.js)
     if (typeof GATES !== "undefined") got.push(...GATES.loot(s, e));   // realm shards from demon-touched foes (nc_gates.js, hidden)
-    if (typeof GEARMOD !== "undefined") got.push(...GEARMOD.loot(s, e));   // gear of the north: family pieces and named uniques (gearmod.js)
+    if (typeof GEARMOD !== "undefined") got.push(...GEARMOD.loot(s, e));
+    if (typeof JOBSMOD !== "undefined") got.push(...JOBSMOD.loot(s, e));   // song sheets and instruments from people on the road (jobsmod.js)   // gear of the north: family pieces and named uniques (gearmod.js)
     if (e.nc && typeof NCHOLLOW !== "undefined") got.push(...NCHOLLOW.loot(s, e, give));   // [nc-foes] Hollow ash (and a soul gem from a Hollow boss)
     return got;
   }
@@ -1208,6 +1209,8 @@ const G = (() => {
     const night = isNight(t), hold = holdAt([s.x, s.y]);
     const raid = typeof CARAVANS !== "undefined" ? CARAVANS.cartAmbush(s) : null;   // bandits after your cart's cargo
     if (raid) { const e = scaleEnemy(raid, fightLevel(s)); e.hold = hold; return e; }
+    const jmr = typeof JOBSMOD !== "undefined" ? JOBSMOD.roadFoe(s, t) : null;   // robbers after your caravan contract's wagon (jobsmod.js)
+    if (jmr) { const e = scaleEnemy(jmr, fightLevel(s)); e.hold = hold; e.jmAmb = 1; return e; }
     const owed = (s.bounty || {})[hold] || 0;
     if (owed && Math.random() < Math.min(0.5, 0.1 + owed / 1500)) {   // [Skyrim] bounty collectors find wanted people ([OURS] chance)
       const e = scaleEnemy({ name: "Bounty hunter", danger: "medium", level: 10, tags: ["humanoid"], health: 90, damage: 16, gold: [20, 60],
@@ -1398,7 +1401,7 @@ const G = (() => {
     if (action === "flee") {
       const ch = 0.55 + skill(s, "Athletics") / 250 - (e.danger === "high" ? 0.2 : 0) + (riding(s) ? 0.15 : 0);   // [OURS]
       lines.push(...useSkill(s, "Athletics", 10 * F.ATHLETICS_XP_PER_SECOND));
-      if (Math.random() < ch) { tr.status = "travel"; tr.encounter = null; tr.lastTick = t; tripLog(s, ` Escaped ${theFoe(e)}`); const ds = e.caravan && typeof CARAVANS !== "undefined" ? CARAVANS.deserted(s) : null; return { text: `You ${riding(s) ? "ride" : "run"} and lose ${theFoe(e)}.${ds ? " " + ds : ""}`, skills: lines }; }
+      if (Math.random() < ch) { tr.status = "travel"; tr.encounter = null; tr.lastTick = t; tripLog(s, ` Escaped ${theFoe(e)}`); const ds = e.caravan && typeof CARAVANS !== "undefined" ? CARAVANS.deserted(s) : e.jmAmb && typeof JOBSMOD !== "undefined" ? JOBSMOD.onFlee(s, e) : null; return { text: `You ${riding(s) ? "ride" : "run"} and lose ${theFoe(e)}.${ds ? " " + ds : ""}`, skills: lines }; }
       enemyFirst = true; lines.unshift(`You try to escape, but ${theFoe(e)} catches you!`);
     } else if (action === "sneak") {
       lines.push(...useSkill(s, "Sneak", 2.5 + 0.625 * 10));   // [Skyrim] 2.5 for hiding + 0.625/s hidden
