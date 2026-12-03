@@ -47,6 +47,10 @@ const TB = (() => {
     rounds: { normal: 4, tough: 6, boss: 7 },   // how long a fight should roughly last (build 350, 3 AP: sims give medians of about 4-5 / 6 / 10-11 rounds)
     est: { k: 0.7, pool: 1, mk: 0.85, mix: 0.25, sum: 0.8 },   // [post-combat2] share of the damage your stamina / magicka pays for in a round that foe health is sized for
     min: { normal: 1, tough: 1.2, boss: 1.3 }, max: { normal: 7, tough: 9, boss: 10 },   // bounds on the health boost
+    /* [bal3] the floor above never stretches a fight past this many times its aimed length: at level 30-40 a dungeon
+       master's own health is already more than 7 rounds of a warrior's (or rogue's, or archer's) blows, and the 1.3x
+       floor on top sized it for ~1.9x what they really deal (12-15 rounds, the stack sim's e column) */
+    floorCap: 1.15,
     /* [partyboss] party fights (build 354): every teammate plays a full 3 AP turn on their own phone, so the foe is sized
        for what each of them really deals a round (COOP.profile publishes it: dprOf), not one plain blow each. On top of
        that a party foe gets a little more health (a party also heals, shields and covers each other: hp) and 0.6 more
@@ -253,7 +257,7 @@ const TB = (() => {
       // the foe gets enough health for a fight of about T.rounds rounds against what you (and friends) deal a round,
       // within bounds, so fights don't end in two rounds at one level and drag on at another
       const dpr = this.estimate(f);   // you, your followers and summons, and every teammate's own turn
-      const base = Math.max(1, f.ehp), kk = dpr > 0 ? clamp(dpr * T.rounds[this.kind] / base, T.min[this.kind], T.max[this.kind] * (1 + this.players)) : T.hp[this.kind];
+      const base = Math.max(1, f.ehp), raw = dpr * T.rounds[this.kind] / base, kk = dpr > 0 ? clamp(raw, Math.min(T.min[this.kind], raw * T.floorCap), T.max[this.kind] * (1 + this.players)) : T.hp[this.kind];
       // a party faces more foes, not one sponge: the same total toughness, split over the foes. [rows] they stand on the
       // field together (foefield.js): a party of 2 meets 2-3, of 8 meets 6
       this.waves = this.players > 0 && !f.e.boss && !f.e.pool ? (typeof FOEFIELD !== "undefined" ? FOEFIELD.count(this.players + 1) : Math.min(MAX_FOES, 1 + this.players)) : grp.n; this.wave = 1;
@@ -284,7 +288,7 @@ const TB = (() => {
          Critical Charge, Marksman, Leap Attack...) land once, but swing() read at the start of the fight counted them in
          every round, so a two-hander with them met a foe sized for ~1.5x what it really dealt (test_combos: a level-25
          two-hander beat a Bandit chief 8% of the time). The opener's extra is spread over the fight instead. */
-      const fh = f.firstHit; let open1 = 0;
+      const fh = f.firstHit; let open1 = 0, paN = 0;
       try {
         const ai = typeof COMBATAI !== "undefined" && COMBATAI.swing;
         if (ai && fh) { const a1 = COMBATAI.swing(f, !!(f.paCost && f.paCost <= f.sp)); f.firstHit = false; open1 = Math.max(0, a1 - COMBATAI.swing(f, !!(f.paCost && f.paCost <= f.sp))); }
@@ -296,10 +300,25 @@ const TB = (() => {
              afford it. (A flat "two swings a turn" guess let strong heroes end fights in 3-5 rounds.) */
           const cut = 1 - (st.spCut || 0), atk = Math.max(1, (ATK_SP[f.wt] || 9) * cut), pa = (f.wt === "bow" || f.wt === "crossbow" ? Math.max(f.paCost || 0, AIM_SP * (ATK_SP[f.wt] || 9)) : f.paCost || 0) * cut;   // the same aimed-shot price cost() charges
           let B = f.regenSp * SP_REGEN + T.est.pool * G.maxStamina(s) / R, n = 0;
-          if (ai && pa > 0 && B >= pa) { w = COMBATAI.swing(f, true); B -= pa; n = 1; }
-          w = (w + sw * clamp(B / atk, n ? 0 : 1, MAX_ACTS - 2 * n)) * T.est.k;   // [threeap] a power attack takes 2 of the 3 AP
+          if (ai && pa > 0 && B >= pa) { w = COMBATAI.swing(f, true); B -= pa; n = 1; paN = 1; }
+          /* [bal3] the same move again in a turn costs more (REPEAT: 1x, 1.5x, 2x) and Auto stops at two of a kind, so B
+             buys fewer plain blows than B / atk: k blows take atk * (k + REPEAT/2 * k(k-1)). An archer (36 a shot) was sized
+             for ~2.2 arrows a round and really looses ~1.8 (stack sim: level-30 archers' foes e 1.3-1.45) */
+          const u = B / atk, q = REPEAT / 2, kb = q > 0 ? (-(1 - q) + Math.sqrt((1 - q) * (1 - q) + 4 * q * Math.max(0, u))) / (2 * q) : u;
+          w = (w + sw * clamp(kb, n ? 0 : 1, Math.min(2, MAX_ACTS - 2 * n))) * T.est.k;   // [threeap] a power attack takes 2 of the 3 AP
         } else w = sw * (SWINGS[f.wt] || 2) * 0.8;
         w += open1 * T.est.k / R;   // the opening blow's extra, once a fight
+        /* [bal3] two things the steady round left out, which made level 30-40 rogues end elites in ~3.5 rounds and masters
+           in under 5 (stack sim: e 0.5-0.65): a frost rune chills on every hit, so every power attack is a Shatter
+           (reactions.js: +50% of the blow, capped by a share of the foe's health); and a hero who may open hidden lands
+           a sneak attack in round one (as likely as G.hiddenChance; SNEAK2 caps it, and so does the 40% blow cap) */
+        const pa1 = paN ? COMBATAI.swing(f, true) : 0;
+        if (pa1 && typeof REACT !== "undefined" && REACT.shatterExpect) w += REACT.shatterExpect(f, pa1, w * R) * T.est.k;
+        const o = this.opts, ph = !o ? 0 : o.hidden != null && !o.enemyFirst ? (o.hidden ? 1 : 0) : o.trySneak !== false && !o.enemyFirst && G.hiddenChance ? clamp(G.hiddenChance(s, f.e, o.t || G.now()), 0, 1) : 0;
+        if (ai && ph > 0 && !f.mount?.up) {
+          const t0 = f.turn, h0 = f.hidden; f.turn = 1; f.hidden = true;
+          try { const sn = COMBATAI.swing(f, !!pa1); w += ph * clamp(sn - (pa1 || sw), 0, HIT_CAP * w * R) / R; } finally { f.turn = t0; f.hidden = h0; }
+        }
       } catch (e) { w = 0; } finally { f.firstHit = fh; }
       const mpB = f.regenMp * MP_REGEN + T.est.pool * f.mp / R;   // magicka a round: what comes back plus the pool spread over the fight
       for (const id of s.spells || []) {
@@ -639,6 +658,13 @@ const TB = (() => {
         const sp = D.SPELLS[id]; if (!sp || sp.kind !== "damage" || !this.canAfford("spell:" + id)) continue;
         let d = 0; try { d = G.spellDamage(f.s, sp); } catch (e) { d = sp.amount || 0; }
         if (d > bd) { bd = d; best = "spell:" + id; }
+      }
+      /* [bal3] no plain blow left (out of stamina): a spell that does next to nothing (an archer's Flames, 7 against a
+         master's 1900) only throws away the AP's guard. Worth it at a quarter of a blow or more (a mage's fists are weak,
+         so a mage still casts). Stack sim: level-30 archers spent 0.7 AP a round on Flames for ~3% of their damage. */
+      if (best && best !== "attack" && typeof COMBATAI !== "undefined" && COMBATAI.swing && f.weapon) {
+        let sw = 0; try { sw = COMBATAI.swing(f, false); } catch (e) { sw = 0; }
+        if (bd < 0.25 * sw) return null;
       }
       return best;
     }

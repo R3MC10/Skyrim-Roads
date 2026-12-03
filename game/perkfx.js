@@ -651,5 +651,5 @@ const PFX = (() => {
   }
   const foeBurning = (f) => !!f.foeSt?.burn;
 
-  return { ADD, FX, num, sum, has, out, inMult, onHit, ok, worn, hitFoe, hitMe, tick, foeElement, statusValue, foeBurning, ICON, KEY };
+  return { ADD, FX, num, sum, has, out, inMult, onHit, ok, worn, hitFoe, hitMe, tick, foeElement, foeImmune, statusValue, foeBurning, ICON, KEY };
 })();
