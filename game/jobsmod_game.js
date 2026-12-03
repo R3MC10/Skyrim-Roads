@@ -88,7 +88,7 @@ const JMRHYTHM = (() => {
     };
     addEventListener("keydown", st.key, true);
     el.querySelector("#jmstop").addEventListener("click", () => finish());
-    const loop = () => { if (!st) return; tick(); draw(); st.raf = requestAnimationFrame(loop); };
+    const loop = () => { if (!st) return; tick(); if (!st) return; draw(); st.raf = requestAnimationFrame(loop); };   // [qa4] tick() can end the song (st gone): every show ended with a page error
     st.raf = requestAnimationFrame(loop);
     return true;
   }

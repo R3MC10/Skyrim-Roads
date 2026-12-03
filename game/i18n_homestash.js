@@ -3,7 +3,7 @@
 (() => {
   if (typeof I18N_STORY === "undefined") return;
   const PL = {
-    "Chest": "Skrzynia", "Your pack": "Twój plecak", "Your load": "Twoje obciążenie", "In the chest": "W skrzyni",
+    "Chest": "Skrzynia", "House chest": "Skrzynia", "Your pack":   /* [qa4] "Chest" alone is the armour slot (Tors) */ "Twój plecak", "Your load": "Twoje obciążenie", "In the chest": "W skrzyni",
     "All": "Wszystko", "Weapons": "Broń", "Apparel": "Ubiór", "Potions": "Mikstury", "Scrolls": "Zwoje", "Food": "Jedzenie", "Ingredients": "Składniki", "Books": "Księgi", "Misc": "Różne",
     "Sort": "Sortuj", "Name": "Nazwa", "Stat": "Cecha", "Weight": "Waga", "Value": "Wartość", "Wt": "Waga", "Dmg": "Obr.", "Armor": "Pancerz", "Power": "Moc",
     "A–Z": "A–Z", "Z–A": "Z–A", "High first": "Najwyższe najpierw", "Low first": "Najniższe najpierw",
