@@ -7,6 +7,10 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b484-mapsafe": ["Mapa: ostra i stabilna na telefonach",
+      "Mapa świata zawsze pokazuje teraz mapę. Jeśli któraś z jej ostrych warstw przy przybliżeniu kiedyś zawiedzie na telefonie, obraz mapy zostaje, a problem widać w Menu → Diagnostyka, zamiast czarnego ekranu.",
+      "Przesuwanie i przybliżanie z bliska jest płynniejsze na słabszych telefonach: drobne szczegóły tuszem dorysowują się, gdy tylko przestaniesz przesuwać.",
+      "Mapa zużywa mniej pamięci na telefonach (mniej obrazków trzymanych naraz), więc rzadziej znika po przełączeniu aplikacji. Wygląda tak samo ostro jak wcześniej."],
     "b483-leaderout": ["Przywódca prowadzi do wyjścia",
       "Lochy drużyny: gdy przywódca drużyny opuszcza loch, cała drużyna wychodzi teraz razem z nim. Głosowanie o łupy odbywa się dla wszystkich jak zwykle (złoto po równo), a potem wszyscy jesteście razem na zewnątrz.",
       "Każdy widzi, kto go wyprowadził, i nikt nie zostaje na starym ekranie komnaty. Przycisk Wyjdź u przywódcy mówi teraz Wyprowadź drużynę.",

@@ -10,6 +10,11 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
+    { id: "b484-mapsafe", build: 484, date: "4 Dec 2026", title: "The map: sharp and steady on phones", items: [
+      "The World map now always shows a map. If one of its sharp close-up layers ever fails on a phone, the painting stays and the problem shows up in Menu → Diagnostics, instead of a black frame.",
+      "Panning and pinching close up is smoother on slower phones: the fine ink details fill in the moment you stop moving.",
+      "The map uses less memory on phones (fewer pictures kept at once), so it's less likely to be wiped when you switch apps. It looks just as sharp as before.",
+    ] },
     { id: "b483-leaderout", build: 483, date: "4 Dec 2026", title: "The leader leads the way out", items: [
       "Party dungeons: when the party leader leaves a dungeon, the whole party now leaves with them. The loot vote runs for everyone as usual (gold split evenly), then you're all outside together.",
       "Everyone sees who led them out, and nobody is left on an old room screen. The leader's Leave button now says Lead the party out.",
