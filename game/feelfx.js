@@ -126,6 +126,15 @@ const FEELFX = (() => {
       return raw0.apply(this, arguments);
     };
     POLISH.raw.__qbn = true;
+    /* the objective that comes right behind its "Quest started" joins it at once, instead of waiting its own turn */
+    const ban0 = POLISH.banner;
+    POLISH.banner = function (kind, title, big) {
+      try {
+        const host = C.queue[C.queue.length - 1] || C.cur;
+        if (kind === "objective" && host && host.kind === "start" && !host.objective && push({ kind: "objective", name: String(big || "") }) === "joined") return;
+      } catch (e) { /* the usual way */ }
+      return ban0.apply(this, arguments);
+    };
   }
 
   // ------------------------------------------------------------ the level-up flourish (levelup.js)

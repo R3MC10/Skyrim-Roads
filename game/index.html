@@ -6858,7 +6858,7 @@ body.nf-p0 #qbanner{visibility:hidden}
 #lvln.lvn-mid{top:calc(26vh + env(safe-area-inset-top))}
 .lvn-flourish{position:relative;padding:22px 52px 18px;isolation:isolate}
 .lvn-flourish .lvn-n{font-size:58px;margin:4px 0 6px}
-.lvf{position:absolute;left:50%;top:50%;width:300px;height:300px;margin:-160px 0 0 -150px;z-index:-1;pointer-events:none}
+.lvf{position:absolute;left:50%;top:40%;width:300px;height:300px;margin:-150px 0 0 -150px;z-index:-1;pointer-events:none}
 .lvf-rays i{position:absolute;left:50%;top:50%;width:2px;height:118px;margin-left:-1px;transform-origin:50% 0;transform:rotate(var(--r)) translateY(26px);background:linear-gradient(180deg,rgba(242,212,140,.9),rgba(226,187,100,0));opacity:0;animation:lvfray 1.6s cubic-bezier(.2,.8,.2,1) .1s forwards}
 .lvf-rays i:nth-child(even){height:84px;opacity:0}
 .lvf-gems b{position:absolute;left:50%;top:50%;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;background:#ecc874;box-shadow:0 0 8px rgba(236,200,116,.8);transform:rotate(var(--r)) translateY(-96px) rotate(45deg) scale(.2);opacity:0;animation:lvfgem 1.2s cubic-bezier(.2,.8,.2,1) .35s forwards}
@@ -6868,7 +6868,7 @@ body.nf-p0 #qbanner{visibility:hidden}
 @keyframes lvfring{to{opacity:1;transform:none}}
 .lvf.still .lvf-rays i,.lvf.still .lvf-gems b,.lvf.still .lvf-ring{animation:none;opacity:.6}
 .lvf.still .lvf-rays i{transform:rotate(var(--r)) translateY(26px)}.lvf.still .lvf-gems b{transform:rotate(var(--r)) translateY(-104px) rotate(45deg)}.lvf.still .lvf-ring{transform:none}
-.lvf-go{pointer-events:auto;margin-top:8px;min-height:40px;animation:qbnfade .5s ease-out 1.6s both}
+.lvf-go{order:9;pointer-events:auto;margin-top:8px;min-height:40px;animation:qbnfade .5s ease-out 1.6s both}
 @media (prefers-reduced-motion:reduce){.lvf *,.lvf-go{animation:none!important;opacity:.6}.lvf-go{opacity:1}}
 @media (max-width:420px){.lvf{transform:scale(.82)}.lvn-flourish .lvn-n{font-size:50px}}
 </style>
