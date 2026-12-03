@@ -17,7 +17,7 @@ const NOCOVER = (() => {
   const CTRL = "button, [role=button], [role=tab], .tab, .dnode, a[href], input, select, textarea";
   // full-screen things the history button stays away from
   const AWAY = "#sky, .cg, #lockpick, #craftgame, #dgame, #dwgame, #fishgame, #hgame, #huntgame, #minegame, #pickgame, #smithgame, #xgame";
-  const HB = 36, BAN_H = 64;
+  const HB = 44, BAN_H = 64;   // [fightread] 44 px: a thumb-sized tap target (was 36)
 
   // ------------------------------------------------------------ pure geometry
   const rect = (left, top, w, h) => ({ left, top, right: left + w, bottom: top + h, width: w, height: h });

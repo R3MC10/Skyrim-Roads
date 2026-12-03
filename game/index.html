@@ -6703,6 +6703,91 @@ html[lang=pl] .au-tile b{-webkit-line-clamp:3}
   .rowpick small{font-size:12.5px}
   .econ-card>summary{min-height:44px;display:flex;align-items:center;flex-wrap:wrap;gap:0 4px}
 }
+/* [fightread] phones: the fight screen and the World map's round buttons easier to read and to hit (after #515 did the
+   menus). Text on the fight screen is at least 12 px (names, numbers on life bars, intents, turn order, log, move labels),
+   anything you tap is at least 44 px. The layout stays the same; only sizes change. tests/fighttext_ui.py measures it. */
+@media (max-width:700px){
+  /* top strip: round badge becomes a small plate so "Round" fits at 12 px; difficulty chip; turn order numbers */
+  #tbf.c2 .tbtop>b.c2rd{width:auto!important;min-width:44px;height:40px!important;padding:0 6px;border-radius:10px;font-size:16px!important}
+  #tbf.c2 .tbtop>b.c2rd small{font-size:12px!important;letter-spacing:.02em;text-transform:none;opacity:.9;margin-bottom:1px}
+  #tbf.c2 .diffchip{font-size:12px;height:24px}
+  #tbf.c2 .tbini.ini2>i{font-size:12px!important;min-width:18px;height:18px;line-height:16px;right:-3px;bottom:-3px}
+  #tbf.c2 .tbini.ini2.nx>i{font-size:12px!important;min-width:16px;height:16px;line-height:14px}
+  #tbf.c2 .tbini.ini2 .inimv{font-size:12px!important}
+  #tbf.c2 .inisep{font-size:12px!important;letter-spacing:.02em;padding:0 3px}
+  #tbf.c2 .tbini.ini2 .inimk{width:18px;height:18px;font-size:12px;line-height:16px}
+  #tbf.c2 .tbini.ini2 .inimk+.inimk{left:13px}
+  /* the foe's plate: name, kind, life numbers, intents and the "+N more" button */
+  #tbf.c2 .c2ov .tbu.foe .nm,#tbf.c2 .c2ov .tbu.foe.fpl>.nm{font-size:13px!important}
+  #tbf.c2 .c2ov .tbu.foe .nm .arch{font-size:12px!important}
+  #tbf.c2 .c2ov .tbu.foe .tbbar.big .num{font-size:12.5px!important;line-height:14px!important}
+  #tbf.c2.pff .c2ov .tbu.foe.fpl:not(.fpl-boss) .tbbar.big .num{height:15px}
+  #tbf.c2 .c2ov .tbu.foe .tbint,#tbf.c2.fz:not(.fzw) .c2ov .tbu.foe.fpl .tbint{font-size:12.5px!important}
+  #tbf .tbint .fitg,#tbf .tbint em,#tbf .tbint em.sk,#tbf .tbint b.w{font-size:12px!important}
+  #tbf .tbints>small,#tbf .tbfcl,#tbf .tbfcl b{font-size:12px!important}
+  #tbf.c2 .fdc-intx,#tbf.c2 .c2ov .tbu.foe.fpl .fdc-intx{min-width:44px!important;min-height:44px!important;font-size:13px!important}
+  /* the event line over the scene and the full log */
+  #tbf.c2 .c2ov .tblog{font-size:13px!important;line-height:1.3}
+  #tbf.c2 .c2ov .tblog.fpl-log{max-height:66px}
+  #tbf .tbl .cr{font-size:max(12px,.85em)}
+  #tbf .tbff,#tbf.c2 .tbtop .tbff{min-width:44px!important;min-height:44px!important}
+  #tbf.c2 .tbtop .tbff{width:44px;height:44px}
+  /* party plates (8 players + followers): names and life numbers */
+  #tbf.c2 .tbparty .tbu.ally .nm,#tbf.c2 .c2ov .tbparty.c2slim .tbu.ally .nm{font-size:12.5px!important;line-height:1.15}
+  #tbf.c2 .c2ov .tbparty.c2slim .tbu.ally .nm{font-size:12px!important}
+  #tbf.c2 .tbparty .tbu.ally .tbbar.mid{height:14px}
+  #tbf.c2 .tbparty .tbu.ally .tbbar .num{font-size:12px!important;line-height:14px!important}
+  #tbf.c2 .c2ov .tbparty.c2slim .tbu.ally .tbbar.mid{height:5px}
+  /* front/back rows */
+  #tbf .rowfield .rfrow>em{font-size:12px!important;letter-spacing:.02em}
+  #tbf .rowfield .rfp small,#tbf .rowfield .rfp .ipv .ipw,#tbf .rowfield .rfp .ipv .ipt{font-size:12px!important}
+  #tbf .rowfield .rfp{min-height:44px}
+  /* action bar: AP, move labels (two lines, never cut mid-screen), side buttons, End turn */
+  #tbf .tbap .fc-apl,#tbf .tbap .fc-apn small{font-size:12.5px!important}
+  #tbf.c2 .fc:not(.fc-pick) .tbact b{font-size:12px!important;line-height:1.05;letter-spacing:0!important;text-transform:none!important;white-space:normal;overflow-wrap:normal;hyphens:manual;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:100%;text-align:center}
+  #tbf.c2 .fc:not(.fc-pick) .tbact:has(small.fc-why) b{-webkit-line-clamp:1}
+  #tbf.c2 .fc:not(.fc-pick) .tbact small.fc-why{font-size:12px!important;line-height:1.1}
+  #tbf.c2 .fc:not(.fc-pick) .tbact.end b{font-size:14px!important}
+  #tbf.c2 .fc:not(.fc-pick) .tbact.end small{font-size:12px!important;line-height:1.15}
+  #tbf.c2 .fc:not(.fc-pick) .tbact .cp .rc{font-size:12px;height:16px}
+  #tbf.c2 .fc:not(.fc-pick) .tbact .cp .fc-all{font-size:12px}
+  #tbf .fc .fc-n{font-size:12px!important;line-height:16px!important;height:18px;min-width:18px}
+  #tbf.c2 .fc.fc-hb:not(.fc-pick) .hb-bar .tbact,#tbf.c2 .fc.fc-hb:not(.fc-pick) .hb-bar .hb-empty{--d:36px}
+  #tbf.c2.fz:not(.fzw) .fc.fc-hb:not(.fc-pick) .hb-bar{grid-auto-rows:70px}
+  #tbf.c2.fz:not(.fzw) .fc.fc-hb:not(.fc-pick) .hb-bar .tbact,#tbf.c2.fz:not(.fzw) .fc.fc-hb:not(.fc-pick) .hb-bar .hb-empty{height:70px}
+  /* Magic and Items lists */
+  #tbf .fc-tab{min-height:44px!important}
+  #tbf .fc-chip{min-height:44px!important;min-width:44px;font-size:13px}
+  #tbf .fc-star,#tbf.c2 .fc .tbsp .fc-star{width:44px!important;height:44px!important;font-size:17px!important}
+  #tbf.c2 .fc .tbsp .fc-star{top:0;right:0}
+  #tbf .fc-head small,#tbf .tbmh small{font-size:12.5px!important}
+  /* the drawer's "Tap Cast, or drag..." hint goes on short phones, so the bigger chips and tabs don't push the scene up */
+  @media (max-height:700px){#tbf.c2 .fc-pick .fc-head>small{display:none}}
+  #tbf .fc .tbsp .fc-nm small,#tbf .tbsp .nm small{font-size:12.5px!important}
+  /* whole turn order */
+  #tbf .inirt small,#tbf .iniri em,#tbf .inishared>span,#tbf .inisep2{font-size:12.5px!important}
+}
+@media (max-width:379px){
+  /* 360 px: a bit more room for "Przedmioty" / "Uciekaj" in the side column, End turn a little narrower */
+  #tbf.c2.fz .fc.fc-hb:not(.fc-pick) .hb-side{grid-template-columns:54px 66px}
+  #tbf.c2.fz .fc.fc-hb:not(.fc-pick) .hb-side>.tbact.end{width:66px}
+  #tbf.c2 .fc.fc-hb:not(.fc-pick) .hb-side>.tbact b{font-size:12px!important}
+}
+/* [fightread] World map: the round buttons (ride, +/-, centre, map key, hunt, sneak) are 44 px; when the map is short (the
+   road view band is up, or a small phone) they wrap into a second column instead of running off the map. The message
+   history and bug buttons are 44 px too (nocover.js / bugbtn.js place them with that size). */
+@media (max-width:899.98px){
+  html:not(.pcmap) .mapbtns{display:grid;grid-auto-flow:column;grid-template-rows:repeat(auto-fit,44px);grid-auto-columns:44px;direction:rtl;max-height:calc(100% - 16px);border-radius:22px}
+  html:not(.pcmap) .mapwrap.fpt-on .mapbtns{max-height:calc(100% - var(--fpt-h,0px) - 18px)}
+  html:not(.pcmap) .mapbtns .iconbtn{direction:ltr;width:44px;height:44px;font-size:20px}
+  html:not(.pcmap) .mapbtns .iconbtn svg{width:22px;height:22px}
+  html:not(.pcmap) .mapbtns .iconbtn+.iconbtn{border-top:0;box-shadow:inset 0 1px 0 rgba(226,187,100,.2)}
+  html:not(.pcmap) .mapbtns .ridebtn.hide{display:none}
+}
+#nfhbtn{width:44px;height:44px;padding:10px}
+#nfhbtn::before{inset:-2px}
+#hudlane.nc-hb{padding-left:52px}
+.bugbtn{width:44px;height:44px}
 </style>
 <script src="gameicons.js"></script>
 <script src="vrand.js"></script>
@@ -6825,6 +6910,7 @@ html[lang=pl] .au-tile b{-webkit-line-clamp:3}
 <script src="fightnums.js"></script>
 <script src="fightctl.js"></script>
 <script src="hotbar.js"></script>
+<script src="fighttext.js"></script>
 <script src="fightread.js"></script>
 <script src="spellfx.js"></script>
 <script src="potionfx.js"></script>
