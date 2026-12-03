@@ -49,6 +49,44 @@ for (const sc of ["nc1_letter", "nc1_gate", "nc1_masq", "nc1_end"]) OK(SCENEHOOK
 OK(D.ITEMS.tk_nc_second_smile && D.ITEMS.tk_nc_second_smile.slot === "trinket", "act reward artifact is a trinket");
 for (const cid of ["nc_brenna", "nc_odalys", "nc_saska", "nc_torb"]) { const cd = COMPANIONS.comp(cid); OK(cd && WORLD.places[cd.recruit.place] && cd.saga.stages.every((g) => !g.place || WORLD.places[g.place]), cid + " places real"); OK(D.ITEMS[cd.saga.gear.id] && D.ITEMS[cd.keepsake.id], cid + " gear + keepsake"); }
 
+// 0b. [story polish] quest clarity, every campaign quest (main + side): each step has a title and an objective line in English
+// and Polish, a place to go (map target, Go / Show on map / "Show the way") unless it really can be done anywhere, one way
+// to finish it (a talk, a fight, being somewhere, or a check that says how far along you are), and a button label in EN+PL
+{
+  const ANYWHERE = new Set(["nc_epilogue#3"]);   // the legend track (Journal) is the whole north
+  for (const id of ALL) {
+    const d = NCQ.DEFS[id];
+    d.stages.forEach((st, i) => {
+      const key = id + "#" + i, o = st.obj || {}, q = QUESTS.L[id].stages[i];
+      OK(st.title && st.title.en && (st.title._pl ?? st.title.pl), key + " title EN+PL");
+      OK(st.text && st.text.en.length >= 20 && (st.text._pl ?? st.text.pl).length >= 20, key + " objective line EN+PL");
+      const ways = [o.dlg, o.fight, o.go, o.clear, o.flag, o.test].filter(Boolean).length;
+      OK(ways >= 1, key + " has a way to finish");
+      OK(!(o.dlg && o.fight), key + " is a talk or a fight, not both");
+      if (o.dlg || o.fight) OK(o.label && o.label.en && (o.label._pl ?? o.label.pl) && o.label.en !== "Talk", key + " button label EN+PL");
+      const tgt = QUESTS.target(q);
+      OK(ANYWHERE.has(key) || o.prog || (tgt && WORLD.places[tgt]), key + " points somewhere on the map (" + tgt + "), or counts progress anywhere");
+      if (o.test && !o.go && !o.talk) OK(o.at || o.prog || ANYWHERE.has(key), key + " a self-completing step says where or how far");
+      if (o.prog) { const p = q.obj.prog(hero("p" + i)); OK(typeof p === "string" && p.length, key + " progress line"); }
+    });
+  }
+  // the progress line reaches the Journal in both languages
+  const s = hero("prog"); const p4 = NCQ.DEFS.nc_act4.line.stages[1].obj.prog;
+  OK(/of 5 remembered/.test(p4(s)), "Act IV progress (EN): " + p4(s));
+  const l0 = I18N.lang; I18N.lang = () => "pl"; const pp = p4(s); I18N.lang = l0;
+  OK(/przypomniano 0 z 5/.test(pp), "Act IV progress (PL): " + pp);
+  // the stage that sends you into the districts and the night before the end are real, completable steps
+  OK(NCQ.DEFS.nc_act1.stages.some((x) => x.title.en === "Room for Them"), "Act I: a district job for the refugees");
+  OK(NCQ.DEFS.nc_act6.stages.some((x) => x.title.en === "The Night Before"), "Act VI: the night before");
+  // choices echo later: every echo points at a real talk and has natural Polish
+  for (const e of NCECHO.LIST) { OK(DIALOGUE2.get(e.talk), "echo " + e.id + " talk " + e.talk); OK(e.line.en && e.line.pl && e.line.pl !== e.line.en, "echo " + e.id + " EN+PL"); }
+  CAMPAIGN2.set(true); const eh = hero("echo"); eh.nc2f = { nc1_second_soft: 1 };
+  const ses = DIALOGUE2.start(eh, "nc2_hand"); OK(ses.hist.some((h) => h.who === "comp" && /chair by the fire/.test(h.text)), "Act II's first talk remembers how you dealt with the second Smiler");
+  OK(eh.nc2f["echo:a2_eirik_soft"], "an echo plays once");
+  const ses2 = DIALOGUE2.start(eh, "nc2_hand"); OK(!ses2.hist.some((h) => /chair by the fire/.test(h.text)), "and not twice");
+  CAMPAIGN2.set(false);
+}
+
 // 1. switch off: nothing starts, no letter, no leads
 {
   CAMPAIGN2.set(false); const s = hero("off"); s.level = 9; at(s, "Whiterun");
@@ -88,7 +126,23 @@ function talkThrough(s, dlg, flag) {
   }
   return false;
 }
+// [story polish] the two stages that use other systems: a district job (Act I "Room for Them") and a night in a bed (Act VI "The Night Before")
+function extraStage(s, id) {
+  const v = s.quests[id], d = NCQ.DEFS[id].stages[v.stage]; if (!d || !d.title) return false;
+  if (d.title.en === "Room for Them") {
+    at(s, "Whiterun"); s.level = Math.max(s.level, 8);
+    const tid = "d_whiterun_temple", o = TDIST.offer(s, tid); OK(o, "the temple healer has a job");
+    if (o.type === "bring") G.give(s, o.item, o.n); const tk = TDIST.take(s, tid); OK(tk.ok, "district job taken: " + (tk.err || ""));
+    if (o.type === "visit") { at(s, o.to); TDIST.sync(s); at(s, "Whiterun"); }
+    const h = TDIST.handIn(s, tid); OK(h.ok, "district job handed in: " + (h.err || "")); QUESTS.check(s); return true;
+  }
+  if (d.title.en === "The Night Before") {
+    at(s, "Whiterun"); s.gold += 50; const b = v.stage, r = TOWNS.rentRoom(s); QUESTS.check(s); OK(s.quests[id].done || s.quests[id].stage > b, "a night at the inn moves on: " + r); return true;
+  }
+  return false;
+}
 function doStage(s, id) {
+  if (extraStage(s, id)) return;
   const v = s.quests[id], st = QUESTS.L[id].stages[v.stage], o = st.obj, d = NCQ.DEFS[id].stages[v.stage].obj;
   const where = o.talk || o.go; if (where) at(s, where);
   night(!!NCQ.DEFS[id].stages[v.stage].night);
@@ -153,7 +207,7 @@ function walk(s, id) {
 {
   const s = hero("pl");
   OK(I18N.PL["Ash on the Wind"] === "Popiół na wietrze", "act name in Polish");
-  const st = NCQ.DEFS.nc_act1.stages[9].text;
+  const st = NCQ.DEFS.nc_act1.stages[10].text;
   I18N.setSex("f"); OK(/zobaczyła/.test(st.pl), "woman hero: zobaczyła"); I18N.setSex("m"); OK(/zobaczył /.test(st.pl), "man hero: zobaczył"); I18N.setSex(null);
 }
 G.isNight = isNight0;
