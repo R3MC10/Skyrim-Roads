@@ -45,7 +45,7 @@
     "Shops close at night (20:00–08:00).": "Sklepy są zamknięte w nocy (20:00–08:00).",
     // reminder rows (remind.js) that now sit in the merged "What to do next" card
     "ready now": "gotowe teraz", "On now": "Trwa teraz", "Starting soon": "Zaraz się zacznie", "You can level up": "Możesz awansować",
-    "Pick Health, Magicka or Stamina.": "Wybierz Zdrowie, Magię lub Wytrzymałość.", "Open your perk trees.": "Otwórz drzewka perków.",
+    "Pick Health, Magicka or Stamina.": "Wybierz Zdrowie, Magię lub Wytrzymałość.", "Open your perk trees.": "Otwórz drzewka atutów.",
     "Claim it in the Journal.": "Odbierz w Dzienniku.", "Fills up again": "Znów się zapełnia", "New foes and new loot.": "Nowi wrogowie i nowe łupy.",
     "Have a look in  Friends.": "Zajrzyj do  Znajomi.", "The gold comes in on its own.": "Złoto wpływa samo.", "With a trade offer for you": "Z ofertą wymiany dla ciebie",
     "Horse rested": "Koń wypoczęty", "Caravan leaving": "Karawana odjeżdża", "Be in town or it goes without you.": "Bądź w mieście, bo odjedzie bez ciebie.",
@@ -63,14 +63,14 @@
     "Shops no longer dump their whole stock the moment you open the Area tab.": "Sklepy nie wysypują już całego towaru, gdy tylko otworzysz zakładkę Okolica.",
     "Long how-it-works notes fold up; tap More to read them.": "Długie opisy działania są zwinięte; dotknij Więcej, by je przeczytać.",
     "You can fold whole groups you never use, and they stay folded.": "Możesz zwinąć całe grupy, których nie używasz, i zostaną zwinięte.",
-    "The Map side panel has one \"What to do next\" list instead of two: no more level-up or perk reminders shown twice.": "Panel boczny Mapy ma jedną listę „Co dalej” zamiast dwóch: przypomnienia o awansie i perkach nie pokazują się już podwójnie.",
+    "The Map side panel has one \"What to do next\" list instead of two: no more level-up or perk reminders shown twice.": "Panel boczny Mapy ma jedną listę „Co dalej” zamiast dwóch: przypomnienia o awansie i atutach nie pokazują się już podwójnie.",
     "The most urgent things come first, nearest places before far ones; tap Show more for the rest.": "Najpilniejsze sprawy są pierwsze, bliskie miejsca przed dalekimi; resztę pokaże Pokaż więcej.",
     "The place list has filters: All, Towns, Dungeons, Not visited and Other, each with a count.": "Lista miejsc ma filtry: Wszystko, Miasta, Lochy, Nieodwiedzone i Inne, każdy z liczbą.",
   };
   const PATS = [
     ["Room {0} gold", "Pokój: {0} złota"], ["{0} lessons left", "Lekcje: {0}"], ["{0} lesson left", "Lekcje: {0}"],
     ["{0} of 3 taken", "Wzięte: {0} z 3"], ["{0} to hand in", "Do oddania: {0}"], ["For sale · {0} gold", "Na sprzedaż · {0} złota"], ["Bounty {0} gold", "Nagroda: {0} złota"],
-    ["{0} perk points to spend", "Punkty perków do wydania: {0}"], ["{0} perk point to spend", "Punkty perków do wydania: {0}"], ["ready {0} ago", "gotowe {0} temu"],
+    ["{0} perk points to spend", "Punkty atutów do wydania: {0}"], ["{0} perk point to spend", "Punkty atutów do wydania: {0}"], ["ready {0} ago", "gotowe {0} temu"],
     ["{0} of {1} so far", "Na razie {0} z {1}"], ["{0} gold waiting on the board.", "{0} złota czeka na tablicy."], ["Stables in {0}", "Stajnie w {0}"],
     ["Show {0} more", "Pokaż jeszcze {0}"], ["{0} ready", "Gotowe: {0}"], ["Back to all of {0}", "Wróć do: {0}"],
   ];
