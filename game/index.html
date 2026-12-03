@@ -2119,6 +2119,7 @@ html.a11y-hc .ti-box,html.a11y-hc .ti-box i,html.a11y-hc .ti-what{color:#ece6d8}
 .au-ht{min-width:0;flex:1}.au-ht small{display:block;font-family:"Cinzel",serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
 .au-ht b{display:block;font-family:"Cinzel",serif;font-size:18px;line-height:1.2;color:var(--sk-ink,#ece8de);overflow-wrap:anywhere}
 .au-ht b.au-name{cursor:pointer}
+@media (max-width:380px){#side .au-back{max-width:40%;padding:0 8px}.au-ht b{font-size:16px;overflow-wrap:break-word}}   /* [qa4] 360px: "GUSTHOL/M" broke mid-word beside a wide back button */
 .au-sibs,.mp-f{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--sk-line,#3a3a3a);margin:0 0 6px}
 .au-sibs::-webkit-scrollbar,.mp-f::-webkit-scrollbar{display:none}
 #side .au-sibs button,#side .mp-f button{flex:none;white-space:nowrap;background:none;border:0;border-bottom:2px solid transparent;color:var(--sk-mute,#9d978a);font-family:var(--sk-ui,GameIcons,system-ui);font-weight:600;font-size:13px;letter-spacing:.05em;text-transform:uppercase;padding:6px 8px;min-height:40px;cursor:pointer}
@@ -2248,7 +2249,7 @@ p.au-note{margin-top:8px}
 @keyframes fitglow{50%{opacity:1}}
 @media (prefers-reduced-motion:reduce){.tbu.fit-next::after{animation:none!important}}
 /* [perf] the compass screen is fully hidden under a fight or the sky view: stop its twinkles and spins there */
-body:has(> #tbf) #tw *,body:has(> #sky) #tw *{animation-play-state:paused!important}
+/* [perfpass] the pause is handed down from #tw (one element to check) instead of "body:has(…) #tw *": that form made every node added anywhere re-check the style of the whole page (~1,100 elements, 50-400 ms on a slow phone, every second while the compass ticked) */ body:has(> #tbf) #tw,body:has(> #sky) #tw{--tw-play:paused}#tw *{animation-play-state:var(--tw-play,running)!important}
 /* ==== HUD tidy (hud2.js): one message lane, objective line, docked ★, one floating button, bars fade when full ==== */
 #hudlane{position:fixed;left:8px;top:calc(env(safe-area-inset-top) + 8px);z-index:25;width:min(82vw,440px);display:flex;flex-direction:column;align-items:flex-start;gap:6px;pointer-events:none;transition:top .18s ease}
 #hudlane .hl-log:empty,#hudlane .hl-say:empty{display:none}
@@ -2973,9 +2974,9 @@ html.pcmap .app{max-width:none;padding:0;margin:0}
 html.pcmap .top,html.pcmap #tabs,html.pcmap .hudobj{display:none!important}
 html.pcmap .layout{display:block}
 html.pcmap #mapwrap{position:fixed;inset:0;z-index:0;border-radius:0;aspect-ratio:auto;box-shadow:none;background:#0d0f12}
-html.pcmap div:has(> #mapwrap){position:fixed;top:50px;left:0;right:0;height:0;z-index:3;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none}
-html.pcmap div:has(> #mapwrap) > :not(#mapwrap,#vitals){width:min(620px,42vw);pointer-events:auto}
-html.pcmap div:has(> #mapwrap) > #mapwrap,html.pcmap div:has(> #mapwrap) > #vitals{pointer-events:auto}
+/* [perfpass] div:is(#mapcol,.mapcol) = the column that holds #mapwrap (ui.js), same weight as the old "div:has(> #mapwrap)": that :has() made every node added anywhere re-check the whole page */ html.pcmap div:is(#mapcol,.mapcol){position:fixed;top:50px;left:0;right:0;height:0;z-index:3;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none}
+html.pcmap div:is(#mapcol,.mapcol) > :not(#mapwrap,#vitals){width:min(620px,42vw);pointer-events:auto}
+html.pcmap div:is(#mapcol,.mapcol) > #mapwrap,html.pcmap div:is(#mapcol,.mapcol) > #vitals{pointer-events:auto}
 html.pcmap #mapwrap::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(140% 110% at 50% 50%,rgba(0,0,0,0) 62%,rgba(0,0,0,.42) 100%)}
 html.pcmap .mapbtns{top:auto;right:14px;bottom:62px;z-index:4}
 html.pcmap.pc-side .mapbtns{right:494px}
@@ -3491,7 +3492,7 @@ img.tn-art{display:block;width:100%;max-width:440px;height:auto;border-radius:8p
 .heroprev img,.herobox img{align-self:flex-start;object-fit:contain}
 /* [mapvisuals] PC map: the cards floating over the map (world events, news) sit above the fixed map canvas, so a
    card can never hide under the map and leave only its progress bar showing as a stray gold line */
-html.pcmap div:has(> #mapwrap) > :not(#mapwrap,#vitals){position:relative;z-index:1}
+html.pcmap div:is(#mapcol,.mapcol) > :not(#mapwrap,#vitals){position:relative;z-index:1}
 /* [mapvisuals] PC map: the compass is one centred Skyrim bar (not a strip stretched across a wide window): dark ink band,
    gold rules top and bottom fading at the ends, end caps */
 html.pcmap .compass{left:50%;right:auto;width:min(980px,52vw);transform:translateX(-50%);top:10px;height:32px;overflow:hidden;
@@ -3500,7 +3501,7 @@ html.pcmap .compass{left:50%;right:auto;width:min(980px,52vw);transform:translat
 html.pcmap .compass::before,html.pcmap .compass::after{left:3%;right:3%;background:linear-gradient(90deg,transparent,rgba(214,182,110,.7) 18%,rgba(214,182,110,.7) 82%,transparent)}
 html.pcmap .compass i.cl{left:5%}html.pcmap .compass i.cr{right:5%}
 /* [mappolish] mapdock.js: on a PC the event card, its notices, the raid card and the caravan strips sit in one column at the left edge */
-html.pcmap div:has(> #mapwrap) > #topcards,html.pcmap #topcards{position:fixed;z-index:6;left:14px;top:var(--dock-top,12px);transform:none;width:min(380px,30vw);max-height:var(--dock-max,calc(100vh - 220px));align-items:flex-start}
+html.pcmap div:is(#mapcol,.mapcol) > #topcards,html.pcmap #topcards{position:fixed;z-index:6;left:14px;top:var(--dock-top,12px);transform:none;width:min(380px,30vw);max-height:var(--dock-max,calc(100vh - 220px));align-items:flex-start}
 html.pcmap #topcards #wev{margin:0}
 /* Legendary hunts (leghunt.js): Jarl contract posters, the hunt card, the bestiary */
 .lh-poster,.lh-card{display:flex;gap:10px;align-items:flex-start;padding:10px;margin:8px 0;border:1px solid var(--line);border-radius:10px;background:rgba(40,30,18,.35)}
@@ -4426,7 +4427,7 @@ html.mo-on .evc-fx{display:block}
 @media (max-width:420px){.lng-seg button{font-size:12.5px;letter-spacing:.02em}}
 /* [smallpolish] PC map on big screens: the docked cards and the quest tracker read 10% larger */
 @media (min-width:1600px){
-  html.pcmap #topcards,html.pcmap div:has(> #mapwrap) > #topcards{zoom:1.1;max-height:calc(var(--dock-max,calc(100vh - 220px)) / 1.1)}
+  html.pcmap #topcards,html.pcmap div:is(#mapcol,.mapcol) > #topcards{zoom:1.1;max-height:calc(var(--dock-max,calc(100vh - 220px)) / 1.1)}
   html.pcmap .pcquest{zoom:1.1}
   html.pcmap .pcb-clock,html.pcmap .pcb-stat,html.pcmap .pcb-btn{font-size:14.5px}
 }
@@ -6210,6 +6211,8 @@ html:has(body.locs-on){overflow:hidden}
 .bugbtn:focus-visible{outline:2px solid var(--gold,#d8b65e);outline-offset:2px}
 .bugbtn.bbdrag{opacity:1;transform:scale(1.12);cursor:grabbing;transition:none}
 .bugbtn.bbhide,.bugbtn.bbcover{display:none}
+.bugbtn.bbpaint{background:none;border-color:transparent;box-shadow:0 4px 12px rgba(0,0,0,.55)}
+.bugbtn.bbpaint img{width:52px;height:52px;max-width:none;pointer-events:none;-webkit-user-drag:none}
 html.a11y-still .bugbtn{transition:none}html.a11y-still .bugbtn.bbdrag{transform:none}
 .bugbtnmenu{position:fixed;z-index:9991;min-width:170px;display:flex;flex-direction:column;padding:4px 0;background:linear-gradient(180deg,#0e0f11,#040405);border:1px solid var(--sk-line2,rgba(236,232,222,.32));border-left:0;border-right:0;box-shadow:0 10px 28px rgba(0,0,0,.65)}
 .bugbtnmenu button{all:unset;box-sizing:border-box;min-height:44px;padding:10px 16px;font-family:var(--sk-ui,system-ui);font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--sk-ink,#ece8de);cursor:pointer}
@@ -6438,6 +6441,8 @@ html.chipdock .ncside span{animation:none;max-width:none}
 body:has(.ncside) #side::after{content:"";display:block;height:calc(130px + env(safe-area-inset-bottom,0px))}
 /* [uitrap] a long window: its Close button stays at the bottom of the window while you scroll, so there is always a way out in view */
 .modal .sheet>.btn[data-act=close]:last-child,.modal .sheet>div:only-child>.btn[data-act=close]:last-child{position:sticky;bottom:0;z-index:3;box-shadow:0 -10px 18px rgba(0,0,0,.55);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.01)),#0c0d0f}   /* solid: what scrolls under it doesn't show through */
+/* [qa4] the framed-button skin (has-ui-frame-btn) out-ranked the rule above, so Go buttons showed through a see-through Close (PC endgame sheet): keep it solid, and cover the sheet's bottom padding under it too */
+:root.has-ui-frame-btn .modal .sheet>.btn[data-act=close]:last-child:not(#qa4x),:root.has-ui-frame-btn .modal .sheet>div:only-child>.btn[data-act=close]:last-child:not(#qa4x){background:linear-gradient(180deg,rgba(40,36,30,.72),rgba(14,13,12,.82)),#0c0d0f;background-clip:padding-box;box-shadow:0 30px 0 #0c0d0f,0 -10px 18px rgba(0,0,0,.55)}
 /* [artkeep] ready-made heroes show their painted race bust */
 .cgpre{position:relative}
 .cgpre .cgpf{float:left;width:40px;height:40px;margin:0 8px 0 0;border-radius:50%;overflow:hidden;border:1px solid rgba(214,190,130,.45);background:#1a140e}
@@ -6588,20 +6593,20 @@ html.mq-on .nc2meet,html.mq-on #nfhbtn,html.mq-on #bugbtn{visibility:hidden}
 .ddchips{display:flex;flex-wrap:wrap;gap:4px}
 .ddchip{font-size:11px;line-height:1.2;padding:2px 7px;border:1px solid rgba(201,167,94,.45);border-radius:9px;background:rgba(20,16,12,.55);color:#e8dcc0;letter-spacing:.02em;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .ddchip b{font-weight:400;opacity:.85}
-.ddchip.tw-flooded{border-color:#5f8fb0}.ddchip.tw-collapsed{border-color:#a08a6a}.ddchip.tw-cursed{border-color:#9a5ab0}.ddchip.tw-dark{border-color:#777}
+.ddchip.ddtw-flooded{border-color:#5f8fb0}.ddchip.ddtw-collapsed{border-color:#a08a6a}.ddchip.ddtw-cursed{border-color:#9a5ab0}.ddchip.ddtw-dark{border-color:#777}   /* [qa4] ddtw, not tw: .tw is the full-screen compass menu (position:fixed; inset:0), the twist chip took its layout */
 .ddchip.lt.off{color:#e0a060;border-color:#a06a30}.ddchip.lt.on{color:#f6d36a}
 .ddchip.sc{border-color:#7fae6a}.ddchip.af{border-color:#c4572e}
 .ddline{margin:3px 0 0;font-size:12px}
 .dcwarn{display:block;font-size:11px;color:#e8b060;margin-top:2px;white-space:normal}
-/* world mod: day-night light over the place scenes (daylight.js) and the town districts (towndistricts.js) */
-.dl{position:absolute;inset:0;pointer-events:none}
-.dl>*,.dl-firew>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* world mod: day-night light over the place scenes (daylight.js) and the town districts (towndistricts.js); the box is .dnl (.dl is a dialogue line, dialogue2.js) */
+.dnl{position:absolute;inset:0;pointer-events:none}
+.dnl>*,.dl-firew>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .dl-grade{mix-blend-mode:multiply;opacity:0;transition:opacity 4s ease}.dl-grade.on{opacity:1}
 .dl-glow,.dl-firew{mix-blend-mode:screen;transition:opacity 4s ease}
 .dl-glow{opacity:var(--dl-lights,0)}
 .dl-firew{opacity:var(--dl-fire,.45)}
 .dl-fire{animation:dlflick 2.6s ease-in-out infinite alternate;will-change:opacity}
-.dl.still .dl-fire{animation:none}
+.dnl.still .dl-fire{animation:none}
 @keyframes dlflick{0%{opacity:1}35%{opacity:.78}55%{opacity:1}80%{opacity:.86}100%{opacity:.97}}
 #locs.dl-on .ls .ls-tint::after{background:none}
 #locs.dl-on .wx-blizzard .ls-tint::after{background:rgba(220,230,240,.2)}
@@ -6648,6 +6653,56 @@ body:has(#ncsidepick) #bugbtn,body:has(#ncsidepick) #nfhbtn,body:has(#ncsidepick
 .dgsheet .dgerr{color:#f0a08a;font-size:12px;line-height:1.35}.dgcv em{color:#f0a08a;font-style:normal;font-weight:700}
 .dglog{max-height:40vh;overflow:auto;padding:4px 6px;background:rgba(0,0,0,.25);border-radius:6px}
 .dgsheet .grid2{margin-top:12px}
+/* [qatext4] Polish names are longer ("Gospoda pod Malowaną Klaczą"): Area tile titles get a third line before "…" */
+html[lang=pl] .au-tile b{-webkit-line-clamp:3}
+@media (max-width:400px){html[lang=pl] .au-tiles.au-two .au-tile b{-webkit-line-clamp:3}}
+/* [menus] phones: easier to read and to hit. Players said menus were hard to read and things hard to find.
+   Small labels and status lines go up to 12.5-13.5 px and get brighter; anything you tap is at least 44 px tall.
+   Area tab: a "Popular here" row and folded groups that still name what's inside (areaui.js). tests/menus_ui.py measures these. */
+.au-pop{display:grid;gap:6px;padding:2px 0 8px}
+.au-popr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#side .au-pb{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:8px;align-items:center;text-align:left;min-height:52px;padding:6px 10px;border-radius:6px;border:1px solid rgba(226,187,100,.45);background:linear-gradient(180deg,rgba(226,187,100,.10),rgba(226,187,100,.03));color:var(--sk-ink,#ece8de);font:inherit;cursor:pointer;min-width:0}
+#side .au-pb:active{transform:translateY(1px)}
+.au-pb .au-ic{grid-row:1/3;font-size:20px;line-height:1;width:24px;text-align:center;color:var(--gold)}
+.au-pb b{font-family:"Barlow Semi Condensed",system-ui,sans-serif;font-weight:600;font-size:15px;line-height:1.15;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.au-pb small{grid-column:2;font-size:13px;line-height:1.2;color:var(--gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.au-g>summary>.au-gh,.au-g>summary>.au-gn{flex:none;white-space:nowrap}
+.au-peek{flex:1 1 0;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:13px;color:#b9b2a3;text-align:right}
+.au-g[open]>summary .au-peek{display:none}
+@media (max-width:700px){
+  .mn-bar .tab .mn-l{font-size:max(12.5px,1em)}
+  .au-gh{font-size:13.5px}
+  .au-gn{font-size:13px;color:#b9b2a3}
+  .au-tile small{font-size:13px;color:#b9b2a3}
+  .au-ht small{font-size:12.5px}
+  .au-go,.au-mt{font-size:13px}
+  .au-now .t small{font-size:13px;color:#b9b2a3}
+  .au-g>summary{min-height:48px}
+  .au-more>summary,.au-closed>summary{min-height:44px}
+  #side .au-sibs button,#side .mp-f button{font-size:14px;min-height:44px}
+  .mp-f small{font-size:12.5px}
+  .cr-chip{font-size:12.5px}
+  .econ-b{font-size:12.5px}
+  .npcrole{font-size:12.5px!important}
+  .rar{font-size:12px;line-height:15px}
+  .sky-row .nm .rar{font-size:12px;line-height:15px}
+  .sky-cat{font-size:13px;color:#a9a394}
+  .dslot .dsl{font-size:12.5px}
+  .dslot .dst{font-size:12.5px}
+  .sb-tier{font-size:13px;min-height:44px}
+  .socmore-l{font-size:12.5px}
+  .mh-b{font-size:13px}
+  .chip,.chips:has(>[data-act=shop]) .chip,.hallnav .chip,.fqrecent .chip{min-height:44px}
+  .cqstar{min-width:44px;min-height:44px}
+  .rowpick .seg button{min-height:44px}
+  .uxi[data-act=uxhelp]{min-width:44px;min-height:44px}
+  .mh-try .chip{min-height:44px}
+  .obtip-b .linkbtn,.linkbtn,.mh-hb .linkbtn{min-height:44px;display:inline-flex;align-items:center}
+  .sky-row .nm small{font-size:13px;color:#a9a394}
+  .m2-one .m2-ol{font-size:12.5px}
+  .rowpick small{font-size:12.5px}
+  .econ-card>summary{min-height:44px;display:flex;align-items:center;flex-wrap:wrap;gap:0 4px}
+}
 </style>
 <script src="gameicons.js"></script>
 <script src="vrand.js"></script>
@@ -7225,8 +7280,10 @@ body:has(#ncsidepick) #bugbtn,body:has(#ncsidepick) #nfhbtn,body:has(#ncsidepick
 <script src="campaign.js"></script>
 <script src="search.js"></script>
 <script src="menuhub.js"></script>
+<script src="menufind.js"></script>
 <script src="menuhints.js"></script>
 <script src="i18n_menus.js"></script>
+<script src="i18n_menus3.js"></script>
 <script src="remind.js"></script>
 <script src="areaui.js"></script>
 <script src="locscreen.js"></script>

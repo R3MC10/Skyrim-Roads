@@ -19,7 +19,7 @@
     "Hunters bring their best kill to the Jarl's longhouse.": "Myśliwi niosą najlepszą zdobycz do długiego domu jarla.",
     "Hammers ring from the Warrens to Understone Keep.": "Młoty dzwonią od Nor po Twierdzę Podkamienną.",
     "The Silver-Bloods pay for the best blade and the fastest pick in Cidhna Mine.": "Srebrnokrwiści płacą za najlepsze ostrze i najszybszy kilof w Kopalni Cidhna.",
-    "The Bards College burns a straw King Olaf on the bridge, and all of Solitude drinks to the dragon he never really caught.": "Kolegium Bardów pali na moście słomianego Króla Olafa, a cała Samotnia pije za smoka, którego nigdy naprawdę nie złapał.",
+    "The Bards College burns a straw King Olaf on the bridge, and all of Solitude drinks to the dragon he never really caught.": "Sala Głosów pali na moście słomianego Króla Olafa, a cała Samotnia pije za smoka, którego nigdy naprawdę nie złapał.",
     "In the long night Dawnstar lights fires along the shore: ice fishing on the Sea of Ghosts, a race in Iron-Breaker Mine, and mead until dawn.": "W długą noc Gwiazda Zaranna rozpala ogniska na brzegu: łowienie spod lodu na Morzu Duchów, wyścig w Kopalni Łamacza Żelaza i miód do świtu.",
     // ---- contests
     "Duelling ring": "Krąg pojedynków", "Archery butts": "Strzelnica", "Ring-tilting": "Gonitwa do pierścienia", "Smithing contest": "Konkurs kowalski", "Fishing derby": "Zawody wędkarskie",

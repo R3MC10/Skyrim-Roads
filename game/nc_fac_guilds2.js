@@ -592,7 +592,7 @@
               o("Keep his baton. He wasn't wrong, just lost.", "Zachowaj jego batutę. Nie mylił się, tylko zabłądził.", { fin: "baton" }) ] },
         } },
     ],
-    scene: { paint: "dawn", pan: "out", lines: [t("On the cliff above Volskygge, the whole Bards College sings for the dead, badly and loudly.", "Na klifie nad Volskygge całe Kolegium Bardów śpiewa dla zmarłych, fałszywie i głośno."), t("For once, the wind carries every word down to the sea.", "Choć raz wiatr niesie każde słowo aż do morza.")] },
+    scene: { paint: "dawn", pan: "out", lines: [t("On the cliff above Volskygge, the whole Hall of Voices sings for the dead, badly and loudly.", "Na klifie nad Volskygge cała Sala Głosów śpiewa dla zmarłych, fałszywie i głośno."), t("For once, the wind carries every word down to the sea.", "Choć raz wiatr niesie każde słowo aż do morza.")] },
     reward: { gold: 300, xp: ["Restoration", 40] },
     ways: { song: { xp: ["Speechcraft", 40] }, baton: { items: ["nc_fac_quiet_baton"] } },
     items: { nc_fac_quiet_baton: { name: t("Brandt's Quiet Baton", "Cicha batuta Brandta"), slot: "weapon", hands: 1, skill: "Destruction", damage: 6, weight: 1, value: 1400, unique: true,

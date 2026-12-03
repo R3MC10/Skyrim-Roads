@@ -195,7 +195,7 @@ const NOTICES = (() => {
     const mo = typeof MutationObserver !== "undefined" ? new MutationObserver(soon) : null;
     const watched = new WeakSet();
     const watch = () => { if (!mo) return; for (const q of ["#pbanners", "#lvln", "#hudlane .hl-log", "#fhints"]) { const el = document.querySelector(q); if (el && !watched.has(el)) { watched.add(el); mo.observe(el, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "hidden"] }); } } };
-    const start = () => { if (mo) mo.observe(document.body, { childList: true }); setInterval(() => { watch(); pump(); }, 150); watch(); pump(); };
+    const start = () => { if (mo) mo.observe(document.body, { childList: true }); setInterval(() => { if (document.hidden) return; watch(); pump(); }, 150); watch(); pump(); };   // [perfpass] the 150 ms check rests while the app is in the background
     if (document.body) start(); else addEventListener("DOMContentLoaded", start);
   }
 

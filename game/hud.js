@@ -86,8 +86,10 @@ const HUD = (() => {
     const key = Math.round(heading) + "|" + width + "|" + marks.join("").length + "|" + items.join("");
     if (key === lastKey) return;
     lastKey = key;
-    comp.querySelector(".ctape").innerHTML = marks.join("");
-    comp.querySelector(".cmarks").innerHTML = items.join("");
+    /* [perfpass] each strip is rebuilt only when its own markup changed (a moving player used to rebuild the tick tape too) */
+    const tapeH = marks.join(""), markH = items.join(""), tape = comp.querySelector(".ctape"), mk = comp.querySelector(".cmarks");
+    if (tape.__h !== tapeH) { tape.__h = tapeH; tape.innerHTML = tapeH; }
+    if (mk.__h !== markH) { mk.__h = markH; mk.innerHTML = markH; }
   }
 
   // ---- attribute bars (Skyrim: magicka left, health centre, stamina right)

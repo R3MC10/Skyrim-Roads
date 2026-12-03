@@ -23,6 +23,6 @@
       "Twoja renoma w chacie myśliwych rośnie o jedną czwartą szybciej, a roboty dla chaty płacą o 15% więcej. [NASZE]",
   };
   Object.assign(LINES, { "Wagon robbers": "Rabusie wozów", "Bard's stage": "Scena barda", "Trading post": "Faktoria",
-    "Master Skald": "Mistrz skald", "Merchant Prince": "Książę kupców", "Lodge Elder": "Starszy chaty" });
+    "Master Skald": "Mistrz skaldów", "Merchant Prince": "Książę kupców", "Lodge Elder": "Starszy chaty" });
   I18N.add(null, { ...PERKS, ...LINES });
 })();

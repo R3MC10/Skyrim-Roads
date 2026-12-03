@@ -181,18 +181,26 @@ const ASSETS = (() => {
   let missing = {};
   try { missing = JSON.parse(sessionStorage.getItem("rotn_assets_missing") || "{}"); } catch { /* ignore */ }
 
-  let pending = 0, flushT = 0;
+  let pending = 0, flushT = 0, fullClear = false;
   function arrived() {
     clearTimeout(flushT);
     flushT = setTimeout(() => {   // one refresh for a burst of pictures
-      try { ART.clear?.(); } catch { /* ignore */ }
+      /* [perfpass] only the pictures drawn while a file was still loading are made again (ART.url marks them); before,
+         every arrival threw away every cached picture, so each re-render re-encoded the town painting (~1 s on a slow phone) */
+      try { const all = fullClear; fullClear = false; ART.clear?.(all ? undefined : { waiting: true }); } catch { /* ignore */ }
       applyCss();
       for (const f of subs) { try { f(); } catch (e) { console.warn("asset hook", e); } }
       try { window.__ui?.refresh?.(); } catch { /* ignore */ }
     }, 120);
   }
+  /* [perfpass] waits: how many times a picture was asked for while it was still on its way. ART.url compares it before
+     and after a drawing, so a picture drawn with a stand-in is redrawn when the file lands, and the rest are kept. */
+  let waits = 0;
   function load(key) {
-    if (state.has(key)) return state.get(key);
+    const had = state.get(key); if (had) { if (had.st === "loading") waits++; return had; }
+    return fetchRec(key);
+  }
+  function fetchRec(key) {
     const rec = { st: "none", img: null, url: "" };
     state.set(key, rec);
     if (!auto || missing[key] || typeof Image === "undefined") return rec;   // no pictures outside a browser (node tests)
@@ -219,6 +227,7 @@ const ASSETS = (() => {
       im.src = u;
     };
     tryExt(hi ? -1 : 0);
+    waits++;
     return rec;
   }
   const img = (key) => { if (!key) return null; const r = load(key); return r.st === "ok" ? r.img : null; };
@@ -227,10 +236,10 @@ const ASSETS = (() => {
   /* tests and the coordinator can hand pictures in directly */
   function provide(key, src) {
     const rec = { st: "loading", img: null, url: "" }; state.set(key, rec);
-    const im = new Image(); im.onload = () => { rec.st = "ok"; rec.img = im; rec.url = src; arrived(); }; im.onerror = () => { rec.st = "none"; }; im.src = src;
+    const im = new Image(); im.onload = () => { rec.st = "ok"; rec.img = im; rec.url = src; fullClear = true; arrived(); }; im.onerror = () => { rec.st = "none"; }; im.src = src;
   }
   const on = (f) => { subs.push(f); };
-  const enable = (v = true) => { auto = v; if (v) { for (const [k, r] of state) if (r.st === "none" && !missing[k]) state.delete(k); } };
+  const enable = (v = true) => { auto = v; fullClear = true; if (v) { for (const [k, r] of state) if (r.st === "none" && !missing[k]) state.delete(k); } };
 
   // ---- names
   const slug = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "");
@@ -326,5 +335,5 @@ const ASSETS = (() => {
 
   const loading = (i) => img(`bg-loading-${1 + (Math.abs(i | 0) % 4)}`);
   const status = () => [...state].map(([k, r]) => [k, r.st]);
-  return { FOE_ALIAS, HI, PAINTED, FOE_ROLES, NPC, img, url, state: stateOf, stateOf, provide, on, enable, placeKey, biomeKey, foeKey, cover, loading, status, slug, CSS_KEYS, get pending() { return pending; } };
+  return { FOE_ALIAS, HI, PAINTED, FOE_ROLES, NPC, img, url, state: stateOf, stateOf, provide, on, enable, placeKey, biomeKey, foeKey, cover, loading, status, slug, CSS_KEYS, get pending() { return pending; }, get waits() { return waits; } };
 })();

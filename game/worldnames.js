@@ -110,6 +110,27 @@ const WORLDNAMES = (() => {
     if (/[bcdfghjklłmnprstwzż]$/.test(h)) return "m";
     return null;
   }
+  /* [perfpass] English needs only the English table: buildEn() fills EN and CS exactly as build() does (cs rows still read
+     their Polish forms, those words are case-sensitive in both), without the Polish tables and the ~900 translator look-ups
+     behind them (seconds on a slow phone at start-up). build() (Polish, list(), maps()) fills the rest; adding twice is harmless. */
+  function buildEn() {
+    for (const d of DATA) {
+      let [kind, oldEn, newEn, oldPl, , , flags] = d;
+      flags = flags || "";
+      const oe = split(oldEn.replace(/\//g, "|")), ne = split(newEn.replace(/\//g, "|"));
+      oe.forEach((o, i) => {
+        const n = ne[i] || ne[0];
+        addPair(EN, o, n); if (flags.includes("cs")) CS.add(o);
+        if (/^the /i.test(o) && o.split(" ").length > 2) addPair(EN, o.slice(4), n.replace(/^the /i, ""));
+      });
+      if (flags.includes("cs")) {
+        if (!oldPl) oldPl = oldPolish(oldEn);
+        if (!oldPl && kind === "place" && HEAD[oldEn.split(" ")[0]]) oldPl = oldEn.split("/")[0];
+        if (kind === "place") oldPl = placeCases(oldPl);
+        for (const o of oldPl ? split(oldPl) : []) if (o) for (const x of o.split(",")) CS.add(x.trim());
+      }
+    }
+  }
   function build() {
     for (const d of DATA) {
       let [kind, oldEn, newEn, oldPl, newPl, note, flags] = d;
@@ -161,7 +182,7 @@ const WORLDNAMES = (() => {
      word is case-sensitive (Blades, Companions…); ALL CAPS map labels match too; whole words only (Unicode letters) */
   /* old Polish names that are also everyday words ("biel" = whiteness, "pogranicze" = borderland): only the
      capitalised form is a name, so "zdrapywać malunki do bieli" stays whiteness */
-  for (const w of ["Biel", "Bieli", "Bielą", "Pogranicze", "Pogranicza", "Pograniczu", "Pograniczem", "Lod", "Loda", "Lodowi", "Lodem", "Lodzie", "Lodu"]) CS.add(w);
+  for (const w of ["Pale", "Biel", "Bieli", "Bielą", "Pogranicze", "Pogranicza", "Pograniczu", "Pograniczem", "Lod", "Loda", "Lodowi", "Lodem", "Lodzie", "Lodu"]) CS.add(w);
   const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   function rx(keys) {
     const parts = [];
@@ -215,7 +236,7 @@ const WORLDNAMES = (() => {
   }
   /* ALL CAPS labels: index every key by its upper case too */
   function capsIndex(map) { const u = new Map(); for (const [k, v] of map) { const K = k.toUpperCase(); if (!map.has(K) && !u.has(K)) u.set(K, v.toUpperCase()); } return u; }
-  let ENU, PLU, PLENU, RX_EN, RX_PL, STEM_RX, ready = false;
+  let ENU, PLU, PLENU, RX_EN, RX_PL, STEM_RX, ready = false, readyEn = false;
   /* Polish endings on a foreign stem → the case slot of the new name (0-5 singular, 6-11 plural) or a derived word */
   const SUF = [["owie", 6], ["ów", 7], ["om", 8], ["ami", 10], ["ach", 11], ["owi", 2], ["iem", 4], ["em", 4], ["zie", 5], ["cie", 5], ["rze", 5], ["ie", 5],
     ["ą", 4], ["ę", 3], ["u", 1], ["a", 1], ["y", 6], ["i", 6], ["zy", 6], ["e", 5]];
@@ -223,8 +244,14 @@ const WORLDNAMES = (() => {
   const FEM = /^(ka|ki|ką|kę|ce|kom|kami)$/;                                   // Nord-ka (a woman)
   const PERS = /^(czyk|czyka|czycy|czyków|czykiem)$/;                          // Thalmor-czyk
   /* built on first use: by then every script (the Polish place cases, the translator) is loaded */
+  function initEn() {
+    if (ready || readyEn) return; readyEn = true;
+    buildEn();
+    ENU = capsIndex(EN);
+    RX_EN = rx([...EN.keys(), ...ENU.keys()]);
+  }
   function init() {
-    if (ready) return; ready = true;
+    if (ready) return; ready = true; readyEn = true;
     build();
     ENU = capsIndex(EN); PLU = capsIndex(PL); PLENU = capsIndex(PLEN);
     RX_EN = rx([...EN.keys(), ...ENU.keys()]);
@@ -316,8 +343,8 @@ const WORLDNAMES = (() => {
   }
   function rn0(text, lang) {
     if (typeof text !== "string" || text.length < 2) return text;
-    if (!ready) init();
     const L = lang || curLang();
+    if (!ready) { if (L === "pl") init(); else initEn(); }
     const key = L + "\u0001" + text;
     const hit = cache.get(key); if (hit !== undefined) return hit;
     let out = text;

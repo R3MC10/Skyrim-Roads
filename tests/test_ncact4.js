@@ -198,6 +198,10 @@ for (const [dlg, flag, base] of [["nc4_odalys", "nc4_open"], ["nc4_shepherd", "n
 // 6. Polish
 OK(I18N.PL["The Remembering"] === "Pamiętanie" || (I18N.tr && I18N.tr("The Remembering") === "Pamiętanie"), "act name in Polish");
 OK(I18N.PL["Kaelhurn's Assayer"] === "Probierz Kaelhurna", "boss name in Polish");
+// [qa4] a stage that finishes by itself (a test, no talk/go) never tells you to "come back" somewhere
+OK((NCQ.DEFS.nc_act4.stages || []).length > 5, "act 4 stages found");
+for (const st of NCQ.DEFS.nc_act4.stages) if (st.obj && st.obj.test && !st.obj.talk && !st.obj.go)
+  OK(!/come back|return to|go back/i.test(typeof st.text === "string" ? st.text : String(st.text)), "no 'come back' on a stage that ends by itself: " + st.title);
 G.isNight = isNight0;
 console.log("ncact4 ok (" + n + " checks)");
 `, c);

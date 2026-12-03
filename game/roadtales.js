@@ -8,16 +8,18 @@
      dozen never come back right away, and arcs happen once. An echo that's due comes first.
    - Legendary beasts tie into the hunting mod (huntmod.js: pale tracks, white beasts and their pelts); faction
      skirmishes use the new campaign's League and Accord (nc_factions.js reputation) or the old war's two sides.
-   - Party: the leader's screen is the party's (partyplay.js). For our tales the members' taps really count: when the
-     leader taps, the option with the most votes wins (the leader's tap is a vote; a tie goes to the leader's pick).
+   - Party: the leader's screen is the party's (partyplay.js). On the road the LEADER decides (CLAUDE.md standing rule):
+     members' taps are only a hint. The old majority vote is kept behind ROAD_VOTES (off) in case the owners want it back;
+     dungeon choices are still voted by everyone (partyvote.js).
      Gold found on the road is split evenly as before (ui.js).
    Perk: Wayfarer (Speechcraft): checks 5/10% easier, travellers you helped give 15/30% more when they come back.
    Everything a player reads comes in English and Polish ([en, pl] pairs in the data, W() here). */
 const ROADTALES = (() => {
   const PL = () => { try { return typeof I18N !== "undefined" && I18N.lang && I18N.lang() === "pl"; } catch { return false; } };
   const PAIRS = [];
-  const W = (en, pl) => { if (PAIRS.length < 300 && !PAIRS.some((p) => p[0] === en)) PAIRS.push([en, pl]); return PL() ? pl : en; };
-  const tr = (p) => (Array.isArray(p) ? (PL() ? p[1] : p[0]) : p == null ? "" : String(p));
+  const W = (en, pl) => { if (PAIRS.length < 300 && !PAIRS.some((p) => p[0] === en)) PAIRS.push([en, pl]); return PL() ? FIN(pl) : en; };
+  const FIN = (s) => { try { return typeof I18N !== "undefined" && I18N.fin ? I18N.fin(s) : s; } catch (e) { return s; } };   // [qatext4] woman-hero forms ({g:…|…}, -łeś → -łaś)
+  const tr = (p) => (Array.isArray(p) ? (PL() ? FIN(p[1]) : p[0]) : p == null ? "" : String(p));
   const now = () => (typeof G !== "undefined" && G.now ? G.now() : Date.now() / 1000);
   const DAY = 24 * 3600 / ((typeof G !== "undefined" && G.GAME_SPEED) || 12);
   const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
@@ -121,8 +123,9 @@ const ROADTALES = (() => {
     try {
       if (!s?.flk || (typeof FEATLOCK !== "undefined" && FEATLOCK.showAll())) return false;
       s.flk.seen = s.flk.seen || {}; if (s.flk.seen.rtecho) return false; s.flk.seen.rtecho = 1;
-      if (typeof REWARDS !== "undefined" && REWARDS.push) REWARDS.push({ kind: "unlock", key: "fl:rtecho", kicker: W("New", "Nowość"), title: W("The road remembers", "Droga pamięta"),
-        line: W("What you choose on the road can come back: people you helped (or crossed) may turn up again days later.", "To, co wybierasz na drodze, może wrócić: ludzie, którym pomogłeś (albo podpadłeś), mogą pojawić się znowu po kilku dniach.") });
+      const c = { kind: "unlock", key: "fl:rtecho", kicker: W("New", "Nowość"), title: W("The road remembers", "Droga pamięta"),
+        line: W("What you choose on the road can come back: people you helped (or crossed) may turn up again days later.", "To, co wybierasz na drodze, może wrócić: ludzie, którym pomogłeś (albo podpadłeś), mogą pojawić się znowu po kilku dniach.") };
+      if (typeof FEATLOCK !== "undefined" && FEATLOCK.card) FEATLOCK.card(s, c); else if (typeof REWARDS !== "undefined" && REWARDS.push) REWARDS.push(c);   // [qa4] one card at a time
       return true;
     } catch { return false; }
   }
@@ -284,7 +287,9 @@ const ROADTALES = (() => {
     if (!best.length) return leaderKey;
     return best.includes(leaderKey) ? leaderKey : best[0];
   }
+  const ROAD_VOTES = false;   // [qa4] CLAUDE.md: "on the road the leader decides" — flip to true for majority votes on road tales
   function voted(s, party, key) {
+    if (!ROAD_VOTES) return key;
     const e = s?.trip?.event;
     if (!isOurs(e) || !party?.halt || party.leader !== s.id || party.halt.picked) return key;
     const keys = choices(e, s).map((o) => o[0]);

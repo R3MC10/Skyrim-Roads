@@ -20,7 +20,7 @@ CLEAR = """()=>{let n=0; for (const sel of ['[data-sc=skip]','.mh-hint .btn:not(
   document.querySelectorAll('#modal').forEach(m=>m.remove()); return n}"""
 # move the game clock to an hour (the light and the districts read G.clock(G.now()))
 SETH = """(h)=>{ if(!window.__t0){ window.__t0=G.now(); window.__n0=G.now; } const c=G.clock(window.__t0).hour; const t=window.__t0+(((h-c)%24)+24)%24*300; G.now=()=>t; window.__ui.refresh&&window.__ui.refresh(); return G.clock(G.now()).hour }"""
-LIGHT = """()=>{const d=document.querySelector('#locs .dl'); if(!d) return null; const cs=getComputedStyle(d); const gl=d.querySelector('.dl-glow'), gr=d.querySelector('.dl-grade');
+LIGHT = """()=>{const d=document.querySelector('#locs .dnl'); if(!d) return null; const cs=getComputedStyle(d); const gl=d.querySelector('.dl-glow'), gr=d.querySelector('.dl-grade');
   return {lights:+cs.getPropertyValue('--dl-lights'), fire:+cs.getPropertyValue('--dl-fire'), mul:getComputedStyle(d.querySelector('.dl-grade.on')).backgroundColor, cw:gl.width, ch:gl.height, trans:getComputedStyle(gl).transitionDuration,
     on:document.querySelector('#locs').classList.contains('dl-on'), stat:DAYLIGHT.stat}}"""
 
@@ -101,7 +101,7 @@ async def run(b, w, h):
     # This machine is shared and busy, so timings are noise: count how often the page has to repaint instead
     # (compositor-only fades and flicker add none), and time the work the light does itself.
     async def hide(on):
-        await pg.evaluate("(c)=>{let e=document.getElementById('wmx'); if(!e){e=document.createElement('style'); e.id='wmx'; document.head.appendChild(e);} e.textContent=c}", ".dl{display:none!important}" if on else "")
+        await pg.evaluate("(c)=>{let e=document.getElementById('wmx'); if(!e){e=document.createElement('style'); e.id='wmx'; document.head.appendChild(e);} e.textContent=c}", ".dnl{display:none!important}" if on else "")
         await pg.wait_for_timeout(400)
     med = lambda a: sorted(a)[len(a) // 2]
     p_on, p_off = [], []

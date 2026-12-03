@@ -17,7 +17,8 @@
    Tests: tests/test_world_mod.js. */
 const TDIST = (() => {
   const PL = () => { try { return typeof I18N !== "undefined" && I18N.lang && I18N.lang() === "pl"; } catch (e) { return false; } };
-  const L = (b) => (b && typeof b === "object" ? (PL() && b.pl ? b.pl : b.en) : b || "");
+  const FIN = (s) => { try { return typeof I18N !== "undefined" && I18N.fin ? I18N.fin(s) : s; } catch (e) { return s; } };   // [qatext4] woman-hero forms ({g:…|…}, -łeś → -łaś)
+  const L = (b) => (b && typeof b === "object" ? (PL() && b.pl ? FIN(b.pl) : b.en) : b || "");
   const fill = (s, v) => String(s).replace(/\{(\w+)\}/g, (m, k) => (v && v[k] != null ? v[k] : m));
   const esc0 = (x) => String(x ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const safe = (fn, d) => { try { return fn(); } catch (e) { return d; } };
@@ -43,7 +44,7 @@ const TDIST = (() => {
     task: ["Task", "Zadanie"], take: ["Take it", "Przyjmij"], handIn: ["Hand in", "Oddaj"], taken: ["In your Journal", "W twoim dzienniku"],
     have: ["You have {h} of {n}", "Masz {h} z {n}"], reached: ["Been there. Come back here.", "Byłeś tam. Wróć tutaj."], goThere: ["Go to: {p}", "Idź do: {p}"],
     reward: ["Reward: {g} gold", "Nagroda: {g} złota"], noTask: ["Nothing more for you today. Come back tomorrow.", "Na dziś nic więcej. Wróć jutro."],
-    away: ["{n} has gone home for the night. Back at {h}.", "{n} poszedł do domu na noc. Wraca o {h}."],
+    away: ["{n} has gone home for the night. Back at {h}.", "{n}: już w domu, na noc. Wraca o {h}."],
     rumour: ["Rumour", "Plotka"], mark: ["Mark it on the map", "Zaznacz na mapie"], marked: ["Marked on your map: {p}.", "Zaznaczono na mapie: {p}."],
     lead: ["Folk talk about {p}, not far from here. Nobody you know has been there.", "Ludzie gadają o miejscu: {p}, niedaleko stąd. Nikt znajomy tam nie był."],
     event: ["Today", "Dziś"], tonight: ["Tonight", "Dziś w nocy"], doneToday: ["Done for today. Something new tomorrow.", "Na dziś koniec. Jutro coś nowego."],
@@ -56,8 +57,9 @@ const TDIST = (() => {
     giverAt: ["{n}, {d}", "{n}, {d}"], dtask: ["District task", "Zadanie w dzielnicy"],
     newK: ["New", "Nowość"], newMany: ["{n} new districts", "Nowe dzielnice: {n}"],
     newLine: ["{d} in {t} is open to you now: someone there needs a hand, and folk talk.", "{d} ({t}) stoi teraz dla ciebie otworem: ktoś tam potrzebuje pomocy, a ludzie gadają."],
+    newWhere: ["Find them in the Area tab under Districts.", "Znajdziesz je w zakładce Okolica, w części Dzielnice."],
   };
-  const tx = (k, v) => { const p = TX[k]; return p ? fill(PL() ? p[1] : p[0], v) : k; };
+  const tx = (k, v) => { const p = TX[k]; return p ? fill(PL() ? FIN(p[1]) : p[0], v) : k; };
   const hh = (h) => String(((h % 24) + 24) % 24).padStart(2, "0") + ":00";
 
   // ------------------------------------------------------------ kinds of district: hours, shops that stand there, rumours, events, tasks
@@ -91,7 +93,7 @@ const TDIST = (() => {
         { type: "bring", item: "ing_blue_flower", n: 3, t: { en: "Mountain flowers for the altar", pl: "Górskie kwiaty na ołtarz" } }] },
     guild: { icon: "", hours: [8, 23], links: ["train", "hire", "arena", "pit"], crowd: 0.6, night: 0.45, sea: false,
       rumour: [{ en: "The yard master is looking for someone who doesn't flinch.", pl: "Mistrz placu szuka kogoś, kto się nie wzdryga." },
-        { en: "Two shield-sisters came back from the hills with half a shield and no story.", pl: "Dwie siostry tarczy wróciły ze wzgórz z połową tarczy i bez opowieści." }],
+        { en: "Two shield-sisters came back from the hills with half a shield and no story.", pl: "Dwie towarzyszki broni wróciły ze wzgórz z połową tarczy i bez opowieści." }],
       ev: { day: { t: { en: "Spar in the yard", pl: "Sparing na placu" }, x: { en: "You hold your own. The onlookers throw a few coins.", pl: "Dajesz radę. Gapie rzucają kilka monet." }, give: [], gold: 12 },
         night: { t: { en: "Join the drinking songs", pl: "Dołącz do pieśni przy kuflu" }, x: { en: "Loud, off-key, and someone buys you a bottle.", pl: "Głośno, fałszywie, a ktoś stawia ci butelkę." }, give: [["potion_stamina", 1]], gold: 0 } },
       tasks: [{ type: "visit", to: "dungeon", t: { en: "Scout a dark place", pl: "Zbadaj mroczne miejsce" } },
@@ -140,7 +142,7 @@ const TDIST = (() => {
       rumour: [{ en: "The gravekeeper counts the stones every morning. Lately the count is one short.", pl: "Grabarz co rano liczy kamienie. Ostatnio jednego brakuje." },
         { en: "Lights between the graves at midnight. Not lanterns.", pl: "Światła między grobami o północy. To nie latarnie." }],
       ev: { day: { t: { en: "Tidy the old graves", pl: "Uporządkuj stare groby" }, x: { en: "Moss and quiet. The gravekeeper pays a little.", pl: "Mech i cisza. Grabarz trochę płaci." }, give: [], gold: 7 },
-        night: { t: { en: "Keep watch with the gravekeeper", pl: "Czuwaj z grabarzem" }, x: { en: "Nothing comes. He gives you what he dug up last week.", pl: "Nic nie przychodzi. Daje ci to, co wykopał w zeszłym tygodniu." }, give: [["ing_bone_meal", 1]], gold: 8 } },
+        night: { t: { en: "Keep watch with the gravekeeper", pl: "Czuwaj z grabarzem" }, x: { en: "Nothing comes. He gives you what he dug up last week.", pl: "Nic się nie zjawia. Daje ci to, co wykopał w zeszłym tygodniu." }, give: [["ing_bone_meal", 1]], gold: 8 } },
       tasks: [{ type: "bring", item: "ing_bone_meal", n: 2, t: { en: "Bone meal for the grave-salt", pl: "Mączka kostna do soli grobowej" } },
         { type: "visit", to: "dungeon", t: { en: "Lay a restless barrow to sleep", pl: "Uśpij niespokojny kurhan" } }] },
     smithy: { icon: "", hours: [7, 20], links: ["blacksmith", "forge"], crowd: 0.45, night: 0.05, sea: false,
@@ -155,6 +157,13 @@ const TDIST = (() => {
   // ------------------------------------------------------------ the districts of each town (our own names and people)
   /* [kind, name, person [name, race, sex, art role, title], what it's like by day, by night, focus [x%, y%] on the town's painting] */
   const P = (name, race, sex, role, title) => ({ name, race, sex, role, title });
+  /* [qatext4] a title in front of a name is Polish on the Polish screen (the name itself stays: it's the portrait's seed) */
+  const NPL = { "Sister Ylva": "Siostra Ylva", "Lady Aurelie Venn": "Lady Aurelie Venn", "Pell the Lute": "Pell Lutnista", "Brother Orric": "Brat Orric",
+    "Old Hrefna": "Stara Hrefna", "Thane Ivar Coldhand": "Tan Ivar Coldhand", "Mother Sanna": "Matka Sanna", "Priestess Aldra": "Kapłanka Aldra",
+    "Lord Casrin Aubry": "Lord Casrin Aubry", "Old Gisli": "Stary Gisli", "Brother Ennick": "Brat Ennick", "Gravekeeper Orm": "Grabarz Orm",
+    "Steward Arnlief": "Zarządczyni Arnlief", "Old Sefa": "Stara Sefa", "Housecarl Svarta": "Przyboczna Svarta", "Master Ilvaine": "Mistrzyni Ilvaine",
+    "Rolf the Scavenger": "Rolf Szperacz", "Steward Gerdir": "Zarządca Gerdir" };
+  const NN = (d) => (PL() && NPL[d.npc.name]) || d.npc.name;
   const TOWNS_D = {
     Whiterun: [
       ["market", { en: "Market square", pl: "Rynek" }, P("Hallvor Penny-Wise", "nord", "f", "merchant", { en: "Market warden", pl: "Strażniczka targu" }),
@@ -183,7 +192,7 @@ const TDIST = (() => {
       ["noble", { en: "Palace quarter", pl: "Dzielnica pałacowa" }, P("Lady Aurelie Venn", "breton", "f", "noble", { en: "Lady of the court", pl: "Dama dworu" }),
         { en: "White stone, blue banners, and courtiers pretending not to stare.", pl: "Biały kamień, niebieskie chorągwie i dworzanie udający, że się nie gapią." },
         { en: "The palace glows on its rock. A feast, by the sound of it.", pl: "Pałac świeci na skale. Uczta, sądząc po odgłosach." }, [70, 25]],
-      ["guild", { en: "Bards' hall", pl: "Sala Bardów" }, P("Pell the Lute", "imperial", "m", "runner", { en: "Teacher of songs", pl: "Nauczyciel pieśni" }),
+      ["guild", { en: "Hall of Voices", pl: "Sala Głosów" }, P("Pell the Lute", "imperial", "m", "runner", { en: "Teacher of songs", pl: "Nauczyciel pieśni" }),
         { en: "Students practising drums, lutes and long speeches on the stairs.", pl: "Uczniowie ćwiczą na bębnach, lutniach i w długich przemowach na schodach." },
         { en: "Someone is still playing. Badly, but with feeling.", pl: "Ktoś wciąż gra. Kiepsko, ale z uczuciem." }, [25, 60]],
       ["temple", { en: "High temple", pl: "Wysoka świątynia" }, P("Brother Orric", "nord", "m", "monk", { en: "Keeper of the altars", pl: "Opiekun ołtarzy" }),
@@ -198,7 +207,7 @@ const TDIST = (() => {
         { en: "Icebreakers, cranes and Argonian dockhands who never seem cold.", pl: "Lodołamacze, dźwigi i dokerzy, którym chyba nigdy nie jest zimno." },
         { en: "Lanterns along the quay, and ice groaning under the hulls.", pl: "Latarnie wzdłuż nabrzeża i lód jęczący pod kadłubami." }, [80, 60]],
       ["alley", { en: "Ash quarter", pl: "Dzielnica Popiołu" }, P("Dravis Ulen", "dunmer", "m", "thief", { en: "Speaks for the quarter", pl: "Mówi w imieniu dzielnicy" }),
-        { en: "Crowded houses where the dark elves live. Shutters stay closed by day.", pl: "Ciasne domy, w których mieszkają mroczne elfy. Za dnia okiennice zamknięte." },
+        { en: "Crowded houses where the Cindran live. Shutters stay closed by day.", pl: "Ciasne domy, w których mieszkają Cindranie. Za dnia okiennice zamknięte." },
         { en: "Music, spiced smoke and a lot of people who don't like the guard.", pl: "Muzyka, korzenny dym i mnóstwo ludzi, którzy nie lubią straży." }, [30, 40]],
       ["temple", { en: "Hall of the dead", pl: "Sala Umarłych" }, P("Old Hrefna", "nord", "f", "monk", { en: "Keeper of the dead", pl: "Strażniczka zmarłych" }),
         { en: "Cold stone, old names, and a keeper who speaks softly.", pl: "Zimny kamień, stare imiona i strażniczka, która mówi cicho." },
@@ -256,7 +265,7 @@ const TDIST = (() => {
         { en: "A fire on the watchtower and a priest awake beside it.", pl: "Ogień na wieży strażniczej i czuwający przy nim kapłan." }, [90, 40]],
     ],
     Falkreath: [
-      ["market", { en: "Village square", pl: "Plac" }, P("Maren Pinecone", "nord", "f", "merchant", { en: "Pedlar", pl: "Domokrążczyni" }),
+      ["market", { en: "Village square", pl: "Plac" }, P("Maren Pinecone", "nord", "f", "merchant", { en: "Pedlar", pl: "Handlarka obnośna" }),
         { en: "A muddy square among the pines, a well and a gossip at every corner.", pl: "Błotnisty plac wśród sosen, studnia i plotkara na każdym rogu." },
         { en: "Rain on the square and a lantern over the well.", pl: "Deszcz na placu i latarnia nad studnią." }, [55, 55]],
       ["graveyard", { en: "The great graveyard", pl: "Wielki cmentarz" }, P("Gravekeeper Orm", "nord", "m", "farmer", { en: "Gravekeeper", pl: "Grabarz" }),
@@ -355,9 +364,10 @@ const TDIST = (() => {
     if (!fresh.length) return [];
     m.seen = [...m.seen, ...fresh];
     const shown = fresh.filter((id) => (S.discovered || []).includes(BY_ID[id].town));
-    if (shown.length && typeof REWARDS !== "undefined" && REWARDS.push) safe(() => REWARDS.push({ kind: "unlock", key: "td:new:" + shown.join("+"), kicker: tx("newK"),
+    const push = (c) => (typeof FEATLOCK !== "undefined" && FEATLOCK.card ? FEATLOCK.card(S, c) : REWARDS.push(c));   // [qa4] waits in the pacing queue
+    if (shown.length && typeof REWARDS !== "undefined" && REWARDS.push) safe(() => push({ kind: "unlock", key: "td:new:" + shown.join("+"), kicker: tx("newK"),
       title: shown.length === 1 ? `${L(BY_ID[shown[0]].name)} · ${PN(BY_ID[shown[0]].town)}` : tx("newMany", { n: shown.length }),
-      line: shown.length === 1 ? tx("newLine", { d: L(BY_ID[shown[0]].name), t: PN(BY_ID[shown[0]].town) }) : shown.map((id) => `${L(BY_ID[id].name)} (${PN(BY_ID[id].town)})`).join(", ") }), null);
+      line: shown.length === 1 ? tx("newLine", { d: L(BY_ID[shown[0]].name), t: PN(BY_ID[shown[0]].town) }) : shown.map((id) => `${L(BY_ID[id].name)} (${PN(BY_ID[id].town)})`).join(", ") + ". " + tx("newWhere") }), null);   // [qa4] the card says where to look
     return fresh;
   }
 
@@ -446,9 +456,9 @@ const TDIST = (() => {
   }
   const taskTitle = (t) => L(t.t);
   function objective(d, t, S) {
-    if (t.type === "bring") return fill(L({ en: "Bring {n} {i} to {who} ({d}, {town}).", pl: "Przynieś {n}× {i}. Odbiorca: {who} ({d}, {town})." }), { n: t.n, i: itemName(t.item), who: d.npc.name, d: L(d.name), town: PN(d.town) });
-    if (!t.reached) return fill(L({ en: "Go to {p}, have a look around, then come back to {who} in {town}.", pl: "Idź do miejsca: {p}, rozejrzyj się i wróć do: {who} ({town})." }), { p: PN(t.to), who: d.npc.name, town: PN(d.town) });
-    return fill(L({ en: "You've been to {p}. Tell {who} in {town} what you saw.", pl: "Byłeś w miejscu: {p}. Opowiedz, co widziałeś. Odbiorca: {who} ({town})." }), { p: PN(t.to), who: d.npc.name, town: PN(d.town) });
+    if (t.type === "bring") return fill(L({ en: "Bring {n} {i} to {who} ({d}, {town}).", pl: "Przynieś {n}× {i}. Odbiorca: {who} ({d}, {town})." }), { n: t.n, i: itemName(t.item), who: NN(d), d: L(d.name), town: PN(d.town) });
+    if (!t.reached) return fill(L({ en: "Go to {p}, have a look around, then come back to {who} in {town}.", pl: "Idź tam: {p}. Rozejrzyj się i wróć z wieściami. Czeka: {who} ({town})." }), { p: PN(t.to), who: NN(d), town: PN(d.town) });
+    return fill(L({ en: "You've been to {p}. Tell {who} in {town} what you saw.", pl: "Byłeś tam: {p}. Wróć i opowiedz, co widziałeś. Czeka: {who} ({town})." }), { p: PN(t.to), who: NN(d), town: PN(d.town) });
   }
   const MAX_TASKS = 3;
   const maxTasks = (S) => MAX_TASKS + Math.round(pfx(S, "tdslots"));   // Town Regular (Speechcraft): +2
@@ -457,7 +467,7 @@ const TDIST = (() => {
     if (!S.location || S.location !== d.town || S.trip) return { err: tx("notHere") };
     if (!unlocked(S, id)) return { err: tx("noTask") };
     if (safe(() => TOWNS.wanted(S), false)) return { err: tx("wanted") };
-    if (!openAt(d.hours, hourNow())) return { err: tx("away", { n: d.npc.name, h: hh(d.hours[0]) }) };
+    if (!openAt(d.hours, hourNow())) return { err: tx("away", { n: NN(d), h: hh(d.hours[0]) }) };
     const m = st(S);
     if (m.t[id]) return { err: tx("taken") };
     if (Object.keys(m.t).length >= maxTasks(S)) return { err: tx("full", { n: maxTasks(S) }) };
@@ -469,7 +479,7 @@ const TDIST = (() => {
     const d = BY_ID[id], m = st(S), t = m.t[id];
     if (!d || !t) return { err: "?" };
     if (!S.location || S.location !== d.town || S.trip) return { err: tx("notHere") };
-    if (!openAt(d.hours, hourNow())) return { err: tx("away", { n: d.npc.name, h: hh(d.hours[0]) }) };
+    if (!openAt(d.hours, hourNow())) return { err: tx("away", { n: NN(d), h: hh(d.hours[0]) }) };
     const r = progress(S, d, t);
     if (!r.ready) return { err: t.type === "bring" ? tx("noItems", { h: r.have, n: t.n, i: itemName(t.item) }) : tx("notYet", { p: PN(t.to) }) };
     if (t.type === "bring") {
@@ -478,10 +488,10 @@ const TDIST = (() => {
     }
     S.gold += t.gold;
     delete m.t[id]; m.n[id] = (m.n[id] || 0) + 1; m.cd[id] = now() + DAY / 2;   // the next one after half a day
-    (S.taskLog = S.taskLog || []).unshift({ key: "td:" + id, title: L(KINDS[d.kind].tasks[t.k % KINDS[d.kind].tasks.length].t), giver: d.npc.name, at: now(), how: "done" });
+    (S.taskLog = S.taskLog || []).unshift({ key: "td:" + id, title: L(KINDS[d.kind].tasks[t.k % KINDS[d.kind].tasks.length].t), giver: NN(d), at: now(), how: "done" });
     if (S.taskLog.length > 40) S.taskLog.length = 40;
-    safe(() => G.note(S, ` ${tx("thanks", { n: d.npc.name, g: t.gold })}`), null);
-    return { ok: true, msg: tx("thanks", { n: d.npc.name, g: t.gold }) };
+    safe(() => G.note(S, ` ${tx("thanks", { n: NN(d), g: t.gold })}`), null);
+    return { ok: true, msg: tx("thanks", { n: NN(d), g: t.gold }) };
   }
   function abandon(S, id) { const m = st(S); if (!m.t[id]) return null; delete m.t[id]; return L({ en: "Task dropped.", pl: "Porzucono zadanie." }); }
   /* walking into the place you were sent to counts (checked whenever the Journal or the tick asks) */
@@ -498,7 +508,7 @@ const TDIST = (() => {
       const d = BY_ID[id], r = progress(S, d, t), atGiver = S.location === d.town && !S.trip;
       const spec = KINDS[d.kind].tasks[t.k % KINDS[d.kind].tasks.length];
       return {
-        key: "td:" + id, title: L(spec.t), giver: tx("giverAt", { n: d.npc.name, d: L(d.name) }), giverPic: (sz) => portrait(d, sz), from: d.town,
+        key: "td:" + id, title: L(spec.t), giver: tx("giverAt", { n: NN(d), d: L(d.name) }), giverPic: (sz) => portrait(d, sz), from: d.town,
         objective: objective(d, t, S), text: L(d.day), cat: tx("dtask"),
         prog: t.type === "bring" ? { have: r.have, need: r.need } : null,
         reward: tx("reward", { g: t.gold }), place: t.type === "visit" && !t.reached ? t.to : d.town, tab: "active",
@@ -574,7 +584,7 @@ const TDIST = (() => {
     // the person and their task
     let who;
     const t = m.t[id];
-    if (!open) who = `<div class="td-who td-away">${portrait(d, 56)}<div class="t"><b>${esc(d.npc.name)}</b><small>${esc(L(d.npc.title))}</small><span>${esc(tx("away", { n: d.npc.name, h: hh(d.hours[0]) }))}</span></div></div>`;
+    if (!open) who = `<div class="td-who td-away">${portrait(d, 56)}<div class="t"><b>${esc(NN(d))}</b><small>${esc(L(d.npc.title))}</small><span>${esc(tx("away", { n: NN(d), h: hh(d.hours[0]) }))}</span></div></div>`;
     else {
       let row;
       if (t) {
@@ -588,7 +598,7 @@ const TDIST = (() => {
           <button class="btn sm pri" data-act="tdist" data-op="take" data-id="${esc(id)}" ${wanted ? "disabled" : ""}>${esc(tx("take"))}</button></div>`
           : `<div class="td-task"><span>${esc(tx("noTask"))}</span></div>`;
       }
-      who = `<div class="td-who">${portrait(d, 56)}<div class="t"><b>${esc(d.npc.name)}</b><small>${esc(L(d.npc.title))}</small></div></div>${wanted ? `<p class="sub danger-high">${esc(tx("wanted"))}</p>` : row}`;
+      who = `<div class="td-who">${portrait(d, 56)}<div class="t"><b>${esc(NN(d))}</b><small>${esc(L(d.npc.title))}</small></div></div>${wanted ? `<p class="sub danger-high">${esc(tx("wanted"))}</p>` : row}`;
     }
     // what folk say
     const ru = rumour(S, d, h);
