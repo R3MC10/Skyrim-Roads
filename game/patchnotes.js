@@ -10,6 +10,17 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
+    { id: "b465-dungeonsmod", build: 465, date: "4 Dec 2026", title: "Dungeons that change, and a lot more happening on the road", items: [
+      "Ordinary dungeons now change between visits: a new map each time, with forks, dead ends and hazards on some passages. The room card warns you before you pick a way.",
+      "Who lives there changes too: bandits move in, beasts take over, the dead rise, a cult or vampires settle in. It depends on the region, your level, the night and what's going on in the hold.",
+      "Later on, dungeons get twists: flooded, collapsed, cursed (find the hidden shrine to lift it) or pitch dark (bring a torch, general stores sell them, or cast Candlelight). Look for secret doors with vaults and puzzles, and gates that open a shortcut back: leave and come back within two days to start from there.",
+      "Masters come in fiercer kinds (scarred, frenzied, ancient...) with a purse of their own. A cleared dungeon fills up again after a few days, never with the same crowd and twist.",
+      "Story dungeons and places a quest sends you to stay as they are.",
+      "Over 70 new things can happen on the road: travellers who come back days later (a tinker, a runaway apprentice, a pilgrim, a gambler, a grey knight...), ambushes you can read if you look closely, merchants in trouble, strange lights, storms, fog and floods, legendary beasts and white beasts to hunt, and fights between soldiers at crossroads. What you choose can come back to you.",
+      "In a party, the votes really count on these road tales: the choice with the most votes wins, a tie goes to the leader.",
+      "New perks: Delver's Luck (Lockpicking), Lamplighter (Alteration) and Wayfarer (Speechcraft). Trap Sense also helps against hazards and finds secret doors.",
+      "New heroes meet all this bit by bit: plain dungeons and simple road events first, the rest as you level up.",
+    ] },
     { id: "b464-worldmod", build: 464, date: "4 Dec 2026", title: "Livelier towns: districts, people with jobs, and real nights", items: [
       "Every hold city and the bigger towns now have districts to walk into: market squares, docks, temples, guild yards, back alleys, noble quarters, mines, mills and the big graveyard. Tap one on the town picture, or find them under Districts in the list. New heroes start with two in each town; more open as you level up (4, 8, 12) and as you help the folk of that town.",
       "Each district has someone who needs a hand (the task goes straight into your Journal and can be tracked), a rumour that changes from day to night and sometimes marks a place on your map, and a small thing to do once a day, with a different one at night.",
