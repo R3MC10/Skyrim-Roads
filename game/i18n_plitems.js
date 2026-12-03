@@ -85,6 +85,7 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
   N("better odds against dungeon traps for {n} in-game hours.", "większe szanse z pułapkami w podziemiach przez " + inGame("n") + ".");
   N("breathe underwater; cold water won't chill you (+warmth for {n} in-game hours).", "oddychasz pod wodą; zimna woda cię nie wychładza (+ciepło przez " + inGame("n") + ").");
   N("pull things to you: +{n} carry weight for {n2} in-game hours.", "przyciągasz rzeczy do siebie: +{n} udźwigu przez " + inGame("n2") + ".");
+  N("return to your Waystone from anywhere (every {n} in-game hours).", "wracasz do swojego Kamienia drogi z dowolnego miejsca (co {n~" + HOURS + "} w grze).");
   N("return to your Mark from anywhere (every {n} in-game hours).", "wracasz do swojego Znaku z dowolnego miejsca (co {n~" + HOURS + "} w grze).");
   N("sense the undead around you: +{n}% to stay hidden and better odds against traps for {n2} in-game hours.", "wyczuwasz nieumarłych wokół: +{n}% do pozostania w ukryciu i większe szanse z pułapkami przez " + inGame("n2") + ".");
   N("up to {n} iron ore → silver, or silver ore → gold.", "do {n} sztuk rudy żelaza → srebro albo rudy srebra → złoto.");
@@ -236,4 +237,5 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     const head = who ? `Karawana, którą prowadzi ${who[1]},` : tr(m[2]);
     return `${m[1] || ""}${head} ${m[3] === "is in town" ? "jest w mieście" : "właśnie wyjechała"}: ${list} są tańsze.`;
   }]);
+  N("Recipe: {x}", "Przepis: {x}");   // forge recipes whose page has no line of its own ("Recipe: Dragon Smithing")
 })();
