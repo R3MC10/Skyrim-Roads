@@ -146,7 +146,7 @@ const I18N_SWEEP2 = (() => {
     // road events and toasts
     [/^Defeated (?:the )?(.+?)(?: \(\+(\d+) gold\))?$/, (m) => `Pokonano: ${cap(T(cap(m[1])))}${m[2] ? ` (+${m[2]} złota)` : ""}`],
     [/^Pay \((\d+) gold\)$/, (m) => `Zapłać (${m[1]} złota)`], [/^On the road · (.+)$/, (m) => `W drodze · ${m[1].split(" · ").map(T).join(" · ")}`],
-    [/^Discovered: ([^·]+?)(?: and (\d+) more)?$/, (m) => `Odkryto: ${m[1]}${m[2] ? ` i ${m[2]} innych` : ""}`], [/^(\d+)\/(\d+) places$/, (m) => `miejsca: ${m[1]}/${m[2]}`],
+    [/^Discovered: ([^·]+?)(?: and (\d+) more)?$/, (m) => `Odkryto: ${m[1].split(", ").map((x) => { try { return (typeof I18N !== "undefined" && I18N.tr(x.trim())) || x; } catch (e) { return x; } }).join(", ")}${m[2] ? ` i jeszcze ${m[2]}` : ""}`], [/^(\d+)\/(\d+) places$/, (m) => `miejsca: ${m[1]}/${m[2]}`],
     // the fight log
     [/^Fight log \((\d+) turns?\)$/, (m) => `Przebieg walki (tury: ${m[1]})`], [/^\(you (\d+) · foe (\d+)\)$/, (m) => `(ty ${m[1]} · wróg ${m[2]})`],
     [/^the (.+) burns for (\d+)$/, (m) => `${cap(T(cap(m[1])))} płonie: ${m[2]}`], [/^sets it burning: (\d+)$/, (m) => `podpala: ${m[1]}`], [/^sets it burning$/, () => "podpala"],

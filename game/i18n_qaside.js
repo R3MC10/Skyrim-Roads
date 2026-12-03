@@ -116,7 +116,7 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
   I18N_EXTRA.pat.push(
     [/^(\d+ h \d+ min|\d+ min) left$/, (m) => `zostało ${m[1]}`],
     [/^Your bounty in (.+)$/, (m) => `Twoja nagroda za głowę w: ${m[1]}`],
-    [/^(.+) · reward (\d+) gold \+ (\d+) (.+?)( · most: .+)?$/, (m) => `${T(m[1])} · nagroda ${m[2]} złota + ${m[3]} ${m[4]}${m[5] ? m[5].replace(" · most: ", " · najwięcej: ") : ""}`],
+    [/^(.+) · reward (\d+) gold \+ (\d+) (.+?)( · most: .+)?$/, (m) => `${T(m[1])} · nagroda ${m[2]} złota + ${m[3]} ${T(m[4])}${m[5] ? m[5].replace(" · most: ", " · najwięcej: ") : ""}`],
     [/^(.+) · (\d+) (?:health|zdrowia) · hits for ~(\d+)$/, (m) => `${T(m[1])} · ${m[2]} zdrowia · trafia za ~${m[3]}`],
     [/^([\d,]+)(?: of ([\d,]+))? given by (\d+) players? · you gave ([\d,]+)(?: \((\d+) earns the title Hall Builder\))?$/, (m) => `${m[1]}${m[2] ? ` z ${m[2]}` : ""} od graczy: ${m[3]} · twój wkład: ${m[4]}${m[5] ? ` (${m[5]} daje tytuł Budowniczy Hali)` : ""}`],
     [/^Make weapons, armor and jewellery from ingots, leather and gems\. Better metals need Smithing perks\. Smithing (\d+)\.$/, (m) => `Wykuwaj broń, pancerze i biżuterię ze sztabek, skóry i klejnotów. Lepsze metale wymagają atutów Kowalstwa. Kowalstwo ${m[1]}.`],

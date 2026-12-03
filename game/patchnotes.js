@@ -10,6 +10,13 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
+    { id: "b441-plfinal", build: 441, date: "3 Dec 2026", title: "Polish: everything translated", items: [
+      "In Polish, the title screen now reads Drogi Północy.",
+      "Perks are called atuty everywhere in Polish, like in Skyrim.",
+      "Boss fights in the new story speak Polish: every phase line and every helper that joins in.",
+      "Travel messages, the quest reminder when you arrive, demon gate news and item comparisons are no longer half in English.",
+      "The land's new name now bends properly in Polish: Synowie Skarnvaldu, cały Skarnvald.",
+    ] },
     { id: "b440-sounds", build: 440, date: "4 Dec 2026", title: "New sounds: ambience and effects", items: [
       "The world sounds alive: wind, blizzards, rain and thunder, rivers, the sea, waterfalls, birds by day and crickets and owls at night, frogs in the marsh.",
       "Towns murmur, inns clink with mugs by the fire, the forge rings, caves drip, the ice up north creaks, ash hisses in the Ashfold and demon gates hum.",

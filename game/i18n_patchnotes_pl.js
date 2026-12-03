@@ -7,6 +7,12 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b441-plfinal": ["Polski: wszystko przetłumaczone",
+      "Po polsku ekran tytułowy brzmi teraz Drogi Północy.",
+      "Perki po polsku nazywają się wszędzie atutami, tak jak w Skyrimie.",
+      "Walki z bossami w nowej opowieści mówią po polsku: każda faza i każdy, kto dołącza do walki.",
+      "Wiadomości z podróży, przypomnienie o zadaniu po przybyciu, wieści o wyrwach i porównania przedmiotów nie są już w połowie po angielsku.",
+      "Nowa nazwa krainy odmienia się teraz po polsku: Synowie Skarnvaldu, cały Skarnvald."],
     "b440-sounds": ["Nowe dźwięki: tło i efekty",
       "Świat brzmi żywo: wiatr, zamiecie, deszcz i grzmoty, rzeki, morze, wodospady, ptaki za dnia, a nocą świerszcze i sowy, żaby na mokradłach.",
       "Miasta gwarzą, w karczmach przy ogniu stukają kufle, kuźnia dzwoni, w jaskiniach kapie, lód na północy trzeszczy, w Popielisku syczy popiół, a demoniczne bramy buczą.",
