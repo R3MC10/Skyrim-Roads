@@ -192,7 +192,7 @@ const PERKKEYS = (() => {
       }).observe(side, { childList: true, subtree: true });
     };
     document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", watch) : watch();
-    setInterval(() => { const p = panel(); if (p && (!p.querySelector(".pkk-hint") || !p.querySelector(".pkk-f"))) paint(); }, 250);   // drawn while still hidden, or redrawn behind our back: catch up
+    setInterval(() => { if (document.hidden) return; const p = panel(); if (p && (!p.querySelector(".pkk-hint") || !p.querySelector(".pkk-f"))) paint(); }, 250);   // drawn while still hidden, or redrawn behind our back: catch up
   }
   return { get mode() { return mode; }, get star() { return star; }, get card() { return cardId; }, paint, HINT };
 })();

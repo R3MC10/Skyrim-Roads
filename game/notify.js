@@ -344,7 +344,7 @@ const NOTIFY = (() => {
   }
 
   if (DOM) {
-    const start = () => { setInterval(pump, 200); pump(); };
+    const start = () => { setInterval(() => { if (!document.hidden) pump(); }, 200); pump(); };   // [perfpass] paused while the app is in the background
     if (document.body) start(); else addEventListener("DOMContentLoaded", start);
     document.addEventListener("visibilitychange", () => { if (document.hidden) C.pause(Date.now()); else { C.resume(Date.now()); soon(); } });   // Esc / the back button close the history via ui.js back()
   }
