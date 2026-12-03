@@ -10,6 +10,15 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
+    { id: "b453-huntmod", build: 453, date: "4 Dec 2026", title: "Hunting: tracks, skinning, pelts and trophies", items: [
+      "Tracks: out in the wilds, fresh tracks turn up near you and show on your map as prints. The Area tab says what made them and where they lead: tap Follow and walk the trail to the animal. Deer and other game can be stalked and shot, wolves, bears and sabre cats fight. No tracks yet? Tap Look.",
+      "Now and then the tracks are pale: a white wolf or a white stag, mostly in the cold north. Their white pelt is worth a lot.",
+      "Skinning gives more now, and it depends on the animal: pelts and hides, meat, bones, fat, sinew, antlers and horns, sometimes a head for your wall. A clean heart shot and a practised hand give prime pelts (worth much more); a messy kill can tear them. You get better with every animal you skin.",
+      "Hunters' lodge in every town: a bounty board (cull wolves, bring pelts or meat, a rare white pelt) that shows in your Journal, a buyer who pays fair for pelts, bones, fat and sinew, and your trophy wall: hang heads, antlers, horns and tails for small bonuses.",
+      "At the forge (Furs & bone): fur hood, coat, mittens and boots, the warmest clothes you can wear, plus fur cloaks, bone arrows and bone meal. Prime pelts tan into twice the leather.",
+      "At the cooking pot: Hunter's Pemmican, Goat Crackling and a warming Bone Broth.",
+      "New perks: Field Dresser (Archery), Trail Reader (Sneak), Furrier (Mercantile) and Taxidermist (Smithing). Wood Elves skin better, Khajiit read tracks better at night, and Nords keep warmer in furs.",
+    ] },
     { id: "b452-qaplay", build: 452, date: "4 Dec 2026", title: "First hours smoother", items: [
       "Torvar patches you up at the gate: you leave the escape at full health instead of limping onto the first road.",
       "Krev, the first bandit chief, is a fair first boss again: no extra phases and helpers turning up mid-fight.",
