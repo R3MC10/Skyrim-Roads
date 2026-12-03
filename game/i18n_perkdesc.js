@@ -142,6 +142,7 @@ var PERKDESC_PL = {"One-handed weapons do 20% more damage per rank.":"Broń jedn
   "Once a fight, when you'd drop below 10% health you heal 100 instead.":"Raz na walkę, gdy miałbyś spaść poniżej 10% Zdrowia, zamiast tego leczysz 100.",
   "Dual-cast healing costs 15% less.":"Podwójnie rzucane leczenie kosztuje o 15% mniej.",
   "Blessings from shrines and stones last two days instead of one.":"Błogosławieństwa z kapliczek i kamieni trwają dwa dni zamiast jednego.",
+  "District folk know your face: their tasks pay 25% more, and you can hold 5 district tasks at once instead of 3.":"Ludzie z dzielnic znają twoją twarz: ich zadania płacą o 25% więcej, a naraz możesz mieć 5 zadań w dzielnicach zamiast 3.",
   "Turn, Circle and Bane spells work on undead 8 levels higher, and Guardian Circle also heals your allies.":"Czary Turn, Circle i Bane działają na nieumarłych o 8 poziomów wyższych, a Guardian Circle leczy też twoich sojuszników.",
   "Healing spells cast on others heal 50% more.":"Czary leczenia rzucone na innych leczą o 50% więcej.",
   "Wards you put on allies (Shelter, Guardian Spirit, Soul Shield) are 50% stronger.":"Osłony, które dajesz sojusznikom (Shelter, Guardian Spirit, Soul Shield), są o 50% silniejsze.",

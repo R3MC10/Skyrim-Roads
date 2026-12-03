@@ -280,6 +280,8 @@ const PFX = (() => {
     // ---------------------------------------------------------------- something at every place (placestuff.js)
     [ "Lockpicking", "wayfarers_nose", "Wayfarer's Nose", 1, [35], ["apprentice_locks"], "Hidden strongboxes at cabins, shacks and lodges hold 30% more gold and fill up again a day sooner. [OURS]", [["stash", 0.3, {}]]],
     [ "Restoration", "pilgrim", "Pilgrim", 1, [30], ["novice_restoration"], "Blessings from shrines and stones last two days instead of one. [OURS]", [["bless", 1, {}]]],
+    // ---------------------------------------------------------------- town districts (towndistricts.js, world mod)
+    [ "Speechcraft", "town_regular", "Town Regular", 1, [30], ["silver_tongue"], "District folk know your face: their tasks pay 25% more, and you can hold 5 district tasks at once instead of 3. [OURS]", [["tdgold", 0.25, {}], ["tdslots", 2, {}]]],
     // ---------------------------------------------------------------- dungeon mini-games (dungeongames.js): each game reads its key as "ease"
     [ "Acrobatics", "blade_dancer", "Blade Dancer", 1, [45], ["tumbler"], "Dashing past traps: the blades swing slower and block the way for less of each swing. [OURS]", [["dgdash", 0.3, {}]]],
     [ "Sneak", "trap_sense", "Trap Sense", 1, [35], ["stealth"], "Finding the trigger: the pressure plate glints more often, sits lower, and you get one more wrong guess. [OURS]", [["dgspot", 0.3, {}]]],

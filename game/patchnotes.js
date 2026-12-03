@@ -17,6 +17,7 @@ const PATCHNOTES = (() => {
       "Day and night on the town pictures: golden mornings and evenings, blue nights, grey storms, and at night the windows, lanterns and torches light up. Fires flicker, and caves and halls feel warm. It all fades in slowly as the hours pass.",
       "The road view fades smoothly from day to dusk to night now instead of switching all at once.",
       "Towns sound busy by day and quiet at night; in the evening you can hear the inn from the street, and the docks sound like the water.",
+      "New Speechcraft perk, Town Regular: district tasks pay 25% more and you can hold 5 of them at once.",
     ] },
     { id: "b453-gearmod", build: 453, date: "4 Dec 2026", title: "Gear of the North: 230 new weapons and armour, 36 new enchantments and the Hall of Finds", items: [
       "24 new families of armour and weapons, one for every hold, the far regions and the big orders: Wheatguard, Copperclad, Saltwake, Barrowborn, Gloamshell, Tuskbone, Hollowbound, Starwrought and more. Over 200 pieces, from the first roads to the very top, every slot.",

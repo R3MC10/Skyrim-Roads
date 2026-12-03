@@ -48,7 +48,7 @@ const TDIST = (() => {
     lead: ["Folk talk about {p}, not far from here. Nobody you know has been there.", "Ludzie gadają o miejscu: {p}, niedaleko stąd. Nikt znajomy tam nie był."],
     event: ["Today", "Dziś"], tonight: ["Tonight", "Dziś w nocy"], doneToday: ["Done for today. Something new tomorrow.", "Na dziś koniec. Jutro coś nowego."],
     gotGold: ["+{g} gold", "+{g} złota"], wanted: ["You're wanted here. Nobody wants to deal with you.", "Jesteś tu poszukiwany. Nikt nie chce z tobą gadać."],
-    notHere: ["You need to be in town.", "Musisz być w mieście."], full: ["Finish one of your district tasks first (3 at once).", "Najpierw skończ jedno z zadań w dzielnicach (najwyżej 3 naraz)."],
+    notHere: ["You need to be in town.", "Musisz być w mieście."], full: ["Finish one of your district tasks first ({n} at once).", "Najpierw skończ jedno z zadań w dzielnicach (najwyżej {n} naraz)."],
     noItems: ["You have {h} of {n} {i}.", "Masz {h} z {n}: {i}."], thanks: ["{n} pays you {g} gold. \"Thanks, friend.\"", "{n} płaci ci {g} złota. „Dzięki, przyjacielu.”"],
     tookTask: ["Task taken: {t}", "Przyjęto zadanie: {t}"], notYet: ["Go there first: {p}.", "Najpierw idź tam: {p}."],
     lost: ["You lose {g} gold.", "Tracisz {g} złota."], won: ["You win {g} gold!", "Wygrywasz {g} złota!"], broke: ["You need at least {g} gold to play.", "Potrzebujesz co najmniej {g} złota, by zagrać."],
@@ -376,6 +376,8 @@ const TDIST = (() => {
     const [n, d] = c[k % Math.min(c.length, 3)];
     return { n, d };
   }
+  const pfx = (S, k) => (typeof PFX !== "undefined" && S ? safe(() => PFX.num(S, k), 0) : 0);
+  const boost = (S) => 1 + pfx(S, "tdgold");   // Town Regular (Speechcraft): +25% pay
   /* the task this district's person offers next (or null) */
   function offer(S, id) {
     const d = BY_ID[id]; if (!d) return null;
@@ -385,11 +387,11 @@ const TDIST = (() => {
     if (spec.type === "bring") {
       if (!hasItem(spec.item)) return null;
       const v = (D.ITEMS[spec.item].value || 5);
-      return { id, k, type: "bring", item: spec.item, n: spec.n, gold: Math.max(25, Math.min(150, Math.round(spec.n * v * 1.6 + 20))), t: spec.t };
+      return { id, k, type: "bring", item: spec.item, n: spec.n, gold: Math.round(Math.max(25, Math.min(150, Math.round(spec.n * v * 1.6 + 20))) * boost(S)), t: spec.t };
     }
     const tg = nearPlace(d.town, spec.to, done);
     if (!tg) return null;
-    return { id, k, type: "visit", to: tg.n, gold: Math.max(35, Math.min(130, Math.round(35 + tg.d / 6))), t: spec.t };
+    return { id, k, type: "visit", to: tg.n, gold: Math.round(Math.max(35, Math.min(130, Math.round(35 + tg.d / 6))) * boost(S)), t: spec.t };
   }
   const countOf = (S, item) => (S.inv || []).filter((r) => r.item === item && !r.stolen).reduce((a, r) => a + r.qty, 0);
   function progress(S, d, t) {
@@ -403,6 +405,7 @@ const TDIST = (() => {
     return fill(L({ en: "You've been to {p}. Tell {who} in {town} what you saw.", pl: "Byłeś w miejscu: {p}. Opowiedz, co widziałeś. Odbiorca: {who} ({town})." }), { p: PN(t.to), who: d.npc.name, town: PN(d.town) });
   }
   const MAX_TASKS = 3;
+  const maxTasks = (S) => MAX_TASKS + Math.round(pfx(S, "tdslots"));   // Town Regular (Speechcraft): +2
   function take(S, id) {
     const d = BY_ID[id]; if (!d) return { err: "?" };
     if (!S.location || S.location !== d.town || S.trip) return { err: tx("notHere") };
@@ -410,9 +413,9 @@ const TDIST = (() => {
     if (!openAt(d.hours, hourNow())) return { err: tx("away", { n: d.npc.name, h: hh(d.hours[0]) }) };
     const m = st(S);
     if (m.t[id]) return { err: tx("taken") };
-    if (Object.keys(m.t).length >= MAX_TASKS) return { err: tx("full") };
+    if (Object.keys(m.t).length >= maxTasks(S)) return { err: tx("full", { n: maxTasks(S) }) };
     const o = offer(S, id); if (!o) return { err: tx("noTask") };
-    m.t[id] = { type: o.type, item: o.item, n: o.n, to: o.to, gold: o.gold, k: o.k, at: now(), reached: false };
+    m.t[id] = { type: o.type, item: o.item, n: o.n, to: o.to, gold: o.gold, k: o.k, at: now(), reached: false };   // Town Regular: +25%
     return { ok: true, msg: tx("tookTask", { t: L(o.t) }) };
   }
   function handIn(S, id) {
@@ -580,6 +583,6 @@ const TDIST = (() => {
   }
 
   return { KINDS, TOWNS_D, LIST, BY_TOWN, isSection, get, of, sections, names, status, openAt, openText, isOpen, hoursText, SHOP_HOURS, offer, take, handIn, abandon, sync, journal,
-    nearPlace, lead, rumour, markLead, eventOf, doEvent, townHTML, onClick, crowdAt, tavernAt, picture, TX, tx, MAX_TASKS };
+    nearPlace, lead, rumour, markLead, eventOf, doEvent, townHTML, onClick, crowdAt, tavernAt, picture, TX, tx, MAX_TASKS, maxTasks };
 })();
 if (typeof module !== "undefined") module.exports = TDIST;

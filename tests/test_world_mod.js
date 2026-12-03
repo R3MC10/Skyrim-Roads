@@ -103,6 +103,12 @@ for (const id of ["d_whiterun_market", "d_whiterun_temple", "d_whiterun_guild"])
 ok(T.take(S4, "d_whiterun_noble").err, "a fourth waits");
 ok(NPCTASKS.list(S4).filter((e) => e.src === "districts").length === 3, "three in the Journal");
 ok(T.abandon(S4, "d_whiterun_market") && !S4.tdist.t.d_whiterun_market, "abandon one");
+// the Town Regular perk (Speechcraft): +25% pay, 5 tasks at once
+ok(PERKS.BY_ID.town_regular && PERKS.BY_ID.town_regular.skill === "Speechcraft", "Town Regular perk exists");
+const S6 = G.newSave("wm6", "Remy", "nord"); S6.location = "Whiterun"; const base = T.offer(S6, "d_whiterun_temple").gold;
+S6.perks = { ...(S6.perks || {}), town_regular: 1 }; ok(T.offer(S6, "d_whiterun_temple").gold === Math.round(base * 1.25), "Town Regular pays 25% more");
+for (const id of ["d_whiterun_market", "d_whiterun_temple", "d_whiterun_guild", "d_whiterun_noble"]) ok(T.take(S6, id).ok, "Town Regular: take " + id);
+ok(T.maxTasks(S6) === 5, "Town Regular holds 5 tasks");
 
 // ---- events and rumours
 const S5 = G.newSave("wm5", "Remy", "nord"); S5.location = "Whiterun"; S5.gold = 100;
