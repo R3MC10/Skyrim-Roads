@@ -7,6 +7,12 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b479-balance2": ["Poprawki balansu 2: walki trwają tyle, ile trzeba",
+      "Twardzi wrogowie i panowie podziemi dostają teraz zdrowie według tego, ile naprawdę zadajesz w rundzie. Atuty, które wzmacniają tylko pierwszy cios walki (Wielka krytyczna szarża, Krytyczna szarża, Strzelec wyborowy, Atak z wyskoku), nie czynią już każdego wroga twardszym przez całą walkę.",
+      "Wojownicy z bronią dwuręczną i łucznicy wygrywają dużo więcej trudnych walk w okolicach poziomu 25-30: dwuręczny wojownik na 25. poziomie pokonuje teraz herszta bandytów mniej więcej dwa razy na trzy (było mniej niż raz na dziesięć).",
+      "Magowie rzucający oburącz nie topią już panów podziemi w trzy-cztery rundy: pan wytrzymuje teraz około 9-10 rund przeciw magowi na 20. poziomie, a magowie na niskich poziomach są tak samo silni jak wcześniej.",
+      "Walki w drużynie: gdy na polu jest kilku wrogów, telefon twojego towarzysza pokazuje ten sam cel następnego ruchu każdego wroga co twój.",
+      "Po polsku: Sala Głosów jest teraz „w Samotni” (a nie „w Solitude”) w każdym komunikacie."],
     "b478-qaparty": ["Poprawki gry w drużynie",
       "Walki drużyny: jeśli komuś padnie telefon zaraz po tym, jak przyszła jego kolej, walka nie czeka już na niego bez końca. Po krótkiej chwili ta osoba po prostu się broni, a walka toczy się dalej (przywódca nadal może wcześniej stuknąć Pomiń).",
       "Lochy drużyny: jeśli przywódca wyjdzie, a reszta idzie dalej, to, co potem znajdziecie, zostaje u tego, kto to znalazł. Wcześniej trafiało do już rozdzielonej puli łupów i przepadało.",
