@@ -10,6 +10,13 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
+    { id: "b472-perfpass", build: 472, date: "4 Dec 2026", title: "Smoother on slow phones", items: [
+      "Menus, the map and the compass no longer make the phone redo the look of the whole screen every time something small changes. Long lists like Items and Magic feel lighter.",
+      "Pictures you've already seen stay ready when new ones finish loading, so the town picture isn't painted again and again.",
+      "A faster start in English: the game no longer prepares the Polish names when you play in English.",
+      "When the app is in the background, the screen's helpers rest, so it uses less battery.",
+      "Nothing looks different: same pictures, same effects, same sharpness.",
+    ] },
     { id: "b471-qaplay4", build: 471, date: "4 Dec 2026", title: "Playtest fixes: the first hours and the new mods", items: [
       "Talking to people works again: the lines of a conversation no longer pile up on top of each other.",
       "\"New: …\" cards really come one at a time now: careers, town districts, home rooms and road tales wait their turn too, and the next card waits a few seconds after you close the last one. No card pops up over a lost fight, a talk or a story scene.",

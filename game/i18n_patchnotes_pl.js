@@ -7,6 +7,12 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b472-perfpass": ["Płynniej na słabszych telefonach",
+      "Menu, mapa i kompas nie zmuszają już telefonu do przeliczania wyglądu całego ekranu przy każdej drobnej zmianie. Długie listy, jak Przedmioty i Magia, działają lżej.",
+      "Obrazki, które już widziałeś, zostają gotowe, gdy doczytują się nowe, więc obraz miasta nie jest malowany w kółko.",
+      "Szybszy start po angielsku: gra nie przygotowuje polskich nazw, gdy grasz po angielsku.",
+      "Gdy aplikacja jest w tle, pomocnicy ekranu odpoczywają, więc zużywa mniej baterii.",
+      "Nic nie wygląda inaczej: te same obrazki, te same efekty, ta sama ostrość."],
     "b471-qaplay4": ["Poprawki z rozgrywki: pierwsze godziny i nowe mody",
       "Rozmowy znowu działają: linijki rozmowy nie nakładają się już jedna na drugą.",
       "Karty „Nowość: …” naprawdę przychodzą po jednej: kariery, dzielnice miast, pokoje w domu i opowieści z drogi też czekają na swoją kolej, a następna karta czeka kilka sekund po zamknięciu poprzedniej. Żadna karta nie wyskakuje na przegranej walce, w rozmowie ani w scenie fabularnej.",
