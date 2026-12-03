@@ -10,6 +10,13 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
+    { id: "b460-qaplay3", build: 460, date: "4 Dec 2026", title: "Story, side quests and fights: fixes from a long playthrough", items: [
+      "A story scene in the fourth act no longer throws an error on every frame, and the glows, patches and tints on the story maps show in their real colours (they were black or missing).",
+      "Side quests: the \"wants a word\" button in a town now shows the people who live there first. A quest offered in every town used to take that button everywhere and hide the local ones.",
+      "Tapping a greyed-out Hire button now tells you why: your housecarl is already with you, the hireling wants more gold, and so on. Before, nothing happened.",
+      "Polish fight log: \"mistimed\", \"shaky\" and \"perfect!\" from the timing games are in Polish now.",
+      "The Centurion master at the Great Dynamo hits a little softer: it was a wall for heroes at its level.",
+    ] },
     { id: "b459-qolmod", build: 459, date: "4 Dec 2026", title: "A clearer map, and pouches for more room", items: [
       "New Map key button on the map (under the zoom buttons): every marker with its word, main roads and paths, and Show toggles for Quests, Shops, Gathering and Dungeons. Turn off what you don't need right now and the rest is easier to read.",
       "Show the way: tap a pin, a place or the quest in the Map key and pick Show the way. The road you'd take lights up in gold from where you stand, with how long it takes. It follows you as you walk and goes away when you get there.",
