@@ -125,7 +125,6 @@ const CMOD = (() => {
   const melee = (f) => !!f && f.wt && !["bow", "crossbow", "staff"].includes(f.wt) && !(f.s && (f.s.spells || []).length > 3 && !f.weapon);
   const ehp0 = (f) => f.ehp0 || f.ehp || 1;
   function canFlee(f) {
-    const e = f.e || {};
     return !off && !!f.cmSolo && f.ehp > 0 && f.ehp < ehp0(f) * 0.2 && !(f.kit && f.kit.used && f.kit.used.flee);
   }
   /* the new moves, in foekit.js's shape (label, cooldown, weight, when, run) */
@@ -299,7 +298,7 @@ const CMOD = (() => {
   }
   /* tbfight.js act, after your move: potions and healing spells treat injuries */
   function afterMove(sess, a, myBefore) {
-    const f = sess && sess.f; if (off || !f || !f.s || sess.mirror && false) return "";
+    const f = sess && sess.f; if (off || !f || !f.s) return "";   // a teammate's phone treats its own hero too
     const s = f.s; if (!list(s).length) return "";
     const [k, arg] = String(a || "").split(":");
     let got = [];
