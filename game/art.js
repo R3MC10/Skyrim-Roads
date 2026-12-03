@@ -80,7 +80,9 @@ const ART = (() => {
     const t = typeof performance !== "undefined" ? performance.now() : Date.now();
     if (boxPx && innerWidth === boxW && t - boxAt < 15000) return boxPx;   // [perf] a resize clears it at once (below); the rest of the time 15 s is plenty
     if (!screenPx.hooked && typeof addEventListener === "function") { screenPx.hooked = true; addEventListener("resize", () => { boxPx = 0; }, { passive: true }); }
-    const z = parseFloat(getComputedStyle(document.documentElement).zoom) || 1, d = (typeof devicePixelRatio !== "undefined" && devicePixelRatio) || 1;
+    /* [perfpass] the page zoom is read from what access.js set (html.a11y-zoom + --tz), not getComputedStyle(): that made
+       the browser restyle the whole page in the middle of a tick (up to ~1 s on a slow phone with the Items list open) */
+    const h = document.documentElement, z = (h.classList.contains("a11y-zoom") && parseFloat(h.style.getPropertyValue("--tz"))) || 1, d = (typeof devicePixelRatio !== "undefined" && devicePixelRatio) || 1;
     const side = innerWidth >= 1100 ? document.getElementById("side") : null, sw = side ? side.getBoundingClientRect().width : 0;
     const box = innerWidth >= 1100 ? Math.max(sw, Math.min(innerWidth * 0.5, 980) * z) : Math.min(innerWidth, 640) * z;   // screen px the picture may fill
     boxPx = box * Math.min(3, d); boxAt = t; boxW = innerWidth;
@@ -101,6 +103,7 @@ const ART = (() => {
     if (k && cache.has(k)) return cache.get(k);
     if (typeof document === "undefined") return "";   // no page to paint on (node sims): no picture, no warning
     let u = "";
+    const A = typeof ASSETS !== "undefined" ? ASSETS : null, w0 = A ? A.waits : 0;
     try {
       srcPU = 0;
       let c = canvas(w, h, draw, { ...opts, scale: sc });
@@ -111,7 +114,11 @@ const ART = (() => {
       if (pu) { meta.set(u, { maxw: Math.round(w * Math.min(sc, pu)) }); if (meta.size > 500) meta.delete(meta.keys().next().value); }
       else if (u) { recipe.set(u, { w, h, draw, opts, sc, k }); if (recipe.size > 300) recipe.delete(recipe.keys().next().value); watchImgs(); }
     } catch (e) { console.warn("art failed", opts.key, e); }
-    if (k) { if (cache.size > 400) cache.delete(cache.keys().next().value); cache.set(k, u); }
+    if (k) {
+      if (cache.size > 400) { const k0 = cache.keys().next().value; cache.delete(k0); waiting.delete(k0); }
+      cache.set(k, u);
+      if (A && A.waits !== w0) waiting.add(k); else waiting.delete(k);   // [perfpass] drawn while a file it asked for was still on its way
+    }
     return u;
   }
   /* an <img> keeps its shape (height follows width); one with a painted file inside is never shown wider than its own
@@ -166,6 +173,12 @@ const ART = (() => {
     addEventListener("resize", () => { for (const im of document.querySelectorAll("img")) { const s = im.getAttribute("src"); if (s && s.startsWith("data:") && recipe.has(s)) queue(im); } });
   }
   const drawingStyle = style;   // kept so older callers still work: always "ink"
-  const clear = () => cache.clear();
+  /* clear() forgets every cached picture (new colours, new light); clear({ waiting: true }) only those drawn while a
+     painted file was still loading (assets.js, when files land) */
+  const waiting = new Set();
+  const clear = (o) => {
+    if (o && o.waiting) { for (const k of waiting) cache.delete(k); waiting.clear(); return; }
+    cache.clear(); waiting.clear();
+  };
   return { PAL, H, style, drawingStyle, canvas, url, html, seeded, clear, noteSrc, budget, sharpen };
 })();

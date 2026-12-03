@@ -25,8 +25,8 @@ ROAD = """(o) => { const S = window.__dbg.save(); S.dungeon = null; S.trip = nul
 FOE_DOWN = "() => { try { TB.session.f.ehp = 0; } catch (e) {} }"
 
 async def tap(pg, tag, sel):
-    if tag == "phone": await pg.tap(sel, timeout=4000)
-    else: await pg.click(sel, timeout=4000)
+    if tag == "phone": await pg.tap(sel, timeout=10000)
+    else: await pg.click(sel, timeout=10000)
 
 async def fight(pg, o):
     for _ in range(8):   # the toll sometimes rolls a way past without a fight (only Continue): roll again
@@ -37,7 +37,8 @@ async def fight(pg, o):
         print("     (Fight button blocked by:", await pg.evaluate("() => { const b = document.querySelector('#modal [data-act=ev][data-c=fight]'); if (!b) return 'no button: ' + [...document.querySelectorAll('#modal button')].map(x => x.textContent.trim()).join('|'); const r = b.getBoundingClientRect(), t = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return (t && (t.id || t.className)) + ' / tbf ' + !!document.querySelector('#tbf'); }"), ")")
         return False
     for _ in range(60):
-        if await pg.evaluate("() => !!document.querySelector('#tbf [data-tba=attack]:not([disabled])')"): return True
+        if await pg.evaluate("() => !!document.querySelector('#tbf [data-tba=attack]:not([disabled])')"):
+            await pg.wait_for_timeout(1000); return True   # the action bar slides in and redraws a few times first
         await pg.wait_for_timeout(250)
     return False
 

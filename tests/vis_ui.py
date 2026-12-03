@@ -22,6 +22,11 @@ async def main():
         for style in ["ink"]:
             # --- 1. no picture files: everything falls back to drawn art
             ctx = await b.new_context(viewport={"width": 412, "height": 915})
+            # the game ships real pictures now (game/*.webp): take them away to see the fallbacks
+            async def nopics(route):
+                if route.request.resource_type == "image" or route.request.url.split("?")[0].rsplit(".", 1)[-1] in ("webp", "png", "jpg"): await route.fulfill(status=404, body="")
+                else: await route.continue_()
+            await ctx.route("**/*", nopics)
             pg = await ctx.new_page(); pg.on("pageerror", lambda e: errs.append(str(e)))
             await pg.goto(f"http://localhost:{PORT}/index.html?net=bc&notut&assets&p=vis0{style}"); await pg.wait_for_timeout(1500)
             await pg.click(".press"); await pg.click(".mi[data-t=new]"); await pg.fill("#nm", "Ves"); await pg.click("#begin"); await pg.wait_for_timeout(900)
@@ -34,7 +39,7 @@ async def main():
 
             # --- 2. pictures present: they are used
             ctx = await b.new_context(viewport={"width": 412, "height": 915})
-            files = {"place-whiterun.webp": png(160, 90, (200, 30, 160)), "foe-troll.png": png(64, 64, (0, 200, 0), True),
+            files = {"place-whiterun.webp": png(160, 90, (200, 30, 160)), "foe-troll.webp": png(64, 64, (0, 200, 0), True),
                      "ui-panel.webp": png(64, 64, (40, 60, 90)), "title.webp": png(108, 192, (10, 120, 200)), "biome-cave.webp": png(160, 90, (10, 10, 200))}
             async def handle(route):
                 name = route.request.url.split("/")[-1].split("?")[0]
@@ -46,7 +51,10 @@ async def main():
             await pg.evaluate("()=>{ASSETS.img('title')}"); await pg.wait_for_timeout(800)
             # the title canvas shows the key art (blue-ish centre pixel)
             px = await pg.evaluate("()=>{const c=document.querySelector('#tfog')?.previousElementSibling?.tagName==='CANVAS'?document.querySelector('#tfog').previousElementSibling:document.querySelector('#title canvas'); if(!c) return null; const g=c.getContext('2d'); const d=g.getImageData(c.width/2|0,c.height/3|0,1,1).data; return [d[0],d[1],d[2]]}")
-            ok(px is not None and px[2] > 120 and px[0] < 90, f"[{style}] title shows the painted key art {px}")
+            # with pictures on, the title plays the painted video (titlevideo.js: its first frame, title-poster.webp, at once) and the
+            # drawn panorama rests under it; without the video the canvas shows the key art
+            vid = await pg.evaluate("()=>{const v=document.querySelector('#title .tvid'); return v ? v.poster.split('/').pop() : ''}")
+            ok(vid in ("title-poster.webp", "title-wide-poster.webp") or (px is not None and px[2] > 120 and px[0] < 90), f"[{style}] title shows the painted key art (video poster {vid!r}, canvas {px})")
             await pg.click(".press"); await pg.click(".mi[data-t=new]"); await pg.fill("#nm", "Ves"); await pg.click("#begin"); await pg.wait_for_timeout(900)
             await pg.evaluate("()=>{const S=__dbg.save(); S.location='Whiterun'; [S.x,S.y]=WORLD.places.Whiterun; ASSETS.img('place-whiterun'); ASSETS.img(ASSETS.foeKey('Frost Troll','troll')); ASSETS.img('foe-troll');}")
             await pg.wait_for_timeout(1200)
@@ -81,4 +89,5 @@ async def main():
         ok(not errs, f"no page errors {errs[:3]}")
         await b.close()
     print("RESULT", "OK" if not fails else "FAIL " + str(len(fails)))
+    sys.exit(1 if fails else 0)
 asyncio.run(main())

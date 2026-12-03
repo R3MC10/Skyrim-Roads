@@ -110,7 +110,7 @@ const OVERLAYS = (() => {
     const start = () => {
       guard();
       new MutationObserver(() => guard()).observe(document.body, { childList: true });
-      setInterval(guard, 400);
+      setInterval(() => { if (!document.hidden) guard(); }, 400);   // [perfpass] not while the app is in the background
     };
     if (document.body) start(); else addEventListener("DOMContentLoaded", start);
   }

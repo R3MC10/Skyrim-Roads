@@ -681,6 +681,7 @@
       if (typeof BUGREPORT !== "undefined" && BUGREPORT.isOpen()) { BUGREPORT.close(); return true; }
       if (typeof DIAG !== "undefined" && DIAG.isOpen()) { DIAG.close(); return true; }   // [blackmap2] the Diagnostics screen
       if (typeof DIALOGUE2 !== "undefined" && DIALOGUE2.close()) return true;   // [nc-comps] a talk: back leaves it   // the report window sits on top of everything
+      if (typeof SEARCH !== "undefined" && SEARCH.isOpen) { SEARCH.close(); return true; }   // search sits on top of the Menu hub it was opened from: back closes search first
       if (typeof MENUHUB !== "undefined" && MENUHUB.close()) return true;   // [menus] the Menu hub
       if (typeof NOTIFY !== "undefined" && NOTIFY.closeHist()) return true;   // [notify] the message history
       if (S && typeof CHARGEN !== "undefined" && document.querySelector(".cg-over")) { CHARGEN.close(false); return true; }   // [qa-core] the barber / mirror: back = Cancel, never something hidden under it
@@ -791,7 +792,7 @@
         <button class="iconbtn soc" id="socBtn" aria-label="Friends, messages and trades">${hudIcon("people", "")}<small class="ibl" aria-hidden="true">Friends</small></button>
         <button class="iconbtn snd" id="sndBtn" aria-label="Settings and menu">${hudIcon(SOUND.settings.mute ? "mute" : "gear", SOUND.settings.mute ? "" : "")}<small class="ibl" aria-hidden="true">Menu</small></button></div>
       <div class="layout">
-        <div>
+        <div class="mapcol">
           <div class="mapwrap" id="mapwrap"><canvas id="map" aria-label="Map of Skyrim"></canvas>
             <div class="mapbtns">${typeof RIDING !== "undefined" ? RIDING.button(S) : ""}<button class="iconbtn" id="zoomBtn" aria-label="Zoom map">${zoom === 1 ? "＋" : "－"}</button><button class="iconbtn" id="centerBtn" aria-label="Centre on me">◎</button>${typeof MAPQOL !== "undefined" ? MAPQOL.button() : ""}${typeof HUNT !== "undefined" ? `<button class="iconbtn sneakbtn huntbtn${S?.hunting ? " on" : ""}" id="huntBtn" aria-label="Hunt" aria-pressed="${!!S?.hunting}" title="Hunt: slower, but you run into animals far more often"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path d="M6 3c5 3 5 15 0 18" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6 3v18" stroke="currentColor" stroke-width="1" opacity=".7"/><path d="M4 12h15m0 0-3-3m3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>` : ""}${typeof SNEAKMODE !== "undefined" ? `<button class="iconbtn sneakbtn${S?.sneak ? " on" : ""}" id="sneakBtn" aria-label="Sneak" aria-pressed="${!!S?.sneak}" title="Sneak: slower, fewer fights, harder to spot"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg></button>` : ""}</div>
 </div>
@@ -3733,7 +3734,7 @@
     if (!l || (!types.length && !TOWNS.isTown(l))) {
       if (l && WORLD.places[l]) townCtx = { l };   // locscreen.js: a place without shops (cave mouth, farm, stone...)
       if (l && (DUNGEONS.enterable(l) || POWERS.STONE_AT[l] || l === "High Hrothgar" || (typeof PLACESTUFF !== "undefined" && PLACESTUFF.offers(l).length))) return (typeof LEGHUNT !== "undefined" && ulOpen("legendary") ? LEGHUNT.wildHTML(S, esc) : "") + placeHere();
-      return (typeof LEGHUNT !== "undefined" && ulOpen("legendary") ? LEGHUNT.wildHTML(S, esc) : "") + wildsFood() + `<div class="panel"><h2>${l ? esc(l) : "The wilds"}</h2><p class="sub">${l ? "There's nothing to buy here." : "You're out on the road."} Cities and towns have shops, inns, trainers, alchemy labs, forges and jobs.</p></div>`;
+      return (typeof LEGHUNT !== "undefined" && ulOpen("legendary") ? LEGHUNT.wildHTML(S, esc) : "") + wildsFood() + `<div class="panel"><h2>${l ? esc(l) : "The wilds"}</h2><p class="sub">${l ? "There's nothing to buy here." : "You're out in the wilds."} Cities and towns have shops, inns, trainers, alchemy labs, forges and jobs.</p></div>`;
     }
     const open = G.shopsOpen() || (typeof RUMOURS !== "undefined" && RUMOURS.knocked(S, l)), wanted = TOWNS.wanted(S), hold = G.holdAt(WORLD.places[l]);   // knocked at night (rumours.js)
     const sections = townSectionsAt(l, types);
@@ -4040,7 +4041,8 @@
     let obj = "";
     if (st) {
       const o = st.obj || {}, n = QUESTS.target(st), here = n && S.location === n, rec = QUESTS.recOf ? QUESTS.recOf(id, cur) : 0;
-      const extra = `${o.count ? ` (${Math.max(0, ((S.stats || {})[o.count] || 0) - ((v.base || {})[o.count] || 0))}/${o.n})` : ""}${o.check ? ` · ${esc(o.check.skill)} check: ${Math.round(QUESTS.checkChance(S, o.check) * 100)}% chance${o.check.fight ? " (a fight if you're seen)" : o.check.bounty ? " (a bounty if you're seen)" : ""}` : ""}${(v.retryAt || 0) > G.now() ? ` · lie low ${Math.ceil((v.retryAt - G.now()) / 60)} more min` : ""}`;
+      const pg = typeof o.prog === "function" ? o.prog(S) : "";   // [story polish] "2 of 5 remembered" (nc_story.js)
+      const extra = `${pg ? ` (${esc(pg)})` : ""}${o.count ? ` (${Math.max(0, ((S.stats || {})[o.count] || 0) - ((v.base || {})[o.count] || 0))}/${o.n})` : ""}${o.check ? ` · ${esc(o.check.skill)} check: ${Math.round(QUESTS.checkChance(S, o.check) * 100)}% chance${o.check.fight ? " (a fight if you're seen)" : o.check.bounty ? " (a bounty if you're seen)" : ""}` : ""}${(v.retryAt || 0) > G.now() ? ` · lie low ${Math.ceil((v.retryAt - G.now()) / 60)} more min` : ""}`;
       const btns = [o.talk && here ? `<button class="btn sm pri" data-act="qtalk" data-id="${id}">${esc(o.label)}</button>` : "",
         n && !here && WORLD.places[n] ? `<button class="btn sm pri" data-act="go" data-place="${esc(n)}">Go to ${esc(NM.place(n))}</button>` : "",
         n && WORLD.places[n] ? `<button class="btn sm" data-act="qmap" data-place="${esc(n)}">Show on map</button>` : "",
@@ -4257,6 +4259,7 @@
       case "hmoact": {   // the homes mod: cabin, rooms, decor, steward, party help (homesmod.js)
         const r = HOMESMOD.act(S, b.dataset.id, b.dataset.c, undefined, { name: $("#hmoname")?.value }); if (r.err) return toast(r.err);
         if (r.send) Store.put("gifts", nid(), r.send);
+        if (b.dataset.id === "phase" && typeof RTIP !== "undefined") RTIP.forget();   // building uses wood up: the card must not show the logs you chopped a moment ago as a reward
         if (r.text) SOUND.fx(r.fx || "click"); persist(true); publishHome(); renderPanel(true); if (r.title) showMessage(r.title, r.text); else if (r.text) toast(r.text); break;
       }
       case "hmact": {   // the hunting mod: tracks, bounties, the lodge (huntmod.js)

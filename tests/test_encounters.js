@@ -5,7 +5,7 @@ const fs = require("fs"), vm = require("vm");
 const W = process.env.W || __GAME + "";
 const c = { process: { env: process.env }, console, Math, Date, JSON, Float64Array, Float32Array, Uint8Array, Int32Array, Uint16Array, Int16Array, Object, Array, Set, Map, Proxy, Number, String };
 vm.createContext(c);
-const F = ["data.js", "world.js", "terrain.js", "solworld.js", "formulas.js", "perks.js", "perkfx.js", "legendary.js", "powers.js", "engine.js", "events.js", "dungeons.js", "towns.js", "wevents.js", "weatherfx.js", "enchanting.js", "quests.js", "guilds.js", "priests.js", "civilwar.js", "daedric.js", "horses.js", "horsetravel.js", "hall.js", "bounty.js", "cooking.js", "curses.js", "smithing.js", "craftfair.js", "roam.js", "encounters.js", "solstheim.js", "explore.js", "ammo.js", "tomes.js", "magic.js", "combatai.js", "shouts2.js"];
+const F = ["data.js", "world.js", "terrain.js", "solworld.js", "formulas.js", "perks.js", "perkfx.js", "legendary.js", "powers.js", "pets.js", "engine.js", "events.js", "dungeons.js", "towns.js", "wevents.js", "weatherfx.js", "enchanting.js", "quests.js", "guilds.js", "priests.js", "civilwar.js", "daedric.js", "horses.js", "horsetravel.js", "hall.js", "bounty.js", "cooking.js", "curses.js", "smithing.js", "craftfair.js", "roam.js", "encounters.js", "solstheim.js", "explore.js", "ammo.js", "tomes.js", "magic.js", "combatai.js", "shouts2.js"];
 for (const f of F) if (fs.existsSync(W + f)) { try { vm.runInContext(fs.readFileSync(W + f, "utf8").replace(/^const (\w+) =/m, "var $1 ="), c); } catch (e) { if (!/shouts2/.test(f)) throw e; } }
 vm.runInContext(`
 let fails = 0, n = 0; const ok = (cnd, m) => { n++; if (!cnd) { fails++; console.log("FAIL", m); } };
@@ -97,9 +97,9 @@ for (const def of ENC.L) {
     const r = ENC.decide(s, "fight"); ok(r.fight, "necro fight happened"); if (r.fight && r.fight.won) { won++; if (/On the altar/.test(r.text)) after++; } }
   ok(won > 10, "a strong hero beats a necromancer usually: " + won); ok(after === won, "after-fight loot on every win " + after + "/" + won); }
 
-// 7. Meeko joins and fights as a dog
+// 7. Meeko joins and fights as a dog (he's a pet now, pets.js: s.pet, not s.follower)
 { const s = hero(20); onRoad(s); const ev = { id: "dog", enc: true, ...ENC.byId.dog.make(s, ENC.ctx(s)) }; s.trip.status = "event"; s.trip.event = ev;
-  ENC.decide(s, "take"); ok(s.follower && s.follower.id === "meeko", "Meeko follows");
+  ENC.decide(s, "take"); ok(s.pet && s.pet.id === "meeko", "Meeko follows");
   const f = new G.Fight(s, { name: "Bandit", health: 80, hp: 80, damage: 5, tags: ["humanoid"], gold: [0, 0] }, null, T);
   ok(f.allies.some((a) => a.kind === "dog" && a.name === "Meeko"), "Meeko fights as a dog"); }
 

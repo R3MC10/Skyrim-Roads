@@ -6,6 +6,8 @@ still sees them (signed-in phones are on both lines). Remi takes over on a new d
 (the server closes its world connection; no waiting for the heartbeat). Signing out switches back to phone-to-phone."""
 import asyncio, sys, os
 from playwright.async_api import async_playwright
+# &released: the new campaign is out, so the account only plays heroes made with it on (older ones are wiped: ncrelease.js);
+# the test server runs the classic game unless asked
 GP = sys.argv[1] if len(sys.argv) > 1 else "8901"
 SP = sys.argv[2] if len(sys.argv) > 2 else "8788"
 CHROME = (__import__("os").environ.get("CHROME") or ("/usr/bin/google-chrome" if __import__("os").path.exists("/usr/bin/google-chrome") else None))
@@ -13,7 +15,7 @@ fails = []
 def ok(c, m):
     print(("ok   " if c else "FAIL ") + m)
     if not c: fails.append(m)
-url = lambda dev, srv=True: f"http://localhost:{GP}/index.html?net=bc&notut&p={dev}" + (f"&server=http://localhost:{SP}" if srv else "")
+url = lambda dev, srv=True: f"http://localhost:{GP}/index.html?net=bc&notut&released&p={dev}" + (f"&server=http://localhost:{SP}" if srv else "")
 TAG = str(os.getpid() % 100000)
 
 async def menu(pg):

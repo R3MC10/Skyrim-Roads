@@ -13,6 +13,7 @@ const T_FIX = +(process.env.DM_T0 || 1800000000) * 1000;   // and a fixed clock 
 class FixedDate extends Date { constructor(...a) { super(...(a.length ? a : [T_FIX])); } static now() { return T_FIX; } }
 const c = { console, Math: SM, Date: FixedDate, JSON, Float64Array, Float32Array, Uint8Array, Int32Array, Uint16Array, Int16Array, Object, Array, Set, Map, WeakMap, Proxy, Number, String, RegExp, process, structuredClone };
 c.localStorage = { getItem: () => null, setItem() {}, removeItem() {} };
+c.__css = fs.readFileSync(W + "index.html", "utf8");
 vm.createContext(c);
 for (const f of scripts) if (fs.existsSync(W + f) && !/^(store|ui)\.js$/.test(f)) { try { vm.runInContext(fs.readFileSync(W + f, "utf8").replace(/^const (\w+) =/m, "var $1 ="), c, { filename: f }); } catch (e) { /* page-only module */ } }
 for (const need of ["dyndun.js", "roadtales_data.js", "roadtales.js", "i18n_dynmod.js"]) if (!scripts.includes(need)) { console.log("FAIL index.html does not load " + need); process.exit(1); }
@@ -126,6 +127,7 @@ const PLACES = ["Embershard Mine", "Wolfskull Cave", "Bleakcoast Cave", "Valthei
   d2.row = 2; d2.col = 0; d2.dyn.short = [2, 0]; DUNGEONS.leave(s2, 10050);
   ok(s2.dyndun["Wolfskull Cave"].keep?.short, "leaving halfway keeps the map and the shortcut");
   DUNGEONS.enter(s2, 10100); ok(s2.dungeon.row === 2 && s2.dungeon.dyn.short && /shortcut/i.test(s2.dungeon.dyn.note), "coming back starts at the shortcut");
+  ok(!/has changed since/.test(DY.bannerHTML(s2) || ""), "[qa5] the same map picked up again doesn't say it has changed");
   DUNGEONS.leave(s2, 10150); DUNGEONS.enter(s2, 10150 + 3 * DY.DAY); ok(s2.dungeon.row === -1, "after a couple of days the shortcut is gone and the place has changed");
 }
 
@@ -262,6 +264,11 @@ const PLACES = ["Embershard Mine", "Wolfskull Cave", "Bleakcoast Cave", "Valthei
   // [qa4] the twist chip must not wear a class the rest of the game styles as a full-screen layer (.tw is the compass menu)
   { const sx = hero(30, "Wolfskull Cave"); DUNGEONS.enter(sx); if (sx.dungeon && sx.dungeon.dyn) { sx.dungeon.dyn.tw = "dark"; const bh = DY.bannerHTML(sx) || "";
     ok(!/class="[^"]*\btw\b/.test(bh) && /ddtw-dark/.test(bh), "the twist chip uses its own ddtw class, not .tw"); } }
+  // [qa5] the same for every chip: no class the stylesheet makes a fixed full-screen layer (.sc, the story scene, covered the game once the shortcut opened)
+  { const sx = hero(30, "Wolfskull Cave"); DUNGEONS.enter(sx); if (sx.dungeon && sx.dungeon.dyn) { Object.assign(sx.dungeon.dyn, { tw: "dark", short: [1, 0], aff: Object.keys(DY.AFF)[0] }); const bh = DY.bannerHTML(sx) || "";
+    const rules = __css.split("}").map((r) => r.split("{")), bad = [];
+    for (const m of bh.matchAll(/class="([^"]*)"/g)) for (const k of m[1].split(" ")) if (k && rules.some(([sel, body]) => body && body.includes("position:fixed") && sel.split(",").some((x) => x.trim() === "." + k))) bad.push(k);
+    ok(/ddsc/.test(bh) && !bad.length, "dungeon banner chips use no full-screen layer class: " + bad.join(",")); } }
   // touch every dungeon line once in each language, then check the pairs
   const s = hero(30, "Wolfskull Cave"); DUNGEONS.enter(s); DY.bannerHTML(s); for (const k of Object.keys(DY.OCC)) { DY.OCC[k].name(); DY.OCC[k].line && DY.OCC[k].line(); } for (const k of Object.keys(DY.TW)) { DY.TW[k].name(); DY.TW[k].line(); DY.TW[k].short(); DY.TW[k].traps(); } for (const k of Object.keys(DY.AFF)) { DY.AFF[k].name(); DY.AFF[k].line(); } for (const k of Object.keys(DY.HZ)) { DY.HZ[k].name(); DY.HZ[k].line(); }
   const badP = DY.PAIRS.filter(([en, pl]) => !pl || (pl === en && en.length >= 10)); ok(DY.PAIRS.length > 40 && !badP.length, "dungeon lines all have Polish (" + DY.PAIRS.length + "): " + JSON.stringify(badP.slice(0, 3)));

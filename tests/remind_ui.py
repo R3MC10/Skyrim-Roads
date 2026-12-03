@@ -72,11 +72,15 @@ async def main():
             if not await pg.evaluate("!!document.querySelector('#sndBtn .rmd-b')"): fails.append(f"{vw}: attach() didn't badge")
 
             # Go on the level-up opens Hero
+            # the World screen's "What to do next" card shows one goal; the rest sit behind "Show N more" (mappanel.js, tabs5)
+            await pg.evaluate("(() => { const m = document.querySelector('#rmd-card [data-mp=more][aria-expanded=false]'); if (m) m.click(); })()"); await pg.wait_for_timeout(300)
             await pg.evaluate("[...document.querySelectorAll('#rmd-card .rmd-row')].find(r=>/level up/i.test(r.textContent))?.querySelector('[data-rmd=go]').click()"); await pg.wait_for_timeout(400)
             if await pg.evaluate("__ui.tab") != "hero": fails.append(f"{vw}: Go level-up went to {await pg.evaluate('__ui.tab')}")
             await shot("go_hero")
             # Go on the garden (in Whiterun, far away) picks Whiterun on the map
             await pg.evaluate("__ui.go('map')"); await pg.wait_for_timeout(300)
+            # the World screen's "What to do next" card shows one goal; the rest sit behind "Show N more" (mappanel.js, tabs5)
+            await pg.evaluate("(() => { const m = document.querySelector('#rmd-card [data-mp=more][aria-expanded=false]'); if (m) m.click(); })()"); await pg.wait_for_timeout(300)
             await pg.evaluate("[...document.querySelectorAll('#rmd-card .rmd-row')].find(r=>/garden/i.test(r.textContent))?.querySelector('[data-rmd=go]').click()"); await pg.wait_for_timeout(500)
             picked = await pg.evaluate("document.querySelector('#picked:not(.hide)')?.textContent || ''")
             print(vw, "picked after garden Go:", picked[:60])

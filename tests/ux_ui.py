@@ -20,7 +20,9 @@ async def main():
 
         # ---- new player
         pg = await ctx.new_page(); pg.on("pageerror", lambda e: errs.append(str(e)))
-        await pg.goto(f"http://localhost:{PORT}/index.html?net=bc&p=uxt1"); await pg.wait_for_timeout(1500)
+        # ?notut: a brand-new hero plays the opening line first (first30.js: its own goal card, tested in first30/onboard
+        # screen tests); this checks the "What to do next" card a player gets once that's done (Before the Storm → Whiterun)
+        await pg.goto(f"http://localhost:{PORT}/index.html?net=bc&notut&p=uxt1"); await pg.wait_for_timeout(1500)
         await pg.click(".press"); await pg.click(".mi[data-t=new]"); await pg.fill("#nm", "Remi"); await pg.click("#begin"); await pg.wait_for_timeout(1500)
         await clear(pg); await tab(pg, "world")
         card = await pg.evaluate("document.querySelector('.nextcard')?.innerText || ''")
@@ -49,13 +51,13 @@ async def main():
         for t in ["map", "hero", "town", "log"]:
             if not await pg.query_selector(f"[data-tab={t}]"): continue   # tabs that moved into other screens
             await tab(pg, t)
-            await js(pg, "document.querySelector('.uxhead .uxi').click()")
+            await js(pg, "document.querySelector('.uxhead .uxi[data-act=uxhelp]').click()")
             txt = await pg.evaluate("document.querySelector('.uxpop')?.innerText || ''")
             check(len(txt) > 40, f"ⓘ help on {t}")
             await js(pg, "document.querySelector('.uxpop [data-act=uxhelp]').click()")
             check(not await pg.query_selector(".uxpop"), f"help on {t} closes")
         lbl = await pg.evaluate("[...document.querySelectorAll('.top .ibl')].map(e=>e.textContent).join(',')")
-        check(lbl == "Friends,Menu", f"top icons labelled ({lbl})")
+        check(lbl.endswith("Friends,Favourites,Menu") or lbl == "Friends,Menu", f"top icons labelled ({lbl})")
         await pg.close()
 
         # ---- mid-game: Pack search and Journal folds
@@ -65,6 +67,7 @@ async def main():
         await pg.evaluate("""()=>{const S=window.__dbg.save(); S.location='Whiterun'; [S.x,S.y]=WORLD.places.Whiterun; S.level=22; S.gold=4000;
             G.give(S,'gem_ruby',3); G.give(S,'steel_sword'); G.give(S,'mat_iron',6); G.give(S,'potion_health',4);}""")
         await pg.wait_for_timeout(300); await pg.evaluate("__ui.go('items')"); await pg.wait_for_timeout(300)
+        await pg.evaluate("document.querySelector('#sky [data-act=skycat][data-id=all]')?.click()"); await pg.wait_for_timeout(300)   # the Items menu opens on the gear (paper doll), which has no search
         check(await pg.query_selector("#skysearch") is not None, "Pack has a search box")
         await pg.fill("#skysearch", "steel"); await pg.wait_for_timeout(300)
         names = await pg.evaluate("[...document.querySelectorAll('#sky .sky-row .nm')].map(e=>e.textContent)")

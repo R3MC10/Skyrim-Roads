@@ -120,7 +120,7 @@
     name: t("A Letter Three Hundred Years Late", "List spóźniony o trzysta lat"), giver: t("Arnulf, Riverwood", "Arnulf, Rzeczna Puszcza"), rec: [27, 27],
     hook: { place: "Riverwood", dlg: "nc_sqlt_hook", need: { flag: "nc4_sigrun" }, lead: t("A young man in Riverwood says his family has kept a letter for three hundred years, waiting for a name that didn't exist yet. Yours.", "Młody człowiek z Rzecznej Puszczy mówi, że jego rodzina od trzystu lat strzeże listu, czekając na imię, które jeszcze nie istniało. Twoje.") },
     stages: [
-      { title: t("From One Spark to the Next", "Od jednej iskry do następnej"), text: t("The letter is signed 'Asta, Hearth Grove'. Hearth Grove is in Vaalheim.", "List jest podpisany „Asta, Gaj Ogniska”. Gaj Ogniska jest w Vaalheimie."),
+      { title: t("From One Spark to the Next", "Od jednej iskry do następnej"), text: t("The letter is signed 'Asta, Hearth Grove'. Hearth Grove is in Vaalheim, the hidden valley. Take the letter there.", "List jest podpisany „Asta, Gaj Ogniska”. Gaj Ogniska leży w Vaalheimie, ukrytej dolinie. Zanieś tam list."),
         obj: { talk: "Hearth Grove", label: t("Find Asta", "Znajdź Astę"), dlg: "nc_sqlt_grave", done: "nc_sqlt_read" }, reward: { gold: 120 } },
       { title: t("Back to Riverwood", "Powrót do Rzecznej Puszczy"), text: t("Tell Arnulf his family's oath is kept.", "Powiedz Arnulfowi, że przysięga jego rodziny została dotrzymana."), obj: { go: "Riverwood" },
         reward: { gold: 220, items: ["tk_nc_old_ember"] } },

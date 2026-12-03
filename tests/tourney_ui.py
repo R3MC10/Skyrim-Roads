@@ -80,6 +80,8 @@ async def main():
             ok(await pg.evaluate("() => [...document.querySelectorAll('.tn-board li')].some(l => /Brynjolf/.test(l.textContent))"), f"{name}: the other player is on the board")
             ok(await pg.query_selector("[data-tact=pvp][data-id=BR1]:not([disabled])") is not None, f"{name}: friendly duel offered")
             ok(await pg.evaluate("() => document.querySelectorAll('.tn-cal li').length") == 4, f"{name}: the calendar shows what's next")
+            # on a place's own page the town lines fold into one "Town news (N)" row (ui.js [stations]): open it
+            await pg.evaluate("() => { if (!document.querySelector('.tn-town')) document.querySelector('[data-act=townnews][aria-expanded=false]')?.click(); }"); await pg.wait_for_timeout(400)
             ok(await pg.evaluate("() => !!document.querySelector('.tn-town')"), f"{name}: the town line announces the festival")
             cols = await pg.evaluate("() => getComputedStyle(document.querySelector('.tn-grid')).gridTemplateColumns.split(' ').length")
             ok(cols == (1 if dev.startswith("phone") else 2) or (not dev.startswith("phone") and cols >= 2), f"{name}: {cols} column(s) of contests")
