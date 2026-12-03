@@ -14,6 +14,7 @@ const PATCHNOTES = (() => {
       "In Polish, gear you've improved at the grindstone (\"+2\", \"+3\") now shows its Polish name instead of the English one, and so does gear named side by side on an item card.",
       "Spell tome, ritual, scroll, food and enchantment cards now read fully in Polish, and so do the perk texts on a perk's card, the weapon skills' \"how to raise it\" line and the \"new for you\" cards.",
       "Fixed a few Polish names that didn't agree (\"Głębokute buty\") and some lines where a word was cut in half by a wrong rule.",
+      "Shops in Polish: the line under each item (armour, damage, enchantments, arrows), why a price is up or down, and what a court wizard sells are now Polish too.",
     ] },
     { id: "b486-oldnames", build: 486, date: "4 Dec 2026", title: "No old names left on the first screens", items: [
       "The title screen, the opening story, character creation, help and tips now use the land's new names everywhere, in English and Polish: the old ones are gone from there.",
