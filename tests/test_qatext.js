@@ -61,5 +61,36 @@ for (const f of fs.readdirSync(W)) {
 }
 for (const [k, v] of Object.entries(left)) ok(false, `old name "${k}" left: ${v}`);
 n += OLD.length;
+
+// ---- round 2 (3 Dec 2026): Skyrim nicknames, word-for-word Polish nicknames, lower-case daedra, captions, phone wrap
+const OLD2 = ["Gormlaith", "Felldir", "Hakon One-Eye", "Kesh", "Dravynea", "Scouts-Many-Marshes", "Wuunferth", "Lisette", "Nilsine", "Leigelf", "Olfina",
+  "Alfhild", "Vittoria", "Brenuin", "Jouane", "Reldith", "Lemkil", "Talsgar", "Lurbuk", "Lleril", "Morvayn", "Ravencrone", "Honey-Hand", "the Huntress", "the Unbroken",
+  "the Lioness", "the Fair", "the Greater", "the Fleet", "the Builder", "Vekel the Man"];
+const rx2 = new RegExp(`(?<![\\p{L}])(${OLD2.map(esc).join("|")})(?![\\p{L}])`, "u");
+// the Polish text had translated Skyrim's nicknames word for word: a Polish player still knew who they were
+const PLNICK = /(?<![\p{L}])(Srebrnokrwi\p{Ll}*|Wojenn\p{Ll}* Kowad\p{Ll}*|Szar\p{Ll}* Grzyw\p{Ll}*|Szarogrzyw\p{Ll}*|Białogrzyw\p{Ll}*|Kamienn\p{Ll}* Pięś\p{Ll}*|Zrodzon\p{Ll}* w (?:Boju|Bitwie)|Czarn\p{Ll}* Wrzo\p{Ll}*|Wolnozim\p{Ll}*|Ognist\p{Ll}* Brod\p{Ll}*|Niebiańsk\p{Ll}* Kuźn\p{Ll}*|Krzywoprzysi\p{Ll}*|Srebrn\p{Ll}* Dło\p{Ll}*|(?:Ylva|Aela) Łowczyni|(?:Unnbjorg|Uthgerd) Niezłomn\p{Ll}*|(?:Ragna|Mjoll) Lwic\p{Ll}*|(?:Svanhild|Elisif) Piękn\p{Ll}*|(?:Hallvard|Balgruuf) Wielki|(?:Vigge|Vipir) Chyż\p{Ll}*|(?:Veikko|Vekel) Człowiek|Kolegium(?! Bardów))(?![\p{L}])/u;
+const left2 = {};
+for (const f of fs.readdirSync(W)) {
+  if (!/\.js$/.test(f) || /^(worldnames|patchnotes|names2|testsamples)/i.test(f)) continue;
+  const s = fs.readFileSync(W + f, "utf8"), i18n = /^i18n/.test(f);
+  for (const m of s.matchAll(/"((?:[^"\\\n]|\\.){3,600})"|`((?:[^`\\]|\\.){3,600})`/g)) {
+    const t = m[1] ?? m[2];
+    if (!i18n) { const r = ce.WORLDNAMES.rn(t, "en"), h = r.match(rx2); if (h && !/[ąćęłńóśźż]/.test(t)) left2[h[1]] = left2[h[1]] || `${f} (en): ${r.slice(0, 90)}`; }
+    if (/[ąćęłńóśźżĄĆĘŁŃÓŚŹŻ]/.test(t) && f !== "i18n_patchnotes_pl.js" && f !== "nc_side_haafingar.js") { const r = c.WORLDNAMES.rn(t, "pl"), h = r.match(PLNICK); if (h) left2[h[1]] = left2[h[1]] || `${f} (pl): ${r.slice(0, 90)}`; }
+  }
+}
+for (const [k, v] of Object.entries(left2)) ok(false, `old name "${k}" left: ${v}`);
+n += OLD2.length;
+ok(ce.WORLDNAMES.rn("Kill three daedra.", "en") === "Kill three abyssals.", "lower-case daedra renamed in English");
+ok(c.WORLDNAMES.rn("Zabij trzy daedry.", "pl") === "Zabij trzy bezdeńce.", "lower-case daedry renamed in Polish");
+ok(c.WORLDNAMES.rn("Gudmar Kamienna Pięść", "pl") === "Gudmar Skalna Dłoń" && c.WORLDNAMES.rn("Skarbiec Srebrnokrwistych", "pl") === "Skarbiec Miedzianych", "Polish nicknames get our own Polish names");
+ok(!/Thorns|Last Ward|Executioner/.test(I.tr("Thorns, Last Ward, Fortune, Mana Shield, Swiftness, Executioner, Huntsman and Ambusher enchantments are 25% stronger.") || ""), "perk: enchantment names in Polish");
+// captions that appear a word at a time get our own names on the whole line first (a two-word name can't be renamed in halves)
+ok(/RN\(typeof l === "string"/.test(fs.readFileSync(W + "scenes.js", "utf8")), "scenes.js renames a caption line before splitting it into words");
+ok(/RNL\(T\(l\)\)/.test(fs.readFileSync(W + "intro.js", "utf8")), "intro.js renames a caption line before splitting it into words");
+// phones: news lines, quest cards and NPC lines wrap; tab strips break onto two rows
+const css = fs.readFileSync(W + "index.html", "utf8"), q2 = css.slice(css.indexOf("[qatext2]"));
+ok(css.includes("[qatext2]") && css.indexOf("[qatext2]") > css.indexOf("<style>", css.indexOf("</style>")), "qatext2 CSS in the second style block");
+for (const sel of [".gev-t b", ".wev-t .sub", "#tkadd .tka-t b", ".au-in .npct q", ".cgtabs", ".mn-sub", ".au-sibs", ".chips.hstabs", ".jnav"]) ok(q2.includes(sel), "qatext2 CSS covers " + sel);
 console.log(fails ? `FAILED ${fails} of ${n}` : `qatext ok (${n} checks)`);
 process.exit(fails ? 1 : 0);

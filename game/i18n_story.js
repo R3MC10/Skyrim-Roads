@@ -91,13 +91,13 @@ const I18N_STORY = {
 "Speak with the Night Mother": "Porozmawiaj z Nocną Matką",
 "Listener of the Dark Brotherhood": "Słuchacz Mrocznego Bractwa",
 "The College of Winterhold": "Akademia w Zimowej Twierdzy",
-"Show Faralda you can cast at the College bridge.": "Pokaż Faraldzie na moście Kolegium, że umiesz rzucać czary.",
+"Show Faralda you can cast at the College bridge.": "Pokaż Faraldzie na moście Akademii, że umiesz rzucać czary.",
 "Cast a spell for Faralda": "Rzuć zaklęcie dla Faraldy",
 "Join the expedition to Saarthal and clear it.": "Dołącz do wyprawy do Saarthal i oczyść to miejsce.",
 "The Psijic Order warns of danger.": "Zakon Psijików ostrzega przed niebezpieczeństwem.",
 "Find answers in the Dwemer ruin of Mzulft.": "Szukaj odpowiedzi w dwemerskich ruinach Mzulft.",
-"Return to the College and stand against what you woke.": "Wróć do Kolegium i stań przeciw temu, co obudziłeś.",
-"Arch-Mage of the College": "Arcymag Kolegium",
+"Return to the College and stand against what you woke.": "Wróć do Akademii i stań przeciw temu, co obudziłeś.",
+"Arch-Mage of the College": "Arcymag Akademii",
 " New quest: Masks of the Dragon Priests (Journal).": " Nowe zadanie: Maski Smoczych Kapłanów (Dziennik).",
 " Brynjolf has more work for you: the Thieves Guild story goes on (Journal).": " Brynjolf ma dla ciebie więcej roboty: historia Gildii Złodziei toczy się dalej (Dziennik).",
 "You can only join where they are.": "Możesz dołączyć tylko tam, gdzie są.",
@@ -1415,7 +1415,7 @@ const I18N_STORY = {
 "Strange folk.": "Dziwny lud.",
 "Mind the Forsworn when you leave the city.": "Uważaj na Wyklętych, gdy wyjdziesz z miasta.",
 "Winterhold's not what it used to be.": "Zimowa Twierdza to już nie to, co kiedyś.",
-"The College?": "Kolegium?",
+"The College?": "Akademia?",
 "Bunch of mages.": "Banda magów.",
 "Bad news.": "Same kłopoty.",
 "Falkreath has the biggest graveyard in Skyrim.": "Falkret ma największy cmentarz w Skyrim.",
@@ -1618,7 +1618,7 @@ const I18N_STORY = {
 ],
 [
 "And tell no one at the College.\"{0}",
-"I nikomu w Kolegium ani słowa.”{0}"
+"I nikomu w Akademii ani słowa.”{0}"
 ],
 [
 " Sneak up and strike first ({0})",

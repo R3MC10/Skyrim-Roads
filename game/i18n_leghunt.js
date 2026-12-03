@@ -210,7 +210,7 @@
     // ---- perks
     "Experienced Tracker": "Doświadczony tropiciel", "Monster Scholar": "Znawca potworów", "Trophy Hunter": "Łowca trofeów",
     "On a legendary hunt every clue counts twice, you read one extra secret from every sign, and tracks and ambushes are easier.": "Na legendarnych łowach każdy trop liczy się podwójnie, z każdego śladu wyczytujesz jeszcze jeden sekret, a tropienie i zasadzki są łatwiejsze.",
-    "You have read every bestiary in the College: you know what a legendary beast resists before you meet it, and you hit legendary beasts 10% harder.": "Przeczytałeś każdy bestiariusz w Kolegium: wiesz, na co legendarna bestia jest odporna, zanim ją spotkasz, i bijesz legendarne bestie o 10% mocniej.",
+    "You have read every bestiary in the College: you know what a legendary beast resists before you meet it, and you hit legendary beasts 10% harder.": "Przeczytałeś każdy bestiariusz w Akademii: wiesz, na co legendarna bestia jest odporna, zanim ją spotkasz, i bijesz legendarne bestie o 10% mocniej.",
     "When you skin a legendary beast you take 1/2 more pieces of its rare hide, and you are 10/20% more likely to find its unique piece.": "Gdy oprawiasz legendarną bestię, bierzesz 1/2 kawałki rzadkiej skóry więcej i masz o 10/20% większą szansę na jej unikatowy przedmiot.",
   };
   for (const [k, v] of Object.entries(PL)) if (!(k in I18N_STORY.ex)) I18N_STORY.ex[k] = v;

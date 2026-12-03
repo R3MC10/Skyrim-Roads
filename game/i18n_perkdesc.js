@@ -342,7 +342,7 @@ var PERKDESC_PL = {"One-handed weapons do 20% more damage per rank.":"Broń jedn
   "Weapon enchantments that aren't fire, frost or shock (absorb, paralyze, fear, calm, bleeding, turn undead) are 25% stronger.":"Zaklęcia broni inne niż ogień, mróz i porażenie (pochłanianie, paraliż, strach, uspokojenie, krwawienie, odpędzanie nieumarłych) są o 25% silniejsze.",
   "Elemental statuses from your enchanted weapons put on 1 more stack.":"Statusy żywiołów z twojej zaklętej broni nakładają 1 ładunek więcej.",
   "Bloodthirst, Thunderclap, Reaping, Sundering, Spellbreaker, Echo Strike, Venom, Dragonbane and Banishing enchantments are 25% stronger.":"Zaklęcia Bloodthirst, Thunderclap, Reaping, Sundering, Spellbreaker, Echo Strike, Venom, Dragonbane i Banishing są o 25% silniejsze.",
-  "Thorns, Last Ward, Fortune, Mana Shield, Swiftness, Executioner, Huntsman and Ambusher enchantments are 25% stronger.":"Zaklęcia Thorns, Last Ward, Fortune, Mana Shield, Swiftness, Executioner, Huntsman i Ambusher są o 25% silniejsze.",
+  "Thorns, Last Ward, Fortune, Mana Shield, Swiftness, Executioner, Huntsman and Ambusher enchantments are 25% stronger.":"Zaklęcia przedmiotów Ciernie, Ostatnia osłona, Fortuna, Tarcza many, Chyżość, Kat, Łowczy i Zasadzka są o 25% silniejsze.",
   "Your weapon's enchantment surges on 15% of its hits: that hit, its damage, healing and chances count half again as much.":"Zaklęcie twojej broni wybucha przy 15% trafień: wtedy jego obrażenia, leczenie i szanse liczą się półtora raza.",
   "Potions and poisons are 20% stronger per rank.":"Mikstury i trucizny są o 20% silniejsze na rangę.",
   "Restore Health, Magicka and Stamina potions are 25% stronger.":"Mikstury przywracające Zdrowie, Magię i Wytrzymałość są o 25% silniejsze.",

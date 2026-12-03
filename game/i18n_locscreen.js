@@ -22,7 +22,7 @@ Object.assign(I18N_EXTRA.words, {
   "A quiet town among the pines, and a very big graveyard.": "Ciche miasteczko wśród sosen i bardzo duży cmentarz.",
   "Mist off the marsh and stilted houses on the water.": "Mgła znad bagien i domy na palach nad wodą.",
   "Mines, a harbour, and folk who sleep badly.": "Kopalnie, port i ludzie, którzy źle śpią.",
-  "What the sea left of a great city, under the College.": "To, co morze zostawiło z wielkiego miasta, pod Kolegium.",
+  "What the sea left of a great city, under the College.": "To, co morze zostawiło z wielkiego miasta, pod Akademią.",
   "A mill, a smithy and the river running past.": "Tartak, kuźnia i płynąca obok rzeka.",
   "A Dunmer port on Solstheim, under the ash.": "Port Dunmerów na Solstheim, pod popiołem.",
   // signposts of places without shops

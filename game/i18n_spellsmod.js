@@ -36,7 +36,7 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     "Rites land one round sooner, and a third of the time your reagents survive. [OURS · spells mod]": "Obrzędy działają rundę wcześniej, a w co trzecim przypadku twoje składniki przetrwają.",
     "Rites are 25% stronger: more fire, deeper ice, a bigger ward, stronger drowned singers. [OURS · spells mod]": "Obrzędy są o 25% silniejsze: więcej ognia, głębszy lód, większa osłona, silniejsi utopieni śpiewacy.",
     "Drain spells (Soul Leech, Spirit Tithe, Starless Hunger...) give back 50% more health. [OURS · spells mod]": "Zaklęcia wysysające (Pijawka dusz, Dziesięcina ducha, Bezgwiezdny głód...) oddają o 50% więcej zdrowia.",
-    "Spell research at the College takes half the time and 25% less gold. [OURS · spells mod]": "Badania nad zaklęciami w Kolegium trwają o połowę krócej i kosztują o 25% mniej złota.",
+    "Spell research at the College takes half the time and 25% less gold. [OURS · spells mod]": "Badania nad zaklęciami w Akademii trwają o połowę krócej i kosztują o 25% mniej złota.",
     // Magic menu
     Favourites: "Ulubione", Rituals: "Obrzędy", "☆ Star": "☆ Oznacz", "★ Starred": "★ Oznaczone", "Unstarred.": "Odznaczono.", "★ Starred: find it under Favourites.": "★ Oznaczono: znajdziesz je w Ulubionych.",
     "its blows land 4% softer a stack": "jego ciosy są o 4% słabsze na ładunek", "+3% damage taken a stack": "+3% otrzymywanych obrażeń na ładunek",
@@ -115,7 +115,7 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     [/^You can keep (\d+) researched spells\. Forget one first\.$/, (m) => `Możesz mieć ${m[1]} zbadanych zaklęć. Najpierw zapomnij jedno.`],
     [/^The research costs (\d+) gold\. You have (\d+)\.$/, (m) => `Badania kosztują ${m[1]} zł. Masz ${m[2]}.`],
     [/^The research needs (\d+)× (.+?) \(you have (\d+)\)\.$/, (m) => `Badania wymagają ${m[1]}× ${N(m[2])} (masz ${m[3]}).`],
-    [/^The College's scholars start work on "(.+?)" \((\d+) gold\)\. It will be ready in (\d+(?:\.\d+)?) in-game hours?\.(.*)$/, (m) => `Uczeni z Kolegium zaczynają pracę nad „${N(m[1])}” (${m[2]} zł). Będzie gotowe za ${m[3]} godz. w grze.${m[4] ? N(m[4].trim()) && " " + N(m[4].trim()) : ""}`],
+    [/^The College's scholars start work on "(.+?)" \((\d+) gold\)\. It will be ready in (\d+(?:\.\d+)?) in-game hours?\.(.*)$/, (m) => `Uczeni z Akademii zaczynają pracę nad „${N(m[1])}” (${m[2]} zł). Będzie gotowe za ${m[3]} godz. w grze.${m[4] ? N(m[4].trim()) && " " + N(m[4].trim()) : ""}`],
     [/^Research done: "(.+?)" is in your spellbook\.$/, (m) => `Badania skończone: „${N(m[1])}” jest w twojej księdze zaklęć.`],
     [/^You call off the research on "(.+?)"\. The gold and reagents are spent\.$/, (m) => `Przerywasz badania nad „${N(m[1])}”. Złoto i składniki przepadły.`],
   );
