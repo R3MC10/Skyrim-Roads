@@ -165,6 +165,7 @@ const bandit = (L) => G.scaleEnemy({ ...D.ENCOUNTERS.find((x) => x.name === "Ban
   const s5 = fresh(55); ok(LG.open(s5), `level ${LG.OPEN_LEVEL}+ opens it without the story`);
   s5.level += 5; for (let i = 1; i <= 5; i++) LG.pick(s5, LG.offer(s5, i)[0]);
   ok(LG.title(s5) && (s5.titles || []).includes(LG.title(s5)), "legend 5 gives a title: " + LG.title(s5));
+  ok((s5.titles || []).includes("Remembered"), "[endgame QA] the legend title is kept in English (the screen says it in Polish)");
   // Legendary skills → trinket tiers (+10% each, max +2)
   const sl = fresh(40); sl.legend = { "One-Handed": 2, Block: 1 };
   ok(LG.tiers(sl) === 1 && Math.abs(LG.trinketMul(sl) - 1.1) < 1e-9, "3 Legendary stars: +1 trinket tier");

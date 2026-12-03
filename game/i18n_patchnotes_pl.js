@@ -7,6 +7,12 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b481-endgame": ["Koniec opowieści: poprawki",
+      "Jeśli przy poprzedniej aktualizacji byłeś już za krokiem z uchodźcami w akcie I albo za początkiem aktu VI, opowieść cofała cię o jeden krok (walka albo rozmowa jeszcze raz, nagrody podwójnie). Teraz zostajesz tam, gdzie byłeś.",
+      "Po polsku: karta kroku zadania nie wtrąca już angielskiego w opis następnego kroku, a zdanie o tym, że opowieść wyostrza twoje umiejętności, jest po polsku.",
+      "Po opowieści: wyprawy do królestw, polowania na smoki i sezonowe łowy mówią, co zdobyłeś, w twoim języku, a awatary królestw, pradawne smoki i ich trofea mają polskie nazwy.",
+      "Poziomy legendy: premię do wyboru widać teraz także w Dzienniku, tam gdzie odsyła epilog (w Wieściach ze świata też została).",
+      "Awatar Ciszy, Która Pożera był na najwyższym stopniu dużo trudniejszy niż awatary innych królestw. Teraz jest na ich poziomie."],
     "b480-firstuse": ["Koniec z przycięciami za pierwszym razem",
       "Twój malowany bohater na mapie nie zamraża już ekranu, gdy pojawia się pierwszy raz. Telefon szykuje części postaci w tle, a potem bohater wchodzi na mapę.",
       "Gdy pierwszy raz otwierasz Magię z dużą liczbą czarów, menu pokazuje się od razu. Ikony niżej na liście dorysowują się chwilę później.",
