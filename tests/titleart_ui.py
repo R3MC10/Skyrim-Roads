@@ -34,17 +34,22 @@ async def main():
         a = await pg.evaluate("document.querySelector('#tanim').toDataURL()"); await pg.wait_for_timeout(1500)
         print("reduced static:", a == await pg.evaluate("document.querySelector('#tanim').toDataURL()"))
         await pg.context.close()
-        # 3) intro (forced with ?intro), then the game
-        pg = await page("taint", q="?net=bc&intro=1")
-        await pg.click(".press"); await pg.click(".mi[data-t=new]"); await pg.fill("#nm", "Intro"); await pg.click("#begin"); await pg.wait_for_timeout(500)
+        # 3) intro (forced with ?intro), then the game. ?intro plays the escape (intro.js) unless "Skip the escape" is ticked;
+        #    the 3-picture story intro is what a player who skips the escape gets. rotn_introdone = this phone escaped once
+        #    (no cold open, the box comes ticked).
+        async def skip_escape(pg):
+            await pg.click("[data-cg=tab][data-tab=start]"); await pg.wait_for_timeout(200)
+            await pg.evaluate("() => { const c = document.getElementById('ixskip'); if (c) c.checked = true; }")
+        pg = await page("taint", q="?net=bc&intro=1"); await pg.evaluate("localStorage.setItem('rotn_introdone','1')")
+        await pg.click(".press"); await pg.click(".mi[data-t=new]"); await pg.fill("#nm", "Intro"); await skip_escape(pg); await pg.click("#begin"); await pg.wait_for_timeout(500)
         print("intro shown:", await pg.evaluate("!!document.querySelector('.intro')"))
         await pg.screenshot(path=f"{OUT}ta_intro_1.png"); await pg.wait_for_timeout(2000); await pg.screenshot(path=f"{OUT}ta_intro_2.png")
         await pg.wait_for_timeout(4500)
         print("intro gone by 6 s:", await pg.evaluate("!document.querySelector('.intro')"), "game up:", await pg.evaluate("!!document.querySelector('[data-tab=world]')"))
         await pg.context.close()
         # tap to skip
-        pg = await page("taskip", q="?net=bc&intro=1")
-        await pg.click(".press"); await pg.click(".mi[data-t=new]"); await pg.fill("#nm", "Skip"); await pg.click("#begin"); await pg.wait_for_timeout(400)
+        pg = await page("taskip", q="?net=bc&intro=1"); await pg.evaluate("localStorage.setItem('rotn_introdone','1')")
+        await pg.click(".press"); await pg.click(".mi[data-t=new]"); await pg.fill("#nm", "Skip"); await skip_escape(pg); await pg.click("#begin"); await pg.wait_for_timeout(400)
         await pg.click(".intro"); await pg.wait_for_timeout(400)
         print("skipped:", await pg.evaluate("!document.querySelector('.intro')"))
         await pg.context.close()
