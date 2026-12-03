@@ -1277,6 +1277,104 @@ FX = {
     "gather-herb": (fx_gather_herb, 2), "gather-ore": (fx_gather_ore, 2), "camp": fx_camp,
     "eat": fx_eat, "drink": fx_drink,
 }
+# ---------------------------------------------------------------- [mgcore] mini-game sounds (mgcore.js / mg_fight.js)
+def fx_mg_ink(sr):
+    """a rune stroke touching a guide point: a soft brushed glass tick, slightly different each time"""
+    d = 0.35
+    n = int(d * sr)
+    f = rng.uniform(1500, 2300)
+    x = modal([f, f * 2.01, f * 3.2], [1, 0.35, 0.12], [0.12, 0.07, 0.04], d, sr) * 0.6
+    x += filt(white(n), "bandpass", [2500, 7000], sr) * env_exp(n, sr, 0.004, 0.02) * 0.25
+    return reverb(x, sr, wet=0.35, dur=0.9, decay=0.3, bright=7000)
+
+
+def fx_mg_rune(sr):
+    """a rune completed: ink flares into light (a rising glassy shimmer over a warm hum)"""
+    d = 1.3
+    n = int(d * sr)
+    t = np.arange(n) / sr
+    hum = sum(a * np.sin(2 * np.pi * f * t) for f, a in ((hz(62), 0.5), (hz(69), 0.35), (hz(74), 0.25))) * env_adsr(n, sr, 0.05, 0.4, 0.4)
+    shim = np.zeros(n)
+    for i, m in enumerate((74, 78, 81, 86)):
+        place(shim, modal([hz(m), hz(m) * 2.0], [1, 0.3], [0.35, 0.2], 0.6, sr) * 0.35, int((0.04 + i * 0.07) * sr))
+    x = hum * 0.6 + shim
+    place(x, whoosh(sr, 0.6, 400, 4000, True, 1.5) * 0.25, 0)
+    return reverb(x, sr, wet=0.45, dur=1.8, decay=0.55, bright=8000)
+
+
+def fx_mg_spark(sr):
+    """sparks off steel: a hot metallic crackle"""
+    d = 0.45
+    n = int(d * sr)
+    x = np.zeros(n)
+    for i in range(18):
+        f = rng.uniform(3000, 8000)
+        place(x, modal([f], [1], [0.015], 0.04, sr), int(rng.beta(1.1, 3) * n * 0.8), rng.uniform(0.2, 0.7))
+    x += filt(white(n), "highpass", 3500, sr) * env_exp(n, sr, 0.001, 0.03) * 0.5
+    return reverb(x, sr, wet=0.2, dur=0.5, decay=0.15, bright=9000)
+
+
+def fx_mg_parry(sr):
+    """a shield taking a blow square: a heavy clang with a long ring"""
+    d = 0.9
+    n = int(d * sr)
+    ring = modal([820, 1310, 1960, 2870, 3900], [1, 0.7, 0.45, 0.25, 0.12], [0.35, 0.25, 0.16, 0.1, 0.06], d, sr)
+    thud = tone(95, d, sr, glide=0.5) * env_exp(n, sr, 0.001, 0.05) * 1.2
+    slap = filt(white(n), "bandpass", [800, 5000], sr) * env_exp(n, sr, 0.0004, 0.008) * 1.2
+    return reverb(soft(ring * 0.7 + thud + slap, 1.6), sr, wet=0.25, dur=1.0, decay=0.3)
+
+
+def fx_mg_creak(sr):
+    """a bow drawn: wood and string creak (slow stick-slip clicks through a woody body)"""
+    d = 0.8
+    n = int(d * sr)
+    x = np.zeros(n)
+    k = 0
+    at = 0.0
+    while at < d - 0.02:
+        place(x, white(int(0.002 * sr)) * rng.uniform(0.4, 1.0), int(at * sr))
+        at += rng.uniform(0.006, 0.016) * (1.0 + 0.6 * np.sin(k * 0.3))
+        k += 1
+    body = reson(x, rng.uniform(260, 330), 12, sr) * 0.8 + reson(x, rng.uniform(700, 900), 9, sr) * 0.4
+    body *= env_adsr(n, sr, 0.15, 0.4, 0.2)
+    return reverb(body, sr, wet=0.12, dur=0.4, decay=0.1)
+
+
+def fx_mg_loose(sr):
+    """an arrow let go: a sharp string twang and the hiss of its flight"""
+    d = 0.7
+    n = int(d * sr)
+    f = rng.uniform(110, 135)
+    t = np.arange(n) / sr
+    string = sum((1 / k ** 1.1) * np.sin(2 * np.pi * f * k * t) for k in range(1, 10)) * np.exp(-t / 0.06)
+    snap = filt(white(n), "highpass", 2000, sr) * env_exp(n, sr, 0.0003, 0.004) * 0.8
+    fly = np.zeros(n)
+    place(fly, whoosh(sr, 0.45, 1200, 5000, False, 3) * 0.8, int(0.02 * sr))
+    return string * 0.6 + snap + fly
+
+
+def fx_mg_slash(sr):
+    """a blade cutting air close by: a fast, bright whoosh"""
+    return whoosh(sr, 0.26, rng.uniform(500, 700), rng.uniform(3500, 4800), True, 2.8) * 1.3
+
+
+def fx_mg_perfect(sr):
+    """a Perfect: a short gold chime (open fifth and octave)"""
+    return chord_sting(sr, [hz(69), hz(76), hz(81)], 0.8, brassy=False, rev=0.45)
+
+
+def fx_mg_tick(sr):
+    """a key prompt answered (PC) or a step done: a small wooden tock"""
+    d = 0.12
+    return modal([rng.uniform(900, 1100), 2300], [1, 0.3], [0.025, 0.012], d, sr) * 0.8
+
+
+FX.update({
+    "mg-ink": (fx_mg_ink, 3), "mg-rune": fx_mg_rune, "mg-spark": (fx_mg_spark, 2), "mg-parry": fx_mg_parry,
+    "mg-creak": fx_mg_creak, "mg-loose": fx_mg_loose, "mg-slash": (fx_mg_slash, 2), "mg-perfect": fx_mg_perfect, "mg-tick": fx_mg_tick,
+})
+
+
 STEPS = {"snow": step_snow, "grass": step_grass, "stone": step_stone, "marsh": step_marsh, "hoof": step_hoof}
 EVENTS = {"thunder": (thunder, 3), "owl": (lambda sr: fade(reverb(owl_hoot(sr), sr, 0.45, 2.0, 0.6, 2500), sr, 0.002, 0.2), 1)}
 
