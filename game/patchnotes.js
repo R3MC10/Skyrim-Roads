@@ -10,6 +10,21 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
+    { id: "b487-mapsafe", build: 487, date: "4 Dec 2026", title: "The map: sharp and steady on phones", items: [
+      "The World map now always shows a map. If one of its sharp close-up layers ever fails on a phone, the painting stays and the problem shows up in Menu → Diagnostics, instead of a black frame.",
+      "Panning and pinching close up is smoother on slower phones: the fine ink details fill in the moment you stop moving.",
+      "The map uses less memory on phones (fewer pictures kept at once), so it's less likely to be wiped when you switch apps. It looks just as sharp as before.",
+    ] },
+    { id: "b486-oldnames", build: 486, date: "4 Dec 2026", title: "No old names left on the first screens", items: [
+      "The title screen, the opening story, character creation, help and tips now use the land's new names everywhere, in English and Polish: the old ones are gone from there.",
+      "Lines that compared the game to another game are reworded, and phone notifications use the new names too.",
+    ] },
+    { id: "b485-rigfix", build: 485, date: "4 Dec 2026", title: "Your painted hero, put together properly", items: [
+      "The head now sits on the neck and the neck goes into the collar, for every race and every armour. It used to look stuck on top of the collar.",
+      "The sword hand lines up with the forearm. The fist no longer bends at an odd angle off the arm, and the weapon turns with it.",
+      "The shield on your left arm now shows its back (boards, grip and strap), the side you really see from there. Its painted face points at the enemy.",
+      "Knees, elbows and ankles are cleaner: no flat round patches at the joints, and the leg goes into the boot.",
+    ] },
     { id: "b484-leaderdrop", build: 484, date: "4 Dec 2026", title: "A dropped leader hands over", items: [
       "Party dungeons: if the party leader's phone drops out (the game closed or no connection for about half a minute), the run no longer ends. The next person in the party leads it, and the party too, and everyone carries on.",
       "Everyone sees who dropped out and who leads now. Votes that were open, the loot vote and a fight that was going on carry on with the new leader (the foes keep the wounds you gave them).",
@@ -443,7 +458,7 @@ const PATCHNOTES = (() => {
       "\"Where is…?\" answers the usual questions (where do I sell things, how do I travel…) with a Show me button.",
       "Short pointers explain each menu the first time you open it. \"No more hints\" turns them off; Settings brings them back.",
       "Settings fold into sections instead of one very long list, and sub-tabs on phones wrap onto a second row instead of hiding off the edge.",
-      "Fixed: some English lines showed Polish town names (\"Here in Biała Grań\").",
+      "Fixed: some English lines showed Polish town names.",
     ] },
     { id: "b413-ferrand", build: 413, date: "1 Dec 2026", title: "Followers' backpacks and errands", items: [
       "Your follower now has a backpack: an extra bag next to the gear they use. Put single things, whole stacks, a selection or all your junk in it, and take it back out any time. It holds more as they level up.",
@@ -484,9 +499,9 @@ const PATCHNOTES = (() => {
       "Old characters see everything as before. Veterans can open everything for a new hero in Settings → Show all features.",
     ] },
     { id: "b407-plnames", build: 407, date: "1 Dec 2026", title: "Polish: real Skyrim names", items: [
-      "In Polish, towns, holds, dungeons and landmarks now use the official Polish Skyrim names: Biała Grań, Samotnia, Wichrowy Tron, Rzeczna Puszcza, Markart, Falkret, Kurhan pod Urwiskiem and the rest.",
+      "In Polish, towns, holds, dungeons and landmarks now have proper Polish names, every one of them.",
       "Items, weapons, armour, ingredients, foes, perks, spells and shouts have Polish names too, also the official ones where Skyrim has them.",
-      "Skills use the official names (Kradzież, Retoryka, Skradanie, Przywracanie) everywhere, and Jarls and stewards are \"of\" their hold the Polish way: Zarządca Białej Grani.",
+      "Skills use the official names (Kradzież, Retoryka, Skradanie, Przywracanie) everywhere, and Jarls and stewards are \"of\" their hold the Polish way.",
     ] },
     { id: "b406-plhelp", build: 406, date: "1 Dec 2026", title: "Polish: help, tips and patch notes", items: [
       "In Polish, every patch note is now in Polish too, from the very first day up to today, along with Coming next.",
