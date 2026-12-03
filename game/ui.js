@@ -399,7 +399,7 @@
       <p><b>Music and sound</b> composed live on your device</p>
       <p><b>Fonts</b> Cinzel, Cormorant Garamond, Barlow Semi Condensed (SIL Open Font License)</p>
       <p><b>Networking</b> Trystero, phone to phone</p>
-      <p class="sub" style="margin-top:12px">A fan project inspired by The Elder Scrolls V: Skyrim. Not made by or affiliated with Bethesda.</p>${backBtn}`;
+      <p class="sub" style="margin-top:12px">An independent fan project made by friends, for friends. Not made by or affiliated with any game studio.</p>${backBtn}`;
     return backBtn;
   }
   function onTitleClick(e) {
