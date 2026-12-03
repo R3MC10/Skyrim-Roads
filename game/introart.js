@@ -185,6 +185,7 @@ const INTROART = (() => {
   function url(key) { try { return typeof ASSETS !== "undefined" && ASSETS.url ? ASSETS.url(key) : ""; } catch { return ""; } }
   /* markup: the painting if it's there, else a canvas painted by paint() */
   function html(key, cls = "ix-pic", w = W, h = H) {
+    hook();
     const u = url(key) || (typeof ARTFALL !== "undefined" ? ARTFALL.url(key) : "");   // [artkeep] its own painting, else a real one that fits
     if (u) return `<img class="${cls}" src="${u}" alt="" draggable="false">`;
     return `<canvas class="${cls}" data-ixart="${key}" width="${w}" height="${h}" aria-hidden="true"></canvas>`;
@@ -201,9 +202,15 @@ const INTROART = (() => {
     try { if (p1) P1ART.draw(g, w, h, key); else DRAW[key](g, rnd(key), w, h); } catch (e) { console.warn("introart", key, e); }
     try { const c = document.createElement("canvas"); c.width = w; c.height = h; c.getContext("2d").drawImage(cv, 0, 0); cache.set(key + w + "x" + h, c); } catch { /* no cache */ }
   }
-  function paint(root) { if (!DOM || !root) return; for (const cv of root.querySelectorAll("canvas[data-ixart]")) drawTo(cv, cv.dataset.ixart); }
-  /* a painting that arrives later replaces the drawing still on screen */
-  try { if (DOM && typeof ASSETS !== "undefined" && ASSETS.on) ASSETS.on(() => { for (const cv of document.querySelectorAll("canvas[data-ixart]:not([data-ixreal])")) if (realPic(cv.dataset.ixart)) drawTo(cv, cv.dataset.ixart); }); } catch { /* fine */ }
+  function paint(root) { if (!DOM || !root) return; hook(); for (const cv of root.querySelectorAll("canvas[data-ixart]")) drawTo(cv, cv.dataset.ixart); }
+  /* a painting that arrives later replaces the drawing still on screen. [p1-paint] hooked on first use, not at load:
+     this file loads before assets.js, so ASSETS isn't there yet when it runs */
+  let hooked = false;
+  function hook() {
+    if (hooked || !DOM || typeof ASSETS === "undefined" || !ASSETS.on) return;
+    hooked = true;
+    try { ASSETS.on(() => { for (const cv of document.querySelectorAll("canvas[data-ixart]:not([data-ixreal])")) if (realPic(cv.dataset.ixart)) drawTo(cv, cv.dataset.ixart); }); } catch { /* fine */ }
+  }
   return { SCENES, html, paint, drawTo, keys: () => Object.keys(DRAW) };
 })();
 if (typeof module !== "undefined") module.exports = INTROART;

@@ -7,7 +7,7 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
-    "b470-qaplay4": ["Poprawki z rozgrywki: pierwsze godziny i nowe mody",
+    "b471-qaplay4": ["Poprawki z rozgrywki: pierwsze godziny i nowe mody",
       "Rozmowy znowu działają: linijki rozmowy nie nakładają się już jedna na drugą.",
       "Karty „Nowość: …” naprawdę przychodzą po jednej: kariery, dzielnice miast, pokoje w domu i opowieści z drogi też czekają na swoją kolej, a następna karta czeka kilka sekund po zamknięciu poprzedniej. Żadna karta nie wyskakuje na przegranej walce, w rozmowie ani w scenie fabularnej.",
       "Karty Faktorii i nowych dzielnic mówią teraz, gdzie ich szukać.",
@@ -19,6 +19,13 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
       "Zmienne podziemia: etykieta odmiany (Ciemno choć oko wykol, Zalane …) nie zmienia się już w niewidzialną warstwę na cały ekran, a w ciemnych podziemiach bez pochodni gra nie mówi już o zapalonej pochodni.",
       "Występy barda nie kończą się już ukrytym błędem, a żadna karta nie wyskakuje nad grą rytmiczną ani innymi minigrami. Karta czeka też, aż na chwilę przestaniesz stukać.",
       "Małe telefony: stuknięte miejsce w zakładce Okolica pojawia się na ekranie, a długie nazwy miejsc nie łamią się w połowie słowa. Skrzynia w twoim domu znowu nazywa się skrzynią."],
+    "b470-firsthourart": ["Pierwsza godzina namalowana",
+      "Ucieczka z lochów jest teraz namalowana: wszystkie czternaście scen, od wozu na drodze po wylot jaskini, a Torvar ma prawdziwą twarz.",
+      "Tworzenie postaci dostało osiem malowanych teł za twoim bohaterem i dziewięć malowanych kart Pochodzenia.",
+      "Brenna, Odalys, Saska i Torbjorn mają malowane portrety, a pierwszy list w opowieści i mapa w masce mają własne obrazy.",
+      "Przycisk zgłaszania błędów to teraz mały złoty żuk.",
+      "Poprawka: obraz, który w ucieczce doczytał się chwilę później, zostawał szkicem, dopóki nie poszedłeś dalej.",
+    ],
     "b469-qatext4": ["Polskie teksty nowych modów przeczytane od nowa",
       "Dzielnice miast, opowieści z drogi, zmienne podziemia, kariery i domy przeczytane po polsku zdanie po zdaniu: gładsze zdania, poprawne końcówki i żadnych zabłąkanych angielskich słów.",
       "Grasz kobietą? Nowe mody mówią teraz do ciebie jak do kobiety („Byłaś tam”, „Jesteś zmęczona”, „Gotowa do przewrotu”).",

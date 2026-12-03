@@ -244,9 +244,6 @@
     ],
     done: (S) => (typeof I18N !== "undefined" && I18N.lang && I18N.lang() === "pl" ? "Koniec aktu I. Ktoś w Skyrim otwiera drzwi." : "End of Act I. Someone in Skyrim is opening the doors."),
   });
-  if (typeof ARTTODO !== "undefined") {
-    ARTTODO.add("nc1-letter", { size: "1600×900", file: "nc1-letter.webp", what: "A sealed letter on a traveller's knee by a small campfire; the wax seal glows like an ember", where: "nc_act1.js scene nc1_letter" });
-    ARTTODO.add("nc1-mask-map", { size: "1600×900", file: "nc1-mask-map.webp", what: "Inside a cracked mirror mask: a hand-drawn map of Skyrim with little doors inked where gates later opened, Nordic runes in the margin", where: "nc_act1.js scene nc1_end" });
-  }
+  /* [p1-paint] nc1-letter and nc1-mask-map are painted (game/*.webp) */
   void NM;
 })();
