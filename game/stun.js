@@ -6,7 +6,8 @@
      what stunned them (CFG.src): a shield bash 1, a power-attack stagger 1, paralysis 2-3, shouts 1-3, traps, poisons.
      Paralysis (f.eParalyzed) is the same hold with a frost look: it now holds its full count too (it used to thaw after
      one lost slot).
-   - Fair play: nobody is stun-locked. When a stun ends the fighter is braced for one turn (CFG.imm): a new stun in
+   - Fair play: nobody is stun-locked. When a stun ends the fighter is braced for one turn (CFG.imm; a boss 3, it has
+     two turns a round): a new stun in
      between is shrugged off. A stun never stacks on a stun (the longer one stays). At most CFG.max turns at once.
    - Bosses and dragons resist: a stun on them holds 1 turn at most, and they shake it off CFG.res.boss of the time;
      elites and tough foes hold 2 at most and shake it off CFG.res.elite of the time. A boss changing phase breaks the
@@ -31,6 +32,7 @@ const STUN = (() => {
   const CFG = {
     max: 3,                        // turns at most, whatever stunned you
     imm: 1,                        // turns braced after a stun ends: no stun-lock
+    immBoss: 2,                    // a boss (two slots a round) stays braced 2 more of its turns: about the old "through the next round"
     secPerTurn: 3,                 // a time-bar combat (claude/atb) can map a turn of stun to this many seconds
     res: { boss: 0.35, elite: 0.15 },   // the chance a boss / an elite shrugs a stun off
     cap: { boss: 1, elite: 2 },    // turns at most on a boss / an elite
@@ -69,14 +71,15 @@ const STUN = (() => {
     if (!(n0 > 0)) return { ok: false, n: 0, line: "" };
     s0.stunTook = true;
     if (s0.stunImm > 0) { clear(s0); return { ok: false, n: 0, why: "braced", line: `The ${nm} is still braced from the last stun and shrugs it off` }; }
-    const t = tier(f, sess);
-    if (t && !s0.stunSure && !s0.stunRolled && rnd() < CFG.res[t]) { clear(s0); s0.stunImm = CFG.imm; return { ok: false, n: 0, why: "resist", line: `The ${nm} shakes off the stun` }; }
+    const t = tier(f, sess); s0.stunT = t;
+    if (t && !s0.stunSure && !s0.stunRolled && rnd() < CFG.res[t]) { clear(s0); s0.stunImm = bracedFor(s0); return { ok: false, n: 0, why: "resist", line: `The ${nm} shakes off the stun` }; }
     const cap = Math.min(CFG.max, t ? CFG.cap[t] : CFG.max);
     if (s0.tbStunLeft > cap) s0.tbStunLeft = cap;
     if (s0.eParalyzed > cap) s0.eParalyzed = cap;
     s0.stunSure = false; s0.stunRolled = false;
     return { ok: true, n: foeLeft(s0), why: "", line: "" };
   }
+  const bracedFor = (s0) => CFG.imm + (s0 && s0.stunT === "boss" ? CFG.immBoss : 0);   // turns braced after a stun (a boss longer)
   const name = (f, s0) => (s0 && s0.nm) || (f && f.e && f.e.name) || "foe";
   function clear(s0) { s0.tbStunLeft = 0; s0.tbStunRound = null; s0.eParalyzed = 0; s0.stunTook = false; s0.stunSure = false; s0.stunRolled = false; }
   /* one of its turns went by while held: one turn of the stun is spent; the last one leaves it braced */
@@ -86,7 +89,7 @@ const STUN = (() => {
     if (s0.eParalyzed > 0) s0.eParalyzed--;
     if (!(s0.tbStunLeft > 0)) s0.tbStunRound = null;
     const left = foeLeft(s0);
-    if (!left) { s0.stunTook = false; s0.stunImm = CFG.imm; }
+    if (!left) { s0.stunTook = false; s0.stunImm = bracedFor(s0); }
     return left;
   }
   /* it played a real turn: its brace wears off */
@@ -99,9 +102,9 @@ const STUN = (() => {
     const f = o.f || s0;
     if (foeLeft(s0) > 0) return { ok: false, n: foeLeft(s0), why: "held" };
     if (s0.stunImm > 0 && !o.sure) return { ok: false, n: 0, why: "braced" };
-    const t = tier(f, o.sess);
+    const t = tier(f, o.sess); s0.stunT = t;
     const shake = o.shake != null ? o.shake : t ? CFG.res[t] : 0;
-    if (!o.sure && shake > 0 && rnd() < shake) { s0.stunImm = Math.max(s0.stunImm || 0, CFG.imm); return { ok: false, n: 0, why: "resist" }; }
+    if (!o.sure && shake > 0 && rnd() < shake) { s0.stunImm = Math.max(s0.stunImm || 0, bracedFor(s0)); return { ok: false, n: 0, why: "resist" }; }
     const cap = Math.min(CFG.max, t ? CFG.cap[t] : CFG.max);
     s0.tbStunLeft = clamp(Math.round(n || 1), 1, cap); s0.stunImm = 0;
     s0.stunRolled = true; s0.stunSure = !!o.sure; s0.stunTook = false;   // its resist roll is done: initiative.js doesn't roll it again

@@ -138,7 +138,7 @@ if (!process.env.SIMONLY) {
   const sp0 = f.sp; ok(ss.canAfford("bash"), "can afford a bash with full stamina");
   ss.act("bash"); ok(f.sp <= sp0 - 35, "a bash costs a lot of stamina: " + Math.round(sp0 - f.sp));
   ok(f.tbStunLeft > 0, "the bash stuns a normal foe");
-  f.sp = 9999; ss.act("bash"); ok(ss.ev[ss.ev.length - 1].text.includes("no stun"), "no stun-locking right after a stun");
+  f.sp = 9999; ss.act("bash"); ok(/no stun|already stunned/.test(ss.ev[ss.ev.length - 1].text) && f.tbStunLeft === 1, "no stun-locking: a stun never stacks on a stun (stun.js)");
   f.sp = 0; ok(!ss.canAfford("bash"), "no stamina, no bash");
   const hp0 = f.hp; let foeLines = []; g = 0;
   const stunTxt = (t) => /stunned/.test(t);

@@ -331,8 +331,9 @@ const INIT = (() => {
   const holdLeft = (s0) => Math.max(s0 && s0.tbStunLeft > 0 ? s0.tbStunLeft : 0, s0 && s0.eParalyzed > 0 ? s0.eParalyzed : 0);
   function holdFoe(sess, s0, fx, pick, ord, from, lines) {
     if (!(holdLeft(s0) > 0)) return false;
-    const next = unitsFrom(sess.order, from).find((u) => pick(u[0]) && !u[0].out && !u[0].done);
-    if (next && next[0].skip) return false;   // already losing that one
+    const next = unitsFrom(sess.order, from).find((u) => pick(u[0]) && !u[0].out && u.some((o) => !o.done));   // a slot with 2 moves half lost is still that slot
+    if (next && next.some((o) => o.skip)) return false;   // already losing that one
+    for (let i = sess.idx || 0; i < sess.order.length; i++) { const o = sess.order[i]; if (pick(o) && o.skip && !o.done) return false; }   // a lost slot half played (2 moves): that's the turn being lost now
     if (!s0.stunTook && STN()) {
       const r = STN().take(s0, fx, sess);
       if (!r.ok) { if (r.line) lines.push(r.line); return false; }

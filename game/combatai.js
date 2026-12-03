@@ -212,7 +212,7 @@ const COMBATAI = (() => {
       }
       case "paralyze": {
         if (f.tags.has("dragon") || f.eParalyzed > 0 || (typeof STUN !== "undefined" && !STUN.foeOpen(f))) return { v: -1 };   // [stun] already held or braced: don't waste it
-        return { v: (f.tags.has("elite") ? 0.6 : 0.9) * Math.min(Math.round(amt), remT + 1, typeof STUN !== "undefined" ? STUN.CFG.max : 99) * wDef(p) * 1.05 * (typeof STUN !== "undefined" ? Math.max(0.3, STUN.worth(f)) : 1) * ok - mpV, why: "paralyzes it" };
+        return { v: (f.tags.has("elite") ? 0.6 : 0.9) * Math.min(Math.round(amt), remT + 1, typeof STUN !== "undefined" ? STUN.CFG.max : 99) * wDef(p) * 1.05 * ok - mpV, why: "paralyzes it" };
       }
       case "fear": {
         if (f.tags.has("undead") || f.tags.has("construct") || f.fearTurns > 0) return { v: -1 };
@@ -279,13 +279,14 @@ const COMBATAI = (() => {
     const lv = kind === "shout" ? POWERS.level(s, arg) : 0;
     const keep = kind === "shout" ? (danger ? 0.1 : clamp((POWERS.SHOUTS[arg][2][lv - 1] || 30) / 60, 0.4, 2.5)) : (danger ? 0.25 : 2.5);
     const sw = typeof STUN !== "undefined" ? STUN.worth(f) : 1;   // [stun] held or braced: a stun is wasted on it now; a boss shrugs it off often and holds 1 turn
-    const d = wDef(p), stun = (k) => Math.min(typeof STUN !== "undefined" ? STUN.CFG.max : k, k, remT + 1) * d * sw;
+    const d = wDef(p), stun = (k) => Math.min(k, remT + 1) * d;   // turns it can't hurt you (fear, calm, ethereal...)
+    const hold = (k) => Math.min(typeof STUN !== "undefined" ? STUN.CFG.max : k, k, remT + 1) * d * sw;   // [stun] a real stun / paralysis: capped, and worth little on a held, braced or boss foe
     let v = -1, why = danger ? "a dangerous fight" : "";
     if (kind === "shout") switch (arg) {
-      case "unrelenting_force": v = (f.eParalyzed > 0 ? 0 : stun(lv)) + dmgV([10, 20, 35][lv - 1]); break;
+      case "unrelenting_force": v = (f.eParalyzed > 0 ? 0 : hold(lv)) + dmgV([10, 20, 35][lv - 1]); break;
       case "fire_breath": v = dmgV([50, 70, 90][lv - 1] * (hasM() ? MAGIC.elem(f, "fire") : 1)); break;
       case "frost_breath": v = dmgV([50, 70, 90][lv - 1]) + Math.min(3, remT) * 0.5 * d; break;
-      case "ice_form": v = f.eParalyzed > 0 ? -1 : stun([1, 2, 3][lv - 1]); break;
+      case "ice_form": v = f.eParalyzed > 0 ? -1 : hold([1, 2, 3][lv - 1]); break;
       case "become_ethereal": v = f.pw.ether > 0 ? -1 : stun([3, 5, 8][lv - 1]) - 0.6; break;   // you still swing while ethereal? no: it only saves blows
       case "disarm": v = f.pw.disarm ? -1 : [0.3, 0.45, 0.6][lv - 1] * Math.min(remT, 15) * d; break;
       case "kynes_peace": v = f.tags.has("beast") && !(f.calmTurns > 0) ? stun([5, 8, 12][lv - 1]) : -1; break;
@@ -298,7 +299,7 @@ const COMBATAI = (() => {
         : r === "dunmer" ? 8 * Math.min(10, remT) / p.dps : r === "khajiit" ? Math.max(0, swing({ __proto__: f, sneakNext: true }, false) - swing(f, false)) / p.dps : r === "breton" ? ((tg.has("mage") || tg.has("dragon")) ? 0.5 * Math.min(10, remT) * d : 0) : r === "redguard" ? (f.sp < f.paCost ? 3 : 0.5) : r === "altmer" ? (p.bestSpell && f.mp < p.bestSpell.c ? 4 : 0.3) : 0;
     } else if (arg === "stone") {
       const st = POWERS.stone(s);
-      v = st === "serpent" ? stun(3) + dmgV(25) : st === "ritual" ? 8 * Math.min(remT, 10) / p.dps : st === "shadow" ? 1 : 0;
+      v = st === "serpent" ? hold(3) + dmgV(25) : st === "ritual" ? 8 * Math.min(remT, 10) / p.dps : st === "shadow" ? 1 : 0;
     } else if (arg === "beast" || arg === "lord") {   // a form for the rest of the fight: worth it when the fight is long enough to use it
       const reliant = (p.margin < 0.6 && s.inv.some((r) => D.ITEMS[r.item]?.restore?.[0] === "health")) ? 1 : 0;   // no potions while changed
       v = typeof CURSE.formValue === "function" ? CURSE.formValue(f, arg, remT, d, p.dps) - 1 - reliant : (danger && p.margin < 1 ? 3 : -1);
