@@ -450,7 +450,7 @@
         obj: { talk: "Whiterun", label: t("Meet whoever is waiting at the gate", "Spotkaj tego, kto czeka przy bramie"), dlg: "nc6_loyal", done: "nc6_loyal" },
         reward: { gold: 100, flags: ["nc6_stranger"] } },
       { title: t("What Became of Them", "Co się z nimi stało"),
-        text: t("Your friends have gone their own ways. Rest a night at Riverwood and hear the news.", "Twoi przyjaciele poszli własnymi drogami. Prześpij noc w Rzecznej Puszczy i posłuchaj wieści."),
+        text: t("Your friends have gone their own ways. Go to Riverwood and hear the news.", "Twoi przyjaciele poszli własnymi drogami. Idź do Rzecznej Puszczy i posłuchaj wieści."),   // [endgame QA] the step ends when you get there: it never asked for a night
         obj: { go: "Riverwood" },
         reward: { gold: 100, flags: ["nc6_fates"], run: (S) => { try { const d = fatesScene(S); SCENEHOOK.define(d); NCSTORY.queueScene(S, d.id); } catch (e) { /* the Journal says it */ } return ""; } } },
       { title: t("The Thaw", "Odwilż"),
