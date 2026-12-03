@@ -7,6 +7,11 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b491-cinesubs": ["Sceny fabularne wyglądają jak film",
+      "Wstęp i wszystkie sceny fabularne grają teraz jak film: wsuwają się czarne pasy, słowa pojawiają się po kolei na miękkim, ciemnym pasie u dołu obrazu, chwilę zostają, a potem łagodnie znikają.",
+      "Gdy ktoś mówi, nad kwestią pojawia się jego imię małymi złotymi literami. Karty aktów mają złoty tytuł i cienką, rysowaną linię pod spodem.",
+      "Po polsku: krótkie słowa jak w, z, i czy a nie wiszą już samotnie na końcu linijki.",
+      "Dotknięcie dalej przechodzi do następnego obrazu, a przytrzymanie dalej pomija scenę. Przy ograniczonym ruchu słowa po prostu się pojawiają, a Oszczędzanie baterii używa lżejszego wyglądu."],
     "b490-parity": ["PC i telefon: niczego nie brakuje",
       "PC: ciepło, jedzenie, picie i sen widać teraz u góry mapy. Kliknij je, żeby zobaczyć szczegóły, zjeść, napić się albo rozbić obóz.",
       "PC: przycisk ★ Ulubione na dolnym pasku albo klawisz F otwiera koło ulubionych (na telefonie jest na górnym pasku).",
