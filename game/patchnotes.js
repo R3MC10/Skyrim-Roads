@@ -10,6 +10,17 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
+    { id: "b460-dungeonsmod", build: 460, date: "4 Dec 2026", title: "Dungeons that change, and a lot more happening on the road", items: [
+      "Ordinary dungeons now change between visits: a new map each time, with forks, dead ends and hazards on some passages. The room card warns you before you pick a way.",
+      "Who lives there changes too: bandits move in, beasts take over, the dead rise, a cult or vampires settle in. It depends on the region, your level, the night and what's going on in the hold.",
+      "Later on, dungeons get twists: flooded, collapsed, cursed (find the hidden shrine to lift it) or pitch dark (bring a torch, general stores sell them, or cast Candlelight). Look for secret doors with vaults and puzzles, and gates that open a shortcut back: leave and come back within two days to start from there.",
+      "Masters come in fiercer kinds (scarred, frenzied, ancient...) with a purse of their own. A cleared dungeon fills up again after a few days, never with the same crowd and twist.",
+      "Story dungeons and places a quest sends you to stay as they are.",
+      "Over 70 new things can happen on the road: travellers who come back days later (a tinker, a runaway apprentice, a pilgrim, a gambler, a grey knight...), ambushes you can read if you look closely, merchants in trouble, strange lights, storms, fog and floods, legendary beasts and white beasts to hunt, and fights between soldiers at crossroads. What you choose can come back to you.",
+      "In a party, the votes really count on these road tales: the choice with the most votes wins, a tie goes to the leader.",
+      "New perks: Delver's Luck (Lockpicking), Lamplighter (Alteration) and Wayfarer (Speechcraft). Trap Sense also helps against hazards and finds secret doors.",
+      "New heroes meet all this bit by bit: plain dungeons and simple road events first, the rest as you level up.",
+    ] },
     { id: "b459-qolmod", build: 459, date: "4 Dec 2026", title: "A clearer map, and pouches for more room", items: [
       "New Map key button on the map (under the zoom buttons): every marker with its word, main roads and paths, and Show toggles for Quests, Shops, Gathering and Dungeons. Turn off what you don't need right now and the rest is easier to read.",
       "Show the way: tap a pin, a place or the quest in the Map key and pick Show the way. The road you'd take lights up in gold from where you stand, with how long it takes. It follows you as you walk and goes away when you get there.",

@@ -63,8 +63,8 @@ var ROADTALES_DATA = (() => {
         WALK("Not today", "Nie dziś", T("\"Your loss, friend.\"", "„Twoja strata, przyjacielu”."))] } } });
   E({ id: "gambler2", echo: true, t: T("Gunnar Two-Coins again", "Znowu Gunnar Dwie Monety"), art: "stranger",
     s: { a: { x: T("Gunnar Two-Coins steps into the road. {mood}", "Gunnar Dwie Monety wychodzi na drogę. {mood}"),
-      o: [["hear", T("Hear him out", "Wysłuchaj go"), { x: (s, e) => (e.v.fair ? { x: T("\"You beat me fair, so here's a tip, fair: old smugglers' stash, not far. {place}.\"", "„Wygrałeś uczciwie, więc masz uczciwą wskazówkę: stara skrytka przemytników, niedaleko. {place}”."), reveal: ["dungeon", "camp", "fort"], g: 15 }
-          : { x: T("\"Those were MY loaded dice you swapped for yours. Professional courtesy says I get them back.\" His cousins are with him.", "„Podmieniłeś moje obciążone kości na swoje. Zawodowa uprzejmość nakazuje mi je odzyskać”. Są z nim kuzyni."), go: "b" }) }]] },
+      o: [["hear", T("Hear him out", "Wysłuchaj go"), (s, e) => (e.v.fair ? { x: T("\"You beat me fair, so here's a tip, fair: old smugglers' stash, not far. {place}.\"", "„Wygrałeś uczciwie, więc masz uczciwą wskazówkę: stara skrytka przemytników, niedaleko. {place}”."), reveal: ["dungeon", "camp", "fort"], g: 15 }
+          : { x: T("\"Those were MY loaded dice you swapped for yours. Professional courtesy says I get them back.\" His cousins are with him.", "„Podmieniłeś moje obciążone kości na swoje. Zawodowa uprzejmość nakazuje mi je odzyskać”. Są z nim kuzyni."), go: "b" })]] },
       b: { x: T("Two big cousins crack their knuckles.", "Dwóch rosłych kuzynów strzela kostkami palców."),
         o: [["pay", T("Pay him back", "Oddaj mu"), { cost: 50, x: T("Gunnar counts it twice. \"Pleasure doing business.\"", "Gunnar liczy dwa razy. „Miło robić interesy”.") }],
           ["talk", T("\"We're both professionals...\"", "„Obaj jesteśmy zawodowcami...”"), { ck: "talk", d: 0.15, ok: { x: T("He laughs so hard a coin falls out of his beard. He lets it go, and lets you go.", "Śmieje się tak, że moneta wypada mu z brody. Odpuszcza i puszcza cię wolno.") }, no: { x: T("\"Professionals pay.\"", "„Zawodowcy płacą”."), foe: "Bandit outlaw" } }],
@@ -87,7 +87,7 @@ var ROADTALES_DATA = (() => {
         WALK("Too busy", "Nie mam czasu", T("\"Then mind the wolves yourself.\"", "„To sam uważaj na wilki”."))] } } });
   E({ id: "mapmaker2", echo: true, t: T("A courier with a rolled map", "Goniec ze zwiniętą mapą"), art: "courier",
     s: { a: { x: T("A courier hands you a rolled parchment sealed with a compass rose. Inside, a fine map and a note: \"As promised. Y.\"", "Goniec wręcza ci zwinięty pergamin z pieczęcią w kształcie róży wiatrów. W środku piękna mapa i liścik: „Jak obiecałam. Y.”."),
-      o: [["read", T("Study the map", "Przestudiuj mapę"), { x: T("She marked two spots in red ink.", "Zaznaczyła czerwonym atramentem dwa miejsca."), fn: null, reveal: true, go: "b" }]] },
+      o: [["read", T("Study the map", "Przestudiuj mapę"), { x: T("She marked two spots in red ink.", "Zaznaczyła czerwonym atramentem dwa miejsca."), reveal: true, go: "b" }]] },
       b: { x: T("There's one more mark, near a ruin.", "Jest jeszcze jeden znak, przy ruinach."), o: [["more", T("And the other one?", "A drugie?"), { x: T("{place}. A note in the margin: \"Treasure? Maybe. Ghosts? Also maybe.\"", "{place}. Dopisek na marginesie: „Skarb? Może. Duchy? Też może”."), reveal: ["dungeon", "lair", "fort"] }]] } } });
 
   E({ id: "greyknight", t: T("The Grey Knight", "Szary Rycerz"), art: "stranger", w: 2, lv: 8, once: true,
@@ -165,7 +165,7 @@ var ROADTALES_DATA = (() => {
         ["coin", T("Give him coin to get home", "Daj mu na powrót do domu"), { cost: 20, x: T("\"Kind. Very kind.\"", "„Uprzejmie. Bardzo uprzejmie”."), npc: ["merchant", 1], echo: ["robbed2", 6, { kept: 0 }] }],
         WALK()] },
       b: { x: T("Three bandits divide the loot around a fire. They haven't seen you.", "Trzech bandytów dzieli łup przy ognisku. Nie widzą cię."),
-        o: [["attack", T("Attack while they're busy", "Zaatakuj, póki są zajęci"), { x: T("You strike before they get up.", "Uderzasz, zanim wstaną."), foe: "Bandit outlaw", hide: true, go: "c", win: { x: T("Their loot lies in a heap. You could carry it back... or not.", "Ich łup leży na stosie. Mógłbyś go odnieść... albo i nie."), set: { won: 1 }, echo: ["robbed3", 0] } }],
+        o: [["attack", T("Attack while they're busy", "Zaatakuj, póki są zajęci"), { x: T("You strike before they get up.", "Uderzasz, zanim wstaną."), foe: "Bandit outlaw", hide: true, win: { x: T("Their loot lies in a heap. You could carry it back... or not.", "Ich łup leży na stosie. Mógłbyś go odnieść... albo i nie."), set: { won: 1 }, echo: ["robbed3", 0] } }],
           ["steal", T("Steal the loot back quietly", "Ukradnij łup po cichu"), { ck: "sneak", d: 0.1, ok: { x: T("You slip off with the sacks. The merchant weeps with joy and pays you {g} gold.", "Wymykasz się z workami. Kupiec płacze z radości i płaci ci {g} złota."), g: 70, npc: ["merchant", 1], echo: ["robbed2", 6, { kept: 0 }] }, no: { x: T("A twig snaps.", "Trzaska gałązka."), foe: "Bandit outlaw", ef: true } }]] } } });
   E({ id: "robbed3", echo: true, t: T("The bandits' loot", "Łup bandytów"), art: "camp",
     s: { a: { x: T("The merchant's goods lie by the dead fire: bolts of cloth, spices, a small strongbox.", "Towary kupca leżą przy wygasłym ognisku: bele sukna, przyprawy, mała szkatułka."),

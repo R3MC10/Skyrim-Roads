@@ -7,6 +7,16 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b460-dungeonsmod": ["Podziemia, które się zmieniają, i dużo więcej na drodze",
+      "Zwykłe podziemia zmieniają się teraz między wizytami: za każdym razem nowa mapa, z rozwidleniami, ślepymi zaułkami i zagrożeniami na niektórych korytarzach. Karta komnaty ostrzega cię, zanim wybierzesz drogę.",
+      "Zmieniają się też lokatorzy: wprowadzają się bandyci, zajmują je bestie, powstają umarli, osiedla się kult albo wampiry. Zależy to od krainy, twojego poziomu, nocy i tego, co dzieje się w księstwie.",
+      "Później podziemia mają odmiany: zalane, zawalone, przeklęte (znajdź ukrytą kapliczkę, by zdjąć klątwę) albo ciemne choć oko wykol (weź pochodnię, sprzedają je sklepy z różnościami, albo rzuć Świecę). Szukaj ukrytych drzwi ze skarbcami i zagadkami oraz krat, które otwierają skrót z powrotem: wyjdź i wróć w ciągu dwóch dni, by zacząć stamtąd.",
+      "Panowie podziemi bywają groźniejsi (pokryci bliznami, w szale, prastarzy...) i mają własną sakiewkę. Oczyszczone podziemia zapełniają się znowu po kilku dniach, nigdy tymi samymi lokatorami z tą samą odmianą.",
+      "Podziemia z fabuły i miejsca, do których wysyła cię zadanie, zostają takie, jakie były.",
+      "Ponad 70 nowych rzeczy może się wydarzyć na drodze: podróżni, którzy wracają po kilku dniach (druciarka, zbiegły uczeń, pątniczka, hazardzista, szary rycerz...), zasadzki, które przejrzysz, jeśli się przyjrzysz, kupcy w kłopotach, dziwne światła, burze, mgły i powodzie, legendarne i białe bestie do upolowania oraz potyczki żołnierzy na rozstajach. To, co wybierzesz, może do ciebie wrócić.",
+      "W drużynie głosy naprawdę się liczą przy tych przygodach na drodze: wygrywa wybór z największą liczbą głosów, a przy remisie decyduje przywódca.",
+      "Nowe atuty: Szczęście grotołaza (Otwieranie zamków), Latarnik (Przemiana) i Wędrowiec (Retoryka). Wyczucie pułapek pomaga też przy zagrożeniach i w szukaniu ukrytych drzwi.",
+      "Nowi bohaterowie poznają to wszystko stopniowo: najpierw zwykłe podziemia i proste wydarzenia na drodze, reszta w miarę zdobywania poziomów."],
     "b459-qolmod": ["Czytelniejsza mapa i sakiewki na więcej miejsca",
       "Nowy przycisk Legenda na mapie (pod przyciskami przybliżania): każdy znacznik z opisem, główne drogi i ścieżki oraz przełączniki Pokaż: Zadania, Sklepy, Zbieranie i Lochy. Wyłącz to, czego teraz nie potrzebujesz, a reszta będzie czytelniejsza.",
       "Pokaż drogę: stuknij pinezkę, miejsce albo zadanie w Legendzie i wybierz Pokaż drogę. Droga, którą byś poszedł, świeci na złoto od miejsca, w którym stoisz, z czasem podróży. Idzie za tobą, kiedy wędrujesz, i znika, gdy dotrzesz.",

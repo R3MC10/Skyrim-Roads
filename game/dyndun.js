@@ -70,23 +70,23 @@ const DYNDUN = (() => {
   const TW = {
     flooded: { name: () => W("Flooded", "Zalane"), icon: "≈",
       line: () => W("Water has risen into the halls. Wading is slow and slippery: dashing and running away are harder, traps catch you more easily, but the water washed up a few lost things.", "Woda wdarła się do korytarzy. Brodzi się powoli i ślisko: trudniej przebiec i uciec, pułapki łatwiej cię łapią, ale woda wyrzuciła parę zgubionych rzeczy."),
-      short: () => W("Dashing and running harder, traps +15%, gold +10%", "Trudniej przebiec i uciec, pułapki +15%, złoto +10%"),
-      fits: ["cave", "mine", "barrow", "dwemer", "vampire", "forsworn"], trap: [1.15, 1.1], odds: -0.1, gold: 1.1,
+      short: () => W("Dashing and running harder, traps +15%, gold +5%", "Trudniej przebiec i uciec, pułapki +15%, złoto +5%"),
+      fits: ["cave", "mine", "barrow", "dwemer", "vampire", "forsworn"], trap: [1.15, 1.1], odds: -0.1, gold: 1.05,
       traps: () => [W("a sluice gate that bursts open", "śluzę, która nagle puszcza"), W("a sunken pressure plate under black water", "zatopioną płytę naciskową pod czarną wodą")] },
     collapsed: { name: () => W("Collapsed", "Zawalone"), icon: "▲",
       line: () => W("Part of the place has caved in. Fewer ways through, falling rock in the traps, but the collapse broke open an old stash.", "Część miejsca się zawaliła. Mniej przejść, w pułapkach lecą kamienie, ale zawał odsłonił starą skrytkę."),
       short: () => W("Fewer ways, more dead ends, traps +25%, an extra chest", "Mniej przejść, więcej ślepych zaułków, pułapki +25%, dodatkowa skrzynia"),
-      fits: ["cave", "mine", "fort", "banditcamp", "barrow", "dwemer", "temple"], trap: [1.25, 1.25], gold: 1.1,
+      fits: ["cave", "mine", "fort", "banditcamp", "barrow", "dwemer", "temple"], trap: [1.25, 1.25], gold: 1.05,
       traps: () => [W("a cracked ceiling ready to come down", "pęknięte sklepienie gotowe runąć"), W("a slope of loose scree over a drop", "zbocze luźnego żwiru nad przepaścią")] },
     cursed: { name: () => W("Cursed", "Przeklęte"), icon: "☠",
       line: () => W("A curse hangs over the place. Foes are tougher and healing works worse until you find the hidden shrine that lifts it. Cursed gold is still gold, and there's more of it.", "Nad tym miejscem wisi klątwa. Wrogowie są twardsi, a leczenie działa słabiej, dopóki nie znajdziesz ukrytej kapliczki, która ją zdejmuje. Przeklęte złoto to wciąż złoto, i jest go więcej."),
-      short: () => W("Foes +12% health, healing −25% until the shrine, gold +25%", "Wrogowie +12% zdrowia, leczenie −25% do kapliczki, złoto +25%"),
-      fits: ["barrow", "temple", "vampire", "fort", "cave", "banditcamp"], trap: [1.1, 1], foeHp: 1.12, heal: 0.75, gold: 1.25,
+      short: () => W("Foes +12% health, healing −25% until the shrine, gold +15%", "Wrogowie +12% zdrowia, leczenie −25% do kapliczki, złoto +15%"),
+      fits: ["barrow", "temple", "vampire", "fort", "cave", "banditcamp"], trap: [1.1, 1], foeHp: 1.12, heal: 0.75, gold: 1.15,
       traps: () => [W("a rune that wakes when you cross it", "runę, która budzi się, gdy ją przekroczysz")] },
     dark: { name: () => W("Pitch dark", "Ciemno choć oko wykol"), icon: "◑",
       line: () => W("Not a single torch burns down here. Without a light, traps hurt more and foes can catch you first. Fewer people dare to come, so more is left to find.", "Nie płonie tu ani jedna pochodnia. Bez światła pułapki ranią mocniej, a wrogowie mogą zaskoczyć cię pierwsi. Mało kto tu zagląda, więc więcej zostało do znalezienia."),
-      short: () => W("Needs light: without it traps +40% and foes may strike first; gold +15%", "Potrzeba światła: bez niego pułapki +40%, a wrogowie mogą uderzyć pierwsi; złoto +15%"),
-      fits: ["cave", "mine", "barrow", "dwemer", "temple", "vampire", "forsworn", "fort"], trap: [1, 1.4], gold: 1.15,
+      short: () => W("Needs light: without it traps +40% and foes may strike first; gold +10%", "Potrzeba światła: bez niego pułapki +40%, a wrogowie mogą uderzyć pierwsi; złoto +10%"),
+      fits: ["cave", "mine", "barrow", "dwemer", "temple", "vampire", "forsworn", "fort"], trap: [1, 1.4], gold: 1.1,
       traps: () => [W("a pit you can barely see", "dół, którego prawie nie widać")] },
   };
   const TWISTS = Object.keys(TW);
@@ -214,7 +214,7 @@ const DYNDUN = (() => {
         let type;
         if (r === 0) type = x < 0.7 ? "fight" : "trap";
         else if (r === n - 1) type = x < 0.6 ? "rest" : x < 0.8 ? "treasure" : "mystery";   // a breather before the boss
-        else type = x < 0.36 ? "fight" : x < 0.48 ? "elite" : x < 0.6 ? "trap" : x < 0.72 ? "treasure" : x < 0.83 ? "mystery" : x < 0.92 ? "rest" : (puzzle ? "puzzle" : "mystery");
+        else type = x < 0.36 ? "fight" : x < 0.48 ? "elite" : x < 0.6 ? "trap" : x < 0.72 ? "treasure" : x < 0.83 ? "mystery" : x < 0.92 ? "rest" : x < 0.95 && puzzle ? "puzzle" : "mystery";
         row.push({ type, links: [] });
       }
       rows.push(row);
@@ -247,12 +247,11 @@ const DYNDUN = (() => {
         const alt = rows[r].findIndex((x, j) => j !== c && !x.dead);
         p.links = [...new Set([...p.links, alt])].sort((x, y) => x - y);
       }
-      const sib = rows[r].find((x) => !x.dead);
-      nd.links = [...sib.links];   // in a party run it doesn't send you back (everyone walks the same record), it leads on like its neighbour
+      // (its own links stay: in a party run it doesn't send you back, since everyone walks the same record; it leads on)
     }
     // secret doors (noticed after you clear that room)
-    const nSec = st < 2 ? 0 : 1 + (tier >= 2 ? 1 : 0);
-    for (let k = 0; k < nSec; k++) { const at = take(free()); if (!at) break; rows[at[0]][at[1]].sec = pickR(R, ["vault", "vault", "puzzle", "shrine"]); }
+    const nSec = st < 2 ? 0 : 1 + (tier >= 3 && R() < 0.5 ? 1 : 0);
+    for (let k = 0; k < nSec; k++) { const at = take(free()); if (!at) break; rows[at[0]][at[1]].sec = pickR(R, ["vault", "puzzle", "shrine", "shrine"]); }
     // the shortcut gate back to the entrance, past the halfway mark
     if (st >= 2) { const cand = free().filter(([r]) => r >= Math.floor(n / 2)); const at = take(cand) || take(free()); if (at) rows[at[0]][at[1]].exit = 1; }
     // a cursed place hides the shrine that lifts the curse
@@ -285,7 +284,7 @@ const DYNDUN = (() => {
     const st = stage(s), m = mem(s, place), last = m.last || {}, repop = !!(s.cleared && s.cleared[place]) || m.n > 0;
     const seed = `${s.id || "?"}|${place}|${m.n}|${Math.floor(t)}|${seedExtra}`, R = rng(seed);
     const occ = wpick(R, occWeights(s, place, info.theme, last.occ, t));   // (stage 1+: new crowds can move in)
-    let tw = wpick(R, twistWeights(info.theme, last.tw, repop && last.tw === "none", st));
+    let tw = wpick(R, twistWeights(info.theme, last.tw, repop && !!m.last, st));   // filled up again after a clear: always a different twist
     if (repop && occ === last.occ && tw === last.tw) { const alt = twistWeights(info.theme, last.tw, true, st).filter(([k, w]) => w > 0 && k !== last.tw); if (alt.length) tw = wpick(R, alt); }
     const aff = st < 2 ? null : st < 3 ? pickR(R, ["scarred", "armoured"]) : pickR(R, AFFS);
     let rows = layout(info.theme, info.tier, tw, R, st);
@@ -434,7 +433,7 @@ const DYNDUN = (() => {
     const nd = d?.dyn ? d.rows?.[row]?.[col] : null;
     if (!nd) return "";
     const out = [];
-    if (nd.hz && !nd.hzDone) out.push(dark(d) ? W("⚠ Something about the floor feels wrong", "⚠ Coś jest nie tak z posadzką") : W(`⚠ ${HZ[nd.hz].name()} (${HZ[nd.hz].sk})`, `⚠ ${HZ[nd.hz].name()} (${skPl(HZ[nd.hz].sk)})`));
+    if (nd.hz && !nd.hzDone) out.push(dark(d) ? W("⚠ Something about the floor feels wrong", "⚠ Coś jest nie tak z posadzką") : `⚠ ${HZ[nd.hz].name()} (${skPl(HZ[nd.hz].sk)})`);
     if (nd.dead && !d.run && !dark(d)) out.push(W("Narrow side passage", "Wąskie boczne przejście"));
     if (nd.exit && !dark(d)) out.push(W("Daylight somewhere beyond", "Gdzieś dalej widać światło dnia"));
     return out.length ? `<span class="dcwarn">${out.map(esc).join(" · ")}</span>` : "";
@@ -531,6 +530,7 @@ const DYNDUN = (() => {
     const d = s.dungeon;
     if (!eligible(s, d)) return;
     const m = mem(s, d.place);
+    if (m.keep && (s.cleared?.[d.place] || 0) > (m.keep.at || 0)) delete m.keep;   // cleared since: the old map is gone
     if (m.keep && m.keep.until > t && m.keep.rows) {
       d.rows = m.keep.rows; d.dyn = { ...m.keep.dyn, note: "" };
       if (m.keep.short) {
@@ -571,7 +571,7 @@ const DYNDUN = (() => {
       const m = mem(s, d.place);
       m.last = { occ: d.dyn.occ, tw: d.dyn.tw }; m.clearedAt = t; delete m.keep;
       const a = AFF[d.dyn.aff];
-      if (a && a.gold > 1 && !res.partyChest) { const g = Math.round(40 * (d.tier || 1) * (a.gold - 1) * 5 * (1 + Math.min(0.4, pfx(s, "dynluck")))); s.gold += g; d.gold += g; add.push(W(`The ${a.name().toLowerCase()} master kept a purse of its own: ${g} gold.`, `Ten pan miał też własną sakiewkę: ${g} złota.`)); }
+      if (a && a.gold > 1 && !res.partyChest) { const g = Math.round(40 * (d.tier || 1) * (a.gold - 1) * 1.5 * (1 + Math.min(0.4, pfx(s, "dynluck")))); s.gold += g; d.gold += g; add.push(W(`The ${a.name().toLowerCase()} master kept a purse of its own: ${g} gold.`, `Ten pan miał też własną sakiewkę: ${g} złota.`)); }
       add.push(W("It will fill up again in a few days, and not with the same crowd.", "Za kilka dni znów się zapełni, i to nie tymi samymi."));
     }
     if (!d.room && !d.done && d.row >= 0 && s.dungeon === d) {
@@ -593,7 +593,7 @@ const DYNDUN = (() => {
     if (d.done) return;
     const m = mem(s, d.place);
     const rows = d.rows.map((row) => row.map((n) => ({ ...n, links: [...n.links] })));
-    m.keep = { rows, dyn: { ...d.dyn, note: "", prev: null, lit: null }, short: d.dyn.short || null, until: t + KEEP_DAYS * DAY };
+    m.keep = { rows, dyn: { ...d.dyn, note: "", prev: null, lit: null }, short: d.dyn.short || null, at: t, until: t + KEEP_DAYS * DAY };
   }
 
   install();
