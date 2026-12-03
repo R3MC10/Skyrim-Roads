@@ -72,6 +72,7 @@ our own marked [OURS]; plain-language UI; phone first.
 - Smart AI combat (default; custom tactics optional), crafting mini-games, motion design (63)
 
 ## In progress
+- Remi's Claude — **hunting mod** (claude/mod_hunt): tracks on the map near you (follow them in a few taps), skinning with pelt grades (torn / normal / prime) by clean kill and skill, bones, fat, sinew, antlers and horns, fur clothes, bone arrows, hunters' lodge (bounty board in the Journal, pelt buyer, trophy wall with small bonuses), new hunting perks and racial touches (huntmod.js, i18n_huntmod.js).
 - Remi's Claude — **QA text** (claude/qa_text): Polish/English text issues on the released build: English left in Polish, broken placeholders, Skyrim names the rename missed, place cases after prepositions; game/i18n_qatext.js, tests/test_qatext.js.
 - Remi's Claude — **spells mod** (claude/mod_spells): 171 spells (spellsmod.js: 40 new + 6 rites), school combos with a fight banner, rituals (reagent or place, 2-round chant, once a fight), spell research at the College (spellresearch.js), 7 new magic perks, spellbook Favourites/Rituals/search by school or element; i18n_spellsmod.js; tests/test_spells_mod.js.
 - Remi's Claude — mod_perks: Ordinator/Vokrii-style perk overhaul (`game/perks2x.js`): 175 new perks, one style per tree, momentum/fury/marks/sunder/parry/echo mechanics, one free reset (PR #483).
