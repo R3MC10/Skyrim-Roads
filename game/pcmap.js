@@ -258,6 +258,7 @@ const PCMAP = (() => {
   function onKey(e) {
     if (!isOn || e.defaultPrevented || blocked(e)) return;
     const k = String(e.key || "").toLowerCase(), modal = !!$("#modal"), tw = !!$("#tw"), sky = !!$("#sky");
+    if (/^(arrowleft|arrowright|q|e)$/.test(k) && e.target?.parentElement?.classList?.contains("st-row")) return;   // [slidetabs] a focused tab bar takes ← → Q E
     const dir = keyDir(e);
     if (dir) {   // pan: only on the map itself, and never while the compass is open (it steers with W A S D)
       if (tw || sky || modal || modeOf(ctx.tab()) === "full") return;
