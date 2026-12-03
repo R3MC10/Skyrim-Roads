@@ -6593,15 +6593,15 @@ html.mq-on .nc2meet,html.mq-on #nfhbtn,html.mq-on #bugbtn{visibility:hidden}
 .ddchip.sc{border-color:#7fae6a}.ddchip.af{border-color:#c4572e}
 .ddline{margin:3px 0 0;font-size:12px}
 .dcwarn{display:block;font-size:11px;color:#e8b060;margin-top:2px;white-space:normal}
-/* world mod: day-night light over the place scenes (daylight.js) and the town districts (towndistricts.js) */
-.dl{position:absolute;inset:0;pointer-events:none}
-.dl>*,.dl-firew>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* world mod: day-night light over the place scenes (daylight.js) and the town districts (towndistricts.js); the box is .dnl (.dl is a dialogue line, dialogue2.js) */
+.dnl{position:absolute;inset:0;pointer-events:none}
+.dnl>*,.dl-firew>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .dl-grade{mix-blend-mode:multiply;opacity:0;transition:opacity 4s ease}.dl-grade.on{opacity:1}
 .dl-glow,.dl-firew{mix-blend-mode:screen;transition:opacity 4s ease}
 .dl-glow{opacity:var(--dl-lights,0)}
 .dl-firew{opacity:var(--dl-fire,.45)}
 .dl-fire{animation:dlflick 2.6s ease-in-out infinite alternate;will-change:opacity}
-.dl.still .dl-fire{animation:none}
+.dnl.still .dl-fire{animation:none}
 @keyframes dlflick{0%{opacity:1}35%{opacity:.78}55%{opacity:1}80%{opacity:.86}100%{opacity:.97}}
 #locs.dl-on .ls .ls-tint::after{background:none}
 #locs.dl-on .wx-blizzard .ls-tint::after{background:rgba(220,230,240,.2)}
