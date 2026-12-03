@@ -157,7 +157,8 @@ const WORLDNAMES = (() => {
          when the row only gave English ones: otherwise a translated Skyrim name slips past (not for "cs" rows: common words) */
       if (!e.flags.includes("cs") && !oldEn.startsWith("#")) {
         const tp = trPl(oldEn.split("/")[0]);
-        if (tp && /^\p{Lu}/u.test(tp) && !op.some((x) => x.split(",").map((y) => y.trim()).includes(tp))) op[0] = op[0] ? op[0] + "," + tp : tp;
+        const lc = (x) => x.toLocaleLowerCase("pl");   // [plitems] "Krasnoludzkie" is already there as the plural form "krasnoludzkie": not a new nominative
+        if (tp && /^\p{Lu}/u.test(tp) && !op.some((x) => x.split(",").map((y) => lc(y.trim())).includes(lc(tp)))) op[0] = op[0] ? op[0] + "," + tp : tp;
       }
       const npNom = np[0] || ne[0], npPlNom = np[6] || np[0] || ne[1] || ne[0];
       const nf = []; for (let i = 0; i < Math.max(SLOTS, op.length); i++) nf[i] = np[i] || (i < 6 || i >= SLOTS ? npNom : npPlNom);

@@ -345,11 +345,12 @@ const I18N = (() => {
       const v = lci().get(k) ?? lci().get(k.replace(/^the /, "")) ?? tr0(k.replace(/(^|\s)\S/g, (c) => c.toUpperCase()));
       if (v) return m0[1] + v.toLocaleUpperCase("pl") + m0[3];
     }
-    let m = t.match(/^(.+?)(\s*(?:×\s?\d+|x\d+|\d+\s?\/\s?\d+|\(([^()]+)\)))$/);
+    let m = t.match(/^(.+?)(\s*(?:×\s?\d+|x\d+|\d+\s?\/\s?\d+|\(([^()]+)\)| \+\d+))$/);   // [plitems] " +3": forge-improved gear
     if (m) {
       const h = tr0(m[1]), inner = m[3] != null ? tr0(m[3]) : null;
       if (h != null || inner != null) return (h ?? m[1]) + (inner != null ? m[2].replace(m[3], inner) : m[2]);
     }
+    if (t.includes(" + ")) { const p = t.split(" + "), q = p.map((x) => tr0(x)); if (q.every((x) => x != null)) return q.join(" + "); }   // [plitems] "Iron Sword + Hide Shield": what you wear, side by side
     m = t.match(/^([^:]{1,40}): (.+)$/s);
     if (m) { const b = tr0(m[2]); if (b != null) return (tr0(m[1]) ?? m[1]) + ": " + b; }
     m = t.match(/^[Tt]he (.+)$/);
@@ -375,6 +376,7 @@ const I18N = (() => {
   function tr0(t) {
     if (cache.has(t)) return cache.get(t);
     let out = PL[t] ?? ST.ex[t] ?? iconless(t) ?? null;
+    if (out == null && / \+\d+$/.test(t)) { const mq = t.match(/^(.+?) (\+\d+)$/), b = tr0(mq[1]); if (b != null && b !== mq[1]) out = b + " " + mq[2]; }   // [plitems] forge-improved gear "Iron Sword +3": the name, then the +3 (before any pattern can grab the name)
     if (out == null) {
       let a = pat(t); if (a === t) a = null;   // [pl-sweep] a pattern that gives the line back unchanged didn't translate it
       /* [pl-sweep] several sentences: also try each on its own (a line-wide regex can swallow the first one); keep whichever leaves less English */
