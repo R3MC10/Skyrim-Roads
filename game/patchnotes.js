@@ -10,6 +10,12 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
+    { id: "b484-qatop", build: 484, date: "4 Dec 2026", title: "Fixes for the top of the game", items: [
+      "Careers: a Master Skald who knows every song is no longer offered a job to learn a new one, and a Merchant Prince who has traded everywhere no longer gets 'sell in new towns' jobs. Both could never be finished.",
+      "Item cards: a ring you wear says so again (it said 'Nothing worn there yet' while your other finger was free), a one-of-a-kind item tells its story once, not twice, and a full set reads 3/3 instead of 6/3.",
+      "Polish: the realm runs' veiled moves, the Erasers' blow, rituals in the fight log, a boss blow you saw coming, the ancient dragon's Firestorm and the Hall of Finds' note now come out in Polish.",
+      "Your home's rest line uses a Polish decimal comma.",
+    ] },
     { id: "b483-leaderout", build: 483, date: "4 Dec 2026", title: "The leader leads the way out", items: [
       "Party dungeons: when the party leader leaves a dungeon, the whole party now leaves with them. The loot vote runs for everyone as usual (gold split evenly), then you're all outside together.",
       "Everyone sees who led them out, and nobody is left on an old room screen. The leader's Leave button now says Lead the party out.",

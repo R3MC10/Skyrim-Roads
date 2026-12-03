@@ -7,6 +7,12 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b484-qatop": ["Poprawki na szczycie gry",
+      "Kariery: Mistrz skaldów, który zna już każdą pieśń, nie dostaje już roboty „naucz się nowej pieśni”, a Książę kupców, który handlował już wszędzie, nie dostaje robót „sprzedaj w nowych miastach”. Obu nie dało się skończyć.",
+      "Karty przedmiotów: noszony pierścień znów to mówi (pisało „Nic tam jeszcze nie nosisz”, gdy drugi palec był wolny), rzecz jedyna w swoim rodzaju opowiada swoją historię raz, nie dwa razy, a pełny komplet pokazuje 3/3 zamiast 6/3.",
+      "Po polsku: ukryte ruchy w wyprawach do królestw, cios Wymazywaczy, obrzędy w przebiegu walki, cios bossa, który widziałeś w porę, Ognista burza pradawnego smoka i opis Sali Znalezisk.",
+      "Opis snu w twoim domu ma polski przecinek w liczbie.",
+    ],
     "b483-leaderout": ["Przywódca prowadzi do wyjścia",
       "Lochy drużyny: gdy przywódca drużyny opuszcza loch, cała drużyna wychodzi teraz razem z nim. Głosowanie o łupy odbywa się dla wszystkich jak zwykle (złoto po równo), a potem wszyscy jesteście razem na zewnątrz.",
       "Każdy widzi, kto go wyprowadził, i nikt nie zostaje na starym ekranie komnaty. Przycisk Wyjdź u przywódcy mówi teraz Wyprowadź drużynę.",
