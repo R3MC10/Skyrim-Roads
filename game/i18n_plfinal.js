@@ -51,7 +51,7 @@
     "{0} raises its frozen huscarls": "{0} podnosi swoich zamarzniętych huskarli",
     "Frozen huscarls": "Zamarznięci huskarle",
     "{0} stops the winter wind": "{0} zatrzymuje zimowy wiatr",
-    "Burning coals": "Rozżarzone węgle",
+    "Burning coals": "Rozżarzone węgle", "Firestorm": "Ognista burza",   // [qa_top] an ancient dragon's phase hazard
     "{0} calls its burning troupe": "{0} wzywa swoją płonącą trupę",
     "Burning troupe": "Płonąca trupa",
     "{0} howls, and the pack answers": "{0} wyje, a wataha odpowiada",

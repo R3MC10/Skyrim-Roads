@@ -128,6 +128,16 @@ const REACT = (() => {
     return none;
   }
 
+  /* [bal3] for turn-based foe health sizing (tbfight.js estimate): what Shatter adds to a power attack on average when
+     your weapon's rune chills on every hit (Frost Damage, Rime Bite). pa = the power attack, H = the foe's health it's
+     sized to (the cap is a share of it). 0 when the foe shrugs off the chill, or combos are off. */
+  function shatterExpect(f, pa, H) {
+    if (off || !f || !f.weapon || !(pa > 0)) return 0;
+    const en = f.weapon.enchant, el = en && (en.effect === "frost" || en.effect === "mg_rime");
+    if (!el || (typeof PFX !== "undefined" && PFX.foeImmune && PFX.foeImmune(f, "chill"))) return 0;
+    return Math.min(pa * C.shatter.bonus * (1 + Math.min(1, pfx(f, "shatter"))), Math.max(0, H) * C.shatter.cap[big(f) ? 1 : 0] * (1 + 0.5 * Math.min(1, pfx(f, "shatter"))));
+  }
+
   // ------------------------------------------------------------------ your moves (tbfight.js act)
   const MOVES = ["rx:oil", "rx:mark", "rx:cover"];
   const owns = (a) => MOVES.includes(a);
@@ -373,7 +383,7 @@ const REACT = (() => {
 
   if (typeof TB !== "undefined" && Array.isArray(TB.FOE_KEYS) && !TB.FOE_KEYS.includes("rx")) TB.FOE_KEYS.push("rx");   // party fights: every phone sees the same setups
   return {
-    C, WIN, IC, NAME, MOVES, owns, cost, can, why, moves, ends, tip, act, pre, after, ally, blow, tick, ignite, install,
+    C, WIN, IC, NAME, MOVES, owns, cost, can, why, moves, ends, tip, act, pre, after, ally, blow, tick, ignite, install, shatterExpect,
     beginTurn, foePre, foePost, retarget, covering: coverOn, coverCut, ready, ai, value, chips, decorate, flasks, items, worth,
     get off() { return off; }, set off(v) { off = !!v; },
   };

@@ -103,10 +103,10 @@ const PERKS = (() => {
     "Illusion": [
       ["novice_illusion", "Novice Illusion", 1, [0], [], "Novice illusion spells cost half. [Skyrim]"],
       ["apprentice_illusion", "Apprentice Illusion", 1, [25], ["novice_illusion"], "Apprentice illusion spells cost half. [Skyrim]"],
-      ["animage", "Animage", 1, [20], ["novice_illusion"], "Calm works on beasts up to 8 levels higher. [Skyrim]"],
-      ["kindred_mage", "Kindred Mage", 1, [40], ["animage"], "Calm works on people up to 8 levels higher. [Skyrim]"],
+      ["animage", "Animage", 1, [20], ["novice_illusion"], "Hush works on beasts up to 8 levels higher. [Skyrim]"],
+      ["kindred_mage", "Kindred Mage", 1, [40], ["animage"], "Hush works on people up to 8 levels higher. [Skyrim]"],
       ["quiet_casting", "Quiet Casting", 1, [50], ["novice_illusion"], "Casting doesn't break sneak: a hidden start still sneak-attacks with your first spell (×2). [OURS]"],
-      ["master_of_the_mind", "Master of the Mind", 1, [90], ["kindred_mage"], "Calm works on undead and constructs. [Skyrim]"],
+      ["master_of_the_mind", "Master of the Mind", 1, [90], ["kindred_mage"], "Hush works on undead and constructs. [Skyrim]"],
     ],
     "Mysticism": [
       ["spell_absorption", "Spell Absorption", 2, [20, 60], [], "10/20% chance an enemy hit restores 15 magicka instead of hurting. [OURS, from Morrowind's Spell Absorption]"],

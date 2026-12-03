@@ -452,7 +452,13 @@ const JOBSMOD = (() => {
     if (c === "bard" && !st(s).bard.joined) return [];
     const d0 = dayStart(t);
     const r = rank(s, c), J = DT.JOBS[c], d = dayOf(t), R = rng(hash((s.id || "") + "|" + c + "|" + town + "|" + d)), out = [], j = st(s);
-    const tasks = J.tasks.filter((x) => x.rank <= r);
+    /* [qa_top] never offer a job this hero can't finish: "learn a new song" once every song is known, "sell in N
+       different towns" with fewer than N trading towns left where you've never sold */
+    const ni0 = Math.min(2, Math.floor((r - 1) / 2));
+    const doable = (x) => (x.kind === "c:learned" ? Object.keys(DT.SONGS).some((k) => !knows(s, k))
+      : x.kind === "c:towns" ? Object.keys(DT.TOWNS).filter((tw) => !j.mer.towns.includes(tw)).length >= x.n[ni0] : true);
+    const tasks = J.tasks.filter((x) => x.rank <= r && doable(x));
+    if (!tasks.length) return [];
     for (let tries = 0; tries < 30 && out.length < 2; tries++) {
       const gi = Math.floor(R() * J.givers.length), task = tasks[Math.floor(R() * tasks.length)], ti = Math.floor(R() * J.twists.length);
       const key = `${c}|${gi}|${task.id}|${ti}`;
