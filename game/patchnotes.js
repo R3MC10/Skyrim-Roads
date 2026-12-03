@@ -10,6 +10,12 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
+    { id: "b477-qaparty", build: 477, date: "4 Dec 2026", title: "Party play fixes", items: [
+      "Party fights: if someone's phone drops out right after their turn comes up, the fight no longer waits for them forever. After a short while they just guard and the fight goes on (the leader can still tap Skip sooner).",
+      "Party dungeons: if the leader walks out and the rest of you carry on, what you find after that stays with whoever found it. Before, it went into a loot pile that was already shared out and was lost.",
+      "Hunting bounties: handing one in right after taking it no longer leaves the Quest added card on screen.",
+      "Polish: family names that were still in English (Grimolf Secret-Fire, Hallgeir Ash-Hilt and about 40 more) now read in Polish.",
+    ] },
     { id: "b476-qa5", build: 476, date: "4 Dec 2026", title: "Playtest fixes: dungeons, cabins, careers and Polish", items: [
       "Dungeons: once you opened the shortcut gate, a dark layer covered the whole screen and nothing could be tapped. Fixed.",
       "Dungeons: coming back through your shortcut no longer says the place has changed (it's the same map you left).",

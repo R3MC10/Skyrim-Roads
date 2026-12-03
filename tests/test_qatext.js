@@ -180,7 +180,7 @@ ok(pl("1000 charge · 0.5 wt") === "ładunek 1000 · 0.5 wagi", "shop row weight
 // files reads Polish on a Polish screen (titles, skills and words that aren't names are skipped)
 { const NOTNAME = /^(The|An|A|Fortify|New|Uses|Mountain|Riekling|Taca|Hand|Halvard Nigdy|Kapitan Nigdy|Zegarek Nigdy)\b/;
   const seen = new Set(), left = [];
-  for (const f of fs.readdirSync(W)) if (f.endsWith(".js") && !/^(i18n|worldnames)/.test(f))
+  for (const f of fs.readdirSync(W)) if (f.endsWith(".js") && !/^(i18n|worldnames|patchnotes)/.test(f))
     for (const m of fs.readFileSync(W + f, "utf8").matchAll(/\b[A-Z][a-z]+ [A-Z][a-z]+-[A-Z][a-z]+\b/g)) if (!NOTNAME.test(m[0]) && !seen.has(m[0])) {
       seen.add(m[0]); const p = pl(m[0]); if (p.includes(m[0].split(" ")[1])) left.push(m[0] + " → " + p); }
   ok(!left.length, "English family names in Polish: " + left.slice(0, 8).join(", "));
