@@ -12,7 +12,12 @@
        pelvis: hip = the point between the hip joints (the thighs hang from here)
        foot: sole = the row the boot stands on
        leg-bent: noBoot = the picture stops at the knee (no shin or boot): the rider's leg is built from thigh, shin and foot
+       shin, forearm, foot: top = [rigfix] the row above which the painted round top (a cloth "plug", a boot's opening)
+             is hidden: the joint is covered by the limb above (the thigh, the upper arm) or the boot goes over the shin
        head: nw = the neck's width (the other races' heads, HEADS below, are scaled to it)
+             [rigfix] p sits in the middle of the neck (measured across the neck a little above the stump), so the
+             head is centred on the collar's neck socket (torso n); it was at the back of the neck on most heads, which
+             pushed the face forward off the collar
    Per set: ppu = measured pixels per drawing unit (the fight figures are about 61 units tall, feet at 0,0).
    The skeleton (bone lengths, where the shoulder and neck sit) is worked out from these points, so each armour set
    gets its own proportions and nothing floats: limbs meet at the painted joint ends. */
@@ -21,20 +26,20 @@ const RIGDATA = (() => {
   const PARTS = ["head", "torso", "pelvis", "uparm", "forearm", "hand-open", "hand-fist", "thigh", "shin", "foot", "leg-bent"];
   const SETS = {
     "nordm-leather": { ppu: 23.6, parts: {
-      head: { w: 282, h: 372, p: [158, 236], nw: 105 },
+      head: { w: 282, h: 372, p: [154, 236], nw: 105 },
       torso: { w: 391, h: 503, p: [225, 452], s: [120, 205], n: [236, 52], cut: 440 },
       pelvis: { w: 423, h: 445, p: [225, 32], hip: [222, 150] },
       uparm: { w: 248, h: 372, p: [131, 84], e: [88, 321] },
-      forearm: { w: 156, h: 333, p: [76, 62], e: [73, 297] },
+      forearm: { w: 156, h: 333, p: [76, 62], e: [73, 297], top: 28 },
       "hand-open": { w: 145, h: 205, p: [56, 52], e: [84, 190] },
       "hand-fist": { w: 155, h: 141, p: [49, 61], e: [137, 75] },
       thigh: { w: 200, h: 414, p: [102, 63], e: [80, 335] },
-      shin: { w: 193, h: 393, p: [98, 63], e: [91, 345] },
-      foot: { w: 225, h: 148, p: [58, 40], sole: 140 },
+      shin: { w: 193, h: 393, p: [98, 63], e: [91, 345], top: 28 },
+      foot: { w: 225, h: 148, p: [58, 40], sole: 140, top: 14 },
       "leg-bent": { w: 285, h: 473, p: [107, 105], e: [140, 454] },
     } },
     "nordm-iron": { ppu: 23.6, parts: {
-      head: { w: 335, h: 507, p: [170, 312], nw: 136 },
+      head: { w: 335, h: 507, p: [182, 312], nw: 136 },
       torso: { w: 317, h: 461, p: [160, 420], s: [78, 178], n: [160, 40], cut: 410 },
       pelvis: { w: 436, h: 448, p: [230, 30], hip: [230, 150] },
       uparm: { w: 242, h: 363, p: [123, 79], e: [72, 321] },
@@ -42,38 +47,38 @@ const RIGDATA = (() => {
       "hand-open": { w: 270, h: 182, p: [56, 64], e: [248, 104] },
       "hand-fist": { w: 230, h: 153, p: [56, 64], e: [212, 77] },
       thigh: { w: 211, h: 515, p: [111, 45], e: [79, 474] },
-      shin: { w: 214, h: 454, p: [112, 87], e: [101, 423] },
-      foot: { w: 288, h: 200, p: [70, 45], sole: 190 },
+      shin: { w: 214, h: 454, p: [112, 87], e: [101, 423], top: 42 },
+      foot: { w: 288, h: 200, p: [70, 45], sole: 190, top: 18 },
       "leg-bent": { w: 320, h: 497, p: [160, 64], e: [128, 476] },
     } },
     "nordm-steel": { ppu: 23.6, parts: {
-      head: { w: 350, h: 535, p: [190, 305], nw: 132 },
+      head: { w: 350, h: 535, p: [193, 305], nw: 132 },
       torso: { w: 335, h: 475, p: [165, 430], s: [55, 140], n: [170, 30], cut: 420 },
       pelvis: { w: 419, h: 469, p: [215, 30], hip: [215, 150] },
       uparm: { w: 250, h: 342, p: [125, 73], e: [79, 303] },
-      forearm: { w: 139, h: 373, p: [71, 56], e: [71, 339] },
+      forearm: { w: 139, h: 373, p: [71, 56], e: [71, 339], top: 22 },
       "hand-open": { w: 271, h: 176, p: [54, 60], e: [247, 98] },
       "hand-fist": { w: 236, h: 153, p: [58, 65], e: [217, 79] },
       thigh: { w: 199, h: 511, p: [102, 44], e: [88, 455] },
-      shin: { w: 188, h: 456, p: [100, 80], e: [82, 430] },
-      foot: { w: 283, h: 184, p: [70, 40], sole: 176 },
+      shin: { w: 188, h: 456, p: [100, 80], e: [82, 430], top: 40 },
+      foot: { w: 283, h: 184, p: [70, 40], sole: 176, top: 14 },
       "leg-bent": { w: 321, h: 492, p: [159, 72], e: [149, 470] },
     } },
     "nordf-leather": { ppu: 21.5, parts: {
-      head: { w: 295, h: 494, p: [165, 285], nw: 106 },
+      head: { w: 295, h: 494, p: [172, 285], nw: 106 },
       torso: { w: 291, h: 424, p: [150, 390], s: [68, 130], n: [150, 30], cut: 380 },
       pelvis: { w: 398, h: 357, p: [200, 25], hip: [200, 120] },
       uparm: { w: 223, h: 337, p: [109, 76], e: [64, 303] },
-      forearm: { w: 139, h: 301, p: [73, 64], e: [83, 273] },
+      forearm: { w: 139, h: 301, p: [73, 64], e: [83, 273], top: 32 },
       "hand-open": { w: 205, h: 133, p: [37, 42], e: [180, 72] },
       "hand-fist": { w: 175, h: 113, p: [41, 47], e: [159, 52] },
       thigh: { w: 217, h: 423, p: [117, 47], e: [77, 384] },
-      shin: { w: 198, h: 344, p: [103, 75], e: [98, 316] },
-      foot: { w: 268, h: 155, p: [60, 40], sole: 148 },
+      shin: { w: 198, h: 344, p: [103, 75], e: [98, 316], top: 38 },
+      foot: { w: 268, h: 155, p: [60, 40], sole: 148, top: 16 },
       "leg-bent": { w: 262, h: 431, p: [132, 60], e: [70, 401], noBoot: 1 },   // the thigh only: in the saddle rig.js folds the thigh, shin and boot instead
     } },
     "nordf-iron": { ppu: 23.6, parts: {
-      head: { w: 323, h: 553, p: [181, 290], nw: 114 },
+      head: { w: 323, h: 553, p: [180, 290], nw: 114 },
       torso: { w: 340, h: 471, p: [190, 425], s: [88, 150], n: [175, 30], cut: 415 },
       pelvis: { w: 441, h: 423, p: [235, 25], hip: [235, 135] },
       uparm: { w: 250, h: 389, p: [130, 84], e: [77, 355] },
@@ -81,12 +86,12 @@ const RIGDATA = (() => {
       "hand-open": { w: 283, h: 186, p: [57, 64], e: [252, 104] },
       "hand-fist": { w: 230, h: 159, p: [60, 68], e: [211, 77] },
       thigh: { w: 208, h: 521, p: [106, 49], e: [81, 481] },
-      shin: { w: 217, h: 471, p: [112, 95], e: [98, 443] },
-      foot: { w: 285, h: 208, p: [75, 50], sole: 196 },
+      shin: { w: 217, h: 471, p: [112, 95], e: [98, 443], top: 44 },
+      foot: { w: 285, h: 208, p: [75, 50], sole: 196, top: 20 },
       "leg-bent": { w: 354, h: 516, p: [174, 78], e: [155, 496] },
     } },
     "nordf-steel": { ppu: 23.6, parts: {
-      head: { w: 323, h: 558, p: [178, 292], nw: 115 },
+      head: { w: 323, h: 558, p: [174, 292], nw: 115 },
       torso: { w: 359, h: 493, p: [200, 445], s: [82, 155], n: [185, 25], cut: 435 },
       pelvis: { w: 460, h: 482, p: [235, 25], hip: [235, 140] },
       uparm: { w: 275, h: 392, p: [139, 85], e: [83, 353] },
@@ -94,8 +99,8 @@ const RIGDATA = (() => {
       "hand-open": { w: 293, h: 191, p: [61, 68], e: [265, 103] },
       "hand-fist": { w: 249, h: 166, p: [62, 70], e: [229, 87] },
       thigh: { w: 212, h: 521, p: [107, 44], e: [86, 483] },
-      shin: { w: 222, h: 472, p: [115, 95], e: [99, 448] },
-      foot: { w: 298, h: 216, p: [80, 45], sole: 205 },
+      shin: { w: 222, h: 472, p: [115, 95], e: [99, 448], top: 44 },
+      foot: { w: 298, h: 216, p: [80, 45], sole: 205, top: 16 },
       "leg-bent": { w: 359, h: 499, p: [179, 75], e: [165, 478] },
     } },
   };
@@ -104,15 +109,15 @@ const RIGDATA = (() => {
      so the faces match the Nord faces); p = the neck, set as far below the chin as on the Nord heads; cut = the row below
      which the rest of the painted neck stub is hidden (it would lie over the armour's collar) */
   const HEADS = {
-    dunmerm: { w: 295, h: 356, p: [116, 309], nw: 110, cut: 322 }, dunmerf: { w: 354, h: 554, p: [157, 347], nw: 110, cut: 361 },
-    khajiitm: { w: 303, h: 373, p: [104, 305], nw: 110, cut: 318 }, khajiitf: { w: 377, h: 597, p: [158, 372], nw: 110, cut: 385 },
-    argonianm: { w: 362, h: 374, p: [123, 275], nw: 110, cut: 289 }, argonianf: { w: 407, h: 444, p: [155, 310], nw: 110, cut: 323 },
-    imperialm: { w: 254, h: 345, p: [80, 294], nw: 110, cut: 306 }, imperialf: { w: 328, h: 403, p: [144, 299], nw: 110, cut: 312 },
-    bretonm: { w: 264, h: 331, p: [93, 280], nw: 110, cut: 294 }, bretonf: { w: 323, h: 480, p: [135, 302], nw: 110, cut: 315 },
-    redguardm: { w: 258, h: 326, p: [102, 256], nw: 110, cut: 268 }, redguardf: { w: 307, h: 449, p: [126, 282], nw: 110, cut: 294 },
-    altmerm: { w: 299, h: 376, p: [137, 266], nw: 110, cut: 278 }, altmerf: { w: 383, h: 461, p: [195, 313], nw: 110, cut: 326 },
-    bosmerm: { w: 280, h: 378, p: [109, 297], nw: 110, cut: 310 }, bosmerf: { w: 334, h: 426, p: [162, 305], nw: 110, cut: 318 },
-    orcm: { w: 293, h: 376, p: [115, 280], nw: 110, cut: 292 }, orcf: { w: 279, h: 375, p: [109, 268], nw: 110, cut: 282 },
+    dunmerm: { w: 295, h: 356, p: [128, 309], nw: 110, cut: 322 }, dunmerf: { w: 354, h: 554, p: [177, 347], nw: 110, cut: 361 },
+    khajiitm: { w: 303, h: 373, p: [150, 305], nw: 110, cut: 318 }, khajiitf: { w: 377, h: 597, p: [178, 372], nw: 110, cut: 385 },
+    argonianm: { w: 362, h: 374, p: [151, 275], nw: 110, cut: 289 }, argonianf: { w: 407, h: 444, p: [164, 310], nw: 110, cut: 323 },
+    imperialm: { w: 254, h: 345, p: [97, 294], nw: 110, cut: 306 }, imperialf: { w: 328, h: 403, p: [167, 299], nw: 110, cut: 312 },
+    bretonm: { w: 264, h: 331, p: [111, 280], nw: 110, cut: 294 }, bretonf: { w: 323, h: 480, p: [158, 302], nw: 110, cut: 315 },
+    redguardm: { w: 258, h: 326, p: [126, 256], nw: 110, cut: 268 }, redguardf: { w: 307, h: 449, p: [155, 282], nw: 110, cut: 294 },
+    altmerm: { w: 299, h: 376, p: [160, 266], nw: 110, cut: 278 }, altmerf: { w: 383, h: 461, p: [221, 313], nw: 110, cut: 326 },
+    bosmerm: { w: 280, h: 378, p: [133, 297], nw: 110, cut: 310 }, bosmerf: { w: 334, h: 426, p: [164, 305], nw: 110, cut: 318 },
+    orcm: { w: 293, h: 376, p: [155, 280], nw: 110, cut: 292 }, orcf: { w: 279, h: 375, p: [143, 268], nw: 110, cut: 282 },
   };
   const headFile = (k) => `rig-head-${k}`;
   const file = (set, part) => `rig-${set}-${part}`;

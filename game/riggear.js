@@ -18,7 +18,7 @@
 
      RIGGEAR.weapon(g, sp, wk, st, o)   in the hand's frame (grip at 0,0, same tips as figart.js) · o: glow, plain,
                                         pull (bow string, units back from the riser), arrow (an arrow on the string)
-     RIGGEAR.shield(g, sp, front, st)   on the forearm (at 0,0)
+     RIGGEAR.shield(g, sp, front, st, back) on the forearm (at 0,0); back: its back (strap side), seen on the far arm [rigfix]
      RIGGEAR.sprite(kind)               the painted picture when it has loaded, else null */
 const RIGGEAR = (() => {
   const TAU = Math.PI * 2;
@@ -243,11 +243,60 @@ const RIGGEAR = (() => {
   }
 
   // ---------------------------------------------------------------- shields
-  function shield(g, sp, front, st) {
+  /* [rigfix] the BACK of a shield (the side strapped to the arm): a hand-drawn stand-in made from the painted front, tagged
+     "to replace" (ARTTODO rig-w-shield-back / rig-w-shield-kite-back) until Kacper's painting lands. The shield is on the
+     far (left) arm and its face points at the foe, away from us, so from the side we see its back: bare boards (no paint,
+     no boss dome), the hollow of the boss, the wooden hand grip across it and the leather arm strap. When a real
+     rig-w-shield-back picture loads it is used instead. */
+  const BACKS = new WeakMap();   // front picture (or its tinted copy) → its back
+  function backOf(pk, front) {
+    const real = sprite(pk + "-back"); if (real) return real;
+    if (BACKS.has(front)) return BACKS.get(front);
+    if (typeof document === "undefined") return front;
+    const w = front.naturalWidth || front.width, h = front.naturalHeight || front.height;
+    if (!w || !h) return front;
+    const c = document.createElement("canvas"); c.width = w; c.height = h; const x = c.getContext("2d");
+    x.save(); x.translate(w, 0); x.scale(-1, 1); x.drawImage(front, 0, 0, w, h); x.restore();   // seen from behind: mirrored
+    const kite = /kite/.test(pk), cx = w / 2, cy = h * (kite ? 0.45 : 0.5), R = Math.min(w, h);
+    x.save();
+    if (!kite) { x.beginPath(); x.ellipse(cx, cy, w * 0.43, h * 0.43, 0, 0, Math.PI * 2); x.clip(); }   // the iron rim stays as painted
+    x.globalCompositeOperation = "source-atop";
+    x.globalAlpha = 0.8; x.fillStyle = kite ? "#7c7f82" : "#6e4c2e"; x.fillRect(0, 0, w, h);   // bare boards (or plain steel): no painted face
+    x.restore();
+    x.globalCompositeOperation = "multiply";
+    const sh = x.createRadialGradient(cx, cy, R * 0.1, cx, cy, R * 0.55); sh.addColorStop(0, "#d8cbb8"); sh.addColorStop(1, "#8a7a68");
+    x.fillStyle = sh; x.fillRect(0, 0, w, h);   // in its own shadow
+    x.globalCompositeOperation = "destination-in";   // multiply filled the see-through corners: cut back to the shield's shape
+    x.save(); x.translate(w, 0); x.scale(-1, 1); x.drawImage(front, 0, 0, w, h); x.restore();
+    x.globalCompositeOperation = "source-atop";
+    // the boss hollow, the hand grip across it, the arm strap: ink lines like the rest of the hand-drawn gear
+    const ink = "rgba(30,20,12,0.85)", lw = Math.max(1, R * 0.012);
+    x.beginPath(); x.ellipse(cx, cy, R * 0.13, R * 0.13, 0, 0, Math.PI * 2);
+    const hol = x.createRadialGradient(cx - R * 0.03, cy - R * 0.03, 1, cx, cy, R * 0.13); hol.addColorStop(0, "#1a120c"); hol.addColorStop(1, "#4a3424");
+    x.fillStyle = hol; x.fill(); x.strokeStyle = ink; x.lineWidth = lw; x.stroke();
+    const bar = (x0, y0, x1, y1, col, wd) => { x.save(); x.lineCap = "round"; x.strokeStyle = ink; x.lineWidth = wd + lw * 2; x.beginPath(); x.moveTo(x0, y0); x.lineTo(x1, y1); x.stroke();
+      x.strokeStyle = col; x.lineWidth = wd; x.stroke(); x.restore(); };
+    bar(cx, cy - R * 0.3, cx, cy + R * 0.3, kite ? "#5a3c26" : "#8a6440", R * 0.07);   // the grip
+    bar(cx - R * 0.36, cy - R * 0.2, cx + R * 0.36, cy - R * 0.26, "#4a2f1c", R * 0.045);   // the arm strap
+    x.fillStyle = "#b9aa90"; for (const [px, py] of [[cx, cy - R * 0.3], [cx, cy + R * 0.3], [cx - R * 0.36, cy - R * 0.2], [cx + R * 0.36, cy - R * 0.26]]) { x.beginPath(); x.arc(px, py, R * 0.018, 0, Math.PI * 2); x.fill(); }
+    x.globalCompositeOperation = "source-over";
+    BACKS.set(front, c); return c;
+  }
+  const BACK_W = 0.74;   // [rigfix] the back of a shield held out toward the foe is seen a little from the side: narrower
+  if (typeof ARTTODO !== "undefined") {
+    ARTTODO.add("rig-w-shield-back", { size: "382×400 (2x of 191×200), transparent, trimmed like rig-w-shield", file: "rig-w-shield-back.webp",
+      what: "The BACK of the round wooden shield in rig-w-shield.webp, seen straight on: bare unpainted boards, the iron rim, the hollow of the boss in the middle with a wooden hand grip running top to bottom across it, a leather arm strap above it, a few rivet heads. Same light and hand-painted look as the front.",
+      where: "riggear.js shield() (painted hero's shield on the far arm: fights, character creation, the map); stand-in made from the front picture until then" });
+    ARTTODO.add("rig-w-shield-kite-back", { size: "same size as rig-w-shield-kite.webp, transparent, trimmed", file: "rig-w-shield-kite-back.webp",
+      what: "The BACK of the steel kite shield in rig-w-shield-kite.webp: plain inside of the steel, leather straps and a grip, rivets.",
+      where: "riggear.js shield() (painted hero's kite shield on the far arm); stand-in made from the front picture until then" });
+  }
+  function shield(g, sp, front, st, back) {
     const S = (sp && sp.shield) || { set: { c: "#7a5232", d: "#553823", trim: "#8f8a84" }, k: "wood", kite: false }, s = S.set || {}, sf = s.f || {};
     const wooden = S.k === "wood" || S.k === "hide" || !s.metal, base = S.k === "hide" ? "#7a5232" : s.c || "#7a5232";
     const rim = { c: s.trim || "#8f8a84", d: tone(s.trim || "#8f8a84", -0.5), t: tone(s.trim || "#8f8a84", 0.55) };
     g.save(); g.translate(1.2, -1); if (front) g.scale(1.12, 1.08);
+    if (front && back && !sprite((S.kite ? "shield-kite" : "shield"))) g.scale(BACK_W, 1);
     const outline = () => { g.beginPath(); if (S.kite) { g.moveTo(-4.8, -9.6); g.quadraticCurveTo(0.6, -11.2, 5.8, -9.6); g.lineTo(5.9, 0.4); g.quadraticCurveTo(4.6, 6.6, 0.4, 10.8); g.quadraticCurveTo(-3.8, 6.6, -5.1, 0.4); g.closePath(); } else g.ellipse(0, 0, 6.8, 9.4, 0, 0, TAU); };
     shadowOn(g, null, st);
     const pk = (S.kite ? "shield-kite" : "shield") + (front ? "" : "-side");
@@ -256,7 +305,8 @@ const RIGGEAR = (() => {
       const tc = COLOURED.test(S.k || "") && s.c ? s.c : null;
       if (tc) pic = tinted(pic, pk, tc);
       const [w, h] = SHPIC[pk];
-      if (front) g.drawImage(pic, -w / 2, -h / 2, w, h); else g.drawImage(pic, 3, -h / 2, w, h);
+      if (front && back) { const bp = backOf(pk, pic), bw = w * BACK_W; g.drawImage(bp, -bw / 2, -h / 2, bw, h); }
+      else if (front) g.drawImage(pic, -w / 2, -h / 2, w, h); else g.drawImage(pic, 3, -h / 2, w, h);
       if (sf.glow && FK()) FK().glowAt(g, 0.4, -1, 6, sf.glow, 0.35, st);
       g.restore(); return;
     }
@@ -286,8 +336,11 @@ const RIGGEAR = (() => {
     outline(); g.strokeStyle = rim.d; g.lineWidth = 1.5; g.stroke();
     const rg = g.createLinearGradient(-6, -9, 6, 9); rg.addColorStop(0, rim.t); rg.addColorStop(0.45, rim.c); rg.addColorStop(1, rim.d);
     outline(); g.strokeStyle = rg; g.lineWidth = 1; g.stroke();
-    if (!S.kite) for (let i = 0; i < 10; i++) { const a = i / 10 * TAU; knob(g, Math.cos(a) * 6.75, Math.sin(a) * 9.35, 0.32, rim); }
-    if (!S.kite || wooden) {   // the boss
+    if (back) {   // [rigfix] the back: the boss hollow and the hand grip across it, no rivet heads or dome
+      g.beginPath(); g.arc(0, 0, 1.9, 0, TAU); g.fillStyle = "#24180f"; g.fill();
+      g.fillStyle = tone(base, -0.25); g.strokeStyle = OUT; g.lineWidth = 0.3; g.beginPath(); g.rect(-0.55, -4.2, 1.1, 8.4); g.fill(); g.stroke();
+    } else if (!S.kite) for (let i = 0; i < 10; i++) { const a = i / 10 * TAU; knob(g, Math.cos(a) * 6.75, Math.sin(a) * 9.35, 0.32, rim); }
+    if (!back && (!S.kite || wooden)) {   // the boss
       g.save(); shadowOn(g, null, st); knob(g, 0, 0, 2.2, rim); g.restore();
       g.beginPath(); g.arc(-0.6, -0.7, 0.6, 0, TAU); g.fillStyle = "rgba(255,255,255,0.6)"; g.fill();
     }

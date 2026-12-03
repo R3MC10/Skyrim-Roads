@@ -139,7 +139,7 @@ const LOOTVOTE = (() => {
   function recordAct(run, step, c) { const acts = { ...(run.acts || {}) }; acts[step] = [...(acts[step] || []), c]; return { ...run, acts }; }
   function startRunVote(run, t = now()) {
     if (run.vote) return run;
-    return { ...run, vote: openVote(run.pool, act(run).map((m) => m.id), run.leader, t) };
+    return { ...run, vote: openVote(run.pool, (run.members || []).filter((m) => !m.left || m.dropped).map((m) => m.id), run.leader, t) };   // [party3] a leader who dropped out keeps their share
   }
   /* the boss chest: every hero in the run (the leader fought the boss for all of them) adds their roll to the pile, once */
   function chestToPool(run) {
@@ -166,14 +166,15 @@ const LOOTVOTE = (() => {
     async function aroundAct(c, doAct) {
       const s = S(), r = run();
       if (!inPartyRun()) return doAct();
-      const dd = s.dungeon, pi = leader() ? lastAt(r.path, dd.row, dd.col, dd.deep?.level || 0) : -1;   // the leader files the choice under the room's place in the shared path, even if their own count drifted
+      const lead = leader() && !replaying;   // [party3] a new leader catching up replays the old leader's choices: those are on the record already
+      const dd = s.dungeon, pi = lead ? lastAt(r.path, dd.row, dd.col, dd.deep?.level || 0) : -1;   // the leader files the choice under the room's place in the shared path, even if their own count drifted
       const step = pi >= 0 ? pi : Math.max(0, (dd.cstep || 1) - 1), before = snap(s);
       const res = doAct();
       // [qa-party] the pile was already shared out: finds stay with whoever found them, instead of going into a pile no second
       // vote would ever share out. [party2] The leader walking out now takes everyone out, so this is the party going on
       // after the boss vote opened (a deep expedition's next level, deepdelve.js), or a store that never took "all leave".
       const got = r.vote ? { items: [], gold: 0 } : strip(s, before);
-      if (leader()) {
+      if (lead) {
         if ((got.items.length || got.gold) && res) res.text = `${res.text || ""} Into the party's loot pile: ${[got.gold ? got.gold + " gold" : "", ...got.items.map((x) => (x.qty > 1 ? `${x.qty}× ` : "") + (D.ITEMS[x.item]?.name || x.item))].filter(Boolean).join(", ")}.`.trim();
         const rec = res?.rec ? res.rec : c === "pick" && res ? (/^Click/.test(res.text || "") ? "pick@1" : "pick@0") : c;   // the lock: members replay whether it opened, not a roll of their own; a mystery room's check rides on res.rec (dunevents.js)
         const tok = Math.random().toString(36).slice(2);   // a busy store answers null: try again, but never write the same choice twice (members would replay it twice)
@@ -181,7 +182,7 @@ const LOOTVOTE = (() => {
         await prev;   // [dunloop] choices land in the order they were made: a retried fight landing after "extract" left the others at the camp for good
         try { for (let k = 0; k < 4; k++) {
           if (k) await new Promise((ok) => setTimeout(ok, 250 * k));
-          if (await Store.change("runs", r.id, (x) => ((x.actIds || []).includes(tok) ? x : { ...poolAdd(recordAct(x, step, rec), got.items, got.gold), actIds: [...(x.actIds || []).slice(-40), tok] }))) break;
+          if (await Store.change("runs", r.id, (x) => ((x.actIds || []).includes(tok) || x.leader !== s.id ? x : { ...poolAdd(recordAct(x, step, rec), got.items, got.gold), actIds: [...(x.actIds || []).slice(-40), tok] }))) break;
         } } finally { release(); }
       } else if (res && !r.vote && (got.items.length || got.gold)) res.text = `${res.text || ""} (Finds go to the party's loot pile.)`.trim();
       ctx.persist(true);
@@ -189,9 +190,9 @@ const LOOTVOTE = (() => {
     }
     /* members: replay the leader's choices in their own copy of the room */
     let replaying = false;
-    function follow() {
+    function follow(asLeader = false) {
       const s = S(), r = run(), d = s.dungeon;
-      if (!d || replaying || !inPartyRun() || leader() || d.done) return false;
+      if (!d || replaying || !inPartyRun() || (leader() && !asLeader) || d.done) return false;
       const step = Math.max(0, (d.cstep || 1) - 1), acts = r.acts?.[step] || [];
       d.lvDone = d.lvDone || {};
       const done = d.lvDone[step] || 0;
@@ -206,10 +207,14 @@ const LOOTVOTE = (() => {
     function onRuns() {
       const r = run(), s = S();
       if (!r) return;
+      if (r.handed && r.handed.to?.id === s.id && s.dungeon?.run === r.id && (s.dungeon.lvHand || 0) < r.handed.n) { s.dungeon.lvHand = r.handed.n; catchUp(); }   // [party3] I lead now: first catch up with the old leader's choices
       if (partyRun(r) && leader() && s.dungeon?.done && !r.vote) Store.change("runs", r.id, (x) => startRunVote(chestToPool(x)));
       let n = 0; while (follow() && n++ < 6) {}
       if (r.vote) showVote(r.vote, `run:${r.id}`, r.id);
     }
+    /* [party3] I just became the leader (the old one dropped out): first play out the choices they already made in this
+       room, as a member would, so I carry on from where the party really is */
+    function catchUp() { let n = 0; while (follow(true) && n++ < 6) {} return n; }
     /* the leader ends the run early: the vote opens with what's in the pile */
     async function leaderLeaving(id) {
       const s = S(), r = id ? (ctx.runs() || []).find((x) => x.id === id) || null : run();
@@ -307,7 +312,7 @@ const LOOTVOTE = (() => {
       for (const v of lvotes) showVote(v, `lv:${v.id}`, null, v.id);
       const m = document.querySelector("#modal .lv-timer"); if (m && shown) { const c = cur(shown); if (c && !c.v.votes?.[S().id]) m.textContent = `${Math.max(0, Math.ceil(c.v.ends - now()))}s left · no vote counts as Pass`; }
     }
-    return { memberLocked, lockedHTML, aroundAct, follow, onRuns, leaderLeaving, onVotes, act, tick, snap: () => snap(S()) };
+    return { memberLocked, lockedHTML, aroundAct, follow, catchUp, onRuns, leaderLeaving, onVotes, act, tick, snap: () => snap(S()) };
   }
 
   return { VOTE_SECONDS, MAX_HEROES, partyRun, rollBonus, roadVote, snap, strip, addTo, pileSize, openVote, castVote, closed, seal, final, resolve, markDone, deliver, poolAdd, recordAct, startRunVote, chestToPool, d100, ui };
