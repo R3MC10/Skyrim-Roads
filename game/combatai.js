@@ -70,6 +70,7 @@ const COMBATAI = (() => {
     if (hasPw(f)) d *= POWERS.dmgOut(f);
     if (f.e.red) d *= 1 - f.e.red;
     if (f.weapon?.enchant) { const row = G.invRow(s, f.weaponInv); const ch = f.charges[f.weaponInv] ?? row?.charge ?? 0; if (ch > 0) d += f.weapon.enchant.magnitude || 0; }
+    if (f.wt === "bow" && G.P(s, "quick_shot") && !(f.ammoKind && f.ammoKind() && !f.ammoRow())) d += 0.3 * f.weaponDamage() * avgSpread();   // [bal2] Quick Shot: a second arrow 30% of the time (engine.js), which foe health sizing (tbfight.js estimate) left out
     if (f.weapon && f.ammoKind && f.ammoKind() && !f.ammoRow()) d = Math.min(d, 3);
     return d * hit;
   }
