@@ -242,7 +242,11 @@ const FEATLOCK = (() => {
   }
   let pumpT = 0, calmN = 0, cardUp = false;
   const fightOn = () => { try { return typeof NOTIFY !== "undefined" && NOTIFY.screen ? !!NOTIFY.screen().fight : false; } catch { return false; } };
-  const calmNow = (s) => !quietNow(s) && !(s.flk && Array.isArray(s.flk.held) && s.flk.held.length) && !busy() && !fightOn() && !(DOM && [...document.querySelectorAll("#lvlpick, #dun, .cg-over, #title, .pvote, .dft, .dlg2, body > .sc")].some((e) => e.offsetParent !== null || e.getClientRects().length > 0));
+  /* [qa4] a card that lands just as you tap eats the tap: wait until the player has paused for a moment */
+  let lastInput = 0;
+  if (DOM) for (const ev of ["pointerdown", "keydown", "wheel"]) document.addEventListener(ev, () => { lastInput = Date.now(); }, { capture: true, passive: true });
+  const idle = () => Date.now() - lastInput > 2500;
+  const calmNow = (s) => idle() && !quietNow(s) && !(s.flk && Array.isArray(s.flk.held) && s.flk.held.length) && !busy() && !fightOn() && !(DOM && [...document.querySelectorAll("#lvlpick, #dun, .cg-over, #title, .pvote, .dft, .dlg2, body > .sc")].some((e) => e.offsetParent !== null || e.getClientRects().length > 0));
   function pump(s) {
     if (!DOM || pumpT || typeof setInterval !== "function") return;
     calmN = 0;
