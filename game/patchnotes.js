@@ -10,6 +10,12 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
+    { id: "b453-qatext2", build: 453, date: "3 Dec 2026", title: "Polish and phone screens, second pass", items: [
+      "On narrow phones, world news, event strips, the \"Quest added\" card and townsfolk's lines wrap onto a second line instead of being cut off with \"…\". Rows of tabs that ran off the edge of the screen now break onto two rows.",
+      "Nicknames that still gave away where they came from got our own: Polish ones that were translated word for word too.",
+      "The story's word-by-word captions now show our own place names (the first letter named an old town).",
+      "More Polish fixes: the mages' academy has one name everywhere, enchantment names in a perk are in Polish, and a few typos are gone.",
+    ] },
     { id: "b452-qaplay", build: 452, date: "4 Dec 2026", title: "First hours smoother", items: [
       "Torvar patches you up at the gate: you leave the escape at full health instead of limping onto the first road.",
       "Krev, the first bandit chief, is a fair first boss again: no extra phases and helpers turning up mid-fight.",

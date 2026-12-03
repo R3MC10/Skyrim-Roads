@@ -7,6 +7,11 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b453-qatext2": ["Polski i ekrany telefonu, druga runda",
+      "Na wąskich telefonach wieści ze świata, paski wydarzeń, karta „Nowe zadanie” i kwestie mieszkańców przechodzą do drugiej linijki, zamiast urywać się na „…”. Rzędy zakładek, które wychodziły poza ekran, łamią się teraz na dwa rzędy.",
+      "Przydomki, które wciąż zdradzały, skąd pochodzą, dostały nasze własne, także polskie, przetłumaczone dawniej słowo w słowo.",
+      "Napisy w scenach fabularnych, pojawiające się słowo po słowie, pokazują teraz nasze nazwy miejsc (pierwszy list wymieniał stare miasto).",
+      "Więcej poprawek polskiego: akademia magów ma wszędzie jedną nazwę, nazwy zaklęć przedmiotów w atucie są po polsku, zniknęło kilka literówek."],
     "b452-qaplay": ["Płynniejsze pierwsze godziny",
       "Torvar opatruje cię przy bramie: kończysz ucieczkę z pełnym zdrowiem, a nie kulejąc na pierwszą drogę.",
       "Krev, pierwszy herszt bandytów, znów jest uczciwym pierwszym bossem: bez dodatkowych faz i pomocników w środku walki.",
