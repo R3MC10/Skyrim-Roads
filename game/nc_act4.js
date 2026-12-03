@@ -96,7 +96,7 @@
   ] });
   SC({ id: "nc4_valley", title: t("Vaalheim", "Vaalheim"), mood: "dawn", shots: [
     { kind: "map", cam: [{ at: 0, x: 0.6, y: 0.62, z: 1.2 }, { at: 3800, x: 0.64, y: 0.69, z: 3.2 }], land: true,
-      fx: [{ type: "reveal", at: [0.64, 0.69], r: [0.0, 0.05], t0: 600, t1: 3600 }, { type: "glow", at: [0.64, 0.69], color: "255,214,140", r: 0.05, t0: 1400, t1: 3800 }, { type: "pin", at: [0.64, 0.69], label: t("Vaalheim", "Vaalheim"), t0: 2600, t1: 3800 }],
+      fx: [{ type: "reveal", at: [0.64, 0.69], r: [0.0, 0.05], t0: 600, t1: 3600 }, { type: "glow", at: [0.64, 0.69], color: "#ffd68c", r: [0.05, 0.05], t0: 1400, t1: 3800 }, { type: "pin", at: [0.64, 0.69], label: t("Vaalheim", "Vaalheim"), t0: 2600, t1: 3800 }],
       lines: [t("Behind the Throat of the World, where every map has always shown only rock, a gap opens in the white.", "Za Gardłem Świata, tam gdzie każda mapa zawsze pokazywała tylko skałę, w bieli otwiera się szczelina.")] },
     { kind: "still", art: "nc4-vaalheim", paint: "dawn", pan: "out", sfx: "page", what: "WOW reveal: from a snowy mountain pass, a hidden green summer valley in the middle of winter: meadows, a lake, a village where every chimney smokes, golden sheep, snow walls all around",
       lines: [t("You come over the pass out of a blizzard, and it's summer.", "Wychodzisz z zamieci na przełęcz, a tam panuje lato."),

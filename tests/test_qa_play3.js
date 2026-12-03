@@ -3,7 +3,8 @@
    node test_qa_play3.js   (W=/path/to/game/ for another copy)
    - the Polish fight log: the timing mini-game notes ("(mistimed)", "(shaky)", "(perfect!)") come out Polish
    - a greyed Hire button answers a tap with why, in Polish too ("Jenassa wants 500 gold.")
-   - the "wants a word" chip offers a local quest giver before a quest offered in any town */
+   - the "wants a word" chip offers a local quest giver before a quest offered in any town
+   - story scenes: every map effect has a finite size (a single-number radius gave NaN: a page error in Act IV) */
 const fs = require("fs"), path = require("path"), vm = require("vm");
 const W = process.env.W || path.join(__dirname, "../game/");
 const html = fs.readFileSync(W + "index.html", "utf8");
@@ -53,6 +54,19 @@ for (const [en, pl] of [["Attack: 9 (mistimed) +flank", "Atak: 9 (nie w porę) +
     seen++; ok(h && NCSIDE.Q[h.id].place === town, `${town}: the chip offers a local giver first (${h && h.id}), not the any-town quest`);
   }
   ok(seen >= 2, "found towns with both a local giver and an any-town quest (" + seen + ")");
+}
+
+// ---- story scenes: every map effect's size is a real number at every moment
+{
+  const { SCENES } = c; const bad = []; let seen = 0;
+  const src = fs.readdirSync(W).filter((f) => /^nc_act\d\.js$/.test(f));
+  for (const f of src) for (const m of fs.readFileSync(W + f, "utf8").matchAll(/\{ type: "(glow|patches|reveal)"[^}]*\}/g)) {
+    let fx; try { fx = vm.runInContext("(" + m[0].replace(/\bt\(([^)]*)\)/g, "null") + ")", c); } catch (e) { continue; }
+    seen++;
+    for (const t of [0, 500, 2000, 5000]) { const r = SCENES.fxAt(fx, t, 4000).r; if (!isFinite(r)) bad.push(f + " " + m[0].slice(0, 60)); }
+  }
+  ok(seen > 5 && !bad.length, "scene effects have a finite size (" + seen + " checked) " + bad.slice(0, 3).join(" | "));
+  ok(isFinite(SCENES.fxAt({ type: "glow", r: 0.05, t0: 0, t1: 1000 }, 500, 4000).r), "a single-number radius works");
 }
 
 console.log(fails ? `qa_play3 FAILED ${fails}/${n}` : `qa_play3 ok · ${n} checks`);
