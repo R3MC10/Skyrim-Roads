@@ -94,7 +94,7 @@ var MAGICNAMES = (() => {
     ["banish_daedra", "Banish Daedra", "Abyss Banishing", "Wygnanie bezdeńca", "Wypędzenie daedry", "sends a being of the Abyss back"],
     ["command_daedra", "Command Daedra", "Abyss Leash", "Smycz Bezdeni", "Kontrola nad daedrą", "a being of the Abyss fights for you"],
     // ---- Soulcraft (was Mysticism)
-    ["soul_trap", "Soul Trap", "Soul Snare", "Sidła duszy", "Pułapka duszy", "a foe's soul goes into a soul gem when it dies"],
+    ["soul_trap", "Soul Trap", "Soul Snare", "Sidła duszy", "Pułapka duszy,Pułapka dusz,Pułapkę dusz,Pułapkę duszy", "a foe's soul goes into a soul gem when it dies"],
     ["detect_life", "Detect Life", "Heartsense", "Wyczucie serc", "Wykrycie życia", "feel the living near you"],
     ["detect_dead", "Detect Dead", "Gravesense", "Wyczucie grobów", "Wykrycie śmierci", "feel the dead near you"],
     ["dispel", "Dispel", "Unweave", "Rozsupłanie", "Rozproszenie", "takes magic off you", "g"],
