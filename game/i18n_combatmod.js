@@ -12,6 +12,7 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     "Get ready to roll: until your next turn, the next blow at you has a {0}% chance to miss you completely. Heavy armour makes it harder, Acrobatics and light or no armour easier. Best before a big blow you can see coming.":
       "Szykujesz się do przewrotu: do twojej następnej tury następny cios w ciebie ma {0}% szans całkiem cię ominąć. Ciężka zbroja to utrudnia, Akrobatyka i lekka zbroja albo jej brak ułatwiają. Najlepsze przed wielkim ciosem, który widać z daleka.",
     "Ready to roll: {0}% to dodge the next blow at you.": "Gotowy do przewrotu: {0}% szans na unik przed następnym ciosem w ciebie.",
+    "Ready to roll": "Gotowy do przewrotu", Injured: "Ranny",
     "dodge roll": "przewrót", "quick reflexes: dodge roll": "refleks: przewrót", "counter roll: riposte ready": "kontrprzewrót: riposta gotowa",
     "too slow to roll clear": "za wolno, żeby się odturlać", "the dodge roll comes too late": "przewrót był za późno",
     // smarter foes: moves, intents, why they pick a target

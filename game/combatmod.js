@@ -55,7 +55,7 @@ const CMOD = (() => {
   const costSp = (f) => R(DG.sp * (1 - Math.min(0.5, psum(f && f.s, "cmdodgecost", f))));
   const formOn = (f) => !!(f && f.pw && (f.pw.beast || f.pw.lord));
   function can(f) {
-    if (off || !f || !(f.ehp > 0) || formOn(f) || (f.mount && f.mount.up)) return false;
+    if (off || !f || !(f.ehp > 0) || formOn(f) || (f.mount && f.mount.up) || (typeof REACT !== "undefined" && REACT.off)) return false;
     return !(f.cmDodge > 0) && (f.sp || 0) >= costSp(f);
   }
   function why(f) {
@@ -387,7 +387,7 @@ const CMOD = (() => {
     REACT.cost = (f, a) => (a === MOVE ? { sp: costSp(f) } : R0.cost(f, a));
     REACT.can = (f, a) => (a === MOVE ? can(f) : R0.can(f, a));
     REACT.why = (f, a) => (a === MOVE ? why(f) : R0.why(f, a));
-    REACT.moves = (f) => { const m = R0.moves(f); if (!off && f && !formOn(f) && !(f.mount && f.mount.up)) m.push([MOVE, "Dodge roll"]); return m; };
+    REACT.moves = (f) => { const m = R0.moves(f); if (!off && !REACT.off && f && !formOn(f) && !(f.mount && f.mount.up)) m.push([MOVE, "Dodge roll"]); return m; };
     REACT.act = (sess, a) => (a === MOVE ? act(sess) : R0.act(sess, a));
     REACT.tip = (f, a) => (a === MOVE ? fmt("Get ready to roll: until your next turn, the next blow at you has a {0}% chance to miss you completely. Heavy armour makes it harder, Acrobatics and light or no armour easier. Best before a big blow you can see coming.", R(chance(f) * 100)) : R0.tip(f, a));
     REACT.worth = (f, a) => (a === MOVE ? can(f) && (bigComing(f) || hurt(f)) : R0.worth ? R0.worth(f, a) : R0.can(f, a));
@@ -422,6 +422,20 @@ const CMOD = (() => {
       const a = my0(f), b = chipsHTML(f);
       if (!b) return a;
       return a ? a.replace(/<\/div>$/, b + "</div>") : `<div class="tbst mine">${b}</div>`;
+    };
+  }
+  /* the small effect icons on your hero in the phone fight (fxicons.js): ready to roll, and each injury */
+  if (typeof FXICONS !== "undefined" && FXICONS.TYPES && FXICONS.item && !FXICONS._cmod) {
+    FXICONS._cmod = true;
+    FXICONS.TYPES.cm_dodge = ["»", "Ready to roll", true, (v) => fmt("Ready to roll: {0}% to dodge the next blow at you.", R(v.amt || 0))];
+    FXICONS.TYPES.cm_injury = ["✚", "Injured", false, (v) => `${T(v.name || "")}: ${T(v.what || "")}`];
+    const me0 = FXICONS.me;
+    FXICONS.me = function (f) {
+      const out = me0.apply(this, arguments) || [];
+      if (off || !f) return out;
+      if (f.cmDodge > 0) { const x = FXICONS.item("cm_dodge", { amt: f.cmDodge * 100 }, { id: "cm_dodge" }); if (x) out.push(x); }
+      for (const i of list(f.s)) { const k = KINDS[i.id], x = FXICONS.item("cm_injury", { name: k.name, what: k.what }, { nm: k.name, id: "cm_inj_" + i.id }); if (x) out.push(x); }
+      return out;
     };
   }
   if (typeof SURV !== "undefined" && !SURV._cmod) {
