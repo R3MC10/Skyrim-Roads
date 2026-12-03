@@ -69,6 +69,7 @@ var FIGHTLOG_PL = (() => {
   /* "(…)" notes after a blow */
   const PAREN = [
     [/^guard −(\d+)$/, (m) => `garda −${m[1]}`], [/^blocked (\d+)%$/, (m) => `zablokowano ${m[1]}%`],
+    [/^(?:you saw it coming|widzisz, co nadchodzi): (blocked|warded|dodged|covered|zablokowane|osłonięte|uniknięte)$/, (m) => `widzisz, co nadchodzi: ${{ blocked: "zablokowane", warded: "osłonięte", dodged: "uniknięte", covered: "osłonięte" }[m[1]] || m[1]}`],   // [qa_top] a boss's big blow, answered
     [/^caught on your shield (\d+)%$/, (m) => `na tarczy ${m[1]}%`], [/^you're poisoned$/, () => "zatrucie"], [/^you're bleeding$/, () => "krwawisz"],
     [/^you're burning$/, () => "płoniesz"], [/^−(\d+) chilled\/weak$/, (m) => `−${m[1]} wychłodzenie/słabość`], [/^still rattled$/, () => "wciąż w szoku"],
     [/^warded$/, () => "osłonięty"], [/^it reels but stays up$/, () => "chwieje się, ale stoi"], [/^it reels, but stands$/, () => "chwieje się, ale stoi"],

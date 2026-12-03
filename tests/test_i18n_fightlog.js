@@ -58,6 +58,8 @@ if (process.env.SAMPLE) for (const [en, e] of all.filter((_, i) => i % Math.max(
 if (process.env.OUT) fs.writeFileSync(process.env.OUT, bad.map(([en]) => en).join("\n"));
 { const v = c.FIGHTLOG_PL.tr("??? → you: Bandit hits 57 (blocked 52%)"), j = c.FIGHTLOG_PL.tr("Strike → you: Bandit hits 19 ·  jolted (−4 magicka) (guard −2)");
   const er = c.FIGHTLOG_PL.tr("Erase → you: Bandit reaches into you and wymazuje z twojego paska Płomienie na 2 tury: hits 38 ·  jolted (−8 magicka) (guard −7)");
+  { const x = c.FIGHTLOG_PL.tr("Strike → you: Bandit hits 9 ·  chilled (−2 stamina) (widzisz, co nadchodzi: zablokowane) (guard −2)");
+    if (!x || /chilled|guard/.test(x)) { console.log("FAIL: answered boss blow stays English: " + x); process.exit(1); } }
   for (const l of ["Rite of Unmaking: you begin the rite (1× Void Salts used). It lands in 2 rounds, keep chanting! · Rite of Unmaking: the chant goes on (1 more round)",
     " · Unmaking: the avatar of the hollow smile comes apart at the seams (Vulnerable ×6), +148 magicka"]) { const x = c.FIGHTLOG_PL.tr(l);
     if (!x || /begin the rite|comes apart|avatar of/.test(x)) { console.log("FAIL: rite line stays English: " + x); process.exit(1); } }
