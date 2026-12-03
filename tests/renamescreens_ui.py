@@ -54,7 +54,7 @@ async def run(b, lang):
     await pg.goto(f"http://localhost:{PORT}/index.html?released&nosamples&intro&p=rn{lang}"); await pg.wait_for_timeout(2500)
     ok(await pg.evaluate("CAMPAIGN2.on() && WORLDNAMES.on()"), f"[{lang}] no save yet: the new campaign and the names are on (release_build.js)")
     check(await pg.evaluate(GRAB), "title screen", lang)
-    await pg.click(".press"); await pg.wait_for_timeout(700)
+    await pg.evaluate("document.querySelector('.press').click()"); await pg.wait_for_timeout(700)
     check(await pg.evaluate(GRAB), "main menu", lang)
     for page in ["settings", "howto", "notes", "credits"]:
         if not await pg.query_selector(f".mi[data-t={page}]"): continue
@@ -88,7 +88,7 @@ async def run(b, lang):
         except Exception: continue
         check(await pg.evaluate(GRAB), f"character creation tab {i + 1}", lang)
     # the escape (the playable intro): its first rooms
-    await pg.fill("#nm", "Asta"); await pg.click("#begin"); await pg.wait_for_timeout(1600)
+    await pg.fill("#nm", "Asta"); await pg.evaluate("document.querySelector('#begin').click()"); await pg.wait_for_timeout(1600)
     for _ in range(30):
         if await pg.query_selector("#introx:not(.away)"): break
         bt = await pg.query_selector("#modal [data-act=close], #modal button")
@@ -112,7 +112,7 @@ async def run(b, lang):
     help_txt = await pg.evaluate("""() => { const L = ["Your first hour in Skyrim, step by step. Steps tick off by themselves.", "A shared journey across Skyrim",
         "A shared Skyrim you travel in real time. Walking from Whiterun to Windhelm takes about ten minutes, and the road is rarely empty."];
       const d = document.createElement('p'); document.body.appendChild(d); const out = [];
-      for (const l of L) { const t = I18N.lang() === 'pl' ? (I18N.tr(l) || l) : l; out.push(WORLDNAMES.rn(t)); } d.remove(); return out.join('\n'); }""")
+      for (const l of L) { const t = I18N.lang() === 'pl' ? (I18N.tr(l) || l) : l; out.push(WORLDNAMES.rn(t)); } d.remove(); return out.join(' | '); }""")
     check(help_txt, "help and guide lines", lang)
     ok(not errs, f"[{lang}] no page errors: {errs[:2]}")
     await ctx.close()
