@@ -19,6 +19,11 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     "Lead the party out": "Wyprowadź drużynę",
     "Your party comes out with you: you led them out.": "Drużyna wychodzi z tobą: to ty ją wyprowadziłeś.",
     "You called the run off. Your party comes out with you.": "Odwołujesz wyprawę. Drużyna wychodzi razem z tobą.",
+    // [party3] a dropped leader hands over
+    "You dropped out": "Wypadasz z gry",
+    "You're back at the entrance with everything you had. The others carried on; you can join them again.":
+      "Jesteś z powrotem przy wejściu ze wszystkim, co miałeś. Reszta idzie dalej; możesz do nich wrócić.",
+    "Rejoin the run": "Wróć na wyprawę", "The lead passed": "Przywództwo przeszło dalej",
     // patch note
     "When someone leaves a dungeon run": "Gdy ktoś opuści wyprawę do lochu",
     "If someone in a co-op dungeon run closes the game or loses their connection for about half a minute, the run now ends for everyone in it, party or not. A short network hiccup or a quick switch to another app doesn't count.":
@@ -33,6 +38,11 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
   I18N_EXTRA.pat.push(
     [/^(.+) left the game — the run in (.+) has ended\.$/, (m) => `${m[1]} ${/ and /.test(m[1]) ? "wyszli z gry" : "wyszedł(-a) z gry"} — wyprawa do: ${m[2]} się skończyła.`],
     [/^(.+) \(the party leader\) left (.+), so the whole party left with them\.$/, (m) => `${m[1]} (przywódca drużyny) opuszcza: ${m[2]}, więc cała drużyna wychodzi razem z nim.`],
+    [/^(.+) dropped out$/, (m) => `${m[1]} wypada z gry`],
+    [/^(.+) dropped out — you lead the party now\.$/, (m) => `${m[1]} wypada z gry — teraz ty prowadzisz drużynę.`],
+    [/^(.+) dropped out — (.+) leads the party now\.$/, (m) => `${m[1]} wypada z gry — teraz drużynę prowadzi ${m[2]}.`],
+    [/^You dropped out of (.+) — (.+) leads the party now\.$/, (m) => `Wypadasz z gry w: ${m[1]} — teraz drużynę prowadzi ${m[2]}.`],
+    [/^(You pick the way and break ties in votes\. )?The run in (.+) goes on\. (.+) can join again when they're back\.$/, (m) => `${m[1] ? "Ty wybierasz drogę i rozstrzygasz remisy w głosowaniach. " : ""}Wyprawa do: ${m[2]} trwa dalej. ${m[3]} może dołączyć, gdy wróci.`],
     [/^Your run in (.+) ended while you were away\.$/, (m) => `Twoja wyprawa do: ${m[1]} skończyła się, gdy cię nie było.`],
     [/^Wait for (.+)$/, (m) => `Poczekaj na: ${m[1]}`],
     [/^Waiting for (.+) to come back…$/, (m) => `Czekasz, aż ${m[1]} wróci…`],
