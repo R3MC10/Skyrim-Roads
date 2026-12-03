@@ -239,6 +239,9 @@ function landed(build, L, base, prep, a, look, tries = 25) {
     // fight", leghunt/i18n_story) is meant to cut that down, but never to a quick kill
     const weak = base === TROLL && (build === "mage");
     if (boss && L >= 25) ok(res.on.r >= (weak ? 5 : 9), `${build} L${L} ${base.name} boss still lasts (${res.on.r.toFixed(1)} rounds${weak ? ", fire on a troll" : ""})`);
+    // [bal2] a geared hero alone beats a same-level tough foe more often than not (a L25 two-hander won 8% here when foe
+    // health counted "first strike" perks in every round: tbfight.js estimate)
+    if (N >= 8 && !boss && !fol) ok(res.on.w >= 0.4, `${build} L${L} ${base.name}: a lone hero wins a fair share (${(res.on.w * 100).toFixed(0)}%)`);
     if (N >= 8) ok(res.on.w >= res.off.w - 0.25, `${build} L${L} ${base.name}: combos don't make you lose more (${(res.off.w * 100).toFixed(0)}% → ${(res.on.w * 100).toFixed(0)}%)`);
   }
 }
