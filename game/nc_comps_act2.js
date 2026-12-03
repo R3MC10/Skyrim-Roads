@@ -50,7 +50,7 @@
     a: { say: t("Kaskar tribe still take jars. Not keep: trade. Quiet pay them. Kaskar go stop. You come? Kaskar bring cheese.", "Plemię Kaskara wciąż zabierać dzbany. Nie trzymać: handlować. Cisza im płacić. Kaskar iść zatrzymać. Ty iść? Kaskar wziąć ser."), opts: [
       end("I'll come. Bring the cheese.", "Pójdę. Weź ser.", { do: [{ saga: ["nc_kaskar", 1] }, { loyal: ["nc_kaskar", 5] }] }), end("Later.", "Później.") ] },
   } });
-  R("nc_kaskar_s2", { who: { name: t("Grandmother Moss", "Babcia Mech"), title: t("troll elder, Red Road Pass", "starsza trolli, Przełęcz Czerwonej Drogi") }, party: true, tags: ["saga", "beast"], start: "a", nodes: {
+  R("nc_kaskar_s2", { who: { name: t("Grandmother Moss", "Babcia Mech"), title: t("troll elder, Red Road Pass", "starsza trolli, Rdzawa Przełęcz") }, party: true, tags: ["saga", "beast"], start: "a", nodes: {
     a: { say: t("A huge grey troll sniffs Kaskar's pot for a long time. Then she cuffs him, gently, and roars something the others repeat.", "Ogromna szara trollica długo wącha garnek Kaskara. Potem trzepie go łapą, delikatnie, i ryczy coś, co inne powtarzają."), opts: [{ text: t("Kaskar, what did she say?", "Kaskar, co powiedziała?"), go: "b" }] },
     b: { say: t("\"Pot head come home. Tribe keep jars. Not sell.\" Kaskar's voice is very small. \"She is mother. Kaskar not know before.\"", "„Głowa-garnek wrócić. Plemię trzymać dzbany. Nie sprzedawać.” Głos Kaskara jest bardzo cichy. „Ona matka. Kaskar nie wiedzieć wcześniej.”"), opts: [end("Stay as long as you like.", "Zostań, ile chcesz.", { do: [{ saga: ["nc_kaskar", 3] }, { loyal: ["nc_kaskar", 10] }] })] },
   } });
@@ -132,7 +132,7 @@
     saga: { title: t("The Jar Tribe", "Plemię dzbanów"), at: 50,
       stages: [
         { kind: "talk", dlg: "nc_kaskar_s1", obj: t("Ask Kaskar why he keeps sniffing the north wind.", "Zapytaj Kaskara, czemu ciągle wącha północny wiatr."), text: t("His tribe is up there.", "Tam jest jego plemię.") },
-        { kind: "go", place: "Red Road Pass", obj: t("Go with Kaskar to Red Road Pass.", "Idź z Kaskarem na Przełęcz Czerwonej Drogi."), text: t("Bring cheese.", "Weź ser.") },
+        { kind: "go", place: "Red Road Pass", obj: t("Go with Kaskar to Red Road Pass.", "Idź z Kaskarem na Rdzawą Przełęcz."), text: t("Bring cheese.", "Weź ser.") },
         { kind: "talk", dlg: "nc_kaskar_s2", obj: t("Meet the tribe's elder.", "Poznaj starszą plemienia."), text: t("She's very large, and very old.", "Jest bardzo duża i bardzo stara.") },
       ],
       ability: { name: t("Troll Hug", "Uścisk trolla"), type: "guard", val: 0.25, desc: t("grabs a foe in a hug they can't escape and heals while he squeezes", "łapie wroga w uścisk bez wyjścia i leczy się, ściskając") },
@@ -143,11 +143,11 @@
 
   COMPANIONS.def("nc_hessa", {
     name: HESSA, short: t("Hessa", "Hessa"), race: "argonian", sex: "f", arch: "warrior", cap: 60, hp: 165, dmg: 12, kit: ["steel_sword", "leather_armor", "iron_shield"],
-    personality: t("An Argonian mercenary who never gets paid and works anyway. Deadpan, practical, keeps a list of who owes her.", "Argoniańska najemniczka, której nigdy nie płacą, a i tak pracuje. Kamienna twarz, praktyczna, prowadzi listę dłużników."),
+    personality: t("An Argonian mercenary who never gets paid and works anyway. Deadpan, practical, keeps a list of who owes her.", "Bagniańska najemniczka, której nigdy nie płacą, a i tak pracuje. Kamienna twarz, praktyczna, prowadzi listę dłużników."),
     humour: [t("Adding the weather to my list. It owes me a dry day.", "Dopisuję pogodę do listy. Wisi mi suchy dzień."), t("I've been paid exactly once. In fish. It was a good fish.", "Zapłacono mi dokładnie raz. Rybą. To była dobra ryba.")],
     likes: { law: 1, brave: 1, greed: 1 }, hates: { cruel: 1, daedra: 2 },
     yes: [t("Efficient.", "Skuteczne.")], no: [t("Going on the list.", "Idzie na listę.")],
-    recruit: { how: "quest", place: "Riften", need: { flag: "nc2_hessa_won" }, dlg: "nc_hessa_meet", hint: t("Hessa the Unpaid drinks alone at the Bee and Barb. She might work with you. For free, probably.", "Hessa Niezapłacona pije sama w Pszczole i Żądle. Może z tobą popracować. Za darmo, pewnie.") },
+    recruit: { how: "quest", place: "Riften", need: { flag: "nc2_hessa_won" }, dlg: "nc_hessa_meet", hint: t("Hessa the Unpaid drinks alone at the Bee and Barb. She might work with you. For free, probably.", "Hessa Niezapłacona pije sama w Ulu i Haczyku. Może z tobą popracować. Za darmo, pewnie.") },
     banter: {
       road: [t("Bandits on this road owe me three hundred gold and a hat.", "Bandyci z tej drogi wiszą mi trzysta sztuk złota i kapelusz."), t("I don't sleep much. Somebody might pay me while I'm out.", "Mało śpię. Ktoś mógłby mi zapłacić, kiedy mnie nie ma."),
         t("Count your fingers after every handshake. Habit.", "Po każdym uścisku dłoni policz palce. Nawyk."), t("My name itched for six years. Doesn't now.", "Moje imię swędziało przez sześć lat. Już nie.")],

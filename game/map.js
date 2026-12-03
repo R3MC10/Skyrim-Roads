@@ -66,12 +66,14 @@ const WorldMap = (() => {
     g.save(); g.lineJoin = "round"; g.lineCap = "round";
     for (const r of roadLines()) {
       if (r.pts.length < 2) continue;
+      /* [qolmod] main roads and paths told apart at a glance (the map key shows both): a road is a firm ink line on a
+         clear parchment bed, a path a row of ink dots */
       if (r.minor) {   // a dotted foot trail
-        g.strokeStyle = "rgba(38,26,16,.78)"; g.lineWidth = 1.25 * px * zoomIn; g.setLineDash([0.01, 3.6 * px * zoomIn]);
+        g.strokeStyle = "rgba(38,26,16,.82)"; g.lineWidth = 1.5 * px * zoomIn; g.setLineDash([0.01, 3.4 * px * zoomIn]);
         line(r.pts); g.stroke(); g.setLineDash([]);
-      } else {         // a main road: faint parchment edge, then the ink line
-        g.strokeStyle = "rgba(238,224,190,.32)"; g.lineWidth = 3.4 * px * zoomIn; line(r.pts); g.stroke();
-        g.strokeStyle = "rgba(34,22,12,.86)"; g.lineWidth = 1.35 * px * zoomIn; line(r.pts); g.stroke();
+      } else {         // a main road: parchment bed, then the ink line
+        g.strokeStyle = "rgba(238,224,190,.44)"; g.lineWidth = 4.2 * px * zoomIn; line(r.pts); g.stroke();
+        g.strokeStyle = "rgba(34,22,12,.9)"; g.lineWidth = 1.65 * px * zoomIn; line(r.pts); g.stroke();
       }
     }
     // bridges: two short ink rails across the water
@@ -797,6 +799,9 @@ const WorldMap = (() => {
       boxes.push([bx - 11 * s, by - 11 * s, 22 * s, 22 * s]);
       g.globalAlpha = 1;
     }
+    if (v.qol?.route) { const e = P(v.qol.route.to || v.qol.route.pts[v.qol.route.pts.length - 1]); boxes.push([e[0] - 15 * s, e[1] - 15 * s, 30 * s, 30 * s]); }   // [qolmod] the end of the way you asked for: no names on it
+    stats.qolRoute = 0;
+    if (v.qol?.route && typeof MAPQOL !== "undefined") { MAPQOL.drawRoute(g, v.qol.route, P, s, v.t, v.reduceMotion); stats.qolRoute = v.qol.route.pts.length; }   // under the places' markers
     if (v.spot) {   // a tapped spot for free roam
       const [sx2, sy2] = P(v.spot);
       g.strokeStyle = "#ffeac0"; g.lineWidth = 2.4 * s; g.beginPath(); g.arc(sx2, sy2, 8 * s, 0, 7); g.stroke();
@@ -804,13 +809,16 @@ const WorldMap = (() => {
     }
     // places: icons when discovered; labels by zoom level, skipping any that would overlap
     const RANK = { city: 0, town: 1, landmark: 2, farm: 4 };
-    const shown = v.discovered.filter((n) => WORLD.places[n] && WORLD.regionOf(WORLD.places[n]) === LAYER).map((n) => [n, ...WORLD.places[n]]).sort((a, b) => (a[0] === v.selected ? -1 : b[0] === v.selected ? 1 : (RANK[a[3]] ?? 3) - (RANK[b[3]] ?? 3)));
+    const shownAll = v.discovered.filter((n) => WORLD.places[n] && WORLD.regionOf(WORLD.places[n]) === LAYER).map((n) => [n, ...WORLD.places[n]]).sort((a, b) => (a[0] === v.selected ? -1 : b[0] === v.selected ? 1 : (RANK[a[3]] ?? 3) - (RANK[b[3]] ?? 3)));
+    // [qolmod] the map key's Show toggles (mapqol.js): hidden kinds of places get no marker or name (their town lights stay)
+    const shown = v.qol ? shownAll.filter(([n, , , kind]) => n === v.selected || v.qol.keep(n, kind)) : shownAll;
+    stats.qolHidden = shownAll.length - shown.length;
     // zoomed out, the many small spots shrink so cities and towns stay easy to see
     const small = v.zoom < 1.5 && shown.length > 60 ? 0.72 : 1;
     // light and atmosphere over the painted ground, under the markers (lightfx.js; Settings → Graphics → Lighting)
     let lit = false;
     const lout = GPU ? {} : null;   // [glmap] the light layers come back as buffers for the compositor
-    if (lightOn) { g.save(); g.beginPath(); g.rect(0, OYH, W, H); g.clip(); lit = LIGHTFX.map(g, canvas, v, { s, W, H, shown, view: viewBox, dpr, sol: !!SV, close: v.close, out: lout }); g.restore(); }
+    if (lightOn) { g.save(); g.beginPath(); g.rect(0, OYH, W, H); g.clip(); lit = LIGHTFX.map(g, canvas, v, { s, W, H, shown: shownAll, view: viewBox, dpr, sol: !!SV, close: v.close, out: lout }); g.restore(); }
     if (GPU) {
       const clip = [ox, oy, W * k, H * k];
       GLMAP.frame({ ground: gground, veil: gveil, clip, k, ox, oy, rec });
@@ -820,8 +828,8 @@ const WorldMap = (() => {
     }
     if (gpuWant || (typeof GLR !== "undefined" && steady && !SV && !fxOn && lightOn && GLR.on())) GLR.tick("map", GPU ? "gpu" : "cpu", performance.now());   // the Auto race (glrender.js): frame to frame time, each way
     if (MA) {
-      if (OY) { g.save(); g.translate(0, OYH); MA.night(g, v, s, W, H, dark, shown.map(([n, x, y, kd]) => [n, x, y - OY, kd])); g.restore(); }
-      else if (!lit) MA.night(g, v, s, W, H, dark, shown);
+      if (OY) { g.save(); g.translate(0, OYH); MA.night(g, v, s, W, H, dark, shownAll.map(([n, x, y, kd]) => [n, x, y - OY, kd])); g.restore(); }
+      else if (!lit) MA.night(g, v, s, W, H, dark, shownAll);
       const pulseSel = v.reduceMotion ? 0.5 : (Math.sin(v.t * 4) + 1) / 2;
       for (const [n, x, y, kind] of shown) {
         const f = kind === "city" || kind === "town" || v.selected === n ? 1 : small, m = MA.marker(n, kind), w = m.w * s * f, h = m.h * s * f;
@@ -884,6 +892,15 @@ const WorldMap = (() => {
     for (const [, x, y] of shown) boxes.push([x * W - 8 * s, y * H - 11 * s, 16 * s, 18 * s]);
     // people and bags: try a few spots around each dot and take the first that doesn't cover another label
     const hit = (bx, by, bw, bh) => boxes.some(([X, Y, Wd, Hd]) => bx < X + Wd && bx + bw > X && by < Y + Hd && by + bh > Y);
+    /* [qolmod] towns you've heard of but not seen (a dashed "?"), and the way you asked for, lit in gold (mapqol.js);
+       their words find a free spot like everyone else's and are left out when there's none */
+    if (v.qol && typeof MAPQOL !== "undefined") {
+      const ql = (text, x, y, size, color, must) => smartLabel(text, x, y, size, color, must);
+      const gh = v.qol.ghosts.filter((q) => (q.kind === "city" || v.zoom >= 1.3) && !hit(P(q.pos)[0] - 7 * s, P(q.pos)[1] - 7 * s, 14 * s, 14 * s));   // zoomed far out only the cities, so the map stays clean
+      MAPQOL.drawGhosts(g, gh, P, s, v.zoom, ql); stats.qolGhosts = gh.length;
+      for (const q of gh) { const [x, y] = P(q.pos); boxes.push([x - 9 * s, y - 9 * s, 18 * s, 18 * s]); }
+      if (v.qol.route) MAPQOL.routeLabel(v.qol.route, P, s, ql);
+    }
     // tier 4 begins with the crisis signs (crises.js): placed clear of everything above, drawn later over the wagons
     let crSigns = null;
     if (typeof CRISES !== "undefined" && CRISES.plan) try { crSigns = CRISES.plan(g, P, s, dockBoxes, boxes); } catch { crSigns = null; }
@@ -1106,7 +1123,7 @@ const WorldMap = (() => {
     if (typeof NCFAC2 !== "undefined") NCFAC2.drawMap(g, P, s, v.t, v.reduceMotion);   // faction tokens: secret places (Loupe), gates (Brand) (nc_fac_extra.js; new campaign, hidden)   // white patches + Remembering marks (new campaign, hidden)   // demon gates and their corruption (nc_gates.js; new campaign, hidden)
     if (typeof GREATEV !== "undefined" && UL("worldbosses")) GREATEV.drawMap(g, P, s, v.t, v.reduceMotion, gevPlan);
     if (typeof CRISES !== "undefined" && UL("worldevents")) CRISES.drawMap(g, P, s, v.t, v.reduceMotion, dockBoxes, crSigns);   // a hold in crisis: sign and stage pips by its capital, kept clear of the docked cards (crises.js)
-    if (typeof HUNTMOD !== "undefined" && !SV) HUNTMOD.drawMap(g, P, s, v.t, v.reduceMotion);   // fresh tracks near you, leading off along the trail (huntmod.js)
+    if (typeof HUNTMOD !== "undefined" && !SV && !(v.qol && v.qol.off.gather)) HUNTMOD.drawMap(g, P, s, v.t, v.reduceMotion);   // fresh tracks near you, leading off along the trail (huntmod.js)
     if (typeof LEGHUNT !== "undefined" && !SV && UL("legendary")) LEGHUNT.drawMap(g, P, s, null, v.t, v.reduceMotion);   // legendary hunts: rough search areas, never exact (leghunt.js)   // dragon assaults, rifts, sieges, fairs and what they leave behind (greatevents.js)
     if (typeof TOURNEYUI !== "undefined" && UL("worldevents")) TOURNEYUI.drawMap(g, P, s, v.t, v.reduceMotion, tnPlan);   // a festival banner over the host town (tourneyui.js)
     if (v.cart && typeof CARAVANS !== "undefined") { const sp = CARAVANS.sprite(false, false); if (sp) { const back = HF && MAPHERO.flipped("me") ? 16 : -50; g.drawImage(sp, hx + back * s, hy - 16 * s, 34 * s, 24 * s); } }

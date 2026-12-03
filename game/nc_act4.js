@@ -41,7 +41,7 @@
   // ---------------------------------------------------------------- foes
   const FOES = {
     bailiffs: F(t("The Collector's Bailiffs", "Komornicy Poborcy"), 250, 19, ["demon", "humanoid"], { hollow: "oathbound",
-      text: t("Three knights in debt-silver sit at Rorikstead's empty tables, counting chairs. They stand when you come in, the way creditors stand.", "Trzech rycerzy w srebrze długu siedzi przy pustych stołach Rorikstead i liczy krzesła. Wstają, gdy wchodzisz, tak jak wstają wierzyciele.") }),
+      text: t("Three knights in debt-silver sit at Rorikstead's empty tables, counting chairs. They stand when you come in, the way creditors stand.", "Trzech rycerzy w srebrze długu siedzi przy pustych stołach w Rorikstead i liczy krzesła. Wstają, gdy wchodzisz, tak jak wstają wierzyciele.") }),
     assayer: F(t("Kaelhurn's Assayer", "Probierz Kaelhurna"), 300, 21, ["demon", "humanoid", "elite"], { hollow: "cinder_brute", boss: true, bossProf: "ncb_assayer", epithet: "Assayer of the Gilded Kiln",
       text: t("A thin man made of cooling gold, scales in one hand, a jeweller's loupe in his eye. He looks at you the way a buyer looks at a horse.", "Chudy mężczyzna ze stygnącego złota, z wagą w jednej ręce i lupą jubilera w oku. Patrzy na ciebie tak, jak kupiec patrzy na konia.") }),
     inquisitors: F(t("Vigil Inquisitors", "Inkwizytorzy Czuwania"), 200, 16.5, ["humanoid", "mage"], {
@@ -168,7 +168,7 @@
       { text: t("I don't deserve it.", "Nie {g:zasłużyłem|zasłużyłam} na to."), go: "deserve" } ] },
     deserve: { say: t("\"Nobody deserves a chair, child,\" Sigrún says. \"You just sit in it, and then you're home. Sit.\"", "„Nikt nie zasługuje na krzesło, dziecko” — mówi Sigrún. — „Po prostu się w nim siada i wtedy jest się w domu. Siadaj.”"), opts: [
       { text: t("Sit down.", "Usiądź."), go: "sit" } ] },
-    sit: { say: t("You sit. Somewhere in the valley, someone starts to sing, then everyone. Sigrún wipes her eyes with a floury hand. \"Now. The old rites. You've been lighting fires like a soldier. I'll teach you to light them like a daughter. Three hearths, the old way. Then come back.\"", "Siadasz. Gdzieś w dolinie ktoś zaczyna śpiewać, potem wszyscy. Sigrún ociera oczy dłonią w mące. „A teraz stare obrzędy. Rozpalasz ognie jak żołnierz. Nauczę cię je rozpalać jak córka. Trzy paleniska, po staremu. Potem wróć.”"), opts: [
+    sit: { say: t("You sit. Somewhere in the valley, someone starts to sing, then everyone. Sigrún wipes her eyes with a floury hand. \"Now. The old rites. You've been lighting fires like a soldier. I'll teach you to light them like a daughter. Three hearths, the old way. Then come back.\"", "Siadasz. Gdzieś w dolinie ktoś zaczyna śpiewać, potem wszyscy. Sigrún ociera oczy dłonią w mące. „A teraz stare obrzędy. Rozpalasz ognie jak żołnierz. Nauczę cię je rozpalać jak {g:syn|córka} tej doliny. Trzy paleniska, po staremu. Potem wróć.”"), opts: [
       end("Three hearths, the old way.", "Trzy paleniska, po staremu.", { do: [{ flag: "nc4_sigrun" }] }) ] },
   } });
   // 8 · the Long Truce at the foot of the mountain
@@ -193,7 +193,7 @@
     sign: { say: t("They sign on a drumhead, grey ink and green ink side by side. The Long Truce. It isn't peace. It's two tired people agreeing to be afraid of the same thing.", "Podpisują na bębnie, szary atrament obok zielonego. Długi Rozejm. To nie pokój. To dwoje zmęczonych ludzi, którzy zgadzają się bać tego samego."), opts: [
       end("It's a start.", "To jest jakiś początek.", { do: [{ flag: "nc4_truce" }] }),
       { text: t("[Brenna] Brenna, Torvar: shake hands.", "[Brenna] Brenna, Torvar: podajcie sobie ręce."), if: { comp: "nc_brenna" }, go: "shake" } ] },
-    shake: { say: t("Brenna looks at Torvar's ringless hand for a long moment. \"You watched me close gates for a year and never helped.\" \"I was told not to.\" \"Stupid order.\" \"Very stupid.\" They shake.", "Brenna długo patrzy na dłoń Torvara bez pierścienia. „Patrzyłeś, jak przez rok zamykam wyrwy, i nigdy nie pomogłeś.” „Kazano mi nie pomagać.” „Głupi rozkaz.” „Bardzo głupi.” Podają sobie ręce."), opts: [
+    shake: { say: t("Brenna looks at Torvar's ringless hand for a long moment. \"You watched me close gates for a year and never helped.\" \"I was told not to.\" \"Stupid order.\" \"Very stupid.\" They shake.", "Brenna długo patrzy na dłoń Torvara bez pierścienia. „{m:Patrzyłeś}, jak przez rok zamykam wyrwy, i nigdy nie {m:pomogłeś}.” „Kazano mi nie pomagać.” „Głupi rozkaz.” „Bardzo głupi.” Podają sobie ręce."), opts: [
       end("It's a start.", "To jest jakiś początek.", { do: [{ flag: "nc4_truce" }, { flag: "nc4_brenna_torvar" }] }) ] },
   } });
   // 9 · gold in the snow
@@ -228,7 +228,7 @@
   // 14 · the Unaging
   R("nc4_valdemar", { who: who(t("Valdemar the Unaging", "Valdemar Niestarzejący"), t("High Vigilant of the Ash Vigil", "Najwyższy Czuwający Popielnego Czuwania")), party: true, tags: ["story", "daedra"], start: "a", nodes: {
     a: { say: t("Sit down. You've broken my hall and my inquisitors; you can let an old man talk. I was her priest. I loved her. And I watched four Princes circling her like wolves round a fire, and I did the only thing I could think of.", "Siadaj. Rozwaliłeś mi salę i inkwizytorów; możesz pozwolić staremu człowiekowi mówić. Byłem jej kapłanem. Kochałem ją. I patrzyłem, jak czterech Książąt krąży wokół niej jak wilki wokół ognia, i zrobiłem jedyne, co przyszło mi do głowy."), opts: [
-      { text: t("You hid her by making everyone forget her.", "Ukryłeś ją, sprawiając, że wszyscy o niej zapomnieli."), go: "hid" },
+      { text: t("You hid her by making everyone forget her.", "{m:Ukryłeś} ją, sprawiając, że wszyscy o niej zapomnieli."), go: "hid" },
       { text: t("[Enchanting] That ring isn't Vigil work. Whose is it?", "[Zaklinanie] Ten pierścień to nie robota Czuwania. Czyj jest?"), check: { skill: "Enchanting", dc: 50 }, ok: "ring", fail: "hid" } ] },
     ring: { say: t("He turns it on his finger. \"Morrowane's. The first thing he lent me. Everything after was interest.\" He takes it off, for the first time in twelve hundred years, and lays it on the table between you.", "Obraca go na palcu. „Morrowane'a. Pierwsza rzecz, jaką mi pożyczył. Wszystko potem to były odsetki.” Zdejmuje go, pierwszy raz od tysiąca dwustu lat, i kładzie na stole między wami."), opts: [
       { text: t("And the price?", "A cena?"), go: "price" } ] },
@@ -261,7 +261,7 @@
           return pl() ? "Żarzewie się budzi: nowa moc walki, Wypowiedz Imię. Na odnowionym malunku obok Hjarty stoi kapłan z pierścieniem Czuwania." : "The Ember stirs: new fight power, Speak the Name. On a restored mural, a priest with the Vigil's ring stands beside Hjarta."; } } },
       { title: t("Summer Behind the Mountain", "Lato za górą"),
         text: t("An old shepherd in Ivarstead swears his ewes spend every summer somewhere behind the Throat of the World, where there's nothing but rock.", "Stary pasterz z Ivarstead przysięga, że jego owce spędzają każde lato gdzieś za Gardłem Świata, gdzie jest tylko skała."),
-        obj: { talk: "Ivarstead", label: t("Talk to old Bersi", "Porozmawiaj ze starym Bersim"), dlg: "nc4_shepherd", done: "nc4_shepherd" },
+        obj: { talk: "Ivarstead", label: t("Talk to old Bodvar", "Porozmawiaj ze starym Bodvarem"), dlg: "nc4_shepherd", done: "nc4_shepherd" },
         reward: { gold: 120, run: (S) => { reg(S, "vaalheim"); NCSTORY.queueScene(S, "nc4_valley"); return pl() ? "Na mapie otwiera się Ukryta Przełęcz." : "The Hidden Pass appears on your map."; } } },
       { title: t("The Hidden Pass", "Ukryta Przełęcz"),
         text: t("Follow the goat-path past the seventh cairn, to where every map says there's a cliff.", "Idź kozią ścieżką za siódmy kopiec, tam gdzie każda mapa mówi, że jest urwisko."),
@@ -312,7 +312,7 @@
       { title: t("The Tallymen Come", "Rachmistrze przychodzą"), night: true,
         text: t("The walls of Fort Kastav are turning like pages. Morrowane's Tallymen have come to collect. Don't be collected.", "Mury Fortu Kastav przewracają się jak kartki. Rachmistrze Morrowane przyszli ściągnąć dług. Nie daj się ściągnąć."),
         obj: { talk: "Fort Kastav", label: t("Hold the top of the fort", "Utrzymaj szczyt fortu"), fight: FOES.tallymen, allies: [TV],
-          win: t("The Tallymen fold back into the walls like closed books. On the stones where they stood, ink: 'Account open. Interest accrues.' Valdemar is gone, and so is his age: on his chair, a pile of grey dust and a single iron ring.", "Rachmistrze składają się z powrotem w mury jak zamknięte księgi. Na kamieniach, gdzie stali, atrament: „Rachunek otwarty. Odsetki narastają.” Valdemara nie ma, a razem z nim jego lat: na krześle kupka szarego pyłu i jeden żelazny pierścień.") },
+          win: t("The Tallymen fold back into the walls like closed books. On the stones where they stood, ink: 'Account open. Interest accrues.' Valdemar is gone, and so is his age: on his chair, a pile of grey dust and a single iron ring.", "Rachmistrze składają się z powrotem w mury jak zamknięte księgi. Na kamieniach, gdzie stali, atrament: „Rachunek otwarty. Odsetki narastają.” Valdemara nie ma, a z nim zniknęły jego lata: na krześle kupka szarego pyłu i jeden żelazny pierścień.") },
         reward: { gold: 800, flags: ["nc_act4_done"], run: (S) => { act(S, 5); NCSTORY.queueScene(S, "nc4_end"); return NCQ.DEFS.nc_act5 ? NCQ.start(S, "nc_act5") : ""; } } },   // Act V (when written) starts here
     ],
     done: (S) => (pl() ? "Koniec aktu IV. Morrowane chce cię ściągnąć jak dług. Dowód, że umowę podpisano pod fałszem, leży gdzieś pod lodem Dalekiej Północy." : "End of Act IV. Morrowane means to collect you like a debt. The proof that the bargain was signed under a lie lies somewhere under the ice of the Far-North."),

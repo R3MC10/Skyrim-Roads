@@ -122,7 +122,7 @@ const NCREM = (() => {
     { id: "jarl_who_forgot", title: T("The Jarl Who Forgot His Hold", "Jarl, który zapomniał swojego holdu"),
       lines: [T("A jarl woke up one morning and couldn't remember his hold's name.", "Pewien jarl obudził się rano i nie pamiętał nazwy swojego holdu."),
         T("Then his steward forgot. Then the guards.", "Potem zapomniał zarządca. Potem straże."),
-        T("By evening the hold wasn't on any map.", "Do wieczora hold zniknął ze wszystkich map."),
+        T("By evening the hold wasn't on any map.", "Do wieczora całe władztwo zniknęło ze wszystkich map."),
         T("Only an old cook kept saying the name, stirring the soup.", "Tylko stara kucharka wciąż powtarzała jego nazwę, mieszając zupę.")],
       end: T("They made her jarl the next day. She ruled for thirty years and the soup was excellent.", "Następnego dnia zrobili z niej jarla. Rządziła trzydzieści lat, a zupa była wyborna."),
       verse: T("…and she said she learned it from her mother, who learned it at the hearth, from Her. Hjarta. That's the word I lost!", "…a mówiła, że nauczyła się go od matki, a matka przy palenisku, od Niej. Hjarta. To jest to słowo, które zgubiłem!") },

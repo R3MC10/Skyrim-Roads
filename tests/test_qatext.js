@@ -92,5 +92,41 @@ ok(/RNL\(T\(l\)\)/.test(fs.readFileSync(W + "intro.js", "utf8")), "intro.js rena
 const css = fs.readFileSync(W + "index.html", "utf8"), q2 = css.slice(css.indexOf("[qatext2]"));
 ok(css.includes("[qatext2]") && css.indexOf("[qatext2]") > css.indexOf("<style>", css.indexOf("</style>")), "qatext2 CSS in the second style block");
 for (const sel of [".gev-t b", ".wev-t .sub", "#tkadd .tka-t b", ".au-in .npct q", ".cgtabs", ".mn-sub", ".au-sibs", ".chips.hstabs", ".jnav"]) ok(q2.includes(sel), "qatext2 CSS covers " + sel);
+
+// ---- round 3 (3 Dec 2026): a line-by-line read of the new campaign in Polish
+// hand-written Polish in the story named places its own way: every one now matches our names (NAMES2.md)
+const RN = (t) => c.WORLDNAMES.rn(t, "pl");
+const SAME = { "W Pijanym Myśliwym pije.": "W Pijanym Jeleniu pije.", "Idź do Gospody pod Chorągwią.": "Idź do Gospody pod Malowaną Klaczą.",
+  "Jest w drodze do Smoczego Mostu.": "Jest w drodze do Starego Łuku.", "Schody w Rifcie.": "Schody w Bursztynowej Dolinie.",
+  "Przebij się do Pałacu Królów.": "Przebij się do Sali Koron.", "W Wąskim Gardle.": "W Pękniętym Kuflu.", "Stado morsów.": "Stado kłofok.",
+  "Falmerska wieszczka.": "Mroczniacka wieszczka.", "Argoniańska najemniczka.": "Bagniańska najemniczka.", "Wróć do Cicera.": "Wróć do Pellina.",
+  "Przynieś księgę do Arcanaeum.": "Przynieś księgę do Skarbca Wiedzy.", "Wyklęty z sercem z ciernia.": "Bezprzysiężny z sercem z ciernia.",
+  "Pewien wyklęty kapłan.": "Pewien wyklęty kapłan.", "„Tak.” Cała ta biel drży.": "„Tak.” Cała ta biel drży." };
+for (const [pl0, want] of Object.entries(SAME)) ok(RN(pl0) === want, `rename: ${pl0} → ${RN(pl0)} (want ${want})`);
+ok(ce.WORLDNAMES.rn("My sisters rot in Cidhna Mine. An X by Lake Honrich.", "en") === "My sisters rot in Gaolstone Mine. An X by Lake Hollmere.", "Cidhna Mine and Lake Honrich renamed");
+const NCOLD = /Szczurz\p{Ll}+ Nor\p{Ll}+|Szczurowisk|Smocz\p{Ll}+ Mo[sś]\p{Ll}*|Rifeten|Roriksted|Ivarsted|Kami\p{Ll}+ Shora|Glenmoril|Pszczo\p{Ll}+ i (?:Żąd|Kol)|Blad\p{Ll}+ Rubie|Pijan\p{Ll}+ Myśliw|Kra[ńn]c[ae]?\b|Rimehaven|\bMoot\p{Ll}*|Wiedźmokruk|Shroud Hearth|Gwieździe Zarannej|Kotlin\p{Ll}+ (?:Złamanego|Rozbitego) Hełmu|Jaskini\p{Ll}* Wilczej Czaszki|Thirsk|[Ff]almersk/u;
+const ncLeft = [];
+for (const f of fs.readdirSync(W).filter((f) => /^(nc_|ncjobs)/.test(f))) {
+  for (const m of fs.readFileSync(W + f, "utf8").matchAll(/"((?:[^"\\\n]|\\.){3,900})"/g)) {
+    if (!/[ąćęłńóśźż„]/.test(m[1])) continue; const r = RN(m[1]), h = r.match(NCOLD); if (h) ncLeft.push(`${f}: "${h[0]}" in ${r.slice(0, 80)}`);
+  }
+}
+for (const x of ncLeft.slice(0, 15)) ok(false, "old Polish place name left in the new campaign: " + x);
+n++;
+// the hero's sex: lines said TO a man keep the man's form ({m:…}); "żebyś rozpalił" becomes "rozpaliła" for a woman
+I.setSex("f");
+ok(I.fin("Torvar. {m:Miałeś} jeden rozkaz. Ty {g:sam|sama}.") === "Torvar. Miałeś jeden rozkaz. Ty sama.", "{m:} keeps a man's form for a woman hero");
+ok(I.fin("Gunnhilda prosi, żebyś rozpalił palenisko. Chcę, żebyś mi pomógł.") === "Gunnhilda prosi, żebyś rozpaliła palenisko. Chcę, żebyś mi pomogła.", "żebyś + past tense turns feminine");
+ok(I.fin("Znalazłeś?") === "Znalazłaś?", "plain -łeś still turns feminine");
+I.setSex("m");
+ok(I.fin("{m:Miałeś} i {g:sam|sama}, żebyś rozpalił") === "Miałeś i sam, żebyś rozpalił", "{m:} and żebyś unchanged for a man hero");
+ok(/\{m:(?:Miałeś|zaśmiałeś|Uczyłeś)\}/.test(fs.readFileSync(W + "nc_act3.js", "utf8") + fs.readFileSync(W + "nc_act1.js", "utf8")), "story lines said to men are marked {m:}");
+// Hollow foes, faction bosses and gear log lines no longer introduce themselves in English
+for (const en of ["Someone you know steps out of the crowd, smiling a beat too late.", "A Warden in rusted plate turns from the door he's been pounding for twenty years. Half of him is grey, and that half is smiling.",
+  "Mother of the Laughing Hounds", "you hear a howl", "The realms are still sealed. Finish the story first."]) ok(/[ąćęłńóśźż]|^[A-ZŻ][a-ząćęłńóśźż]+ [A-Z]/.test(I.tr(en) || "") && (I.tr(en) || en) !== en, "Polish for: " + en);
+// story wording: holds are władztwa, the Moot is the Wiec, act II's title
+const a2 = fs.readFileSync(W + "nc_act2.js", "utf8");
+ok(a2.includes("Akt II: Głodne władztwa") && !/Głodne twierdze/.test(a2), "act II: Głodne władztwa");
+ok(!/Twierdze są głodne/.test(fs.readFileSync(W + "nc_act1.js", "utf8")), "act I ending: władztwa, not twierdze");
 console.log(fails ? `FAILED ${fails} of ${n}` : `qatext ok (${n} checks)`);
 process.exit(fails ? 1 : 0);
