@@ -43,7 +43,7 @@
       text: t("A hole in the world, walking. Where it steps, the chalk on the fields goes blank, and on your map the names of places flicker and go out.", "Dziura w świecie, która chodzi. Tam, gdzie stąpa, kreda na polach robi się pusta, a na twojej mapie nazwy miejsc migoczą i gasną.") }),
     blanks: F(t("The Regiment Nobody Remembers", "Pułk, którego nikt nie pamięta"), 250, 17, ["demon", "humanoid"], { hollow: "blank",
       text: t("Soldiers without faces march out of the shelves in perfect step, carrying banners with nothing on them. Somewhere, once, they died for something. Nobody wrote down what.", "Żołnierze bez twarzy wychodzą spomiędzy regałów równym krokiem, niosąc chorągwie, na których nic nie ma. Kiedyś, gdzieś, zginęli za coś. Nikt nie zapisał za co.") }),
-    nhal: F(t("Nhal, the Quiet That Eats", "Nhal, Cisza Która Pożera"), 660, 32, ["demon", "elite"], { hollow: "eraser", boss: true, bossProf: "ncb_nhal", epithet: "The Quiet That Eats",
+    nhal: F(t("Nhal, the Quiet That Eats", "Nhal, Cisza, Która Pożera"), 660, 32, ["demon", "elite"], { hollow: "eraser", boss: true, bossProf: "ncb_nhal", epithet: "The Quiet That Eats",
       text: t("He has no face, no shape, no edge. He is the white space at the end of every book. When he turns toward you, you forget for a moment what you were about to say.", "Nie ma twarzy, kształtu ani krawędzi. Jest białym miejscem na końcu każdej księgi. Kiedy się do ciebie odwraca, na chwilę zapominasz, co chciałeś powiedzieć.") }),
   };
 
@@ -157,7 +157,7 @@
     { kind: "still", art: "nc6-stranger", paint: "dawn", pan: "left", what: "Whiterun's market on a bright morning after the ending: stalls busy, banners up, hearth smoke from every chimney; the hero walking through and nobody looking twice",
       lines: [t("Whiterun is loud again. Smoke from every chimney. Children chasing a dog through the market.", "Biała Grań znów jest głośna. Dym z każdego komina. Dzieci gonią psa przez targ."),
         t("Nobody looks at you twice. The guard at the gate asks your business. The woman who sold you bread every morning for a year smiles politely and asks if you're new in town.", "Nikt nie patrzy na ciebie dwa razy. Strażnik przy bramie pyta, w jakiej sprawie. Kobieta, która przez rok co rano sprzedawała ci chleb, uśmiecha się grzecznie i pyta, czy {g:jesteś tu nowy|jesteś tu nowa}."),
-        t("On the steps of the Bannered Mare, somebody is telling the story of the one who walked into the Ashfold. They get your name wrong. You don't correct them.", "Na schodach Gospody pod Chorągwią ktoś opowiada historię tego, kto wszedł w Popielisko. Przekręca twoje imię. Nie poprawiasz go.")] },
+        t("On the steps of the Bannered Mare, somebody is telling the story of the one who walked into the Ashfold. They get your name wrong. You don't correct them.", "Na schodach Gospody pod Malowaną Klaczą ktoś opowiada historię tego, kto wszedł w Popielisko. Przekręca twoje imię. Nie poprawiasz go.")] },
   ] });
   SC({ id: "nc6_dragons", title: t("The Thaw", "Odwilż"), mood: "night", shots: [
     { kind: "still", art: "nc6-dragons", paint: "snow", pan: "in", sfx: "roar", what: "Night, high mountains: an ancient ice tomb cracking open in the warm wind, meltwater running; inside the ice, a huge dragon's eye opening, gold and slit-pupiled",
@@ -206,8 +206,8 @@
       { text: t("[Restoration] Is anyone hurt?", "[Przywracanie] Czy ktoś jest ranny?"), check: { skill: "Restoration", dc: 50 }, ok: "well", fail: "look" } ] },
     well: { say: t("Nobody is hurt. Nobody is hungry. Nobody is anything. A child is sitting by the well with a wooden horse, not playing with it, just holding it, waiting for somebody to tell him what it's called.", "Nikt nie jest ranny. Nikt nie jest głodny. Nikt nie jest niczym. Przy studni siedzi dziecko z drewnianym konikiem, nie bawi się nim, tylko go trzyma, czekając, aż ktoś mu powie, jak się nazywa."), opts: [
       { text: t("Look around the village.", "Rozejrzyj się po wiosce."), go: "look" } ] },
-    look: { say: t("A farmhouse. A mill. An inn with a sign that's been scraped smooth. You know this inn. You've drunk in it. The Frostfruit Inn, Rorikstead: the village the Collector took in a single night. Nhal didn't eat it. He filed it.", "Zagroda. Młyn. Karczma z szyldem zeskrobanym do gładkości. Znasz tę karczmę. Piłeś w niej. Karczma Pod Mroźnym Owocem, Roriksted: wioska, którą Poborca zabrał w jedną noc. Nhal jej nie zjadł. Odłożył ją na półkę."), opts: [
-      { text: t("\"This is Rorikstead. You're Mralki. You run the inn.\"", "„To Roriksted. Jesteś Mralki. Prowadzisz karczmę.”"), go: "names" },
+    look: { say: t("A farmhouse. A mill. An inn with a sign that's been scraped smooth. You know this inn. You've drunk in it. The Frostfruit Inn, Rorikstead: the village the Collector took in a single night. Nhal didn't eat it. He filed it.", "Zagroda. Młyn. Karczma z szyldem zeskrobanym do gładkości. Znasz tę karczmę. Piłeś w niej. Gospoda pod Szronową Jagodą, Stogowo: wioska, którą Poborca zabrał w jedną noc. Nhal jej nie zjadł. Odłożył ją na półkę."), opts: [
+      { text: t("\"This is Rorikstead. You're Mralki. You run the inn.\"", "„To Stogowo. Jesteś Mralki. Prowadzisz karczmę.”"), go: "names" },
       { text: t("[Remembering] Name every one of them.", "[Pamięć] Nazwij ich wszystkich."), if: remAtLeast(10), go: "all" } ] },
     all: { say: t("You've spent a whole season remembering things for strangers. It's easy now. You walk down the street saying names: Mralki. Jouane. Ennis. Reldith. Lemkil and his daughters. Every name lands like a stone in a pond, and colour runs back into the village behind you.", "Spędziłeś cały sezon na przypominaniu rzeczy obcym ludziom. Teraz to proste. Idziesz ulicą i mówisz imiona: Mralki. Jouane. Ennis. Reldith. Lemkil i jego córki. Każde imię wpada jak kamień do stawu, a za tobą do wioski wraca kolor."), opts: [
       { text: t("And the boy by the well?", "A chłopiec przy studni?"), go: "boy" } ] },
@@ -281,17 +281,17 @@
       { text: t("\"You know me?\"", "„Znasz mnie?”"), go: "know" } ] },
     know: { say: t("\"Know you? I've walked across the whole north behind you. I've been eaten by a troll's memory jar and set on fire by a god. Of course I know you.\" They say your name, loudly, twice, as if to make sure the world is listening. \"Companions don't forget. That's the whole job.\"", "„Czy cię znam? Cała północ za tobą, krok w krok. Słój pamięci trolla mnie połknął, bogini mnie podpaliła. Jasne, że cię znam.” Wypowiada twoje imię, głośno, dwa razy, jakby sprawdzając, czy świat słucha. „Towarzysze nie zapominają. Na tym polega cała robota.”"), opts: [
       end("Walk with me. The north needs reminding.", "Chodź ze mną. Północy trzeba przypomnieć.", { do: [{ flag: "nc6_loyal" }, { loyal: ["*", 3] }] }),
-      end("[Torvar] \"Torvar. Did you find out her name?\"", "[Torvar] „Torvar. Dowiedziałeś się, jak miała na imię?”", { if: { flag: "nc6_torvar_mother" }, do: [{ flag: "nc6_loyal" }, { flag: "nc6_torvar_ylva" }],
+      end("[Torvar] \"Torvar. Did you find out her name?\"", "[Torvar] „Torvar. {m:Dowiedziałeś} się, jak miała na imię?”", { if: { flag: "nc6_torvar_mother" }, do: [{ flag: "nc6_loyal" }, { flag: "nc6_torvar_ylva" }],
         note: t("Torvar: \"Ylva. Her name was Ylva. She's still alive, in Helgen. She has a dog.\"", "Torvar: „Ylva. Miała na imię Ylva. Wciąż żyje, w Helgen. Ma psa.”") }) ] },
   } });
 
   // ---------------------------------------------------------------- companions' fates (epilogue, by their sagas)
   const FATES = {
     nc_brenna: [t("Brenna Oakhollow becomes the first Warden-General of a north with no gates left to close, and spends most of her time arguing that the lanterns should stay lit anyway.", "Brenna Dębowa Dziupla zostaje pierwszą Naczelną Strażniczką północy, gdzie nie ma już wyrw do zamykania, i większość czasu spędza na przekonywaniu, że latarnie i tak powinny się palić."),
-      t("Brenna Oakhollow keeps her lantern on the wall at Fort Greymoor. Some nights she still walks the line with it.", "Brenna Dębowa Dziupla trzyma latarnię na murze Fortu Szarowrzos. Niektórymi nocami wciąż chodzi z nią wzdłuż szeregu.")],
+      t("Brenna Oakhollow keeps her lantern on the wall at Fort Greymoor. Some nights she still walks the line with it.", "Brenna Dębowa Dziupla trzyma latarnię na murze Fortu Popielne Jezioro. Niektórymi nocami wciąż chodzi z nią wzdłuż szeregu.")],
     nc_odalys: [t("Odalys Varn writes the first true history of Hjarta, two thousand pages long, and refuses to cut a single one.", "Odalys Varn pisze pierwszą prawdziwą historię Hjarty, długą na dwa tysiące stron, i nie zgadza się skreślić ani jednej."),
       t("Odalys Varn goes back to her tower in Dragonsreach and starts, very quietly, a list of everything she's afraid to forget.", "Odalys Varn wraca do swojej wieży w Smoczej Przystani i zaczyna, bardzo po cichu, listę wszystkiego, czego boi się zapomnieć.")],
-    nc_saska: [t("Saska Whitepaw challenges every champion in the north to a duel, wins most of them, and loses the one that matters to a girl from Rorikstead, who she then trains.", "Saska Białołapa wyzywa na pojedynek każdego mistrza na północy, większość pokonuje, a ten jeden, który się liczy, przegrywa z dziewczyną z Roriksted, którą potem szkoli."),
+    nc_saska: [t("Saska Whitepaw challenges every champion in the north to a duel, wins most of them, and loses the one that matters to a girl from Rorikstead, who she then trains.", "Saska Białołapa wyzywa na pojedynek każdego mistrza na północy, większość pokonuje, a ten jeden, który się liczy, przegrywa z dziewczyną ze Stogowa, którą potem szkoli."),
       t("Saska Whitepaw goes back to the road, looking for somebody worth losing to.", "Saska Białołapa wraca na trakt, szukając kogoś, z kim warto przegrać.")],
     nc_torb: [t("Torbjorn Half-Mad opens a tavern called The Whole Mad and is, by all accounts, much happier.", "Torbjorn Półszalony otwiera tawernę „Cały Szalony” i według wszystkich jest dużo szczęśliwszy."),
       t("Torbjorn Half-Mad still talks to the voices. They've started talking back more kindly.", "Torbjorn Półszalony wciąż rozmawia z głosami. Zaczęły mu odpowiadać łagodniej.")],
@@ -312,13 +312,13 @@
     nc_hrolf: [t("Hrolf of the Barrow and his bride, three hundred years late, dance at the wedding feast in Yngol Barrow until the candles burn out, and then rest.", "Hrolf z Kurhanu i jego narzeczona, trzysta lat po czasie, tańczą na weselnej uczcie w Kurhanie Yngola, aż świece się wypalą, a potem odpoczywają."),
       t("Hrolf of the Barrow keeps watch at his barrow door, waiting for a wedding that's still owed.", "Hrolf z Kurhanu czuwa przy drzwiach kurhanu, czekając na wesele, które wciąż jest mu winne.")],
     nc_gunnhild: [t("Old Gunnhild is, at long last, no longer the last who remembers. She takes it as a personal insult and throws a party.", "Stara Gunnhild w końcu nie jest już ostatnią, która pamięta. Bierze to za osobistą zniewagę i urządza przyjęcie."),
-      t("Old Gunnhild tells her stories at the Bannered Mare. The young ones have started writing them down.", "Stara Gunnhild opowiada swoje historie w Gospodzie pod Chorągwią. Młodzi zaczęli je zapisywać.")],
+      t("Old Gunnhild tells her stories at the Bannered Mare. The young ones have started writing them down.", "Stara Gunnhild opowiada swoje historie w Gospodzie pod Malowaną Klaczą. Młodzi zaczęli je zapisywać.")],
     nc_arnbjorn: [t("Arnbjorn the Ashborn forges the north a new lock for the Door Without a House, and then, after some thought, leaves it unlocked.", "Arnbjorn Popielnorodny wykuwa północy nowy zamek do Drzwi bez Domu, a potem, po namyśle, zostawia je otwarte."),
       t("Arnbjorn the Ashborn goes back to his anvil. His blades are always a little warm.", "Arnbjorn Popielnorodny wraca do swojego kowadła. Jego ostrza są zawsze trochę ciepłe.")],
     nc_elspeth: [t("Lady Elspeth Coldharbour burns her spare face and goes to court in her own. Half of Solitude faints. The other half falls in love.", "Lady Elspeth Coldharbour pali swoją zapasową twarz i idzie na dwór we własnej. Połowa Samotni mdleje. Druga połowa się zakochuje."),
       t("Lady Elspeth Coldharbour still keeps a mask in a drawer. Just in case.", "Lady Elspeth Coldharbour wciąż trzyma maskę w szufladzie. Na wszelki wypadek.")],
     nc_sela: [t("Sela Brightwater sails the Sólskin home with all forty of her lads aboard, nine years late and very confused about the price of fish. She stays aboard. Every single night.", "Sela Jasnowoda przyprowadza »Sólskin« do domu z całą czterdziestką swoich chłopaków na pokładzie, spóźnionych o dziewięć lat i bardzo zdezorientowanych cenami ryb. Zostaje na pokładzie. Każdej nocy."),
-      t("After the thaw, Sela Brightwater sails north to look for her forty lads. She names her new ship after you. Nobody in Dawnstar knows why.", "Po odwilży Sela Jasnowoda płynie na północ szukać swoich czterdziestu chłopaków. Nowy statek nazywa twoim imieniem. Nikt w Gwieździe Zarannej nie wie dlaczego.")],
+      t("After the thaw, Sela Brightwater sails north to look for her forty lads. She names her new ship after you. Nobody in Dawnstar knows why.", "Po odwilży Sela Jasnowoda płynie na północ szukać swoich czterdziestu chłopaków. Nowy statek nazywa twoim imieniem. Nikt w Jutrzence nie wie dlaczego.")],
     nc_mirri: [t("Mirri Underhill teaches her brand-new niece absolutely everything, starting with fire spells and swearing. Duchess babysits.", "Mirri Podgórska uczy swoją nowiutką bratanicę absolutnie wszystkiego, zaczynając od zaklęć ognia i przekleństw. Księżna niańczy."),
       t("Mirri Underhill goes home to Vaalheim. Duchess has opinions about it.", "Mirri Podgórska wraca do domu, do Vaalheimu. Księżna ma na ten temat swoje zdanie.")],
     nc_ingrid: [t("Ingrid Snow-in-Summer finally sends the last of her letters to Eirik. He writes back.", "Ingrid Śnieg-w-Lecie wreszcie wysyła ostatni list do Eirika. On odpisuje."),
@@ -379,7 +379,7 @@
       { title: t("The Town With No Name", "Miasto bez Nazwy"),
         text: t("The signpost points to a village in the middle of the Ashfold where people are still living. Go and see who they are.", "Drogowskaz wskazuje na wioskę pośrodku Popieliska, gdzie wciąż żyją ludzie. Idź zobaczyć, kim są."),
         obj: { talk: "The Town With No Name", label: t("Talk to the villagers", "Porozmawiaj z mieszkańcami"), dlg: "nc6_town", done: "nc6_town" },
-        reward: { gold: 260, run: (S) => (pl() ? "Ludzie z Roriksted idą do obozu na skraju, mówiąc sobie nawzajem swoje imiona." : "The people of Rorikstead walk out to the rim camp, saying each other's names.") } },
+        reward: { gold: 260, run: (S) => (pl() ? "Ludzie ze Stogowa idą do obozu na skraju, mówiąc sobie nawzajem swoje imiona." : "The people of Rorikstead walk out to the rim camp, saying each other's names.") } },
       { title: t("The Unmaking", "Rozpisanie"), scene: "nc6_unmaking",
         text: t("Something huge is walking across the Chalk Fields, erasing the names of places as it goes. Stop it before it reaches the rim camp.", "Coś ogromnego idzie przez Kredowe Pola, wymazując po drodze nazwy miejsc. Zatrzymaj to, zanim dojdzie do obozu na skraju."),
         obj: { talk: "Chalk Fields", label: t("Face the Unmaking", "Stań przed Rozpisaniem"), fight: FOES.unmaking, allies: [TV, BR],
@@ -435,7 +435,7 @@
         obj: { go: "Riverwood" },
         reward: { gold: 100, flags: ["nc6_fates"], run: (S) => { try { const d = fatesScene(S); SCENEHOOK.define(d); NCSTORY.queueScene(S, d.id); } catch (e) { /* the Journal says it */ } return ""; } } },
       { title: t("The Thaw", "Odwilż"),
-        text: t("There's meltwater running down from the Throat of the World for the first time in living memory. Go up to Ivarstead and look.", "Z Gardła Świata pierwszy raz za ludzkiej pamięci spływa woda z roztopów. Idź do Ivarsted i popatrz."),
+        text: t("There's meltwater running down from the Throat of the World for the first time in living memory. Go up to Ivarstead and look.", "Z Gardła Świata pierwszy raz za ludzkiej pamięci spływa woda z roztopów. Idź do Podschodzia i popatrz."),
         obj: { go: "Ivarstead" },
         reward: { gold: 300, run: (S) => { NCSTORY.queueScene(S, "nc6_dragons"); return wake(S); } } },
       { title: t("A Name Again", "Znowu imię"),

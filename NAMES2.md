@@ -2,7 +2,7 @@
 
 Remigiusz, 2 Dec 2026: same map, same places and creatures, only new **original** names. They show only with the new campaign on (CAMPAIGN2), from `game/worldnames.js`; ids, saves and quest keys keep the old names.
 
-Generated from `game/worldnames_data.js` by `node tests/make_names2.js` — edit the data file, not this one. 804 names.
+Generated from `game/worldnames_data.js` by `node tests/make_names2.js` — edit the data file, not this one. 812 names.
 Polish column: the nominative; the data file has every case.
 
 ## The land and the lands around it (17)
@@ -75,7 +75,7 @@ Polish column: the nominative; the data file has every case.
 | Mor Khazgur | Khazhar Tor | Khazhar Tor | a stronghold of the Gruls |
 | Largashbur | Ulgrash | Ulgrash | a stronghold of the Gruls |
 
-## Races (30)
+## Races (36)
 
 | Old (Skyrim) | Ours (EN) | Ours (PL) | Note |
 |---|---|---|---|
@@ -107,6 +107,12 @@ Polish column: the nominative; the data file has every case.
 | (Polish only) | Sylvar woman | Sylwarka | (Polish: a Sylvar woman) |
 | (Polish only) | Marshling woman | Bagnianka | (Polish: a Marshling woman) |
 | (Polish only) | Varnish (adj.) | varnijski | (Polish adjective of the Varn) |
+| (Polish only) | Gloamkin (adj.) | mroczniacki | (Polish adjective of the Gloamkin) |
+| (Polish only) | Marshling (adj.) | bagniański | (Polish adjective of the Marshlings) |
+| (Polish only) | Vellan (adj.) | wellański | (Polish adjective of the Vellans) |
+| (Polish only) | Sundrak (adj.) | sundracki | (Polish adjective of the Sundraki) |
+| (Polish only) | Aurelin (adj.) | aureliński | (Polish adjective of the Aurelin) |
+| (Polish only) | Cindran (adj.) | cindrański | (Polish adjective of the Cindran) |
 | (Polish only) | Gilded Eye agent | agent Złotego Oka | (Polish: a Gilded Eye agent) |
 | (Polish only) | Aureans (Polish) | Aureańscy | (Polish: the people of the heartland, capitalised) |
 
@@ -234,7 +240,7 @@ Polish column: the nominative; the data file has every case.
 | Valerica | Valeska | Valeska | an old vampire queen |
 | Mzark | Vorzak | Vorzak | a deepwrought tower |
 
-## Places on the map (292)
+## Places on the map (294)
 
 | Old (Skyrim) | Ours (EN) | Ours (PL) | Note |
 |---|---|---|---|
@@ -426,6 +432,8 @@ Polish column: the nominative; the data file has every case.
 | Salvius Farm | Sallus Farm | Farma Sallusa | a place on the map |
 | Left Hand Mine | Crooked Hand Mine | Kopalnia Krzywej Ręki | a place on the map |
 | Kolskeggr Mine | Kolsvartr Mine | Kopalnia Kolsvartr | a place on the map |
+| Cidhna Mine | Gaolstone Mine | Więzienna Kopalnia | the prison mine under Dvergholm |
+| Lake Honrich | Lake Hollmere | Jezioro Hollmere | the big lake by Brackwater |
 | Druadach Redoubt | Druimach Redoubt | Reduta Druimach | a place on the map |
 | Liar's Retreat | Fibber's Retreat | Ostoja Bajarza | a place on the map |
 | Red Eagle Redoubt | Crimson Hawk Redoubt | Reduta Karmazynowego Jastrzębia | a place on the map |

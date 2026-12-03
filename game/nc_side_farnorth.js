@@ -124,7 +124,7 @@
           a: { say: t("Shh! You'll wake them. Every night I sing. If I stop, the grey thing makes their bones swim again.", "Ciii! Obudzisz je. Co noc śpiewam. Jak przestanę, to szare coś znowu każe ich kościom pływać."),
             opts: [
               { text: t("[Speech] Let me help you keep them asleep.", "[Retoryka] Pozwól, że pomogę ci je uśpić."), check: { skill: "Speech", dc: 45 }, ok: "b", fail: "c" },
-              { text: t("The boneworker wants you gone.", "Rzemieślniczka chce, żebyś zniknęła."), go: "c" },
+              { text: t("The boneworker wants you gone.", "Rzemieślniczka chce, żebyś zniknął."), go: "c" },
             ] },
           b: { say: t("She blinks her black eyes. \"Then hunt the grey thing in the deep bones. Then nobody needs to sing.\"", "Mruga czarnymi oczami. „To wytrop szare coś w głębokich kościach. Wtedy nikt nie będzie musiał śpiewać.”"),
             opts: [{ text: t("Deal.", "Umowa."), adv: true }] },

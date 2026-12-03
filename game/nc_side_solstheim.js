@@ -295,12 +295,12 @@
     name: t("The Empty Chair at Thirsk", "Pusty tron w Thirsk"),
     surprise: "the missing Nord chief of Thirsk wasn't kidnapped by rieklings — he joined them on purpose, because they're the only ones who still remember his name correctly",
     stages: [
-      { title: t("Taken by Rieklings", "Porwany przez rieklingi"), text: t("The old chief of Thirsk Mead Hall has gone missing. Rieklings took the hall.", "Dawny wódz Sali Miodu Thirsk zaginął. Rieklingi zajęły salę."),
+      { title: t("Taken by Rieklings", "Porwany przez rieklingi"), text: t("The old chief of Thirsk Mead Hall has gone missing. Rieklings took the hall.", "Dawny wódz Sali Rogu zaginął. Rieklingi zajęły salę."),
         talk: "start", nodes: {
           a: { say: t("Bujold's gone and the rieklings sit in Thirsk now, crowning one another with soup bowls. They must have him. Please. He owes me money.", "Bujold zniknął, a w Thirsk siedzą teraz rieklingi i koronują się nawzajem miskami do zupy. Na pewno go mają. Proszę. Wisi mi pieniądze."),
             opts: [{ text: t("I'll look.", "Rozejrzę się."), adv: true }] },
         } },
-      { title: t("Thirsk Mead Hall", "Sala Miodu Thirsk"), text: t("Go to Thirsk Mead Hall.", "Idź do Sali Miodu Thirsk."), go: "Thirsk Mead Hall" },
+      { title: t("Thirsk Mead Hall", "Sala Miodu Thirsk"), text: t("Go to Thirsk Mead Hall.", "Idź do Sali Rogu."), go: "Thirsk Mead Hall" },
       { title: t("The Chief's New Friends", "Nowi przyjaciele wodza"), text: t("Bujold is here. He's peeling turnips. Happily.", "Bujold tu jest. Obiera rzepę. Szczęśliwy."),
         talk: "hall", at: "Thirsk Mead Hall", who: { name: t("Bujold the Unkind", "Bujold Nieuprzejmy") }, nodes: {
           a: { say: t("\"Kidnapped? Ha. Back in Raven Rock they've started calling me Bojold, Bujvald, 'that man'. Even my debtors. These little lads call me Chief Bujold every morning, loud, all of them. Nobody forgets you in a hall this noisy.\"", "„Porwany? Ha. W Kruczej Skale zaczęli mnie nazywać Bojold, Bujvald, «ten pan». Nawet moi dłużnicy. A te małe chłopaki co rano wołają mnie «Wodzu Bujoldzie», głośno, wszystkie naraz. W tak głośnej sali nikt cię nie zapomni.”"),

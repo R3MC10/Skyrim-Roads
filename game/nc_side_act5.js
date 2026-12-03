@@ -89,7 +89,7 @@
         reward: { gold: 260 } },
       { title: t("A Seat at the Moot", "Miejsce w Moocie"), text: t("Take Captain Hrefna to the Blue Palace and argue for her seat.", "Zabierz kapitan Hrefnę do Błękitnego Pałacu i wywalcz dla niej miejsce."),
         obj: { talk: "Solitude", label: t("Speak before Thane Erikur", "Przemów przed tanem Erikurem"), dlg: "nc_sqpm_moot", done: "nc_sqpm_seat" },
-        reward: { gold: 300, items: ["nc_rime_chart", "tk_nc_saltjaw_bead"], run: (S) => { try { if (typeof NCREG !== "undefined" && NCREG.unlock) NCREG.unlock(S, "farnorth"); } catch (e) { /* the chart still works as a keepsake */ } return pl() ? "Mapa Hrefny pokazuje Daleką Północ. Kiedy będziesz jej potrzebować, „Dziewiąta Fala” czeka w Gwieździe Zarannej." : "Hrefna's chart shows the Far-North. When you need it, the Ninth Wave will be waiting at Dawnstar."; } } },
+        reward: { gold: 300, items: ["nc_rime_chart", "tk_nc_saltjaw_bead"], run: (S) => { try { if (typeof NCREG !== "undefined" && NCREG.unlock) NCREG.unlock(S, "farnorth"); } catch (e) { /* the chart still works as a keepsake */ } return pl() ? "Mapa Hrefny pokazuje Daleką Północ. Kiedy będziesz jej potrzebować, „Dziewiąta Fala” czeka w Jutrzence." : "Hrefna's chart shows the Far-North. When you need it, the Ninth Wave will be waiting at Dawnstar."; } } },
     ],
     done: () => (pl() ? "Hrefna zajmuje miejsce na końcu stołu Mootu, przy przeciągu, i gryzie swój łańcuch tak głośno, że wszyscy to słyszą." : "Hrefna takes her seat at the end of the Moot's table, by the draught, and bites her chain loudly enough for everyone to hear."),
   });

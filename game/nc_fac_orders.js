@@ -29,7 +29,7 @@
       { title: t("Report", "Raport"), text: t("Report to Asgeir.", "Zamelduj się u Asgeira."),
         talk: "end", nodes: {
           a: { say: t("You're alive. Good. I lied to you, and you came back anyway. That's the whole job, really.", "Żyjesz. Dobrze. Okłamałem cię, a ty i tak wróciłeś. W sumie na tym polega cała ta robota."),
-            opts: [o("Next time, tell me.", "Następnym razem mi powiedz.", { fin: "talk" }), o("I'd have gone anyway.", "I tak bym poszedł.", { fin: "brave" })] },
+            opts: [o("Next time, tell me.", "Następnym razem mi powiedz.", { fin: "talk" }), o("I'd have gone anyway.", "I tak bym {g:poszedł|poszła}.", { fin: "brave" })] },
         } },
     ],
     reward: { gold: 150, xp: ["Blocking", 40] }, ways: { talk: { gold: 50 }, brave: { xp: ["One-Handed", 40] } },
@@ -97,12 +97,12 @@
     name: t("The Map With a Hole", "Mapa z dziurą"),
     surprise: "the hole in the map isn't a mistake: every map ever drawn of that valley has the same hole, because the place forgets to be drawn",
     stages: [
-      { title: t("A Blank Spot", "Białe miejsce"), text: t("The Lantern Road's maps all have the same blank spot near Darkwater Pass.", "Wszystkie mapy Szlaku Latarni mają to samo białe miejsce koło Przełęczy Ciemnej Wody."),
+      { title: t("A Blank Spot", "Białe miejsce"), text: t("The Lantern Road's maps all have the same blank spot near Darkwater Pass.", "Wszystkie mapy Szlaku Latarni mają to samo białe miejsce koło Przełęczy Czarnego Brodu."),
         talk: "start", nodes: {
           a: { say: t("Fifty maps, fifty mapmakers, one hole. Same shape every time. Walk it for me. Bring back anything: a stone, a smell, a sketch.", "Pięćdziesiąt map, pięćdziesięciu kartografów, jedna dziura. Za każdym razem ten sam kształt. Przejdź ją dla mnie. Przynieś cokolwiek: kamień, zapach, szkic."),
             opts: [o("I'll walk it.", "Przejdę ją.", { adv: true }), o("[Speech] Make me a Lantern first.", "[Retoryka] Najpierw zrób mnie Latarnią.", { check: { skill: "Speech", dc: 20 }, okAdv: true, failAdv: true })] },
         } },
-      { title: t("Darkwater Pass", "Przełęcz Ciemnej Wody"), text: t("Walk through Darkwater Pass.", "Przejdź przez Przełęcz Ciemnej Wody."), clear: "Darkwater Pass" },
+      { title: t("Darkwater Pass", "Przełęcz Czarnego Brodu"), text: t("Walk through Darkwater Pass.", "Przejdź przez Przełęcz Czarnego Brodu."), clear: "Darkwater Pass" },
       { title: t("The Sketch", "Szkic"), text: t("Show Ysolde what you drew.", "Pokaż Ysolde, co narysowałeś."),
         talk: "end", nodes: {
           a: { say: t("Let me see your sketch. …It's blank. You drew it. I watched your hand move just now, remembering. The page refuses.", "Pokaż szkic. …Jest pusty. Rysowałeś to. Widziałam przed chwilą, jak twoja ręka się porusza, wspominając. Strona odmawia."),
@@ -178,7 +178,7 @@
           whose: { say: t("That's the trick. You'll have to find out. Take my coal. Go up and listen.", "W tym cała sztuka. Musisz się dowiedzieć. Weź mój węgielek. Idź na górę i słuchaj."),
             opts: [o("I'll listen.", "Będę słuchać.", { adv: true })] },
         } },
-      { title: t("The Farm Up the Hill", "Gospodarstwo na wzgórzu"), text: t("Go to Heartwood Mill's old farmhouse.", "Idź do starego domu przy Młynie Serca Lasu."), go: "Heartwood Mill" },
+      { title: t("The Farm Up the Hill", "Gospodarstwo na wzgórzu"), text: t("Go to Heartwood Mill's old farmhouse.", "Idź do starego domu przy Tartaku Dębowe Serce."), go: "Heartwood Mill" },
       { title: t("The Family", "Rodzina"), text: t("Relight the hearth.", "Rozpal palenisko."),
         talk: "hearth", at: "Heartwood Mill", who: { name: t("A family of shadows", "Rodzina cieni") }, nodes: {
           a: { say: t("As the coal catches, four shapes sit up around the hearth, faint as breath. They look at you, waiting.", "Gdy węgielek się zajmuje, wokół paleniska siadają cztery kształty, blade jak oddech. Patrzą na ciebie i czekają."),

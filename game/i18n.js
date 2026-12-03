@@ -63,14 +63,21 @@ const I18N = (() => {
   function setSex(x) { SEXO = x && typeof x === "object" ? (x.sex === "f" ? "f" : "m") : x === "f" || x === "m" ? x : null; }
   /* man's past-tense "you" forms → woman's: znalazłeś→znalazłaś, mógłbyś→mogłabyś, poszedłeś→poszłaś, wszedłeś→weszłaś */
   const FEM = [[/(?<!\p{L})([Zz]|[Oo]d|[Pp]od|[Oo]b|[Nn]ad|[Rr]oz)szedł(?=eś|byś)/gu, "$1eszł"], [/wszedł(?=eś|byś)/g, "weszł"], [/szedł(?=eś|byś)/g, "szł"], [/ógł(?=eś|byś)/g, "ogł"], [/ósł(?=eś|byś)/g, "osł"],
-    [/łeś(?!\p{L})/gu, "łaś"], [/łbyś(?!\p{L})/gu, "łabyś"]];
+    [/łeś(?!\p{L})/gu, "łaś"], [/łbyś(?!\p{L})/gu, "łabyś"],
+    /* "żebyś rozpalił" → "żebyś rozpaliła": the verb right after żebyś / abyś / byś */
+    [/(?<=(?<!\p{L})(?:[żŻ]e|[aA])?byś\s+(?:(?:mi|mu|go|ją|jej|się|nam|im|ich|to|tu|tam|nie|już|coś|mnie)\s+){0,2})(\p{L}+ł)(?!\p{L})/gu, (m, w) => w === "wszedł" ? "weszła" : /szedł$/.test(w) ? w.replace(/szedł$/, "szła") : /ógł$/.test(w) ? w.replace(/ógł$/, "ogła")
+      : /ósł$/.test(w) ? w.replace(/ósł$/, "osła") : /ął$/.test(w) ? w.replace(/ął$/, "ęła") : /ł$/.test(w) ? w + "a" : w]];
+  const FEMRX = /ł(eś|byś)|byś\s+(?:\p{L}+\s+){0,2}\p{L}+ł(?!\p{L})/u;
   const femme = (s) => { for (const [re, to] of FEM) s = s.replace(re, to); return s; };
   /* finish a Polish string: {g:man|woman} and the woman's past tense */
   function fin(s) {
     if (s == null || typeof s !== "string") return s;
     const f = sex() === "f";
     if (s.includes("{g:")) s = s.replace(/\{g:([^|}]*)\|([^}]*)\}/g, (m, a, b) => (f ? b : a));
-    return f && /ł(eś|byś)/.test(s) ? femme(s) : s;
+    /* {m:word}: a man's form said to someone else (an NPC talking to a man): kept as written for a woman hero too */
+    if (s.includes("{m:")) { const keep = []; s = s.replace(/\{m:([^}]*)\}/g, (m, a) => { keep.push(a); return "\u0007" + (keep.length - 1) + "\u0007"; });
+      if (f && FEMRX.test(s)) s = femme(s); return s.replace(/\u0007(\d+)\u0007/g, (m, i) => keep[+i]); }
+    return f && FEMRX.test(s) ? femme(s) : s;
   }
   /* place names in the right case. CASES: English or Polish name → [nom, gen, dat, acc, ins, loc] (filled by I18N.cases(), from
      i18n_names_places.js). A filled-in {marker} that is a known place takes the case the word before it asks for:

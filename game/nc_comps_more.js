@@ -140,7 +140,7 @@
     saga: { title: t("Hrolf's Wedding", "Wesele Hrolfa"), at: 50,
       stages: [
         { kind: "talk", dlg: "nc_hrolf_s1", obj: t("Ask Hrolf what the priest in Windhelm read him.", "Zapytaj Hrolfa, co przeczytał mu kapłan w Wichrowym Tronie."), text: t("He keeps saying the name Ketil.", "Ciągle powtarza imię Ketil.") },
-        { kind: "go", place: "Shroud Hearth Barrow", obj: t("Go with Hrolf to Shroud Hearth Barrow.", "Idź z Hrolfem do Kurhanu Shroud Hearth."), text: t("Somewhere inside is a small stone with a fisherman's knot.", "Gdzieś w środku jest mały kamień z węzłem rybackim.") },
+        { kind: "go", place: "Shroud Hearth Barrow", obj: t("Go with Hrolf to Shroud Hearth Barrow.", "Idź z Hrolfem do Kurhanu Żałobnego Ogniska."), text: t("Somewhere inside is a small stone with a fisherman's knot.", "Gdzieś w środku jest mały kamień z węzłem rybackim.") },
         { kind: "talk", dlg: "nc_hrolf_s3", obj: t("Find Ásdís's grave.", "Znajdź grób Ásdís."), text: t("Three thousand years late, still on time.", "Spóźniony o trzy tysiące lat, a jednak na czas.") },
       ],
       ability: { name: t("Grave-Cold", "Grobowy chłód"), type: "guard", val: 0.3, desc: t("stands in front of you, cold as a barrow, and freezes whoever hits him", "staje przed tobą, zimny jak kurhan, i mrozi każdego, kto go uderzy") },
@@ -173,7 +173,7 @@
     humour: [t("I'm not old. I'm vintage. Like mead. Mead that hits you with a cane.", "Nie jestem stara. Jestem leżakowana. Jak miód. Miód, który bije laską."), t("Three husbands, child. I know exactly how to win an argument with a troll.", "Trzech mężów, dziecko. Dokładnie wiem, jak wygrać kłótnię z trollem.")],
     likes: { kind: 1, brave: 1 }, hates: { cruel: 2, careful: 1 },
     yes: [t("Finally, some sense.", "Nareszcie trochę rozumu.")], no: [t("I've slapped people for less.", "Za mniejsze rzeczy ludzi już spoliczkowałam.")],
-    recruit: { how: "quest", place: "Dawnstar", need: { flag: "nc_gunnhild_ok" }, dlg: "nc_gunnhild_meet", hint: t("Old Gunnhild is in Dawnstar, telling the harbour what she thinks of it.", "Stara Gunnhild jest w Gwieździe Zarannej i mówi portowi, co o nim myśli.") },
+    recruit: { how: "quest", place: "Dawnstar", need: { flag: "nc_gunnhild_ok" }, dlg: "nc_gunnhild_meet", hint: t("Old Gunnhild is in Dawnstar, telling the harbour what she thinks of it.", "Stara Gunnhild jest w Jutrzence i mówi portowi, co o nim myśli.") },
     banter: {
       road: [t("Walk faster. I'm seventy-three and I'm overtaking you.", "Idź szybciej. Mam siedemdziesiąt trzy lata i cię wyprzedzam."), t("That cloud looks like my first husband. Useless and full of wind.", "Ta chmura wygląda jak mój pierwszy mąż. Bezużyteczna i pełna wiatru."),
         t("When I was your age I walked to Winterhold and back for a good cheese. Uphill. Both ways.", "W twoim wieku chodziłam do Zimowej Twierdzy i z powrotem po dobry ser. Pod górę. W obie strony."), t("Eat something. You look like a candle that's given up.", "Zjedz coś. Wyglądasz jak świeczka, która się poddała."),
@@ -267,10 +267,10 @@
     mask: { say: t("Darling, the mask IS the face. The face underneath belongs to someone else. I'm still deciding whether to give it back.", "Kochanie, maska TO JEST twarz. Twarz pod spodem należy do kogoś innego. Wciąż się zastanawiam, czy ją oddać."), opts: [join("nc_elspeth"), later()] },
   } });
   R("nc_elspeth_s1", { who: { name: ELS, comp: "nc_elspeth" }, party: true, tags: ["saga", "town"], start: "a", nodes: {
-    a: { say: t("The woman whose face I wear is alive. Elspeth, the real one. She lives in a cottage near Dragon Bridge and she writes poems nobody reads. I want to meet her. I want to know whether I stole her life or saved it.", "Kobieta, której twarz noszę, żyje. Elspeth, ta prawdziwa. Mieszka w chacie koło Smoczego Mostu i pisze wiersze, których nikt nie czyta. Chcę ją poznać. Chcę wiedzieć, czy ukradłam jej życie, czy je ocaliłam."), opts: [
-      end("Let's go to Dragon Bridge.", "Chodźmy do Smoczego Mostu.", { do: [{ saga: ["nc_elspeth", 1] }, { loyal: ["nc_elspeth", 5] }] }), later() ] },
+    a: { say: t("The woman whose face I wear is alive. Elspeth, the real one. She lives in a cottage near Dragon Bridge and she writes poems nobody reads. I want to meet her. I want to know whether I stole her life or saved it.", "Kobieta, której twarz noszę, żyje. Elspeth, ta prawdziwa. Mieszka w chacie koło Starego Łuku i pisze wiersze, których nikt nie czyta. Chcę ją poznać. Chcę wiedzieć, czy ukradłam jej życie, czy je ocaliłam."), opts: [
+      end("Let's go to Dragon Bridge.", "Chodźmy do Starego Łuku.", { do: [{ saga: ["nc_elspeth", 1] }, { loyal: ["nc_elspeth", 5] }] }), later() ] },
   } });
-  R("nc_elspeth_s3", { who: { name: t("Elspeth, the poet", "Elspeth, poetka"), title: t("Dragon Bridge", "Smoczy Most") }, party: true, tags: ["saga", "kind", "town"], start: "a", nodes: {
+  R("nc_elspeth_s3", { who: { name: t("Elspeth, the poet", "Elspeth, poetka"), title: t("Dragon Bridge", "Stary Łuk") }, party: true, tags: ["saga", "kind", "town"], start: "a", nodes: {
     a: { say: t("A tired woman with ink on her cheek opens the door, looks at the mask for a long time and says: \"Oh. You're the one who went to all the balls. Thank goodness. I hated balls.\"", "Zmęczona kobieta z atramentem na policzku otwiera drzwi, długo patrzy na maskę i mówi: „Och. To ty chodziłaś na wszystkie bale. Dzięki bogom. Nienawidziłam bali.”"), opts: [
       { text: t("You're not angry?", "Nie jesteś zła?"), go: "b" } ] },
     b: { say: t("\"Angry? You took the duels and the dinners and left me the poems. Keep the name. I'll be 'Els'. ...Do you want tea? You look like you've never been offered tea.\" Behind the mask, Elspeth laughs, and it is not elegant at all.", "„Zła? Wzięłaś pojedynki i kolacje, a mnie zostawiłaś wiersze. Zatrzymaj imię. Ja będę »Els«. ...Napijesz się herbaty? Wyglądasz, jakby nikt ci nigdy nie zaproponował herbaty.” Za maską Elspeth się śmieje, i to wcale nie elegancko."), opts: [
@@ -278,7 +278,7 @@
   } });
   COMPANIONS.def("nc_elspeth", {
     name: ELS, short: t("Elspeth", "Elspeth"), race: "breton", sex: "f", arch: "spellsword", cap: 60, hp: 150, dmg: 13, kit: ["elven_sword", "leather_armor"],
-    personality: t("A Breton noble duelist in a mask she never removes. Elegant, vain and secretly kind. Duels for sport. Once a Smiler's copy who chose to stay human.", "Bretońska szlachcianka i pojedynkowiczka w masce, której nigdy nie zdejmuje. Elegancka, próżna i potajemnie dobra. Pojedynkuje się dla sportu. Kiedyś kopia Uśmiechniętego, która wybrała bycie człowiekiem."),
+    personality: t("A Breton noble duelist in a mask she never removes. Elegant, vain and secretly kind. Duels for sport. Once a Smiler's copy who chose to stay human.", "Wellańska szlachcianka i pojedynkowiczka w masce, której nigdy nie zdejmuje. Elegancka, próżna i potajemnie dobra. Pojedynkuje się dla sportu. Kiedyś kopia Uśmiechniętego, która wybrała bycie człowiekiem."),
     humour: [t("I don't sweat. I glisten. Strategically.", "Ja się nie pocę. Ja lśnię. Strategicznie."), t("Mud. On my boots. I shall be writing to someone about this.", "Błoto. Na moich butach. Napiszę w tej sprawie do kogoś.")],
     likes: { brave: 1, kind: 1, careful: 1 }, hates: { cruel: 2, greed: 1 },
     yes: [t("Exquisite.", "Wyborne.")], no: [t("How dreadfully common.", "Jakie okropnie pospolite.")],
@@ -305,7 +305,7 @@
     saga: { title: t("The Spare Face", "Zapasowa twarz"), at: 50,
       stages: [
         { kind: "talk", dlg: "nc_elspeth_s1", obj: t("Ask Elspeth whose face is under the mask.", "Zapytaj Elspeth, czyja twarz jest pod maską."), text: t("She's polishing the mask again. It's already shiny.", "Znów poleruje maskę. Już się błyszczy.") },
-        { kind: "go", place: "Dragon Bridge", obj: t("Go with Elspeth to Dragon Bridge.", "Idź z Elspeth do Smoczego Mostu."), text: t("A cottage, a poet and a face.", "Chata, poetka i twarz.") },
+        { kind: "go", place: "Dragon Bridge", obj: t("Go with Elspeth to Dragon Bridge.", "Idź z Elspeth do Starego Łuku."), text: t("A cottage, a poet and a face.", "Chata, poetka i twarz.") },
         { kind: "talk", dlg: "nc_elspeth_s3", obj: t("Knock on the poet's door.", "Zapukaj do drzwi poetki."), text: t("Elspeth is very still.", "Elspeth stoi bardzo nieruchomo.") },
       ],
       ability: { name: t("Riposte", "Riposta"), type: "strike", val: 0.3, desc: t("parries the next blow with a bored sigh and answers it with interest", "paruje następny cios ze znudzonym westchnieniem i odpowiada z nawiązką") },
@@ -333,7 +333,7 @@
   } });
   COMPANIONS.def("nc_sela", {
     name: SELA, short: t("Sela", "Sela"), race: "redguard", sex: "f", arch: "archer", cap: 60, hp: 165, dmg: 13, kit: ["long_bow", "hide_armor"],
-    personality: t("A Redguard sailor and Far-North expert with sea-charts tattooed down her arms. Swaggering, generous, sings shanties badly.", "Redgardzka żeglarka i znawczyni Dalekiej Północy, z mapami morskimi wytatuowanymi na rękach. Zawadiacka, hojna, fatalnie śpiewa szanty."),
+    personality: t("A Redguard sailor and Far-North expert with sea-charts tattooed down her arms. Swaggering, generous, sings shanties badly.", "Sundracka żeglarka i znawczyni Dalekiej Północy, z mapami morskimi wytatuowanymi na rękach. Zawadiacka, hojna, fatalnie śpiewa szanty."),
     humour: [t("I can't swim. Never needed to. I'm a captain. Captains float on reputation.", "Nie umiem pływać. Nigdy nie musiałam. Jestem kapitanem. Kapitanowie unoszą się na reputacji."), t("Sing with me! No? Wise.", "Śpiewaj ze mną! Nie? Mądrze.")],
     likes: { brave: 2, kind: 1 }, hates: { careful: 1, cruel: 1 },
     yes: [t("Aye! Full sail!", "Tak jest! Pełne żagle!")], no: [t("That's a leak in the hull, that is.", "To jest dziura w kadłubie, ot co.")],

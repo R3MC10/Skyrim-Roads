@@ -27,7 +27,7 @@
           join: { say: t("Take a shield from the wall. You're one of us now, whelp. Wolfskull Cave, west of here. Bring me the truth.", "Weź tarczę ze ściany. Jesteś teraz jednym z nas, szczeniaku. Jaskinia Wilczej Czaszki, na zachód stąd. Przynieś mi prawdę."),
             opts: [o("On my way.", "Już idę.", { adv: true })] },
         } },
-      { title: t("The Den", "Legowisko"), text: t("Clear Wolfskull Cave and see what the hounds are doing there.", "Oczyść Jaskinię Wilczej Czaszki i zobacz, co tam robią psy."), clear: "Wolfskull Cave" },
+      { title: t("The Den", "Legowisko"), text: t("Clear Wolfskull Cave and see what the hounds are doing there.", "Oczyść Jaskinię Kłoczerep i zobacz, co tam robią psy."), clear: "Wolfskull Cave" },
       { title: t("A Kennel Like a Hall", "Psiarnia jak sala"), text: t("Tell Kodlak what you found.", "Powiedz Kodlakowi, co znalazłeś."),
         talk: "end", nodes: {
           a: { say: t("Well? Your face says you found something worse than dogs.", "No i? Twoja twarz mówi, że znalazłeś coś gorszego niż psy."),
@@ -48,12 +48,12 @@
     name: t("Kennel of Bones", "Psiarnia z kości"),
     surprise: "the collar in the cairn isn't a leash: it's a contract, and the Circle's founders signed it with their teeth",
     stages: [
-      { title: t("What the Hounds Gave", "Co dały psy"), text: t("Kodlak wants the oldest proof of the Circle's beast-blood, buried in Dustman's Cairn.", "Kodlak chce najstarszego dowodu na bestialską krew Kręgu, zakopanego w Kopcu Prochów."),
+      { title: t("What the Hounds Gave", "Co dały psy"), text: t("Kodlak wants the oldest proof of the Circle's beast-blood, buried in Dustman's Cairn.", "Kodlak chce najstarszego dowodu na bestialską krew Kręgu, zakopanego w Kopcu Popielnika."),
         talk: "start", nodes: {
-          a: { say: t("The first Circle buried something in Dustman's Cairn and swore never to speak of it. I'm breaking the oath. Quietly.", "Pierwszy Krąg zakopał coś w Kopcu Prochów i przysiągł nigdy o tym nie mówić. Łamię tę przysięgę. Po cichu."),
+          a: { say: t("The first Circle buried something in Dustman's Cairn and swore never to speak of it. I'm breaking the oath. Quietly.", "Pierwszy Krąg zakopał coś w Kopcu Popielnika i przysiągł nigdy o tym nie mówić. Łamię tę przysięgę. Po cichu."),
             opts: [o("I'll dig it up.", "Wykopię to.", { adv: true }), o("[Lockpicking] Old oaths are just old locks.", "[Otwieranie zamków] Stare przysięgi to tylko stare zamki.", { check: { skill: "Lockpicking", dc: 25 }, okAdv: true, failAdv: true })] },
         } },
-      { title: t("The Cairn", "Kopiec"), text: t("Clear Dustman's Cairn.", "Oczyść Kopiec Prochów."), clear: "Dustman's Cairn" },
+      { title: t("The Cairn", "Kopiec"), text: t("Clear Dustman's Cairn.", "Oczyść Kopiec Popielnika."), clear: "Dustman's Cairn" },
       { title: t("A Collar With Teeth Marks", "Obroża ze śladami zębów"), text: t("Bring the collar back to Jorrvaskr.", "Zanieś obrożę do Jorrvaskr."),
         talk: "end", nodes: {
           a: { say: t("A collar. Old iron, and… are those bite marks? Five sets. Five founders. They signed with their teeth.", "Obroża. Stare żelazo i… to ślady zębów? Pięć kompletów. Pięciu założycieli. Podpisali się zębami."),
@@ -86,7 +86,7 @@
             opts: [o("Then tonight I'll watch with you.", "To dziś będę czuwać z tobą.", { adv: true }), o("Let them through. We'll fight them awake.", "Przepuść je. Będziemy z nimi walczyć na jawie.", { to: 2 })] },
         } },
       { title: t("A Night Watch", "Nocna warta"), text: t("Stay the night in Jorrvaskr with Aela.", "Zostań na noc w Jorrvaskr z Aelą."), wait: 1800 },
-      { title: t("Awake", "Na jawie"), text: t("Something came through. Face it at Halted Stream Camp, where the dream led.", "Coś się przedostało. Zmierz się z tym w Obozie przy Zatrzymanym Strumieniu, dokąd zaprowadził sen."), clear: "Halted Stream Camp" },
+      { title: t("Awake", "Na jawie"), text: t("Something came through. Face it at Halted Stream Camp, where the dream led.", "Coś się przedostało. Zmierz się z tym w Obozie przy Stojącym Strumieniu, dokąd zaprowadził sen."), clear: "Halted Stream Camp" },
       { title: t("Morning", "Poranek"), text: t("Talk to Aela.", "Porozmawiaj z Aelą."),
         talk: "end", nodes: {
           a: { say: t("I slept. Can you believe it? I slept, and nobody died. I owe you a laugh, sibling.", "Spałam. Wyobrażasz sobie? Spałam i nikt nie zginął. Jestem ci winna śmiech, rodzeństwo."),
@@ -249,7 +249,7 @@
   const NEVA = t("Neva Coldcoin, the Thieves Guild", "Neva Zimnomoneta, Gildia Złodziei");
   Q("thieves", "sq:thieves:ratway_debts", {
     level: 6, place: "Riften", art: "npc-fac-neva", giver: NEVA,
-    name: t("Debts in the Ratway", "Długi w Szczurzej Norze"),
+    name: t("Debts in the Ratway", "Długi w Rynsztokowych Przejściach"),
     surprise: "the strangers buying up Riften's debts pay in coins that are warm to the touch, and the debtors who take them can't stop wanting more",
     stages: [
       { title: t("Warm Money", "Ciepłe pieniądze"), text: t("Strangers are buying up every debt in Riften. Neva wants to know who.", "Obcy wykupują każdy dług w Riften. Neva chce wiedzieć, kto."),
@@ -388,7 +388,7 @@
     name: t("A Hundred Faces", "Sto twarzy"),
     surprise: "all three suspects in the Windpeak Inn are the same Smiler wearing three faces, and the real target died years ago and was never missed",
     stages: [
-      { title: t("Three Targets, One Name", "Trzy cele, jedno imię"), text: t("Three people in Dawnstar answer to the contract's name.", "Trzy osoby w Gwieździe Zarannej odpowiadają na imię ze zlecenia."),
+      { title: t("Three Targets, One Name", "Trzy cele, jedno imię"), text: t("Three people in Dawnstar answer to the contract's name.", "Trzy osoby w Jutrzence odpowiadają na imię ze zlecenia."),
         talk: "start", nodes: {
           a: { say: t("The Mother says 'Brand the Fisher'. There are three Brands at the inn, and all three fish. Find the right one.", "Matka mówi „Brand Rybak”. W gospodzie jest trzech Brandów i wszyscy trzej łowią ryby. Znajdź właściwego."),
             opts: [o("I'll find him.", "Znajdę go.", { adv: true })] },
@@ -478,7 +478,7 @@
           sing: { say: t("He sings. Halfway through, you realise you've been staring at your boots and can't remember the first verse. He nods sadly.", "Śpiewa. W połowie orientujesz się, że gapisz się na buty i nie pamiętasz pierwszej zwrotki. Kiwa smutno głową."),
             opts: [o("…I'm in.", "…Wchodzę w to.", { adv: true })] },
         } },
-      { title: t("Olaf's Tomb", "Grobowiec Olafa"), text: t("The forgotten verses gather in Dead Men's Respite. Clear it.", "Zapomniane zwrotki gromadzą się w Odpoczynku Umarłych. Oczyść go."), clear: "Dead Men's Respite" },
+      { title: t("Olaf's Tomb", "Grobowiec Olafa"), text: t("The forgotten verses gather in Dead Men's Respite. Clear it.", "Zapomniane zwrotki gromadzą się w Spoczynku Topielców. Oczyść go."), clear: "Dead Men's Respite" },
       { title: t("A Verse in a Jar", "Zwrotka w słoju"), text: t("Bring Aldis what you found.", "Zanieś Aldisowi to, co znalazłeś."),
         talk: "end", nodes: {
           a: { say: t("Jars. Full of… humming? These are the verses. Somebody's been collecting what people forget.", "Słoje. Pełne… nucenia? To te zwrotki. Ktoś zbiera to, co ludzie zapominają."),

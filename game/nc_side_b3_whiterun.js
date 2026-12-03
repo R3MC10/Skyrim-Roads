@@ -71,7 +71,7 @@
           giant: { say: t("The giant draws in the dust with a finger: a farmhouse, a tiny mammoth, a man with a bucket. Then he points at the gate.", "Olbrzym rysuje palcem w pyle: zagroda, maleńki mamut, człowiek z wiadrem. Potem pokazuje na bramę."),
             opts: [{ text: t("He's looking for someone. A farmer.", "On kogoś szuka. Jakiegoś rolnika."), adv: true }] },
         } },
-      { title: t("The Man With the Bucket", "Człowiek z wiadrem"), text: t("Ask at Chillfurrow Farm about a farmer who once raised a mammoth calf.", "Popytaj w Zagrodzie Zimnej Bruzdy o rolnika, który kiedyś wychował małego mamuta."),
+      { title: t("The Man With the Bucket", "Człowiek z wiadrem"), text: t("Ask at Chillfurrow Farm about a farmer who once raised a mammoth calf.", "Popytaj na Farmie Zimnej Bruzdy o rolnika, który kiedyś wychował małego mamuta."),
         talk: "farm", at: "Chillfurrow Farm", who: { name: t("Old Ennar", "Stary Ennar") }, nodes: {
           a: { say: t("His daughter answers: \"Father doesn't remember us. He doesn't remember anything. Some days he asks for a calf called Pebble.\"", "Odpowiada córka: „Ojciec nas nie pamięta. Niczego nie pamięta. Czasem pyta o cielaka imieniem Kamyk”."),
             opts: [
@@ -83,9 +83,9 @@
           b: { say: t("\"He can't walk that far.\" She looks at the road. \"But a mammoth could carry him.\"", "„On tak daleko nie dojdzie”. Patrzy na drogę. „Ale mamut by go doniósł”."),
             opts: [{ text: t("Bring them here.", "Przyprowadzę ich tutaj."), adv: true }] },
         } },
-      { title: t("Pebble", "Kamyk"), text: t("Lead the giant and the mammoth from Whiterun's gate to Chillfurrow Farm.", "Przeprowadź olbrzyma i mamuta spod bramy Białej Grani do Zagrody Zimnej Bruzdy."),
+      { title: t("Pebble", "Kamyk"), text: t("Lead the giant and the mammoth from Whiterun's gate to Chillfurrow Farm.", "Przeprowadź olbrzyma i mamuta spod bramy Białej Grani na Farmę Zimnej Bruzdy."),
         talk: "reunion", at: "Chillfurrow Farm", who: { name: t("Pebble", "Kamyk") }, nodes: {
-          a: { say: t("The mammoth kneels. The old man puts his hand on its trunk and says, clear as day, \"You got big.\" The giant weeps like a landslide.", "Mamut klęka. Starzec kładzie dłoń na trąbie i mówi wyraźnie: „Ale urosłeś”. Olbrzym płacze jak lawina."),
+          a: { say: t("The mammoth kneels. The old man puts his hand on its trunk and says, clear as day, \"You got big.\" The giant weeps like a landslide.", "Mamut klęka. Starzec kładzie dłoń na trąbie i mówi wyraźnie: „Ale {m:urosłeś}”. Olbrzym płacze jak lawina."),
             opts: [
               { text: t("Let them stay a while.", "Niech zostaną tu na chwilę."), fin: "talk" },
               { text: t("[Speech] Tell the guards this farm is under the giant's protection now.", "[Retoryka] Powiedz straży, że ta zagroda jest teraz pod opieką olbrzyma."), check: { skill: "Speech", dc: 45 }, okFin: "pact", failFin: "talk" },
@@ -127,10 +127,10 @@
               { text: t("[Sneak] Take his ledger while he works.", "[Skradanie] Zabierz mu księgę, kiedy pracuje."), check: { skill: "Sneak", dc: 40 }, okFin: "sneak", fail: "run" },
               { text: t("Step into the light.", "Wejdź w światło."), go: "run" },
             ] },
-          run: { say: t("He drops the lantern and flees toward Dustman's Cairn, the dead clattering after him.", "Upuszcza latarnię i ucieka w stronę Kurhanu Prochowego, a umarli stukają za nim."),
+          run: { say: t("He drops the lantern and flees toward Dustman's Cairn, the dead clattering after him.", "Upuszcza latarnię i ucieka w stronę Kopca Popielnika, a umarli stukają za nim."),
             opts: [{ text: t("After him.", "Za nim."), adv: true }] },
         } },
-      { title: t("The Clerk's Cairn", "Kurhan pisarza"), text: t("Corner the necromancer clerk in Dustman's Cairn.", "Dopadnij pisarza-nekromantę w Kurhanie Prochowym."), clear: "Dustman's Cairn" },
+      { title: t("The Clerk's Cairn", "Kurhan pisarza"), text: t("Corner the necromancer clerk in Dustman's Cairn.", "Dopadnij pisarza-nekromantę w Kopcu Popielnika."), clear: "Dustman's Cairn" },
       { title: t("A Clean Count", "Czyste liczenie"), text: t("Bring the truth to the steward in Whiterun.", "Zanieś prawdę zarządcy w Białej Grani."),
         talk: "end", at: "Whiterun", nodes: {
           a: { say: t("\"Forty dead voters. Both sides had them.\" Proventus sits down hard. \"Then the vote is void, and both sides owe you.\"", "„Czterdziestu martwych wyborców. Obie strony ich miały”. Proventus ciężko siada. „Głosowanie nieważne, a obie strony mają u ciebie dług”."),
@@ -244,7 +244,7 @@
           fight: { say: t("She flees through the kitchen toward the plains, laughing.", "Ucieka przez kuchnię na równinę, śmiejąc się."),
             opts: [{ text: t("Hunt her down.", "Dopadnij ją."), adv: true }] },
         } },
-      { title: t("The Mother's Face", "Twarz matki"), text: t("Hunt the Smiler to Halted Stream Camp.", "Wytrop Uśmiechacza w Obozie przy Zatamowanym Strumieniu."), clear: "Halted Stream Camp" },
+      { title: t("The Mother's Face", "Twarz matki"), text: t("Hunt the Smiler to Halted Stream Camp.", "Wytrop Uśmiechacza w Obozie przy Stojącym Strumieniu."), clear: "Halted Stream Camp" },
       { title: t("Vows", "Przysięga"), text: t("Return to the wedding in Whiterun.", "Wróć na wesele w Białej Grani."),
         talk: "end", at: "Whiterun", nodes: {
           a: { say: t("The real Bergritte was found alive in the smugglers' cellar, thin and furious. She insists the wedding go on. Olfrid hands you the family sword.", "Prawdziwą Bergritte znaleziono żywą w piwnicy przemytników, chudą i wściekłą. Upiera się, żeby wesele trwało dalej. Olfrid wręcza ci rodzinny miecz."),

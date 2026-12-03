@@ -193,7 +193,7 @@
     sign: { say: t("They sign on a drumhead, grey ink and green ink side by side. The Long Truce. It isn't peace. It's two tired people agreeing to be afraid of the same thing.", "Podpisują na bębnie, szary atrament obok zielonego. Długi Rozejm. To nie pokój. To dwoje zmęczonych ludzi, którzy zgadzają się bać tego samego."), opts: [
       end("It's a start.", "To jest jakiś początek.", { do: [{ flag: "nc4_truce" }] }),
       { text: t("[Brenna] Brenna, Torvar: shake hands.", "[Brenna] Brenna, Torvar: podajcie sobie ręce."), if: { comp: "nc_brenna" }, go: "shake" } ] },
-    shake: { say: t("Brenna looks at Torvar's ringless hand for a long moment. \"You watched me close gates for a year and never helped.\" \"I was told not to.\" \"Stupid order.\" \"Very stupid.\" They shake.", "Brenna długo patrzy na dłoń Torvara bez pierścienia. „Patrzyłeś, jak przez rok zamykam wyrwy, i nigdy nie pomogłeś.” „Kazano mi nie pomagać.” „Głupi rozkaz.” „Bardzo głupi.” Podają sobie ręce."), opts: [
+    shake: { say: t("Brenna looks at Torvar's ringless hand for a long moment. \"You watched me close gates for a year and never helped.\" \"I was told not to.\" \"Stupid order.\" \"Very stupid.\" They shake.", "Brenna długo patrzy na dłoń Torvara bez pierścienia. „{m:Patrzyłeś}, jak przez rok zamykam wyrwy, i nigdy nie {m:pomogłeś}.” „Kazano mi nie pomagać.” „Głupi rozkaz.” „Bardzo głupi.” Podają sobie ręce."), opts: [
       end("It's a start.", "To jest jakiś początek.", { do: [{ flag: "nc4_truce" }, { flag: "nc4_brenna_torvar" }] }) ] },
   } });
   // 9 · gold in the snow
@@ -228,7 +228,7 @@
   // 14 · the Unaging
   R("nc4_valdemar", { who: who(t("Valdemar the Unaging", "Valdemar Niestarzejący"), t("High Vigilant of the Ash Vigil", "Najwyższy Czuwający Popielnego Czuwania")), party: true, tags: ["story", "daedra"], start: "a", nodes: {
     a: { say: t("Sit down. You've broken my hall and my inquisitors; you can let an old man talk. I was her priest. I loved her. And I watched four Princes circling her like wolves round a fire, and I did the only thing I could think of.", "Siadaj. Rozwaliłeś mi salę i inkwizytorów; możesz pozwolić staremu człowiekowi mówić. Byłem jej kapłanem. Kochałem ją. I patrzyłem, jak czterech Książąt krąży wokół niej jak wilki wokół ognia, i zrobiłem jedyne, co przyszło mi do głowy."), opts: [
-      { text: t("You hid her by making everyone forget her.", "Ukryłeś ją, sprawiając, że wszyscy o niej zapomnieli."), go: "hid" },
+      { text: t("You hid her by making everyone forget her.", "{m:Ukryłeś} ją, sprawiając, że wszyscy o niej zapomnieli."), go: "hid" },
       { text: t("[Enchanting] That ring isn't Vigil work. Whose is it?", "[Zaklinanie] Ten pierścień to nie robota Czuwania. Czyj jest?"), check: { skill: "Enchanting", dc: 50 }, ok: "ring", fail: "hid" } ] },
     ring: { say: t("He turns it on his finger. \"Morrowane's. The first thing he lent me. Everything after was interest.\" He takes it off, for the first time in twelve hundred years, and lays it on the table between you.", "Obraca go na palcu. „Morrowane'a. Pierwsza rzecz, jaką mi pożyczył. Wszystko potem to były odsetki.” Zdejmuje go, pierwszy raz od tysiąca dwustu lat, i kładzie na stole między wami."), opts: [
       { text: t("And the price?", "A cena?"), go: "price" } ] },
