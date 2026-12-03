@@ -7,6 +7,11 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b485-rigfix": ["Twój malowany bohater złożony jak należy",
+      "Głowa siedzi teraz na szyi, a szyja chowa się w kołnierzu, dla każdej rasy i każdej zbroi. Wcześniej wyglądała jak przyklejona na kołnierzu.",
+      "Dłoń z mieczem jest w jednej linii z przedramieniem. Pięść nie zgina się już dziwnie od ręki, a broń obraca się razem z nią.",
+      "Tarcza na lewej ręce pokazuje teraz swoją tylną stronę (deski, uchwyt i rzemień), czyli to, co naprawdę widać z tej strony. Malowany front patrzy na wroga.",
+      "Kolana, łokcie i kostki wyglądają czyściej: bez płaskich okrągłych łat na stawach, a noga wchodzi w but."],
     "b484-leaderdrop": ["Przywódca, który wypadł, przekazuje prowadzenie",
       "Lochy drużyny: jeśli telefon przywódcy wypadnie z gry (gra zamknięta albo brak połączenia przez mniej więcej pół minuty), wyprawa już się nie kończy. Prowadzenie przejmuje następna osoba w drużynie (także w samej drużynie) i wszyscy idą dalej.",
       "Każdy widzi, kto wypadł i kto teraz prowadzi. Otwarte głosowania, głosowanie o łupy i trwająca walka idą dalej z nowym przywódcą (wrogowie zachowują rany, które im zadaliście).",

@@ -10,6 +10,12 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
+    { id: "b485-rigfix", build: 485, date: "4 Dec 2026", title: "Your painted hero, put together properly", items: [
+      "The head now sits on the neck and the neck goes into the collar, for every race and every armour. It used to look stuck on top of the collar.",
+      "The sword hand lines up with the forearm. The fist no longer bends at an odd angle off the arm, and the weapon turns with it.",
+      "The shield on your left arm now shows its back (boards, grip and strap), the side you really see from there. Its painted face points at the enemy.",
+      "Knees, elbows and ankles are cleaner: no flat round patches at the joints, and the leg goes into the boot.",
+    ] },
     { id: "b484-leaderdrop", build: 484, date: "4 Dec 2026", title: "A dropped leader hands over", items: [
       "Party dungeons: if the party leader's phone drops out (the game closed or no connection for about half a minute), the run no longer ends. The next person in the party leads it, and the party too, and everyone carries on.",
       "Everyone sees who dropped out and who leads now. Votes that were open, the loot vote and a fight that was going on carry on with the new leader (the foes keep the wounds you gave them).",
