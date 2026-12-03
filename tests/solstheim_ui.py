@@ -95,7 +95,8 @@ async def main():
         ms = await pg.evaluate("()=>{const c=document.getElementById('map'), v=window.__dbg.view(); WorldMap.draw(c,v); const t0=performance.now(); for(let i=0;i<40;i++){v.t+=0.03; WorldMap.draw(c,v);} return (performance.now()-t0)/40;}")
         msk = await pg.evaluate("()=>{const c=document.getElementById('map'), v={...window.__dbg.view(), region:'skyrim', player:WORLD.places.Whiterun.slice(0,2), center:WORLD.places.Whiterun.slice(0,2)}; WorldMap.draw(c,v); const t0=performance.now(); for(let i=0;i<40;i++){v.t+=0.03; WorldMap.draw(c,v);} return (performance.now()-t0)/40;}")
         print(f"map draw: Solstheim {ms:.1f} ms/frame, Skyrim {msk:.1f} ms/frame")
-        # the boat home, and Skyrim's map is back
+        # the boat home, and Skyrim's map is back (the ash storm is over: storms keep the boats in harbour, wxmatters.js)
+        await pg.evaluate("()=>{ if (WEVENTS.__w0) WEVENTS.weather=WEVENTS.__w0; }")
         await pg.evaluate("()=>{const S=window.__dbg.save(); S.trip=null; S.location='Raven Rock'; [S.x,S.y]=WORLD.places['Raven Rock']; S.gold=500;}")
         await pg.click("[data-tab=town]"); await pg.wait_for_timeout(400)
         await pg.click("#side [data-act=shop][data-id=docks]"); await pg.wait_for_timeout(300)
