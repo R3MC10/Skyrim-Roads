@@ -151,6 +151,7 @@ const SKYUI = (() => {
     for (let i = 0; i < nBg; i++) bg += `<circle cx="${(r() * W).toFixed(1)}" cy="${(r() * H).toFixed(1)}" r="${(0.4 + r() * 0.9).toFixed(2)}" fill="#cfd8ea" opacity="${(0.25 + r() * 0.5).toFixed(2)}" ${r() < 0.3 ? 'class="twinkle"' : ""}/>`;
     // star state: on (taken, gold) / can (take it now, pulsing ring) / low (skill too low) / lock (needs another perk first)
     const sl = s.skills?.[skill]?.lvl ?? 0, state = {};
+    const hid = (id) => typeof PACING !== "undefined" && PACING.perkShown && !PACING.perkShown(s, id);   // [pacing] the overhaul's deeper perks show as your skill nears them
     tree.forEach((p) => {
       const id = p[0], rk = PERKS.rank(s, id), d = PERKS.BY_ID?.[id], needs = (d?.needs || p[4] || []).filter((n) => pos[n] && n !== id);
       const can = rk < p[2] && !PERKS.canTake(s, id), met = !needs.length || needs.some((n) => PERKS.rank(s, n) > 0);
@@ -160,7 +161,7 @@ const SKYUI = (() => {
     const selId = opt.sel != null ? tree[opt.sel]?.[0] : null;
     // lines: between neighbouring rows straight; a line that skips a row (a wide tier is drawn as several rows) is a faint dashed curve that lights up only when an end is picked or both are taken
     let lines = "";
-    for (const p of tree) for (const n of p[4] || []) if (pos[n] && n !== p[0]) {
+    for (const p of tree) for (const n of p[4] || []) if (pos[n] && n !== p[0] && !hid(p[0]) && !hid(n)) {
       const on = state[p[0]].rk > 0 && state[n].rk > 0, [x1, y1] = pos[n], [x2, y2] = pos[p[0]];
       if (Math.abs((L.row[p[0]] ?? 0) - (L.row[n] ?? 0)) < 2) { lines += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${on ? "on" : ""}"/>`; continue; }
       // bow it outward (away from the middle of the sky), so it clears the stars it skips
@@ -176,6 +177,7 @@ const SKYUI = (() => {
     const hitR = phone ? 26 : 18;
     let stars = "";
     tree.forEach((p, i) => {
+      if (hid(p[0])) return;
       const [x, y] = pos[p[0]], st = state[p[0]], rk = st.rk, can = st.can, lb = labels[p[0]];
       const text = lb.lines.slice();   // laid out with "0/N"; the real rank has the same digits' width
       if (p[2] > 1) text[text.length - 1] = text[text.length - 1].replace(/(^| )0\/(\d+)$/, `$1${rk}/$2`);

@@ -1180,5 +1180,13 @@ const WorldMap = (() => {
     return best;
   }
   const ready = () => { if (typeof PAINTEDMAP !== "undefined" && (PAINTEDMAP.pending() || PAINTEDMAP.image(1))) return; base = base || drawBase(); };
-  return { draw, placeAt, kindIcon, ready, clusterMovers, exploredHolds, CLUSTER_ZOOM, LABEL_HALO, EXPLORED_CLEAR, W, H, base: () => (base = base || drawBase()), paintBase: drawBase, paintRoads, paintTop, stats: () => ({ ...stats }), detail: (on) => { DETAIL_OFF = !on; }, PAINT_MAX, ROAD_STYLE };
+  /* [blackmap2] the phone dropped the GPU's canvas memory (contextlost): every cached picture came back blank, so paint
+     them again on the next frame */
+  function lost() {
+    base = null; fog = null; fogKey = ""; lmask = null; surroundTex = null;
+    for (const k of Object.keys(tintCache)) delete tintCache[k];
+    for (const k of Object.keys(seasonCache)) delete seasonCache[k];
+    try { if (typeof INKMAP !== "undefined") INKMAP.reset(); if (typeof MAPTILES !== "undefined") MAPTILES.reset(); } catch (e) { /* redrawn anyway */ }
+  }
+  return { draw, lost, placeAt, kindIcon, ready, clusterMovers, exploredHolds, CLUSTER_ZOOM, LABEL_HALO, EXPLORED_CLEAR, W, H, base: () => (base = base || drawBase()), paintBase: drawBase, paintRoads, paintTop, stats: () => ({ ...stats }), detail: (on) => { DETAIL_OFF = !on; }, PAINT_MAX, ROAD_STYLE };
 })();

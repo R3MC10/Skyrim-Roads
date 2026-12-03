@@ -15,7 +15,8 @@ async def main():
             await pg.click(sel, timeout=3000)
         pg = await ctx.new_page(); pg.on("pageerror", lambda e: errs.append(str(e)))
         await pg.goto("http://localhost:" + PORT + "/index.html?net=bc&notut&p=sm"); await pg.wait_for_timeout(1800)
-        await click(pg, ".press"); await click(pg, ".mi[data-t=new]"); await pg.fill("#nm", "Smitty"); await click(pg, "#begin"); await pg.wait_for_timeout(1000)
+        await pg.click(".press"); await pg.click(".mi[data-t=new]"); await pg.fill("#nm", "Smitty"); await pg.click("#begin"); await pg.wait_for_timeout(1000)   # character creation is a window itself: no clearing here
+        await pg.evaluate("()=>{ const S=window.__dbg.save(); if (typeof UNLOCKS!=='undefined') { S.unlocks=S.unlocks||{}; for (const f of UNLOCKS.TABLE) S.unlocks[f.id]=1; } }")   # a level-1 hero: open the forge and the rest (unlocks.js)
         await pg.evaluate("()=>{const S=window.__dbg.save(); S.location='Whiterun'; [S.x,S.y]=WORLD.places.Whiterun; S.inv=S.inv.filter(r=>!/^mat_|^ore_/.test(r.item)); G.give(S,'mat_iron',4); G.give(S,'mat_strips',2); G.give(S,'ore_iron',4); G.give(S,'mat_gold',1); G.give(S,'gem_ruby',1);}")
         await pg.wait_for_timeout(500)
         for i in range(3):

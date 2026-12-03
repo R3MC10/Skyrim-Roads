@@ -1,5 +1,6 @@
 """Painted NPC portraits (npcart.js): with ?assets the Whiterun forge's talk card shows the painted picture (an img inside
 .npcport) in a 64 px box on a phone and 96 px on a PC; without ?assets the drawing shows in the same box.
+Since "Places open on the work" (b270) the shop/station screens (.au-in) use a compact 48 px face on both sizes.
 Run:  node tests/serve.js 9161   then   python tests/npcportraits_ui.py 9161 [shotdir]   -> prints RESULT OK"""
 import asyncio, sys, os
 from playwright.async_api import async_playwright
@@ -30,7 +31,8 @@ async def main():
             pg = await ctx.new_page(); errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
             # without pictures: the drawing in the slot
             await open_forge(pg, False, vp, tag + "0")
-            r = await pg.evaluate("(()=>{const s=document.querySelector('.npctalk .npcport'); if(!s) return null; const b=getComputedStyle(s); return {w:parseFloat(b.width),h:parseFloat(b.height),ok:s.classList.contains('ok'),draw:!!(s.querySelector('img.npcdraw')||s.matches('img.npcport')),name:document.querySelector('.npctalk b')?.textContent}})()")
+            r = await pg.evaluate("(()=>{const s=document.querySelector('.npctalk .npcport'); if(!s) return null; const b=getComputedStyle(s); return {w:parseFloat(b.width),h:parseFloat(b.height),ok:s.classList.contains('ok'),draw:!!(s.querySelector('img.npcdraw')||s.matches('img.npcport')),name:document.querySelector('.npctalk b')?.textContent,au:!!s.closest('.au-in')}})()")
+            if r and r.get("au"): want = 48   # compact talk card on station screens
             ok(r and r["draw"] and not r["ok"], f"{tag}: drawing in the slot without ?assets {r}")
             ok(r and abs(r["w"] - want) < 1.5 and abs(r["h"] - want) < 1.5, f"{tag}: talk portrait {want}px box {r}")
             # with pictures (only once npc-adrianne-avenicci.webp is in the game folder and listed in ASSETS.NPC)

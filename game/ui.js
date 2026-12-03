@@ -441,7 +441,7 @@
       ${typeof PERFMODE !== "undefined" ? PERFMODE.settingsHTML(seg) : ""}${typeof GLR !== "undefined" ? GLR.settingsHTML(seg) : ""}
       ${typeof ACCESS !== "undefined" ? ACCESS.settingsHTML(seg) : ""}
       ${typeof ONBOARD !== "undefined" ? ONBOARD.settingsHTML(seg) : ""}
-      ${typeof BUGREPORT !== "undefined" ? BUGREPORT.settingsHTML() : ""}${typeof BUGBTN !== "undefined" ? BUGBTN.settingsHTML(seg) : ""}
+      ${typeof BUGREPORT !== "undefined" ? BUGREPORT.settingsHTML() : ""}${typeof BUGBTN !== "undefined" ? BUGBTN.settingsHTML(seg) : ""}${typeof DIAG !== "undefined" ? DIAG.settingsHTML() : ""}
       ${typeof GATHER2 !== "undefined" ? GATHER2.settingsHTML(seg, S) : ""}
       <h3>Crafting</h3><div class="setrow"><span>When you craft</span>${seg("craftGame", [[true, "Mini-games"], [false, "Quick craft"]], getPref("craftGame", true))}</div>${typeof LOCKGAME !== "undefined" ? `<div class="setrow"><span>When you pick a lock</span>${seg("lockGame", [[true, "Mini-game"], [false, "Quick pick"]], getPref("lockGame", true))}</div>` : ""}
       <h3>Map</h3><div class="setrow"><span>Map opens</span>${seg("zoomFar", [[false, "Close up"], [true, "All Skyrim"]], getPref("zoomFar", false))}</div>${typeof PCMAP !== "undefined" ? PCMAP.settingsHTML(seg) : ""}
@@ -679,6 +679,7 @@
       const escKey = !!(opts && opts.esc);
       if (typeof PAUSEM !== "undefined" && PAUSEM.isOpen()) { PAUSEM.close(); return true; }   // the Esc menu is the very top
       if (typeof BUGREPORT !== "undefined" && BUGREPORT.isOpen()) { BUGREPORT.close(); return true; }
+      if (typeof DIAG !== "undefined" && DIAG.isOpen()) { DIAG.close(); return true; }   // [blackmap2] the Diagnostics screen
       if (typeof DIALOGUE2 !== "undefined" && DIALOGUE2.close()) return true;   // [nc-comps] a talk: back leaves it   // the report window sits on top of everything
       if (typeof MENUHUB !== "undefined" && MENUHUB.close()) return true;   // [menus] the Menu hub
       if (typeof NOTIFY !== "undefined" && NOTIFY.closeHist()) return true;   // [notify] the message history
@@ -782,7 +783,7 @@
     },
   };
   function start() {
-    if (typeof POLISH !== "undefined") POLISH.texture();
+    step("texture", () => { if (typeof POLISH !== "undefined") POLISH.texture(); });
     app.innerHTML = `
       <div class="top"><span class="lvlb num" id="lvlb" aria-label="Level"></span><div class="who"><b id="nm"></b><span id="sub"></span></div>
         <div class="meta"><div id="clock"></div><div class="gold" id="goldv"></div></div>
@@ -802,75 +803,75 @@
       </div>`;
     tabsEl.classList.remove("hide");
     window.scrollTo(0, 0);
-    if (!(typeof MENUS !== "undefined" && MENUS.bar(tabsEl, tab, S))) tabsEl.innerHTML = TABS.map(([id, label, svg]) => `<button class="tab ${id === tab ? "on" : ""}" role="tab" aria-selected="${id === tab}" data-tab="${id}"><svg viewBox="0 0 24 24">${svg}</svg>${label}</button>`).join("");
+    step("tabbar", () => { if (!(typeof MENUS !== "undefined" && MENUS.bar(tabsEl, tab, S))) tabsEl.innerHTML = TABS.map(([id, label, svg]) => `<button class="tab ${id === tab ? "on" : ""}" role="tab" aria-selected="${id === tab}" data-tab="${id}"><svg viewBox="0 0 24 24">${svg}</svg>${label}</button>`).join(""); });
     tabsEl.onclick = (e) => { const b = e.target.closest("[data-tab]"); if (!b) return; SOUND.fx("click"); if (typeof TABMENU !== "undefined" && TABMENU.fromBar) TABMENU.fromBar(); const to = typeof MENUS !== "undefined" ? MENUS.pick(b.dataset.tab) : b.dataset.tab; if (to === "pack" || to[0] === "@") return openMenu(to === "pack" ? "items" : to.slice(1)); closeMenu(); tab = to; bump(); renderTabs(); renderPanel(true); if (typeof POLISH !== "undefined") POLISH.swap($("#side")); if (typeof MOTION !== "undefined") MOTION.panel($("#side")); if (typeof MENUTOP !== "undefined") MENUTOP.top(); else $("#side").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" }); };   // menutop.js: the top of the screen (a smooth scroll stopped short while the panel slid in)
-    $("#zoomBtn").onclick = () => { mapTouchedAt = performance.now(); kickMap(); zoom = zoom > 1.01 ? 1 : 2.4; follow = true; $("#zoomBtn").textContent = zoom > 1.01 ? "－" : "＋"; };
-    if ($("#sneakBtn")) $("#sneakBtn").onclick = () => {
+    step("zoomBtn", () => { $("#zoomBtn").onclick = () => { mapTouchedAt = performance.now(); kickMap(); zoom = zoom > 1.01 ? 1 : 2.4; follow = true; $("#zoomBtn").textContent = zoom > 1.01 ? "－" : "＋"; }; });
+    step("step", () => { if ($("#sneakBtn")) $("#sneakBtn").onclick = () => {
       if (!S) return; const onNow = SNEAKMODE.toggle(S); SOUND.fx("click"); persist(true);
       const b = $("#sneakBtn"); b.classList.toggle("on", onNow); b.setAttribute("aria-pressed", String(onNow));
       toast(onNow ? `You crouch and move quietly. Slower, fewer fights, and others must come within ${SNEAKMODE.myRange(S)} paces to spot you.` : "You stand up and walk normally.");
-    };
-    if ($("#huntBtn")) $("#huntBtn").onclick = () => {
+    }; });
+    step("step", () => { if ($("#huntBtn")) $("#huntBtn").onclick = () => {
       if (!S) return; const onNow = HUNT.toggle(S); SOUND.fx("click"); persist(true);
       const b = $("#huntBtn"); b.classList.toggle("on", onNow); b.setAttribute("aria-pressed", String(onNow));
       toast(onNow ? " You're hunting. You travel a little slower, but you'll run into deer, elk and worse far more often." : "You stop tracking game.");
-    };
-    if (typeof RIDING !== "undefined") RIDING.bind($("#rideBtn"), () => S, (m) => { liveCache.key = ""; if (S.trip) S.trip.total = G.minutesLeft(S); kickMap(); toast(m); renderTrip(); publishCard(); persist(true); });   // riding.js: get on / off from the map
-    $("#centerBtn").onclick = () => { mapTouchedAt = performance.now(); kickMap(); follow = true; if (zoom === 1) zoom = 2.4; $("#zoomBtn").textContent = "－"; };
-    bindMap();
-    if (typeof WAGONS !== "undefined") WAGONS.mount({ S: () => S, Store, toast, persist: () => persist(), livePos: () => livePos(), kick: () => kickMap(), message: (t, x) => showMessage(t, x), canDecide: () => (typeof PARTYPLAY === "undefined" || PARTYPLAY.canDecide(S)), secsTo: (p) => G.minutesTo(S, p) * 60, zoom: () => zoom, zoomAt: (z, x, y) => { mapZoomAt?.(z, x, y); mapTouchedAt = performance.now(); kickMap(); }, go: (cid, intent) => chaseCaravan(cid, intent) });   // tap a caravan's wagons on the map: their card (wagons.js)
-    if (typeof GREET !== "undefined") GREET.mount({ S: () => S, Store, toast, persist: () => persist(), others: () => others, party: () => party, otherPos: (o) => otherPos(o), livePos: () => livePos(), onAct: (e) => onPanelClick(e), acts: (o) => heroActs(o) });   // Strangers until you greet each other (greet.js); their map panel (mapsheet.js)
-    if (typeof PCMAP !== "undefined") PCMAP.mount({ S: () => S, party: () => party, others: () => others, otherPos: (o) => otherPos(o), livePos: () => livePos(), tab: () => tab, skyPage: () => sky?.page,   // PC: the map is the home screen (pcmap.js)
+    }; });
+    step("RIDING", () => { if (typeof RIDING !== "undefined") RIDING.bind($("#rideBtn"), () => S, (m) => { liveCache.key = ""; if (S.trip) S.trip.total = G.minutesLeft(S); kickMap(); toast(m); renderTrip(); publishCard(); persist(true); }); });   // riding.js: get on / off from the map
+    step("centerBtn", () => { $("#centerBtn").onclick = () => { mapTouchedAt = performance.now(); kickMap(); follow = true; if (zoom === 1) zoom = 2.4; $("#zoomBtn").textContent = "－"; }; });
+    step("bindMap", () => { bindMap(); });
+    step("WAGONS", () => { if (typeof WAGONS !== "undefined") WAGONS.mount({ S: () => S, Store, toast, persist: () => persist(), livePos: () => livePos(), kick: () => kickMap(), message: (t, x) => showMessage(t, x), canDecide: () => (typeof PARTYPLAY === "undefined" || PARTYPLAY.canDecide(S)), secsTo: (p) => G.minutesTo(S, p) * 60, zoom: () => zoom, zoomAt: (z, x, y) => { mapZoomAt?.(z, x, y); mapTouchedAt = performance.now(); kickMap(); }, go: (cid, intent) => chaseCaravan(cid, intent) }); });   // tap a caravan's wagons on the map: their card (wagons.js)
+    step("GREET", () => { if (typeof GREET !== "undefined") GREET.mount({ S: () => S, Store, toast, persist: () => persist(), others: () => others, party: () => party, otherPos: (o) => otherPos(o), livePos: () => livePos(), onAct: (e) => onPanelClick(e), acts: (o) => heroActs(o) }); });   // Strangers until you greet each other (greet.js); their map panel (mapsheet.js)
+    step("PCMAP", () => { if (typeof PCMAP !== "undefined") PCMAP.mount({ S: () => S, party: () => party, others: () => others, otherPos: (o) => otherPos(o), livePos: () => livePos(), tab: () => tab, skyPage: () => sky?.page,   // PC: the map is the home screen (pcmap.js)
       view: () => ({ zoom, center, transform: view.transform }), setView: (z, cn) => { zoom = z; center = cn; follow = false; mapTouchedAt = performance.now(); kickMap(); const zb = $("#zoomBtn"); if (zb) zb.textContent = zoom > 1.01 ? "－" : "＋"; },
       recentre: () => { follow = true; mapTouchedAt = performance.now(); kickMap(); }, kick: () => { mapResized = true; kickMap(); },
-      go: (t) => window.__ui.go(t), openMenu: (p) => openMenu(p), closeMenu: () => closeMenu(), jump: (o) => window.__ui.jump(o), toast });
-    if (typeof MAPQOL !== "undefined") MAPQOL.mount({ S: () => S, toast, persist: () => persist(), refresh: () => renderPicked(), openModal, closeModal, questPos: () => (S ? questPos() : null), kick: () => kickMap() });   // [qolmod] the map key, the way, pin notes (mapqol.js)
-    if (typeof HUD !== "undefined") HUD.mount($("#mapwrap"), (name) => { if (WORLD.places[name]) { SOUND.fx("click"); selected = name; roamSpot = null; renderPicked(); } });
-    $("#sndBtn").onclick = openSound;
-    $("#socBtn").onclick = () => { SOUND.fx("click"); closeMenu(); tab = "social"; bump(); renderTabs(); renderPanel(true); if (typeof MENUTOP !== "undefined") MENUTOP.top(); else $("#side").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" }); };
-    $("#side").addEventListener("click", onPanelClick);
-    { let ls = $("#locs"); if (!ls) { ls = document.createElement("div"); ls.id = "locs"; ls.hidden = true; document.body.appendChild(ls); } ls.addEventListener("click", onPanelClick); ls.addEventListener("change", onPanelChange); }   // locscreen.js: the place full screen
-    $("#side").addEventListener("change", onPanelChange);
-    $("#side").addEventListener("input", onPanelInput);
-    $("#side").addEventListener("keydown", (e) => { if (e.target.id === "chatin" && e.key === "Enter") { e.preventDefault(); chatSend(e.target.value); } if (e.target.id === "dmin" && e.key === "Enter") { e.preventDefault(); sendDM(); } });
-    $("#trip").addEventListener("click", onPanelClick);
-    $("#raid").addEventListener("click", onPanelClick);
+      go: (t) => window.__ui.go(t), openMenu: (p) => openMenu(p), closeMenu: () => closeMenu(), jump: (o) => window.__ui.jump(o), toast }); });
+    step("MAPQOL", () => { if (typeof MAPQOL !== "undefined") MAPQOL.mount({ S: () => S, toast, persist: () => persist(), refresh: () => renderPicked(), openModal, closeModal, questPos: () => (S ? questPos() : null), kick: () => kickMap() }); });   // [qolmod] the map key, the way, pin notes (mapqol.js)
+    step("HUD", () => { if (typeof HUD !== "undefined") HUD.mount($("#mapwrap"), (name) => { if (WORLD.places[name]) { SOUND.fx("click"); selected = name; roamSpot = null; renderPicked(); } }); });
+    step("sndBtn", () => { $("#sndBtn").onclick = openSound; });
+    step("socBtn", () => { $("#socBtn").onclick = () => { SOUND.fx("click"); closeMenu(); tab = "social"; bump(); renderTabs(); renderPanel(true); if (typeof MENUTOP !== "undefined") MENUTOP.top(); else $("#side").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" }); }; });
+    step("side", () => { $("#side").addEventListener("click", onPanelClick); });
+    step("ls", () => { { let ls = $("#locs"); if (!ls) { ls = document.createElement("div"); ls.id = "locs"; ls.hidden = true; document.body.appendChild(ls); } ls.addEventListener("click", onPanelClick); ls.addEventListener("change", onPanelChange); } });   // locscreen.js: the place full screen
+    step("side", () => { $("#side").addEventListener("change", onPanelChange); });
+    step("side", () => { $("#side").addEventListener("input", onPanelInput); });
+    step("side", () => { $("#side").addEventListener("keydown", (e) => { if (e.target.id === "chatin" && e.key === "Enter") { e.preventDefault(); chatSend(e.target.value); } if (e.target.id === "dmin" && e.key === "Enter") { e.preventDefault(); sendDM(); } }); });
+    step("trip", () => { $("#trip").addEventListener("click", onPanelClick); });
+    step("raid", () => { $("#raid").addEventListener("click", onPanelClick); });
     // [gatherarea] the Gathering card no longer floats over the map (#gpop): it is a section of the Area tab (gatherui.js)
-    if (typeof GATHERUI !== "undefined") GATHERUI.bind((what, id) => gatherAct(what, id));
-    if (typeof GATHER2 !== "undefined") GATHER2.mount({ toast: (t) => toast(t) });   // [gather-simple] "Picked on the way" toasts (gather2.js)   // a screen hosting GATHERUI.render() hands its taps here
-    { let gn = $("#gnear"); if (!gn) { gn = document.createElement("div"); gn.id = "gnear"; document.body.appendChild(gn); gn.addEventListener("click", onPanelClick); } }   // "Snowberries in reach: Gather" over the map, on the road too
-    Store.watch("raids", (docs) => { raidDocs = docs; });
-    if (typeof LEVELUP !== "undefined") LEVELUP.mount({ S: () => S, persist, toast, refresh: () => { bump(); renderPanel(true); if ($("#sky")) renderMenu(); }, publishCard: () => publishCard() });   // levelup.js: skill/level notices, the three pillars
-    if (typeof SCENES !== "undefined") { SCENES.mount({ S: () => S, party: () => party, others: () => others, Store, persist: () => persist(true), setView: (z, cn) => { zoom = z; center = cn; follow = false; mapTouchedAt = performance.now(); kickMap(); } }); setTimeout(() => { try { SCENES.resume(S); } catch (e) { console.warn("scenes resume", e); } }, 600); }   // story scenes (scenes.js): party sync, map landing, resume
-    if (typeof INTRO !== "undefined") INTRO.mount({ S: () => S, persist: () => persist(true), toast, ui: () => window.__ui });   // the escape intro (intro.js): resumes the room you were in
-    if (typeof FIRST30 !== "undefined") FIRST30.mount({ S: () => S, persist, toast, renderPanel, click: onPanelClick, openMenu: (p) => openMenu(p) });   // the opening quest's goal card (first30.js)
-    if (typeof ONBOARD !== "undefined") ONBOARD.mount({ S: () => S, persist, toast, renderPanel, click: onPanelClick, party: () => party, invites: () => invites });   // first-time tips (onboard.js)
-    if (typeof WORLDEV !== "undefined") WORLDEV.mount({ S: () => S, persist, toast, showFightResult, showMessage, openModal, closeModal, postNews, click: onPanelClick });   // world events (worldevents.js)
-    if (typeof GATES !== "undefined") GATES.mount({ S: () => S, persist, toast, showMessage, openModal, closeModal, postNews, click: onPanelClick, party: () => party, enterDungeon: () => { selected = null; renderPicked(); dunNote = null; persist(true); renderDungeon(); } });   // demon gates (nc_gates.js; new campaign, hidden behind CAMPAIGN2)
-    if (typeof NCFAC2 !== "undefined") NCFAC2.mount({ S: () => S });   // faction tokens on the map (nc_fac_extra.js; new campaign, hidden)
-    if (typeof NCEND !== "undefined") NCEND.mount({ S: () => S, persist, toast, showMessage, showFightResult, openModal, closeModal, postNews, party: () => party, enterDungeon: () => { selected = null; renderPicked(); dunNote = null; persist(true); renderDungeon(); } });   // the endgame: realm runs, ancient dragons, seasonal villains (nc_endgame.js; new campaign, hidden)
-    if (typeof NCREM !== "undefined") NCREM.mount({ S: () => S, persist, toast, showMessage, openModal, closeModal });   // the Remembering + legend picks (nc_remember.js, nc_legend.js; new campaign, hidden)
-    if (typeof SIDEUI !== "undefined") SIDEUI.mount({ S: () => S, persist, toast, showMessage, openModal, closeModal, render: () => renderPanel(true), party: () => party, click: onPanelClick });   // pick a side: letters, recruiters, the Faction tab (sideui.js)
-    if (typeof SURV !== "undefined") SURV.mount({ S: () => S, party: () => party, cardOf });   // shared camps and meals (survival.js)
-    if (typeof AFFL !== "undefined") AFFL.mount({ S: () => S, party: () => party, cardOf });   // afflictions: party mates (afflictions.js)
-    if (typeof DWEMER !== "undefined") DWEMER.mount({ S: () => S, persist, toast, showMessage, renderPanel });   // the lexicon and valve puzzles (dwemer.js)
-    if (typeof TREASURE !== "undefined") TREASURE.mount({ S: () => S, persist, toast, showMessage, renderPanel, openModal, closeModal, party: () => party, Store: typeof Store !== "undefined" ? Store : null, splitGold: (g, w) => (ppUI && ppUI.splitGold ? ppUI.splitGold(g, w) : null), enterDungeon: () => { selected = null; renderPicked(); dunNote = null; renderDungeon(); } });   // treasure maps and relics (treasure.js)
-    if (typeof HEISTS !== "undefined") HEISTS.mount({ S: () => S, persist, toast, showMessage, renderPanel, openModal, closeModal, party: () => party, Store: typeof Store !== "undefined" ? Store : null, mates: () => (ppUI && ppUI.mates ? ppUI.mates() : []), splitGold: (g, w) => (ppUI && ppUI.splitGold ? ppUI.splitGold(g, w) : null) });   // heists in the big cities (heists.js)
-    if (typeof LEGHUNT !== "undefined") LEGHUNT.mount({ S: () => S, persist, toast, showMessage, renderPanel });
-    if (typeof HUNTMOD !== "undefined") HUNTMOD.mount({ S: () => S });   // the hunting mod: tracks on the map (huntmod.js)   // legendary monster contracts (leghunt.js)
-    if (typeof BLACKREACH !== "undefined") BLACKREACH.mount({ S: () => S, persist, toast, showFightResult, showMessage, renderPanel, tb: tbCall });   // the cavern under Alftand (blackreach.js)
-    if (typeof GREATEV !== "undefined") GREATEV.mount({ S: () => S, persist, toast, showFightResult, showMessage, openModal, closeModal, postNews, click: onPanelClick, party: () => party });   // great world events: banner + countdown (greatevents.js)
-    if (typeof CRISES !== "undefined") CRISES.mount({ S: () => S, persist, toast, showFightResult, showMessage, openModal, closeModal, postNews, party: () => party });   // regional crises: hold status, contracts, bosses (crises.js)
-    if (typeof EXPEDITION !== "undefined") EXPEDITION.mount({ S: () => S, persist, toast, render: () => { if (document.getElementById("lng-root")) renderPanel(true); }, party: () => party, cardOf,
-      online: (id) => { const c = cardOf(id); return !!c && (typeof SOCIAL === "undefined" || SOCIAL.status(c).online); } });   // the Expedition Table: tonight's adventure (expedition.js)
-    if (typeof LONGHOUSE !== "undefined") LONGHOUSE.mount({ S: () => S, persist, toast, showMessage, render: () => renderPanel(true), party: () => party });   // the adventuring company longhouse (longhouse.js)
-    if (typeof COMMISSIONS !== "undefined") COMMISSIONS.mount({ S: () => S, persist, toast, render: () => { if (document.getElementById("lng-root")) renderPanel(true); }, party: () => party });   // the company's Commissions board (commissions.js)
-    if (typeof HOLDUI !== "undefined") HOLDUI.mount({ S: () => S, persist, toast, showFightResult, postNews, refresh: () => { bump(); renderPanel(true); }, party: () => party });   // player-run holds: Jarl, tax, raids (holdui.js)
-    if (typeof TOURNEYUI !== "undefined") TOURNEYUI.mount({ S: () => S, persist, toast, showFightResult, postNews, tbCall, refresh: () => { bump(); renderPanel(true); }, party: () => party, allies: () => allies() });   // festivals, contests and the Grand Arena (tourneyui.js)
-    Store.watch("trades", (docs) => onTrades(docs));
-    Store.watch("duels", (docs) => onDuels(docs));
-    Store.watch("stalls", (docs) => onStalls(docs));
-    if (typeof TB !== "undefined") {   // turn-based fights: toasts, and live turns for real players in your party
+    step("GATHERUI", () => { if (typeof GATHERUI !== "undefined") GATHERUI.bind((what, id) => gatherAct(what, id)); });
+    step("GATHER2", () => { if (typeof GATHER2 !== "undefined") GATHER2.mount({ toast: (t) => toast(t) }); });   // [gather-simple] "Picked on the way" toasts (gather2.js)   // a screen hosting GATHERUI.render() hands its taps here
+    step("gn", () => { { let gn = $("#gnear"); if (!gn) { gn = document.createElement("div"); gn.id = "gnear"; document.body.appendChild(gn); gn.addEventListener("click", onPanelClick); } } });   // "Snowberries in reach: Gather" over the map, on the road too
+    step("watch-raids", () => { Store.watch("raids", (docs) => { raidDocs = docs; }); });
+    step("LEVELUP", () => { if (typeof LEVELUP !== "undefined") LEVELUP.mount({ S: () => S, persist, toast, refresh: () => { bump(); renderPanel(true); if ($("#sky")) renderMenu(); }, publishCard: () => publishCard() }); });   // levelup.js: skill/level notices, the three pillars
+    step("SCENES", () => { if (typeof SCENES !== "undefined") { SCENES.mount({ S: () => S, party: () => party, others: () => others, Store, persist: () => persist(true), setView: (z, cn) => { zoom = z; center = cn; follow = false; mapTouchedAt = performance.now(); kickMap(); } }); setTimeout(() => { try { SCENES.resume(S); } catch (e) { console.warn("scenes resume", e); } }, 600); } });   // story scenes (scenes.js): party sync, map landing, resume
+    step("INTRO", () => { if (typeof INTRO !== "undefined") INTRO.mount({ S: () => S, persist: () => persist(true), toast, ui: () => window.__ui }); });   // the escape intro (intro.js): resumes the room you were in
+    step("FIRST30", () => { if (typeof FIRST30 !== "undefined") FIRST30.mount({ S: () => S, persist, toast, renderPanel, click: onPanelClick, openMenu: (p) => openMenu(p) }); });   // the opening quest's goal card (first30.js)
+    step("ONBOARD", () => { if (typeof ONBOARD !== "undefined") ONBOARD.mount({ S: () => S, persist, toast, renderPanel, click: onPanelClick, party: () => party, invites: () => invites }); });   // first-time tips (onboard.js)
+    step("WORLDEV", () => { if (typeof WORLDEV !== "undefined") WORLDEV.mount({ S: () => S, persist, toast, showFightResult, showMessage, openModal, closeModal, postNews, click: onPanelClick }); });   // world events (worldevents.js)
+    step("GATES", () => { if (typeof GATES !== "undefined") GATES.mount({ S: () => S, persist, toast, showMessage, openModal, closeModal, postNews, click: onPanelClick, party: () => party, enterDungeon: () => { selected = null; renderPicked(); dunNote = null; persist(true); renderDungeon(); } }); });   // demon gates (nc_gates.js; new campaign, hidden behind CAMPAIGN2)
+    step("NCFAC2", () => { if (typeof NCFAC2 !== "undefined") NCFAC2.mount({ S: () => S }); });   // faction tokens on the map (nc_fac_extra.js; new campaign, hidden)
+    step("NCEND", () => { if (typeof NCEND !== "undefined") NCEND.mount({ S: () => S, persist, toast, showMessage, showFightResult, openModal, closeModal, postNews, party: () => party, enterDungeon: () => { selected = null; renderPicked(); dunNote = null; persist(true); renderDungeon(); } }); });   // the endgame: realm runs, ancient dragons, seasonal villains (nc_endgame.js; new campaign, hidden)
+    step("NCREM", () => { if (typeof NCREM !== "undefined") NCREM.mount({ S: () => S, persist, toast, showMessage, openModal, closeModal }); });   // the Remembering + legend picks (nc_remember.js, nc_legend.js; new campaign, hidden)
+    step("SIDEUI", () => { if (typeof SIDEUI !== "undefined") SIDEUI.mount({ S: () => S, persist, toast, showMessage, openModal, closeModal, render: () => renderPanel(true), party: () => party, click: onPanelClick }); });   // pick a side: letters, recruiters, the Faction tab (sideui.js)
+    step("SURV", () => { if (typeof SURV !== "undefined") SURV.mount({ S: () => S, party: () => party, cardOf }); });   // shared camps and meals (survival.js)
+    step("AFFL", () => { if (typeof AFFL !== "undefined") AFFL.mount({ S: () => S, party: () => party, cardOf }); });   // afflictions: party mates (afflictions.js)
+    step("DWEMER", () => { if (typeof DWEMER !== "undefined") DWEMER.mount({ S: () => S, persist, toast, showMessage, renderPanel }); });   // the lexicon and valve puzzles (dwemer.js)
+    step("TREASURE", () => { if (typeof TREASURE !== "undefined") TREASURE.mount({ S: () => S, persist, toast, showMessage, renderPanel, openModal, closeModal, party: () => party, Store: typeof Store !== "undefined" ? Store : null, splitGold: (g, w) => (ppUI && ppUI.splitGold ? ppUI.splitGold(g, w) : null), enterDungeon: () => { selected = null; renderPicked(); dunNote = null; renderDungeon(); } }); });   // treasure maps and relics (treasure.js)
+    step("HEISTS", () => { if (typeof HEISTS !== "undefined") HEISTS.mount({ S: () => S, persist, toast, showMessage, renderPanel, openModal, closeModal, party: () => party, Store: typeof Store !== "undefined" ? Store : null, mates: () => (ppUI && ppUI.mates ? ppUI.mates() : []), splitGold: (g, w) => (ppUI && ppUI.splitGold ? ppUI.splitGold(g, w) : null) }); });   // heists in the big cities (heists.js)
+    step("LEGHUNT", () => { if (typeof LEGHUNT !== "undefined") LEGHUNT.mount({ S: () => S, persist, toast, showMessage, renderPanel }); });
+    step("HUNTMOD", () => { if (typeof HUNTMOD !== "undefined") HUNTMOD.mount({ S: () => S }); });   // the hunting mod: tracks on the map (huntmod.js)   // legendary monster contracts (leghunt.js)
+    step("BLACKREACH", () => { if (typeof BLACKREACH !== "undefined") BLACKREACH.mount({ S: () => S, persist, toast, showFightResult, showMessage, renderPanel, tb: tbCall }); });   // the cavern under Alftand (blackreach.js)
+    step("GREATEV", () => { if (typeof GREATEV !== "undefined") GREATEV.mount({ S: () => S, persist, toast, showFightResult, showMessage, openModal, closeModal, postNews, click: onPanelClick, party: () => party }); });   // great world events: banner + countdown (greatevents.js)
+    step("CRISES", () => { if (typeof CRISES !== "undefined") CRISES.mount({ S: () => S, persist, toast, showFightResult, showMessage, openModal, closeModal, postNews, party: () => party }); });   // regional crises: hold status, contracts, bosses (crises.js)
+    step("EXPEDITION", () => { if (typeof EXPEDITION !== "undefined") EXPEDITION.mount({ S: () => S, persist, toast, render: () => { if (document.getElementById("lng-root")) renderPanel(true); }, party: () => party, cardOf,
+      online: (id) => { const c = cardOf(id); return !!c && (typeof SOCIAL === "undefined" || SOCIAL.status(c).online); } }); });   // the Expedition Table: tonight's adventure (expedition.js)
+    step("LONGHOUSE", () => { if (typeof LONGHOUSE !== "undefined") LONGHOUSE.mount({ S: () => S, persist, toast, showMessage, render: () => renderPanel(true), party: () => party }); });   // the adventuring company longhouse (longhouse.js)
+    step("COMMISSIONS", () => { if (typeof COMMISSIONS !== "undefined") COMMISSIONS.mount({ S: () => S, persist, toast, render: () => { if (document.getElementById("lng-root")) renderPanel(true); }, party: () => party }); });   // the company's Commissions board (commissions.js)
+    step("HOLDUI", () => { if (typeof HOLDUI !== "undefined") HOLDUI.mount({ S: () => S, persist, toast, showFightResult, postNews, refresh: () => { bump(); renderPanel(true); }, party: () => party }); });   // player-run holds: Jarl, tax, raids (holdui.js)
+    step("TOURNEYUI", () => { if (typeof TOURNEYUI !== "undefined") TOURNEYUI.mount({ S: () => S, persist, toast, showFightResult, postNews, tbCall, refresh: () => { bump(); renderPanel(true); }, party: () => party, allies: () => allies() }); });   // festivals, contests and the Grand Arena (tourneyui.js)
+    step("watch-trades", () => { Store.watch("trades", (docs) => onTrades(docs)); });
+    step("watch-duels", () => { Store.watch("duels", (docs) => onDuels(docs)); });
+    step("watch-stalls", () => { Store.watch("stalls", (docs) => onStalls(docs)); });
+    step("TB", () => { if (typeof TB !== "undefined") {   // turn-based fights: toasts, and live turns for real players in your party
       TB.init({ toast: (t) => toast(t), remote: TB.remoteFor(Store, S.id, () => others) });   // only used while you're online with party members
       if (typeof CHANNEL !== "undefined") CHANNEL.mount({ store: Store });   // [channel] teammates' moves being prepared (channel.js)
       if (typeof SHAREDFIGHT !== "undefined") SHAREDFIGHT.mount({ store: Store, S: () => S, persist, toast: (t) => t && toast(t), after: () => renderPanel(true) });   // the leader's fight on your own full fight screen (sharedfight.js)
@@ -878,50 +879,50 @@
       if (typeof DEFEAT !== "undefined") DEFEAT.mount({ S: () => S, Store, persist, toast: (t) => t && toast(t), openItems: () => openMenu("items"), closeItems: closeMenu,
         refresh: () => { bump(); renderPanel(true); if (S.dungeon && document.getElementById("dun")) renderDungeon(); },
         online: (id) => { const c = cardOf(id); return !!c && (typeof SOCIAL === "undefined" || SOCIAL.status(c).online); } });   // a lost fight: Retry / Adjust gear / Retreat, nothing lost (defeat.js)
-    }
-    Store.watch("halls", (docs) => onHalls(docs));
-    Store.watch("pshare", (docs) => onShares(docs));
-    if (typeof ECON !== "undefined") Store.watch("econ", (docs) => { ECON.set(docs); if (tab === "town") bump(); });
-    Store.watch("verses", (docs) => { verseDocs = docs.filter((d) => d && d.uid && typeof d.text === "string"); onSong(); });
-    Store.watch("verselikes", (docs) => { likeDocs = docs.filter((d) => d && d.verseId && d.voter); onSong(); });
-    Store.watch("guards", (docs) => { guardDocs = docs; if (tab === "town" || (tab === "log" || tab === "social")) bump(); });
-    Store.watch("friends", (docs) => onFriends(docs));
-    Store.watch("dms", (docs) => onDMs(docs));
-    if (Store.online) Store.put("friends", S.id, SOCIAL.record(S));
-    Store.watch("clans", (docs) => { const before = myClanInvites().length; CLANS.set(docs, null); if (myClanInvites().length > before && !myClan() && typeof INVITES === "undefined" && ulOpen("clans")) toast(`\uE13E You're invited to join a clan. Open \uE106 Social → Realm.`); bump(); renderTabs(); invRefresh(); });
-    Store.watch("clanmem", (docs) => {
+    } });
+    step("watch-halls", () => { Store.watch("halls", (docs) => onHalls(docs)); });
+    step("watch-pshare", () => { Store.watch("pshare", (docs) => onShares(docs)); });
+    step("ECON", () => { if (typeof ECON !== "undefined") Store.watch("econ", (docs) => { ECON.set(docs); if (tab === "town") bump(); }); });
+    step("watch-verses", () => { Store.watch("verses", (docs) => { verseDocs = docs.filter((d) => d && d.uid && typeof d.text === "string"); onSong(); }); });
+    step("watch-verselikes", () => { Store.watch("verselikes", (docs) => { likeDocs = docs.filter((d) => d && d.verseId && d.voter); onSong(); }); });
+    step("watch-guards", () => { Store.watch("guards", (docs) => { guardDocs = docs; if (tab === "town" || (tab === "log" || tab === "social")) bump(); }); });
+    step("watch-friends", () => { Store.watch("friends", (docs) => onFriends(docs)); });
+    step("watch-dms", () => { Store.watch("dms", (docs) => onDMs(docs)); });
+    step("Store", () => { if (Store.online) Store.put("friends", S.id, SOCIAL.record(S)); });
+    step("watch-clans", () => { Store.watch("clans", (docs) => { const before = myClanInvites().length; CLANS.set(docs, null); if (myClanInvites().length > before && !myClan() && typeof INVITES === "undefined" && ulOpen("clans")) toast(`\uE13E You're invited to join a clan. Open \uE106 Social → Realm.`); bump(); renderTabs(); invRefresh(); }); });
+    step("watch-clanmem", () => { Store.watch("clanmem", (docs) => {
       CLANS.set(null, docs); bump();
       const c = myClan();   // the founder hears "Kacper declined your clan invite." and tidies the invite list
       if (c && c.founder === S.id && typeof INVITES !== "undefined") for (const n of INVITES.clanNotes(docs, c.id, seenNos, bootT - 60)) {
         if (n.fresh) toast("\uE13E " + n.text);
         const cur = CLANS.byId(c.id); if (cur && (cur.invites || []).includes(n.id)) Store.put("clans", S.id, (({ id, ...x }) => ({ ...x, invites: (x.invites || []).filter((i) => i !== n.id) }))(cur));
       }
-    });
-    Store.watch("chat", (docs) => onChat(docs));
-    Store.watch("homes", (docs) => { homeDocs = docs; if (tab === "town") bump(); });
-    if (typeof HSROOMS !== "undefined") HSROOMS.mount({ party: () => party, homes: () => homeDocs });   // party members visit their leader's homestead
-    Store.watch("gifts", (docs) => onGifts(docs));
-    Store.watch("war", (docs) => { WARS.setDocs(docs, S); holdChange(); if ((tab === "log" || tab === "social")) bump(); });
-    Store.watch("bounty", (docs) => { BOUNTY.setDocs(docs, S); if ((tab === "log" || tab === "social") || tab === "town") bump(); });
-    Store.watch("hall", (docs) => { HALL.setDonors(docs, S); if (tab === "town") bump(); });
-    Store.watch("hallchest", (docs) => { HALL.setChest(docs); if (tab === "town") bump(); });
-    Store.watch("ladder", (docs) => { ladderDocs = docs; if ((tab === "log" || tab === "social")) bump(); });
+    }); });
+    step("watch-chat", () => { Store.watch("chat", (docs) => onChat(docs)); });
+    step("watch-homes", () => { Store.watch("homes", (docs) => { homeDocs = docs; if (tab === "town") bump(); }); });
+    step("HSROOMS", () => { if (typeof HSROOMS !== "undefined") HSROOMS.mount({ party: () => party, homes: () => homeDocs }); });   // party members visit their leader's homestead
+    step("watch-gifts", () => { Store.watch("gifts", (docs) => onGifts(docs)); });
+    step("watch-war", () => { Store.watch("war", (docs) => { WARS.setDocs(docs, S); holdChange(); if ((tab === "log" || tab === "social")) bump(); }); });
+    step("watch-bounty", () => { Store.watch("bounty", (docs) => { BOUNTY.setDocs(docs, S); if ((tab === "log" || tab === "social") || tab === "town") bump(); }); });
+    step("watch-hall", () => { Store.watch("hall", (docs) => { HALL.setDonors(docs, S); if (tab === "town") bump(); }); });
+    step("watch-hallchest", () => { Store.watch("hallchest", (docs) => { HALL.setChest(docs); if (tab === "town") bump(); }); });
+    step("watch-ladder", () => { Store.watch("ladder", (docs) => { ladderDocs = docs; if ((tab === "log" || tab === "social")) bump(); }); });
     let fpWarm = false;   // [perf] the first time, the AI travellers' roads are worked out after the game is on screen (~0.4 s on a slow phone)
     const protectNames = () => { if (typeof WORLDNAMES !== "undefined" && WORLDNAMES.on()) try { WORLDNAMES.protect(others.map((o) => o && o.name)); } catch { /* names are display only */ } };
-    Store.watchPlayers((ps) => {
+    step("Store", () => { Store.watchPlayers((ps) => {
       realOthers = ps;
       if (typeof FAKEPLAY !== "undefined" && !fpWarm) { others = ps; fpWarm = true; setTimeout(() => { others = fpSafe(() => FAKEPLAY.merge(realOthers, S), realOthers); protectNames(); if ((tab === "log" || tab === "social")) bump(); }, 1500); }
       else others = typeof FAKEPLAY !== "undefined" ? fpSafe(() => FAKEPLAY.merge(ps, S), ps) : ps;
       protectNames();
       if (typeof SIDES !== "undefined") SIDES.setCards(ps); if ((tab === "log" || tab === "social")) bump();
-    });
-    if (typeof FAKEPLAY !== "undefined") setInterval(() => {   // [fakeplay] AI travellers move on, log on and off, chat; your companion leaves; outlaws on the road
+    }); });
+    step("FAKEPLAY", () => { if (typeof FAKEPLAY !== "undefined") setInterval(() => {   // [fakeplay] AI travellers move on, log on and off, chat; your companion leaves; outlaws on the road
       if (!S || (typeof document !== "undefined" && document.hidden)) return;
       fpSafe(() => { others = FAKEPLAY.merge(realOthers, S); FAKEPLAY.tick(S, fpCtx()); onChat(chatRaw); if (tab === "social" || tab === "log") bump(); }, null);
-    }, 20000);
-    Store.watchBags((b) => { bags = b; });
-    Store.watch("attacks", (docs) => onAttacks(docs));
-    Store.watch("parties", (docs) => {
+    }, 20000); });
+    step("Store", () => { Store.watchBags((b) => { bags = b; }); });
+    step("watch-attacks", () => { Store.watch("attacks", (docs) => onAttacks(docs)); });
+    step("watch-parties", () => { Store.watch("parties", (docs) => {
       party = docs.find((p) => p.members?.some((m) => m.id === S.id)) || null;
       invites = docs.filter((p) => p.invites?.includes(S.id) && !p.members.some((m) => m.id === S.id));
       if (typeof INVITES !== "undefined") { for (const m of INVITES.notes(docs, S.id, seenNos, bootT - 60, "party")) toast("\uE106 " + m); invRefresh(); }   // "Kacper declined your party invite."
@@ -931,65 +932,65 @@
       if (coopUI?.onParty) coopUI.onParty();   // party members are in the leader's co-op run by themselves (coop.js)
       if ((tab === "log" || tab === "social")) bump();
       if (tab === "map") renderPanel(false);
-    });
-    if (typeof COOP !== "undefined") {   // co-op dungeons (coop.js)
+    }); });
+    step("COOP", () => { if (typeof COOP !== "undefined") {   // co-op dungeons (coop.js)
       coopUI = COOP.ui({ S: () => S, toast, esc, Store, others: () => others, party: () => party, cardOf, persist, publishCard, renderDungeon, renderPanel, bump,
         sendDm: (id, name, text) => { const r = SOCIAL.dm(S, id, name, text); if (!r.err && Store.online) Store.put("dms", r.id, r.doc); } });
       Store.watch("runs", (docs) => { coopUI.onRuns(docs); if (typeof INVITES !== "undefined") { for (const m of INVITES.notes(docs, S.id, seenNos, bootT - 60, "coop")) toast("\uE101 " + m); invRefresh(); } });
-    }
-    if (typeof INVITES !== "undefined") INVITES.mount({ list: inviteList, answer: answerInviteCard, toast, onNew: () => SOUND.fx("page"),   // Accept / Decline cards on top (invites.js)
-      openSocial: () => { closeMenu(); tab = "social"; socTab = "party"; bump(); renderTabs(); renderPanel(true); } });
-    if (typeof TRADEWIN !== "undefined") TRADEWIN.mount({ S: () => S, persist, toast, sound: (n) => SOUND.fx(n), invRefresh,   // the live trade window, face to face (tradewin.js)
-      place: () => S.location || G.holdAt(livePos()), near: (uid) => { const c = cardOf(uid); return !!c && !MP.canTarget(S, c, livePos(), otherPos(c)); } });
-    if (typeof DIFF !== "undefined") DIFF.mount({ party: () => party, cardOf });   // in a party the leader's difficulty counts (difficulty.js)
-    if (typeof SAMEVER !== "undefined") SAMEVER.watch({ S: () => S, party: () => party, cardOf });   // party mates on a newer build: "Update to play together" (samever.js)
-    if (typeof FRIENDJOIN !== "undefined") FRIENDJOIN.mount({ S: () => S, party: () => party, cardOf, Store, toast, invite: (c) => invite(c), invites: () => invites, acceptInvite: (pid) => acceptInvite(pid),   // friends: what they're doing + Ask to join (friendjoin.js)
+    } });
+    step("INVITES", () => { if (typeof INVITES !== "undefined") INVITES.mount({ list: inviteList, answer: answerInviteCard, toast, onNew: () => SOUND.fx("page"),   // Accept / Decline cards on top (invites.js)
+      openSocial: () => { closeMenu(); tab = "social"; socTab = "party"; bump(); renderTabs(); renderPanel(true); } }); });
+    step("TRADEWIN", () => { if (typeof TRADEWIN !== "undefined") TRADEWIN.mount({ S: () => S, persist, toast, sound: (n) => SOUND.fx(n), invRefresh,   // the live trade window, face to face (tradewin.js)
+      place: () => S.location || G.holdAt(livePos()), near: (uid) => { const c = cardOf(uid); return !!c && !MP.canTarget(S, c, livePos(), otherPos(c)); } }); });
+    step("DIFF", () => { if (typeof DIFF !== "undefined") DIFF.mount({ party: () => party, cardOf }); });   // in a party the leader's difficulty counts (difficulty.js)
+    step("SAMEVER", () => { if (typeof SAMEVER !== "undefined") SAMEVER.watch({ S: () => S, party: () => party, cardOf }); });   // party mates on a newer build: "Update to play together" (samever.js)
+    step("FRIENDJOIN", () => { if (typeof FRIENDJOIN !== "undefined") FRIENDJOIN.mount({ S: () => S, party: () => party, cardOf, Store, toast, invite: (c) => invite(c), invites: () => invites, acceptInvite: (pid) => acceptInvite(pid),   // friends: what they're doing + Ask to join (friendjoin.js)
       fighting: () => (typeof TB !== "undefined" && TB.open) || !!S?.encounter, trading: () => (tab === "town" && !!townShop && townShop !== "inn") || (typeof TRADEWIN !== "undefined" && TRADEWIN.busy), publishCard: (f) => publishCard(f), refreshInvites: invRefresh,
-      bump: () => { if (tab === "social") bump(); }, render: () => { if (tab === "social") renderPanel(true); } });
-    if (typeof PARTYPLAY !== "undefined") {   // party play: the leader leads, ready checks, shared spoils (partyplay.js)
+      bump: () => { if (tab === "social") bump(); }, render: () => { if (tab === "social") renderPanel(true); } }); });
+    step("PARTYPLAY", () => { if (typeof PARTYPLAY !== "undefined") {   // party play: the leader leads, ready checks, shared spoils (partyplay.js)
       ppUI = PARTYPLAY.ui({ S: () => S, party: () => party, others: () => others, cardOf, otherPos: (c) => otherPos(c), livePos: () => livePos(), Store, toast, esc,
         persist, publishCard, renderPanel, bump, travelNow: (name, pos) => travelTo(name, true, pos), modalOpen: () => !!$("#modal"), openModal, closeModal,
         enterNow: () => { selected = null; renderPicked(); dunNote = null; if (typeof UNLOCKS !== "undefined" && S.dungeon) { const g = UNLOCKS.dungeon(S, S.dungeon.place, { party: true }); if (g.guest) toast(UNLOCKS.note(g.id)); } renderDungeon(); } });   // unlocks.js: a lower-level friend comes in as a guest
-    }
-    if (typeof LOOTVOTE !== "undefined" && coopUI) {   // party loot pile and end-of-run vote (lootvote.js)
+    } });
+    step("LOOTVOTE", () => { if (typeof LOOTVOTE !== "undefined" && coopUI) {   // party loot pile and end-of-run vote (lootvote.js)
       lvUI = LOOTVOTE.ui({ S: () => S, runs: () => coopUI.runs, Store, toast, esc, persist, openModal, closeModal, modalOpen: () => !!$("#modal"), renderDungeon,
         nameOf: (id) => cardOf(id)?.name || party?.members?.find((m) => m.id === id)?.name, dungeonAct: (c, replay) => dungeonAct(c, replay) });
       Store.watch("runs", () => { lvUI.onRuns(); if (S.dungeon && $("#dun")) renderDungeon(); });
       Store.watch("lvotes", (docs) => lvUI.onVotes(docs));
-    }
-    if (typeof PARTYVOTE !== "undefined" && coopUI) {   // dungeon choices are a party vote, faces by the picks (partyvote.js)
+    } });
+    step("PARTYVOTE", () => { if (typeof PARTYVOTE !== "undefined" && coopUI) {   // dungeon choices are a party vote, faces by the picks (partyvote.js)
       pvUI = PARTYVOTE.ui({ S: () => S, runs: () => coopUI.runs, Store, toast, esc, cardOf, persist, renderDungeon,
         online: (id) => { const c = cardOf(id); return !!c && (typeof SOCIAL === "undefined" || SOCIAL.status(c).online); },
         choose: (kind, key) => (kind === "way" ? dungeonRoom(key) : dunChoice(key)),
         optHTML: (pv, key, mine) => (pv.kind === "way" && typeof DUNCHOICE !== "undefined" ? DUNCHOICE.voteHTML(S, key, mine) : "") });   // a way to vote on is the same card as solo (dunchoice.js)
       Store.watch("runs", () => pvUI.onRuns());
-    }
-    if (typeof DUNEVENTS !== "undefined") DUNEVENTS.mount({ mates: () => others });   // mystery rooms: the party's best hero at a skill rolls (dunevents.js)
-    if (typeof DGAMES !== "undefined") DGAMES.mount({ S: () => S, party: () => party, Store });   // watch the party leader's dungeon mini-games live
-    if (typeof LIVECURSOR !== "undefined") LIVECURSOR.mount({ Store, uid: () => S.id, name: () => S.name });   // the player's pointer while others watch (livecursor.js)
-    if (typeof PTRAPS !== "undefined" && coopUI) PTRAPS.mount({ S: () => S, runs: () => coopUI.runs, Store, toast, persist, act: (c) => dungeonAct(c) });   // the whole party plays each trap (partytraps.js)
-    if (typeof DUNDROP !== "undefined" && coopUI) DUNDROP.mount({ S: () => S, Store, toast, esc, cardOf, persist, renderPanel, closeDungeon: () => { dunNote = null; closeDungeon(); },   // someone dropped: the run ends for everyone (dundropout.js)
-      online: (id) => { const c = cardOf(id); return !!c && (typeof SOCIAL === "undefined" || SOCIAL.status(c).online); }, coopJoin: (id) => coopUI.act({ dataset: { act: "coopjoin", id } }) });
-    Store.watch("chests", (docs) => { const had = chests.length; chests = docs.filter((c) => c.members?.some((m) => m.id === S.id)); if (chests.length > had) toast("\uE112 A party chest is waiting. Open \uE106 Social → Party."); if (tab === "log") bump(); });
-    Store.watch("news", (docs) => { news = docs.sort((a, b) => b.t - a.t); if (news.length > 40) news.slice(40).forEach((n) => Store.remove("news", n.id)); if ((tab === "log" || tab === "social")) bump(); });
-    G.setAllyProvider(() => allies());
+    } });
+    step("DUNEVENTS", () => { if (typeof DUNEVENTS !== "undefined") DUNEVENTS.mount({ mates: () => others }); });   // mystery rooms: the party's best hero at a skill rolls (dunevents.js)
+    step("DGAMES", () => { if (typeof DGAMES !== "undefined") DGAMES.mount({ S: () => S, party: () => party, Store }); });   // watch the party leader's dungeon mini-games live
+    step("LIVECURSOR", () => { if (typeof LIVECURSOR !== "undefined") LIVECURSOR.mount({ Store, uid: () => S.id, name: () => S.name }); });   // the player's pointer while others watch (livecursor.js)
+    step("PTRAPS", () => { if (typeof PTRAPS !== "undefined" && coopUI) PTRAPS.mount({ S: () => S, runs: () => coopUI.runs, Store, toast, persist, act: (c) => dungeonAct(c) }); });   // the whole party plays each trap (partytraps.js)
+    step("DUNDROP", () => { if (typeof DUNDROP !== "undefined" && coopUI) DUNDROP.mount({ S: () => S, Store, toast, esc, cardOf, persist, renderPanel, closeDungeon: () => { dunNote = null; closeDungeon(); },   // someone dropped: the run ends for everyone (dundropout.js)
+      online: (id) => { const c = cardOf(id); return !!c && (typeof SOCIAL === "undefined" || SOCIAL.status(c).online); }, coopJoin: (id) => coopUI.act({ dataset: { act: "coopjoin", id } }) }); });
+    step("watch-chests", () => { Store.watch("chests", (docs) => { const had = chests.length; chests = docs.filter((c) => c.members?.some((m) => m.id === S.id)); if (chests.length > had) toast("\uE112 A party chest is waiting. Open \uE106 Social → Party."); if (tab === "log") bump(); }); });
+    step("watch-news", () => { Store.watch("news", (docs) => { news = docs.sort((a, b) => b.t - a.t); if (news.length > 40) news.slice(40).forEach((n) => Store.remove("news", n.id)); if ((tab === "log" || tab === "social")) bump(); }); });
+    step("G", () => { G.setAllyProvider(() => allies()); });
     let lastPeers = 0;
-    Store.onStatus?.((st) => {
+    step("Store", () => { Store.onStatus?.((st) => {
       if (st.peers > lastPeers) { publishCard(); toast(`${st.peers} other player${st.peers > 1 ? "s" : ""} online.`); }
       lastPeers = st.peers; bump(); if (["map", "log", "social"].includes(tab)) renderPanel(false);
-    });
-    if (TOWNS.guardCheck(S) && !TOWNS.wanted(S)) setTimeout(openGuard, 400);
-    document.addEventListener("visibilitychange", () => { if (document.hidden) Store.save(S); else tick(); });
-    requestAnimationFrame(frame);   // [blackmap] the map's drawing loop starts first: nothing in the first update can keep it from starting
-    setInterval(tick, 1000);
-    guard("first", tick);
-    guard("fest", festAnnounce);
-    if (typeof TABMENU !== "undefined") TABMENU.mount();   // the Tab compass is the home screen
-    if (typeof FAVWHEEL !== "undefined") FAVWHEEL.mount({ save: () => S, persist: () => persist(true), toast: (t) => toast(t), sound: (k) => SOUND.fx(k), refresh: () => { bump(); renderPanel(true); if ($("#sky")) renderMenu(); } });   // the favourites wheel
-    if (S.trip?.status === "encounter") openEncounter();
-    else if (S.trip?.status === "event") openEvent();
-    if (S.dungeon) renderDungeon();
-    setTimeout(whatsNew, 1500);
+    }); });
+    step("TOWNS", () => { if (TOWNS.guardCheck(S) && !TOWNS.wanted(S)) setTimeout(openGuard, 400); });
+    step("document", () => { document.addEventListener("visibilitychange", () => { if (document.hidden) Store.save(S); else tick(); }); });
+    step("requestAnimationFrame", () => { requestAnimationFrame(frame); });   // [blackmap] the map's drawing loop starts first: nothing in the first update can keep it from starting
+    step("setInterval", () => { setInterval(tick, 1000); });
+    step("guard", () => { guard("first", tick); });
+    step("guard", () => { guard("fest", festAnnounce); });
+    step("TABMENU", () => { if (typeof TABMENU !== "undefined") TABMENU.mount(); });   // the Tab compass is the home screen
+    step("FAVWHEEL", () => { if (typeof FAVWHEEL !== "undefined") FAVWHEEL.mount({ save: () => S, persist: () => persist(true), toast: (t) => toast(t), sound: (k) => SOUND.fx(k), refresh: () => { bump(); renderPanel(true); if ($("#sky")) renderMenu(); } }); });   // the favourites wheel
+    step("S", () => { if (S.trip?.status === "encounter") openEncounter();
+    else if (S.trip?.status === "event") openEvent(); });
+    step("S", () => { if (S.dungeon) renderDungeon(); });
+    step("setTimeout", () => { setTimeout(whatsNew, 1500); });
   }
   /* "What's new": once per update, for characters who were here before it; never over another popup */
   function whatsNew(tries = 0) {
@@ -1087,8 +1088,13 @@
      once (console.error → the bug report's error log) and the rest carries on. */
   const tickFailed = {};
   function guard(tag, fn) {
-    try { return fn(); } catch (e) { if (!tickFailed[tag]) { tickFailed[tag] = 1; console.error(`[tick] ${tag} failed:`, e); } }
+    try { return fn(); } catch (e) { if (!tickFailed[tag]) { tickFailed[tag] = 1; console.error(`[tick] ${tag} failed:`, e); if (typeof DIAG !== "undefined") DIAG.fail(tag, e); } }   // diag.js: Menu → Diagnostics lists it
   }
+  /* [blackmap2] start-up: every part that start() sets up (each mount, each watcher, the map's drawing loop, the first
+     update, Favourites) runs on its own. Before, one part throwing on one hero's save (on the owner's phone, a part set up
+     after the party watcher) ended start() early, so the map loop, the 1 s update and Favourites never began: a black
+     map, an empty hero bar and ribbon, no Favourites button, while the panel and tabs below still worked. */
+  const step = (tag, fn) => guard("start " + tag, fn);
   function tick() {
     guard("kit", () => { kitCheck(); });   // [chargenstart]
     if (!S) return;
@@ -1393,10 +1399,11 @@
   const mapCovered = () => !!(document.getElementById("tbf") || document.getElementById("sky") || document.querySelector("#tw > .tw-bg > *"));
   function frame(ts) {
     let wait = 16;
-    try { wait = mapFrame(ts); } finally { nextFrame(wait); }
+    try { wait = mapFrame(ts); } catch (e) { if (typeof DIAG !== "undefined") DIAG.canvasFail("map", e); if (!tickFailed.mapframe) { tickFailed.mapframe = 1; console.error("[tick] map frame failed:", e); if (typeof DIAG !== "undefined") DIAG.fail("map frame", e); } } finally { nextFrame(wait); }   // [blackmap2] logged once, the loop keeps going
   }
   function mapFrame(ts) {   // draws the map if it's time; returns ms until it should look again
     const m = $("#map");
+    if (m && typeof DIAG !== "undefined") DIAG.track("map", m, () => { if (typeof WorldMap !== "undefined" && WorldMap.lost) WorldMap.lost(); mapResized = true; kickMap(); });   // [blackmap2] the phone gave the drawing memory back: paint everything again
     if (m && mapObserved !== m && window.IntersectionObserver) { mapObserved = m; new IntersectionObserver((es) => { mapOnScreen = es[0].isIntersecting; if (mapOnScreen) kickMap(); }).observe(m);
       if (typeof FITCANVAS !== "undefined") FITCANVAS.watch(m, () => { mapResized = true; kickMap(); }); }   // phone turned / window resized: redraw at once (no stretched map)
     if (document.hidden || !m) return 250;
@@ -1451,6 +1458,7 @@
     if (typeof WAGONS !== "undefined") WAGONS.decorate(view, S);   // hovered wagons, wagons in trouble
     if (typeof MAPQOL !== "undefined") MAPQOL.decorate(view, S, { questPos, known, toast });   // [qolmod] the map key's toggles, the way you asked for, towns heard of (mapqol.js)
     WorldMap.draw($("#map"), view);
+    if (typeof DIAG !== "undefined") DIAG.drew("map");
     return Math.min(snowWait, gap);
   }
   /* cones of sight (vision.js): yours, then each party member's (fainter); none inside a dungeon */
@@ -3520,7 +3528,7 @@
     const perks = `<p class="sub">One perk point per level, like Skyrim. Pick a skill:</p>
       <div class="chips" style="flex-wrap:wrap">${skillsWithPerks.map((k) => { const n = PERKS.TREES[k].filter(([id]) => PERKS.rank(S, id)).length; return `<button class="chip ${k === perkSkill ? "on" : ""}" data-act="pskill" data-id="${esc(k)}">${esc(k)} ${S.skills[k].lvl}${n ? ` · ${n}` : ""}</button>`; }).join("")}</div>
       <p class="sub perk-sum">${UIART.skill(perkSkill, 32)} ${esc(SKILLINFO.summary(perkSkill))} <button class="linkbtn" data-act="skinfo" data-id="${esc(perkSkill)}">How to raise it</button></p>
-      <div class="list" style="margin-top:8px">${PERKS.TREES[perkSkill].map(([id, name, ranks]) => {
+      <div class="list" style="margin-top:8px">${PERKS.TREES[perkSkill].filter(([id]) => typeof PACING === "undefined" || PACING.perkShown(S, id)).map(([id, name, ranks]) => {
         const r = PERKS.rank(S, id), p = PERKS.BY_ID[id], err = PERKS.canTake(S, id);
         return `<div class="item ${r ? "on" : ""}" style="flex-wrap:wrap">${UIART.skill(perkSkill, 26)}<div class="t">${esc(name)}${ranks > 1 ? ` <span class="num">${r}/${ranks}</span>` : r ? " ✓" : ""}<span>${esc(PERKS.nowText(S, id))}${r < ranks ? ` · <bdi>needs ${esc(perkSkill)} ${p.req[r]}${p.needs.length ? ` and ${p.needs.map((n) => esc(PERKS.BY_ID[n].name)).join(" or ")}` : ""}</bdi>` : ""}</span></div>
           ${r < ranks ? `<button class="btn sm ${err ? "" : "pri"}" data-act="perk" data-id="${id}" ${err ? "disabled" : ""}>Take</button>` : ""}</div>`; }).join("")}</div>`;
@@ -3713,10 +3721,10 @@
   }
   /* [menus] what a town offers (its sections and their names): the Area screen and the Menu hub (menuhub.js) both read it */
   function townSectionsAt(l, types = l ? G.shopTypes(l) : []) {
-    return [...types.filter((x) => x !== "stables"), ...(TOWNS.INNS[l] ? ["inn"] : []), ...(TOWNS.TRAINERS[l] ? ["train"] : []), "alchemy", ...(types.includes("blacksmith") || HALLS.hasForge(S, l) || (typeof HSROOMS !== "undefined" && HSROOMS.station(S, "forge")) ? ["forge"] : []), "jobs", "streets", ...(TOWNS.followersHere(S).length || l === "Whiterun" ? ["hire"] : []), ...(TOWNS.carriageFrom(l) ? ["carriage"] : []), ...(TOWNS.HOMES[l] ? ["home", "homes", "market"] : []), ...(SMITH.MINES[l] ? ["mine"] : []), ...(l === SPELLCRAFT.TOWN ? ["craft"] : []), ...(CARAVANS.stopsAt(l) ? ["caravans"] : []), ...(l === HALL.TOWN ? ["hall"] : []), ...(HALLS.plotHere(l) || hallDocs.some((d) => d.town === l) || S.hall?.town === l ? ["halls"] : []), "notice", ...(TOWNS.INNS[l] ? ["cook"] : []), ...(l === ARENA.TOWN ? ["arena"] : []), ...(COOK.waterNear(WORLD.places[l]) ? ["fish"] : []), ...(ENCH.hasEnchanter(l) || (typeof HSROOMS !== "undefined" && HSROOMS.station(S, "enchanter")) ? ["enchanter"] : []), ...(types.includes("stables") ? ["stables"] : []), ...(typeof SOL !== "undefined" ? SOL.sections(l) : []), ...(typeof HOMESTEAD !== "undefined" ? HOMESTEAD.sections(l) : []), ...(typeof LEGHUNT !== "undefined" ? LEGHUNT.sections(l) : []), ...(typeof HUNTMOD !== "undefined" ? HUNTMOD.sections(l) : []), ...(typeof NCJOBS !== "undefined" ? NCJOBS.sections(S, l) : []), ...(typeof HEISTS !== "undefined" ? HEISTS.sections(l) : []),...(typeof HUNTGAME !== "undefined" ? HUNTGAME.sections(l) : []), ...(typeof TOURNEYUI !== "undefined" ? TOURNEYUI.sections(l) : []), ...(typeof PERKRESET !== "undefined" ? PERKRESET.sections(l) : []), ...(typeof MUSEUM !== "undefined" ? MUSEUM.sections(l) : [])].filter((x) => typeof UNLOCKS === "undefined" || UNLOCKS.section(S, x));   // unlocks.js: services open as you level
+    return [...types.filter((x) => x !== "stables"), ...(TOWNS.INNS[l] ? ["inn"] : []), ...(TOWNS.TRAINERS[l] ? ["train"] : []), "alchemy", ...(types.includes("blacksmith") || HALLS.hasForge(S, l) || (typeof HSROOMS !== "undefined" && HSROOMS.station(S, "forge")) ? ["forge"] : []), "jobs", "streets", ...(TOWNS.followersHere(S).length || l === "Whiterun" ? ["hire"] : []), ...(TOWNS.carriageFrom(l) ? ["carriage"] : []), ...(TOWNS.HOMES[l] ? ["home", "homes", "market"] : []), ...(SMITH.MINES[l] ? ["mine"] : []), ...(l === SPELLCRAFT.TOWN ? ["craft"] : []), ...(CARAVANS.stopsAt(l) ? ["caravans"] : []), ...(l === HALL.TOWN ? ["hall"] : []), ...(HALLS.plotHere(l) || hallDocs.some((d) => d.town === l) || S.hall?.town === l ? ["halls"] : []), "notice", ...(TOWNS.INNS[l] ? ["cook"] : []), ...(l === ARENA.TOWN ? ["arena"] : []), ...(COOK.waterNear(WORLD.places[l]) ? ["fish"] : []), ...(ENCH.hasEnchanter(l) || (typeof HSROOMS !== "undefined" && HSROOMS.station(S, "enchanter")) ? ["enchanter"] : []), ...(types.includes("stables") ? ["stables"] : []), ...(typeof SOL !== "undefined" ? SOL.sections(l) : []), ...(typeof HOMESTEAD !== "undefined" ? HOMESTEAD.sections(l) : []), ...(typeof LEGHUNT !== "undefined" ? LEGHUNT.sections(l) : []), ...(typeof HUNTMOD !== "undefined" ? HUNTMOD.sections(l) : []), ...(typeof NCJOBS !== "undefined" ? NCJOBS.sections(S, l) : []), ...(typeof HEISTS !== "undefined" ? HEISTS.sections(l) : []),...(typeof HUNTGAME !== "undefined" ? HUNTGAME.sections(l) : []), ...(typeof TOURNEYUI !== "undefined" ? TOURNEYUI.sections(l) : []), ...(typeof PERKRESET !== "undefined" ? PERKRESET.sections(l) : []), ...(typeof MUSEUM !== "undefined" ? MUSEUM.sections(l) : []), ...(typeof TDIST !== "undefined" ? TDIST.sections(l, S) : [])].filter((x) => typeof UNLOCKS === "undefined" || UNLOCKS.section(S, x));   // unlocks.js: services open as you level
   }
   function townNamesAt(l) {
-    return { general: "General goods", blacksmith: "Blacksmith", wizard: "Court wizard", stables: "Stables", fence: "Ragged Flagon (fence)", inn: TOWNS.INNS[l] || "Inn", train: "Trainers", alchemy: "Alchemy lab", forge: "Forge", jobs: "Jobs", streets: "Streets", hire: l === "Whiterun" ? "Dragonsreach & hirelings" : "Hirelings", hall: "⚑ Hall of the North", halls: "\uE119 Halls & shops", notice: "\uE103 Jarl's bounty", homes: "\uE11C Neighbours", market: "\uE133 Market stalls", mine: "\uE12A Mine", craft: "\uE10A Spell crafting", caravans: "\uE13B Caravans", cook: "\uE148 Cooking pot", arena: "\uE101 The Arena", fish: "\uE146 Fishing", hunt: "\uE10C Hunting grounds", carriage: "Carriage", enchanter: "Arcane enchanter", home: TOWNS.home(S, l) ? `\uE11D ${TOWNS.HOMES[l]?.[0]}` : `Buy ${TOWNS.HOMES[l]?.[0]}`, ...(typeof SOL !== "undefined" ? SOL.NAMES : {}), ...(typeof NCRLIFE !== "undefined" ? NCRLIFE.names(l) : {}), ...(typeof HOMESTEAD !== "undefined" ? HOMESTEAD.names(S, l) : {}), ...(typeof TOURNEYUI !== "undefined" ? TOURNEYUI.names(S, l) : {}), ...(typeof LEGHUNT !== "undefined" ? LEGHUNT.names() : {}), ...(typeof HUNTMOD !== "undefined" ? HUNTMOD.names() : {}), ...(typeof NCJOBS !== "undefined" ? NCJOBS.names() : {}), ...(typeof HEISTS !== "undefined" ? HEISTS.names() : {}), ...(typeof PERKRESET !== "undefined" ? PERKRESET.names() : {}), ...(typeof MUSEUM !== "undefined" ? MUSEUM.names() : {}) };
+    return { general: "General goods", blacksmith: "Blacksmith", wizard: "Court wizard", stables: "Stables", fence: "Ragged Flagon (fence)", inn: TOWNS.INNS[l] || "Inn", train: "Trainers", alchemy: "Alchemy lab", forge: "Forge", jobs: "Jobs", streets: "Streets", hire: l === "Whiterun" ? "Dragonsreach & hirelings" : "Hirelings", hall: "⚑ Hall of the North", halls: "\uE119 Halls & shops", notice: "\uE103 Jarl's bounty", homes: "\uE11C Neighbours", market: "\uE133 Market stalls", mine: "\uE12A Mine", craft: "\uE10A Spell crafting", caravans: "\uE13B Caravans", cook: "\uE148 Cooking pot", arena: "\uE101 The Arena", fish: "\uE146 Fishing", hunt: "\uE10C Hunting grounds", carriage: "Carriage", enchanter: "Arcane enchanter", home: TOWNS.home(S, l) ? `\uE11D ${TOWNS.HOMES[l]?.[0]}` : `Buy ${TOWNS.HOMES[l]?.[0]}`, ...(typeof SOL !== "undefined" ? SOL.NAMES : {}), ...(typeof NCRLIFE !== "undefined" ? NCRLIFE.names(l) : {}), ...(typeof HOMESTEAD !== "undefined" ? HOMESTEAD.names(S, l) : {}), ...(typeof TOURNEYUI !== "undefined" ? TOURNEYUI.names(S, l) : {}), ...(typeof LEGHUNT !== "undefined" ? LEGHUNT.names() : {}), ...(typeof HUNTMOD !== "undefined" ? HUNTMOD.names() : {}), ...(typeof NCJOBS !== "undefined" ? NCJOBS.names() : {}), ...(typeof HEISTS !== "undefined" ? HEISTS.names() : {}), ...(typeof PERKRESET !== "undefined" ? PERKRESET.names() : {}), ...(typeof MUSEUM !== "undefined" ? MUSEUM.names() : {}), ...(typeof TDIST !== "undefined" ? TDIST.names(l) : {}) };
   }
   function panelTown() {
     const l = S.location, types = l ? G.shopTypes(l) : [];
@@ -3902,6 +3910,8 @@
       ({ note, body } = LEGHUNT.townHTML(S, esc));
     } else if (townShop === "heist" && typeof HEISTS !== "undefined") {
       ({ note, body } = HEISTS.townHTML(S, esc));   // heists in the big cities (heists.js)
+    } else if (typeof TDIST !== "undefined" && TDIST.isSection(townShop)) {
+      ({ note, body } = TDIST.townHTML(S, townShop, { sections, names, wanted, wx: WEVENTS.weatherAt?.(hold)?.id }, esc));   // a district of the town (towndistricts.js, world mod)
     } else if (townShop === "museum" && typeof MUSEUM !== "undefined") {
       ({ note, body } = MUSEUM.townHTML(S, { others, party }, esc));   // the Hall of Finds (museum.js, gear mod)
     } else if (townShop === "temple" && typeof PERKRESET !== "undefined") {
@@ -3917,7 +3927,7 @@
     } else if (townShop === "hire") {
       note = "One follower at a time. They fight beside you, carry 100 for you and heal between fights. Badly hurt, they go down and get back up after the fight; they never die. Hirelings cost 500 gold.";
       body = (l === "Whiterun" ? `<div class="item">${NPCART.portrait(NPCART.who("Whiterun", "wizard"), 44)}<div class="t">Farengar, court wizard<span>${S.thaneWhiterun ? "Thanks you again for the Dragonstone." : "Wants the Dragonstone from Bleak Falls Barrow. The Jarl rewards whoever brings it."}</span></div>${S.thaneWhiterun ? "" : `<button class="btn sm pri" data-act="dragonstone" ${TOWNS.canDeliverDragonstone(S) ? "" : "disabled"}>Give it</button>`}</div>` : "")
-        + TOWNS.followersHere(S).map(([id, [name, , cost, hp, dmg, desc]]) => `<div class="item">${NPCART.follower(id, 36)}<div class="t">${esc(name)}<span>${esc(desc)} · ${TOWNS.followerMax(S, id)} health · hits for ~${Math.round(dmg * (1 + 0.05 * (S.level - 1)))}</span></div><span class="num gold">${cost || "free"}</span><button class="btn sm pri" data-act="hire" data-id="${id}" ${S.follower || S.gold < cost || wanted || (id === "lydia" && !S.thaneWhiterun) ? "disabled" : ""}>${S.follower?.id === id ? "With you" : "Hire"}</button></div>`).join("");
+        + TOWNS.followersHere(S).map(([id, [name, , cost, hp, dmg, desc]]) => `<div class="item">${NPCART.follower(id, 36)}<div class="t">${esc(name)}<span>${esc(desc)} · ${TOWNS.followerMax(S, id)} health · hits for ~${Math.round(dmg * (1 + 0.05 * (S.level - 1)))}</span></div><span class="num gold">${cost || "free"}</span><button class="btn sm pri" data-act="hire" data-id="${id}" ${S.follower || S.gold < cost || wanted || (id === "lydia" && !S.thaneWhiterun) ? 'aria-disabled="true"' : ""}>${S.follower?.id === id ? "With you" : "Hire"}</button></div>`).join("");
     } else if (townShop === "streets") {
       const b = TOWNS.bounty(S, hold);
       note = `Crime has a price: Skyrim bounties are 25 gold for pickpocketing, 40 for assault and 1000 for murder, per hold. Guards stop you when you come into a town where you're wanted.`;
@@ -4305,6 +4315,7 @@
       case "toupdate": Store.save(S); try { sessionStorage.setItem("rotn_open", "update"); } catch { /* ignore */ } location.reload(); break;
       case "lvl": say(G.levelUp(S, b.dataset.a)); publishCard(); break;
       case "lvlpick": if (typeof LEVELUP !== "undefined") LEVELUP.open(); break;
+      case "tdist": if (typeof TDIST !== "undefined") TDIST.onClick(b, S, { toast, persist, renderPanel }); break;   // town districts (towndistricts.js)
       case "museum": if (typeof MUSEUM !== "undefined") MUSEUM.onClick(b, S, { toast, persist, renderPanel, publishCard }); break;   // the Hall of Finds (museum.js)
       case "perkreset": if (b.dataset.id === "perks") { closeModal(); tab = "perks"; renderTabs(); renderPanel(true); bump(); if (typeof MENUTOP !== "undefined") MENUTOP.top(); else scrollTo(0, 0); break; }
         if (typeof PERKRESET !== "undefined") PERKRESET.onClick(b, S, { toast, openModal, closeModal, persist, renderPanel, fight: typeof TB !== "undefined" && !!TB.open }); break;   // perkreset.js: reset perks at a shrine or temple

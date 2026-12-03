@@ -16,6 +16,7 @@ async def main():
             await pg.click(sel, timeout=3000)
         await pg.goto(f"http://localhost:{PORT}/index.html?net=bc&notut&p=sc"); await pg.wait_for_timeout(1500)
         await pg.click(".press"); await pg.click(".mi[data-t=new]"); await pg.fill("#nm", "Crafty"); await pg.click("#begin"); await pg.wait_for_timeout(1200)
+        await pg.evaluate("()=>{ const S=window.__dbg.save(); if (typeof UNLOCKS!=='undefined') { S.unlocks=S.unlocks||{}; for (const f of UNLOCKS.TABLE) S.unlocks[f.id]=1; } }")   # a level-1 hero: open every feature (unlocks.js levels)
         await pg.evaluate("""()=>{const S=window.__dbg.save(); S.location='Winterhold'; [S.x,S.y]=WORLD.places.Winterhold; S.discovered.push('Winterhold'); S.gold=20000;
           for(const k of ['Destruction','Restoration','Alteration','Illusion']) S.skills[k].lvl=60;
           for(const x of ['firebolt','ice_spike','healing','lesser_ward','flame_cloak','paralyze']) if(D.SPELLS[x] && !S.spells.includes(x)) S.spells.push(x);}""")
