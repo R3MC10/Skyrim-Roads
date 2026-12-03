@@ -297,7 +297,7 @@
     stages: [
       { title: t("Taken by Rieklings", "Porwany przez rieklingi"), text: t("The old chief of Thirsk Mead Hall has gone missing. Rieklings took the hall.", "Dawny wódz Sali Rogu zaginął. Rieklingi zajęły salę."),
         talk: "start", nodes: {
-          a: { say: t("Bujold's gone and the rieklings sit in Thirsk now, crowning one another with soup bowls. They must have him. Please. He owes me money.", "Bujold zniknął, a w Thirsk siedzą teraz rieklingi i koronują się nawzajem miskami do zupy. Na pewno go mają. Proszę. Wisi mi pieniądze."),
+          a: { say: t("Bujold's gone and the rieklings sit in Thirsk now, crowning one another with soup bowls. They must have him. Please. He owes me money.", "Bujold zniknął, a w Sali Rogu siedzą teraz rieklingi i koronują się nawzajem miskami do zupy. Na pewno go mają. Proszę. Wisi mi pieniądze."),
             opts: [{ text: t("I'll look.", "Rozejrzę się."), adv: true }] },
         } },
       { title: t("Thirsk Mead Hall", "Sala Miodu Thirsk"), text: t("Go to Thirsk Mead Hall.", "Idź do Sali Rogu."), go: "Thirsk Mead Hall" },
@@ -311,7 +311,7 @@
         } },
     ],
     trinkets: [{ id: "tk_sol_soup_crown", name: t("Riekling Soup-Bowl Crown", "Rieklingowa korona z miski"), cat: "keepsake", value: 500, weight: 0.5,
-      desc: t("A gift from the rieklings of Thirsk. Wearing it, you feel loudly remembered.", "Prezent od rieklingów z Thirsk. Gdy ją nosisz, czujesz, że ktoś głośno o tobie pamięta."),
+      desc: t("A gift from the rieklings of Thirsk. Wearing it, you feel loudly remembered.", "Prezent od rieklingów z Sali Rogu. Gdy ją nosisz, czujesz, że ktoś głośno o tobie pamięta."),
       pfx: [["price", 0.04, {}]], on: [{ ev: "kill", ch: 0.25, do: { sp: 10 } }] }],
     reward: { gold: 80, items: ["tk_sol_soup_crown"] },
     ways: { paid: { gold: 150 } },

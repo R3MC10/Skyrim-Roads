@@ -24,7 +24,7 @@
             opts: [o("I'll find their den.", "Znajdę ich legowisko.", { go: "join" }), o("[Speech] You know more than you're saying.", "[Retoryka] Wiesz więcej, niż mówisz.", { check: { skill: "Speech", dc: 30 }, ok: "more", fail: "join" })] },
           more: { say: t("Our beast-blood came from somewhere. Old stories say a hound gave it, and hounds always come back for what they gave.", "Nasza bestialska krew skądś się wzięła. Stare opowieści mówią, że dał ją pies, a psy zawsze wracają po to, co dały."),
             opts: [o("Then let's see what it wants.", "To zobaczmy, czego chce.", { go: "join" })] },
-          join: { say: t("Take a shield from the wall. You're one of us now, whelp. Wolfskull Cave, west of here. Bring me the truth.", "Weź tarczę ze ściany. Jesteś teraz jednym z nas, szczeniaku. Jaskinia Wilczej Czaszki, na zachód stąd. Przynieś mi prawdę."),
+          join: { say: t("Take a shield from the wall. You're one of us now, whelp. Wolfskull Cave, west of here. Bring me the truth.", "Weź tarczę ze ściany. Jesteś teraz jednym z nas, szczeniaku. Jaskinia Kłoczerep, na zachód stąd. Przynieś mi prawdę."),
             opts: [o("On my way.", "Już idę.", { adv: true })] },
         } },
       { title: t("The Den", "Legowisko"), text: t("Clear Wolfskull Cave and see what the hounds are doing there.", "Oczyść Jaskinię Kłoczerep i zobacz, co tam robią psy."), clear: "Wolfskull Cave" },
