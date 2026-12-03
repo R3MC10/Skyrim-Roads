@@ -500,7 +500,7 @@ const HUNTMOD = (() => {
   /* the town section: bounty board, pelt buyer, trophy wall */
   function townHTML(s, esc = esc0) {
     const h = st(s), l = s.location, mine = h.bnt, offer = offers(s, l).filter((o) => !mine.some((b) => b.key === o.key));
-    const url = typeof ARTFALL !== "undefined" ? ARTFALL.url("hm-lodge") : "";
+    const url = (typeof ARTFALL !== "undefined" && ARTFALL.url("hm-lodge")) || "road-hunters.webp";   // the hunters on the road (real painting); ARTFALL picks it once loaded
     const pelts = sellable(s, SELL_PELT), parts = sellable(s, SELL_PART);
     const sum = (m) => Object.entries(m).reduce((a, [id, q]) => a + q * lodgePrice(s, id), 0), cnt = (m) => Object.values(m).reduce((a, q) => a + q, 0);
     const wall = h.wall, inPack = Object.keys(TROPHY).filter((id) => count(s, id) > 0 && !wall.includes(id));

@@ -6479,6 +6479,12 @@ body:has(.ncside) #side::after{content:"";display:block;height:calc(130px + env(
 .tlogo.tl-pl .tl-g{padding-top:.22em;margin-top:-.22em}
 /* [qa-text] narrow phones: Area tiles in two columns cut longer Polish lines ("Na sprzedaż · 12000 złota", "Posiłki ze wzmocnieniem"): wrap to two lines instead */
 @media (max-width:400px){.au-tiles.au-two .au-tile b,.au-tiles.au-two .au-tile small{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}}
+/* the hunting mod (huntmod.js): the lodge banner, bounty progress, tracks card (phone first) */
+.hm-banner{margin:0 0 8px;border-radius:6px;overflow:hidden;box-shadow:0 0 0 1px rgba(228,220,200,.18)}
+.hm-banner img{display:block;width:100%;height:auto;max-height:160px;object-fit:cover}
+.hm-prog{font-variant-numeric:tabular-nums;opacity:.85;padding:0 6px;white-space:nowrap}
+.hm-bounty .t span,.hm-track .t span,.hm-trophy .t span{overflow-wrap:anywhere}
+.hm-track.white .t b{color:#eef1f6;text-shadow:0 0 6px rgba(200,220,255,.6)}
 </style>
 <script src="gameicons.js"></script>
 <script src="vrand.js"></script>
