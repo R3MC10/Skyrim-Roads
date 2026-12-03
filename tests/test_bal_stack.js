@@ -2,19 +2,20 @@
    the perk overhaul, the gear mod with sets, runes and uniques, the combat mod's dodge and smarter foes, dynamic dungeon
    masters, hunting, careers, homes, districts). Each was balanced alone; this checks them stacked.
    Long: named like the other long sims, skip it in quick runs.
-     W=/path/to/game/ node test_bal_stack.js [runs]      (RUNS=12 by default; SEED=n for another set of dice)
+     W=/path/to/game/ node test_bal_stack.js [runs]      (RUNS=24 by default; SEED=n for another set of dice)
    1) Fights (turn-based, Auto/Smart AI, the way a player's Auto plays them): heroes at level 5/10/20/30/40 in five
       kits (warrior heavy+shield, rogue light+dodge, mage with combos and rites, archer+hunter, a party of three)
       with the gear, set, runes and perks a player would really have by then, against regular foes, elites, dungeon
       masters (with a random dynamic-dungeon variant, sometimes in a cursed dungeon) and a dragon.
-      Prints win %, rounds, % of the foe's health a round, the biggest hit on a strong foe and on the hero.
+      Prints win %, rounds, % of the foe's health a round, the biggest hit on a strong foe and on the hero, and e = what the
+      foe's health was sized for (tbfight.js estimate) over what the hero really dealt a round (1 = spot on).
    2) Gold an hour by activity at level 10/20/30: dungeon runs (real runs with real fights and loot, sold), hunting,
       careers (bard, merchant, caravan contracts), district tasks, home rents.
    Fails on errors/NaN, a one-shot of a strong foe (> 45% in one action), a hit on the hero over the 45% cap, strong
    fights that end too fast, wins that collapse, and anything paying more than dungeons. */
 const fs = require("fs"), vm = require("vm"), path = require("path");
 const W = process.env.W || path.join(__dirname, "../game/");
-const RUNS = +(process.env.RUNS || process.argv[2] || 12);
+const RUNS = +(process.env.RUNS || process.argv[2] || 24);   // 24 fights a cell (seeded): 12 left win rates at about ±15%
 const SEED = +(process.env.SEED || 7);
 let seed = SEED >>> 0;
 const rnd = () => { seed = (seed + 0x6D2B79F5) >>> 0; let t = seed; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
@@ -114,22 +115,23 @@ function fight(kit, L, foe) {
   }
   const won = !!(f.won && !f.escaped);
   if (!isFinite(f.hp) || !isFinite(f.ehp)) throw new Error("NaN in fight " + kit + " L" + L + " " + foe);
-  return { won, rounds: ss.round, out, inn, rate: (mx * (ss.waves || 1) - Math.max(0, f.ehp)) / (mx * (ss.waves || 1)) / Math.max(1, ss.round) };
+  const dealt = (mx * (ss.waves || 1) - Math.max(0, f.ehp)) / Math.max(1, ss.round), est = mx / (TB.T.rounds[ss.kind] || 6);   // what the foe's health was sized for vs what the hero really dealt a round
+  return { won, rounds: ss.round, out, inn, rate: (mx * (ss.waves || 1) - Math.max(0, f.ehp)) / (mx * (ss.waves || 1)) / Math.max(1, ss.round), est: est / Math.max(1, dealt) };
 }
 const KITS = (process.env.KITS || "warrior,rogue,mage,archer,party").split(","), LV = (process.env.LV || "5,10,20,30,40").split(",").map(Number);
 const FOE_KINDS = (process.env.FOES || "regular,elite,master,dragon").split(",");
 const table = []; let errs = 0;
 if (!process.env.GOLDONLY) {
-console.log("kit      L  | " + FOE_KINDS.map((k) => (k + ": win rnds %/r out in").padEnd(30)).join(""));
+console.log("kit      L  | " + FOE_KINDS.map((k) => (k + ": win rnds %/r out in est/dealt").padEnd(36)).join(""));
 for (const kit of KITS) for (const L of LV) {
   const row = { kit, L };
   for (const foe of FOE_KINDS) {
-    let w = 0, r = 0, o = 0, i = 0, rate = 0, n = 0;
-    for (let k = 0; k < RUNS; k++) { try { const x = fight(kit, L, foe); n++; w += x.won; r += x.rounds; rate += x.rate; o = Math.max(o, x.out); i = Math.max(i, x.inn); } catch (e) { errs++; if (errs < 4) console.log("ERR", kit, L, foe, e.stack.split("\\n").slice(0, 4).join(" | ")); } }
-    row[foe] = { win: w / Math.max(1, n), rounds: r / Math.max(1, n), rate: rate / Math.max(1, n), out: o, inn: i };
+    let w = 0, r = 0, o = 0, i = 0, rate = 0, n = 0, est = 0;
+    for (let k = 0; k < RUNS; k++) { try { const x = fight(kit, L, foe); n++; w += x.won; r += x.rounds; rate += x.rate; est += x.est; o = Math.max(o, x.out); i = Math.max(i, x.inn); } catch (e) { errs++; if (errs < 4) console.log("ERR", kit, L, foe, e.stack.split("\\n").slice(0, 4).join(" | ")); } }
+    row[foe] = { win: w / Math.max(1, n), rounds: r / Math.max(1, n), rate: rate / Math.max(1, n), out: o, inn: i, est: est / Math.max(1, n) };
   }
   table.push(row);
-  console.log(kit.padEnd(8) + String(L).padStart(3) + "  | " + FOE_KINDS.map((k) => { const x = row[k]; return (Math.round(x.win * 100) + "% " + x.rounds.toFixed(1) + " " + Math.round(x.rate * 100) + "% " + Math.round(x.out * 100) + "% " + Math.round(x.inn * 100) + "%").padEnd(30); }).join(""));
+  console.log(kit.padEnd(8) + String(L).padStart(3) + "  | " + FOE_KINDS.map((k) => { const x = row[k]; return (Math.round(x.win * 100) + "% " + x.rounds.toFixed(1) + " " + Math.round(x.rate * 100) + "% " + Math.round(x.out * 100) + "% " + Math.round(x.inn * 100) + "% e" + x.est.toFixed(2)).padEnd(36); }).join(""));
 }
 ok(errs === 0, "no errors in the fight sims (" + errs + ")");
 for (const row of table) {
@@ -137,11 +139,12 @@ for (const row of table) {
     const x = row[foe], tag = row.kit + " L" + row.L + " vs " + foe;
     ok(x.inn <= 0.45 + 1e-9, tag + ": no hit on the hero above 45% of max health (" + Math.round(x.inn * 100) + "%)");
     if (foe !== "regular") ok(x.out <= 0.45 + 1e-9, tag + ": no one-shot of a strong foe (" + Math.round(x.out * 100) + "% in one action)");
-    // known and left open (see the balance PR): a level-20 mage's classic Destruction perks + dual casts end a master in
-    // ~4 rounds, and archers around level 30 lose to the strongest masters; reported, not failed, until they're tuned
-    const soft = (v, m) => { if (v) pass++; else console.log("WARN " + m); };
-    if (foe === "master" && row.L >= 10) (row.kit === "mage" && row.L < 30 ? soft : ok)(x.rounds >= 5, tag + ": a dungeon master lasts (" + x.rounds.toFixed(1) + " rounds)");
-    if (foe === "master" && row.L >= 10) (row.kit === "archer" ? soft : ok)(x.win >= 0.6, tag + ": a geared hero beats the master most of the time (" + Math.round(x.win * 100) + "%)");
+    // [bal2] fixed (were warnings): foe health is sized from a steady round (no "first strike" perks counted in every
+    // round) and with a mage's dual casts, so level-20 mages no longer end a master in ~4 rounds and level-30 archers
+    // beat masters most of the time. A mage's master fight lasts 6+ rounds.
+    if (foe === "master" && row.L >= 10) ok(x.rounds >= (row.kit === "mage" ? 6 : 5), tag + ": a dungeon master lasts (" + x.rounds.toFixed(1) + " rounds)");
+    if (foe === "master" && row.L >= 10) ok(x.win >= 0.6, tag + ": a geared hero beats the master most of the time (" + Math.round(x.win * 100) + "%)");
+    if (foe === "master" && row.L >= 10 && row.kit !== "party") ok(x.win <= 0.995 || x.rounds >= 6, tag + ": not a sure thing in a handful of rounds (" + Math.round(x.win * 100) + "%, " + x.rounds.toFixed(1) + " rounds)");
     if (foe === "elite" && row.L >= 10) ok(x.rounds >= 3, tag + ": an elite is not over in a blink (" + x.rounds.toFixed(1) + " rounds)");
     if (foe === "regular" && row.L >= 10) ok(x.win >= 0.85, tag + ": regular foes are beaten (" + Math.round(x.win * 100) + "%)");
   }
