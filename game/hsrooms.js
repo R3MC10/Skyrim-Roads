@@ -81,6 +81,7 @@ const HSROOMS = (() => {
   /* are you at your homestead and does it have this station? (forge / alchemy / enchanter) */
   function station(s, kind) {
     if (!s || s.trip) return false;
+    if (typeof HOMESMOD !== "undefined" && HOMESMOD.station(s, kind)) return true;   // a town house's smithy / alchemy lab / enchanting room (homesmod.js)
     const [, h] = plotHere(s);
     return has(h, WING_OF[kind]);
   }

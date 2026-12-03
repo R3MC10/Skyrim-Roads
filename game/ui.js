@@ -901,6 +901,7 @@
     step("watch-chat", () => { Store.watch("chat", (docs) => onChat(docs)); });
     step("watch-homes", () => { Store.watch("homes", (docs) => { homeDocs = docs; if (tab === "town") bump(); }); });
     step("HSROOMS", () => { if (typeof HSROOMS !== "undefined") HSROOMS.mount({ party: () => party, homes: () => homeDocs }); });   // party members visit their leader's homestead
+    step("HOMESMOD", () => { if (typeof HOMESMOD !== "undefined") HOMESMOD.mount({ party: () => party, homes: () => homeDocs, gifts: () => myGifts() }); });   // homes mod: shared homes, party help
     step("watch-gifts", () => { Store.watch("gifts", (docs) => onGifts(docs)); });
     step("watch-war", () => { Store.watch("war", (docs) => { WARS.setDocs(docs, S); holdChange(); if ((tab === "log" || tab === "social")) bump(); }); });
     step("watch-bounty", () => { Store.watch("bounty", (docs) => { BOUNTY.setDocs(docs, S); if ((tab === "log" || tab === "social") || tab === "town") bump(); }); });
@@ -2801,7 +2802,7 @@
     const lit = COOK.campLit(S), water = COOK.waterNear(livePos());
     return `<div class="panel"><h2>Camp</h2>
       ${!lit && typeof SURV !== "undefined" && SURV.partyFire(S) ? cookList() : ""}${lit ? `<p class="sub">Your fire crackles. ${Math.ceil((S.camp.until - G.now()) / 60)} minutes of warmth left.</p>${cookList()}` : `<div class="item"><div class="t">\uE104 Make a campfire<span>Uses 1 Firewood · lets you cook here for ${COOK.CAMP_MIN} minutes</span></div><button class="btn sm" data-act="camp">Light</button></div>`}
-      ${typeof SURV !== "undefined" ? SURV.campHTML(S) : ""}${water ? fishCard() : ""}${huntCard()}</div>${typeof HUNTMOD !== "undefined" ? HUNTMOD.wildHTML(S, esc) : ""}`;
+      ${typeof SURV !== "undefined" ? SURV.campHTML(S) : ""}${water ? fishCard() : ""}${huntCard()}</div>${typeof HUNTMOD !== "undefined" ? HUNTMOD.wildHTML(S, esc) : ""}${typeof HOMESMOD !== "undefined" ? HOMESMOD.wildHTML(S, esc) : ""}`;
   }
   /* fishing.js: cast, wait for the bite, reel with the tension meter */
   function openFishing() {
@@ -3865,7 +3866,7 @@
         body = `<div class="item"><div class="t">${esc(hname)}<span>${l === "Whiterun" && !S.thaneWhiterun ? "Only for someone the Jarl trusts (bring Farengar the Dragonstone)" : "For sale"}</span></div><span class="num gold">${price}</span><button class="btn sm pri" data-act="buyhome" ${S.gold >= price && !wanted ? "" : "disabled"}>Buy</button></div>`;
       } else {
         note = "Your home. Leave things in the chest to lighten your pack.";
-        body = `${typeof HOMEART !== "undefined" ? HOMEART.mine(S, l) : ""}${typeof HUNTMOD !== "undefined" ? HUNTMOD.wallHTML(S, esc) : ""}<div class="item"><div class="t">Your bed<span>Full health and Well Rested (+10% skills for 40 min)</span></div><button class="btn sm pri" data-act="homebed">Sleep</button></div>
+        body = `${typeof HOMEART !== "undefined" ? HOMEART.mine(S, l) : ""}${typeof HUNTMOD !== "undefined" ? HUNTMOD.wallHTML(S, esc) : ""}${typeof HOMESMOD !== "undefined" ? HOMESMOD.townHomeHTML(S, l, esc) : ""}<div class="item"><div class="t">Your bed<span>Full health and Well Rested (+10% skills for 40 min)</span></div><button class="btn sm pri" data-act="homebed">Sleep</button></div>
           ${CHARGEN.mirrorRow(S)}
           <div class="item"><div class="t">Garden<span>${TOWNS.gardenReady(S) ? "Ripe: harvest ingredients" : `Growing. Ready in ${Math.ceil(((h.garden || 0) + 7200 - G.now()) / 60)} min`}</span></div><button class="btn sm" data-act="harvest" ${TOWNS.gardenReady(S) ? "" : "disabled"}>Harvest</button></div>${typeof GATHER !== "undefined" ? GATHER.gardenHTML(S) : ""}
           ${(() => { const gs = myGifts().filter((g) => g.town === l); return gs.length ? `<h3 style="margin-top:12px"> Gifts at your door (${gs.length})</h3><div class="list">${gs.map((g) => `<div class="item on"><div class="t">From ${esc(g.fromName)}<span>${[g.gold ? `${g.gold} gold` : "", g.row && D.ITEMS[g.row.item] ? VISITS.itemName(g.row) + (g.row.qty > 1 ? ` ×${g.row.qty}` : "") : "", g.note ? `“${esc(g.note)}”` : ""].filter(Boolean).join(" · ")}</span></div><button class="btn sm pri" data-act="giftopen" data-id="${esc(g.id)}">Take in</button></div>`).join("")}</div>` : ""; })()}
@@ -3921,6 +3922,7 @@
       ({ note, body } = PERKRESET.townHTML(S, { fight: typeof TB !== "undefined" && !!TB.open }));   // the city temple: reset perks (perkreset.js)
     } else if (townShop === "homestead" && typeof HOMESTEAD !== "undefined") {
       ({ note, body } = HOMESTEAD.townHTML(S, esc));
+      if (typeof HOMESMOD !== "undefined") body = HOMESMOD.guestHTML(S, esc) + body;   // a party member's shared homestead here
     } else if (townShop === "docks" && typeof SOL !== "undefined") {
       ({ note, body } = SOL.docksHTML(S, esc, { wanted }));
     } else if (townShop === "carriage") {
@@ -4251,6 +4253,11 @@
         const r = NCJOBS.act(S, b.dataset.id, b.dataset.c); if (r.err) return toast(r.err); persist(true);
         if (r.talk && typeof DIALOGUE2 !== "undefined") { DIALOGUE2.open(S, r.talk); break; }
         renderPanel(true); if (r.title) showMessage(r.title, r.text); else if (r.text) toast(r.text); break;
+      }
+      case "hmoact": {   // the homes mod: cabin, rooms, decor, steward, party help (homesmod.js)
+        const r = HOMESMOD.act(S, b.dataset.id, b.dataset.c, undefined, { name: $("#hmoname")?.value }); if (r.err) return toast(r.err);
+        if (r.send) Store.put("gifts", nid(), r.send);
+        if (r.text) SOUND.fx(r.fx || "click"); persist(true); publishHome(); renderPanel(true); if (r.title) showMessage(r.title, r.text); else if (r.text) toast(r.text); break;
       }
       case "hmact": {   // the hunting mod: tracks, bounties, the lodge (huntmod.js)
         const r = HUNTMOD.act(S, b.dataset.id, b.dataset.c); if (r.err) return toast(r.err);

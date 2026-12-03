@@ -489,6 +489,7 @@ const TOWNS = (() => {
     if (!f || f[1] !== s.location) return "They aren't here.";
     if (s.follower) return `${FOLLOWERS[s.follower.id][0]} is already with you. Dismiss them first.`;
     if (typeof HSROOMS !== "undefined" && HSROOMS.livesAt(s, id)) return `${f[0]} lives at your homestead now. Fetch them there.`;
+    if (typeof HOMESMOD !== "undefined" && HOMESMOD.livesAt(s, id)) return `${f[0]} lives in your guest room now. Fetch them there.`;
     if (id === "lydia" && !s.thaneWhiterun) return "Lydia serves the Jarl. Bring Farengar the Dragonstone from Bleak Falls Barrow first.";
     if (wanted(s)) return `${f[0]} won't follow a wanted criminal.`;
     if (s.gold < f[2]) return `${f[0]} wants ${f[2]} gold.`;
@@ -533,7 +534,8 @@ const TOWNS = (() => {
   function sleepHome(s, t = G.now()) {
     if (!home(s)) return "You don't own a house here.";
     G.setHealth(s, G.maxHealth(s), t); if (typeof WFX !== "undefined") WFX.warmUp(s, 100, t); s.rested = t + RESTED_SECONDS; s.restBonus = 0.1;   // [Skyrim] Well Rested: +10%
-    return "You sleep in your own bed. Fully healed and Well Rested: skills improve 10% faster for 40 minutes.";
+    const more = typeof HOMESMOD !== "undefined" ? HOMESMOD.afterSleep(s, "t:" + s.location, t) : "";   // rooms and comfort (homesmod.js)
+    return "You sleep in your own bed. Fully healed and Well Rested: skills improve 10% faster for 40 minutes." + (more ? " " + more : "");
   }
   /* the house chest: move n of a row either way (default: the whole row). Worn gear (any loadout) stays on you.
      Alike rows of stackable things (same improvements, stolen mark, crafted value, name) become one stack. */

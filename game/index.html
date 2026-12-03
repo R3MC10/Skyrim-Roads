@@ -6544,6 +6544,26 @@ html.mq-on .nc2meet,html.mq-on #nfhbtn,html.mq-on #bugbtn{visibility:hidden}
 .tbst .st.cminj{background:rgba(170,60,50,.22);border-color:rgba(200,90,80,.5)}
 .cminjp .item.cminj b,.svinj .item.cminj b{color:#e0a090}
 .svinj{margin:8px 0}.svinj>b{display:block;margin-bottom:4px}
+/* the homes mod (homesmod.js): comfort bar, room rows, decor slots and picker, cabin phases (360px phone first) */
+.hmo{margin-top:8px}
+.hmo-head{margin:0 0 6px}.hmo-comfort{display:flex;flex-direction:column;gap:3px}.hmo-comfort .bondbar{height:6px}
+.hmo-tabs{flex-wrap:wrap;margin:6px 0}
+.hmo-room .t span{overflow-wrap:anywhere}.hmo-room.on{opacity:.92}
+.hmo-cost{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}.hmo-cost i{font-style:normal;font-size:.82em;padding:1px 6px;border-radius:9px;border:1px solid rgba(228,220,200,.25)}
+.hmo-cost i.ok{color:#cfe3b0}.hmo-cost i.no{color:#e7a08f;border-color:rgba(231,160,143,.45)}
+.hmo-slots{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:4px 0 8px}
+.hmo-slot{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:72px;padding:6px 2px;background:rgba(0,0,0,.25);border:1px solid rgba(228,220,200,.22);border-radius:6px;color:inherit;font:inherit}
+.hmo-slot.on{border-color:#d6b25e;box-shadow:0 0 0 1px #d6b25e}.hmo-slot small{font-size:.74em;line-height:1.1;text-align:center;overflow-wrap:anywhere}
+.hmo-slot img.hmo-ico{width:40px;height:40px;border-radius:4px}.hmo-plus{font-size:1.6em;line-height:40px;opacity:.6}
+.hmo-picker{border:1px solid rgba(214,178,94,.4);border-radius:6px;padding:4px;margin-bottom:8px}
+.hmo-pickrow img.hmo-ico{width:32px;height:32px;flex:none;margin-right:6px;border-radius:4px}
+.hmo-sum{cursor:pointer;min-height:36px;display:flex;align-items:center}
+.hmo-banner{margin:0 0 8px;border-radius:6px;overflow:hidden;box-shadow:0 0 0 1px rgba(228,220,200,.18)}
+.hmo-banner>img{display:block;width:100%;height:auto;max-height:110px;object-fit:cover}.hmo-banner img.hmo-cabin{display:block;width:100%;height:auto}
+.hmo-phases{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:4px 0 8px;font-size:.86em}.hmo-phases span{padding:2px 7px;border-radius:9px;border:1px solid rgba(228,220,200,.25)}
+.hmo-phases span.done{color:#cfe3b0}.hmo-phases span.now{border-color:#d6b25e;color:#f0d68a}.hmo-phases b{opacity:.6;font-weight:400}
+.hmo-guest .hsbtns{display:flex;flex-wrap:wrap;gap:6px}.hmo-site{margin:4px 0 0}
+.hmo-mann .t span{overflow-wrap:anywhere}
 /* the jobs mod (jobsmod.js): Bard's stage, Trading post, the lodge rank card, the rhythm game (phone first, 360px) */
 .jm-banner{margin:0 0 8px;border-radius:4px;overflow:hidden;max-height:120px}.jm-banner img{width:100%;height:120px;object-fit:cover;display:block}
 .jm-card{padding:8px 10px;margin:6px 0;background:rgba(255,240,210,.04);box-shadow:inset 0 0 0 1px rgba(228,220,200,.14)}
@@ -6928,6 +6948,7 @@ body:has(#ncsidepick) #bugbtn,body:has(#ncsidepick) #nfhbtn,body:has(#ncsidepick
 <script src="huntgame.js"></script>
 <script src="huntart.js"></script>
 <script src="huntmod.js"></script>
+<script src="homesmod.js"></script>
 <script src="jobsmod_data.js"></script>
 <script src="jobsmod_game.js"></script>
 <script src="jobsmod.js"></script>
@@ -7182,6 +7203,7 @@ body:has(#ncsidepick) #bugbtn,body:has(#ncsidepick) #nfhbtn,body:has(#ncsidepick
 <script src="i18n_combatmod.js"></script>
 <script src="i18n.js"></script>
 <script src="i18n_huntmod.js"></script>
+<script src="i18n_homesmod.js"></script>
 <script src="i18n_jobsmod.js"></script>
 <script src="i18n_qolmod.js"></script>
 <script src="i18n_intro.js"></script>
