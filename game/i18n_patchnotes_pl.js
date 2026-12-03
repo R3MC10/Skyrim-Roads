@@ -16,7 +16,7 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
       "W drodze z drużyną o opowieści z drogi decyduje przywódca (stuknięcia pozostałych pokazują, co by wybrali). Wybory w podziemiach nadal są głosowane.",
       "Akt IV, Stare obrzędy: zadanie nie każe już wracać do Vaalheimu; rozpalenie trzeciego paleniska je kończy, tak jak zawsze.",
       "Na komputerze przycisk Zamknij na dole długich okien (wyprawy do królestw, łowy) nie prześwituje już przyciskami spod spodu.",
-      "Zmienne podziemia: etykieta odmiany (Ciemno choć oko wykol, Zalane …) nie zmienia się już w niewidzialną warstwę na cały ekran, a ciemne podziemia bez pochodni nie mówią już, że ją zapaliłeś.",
+      "Zmienne podziemia: etykieta odmiany (Ciemno choć oko wykol, Zalane …) nie zmienia się już w niewidzialną warstwę na cały ekran, a w ciemnych podziemiach bez pochodni gra nie mówi już o zapalonej pochodni.",
       "Występy barda nie kończą się już ukrytym błędem, a żadna karta nie wyskakuje nad grą rytmiczną ani innymi minigrami. Karta czeka też, aż na chwilę przestaniesz stukać.",
       "Małe telefony: stuknięte miejsce w zakładce Okolica pojawia się na ekranie, a długie nazwy miejsc nie łamią się w połowie słowa. Skrzynia w twoim domu znowu nazywa się skrzynią."],
     "b469-qatext4": ["Polskie teksty nowych modów przeczytane od nowa",
