@@ -72,6 +72,7 @@ our own marked [OURS]; plain-language UI; phone first.
 - Smart AI combat (default; custom tactics optional), crafting mini-games, motion design (63)
 
 ## In progress
+- Remi's Claude — mod_perks: Ordinator/Vokrii-style perk overhaul (`game/perks2x.js`): 175 new perks, one style per tree, momentum/fury/marks/sunder/parry/echo mechanics, one free reset (PR #483).
 - Remi's Claude — ncperf: faster start and Journal with the new campaign on (lazy region ground grids, lighter name tables in English, gathering spots per region, fake chat memo). (write your name before you start)
 - [Remi's Claude] rename (hidden, new campaign): our own names for everything from Skyrim (map, holds, towns, places, races, gods, factions, creatures, people, calendar, artifacts) in EN + PL with Polish cases — game/worldnames.js + worldnames_data.js, bible NAMES2.md, tests test_rename.js + rename_ui.py.
 - [x] **Remi's Claude — artkeep**: keep the real art; placeholders only where art is missing. `game/artfall.js` (ARTFALL: placeholder key → real painting), wired into intro rooms, chargen backdrops + origin cards + preset busts, treasure chest, map ore/wood markers, trinket icons, scene stills, new-region backdrops, gate pictures, companion/NPC talk faces (npcart drawn faces, silhouette instead of a letter); `tests/test_artkeep.js`.

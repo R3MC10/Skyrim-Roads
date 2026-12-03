@@ -450,6 +450,7 @@ const PFX = (() => {
     if (c.school && x.school !== c.school) return false;
     if (c.blocking && !x.blocking) return false;
     if (c.north && !(typeof SIDES !== "undefined" && SIDES.inNorth(s))) return false;   // sides.js: the northern holds
+    if (c.fn && !c.fn(s, f, x)) return false;   // perks2x.js: a perk's own test (a stance, a mark on the foe, momentum...)
     if (f) {
       if (c.warFoe && !(f.e?.warSide && typeof SIDES !== "undefined" && f.e.warSide !== SIDES.mine(s))) return false;   // a player of another side (sides.js)
       const tags = f.tags || new Set(), n = f.e?.name || "";
@@ -475,7 +476,7 @@ const PFX = (() => {
     if (s.perks) for (const id in s.perks) {
       const r = s.perks[id], fx = FX[id];
       if (!r || !fx) continue;
-      for (const [k, v, c] of fx) if (k === key && ok(s, c, f, x)) fn(val(v, r), id);
+      for (const [k, v, c] of fx) if (k === key && ok(s, c, f, x)) fn(c && c.per ? val(v, r) * (+c.per(s, f, x) || 0) : val(v, r), id);   // per: perks2x.js stacks (momentum, rage...)
     }
     // what your race is born with (racefx.js): Resist Frost, Imperial Luck, Orc Forge-Blood...
     if (typeof RACEFX !== "undefined" && s.race) for (const [k, v, c] of RACEFX.fx(s)) if (k === key && ok(s, c, f, x)) fn(v, "race");
@@ -508,6 +509,7 @@ const PFX = (() => {
     if (f.ehp > 0 && Math.random() < sum(s, "extra", f, x)) { const d2 = dmg * 0.5; f.ehp -= d2; label += ` · quick second strike ${Math.round(d2)}`; }
     if (x.sneak) { const t = sum(s, "sneakexec", f, x); if (t && f.ehp > 0 && f.ehp < t * (f.e.health || f.ehp0)) { f.ehp = 0; label += " · finished off"; } }
     if (f.riposte) f.riposte = false;
+    if (typeof PERKS2X !== "undefined") label += PERKS2X.onHit(f, x, dmg);   // perks2x.js: momentum, marks, sunder, leech, elemental edges
     return label;
   }
 
@@ -599,6 +601,7 @@ const PFX = (() => {
     }
     if (ms.chill) f.regenSpHold = true;
     const rh = f.hp > 0 && typeof G !== "undefined" ? sum(f.s, "regenhp", f, {}) : 0;   // Regenerate Health gear: a little back every turn
+    if (typeof PERKS2X !== "undefined") PERKS2X.tick(f, parts);   // perks2x.js: rage cools, marks fade, mana flows
     if (rh > 0) { const mh = G.maxHealth(f.s), h = Math.min(mh - f.hp, Math.max(1, Math.round(mh * rh))); if (h > 0) { f.hp += h; parts.push(`you recover ${h}`); } }
     for (const set of [fs, ms]) for (const k of Object.keys(set)) { set[k].turns--; if (set[k].turns <= 0) delete set[k]; }
     if (parts.length) line.me += " · " + parts.join(" · ");
