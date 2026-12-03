@@ -477,7 +477,7 @@ const FIGHTART = (() => {
     if (!sp) { const el = elementOf(text || ""); return { fx: el || (/heal/i.test(text) ? "heal" : /ward/i.test(text) ? "ward" : "glow"), el }; }
     if (sp.kind === "damage") return { fx: sp.element || "fire", el: sp.element || "fire" };
     const fx = KIND_FX[sp.kind] || "glow";
-    return { fx, el: sp.element || (fx === "cloak" ? "fire" : null), turns: sp.turns, name: sp.name, storm: /storm|blizzard/i.test(sp.name || "") };
+    return { fx, el: sp.element || (fx === "cloak" ? "fire" : null), turns: sp.turns, name: sp.name, storm: /storm|blizzard/i.test(sp.en0 || sp.name || "") };
   }
   // the moves. Each row: [u, arm aim, back arm, lean, step forward, rise, bow draw (or a beast's lunge), easing]
   const R = (u, aim, back, lean, dx, dy, draw, e) => [u, aim, back, lean, dx, dy, draw, e || "io"];

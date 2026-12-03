@@ -2,7 +2,7 @@
 
 Remigiusz, 2 Dec 2026: same map, same places and creatures, only new **original** names. They show only with the new campaign on (CAMPAIGN2), from `game/worldnames.js`; ids, saves and quest keys keep the old names.
 
-Generated from `game/worldnames_data.js` by `node tests/make_names2.js` — edit the data file, not this one. 850 names.
+Generated from `game/worldnames_data.js` by `node tests/make_names2.js` — edit the data file, not this one. 1150 names on screen.
 Polish column: the nominative; the data file has every case.
 
 ## The land and the lands around it (17)
@@ -541,7 +541,7 @@ Polish column: the nominative; the data file has every case.
 | Retching Netch | Sour Skyjelly | Sour Skyjelly | Askholm's inn |
 | Retching Skyjelly | Sour Skyjelly | Sour Skyjelly | Askholm's inn |
 
-## People (339)
+## People (379)
 
 | Old (Skyrim) | Ours (EN) | Ours (PL) | Note |
 |---|---|---|---|
@@ -727,12 +727,12 @@ Polish column: the nominative; the data file has every case.
 | Skald the Elder | Hroald the Elder | Hroald the Elder | a person of the north |
 | Valga Vinicia | Valka Vincenza | Valka Vincenza | a person of the north |
 | Skulvar | Hallgeir | Hallgeir | the stablemaster of Kornhald |
-| Sable-Hilt | Ash-Hilt | Ash-Hilt | (Skulvar's family name) |
+| Sable-Hilt | Ash-Hilt | Popielna Rękojeść | (Skulvar's family name) |
 | Annekke | Anneli | Anneli | a miner who follows you |
-| Crag-Jumper | Cliff-Leaper | Cliff-Leaper | (Annekke's family name) |
+| Crag-Jumper | Cliff-Leaper | Skoczyskała | (Annekke's family name) |
 | Verner | Vemund | Vemund | Annekke's husband |
 | Elda | Eydra | Eydra | an innkeeper of Stormkrone |
-| Early-Dawn | First-Light | First-Light | (Elda's family name) |
+| Early-Dawn | First-Light | Pierwszy Brzask | (Elda's family name) |
 | Galmar | Gudmar | Gudmar | the rebels' war chief |
 | Stone-Fist | Rock-Hand | Skalna Dłoń | (Galmar's family name) |
 | Rikke | Rannveig | Rannveig | a legate of the Accord |
@@ -761,8 +761,8 @@ Polish column: the nominative; the data file has every case.
 | War-Anvil | Iron-Anvil | Żelazne Kowadło | (Oengul's family name) |
 | Enthir | Enthal | Enthal | a sly mage |
 | Gjalund | Gjermund | Gjermund | a ship's captain |
-| Salt-Sage | Brine-Wise | Brine-Wise | (Gjalund's family name) |
-| Pure-Spring | Clear-Well | Clear-Well | a family name |
+| Salt-Sage | Brine-Wise | Słony Mędrzec | (Gjalund's family name) |
+| Pure-Spring | Clear-Well | Czysta Studnia | a family name |
 | Sergius Turrianus | Servio Turrin | Servio Turrin | an enchanter |
 | Gestor | Gessel | Gessel | (a family name) |
 | Neloren | Nolaren | Nolaren | (a family name) |
@@ -784,7 +784,7 @@ Polish column: the nominative; the data file has every case.
 | Jordis | Jodis | Jodis | a sword-maiden |
 | Klimmek | Klemet | Klemet | a porter |
 | Kraldar | Kalder | Kalder | a jarl |
-| Law-Giver | Oath-Keeper | Oath-Keeper | (a family name) |
+| Law-Giver | Oath-Keeper | Strażniczka Przysięgi | (a family name) |
 | Mallory | Mallard | Mallard | (a family name) |
 | Maryon | Marrin | Marrin | (a family name) |
 | Stonearm | Flintarm | Flintarm | (a family name) |
@@ -796,6 +796,46 @@ Polish column: the nominative; the data file has every case.
 | Bryling | Brynhild | Brynhild | a jarl |
 | Mathies | Matthew | Matthew | a grieving father |
 | Sadri | Sadrel | Sadrel | a trader of Askholm |
+| (Polish only) | Never-Late | Nigdy-Spóźniony | (Polish only: a family name) |
+| (Polish only) | Secret-Fire | Tajemny Ogień | (Polish only: a family name) |
+| (Polish only) | Crow-Feet | Wronia Stopa | (Polish only: a family name) |
+| (Polish only) | Lamp-Keeper | Strażniczka Lamp | (Polish only: a family name) |
+| (Polish only) | Iron-Shaper | Żelazokuj | (Polish only: a family name) |
+| (Polish only) | Ice-Eye | Lodowe Oko | (Polish only: a family name) |
+| (Polish only) | Two-Coats | Dwa Płaszcze | (Polish only: a family name) |
+| (Polish only) | Swift-Foot | Chyża Stopa | (Polish only: a family name) |
+| (Polish only) | Cog-Counter | Liczykoło | (Polish only: a family name) |
+| (Polish only) | Silk-Tongue | Jedwabny Język | (Polish only: a family name) |
+| (Polish only) | Salt-Mouth | Słone Usta | (Polish only: a family name) |
+| (Polish only) | Rope-Hand | Linowa Dłoń | (Polish only: a family name) |
+| (Polish only) | Oak-Arm | Dębowe Ramię | (Polish only: a family name) |
+| (Polish only) | Ash-Tongue | Popielnojęzyczna | (Polish only: a family name) |
+| (Polish only) | Strong-Voice | Mocny Głos | (Polish only: a family name) |
+| (Polish only) | Frost-Eye | Szronowe Oko | (Polish only: a family name) |
+| (Polish only) | Tar-Hand | Smolista Dłoń | (Polish only: a family name) |
+| (Polish only) | Two-Coins | Dwa Grosze | (Polish only: a family name) |
+| (Polish only) | Wreck-Picker | Zbieracz Wraków | (Polish only: a family name) |
+| (Polish only) | Penny-Wise | Liczygrosz | (Polish only: a family name) |
+| (Polish only) | Snow-Born | Zrodzona w Śniegu | (Polish only: a family name) |
+| (Polish only) | Chain-Wife | Kolczużna | (Polish only: a family name) |
+| (Polish only) | Grey-Mitten | Szara Rękawica | (Polish only: a family name) |
+| (Polish only) | Horse-Crusher | Pogromca Koni | (Polish only: a family name) |
+| (Polish only) | Pine-Hand | Sosnowa Dłoń | (Polish only: a family name) |
+| (Polish only) | Two-Ovens | Dwa Piece | (Polish only: a family name) |
+| (Polish only) | Rime-Hammer | Szronowy Młot | (Polish only: a family name) |
+| (Polish only) | Forge-Blood | Krew Kuźni | (Polish only: a family name) |
+| (Polish only) | Black-Brier | Czarny Głóg | (Polish only: a family name) |
+| (Polish only) | No-Town | Znikąd | (Polish only: a family name) |
+| (Polish only) | Wool-Wife | Wełniarka | (Polish only: a family name) |
+| (Polish only) | Frost-Fingers | Mroźne Palce | (Polish only: a family name) |
+| (Polish only) | Two-Cups | Dwa Kubki | (Polish only: a family name) |
+| (Polish only) | Crag-Strider | Turnioskoczek | (Polish only: a family name) |
+| (Polish only) | Grey-Knee | Szare Kolano | (Polish only: a family name) |
+| (Polish only) | Elk-Eye | Łosie Oko | (Polish only: a family name) |
+| (Polish only) | Iron-Hand | Żelazna Dłoń | (Polish only: a family name) |
+| (Polish only) | Salt-Beard | Solna Broda | (Polish only: a family name) |
+| (Polish only) | Grey-Hand | Szaroręka | (Polish only: a family name) |
+| (Polish only) | Lantern-Eyes | Latarniane Oczy | (Polish only: a family name) |
 | Aela the Huntress | Ylva Redbrow | Ylva Rudobrewa | the huntress of Ulfhall |
 | Uthgerd the Unbroken | Unnbjorg the Ram | Unnbjorg Taran | a brawler of Kornhald |
 | Mjoll the Lioness | Ragna Brightshield | Ragna Jasna Tarcza | an adventurer of Brackwater |
@@ -909,3 +949,242 @@ Polish column: the nominative; the data file has every case.
 | Fredas | Freeday | Wolnodzień | a weekday |
 | Loredas | Lastday | Ostatniodzień | a weekday |
 | Witchingmoon | Hagmoon | Wiedźmi Księżyc | the night of masks and witches (festival) |
+
+# Magic (Remigiusz, 3 Dec 2026: "Magic and spells should also have new original names")
+
+From `game/worldnames_magic.js`; `game/spellnames.js` puts them into the data. Ids never change. "data only" = a plain word that also means other things in the game, so it is renamed in the spell/perk/shout itself but not inside other sentences.
+
+## Schools of magic (6)
+
+| Old (Skyrim) | Ours (EN) | Ours (PL) | Old PL | Note |
+|---|---|---|---|---|
+| Destruction | Elementalism | Magia żywiołów | Zniszczenie | fire, frost and lightning |
+| Restoration | Mending | Uzdrawianie | Przywracanie,Przywrócenie | healing, wards and light against the dead |
+| Alteration | Shaping | Kształtowanie | Przemiana | stone skin, light, holding foes still |
+| Conjuration | Summoning | Przyzywanie | Przywołanie | calling allies, ghost weapons, raising the dead |
+| Illusion | Glamour | Mamienie | Iluzja | fear, calm, rage and courage in other minds ('mamić' = to beguile) |
+| Mysticism | Soulcraft | Sztuka dusz | Mistycyzm | souls, the unseen, taking magic apart |
+
+## Spells (101)
+
+| Old (Skyrim) | Ours (EN) | Ours (PL) | Old PL | Note |
+|---|---|---|---|---|
+| Flames | Emberstream | Strumień żaru | Płomienie | a jet of fire from the palm (data only) |
+| Frostbite | Rime Breath | Szronowy dech | Odmrożenie | a stream of biting cold (data only) |
+| Sparks | Crackling Hands | Trzeszczące dłonie | Iskry | a spray of sparks between the fingers (data only) |
+| Firebolt | Cinder Bolt | Żarowy pocisk | Ognisty pocisk | a thrown bolt of fire |
+| Ice Spike | Rime Shard | Szronowy odłamek | Lodowy kolec | a shard of ice |
+| Lightning Bolt | Skybolt | Grot nieba |  | a single bolt of lightning |
+| Fireball | Blazing Orb | Płonąca kula | Kula ognista | a ball of fire that bursts |
+| Chain Lightning | Leaping Storm | Skacząca burza | Wyładowanie łańcuchowe | lightning that jumps from foe to foe |
+| Ice Storm | Rime Gale | Szronowa wichura | Lodowa burza | a rolling cloud of frost |
+| Incinerate | Pyreflash | Błysk stosu |  | a white-hot blast |
+| Icy Spear | Frost Javelin | Mroźny oszczep | Lodowa włócznia | a thrown spear of ice |
+| Thunderbolt | Sky Hammer | Młot nieba |  | a huge strike of lightning |
+| Fire Rune | Ember Rune | Runa żaru | Runa ognia | a trap of fire on the ground |
+| Frost Rune | Rime Rune | Runa szronu | Runa mrozu | a trap of frost on the ground |
+| Lightning Rune | Storm Rune | Runa burzy | Runa błyskawicy | a trap of lightning on the ground |
+| Flame Cloak | Blazing Shroud | Płonący całun | Płaszcz płomieni | fire around you burns whoever comes close |
+| Frost Cloak | Rime Shroud | Szronowy całun | Płaszcz mrozu | frost around you |
+| Lightning Cloak | Storm Shroud | Burzowy całun | Płaszcz błyskawic | lightning around you |
+| Wall of Flames | Ember Rampart | Wał żaru | Ściana płomieni | a burning line on the ground |
+| Wall of Frost | Rime Rampart | Wał szronu | Ściana mrozu | a freezing line on the ground |
+| Wall of Storms | Storm Rampart | Wał burzy | Ściana burzy | a crackling line on the ground |
+| Fire Storm | Ember Tempest | Żarowa nawałnica | Burza ognista | a blast of fire all around |
+| Blizzard | Whiteout | Biała zawierucha | Zamieć | a storm of ice over every foe (data only) |
+| Lightning Storm | Thousand Bolts | Tysiąc gromów | Burza z piorunami | a beam of lightning that never stops |
+| Sun Fire | Dayflare | Dzienny rozbłysk | Słoneczny ogień | sunlight that burns the dead and the blood-drinkers |
+| Healing | Mending Hand | Kojąca dłoń | Leczenie | heals you (data only) |
+| Fast Healing | Quick Mend | Szybkie opatrzenie | Szybkie leczenie | heals you quickly |
+| Close Wounds | Knit Flesh | Zrastanie ran | Zasklepienie ran | heals you a lot |
+| Stendarr's Aura | Burning Halo | Płonąca aureola | Aura Stendarra | light around you that burns the dead |
+| Lesser Ward | Glimmer Shield | Migotliwa tarcza | Mniejsza ochrona | a small shield of light against spells |
+| Steadfast Ward | Bright Shield | Jasna tarcza | Niezłomna ochrona | a shield of light against spells |
+| Greater Ward | Radiant Shield | Promienna tarcza | Większa ochrona | a big shield of light against spells |
+| Turn Lesser Undead | Lesser Grave Rebuke | Słabsze zgromienie umarłych | Odpędzanie mniejszych nieumarłych | weak dead flee |
+| Turn Undead | Grave Rebuke | Zgromienie umarłych | Odpędzanie nieumarłych | the dead flee |
+| Repel Undead | Grave Banishing | Wygnanie umarłych | Odrzucanie nieumarłych | even strong dead flee |
+| Grand Healing | Great Mending | Wielkie uzdrowienie | Potężne leczenie | heals you and everyone near |
+| Guardian Circle | Hearth Ring | Krąg ogniska | Krąg strażniczy | a ring of warmth that heals every turn |
+| Healing Hands | Warm Palms | Ciepłe dłonie | Uzdrawiający dotyk | heals a friend |
+| Heal Other | Kindred Balm | Balsam druha | Uzdrowienie przyjaciela | heals a friend more |
+| Grand Heal Other | Greater Kindred Balm | Większy balsam druha | Potężne uzdrowienie przyjaciela | heals a friend a lot |
+| Circle of Protection | Warding Ring | Krąg odpędzenia | Krąg ochronny | a ring the dead won't cross |
+| Vampire's Bane | Sunwrath | Gniew słońca | Zguba wampirów | sunlight that burns blood-drinkers |
+| Bane of the Undead | Gravefire | Ogień grobów | Zguba nieumarłych | a holy fire that sets the dead ablaze |
+| Oakflesh | Birch Hide | Brzozowa skóra | Dębowe ciało | skin as tough as bark |
+| Stoneflesh | Flint Hide | Krzemienna skóra | Kamienne ciało | skin as hard as flint |
+| Ironflesh | Bronze Hide | Brązowa skóra | Żelazne ciało | skin as hard as bronze |
+| Ebonyflesh | Obsidian Hide | Obsydianowa skóra | Ebonowe ciało | skin as hard as black glass |
+| Dragonhide | Wyrmscale | Łuska żmija | Smocza łuska | skin like a wyrm's scales |
+| Candlelight | Wisplight | Ogniste światełko | Płomień świecy | a small floating light |
+| Magelight | Starlamp | Gwiezdna lampa | Magiczne światło | a bright orb over your head |
+| Transmute Mineral Ore | Ore Turning | Przekucie rudy | Transmutacja | turns iron ore to silver and silver to gold |
+| Paralyze | Stillbind | Bezruch | Paraliż | the foe can't move (data only) |
+| Mass Paralysis | Great Stillbind | Wielki bezruch | Grupowy paraliż | no foe can move |
+| Telekinesis | Unseen Hands | Niewidzialne dłonie | Telekineza | heavy things float along beside you |
+| Equilibrium | Blood Tap | Upust krwi |  | trade your health for magicka |
+| Waterbreathing | Seal's Blood | Krew foki | Oddychanie pod wodą | cold water can't chill you (data only) |
+| Conjure Familiar | Call Spirit Wolf | Wezwanie widmowego wilka | Przywołanie chowańca | a ghostly wolf fights for you |
+| Flaming Familiar | Call Ember Wolf | Wezwanie żarowego wilka | Płonący chowaniec | a burning wolf that bursts |
+| Conjure Flame Atronach | Call Flame Wrathbound | Wezwanie ognistego gniewca | Przywołanie atronacha ognia | a body of fire fights for you |
+| Conjure Frost Atronach | Call Frost Wrathbound | Wezwanie mroźnego gniewca | Przywołanie atronacha mrozu | a body of ice fights for you |
+| Conjure Storm Atronach | Call Storm Wrathbound | Wezwanie burzowego gniewca | Przywołanie atronacha burzy | a body of storm fights for you |
+| Conjure Dremora Lord | Call Vharkin Lord | Wezwanie władcy vharkinów | Przywołanie władcy dremor | an armoured lord of the Abyss fights for you |
+| Conjure Spectral Archer | Call Barrow Bowman | Wezwanie łucznika z kurhanu | Przywołanie widmowego łucznika | a ghost archer shoots for you |
+| Conjure Seeker | Call Watcher | Wezwanie Patrzącego | Przywołanie poszukiwacza | a floating thing of eyes and ink fights for you |
+| Bound Sword | Wraith Sword | Widmowy miecz | Spętany miecz | a ghostly sword in your hand |
+| Bound Battleaxe | Wraith Axe | Widmowy topór | Spętany topór bojowy | a ghostly battleaxe |
+| Bound Bow | Wraith Bow | Widmowy łuk | Spętany łuk | a ghostly bow |
+| Bound Dagger | Wraith Knife | Widmowy nóż | Spętany sztylet | a ghostly dagger |
+| Bound Arms | Wraith Arms | Widmowy oręż | Spętany oręż | ghostly weapons for the whole party |
+| Raise Zombie | Wake the Dead | Zbudzenie zmarłego | Wskrzeszenie zombie | a weak corpse fights for you |
+| Reanimate Corpse | Raise the Fallen | Powstanie poległego | Ożywienie zwłok | a corpse fights for you |
+| Revenant | Grave Walker | Kroczący z grobu | Ożywieniec | a strong corpse fights for you |
+| Dread Zombie | Dread Walker | Straszliwy kroczący | Straszliwy zombie | a very strong corpse fights for you |
+| Dead Thrall | Grave Servant | Sługa z grobu | Martwy sługa | a corpse that serves you for good |
+| Banish Daedra | Abyss Banishing | Wygnanie bezdeńca | Wypędzenie daedry | sends a being of the Abyss back |
+| Command Daedra | Abyss Leash | Smycz Bezdeni | Kontrola nad daedrą | a being of the Abyss fights for you |
+| Soul Trap | Soul Snare | Sidła duszy | Pułapka duszy | a foe's soul goes into a soul gem when it dies |
+| Detect Life | Heartsense | Wyczucie serc | Wykrycie życia | feel the living near you |
+| Detect Dead | Gravesense | Wyczucie grobów | Wykrycie śmierci | feel the dead near you |
+| Dispel | Unweave | Rozsupłanie | Rozproszenie | takes magic off you (data only) |
+| Mark | Waystone | Kamień drogi | Znak | remember this place (data only) |
+| Recall | Waystone Return | Powrót do kamienia | Odwołaj | go back to the remembered place (data only) |
+| Spell Absorption | Spellthirst | Pragnienie czarów | Pochłanianie zaklęć | spells cast at you feed your magicka |
+| Absorb Magicka | Mana Leech | Pijawka many | Pochłonięcie magii | drinks a foe's magicka |
+| Reflect Spell | Spell Mirror | Lustro czarów | Odbicie zaklęcia | throws a spell back at its caster |
+| Divine Intervention | Temple Call | Wezwanie świątyni | Boska interwencja | takes you to the nearest temple |
+| Clairvoyance | Pathsight | Widzenie ścieżki | Jasnowidzenie | a glowing trail to your goal |
+| Courage | Steel Heart | Stalowe serce | Odwaga | a friend fights harder (data only) |
+| Rally | Bold Hearts | Śmiałe serca | Okrzyk | your friends fight harder (data only) |
+| Call to Arms | Warhorn Call | Zew rogu wojennego | Wezwanie do walki | your whole side fights much harder |
+| Fury | Red Rage | Czerwony gniew | Furia | a foe attacks anyone near (data only) |
+| Frenzy | Blood Madness | Krwawe szaleństwo | Szał | foes attack anyone near (data only) |
+| Mayhem | Bedlam | Obłęd |  | every foe attacks anyone near |
+| Calm | Hush | Uciszenie | Spokój | a foe stops fighting (data only) |
+| Pacify | Lull | Ukojenie | Uspokojenie | a stronger foe stops fighting |
+| Harmony | Great Hush | Wielka cisza |  | every foe stops fighting |
+| Fear | Fright | Popłoch | Strach | a foe runs away (data only) |
+| Rout | Scatter | Rozpierzchnięcie | Rozgromienie | a stronger foe runs away |
+| Hysteria | Blind Panic | Ślepa panika |  | every foe runs away |
+| Muffle | Soft Step | Cichy krok | Wyciszenie | your steps go quiet (data only) |
+| Invisibility | Fade from Sight | Zniknięcie z oczu | Niewidzialność | no one can see you for a while (data only) |
+
+## Magic perks (54)
+
+| Old (Skyrim) | Ours (EN) | Ours (PL) | Old PL | Note |
+|---|---|---|---|---|
+| Augmented Flames | Hotter Embers | Gorętszy żar | Wzmocnione płomienie | fire spells hit harder |
+| Augmented Frost | Deeper Rime | Głębszy szron | Wzmocniony mróz | frost spells hit harder |
+| Augmented Shock | Sharper Storms | Ostrzejsze burze | Wzmocnione porażenie | lightning spells hit harder |
+| Impact | Staggering Casts | Ogłuszające czary | Uderzenie | two-handed casts stagger (data only) |
+| Intense Flames | Panic Fire | Paniczny ogień | Intensywne płomienie | weak foes flee the fire |
+| Deep Freeze | Bone Chill | Mróz do kości | Głęboki mróz | frost can freeze a weak foe still |
+| Disintegrate | Turn to Ash | Obrócenie w popiół | Dezintegracja | lightning finishes a weak foe (data only) |
+| Rune Master | Rune Lord | Władca run | Mistrz run | runes last and reach further |
+| Destruction Dual Casting | Twinned Elements | Bliźniacze żywioły | Zniszczenie: podwójne rzucanie | both hands at once |
+| Aldmeri Focus | Gilded Focus | Złote skupienie | Skupienie Aldmerów | the Gilded Eye's way of casting |
+| Justiciar's Rebuke | Gilded Rebuke | Złota nagana | Odprawa Justycjariusza | the Gilded Eye's punishing spell |
+| Regeneration | Deep Mending | Głębokie uzdrawianie | Regeneracja | healing spells heal more (data only) |
+| Recovery | Steady Spirit | Spokojny duch | Powrót do sił | magicka comes back faster (data only) |
+| Respite | Breather | Złapany oddech | Wytchnienie | healing also gives stamina (data only) |
+| Necromage | Gravewise | Znawca grobów | Nekromag | spells work better on the dead |
+| Avoid Death | Last Mending | Ostatnie uzdrowienie | Uniknięcie śmierci | a heal by itself when you're about to fall |
+| Ward Absorb | Drinking Ward | Chłonna osłona | Pochłanianie osłoną | your shield of light drinks spells |
+| Restoration Dual Casting | Twinned Mending | Bliźniacze uzdrawianie | Przywracanie: podwójne rzucanie | both hands at once |
+| Mage Armor | Robeguard | Strzeżona szata | Pancerz maga | skin spells are stronger without armour |
+| Magic Resistance | Hexproof Skin | Skóra odporna na czary | Odporność na magię | spells hurt you less (data only) |
+| Stability | Steady Shaping | Stałe kształtowanie | Stabilność | shaping spells last longer (data only) |
+| Atronach | Spellsink | Pochłaniacz czarów | Atronach | some spells cast at you feed your magicka (data only) |
+| Alteration Dual Casting | Twinned Shaping | Bliźniacze kształtowanie | Przemiana: podwójne rzucanie | both hands at once |
+| Wellspring of Aldmeris | Wellspring of the Isles | Źródło Wysp | Źródło Aldmeris | magicka of the Gilded Isles |
+| Summoner | Far Caller | Daleki przyzywacz | Przywoływacz | summons are stronger (data only) |
+| Elemental Potency | Wrathbound Might | Moc gniewców | Moc żywiołów | your wrathbound are stronger |
+| Twin Souls | Two Bindings | Podwójna więź | Bliźniacze dusze | two summons at once |
+| Atromancy | Wrathcraft | Sztuka gniewców | Atromancja | your wrathbound stay longer |
+| Necromancy | Gravecraft | Sztuka grobów | Nekromancja | your raised dead are stronger (data only) |
+| Dark Souls | Hardy Dead | Twardzi umarli | Mroczne dusze | your raised dead have more health |
+| Soul Stealer | Soul Gleaner | Zbieracz dusz | Złodziej dusz | ghost weapons snare souls |
+| Oblivion Binding | Abyss Binding | Więzy Bezdeni | Więzy Otchłani | ghost weapons send summons back |
+| Animage | Beastwhisper | Szept do bestii | Animag | glamour works on stronger beasts |
+| Kindred Mage | Kinwhisper | Szept do ludzi | Pokrewny mag | glamour works on stronger people |
+| Quiet Casting | Hushed Casting | Ściszone czary | Ciche rzucanie | your spells make no sound |
+| Master of the Mind | Mindlord | Pan umysłów | Mistrz umysłu | glamour works on the dead and the Abyss |
+| Hypnotic Gaze | Lulling Eyes | Kojące oczy | Hipnotyczne spojrzenie | calming spells reach stronger foes |
+| Aspect of Terror | Face of Dread | Oblicze trwogi | Oblicze grozy | fear spells reach stronger foes |
+| Rage | Red Mist | Czerwona mgła | Wściekłość | rage spells reach stronger foes (data only) |
+| Spell Absorption | Thirsting Soul | Spragniona dusza | Pochłanianie zaklęć | (the perk) spells feed your magicka (data only) |
+| Detect Life | Keen Heartsense | Bystre wyczucie serc | Wykrycie życia | (the perk) feel the living (data only) |
+| Soul Trap | Snare Mastery | Mistrzostwo sideł | Pułapka dusz | (the perk) catch souls (data only) |
+| Spell Reflection | Turning Mirror | Odwracające lustro | Odbicie zaklęć | spells bounce back |
+| Dispel Aura | Unweaving Aura | Aura rozsupłania | Aura rozproszenia | takes magic off foes around you |
+| Telekinetic Ward | Unseen Ward | Niewidzialna osłona | Telekinetyczna osłona | arrows aimed at you go soft |
+| Enchanter | Inscriber | Grawer zaklęć | Zaklinacz | enchantments are stronger (data only) |
+| Soul Squeezer | Soul Wringer | Wyżymacz dusz | Wyciskacz dusz | soul gems recharge more |
+| Soul Siphon | Soul Skimmer | Zbieracz okruchów dusz | Syfon dusz | kills recharge your weapon |
+| Fire Enchanter | Ember Inscriber | Grawer żaru | Zaklinacz ognia | fire enchantments are stronger |
+| Frost Enchanter | Rime Inscriber | Grawer szronu | Zaklinacz mrozu | frost enchantments are stronger |
+| Storm Enchanter | Storm Inscriber | Grawer burzy | Zaklinacz burzy | lightning enchantments are stronger |
+| Insightful Enchanter | Keen Inscriber | Bystry grawer | Wnikliwy zaklinacz | skill enchantments are stronger |
+| Corpus Enchanter | Body Inscriber | Grawer ciała | Zaklinacz ciała | health, magicka and stamina enchantments are stronger |
+| Extra Effect | Double Inscription | Podwójny napis | Dodatkowy efekt | two enchantments on one thing (data only) |
+
+## Shouts of the Voicefire (22)
+
+| Old (Skyrim) | Ours (EN) | Ours (PL) | Old PL | Note |
+|---|---|---|---|---|
+| Unrelenting Force (FUS RO DAH) | Thunder Shove (HRAM VEL TOR) | Gromowe pchnięcie | Nieustępliwa siła |  |
+| Fire Breath (YOL TOOR SHUL) | Ember Roar (KAEL BRAN ESK) | Żarowy ryk | Ognisty oddech |  |
+| Frost Breath (FO KRAH DIIN) | Rime Roar (ISK VORN HALE) | Szronowy ryk | Mroźny oddech |  |
+| Ice Form (IIZ SLEN NUS) | Frozen Hold (KRYS ODD MAR) | Lodowy uścisk | Lodowa postać |  |
+| Become Ethereal (FEIM ZII GRON) | Mist Body (SVEI NEB ULM) | Mgliste ciało | Eteryczność |  |
+| Disarm (ZUN HAAL VIIK) | Blunting Cry (BRAK EGG STUR) | Stępiający krzyk | Rozbrojenie | (data only) |
+| Kyne's Peace (KAAN DREM OV) | Beast Hush (DYRA SVEF HJA) | Uciszenie bestii | Pokój Kyne |  |
+| Dragon Aspect (MUL QAH DIIV) | Wyrm Mantle (ORM HAMR VALD) | Płaszcz żmija | Aspekt smoka |  |
+| Whirlwind Sprint (WULD NAH KEST) | Gale Dash (VIND SKYND FAR) | Pęd wichru | Wirujący sprint |  |
+| Aura Whisper (LAAS YAH NIR) | Heart Echo (HJART OMR SKYN) | Echo serc | Szept aury |  |
+| Bend Will (GOL HAH DOV) | Will Breaker (VILJ BEYG THRA) | Łamacz woli | Nagięcie woli |  |
+| Marked for Death (KRII LUN AUS) | Doom Brand (FEIG MERK DAU) | Piętno zguby | Naznaczony śmiercią |  |
+| Slow Time (TIID KLO UL) | Time Drag (STUND SEIN DVEL) | Wleczenie czasu | Spowolnienie czasu | (data only) |
+| Dragonrend (JOOR ZAH FRUL) | Wyrmfall Cry (NIDR FELD ORMR) | Krzyk upadku żmija | Smoczy rozpruwacz |  |
+| Storm Call (STRUN BAH QO) | Call the Tempest (GNY HRIM STORR) | Zew nawałnicy | Wezwanie burzy |  |
+| Elemental Fury (SU GRAH DUN) | Wind in the Blade (VAG SNAR EGGR) | Wiatr w ostrzu | Furia żywiołów |  |
+| Clear Skies (LOK VAH KOOR) | Sky Parting (HEID BLA LOFT) | Rozstąpienie chmur | Czyste niebo | (data only) |
+| Throw Voice (ZUL MEY GUT) | Far Voice (ROST FJAR KALL) | Daleki głos | Rzut głosem |  |
+| Animal Allegiance (RAAN MIR TAH) | Beast Kinship (VARG BJORN VIN) | Pokrewieństwo bestii | Zwierzęca lojalność |  |
+| Call of Valor (HUN KAAL ZOOR) | Hero's Horn (HELT LUR SAL) | Róg bohatera | Zew męstwa |  |
+| Call Dragon (OD AH VIING) | Wyrm Call (DREK VAKN STIG) | Zew żmija | Wezwanie smoka |  |
+| Dismay (FAAS RU MAAR) | Dread Shout (OTT SKELF RYN) | Krzyk trwogi | Przerażenie | (data only) |
+
+## Magic words, staffs and scrolls (27)
+
+| Old (Skyrim) | Ours (EN) | Ours (PL) | Old PL | Note |
+|---|---|---|---|---|
+| Spell Tome/Spell Tomes | Grimoire/Grimoires | Grymuar | Księga zaklęć | a book that teaches one spell |
+| spell tome/spell tomes | grimoire/grimoires | grimoire/grimoires |  | (the same, in a sentence) |
+| Fus Ro Dah | Hram Vel Tor | Hram Vel Tor |  | the most famous shout, said aloud |
+| Fus-Ro-Dah | Hram-Vel-Tor | Hram-Vel-Tor |  | (the same, with dashes) |
+| destruction spell/destruction spells | elemental spell/elemental spells | elemental spell/elemental spells |  | (Elementalism in a sentence) |
+| restoration spell/restoration spells | mending spell/mending spells | mending spell/mending spells |  | (Mending in a sentence) |
+| alteration spell/alteration spells | shaping spell/shaping spells | shaping spell/shaping spells |  | (Shaping in a sentence) |
+| conjuration spell/conjuration spells | summoning spell/summoning spells | summoning spell/summoning spells |  | (Summoning in a sentence) |
+| illusion spell/illusion spells | glamour spell/glamour spells | glamour spell/glamour spells |  | (Glamour in a sentence) |
+| mysticism spell/mysticism spells | soulcraft spell/soulcraft spells | soulcraft spell/soulcraft spells |  | (Soulcraft in a sentence) |
+| destruction magic | elemental magic | elemental magic |  | (Elementalism in a sentence) |
+| restoration magic | mending magic | mending magic |  | (Mending in a sentence) |
+| Staff of Flames | Staff of Emberstream | Kostur strumienia żaru |  |  |
+| Staff of Frostbite | Staff of Rime Breath | Kostur szronowego tchu |  |  |
+| Staff of Sparks | Staff of Crackling Hands | Kostur trzeszczących dłoni |  |  |
+| Staff of Courage | Staff of Steel Heart | Kostur stalowego serca |  |  |
+| Staff of Firebolts | Staff of Cinder Bolts | Kostur żarowych pocisków |  |  |
+| Staff of Ice Spikes | Staff of Rime Shards | Kostur szronowych odłamków |  |  |
+| Staff of Lightning Bolts | Staff of Skybolts | Kostur grotów nieba |  |  |
+| Staff of Fireballs | Staff of Blazing Orbs | Kostur płonących kul |  |  |
+| Staff of Zombies | Staff of the Waking Dead | Kostur budzenia zmarłych |  |  |
+| Staff of Turn Undead | Staff of Grave Rebuke | Kostur zgromienia umarłych |  |  |
+| Staff of Calming | Staff of Hushing | Kostur uciszenia |  |  |
+| Staff of Paralysis | Staff of Stillbind | Kostur bezruchu |  |  |
+| Scroll of Fireball | Scroll of Blazing Orb | Zwój: Płonąca kula |  |  |
+| Scroll of Fast Healing | Scroll of Quick Mend | Zwój: Szybkie opatrzenie |  |  |
+| Scroll of Oakflesh | Scroll of Birch Hide | Zwój: Brzozowa skóra |  |  |
