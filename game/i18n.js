@@ -81,19 +81,48 @@ const I18N = (() => {
   const PREP = { gen: /^(do|z|ze|od|koło|obok|spod|u|dla|blisko|wokół|niedaleko|bez|sprzed|znad|zza|naprzeciw|poniżej|powyżej|wzdłuż|zamiast|około)$/i,
     loc: /^(w|we|o|przy|po)$/i, acc: /^(na|przez)$/i, ins: /^(nad|pod|przed|za|między|ponad)$/i };
   const CI = { nom: 0, gen: 1, dat: 2, acc: 3, ins: 4, loc: 5 };
+  /* [qa-text] the six cases of a place: the game's own (CASES, towns), else the old Polish forms from the world rename table
+     (worldnames_data.js: holds, places), which the screen layer then swaps for the same case of the new name */
+  let WNC = null, WNB = false;
+  function casesOf(x) {
+    if (CASES[x]) return CASES[x];
+    // only once every script has loaded (i18n_qatext.js is the last translator file): building the rename table earlier
+    // would miss the Polish place cases loaded after this file
+    if (WNB || typeof WORLDNAMES === "undefined" || typeof I18N_QATEXT === "undefined" || typeof x !== "string") return null;
+    try {
+      if (!WORLDNAMES.on || !WORLDNAMES.on()) return null;
+      if (!WNC) {
+        WNB = true; const m = {};
+        for (const e of WORLDNAMES.list() || []) {
+          if (!/^(land|hold|town|place|region)$/.test(e.kind)) continue;
+          const f = String(e.oldPl || "").split("|").slice(0, 6).map((v) => v.split(",")[0].trim());
+          if (f.length === 6 && f.every(Boolean) && !(f[0] in m)) m[f[0]] = f;
+        }
+        WNC = m; WNB = false;
+      }
+      return WNC[x] || null;
+    } catch (e) { WNB = false; return null; }
+  }
   function placeCase(x, before) {
-    const f = CASES[x]; if (!f) return x;
+    const f = casesOf(x); if (!f) return x;
     const w = (before.match(/(\p{L}+)\s+$/u) || [])[1] || "";
     for (const [cs, re] of Object.entries(PREP)) if (re.test(w)) return f[CI[cs]] || f[0];
     return f[0];
   }
   /* fill {key}, {key:lc} and {key:pl:one|few|many} from get(key) (undefined = leave the marker) */
   function fill(src, get, pl) {   // pl: the result is Polish whatever the setting (story patterns), so places take their case
+    // [qa-text] "Smoki nad: {place}" / "Docierasz do: {place}": when the place has Polish cases, drop the colon so it declines
+    // ("Smoki nad Szronnymi Wzgórzami", "do Kornhaldu"); places without cases keep the colon (a bare nominative after a preposition is wrong)
+    if ((pl || cur() === "pl") && src.includes(": {")) src = src.replace(/(\p{L}+): \{(\w+)\}/gu, (m, w, k) => {
+      if (!Object.values(PREP).some((re) => re.test(w))) return m;
+      let x; try { x = get(k); } catch (e) { return m; }
+      return typeof x === "string" && casesOf(x) ? `${w} {${k}}` : m;
+    });
     return src.replace(/\{(\w+)(?::(lc)|:(nom|gen|dat|acc|ins|loc)|:pl:([^|}]*)\|([^|}]*)\|([^}]*))?\}/g, (m, k, lc, cs, a, b, c, off, all) => {
-      if (k === "g" && a == null && !lc && !cs) return m;
+      // {g} is a number when the caller gives one ("{g} gold"); with no value it stays for the {g:man|woman} pass
       let x = get(k); if (x === undefined) return m;
       if (a != null) return plural(x, a, b, c);
-      if (typeof x === "string" && CASES[x] && (pl || cur() === "pl")) x = cs ? CASES[x][CI[cs]] || CASES[x][0] : placeCase(x, all.slice(Math.max(0, off - 20), off));   // only in Polish: English keeps "Whiterun"
+      if (typeof x === "string" && (pl || cur() === "pl") && casesOf(x)) x = cs ? casesOf(x)[CI[cs]] || casesOf(x)[0] : placeCase(x, all.slice(Math.max(0, off - 20), off));   // only in Polish: English keeps "Whiterun"
       return lc ? String(x).toLowerCase() : String(x);
     });
   }
@@ -233,7 +262,9 @@ const I18N = (() => {
   /* [firsthour] "the Lone wolf" in a Polish sentence: Polish has no "the"; try the name without it */
   const fillWord = (v, s, d) => fillWord0(v, s, d) ?? (/^the [A-Z]/i.test(v) ? (fillWord0(v.slice(4), s, d) ?? v.slice(4)) : null) ?? v;
   /* a list of them ("200 gold, Dawnguard Rune Axe"): each piece on its own */
-  const fillList = (v, s, d) => (PL[v] == null && ST.ex[v] == null && v.includes(", ")) ? v.split(", ").map((x) => fillWord(x, s, d)).join(", ") : fillWord(v, s, d);
+  const fillList0 = (v, s, d) => (PL[v] == null && ST.ex[v] == null && v.includes(", ")) ? v.split(", ").map((x) => fillWord(x, s, d)).join(", ") : fillWord(v, s, d);
+  /* [qa-text] "Bladesman or Bone Breaker or Hack and Slash" (perks a perk needs): known names joined by "or" → "lub" */
+  const fillList = (v, s, d) => (PL[v] == null && ST.ex[v] == null && / or /.test(v) && v.split(" or ").every((x) => PL[x] != null || ST.ex[x] != null)) ? v.split(" or ").map((x) => fillWord(x, s, d)).join(" lub ") : fillList0(v, s, d);
   const QUOTE = /^([“"„«]?)([\s\S]*?)([”"»]?)$/;
   function sentence(s, d = 0) {
     const ex = ST.ex[s] ?? PL[s];

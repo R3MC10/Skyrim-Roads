@@ -94,7 +94,10 @@ const PLACESTUFF = (() => {
     return BY_KIND[kindOf(n)] || ["search"];
   }
   const LABEL = { stall: " Stall", chores: " Chores", job: " Job", bless: " Blessing", stash: " Stash", search: " Search", grove: " Herbs" };
-  const tag = (n) => { const o = offers(n); return o.length ? ` · ${[...new Set(o.map((x) => LABEL[x.split(":")[0]]))].join(", ")}` : ""; };
+  /* [qa-text] Polish labels: the joined list ("Stash, Herbs") never matched a line the translator knows */
+  const LABEL_PL = { stall: "\uE133 Stragan", chores: "\uE178 Prace", job: "\uE103 Zlecenie", bless: "\uE10E Błogosławieństwo", stash: "\uE117 Skrytka", search: "\uE105 Szukaj", grove: "\uE12B Zioła" };
+  const lbl = (k) => { try { if (typeof I18N !== "undefined" && I18N.lang && I18N.lang() === "pl") return LABEL_PL[k] || LABEL[k]; } catch (e) { /* English */ } return LABEL[k]; };
+  const tag = (n) => { const o = offers(n); return o.length ? ` · ${[...new Set(o.map((x) => lbl(x.split(":")[0])))].join(", ")}` : ""; };
 
   // ------------------------------------------------------------------ state
   function st(s) { s.pstuff = s.pstuff || {}; return s.pstuff; }
