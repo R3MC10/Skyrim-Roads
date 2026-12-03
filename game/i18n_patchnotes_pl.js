@@ -7,6 +7,8 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b449-blackmap": ["Mapa wróciła",
+      "Naprawione: zakładka Świat mogła się otworzyć z pustą czarną mapą, bez obrazka bohatera, imienia i złota na górze i bez widoku drogi w podróży. Wystarczył jeden drobny błąd gdzieś w grze, żeby to wszystko stanęło. Teraz mapa, górny pasek i widok drogi zawsze się pokazują, a błąd trafia do dziennika zgłoszeń błędów."],
     "b447-spellsmod": ["Dużo większa księga zaklęć: kombinacje, obrzędy i badania nad zaklęciami",
       "40 nowych zaklęć we wszystkich sześciu szkołach, od nowicjusza do mistrza: łącznie ponad 170. Znajdziesz je u nadwornych czarodziejów, w Kolegium i w łupach.",
       "Nowe rodzaje magii: klątwy, po których wróg bije słabiej, zaklęcia kruszące jego obronę, pieśni wojenne, po których ty i przyjaciele bijecie mocniej, i wysysanie, które leczy, gdy rani.",
