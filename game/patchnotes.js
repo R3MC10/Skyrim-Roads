@@ -10,7 +10,7 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
-    { id: "b453-huntmod", build: 453, date: "4 Dec 2026", title: "Hunting: tracks, skinning, pelts and trophies", items: [
+    { id: "b454-huntmod", build: 454, date: "4 Dec 2026", title: "Hunting: tracks, skinning, pelts and trophies", items: [
       "Tracks: out in the wilds, fresh tracks turn up near you and show on your map as prints. The Area tab says what made them and where they lead: tap Follow and walk the trail to the animal. Deer and other game can be stalked and shot, wolves, bears and sabre cats fight. No tracks yet? Tap Look.",
       "Now and then the tracks are pale: a white wolf or a white stag, mostly in the cold north. Their white pelt is worth a lot.",
       "Skinning gives more now, and it depends on the animal: pelts and hides, meat, bones, fat, sinew, antlers and horns, sometimes a head for your wall. A clean heart shot and a practised hand give prime pelts (worth much more); a messy kill can tear them. You get better with every animal you skin.",
@@ -18,6 +18,15 @@ const PATCHNOTES = (() => {
       "At the forge (Furs & bone): fur hood, coat, mittens and boots, the warmest clothes you can wear, plus fur cloaks, bone arrows and bone meal. Prime pelts tan into twice the leather.",
       "At the cooking pot: Hunter's Pemmican, Goat Crackling and a warming Bone Broth.",
       "New perks: Field Dresser (Archery), Trail Reader (Sneak), Furrier (Mercantile) and Taxidermist (Smithing). Wood Elves skin better, Khajiit read tracks better at night, and Nords keep warmer in furs.",
+    ] },
+    { id: "b453-gearmod", build: 453, date: "4 Dec 2026", title: "Gear of the North: 230 new weapons and armour, 36 new enchantments and the Hall of Finds", items: [
+      "24 new families of armour and weapons, one for every hold, the far regions and the big orders: Wheatguard, Copperclad, Saltwake, Barrowborn, Gloamshell, Tuskbone, Hollowbound, Starwrought and more. Over 200 pieces, from the first roads to the very top, every slot.",
+      "Wear three pieces of one family for its set bonus (the Barrowborn shrug off the dead, Saltwake keeps the frost out, Rimeweave brings magicka back faster...).",
+      "Where to get them: each hold's smith sells its own plain and fine gear. Better families come from foes that fit (outlaws, the barrow dead, the cave folk, the Hollow), from bosses, and from your order if you're a member. Most can also be forged: three new forge groups, and the forge uses up the materials.",
+      "16 named one-of-a-kind pieces with their own stories and special effects, like Harrowsong, Kettlebreaker, Emberwife, the Kingless Crown and the Shepherd's Coat. Rare drops from tough foes and bosses; three can be forged.",
+      "36 new enchantments: Ember Brand, Rime Bite, Rending, Momentum, Hexing, Starfall, Ironhide, Bulwark, Grit, Spell Mirror, Last Breath and more. Break gear down at an enchanter to learn them, then put them on your own.",
+      "The Hall of Finds in the city: put the one-of-a-kind things you find on display in six wings. Fill a wing for gold, a title and sometimes a perk point; fill all six to become the Curator of the North. You can see which of your party has the same piece in their hall.",
+      "Four new perks: Kin-Forge Lore and Setwright (Smithing), Wayrunes and Runekeeper (Enchanting).",
     ] },
     { id: "b452-qaplay", build: 452, date: "4 Dec 2026", title: "First hours smoother", items: [
       "Torvar patches you up at the gate: you leave the escape at full health instead of limping onto the first road.",

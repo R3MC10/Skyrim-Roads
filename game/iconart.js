@@ -15,6 +15,7 @@ const ICONART = (() => {
     moonstone: ["#dcd6f0", "#ffffff", "#9a94b8"],
   };
   function matOf(id) {
+    const own = typeof D !== "undefined" && D.ITEMS[id] && D.ITEMS[id].icCol; if (Array.isArray(own) && own.length === 3) return own;   // gear mod families carry their own colours (gearmod.js)
     for (const k of ["ancient_nord", "dwarven", "elven", "ebony", "glass", "forsworn", "orcish", "chainmail", "steel", "iron", "hide", "leather", "guild", "wuuthrad", "silver", "gold"]) if (id.includes(k)) return MAT[k];
     if (/crossbow/.test(id)) return MAT.steel;
     return MAT.iron;

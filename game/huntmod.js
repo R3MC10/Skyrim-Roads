@@ -403,7 +403,7 @@ const HUNTMOD = (() => {
   function hang(s, id) {
     const h = st(s);
     if (!TROPHY[id] || !D.ITEMS[id]) return { err: W("That's not a trophy.", "To nie jest trofeum.") };
-    if (!inTown(s) || s.trip) return { err: W("Your trophy wall is at the hunters' lodge.", "Twoja ściana trofeów jest w chacie myśliwych.") };
+    if (!inTown(s) || s.trip) return { err: W("Your trophy wall is at any hunters' lodge or in your house.", "Twoja ściana trofeów jest w każdej chacie myśliwych i w twoim domu.") };
     if (h.wall.includes(id)) return { err: W("You already have one of those on the wall.", "Takie już wisi na ścianie.") };
     if (h.wall.length >= slots(s)) return { err: W("Your wall is full. Take one down first.", "Ściana jest pełna. Najpierw coś zdejmij.") };
     if (!takeN(s, id, 1)) return { err: W("You don't have it with you.", "Nie masz go przy sobie.") };
@@ -413,7 +413,7 @@ const HUNTMOD = (() => {
   function takeDown(s, id) {
     const h = st(s), i = h.wall.indexOf(id);
     if (i < 0) return { err: W("It's not on your wall.", "Tego nie ma na ścianie.") };
-    if (!inTown(s) || s.trip) return { err: W("Your trophy wall is at the hunters' lodge.", "Twoja ściana trofeów jest w chacie myśliwych.") };
+    if (!inTown(s) || s.trip) return { err: W("Your trophy wall is at any hunters' lodge or in your house.", "Twoja ściana trofeów jest w każdej chacie myśliwych i w twoim domu.") };
     h.wall.splice(i, 1); G.give(s, id, 1); bust();
     return { text: `${W("You take it down:", "Zdejmujesz:")} ${nameOf(id)}.` };
   }
@@ -497,13 +497,20 @@ const HUNTMOD = (() => {
       : st(s).done[b.key] ? `<span class="hm-prog">✓</span>` : `<button class="btn sm" data-act="hmact" data-id="take" data-c="${esc(b.key)}">${esc(W("Take", "Weź"))}</button>`;
     return `<div class="item hm-bounty"><div class="t"><b>${esc(bTitle(b))}</b><span>${esc(bText(b))}</span><span> <b class="gold">${b.reward}</b> ${esc(W("gold", "złota"))}${mine && b.town !== s.location ? ` · ${esc(W("from", "z"))} ${esc(b.town)}` : ""}</span></div>${btn}</div>`;
   }
+  /* your trophy wall: at any hunters' lodge, and in your own house (ui.js home section) */
+  function wallHTML(s, esc = esc0) {
+    const h = st(s), wall = h.wall, inPack = Object.keys(TROPHY).filter((id) => count(s, id) > 0 && !wall.includes(id));
+    return `<h3> ${esc(W("Trophy wall", "Ściana trofeów"))} (${wall.length}/${slots(s)})</h3>
+      ${wall.map((id) => `<div class="item hm-trophy"><div class="t"><b>${esc(nameOf(id))}</b><span>${esc(W(TROPHY[id][4], TROPHY[id][5]))}</span></div><button class="btn sm" data-act="hmact" data-id="down" data-c="${id}">${esc(W("Take down", "Zdejmij"))}</button></div>`).join("")}
+      ${inPack.map((id) => `<div class="item hm-trophy"><div class="t">${esc(nameOf(id))}<span>${esc(W(TROPHY[id][4], TROPHY[id][5]))}</span></div><button class="btn sm pri" data-act="hmact" data-id="hang" data-c="${id}" ${wall.length >= slots(s) ? "disabled" : ""}>${esc(W("Hang it", "Powieś"))}</button></div>`).join("")}
+      ${!wall.length && !inPack.length ? `<p class="sub">${esc(W("Heads, antlers, horns and tails you bring back from a hunt go here.", "Tu trafiają łby, poroża, rogi i ogony przyniesione z polowania."))}</p>` : ""}`;
+  }
   /* the town section: bounty board, pelt buyer, trophy wall */
   function townHTML(s, esc = esc0) {
     const h = st(s), l = s.location, mine = h.bnt, offer = offers(s, l).filter((o) => !mine.some((b) => b.key === o.key));
     const url = (typeof ARTFALL !== "undefined" && ARTFALL.url("hm-lodge")) || "road-hunters.webp";   // the hunters on the road (real painting); ARTFALL picks it once loaded
     const pelts = sellable(s, SELL_PELT), parts = sellable(s, SELL_PART);
     const sum = (m) => Object.entries(m).reduce((a, [id, q]) => a + q * lodgePrice(s, id), 0), cnt = (m) => Object.values(m).reduce((a, q) => a + q, 0);
-    const wall = h.wall, inPack = Object.keys(TROPHY).filter((id) => count(s, id) > 0 && !wall.includes(id));
     const note = W("Hunters swap stories here. Take a bounty off the board, sell your pelts for a fair price, and hang your best trophies on your wall: each one gives a small bonus.",
       "Tu myśliwi wymieniają się opowieściami. Weź zlecenie z tablicy, sprzedaj futra po uczciwej cenie i powieś najlepsze trofea na swojej ścianie: każde daje mały bonus.");
     const body = `${url ? `<div class="hm-banner"><img src="${url}" alt=""></div>` : ""}
@@ -512,10 +519,7 @@ const HUNTMOD = (() => {
       <h3> ${esc(W("Sell to the hunters", "Sprzedaj myśliwym"))}</h3>
       <div class="item"><div class="t">${esc(W("Pelts and hides", "Futra i skóry"))}<span>${cnt(pelts)} · ${sum(pelts)} ${esc(W("gold", "złota"))}</span></div><button class="btn sm" data-act="hmact" data-id="sellp" ${cnt(pelts) ? "" : "disabled"}>${esc(W("Sell all", "Sprzedaj"))}</button></div>
       <div class="item"><div class="t">${esc(W("Bones, fat and sinew", "Kości, tłuszcz i ścięgna"))}<span>${cnt(parts)} · ${sum(parts)} ${esc(W("gold", "złota"))}</span></div><button class="btn sm" data-act="hmact" data-id="sellb" ${cnt(parts) ? "" : "disabled"}>${esc(W("Sell all", "Sprzedaj"))}</button></div>
-      <h3> ${esc(W("Trophy wall", "Ściana trofeów"))} (${wall.length}/${slots(s)})</h3>
-      ${wall.map((id) => `<div class="item hm-trophy"><div class="t"><b>${esc(nameOf(id))}</b><span>${esc(W(TROPHY[id][4], TROPHY[id][5]))}</span></div><button class="btn sm" data-act="hmact" data-id="down" data-c="${id}">${esc(W("Take down", "Zdejmij"))}</button></div>`).join("")}
-      ${inPack.map((id) => `<div class="item hm-trophy"><div class="t">${esc(nameOf(id))}<span>${esc(W(TROPHY[id][4], TROPHY[id][5]))}</span></div><button class="btn sm pri" data-act="hmact" data-id="hang" data-c="${id}" ${wall.length >= slots(s) ? "disabled" : ""}>${esc(W("Hang it", "Powieś"))}</button></div>`).join("")}
-      ${!wall.length && !inPack.length ? `<p class="sub">${esc(W("Heads, antlers, horns and tails you bring back from a hunt go here.", "Tu trafiają łby, poroża, rogi i ogony przyniesione z polowania."))}</p>` : ""}
+      ${wallHTML(s, esc)}
       <p class="sub">${esc(W("Your skinning", "Twoje skórowanie"))}: <b>${skinScore(s)}</b>${RACE_LINE[s.race] ? ` · ${esc(W(...RACE_LINE[s.race]))}` : ""}</p>`;
     return { note, body };
   }
@@ -577,6 +581,6 @@ const HUNTMOD = (() => {
   init();
   return { CARCASS, PRIME, TROPHY, FUR, PRINT, PAIRS, GAP, LIFE, LOOK_GAP, MAX_B, W, st, carcassOf, owns, skinScore, gradeChances, grade, byproducts, onSkin, fightCarcass,
     pickAnimal, trailEnd, spawn, trail, tick, look, follow, mark, found, offers, progress, take, handIn, drop, expire, lodgePrice, sellAll, slots, hang, takeDown, pfx,
-    wildHTML, townHTML, sections, names, act, mount, drawMap, primeOf, canTrack };
+    wildHTML, townHTML, wallHTML, sections, names, act, mount, drawMap, primeOf, canTrack };
 })();
 if (typeof module !== "undefined") module.exports = HUNTMOD;

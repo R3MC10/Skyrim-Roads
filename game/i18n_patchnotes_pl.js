@@ -7,7 +7,7 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
-    "b453-huntmod": ["Polowanie: tropy, skórowanie, futra i trofea",
+    "b454-huntmod": ["Polowanie: tropy, skórowanie, futra i trofea",
       "Tropy: w dziczy koło ciebie pojawiają się świeże tropy, a na mapie widać ślady. Zakładka Okolica mówi, co je zostawiło i dokąd prowadzą: stuknij Idź tropem i dojdź do zwierzęcia. Jelenie i inną zwierzynę możesz podejść i ustrzelić, z wilkami, niedźwiedziami i tygrysami szablozębnymi walczysz. Brak tropów? Stuknij Szukaj.",
       "Czasem tropy są blade: biały wilk albo biały jeleń, głównie na zimnej północy. Ich biała skóra jest dużo warta.",
       "Skórowanie daje teraz więcej i zależy od zwierzęcia: futra i skóry, mięso, kości, tłuszcz, ścięgna, poroża i rogi, czasem łeb na ścianę. Czysty strzał w serce i wprawna ręka dają wyborne skóry (warte dużo więcej), a niechlujne zabicie potrafi je podrzeć. Z każdym oskórowanym zwierzęciem idzie ci lepiej.",
@@ -15,6 +15,14 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
       "W kuźni (Futra i kości): futrzany kaptur, kożuch, rękawice i buty, najcieplejsze ubrania, jakie możesz nosić, a do tego futrzane płaszcze, kościane strzały i mączka kostna. Wyborne skóry dają dwa razy więcej wyprawionej skóry.",
       "Przy kociołku: Pemikan myśliwego, Skwarki z koziny i rozgrzewający Rosół na kościach.",
       "Nowe atuty: Patroszenie w polu (Łucznictwo), Czytacz tropów (Skradanie), Kuśnierz (Handel) i Wypychacz trofeów (Kowalstwo). Leśne elfy lepiej skórują, Khajiici nocą lepiej czytają tropy, a Nordom jest cieplej w futrach."],
+    "b453-gearmod": ["Sprzęt Północy: 230 nowych broni i zbroi, 36 nowych zaklęć i Sala Znalezisk",
+      "24 nowe rodziny zbroi i broni, po jednej dla każdej twierdzy, dalekich krain i wielkich zakonów: Straż Łanów, Miedziane Zbroje, Słony Szlak, Kurhanowi Wojowie, Mroczna Skorupa, Kościane Kły, Spętani Pustką, Kuci w Gwiazdach i inne. Ponad 200 rzeczy, od pierwszych dróg po sam szczyt, na każde miejsce.",
+      "Załóż trzy części jednej rodziny, a dostaniesz premię za komplet (Kurhanowi Wojowie lepiej znoszą umarłych, Słony Szlak chroni przed mrozem, Szronowy Splot szybciej oddaje magię...).",
+      "Skąd je wziąć: kowal każdej twierdzy sprzedaje jej zwykły i dobry sprzęt. Lepsze rodziny dają pasujący wrogowie (banici, umarli z kurhanów, lud jaskiń, Pustka), bossowie i twój zakon, jeśli do niego należysz. Większość można też wykuć: trzy nowe grupy w kuźni, a kuźnia zużywa materiały.",
+      "16 jedynych w swoim rodzaju rzeczy z własnymi historiami i specjalnymi efektami, jak Pieśń Brony, Łamacz Kotłów, Żona Żaru, Korona bez Króla i Płaszcz Pasterza. Rzadko wypadają z twardych wrogów i bossów; trzy da się wykuć.",
+      "36 nowych zaklęć: Żarowe Piętno, Szronowe Ukąszenie, Rozdarcie, Rozpęd, Urok, Spadająca Gwiazda, Żelazna Skóra, Bastion, Hart ducha, Lustro zaklęć, Ostatni oddech i inne. Rozbij sprzęt u zaklinacza, by się ich nauczyć, a potem nałóż je na swój.",
+      "Sala Znalezisk w mieście: wystaw jedyne w swoim rodzaju znaleziska w sześciu skrzydłach. Pełne skrzydło daje złoto, tytuł, a czasem punkt atutu; zapełnij wszystkie sześć, by zostać Kustoszem Północy. Widzisz też, kto z drużyny ma tę samą rzecz w swojej sali.",
+      "Cztery nowe atuty: Wiedza Rodowej Kuźni i Mistrz Kompletów (Kowalstwo), Runy Szlaku i Strażnik Run (Zaklinanie)."],
     "b452-qaplay": ["Płynniejsze pierwsze godziny",
       "Torvar opatruje cię przy bramie: kończysz ucieczkę z pełnym zdrowiem, a nie kulejąc na pierwszą drogę.",
       "Krev, pierwszy herszt bandytów, znów jest uczciwym pierwszym bossem: bez dodatkowych faz i pomocników w środku walki.",
