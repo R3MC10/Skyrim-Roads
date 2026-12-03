@@ -99,6 +99,7 @@ const MENUHUB = (() => {
     ["guide", "game", "Guide", "How to play, step by step", "guide", "guide help how to play tutorial faq", "poradnik pomoc jak grac samouczek", { call: "guide" }],
     ["notes", "game", "Patch notes", "What's new in each update", "notes", "patch notes updates new changes", "nowosci aktualizacje zmiany", { call: "notes" }],
     ["bug", "game", "Report a problem", "Tell us what went wrong", "bug", "bug report problem error broken", "blad zglos problem", { call: "bug" }],
+    ["diag", "game", "Diagnostics", "Build, phone and errors, for a screenshot", "bug", "diagnostics debug info device phone errors black map", "diagnostyka bledy telefon informacje", { call: "diag" }],   // [blackmap2] diag.js
     ["hints", "game", "Show menu hints again", "The short pointers on each menu", "hint", "hints tips pointers help again", "wskazowki podpowiedzi", { call: "hints" }],
     ["title", "game", "Save & main menu", "Saves, then goes to the title screen", "door", "save quit main menu title exit", "zapisz wyjdz menu glowne", { call: "title" }],
   ];
@@ -141,6 +142,7 @@ const MENUHUB = (() => {
     if (f.need && !safe(() => NEED[f.need](), false)) return false;
     if (f.gate && S && typeof MENUS !== "undefined") return safe(() => MENUS.opened(S, f.gate) !== false, true);
     if (id === "bug") return typeof BUGREPORT !== "undefined";
+    if (id === "diag") return typeof DIAG !== "undefined";
     if (id === "notes") return typeof PATCHNOTES !== "undefined";
     if (id === "hints") return typeof MENUHINTS !== "undefined";
     return true;
@@ -187,6 +189,7 @@ const MENUHUB = (() => {
       case "guide": u.guide?.(); return true;
       case "notes": u.notes?.(); return true;
       case "bug": if (typeof BUGREPORT !== "undefined") BUGREPORT.open(); return true;
+      case "diag": if (typeof DIAG !== "undefined") DIAG.open(); return true;
       case "hints": if (typeof MENUHINTS !== "undefined") { MENUHINTS.reset(); open(); } return true;
       case "title": u.toTitle?.(); return true;
     }

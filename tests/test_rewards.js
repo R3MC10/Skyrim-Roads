@@ -121,7 +121,7 @@ const R = REWARDS, N = NOTICES;
   ok(R.nextText(s) === "Level 5 brings: Followers and hirelings · a perk point", "the preview names the next unlock");
   ok(R.onUnlock({ s, level: 4, ids: ["smithing"] }) === undefined && R.queued === 1, "unlocks.js's own event at the level-up queues the scene");
   ok(R.onLevel(s, 4) === true && R.queued === 1, "levelup.js then finds the same scene waiting: one moment, no LEVEL UP banner as well");
-  ok(s.rw && s.rw.seen["u:smithing"] === 1, "kept in the save so it never plays twice");
+  ok(s.rwd && s.rwd.seen["u:smithing"] === 1, "kept in the save so it never plays twice");
   const s2 = { level: 5, skills: {} }; R._set(s2);
   ok(R.onLevel(s2, 5) === false, "a level that opens nothing: the normal notice");
   R.onUnlock({ ids: ["alchemy"] });
@@ -140,6 +140,16 @@ const R = REWARDS, N = NOTICES;
   ok(R.queued === before, "a veteran's follower, horse, words, dragons and clan don't pop up");
   s.dragons = 10; R.watch(s);
   ok(R.queued === before + 1, "but reaching ten dragons does");
+}
+// an old save (before b450) kept this record in s.rw, which rumours.js also uses: it moves to s.rwd once and rumours get rw back
+{
+  const s = { level: 9, skills: {}, words: ["fus"], spells: ["flames", "healing"], dragons: 1, rw: { seen: { "h:1": 1, "d:1": 1 }, fol: ["lydia"], horse: 1, words: 1, spells: 2, dragons: 1, clan: "", list: [{ id: "r1" }], fame: { Whiterun: 5 }, duds: 2 } };
+  R._set(s); const before = R.queued; R.watch(s);
+  ok(s.rwd && s.rwd.seen["h:1"] === 1 && s.rwd.fol[0] === "lydia" && s.rwd.horse === 1, "the old record moves to s.rwd");
+  ok(R.queued === before, "nothing replays after the move");
+  ok(s.rw.seen === 0 && s.rw.list.length === 1 && s.rw.fame.Whiterun === 5 && s.rw.duds === 2 && !("fol" in s.rw) && !("words" in s.rw), "rumours keep their leads and get a number back in rw.seen");
+  const s2 = { level: 3, skills: {}, rw: { seen: 4, list: [], fame: {} } }; R._set(s2); R.watch(s2);
+  ok(s2.rw.seen === 4 && s2.rwd && typeof s2.rwd.seen === "object", "a rumours-only rw is left alone");
 }
 console.log("rewards ok (" + n + " checks)");
 `, c);

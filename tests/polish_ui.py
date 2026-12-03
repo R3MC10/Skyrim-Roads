@@ -17,8 +17,8 @@ async def main():
             await pg.evaluate(f"()=>{{ POLISH.texture(); }}")
             for t in ["world", "hero", "follower", "town", "log"]:
                 await pg.evaluate(clear)
-                await pg.click("[data-tab=hero]" if t == "follower" else f"[data-tab={t}]")
-                if t == "follower": await pg.wait_for_timeout(250); await pg.click("[data-act=tabgo][data-id=follower]")   # Character -> Follower (the Tactics page is gone)
+                if t == "follower": await pg.evaluate("window.__ui.go('follower')")   # the Follower page (its Character link only shows with a follower)
+                else: await pg.click(f"[data-tab={t}]")
                 await pg.wait_for_timeout(450)
                 await pg.screenshot(path=_SHOTS + f"pol_{style}_{t}.png")
             await pg.evaluate("window.scrollTo(0,0)")

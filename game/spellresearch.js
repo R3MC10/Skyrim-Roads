@@ -127,6 +127,7 @@ const SPELLRESEARCH = (() => {
   const esc = (x) => String(x ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const chip = (k, id, label, on) => `<button class="sb-tier ${on ? "on" : ""}" data-act="srch" data-k="${k}" data-id="${esc(id)}">${esc(label)}</button>`;
   function html(s) {
+    if (typeof FEATLOCK !== "undefined" && FEATLOCK.gate && !FEATLOCK.gate(s, "spl_research")) return "";   // [pacing] opens once you join the College (pacing.js)
     const t = G.now(), done = check(s, t), out = [];
     out.push(`<h3 style="margin-top:14px">Spell research</h3><p class="sub">Pick a school, an effect and a shape. The scholars need gold, reagents and time; your skill sets how strong it gets.</p>`);
     if (done) out.push(`<p class="sub sr-done">${esc(done)}</p>`);

@@ -582,5 +582,7 @@ const EVENTART = (() => {
     return ART.html(W, 110, (g, H, w, h) => { STORY[k](g, H, w, h, { town }); frame(g, w, h); }, { key: `raid|${k}|${town}`, cls: "scene evt", alt: "" });
   }
   const kit = { P, rnd, poly, rect, line, glow, fire, smoke, shadow, person, sleeper, tree, godSign, dragon, ZOOM };   // for encart.js
-  return { road, story, raid, storyKind, ROAD, STORY, GROUND, PAINTED, W, H: H0, kit };
+  /* another module's road event borrows a picture we already have (roadtales.js) */
+  const alias = (id, k) => { if (id && k && !ROAD[id]) ROAD_ALIAS[id] = k; };
+  return { road, story, raid, storyKind, ROAD, STORY, GROUND, PAINTED, W, H: H0, kit, alias };
 })();

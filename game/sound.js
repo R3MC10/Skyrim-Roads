@@ -703,7 +703,8 @@ const SOUND = (() => {
     if (wild && w.leafy && !w.wet) add(w.tod === "night" ? (w.coldLand ? "" : "forest-night") : "forest-day", 0.8);
     if (wild && w.ground === "marsh" && !w.coldLand && !w.wet) add("marsh", 0.8);
     if (wild && w.camp) add("campfire", 0.9);
-    if (town) add("town", w.tod === "night" ? 0.4 : 1);
+    if (town) add("town", w.crowd != null ? Math.max(0.05, w.crowd) : w.tod === "night" ? 0.4 : 1);   // [world mod] towndistricts.js: busier by day, by district
+    if (town && w.tavern > 0) add("tavern", w.tavern);   // the inn heard from the street in the evening
     if (w.scene === "inn") { add("tavern", 1); add("hearth", 0.6); }
     if (w.scene === "forge") add("forge", 1);
     if (w.scene === "dungeon") { add(w.realm ? "realm" : "cave", 1); if (w.water && !w.realm) add("waterfall", 0.4); }
@@ -814,7 +815,7 @@ const SOUND = (() => {
     setBedP("rain", out && (w.weather === "rain" || w.weather === "storm") ? (w.weather === "storm" ? 1.4 : 1) : 0);
     setBedP("water", out && w.water ? (w.scene === "town" ? 0.5 : 1) : 0, { sea: w.sea }, w.sea ? "+sea" : "");
     for (const id of Object.keys(beds)) if (beds[id].name === "water" && id !== "water" + (w.sea ? "+sea" : "")) setBedP("water", 0, null, id.slice(5));
-    setBedP("crowd", w.scene === "town" ? (w.tod === "night" ? 0.35 : 1) : w.scene === "inn" ? 0.5 : w.scene === "forge" ? 0.15 : 0, { inn: w.scene === "inn" }, w.scene === "inn" ? "+inn" : "");
+    setBedP("crowd", w.scene === "town" ? (w.crowd != null ? Math.max(0.05, w.crowd) : w.tod === "night" ? 0.35 : 1) : w.scene === "inn" ? 0.5 : w.scene === "forge" ? 0.15 : 0, { inn: w.scene === "inn" }, w.scene === "inn" ? "+inn" : "");
     for (const id of Object.keys(beds)) if (beds[id].name === "crowd" && id !== "crowd" + (w.scene === "inn" ? "+inn" : "")) setBedP("crowd", 0, null, id.slice(5));
     setBedP("hearth", w.scene === "inn" ? 1 : w.scene === "forge" ? 0.8 : 0);
     setBedP("cave", w.scene === "dungeon" ? 1 : 0, { dwemer: w.dwemer }, w.dwemer ? "+dw" : "");

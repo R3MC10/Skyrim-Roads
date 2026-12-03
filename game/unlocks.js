@@ -8,6 +8,9 @@
      UNLOCKS.justOpened(S)      → ids that opened at the hero's current level (for the level-up moment)
      UNLOCKS.on(fn)             → fn({ s, level, ids, items }) when a level-up opens something; returns an "off" function.
                                   In the browser there is also a window "unlocks" event with the same detail.
+     UNLOCKS.add(row)           → add a LEVEL unlock (same shape as a TABLE row: id, level, name, teaser, sections, acts,
+                                  subs, hide, enc, used(s)). It gets the big "Level N: … unlocked" scene. Story/discovery
+                                  gates of new systems use FEATLOCK.add / FEATLOCK.gate instead (featlock.js, PACING.md).
    Helpers used by the wiring:
      UNLOCKS.TABLE, UNLOCKS.get(id), UNLOCKS.level(id), UNLOCKS.name(id)
      UNLOCKS.migrate(S)         → called by G.migrate: veterans keep anything they already used (S.unlocks)
@@ -103,6 +106,18 @@ const UNLOCKS = (() => {
     for (const x of f.sections || []) SECTION[x] = f.id;
     for (const x of f.subs || []) SUB[x] = f.id;
     for (const x of f.enc || []) ENCOUNTER[x] = f.id;
+  }
+  /* a new level unlock from another file (call at load; an id that exists is left alone) */
+  function add(row) {
+    if (!row || typeof row.id !== "string" || BY[row.id] || !(row.level >= 1)) return false;
+    const f = { name: row.id, teaser: "", used: () => false, ...row };
+    TABLE.push(f); BY[f.id] = f;
+    for (const a of f.acts || []) ACT[a] = f.id;
+    for (const x of f.sections || []) SECTION[x] = f.id;
+    for (const x of f.subs || []) SUB[x] = f.id;
+    for (const x of f.enc || []) ENCOUNTER[x] = f.id;
+    if (styled && DOM) { const st = document.getElementById("unlocks-css"); if (st) st.textContent = css(); }
+    return true;
   }
   function ownsHomestead(s) { try { return typeof HOMESTEAD !== "undefined" ? HOMESTEAD.owned(s).length > 0 : has(s.homestead && s.homestead.plots); } catch { return false; } }
   /* the hardest dungeon tier this hero has cleared (old saves: proof they already go to hard dungeons) */
@@ -234,6 +249,6 @@ const UNLOCKS = (() => {
   // level-ups (levelup.js) open things: sync right away so the event fires once, at the level-up
   try { if (typeof LEVELUP !== "undefined" && LEVELUP.on) LEVELUP.on("level", (d) => { if (d && d.s) sync(d.s); }); } catch { /* node without levelup.js */ }
 
-  return { TABLE, get, level, name, open, next, justOpened, on, migrate, sync, section, sections, sectionFeature, act, tab, tabNow, openNow, dungeon, encounter, featureOfAct,
+  return { TABLE, add, get, level, name, open, next, justOpened, on, migrate, sync, section, sections, sectionFeature, act, tab, tabNow, openNow, dungeon, encounter, featureOfAct,
     lockedFor, note, lockedLine, dungeonLine, cardBits, skipTip, skipFirstTrip, newHero, bestLevel, applyBody, css, questLeads };
 })();

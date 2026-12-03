@@ -230,6 +230,7 @@ const ONBOARD = (() => {
   function hintTick(s) {
     if (!DOM) return;
     if (st(s).seen.tbfight || !tipsOn()) { drawHints([]); return; }   // [perf] every hint learnt (or tips off): nothing to watch
+    if (document.querySelector(".tbtime")) { drawHints([]); return; }   // a timing ring is up (minigame.js): no tip on top of it, it would eat the tap
     const f = hintState();
     let ch = false;
     if (f.open && f.mine && f.acts > 0 && document.querySelector('#fhints [data-h="attack"]')) ch = useHint(s, "attack") || ch;   // a move made: Attack is learnt

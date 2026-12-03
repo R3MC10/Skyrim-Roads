@@ -72,7 +72,7 @@ var FIGHTLOG_PL = (() => {
     [/^caught on your shield (\d+)%$/, (m) => `na tarczy ${m[1]}%`], [/^you're poisoned$/, () => "zatrucie"], [/^you're bleeding$/, () => "krwawisz"],
     [/^you're burning$/, () => "płoniesz"], [/^−(\d+) chilled\/weak$/, (m) => `−${m[1]} wychłodzenie/słabość`], [/^still rattled$/, () => "wciąż w szoku"],
     [/^warded$/, () => "osłonięty"], [/^it reels but stays up$/, () => "chwieje się, ale stoi"], [/^it reels, but stands$/, () => "chwieje się, ale stoi"],
-    [/^you stay on your feet$/, () => "ustałeś na nogach"], [/^perfect timing!$/, () => "idealne wyczucie!"], [/^power attack$/, () => "potężny atak"],
+    [/^you stay on your feet$/, () => "ustałeś na nogach"], [/^perfect timing!$/, () => "idealne wyczucie!"], [/^mistimed$/, () => "nie w porę"], [/^perfect!$/, () => "idealnie!"], [/^shaky$/, () => "niepewnie"], [/^power attack$/, () => "potężny atak"],
     [/^sneak attack$/, () => "atak z ukrycia"], [/^dual cast$/, () => "podwójny czar"], [/^dual$/, () => "podwójnie"], [/^absorbed into magicka$/, () => "wchłonięte w magię"],
     [/^−(\d+) stamina$/, (m) => `−${m[1]} wytrzymałości`], [/^−(\d+) magicka$/, (m) => `−${m[1]} magii`], [/^−(\d+) stamina, winded$/, (m) => `−${m[1]} wytrzymałości, zadyszka`],
     [/^you're knocked back: winded, −(\d+) stamina$/, (m) => `odrzuca cię: zadyszka, −${m[1]} wytrzymałości`],
@@ -113,6 +113,7 @@ var FIGHTLOG_PL = (() => {
     if ((m = x.match(/^hits (\d+)(.*)$/))) return dmg(m[1]) + tail(m[2]);
     if ((m = x.match(/^hits (.+?) (\d+)(.*)$/))) return `${N(m[1])}: ${dmg(m[2])}` + tail(m[3]);
     if ((m = x.match(/^misses(.*)$/))) return "pudło" + tail(m[1]);
+    if ((m = x.match(/^attacks, but you dodge(.*)$/))) { const tl = tail(m[1]); return tl == null ? null : "atakuje, ale robisz unik" + tl; }   // [qa3] the combat mod's dodge roll
     if ((m = x.match(/^([+−-]?\d+)(\s*\(.*|\s*\+flank.*)?$/))) { const tl = tail(m[2] || ""); return tl == null ? null : m[1] + tl; }
     if ((m = x.match(/^goes for (.+?)(\s*\(.*)?$/))) return `rzuca się na: ${N(m[1])}` + tail(m[2] || "");
     return body(x);
@@ -383,7 +384,7 @@ var FIGHTLOG_PL = (() => {
       return res;
     } finally { busy--; }
   }
-  return { tr, body, tail, paren, N, W, AI, PAREN, S };
+  return { tr, body, tail, paren, rt, N, W, AI, PAREN, S };
 })();
 I18N_EXTRA.pat.unshift([/^[\s\S]{3,600}$/, (m) => FIGHTLOG_PL.tr(m[0])]);   // first: it only answers when the whole line comes out Polish
 
@@ -425,7 +426,7 @@ I18N_EXTRA.words = I18N_EXTRA.words || {};
   ", knocks their weapon aside": ", wytrąca broń", ", knocks them down": ", przewraca", ", and breaks": " i pęka", ", staggers it": ", ogłusza go",
   "and −stamina": "i −wytrzymałość", "hits 25% harder for 2 turns": "bije o 25% mocniej przez 2 tury", "hits 25% harder for 3 turns": "bije o 25% mocniej przez 3 tury",
   "lands next turn": "trafi w następnej turze",
-  "(absorbed into magicka)": "(wchłonięte w magię)", "(dual cast)": "(podwójny czar)", "(it reels but stays up)": "(chwieje się, ale stoi)", "(perfect timing!)": "(idealne wyczucie!)",
+  "(absorbed into magicka)": "(wchłonięte w magię)", "(dual cast)": "(podwójny czar)", "(it reels but stays up)": "(chwieje się, ale stoi)", "(perfect timing!)": "(idealne wyczucie!)", "(mistimed)": "(nie w porę)", "(perfect!)": "(idealnie!)", "(shaky)": "(niepewnie)",
   "(power attack)": "(potężny atak)", "(sneak attack)": "(atak z ukrycia)", "(some may go at your teammates)": "(część może trafić twoich kompanów)", "(still rattled)": "(wciąż w szoku)",
   "(the last one)": "(ostatni)", "(the wind-up is lost)": "(zamach przepada)", "(you stay on your feet)": "(ustałeś na nogach)", "(you're burning)": "(płoniesz)",
   "(your gear decides)": "(decyduje twój ekwipunek)",

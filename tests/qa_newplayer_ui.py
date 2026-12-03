@@ -45,7 +45,7 @@ async def settle(pg, tag, errs, rounds=25):
 async def intro(pg, tag):
     await pg.click(".press"); await pg.click(".mi[data-t=new]")
     await pg.wait_for_selector("#ixcold", timeout=10000)
-    await pg.click("#ixcold .ixc-skip"); await pg.wait_for_timeout(900)
+    await pg.click("#ixcold .ixc-skip, #ixcold .sc-skip"); await pg.wait_for_timeout(900)
     await pg.wait_for_function("!!document.querySelector('#nm') && !document.querySelector('#ixcold')", timeout=15000)
     await pg.fill("#nm", "Asta"); await pg.click("#begin"); await pg.wait_for_timeout(1600)
     for step in range(60):

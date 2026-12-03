@@ -42,7 +42,7 @@ async def main():
                     check(tiles >= 12, f"{tag}: Area opens on a board of places ({tiles} tiles)")
                     check(not await pg.query_selector("#side [data-act=buy]"), f"{tag}: no shop stock until you open a shop")
                     gs = await pg.evaluate("[...document.querySelectorAll('#side .au-g')].map(e=>e.dataset.g)")
-                    check(gs[:2] == ["inn", "market"] and "services" in gs and "work" in gs and "home" in gs, f"{tag}: groups Inn, Market, Services, Work, Home ({gs})")
+                    check([g for g in gs if g != "districts"][:2] == ["inn", "market"] and "services" in gs and "work" in gs and "home" in gs, f"{tag}: groups Inn, (Districts,) Market, Services, Work, Home ({gs})")
                     if lang == "pl":
                         hd = await pg.evaluate("document.querySelector('#side .au-g .au-gh')?.textContent")
                         check(hd == "Karczma", f"{tag}: group names in Polish ({hd})")

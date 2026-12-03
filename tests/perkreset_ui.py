@@ -24,7 +24,7 @@ async def main():
             await ctx.add_init_script("try{const p=JSON.parse(localStorage.getItem('rotn_prefs')||'{}');p.lang='en';p.locIntro='off';localStorage.setItem('rotn_prefs',JSON.stringify(p));}catch(e){}")
             pg = await ctx.new_page(); errs = []
             pg.on("pageerror", lambda e: errs.append(str(e)))
-            await pg.goto(f"http://localhost:{PORT}/index.html?net=bc&notut&p=prs{tag}"); await pg.wait_for_timeout(1500)
+            await pg.goto(f"http://localhost:{PORT}/index.html?net=bc&notut&locscene&p=prs{tag}"); await pg.wait_for_timeout(1500)
             await pg.click(".press"); await pg.click(".mi[data-t=new]"); await pg.fill("#nm", "Sigrid"); await pg.click("#begin"); await pg.wait_for_timeout(1500)
             async def clear(): await pg.evaluate("document.querySelectorAll('#modal').forEach(m=>m.remove())")
             async def tab(t):
@@ -36,7 +36,9 @@ async def main():
             await pg.evaluate("""()=>{const S=window.__dbg.save(); S.level=8; S.pendingLevels=1; G.levelUp(S,'health'); S.gold=2000;
               for (const k in S.skills) S.skills[k].lvl=60; let n=0; for (const id of Object.keys(PERKS.BY_ID)) { if (n<3 && !PERKS.canTake(S,id)) { PERKS.take(S,id); n++; } } }""")
             spent = await pg.evaluate("PERKRESET.perkCount(__dbg.save())")
-            check(spent == 3, f"{tag}: set-up: 3 perks taken ({spent})")
+            gift = await pg.evaluate("__dbg.save().perkGift||0")   # the origin's free starting perk (chargen_origins.js) comes back too
+            want = 3 + gift; WP = f"{want} perk points"
+            check(spent == want, f"{tag}: set-up: 3 perks taken (+{gift} starting perk) ({spent})")
 
             # ---- the shrine
             await goto("Shrine of Talos")
@@ -48,20 +50,20 @@ async def main():
             if await row.count():
                 await row.scroll_into_view_if_needed()
                 txt = await row.inner_text()
-                check("Free" in txt and "3 perk points" in txt, f"{tag}: the row says it's free and what comes back ({txt[:90]!r})")
+                check("Free" in txt and WP in txt, f"{tag}: the row says it's free and what comes back ({txt[:90]!r})")
                 await pg.screenshot(path=f"{OUT}/perkreset_shrine_{tag}.png")
                 await pg.evaluate("(()=>{const r=[...document.querySelectorAll('.prs-row')].find(e=>e.offsetParent); r&&r.querySelector('[data-act=perkreset]').click()})()"); await pg.wait_for_timeout(400)
                 dlg = await pg.evaluate("document.querySelector('#modal .sheet')?.innerText||''")
                 check("reset perks" in dlg.lower() and "Free (your first reset)" in dlg, f"{tag}: the window shows the price (free)")
-                check("3 perk points" in dlg and "1 level-up choice" in dlg, f"{tag}: the window shows what you get back")
+                check(WP in dlg and "1 level-up choice" in dlg, f"{tag}: the window shows what you get back")
                 check("Next reset: 300 gold" in dlg, f"{tag}: the window shows the next price (300 at level 8)")
                 check(await pg.evaluate(OVER) == [], f"{tag}: nothing in the window sticks out {await pg.evaluate(OVER)}")
                 await pg.screenshot(path=f"{OUT}/perkreset_dialog_free_{tag}.png")
                 await pg.evaluate("document.querySelector('#modal [data-act=perkreset][data-id=go]').click()"); await pg.wait_for_timeout(500)
                 st = await pg.evaluate("(()=>{const S=__dbg.save(); return {g:S.gold, p:PERKS.pointsLeft(S), n:PERKRESET.perkCount(S), l:S.pendingLevels, free:S.perkReset.freeUsed}})()")
-                check(st["g"] == 2000 and st["n"] == 0 and st["p"] == 7 and st["l"] == 1 and st["free"], f"{tag}: free reset done, every point back ({st})")
+                check(st["g"] == 2000 and st["n"] == 0 and st["p"] == 7 + gift and st["l"] == 1 and st["free"], f"{tag}: free reset done, every point back ({st})")
                 done = await pg.evaluate("document.querySelector('#modal .sheet')?.innerText||''")
-                check("perks reset" in done.lower() and "3 perk points" in done, f"{tag}: a result window follows")
+                check("perks reset" in done.lower() and WP in done, f"{tag}: a result window follows")
                 await pg.screenshot(path=f"{OUT}/perkreset_done_{tag}.png")
                 await pg.evaluate("document.querySelector('#modal [data-act=perkreset][data-id=perks]').click()"); await pg.wait_for_timeout(500)
                 check(not await pg.query_selector("#modal"), f"{tag}: Open perks closes the window")

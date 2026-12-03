@@ -39,6 +39,7 @@ async def run(b, w, h):
     url = f"http://localhost:{PORT}/index.html?net=bc&notut&p=hs{tag}"
     await pg.goto(url); await pg.wait_for_timeout(1500)
     await pg.click(".press"); await pg.click(".mi[data-t=new]"); await pg.fill("#nm", "Sigrid"); await pg.click("#begin"); await pg.wait_for_timeout(1200)
+    await pg.evaluate("()=>{ const S=window.__dbg.save(); if (typeof UNLOCKS!=='undefined') { S.unlocks=S.unlocks||{}; for (const f of UNLOCKS.TABLE) S.unlocks[f.id]=1; } }")   # a level-1 hero: open every feature (unlocks.js levels)
     kinds = await pg.evaluate(SETUP); await pg.evaluate(CLEAR)
     async def tap(sel):
         try: await pg.click(sel, timeout=4000); await pg.wait_for_timeout(250); return True
@@ -65,9 +66,10 @@ async def run(b, w, h):
     cat = await pg.evaluate("[...document.querySelectorAll('#side .hs-list .sky-row')].length")
     ok(cat >= 1 and await pg.evaluate("document.querySelector('#side .hs-cats .sky-cat.on')?.dataset.id") == "potions", f"{tag}: Potions filter ({cat} rows)")
     await tap("#side .hs-cats [data-id=all]")
-    await tap("#side .hs-sort [data-id=weight]")
-    ws = await pg.evaluate("[...document.querySelectorAll('#side .hs-list .sky-row')].map(r=>+r.querySelectorAll(':scope>.num')[1].innerText)")
-    ok(len(ws) > 3 and ws == sorted(ws, reverse=True), f"{tag}: sorted by weight, heaviest first")
+    if not await tap("#side .hs-sort [data-id=weight]"): await pg.evaluate("document.querySelector('#side .hs-sort [data-id=weight]')?.click()"); await pg.wait_for_timeout(250)   # the chip can sit off the scrolled strip
+    # the rows in the order shown, read from the stash model by their keys (a row's number cells vary: stat, weight, value)
+    ws = await pg.evaluate("(()=>{ const S=__dbg.save(), by=Object.fromEntries(HSTASH.rows(S, HSTASH.ui.side, 'all').map(x=>[String(x.key), x.weight])); return [...document.querySelectorAll('#side .hs-list .sky-row')].map(r=>by[r.dataset.id]); })()")
+    ok(len(ws) > 3 and ws == sorted(ws, reverse=True), f"{tag}: sorted by weight, heaviest first {ws[:8]} " + await pg.evaluate("JSON.stringify(HSTASH.ui)"))
     await tap("#side .hs-sort [data-id=name]")
     # ---- move potions: Store 1, an amount, all; then Take back
     inv0, ch0 = await pg.evaluate(COUNT, "potion_health"); tot = inv0 + ch0

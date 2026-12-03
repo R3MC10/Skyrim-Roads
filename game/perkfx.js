@@ -195,6 +195,11 @@ const PFX = (() => {
     [ "Mercantile", "hm_furrier", "Furrier", 1, [20], ["haggling"], "The hunters' lodge pays you 20% more for pelts, bones, fat and sinew, and its bounties pay 15% more. [OURS]", [["hmprice", 0.2, {}], ["hmbounty", 0.15, {}]]],
     [ "Smithing", "qol_strapwright", "Strapwright", 1, [25], ["steel_smithing"], "The belt pouch and bandolier you wear hold half again as much, and so do the ones in your follower's backpack. [OURS]", [["pouchx", 0.5, {}]]],   // the QoL mod (pouches.js reads pouchx)
     [ "Smithing", "hm_taxidermist", "Taxidermist", 1, [30], ["steel_smithing"], "Your trophy wall holds 2 more trophies, and each trophy's bonus is half again as strong. [OURS]", [["hmwall", 2, {}], ["hmtrophy", 0.5, {}]]],
+    // the jobs mod: bard, merchant and hunter careers (jobsmod.js reads jmwin / jmtips / jmcap / jmrisk / jmspread / jmcon / jmhunt / jmhjob)
+    [ "Speechcraft", "jm_crowd_pleaser", "Crowd Pleaser", 2, [20, 45], ["silver_tongue"], "Shows at inns: the rhythm game's timing windows are 15/30% wider, and tips are 10/20% bigger. [OURS]", [["jmwin", [0.15, 0.3], {}], ["jmtips", [0.1, 0.2], {}]]],
+    [ "Mercantile", "jm_wagon_master", "Wagon Master", 1, [30], ["haggling"], "Your trade cart holds 3 more crates, and robbers find your caravan contracts 40% less often. [OURS]", [["jmcap", 3, {}], ["jmrisk", 0.4, {}]]],
+    [ "Mercantile", "jm_market_sense", "Market Sense", 1, [45], ["haggling"], "Crates of trade goods cost you 4% less and sell for 4% more, and caravan contracts pay 15% more. [OURS]", [["jmspread", 0.04, {}], ["jmcon", 0.15, {}]]],
+    [ "Archery", "jm_lodge_veteran", "Lodge Veteran", 1, [35], ["hunters_eye"], "Your renown at the hunters' lodge grows a quarter faster, and lodge jobs pay 15% more. [OURS]", [["jmhunt", 0.25, {}], ["jmhjob", 0.15, {}]]],
     [ "Sneak", "stalker", "Stalker", 2, [20, 45], ["stealth"], "Hunting game: animals take 25/50% longer to notice you creeping closer. [OURS]", [["huntstalk", [0.25, 0.5], {}]]],
     [ "Alchemy", "angler", "Angler", 2, [15, 40], ["alchemist"], "Fishing: the safe band on the tension meter is 20/40% wider, and fish tire 15/30% faster. [OURS, gathering]", [["fishband", [0.2, 0.4], {}], ["fishtire", [0.15, 0.3], {}]]],
     [ "Alchemy", "line_sense", "Line Sense", 1, [30], ["angler"], "Fishing: you feel the bite. You have half again as long to hook it, and a slack line takes longer to lose the fish. [OURS, gathering]", [["fishbite", 0.5, {}], ["fishslack", 0.5, {}]]],
@@ -291,15 +296,21 @@ const PFX = (() => {
     // ---------------------------------------------------------------- something at every place (placestuff.js)
     [ "Lockpicking", "wayfarers_nose", "Wayfarer's Nose", 1, [35], ["apprentice_locks"], "Hidden strongboxes at cabins, shacks and lodges hold 30% more gold and fill up again a day sooner. [OURS]", [["stash", 0.3, {}]]],
     [ "Restoration", "pilgrim", "Pilgrim", 1, [30], ["novice_restoration"], "Blessings from shrines and stones last two days instead of one. [OURS]", [["bless", 1, {}]]],
+    // ---------------------------------------------------------------- town districts (towndistricts.js, world mod)
+    [ "Speechcraft", "town_regular", "Town Regular", 1, [30], ["silver_tongue"], "District folk know your face: their tasks pay 25% more, and you can hold 5 district tasks at once instead of 3. [OURS]", [["tdgold", 0.25, {}], ["tdslots", 2, {}]]],
     // ---------------------------------------------------------------- dungeon mini-games (dungeongames.js): each game reads its key as "ease"
     [ "Acrobatics", "blade_dancer", "Blade Dancer", 1, [45], ["tumbler"], "Dashing past traps: the blades swing slower and block the way for less of each swing. [OURS]", [["dgdash", 0.3, {}]]],
-    [ "Sneak", "trap_sense", "Trap Sense", 1, [35], ["stealth"], "Finding the trigger: the pressure plate glints more often, sits lower, and you get one more wrong guess. [OURS]", [["dgspot", 0.3, {}]]],
+    [ "Sneak", "trap_sense", "Trap Sense", 1, [35], ["stealth"], "Finding the trigger: the pressure plate glints more often, sits lower, and you get one more wrong guess. In changing dungeons, hazards and traps hurt 25% less, you get past hazards more often and notice secret doors more easily. [OURS]", [["dgspot", 0.3, {}], ["dyntrap", 0.25, {}]]],
     [ "Sneak", "patient_shadow", "Patient Shadow", 1, [50], ["muffled_movement"], "Sneaking past a foe in a dungeon: you're noticed a third slower, the shadows are wider and you hear it turn sooner. Odd things in Unknown rooms (sealed doors, patrols, rope bridges...) go 10% better for you. [OURS]", [["dgsneak", 0.3, {}], ["dunev", 0.1, {}]]],
     [ "Two-Handed", "lid_breaker", "Lid Breaker", 1, [25], ["barbarian"], "Smashing chests open: the bright zone on the swing is a third wider. [OURS]", [["dgsmash", 0.3, {}]]],
     [ "Athletics", "sprinter", "Sprinter", 1, [30], ["long_strider"], "Running from a dungeon fight: a quarter fewer steps to get away. [OURS]", [["dgflee", 0.25, {}]]],
     // ---------------------------------------------------------------- party traps (partytraps.js)
     [ "Lockpicking", "trap_tinkerer", "Trap Tinkerer", 1, [40], ["apprentice_locks"], "You know how traps are built: dashing past blades and finding the trigger are both easier, and a trap that catches you never spills your gold or dents your armour. [OURS]", [["dgdash", 0.15, {}], ["dgspot", 0.15, {}], ["trapsting", 1, {}]]],
     [ "Sneak", "call_the_danger", "Call Out the Danger", 1, [40], ["trap_sense"], "In a party, when you get through a trap cleanly, you shout a warning: everyone the trap still catches takes a quarter less damage and one stack less poison or bleeding. [OURS]", [["ptwarn", 1, {}]]],
+    // ---------------------------------------------------------------- the dungeons mod (dyndun.js reads dynluck / dynlight, roadtales.js reads rtluck)
+    [ "Lockpicking", "delvers_luck", "Delver's Luck", 2, [30, 60], ["apprentice_locks"], "In dungeons that change between visits you find 10/20% more gold, notice secret doors more easily, and a secret room is more often a vault. [OURS]", [["dynluck", [0.1, 0.2], {}]]],
+    [ "Alteration", "lamplighter", "Lamplighter", 1, [25], ["novice_alteration"], "You never need a torch: pitch-dark dungeons are lit for you, so their traps and ambushes lose their edge. [OURS]", [["dynlight", 1, {}]]],
+    [ "Speechcraft", "wayfarer", "Wayfarer", 2, [25, 50], ["persuasion"], "On the road, the checks in chance meetings are 5/10% easier, and travellers you helped give 15/30% more when you meet them again. [OURS]", [["rtluck", [0.05, 0.1], {}], ["rtgift", [0.15, 0.3], {}]]],
     // ---------------------------------------------------------------- werewolves and vampires (beastpaths.js)
     [ "Restoration", "bane_of_night", "Bane of the Night", 1, [35], ["novice_restoration"], "Vampires and werewolves take 20% more from your blows and hit you 10% softer. [OURS]", [["out", 0.2, { tag: ["nightkin"] }], ["in", -0.1, { tag: ["nightkin"] }]]],
     [ "Alchemy", "wolfsbane", "Wolfsbane", 1, [30], ["physician"], "You chew wolfsbane and garlic on the road: half as likely to catch a vampire's or a werewolf's curse. [OURS]", [["curseres", 0.5, {}]]],
@@ -505,6 +516,8 @@ const PFX = (() => {
     if (typeof HUNTMOD !== "undefined" && HUNTMOD.pfx) for (const [k, v, c] of HUNTMOD.pfx(s)) if (k === key && ok(s, c, f, x)) fn(v, "trophy");
     // the homes mod (homesmod.js): a trophy room at home makes the trophy wall bigger
     if (typeof HOMESMOD !== "undefined" && HOMESMOD.pfx && s.hmo) for (const [k, v, c] of HOMESMOD.pfx(s)) if (k === key && ok(s, c, f, x)) fn(v, "home");
+    // the jobs mod (jobsmod.js): what your bard, merchant and hunter ranks give
+    if (typeof JOBSMOD !== "undefined" && JOBSMOD.pfx && s.jmod) for (const [k, v, c] of JOBSMOD.pfx(s)) if (k === key && ok(s, c, f, x)) fn(v, "career");
     // the company longhouse (longhouse.js): forge, library, trophy hall and battle plan lines
     if (typeof LONGHOUSE !== "undefined" && LONGHOUSE.pfx && s.lhId) for (const [k, v, c] of LONGHOUSE.pfx(s, f)) if (k === key && ok(s, c, f, x)) fn(v, "lh");
   }

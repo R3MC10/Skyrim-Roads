@@ -170,7 +170,8 @@ const PARTYPLAY = (() => {
     if (!doc || doc.sized || doc.theme === "giantcamp" || doc.theme === "lair") return doc;
     n = clamp(Math.round(n || 1), 1, MAX_PARTY);
     if (n < 2) return { ...doc, size: 1, sized: true };
-    return { ...doc, size: n, factor: lengthFactor(n, (doc.rows?.length || 7) - 1), sized: true, rows: longLayout(doc.theme, doc.tier, n, layoutFn) };
+    const lf = layoutFn || (doc.dyn && typeof DYNDUN !== "undefined" ? DYNDUN.layoutFn(doc) : undefined);   // a changing dungeon keeps its own map and grows with more of the same (dyndun.js)
+    return { ...doc, size: n, factor: lengthFactor(n, (doc.rows?.length || 7) - 1), sized: true, rows: longLayout(doc.theme, doc.tier, n, lf) };
   }
   /* a fight room in a party run: after a foe falls, the next one steps out of the dark */
   function nextWave(s, r, makeFoe) {
