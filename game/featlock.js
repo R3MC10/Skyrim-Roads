@@ -212,8 +212,9 @@ const FEATLOCK = (() => {
     fl.seen = fl.seen || {};
     while (fl.q.length) {
       const x = fl.q.shift();
-      if (fl.seen[x.id] || !BY[x.id]) continue;
+      if (fl.seen[x.id] || !(BY[x.id] || x.card)) continue;
       fl.seen[x.id] = 1; fl.lc = t;
+      if (x.card) return { ...x, name: x.card.title, line: x.card.line, sel: x.card.sel || [] };
       return { ...x, name: BY[x.id].name, line: BY[x.id].line, sel: BY[x.id].sel || [] };
     }
     return null;
@@ -227,22 +228,37 @@ const FEATLOCK = (() => {
     const k = tr("New");
     return { kicker: plOn() && k === "New" ? "Nowość" : k, title: pl ? f.pl.name : tr(f.name), line: (why ? tr(why) + " " : "") + line };
   }
-  let pumpT = 0, calmN = 0;
+  /* [qa4] a system's own "New: …" card (careers, districts, homes, road tales) waits in the same queue as the gates' cards:
+     card(s, { key, kicker, title, line, sel }) -> queued (true), or shown at once for a hero without pacing (old saves) */
+  function card(s, c) {
+    if (!c || !c.key) return false;
+    const direct = () => { try { if (typeof REWARDS !== "undefined" && REWARDS.push) REWARDS.push({ kind: "unlock", ...c }); } catch { /* cards are optional */ } return false; };
+    if (!s || !s.flk || typeof s.flk !== "object" || !gated(s)) return direct();
+    const id = "c:" + c.key, fl = s.flk; fl.seen = fl.seen || {}; fl.q = Array.isArray(fl.q) ? fl.q : [];
+    if (fl.seen[id] || fl.q.some((x) => x.id === id)) return false;
+    fl.q.push({ id, card: { kicker: c.kicker || "New", title: c.title || "", line: c.line || c.text || "", sel: c.sel || [] } });
+    pump(s);
+    return true;
+  }
+  let pumpT = 0, calmN = 0, cardUp = false;
   const fightOn = () => { try { return typeof NOTIFY !== "undefined" && NOTIFY.screen ? !!NOTIFY.screen().fight : false; } catch { return false; } };
-  const calmNow = (s) => !quietNow(s) && !(s.flk && Array.isArray(s.flk.held) && s.flk.held.length) && !busy() && !fightOn() && !(DOM && [...document.querySelectorAll("#lvlpick, #dun, .cg-over, #title, .pvote")].some((e) => e.offsetParent !== null || e.getClientRects().length > 0));
+  const calmNow = (s) => !quietNow(s) && !(s.flk && Array.isArray(s.flk.held) && s.flk.held.length) && !busy() && !fightOn() && !(DOM && [...document.querySelectorAll("#lvlpick, #dun, .cg-over, #title, .pvote, .dft, .dlg2, body > .sc")].some((e) => e.offsetParent !== null || e.getClientRects().length > 0));
   function pump(s) {
     if (!DOM || pumpT || typeof setInterval !== "function") return;
     calmN = 0;
     pumpT = setInterval(() => {
       const fl = s && s.flk;
       if (!fl || !Array.isArray(fl.q) || !fl.q.length || !gated(s)) { clearInterval(pumpT); pumpT = 0; return; }
-      calmN = calmNow(s) ? calmN + 1 : 0;
+      const calm = calmNow(s);
+      if (!calm && cardUp) fl.lc = Date.now() / 1000;   // [qa4] the gap counts from when the last card was closed, not from when it came up
+      if (calm) cardUp = false;
+      calmN = calm ? calmN + 1 : 0;
       if (calmN < CALM_TICKS) return;
       const c = nextCard(s, Date.now() / 1000, true);
       if (!c) return;
-      calmN = 0;
-      const tx = cardText(c.id, c.why);
-      try { if (typeof REWARDS !== "undefined" && REWARDS.push) REWARDS.push({ kind: "unlock", key: "fl:" + c.id, kicker: tx.kicker, title: tx.title, line: tx.line, sel: c.sel }); } catch { /* cards are optional */ }
+      calmN = 0; cardUp = true;
+      const tx = c.card ? { kicker: c.card.kicker, title: c.card.title, line: c.card.line } : cardText(c.id, c.why);
+      try { if (typeof REWARDS !== "undefined" && REWARDS.push) REWARDS.push({ kind: "unlock", key: c.card ? c.id.slice(2) : "fl:" + c.id, kicker: tx.kicker, title: tx.title, line: tx.line, sel: c.sel }); } catch { /* cards are optional */ }
       glow(c.sel);
       try { if (typeof window !== "undefined" && window.__ui && window.__ui.save) setTimeout(() => window.__ui.save(), 50); } catch { /* the next autosave keeps it */ }
     }, 700);
@@ -350,6 +366,6 @@ body.reduce-motion .fl-new{animation:none;box-shadow:0 0 0 2px rgba(255,214,120,
   try { const pend = typeof self !== "undefined" && self.FEATLOCK_ADD; if (Array.isArray(pend)) { for (const d of pend) add(d); pend.length = 0; pend.push = (d) => add(d); } } catch { /* none */ }
 
   return { FEATS, isOpen, subOpen, newHero, sync, unlock, grant, on, apply, css, showAll, setShowAll, settingsRow, inIntro, release,
-    add, gate, migrate, nextCard, cardText, enqueue, gated, act1, hero: () => cur, GAP, PACE_V, get(id) { return BY[id] || null; } };
+    add, gate, card, migrate, nextCard, cardText, enqueue, gated, act1, hero: () => cur, GAP, PACE_V, get(id) { return BY[id] || null; } };
 })();
 if (typeof module !== "undefined") module.exports = FEATLOCK;

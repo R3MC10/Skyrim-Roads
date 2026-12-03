@@ -576,7 +576,8 @@ const JOBSMOD = (() => {
     const j = st(S), o = (j.open = j.open || {}), out = [];
     for (const c of CAREERS) if (!o[c] && met(S, c, t)) {
       o[c] = Math.round(t); out.push(c);
-      try { if (typeof REWARDS !== "undefined" && REWARDS.push) { const [n, l] = NEW[c]; REWARDS.push({ kind: "unlock", key: "jm:" + c, kicker: W("New", "Nowe"), title: W(...n), line: W(...l), text: W(...l) }); } } catch (e) { /* cards are optional */ }
+      try { const [n, l] = NEW[c], cd = { kind: "unlock", key: "jm:" + c, kicker: W("New", "Nowe"), title: W(...n), line: W(...l), text: W(...l) };   // [qa4] waits in the pacing queue
+        if (typeof FEATLOCK !== "undefined" && FEATLOCK.card) FEATLOCK.card(S, cd); else if (typeof REWARDS !== "undefined" && REWARDS.push) REWARDS.push(cd); } catch (e) { /* cards are optional */ }
     }
     return out;
   }

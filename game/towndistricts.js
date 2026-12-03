@@ -355,7 +355,8 @@ const TDIST = (() => {
     if (!fresh.length) return [];
     m.seen = [...m.seen, ...fresh];
     const shown = fresh.filter((id) => (S.discovered || []).includes(BY_ID[id].town));
-    if (shown.length && typeof REWARDS !== "undefined" && REWARDS.push) safe(() => REWARDS.push({ kind: "unlock", key: "td:new:" + shown.join("+"), kicker: tx("newK"),
+    const push = (c) => (typeof FEATLOCK !== "undefined" && FEATLOCK.card ? FEATLOCK.card(S, c) : REWARDS.push(c));   // [qa4] waits in the pacing queue
+    if (shown.length && typeof REWARDS !== "undefined" && REWARDS.push) safe(() => push({ kind: "unlock", key: "td:new:" + shown.join("+"), kicker: tx("newK"),
       title: shown.length === 1 ? `${L(BY_ID[shown[0]].name)} · ${PN(BY_ID[shown[0]].town)}` : tx("newMany", { n: shown.length }),
       line: shown.length === 1 ? tx("newLine", { d: L(BY_ID[shown[0]].name), t: PN(BY_ID[shown[0]].town) }) : shown.map((id) => `${L(BY_ID[id].name)} (${PN(BY_ID[id].town)})`).join(", ") }), null);
     return fresh;

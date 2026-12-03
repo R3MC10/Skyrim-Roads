@@ -121,8 +121,9 @@ const ROADTALES = (() => {
     try {
       if (!s?.flk || (typeof FEATLOCK !== "undefined" && FEATLOCK.showAll())) return false;
       s.flk.seen = s.flk.seen || {}; if (s.flk.seen.rtecho) return false; s.flk.seen.rtecho = 1;
-      if (typeof REWARDS !== "undefined" && REWARDS.push) REWARDS.push({ kind: "unlock", key: "fl:rtecho", kicker: W("New", "Nowość"), title: W("The road remembers", "Droga pamięta"),
-        line: W("What you choose on the road can come back: people you helped (or crossed) may turn up again days later.", "To, co wybierasz na drodze, może wrócić: ludzie, którym pomogłeś (albo podpadłeś), mogą pojawić się znowu po kilku dniach.") });
+      const c = { kind: "unlock", key: "fl:rtecho", kicker: W("New", "Nowość"), title: W("The road remembers", "Droga pamięta"),
+        line: W("What you choose on the road can come back: people you helped (or crossed) may turn up again days later.", "To, co wybierasz na drodze, może wrócić: ludzie, którym pomogłeś (albo podpadłeś), mogą pojawić się znowu po kilku dniach.") };
+      if (typeof FEATLOCK !== "undefined" && FEATLOCK.card) FEATLOCK.card(s, c); else if (typeof REWARDS !== "undefined" && REWARDS.push) REWARDS.push(c);   // [qa4] one card at a time
       return true;
     } catch { return false; }
   }
