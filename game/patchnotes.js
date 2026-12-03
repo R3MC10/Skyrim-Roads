@@ -10,13 +10,59 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
-    { id: "b484-balance3", build: 484, date: "4 Dec 2026", title: "Balance fixes 3: fair fights for blades and bows", items: [
+    { id: "b492-balance3", build: 492, date: "4 Dec 2026", title: "Balance fixes 3: fair fights for blades and bows", items: [
       "Some weapon runes were counted as extra damage when the game sized a tough foe for you, even ones that don't add damage (Rending, Hollowbane, Leeching...). Foes got far more health than your blade could take off. Now only runes that really hurt count.",
       "Rogues around level 10 win most of their fights with strong foes again (about 8 in 10, was about half).",
       "Warriors at level 30-40 finish a dungeon master in about 7-8 rounds instead of 11-15.",
       "Archers at level 30-40 beat the strongest dungeon masters about 3 times in 4 (was about half). Bows didn't get stronger: foes are now sized for how many arrows you can really loose in a round.",
       "Frost runes (every power attack shatters the frost) and a sneak attack to open a fight now count when a foe's health is set, so high-level rogues don't end masters in a blink.",
       "Auto no longer wastes the last action of a turn on a spell that barely scratches the foe when you're out of breath: it keeps your guard up instead.",
+    ] },
+    { id: "b491-cinesubs", build: 491, date: "4 Dec 2026", title: "Story scenes look like a film", items: [
+      "The opening and every story scene now play like a film: black bars slide in, the words fade in one by one on a soft dark band at the bottom of the picture, stay for a moment, then gently fade away.",
+      "When someone speaks, their name appears in small gold letters above the line. Act cards get a gold title and a thin drawn line under it.",
+      "Polish: short words like w, z, i and a no longer hang alone at the end of a line.",
+      "Tap still goes to the next picture and holding still skips. With reduced motion the words just appear, and Battery saver uses a lighter look.",
+    ] },
+    { id: "b490-parity", build: 490, date: "4 Dec 2026", title: "PC and phone: nothing missing on either", items: [
+      "PC: your warmth, food, drink and rest now show at the top of the map. Click them for the details, eating, drinking and camping.",
+      "PC: a ★ Favourites button on the bottom bar, or press F, opens your favourites wheel (phones have it in the top bar).",
+      "PC: the bard's song game, hunting, fishing and the other mini-games keep their keys. Pressing J or K mid-song no longer opens the Journal or your skills, and W A S D no longer pans the map behind a hunt.",
+      "PC: a treasure map's dig site and other things about the spot you stand on now show in the Area panel.",
+      "PC app: game updates now keep the full-size pictures and music instead of the smaller phone ones.",
+    ] },
+    { id: "b489-spellnames", build: 489, date: "4 Dec 2026", title: "Magic gets names of its own", items: [
+      "Every old spell now has a name of our own, in English and Polish: Emberstream, Rime Shard, Blazing Orb, Leaping Storm, Mending Hand, Birch Hide, Wraith Sword, Call Spirit Wolf, Soul Snare, Steel Heart and about ninety more. Same spells, same effects, nothing to relearn.",
+      "The schools of magic have new names too: Elementalism (fire, frost, lightning), Mending (healing and wards), Shaping, Summoning, Glamour and Soulcraft.",
+      "Spell books are now Grimoires, the magic perks copied from the old game have names of their own (Hotter Embers, Twinned Elements, Gravewise, Mindlord…), and the old shouts and their words are ours too.",
+      "Your spells, hotbar and perks stay exactly as they were: only the names changed.",
+    ] },
+    { id: "b488-qatop", build: 488, date: "4 Dec 2026", title: "Fixes for the top of the game", items: [
+      "Careers: a Master Skald who knows every song is no longer offered a job to learn a new one, and a Merchant Prince who has traded everywhere no longer gets 'sell in new towns' jobs. Both could never be finished.",
+      "Item cards: a ring you wear says so again (it said 'Nothing worn there yet' while your other finger was free), a one-of-a-kind item tells its story once, not twice, and a full set reads 3/3 instead of 6/3.",
+      "Polish: the realm runs' veiled moves, the Erasers' blow, rituals in the fight log, a boss blow you saw coming, the ancient dragon's Firestorm and the Hall of Finds' note now come out in Polish.",
+      "Your home's rest line uses a Polish decimal comma.",
+    ] },
+    { id: "b487-mapsafe", build: 487, date: "4 Dec 2026", title: "The map: sharp and steady on phones", items: [
+      "The World map now always shows a map. If one of its sharp close-up layers ever fails on a phone, the painting stays and the problem shows up in Menu → Diagnostics, instead of a black frame.",
+      "Panning and pinching close up is smoother on slower phones: the fine ink details fill in the moment you stop moving.",
+      "The map uses less memory on phones (fewer pictures kept at once), so it's less likely to be wiped when you switch apps. It looks just as sharp as before.",
+    ] },
+    { id: "b486-oldnames", build: 486, date: "4 Dec 2026", title: "No old names left on the first screens", items: [
+      "The title screen, the opening story, character creation, help and tips now use the land's new names everywhere, in English and Polish: the old ones are gone from there.",
+      "Lines that compared the game to another game are reworded, and phone notifications use the new names too.",
+    ] },
+    { id: "b485-rigfix", build: 485, date: "4 Dec 2026", title: "Your painted hero, put together properly", items: [
+      "The head now sits on the neck and the neck goes into the collar, for every race and every armour. It used to look stuck on top of the collar.",
+      "The sword hand lines up with the forearm. The fist no longer bends at an odd angle off the arm, and the weapon turns with it.",
+      "The shield on your left arm now shows its back (boards, grip and strap), the side you really see from there. Its painted face points at the enemy.",
+      "Knees, elbows and ankles are cleaner: no flat round patches at the joints, and the leg goes into the boot.",
+    ] },
+    { id: "b484-leaderdrop", build: 484, date: "4 Dec 2026", title: "A dropped leader hands over", items: [
+      "Party dungeons: if the party leader's phone drops out (the game closed or no connection for about half a minute), the run no longer ends. The next person in the party leads it, and the party too, and everyone carries on.",
+      "Everyone sees who dropped out and who leads now. Votes that were open, the loot vote and a fight that was going on carry on with the new leader (the foes keep the wounds you gave them).",
+      "When the old leader is back, they're at the dungeon's entrance as a normal member and can rejoin the run. Their share of the loot waits for them.",
+      "If anyone else drops out, the run still ends for everyone, as before.",
     ] },
     { id: "b483-leaderout", build: 483, date: "4 Dec 2026", title: "The leader leads the way out", items: [
       "Party dungeons: when the party leader leaves a dungeon, the whole party now leaves with them. The loot vote runs for everyone as usual (gold split evenly), then you're all outside together.",
@@ -445,7 +491,7 @@ const PATCHNOTES = (() => {
       "\"Where is…?\" answers the usual questions (where do I sell things, how do I travel…) with a Show me button.",
       "Short pointers explain each menu the first time you open it. \"No more hints\" turns them off; Settings brings them back.",
       "Settings fold into sections instead of one very long list, and sub-tabs on phones wrap onto a second row instead of hiding off the edge.",
-      "Fixed: some English lines showed Polish town names (\"Here in Biała Grań\").",
+      "Fixed: some English lines showed Polish town names.",
     ] },
     { id: "b413-ferrand", build: 413, date: "1 Dec 2026", title: "Followers' backpacks and errands", items: [
       "Your follower now has a backpack: an extra bag next to the gear they use. Put single things, whole stacks, a selection or all your junk in it, and take it back out any time. It holds more as they level up.",
@@ -486,9 +532,9 @@ const PATCHNOTES = (() => {
       "Old characters see everything as before. Veterans can open everything for a new hero in Settings → Show all features.",
     ] },
     { id: "b407-plnames", build: 407, date: "1 Dec 2026", title: "Polish: real Skyrim names", items: [
-      "In Polish, towns, holds, dungeons and landmarks now use the official Polish Skyrim names: Biała Grań, Samotnia, Wichrowy Tron, Rzeczna Puszcza, Markart, Falkret, Kurhan pod Urwiskiem and the rest.",
+      "In Polish, towns, holds, dungeons and landmarks now have proper Polish names, every one of them.",
       "Items, weapons, armour, ingredients, foes, perks, spells and shouts have Polish names too, also the official ones where Skyrim has them.",
-      "Skills use the official names (Kradzież, Retoryka, Skradanie, Przywracanie) everywhere, and Jarls and stewards are \"of\" their hold the Polish way: Zarządca Białej Grani.",
+      "Skills use the official names (Kradzież, Retoryka, Skradanie, Przywracanie) everywhere, and Jarls and stewards are \"of\" their hold the Polish way.",
     ] },
     { id: "b406-plhelp", build: 406, date: "1 Dec 2026", title: "Polish: help, tips and patch notes", items: [
       "In Polish, every patch note is now in Polish too, from the very first day up to today, along with Coming next.",

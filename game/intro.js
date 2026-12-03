@@ -82,11 +82,11 @@ const INTRO = (() => {
       say: "Old Nord door. The carving above shows the order. Turn the pillars to match, then pull the lever. Wrong order, and it bites.",
       goal: "Turn the three pillars to match the carving, then pull the lever." },
     { id: "magic", scene: "intro-magic", title: "The Mage's Corner", kind: "tome",
-      say: "Some court mage hid here. That tome on the desk: read it and you'll know Flames. Fire is good against looters.",
-      goal: "Read the spell tome to learn Flames." },
+      say: "Some court mage hid here. That tome on the desk: read it and you'll know Emberstream. Fire is good against looters.",
+      goal: "Read the spell tome to learn Emberstream." },
     { id: "hall", scene: "intro-hall", title: "The Broken Hall", kind: "fight", foe: LOOTERS,
       say: "Two of them. The one in front protects the one behind. Hit the front one first with your blade, or burn the back one with Flames.",
-      goal: "Beat both looters. Front row first, or Flames for the back.", win: "Both looters are down. Daylight ahead.", lose: "The looters knock you flat. Torvar holds them off while you get up." },
+      goal: "Beat both looters. Front row first, or Emberstream for the back.", win: "Both looters are down. Daylight ahead.", lose: "The looters knock you flat. Torvar holds them off while you get up." },
     { id: "journal", scene: "intro-journal", title: "A Journal", kind: "journal",
       say: "Here. A journal. I keep one; you should too. Everything you're working on goes in there. Open it and Track \"Unbound\", so you always know what's next.",
       goal: "Open the Journal and Track the quest \"Unbound\"." },
@@ -218,7 +218,7 @@ const INTRO = (() => {
     if (!s.spells.includes("flames") && D.SPELLS && D.SPELLS.flames) s.spells.push("flames");
     try { if (typeof FEATLOCK !== "undefined" && FEATLOCK.unlock) FEATLOCK.unlock(s, "magic"); } catch { /* campaign menus not here */ }   // the Magic menu opens with your first spell
     mark(s, "magic");
-    return msg || "You learned Flames.";
+    return msg || "You learned Emberstream.";
   }
   /* out of the keep: the rest of your things, your spells, the opening quest from "On to Whiterun" */
   let revealing = false;   // [firsthour] from "Step outside" until the map reveal closes: unlock cards wait (featlock asks)

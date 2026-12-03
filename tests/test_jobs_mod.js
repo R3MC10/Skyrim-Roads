@@ -193,6 +193,13 @@ for (const k of J.CAREERS) {
   const u = fresh(); at(u, "Whiterun"); const seen = new Map(); let rep = 0, total = 0;
   for (let d = 0; d < 40; d++) { const t = T0 + d * 7200; for (const town of ["Whiterun", "Riften", "Markarth"]) { at(u, town); for (const x of J.offers(u, "merchant", town, t)) { total++; const last = seen.get(x.key); if (last != null && d - last < 20) rep++; J.takeJob(u, "merchant", x.key, t); u.jmod.jobs = []; seen.set(x.key, d); } } }
   ok(total >= 150 && rep === 0, "no job comes back within 20 days (" + total + " offers over 40 days)");
+  // [qa_top] a top bard who knows every song is never asked to learn one; a merchant who has sold everywhere never gets "sell in N new towns"
+  const top = fresh(45); at(top, "Solitude"); J.join(top); J.st(top).bard.fame = 700; J.st(top).bard.songs = Object.keys(DT.SONGS); J.st(top).mer.pts = 300; J.st(top).mer.towns = Object.keys(DT.TOWNS);
+  let bad = 0, seenB = 0;
+  for (let d = 0; d < 60; d++) { for (const x of J.offers(top, "bard", "Solitude", T0 + d * 7200)) { seenB++; if (x.task === "learn") bad++; } for (const x of J.offers(top, "merchant", "Solitude", T0 + d * 7200)) if (x.task === "towns") bad++; }
+  ok(seenB > 50 && bad === 0, "no impossible career jobs at the top (" + bad + " impossible of " + seenB + " bard offers)");
+  J.st(top).mer.towns = Object.keys(DT.TOWNS).slice(0, 2); let tw = 0; for (let d = 0; d < 60; d++) for (const x of J.offers(top, "merchant", "Solitude", T0 + d * 7200)) if (x.task === "towns") tw++;
+  ok(tw > 0, "…the towns job still comes when there are towns left (" + tw + ")");
   // hunter jobs: prime pelts are handed in
   const h = fresh(); at(h, "Riverwood"); J.st(h).hunt.pts = 15; J.checkRanks(h); ok(J.rank(h, "hunter") === 2, "hunter rank 2");
   let pj = null; for (let d = 0; d < 30 && !pj; d++) pj = J.offers(h, "hunter", "Riverwood", T0 + d * 7200).find((x) => x.task === "prime");

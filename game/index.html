@@ -5,7 +5,7 @@
 <link rel="preload" href="title-wide-poster.webp" as="image" media="(orientation: landscape)">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Skyrim: Roads of the North</title>
+<title>Roads of the North</title>
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -6344,10 +6344,30 @@ body.nc2-corrupt #mapwrap::after{content:"";position:absolute;inset:0;pointer-ev
 .sc.out{opacity:0;transition:opacity .45s}
 .sc-pic{position:absolute;inset:0;overflow:hidden}
 .sc-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 50%;will-change:transform}
-@media (max-aspect-ratio:1/1){.sc[data-kind=still] .sc-img{object-fit:contain}.sc-cap{bottom:16vh}}
+.sc{--scbar:11vh}
+@media (min-aspect-ratio:3/2){.sc{--scbar:max(9vh,calc((100vh - 100vw / 2.39) / 2))}}
+.sc-bar{position:absolute;left:0;right:0;height:var(--scbar);background:#000;z-index:2}.sc-bar.t{top:0;box-shadow:0 1px 0 rgba(0,0,0,.6)}.sc-bar.b{bottom:0;box-shadow:0 -1px 0 rgba(0,0,0,.6)}
+/* [subs] cinematic subtitles: bars slide in, a soft band in the lower third, words fade and rise in, lines dissolve out */
+.sc-bar.in.t{animation:scbart 1.1s cubic-bezier(.22,.7,.18,1) both}.sc-bar.in.b{animation:scbarb 1.1s cubic-bezier(.22,.7,.18,1) both}
+@keyframes scbart{from{transform:translateY(-100%)}to{transform:none}}@keyframes scbarb{from{transform:translateY(100%)}to{transform:none}}
+.sc-cap{position:absolute;left:0;right:0;bottom:calc(var(--scbar) + 2.6vh);z-index:3;margin:0;padding:1.6em 7vw .5em;text-align:center;font-family:"Cormorant Garamond",Georgia,serif;font-style:normal;font-weight:600;font-size:clamp(19px,calc(1.9vw + 11px),30px);line-height:1.42;letter-spacing:.02em;word-spacing:.05em;font-kerning:normal;font-feature-settings:"kern","liga";text-rendering:optimizeLegibility;text-wrap:balance;color:#f4ead4;text-shadow:0 1px 1px rgba(0,0,0,.95),0 2px 10px rgba(0,0,0,.72),0 0 24px rgba(12,8,3,.6);pointer-events:none;transition:opacity .7s ease,transform .7s ease}
+.sc-cap::before{content:"";position:absolute;left:0;right:0;top:-.4em;bottom:calc(-2.6vh - 1px);z-index:-1;background:linear-gradient(180deg,rgba(7,5,3,0),rgba(7,5,3,.5) 38%,rgba(7,5,3,.7));opacity:0;animation:tfade 1.2s ease var(--d0,200ms) both}
+.sc-cap:empty::before{display:none}
+.sc-cap .sc-ln{display:block;max-width:34em;margin:0 auto}
+.sc-cap .sc-ln.said{color:#fbf3e2}
+.sc-w{display:inline-block;opacity:0;will-change:opacity,transform}.sc-w.on{animation:scw .9s cubic-bezier(.2,.65,.25,1) both}
+@keyframes scw{from{opacity:0;transform:translateY(.34em)}to{opacity:1;transform:none}}
+.sc-nb{white-space:nowrap}
+.sc-who{display:block;margin:.5em 0 .1em;font-family:"Cinzel",Georgia,serif;font-weight:600;font-size:max(12px,.58em);letter-spacing:.24em;padding-left:.24em;text-transform:uppercase;color:#e2c07a;text-shadow:0 1px 2px #000,0 0 12px rgba(0,0,0,.7);opacity:0}.sc-who.on{animation:tfade .8s ease both}
+.sc-cap .sc-who:first-child{margin-top:0}
+.sc-cap.out{opacity:0;transform:translateY(-.25em)}
+/* Battery saver: one plain fade per line instead of one per word */
+.sc-lite .sc-w{animation:none!important;opacity:1;will-change:auto}.sc-lite .sc-ln{opacity:0}.sc-lite .sc-ln.on{animation:scwl .8s ease both}@keyframes scwl{from{opacity:0}to{opacity:1}}
+.sc-lite .sc-cap{text-shadow:0 1px 2px #000,0 0 8px rgba(0,0,0,.85);transition:opacity .5s ease}.sc-lite .sc-cap.out{transform:none}
+.sc-still .sc-w,.sc-still .sc-who,.sc-still .sc-ln,.sc-still .sc-cap::before{animation:none!important;opacity:1;will-change:auto}.sc-still .sc-cap{transition:opacity .4s ease}.sc-still .sc-cap.out{transform:none}
+.sc-pic::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,.42))}
+@media (max-aspect-ratio:1/1){.sc[data-kind=still] .sc-img{object-fit:contain}.sc-pic::after{display:none}.sc-cap{bottom:calc(var(--scbar) + 4vh)}.sc[data-kind=still] .sc-cap{bottom:auto;top:calc(50% + 28.125vw + 18px);padding-top:.4em}.sc[data-kind=still] .sc-cap::before{display:none}}
 .sc-rig{position:absolute;inset:0;width:100%;height:100%}
-.sc-bar{position:absolute;left:0;right:0;height:11vh;background:#000;z-index:2}.sc-bar.t{top:0}.sc-bar.b{bottom:0}
-.sc-cap{position:absolute;left:0;right:0;bottom:12vh;z-index:3;margin:0;padding:0 8vw;text-align:center;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:clamp(18px,3.4vw,28px);line-height:1.35;color:#efe3c3;text-shadow:0 2px 6px #000}
 .sc-skip{position:absolute;right:12px;top:calc(env(safe-area-inset-top) + 12px);z-index:5;min-height:44px;background:rgba(0,0,0,.5);border:1px solid #6b5e46;color:#cfc4ab;border-radius:4px;padding:8px 14px;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
 .sc-n{position:absolute;left:14px;top:calc(env(safe-area-inset-top) + 18px);z-index:5;color:#8f8673;font-size:12px}
 .sc-watch{position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 18px);transform:translateX(-50%);z-index:5;color:#e9c87a;font-size:12px;white-space:nowrap}
@@ -6355,15 +6375,23 @@ body.nc2-corrupt #mapwrap::after{content:"";position:absolute;inset:0;pointer-ev
 .sc-world{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
 .sc-mapimg,.sc-fx{position:absolute;inset:0;width:100%;height:100%;display:block}
 .sc-tint{position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:0}
-.sc-card{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:0 8vw;background:radial-gradient(60% 50% at 50% 50%,#1a1512,#000)}
-.sc-card h1{margin:0;font-family:"Cinzel",Georgia,serif;letter-spacing:.24em;font-size:clamp(30px,7vw,58px);color:#efe3c3;text-shadow:0 0 18px rgba(233,200,122,.45);animation:tfade 1.2s ease .2s both}
-.sc-card p{margin:14px 0 0;font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(17px,2.6vw,22px);color:#cfc4ab;animation:tfade 1.2s ease 1s both}
 .sc-talk{position:absolute;inset:0;display:flex;align-items:flex-end;gap:4vw;padding:0 6vw calc(env(safe-area-inset-bottom) + 10vh);background:radial-gradient(70% 60% at 30% 40%,#2a221b,#050403)}
 .sc-face{width:min(42vw,320px);height:min(42vw,320px);border-radius:50%;border:2px solid #8e7a52;background:#15110e;flex:none;box-shadow:0 0 30px rgba(0,0,0,.6)}
-.sc-say{flex:1;padding-bottom:4vh}.sc-say b{font-family:"Cinzel",Georgia,serif;letter-spacing:.12em;color:#e9c87a;font-size:clamp(15px,2.4vw,20px)}
-.sc-say .sc-cap{position:static;padding:0;text-align:left;margin-top:8px}
+.sc-card{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;padding:0 8vw;background:radial-gradient(60% 50% at 50% 50%,#1c1612,#000)}
+.sc-act{display:block;margin-bottom:.7em;padding-left:.42em;font-family:"Cinzel",Georgia,serif;font-weight:600;font-size:clamp(13px,calc(1.2vw + 8px),18px);letter-spacing:.42em;text-transform:uppercase;color:#d9b46a;text-shadow:0 1px 2px #000;animation:tfade 1.2s ease .15s both}
+.sc-card h1{margin:0;font-family:"Cinzel",Georgia,serif;font-weight:700;letter-spacing:.1em;line-height:1.15;text-wrap:balance;font-size:clamp(28px,6.4vw,56px);background:linear-gradient(180deg,#fff7dc 0%,#f0d595 30%,#c99a4b 62%,#8c6428 85%,#6a4a1c 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 0 rgba(255,240,200,.22)) drop-shadow(0 3px 3px rgba(0,0,0,.85)) drop-shadow(0 0 16px rgba(233,200,122,.22));animation:tfade 1.2s ease .3s both}
+.sc-orn{display:block;width:min(66vw,360px);height:20px;margin:18px auto 0;fill:none;stroke:#d5ad62;stroke-width:1.2;stroke-linecap:round;overflow:visible}
+.sc-orn circle{fill:#d5ad62;stroke:none;animation:tfade .8s ease 1.4s both}.sc-orn .f{fill:rgba(213,173,98,.35)}
+.sc-orn path{stroke-dasharray:1;stroke-dashoffset:1;animation:scorn 1.4s cubic-bezier(.4,.1,.2,1) .7s forwards}
+@keyframes scorn{to{stroke-dashoffset:0}}
+.sc-card p{margin:16px 0 0;max-width:30em;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:600;font-size:clamp(18px,calc(1.2vw + 13px),23px);letter-spacing:.02em;line-height:1.4;text-wrap:balance;color:#d8ccb0;animation:tfade 1.2s ease 1.2s both}
+.sc-lite .sc-card h1{filter:drop-shadow(0 2px 2px rgba(0,0,0,.85))}
+.sc-still .sc-orn path{stroke-dashoffset:0;animation:none}.sc-still .sc-orn circle,.sc-still .sc-act{animation:none}
+.sc-say{flex:1;padding-bottom:4vh}
+.sc-say b.sc-who{display:block;margin:0;font-size:clamp(13px,calc(1vw + 9px),17px);opacity:1;animation:tfade .8s ease both}
+.sc-say .sc-cap{position:static;padding:0;text-align:left;margin-top:8px;text-wrap:pretty}.sc-say .sc-cap::before{display:none}
 @media (max-aspect-ratio:1/1){.sc-talk{flex-direction:column;align-items:center;justify-content:center;text-align:center}.sc-say .sc-cap{text-align:center}}
-@media (prefers-reduced-motion:reduce){.sc,.sc-card h1,.sc-card p{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.sc,.sc-card h1,.sc-card p,.sc-act,.sc-bar.in{animation:none!important}}
 /* [new campaign, hidden] the Remembering (nc_remember.js), legend track (nc_legend.js) */
 .ncr-card{display:flex;flex-direction:column;gap:6px;margin:6px 0}
 .ncr-strip{display:flex;align-items:center;gap:8px;padding:6px 8px;background:rgba(22,14,8,.88);border:1px solid rgba(255,190,110,.35);border-radius:6px}
@@ -6788,6 +6816,11 @@ html[lang=pl] .au-tile b{-webkit-line-clamp:3}
 #nfhbtn::before{inset:-2px}
 #hudlane.nc-hb{padding-left:52px}
 .bugbtn{width:44px;height:44px}
+/* [parity] PC map home: the survival strip floats under the compass (phones show it on the World screen, hidden under the PC map) */
+.pcsurv{display:none}
+html.pcmap.pc-home .pcsurv.on{display:block;position:fixed;top:50px;left:50%;transform:translateX(-50%);z-index:4;width:min(440px,36vw)}
+html.pcmap .pcsurv .svhud{margin:0;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+html.pcmap .pcsurv .wxcold{margin:0}
 </style>
 <script src="gameicons.js"></script>
 <script src="vrand.js"></script>
@@ -6796,6 +6829,7 @@ html[lang=pl] .au-tile b{-webkit-line-clamp:3}
 <script src="release_build.js"></script>
 <script src="campaign2.js"></script>
 <script src="worldnames_data.js"></script>
+<script src="worldnames_magic.js"></script>
 <script src="worldnames.js"></script>
 <script src="ncrelease.js"></script>
 <script src="pausemenu.js"></script>
@@ -6806,7 +6840,7 @@ html[lang=pl] .au-tile b{-webkit-line-clamp:3}
 </head>
 <body>
 <div class="app" id="app">
-  <div id="loading" class="panel" style="margin-top:24px"><h2>Skyrim: Roads of the North</h2><p class="sub">Unrolling the map…</p></div>
+  <div id="loading" class="panel" style="margin-top:24px"><h2>Roads of the North</h2><p class="sub">Unrolling the map…</p></div>
 </div>
 <div class="tabs hide" id="tabs" role="tablist"></div>
 <script src="data.js"></script>
@@ -7358,6 +7392,7 @@ html[lang=pl] .au-tile b{-webkit-line-clamp:3}
 <script src="i18n_names_perks.js"></script>
 <script src="i18n_names_spells.js"></script>
 <script src="i18n_names_misc.js"></script>
+<script src="spellnames.js"></script>
 <script src="invqol.js"></script>
 <script src="fastqol.js"></script>
 <script src="overlays.js"></script>

@@ -26,7 +26,7 @@ const FAVWHEEL = (() => {
     const L = list(s), i = L.findIndex((f) => keyOf(f) === keyOf(e));
     if (i >= 0) { L.splice(i, 1); if (s.favReady === actionOf(e)) delete s.favReady; return { ok: true, on: false, text: `Removed from favourites.` }; }
     if (L.length >= MAX) return { ok: false, text: `The wheel holds ${MAX}. Take something off first.` };
-    L.push(e); return { ok: true, on: true, text: "★ Added to favourites. Long-press the map or the compass to open the wheel." };
+    L.push(e); return { ok: true, on: true, text: typeof PCMAP !== "undefined" && PCMAP.on() ? "★ Added to favourites. Press F (or ★ on the bar) to open the wheel." : "★ Added to favourites. Long-press the map or the compass to open the wheel." };
   }
   /* the fight action a favourite stands for */
   function actionOf(e) {

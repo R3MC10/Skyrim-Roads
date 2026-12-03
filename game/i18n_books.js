@@ -20,7 +20,7 @@
     "Featherweight: your pack feels light. +30 carry weight for 3 in-game hours.": "Piórko: plecak wydaje się lekki. +30 udźwigu na 3 godziny w grze.",
     "Telekinesis: heavy things float along beside you. +40 carry weight for 2 in-game hours.": "Telekineza: ciężkie rzeczy płyną obok ciebie. +40 udźwigu na 2 godziny w grze.",
     "Magelight: a bright orb hangs over you. Much better odds against dungeon traps for 6 in-game hours.": "Magiczne światło: nad tobą wisi jasna kula. Dużo lepsze szanse z pułapkami w lochach na 6 godzin w grze.",
-    "Waterbreathing: cold water can't touch you. Rivers and coasts won't chill you for 3 in-game hours.": "Oddychanie pod wodą: zimna woda nie może cię dosięgnąć. Rzeki i wybrzeża nie wychłodzą cię przez 3 godziny w grze.",
+    "Seal's Blood: cold water can't touch you. Rivers and coasts won't chill you for 3 in-game hours.": "Krew foki: zimna woda nie może cię dosięgnąć. Rzeki i wybrzeża nie wychłodzą cię przez 3 godziny w grze.",
     "An ally's health is below": "Zdrowie sojusznika poniżej", "An ally is knocked down": "Sojusznik jest powalony",
     // Master rituals at the College
     "Master rituals": "Rytuały mistrzowskie", "Begin ritual": "Zacznij rytuał", "Under way: win a fight vs level": "W toku: wygraj walkę z poziomem",
@@ -38,17 +38,17 @@
   };
   // perk descriptions: i18n_perkdesc.js keys drop the trailing [OURS]/[Skyrim] note, so add both forms
   const PERKS = [
-    ["Walls, Blizzard and Searing Brand burn 25% harder every turn.", "[OURS: Skyrim's walls grow with Rune Master]", "Ściany, Zamieć i Palące Piętno parzą co turę o 25% mocniej."],
+    ["Ramparts, Whiteout and Searing Brand burn 25% harder every turn.", "[OURS: Skyrim's walls grow with Rune Master]", "Wały, Biała zawierucha i Palące piętno parzą co turę o 25% mocniej."],
     ["Turn, Circle and Bane spells work on undead 8 levels higher, and Guardian Circle also heals your allies.", "[OURS]", "Zaklęcia Odpędzenia, Kręgu i Zguby działają na nieumarłych o 8 poziomów wyższych, a Krąg strażnika leczy też twoich sojuszników."],
     ["Alteration wards like Stone Shell are 40% stronger, and with no armor on your flesh spells (Oakflesh to Dragonhide) are another 10% stronger.", "[OURS]", "Osłony Przemiany, jak Kamienna skorupa, są o 40% silniejsze, a bez pancerza twoje zaklęcia skóry (od Dębowej skóry po Smoczą skórę) są o kolejne 10% silniejsze."],
     ["Banish and Command Daedra work on daedra 10 levels higher, and summons stay 3 turns longer.", "[Skyrim]", "Wygnanie i Rozkaz daedrze działają na daedry o 10 poziomów wyższe, a przywołańcy zostają o 3 tury dłużej."],
-    ["Courage, Rally and Call to Arms are 30% stronger.", "[OURS]", "Odwaga, Zebranie sił i Wezwanie do broni są o 30% silniejsze."],
+    ["Steel Heart, Bold Hearts and Call to Arms are 30% stronger.", "[OURS]", "Stalowe serce, Śmiałe serca i Zew rogu wojennego są o 30% silniejsze."],
     ["Flame, Frost and Spark Blade on an ally do 50% more.", "[OURS · Support]", "Ostrza płomienia, mrozu i iskier rzucone na sojusznika zadają o 50% więcej."],
     ["Ward of Sparks hurts attackers 50% more and lasts 2 turns longer.", "[OURS · Support]", "Osłona iskier rani atakujących o 50% mocniej i trwa o 2 tury dłużej."],
     ["Healing spells cast on others heal 50% more.", "[OURS · Support, after Skyrim's Benefactor, for others]", "Zaklęcia leczące rzucone na innych leczą o 50% więcej."],
     ["Wards you put on allies (Shelter, Guardian Spirit, Soul Shield) are 50% stronger.", "[OURS · Support]", "Osłony, które nakładasz na sojuszników (Schronienie, Duch strażnik, Tarcza duszy), są o 50% silniejsze."],
     ["Stoneskin and Ironskin Touch last 3 turns longer and stop another 10% of the damage.", "[OURS · Support]", "Dotyk kamiennej i żelaznej skóry trwa o 3 tury dłużej i zatrzymuje kolejne 10% obrażeń."],
-    ["Heroism on an ally gives another 25% damage, and Courage spells heal allies a little.", "[OURS · Support]", "Bohaterstwo na sojuszniku daje kolejne 25% obrażeń, a zaklęcia Odwagi trochę leczą sojuszników."],
+    ["Heroism on an ally gives another 25% damage, and Steel Heart heals allies a little.", "[OURS · Support]", "Bohaterstwo na sojuszniku daje kolejne 25% obrażeń, a Stalowe serce trochę leczy sojuszników."],
     ["While your summon fights, your allies take 15% less damage: it steps in to guard them.", "[OURS · Support]", "Póki twój przywołaniec walczy, sojusznicy obrywają o 15% mniej: zasłania ich."],
     ["Bound Arms on an ally do 50% more.", "[OURS · Support]", "Przyzwana broń na sojuszniku zadaje o 50% więcej."],
     ["A quarter of every blow aimed at an ally is taken by you instead.", "[OURS · Support]", "Ćwierć każdego ciosu wymierzonego w sojusznika przyjmujesz na siebie."],

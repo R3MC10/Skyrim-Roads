@@ -35,7 +35,7 @@ const I18N_QACORE = (() => {
   });
   // the title screen, its pages and the in-app updater (qa-core batch 2)
   Object.assign(I18N_EXTRA.words, {
-    "A shared journey across Skyrim": "Wspólna wędrówka przez Skyrim", "New Character": "Nowa postać", "Start over?": "Zacząć od nowa?",
+    "A shared journey across Skyrim": "Wspólna wędrówka przez Skarnvald", "New Character": "Nowa postać", "Start over?": "Zacząć od nowa?",
     "Yes, make a new character": "Tak, stwórz nową postać", "Change name": "Zmień imię", "Offline game": "Gra bez sieci",
     "Web version": "Wersja przeglądarkowa", "Saved in this browser": "Zapisane w tej przeglądarce", "App": "Aplikacja",
     "Controls": "Sterowanie", "Action bar": "Pasek akcji", "Cards / wheel": "Karty / koło", "Ideas on Travel": "Pomysły w Podróży",
@@ -59,8 +59,8 @@ const I18N_QACORE = (() => {
     // Credits
     "Created by": "Autor", "Built with": "Zbudowane z pomocą", "Music and sound": "Muzyka i dźwięk", "composed live on your device": "komponowane na żywo na twoim urządzeniu",
     "Fonts": "Czcionki", "Networking": "Sieć", "Trystero, phone to phone": "Trystero, z telefonu do telefonu",
-    "A fan project inspired by The Elder Scrolls V: Skyrim. Not made by or affiliated with Bethesda.":
-      "Projekt fanowski inspirowany The Elder Scrolls V: Skyrim. Nie jest dziełem Bethesdy ani nie jest z nią powiązany.",
+    "An independent fan project made by friends, for friends. Not made by or affiliated with any game studio.":
+      "Niezależny projekt fanowski, robiony przez znajomych dla znajomych. Nie jest dziełem żadnego studia gier ani nie jest z żadnym powiązany.",
     // what each skill is for (skillinfo.js, shown over the perk list)
     "Swords, axes, maces and daggers held in one hand hit harder.": "Miecze, topory, buzdygany i sztylety trzymane w jednej ręce biją mocniej.",
     "Greatswords and battleaxes hit harder.": "Miecze dwuręczne i topory bojowe biją mocniej.", "Bows and crossbows hit harder.": "Łuki i kusze biją mocniej.",
@@ -72,8 +72,8 @@ const I18N_QACORE = (() => {
     "Fire, frost and shock spells.": "Czary ognia, mrozu i porażenia.", "Healing spells and spells against the undead.": "Czary leczące i czary przeciw nieumarłym.",
     "Spells that harden your skin (extra armor in a fight).": "Czary, które utwardzają skórę (dodatkowy pancerz w walce).",
     "Summon a creature to fight beside you.": "Przywołaj stworzenie, które walczy u twojego boku.",
-    "Calm and pacify spells that stop enemies fighting.": "Czary uspokajające, które powstrzymują wrogów przed walką.",
-    "The magic of souls and the unseen: Soul Trap, Detect Life, Dispel, Mark and Recall, and Spell Absorption.": "Magia dusz i tego, co niewidoczne: Pułapka dusz, Wykrycie życia, Rozproszenie, Znak i Przywołanie oraz Pochłanianie czarów.",
+    "Hush and Lull spells that stop enemies fighting.": "Uciszenie i Ukojenie: czary, które powstrzymują wrogów przed walką.",
+    "The magic of souls and the unseen: Soul Trap, Detect Life, Unweave, Waystone and Waystone Return, and Spell Absorption.": "Magia dusz i tego, co niewidoczne: Sidła duszy, Wyczucie serc, Rozsupłanie, Kamień drogi i Powrót do kamienia oraz Pragnienie czarów.",
     "Staying unseen: avoid road fights, slip past dungeon foes and land sneak attacks.": "Pozostawanie w ukryciu: unikaj walk na drodze, przemykaj obok wrogów w lochach i zadawaj ciosy z ukrycia.",
     "Opening locked chests without breaking your picks.": "Otwieranie zamkniętych skrzyń bez łamania wytrychów.",
     "Stealing from people's pockets without being caught.": "Okradanie ludzi z kieszeni tak, żeby cię nie złapali.",

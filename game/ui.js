@@ -399,7 +399,7 @@
       <p><b>Music and sound</b> composed live on your device</p>
       <p><b>Fonts</b> Cinzel, Cormorant Garamond, Barlow Semi Condensed (SIL Open Font License)</p>
       <p><b>Networking</b> Trystero, phone to phone</p>
-      <p class="sub" style="margin-top:12px">A fan project inspired by The Elder Scrolls V: Skyrim. Not made by or affiliated with Bethesda.</p>${backBtn}`;
+      <p class="sub" style="margin-top:12px">An independent fan project made by friends, for friends. Not made by or affiliated with any game studio.</p>${backBtn}`;
     return backBtn;
   }
   function onTitleClick(e) {
@@ -973,7 +973,15 @@
     step("LIVECURSOR", () => { if (typeof LIVECURSOR !== "undefined") LIVECURSOR.mount({ Store, uid: () => S.id, name: () => S.name }); });   // the player's pointer while others watch (livecursor.js)
     step("PTRAPS", () => { if (typeof PTRAPS !== "undefined" && coopUI) PTRAPS.mount({ S: () => S, runs: () => coopUI.runs, Store, toast, persist, act: (c) => dungeonAct(c) }); });   // the whole party plays each trap (partytraps.js)
     step("DUNDROP", () => { if (typeof DUNDROP !== "undefined" && coopUI) DUNDROP.mount({ S: () => S, Store, toast, esc, cardOf, persist, renderPanel, closeDungeon: () => { dunNote = null; closeDungeon(); },   // someone dropped: the run ends for everyone (dundropout.js)
-      online: (id) => { const c = cardOf(id); return !!c && (typeof SOCIAL === "undefined" || SOCIAL.status(c).online); }, coopJoin: (id) => coopUI.act({ dataset: { act: "coopjoin", id } }) }); });
+      online: (id) => { const c = cardOf(id); return !!c && (typeof SOCIAL === "undefined" || SOCIAL.status(c).online); }, coopJoin: (id) => coopUI.act({ dataset: { act: "coopjoin", id } }),
+      party: () => party, takeOver: (r, carry) => {   // [party3] the leader dropped out and I lead now: pick up what only the leader's phone did
+        if (!S.dungeon || S.dungeon.run !== r.id) return;
+        lvUI?.catchUp?.();                                              // the old leader's choices in this room, as a member would
+        if (carry && typeof TB !== "undefined" && TB.carry) TB.carry(carry);   // their fight: the foes keep the health they had left
+        const went = !!pvUI?.takeOver?.(carry);                         // a settled choice that never happened (or the fight) goes ahead
+        if (!went && typeof TB !== "undefined" && TB.carry) TB.carry(null);
+        coopUI.sync(); persist(true); if (S.dungeon && ($("#dun") || carry) && !(typeof TB !== "undefined" && TB.open)) renderDungeon();
+      } }); });
     step("watch-chests", () => { Store.watch("chests", (docs) => { const had = chests.length; chests = docs.filter((c) => c.members?.some((m) => m.id === S.id)); if (chests.length > had) toast("\uE112 A party chest is waiting. Open \uE106 Social → Party."); if (tab === "log") bump(); }); });
     step("watch-news", () => { Store.watch("news", (docs) => { news = docs.sort((a, b) => b.t - a.t); if (news.length > 40) news.slice(40).forEach((n) => Store.remove("news", n.id)); if ((tab === "log" || tab === "social")) bump(); }); });
     step("G", () => { G.setAllyProvider(() => allies()); });
@@ -1858,6 +1866,12 @@
     return `<div class="card"><h3> ${esc(m[0])}</h3><p class="sub" style="margin-top:0">Ore here: ${esc(ores)}. Sometimes a gem.</p>
       ${left ? `<div class="refill"><div class="t">The veins are bare. They grow back in ${cdSpan(G.now() + left)}</div></div>`
         : `<button class="btn ${why ? "" : "pri"}" data-act="mine" style="width:100%">\uE12A Mine ore</button>${why ? `<p class="sub mine-why">${esc(why)}</p>` : ""}`}</div>`;
+  }
+  /* [parity] on the PC map the World screen's panel (#side) is hidden under the map: the cards it carries about the spot
+     you stand on (a treasure map's dig site, a hidden way in, a whisper come true) show on Area instead */
+  function pcHere() {
+    if (!S || typeof PCMAP === "undefined" || !PCMAP.on()) return "";
+    try { return `${typeof EXPLORE !== "undefined" ? EXPLORE.placeCard(S) : ""}${typeof RUMOURS !== "undefined" ? RUMOURS.card(S) : ""}`; } catch (e) { return ""; }
   }
   function placeHere() {
     const l = S.location;
@@ -3466,7 +3480,7 @@
     const openD = [...side.querySelectorAll("details")].map((d) => d.open), y = scrollY;
     const twp = typeof TABMENU !== "undefined" ? { stars: () => TABMENU.stars(S), perks: () => TABMENU.perks(S) } : {};
     const mnp = typeof MENUS !== "undefined" ? MENUS.panels({ S, ach: achPanel, settings: settingsHTML, fest: festPanel, idPanel, update: updNewer() ? { ...(update || {}), newer: true } : update }) : {};   // menus.js: tab homes
-    side.innerHTML = tutTip() + (typeof MENUS !== "undefined" ? MENUS.subnav(tab, S) : "") + screenHead() + ({ ...mnp, map: panelTravel, hero: panelHero, pack: panelPack, town: () => { const t = panelTown(); return (townCtx && typeof LOCSCREEN !== "undefined" ? LOCSCREEN.sceneBtn() : "") + (typeof LOCINTRO !== "undefined" && LOCINTRO.placeOf(S) ? LOCINTRO.viewBtn(true) : "") + (typeof ARRIVEAREA !== "undefined" ? ARRIVEAREA.gatherHTML(S) : "") + t; }, log: panelLog, social: panelSocial, stats: panelStats, diary: panelDiary, places: panelPlaces, follower: () => typeof FOLTAB !== "undefined" ? FOLTAB.panel(S, esc, svgI) : "", ...twp }[tab] || panelTravel)();
+    side.innerHTML = tutTip() + (typeof MENUS !== "undefined" ? MENUS.subnav(tab, S) : "") + screenHead() + ({ ...mnp, map: panelTravel, hero: panelHero, pack: panelPack, town: () => { const t = panelTown(); return pcHere() + (townCtx && typeof LOCSCREEN !== "undefined" ? LOCSCREEN.sceneBtn() : "") + (typeof LOCINTRO !== "undefined" && LOCINTRO.placeOf(S) ? LOCINTRO.viewBtn(true) : "") + (typeof ARRIVEAREA !== "undefined" ? ARRIVEAREA.gatherHTML(S) : "") + t; }, log: panelLog, social: panelSocial, stats: panelStats, diary: panelDiary, places: panelPlaces, follower: () => typeof FOLTAB !== "undefined" ? FOLTAB.panel(S, esc, svgI) : "", ...twp }[tab] || panelTravel)();
     if (typeof TABMENU !== "undefined") TABMENU.afterPanel(tab);
     if (typeof MENUS !== "undefined") MENUS.afterPanel(tab);
     if (typeof MENUHINTS !== "undefined") MENUHINTS.screen(tab);

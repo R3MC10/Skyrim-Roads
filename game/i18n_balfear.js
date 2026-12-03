@@ -7,7 +7,7 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
       "Wróg ucieka w przerażeniu na 8 tur. Bossowie otrząsają się po 2, elitarni wrogowie po 3.",
     "Terror grips the foe: it stops fighting for 3/5/8 turns (bosses 2, elite foes 3). Dragons and the undead don't feel fear.":
       "Wroga ogarnia strach: przestaje walczyć na 3/5/8 tur (bossowie 2, elitarni wrogowie 3). Smoki i nieumarli nie znają strachu.",
-    "Fear spells work on foes 6 levels higher and last a turn longer. Bosses and elite foes stay afraid of any fear or Battle Cry a turn longer too. [Skyrim]":
+    "Fright spells work on foes 6 levels higher and last a turn longer. Bosses and elite foes stay afraid of any fear or Battle Cry a turn longer too. [Skyrim]":
       "Zaklęcia strachu działają na wrogów o 6 poziomów wyższych i trwają turę dłużej. Bossowie i elitarni wrogowie też boją się każdego strachu i Okrzyku bojowego o turę dłużej. [Skyrim]",
     // patch note
     "Bosses don't run forever, healers don't heal forever": "Bossowie nie uciekają bez końca, uzdrowiciele nie leczą się bez końca",

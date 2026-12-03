@@ -452,7 +452,10 @@ our own marked [OURS]; plain-language UI; phone first.
 - Smart AI combat (default; custom tactics optional), crafting mini-games, motion design (63)
 
 ## In progress (write your name before you start)
+- Remigiusz's Claude (`claude/subs`): cinematic subtitles for the escape's cold open and every story scene (scenes.js): letterbox slide-in, lower-third band, word fade/rise, speaker names, act cards with a gold rule, Polish no-orphan line breaks; tests/cinesubs_ui.py.
 - Remigiusz's Claude (`claude/party2`): party: when the leader leaves a dungeon, everyone leaves (loot vote for all, then all outside); a member still leaves alone; a dropped leader stays a drop-out (dundropout.js).
+- Remigiusz's Claude (`claude/rigfix`): painted hero rig: head centred on the neck and set into the collar, sword hand lined up with the forearm, shield shows its back on the far arm, no painted plugs at knees/elbows/ankles; joint tests (test_rigjoints.js, rigfix_ui.py). Shield-back art requested from Kacper.
+- Remigiusz's Claude (`claude/party3`): party: a leader whose phone drops out of a dungeon run hands over (next member leads the run and the party, the run goes on, open votes and a fight in progress are picked up by the new leader; the old leader comes back as a member and can rejoin). A non-leader who drops still ends the run for everyone (dundropout.js b325 rule).
 - Remigiusz's Claude (`claude/story`): story polish: every campaign step has a clear objective, map target or progress line; waits say so; choices echo later (nc_echoes.js); Act I district step, Act VI night before. Patch note b475.
 - Kacper (`p1-paint`): painting ART_NEEDS.md P1 with ChatGPT. Batch 1 (first hour, 39 pictures) in b460; next: gates & realms, regions & icons. Painted keys go in `ARTTODO.PAINTED` (arttodo.js).
 - Kacper (parked, ElevenLabs out of credits): audio: the rest of scripts/gen_audio.mjs (free ElevenLabs plan has ~4k credits a month; music needs a paid plan).
