@@ -14,6 +14,18 @@ const PATCHNOTES = (() => {
       "Sharper map when zoomed in: close up, fine hand-inked detail is drawn over the painted map at your screen's full sharpness (slopes, grass, reeds, stones, shores and coasts), so it no longer looks smeared.",
       "The phone app keeps the map painting at full size.",
     ] },
+    { id: "b442-fightui", build: 442, date: "4 Dec 2026", title: "Fight screen fixes", items: [
+      "In a party, a teammate's channelled spell or crit now shows the same result on every phone (it could show as a fail on the other phones).",
+      "Small phones: the foe's card no longer sits on top of an empty strip of the fight log.",
+      "Your enchanted weapon's charge is back on the fight screen: a thin bar next to your health orb.",
+    ] },
+    { id: "b441-plfinal", build: 441, date: "3 Dec 2026", title: "Polish: everything translated", items: [
+      "In Polish, the title screen now reads Drogi Północy.",
+      "Perks are called atuty everywhere in Polish, like in Skyrim.",
+      "Boss fights in the new story speak Polish: every phase line and every helper that joins in.",
+      "Travel messages, the quest reminder when you arrive, demon gate news and item comparisons are no longer half in English.",
+      "The land's new name now bends properly in Polish: Synowie Skarnvaldu, cały Skarnvald.",
+    ] },
     { id: "b440-sounds", build: 440, date: "4 Dec 2026", title: "New sounds: ambience and effects", items: [
       "The world sounds alive: wind, blizzards, rain and thunder, rivers, the sea, waterfalls, birds by day and crickets and owls at night, frogs in the marsh.",
       "Towns murmur, inns clink with mugs by the fire, the forge rings, caves drip, the ice up north creaks, ash hisses in the Ashfold and demon gates hum.",

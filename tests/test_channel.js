@@ -56,7 +56,10 @@ v = view.shown(view.list()[0]);
 ok(v.st === "end" && v.frac === 1 && v.res === "crit", "a crit fills the bar");
 ok(view.restore(snap, T / 1000, "host") === false, "the same record again changes nothing");
 T += CH.LINGER + 10; view.sweep(); host.sweep();
-ok(view.size === 0 && host.size === 0, "finished bars fade out and are tidied away");
+ok(view.size === 0, "finished bars fade out and are tidied away (LINGER after this phone first showed them)");
+ok(host.size === 1, "a result this phone never drew yet stays a little longer, so a busy or backgrounded phone still shows it");
+T += 10000; host.sweep();
+ok(host.size === 0, "...and is tidied away at the latest after STALE");
 ok(view.restore(snap, T / 1000 - 5, "host") === false && view.size === 0, "an old record can't bring a finished channel back");
 
 // ---- fail, miss and cancel

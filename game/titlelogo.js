@@ -21,9 +21,12 @@ const TITLELOGO = (() => {
     [110, 533, 18, -0.3], [84, 532, 20, 0.4], [97, 530, 30, -0.4], [331, 652, 14, 0], [304, 652, 16, 0.4], [318, 650, 24, -0.4]];
 
   function html() {
-    return `<div class="tlogo" role="heading" aria-level="1" aria-label="Roads of the North"><svg class="tl-road" aria-hidden="true"></svg>` +
-      `<div class="tl-l1" aria-hidden="true">ROADS</div><div class="tl-of" aria-hidden="true"><span>of the</span></div>` +
-      `<div class="tl-l2" aria-hidden="true"><span class="tl-g">N</span><span class="tl-cmp"><i class="tl-o">O</i><i class="tl-r"></i><i class="tl-s"></i></span><span class="tl-g">RTH</span></div></div>`;
+    // in Polish the title reads DROGI / PÓŁN✦CY ("Drogi Północy"); the little middle line stays as a quiet gap for the road
+    const pl = typeof I18N !== "undefined" && I18N.lang && I18N.lang() === "pl";
+    const [l1, mid, a, b] = pl ? ["DROGI", "&nbsp;", "PÓŁN", "CY"] : ["ROADS", "of the", "N", "RTH"];
+    return `<div class="tlogo${pl ? " tl-pl" : ""}" role="heading" aria-level="1" aria-label="${pl ? "Drogi Północy" : "Roads of the North"}"><svg class="tl-road" aria-hidden="true"></svg>` +
+      `<div class="tl-l1" aria-hidden="true">${l1}</div><div class="tl-of" aria-hidden="true"><span>${mid}</span></div>` +
+      `<div class="tl-l2" aria-hidden="true"><span class="tl-g">${a}</span><span class="tl-cmp"><i class="tl-o">O</i><i class="tl-r"></i><i class="tl-s"></i></span><span class="tl-g">${b}</span></div></div>`;
   }
 
   const rng = (sd) => () => { sd |= 0; sd = (sd + 0x6d2b79f5) | 0; let t = Math.imul(sd ^ (sd >>> 15), 1 | sd); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };

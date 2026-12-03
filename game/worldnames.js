@@ -242,11 +242,20 @@ const WORLDNAMES = (() => {
     const ws = m[1].trim().split(/[\s\u00a0]+/); ws.pop();          // drop the preposition itself
     return ws.slice(-2).some((x) => MOTION.test(x));
   }
+  /* [plfinal] nouns that take the genitive after them ("Mapa Skyrim", "Synowie Skyrim", "Wieści ze świata Skyrim") */
+  const GENHEAD = /^(synowie|córy|dzieci|mapa|mapy|mapę|mapie|mapą|wieści|historia|historii|historię|serce|sercu|smoki|smoków|ludzie|ludzi|bohater|bohaterka|bohatera|obrońca|obrońcy|król|króla|królowa|tron|tronu|północ|krainy|władca|władcy|jarlowie|jarlów|ziemie|ziem|legendy|legend|opowieści|kronika|kroniki|granice|granic|niebo|nieba|lud|ludu|duch|ducha|głos|głosu|chwała|chwały|strażnicy|strażników|góry|gór|drogi|dróg|lasy|lasów|kraina|krainie|krainę|cesarz|cesarza|zbawca|zbawcy|wróg|wroga|wrogowie|wrogów|los|losy|losu)$/i;
   function prepWord(str, off) { const b = str.slice(Math.max(0, off - 30), off).match(/(\p{L}+)[\s\u00a0]+(?:(?:cał\p{L}*|sam\p{L}*|dawn\p{L}*|star\p{L}*|nasz\p{L}*|moim|mojej)[\s\u00a0]+)?$/u); return b && b[1]; }
   function plCase(m, off, str) {
     const rec = PLF.get(m) || PLF.get(m[0].toUpperCase() + m.slice(1)) || PLF.get(m[0].toLowerCase() + m.slice(1));
     if (!rec) return null;
     const w = prepWord(str, off);
+    if (rec.slots.includes(0)) {
+      // [plfinal] an old name in its nominative form, no preposition, but a noun or "całego" before it that asks for
+      // the genitive: "Synowie Skyrim" → "Synowie Skarnvaldu", "całego Skyrim" → "całego Skarnvaldu", "całym Skyrim" → "całym Skarnvaldzie"
+      const pw = (str.slice(Math.max(0, off - 30), off).match(/(\p{L}+)[\s\u00a0]+$/u) || [])[1];
+      if (pw && /^cał(ego|ej|ym)$/i.test(pw) && rec.nf[/ym$/i.test(pw) ? 5 : 1]) return rec.nf[/ym$/i.test(pw) ? 5 : 1];
+      if (pw && GENHEAD.test(pw) && rec.nf[1]) return rec.nf[1];
+    }
     if (rec.slots.length < 2) {
       // an old name that didn't decline ("z Morthal", "na Solstheim"): the case its preposition asks for
       if (!(rec.slots[0] === 0 && w)) return null;
@@ -343,6 +352,7 @@ const WORLDNAMES = (() => {
       return mark(low ? v[0].toLowerCase() + v.slice(1) : v);
     });
     if (L === "pl" && META.length) out = fixAround(out, META);
+    if (L === "pl") out = out.replace(/(^|[^\p{L}])([Cc])ałe([\s\u00a0]+Skarnvald)(?![\p{L}])/gu, "$1$2ały$3");   // [plfinal] old "Skyrim" was neuter ("całe Skyrim"), Skarnvald is masculine
     if (cache.size > 30000) cache.clear();
     cache.set(key, out);
     return out;

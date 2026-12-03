@@ -149,7 +149,7 @@ const FOLTAB = (() => {
     const all = T ? Object.entries(T.FOLLOWERS).filter(([, r]) => r[1]) : [];   // ones met on the road (no town) aren't hired
     const here = all.filter(([, r]) => r[1] === s.location);
     const need = (id) => id === "lydia" ? "Becomes yours when you're made Thane of Whiterun (bring Farengar the Dragonstone)." : F && F.NEEDS[id] ? (F.NEEDS[id] === "college" ? "Join the College of Winterhold first." : "Join the Companions first.") : "";
-    const row = ([id, r]) => `<div class="item ft-hire">${typeof NPCART !== "undefined" ? NPCART.follower(id, 36) : ""}<div class="t">${esc(r[0])} <span class="num">${r[2] ? `${r[2]} gold` : "Free"}</span><span>${esc(r[1])} · ${esc(r[5] || "")}${need(id) ? ` ${esc(need(id))}` : ""}</span></div></div>`;
+    const row = ([id, r]) => `<div class="item ft-hire">${typeof NPCART !== "undefined" ? NPCART.follower(id, 36) : ""}<div class="t">${esc(r[0])} <span class="num">${r[2] ? `${r[2]} gold` : "Free"}</span><span><bdi>${esc(r[1])}</bdi> · <bdi>${esc(r[5] || "")}</bdi>${need(id) ? ` <bdi>${esc(need(id))}</bdi>` : ""}</span></div></div>`;   // [plfinal] each piece its own text, so each is translated whole
     return `<div class="panel ft-empty"><h2>Follower</h2>
       <p class="ft-lead">${s.pet ? "No follower with you right now." : "You're travelling alone for now."}</p>${typeof PETS === "undefined" && typeof MEEKO !== "undefined" && MEEKO.tabLine(s) ? `<p class="sub ft-meeko">${esc(MEEKO.tabLine(s))}</p>` : ""}
       <p class="sub">A follower fights beside you, carries some of your things, levels up with you and picks their own perks. They never die: when a fight goes badly they're knocked down and get back up after.</p>
