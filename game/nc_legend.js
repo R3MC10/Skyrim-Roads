@@ -49,7 +49,7 @@ const NCLEGEND = (() => {
     const lg = S.nc2.legend, n = lg.picks.length + 1;
     if (!offer(S, n).includes(id)) return false;
     lg.picks.push(id);
-    const t = title(S); if (t) { S.titles = S.titles || []; if (!S.titles.includes(t)) S.titles.push(t); }
+    const t = titleEn(S); if (t) { S.titles = S.titles || []; if (!S.titles.includes(t)) S.titles.push(t); }   // [endgame QA] kept in English like every other title (the screen says it in Polish)
     return true;
   }
   /* for perkfx.js each(): the sum of everything picked so far */
@@ -62,6 +62,8 @@ const NCLEGEND = (() => {
   /* Legendary skills: +1 trinket tier per 3 stars, max +2 (each tier +10%) */
   const tiers = (S) => { if (!on(S)) return 0; const n = typeof LEGEND !== "undefined" && LEGEND.total ? LEGEND.total(S) : 0; return Math.min(2, Math.floor(n / 3)); };
   const trinketMul = (S) => 1 + 0.1 * tiers(S);
+  function titleEn(S) { const lv = level(S); let t = ""; for (const [n, x] of TITLES) if (lv >= n) t = x.en; return t; }
+  try { if (typeof I18N !== "undefined" && I18N.add) I18N.add(null, Object.fromEntries(TITLES.map(([, x]) => [x.en, x.pl]))); } catch (e) { /* English only */ }
   function title(S) { const lv = level(S); let t = ""; for (const [n, x] of TITLES) if (lv >= n) t = L(x); return t; }
   /* how much of your name the north remembers again after the ending (greetings code reads this) */
   const known = (S) => (flag(S, "ending") ? Math.min(1, level(S) / 20) : 1);

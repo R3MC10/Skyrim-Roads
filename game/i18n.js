@@ -308,7 +308,15 @@ const I18N = (() => {
   function story(t) {
     const parts = t.split(SPLIT).filter((x) => x !== undefined);
     let hit = false;
-    const out = parts.map((p) => { if (!p.trim()) return p; const r = sentence(p); if (r != null) { hit = true; return r; } return p; });
+    /* [endgame QA] a run of sentences that is one dictionary line ("New objective: X. <a quest step's two-sentence text>"):
+       the longest run that is a known line wins, before sentence by sentence */
+    const whole = (i) => { for (let j = Math.min(parts.length - 1, i + 20); j > i; j--) { if (!parts[j].trim()) continue; const k = parts.slice(i, j + 1).join(""), v = PL[k] ?? ST.ex[k]; if (v != null) return [v, j]; } return null; };
+    const out = [];
+    for (let i = 0; i < parts.length; i++) {
+      const p = parts[i]; if (!p.trim()) { out.push(p); continue; }
+      const w = parts.length > 2 ? whole(i) : null; if (w) { hit = true; out.push(w[0]); i = w[1]; continue; }
+      const r = sentence(p); if (r != null) { hit = true; out.push(r); } else out.push(p);
+    }
     return hit ? out.join("") : null;
   }
   const pat = (t) => { for (const [re, f] of PAT) { const m = t.match(re); if (m) { const r = f(m); if (r) return r; } } return null; };

@@ -176,5 +176,19 @@ ok(pl("You wander too close to a giant's camp. The giant raises its club.") === 
 ok(pl("The necromancer master falls. In the chest behind it: 246 gold, Bone Meal.") === "Mistrz nekromancji pada. W skrzyni za nim: 246 złota, Mączka kostna.", "dungeon boss (lower-case name) in Polish: " + pl("The necromancer master falls. In the chest behind it: 246 gold, Bone Meal."));
 ok(pl("Found so far: 542 gold, Bone Meal, Torn map piece 2/4 (ash).") === "Znalezione do tej pory: 542 złota, Mączka kostna, Podarty kawałek mapy 2/4 (popiół).", "dungeon finds list in Polish: " + pl("Found so far: 542 gold, Bone Meal, Torn map piece 2/4 (ash)."));
 ok(pl("1000 charge · 0.5 wt") === "ładunek 1000 · 0.5 wagi", "shop row weight and soul gem charge in Polish: " + pl("1000 charge · 0.5 wt"));
+// [endgame QA] a quest step's card: "New objective: <title>. <the step's text, two or more sentences>" and the story's skill line
+try { c.CAMPAIGN2.set(true); c.NCQ.register(); } catch (e) { /* the campaign's lines */ }
+{
+  const a = pl("New objective: Banners to the Ashfold. Every banner the north has left is gathering at the rim camp on the edge of the grey. Go and stand with them.");
+  ok(a === "Nowy cel: Chorągwie na Popielisko. Każda chorągiew, jaka jeszcze została północy, zbiera się w obozie na skraju szarości. Idź i stań z nimi.", "new objective with a two-sentence step in Polish: " + a);
+  const b = pl("Hjarta burns again. What you've lived through sharpens your skills. Smithing increased to 94.");
+  ok(!/lived through|increased/.test(b), "story skill line in Polish: " + b);
+}
+// [endgame QA] the endgame's messages with names in them come in Polish (realm cleared, hunt claimed)
+try {
+  const S = c.G.newSave("qe", "Asta", "nord"); S.nc2f = { epilogue: 1, endgame: 1 };
+  const r = c.NCEND.afterAct(S, { p: "vaskareth", tier: 0, mods: [] }, { cleared: true, text: "" });
+  ok(/Awatar rozpada się/.test(r.text) && !/breaks apart|gold/.test(r.text), "realm cleared in Polish: " + r.text);
+} catch (e) { ok(false, "realm cleared in Polish: " + e.message); }
 console.log(fails ? `FAILED ${fails} of ${n}` : `qatext ok (${n} checks)`);
 process.exit(fails ? 1 : 0);

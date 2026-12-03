@@ -4114,6 +4114,7 @@
       const tasks = TK ? TK.shelf(S, "active", tkNm) : "";
       body = groups.length || tasks ? groups.map(([c, l]) => `<h3 class="qcat">${esc(c)}</h3>${l.map((a) => questCard(a.id, a, false)).join("")}`).join("") + tasks
         : `<p class="sub">No active quests. Quest givers are listed below, and inns (Area tab) sell rumours.</p>`;
+      try { if (typeof NCLEGEND !== "undefined" && NCLEGEND.on(S) && S.nc2 && S.nc2.legend) body = NCLEGEND.journal(S) + body; } catch (e) { /* [endgame QA] the legend track also lives in World news */ }   // [endgame QA] the epilogue and the level-up toast say "in the Journal"
       if (coopRun && S.dungeon) body += `<h3 class="qcat">Co-op</h3>${miscCard("", `Co-op run: ${esc(S.dungeon.place)}`, `You're clearing ${esc(S.dungeon.place)} with your party, room by room. Open the Travel tab to carry on.`, `<button class="btn sm pri" data-act="tabgo" data-id="map">Carry on</button>`)}`;
       if (avail) body += `<h3 class="qcat">Quest givers</h3><div class="list">${avail}</div>`;
       body += `<p class="sub" style="margin-top:8px">☆ Track a quest to show it on the compass, the map's gold diamond and the “What to do next” card.</p>`;

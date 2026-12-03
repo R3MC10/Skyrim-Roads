@@ -23,6 +23,8 @@ const NCEND = (() => {
   const HOUR = 3600, DAY = 86400, WEEK = 7 * DAY, HBLOCK = 72 * HOUR, HLIFE = 36 * HOUR;
   const pl = () => { try { return typeof I18N !== "undefined" && I18N.lang && I18N.lang() === "pl"; } catch (e) { return false; } };
   const L = (x) => (x && typeof x === "object" ? (pl() && x.pl) || x.en : x);
+  const LL = (en, plText) => (pl() ? plText : en);   // [endgame QA] messages built here with names in them: said in the hero's language
+  const realmOf = (p) => (KIND(p) ? L(KIND(p).realm) : LL("the realm", "królestwo"));
   const T = (x) => { try { if (pl()) { const r = I18N.tr(String(x)); if (r != null) return r; } } catch (e) { /* English */ } return x; };
   const nowS = () => (typeof G !== "undefined" && G.now ? G.now() : Date.now() / 1000);
   const on = (S) => typeof CAMPAIGN2 !== "undefined" && CAMPAIGN2.on(S);
@@ -150,7 +152,7 @@ const NCEND = (() => {
       boss: "realm_avatar_" + p, realmRun: { p, tier, wk, mods, rooms: 0 } };
     if (typeof DUNEVENTS !== "undefined") DUNEVENTS.clear(S);
     if (typeof G !== "undefined" && G.setHealth) G.setHealth(S, G.curHealth(S, t), t);
-    if (typeof G !== "undefined" && G.note) G.note(S, ` Stepped through the ${riftName(p)} into ${K ? K.realm.en : "the Hollow"} (${DT.TIERS[tier].n.en})`);
+    if (typeof G !== "undefined" && G.note) G.note(S, LL(` Stepped through the ${riftName(p)} into ${K ? L(K.realm) : "the Hollow"} (${L(DT.TIERS[tier].n)})`, ` Szczelina: ${riftName(p)}. Wchodzisz do krainy: ${K ? L(K.realm) : "Pustka"} (${L(DT.TIERS[tier].n)})`));
     return null;
   }
   /* a fresh room: the realm's toughness by tier, the week's modifiers, the avatar grows with the party */
@@ -193,16 +195,16 @@ const NCEND = (() => {
     const first = (e.top[rr.p] ?? -1) < rr.tier;
     e.best[rr.p] = Math.max(e.best[rr.p] ?? -1, rr.tier); e.top[rr.p] = Math.max(e.top[rr.p] ?? -1, rr.tier); e.runs = (e.runs || 0) + 1;
     const goldMul = 1 + rr.mods.reduce((a, m) => a + (DT.MODS[m]?.gold || 0), 0);
-    const gold = Math.round(TI.gold * goldMul); S.gold = (S.gold || 0) + gold; parts.push(`${gold} gold`);
-    if (K) { const n = giveItem(S, K.mat, TI.shards); if (n) parts.push(`${n} ×${TI.shards}`); }
+    const gold = Math.round(TI.gold * goldMul); S.gold = (S.gold || 0) + gold; parts.push(LL(`${gold} gold`, `${gold} złota`));
+    if (K) { const n = giveItem(S, K.mat, TI.shards); if (n) parts.push(`${T(n)} ×${TI.shards}`); }
     if (typeof NCGEAR !== "undefined" && NCGEAR.realmDrop) {
       for (let i = 0; i <= rr.tier; i++) { const m = NCGEAR.realmDrop(S, { boss: true, nc: rr.p }, rnd); if (m) { parts.push(String(m).replace(/^You found |\.$/g, "")); break; } }
     }
     const missing = artifactsOf(rr.p).filter((id) => !ownedArt(S, id) && typeof D !== "undefined" && D.ITEMS[id]);
     if (missing.length && ((first && rr.tier >= 1) || rnd() < TI.art)) {
-      const id = missing[Math.floor(rnd() * missing.length)]; e.arts[id] = 1; const n = giveItem(S, id); if (n) parts.push(n);
+      const id = missing[Math.floor(rnd() * missing.length)]; e.arts[id] = 1; const n = giveItem(S, id); if (n) parts.push(T(n));
     }
-    if (rr.tier === DT.TIERS.length - 1) { S.titles = S.titles || []; const ti = "Realmbreaker"; if (!S.titles.includes(ti)) { S.titles.push(ti); parts.push(`the title ${ti}`); } }
+    if (rr.tier === DT.TIERS.length - 1) { S.titles = S.titles || []; const ti = "Realmbreaker"; if (!S.titles.includes(ti)) { S.titles.push(ti); parts.push(LL(`the title ${ti}`, `tytuł ${T(ti)}`)); } }
     return { first, parts };
   }
   function afterAct(S, rr, res) {
@@ -212,7 +214,7 @@ const NCEND = (() => {
       if (S.cleared) delete S.cleared[S.dungeon?.place || riftName(rr.p)];
       const rw = reward(S, rr);
       res.realmCleared = { p: rr.p, tier: rr.tier, first: rw.first };
-      res.text = (res.text || "") + ` The avatar breaks apart, and ${KIND(rr.p) ? KIND(rr.p).realm.en : "the realm"} lets you go. Your spoils: ${rw.parts.join(", ")}.`;
+      res.text = (res.text || "") + LL(` The avatar breaks apart, and ${realmOf(rr.p)} lets you go. Your spoils: ${rw.parts.join(", ")}.`, ` Awatar rozpada się na kawałki, a ${realmOf(rr.p)} cię wypuszcza. Twoje łupy: ${rw.parts.join(", ")}.`);
       if (S.dungeon) S.dungeon.done = true;
     }
     return res;
@@ -338,11 +340,12 @@ const NCEND = (() => {
     if (f.won) {
       m.n = (m.n || 0) + 1; m.p = Math.min(MAXP, (m.p || 0) + PTS.win);
       out.gold = Math.round(e.gold[0] + (e.gold[1] - e.gold[0]) * 0.5); S.gold += out.gold;
-      if (ev.kind === "dragon") { const b = giveItem(S, "dragon_bone"); if (b) out.loot.push(b); }
+      if (ev.kind === "dragon") { const b = giveItem(S, "dragon_bone"); if (b) out.loot.push(T(b)); }
     } else m.p = Math.min(MAXP, (m.p || 0) + PTS.loss);
     if (f.hp <= 0 && G.die) { const d = G.die(S, ev.kind === "dragon" ? "dragon" : "foe", t); out.died = d && d.msg; }
     const nm = huntName(ev);
-    out.text = f.won ? `${nm} falls with a sound like a mountain breaking. Everyone hunting it will hear about this.` : out.died ? `${nm} was too much this time.` : `${nm} drives you off. Your blows still count.`;
+    out.text = f.won ? LL(`${nm} falls with a sound like a mountain breaking. Everyone hunting it will hear about this.`, `${nm} pada z hukiem, jakby pękała góra. Usłyszy o tym każdy, kto na to poluje.`)
+      : out.died ? LL(`${nm} was too much this time.`, `${nm}: tym razem to było za dużo.`) : LL(`${nm} drives you off. Your blows still count.`, `${nm} cię odpędza. Twoje ciosy i tak się liczą.`);
     return out;
   }
   function huntClaimable(S, ev, t = nowS()) { const m = st(S).h[ev.id]; if (!m || m.claimed || !(m.p > 0)) return false; return huntState(ev, S).done || t >= ev.end; }
@@ -350,20 +353,20 @@ const NCEND = (() => {
     const ev = huntById(id); if (!ev || !huntClaimable(S, ev, t)) return null;
     const e = st(S), m = mineH(S, ev), hs = huntState(ev, S), parts = [];
     m.claimed = true;
-    if (!hs.done) { const g = 100; S.gold += g; return ` ${huntName(ev)} got away before the north could bring it down. For trying: ${g} gold.`; }
+    if (!hs.done) { const g = 100; S.gold += g; return LL(` ${huntName(ev)} got away before the north could bring it down. For trying: ${g} gold.`, ` ${huntName(ev)}: uciekło, zanim północ zdążyła to powalić. Za próbę: ${g} złota.`); }
     const share = Math.min(1, m.p / Math.max(1, hs.need / hs.people));
-    const gold = Math.round((ev.kind === "dragon" ? 1500 : 1000) * (0.5 + 0.5 * share)); S.gold += gold; parts.push(`${gold} gold`);
+    const gold = Math.round((ev.kind === "dragon" ? 1500 : 1000) * (0.5 + 0.5 * share)); S.gold += gold; parts.push(LL(`${gold} gold`, `${gold} złota`));
     if (ev.kind === "dragon") {
       const nb = 2 + Math.round(2 * share), ns = 1 + Math.round(2 * share);
-      const b = giveItem(S, "dragon_bone", nb); if (b) parts.push(`${b} ×${nb}`);
-      const sc = giveItem(S, "dragon_scales", ns); if (sc) parts.push(`${sc} ×${ns}`);
+      const b = giveItem(S, "dragon_bone", nb); if (b) parts.push(`${T(b)} ×${nb}`);
+      const sc = giveItem(S, "dragon_scales", ns); if (sc) parts.push(`${T(sc)} ×${ns}`);
       e.dh = (e.dh || 0) + 1;
     } else e.sh = (e.sh || 0) + 1;
     const spec = ev.kind === "dragon" ? DT.DRAGONS[ev.who].trophy : DT.SEASONS[ev.who].trophy;
-    if (spec && (m.n || 0) > 0 && !hasItem(S, spec.id)) { const n = giveItem(S, spec.id); if (n) parts.push(n); }
-    if (ev.kind === "season") { const ti = DT.SEASONS[ev.who].title.en; S.titles = S.titles || []; if (!S.titles.includes(ti)) { S.titles.push(ti); parts.push(`the title ${ti}`); } }
-    else { S.titles = S.titles || []; if (!S.titles.includes("Wyrmbane")) { S.titles.push("Wyrmbane"); parts.push("the title Wyrmbane"); } }
-    return ` The north brought down ${huntName(ev)}. Your share: ${parts.join(", ")}.`;
+    if (spec && (m.n || 0) > 0 && !hasItem(S, spec.id)) { const n = giveItem(S, spec.id); if (n) parts.push(T(n)); }
+    if (ev.kind === "season") { const ti = DT.SEASONS[ev.who].title.en; S.titles = S.titles || []; if (!S.titles.includes(ti)) { S.titles.push(ti); parts.push(LL(`the title ${ti}`, `tytuł ${T(ti)}`)); } }
+    else { S.titles = S.titles || []; if (!S.titles.includes("Wyrmbane")) { S.titles.push("Wyrmbane"); parts.push(LL("the title Wyrmbane", `tytuł ${T("Wyrmbane")}`)); } }
+    return LL(` The north brought down ${huntName(ev)}. Your share: ${parts.join(", ")}.`, ` Północ powaliła: ${huntName(ev)}. Twoja część: ${parts.join(", ")}.`);
   }
   function prune(S, t = nowS()) { const e = st(S); for (const [k, v] of Object.entries(e.h)) if (!v || !(v.end > t - 4 * DAY)) delete e.h[k]; }
 
@@ -439,12 +442,12 @@ const NCEND = (() => {
   function publish(S, ev) { if (typeof Store !== "undefined" && Store.put) Store.put("wevents", `${ev.id}-${S.id}`, recordH(S, ev)); }
   function announce(S, t) {
     const e = st(S); let changed = false;
-    if (!e.seenOpen) { e.seenOpen = 1; changed = true; G.note(S, " The realms of the Hollow lie open now. Their rifts wait in six holds."); api.toast(T("Realm runs")); }
+    if (!e.seenOpen) { e.seenOpen = 1; changed = true; G.note(S, LL(" The realms of the Hollow lie open now. Their rifts wait in six holds.", " Królestwa Pustki stoją teraz otworem. Ich szczeliny czekają w sześciu ziemiach.")); api.toast(T("Realm runs")); }
     e.seen = e.seen || {};
     for (const ev of huntsAt(t)) {
       if (e.seen[ev.id]) continue;
       e.seen[ev.id] = ev.end; changed = true;
-      const line = ev.kind === "dragon" ? `${huntName(ev)} has woken near ${ev.site}. Hunt it together.` : L(DT.SEASONS[ev.who].news);
+      const line = ev.kind === "dragon" ? LL(`${huntName(ev)} has woken near ${ev.site}. Hunt it together.`, `${huntName(ev)} budzi się. Miejsce: ${T(ev.site)}. Zapolujcie razem.`) : L(DT.SEASONS[ev.who].news);
       G.note(S, " " + line); api.toast(line);
       if (typeof POLISH !== "undefined") POLISH.banner("quest", T(ev.kind === "dragon" ? "Ancient dragon" : "Seasonal hunt"), huntName(ev), "");
     }
@@ -501,6 +504,7 @@ const NCEND = (() => {
     for (const [id, s] of Object.entries(DT.SEASONS)) ARTTODO.add(`foe-season-${id}`, { size: "1254×1254", file: `foe-season-${id}.webp`, what: `${s.n}: ${s.lore.en}`, where: "nc_endgame.js (seasonal villain)" });
   }
   defineTrophies();
+  try { if (typeof I18N !== "undefined" && I18N.add) I18N.add(null, { Realmbreaker: "Łamacz Królestw", Wyrmbane: "Zguba Smoków", "the realm": "królestwo" }); } catch (e) { /* English only */ }
 
   return { unlocked, st, weekOf, riftSite, riftName, modsFor, layout, canEnter, enter, dressRoom, reward, afterAct, artifactsOf, tierOpen,
     dragonIn, seasonEv, seasonsAt, huntsAt, huntById, recentHunts, setDocs, recordH, huntState, huntFoe, hunt, huntClaimable, huntClaim, prune,

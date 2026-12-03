@@ -116,12 +116,14 @@ const NCQ = (() => {
      most-trained skills by part of a level, so a player who follows the story stays at the recommended level for Acts V–VI.
      STORY_XP[act] = fraction of a skill level per stage, for each of the three skills. */
   const STORY_XP = { 4: 0.6, 5: 0.9, 6: 1.1 };
+  /* [endgame QA] known before the switch hands NCQ.PL to I18N (pair() inside storyXp ran too late: the line stayed English) */
+  const XP_HEAD = { en: "What you've lived through sharpens your skills.", pl: "To, co przeżyłeś, wyostrza twoje umiejętności." }; pair(XP_HEAD);
   function storyXp(S, id) {
     const act = +((/^nc_act(\d)$/.exec(id) || [])[1] || 0), frac = STORY_XP[act];
     if (!frac || !S || !S.skills || typeof G === "undefined" || !G.useSkill || typeof F === "undefined" || !F.skillXpNeeded) return "";
     const top = Object.entries(S.skills).filter(([k, v]) => k !== "Athletics" && v && v.lvl < 100).sort((a, b) => b[1].lvl - a[1].lvl).slice(0, 3);
     const ups = []; try { for (const [k, v] of top) { v.xp = (+v.xp || 0) + frac * F.skillXpNeeded(k, v.lvl); ups.push(...G.useSkill(S, k, 0)); } } catch (e) { return ""; }
-    const head = pair({ en: "What you've lived through sharpens your skills.", pl: "To, co przeżyłeś, wyostrza twoje umiejętności." });
+    const head = pair(XP_HEAD);
     return ups.length ? head + " " + ups.join(". ") + "." : head;
   }
   function add(id, d) {
