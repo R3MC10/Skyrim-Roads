@@ -7,7 +7,7 @@ const G = (() => {
   const discoverRadius = (kind) => ({ city: 90, town: 65, dungeon: 50, fort: 50, lair: 50, camp: 50 })[kind] || 40;
   const ENCOUNTER_PER_MIN = 0.16, DISCOVER_PX = 55, BAG_PICKUP_PX = 30, TRAIL_STEP_PX = 25;
   const STEP_SECONDS = 30;          // travel is simulated in 30-second steps (also while the page is closed)
-  const GAME_SPEED = 12, GAME_EPOCH = 1795132800, NIGHT_START = 20, NIGHT_END = 6, SHOP_OPEN = 8, SHOP_CLOSE = 20;
+  const GAME_SPEED = 12, GAME_EPOCH = 1795132800, NIGHT_START = 20, NIGHT_END = 6, SHOP_OPEN = 6, SHOP_CLOSE = 20;   // [qa2] shops open at dawn, when the night ends (they used to stay shut two more hours)
   const SLOTS = ["weapon", "shield", "head", "chest", "hands", "feet", "amulet", "ring"];
   const JEWEL_SLOTS = ["amulet", "ring", "ring2"];   // [Skyrim] one amulet, and (ours) two rings: "ring2" is the second ring finger
   const ARMOR_SLOTS = ["head", "chest", "hands", "feet", "shield"];
@@ -294,7 +294,8 @@ const G = (() => {
     + (withHorse(s) ? (typeof HORSES !== "undefined" ? HORSES.carry(s) : D.HORSE_CARRY) : 0) + (P(s, "extra_pockets") ? 100 : 0) + fxSum(s, "carry") + (typeof PFX !== "undefined" ? PFX.num(s, "carry") : 0) + (s.stone === "steed" ? 100 : 0) + (s.follower ? 100 + (typeof BONDS2 !== "undefined" ? BONDS2.carry(s) : 0) : 0)   // [OURS] a follower carries 100 for you (more from Companion rank, bonds.js)
     + (typeof PETS !== "undefined" ? PETS.carry(s) : 0)   // a pet carries a little too (pets.js)
     + (typeof HALL !== "undefined" ? HALL.carryBonus() : 0)   // [OURS] Jarl's Keep tier of the shared hall
-    + (typeof CARAVANS !== "undefined" ? CARAVANS.cartCarry(s) : 0);   // [OURS] a cart behind your horse
+    + (typeof CARAVANS !== "undefined" ? CARAVANS.cartCarry(s) : 0)   // [OURS] a cart behind your horse
+    + (typeof POUCHES !== "undefined" ? POUCHES.carry(s) : 0);   // [OURS] the belt pouch and bandolier you wear (pouches.js)
   const overweight = (s) => carried(s) > capacity(s);
   const lo = (s) => s.loadouts[s.loadout] || Object.values(s.loadouts)[0];
   function equipment(s) {
@@ -1024,6 +1025,7 @@ const G = (() => {
         return `${n} misses${back}`;
       }
       if (px && typeof PERKS2X !== "undefined") { const pr = PERKS2X.beforeHit(this); if (pr) { this.blocking = false; return pr; } }   // perks2x.js: parry, mirror image, a foe that hesitates
+      if (typeof CMOD !== "undefined" && this.cmDodge > 0) { const dg = CMOD.tryDodge(this); if (dg && dg.ok) { this.blocking = false; return `${n} attacks, but you dodge${dg.text}`; } }   // combatmod.js: your dodge roll
       const bareNow = !Object.values(this.armor).some((a) => ARMOR_SKILL[a.type]), lightNow = Object.values(this.armor).some((a) => a.type === "light");
       if ((typeof CURSE !== "undefined" && CURSE.dodge && CURSE.dodge(this)) || (P(s, "evasion") && Math.random() < 0.1) || (lightNow && P(s, "deft_movement") && Math.random() < 0.1) || (bareNow && P(s, "dodge") && Math.random() < 0.15) || (px && Math.random() < Math.min(0.3, PFX.sum(s, "dodge", this, {})))) {   // + Glancing Blows, Perfect Form, Roll, Nimble...
         if (px && PFX.has(s, "riposte", this, {})) this.riposte = true; this.blocking = false; return `${n} attacks, but you dodge`; }
@@ -1191,8 +1193,9 @@ const G = (() => {
     if (e.fled || e.guard) return got;   // [OURS] guards can't be farmed for gear
     for (const table of [...(tags.has("humanoid") ? ["humanoid"] : []), ...(tags.has("elite") ? ["elite"] : [])])
       for (const [item, ch] of D.LOOT[table]) if (Math.random() < ch) { const q = ammoQty(item); give(s, item, q); got.push(D.ITEMS[item].name + (q > 1 ? ` ×${q}` : "")); }
-    if (tags.has("beast") && typeof SMITH !== "undefined") { const p = SMITH.peltFor(e.name); if (p && Math.random() < 0.7) { give(s, p); got.push(D.ITEMS[p].name); } }   // [Skyrim] pelts from animals
+    if (tags.has("beast") && typeof SMITH !== "undefined" && !(typeof HUNTMOD !== "undefined" && HUNTMOD.owns(e))) { const p = SMITH.peltFor(e.name); if (p && Math.random() < 0.7) { give(s, p); got.push(D.ITEMS[p].name); } }   // [Skyrim] pelts from animals
     if (e.hunt && typeof HUNT !== "undefined") got.push(...HUNT.loot(s, e));
+    if (tags.has("beast") && typeof HUNTMOD !== "undefined") got.push(...HUNTMOD.fightCarcass(s, e));   // skinning: graded pelt, bones, fat, sinew, a head (huntmod.js)
     if (typeof JEWELRY !== "undefined") got.push(...JEWELRY.loot(s, e));   // rings and amulets, often enchanted (jewelry.js)   // venison and hides from game (hunting.js)
     if (typeof TREASURE !== "undefined") got.push(...TREASURE.loot(s, e));   // treasure maps, old journals, torn map pieces (treasure.js)
     if (typeof GATHER !== "undefined") got.push(...GATHER.creatureParts(s, e));   // [Skyrim] claws, teeth, eggs, jelly (gather.js)
@@ -1331,6 +1334,10 @@ const G = (() => {
       pk.msgs.forEach((m) => tripLog(s, " " + m));
 
       if (s.x === tr.dest[0] && s.y === tr.dest[1]) {
+        if (tr.hmTrail && typeof HUNTMOD !== "undefined") {   // the end of a trail you followed: the animal is here (huntmod.js)
+          tr.hmTrail = 0; const fe = HUNTMOD.found(s);
+          if (fe) { const e = scaleEnemy(fe, fightLevel(s)); e.hold = holdAt([s.x, s.y]); tr.status = "encounter"; tr.encounter = e; out.encounter = e; note(s, ` Tracked down: ${e.name}`); return out; }
+        }
         if (PLACES[tr.destName]) { s.location = tr.destName; if (!s.discovered.includes(tr.destName)) s.discovered.push(tr.destName); }
         tripLog(s, ` Arrived at ${tr.destName}`);
         s.trip = null;
@@ -1505,7 +1512,7 @@ const G = (() => {
     if (!s.location || !shopTypes(s.location).length) return "There's no shop here.";
     if (typeof TOWNS !== "undefined" && TOWNS.wanted(s)) return "The merchant won't trade with a wanted criminal.";
     if (typeof BEASTPATH !== "undefined") { const no = BEASTPATH.refuse(s); if (no) return no; }   // a starving vampire
-    if (!shopsOpen(t) && !knockOk(s, t)) return `The shops are closed (${clockText(t)}). They open at 08:00.`;
+    if (!shopsOpen(t) && !knockOk(s, t)) return `The shops are closed (${clockText(t)}). They open at 06:00.`;
     if (typeof MAGIC !== "undefined") { const no = MAGIC.canBuy(s, item); if (no) return no; }
     if (typeof SHOPCAP !== "undefined" && !SHOPCAP.ok(item)) return SHOPCAP.why(item);
     if (item === "horse") {

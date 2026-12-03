@@ -61,5 +61,72 @@ for (const f of fs.readdirSync(W)) {
 }
 for (const [k, v] of Object.entries(left)) ok(false, `old name "${k}" left: ${v}`);
 n += OLD.length;
+
+// ---- round 2 (3 Dec 2026): Skyrim nicknames, word-for-word Polish nicknames, lower-case daedra, captions, phone wrap
+const OLD2 = ["Gormlaith", "Felldir", "Hakon One-Eye", "Kesh", "Dravynea", "Scouts-Many-Marshes", "Wuunferth", "Lisette", "Nilsine", "Leigelf", "Olfina",
+  "Alfhild", "Vittoria", "Brenuin", "Jouane", "Reldith", "Lemkil", "Talsgar", "Lurbuk", "Lleril", "Morvayn", "Ravencrone", "Honey-Hand", "the Huntress", "the Unbroken",
+  "the Lioness", "the Fair", "the Greater", "the Fleet", "the Builder", "Vekel the Man"];
+const rx2 = new RegExp(`(?<![\\p{L}])(${OLD2.map(esc).join("|")})(?![\\p{L}])`, "u");
+// the Polish text had translated Skyrim's nicknames word for word: a Polish player still knew who they were
+const PLNICK = /(?<![\p{L}])(Srebrnokrwi\p{Ll}*|Wojenn\p{Ll}* Kowad\p{Ll}*|Szar\p{Ll}* Grzyw\p{Ll}*|Szarogrzyw\p{Ll}*|Białogrzyw\p{Ll}*|Kamienn\p{Ll}* Pięś\p{Ll}*|Zrodzon\p{Ll}* w (?:Boju|Bitwie)|Czarn\p{Ll}* Wrzo\p{Ll}*|Wolnozim\p{Ll}*|Ognist\p{Ll}* Brod\p{Ll}*|Niebiańsk\p{Ll}* Kuźn\p{Ll}*|Krzywoprzysi\p{Ll}*|Srebrn\p{Ll}* Dło\p{Ll}*|(?:Ylva|Aela) Łowczyni|(?:Unnbjorg|Uthgerd) Niezłomn\p{Ll}*|(?:Ragna|Mjoll) Lwic\p{Ll}*|(?:Svanhild|Elisif) Piękn\p{Ll}*|(?:Hallvard|Balgruuf) Wielki|(?:Vigge|Vipir) Chyż\p{Ll}*|(?:Veikko|Vekel) Człowiek|Kolegium(?! Bardów))(?![\p{L}])/u;
+const left2 = {};
+for (const f of fs.readdirSync(W)) {
+  if (!/\.js$/.test(f) || /^(worldnames|patchnotes|names2|testsamples)/i.test(f)) continue;
+  const s = fs.readFileSync(W + f, "utf8"), i18n = /^i18n/.test(f);
+  for (const m of s.matchAll(/"((?:[^"\\\n]|\\.){3,600})"|`((?:[^`\\]|\\.){3,600})`/g)) {
+    const t = m[1] ?? m[2];
+    if (!i18n) { const r = ce.WORLDNAMES.rn(t, "en"), h = r.match(rx2); if (h && !/[ąćęłńóśźż]/.test(t)) left2[h[1]] = left2[h[1]] || `${f} (en): ${r.slice(0, 90)}`; }
+    if (/[ąćęłńóśźżĄĆĘŁŃÓŚŹŻ]/.test(t) && f !== "i18n_patchnotes_pl.js" && f !== "nc_side_haafingar.js") { const r = c.WORLDNAMES.rn(t, "pl"), h = r.match(PLNICK); if (h) left2[h[1]] = left2[h[1]] || `${f} (pl): ${r.slice(0, 90)}`; }
+  }
+}
+for (const [k, v] of Object.entries(left2)) ok(false, `old name "${k}" left: ${v}`);
+n += OLD2.length;
+ok(ce.WORLDNAMES.rn("Kill three daedra.", "en") === "Kill three abyssals.", "lower-case daedra renamed in English");
+ok(c.WORLDNAMES.rn("Zabij trzy daedry.", "pl") === "Zabij trzy bezdeńce.", "lower-case daedry renamed in Polish");
+ok(c.WORLDNAMES.rn("Gudmar Kamienna Pięść", "pl") === "Gudmar Skalna Dłoń" && c.WORLDNAMES.rn("Skarbiec Srebrnokrwistych", "pl") === "Skarbiec Miedzianych", "Polish nicknames get our own Polish names");
+ok(!/Thorns|Last Ward|Executioner/.test(I.tr("Thorns, Last Ward, Fortune, Mana Shield, Swiftness, Executioner, Huntsman and Ambusher enchantments are 25% stronger.") || ""), "perk: enchantment names in Polish");
+// captions that appear a word at a time get our own names on the whole line first (a two-word name can't be renamed in halves)
+ok(/RN\(typeof l === "string"/.test(fs.readFileSync(W + "scenes.js", "utf8")), "scenes.js renames a caption line before splitting it into words");
+ok(/RNL\(T\(l\)\)/.test(fs.readFileSync(W + "intro.js", "utf8")), "intro.js renames a caption line before splitting it into words");
+// phones: news lines, quest cards and NPC lines wrap; tab strips break onto two rows
+const css = fs.readFileSync(W + "index.html", "utf8"), q2 = css.slice(css.indexOf("[qatext2]"));
+ok(css.includes("[qatext2]") && css.indexOf("[qatext2]") > css.indexOf("<style>", css.indexOf("</style>")), "qatext2 CSS in the second style block");
+for (const sel of [".gev-t b", ".wev-t .sub", "#tkadd .tka-t b", ".au-in .npct q", ".cgtabs", ".mn-sub", ".au-sibs", ".chips.hstabs", ".jnav"]) ok(q2.includes(sel), "qatext2 CSS covers " + sel);
+
+// ---- round 3 (3 Dec 2026): a line-by-line read of the new campaign in Polish
+// hand-written Polish in the story named places its own way: every one now matches our names (NAMES2.md)
+const RN = (t) => c.WORLDNAMES.rn(t, "pl");
+const SAME = { "W Pijanym Myśliwym pije.": "W Pijanym Jeleniu pije.", "Idź do Gospody pod Chorągwią.": "Idź do Gospody pod Malowaną Klaczą.",
+  "Jest w drodze do Smoczego Mostu.": "Jest w drodze do Starego Łuku.", "Schody w Rifcie.": "Schody w Bursztynowej Dolinie.",
+  "Przebij się do Pałacu Królów.": "Przebij się do Sali Koron.", "W Wąskim Gardle.": "W Pękniętym Kuflu.", "Stado morsów.": "Stado kłofok.",
+  "Falmerska wieszczka.": "Mroczniacka wieszczka.", "Argoniańska najemniczka.": "Bagniańska najemniczka.", "Wróć do Cicera.": "Wróć do Pellina.",
+  "Przynieś księgę do Arcanaeum.": "Przynieś księgę do Skarbca Wiedzy.", "Wyklęty z sercem z ciernia.": "Bezprzysiężny z sercem z ciernia.",
+  "Pewien wyklęty kapłan.": "Pewien wyklęty kapłan.", "„Tak.” Cała ta biel drży.": "„Tak.” Cała ta biel drży." };
+for (const [pl0, want] of Object.entries(SAME)) ok(RN(pl0) === want, `rename: ${pl0} → ${RN(pl0)} (want ${want})`);
+ok(ce.WORLDNAMES.rn("My sisters rot in Cidhna Mine. An X by Lake Honrich.", "en") === "My sisters rot in Gaolstone Mine. An X by Lake Hollmere.", "Cidhna Mine and Lake Honrich renamed");
+const NCOLD = /Szczurz\p{Ll}+ Nor\p{Ll}+|Szczurowisk|Smocz\p{Ll}+ Mo[sś]\p{Ll}*|Rifeten|Roriksted|Ivarsted|Kami\p{Ll}+ Shora|Glenmoril|Pszczo\p{Ll}+ i (?:Żąd|Kol)|Blad\p{Ll}+ Rubie|Pijan\p{Ll}+ Myśliw|Kra[ńn]c[ae]?\b|Rimehaven|\bMoot\p{Ll}*|Wiedźmokruk|Shroud Hearth|Gwieździe Zarannej|Kotlin\p{Ll}+ (?:Złamanego|Rozbitego) Hełmu|Jaskini\p{Ll}* Wilczej Czaszki|Thirsk|[Ff]almersk/u;
+const ncLeft = [];
+for (const f of fs.readdirSync(W).filter((f) => /^(nc_|ncjobs)/.test(f))) {
+  for (const m of fs.readFileSync(W + f, "utf8").matchAll(/"((?:[^"\\\n]|\\.){3,900})"/g)) {
+    if (!/[ąćęłńóśźż„]/.test(m[1])) continue; const r = RN(m[1]), h = r.match(NCOLD); if (h) ncLeft.push(`${f}: "${h[0]}" in ${r.slice(0, 80)}`);
+  }
+}
+for (const x of ncLeft.slice(0, 15)) ok(false, "old Polish place name left in the new campaign: " + x);
+n++;
+// the hero's sex: lines said TO a man keep the man's form ({m:…}); "żebyś rozpalił" becomes "rozpaliła" for a woman
+I.setSex("f");
+ok(I.fin("Torvar. {m:Miałeś} jeden rozkaz. Ty {g:sam|sama}.") === "Torvar. Miałeś jeden rozkaz. Ty sama.", "{m:} keeps a man's form for a woman hero");
+ok(I.fin("Gunnhilda prosi, żebyś rozpalił palenisko. Chcę, żebyś mi pomógł.") === "Gunnhilda prosi, żebyś rozpaliła palenisko. Chcę, żebyś mi pomogła.", "żebyś + past tense turns feminine");
+ok(I.fin("Znalazłeś?") === "Znalazłaś?", "plain -łeś still turns feminine");
+I.setSex("m");
+ok(I.fin("{m:Miałeś} i {g:sam|sama}, żebyś rozpalił") === "Miałeś i sam, żebyś rozpalił", "{m:} and żebyś unchanged for a man hero");
+ok(/\{m:(?:Miałeś|zaśmiałeś|Uczyłeś)\}/.test(fs.readFileSync(W + "nc_act3.js", "utf8") + fs.readFileSync(W + "nc_act1.js", "utf8")), "story lines said to men are marked {m:}");
+// Hollow foes, faction bosses and gear log lines no longer introduce themselves in English
+for (const en of ["Someone you know steps out of the crowd, smiling a beat too late.", "A Warden in rusted plate turns from the door he's been pounding for twenty years. Half of him is grey, and that half is smiling.",
+  "Mother of the Laughing Hounds", "you hear a howl", "The realms are still sealed. Finish the story first."]) ok(/[ąćęłńóśźż]|^[A-ZŻ][a-ząćęłńóśźż]+ [A-Z]/.test(I.tr(en) || "") && (I.tr(en) || en) !== en, "Polish for: " + en);
+// story wording: holds are władztwa, the Moot is the Wiec, act II's title
+const a2 = fs.readFileSync(W + "nc_act2.js", "utf8");
+ok(a2.includes("Akt II: Głodne władztwa") && !/Głodne twierdze/.test(a2), "act II: Głodne władztwa");
+ok(!/Twierdze są głodne/.test(fs.readFileSync(W + "nc_act1.js", "utf8")), "act I ending: władztwa, not twierdze");
 console.log(fails ? `FAILED ${fails} of ${n}` : `qatext ok (${n} checks)`);
 process.exit(fails ? 1 : 0);

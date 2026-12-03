@@ -40,7 +40,7 @@
 
   // ---------------------------------------------------------------- 1. Prison Sisters
   R("nc_sqs_1", { who: who(t("Urzoga", "Urzoga"), t("Cidhna Mine warden", "strażniczka Kopalni Cidhna")), party: true, tags: ["law"], start: "a", nodes: {
-    a: { say: t("Hagravens? In my mine? We had three, years ago. Now we have three old cooks. Same cell, mind.", "Wiedźmokruki? W mojej kopalni? Były trzy, lata temu. Teraz mamy trzy stare kucharki. W tej samej celi, uwaga."), opts: [
+    a: { say: t("Hagravens? In my mine? We had three, years ago. Now we have three old cooks. Same cell, mind.", "Wroniobaby? W mojej kopalni? Były trzy, lata temu. Teraz mamy trzy stare kucharki. W tej samej celi, uwaga."), opts: [
       { text: t("I need to see them.", "Muszę je zobaczyć."), go: "b" },
       { text: t("[Bribe] Fifty gold says you'll let me in the kitchen.", "[Przekupstwo] Pięćdziesiąt złotych za wpuszczenie do kuchni."), need: { gold: 50 }, do: [{ gold: -50 }], check: { skill: "Speech", dc: 15, kind: "bribe" }, ok: "in", fail: "b" } ] },
     b: { say: t("Visiting hours are at supper. You'll eat what they cook. Everyone does. Nobody complains.", "Odwiedziny są przy kolacji. Zjesz, co ugotują. Wszyscy jedzą. Nikt się nie skarży."), opts: [end("Then I'll come for supper.", "To przyjdę na kolację.", { do: [{ flag: "nc_sqs_in" }] })] },
@@ -98,19 +98,19 @@
 
   // ---------------------------------------------------------------- 3. The Bounty Twice Claimed
   R("nc_sqb_hook", { who: who(t("A bounty poster", "List gończy"), t("Riften, by the gate", "Pęknina, przy bramie")), party: true, tags: ["law"], start: "a", nodes: {
-    a: { say: t("WANTED: \"Red Ulla\", Broken Helm Hollow. 600 gold. Payment on proof. Ask for Mister Dues at the Bee and Barb. Someone has already scrawled \"MINE — H.\" across it.", "POSZUKIWANA: „Czerwona Ulla”, Grota Rozbitego Hełmu. 600 sztuk złota. Zapłata za dowód. Pytać o pana Należność w Pszczole i Żądle. Ktoś już nabazgrał na nim „MOJE — H.”"), opts: [
+    a: { say: t("WANTED: \"Red Ulla\", Broken Helm Hollow. 600 gold. Payment on proof. Ask for Mister Dues at the Bee and Barb. Someone has already scrawled \"MINE — H.\" across it.", "POSZUKIWANA: „Czerwona Ulla”, Jar Strzaskanego Hełmu. 600 sztuk złota. Zapłata za dowód. Pytać o pana Należność w Ulu i Haczyku. Ktoś już nabazgrał na nim „MOJE — H.”"), opts: [
       end("Six hundred is six hundred.", "Sześćset to sześćset.", { do: [go("nc_sq_bounty")] }), end("Let H. have it.", "Niech H. go sobie weźmie.") ] },
   } });
-  R("nc_sqb_1", { who: who(t("Hessa", "Hessa"), t("Argonian mercenary", "argoniańska najemniczka")), party: true, tags: ["law", "greed"], start: "a", nodes: {
+  R("nc_sqb_1", { who: who(t("Hessa", "Hessa"), t("Argonian mercenary", "bagniańska najemniczka")), party: true, tags: ["law", "greed"], start: "a", nodes: {
     a: { say: t("You're late. Ulla's tied up behind me. The bounty is mine. You can watch me collect, if you like watching.", "Spóźnienie. Ulla jest związana za mną. Nagroda jest moja. Możesz popatrzeć, jak ją odbieram, jeśli lubisz patrzeć."), opts: [
       { text: t("[Intimidate] Or I take her off you.", "[Zastraszanie] Albo ci ją odbiorę."), check: { skill: "Speech", dc: 40, kind: "intimidate" }, ok: "list", fail: "list" },
       { text: t("Who is Mister Dues?", "Kim jest pan Należność?"), go: "list" } ] },
     list: { say: t("Hessa pulls out a long list. \"Never met him. Never got paid. He's on my list, under 'owes'. So are you, now.\"", "Hessa wyciąga długą listę. „Nigdy go nie spotkałam. Nigdy mi nie zapłacono. Jest na mojej liście, w rubryce »winien«. Ty też, od teraz.”"), opts: [
       { text: t("Ulla, who put the bounty on you?", "Ullo, kto wyznaczył za ciebie nagrodę?"), go: "ulla" } ] },
     ulla: { say: t("\"A clerk with no eyes,\" Ulla spits. \"He paid me to rob the road and pays them to catch me. Then he writes their names in a book.\"", "„Urzędnik bez oczu” — spluwa Ulla. — „Płacił mi, żebym rabowała na drodze, a im płaci, żeby mnie złapali. Potem wpisuje ich imiona do księgi.”"), opts: [
-      end("Hessa. We're going to the Bee and Barb. Together.", "Hesso. Idziemy do Pszczoły i Kolca. Razem.", { do: [{ flag: "nc_sqb_met" }] }) ] },
+      end("Hessa. We're going to the Bee and Barb. Together.", "Hesso. Idziemy do Ula i Haczyka. Razem.", { do: [{ flag: "nc_sqb_met" }] }) ] },
   } });
-  R("nc_sqb_2", { who: who(t("Hessa", "Hessa"), t("Argonian mercenary", "argoniańska najemniczka")), party: true, tags: ["law"], start: "a", nodes: {
+  R("nc_sqb_2", { who: who(t("Hessa", "Hessa"), t("Argonian mercenary", "bagniańska najemniczka")), party: true, tags: ["law"], start: "a", nodes: {
     a: { say: t("His abacus. Every bead a name. ...This one's mine. Hessa. I've been working under a nickname for six years and didn't know why it itched.", "Jego liczydło. Każdy koralik to imię. ...Ten jest mój. Hessa. Sześć lat pracuję pod przezwiskiem i nie wiedziałam, czemu swędzi."), opts: [
       { text: t("Take it back.", "Weź je z powrotem."), go: "b" } ] },
     b: { say: t("She closes her fist on the bead, and for the first time something like a smile. \"Crossing you off the list. Under 'owes', anyway. You're under 'maybe' now.\"", "Zaciska pięść na koraliku i po raz pierwszy coś w rodzaju uśmiechu. „Skreślam cię z listy. Z rubryki »winien« w każdym razie. Teraz jesteś pod »może«.”"), opts: [
@@ -122,7 +122,7 @@
     stages: [
       { title: t("Red Ulla", "Czerwona Ulla"), text: t("Find Red Ulla at Broken Helm Hollow before \"H.\" does.", "Znajdź Czerwoną Ullę w Jarze Pękniętego Hełmu przed „H.”."),
         obj: { talk: "Broken Helm Hollow", label: t("Find Red Ulla", "Znajdź Czerwoną Ullę"), dlg: "nc_sqb_1", done: "nc_sqb_met" }, reward: { gold: 40 } },
-      { title: t("Mister Dues", "Pan Należność"), text: t("The man who posts the bounties waits at the Bee and Barb. Bring Hessa.", "Człowiek, który wywiesza listy gończe, czeka w Pszczole i Żądle. Weź Hessę."),
+      { title: t("Mister Dues", "Pan Należność"), text: t("The man who posts the bounties waits at the Bee and Barb. Bring Hessa.", "Człowiek, który wywiesza listy gończe, czeka w Ulu i Haczyku. Weź Hessę."),
         obj: { talk: "Riften", label: t("Find Mister Dues", "Znajdź pana Należność"), fight: F(t("Mister Dues, Tallyman", "Pan Należność, rachmistrz"), 280, 19, ["demon", "humanoid", "elite"], { hollow: "tallyman" }), allies: [[t("Hessa", "Hessa"), 10]],
           win: t("Mister Dues comes apart like a wet ledger. On the table: an abacus with a hundred beads, each warm, each a hunter's name.", "Pan Należność rozpada się jak zamoczona księga. Na stole: liczydło ze stoma koralikami, każdy ciepły, każdy to imię łowcy.") }, reward: { gold: 600 } },
       { title: t("Under 'Maybe'", "Pod »może«"), text: t("Hessa is staring at one bead on the abacus.", "Hessa wpatruje się w jeden koralik na liczydle."),

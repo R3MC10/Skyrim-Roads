@@ -60,11 +60,11 @@
 
   // ---------------------------------------------------------------- scenes (scenes.js shape)
   const SC = (def) => SCENEHOOK.define({ nc2: true, resume: true, ...def });
-  SC({ id: "nc2_open", title: t("The Hungry Holds", "Głodne twierdze"), mood: "night", shots: [
+  SC({ id: "nc2_open", title: t("The Hungry Holds", "Głodne władztwa"), mood: "night", shots: [
     { kind: "still", art: "nc2-hand", paint: "fire", pan: "in", what: "Odalys's desk at night: the mask map beside a stack of ash-reports from every hold, the same careful Nordic hand on both",
       lines: [t("Odalys has laid the mask's map beside every gate report the Wardens ever filed.", "Odalys położyła mapę z maski obok każdego raportu o wyrwach, jaki Strażnicy kiedykolwiek złożyli."),
-        t("The same careful hand wrote three of them. All three came from the Reach.", "Trzy z nich napisała ta sama staranna ręka. Wszystkie trzy przyszły z Krańca.")] },
-    { kind: "card", title: t("Act II: The Hungry Holds", "Akt II: Głodne twierdze"), text: t("Rot in the silver. Lights in the marsh. Jars in the snow.", "Zgnilizna w srebrze. Światła na bagnach. Dzbany w śniegu.") },
+        t("The same careful hand wrote three of them. All three came from the Reach.", "Trzy z nich napisała ta sama staranna ręka. Wszystkie trzy przyszły z Turni.")] },
+    { kind: "card", title: t("Act II: The Hungry Holds", "Akt II: Głodne władztwa"), text: t("Rot in the silver. Lights in the marsh. Jars in the snow.", "Zgnilizna w srebrze. Światła na bagnach. Dzbany w śniegu.") },
   ] });
   SC({ id: "nc2_jars", title: t("The Jar Wall", "Ściana dzbanów"), mood: "dungeon", shots: [
     { kind: "still", art: "nc2-jars", paint: "cave", pan: "left", what: "A troll cave lined floor to ceiling with sealed clay jars, each faintly glowing, a troll in a cooking pot helmet standing guard",
@@ -95,18 +95,18 @@
         { type: "pin", at: [0.9102, 0.8548], label: t("Riften", "Pęknina"), t0: 1900 }],
       lines: [t("Small gates, opened on purpose. Villages fed to the Princes, to keep them away from something buried.", "Małe wyrwy, otwierane celowo. Wioski rzucane Książętom na pożarcie, żeby trzymać ich z dala od czegoś zakopanego."),
         t("The Ash Vigil has been watching the north for a thousand years. One of them has been watching you.", "Popielne Czuwanie pilnuje północy od tysiąca lat. Jeden z nich pilnował ciebie.")] },
-    { kind: "card", title: t("End of Act II: The Hungry Holds", "Koniec aktu II: Głodne twierdze"), text: t("Something is buried under the north. Someone wants it to stay that way.", "Coś jest zakopane pod północą. Ktoś chce, żeby tak zostało.") },
+    { kind: "card", title: t("End of Act II: The Hungry Holds", "Koniec aktu II: Głodne władztwa"), text: t("Something is buried under the north. Someone wants it to stay that way.", "Coś jest zakopane pod północą. Ktoś chce, żeby tak zostało.") },
   ] });
 
   // ---------------------------------------------------------------- talks
   // 0 · a hand you know: Odalys compares the handwriting
   R("nc2_hand", { who: who(ODALYS, t("court wizard of Whiterun", "nadworna czarodziejka Białej Grani")), party: true, tags: ["story", "magic"], start: "a", nodes: {
-    a: { say: t("Three gate reports in the same hand as the mask's map. All from the Reach. All signed by a mine foreman in Markarth.", "Trzy raporty o wyrwach tym samym pismem co mapa z maski. Wszystkie z Krańca. Wszystkie podpisane przez sztygara z Markartu."), opts: [
+    a: { say: t("Three gate reports in the same hand as the mask's map. All from the Reach. All signed by a mine foreman in Markarth.", "Trzy raporty o wyrwach tym samym pismem co mapa z maski. Wszystkie z Turni. Wszystkie podpisane przez sztygara z Markartu."), opts: [
       { text: t("So the foreman opens the gates?", "Więc to sztygar otwiera wyrwy?"), go: "no" },
       { text: t("[Illusion] Check the ink. Was it written by the same hand, or made to look it?", "[Iluzja] Sprawdź atrament. Pisała to ta sama ręka, czy ktoś to podrobił?"), check: { skill: "Illusion", dc: 35 }, ok: "ink", fail: "no" } ] },
     ink: { say: t("...Clever. Someone traced the foreman's signature. The reports are real; the name is borrowed. Like a face.", "...Sprytne. Ktoś odrysował podpis sztygara. Raporty są prawdziwe; nazwisko pożyczone. Jak twarz."), do: [{ flag: "nc2_ink_clue" }, { loyal: ["nc_odalys", 5] }], opts: [{ text: t("Then who?", "To kto?"), go: "no" }] },
     no: { say: t("The foreman's been dead a month. Starved, they say, at a full table. Markarth's mines are rotting from the inside. Go and see.", "Sztygar nie żyje od miesiąca. Zagłodził się, mówią, przy pełnym stole. Kopalnie Markartu gniją od środka. Idź i zobacz."), opts: [
-      end("I'm going to the Reach.", "Jadę na Kraniec.", { do: [{ flag: "nc2_hand" }] }) ] },
+      end("I'm going to the Reach.", "Jadę w Turnie.", { do: [{ flag: "nc2_hand" }] }) ] },
   } });
   // 1 · the rot in Markarth
   R("nc2_miners", { who: who(t("Nana Ildene", "Babcia Ildene"), t("miners' widow, Markarth", "wdowa po górniku, Markart")), party: true, tags: ["story", "kind"], start: "a", nodes: {
@@ -118,7 +118,7 @@
       end("I'll go down.", "Zejdę tam.", { do: [{ flag: "nc2_miners" }] }) ] },
   } });
   // 3 · the hagraven matron's price
-  R("nc2_matron", { who: who(t("Old Nettle", "Stara Pokrzywa"), t("hagraven matron, Hag Rock", "matrona wiedźmokruków, Wiedźmia Skała")), party: true, tags: ["story", "daedra"], start: "a", nodes: {
+  R("nc2_matron", { who: who(t("Old Nettle", "Stara Pokrzywa"), t("hagraven matron, Hag Rock", "matrona wroniobab, Reduta Babiej Skały")), party: true, tags: ["story", "daedra"], start: "a", nodes: {
     a: { say: t("Oh, it's the little door-closer. Sit. Don't eat anything. You'll have noticed the Gnawing King has guests in your mines.", "O, to ten mały zamykacz drzwi. Siadaj. Niczego nie jedz. Pewnie już zauważyłeś, że Gryzący Król ma gości w waszych kopalniach."), opts: [
       { text: t("You serve him.", "Służysz mu."), go: "serve" },
       { text: t("[Intimidate] Talk, or I burn your feathers.", "[Zastraszanie] Gadaj, albo spalę ci pióra."), check: { skill: "Speech", dc: 40, kind: "intimidate" }, ok: "truth", fail: "serve" } ] },
@@ -143,7 +143,7 @@
     watch: { say: t("The vote is a shouting match. In the end Morthal goes to the Accord by one hand: Councillor Hroki's, raised a beat after the rest.", "Głosowanie to wrzaski. W końcu Morthal przechodzi do Porozumienia jedną ręką: ręką radnego Hrokiego, uniesioną chwilę po innych."), do: [{ flag: "nc2_morthal" }], opts: [end("Hroki.", "Hroki.")] },
   } });
   // 6 · the Pale's hunger: a woman nobody remembers
-  R("nc2_pale", { who: who(t("Sigvor", "Sigvor"), t("from a village in the Pale", "z wioski w Bladej Rubieży")), party: true, tags: ["story", "kind"], start: "a", nodes: {
+  R("nc2_pale", { who: who(t("Sigvor", "Sigvor"), t("from a village in the Pale", "z wioski na Szronnych Wzgórzach")), party: true, tags: ["story", "kind"], start: "a", nodes: {
     a: { say: t("I went home to Stonehollow and nobody knew me. My mother asked my name. My son asked my name.", "Wróciłam do domu, do Kamiennej Jamy, i nikt mnie nie znał. Matka zapytała, jak mam na imię. Syn zapytał, jak mam na imię."), opts: [
       { text: t("A Smiler?", "Uśmiechacz?"), go: "not" } ] },
     not: { say: t("No. They're themselves. They just don't remember anything older than a month. The trolls came down from Hob's Fall carrying jars.", "Nie. To oni. Po prostu nie pamiętają niczego starszego niż miesiąc. Trolle zeszły z Jaskini Hoba z dzbanami."), opts: [
@@ -169,12 +169,12 @@
   // 9 · the Vigil's fire: a witness in Riften
   R("nc2_ottar", { who: who(t("Brother Ottar", "Brat Ottar"), t("priest of Arkay, Riften", "kapłan Arkaya, Pęknina")), party: true, tags: ["story", "pious"], start: "a", nodes: {
     a: { say: t("You're the one asking about the burned archive. Shh. Not in the temple. The walls have... well, they have me, and I talk too much.", "To ty pytasz o spalone archiwum. Ciii. Nie w świątyni. Ściany mają uszy... no, mają mnie, a ja za dużo gadam."), opts: [
-      { text: t("You saw who burned it.", "Widziałeś, kto je spalił."), go: "saw" } ] },
+      { text: t("You saw who burned it.", "{m:Widziałeś}, kto je spalił."), go: "saw" } ] },
     saw: { say: t("Grey hoods. Iron rings. They burned every book with a mural in it. One of them hummed a hymn while he did it. I knew the hymn.", "Szare kaptury. Żelazne pierścienie. Spalili każdą księgę, w której był jakiś malunek. Jeden nucił przy tym hymn. Znałem ten hymn."), opts: [
       { text: t("How?", "Skąd?"), go: "how" },
-      { text: t("[Speech] You've done this before, haven't you?", "[Retoryka] Robiłeś to już kiedyś, prawda?"), check: { skill: "Speech", dc: 35 }, ok: "boy", fail: "how" } ] },
+      { text: t("[Speech] You've done this before, haven't you?", "[Retoryka] {m:Robiłeś} to już kiedyś, prawda?"), check: { skill: "Speech", dc: 35 }, ok: "boy", fail: "how" } ] },
     boy: { say: t("...When I was eleven. They paid me in honey cakes to carry books to a fire. I didn't ask why. I've been asking ever since. That's why they took my robe.", "...Kiedy miałem jedenaście lat. Płacili mi miodowymi ciastkami za noszenie ksiąg do ognia. Nie pytałem po co. Od tamtej pory pytam bez przerwy. Dlatego zabrali mi habit."), do: [{ flag: "nc2_ottar_boy" }], opts: [{ text: t("Where do they burn them now?", "Gdzie je teraz palą?"), go: "how" }] },
-    how: { say: t("They go down to the Ratway at night. Tonight, too, I'd wager. I'd come, but I'd only pray loudly at the wrong moment.", "Nocą schodzą do Szczurzej Nory. Dziś też, założę się. Poszedłbym, ale tylko modliłbym się głośno w złym momencie."), opts: [
+    how: { say: t("They go down to the Ratway at night. Tonight, too, I'd wager. I'd come, but I'd only pray loudly at the wrong moment.", "Nocą schodzą do Rynsztokowych Przejść. Dziś też, założę się. Poszedłbym, ale tylko modliłbym się głośno w złym momencie."), opts: [
       end("Stay here. I'll go down tonight.", "Zostań tu. Zejdę tam dziś w nocy.", { do: [{ flag: "nc2_ottar_met" }, { flag: "nc2_vigil_trail" }] }) ] },
   } });
   // 12 · the Counting House: your page
@@ -190,13 +190,13 @@
   } });
   // 15 · act end: the Vigil named, Torvar's ring
   R("nc2_vigil", { who: who(BRENNA, t("Gate Warden", "Strażniczka Wyrw")), party: true, tags: ["story", "gate"], start: "a", nodes: {
-    a: { say: t("The burner from the Ratway finally talked. They call themselves the Ash Vigil. They open small gates. On purpose.", "Palacz ze Szczurzej Nory w końcu przemówił. Nazywają siebie Popielnym Czuwaniem. Otwierają małe wyrwy. Celowo."), opts: [
+    a: { say: t("The burner from the Ratway finally talked. They call themselves the Ash Vigil. They open small gates. On purpose.", "Palacz z Rynsztokowych Przejść w końcu przemówił. Nazywają siebie Popielnym Czuwaniem. Otwierają małe wyrwy. Celowo."), opts: [
       { text: t("Why would anyone do that?", "Po co ktokolwiek miałby to robić?"), go: "why" } ] },
     why: { say: t("To feed the Princes a village now and then. Keep them busy. Keep them away from \"the buried one\". He wouldn't say what that is.", "Żeby co jakiś czas rzucić Książętom wioskę. Zająć ich. Trzymać z dala od „zakopanego”. Nie chciał powiedzieć, co to jest."), opts: [
       { text: t("[Speech] Brenna. Greenspring Hollow was one of theirs.", "[Retoryka] Brenno. Jar Zielone Źródło to była ich robota."), check: { skill: "Speech", dc: 30 }, ok: "green", fail: "door" },
       { text: t("Someone's at the door.", "Ktoś jest pod drzwiami."), go: "door" } ] },
     green: { say: t("Brenna goes very still. \"Eight years I've blamed myself for holding that door. Somebody opened it for me.\"", "Brenna nieruchomieje. „Osiem lat obwiniam się, że trzymałam te drzwi. Ktoś mi je otworzył.”"), do: [{ loyal: ["nc_brenna", 10] }, { flag: "nc2_brenna_green" }], opts: [{ text: t("Someone's at the door.", "Ktoś jest pod drzwiami."), go: "door" }] },
-    door: { say: t("Torvar, from the Helgen cells, stamping snow off his boots. On his hand, an iron ring. \"I was told to watch you,\" he says. \"I was never told why.\"", "Torvar, z cel w Helgen, otrzepuje śnieg z butów. Na dłoni żelazny pierścień. „Kazano mi cię pilnować” — mówi. — „Nigdy mi nie powiedziano, czemu.”"), opts: [
+    door: { say: t("Torvar, from the Helgen cells, stamping snow off his boots. On his hand, an iron ring. \"I was told to watch you,\" he says. \"I was never told why.\"", "Torvar, którego znasz z cel w Helgen, otrzepuje śnieg z butów. Na dłoni żelazny pierścień. „Kazano mi cię pilnować” — mówi. — „Nigdy mi nie powiedziano, czemu.”"), opts: [
       end("Then we'll find out together.", "To dowiemy się razem.", { do: [{ flag: "nc2_vigil_named" }, { flag: "nc2_torvar_ring" }, { item: "nc_vigil_ring" }] }),
       end("Get out before I forget you helped me.", "Wynoś się, zanim zapomnę, że mi pomogłeś.", { do: [{ flag: "nc2_vigil_named" }, { flag: "nc2_torvar_ring" }, { flag: "nc2_torvar_cold" }, { item: "nc_vigil_ring" }] }) ] },
   } });
@@ -205,7 +205,7 @@
   const BR = [BRENNA, 9], OD = [ODALYS, 8];
   NCQ.add("nc_act2", {
     main: true, story: "claw",
-    name: t("The Hungry Holds", "Głodne twierdze"), giver: t("The map in the mask", "Mapa z maski"),
+    name: t("The Hungry Holds", "Głodne władztwa"), giver: t("The map in the mask", "Mapa z maski"),
     rec: [12, 12, 13, 13, 14, 14, 15, 15, 15, 16, 16, 17, 17, 18, 19],
     stages: [
       { title: t("A Hand You Know", "Pismo, które znasz"), scene: "nc2_open",
@@ -217,7 +217,7 @@
       { title: t("A Feast in the Dark", "Uczta w ciemności"),
         text: t("Go down Left Hand Mine to the old tunnel that smells like a feast.", "Zejdź do Kopalni Lewej Ręki, do starego tunelu, który pachnie jak uczta."),
         obj: { talk: "Left Hand Mine", label: t("Go down the old tunnel", "Zejdź starym tunelem"), fight: FOES.gluttons,
-          win: t("The miners fall asleep where they stand, full for the first time in weeks. Under the table: hagraven feathers, and a trail of them leading out to the hills.", "Górnicy zasypiają na stojąco, najedzeni po raz pierwszy od tygodni. Pod stołem: pióra wiedźmokruka, a ich ślad prowadzi na wzgórza.") },
+          win: t("The miners fall asleep where they stand, full for the first time in weeks. Under the table: hagraven feathers, and a trail of them leading out to the hills.", "Górnicy zasypiają na stojąco, najedzeni po raz pierwszy od tygodni. Pod stołem: pióra wroniobaby, a ich ślad prowadzi na wzgórza.") },
         reward: { gold: 120 } },
       { title: t("The Matron's Price", "Cena matrony"),
         text: t("The feathers lead to Hag Rock Redoubt. The coven's matron wants to talk, which is never a good sign.", "Pióra prowadzą do Reduty Wiedźmiej Skały. Matrona sabatu chce rozmawiać, a to nigdy nie jest dobry znak."),
@@ -236,8 +236,8 @@
         obj: { talk: "Morthal", label: t("Follow Councillor Hroki", "Idź za radnym Hrokim"), fight: FOES.councillor, allies: [OD],
           win: t("The face slides off. Under it, nothing. The Jarl, at her window, says only: \"He always did vote a beat late. I married him for it.\"", "Twarz się zsuwa. Pod nią nic. Jarlini, w oknie, mówi tylko: „Zawsze głosował o chwilę za późno. Za to go poślubiłam.”") },
         reward: { gold: 160 } },
-      { title: t("The Pale's Hunger", "Głód Bladej Rubieży"),
-        text: t("In Dawnstar, a woman from the Pale says her whole village has forgotten her. Find her by the docks.", "W Gwieździe Zarannej kobieta z Bladej Rubieży mówi, że cała wioska o niej zapomniała. Znajdź ją przy przystani."),
+      { title: t("The Pale's Hunger", "Głód Szronnych Wzgórz"),
+        text: t("In Dawnstar, a woman from the Pale says her whole village has forgotten her. Find her by the docks.", "W Gwieździe Zarannej kobieta ze Szronnych Wzgórz mówi, że cała wioska o niej zapomniała. Znajdź ją przy przystani."),
         obj: { talk: "Dawnstar", label: t("Find the forgotten woman", "Znajdź zapomnianą kobietę"), dlg: "nc2_pale", done: "nc2_pale" }, reward: { gold: 80 } },
       { title: t("The Jar-Keepers", "Strażnicy dzbanów"), scene: "nc2_jars",
         text: t("Trolls came down from Hob's Fall Cave with jars. Go up there. Something is guarding them very carefully.", "Trolle zeszły z Jaskini Hoba z dzbanami. Idź tam. Coś bardzo starannie ich pilnuje."),
@@ -251,9 +251,9 @@
       { title: t("The Vigil's Fire", "Ogień Czuwania"),
         text: t("Archives are burning across the north. Riften lost its whole temple library in a night. A defrocked priest saw who did it.", "Na północy płoną archiwa. Pęknina straciła w jedną noc całą bibliotekę świątynną. Pewien wyklęty kapłan widział, kto to zrobił."),
         obj: { talk: "Riften", label: t("Find the defrocked priest", "Znajdź wyklętego kapłana"), dlg: "nc2_ottar", done: "nc2_vigil_trail" }, reward: { gold: 80 } },
-      { title: t("Ashes in the Ratway", "Popioły w Szczurzej Norze"), night: true,
-        text: t("The hooded burners go down to Riften's Ratway at night. Go down after them.", "Zakapturzeni palacze schodzą nocą do Szczurzej Nory pod Pękniną. Zejdź za nimi."),
-        obj: { talk: "Riften", label: t("Go down into the Ratway", "Zejdź do Szczurzej Nory"), fight: FOES.burners,
+      { title: t("Ashes in the Ratway", "Popioły w Rynsztokowych Przejściach"), night: true,
+        text: t("The hooded burners go down to Riften's Ratway at night. Go down after them.", "Zakapturzeni palacze schodzą nocą do Rynsztokowych Przejść pod Pękniną. Zejdź za nimi."),
+        obj: { talk: "Riften", label: t("Go down into the Ratway", "Zejdź do Rynsztokowych Przejść"), fight: FOES.burners,
           win: t("One burner surrenders, coughing. In the cart: books with murals scratched out. All of them show the same thing: a woman by a fire, her face scraped away.", "Jeden palacz się poddaje, kaszląc. Na wozie: księgi z wydrapanymi malunkami. Wszystkie pokazują to samo: kobietę przy ogniu, z zeskrobaną twarzą.") },
         reward: { gold: 180, flags: ["nc2_burner_caught"] } },
       { title: t("The Counting Table", "Stół rachunkowy"), scene: "nc2_table",
@@ -270,7 +270,7 @@
           win: t("Mother Mawl sits down heavily at her own table. \"Still hungry,\" she sighs, and is gone, and a thousand empty chairs topple over. Far above, Markarth's miners sit down to supper and taste it.", "Matka Mawl siada ciężko przy własnym stole. „Wciąż głodna” — wzdycha i znika, a tysiąc pustych krzeseł się przewraca. Wysoko w górze górnicy Markartu siadają do kolacji i czują smak.") },
         reward: { gold: 400, items: ["nc_mawl_ladle"], flags: ["nc2_mawl_won"] } },
       { title: t("What the Burner Said", "Co powiedział palacz"),
-        text: t("The Wardens have been questioning the burner from the Ratway at Fort Greymoor. Brenna says he's ready to talk.", "Strażnicy przesłuchują palacza ze Szczurzej Nory w Forcie Szara Przystań. Brenna mówi, że jest gotów mówić."),
+        text: t("The Wardens have been questioning the burner from the Ratway at Fort Greymoor. Brenna says he's ready to talk.", "Strażnicy przesłuchują palacza z Rynsztokowych Przejść w Forcie Szara Przystań. Brenna mówi, że jest gotów mówić."),
         obj: { talk: "Fort Greymoor", label: t("Hear the burner out", "Wysłuchaj palacza"), dlg: "nc2_vigil", done: "nc2_vigil_named" },
         reward: { gold: 500, items: ["tk_nc_gnawing_ring"], flags: ["nc_act2_done"], start: "nc_act3", run: (S) => { NCSTORY.queueScene(S, "nc2_end"); return ""; } } },
     ],

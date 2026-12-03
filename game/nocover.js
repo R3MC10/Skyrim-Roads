@@ -83,6 +83,29 @@ const NOCOVER = (() => {
     }
     return out;
   }
+  /* [qa2] any words under a spot (a card's title, a hint line, the level badge): the button used to land on them once the
+     page scrolled, because only screen titles counted. Looked up with elementsFromPoint at 5 points of each spot. */
+  function wordsUnder(cands) {
+    const out = [], seen = new Set();
+    for (const c of cands) {
+      const m = 4, pts = [[(c.left + c.right) / 2, (c.top + c.bottom) / 2], [c.left + m, c.top + m], [c.right - m, c.top + m], [c.left + m, c.bottom - m], [c.right - m, c.bottom - m]];
+      for (const [px, py] of pts) {
+        if (px < 0 || py < 0 || px >= innerWidth || py >= innerHeight) continue;
+        for (const e of document.elementsFromPoint(px, py)) {
+          if (e === document.body || e === document.documentElement || e.closest(FLOAT) || e.closest("#nfhbtn, #bugbtn")) continue;
+          if (seen.has(e)) break;
+          seen.add(e);
+          for (const n of e.childNodes) {
+            if (n.nodeType !== 3 || !n.nodeValue.trim()) continue;
+            const r = document.createRange(); r.selectNodeContents(n);
+            for (const q of r.getClientRects()) if (q.width > 1 && q.height > 1) out.push(q);
+          }
+          break;   // only the top thing at this point: words under a picture or a card's background don't show
+        }
+      }
+    }
+    return out;
+  }
   /* a left-aligned title under the button's home spot starts its text after the button (kept while the title lives) */
   function roomForHome(home) {
     for (const h of document.querySelectorAll(HEADS)) {
@@ -115,7 +138,7 @@ const NOCOVER = (() => {
     // a screen title under the home spot makes room: its row starts after the button (layout-3)
     if (innerWidth < 900) roomForHome(home);
     zones.push(hull(cands));
-    const c = pick(cands, controls(hull(cands)).concat(headText(hull(cands))));
+    const c = pick(cands, controls(hull(cands)).concat(headText(hull(cands)), wordsUnder(cands)));
     b.style.left = Math.round(c.left) + "px"; b.style.top = Math.round(c.top) + "px";
     lane.classList.toggle("nc-hb", c === home);   // the messages flow to its right
   }

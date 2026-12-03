@@ -88,7 +88,7 @@
             ] },
           b: { say: t("The trolls link arms. Five trolls linking arms is a wall. \"Solidarity,\" says the one in spectacles.", "Trolle biorą się pod ręce. Pięć trolli pod rękę to mur. „Solidarność”, mówi ten w okularach."),
             opts: [{ text: t("...Fine. Let's negotiate.", "...Dobra. Negocjujmy."), go: "deal" }] },
-          deal: { say: t("A deal: a tenth of the tolls to a troll pension pot, every Sundas off, and the word \"sir\". The spokesman shakes your hand very carefully.", "Umowa: dziesiąta część opłat do trollowego funduszu emerytalnego, każda Niedziela wolna i słowo „pan”. Rzecznik bardzo ostrożnie ściska ci dłoń."),
+          deal: { say: t("A deal: a tenth of the tolls to a troll pension pot, every Sundas off, and the word \"sir\". The spokesman shakes your hand very carefully.", "Umowa: dziesiąta część opłat do trollowego funduszu emerytalnego, każdy Dzień Spoczynku wolny i słowo „pan”. Rzecznik bardzo ostrożnie ściska ci dłoń."),
             opts: [{ text: t("Deal.", "Umowa stoi."), fin: "talk" }] },
         } },
     ],
@@ -179,7 +179,7 @@
           a: { say: t("Every place on it is checked off but one: an X by Lake Honrich, \"it will be there\". There's nothing at Lake Honrich. I looked.", "Wszystkie miejsca są odhaczone, z wyjątkiem jednego: krzyżyk przy Jeziorze Honrich, „będzie tam”. Przy Jeziorze Honrich nic nie ma. Sprawdzałam."),
             opts: [{ text: t("I'll walk there with the map.", "Pójdę tam z mapą."), adv: true }] },
         } },
-      { title: t("The X", "Krzyżyk"), text: t("Walk to the X near Lake Honrich, by Riften.", "Dojdź do krzyżyka przy Jeziorze Honrich, koło Rifeten."), go: "Riften" },
+      { title: t("The X", "Krzyżyk"), text: t("Walk to the X near Lake Honrich, by Riften.", "Dojdź do krzyżyka przy Jeziorze Honrich, koło Słonawy."), go: "Riften" },
       { title: t("It Will Be There", "Będzie tam"), text: t("See what's at the X.", "Zobacz, co jest przy krzyżyku."),
         talk: "end", at: "Riften", nodes: {
           a: { say: t("As you reach the X the mist parts and there's a small stone tower that wasn't there a breath ago, door open, a candle lit, a chair facing the lake.", "Gdy docierasz do krzyżyka, mgła się rozstępuje i stoi tam mała kamienna wieża, której przed chwilą nie było, drzwi otwarte, świeca zapalona, krzesło zwrócone ku jezioru."),

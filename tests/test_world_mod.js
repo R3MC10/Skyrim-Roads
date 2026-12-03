@@ -23,7 +23,7 @@ const t0 = G.now(), h0 = G.clock(t0).hour;
 /* move the clock to an hour of the same or the next day */
 let NOW = t0;
 G.now = () => NOW;
-G.shopsOpen = () => { const h = G.clock(NOW).hour; return h >= 8 && h < 20; };   // engine.js reads its own clock; follow the test's
+const so0 = G.shopsOpen; G.shopsOpen = (t) => so0(t ?? NOW);   // engine.js reads its own clock when asked without a time; follow the test's
 const atHour = (h) => { NOW = t0 + (((h - h0) % 24) + 24) % 24 * 300 + 3600 * 2 * 3; return NOW; };
 const hasPL = (o) => o && typeof o.en === "string" && o.en.length > 0 && typeof o.pl === "string" && o.pl.length > 0 && o.pl !== o.en;
 
@@ -124,7 +124,8 @@ ok(T.markLead(S5, w.id).err, "one lead a day per district");
 
 // ---- open hours
 ok(T.openAt([7, 19], 10) && !T.openAt([7, 19], 20) && T.openAt([18, 6], 23) && T.openAt([18, 6], 3) && !T.openAt([18, 6], 12) && T.openAt(null, 3), "openAt (day, through the night, always)");
-ok(T.openText("general", 10) === "Open till 20:00" && T.openText("general", 21) === "Closed till 08:00", "shops keep the game's hours (08-20)");
+const SH = T.shopHours(); ok(SH[0] >= 5 && SH[0] <= 9 && SH[1] === 20, "shop hours read from the engine (" + SH + ")");
+ok(T.openText("general", 10) === "Open till 20:00" && T.openText("general", 21) === "Closed till " + String(SH[0]).padStart(2, "0") + ":00", "shops keep the game's hours");
 ok(T.openText("inn", 23) === "Open all night" && T.isOpen("inn", 3), "inns are always open");
 ok(T.openText("d_whiterun_temple", 3) === "Open day and night", "the temple never closes");
 ok(T.status(S5, "Whiterun", "d_whiterun_market").closed === undefined, "market open at noon");
@@ -188,5 +189,5 @@ okS(/w\.crowd/.test(src("sound.js")) && /w\.tavern/.test(src("sound.js")), "soun
 const html = src("index.html");
 for (const f of ["daylight.js", "towndistricts.js", "i18n_worldmod.js"]) okS(html.includes(`<script src="${f}"></script>`), f + " is loaded");
 okS(html.indexOf('src="lightfx.js"') < html.indexOf('src="daylight.js"') && html.indexOf('src="npctasks.js"') < html.indexOf('src="towndistricts.js"') && html.indexOf('src="towndistricts.js"') < html.indexOf('src="ui.js"'), "load order");
-okS(/b454-worldmod/.test(src("patchnotes.js")) && /b454-worldmod/.test(src("i18n_patchnotes_pl.js")), "patch note EN + PL");
+okS(/b460-worldmod/.test(src("patchnotes.js")) && /b460-worldmod/.test(src("i18n_patchnotes_pl.js")), "patch note EN + PL");
 console.log("test_world_mod: hooks ok");

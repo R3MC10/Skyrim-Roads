@@ -30,7 +30,7 @@
             opts: [
               { text: t("[Speech] Say it for her, not for you.", "[Retoryka] Powiedz je dla niej, nie dla siebie."), check: { skill: "Speech", dc: 45 }, okFin: "talk", fail: "b" },
               { text: t("[Restoration] Sit with him and warm the hearth first.", "[Przywracanie] Usiądź z nim i najpierw rozpal palenisko."), check: { skill: "Restoration", dc: 35 }, okFin: "warm", fail: "b" },
-              { text: t("Then I'll find out who she was myself.", "To sam się dowiem, kim była."), go: "b" },
+              { text: t("Then I'll find out who she was myself.", "To {g:sam|sama} się dowiem, kim była."), go: "b" },
             ] },
           b: { say: t("He shakes his head. Above you, the sky goes white. Something big is walking down the pass, made of falling snow.", "Kręci głową. Nad tobą niebo bieleje. Przełęczą schodzi coś wielkiego, ulepione ze spadającego śniegu."),
             opts: [{ text: t("Then I'll meet it at the pass.", "To spotkam to na przełęczy."), adv: true }] },

@@ -61,10 +61,10 @@
             opts: [o("Where were the families last seen?", "Gdzie ostatnio widziano te rodziny?", { adv: true }), o("[Sneak] I'll watch the gate tonight.", "[Skradanie] Popilnuję dziś bramy.", { check: { skill: "Sneak", dc: 30 }, ok: "gate", fail: "gate2" })] },
           gate: { say: t("At midnight a man walks out of the gate carrying Torvald's shield, with Torvald's walk. Torvald died four winters ago. His son walks after him, smiling.", "O północy przez bramę wychodzi mężczyzna z tarczą Torvalda i chodem Torvalda. Torvald zginął cztery zimy temu. Za nim idzie jego syn, uśmiechnięty."),
             opts: [o("Follow them.", "Idź za nimi.", { adv: true })] },
-          gate2: { say: t("A guard tells you the families walked out together, singing. Toward Bonestrewn Crest.", "Strażnik mówi, że rodziny wyszły razem, śpiewając. W stronę Grani Rozrzuconych Kości."),
+          gate2: { say: t("A guard tells you the families walked out together, singing. Toward Bonestrewn Crest.", "Strażnik mówi, że rodziny wyszły razem, śpiewając. W stronę Kostnicowego Szczytu."),
             opts: [o("Then that's where I go.", "To tam idę.", { adv: true })] },
         } },
-      { title: t("Bonestrewn Crest", "Grań Rozrzuconych Kości"), text: t("Follow the families to Bonestrewn Crest.", "Idź za rodzinami na Grań Rozrzuconych Kości."), clear: "Bonestrewn Crest" },
+      { title: t("Bonestrewn Crest", "Kostnicowy Szczyt"), text: t("Follow the families to Bonestrewn Crest.", "Idź za rodzinami na Kostnicowy Szczyt."), clear: "Bonestrewn Crest" },
       { title: t("Shields Without Faces", "Tarcze bez twarzy"), text: t("Bring the shields and the families home and tell Kodlak.", "Sprowadź tarcze i rodziny do domu i powiedz Kodlakowi."),
         talk: "end", nodes: {
           a: { say: t("The families are home, crying and cold and alive. The hounds wore our dead like masks, and their own children walked after them. What do we do with the shields now?", "Rodziny są w domu, zapłakane, zmarznięte i żywe. Psy nosiły naszych zmarłych jak maski, a ich własne dzieci szły za nimi. Co teraz zrobimy z tarczami?"),
@@ -124,7 +124,7 @@
             opts: [o("Plain steel it is.", "Niech będzie zwykła stal.", { adv: true })] },
         } },
       { title: t("The Long Moon", "Długi księżyc"), text: t("Keep the oath while the moon turns.", "Dotrzymaj przysięgi, póki księżyc się obraca."), wait: 1800 },
-      { title: t("Empty Bed", "Puste łóżko"), text: t("Kodlak's bed is empty three nights running. His tracks lead to the Western Watchtower.", "Łóżko Kodlaka stoi puste trzecią noc z rzędu. Jego ślady prowadzą do Zachodniej Strażnicy."), go: "Western Watchtower" },
+      { title: t("Empty Bed", "Puste łóżko"), text: t("Kodlak's bed is empty three nights running. His tracks lead to the Western Watchtower.", "Łóżko Kodlaka stoi puste trzecią noc z rzędu. Jego ślady prowadzą do Zachodniej Iglicy."), go: "Western Watchtower" },
       { title: t("The Litter", "Miot"), text: t("Find out what Kodlak is doing at the Watchtower.", "Dowiedz się, co Kodlak robi przy Strażnicy."),
         talk: "pups", at: "Western Watchtower", who: { name: KOD },
         interject: { nc_brenna: t("Brenna: \"Gate-spawn or not, those are babies. Look at their feet. Too big for them.\"", "Brenna: „Pomiot wyrw czy nie, to są maluchy. Spójrz na ich łapy. Za duże na nie.”") }, nodes: {
@@ -214,7 +214,7 @@
           a: { say: t("Every book has corrections now. Small ones. \"College\" crossed out, \"ruin\" written above. Urag says the shelves are lighter every morning.", "Każda książka ma teraz poprawki. Drobne. „Akademia” skreślona, nad spodem dopisane „ruina”. Urag mówi, że półki co rano są lżejsze."),
             opts: [o("Who's holding the pen?", "Kto trzyma pióro?", { adv: true })] },
         } },
-      { title: t("Snow Veil Sanctum", "Sanktuarium Śnieżnej Zasłony"), text: t("The red ink trails to Snow Veil Sanctum. Find the corrector.", "Czerwony atrament prowadzi do Sanktuarium Śnieżnej Zasłony. Znajdź korektora."), clear: "Snow Veil Sanctum", boss: "ncfb2_inkwight" },
+      { title: t("Snow Veil Sanctum", "Sanktuarium Szronowego Całunu"), text: t("The red ink trails to Snow Veil Sanctum. Find the corrector.", "Czerwony atrament prowadzi do Sanktuarium Szronowego Całunu. Znajdź korektora."), clear: "Snow Veil Sanctum", boss: "ncfb2_inkwight" },
       { title: t("Stet", "Stet"), text: t("Tell Edda the corrector is gone.", "Powiedz Eddzie, że korektora już nie ma."),
         talk: "end", nodes: {
           a: { say: t("The red ink is fading. Some books kept a scar: a crossed-out line nobody can read. Urag wants them restored. I want them kept as a warning.", "Czerwony atrament blednie. Niektóre książki mają bliznę: skreśloną linijkę, której nikt nie odczyta. Urag chce je odnowić. Ja chcę je zostawić jako ostrzeżenie."),
@@ -248,7 +248,7 @@
               o("Then we find where the names go. Hold the strike.", "To znajdźmy, dokąd idą imiona. Trzymajcie strajk.", { adv: true }),
               o("[Speech] Strikes don't stop shelves. Come back to class and help me.", "[Retoryka] Strajki nie zatrzymują półek. Wróćcie na zajęcia i pomóżcie mi.", { check: { skill: "Speech", dc: 40 }, okAdv: true, failFin: "strike" }) ] },
         } },
-      { title: t("Where Names Go", "Dokąd idą imiona"), text: t("Follow the lost names to the drowned old College at Bleakcoast Cave.", "Idź za zgubionymi imionami do zatopionego starego Akademii w Jaskini Ponurego Wybrzeża."), clear: "Bleakcoast Cave" },
+      { title: t("Where Names Go", "Dokąd idą imiona"), text: t("Follow the lost names to the drowned old College at Bleakcoast Cave.", "Idź za zgubionymi imionami do zatopionego starego Akademii w Jaskini na Szarym Brzegu."), clear: "Bleakcoast Cave" },
       { title: t("Jordis", "Jordis"), text: t("Tell Tolfdir what you found.", "Powiedz Tolfdirowi, co znalazłeś."),
         talk: "end", nodes: {
           a: { say: t("A girl asleep in the sea cave, wrapped in pages of her own name. Jordis. She's in the infirmary, and the register has her back. The apprentices are reading again. Quietly.", "W morskiej jaskini spała dziewczyna owinięta kartkami z własnym imieniem. Jordis. Leży w lecznicy, a rejestr znów ją ma. Uczniowie znowu czytają. Po cichu."),
@@ -264,7 +264,7 @@
 
   // ================================================================ THE THIEVES GUILD
   A("npc-fac-vekel", "Vekel the Man behind the Ragged Flagon's bar, polishing a mug that has never been clean");
-  const VEKEL = t("Vekel the Man, the Ragged Flagon", "Vekel Człowiek, Obszarpany Dzban");
+  const VEKEL = t("Vekel the Man, the Ragged Flagon", "Vekel Człowiek, Pęknięty Kufel");
   Q("thieves", "sq:thieves:honest_fence", {
     level: 15, place: "Riften", art: "npc-fac-vekel", giver: VEKEL,
     name: t("The Honest Fence", "Uczciwy paser"),
@@ -299,12 +299,12 @@
     name: t("The Lock That Listens", "Zamek, który słucha"),
     surprise: "the unpickable lock on Mistveil Keep's new vault isn't a Dwemer device: it's a Smiler's ear sewn into iron, and it opens for anyone who tells it a secret it doesn't already know",
     stages: [
-      { title: t("A Vault With an Ear", "Skarbiec z uchem"), text: t("Neva wants Mistveil Keep's new vault. Nobody can pick its lock.", "Neva chce dostać się do nowego skarbca w Mglistej Twierdzy. Nikt nie potrafi otworzyć jego zamka."),
+      { title: t("A Vault With an Ear", "Skarbiec z uchem"), text: t("Neva wants Mistveil Keep's new vault. Nobody can pick its lock.", "Neva chce dostać się do nowego skarbca w Twierdzy Mglistego Płaszcza. Nikt nie potrafi otworzyć jego zamka."),
         talk: "start", nodes: {
           a: { say: t("Three of my best broke their picks on it. Vex says the lock sighed at her. Locks don't sigh. Go and make it sigh at you.", "Trójka moich najlepszych połamała na nim wytrychy. Vex mówi, że zamek do niej westchnął. Zamki nie wzdychają. Idź i spraw, żeby westchnął do ciebie."),
             opts: [o("On my way.", "Już idę.", { adv: true })] },
         } },
-      { title: t("The Sighing Lock", "Wzdychający zamek"), text: t("Get to the vault in Mistveil Keep at night.", "Dostań się nocą do skarbca w Mglistej Twierdzy."),
+      { title: t("The Sighing Lock", "Wzdychający zamek"), text: t("Get to the vault in Mistveil Keep at night.", "Dostań się nocą do skarbca w Twierdzy Mglistego Płaszcza."),
         talk: "lock", at: "Riften", who: { name: t("The vault lock", "Zamek skarbca") }, nodes: {
           a: { say: t("Close up, the keyhole is warm and the iron around it is shaped like an ear. When you lean in, it whispers: \"Tell me something nobody knows.\"", "Z bliska dziurka od klucza jest ciepła, a żelazo wokół ma kształt ucha. Gdy się nachylasz, szepcze: „Powiedz mi coś, czego nikt nie wie.”"),
             opts: [
@@ -314,7 +314,7 @@
           secret: { say: t("You whisper something you've never said out loud. The lock sighs, satisfied, and clicks open. Somewhere in Riften, a stranger now knows it too.", "Szepczesz coś, czego nigdy nie powiedziałeś na głos. Zamek wzdycha z zadowoleniem i odskakuje. Gdzieś w Riften obcy człowiek też już to wie."),
             opts: [o("Go in.", "Wejdź.", { adv: true })] },
         } },
-      { title: t("The Real Vault", "Prawdziwy skarbiec"), text: t("The lock screamed. Fight your way out through the tunnels at Broken Helm Hollow.", "Zamek krzyknął. Przebij się przez tunele w Kotlinie Złamanego Hełmu."), clear: "Broken Helm Hollow" },
+      { title: t("The Real Vault", "Prawdziwy skarbiec"), text: t("The lock screamed. Fight your way out through the tunnels at Broken Helm Hollow.", "Zamek krzyknął. Przebij się przez tunele w Jarze Strzaskanego Hełmu."), clear: "Broken Helm Hollow" },
       { title: t("Whose Secrets", "Czyje sekrety"), text: t("Report to Neva.", "Zdaj raport Nevie."),
         talk: "end", nodes: {
           a: { say: t("No gold in the vault, you say? Just paper. Hundreds of secrets, written down, the steward's, the jarl's, mine. Everyone who ever whispered to that lock.", "W skarbcu nie było złota, mówisz? Tylko papiery. Setki sekretów, spisanych, zarządcy, jarla, moje. Każdego, kto kiedykolwiek szepnął do tego zamka."),
@@ -337,10 +337,10 @@
     name: t("Weigh the City", "Zważyć miasto"),
     surprise: "the Burning Want's assayer isn't stealing Riften's gold: it's weighing the city's greed, and when the scale tips, Riften becomes a door",
     stages: [
-      { title: t("The Scale", "Waga"), text: t("Something under Riften is weighing gold. The scales can be heard from the Ratway.", "Coś pod Riften waży złoto. Szalki słychać aż w Szczurzej Norze."),
+      { title: t("The Scale", "Waga"), text: t("Something under Riften is weighing gold. The scales can be heard from the Ratway.", "Coś pod Riften waży złoto. Szalki słychać aż w Rynsztokowych Przejściach."),
         talk: "start", nodes: {
           a: { say: t("Clink. Clink. All night, under the canals. Every time it clinks, somebody upstairs gets greedier. I sold my mother's ring yesterday for nothing. I don't even like money that much.", "Brzdęk. Brzdęk. Całą noc pod kanałami. Za każdym brzdękiem ktoś na górze robi się chciwszy. Wczoraj sprzedałam za bezcen pierścionek po matce. Nawet nie lubię aż tak pieniędzy."),
-            opts: [o("Then I go and break the scale.", "To idę rozbić tę wagę.", { adv: true }), o("[Speech] You're scared, Neva. I've never seen that.", "[Retoryka] Boisz się, Nevo. Nigdy tego nie widziałem.", { check: { skill: "Speech", dc: 35 }, ok: "scared", fail: "go" })] },
+            opts: [o("Then I go and break the scale.", "To idę rozbić tę wagę.", { adv: true }), o("[Speech] You're scared, Neva. I've never seen that.", "[Retoryka] Boisz się, Nevo. Nigdy tego nie {g:widziałem|widziałam}.", { check: { skill: "Speech", dc: 35 }, ok: "scared", fail: "go" })] },
           scared: { say: t("Of course I'm scared. A thief who stops wanting things is a beggar, and a city that wants everything is a door. Go.", "Jasne, że się boję. Złodziej, który przestaje czegoś chcieć, jest żebrakiem, a miasto, które chce wszystkiego, jest drzwiami. Idź."), opts: [o("Going.", "Idę.", { adv: true })] },
           go: { say: t("Ruunvald. The tunnels go all the way there now. Go before I want to stop you.", "Ruunvald. Tunele sięgają teraz aż tam. Idź, zanim zechcę cię zatrzymać."), opts: [o("Going.", "Idę.", { adv: true })] },
         } },
@@ -371,11 +371,11 @@
         talk: "start", nodes: {
           a: { say: t("I'll be brief, I don't like you. A clerk with ink-black nails has my name in a ledger. Payment due. Steal the page and the Black-Briars owe the Guild. Forever.", "Będę zwięzła, nie lubię cię. Urzędnik z czarnymi jak atrament paznokciami ma moje nazwisko w księdze. Termin płatności minął. Ukradnij tę stronę, a Czarne Wrzosy będą dłużne Gildii. Na zawsze."),
             opts: [o("Where's the ledger?", "Gdzie jest ta księga?", { adv: true }), o("[Speech] Forever is a long time for a Black-Briar to owe anyone.", "[Retoryka] Na zawsze to długo jak na Czarnego Wrzosa.", { check: { skill: "Speech", dc: 45 }, ok: "forever", fail: "where" })] },
-          forever: { say: t("She almost smiles. \"Which is why I've never said it before. Shor's Stone. The clerk keeps his office in the mine.\"", "Prawie się uśmiecha. „Dlatego nigdy wcześniej tego nie powiedziałam. Kamień Shora. Urzędnik ma biuro w kopalni.”"), opts: [o("Shor's Stone.", "Kamień Shora.", { adv: true })] },
-          where: { say: t("Shor's Stone. Don't make me repeat myself.", "Kamień Shora. Nie każ mi się powtarzać."), opts: [o("Shor's Stone.", "Kamień Shora.", { adv: true })] },
+          forever: { say: t("She almost smiles. \"Which is why I've never said it before. Shor's Stone. The clerk keeps his office in the mine.\"", "Prawie się uśmiecha. „Dlatego nigdy wcześniej tego nie powiedziałam. Samotny Kamień. Urzędnik ma biuro w kopalni.”"), opts: [o("Shor's Stone.", "Samotny Kamień.", { adv: true })] },
+          where: { say: t("Shor's Stone. Don't make me repeat myself.", "Samotny Kamień. Nie każ mi się powtarzać."), opts: [o("Shor's Stone.", "Samotny Kamień.", { adv: true })] },
         } },
-      { title: t("The Clerk's Office", "Biuro urzędnika"), text: t("Go to Shor's Stone.", "Idź do Kamienia Shora."), go: "Shor's Stone" },
-      { title: t("A Page With Her Name", "Strona z jej nazwiskiem"), text: t("Steal the page from the clerk at Shor's Stone.", "Ukradnij stronę urzędnikowi w Kamieniu Shora."),
+      { title: t("The Clerk's Office", "Biuro urzędnika"), text: t("Go to Shor's Stone.", "Idź do Samotnego Kamienia."), go: "Shor's Stone" },
+      { title: t("A Page With Her Name", "Strona z jej nazwiskiem"), text: t("Steal the page from the clerk at Shor's Stone.", "Ukradnij stronę urzędnikowi w Samotnym Kamieniu."),
         talk: "clerk", at: "Shor's Stone", who: { name: t("A Tallyman clerk", "Urzędnik Rachmistrzów") }, nodes: {
           a: { say: t("The clerk doesn't look up. \"Black-Briar. Seven sons' worth of debt, in her mother's hand. You're not her. Are you paying, or stealing?\"", "Urzędnik nie podnosi wzroku. „Czarny Wrzos. Dług na siedmiu synów, ręką jej matki. Ty to nie ona. Płacisz czy kradniesz?”"),
             opts: [
@@ -389,7 +389,7 @@
     reward: { gold: 300, xp: ["Pickpocket", 45] },
     ways: { steal: { items: ["nc_fac_blackbriar_debt"] }, pay: { xp: ["Speechcraft", 40] }, fight: { gold: 200 } },
     items: { nc_fac_blackbriar_debt: { name: t("A Black-Briar Owes You", "Czarny Wrzos jest ci winien"), slot: "misc", weight: 0.1, value: 2000,
-      desc: t("Maven's page from the ledger, signed over to you. Merchants in the Rift go pale when they see the name.", "Strona Maven z księgi, przepisana na ciebie. Kupcy w Rifcie bledną, gdy widzą to nazwisko.") } },
+      desc: t("Maven's page from the ledger, signed over to you. Merchants in the Rift go pale when they see the name.", "Strona Maven z księgi, przepisana na ciebie. Kupcy w Słonawie bledną, gdy widzą to nazwisko.") } },
   });
   NCFAC2.insertBefore("thieves", "sq:thieves:steal_back_riften", ["sq:thieves:honest_fence", "sq:thieves:the_lock_that_listens", "sq:thieves:weigh_the_city", "sq:thieves:maven_owes"]);
 
@@ -406,13 +406,13 @@
           a: { say: t("Cicero tries. He opens his mouth and does the face. Nothing comes out. Very quietly he says: \"Someone is laughing with Cicero's laugh. In the Sanctuary. At night. Cicero hears it.\"", "Cicero próbuje. Otwiera usta i robi tę minę. Nic nie wychodzi. Bardzo cicho mówi: „Ktoś śmieje się śmiechem Cicera. W Sanktuarium. Nocą. Cicero to słyszy.”"),
             opts: [o("I'll find whoever's wearing it.", "Znajdę tego, kto go nosi.", { adv: true })] },
         } },
-      { title: t("Stillborn Cave", "Jaskinia Martwo Urodzonych"), text: t("The stolen laughter echoes from Stillborn Cave.", "Ukradziony śmiech niesie się z Jaskini Martwo Urodzonych."), clear: "Stillborn Cave" },
+      { title: t("Stillborn Cave", "Jaskinia Martwo Urodzonych"), text: t("The stolen laughter echoes from Stillborn Cave.", "Ukradziony śmiech niesie się z Jaskini Cichych Narodzin."), clear: "Stillborn Cave" },
       { title: t("Give It Back", "Oddaj go"), text: t("Return to Cicero.", "Wróć do Cicera."),
         talk: "end", nodes: {
           a: { say: t("You carry it home in a jar: a bright, awful little laugh, rattling the glass. Cicero stares at it like a lost child.", "Niesiesz go do domu w słoiku: jasny, okropny mały śmiech, który grzechocze o szkło. Cicero patrzy na niego jak na zgubione dziecko."),
             opts: [
               o("Open the jar. It's yours.", "Otwórz słoik. Jest twój.", { fin: "return" }),
-              o("[Speech] Cicero, you were never happy with it. Keep the quiet.", "[Retoryka] Cicero, nigdy nie byłeś z nim szczęśliwy. Zachowaj ciszę.", { check: { skill: "Speech", dc: 45 }, okFin: "quiet", failFin: "return" }) ] },
+              o("[Speech] Cicero, you were never happy with it. Keep the quiet.", "[Retoryka] Cicero, nigdy nie {m:byłeś} z nim szczęśliwy. Zachowaj ciszę.", { check: { skill: "Speech", dc: 45 }, okFin: "quiet", failFin: "return" }) ] },
         } },
     ],
     reward: { gold: 240, xp: ["Sneak", 40] },
@@ -432,10 +432,10 @@
           a: { say: t("Three hundred years of contracts we said no to. A child who stole bread. A widow who only wanted her husband to stop. Pretty names. They're disappearing, one a week, in order.", "Trzysta lat kontraktów, którym odmówiliśmy. Dziecko, które ukradło chleb. Wdowa, która chciała tylko, żeby mąż przestał. Ładne imiona. Znikają, jedno na tydzień, po kolei."),
             opts: [o("Who's next on the list?", "Kto jest następny?", { adv: true }), o("[Etiquette] May I see the list, my lady?", "[Etykieta] Czy mogę zobaczyć listę, panienko?", { check: { skill: "Etiquette", dc: 30 }, ok: "list", fail: "next" })] },
           list: { say: t("She's charmed despite herself. \"Manners. How rare.\" The next name is a fisherman in Dawnstar, and the ink beside it is already fading.", "Mimo woli jest oczarowana. „Maniery. Jakie rzadkie.” Następne imię to rybak z Gwiazdy Zarannej, a atrament obok już blednie."), opts: [o("Then I watch the fisherman.", "To popilnuję rybaka.", { adv: true })] },
-          next: { say: t("A fisherman. Here, in Dawnstar. Tonight, probably. Hurry, I hate losing.", "Rybak. Tutaj, w Gwieździe Zarannej. Pewnie dziś w nocy. Pośpiesz się, nie znoszę przegrywać."), opts: [o("Going.", "Idę.", { adv: true })] },
+          next: { say: t("A fisherman. Here, in Dawnstar. Tonight, probably. Hurry, I hate losing.", "Rybak. Tutaj, w Jutrzence. Pewnie dziś w nocy. Pośpiesz się, nie znoszę przegrywać."), opts: [o("Going.", "Idę.", { adv: true })] },
         } },
       { title: t("The Night Watch", "Nocna warta"), text: t("Watch over the fisherman through the night.", "Czuwaj przy rybaku przez noc."), wait: 1200 },
-      { title: t("Frostflow Lighthouse", "Latarnia Mroźnego Prądu"), text: t("Something took him anyway, out toward the lighthouse. Follow.", "Coś i tak go zabrało, w stronę latarni. Idź za tym."), clear: "Frostflow Lighthouse" },
+      { title: t("Frostflow Lighthouse", "Latarnia Szronowej Wody"), text: t("Something took him anyway, out toward the lighthouse. Follow.", "Coś i tak go zabrało, w stronę latarni. Idź za tym."), clear: "Frostflow Lighthouse" },
       { title: t("Crossed Out", "Skreślony"), text: t("Tell Babette what you found.", "Powiedz Babette, co znalazłeś."),
         talk: "end", nodes: {
           a: { say: t("Alive? You brought him back alive? She looks at the list, then at you. \"Our mercy was a map for something hungrier than us. What do I do with it now?\"", "Żywego? Przyprowadziłeś go żywego? Patrzy na listę, potem na ciebie. „Nasza litość była mapą dla czegoś głodniejszego od nas. Co mam z nią teraz zrobić?”"),
@@ -524,10 +524,10 @@
         talk: "start", nodes: {
           a: { say: t("I'm called Six Fingers. I've been Six Fingers for forty years. I woke up with five and nobody but me finds it strange. And there's a chord I can't play anymore.", "Nazywam się Sześciopalca. Od czterdziestu lat jestem Sześciopalca. Obudziłam się z pięcioma i nikomu poza mną to nie przeszkadza. I jest akord, którego już nie potrafię zagrać."),
             opts: [o("Where were you when it went?", "Gdzie byłaś, kiedy zniknął?", { adv: true }), o("[Speech] Teach me the chord anyway. Hum it.", "[Retoryka] Naucz mnie tego akordu mimo wszystko. Zanuć go.", { check: { skill: "Speech", dc: 35 }, ok: "hum", fail: "where" })] },
-          hum: { say: t("She hums. The note hurts, the way a missing step hurts in the dark. Every lute in the hall twangs at once. \"Clearspring Tarn,\" she whispers. \"I played it there, once.\"", "Nuci. Ten dźwięk boli tak, jak boli brak stopnia w ciemności. Wszystkie lutnie w sali brzęczą naraz. „Jezioro Czystego Źródła”, szepcze. „Raz go tam zagrałam.”"), opts: [o("Then I go to the lake.", "To idę nad jezioro.", { adv: true })] },
-          where: { say: t("Clearspring Tarn. I played there for a wedding, once. It was the last time the chord worked.", "Nad Jeziorem Czystego Źródła. Grałam tam kiedyś na weselu. To był ostatni raz, kiedy ten akord działał."), opts: [o("Then I go to the lake.", "To idę nad jezioro.", { adv: true })] },
+          hum: { say: t("She hums. The note hurts, the way a missing step hurts in the dark. Every lute in the hall twangs at once. \"Clearspring Tarn,\" she whispers. \"I played it there, once.\"", "Nuci. Ten dźwięk boli tak, jak boli brak stopnia w ciemności. Wszystkie lutnie w sali brzęczą naraz. „Staw Jasnej Studni”, szepcze. „Raz go tam zagrałam.”"), opts: [o("Then I go to the lake.", "To idę nad jezioro.", { adv: true })] },
+          where: { say: t("Clearspring Tarn. I played there for a wedding, once. It was the last time the chord worked.", "Nad Stawem Jasnej Studni. Grałam tam kiedyś na weselu. To był ostatni raz, kiedy ten akord działał."), opts: [o("Then I go to the lake.", "To idę nad jezioro.", { adv: true })] },
         } },
-      { title: t("Clearspring Tarn", "Jezioro Czystego Źródła"), text: t("Search Clearspring Tarn for what took the chord.", "Przeszukaj Jezioro Czystego Źródła w poszukiwaniu tego, co zabrało akord."), clear: "Clearspring Tarn" },
+      { title: t("Clearspring Tarn", "Staw Jasnej Studni"), text: t("Search Clearspring Tarn for what took the chord.", "Przeszukaj Staw Jasnej Studni w poszukiwaniu tego, co zabrało akord."), clear: "Clearspring Tarn" },
       { title: t("The Chord", "Akord"), text: t("Bring Inge back what you found.", "Przynieś Inge to, co znalazłeś."),
         talk: "end", interject: { nc_odalys: t("Odalys: \"A finger in a box at the bottom of a lake. Bards. Every single one of you is a ghost story waiting to happen.\"", "Odalys: „Palec w pudełku na dnie jeziora. Bardowie. Każdy z was to opowieść o duchach, która tylko czeka na swoją kolej.”") }, nodes: {
           a: { say: t("A silver ring, sized for a sixth finger, humming the chord by itself. Inge puts it on the empty air where the finger was. The chord plays.", "Srebrny pierścień na szósty palec, który sam nuci ten akord. Inge zakłada go na puste powietrze, w którym był palec. Akord gra."),
@@ -548,12 +548,12 @@
     name: t("The Heckler", "Krzykacz"),
     surprise: "the heckler who boos every performance at the Winking Skeever isn't a drunk: he's the last man alive who remembers the true words of the songs being 'corrected', and he's been booing the wrong lyrics",
     stages: [
-      { title: t("Boo", "Buuu"), text: t("A man at the Winking Skeever boos every bard in Solitude. Aldis wants it stopped.", "Mężczyzna w Mrugającym Szczurze wygwizduje każdego barda w Samotni. Aldis chce, żeby to się skończyło."),
+      { title: t("Boo", "Buuu"), text: t("A man at the Winking Skeever boos every bard in Solitude. Aldis wants it stopped.", "Mężczyzna w Mrugającym Gryzoszczurze wygwizduje każdego barda w Samotni. Aldis chce, żeby to się skończyło."),
         talk: "start", nodes: {
           a: { say: t("Every song, every night, he stands up and boos. Same spot, every song. Students are crying. Make him stop. Nicely, if you can. Otherwise, also fine.", "Każda pieśń, każdej nocy, wstaje i gwiżdże. W tym samym miejscu każdej pieśni. Studenci płaczą. Spraw, żeby przestał. Grzecznie, jeśli się da. A jak nie, to też dobrze."),
             opts: [o("Same spot every song? I'll listen first.", "W tym samym miejscu każdej pieśni? Najpierw posłucham.", { adv: true })] },
         } },
-      { title: t("The Winking Skeever", "Mrugający Szczur"), text: t("Talk to the heckler at the Winking Skeever.", "Porozmawiaj z krzykaczem w Mrugającym Szczurze."),
+      { title: t("The Winking Skeever", "Mrugający Gryzoszczur"), text: t("Talk to the heckler at the Winking Skeever.", "Porozmawiaj z krzykaczem w Mrugającym Gryzoszczurze."),
         talk: "heckler", at: "Solitude", who: { name: t("Old Ulf the heckler", "Stary Ulf, krzykacz") }, nodes: {
           a: { say: t("\"That's not how it goes! 'And Ragnar the Red came riding' — no! He came WALKING, he had no horse, his horse DIED, it was the whole POINT of the song!\"", "„Nie tak to idzie! »I Ragnar Rudy przyjechał konno« — nie! Przyszedł PIESZO, nie miał konia, koń mu ZDECHŁ, w tym był cały SENS pieśni!”"),
             opts: [

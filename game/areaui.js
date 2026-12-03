@@ -66,7 +66,7 @@ const AREAUI = (() => {
     const r = safe(() => {
       const open = o.open !== false;
       switch (id) {
-        case "general": case "blacksmith": case "wizard": case "fence": return { text: open ? (G.shopsOpen() ? (typeof TDIST !== "undefined" ? TDIST.openText(id) : "") || "Open" : "Night prices") : "Closed till 08:00", dim: !open, closed: !open };
+        case "general": case "blacksmith": case "wizard": case "fence": return { text: open ? (G.shopsOpen() ? (typeof TDIST !== "undefined" ? TDIST.openText(id) : "") || "Open" : "Night prices") : (typeof TDIST !== "undefined" ? TDIST.openText(id) : "") || "Closed till 06:00", dim: !open, closed: !open };
         case "inn": { const n = typeof TDIST !== "undefined" ? TDIST.openText("inn") : ""; return { text: n || `Room ${TOWNS.roomPrice(S)} gold` }; }   // inns never close (world mod)
         case "hire": return S.follower ? { text: "You have a follower" } : null;
         case "train": { const n = 5 - TOWNS.trainedThisLevel(S); return { text: n > 0 ? `${n} lesson${n > 1 ? "s" : ""} left` : "None left this level", dim: n <= 0 }; }

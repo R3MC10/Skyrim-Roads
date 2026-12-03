@@ -693,6 +693,7 @@
       if ($("#sky") && !$("#modal") && escKey && sky.page === "items" && sky.sel != null && typeof ITEMCMP !== "undefined" && ITEMCMP.side($("#sky"))) { sky.sel = null; renderMenu(); return true; }   // [itemdetail] Esc lets go of the pinned item first
       if ($("#sky") && !$("#modal")) { closeMenu(); if (typeof TABMENU !== "undefined") TABMENU.menuClosed(); return true; }
       if ($("#modal")) { if (!$("#modal [data-act=enc], #modal [data-act=ev], #modal [data-act=guard]")) closeModal(); return true; }
+      if (typeof MAPQOL !== "undefined" && MAPQOL.closeKey()) return true;   // [qolmod] the map key card
       if (typeof MAPSHEET !== "undefined" && MAPSHEET.isOpen()) { MAPSHEET.close(); selected = null; return true; }   // [map-panels] a caravan's, place's or hero's panel: back closes it
       if (typeof LOCSCREEN !== "undefined" && LOCSCREEN.closeSheet()) return true;   // a card open on the place's scene
       if (typeof DWEMER !== "undefined" && DWEMER.closeOv()) return true;   // a lexicon / valve puzzle (dwemer.js)
@@ -791,7 +792,7 @@
       <div class="layout">
         <div>
           <div class="mapwrap" id="mapwrap"><canvas id="map" aria-label="Map of Skyrim"></canvas>
-            <div class="mapbtns">${typeof RIDING !== "undefined" ? RIDING.button(S) : ""}<button class="iconbtn" id="zoomBtn" aria-label="Zoom map">${zoom === 1 ? "＋" : "－"}</button><button class="iconbtn" id="centerBtn" aria-label="Centre on me">◎</button>${typeof HUNT !== "undefined" ? `<button class="iconbtn sneakbtn huntbtn${S?.hunting ? " on" : ""}" id="huntBtn" aria-label="Hunt" aria-pressed="${!!S?.hunting}" title="Hunt: slower, but you run into animals far more often"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path d="M6 3c5 3 5 15 0 18" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6 3v18" stroke="currentColor" stroke-width="1" opacity=".7"/><path d="M4 12h15m0 0-3-3m3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>` : ""}${typeof SNEAKMODE !== "undefined" ? `<button class="iconbtn sneakbtn${S?.sneak ? " on" : ""}" id="sneakBtn" aria-label="Sneak" aria-pressed="${!!S?.sneak}" title="Sneak: slower, fewer fights, harder to spot"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg></button>` : ""}</div>
+            <div class="mapbtns">${typeof RIDING !== "undefined" ? RIDING.button(S) : ""}<button class="iconbtn" id="zoomBtn" aria-label="Zoom map">${zoom === 1 ? "＋" : "－"}</button><button class="iconbtn" id="centerBtn" aria-label="Centre on me">◎</button>${typeof MAPQOL !== "undefined" ? MAPQOL.button() : ""}${typeof HUNT !== "undefined" ? `<button class="iconbtn sneakbtn huntbtn${S?.hunting ? " on" : ""}" id="huntBtn" aria-label="Hunt" aria-pressed="${!!S?.hunting}" title="Hunt: slower, but you run into animals far more often"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path d="M6 3c5 3 5 15 0 18" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6 3v18" stroke="currentColor" stroke-width="1" opacity=".7"/><path d="M4 12h15m0 0-3-3m3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>` : ""}${typeof SNEAKMODE !== "undefined" ? `<button class="iconbtn sneakbtn${S?.sneak ? " on" : ""}" id="sneakBtn" aria-label="Sneak" aria-pressed="${!!S?.sneak}" title="Sneak: slower, fewer fights, harder to spot"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg></button>` : ""}</div>
 </div>
           <div class="vitals" id="vitals"></div>
           <div id="trip"></div>
@@ -823,6 +824,7 @@
       view: () => ({ zoom, center, transform: view.transform }), setView: (z, cn) => { zoom = z; center = cn; follow = false; mapTouchedAt = performance.now(); kickMap(); const zb = $("#zoomBtn"); if (zb) zb.textContent = zoom > 1.01 ? "－" : "＋"; },
       recentre: () => { follow = true; mapTouchedAt = performance.now(); kickMap(); }, kick: () => { mapResized = true; kickMap(); },
       go: (t) => window.__ui.go(t), openMenu: (p) => openMenu(p), closeMenu: () => closeMenu(), jump: (o) => window.__ui.jump(o), toast });
+    if (typeof MAPQOL !== "undefined") MAPQOL.mount({ S: () => S, toast, persist: () => persist(), refresh: () => renderPicked(), openModal, closeModal, questPos: () => (S ? questPos() : null), kick: () => kickMap() });   // [qolmod] the map key, the way, pin notes (mapqol.js)
     if (typeof HUD !== "undefined") HUD.mount($("#mapwrap"), (name) => { if (WORLD.places[name]) { SOUND.fx("click"); selected = name; roamSpot = null; renderPicked(); } });
     $("#sndBtn").onclick = openSound;
     $("#socBtn").onclick = () => { SOUND.fx("click"); closeMenu(); tab = "social"; bump(); renderTabs(); renderPanel(true); if (typeof MENUTOP !== "undefined") MENUTOP.top(); else $("#side").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" }); };
@@ -854,7 +856,8 @@
     if (typeof DWEMER !== "undefined") DWEMER.mount({ S: () => S, persist, toast, showMessage, renderPanel });   // the lexicon and valve puzzles (dwemer.js)
     if (typeof TREASURE !== "undefined") TREASURE.mount({ S: () => S, persist, toast, showMessage, renderPanel, openModal, closeModal, party: () => party, Store: typeof Store !== "undefined" ? Store : null, splitGold: (g, w) => (ppUI && ppUI.splitGold ? ppUI.splitGold(g, w) : null), enterDungeon: () => { selected = null; renderPicked(); dunNote = null; renderDungeon(); } });   // treasure maps and relics (treasure.js)
     if (typeof HEISTS !== "undefined") HEISTS.mount({ S: () => S, persist, toast, showMessage, renderPanel, openModal, closeModal, party: () => party, Store: typeof Store !== "undefined" ? Store : null, mates: () => (ppUI && ppUI.mates ? ppUI.mates() : []), splitGold: (g, w) => (ppUI && ppUI.splitGold ? ppUI.splitGold(g, w) : null) });   // heists in the big cities (heists.js)
-    if (typeof LEGHUNT !== "undefined") LEGHUNT.mount({ S: () => S, persist, toast, showMessage, renderPanel });   // legendary monster contracts (leghunt.js)
+    if (typeof LEGHUNT !== "undefined") LEGHUNT.mount({ S: () => S, persist, toast, showMessage, renderPanel });
+    if (typeof HUNTMOD !== "undefined") HUNTMOD.mount({ S: () => S });   // the hunting mod: tracks on the map (huntmod.js)   // legendary monster contracts (leghunt.js)
     if (typeof BLACKREACH !== "undefined") BLACKREACH.mount({ S: () => S, persist, toast, showFightResult, showMessage, renderPanel, tb: tbCall });   // the cavern under Alftand (blackreach.js)
     if (typeof GREATEV !== "undefined") GREATEV.mount({ S: () => S, persist, toast, showFightResult, showMessage, openModal, closeModal, postNews, click: onPanelClick, party: () => party });   // great world events: banner + countdown (greatevents.js)
     if (typeof CRISES !== "undefined") CRISES.mount({ S: () => S, persist, toast, showFightResult, showMessage, openModal, closeModal, postNews, party: () => party });   // regional crises: hold status, contracts, bosses (crises.js)
@@ -1098,6 +1101,7 @@
     guard("remake", () => { if (S.remake) remakeCheck(); });   // [remake] once per old hero
     guard("living", () => { if (typeof LIVING !== "undefined") { const lm = LIVING.tick(S, t); if (lm) { toast(lm); bump(); } } });   // deeds remembered, whispers come true, the party leader's world (livingworld.js)
     guard("immerse", () => { if (typeof IMM !== "undefined") { IMM.tick(S); if (S.lastSeen && t - S.lastSeen > 3600 && !S.trip?.status) IMM.loading("Welcome back to Skyrim"); S.lastSeen = t; } });
+    guard("huntmod", () => { if (typeof HUNTMOD !== "undefined" && Math.floor(t) % 5 === 0) { const hm = HUNTMOD.tick(S, t); if (hm) { toast(hm); persist(); if (tab === "town") renderPanel(true); } } });   // fresh tracks in the wilds (huntmod.js)
     guard("survival", () => { if (typeof SURV !== "undefined") { const sm = SURV.tick(S, t); if (sm) { toast(sm); persist(); } } });   // warmth, food, drink, rest (survival.js)
     guard("fightwarm", () => { if (typeof FIGHTWARM !== "undefined") FIGHTWARM.tick(S); });   // [fightwarm] get the next fight's pictures and figures ready in idle time
     guard("travel", () => {
@@ -1423,7 +1427,7 @@
     const frozen = still && quietFor > 1500 && (saver || reduceMotion);   // the ambience stands still: draw only on a change
     if (frozen && !mapResized) {
       const lp = livePos(), oth = others.map((o) => { const p = otherPos(o); return `${o.id}:${Math.round(p[0] * 4000)},${Math.round(p[1] * 4000)}`; }).join(";");
-      const sig = [zoom, center[0], center[1], Math.round(lp[0] * 4000), Math.round(lp[1] * 4000), selected, follow, S.trip?.status, S.trip?.idx, S.discovered.length, S.explored.length, (S.pins || []).length, WEVENTS.weather(lp).id, Math.floor(Date.now() / 10000), oth, party ? party.members.length : 0, S.location || "", $("#map")?.clientWidth, $("#map")?.clientHeight].join("|");
+      const sig = [zoom, center[0], center[1], Math.round(lp[0] * 4000), Math.round(lp[1] * 4000), selected, follow, S.trip?.status, S.trip?.idx, S.discovered.length, S.explored.length, (S.pins || []).length, typeof MAPQOL !== "undefined" ? MAPQOL.sig(S) : "", WEVENTS.weather(lp).id, Math.floor(Date.now() / 10000), oth, party ? party.members.length : 0, S.location || "", $("#map")?.clientWidth, $("#map")?.clientHeight].join("|");
       if (sig === mapSig) { lastFrame = ts; return Math.min(snowWait, Math.max(gap, 500)); }
       mapSig = sig;
     } else mapSig = "";
@@ -1445,6 +1449,7 @@
       routes: party ? others.filter((o) => o.moving && o.path?.length > 1 && party.members.some((m) => m.id === o.id)).map((o) => ({ path: o.path, from: otherPos(o), name: o.name })) : [], horse: HORSES.riding(S) ? HORSES.coat(S.horse.coat)[2] : null, led: typeof RIDING !== "undefined" ? RIDING.led(S) : null, gallop: HORSES.riding(S) && S.trip?.status === "travel" && Terrain.speedAt(pos) >= 1.2, cart: CARAVANS.hasCart(S), guards: typeof GUARDS !== "undefined" ? GUARDS.visible(S).map((p) => (p.visible || !myCone || !VISION.inCone(myCone, p.pos) ? p : { ...p, visible: true })) : null, caravans: (ulOpen("worldevents") ? CARAVANS.all() : []).map((c) => { const cp = CARAVANS.pos(c); return { cp, c }; }).map(({ cp, c }) => ({ pos: cp, visible: G.pxDist(cp, pos) < 160 || (myCone && VISION.inCone(myCone, cp)) || S.discovered.some((n) => WORLD.places[n] && ["city", "town"].includes(WORLD.places[n][2]) && G.pxDist(cp, WORLD.places[n]) < 45), khajiit: c.line.khajiit, moving: c.phase === "road", mine: S.caravanJob?.id === c.id, id: c.id, near: typeof CVROAD !== "undefined" && c.phase === "road" && CVROAD.canMeet(S) && G.pxDist(cp, pos) <= CVROAD.TAP_RANGE, label: c.line.name.replace(/'s caravan$/, "") })).filter((c) => !(c.mine && S.trip?.caravan)), hall: !ulOpen("housing") ? null : S.discovered.includes(HALL.TOWN) || known(HALL.TOWN) ? { pos: HALL.POS, label: `Hall of the North · ${HALL.progress().name}` } : null,
     };
     if (typeof WAGONS !== "undefined") WAGONS.decorate(view, S);   // hovered wagons, wagons in trouble
+    if (typeof MAPQOL !== "undefined") MAPQOL.decorate(view, S, { questPos, known, toast });   // [qolmod] the map key's toggles, the way you asked for, towns heard of (mapqol.js)
     WorldMap.draw($("#map"), view);
     return Math.min(snowWait, gap);
   }
@@ -1527,9 +1532,9 @@
       if (cvTap) { if (typeof MAPSHEET !== "undefined") MAPSHEET.close(); return meetCaravan(cvTap.id); }   // tapped a caravan's wagons while travelling: stop and meet them
       if (typeof WAGONS !== "undefined" && WAGONS.tap(view, e.clientX - r.left, e.clientY - r.top, c)) return;   // any other wagon: its panel; a cluster pin: zoom in (wagons.js)
       const tx = tmapAt(e.clientX - r.left, e.clientY - r.top);   // [treasure-x] the red X of a treasure map wins over pins and places
-      const gn = tx || typeof GATHER2 === "undefined" || !ulOpen("gathering") ? null : GATHER2.at(S, view.transform, WorldMap.W, WorldMap.H, e.clientX - r.left, e.clientY - r.top, zoom);   // [gather-simple] a herb, ore vein or deadwood marker
+      const gn = tx || typeof GATHER2 === "undefined" || !ulOpen("gathering") || (typeof MAPQOL !== "undefined" && !MAPQOL.shows(S, "gather")) ? null : GATHER2.at(S, view.transform, WorldMap.W, WorldMap.H, e.clientX - r.left, e.clientY - r.top, zoom);   // [gather-simple] a herb, ore vein or deadwood marker
       const pin = tx || gn ? null : pinAt(e.clientX - r.left, e.clientY - r.top);
-      selected = tx ? "__tmap:" + tx.id : gn ? "__gnode:" + gn.id : pin ? "__pin:" + pin.id : WorldMap.placeAt(view, e.clientX - r.left, e.clientY - r.top, known);
+      selected = tx ? "__tmap:" + tx.id : gn ? "__gnode:" + gn.id : pin ? "__pin:" + pin.id : WorldMap.placeAt(view, e.clientX - r.left, e.clientY - r.top, view.qol ? (n) => known(n) && view.qol.keep(n, WORLD.places[n][2]) : known);   // [qolmod] places hidden by the map key aren't tapped
       if (!selected && typeof MAPSHEET !== "undefined" && MAPSHEET.isOpen()) { MAPSHEET.close(); selected = null; return; }   // [map-panels] the empty map closes an open panel first
       if (!selected) { const w = screenToWorld(e.clientX - r.left, e.clientY - r.top); if (WORLD.onMap(w)) { roamSpot = w; selected = "__spot"; } }
       if (selected && selected === S.location && typeof PCMAP !== "undefined" && PCMAP.on()) { selected = null; renderPicked(); tab = "town"; bump(); renderTabs(); renderPanel(true); PCMAP.refresh(); return; }   // PC: the town you're in opens its places beside the map
@@ -1732,7 +1737,7 @@
     if (typeof BOSSFIGHT !== "undefined") BOSSFIGHT.reveal(r);   // a beaten boss: the big loot card
     openModal(`<h2>${r.title ? esc(r.title) : r.fled ? "Got away" : r.fight ? "Victory" : "Away"}</h2><p>${esc(r.text)}</p>${r.fight ? fightLog(r.fight) : ""}
       ${loot.length ? lootList(r) : gotStrip}${typeof FASTQOL !== "undefined" ? FASTQOL.lootHTML(S, r) : ""}${skills}
-      <button class="btn pri" data-act="close" style="width:100%">Continue to ${esc(S.trip?.destName || "the road")}</button>`);
+      <button class="btn pri" data-act="close" style="width:100%">${S.trip?.destName ? `Continue to ${esc(S.trip.destName)}` : "Continue"}</button>`);   // [qa] not "to the road" in the cells, a dungeon or a town
   }
 
   // ------------------------------------------------------------ dungeons
@@ -2116,6 +2121,7 @@
     if (it.slot === "recipe" && typeof CRAFTFAIR !== "undefined") lines.push(CRAFTFAIR.knows(S, it.recipe) ? "You already know these forge recipes." : `Read it to learn new forge recipes: ${Object.keys(SMITH.RECIPES).filter((k) => SMITH.RECIPES[k].needs === it.recipe).map((k) => D.ITEMS[k].name).join(", ")}.`);
     if (r.cv != null && it.slot !== "potion") lines.push(`You made this. Shops pay no more than its materials were worth${r.nm ? "" : ", but you can give it a name"}.`);
     if (typeof TREASURE !== "undefined") lines.push(...TREASURE.detailLines(S, r));   // treasure maps and relics (treasure.js)
+    if (typeof POUCHES !== "undefined" && POUCHES.isPouch(r.item)) lines.push(POUCHES.detail(S, r.item));   // [qolmod] a pouch or bandolier: worn or spare (pouches.js)
     if (typeof TRINKETS !== "undefined") lines.push(...TRINKETS.detailLines(S, r));   // [nc-trinkets] what a trinket does
     if (typeof NCGEAR !== "undefined") lines.push(...NCGEAR.detailLines(S, r));   // [nc-gear] a unique's story, effect, set and masterwork trait
     if (typeof GEARMOD !== "undefined") lines.push(...GEARMOD.detailLines(S, r));   // gear mod: family, set bonus, where it's sold; a unique's story
@@ -2746,16 +2752,18 @@
     openModal(`<h2>Drop a pin</h2><p class="sub" style="margin-top:0">${esc(G.holdAt([x, y]))} · about ${fmtMin(G.minutesTo(S, [x, y]))} away. Only you see your pins, unless you share one with your party.</p>
       <div class="chips">${PIN_ICONS.map((i) => `<button class="chip ${i === pinDraft.icon ? "on" : ""}" data-act="pinicon" data-id="${i}" aria-label="Icon ${PIN_ICONS.indexOf(i) + 1}">${i}</button>`).join("")}</div>
       <input id="pinlabel" maxlength="24" placeholder="Name it (e.g. Good fishing)" autocomplete="off" style="margin-top:8px" aria-label="Pin name">
+      <textarea id="pinnote" maxlength="120" rows="2" placeholder="A short note (optional)" aria-label="Pin note" style="margin-top:6px;width:100%;box-sizing:border-box"></textarea>
       <div class="grid2" style="margin-top:10px"><button class="btn pri" data-act="pinsave">Drop pin</button><button class="btn" data-act="close">Cancel</button></div>
       ${(S.pins || []).length >= PIN_MAX ? `<p class="sub">You have ${PIN_MAX} pins. Remove one first.</p>` : ""}`);
     setTimeout(() => $("#pinlabel")?.focus(), 50);
   }
-  function addPin(x, y, label, icon) {
+  function addPin(x, y, label, icon, note) {
     S.pins = S.pins || [];
     if (S.pins.length >= PIN_MAX) return toast(`You have ${PIN_MAX} pins. Remove one first.`);
     label = String(label || "").replace(/[\u0000-\u001f]/g, " ").trim().slice(0, 24) || "Pin";
     const id = Date.now().toString(36);
     S.pins.push({ id, x: Math.min(1, Math.max(0, +x)), y: Math.min(1, Math.max(0, +y)), label, icon: PIN_ICONS.includes(icon = typeof GI !== "undefined" ? GI.swap(icon) : icon) ? icon : "" });
+    if (note && typeof MAPQOL !== "undefined") MAPQOL.setNote(S.pins[S.pins.length - 1], note);   // [qolmod] a short note on the pin
     persist(); return id;
   }
 
@@ -2783,7 +2791,7 @@
     const lit = COOK.campLit(S), water = COOK.waterNear(livePos());
     return `<div class="panel"><h2>Camp</h2>
       ${!lit && typeof SURV !== "undefined" && SURV.partyFire(S) ? cookList() : ""}${lit ? `<p class="sub">Your fire crackles. ${Math.ceil((S.camp.until - G.now()) / 60)} minutes of warmth left.</p>${cookList()}` : `<div class="item"><div class="t">\uE104 Make a campfire<span>Uses 1 Firewood · lets you cook here for ${COOK.CAMP_MIN} minutes</span></div><button class="btn sm" data-act="camp">Light</button></div>`}
-      ${typeof SURV !== "undefined" ? SURV.campHTML(S) : ""}${water ? fishCard() : ""}${huntCard()}</div>`;
+      ${typeof SURV !== "undefined" ? SURV.campHTML(S) : ""}${water ? fishCard() : ""}${huntCard()}</div>${typeof HUNTMOD !== "undefined" ? HUNTMOD.wildHTML(S, esc) : ""}`;
   }
   /* fishing.js: cast, wait for the bite, reel with the tension meter */
   function openFishing() {
@@ -3391,7 +3399,7 @@
     places: ["Places", "Every place you know", "Search or filter the places you know and press Go to travel there. Cleared places show when they fill up again."],
     hero: ["Hero", "Your gear, items, magic, skills and perks", "Your hero and what they wear. The strip on top opens Items, Magic, Skills, Perks, Stats, your follower and Settings. When you level up, choose Health, Magicka or Stamina and spend perk points in a skill's tree."],
     pack: ["Pack", "What you carry and wear", "Open your things to wear, use, compare or drop them. Use the search box to find an item by name. Heavy packs slow you down: sell things or store them at home."],
-    town: ["Area", "Places in this town", "Places are grouped like a town: Inn, Market, Services & trainers, Work & jobs, Your home, and Events & fun. Tap one to open it; the ‹ button brings you back. Things ready for you show on top under Right now. Shops close at night (20:00–08:00)."],
+    town: ["Area", "Places in this town", "Places are grouped like a town: Inn, Market, Services & trainers, Work & jobs, Your home, and Events & fun. Tap one to open it; the ‹ button brings you back. Things ready for you show on top under Right now. Shops close at night (20:00–06:00)."],
     log: ["Journal", "Your quests", "Active quests sit on shelves: main story, Solstheim, Civil War, guilds, Daedric and side quests. Misc holds jobs, bounties, cures and treasure maps. ☆ Track a quest to steer the compass, the map and the What to do next card. Discoveries, Achievements and your Diary are in the strip on top; friends, party and clan are under Social."],
     social: ["Social", "Friends, messages and trades", "Add players as friends, send them messages, and trade face to face or by courier from anywhere."],
   };
@@ -3543,7 +3551,7 @@
       <div class="grid2 m2-attrs"><div class="slot">Health<b class="num">${G.maxHealth(S)}</b></div><div class="slot">Magicka<b class="num">${G.maxMagicka(S)}</b></div><div class="slot">Stamina<b class="num">${G.maxStamina(S)}</b></div></div>
       <div class="m2-links"><button class="btn sm" data-act="tabgo" data-id="stars">Skills</button>${ulOpen("perks") ? `<button class="btn sm" data-act="tabgo" data-id="perks">Perks${pts > 0 ? ` · ${pts}` : ""}</button>` : ""}<button class="btn sm" data-act="tabgo" data-id="stats">Stats</button></div>${typeof FOEFIELD !== "undefined" ? FOEFIELD.heroChip(S) : ""}</div></div>${amN?.best ? ammoNote() : ""}</div>`;
     const start = `<details class="panel m2-wipe"><summary class="sub">Start over</summary><p class="sub">Deletes this character for good.</p><button class="btn danger" data-act="wipe">Delete ${esc(S.name)}</button></details>`;
-    return `${charNav("hero")}${lvl}${card}${amN && !amN.best ? `<div class="panel" style="border-color:var(--ember)">${ammoNote()}</div>` : ""}${typeof LEGEND !== "undefined" ? fold("progress", "Progress", progressPanel(true)) : ""}${effects ? fold("effects", "Active effects", effects) : ""}${fol}`
+    return `${charNav("hero")}${lvl}${card}${typeof CMOD !== "undefined" ? CMOD.heroHTML(S) : ""}${amN && !amN.best ? `<div class="panel" style="border-color:var(--ember)">${ammoNote()}</div>` : ""}${typeof LEGEND !== "undefined" ? fold("progress", "Progress", progressPanel(true)) : ""}${effects ? fold("effects", "Active effects", effects) : ""}${fol}`
       + fold("powers", ulOpen("shouts") ? "Powers & shouts" : "Powers", powersHtml, S.souls && ulOpen("shouts") ? `<span>Dragon souls</span> <b class="num">${S.souls}</b>` : "")
       + fold("skills", "Skills", `${groups}<p class="sub" style="margin-top:14px">Skills rise as you use them, with Skyrim's own rates.</p>`)
       + (ulOpen("perks") ? fold("perks", `Perks${pts > 0 ? ` <span class="gold">· ${pts} to spend</span>` : ""}`, perks) : "")
@@ -3673,7 +3681,7 @@
       <p class="sub" style="margin:6px 0 2px">Every horse is a little different: its numbers can come out up to ${Math.round(HORSES.ROLL * 100)}% better or worse than its breed's.</p>
       <div class="coats">${HORSES.COATS.map((c) => swatch(c, c[0] === horseCoat, true)).join("")}</div><div class="hcoatrow">${typeof HORSEART !== "undefined" ? HORSEART.card(horseCoat, 120) : ""}<p class="sub" style="margin:4px 0 0">${esc(HORSES.coat(horseCoat)[1])}</p></div>
       <div class="chatrow"><input id="hname" maxlength="16" placeholder="Name your horse" autocomplete="off" aria-label="Horse name"><button class="btn pri" data-act="hbuy" ${open && !wanted && S.gold >= bp ? "" : "disabled"}>Buy ${esc(br.name)}</button></div>
-      ${!open ? `<p class="sub">The stables open at 08:00.</p>` : S.gold < bp ? `<p class="sub">You have ${S.gold} gold.</p>` : ""}</div>`;
+      ${!open ? `<p class="sub">The stables open at 06:00.</p>` : S.gold < bp ? `<p class="sub">You have ${S.gold} gold.</p>` : ""}</div>`;
     }
     const c = HORSES.coat(h.coat), mh = HORSES.maxHp(h), hp = HORSES.hp(S), dn = HORSES.downed(S);
     const mins = Math.ceil(HORSES.readyIn(S) / 60), hrs = Math.max(1, Math.round(mins / 5)), tp = HORSES.tendPrice(S);
@@ -3704,10 +3712,10 @@
   }
   /* [menus] what a town offers (its sections and their names): the Area screen and the Menu hub (menuhub.js) both read it */
   function townSectionsAt(l, types = l ? G.shopTypes(l) : []) {
-    return [...types.filter((x) => x !== "stables"), ...(TOWNS.INNS[l] ? ["inn"] : []), ...(TOWNS.TRAINERS[l] ? ["train"] : []), "alchemy", ...(types.includes("blacksmith") || HALLS.hasForge(S, l) || (typeof HSROOMS !== "undefined" && HSROOMS.station(S, "forge")) ? ["forge"] : []), "jobs", "streets", ...(TOWNS.followersHere(S).length || l === "Whiterun" ? ["hire"] : []), ...(TOWNS.carriageFrom(l) ? ["carriage"] : []), ...(TOWNS.HOMES[l] ? ["home", "homes", "market"] : []), ...(SMITH.MINES[l] ? ["mine"] : []), ...(l === SPELLCRAFT.TOWN ? ["craft"] : []), ...(CARAVANS.stopsAt(l) ? ["caravans"] : []), ...(l === HALL.TOWN ? ["hall"] : []), ...(HALLS.plotHere(l) || hallDocs.some((d) => d.town === l) || S.hall?.town === l ? ["halls"] : []), "notice", ...(TOWNS.INNS[l] ? ["cook"] : []), ...(l === ARENA.TOWN ? ["arena"] : []), ...(COOK.waterNear(WORLD.places[l]) ? ["fish"] : []), ...(ENCH.hasEnchanter(l) || (typeof HSROOMS !== "undefined" && HSROOMS.station(S, "enchanter")) ? ["enchanter"] : []), ...(types.includes("stables") ? ["stables"] : []), ...(typeof SOL !== "undefined" ? SOL.sections(l) : []), ...(typeof HOMESTEAD !== "undefined" ? HOMESTEAD.sections(l) : []), ...(typeof LEGHUNT !== "undefined" ? LEGHUNT.sections(l) : []), ...(typeof NCJOBS !== "undefined" ? NCJOBS.sections(S, l) : []), ...(typeof HEISTS !== "undefined" ? HEISTS.sections(l) : []),...(typeof HUNTGAME !== "undefined" ? HUNTGAME.sections(l) : []), ...(typeof TOURNEYUI !== "undefined" ? TOURNEYUI.sections(l) : []), ...(typeof PERKRESET !== "undefined" ? PERKRESET.sections(l) : []), ...(typeof MUSEUM !== "undefined" ? MUSEUM.sections(l) : []), ...(typeof TDIST !== "undefined" ? TDIST.sections(l) : [])].filter((x) => typeof UNLOCKS === "undefined" || UNLOCKS.section(S, x));   // unlocks.js: services open as you level
+    return [...types.filter((x) => x !== "stables"), ...(TOWNS.INNS[l] ? ["inn"] : []), ...(TOWNS.TRAINERS[l] ? ["train"] : []), "alchemy", ...(types.includes("blacksmith") || HALLS.hasForge(S, l) || (typeof HSROOMS !== "undefined" && HSROOMS.station(S, "forge")) ? ["forge"] : []), "jobs", "streets", ...(TOWNS.followersHere(S).length || l === "Whiterun" ? ["hire"] : []), ...(TOWNS.carriageFrom(l) ? ["carriage"] : []), ...(TOWNS.HOMES[l] ? ["home", "homes", "market"] : []), ...(SMITH.MINES[l] ? ["mine"] : []), ...(l === SPELLCRAFT.TOWN ? ["craft"] : []), ...(CARAVANS.stopsAt(l) ? ["caravans"] : []), ...(l === HALL.TOWN ? ["hall"] : []), ...(HALLS.plotHere(l) || hallDocs.some((d) => d.town === l) || S.hall?.town === l ? ["halls"] : []), "notice", ...(TOWNS.INNS[l] ? ["cook"] : []), ...(l === ARENA.TOWN ? ["arena"] : []), ...(COOK.waterNear(WORLD.places[l]) ? ["fish"] : []), ...(ENCH.hasEnchanter(l) || (typeof HSROOMS !== "undefined" && HSROOMS.station(S, "enchanter")) ? ["enchanter"] : []), ...(types.includes("stables") ? ["stables"] : []), ...(typeof SOL !== "undefined" ? SOL.sections(l) : []), ...(typeof HOMESTEAD !== "undefined" ? HOMESTEAD.sections(l) : []), ...(typeof LEGHUNT !== "undefined" ? LEGHUNT.sections(l) : []), ...(typeof HUNTMOD !== "undefined" ? HUNTMOD.sections(l) : []), ...(typeof NCJOBS !== "undefined" ? NCJOBS.sections(S, l) : []), ...(typeof HEISTS !== "undefined" ? HEISTS.sections(l) : []),...(typeof HUNTGAME !== "undefined" ? HUNTGAME.sections(l) : []), ...(typeof TOURNEYUI !== "undefined" ? TOURNEYUI.sections(l) : []), ...(typeof PERKRESET !== "undefined" ? PERKRESET.sections(l) : []), ...(typeof MUSEUM !== "undefined" ? MUSEUM.sections(l) : []), ...(typeof TDIST !== "undefined" ? TDIST.sections(l) : [])].filter((x) => typeof UNLOCKS === "undefined" || UNLOCKS.section(S, x));   // unlocks.js: services open as you level
   }
   function townNamesAt(l) {
-    return { general: "General goods", blacksmith: "Blacksmith", wizard: "Court wizard", stables: "Stables", fence: "Ragged Flagon (fence)", inn: TOWNS.INNS[l] || "Inn", train: "Trainers", alchemy: "Alchemy lab", forge: "Forge", jobs: "Jobs", streets: "Streets", hire: l === "Whiterun" ? "Dragonsreach & hirelings" : "Hirelings", hall: "⚑ Hall of the North", halls: "\uE119 Halls & shops", notice: "\uE103 Jarl's bounty", homes: "\uE11C Neighbours", market: "\uE133 Market stalls", mine: "\uE12A Mine", craft: "\uE10A Spell crafting", caravans: "\uE13B Caravans", cook: "\uE148 Cooking pot", arena: "\uE101 The Arena", fish: "\uE146 Fishing", hunt: "\uE10C Hunting grounds", carriage: "Carriage", enchanter: "Arcane enchanter", home: TOWNS.home(S, l) ? `\uE11D ${TOWNS.HOMES[l]?.[0]}` : `Buy ${TOWNS.HOMES[l]?.[0]}`, ...(typeof SOL !== "undefined" ? SOL.NAMES : {}), ...(typeof NCRLIFE !== "undefined" ? NCRLIFE.names(l) : {}), ...(typeof HOMESTEAD !== "undefined" ? HOMESTEAD.names(S, l) : {}), ...(typeof TOURNEYUI !== "undefined" ? TOURNEYUI.names(S, l) : {}), ...(typeof LEGHUNT !== "undefined" ? LEGHUNT.names() : {}), ...(typeof NCJOBS !== "undefined" ? NCJOBS.names() : {}), ...(typeof HEISTS !== "undefined" ? HEISTS.names() : {}), ...(typeof PERKRESET !== "undefined" ? PERKRESET.names() : {}), ...(typeof MUSEUM !== "undefined" ? MUSEUM.names() : {}), ...(typeof TDIST !== "undefined" ? TDIST.names(l) : {}) };
+    return { general: "General goods", blacksmith: "Blacksmith", wizard: "Court wizard", stables: "Stables", fence: "Ragged Flagon (fence)", inn: TOWNS.INNS[l] || "Inn", train: "Trainers", alchemy: "Alchemy lab", forge: "Forge", jobs: "Jobs", streets: "Streets", hire: l === "Whiterun" ? "Dragonsreach & hirelings" : "Hirelings", hall: "⚑ Hall of the North", halls: "\uE119 Halls & shops", notice: "\uE103 Jarl's bounty", homes: "\uE11C Neighbours", market: "\uE133 Market stalls", mine: "\uE12A Mine", craft: "\uE10A Spell crafting", caravans: "\uE13B Caravans", cook: "\uE148 Cooking pot", arena: "\uE101 The Arena", fish: "\uE146 Fishing", hunt: "\uE10C Hunting grounds", carriage: "Carriage", enchanter: "Arcane enchanter", home: TOWNS.home(S, l) ? `\uE11D ${TOWNS.HOMES[l]?.[0]}` : `Buy ${TOWNS.HOMES[l]?.[0]}`, ...(typeof SOL !== "undefined" ? SOL.NAMES : {}), ...(typeof NCRLIFE !== "undefined" ? NCRLIFE.names(l) : {}), ...(typeof HOMESTEAD !== "undefined" ? HOMESTEAD.names(S, l) : {}), ...(typeof TOURNEYUI !== "undefined" ? TOURNEYUI.names(S, l) : {}), ...(typeof LEGHUNT !== "undefined" ? LEGHUNT.names() : {}), ...(typeof HUNTMOD !== "undefined" ? HUNTMOD.names() : {}), ...(typeof NCJOBS !== "undefined" ? NCJOBS.names() : {}), ...(typeof HEISTS !== "undefined" ? HEISTS.names() : {}), ...(typeof PERKRESET !== "undefined" ? PERKRESET.names() : {}), ...(typeof MUSEUM !== "undefined" ? MUSEUM.names() : {}), ...(typeof TDIST !== "undefined" ? TDIST.names(l) : {}) };
   }
   function panelTown() {
     const l = S.location, types = l ? G.shopTypes(l) : [];
@@ -3734,7 +3742,7 @@
     const shopRow = (i, sell = true) => { const p = G.buyPrice(S, i), it = D.ITEMS[i], tome = it.slot === "tome" && !TI && typeof TOMES !== "undefined" ? ` · ${TOMES.level(it.spell)}${S.spells.includes(it.spell) ? " · you know it" : ""}` : ""; return `<div class="item${tiCls(i)}">${ICONART.item(i, 34)}<div class="t">${rarN(i, null, NM.item(i))}${iqB(i)}<span>${esc(G.itemStats(i))}${tome} · ${it.weight} wt</span></div>${econB(i)}<span class="num gold">${p}</span><button class="btn sm" data-act="buy" data-item="${esc(i)}" ${open && !wanted && S.gold >= p ? "" : "disabled"}>Buy</button>${it.slot === "ammo" ? (() => { const p20 = G.lotPrice ? G.lotPrice(S, i, 20, "buy") : p * 20; return `<button class="btn sm" data-act="buyn" data-item="${esc(i)}" data-n="20" title="${p20} gold" ${open && !wanted && S.gold >= p20 ? "" : "disabled"}>×20</button>`; })() : ""}${tiBox(i)}</div>`; };
     if (townShop === "stables") body = stablesHTML(open, wanted) + cartHTML(open, wanted);
     else if (["general", "blacksmith", "wizard", "fence"].includes(townShop)) {
-      note = `${G.shopsOpen() ? "Shops are open." : open ? "Night prices." : `Shops are closed for the night. They open at 08:00 (${esc(G.clockText())}).`} At Mercantile ${G.skill(S, "Mercantile")} you buy at about ${(fac / G.haggle(S)).toFixed(2)}× value.${townShop === "fence" ? " The fence buys stolen goods." : ""}`;
+      note = `${G.shopsOpen() ? "Shops are open." : open ? "Night prices." : `Shops are closed for the night. They open at 06:00 (${esc(G.clockText())}).`} At Mercantile ${G.skill(S, "Mercantile")} you buy at about ${(fac / G.haggle(S)).toFixed(2)}× value.${townShop === "fence" ? " The fence buys stolen goods." : ""}`;
       body = barterHTML(townShop, open, wanted, shopRow);
       if (townShop === "wizard" && l === "Whiterun" && !S.thaneWhiterun) body = `<div class="item">${NPCART.portrait(NPCART.who("Whiterun", "wizard"), 44)}<div class="t">Farengar, court wizard<span>Wants the Dragonstone from Bleak Falls Barrow. The Jarl rewards whoever brings it.</span></div><button class="btn sm pri" data-act="dragonstone" ${TOWNS.canDeliverDragonstone(S) ? "" : "disabled"}>Give it</button></div>` + body;   // players look for Farengar here, not under hirelings
     } else if (townShop === "inn") {
@@ -3847,7 +3855,7 @@
         body = `<div class="item"><div class="t">${esc(hname)}<span>${l === "Whiterun" && !S.thaneWhiterun ? "Only for someone the Jarl trusts (bring Farengar the Dragonstone)" : "For sale"}</span></div><span class="num gold">${price}</span><button class="btn sm pri" data-act="buyhome" ${S.gold >= price && !wanted ? "" : "disabled"}>Buy</button></div>`;
       } else {
         note = "Your home. Leave things in the chest to lighten your pack.";
-        body = `${typeof HOMEART !== "undefined" ? HOMEART.mine(S, l) : ""}<div class="item"><div class="t">Your bed<span>Full health and Well Rested (+10% skills for 40 min)</span></div><button class="btn sm pri" data-act="homebed">Sleep</button></div>
+        body = `${typeof HOMEART !== "undefined" ? HOMEART.mine(S, l) : ""}${typeof HUNTMOD !== "undefined" ? HUNTMOD.wallHTML(S, esc) : ""}<div class="item"><div class="t">Your bed<span>Full health and Well Rested (+10% skills for 40 min)</span></div><button class="btn sm pri" data-act="homebed">Sleep</button></div>
           ${CHARGEN.mirrorRow(S)}
           <div class="item"><div class="t">Garden<span>${TOWNS.gardenReady(S) ? "Ripe: harvest ingredients" : `Growing. Ready in ${Math.ceil(((h.garden || 0) + 7200 - G.now()) / 60)} min`}</span></div><button class="btn sm" data-act="harvest" ${TOWNS.gardenReady(S) ? "" : "disabled"}>Harvest</button></div>${typeof GATHER !== "undefined" ? GATHER.gardenHTML(S) : ""}
           ${(() => { const gs = myGifts().filter((g) => g.town === l); return gs.length ? `<h3 style="margin-top:12px"> Gifts at your door (${gs.length})</h3><div class="list">${gs.map((g) => `<div class="item on"><div class="t">From ${esc(g.fromName)}<span>${[g.gold ? `${g.gold} gold` : "", g.row && D.ITEMS[g.row.item] ? VISITS.itemName(g.row) + (g.row.qty > 1 ? ` ×${g.row.qty}` : "") : "", g.note ? `“${esc(g.note)}”` : ""].filter(Boolean).join(" · ")}</span></div><button class="btn sm pri" data-act="giftopen" data-id="${esc(g.id)}">Take in</button></div>`).join("")}</div>` : ""; })()}
@@ -3887,6 +3895,8 @@
       ({ note, body } = TOURNEYUI.townHTML(S, townShop, l));
     } else if ((townShop === "ncjobs" || townShop === "nclodge") && typeof NCJOBS !== "undefined") {
       ({ note, body } = NCJOBS.townHTML(S, townShop, esc));   // new campaign: jobs, ranks and the Lodge (ncjobs.js, hidden)
+    } else if (townShop === "hmlodge" && typeof HUNTMOD !== "undefined") {
+      ({ note, body } = HUNTMOD.townHTML(S, esc));   // the hunters' lodge: bounties, pelt buyer, trophy wall (huntmod.js)
     } else if (townShop === "hunts" && typeof LEGHUNT !== "undefined") {
       ({ note, body } = LEGHUNT.townHTML(S, esc));
     } else if (townShop === "heist" && typeof HEISTS !== "undefined") {
@@ -4148,6 +4158,7 @@
     const a = b.dataset.act, L = G.loadout(S);
     if (typeof UNLOCKS !== "undefined" && S) { const lk = UNLOCKS.act(S, a) || (a === "shop" && !UNLOCKS.section(S, b.dataset.id) ? UNLOCKS.sectionFeature(b.dataset.id) : null) || (a === "tabgo" && !UNLOCKS.tab(S, b.dataset.id) ? "x" : null); if (lk) { if (lk !== "x") toast(UNLOCKS.lockedLine(lk)); return; } }   // unlocks.js: a locked feature reached by an old button or link
     if (a.startsWith("coop") && coopUI) return void coopUI.act(b);
+    if (a.startsWith("mq") && typeof MAPQOL !== "undefined") return void MAPQOL.act(b);   // [qolmod] the way, pin notes (mapqol.js)
     if (a.startsWith("mkb") && typeof MKTBOARD !== "undefined") return void MKTBOARD.act(b, { S, stalls: () => stalls, toast, persist, render: () => renderPanel(true), sound: (n) => SOUND.fx(n) });   // the market board + parcels (mktboard.js)
     if (a === "locview" && typeof LOCINTRO !== "undefined") { SOUND.fx("click"); return void LOCINTRO.view(S, locIntroCtx()); }   // Area tab: the place's picture again (never counts as arriving)
     if (/^loc(sheet|mode|leave)$/.test(a) && typeof LOCSCREEN !== "undefined") { SOUND.fx("click"); return void LOCSCREEN.act(b, { S, refresh: () => { townShop = ""; renderPanel(true); }, leave: () => { tab = "map"; bump(); renderTabs(); renderPanel(true); } }); }
@@ -4228,6 +4239,11 @@
         const r = NCJOBS.act(S, b.dataset.id, b.dataset.c); if (r.err) return toast(r.err); persist(true);
         if (r.talk && typeof DIALOGUE2 !== "undefined") { DIALOGUE2.open(S, r.talk); break; }
         renderPanel(true); if (r.title) showMessage(r.title, r.text); else if (r.text) toast(r.text); break;
+      }
+      case "hmact": {   // the hunting mod: tracks, bounties, the lodge (huntmod.js)
+        const r = HUNTMOD.act(S, b.dataset.id, b.dataset.c); if (r.err) return toast(r.err);
+        if (r.go) { travelTo(r.go.name, false, r.go.pos); HUNTMOD.mark(S); persist(true); renderPanel(true); break; }
+        if (r.gold) SOUND.fx("coin"); persist(true); renderPanel(true); if (r.text) toast(r.text); break;
       }
       case "lhact": {   // legendary hunts (leghunt.js)
         const r = LEGHUNT.act(S, b.dataset.id, b.dataset.c); if (r.err) return toast(r.err); persist(true); renderPanel(true);
@@ -4381,12 +4397,12 @@
       case "guideno": S.guideOffered = true; persist(); renderPanel(true); toast("You can open the guide any time from  or the Journal."); break;
       case "guidego": guideGo(b.dataset.id); break;
       case "pinicon": pinDraft.icon = b.dataset.id; { const v = $("#pinlabel")?.value || ""; openPinDialog(pinDraft.x, pinDraft.y); $("#pinlabel").value = v; } break;
-      case "pinsave": { const id = addPin(pinDraft.x, pinDraft.y, $("#pinlabel")?.value, pinDraft.icon); closeModal(); if (id) { selected = "__pin:" + id; renderPicked(); SOUND.fx("click"); } break; }
+      case "pinsave": { const id = addPin(pinDraft.x, pinDraft.y, $("#pinlabel")?.value, pinDraft.icon, $("#pinnote")?.value); closeModal(); if (id) { selected = "__pin:" + id; renderPicked(); SOUND.fx("click"); } break; }
       case "qmapx": { const m = typeof TREASUREX !== "undefined" && TREASUREX.mark(S, b.dataset.id); if (!m) break; closeMenu?.(); closeModal(); tab = "map"; selected = "__tmap:" + m.id; follow = false; center = [m.pos[0], m.pos[1]]; if (zoom < 2) zoom = 2.4; renderTabs(); renderPanel(true); renderPicked(); bump(); scrollTo(0, 0); break; }   // [treasure-x] the Journal's Show on map focuses the X itself
       case "xmapshow": { const h = typeof TREASUREX !== "undefined" && TREASUREX.mapHTML(S, b.dataset.id); if (h) openModal(h); break; }
       case "pindel": S.pins = (S.pins || []).filter((p) => p.id !== b.dataset.id); selected = null; renderPicked(); persist(); break;
-      case "pinshare": { const p = (S.pins || []).find((q) => q.id === b.dataset.id); if (!p || !party) break; Store.put("chat", nid(), { from: S.id, name: S.name, text: `${p.icon} ${p.label}`, ch: party.id, t: G.now(), pin: { x: p.x, y: p.y, label: p.label, icon: p.icon } }); toast("Shared with your party in the chat."); break; }
-      case "pinadd": { const d = chatDocs.find((x) => x.id === b.dataset.id); if (!d?.pin) break; const id = addPin(d.pin.x, d.pin.y, d.pin.label, d.pin.icon); if (id) { tab = "map"; renderTabs(); renderPanel(true); selected = "__pin:" + id; renderPicked(); follow = false; center = [d.pin.x, d.pin.y]; if (zoom < 2) zoom = 2.4; $("#mapwrap").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" }); } break; }
+      case "pinshare": { const p = (S.pins || []).find((q) => q.id === b.dataset.id); if (!p || !party) break; Store.put("chat", nid(), { from: S.id, name: S.name, text: `${p.icon} ${p.label}`, ch: party.id, t: G.now(), pin: { x: p.x, y: p.y, label: p.label, icon: p.icon, ...(p.note ? { note: p.note } : {}) } }); toast("Shared with your party in the chat."); break; }
+      case "pinadd": { const d = chatDocs.find((x) => x.id === b.dataset.id); if (!d?.pin) break; const id = addPin(d.pin.x, d.pin.y, d.pin.label, d.pin.icon, d.pin.note); if (id) { tab = "map"; renderTabs(); renderPanel(true); selected = "__pin:" + id; renderPicked(); follow = false; center = [d.pin.x, d.pin.y]; if (zoom < 2) zoom = 2.4; $("#mapwrap").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" }); } break; }
       case "duelstake": arenaStake = +b.dataset.id; if (typeof FASTQOL !== "undefined") FASTQOL.setMem("arenaStake", arenaStake); renderPanel(true); break;
       case "duelgo": { const c = others.find((o) => o.id === b.dataset.id); const r = ARENA.challenge(S, c && { ...c, id: c.id }, arenaStake); if (r.err) return toast(r.err); Store.put("duels", r.id, r.doc); persist(true); say(r.text); break; }
       case "duelyes": answerDuel(b.dataset.id, true); break;

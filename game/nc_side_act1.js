@@ -65,7 +65,7 @@
   });
 
   // ---------------------------------------------------------------- 2. Two Sons
-  R("nc_sqt_1", { who: who(t("Aldis", "Aldis"), t("innkeeper, the Drunken Huntsman", "karczmarz, Pijany Myśliwy")), party: true, tags: ["kind"], start: "a", nodes: {
+  R("nc_sqt_1", { who: who(t("Aldis", "Aldis"), t("innkeeper, the Drunken Huntsman", "karczmarz, Pijany Jeleń")), party: true, tags: ["kind"], start: "a", nodes: {
     a: { say: t("That thing said my boy is dancing somewhere. I'd know if he were dead. Find him.", "To coś powiedziało, że mój chłopak gdzieś tańczy. Wiedziałbym, gdyby nie żył. Znajdź go."), opts: [
       { text: t("Where would he go?", "Dokąd mógłby pójść?"), go: "b" } ] },
     b: { say: t("Travellers say there's music at Gjukar's Monument at night. Old stones, no people. And music.", "Podróżni mówią, że nocą przy Pomniku Gjukara gra muzyka. Stare kamienie, żadnych ludzi. I muzyka."), opts: [end("I'll go.", "Pójdę.", { do: [{ flag: "nc_sqt_ask" }] })] },
@@ -82,7 +82,7 @@
   NCQ.add("nc_sq_twosons", {
     name: t("Two Sons", "Dwóch synów"), giver: t("Aldis, Whiterun", "Aldis, Biała Grań"), rec: [6, 6, 7],
     stages: [
-      { title: t("The Chair Kept Warm", "Krzesło trzymane w cieple"), text: t("The innkeeper of the Drunken Huntsman wants his real son back.", "Karczmarz Pijanego Myśliwego chce odzyskać prawdziwego syna."),
+      { title: t("The Chair Kept Warm", "Krzesło trzymane w cieple"), text: t("The innkeeper of the Drunken Huntsman wants his real son back.", "Karczmarz Pijanego Jelenia chce odzyskać prawdziwego syna."),
         obj: { talk: "Whiterun", label: t("Talk to Aldis", "Porozmawiaj z Aldisem"), dlg: "nc_sqt_1", done: "nc_sqt_ask" }, reward: { gold: 20 } },
       { title: t("Music on the Wind", "Muzyka na wietrze"), text: t("Find the music at Gjukar's Monument. Something there doesn't want guests.", "Znajdź muzykę przy Pomniku Gjukara. Coś tam nie chce gości."),
         obj: { talk: "Gjukar's Monument", label: t("Follow the music", "Idź za muzyką"), fight: F(t("Masked revellers", "Zamaskowani biesiadnicy"), 150, 13, ["demon", "humanoid"], { hollow: "masked_knight" }),

@@ -264,7 +264,7 @@ const I18N_LIVING = (() => {
     ["Skooma was found in a barrel of mead in {0}.", "W {0} znaleziono skoomę w beczce miodu."],
     ["A wedding in {0}: the steward's daughter, at last.", "Wesele w {0}: córka zarządcy, nareszcie."],
     ["Wolves were heard close to the walls of {0} three nights running.", "Przez trzy noce z rzędu pod murami {0} słychać było wilki."],
-    ["The College sent a mage to {0} to look at a glowing stone.", "Kolegium wysłało do {0} maga, żeby obejrzał świecący kamień."],
+    ["The College sent a mage to {0} to look at a glowing stone.", "Akademia wysłała do {0} maga, żeby obejrzał świecący kamień."],
     ["A great storm wrecked fishing boats off {0}.", "Wielki sztorm rozbił łodzie rybackie u wybrzeży {0}."],
     ["The temple in {0} asks for donations to fix its roof.", "Świątynia w {0} prosi o datki na naprawę dachu."],
     ["Two guards in {0} were caught asleep at their post.", "W {0} przyłapano dwóch strażników śpiących na posterunku."],

@@ -331,9 +331,17 @@ const TDIST = (() => {
     const [a, b] = hours, x = ((h % 24) + 24) % 24;
     return a < b ? x >= a && x < b : x >= a || x < b;
   }
-  /* the game's own shop hours (engine.js: 08:00-20:00 for traders), inns and temples never close */
-  const SHOP_HOURS = { general: [8, 20], blacksmith: [8, 20], wizard: [8, 20], fence: [8, 20], inn: null, cook: null, temple: null };
-  const hoursOf = (id) => (isSection(id) ? BY_ID[id].hours : id in SHOP_HOURS ? SHOP_HOURS[id] : undefined);
+  /* the game's own shop hours, read from engine.js (G.shopsOpen, by the hour; 06:00-20:00 today), inns and temples never close */
+  let shopH = null;
+  function shopHours() {
+    if (shopH) return shopH;
+    const t0 = safe(() => G.now(), 0), h0 = safe(() => G.clock(t0).hour, 0), per = 3600 / (safe(() => G.GAME_SPEED, 12) || 12);
+    const open = []; for (let h = 0; h < 24; h++) open.push(safe(() => G.shopsOpen(t0 + (((h + 0.5 - h0) % 24) + 24) % 24 * per), h >= 6 && h < 20));
+    const a = open.findIndex((o, h) => o && !open[(h + 23) % 24]), b = open.findIndex((o, h) => !o && open[(h + 23) % 24]);
+    return (shopH = a >= 0 && b >= 0 ? [a, b] : [6, 20]);
+  }
+  const SHOP_HOURS = { general: "shop", blacksmith: "shop", wizard: "shop", fence: "shop", inn: null, cook: null, temple: null };
+  const hoursOf = (id) => (isSection(id) ? BY_ID[id].hours : id in SHOP_HOURS ? (SHOP_HOURS[id] === "shop" ? shopHours() : SHOP_HOURS[id]) : undefined);
   /* a short line for a place: "Open till 19:00", "Closed till 07:00", "Open day and night" ("" when it keeps no hours) */
   function openText(id, h = hourNow()) {
     const hrs = hoursOf(id);
@@ -583,7 +591,7 @@ const TDIST = (() => {
     };
   }
 
-  return { KINDS, TOWNS_D, LIST, BY_TOWN, isSection, get, of, sections, names, status, openAt, openText, isOpen, hoursText, SHOP_HOURS, offer, take, handIn, abandon, sync, journal,
+  return { KINDS, TOWNS_D, LIST, BY_TOWN, isSection, get, of, sections, names, status, openAt, openText, isOpen, hoursText, SHOP_HOURS, shopHours, offer, take, handIn, abandon, sync, journal,
     nearPlace, lead, rumour, markLead, eventOf, doEvent, townHTML, onClick, crowdAt, tavernAt, picture, TX, tx, MAX_TASKS, maxTasks };
 })();
 if (typeof module !== "undefined") module.exports = TDIST;

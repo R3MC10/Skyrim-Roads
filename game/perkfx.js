@@ -189,6 +189,12 @@ const PFX = (() => {
     [ "Archery", "clean_kill", "Clean Kill", 2, [25, 50], ["overdraw"], "Hunting game: the heart-and-lungs spot on an animal is 25/50% bigger, and a wounded animal is easier to track down. [OURS]", [["huntvital", [0.25, 0.5], {}], ["hunttrack", [0.15, 0.3], {}]]],
     [ "Archery", "wind_reader", "Wind Reader", 1, [40], ["clean_kill", "hunters_eye"], "Hunting game: the wind pushes your arrows half as much, and your aim sways 30% less. [OURS]", [["huntwind", 0.5, {}], ["huntsway", 0.3, {}]]],
     [ "Archery", "skinner", "Skinner", 1, [30], ["hunters_eye", "clean_kill"], "Skinning: one more pelt or hide from every animal you shoot, and trophies (antlers, horns, tusks) turn up twice as often. [OURS]", [["skinyield", 1, {}], ["trophy", 1, {}]]],
+    // the hunting mod: tracks, skinning, the lodge, the trophy wall (huntmod.js reads hmskin / hmyield / hmtrack / hmprice / hmbounty / hmwall / hmtrophy)
+    [ "Archery", "hm_field_dresser", "Field Dresser", 2, [20, 45], ["hunters_eye"], "Skinning: your skinning counts 15/30 points higher (more prime pelts, fewer torn ones), and at rank 2 every carcass gives one more bone, bit of fat and sinew. [OURS]", [["hmskin", [15, 30], {}], ["hmyield", [0, 1], {}]]],
+    [ "Sneak", "hm_trail_reader", "Trail Reader", 1, [25], ["stealth"], "Out in the wilds, tracks turn up twice as often and stay fresh twice as long, and pale tracks of a white beast are twice as likely. [OURS]", [["hmtrack", 1, {}]]],
+    [ "Mercantile", "hm_furrier", "Furrier", 1, [20], ["haggling"], "The hunters' lodge pays you 20% more for pelts, bones, fat and sinew, and its bounties pay 15% more. [OURS]", [["hmprice", 0.2, {}], ["hmbounty", 0.15, {}]]],
+    [ "Smithing", "qol_strapwright", "Strapwright", 1, [25], ["steel_smithing"], "The belt pouch and bandolier you wear hold half again as much, and so do the ones in your follower's backpack. [OURS]", [["pouchx", 0.5, {}]]],   // the QoL mod (pouches.js reads pouchx)
+    [ "Smithing", "hm_taxidermist", "Taxidermist", 1, [30], ["steel_smithing"], "Your trophy wall holds 2 more trophies, and each trophy's bonus is half again as strong. [OURS]", [["hmwall", 2, {}], ["hmtrophy", 0.5, {}]]],
     [ "Sneak", "stalker", "Stalker", 2, [20, 45], ["stealth"], "Hunting game: animals take 25/50% longer to notice you creeping closer. [OURS]", [["huntstalk", [0.25, 0.5], {}]]],
     [ "Alchemy", "angler", "Angler", 2, [15, 40], ["alchemist"], "Fishing: the safe band on the tension meter is 20/40% wider, and fish tire 15/30% faster. [OURS, gathering]", [["fishband", [0.2, 0.4], {}], ["fishtire", [0.15, 0.3], {}]]],
     [ "Alchemy", "line_sense", "Line Sense", 1, [30], ["angler"], "Fishing: you feel the bite. You have half again as long to hook it, and a slack line takes longer to lose the fish. [OURS, gathering]", [["fishbite", 0.5, {}], ["fishslack", 0.5, {}]]],
@@ -490,6 +496,10 @@ const PFX = (() => {
     if (typeof NCLEGEND !== "undefined" && NCLEGEND.pfx) for (const [k, v, c] of NCLEGEND.pfx(s)) if (k === key && ok(s, c, f, x)) fn(v, "legend");
     // [nc-factions] faction ranks (nc_factions.js, new campaign only)
     if (typeof NCFAC !== "undefined" && NCFAC.pfx) for (const [k, v, c] of NCFAC.pfx(s)) if (k === key && ok(s, c, f, x)) fn(v, "faction");
+    // injuries you carry (combatmod.js): a small lasting minus until treated
+    if (typeof CMOD !== "undefined" && s.cmInj && s.cmInj.length) for (const [k, v, c] of CMOD.pfx(s)) if (k === key && ok(s, c, f, x)) fn(v, "injury");
+    // the hunting mod (huntmod.js): your trophy wall and the race touches (Wood Elf skinning, Khajiit night tracking, Nords in furs)
+    if (typeof HUNTMOD !== "undefined" && HUNTMOD.pfx) for (const [k, v, c] of HUNTMOD.pfx(s)) if (k === key && ok(s, c, f, x)) fn(v, "trophy");
     // the company longhouse (longhouse.js): forge, library, trophy hall and battle plan lines
     if (typeof LONGHOUSE !== "undefined" && LONGHOUSE.pfx && s.lhId) for (const [k, v, c] of LONGHOUSE.pfx(s, f)) if (k === key && ok(s, c, f, x)) fn(v, "lh");
   }

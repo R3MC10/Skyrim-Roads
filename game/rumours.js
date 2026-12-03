@@ -218,8 +218,8 @@ const RUMOURS = (() => {
   // ====================================================================== day and night, knocking
   const hour = (t = now()) => G.clock(t).hour;
   function dayLine(h = hour()) {
-    if (h >= 5 && h < 8) return ["", "Early morning. Shutters still down, smiths lighting the forges."];
-    if (h >= 8 && h < 17) return ["", "Daytime. Shops are open and the market's busy."];
+    if (h >= 5 && h < 6) return ["", "Early morning. Shutters still down, smiths lighting the forges."];
+    if (h >= 6 && h < 17) return ["", "Daytime. Shops are open and the market's busy."];
     if (h >= 17 && h < 20) return ["", "Evening. Shops close at 20:00 and the inn's filling up."];
     return ["", "Night. Shops are shut, guards walk the walls, and the inn is the only warm light."];
   }
@@ -243,7 +243,7 @@ const RUMOURS = (() => {
     if (G.shopsOpen(t)) return { err: "The shops are open. Walk right in." };
     if (typeof TOWNS !== "undefined" && TOWNS.wanted(s)) return { err: "Nobody opens the door for a wanted criminal." };
     if ((typeof LIVING !== "undefined") && LIVING.shut(s, holdOf(town))) return { err: "Nobody in this hold opens a door to you at night. Make amends first." };
-    const h = hour(t), left = h >= 8 ? 24 - h + 8 : 8 - h;
+    const h = hour(t), left = h >= 6 ? 24 - h + 6 : 6 - h;
     st(s).knock = { town, until: t + gameH(left) };
     const b = Math.round(knockBump(s, town) * 100), sd = standing(s, holdOf(town));
     const line = sd.pts >= 50 ? `"Oh, it's you! Come in, come in."` : sd.pts < 0 ? `"You? At this hour? ...Fine. But you pay extra."` : pick([`"Who's banging at this hour? ...Oh. Fine, come in."`, `"We're closed! ...Well, since you're here."`, `A bleary eye at the shutter. "This better be worth it."`]);
@@ -338,8 +338,8 @@ const RUMOURS = (() => {
       if (shop || section === "inn" || section === "streets") out += repLine(s, hold);
       if (shop && !G.shopsOpen()) {
         out += knocked(s, town)
-          ? `<div class="rw-knock on">${closedArt()}<div><b>You knocked, and they let you in.</b><span>${Math.round(knockBump(s, town) * 100) ? `Night prices until 08:00: ${Math.round(knockBump(s, town) * 100)}% more to buy, ${Math.round(KNOCK_SELL * 100)}% less for what you sell.` : "Night Owl: no extra charge."}</span></div></div>`
-          : `<div class="rw-knock">${closedArt()}<div><b>Closed. Back in the morning (08:00).</b><span>Knock anyway? They'll grumble and charge about ${Math.round(knockBump(s, town) * 100)}% more.</span></div><button class="btn sm" data-rw="knock">Knock</button></div>`;
+          ? `<div class="rw-knock on">${closedArt()}<div><b>You knocked, and they let you in.</b><span>${Math.round(knockBump(s, town) * 100) ? `Night prices until 06:00: ${Math.round(knockBump(s, town) * 100)}% more to buy, ${Math.round(KNOCK_SELL * 100)}% less for what you sell.` : "Night Owl: no extra charge."}</span></div></div>`
+          : `<div class="rw-knock">${closedArt()}<div><b>Closed. Back in the morning (06:00).</b><span>Knock anyway? They'll grumble and charge about ${Math.round(knockBump(s, town) * 100)}% more.</span></div><button class="btn sm" data-rw="knock">Knock</button></div>`;
       }
       if (section === "inn") {
         const c = crowd(h), wait = waitLeft(s, town, "inn"), n = leads(s).length;
