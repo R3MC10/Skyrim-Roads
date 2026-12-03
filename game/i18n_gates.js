@@ -25,6 +25,8 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
   };
   for (const [k, v] of Object.entries(WORDS)) if (!(k in I18N_EXTRA.words)) I18N_EXTRA.words[k] = v;
   const tr = (x) => { const s = String(x); if (WORDS[s]) return WORDS[s]; if (I18N_EXTRA.words[s]) return I18N_EXTRA.words[s]; try { if (typeof I18N !== "undefined" && I18N.tr) { const r = I18N.tr(s); if (r != null) return r; } } catch (e) { /* keep */ } return s; };
+  /* [qatext4] "koło Białej Grani" when the place has a known case, else "koło miejsca: X" (a name that doesn't bend) */
+  const near = (x) => { try { const p = I18N.placeCase(x, "koło "); if (p && p !== x) return "koło " + p; } catch (e) { /* no cases yet */ } return "koło miejsca: " + x; };
   const TOUCH = { Masked: "w masce", Gnawed: "nadgryziony", Indebted: "zadłużony", "Kiln-scorched": "osmalony w piecu", Stilled: "zastygły", Faceless: "bez twarzy" };
   const cap = (x) => String(x).charAt(0).toUpperCase() + String(x).slice(1);
   const parts = (list) => list.split(", ").map((p) => { let m;
@@ -42,9 +44,9 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     [/^(.+), (.+) · Closed$/, (m) => `${tr(m[1])}, ${tr(m[2])} · zamknięta`],
     [/^If nobody closes it, it grows into the (.+) in (.+)\.$/, (m) => `Jeśli nikt jej nie zamknie, za ${m[2]} wyrośnie z niej ${tr(m[1])}.`],
     [/^Travel to (.+)$/, (m) => `Podróżuj do: ${tr(m[1])}`],
-    [/^\s*A demon gate has torn open near (.+), in (.+)\.$/, (m) => `Wyrwa rozdarła się koło miejsca ${tr(m[1])} (${tr(m[2])}).`],
-    [/^\s*Nobody closed it: the gate near (.+) has grown into the (.+)\.$/, (m) => `Nikt jej nie zamknął: wyrwa koło miejsca ${tr(m[1])} urosła. Teraz to ${tr(m[2])}.`],
-    [/^\s*The (.+) near (.+) has been closed\.$/, (m) => `${tr(m[1])} koło miejsca ${tr(m[2])} została zamknięta.`],
+    [/^\s*A demon gate has torn open near (.+), in (.+)\.$/, (m) => `Wyrwa rozdarła się ${near(tr(m[1]))} (${tr(m[2])}).`],
+    [/^\s*Nobody closed it: the gate near (.+) has grown into the (.+)\.$/, (m) => `Nikt jej nie zamknął: wyrwa ${near(tr(m[1]))} urosła. Teraz to ${tr(m[2])}.`],
+    [/^\s*The (.+) near (.+) has been closed\.$/, (m) => `${tr(m[1])} ${near(tr(m[2]))} została zamknięta.`],
     [/^\s*The gate weakens \(\+(\d+)\)\.$/, (m) => `Wyrwa słabnie (+${m[1]}).`],
     [/^\s*With a sound like the sky tearing, the (.+) collapses\.$/, (m) => `Z dźwiękiem jak rozdzierane niebo ${tr(m[1])} się zapada.`],
     [/^\s*\uE101 (A fortress|An outpost) is made for groups: bring friends \(2\+ players\) or a strong follower\.$/, (m) => `\uE101 ${m[1] === "A fortress" ? "Twierdza jest" : "Placówka jest"} dla drużyn: weź znajomych (2+ graczy) albo silnego towarzysza.`],
@@ -52,7 +54,7 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     [/^\s*Behind it, the gate's anchor: (.+)\.$/, (m) => `Za nim kotwica wyrwy: ${tr(m[1])}.`],
     [/^\s*The (.+) is gone and (.+) lets go of the land\. Your share: (.+)\.$/, (m) => `${tr(m[1])} zniknęła, a ${tr(m[2])} puszcza tę ziemię. Twój udział: ${parts(m[3])}.`],
     [/^\s*The (.+) collapsed before anyone could close it\. For your trouble: (.+)\.$/, (m) => `${tr(m[1])} zapadła się, zanim ktokolwiek ją zamknął. Za fatygę: ${parts(m[2])}.`],
-    [/^\s*(.+) closed the (.+) near (.+)!$/, (m) => `${m[1]} zamyka ${tr(m[2])} koło miejsca ${tr(m[3])}!`],
+    [/^\s*(.+) closed the (.+) near (.+)!$/, (m) => `${m[1]} zamyka ${tr(m[2])} ${near(tr(m[3]))}!`],
     [/^\s*Stepped through the (.+) into (.+)$/, (m) => `Przejście przez ${tr(m[1])} do krainy: ${tr(m[2])}`],
     [/^Three pillars of (glass|black stone) bar the way, each carved with a beast\.$/, (m) => `Drogę zagradzają trzy filary z ${m[1] === "glass" ? "szkła" : "czarnego kamienia"}, na każdym wyrzeźbione zwierzę.`],
     [/^Step through, fight your way across (.+) and bring down its herald\.(.*)$/, (m) => `Przejdź, przebij się przez ${tr(m[1])}, pokonaj herolda i odbierz kotwicę, która trzyma wyrwę otwartą. Każda walka wygrana w środku przez kogokolwiek osłabia wyrwę; gdy wystarczająco wielu z was to zrobi, wyrwa się zapada. Zostawiona sama sobie rośnie: po dobie w placówkę, po trzech dniach w twierdzę, z groźniejszymi heroldami i większymi nagrodami. Wokół niej ziemia się zmienia, a stworzenia na tamtejszych drogach wychodzą naznaczone Pustką.`],
