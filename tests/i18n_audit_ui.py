@@ -31,13 +31,13 @@ STRONG = set("""the and you your with from this that are have has will into unde
  better worse first last next fight foe foes attack defend shop sell buy town road travel place places open close show hide take give get
  makes make made keep keeps left right while before after until because without within around through enough nothing something anything""".split())
 def strong_en(t):
-    words = re.findall(r"[A-Za-z']+", t.lower())
+    words = re.findall(r"[^\W\d_]+'?[^\W\d_]*", t.lower())
     return sum(1 for w in words if w in STRONG and w not in PLW)
 def english(t):
     t = t.strip()
     if len(t) < 3 or not re.search(r"[A-Za-z]{2}", t): return False
     if PLCH.search(t): return STRICT and strong_en(t) >= 2   # half-translated: Polish with English bits in it
-    words = re.findall(r"[A-Za-z']+", t.lower())
+    words = re.findall(r"[^\W\d_]+'?[^\W\d_]*", t.lower())
     if any(w in PLW for w in words): return False
     return any(w in EN for w in words) or (STRICT and strong_en(t) >= 2)
 

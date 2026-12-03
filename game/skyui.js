@@ -38,7 +38,16 @@ const SKYUI = (() => {
     }
     return best;
   }
-  const labelText = (p) => p[1] + (p[2] > 1 ? ` 0/${p[2]}` : "");
+  /* [plfinal] the name is translated (and renamed) BEFORE it is wrapped: once split over lines, "Sons of / Skyrim" can't be matched */
+  const shownName = (p) => {
+    let t = p[1];
+    try {
+      if (typeof I18N !== "undefined" && I18N.lang() === "pl") t = I18N.name ? I18N.name("perk", p[0], t) : (I18N.tr(t) || t);
+      if (typeof WORLDNAMES !== "undefined" && WORLDNAMES.on && WORLDNAMES.on()) t = WORLDNAMES.rn(t);
+    } catch (e) { /* keep the name as it is */ }
+    return t;
+  };
+  const labelText = (p) => shownName(p) + (p[2] > 1 ? ` 0/${p[2]}` : "");
 
   // ---- tiers + barycenter order
   function tiers(tree, cols) {
