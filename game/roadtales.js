@@ -8,8 +8,9 @@
      dozen never come back right away, and arcs happen once. An echo that's due comes first.
    - Legendary beasts tie into the hunting mod (huntmod.js: pale tracks, white beasts and their pelts); faction
      skirmishes use the new campaign's League and Accord (nc_factions.js reputation) or the old war's two sides.
-   - Party: the leader's screen is the party's (partyplay.js). For our tales the members' taps really count: when the
-     leader taps, the option with the most votes wins (the leader's tap is a vote; a tie goes to the leader's pick).
+   - Party: the leader's screen is the party's (partyplay.js). On the road the LEADER decides (CLAUDE.md standing rule):
+     members' taps are only a hint. The old majority vote is kept behind ROAD_VOTES (off) in case the owners want it back;
+     dungeon choices are still voted by everyone (partyvote.js).
      Gold found on the road is split evenly as before (ui.js).
    Perk: Wayfarer (Speechcraft): checks 5/10% easier, travellers you helped give 15/30% more when they come back.
    Everything a player reads comes in English and Polish ([en, pl] pairs in the data, W() here). */
@@ -285,7 +286,9 @@ const ROADTALES = (() => {
     if (!best.length) return leaderKey;
     return best.includes(leaderKey) ? leaderKey : best[0];
   }
+  const ROAD_VOTES = false;   // [qa4] CLAUDE.md: "on the road the leader decides" — flip to true for majority votes on road tales
   function voted(s, party, key) {
+    if (!ROAD_VOTES) return key;
     const e = s?.trip?.event;
     if (!isOurs(e) || !party?.halt || party.leader !== s.id || party.halt.picked) return key;
     const keys = choices(e, s).map((o) => o[0]);

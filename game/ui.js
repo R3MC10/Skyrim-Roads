@@ -1669,7 +1669,7 @@
     ppUI?.onModal();
   }
   function eventAction(c) {
-    if (typeof ROADTALES !== "undefined" && party && ppUI) c = ROADTALES.voted(S, party, c);   // a road tale in a party: the votes decide (majority, tie → leader)
+    if (typeof ROADTALES !== "undefined" && party && ppUI) c = ROADTALES.voted(S, party, c);   // a road tale in a party: the leader decides (roadtales.js ROAD_VOTES switch)
     ppUI?.leaderPicked(c);   // in a party: everyone hears what the leader chose
     const evBefore = S.trip?.event, gold0 = S.gold, lvBefore = lvUI && ppUI ? LOOTVOTE.snap(S) : null;
     tbCall(() => (typeof ENC !== "undefined" ? ENC.decide(S, c) : G.eventChoice(S, c)), (r) => eventDone(c, r, evBefore, gold0, lvBefore));

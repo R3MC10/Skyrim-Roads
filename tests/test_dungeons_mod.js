@@ -229,7 +229,7 @@ const PLACES = ["Embershard Mine", "Wolfskull Cave", "Bleakcoast Cave", "Valthei
   ok(RT.voteWinner({ m1: "b", m2: "c", m3: "a" }, "L", "a", keys) === "a", "the leader's vote counts too");
   ok(RT.voteWinner({ m1: "zzz" }, "L", "a", keys) === "a", "a vote for something not on the screen doesn't count");
   const s = hero(15, "Whiterun"); s.id = "L"; s.location = null; s.trip = { status: "event", event: RT.make(s, RT.BY.felltree, null, 1e7, RT.ctx(s)) };
-  ok(RT.voted(s, { leader: "L", halt: { votes: { m1: "round", m2: "round" } } }, "climb") === "round", "on the road the party's vote decides a tale");
+  ok(RT.voted(s, { leader: "L", halt: { votes: { m1: "round", m2: "round" } } }, "climb") === "climb", "on the road the leader decides a tale (CLAUDE.md), members' taps don't outvote");
   ok(RT.voted(s, { leader: "X", halt: { votes: { m1: "round", m2: "round" } } }, "climb") === "climb", "only the leader's phone settles it");
   // a co-op run: the leader's visit rides on the run; members walk the same map
   const L = hero(20, "Wolfskull Cave"); L.dyndun = {}; L.cleared = {};
