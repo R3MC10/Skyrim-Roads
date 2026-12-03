@@ -6515,6 +6515,8 @@ body:has(#tbf) .nc2meet,body:has(#tbwatch) .nc2meet,body:has(#modal) .nc2meet,bo
   #hudlane{max-width:calc(100vw - 16px)}
   #hudlane #hudlog .toast{box-sizing:border-box;min-width:0}
 }
+/* [qa3] a greyed Hire button still answers a tap with why (towns.js hire reasons) */
+.btn[data-act=hire][aria-disabled=true]{opacity:.45;filter:saturate(.4)}
 </style>
 <script src="gameicons.js"></script>
 <script src="vrand.js"></script>

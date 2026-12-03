@@ -1,0 +1,44 @@
+/* Gameplay QA round 3 (Dec 2026): regressions for what turned up while playing acts 2-6, side and faction quests,
+   jobs, hunting, spells, gear and a 2-player party on a phone, in English and Polish.
+   node test_qa_play3.js   (W=/path/to/game/ for another copy)
+   - the Polish fight log: the timing mini-game notes ("(mistimed)", "(shaky)", "(perfect!)") come out Polish
+   - a greyed Hire button answers a tap with why, in Polish too ("Jenassa wants 500 gold.") */
+const fs = require("fs"), path = require("path"), vm = require("vm");
+const W = process.env.W || path.join(__dirname, "../game/");
+const html = fs.readFileSync(W + "index.html", "utf8");
+const files = [...html.matchAll(/<script src="([^"]+)"/g)].map((m) => m[1]).filter((f) => !/^http/.test(f));
+const c = { process: { env: {} }, console: { log() {}, warn() {}, error() {}, info() {} }, Math: Object.create(Math), Date, JSON, Float64Array, Float32Array, Uint8Array, Uint8ClampedArray, Int32Array, Uint16Array, Int16Array, Uint32Array,
+  Object, Array, Set, Map, WeakMap, WeakSet, Proxy, Reflect, Number, String, RegExp, Symbol, Promise, Error, TypeError, structuredClone, performance: { now: () => 0 },
+  setTimeout: () => 0, clearTimeout() {}, setInterval: () => 0, clearInterval() {}, requestAnimationFrame: () => 0,
+  navigator: { language: "pl-PL", languages: ["pl-PL"] }, localStorage: { getItem: (k) => (k === "rotn_prefs" ? JSON.stringify({ lang: "pl" }) : null), setItem() {}, removeItem() {} } };
+c.window = c; c.globalThis = c;
+vm.createContext(c);
+for (const f of files) {
+  if (!fs.existsSync(W + f)) continue;
+  try { vm.runInContext(fs.readFileSync(W + f, "utf8").replace(/^(const|let|class) (\w+)/gm, (m, k, n) => (k === "class" ? `var ${n} = class ${n}` : `var ${n}`)), c, { filename: f }); } catch (e) { /* screens that need a browser */ }
+}
+const { I18N, G, TOWNS } = c;
+I18N.setSex("m");
+let n = 0, fails = 0; const ok = (x, m) => { n++; if (!x) { fails++; console.error("FAIL " + m); } };
+
+// ---- the Polish fight log: timing notes
+for (const [en, pl] of [["Attack: 9 (mistimed) +flank", "Atak: 9 (nie w porę) +z flanki"], ["Power attack: 20 (mistimed)", "Potężny atak: 20 (nie w porę)"],
+  ["Healing: +20 (shaky)", "Leczenie: +20 (niepewnie)"], ["Healing: +20 (perfect!)", "Leczenie: +20 (idealnie!)"], ["Attack: 12 (perfect timing!) +flank", "Atak: 12 (idealne wyczucie!) +z flanki"]])
+  ok(I18N.tr(en) === pl, `fight log in Polish: ${en} -> ${I18N.tr(en)}`);
+
+// ---- hiring: every reason a greyed Hire button gives has Polish
+{
+  const s = G.newSave("h" + Math.random(), "Tess", "nord"); s.location = "Whiterun"; s.gold = 10; s.thaneWhiterun = true;
+  const poor = TOWNS.hire(s, "jenassa");
+  ok(/wants 500 gold/.test(poor) && !s.follower, "too poor: says the price (" + poor + ")");
+  ok(I18N.tr(poor) && !/wants/.test(I18N.tr(poor)), "price reason in Polish: " + I18N.tr(poor));
+  const got = TOWNS.hire(s, "lydia"); ok(s.follower && s.follower.id === "lydia", "the free housecarl joins (" + got + ")");
+  const again = TOWNS.hire(s, "lydia");
+  ok(/already with you/.test(again), "tapping Hire again says she's already with you (" + again + ")");
+  ok(I18N.tr(again) && !/already/.test(I18N.tr(again)), "…in Polish too: " + I18N.tr(again));
+  const ui = fs.readFileSync(W + "ui.js", "utf8"), line = ui.split("\n").find((l) => l.includes('data-act="hire"'));
+  ok(line && !/\? "disabled" : ""\}>\$\{S\.follower\?\.id === id/.test(line) && /aria-disabled/.test(line), "the Hire button stays tappable when greyed (aria-disabled), so a tap explains why");
+}
+
+console.log(fails ? `qa_play3 FAILED ${fails}/${n}` : `qa_play3 ok · ${n} checks`);
+process.exit(fails ? 1 : 0);
