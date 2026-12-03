@@ -2,7 +2,7 @@
 
 Remigiusz, 2 Dec 2026: same map, same places and creatures, only new **original** names. They show only with the new campaign on (CAMPAIGN2), from `game/worldnames.js`; ids, saves and quest keys keep the old names.
 
-Generated from `game/worldnames_data.js` by `node tests/make_names2.js` — edit the data file, not this one. 813 names.
+Generated from `game/worldnames_data.js` by `node tests/make_names2.js` — edit the data file, not this one. 849 names.
 Polish column: the nominative; the data file has every case.
 
 ## The land and the lands around it (17)
@@ -540,7 +540,7 @@ Polish column: the nominative; the data file has every case.
 | Retching Netch | Sour Skyjelly | Sour Skyjelly | Askholm's inn |
 | Retching Skyjelly | Sour Skyjelly | Sour Skyjelly | Askholm's inn |
 
-## People (303)
+## People (339)
 
 | Old (Skyrim) | Ours (EN) | Ours (PL) | Note |
 |---|---|---|---|
@@ -843,6 +843,42 @@ Polish column: the nominative; the data file has every case.
 | (Polish only) | Iron-Anvil (Polish) | Żelazne Kowadło | (Polish: Ogvald's family name) |
 | (Polish only) | Steelborn (Polish) | Stalorodny | (Polish: the old Kornhald clan) |
 | (Polish only) | Steelborn (Polish, a woman) | Stalorodna | (Polish: a woman of the Steelborns) |
+| (Polish only) | Tipsy Stag (Polish) | Pijany Jeleń | (Polish text only) |
+| (Polish only) | Tipsy Stag (Polish) | Pijany Jeleń | (Polish text only) |
+| (Polish only) | Painted Mare (Polish) | Gospoda pod Malowaną Klaczą | (Polish text only) |
+| (Polish only) | Hall of Crowns (Polish) | Sala Koron | (Polish text only) |
+| (Polish only) | Oldarch (Polish) | Stary Łuk | (Polish text only) |
+| (Polish only) | Gullwatch Keep (Polish) | Forteca Mewiej Straży | (Polish text only) |
+| (Polish only) | Westward Spire (Polish) | Zachodnia Iglica | (Polish text only) |
+| (Polish only) | Fieldstone Cave (Polish) | Jaskinia Polnego Kamienia | (Polish text only) |
+| (Polish only) | Redspill Throne (Polish) | Tron Rozlanej Krwi | (Polish text only) |
+| (Polish only) | Hive and Hook (Polish) | Ul i Haczyk | (Polish text only) |
+| (Polish only) | Wyrmforge (Polish) | Smocza Kuźnia | (Polish text only) |
+| (Polish only) | Amberdale (Polish) | Bursztynowa Dolina | (Polish text only) |
+| (Polish only) | Marrowfrost Passage (Polish) | Przejście Szpikowego Mrozu | (Polish text only) |
+| (Polish only) | Swollen Man's Grotto (Polish) | Grota Opuchlaka | (Polish text only) |
+| (Polish only) | Brightwell Tarn (Polish) | Staw Jasnej Studni | (Polish text only) |
+| (Polish only) | Thrush Hall (Polish) | Komnata Drozda | (Polish text only) |
+| (Polish only) | Hornmead Hall (Polish) | Sala Rogu | (Polish text only) |
+| (Polish only) | Drowned Fens (Polish) | Utopione Moczary | (Polish text only) |
+| (Polish only) | Frostfells (Polish) | Szronne Wzgórza | (Polish text only) |
+| (Polish only) | Frostfells (Polish) | Szronne Wzgórza | (Polish text only) |
+| (Polish only) | Gilded Dominion (Polish) | Złote Dominium | (Polish text only) |
+| (Polish only) | Endless Archive (Polish) | Bezkresne Archiwum | (Polish text only) |
+| (Polish only) | Tidewise (Polish) | Zakon Przypływów | (Polish text only) |
+| (Polish only) | Codex Unending (Polish) | Kodeks Bez Końca | (Polish text only) |
+| (Polish only) | Grinfellow (Polish) | Grinfellow | (Polish text only) |
+| (Polish only) | Dreamdust (Polish) | senny pył | (Polish text only) |
+| (Polish only) | Sundraki (Polish) | Sundrakowie | (Polish text only) |
+| (Polish only) | Aurean (Polish, neuter) | Aureańskie | (Polish text only) |
+| (Polish only) | Fort Ashmere (Polish) | Fort Popielne Jezioro | (Polish text only) |
+| (Polish only) | Coldfurrow Farm (Polish) | Farma Zimnej Bruzdy | (Polish text only) |
+| (Polish only) | Mudclaw King (Polish) | Król Błotoszczypów | (Polish text only) |
+| (Polish only) | Tuskseal (Polish) | kłofoka | (Polish text only) |
+| (Polish only) | Cracked Tankard (Polish) | Pęknięty Kufel | (Polish text only) |
+| (Polish only) | Wayfarer Stones (Polish) | Kamienie Wędrowców | (Polish text only) |
+| (Polish only) | Oathless (Polish) | Bezprzysiężny | (Polish text only) |
+| (Polish only) | Mharra (adj.) | mharrański | (Polish adjective of the Mharra) |
 | (Polish only) | Thornmoor (Polish) | Thornmoor | (Polish: Ottilie's family name) |
 | (Polish only) | Thornmoor mead (Polish) | Thornmoor | (Polish: the family's mead) |
 | (Polish only) | Long-Winter (Polish) | Długozimy | (Polish: Bergulf's family name) |
