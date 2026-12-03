@@ -9,7 +9,7 @@
    Costs nothing while idle: no animation loop; one MutationObserver on the body's direct children hides it while a
    popup (.modal, aria-modal) is open, and a resize listener keeps it on screen. */
 const BUGBTN = (() => {
-  const KEY = "rotn_bugbtn", SIZE = 40, EDGE = 6, HOLD_MS = 550, DRAG_PX = 7;
+  const KEY = "rotn_bugbtn", SIZE = 44, EDGE = 6, HOLD_MS = 550, DRAG_PX = 7;   // [fightread] 44 px tap target (was 40)
   const HAS_DOM = typeof document !== "undefined" && typeof document.createElement === "function";
   const tr = (s) => { try { return typeof I18N !== "undefined" && I18N.t ? I18N.t(s) : s; } catch (e) { return s; } };
 

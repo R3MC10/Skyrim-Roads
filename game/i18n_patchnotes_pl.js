@@ -7,11 +7,17 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
-    "b477-qaparty": ["Poprawki gry w drużynie",
+    "b478-qaparty": ["Poprawki gry w drużynie",
       "Walki drużyny: jeśli komuś padnie telefon zaraz po tym, jak przyszła jego kolej, walka nie czeka już na niego bez końca. Po krótkiej chwili ta osoba po prostu się broni, a walka toczy się dalej (przywódca nadal może wcześniej stuknąć Pomiń).",
       "Lochy drużyny: jeśli przywódca wyjdzie, a reszta idzie dalej, to, co potem znajdziecie, zostaje u tego, kto to znalazł. Wcześniej trafiało do już rozdzielonej puli łupów i przepadało.",
       "Zlecenia myśliwych: oddanie zlecenia zaraz po wzięciu nie zostawia już na ekranie karty Nowe zadanie.",
       "Po polsku: nazwiska, które były jeszcze po angielsku (Grimolf Secret-Fire, Hallgeir Ash-Hilt i około 40 innych), są teraz po polsku."],
+    "b477-fightread": ["Walki i mapa czytelniejsze na telefonach",
+      "Na telefonach drobny druk na ekranie walki jest większy: nazwy ruchów pod przyciskami, liczby życia, imiona na kartach drużyny, następny ruch wroga, kolejność tur, runda i dziennik walki.",
+      "Nazwy ruchów mogą zajmować dwie linijki, a długie polskie słowa dzielą się porządnie zamiast się urywać.",
+      "Małe przyciski w walce są na kciuk: filtry i gwiazdki w Magii i Przedmiotach, przycisk „+2 więcej” na karcie wroga i przyciski zamykania dziennika i kolejności tur.",
+      "Mapa świata: okrągłe przyciski (przybliżanie, środek, legenda, polowanie, skradanie) są większe. W drodze, gdy mapa jest niska, stają w dwóch kolumnach, zamiast uciekać poza dół.",
+      "Przyciski historii wiadomości i zgłaszania błędów też są większe, a wiadomości na mapie kończą się przed jej przyciskami."],
     "b476-qa5": ["Poprawki z rozgrywki: lochy, chaty, kariery i polski",
       "Lochy: po otwarciu kraty na skrót cały ekran przykrywała ciemna warstwa i nic nie dało się stuknąć. Naprawione.",
       "Lochy: powrót skrótem nie mówi już, że miejsce się zmieniło (to ta sama mapa, którą zostawiłeś).",
