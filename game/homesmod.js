@@ -154,8 +154,55 @@ const HOMESMOD = (() => {
   }
   const homes = (s) => [...Object.keys(s.homes || {}).filter((t) => typeof TOWNS !== "undefined" && TOWNS.HOMES[t]).map((t) => "t:" + t), ...(PH() ? PH().owned(s).map((p) => "p:" + p) : []), ...(wild(s) ? ["w"] : [])];
 
+  // ====================================================================== pacing: the mod opens step by step (owner rule, Dec 2026)
+  /* "Content should arrive gradually as the player progresses." Town houses and homesteads already open at level 8
+     (unlocks.js "housing"). On top of that, for heroes made with the guided start (FEATLOCK: s.flk):
+       starter  Bedroom + Kitchen                         with your first home
+       decor    decor spots and Comfort                   after your first room
+       work     Smithy, Alchemy lab, Enchanting room, Library   after 1 room and level 10
+       later    Trophy room, Armoury, Garden, Stable, Cellar, Guest room   after 3 rooms, or level 16
+       steward  a steward and sharing with your party     after 2 rooms
+       cabin    claiming land in the wilds                level 12, once you own a home
+     Old heroes (no s.flk) and "Show all features" see everything. Anything already built always shows.
+     Each step that opens gets one short "New: …" card (one per check, so cards never stack). */
+  const GROUP = { bedroom: "starter", kitchen: "starter", smithy: "work", alchemy: "work", enchanting: "work", library: "work",
+    trophy: "later", armoury: "later", garden: "later", stable: "later", cellar: "later", guest: "later" };
+  const roomCount = (s) => { let n = 0; const m = s && s.hmo && s.hmo.h; if (m) for (const [k, h] of Object.entries(m)) if (h && h.rooms && owns(s, k)) n += Object.keys(h.rooms).length;
+    if (PH()) for (const pid of PH().owned(s)) { const h = PH().plot(s, pid); n += (h?.wings || []).length + (h?.rooms || []).length; } return n; };
+  const lvOf = (s) => Math.max(1, +(s && s.level) || 1);
+  const STEPS = [
+    ["starter", ["Rooms for your home", "Pokoje w domu"], ["Your home can grow: start with a Bedroom or a Kitchen (Home → Rooms).", "Twój dom może rosnąć: zacznij od Sypialni albo Kuchni (Dom → Pokoje)."], (s) => homes(s).length > 0],
+    ["decor", ["Decor and Comfort", "Wystrój i Wygoda"], ["Rugs, lamps, banners and more: a cosier home makes Well Rested stronger (Home → Decor).", "Dywaniki, lampy, chorągwie i więcej: przytulniejszy dom daje mocniejsze Wypoczęcie (Dom → Wystrój)."], (s) => roomCount(s) >= 1],
+    ["work", ["Workshops at home", "Warsztaty w domu"], ["Smithy, Alchemy lab, Enchanting room and Library can now be built at home.", "W domu możesz teraz zbudować Kuźnię, Pracownię alchemiczną, Komnatę zaklinania i Bibliotekę."], (s) => roomCount(s) >= 1 && lvOf(s) >= 10],
+    ["steward", ["A steward and your party", "Rządca i drużyna"], ["Hire a steward to mind the house, or share your cabin or homestead with your party (Home → Household).", "Zatrudnij rządcę do pilnowania domu albo udostępnij chatę lub zagrodę drużynie (Dom → Domownicy)."], (s) => roomCount(s) >= 2],
+    ["later", ["More rooms", "Więcej pokoi"], ["Trophy room, Armoury, Garden, Stable, Cellar and Guest room are open now.", "Sala trofeów, Zbrojownia, Ogród, Stajnia, Piwnica i Pokój gościnny są już dostępne."], (s) => roomCount(s) >= 3 || lvOf(s) >= 16],
+    ["cabin", ["A cabin in the wilds", "Chata w dziczy"], ["Walk out to open land away from towns and claim it: build your own cabin there, step by step.", "Wyjdź na otwarty teren z dala od miast i zajmij go: zbuduj tam własną chatę, krok po kroku."], (s) => lvOf(s) >= 12 && homes(s).length > 0],
+  ];
+  const showAll = () => { try { return typeof FEATLOCK !== "undefined" && FEATLOCK.showAll && FEATLOCK.showAll(); } catch (e) { return false; } };
+  const paced = (s) => !!(s && s.flk && typeof s.flk === "object") && !showAll();
+  function isOpen(s, id) {
+    if (!paced(s)) return true;
+    const o = st(s).open || {}; if (o[id]) return true;
+    const step = STEPS.find((x) => x[0] === id); return !step || !!step[3](s);
+  }
+  /* mark what opened; one "New: …" card per call (the rest wait for the next call) -> the id announced, or null */
+  function sync(s, quiet) {
+    if (!paced(s)) return null;
+    const m = st(s); m.open = m.open || {};
+    for (const [id, name, line, when] of STEPS) {
+      if (m.open[id] || !when(s)) continue;
+      m.open[id] = 1;
+      if (!quiet) { try { if (typeof REWARDS !== "undefined" && REWARDS.push) REWARDS.push({ kind: "unlock", key: "hmo:" + id, kicker: W("New", "Nowość"), title: `${W("New", "Nowość")}: ${L(name)}`, line: L(line), text: L(line) }); } catch (e) { /* cards are optional */ } }
+      return id;
+    }
+    return null;
+  }
+  const roomOpen = (s, key, r) => hasRoom(s, key, r) || isOpen(s, GROUP[r] || "later");
+  /* homestead.js build list: hide our homestead rooms until their step opens */
+  const plotRoomOpen = (s, r) => !(r in GROUP) || isOpen(s, GROUP[r]) || (PH() && PH().owned(s).some((pid) => (PH().plot(s, pid)?.rooms || []).includes(r)));
+
   // ====================================================================== rooms
-  const roomsFor = (key) => Object.keys(ROOMS).filter((r) => (kind(key) === "p" ? true : ROOMS[r].at.includes(kind(key))));
+  const roomsFor = (key, s) => Object.keys(ROOMS).filter((r) => (kind(key) === "p" ? true : ROOMS[r].at.includes(kind(key))) && (!s || roomOpen(s, key, r)));
   function hasRoom(s, key, r) {
     if (!owns(s, key)) return false;
     if (kind(key) === "p") { const h = plotOf(s, key), m = PLOT_MAP[r]; if (!h || !m) return false; if (m === "hall") return !!h.hall; return (h.wings || []).includes(m) || (h.rooms || []).includes(m); }
@@ -195,6 +242,7 @@ const HOMESMOD = (() => {
     if (!R.at.includes(kind(key))) return W("That room doesn't fit this home.", "Ten pokój nie pasuje do tego domu.");
     if (key === "w" && !roofed(s)) return W("Finish the roof first.", "Najpierw skończ dach.");
     if (hasRoom(s, key, r)) return W("It's already built.", "Już stoi.");
+    if (!isOpen(s, GROUP[r] || "later")) return W("That room opens later in your adventure.", "Ten pokój otworzy się później w twojej przygodzie.");
     if (built(s, key).length >= slotsOf(s, key)) return F(W("All {n} room spaces are used.", "Wszystkie miejsca na pokoje ({n}) są zajęte."), { n: slotsOf(s, key) });
     return null;
   }
@@ -212,6 +260,7 @@ const HOMESMOD = (() => {
   // ====================================================================== the cabin in the wilds
   function canClaim(s) {
     if (wild(s)) return W("You already have a cabin. One is plenty to keep up.", "Masz już chatę. Jedna wystarczy na utrzymanie.");
+    if (!isOpen(s, "cabin")) return W("Wild land opens later in your adventure (level 12, once you own a home).", "Dzika ziemia otworzy się później w twojej przygodzie (poziom 12, gdy masz już dom).");
     if (onRoad(s)) return W("Stop first: you can't stake land on the move or underground.", "Najpierw się zatrzymaj: nie zajmiesz ziemi w drodze ani pod ziemią.");
     if (s.location) return W("Walk off to open land first, away from places on the map.", "Najpierw odejdź na otwarty teren, z dala od miejsc na mapie.");
     if (typeof WORLD !== "undefined" && typeof TOWNS !== "undefined") for (const [n, p] of Object.entries(WORLD.places)) if (TOWNS.isTown(n) && pxd([s.x, s.y], p) < TOWN_GAP) return W("Too close to a town. Wild land is further out.", "Za blisko miasta. Dzika ziemia jest dalej.");
@@ -265,6 +314,7 @@ const HOMESMOD = (() => {
   function decorSlots(h, room) { const d = h.decor[room] = Array.isArray(h.decor[room]) ? h.decor[room] : []; while (d.length < SLOTS_PER_ROOM) d.push(null); return d; }
   function place(s, key, room, slot, kind2) {
     const h = home(s, key); if (!h) return { err: W("You don't own a home here.", "Nie masz tu domu.") };
+    if (!isOpen(s, "decor")) return { err: W("Decor opens after your first room.", "Wystrój otworzy się po pierwszym pokoju.") };
     if (hereKey(s) !== key) return { err: W("Decorate at home.", "Urządzaj na miejscu.") };
     if (key === "w" && !roofed(s)) return { err: W("Finish the roof first.", "Najpierw skończ dach.") };
     if (!roomList(s, key).includes(room)) return { err: W("There's no such room.", "Nie ma takiego pokoju.") };
@@ -446,6 +496,7 @@ const HOMESMOD = (() => {
   const stewardFee = (s) => cheap(s, Math.round(STEWARD_FEE * (1 - Math.min(0.5, fx(s, "hsdeed")))));
   function hire(s, key, t = now()) {
     const h = home(s, key); if (!h || hereKey(s) !== key) return { err: W("Hire at home.", "Zatrudniaj na miejscu.") };
+    if (!isOpen(s, "steward")) return { err: W("Stewards open after your second room.", "Rządcy otworzą się po twoim drugim pokoju.") };
     if (kind(key) === "p") return { err: W("Your homestead's steward is on the Steward tab.", "Rządca zagrody jest w zakładce Rządca.") };
     if (key === "w" && !roofed(s)) return { err: W("A steward needs a roof. Finish the cabin first.", "Rządca potrzebuje dachu. Najpierw skończ chatę.") };
     if (h.stw) return { err: W("You already have a steward here.", "Masz już tu rządcę.") };
@@ -620,13 +671,15 @@ const HOMESMOD = (() => {
   function header(s, key, esc) {
     const c = comfort(s, key), T = tierOf(c), nx = TIERS[TIERS.indexOf(T) + 1], pct = nx ? Math.round(((c - T[0]) / (nx[0] - T[0])) * 100) : 100, h = home(s, key);
     const pile = Object.entries(h.pile || {}).filter(([, n]) => n > 0);
+    if (!isOpen(s, "decor")) return pile.length || h.fund ? `<div class="hmo-head"><p class="sub hmo-site">${esc(W("On the building site", "Na placu budowy"))}: ${[h.fund ? `${h.fund} ${esc(W("gold", "złota"))}` : "", ...pile.map(([k, n]) => `${esc(nameOf(k))} ×${n}`)].filter(Boolean).join(", ")}</p></div>` : "";
     return `<div class="hmo-head"><div class="hmo-comfort"><span>${esc(W("Comfort", "Wygoda"))}: <b>${esc(L(T[1]))}</b> · ${c}</span><div class="bondbar"><i style="width:${pct}%"></i></div>
       <span class="sub">${esc(F(W("Sleeping here: Well Rested +{p}%, {m}× as long", "Sen tutaj: Wypoczęcie +{p}%, {m}× dłużej"), { p: Math.round((restExtra(s, key).add) * 100), m: +restExtra(s, key).mult.toFixed(2) }))}${nx ? ` · ${esc(F(W("{n} more for {t}", "jeszcze {n} do: {t}"), { n: nx[0] - c, t: L(nx[1]) }))}` : ""}</span></div>
       ${h.fund || pile.length ? `<p class="sub hmo-site">${esc(W("On the building site", "Na placu budowy"))}: ${[h.fund ? `${h.fund} ${esc(W("gold", "złota"))}` : "", ...pile.map(([k, n]) => `${esc(nameOf(k))} ×${n}`)].filter(Boolean).join(", ")}</p>` : ""}</div>`;
   }
-  const VIEWS = (key) => [["rooms", W("Rooms", "Pokoje")], ["decor", W("Decor", "Wystrój")], ["store", W("Storage", "Schowki")], ["house", W("Household", "Domownicy")]].filter(([k]) => !(kind(key) === "p" && k === "rooms"));
+  const VIEWS = (key, s) => [["rooms", W("Rooms", "Pokoje")], ["decor", W("Decor", "Wystrój")], ["store", W("Storage", "Schowki")], ["house", W("Household", "Domownicy")]]
+    .filter(([k]) => !(kind(key) === "p" && k === "rooms") && (!s || k !== "decor" || isOpen(s, "decor")) && (!s || k !== "store" || built(s, key).some((r) => ["library", "kitchen", "cellar", "armoury", "trophy", "garden"].includes(r))) && (!s || k !== "house" || kind(key) === "p" || isOpen(s, "steward") || hasRoom(s, key, "guest") || hasRoom(s, key, "stable") || hasRoom(s, key, "kitchen") && key === "w"));
   function roomsHTML(s, key, esc) {
-    const have = built(s, key), all = roomsFor(key), n = slotsOf(s, key);
+    const have = built(s, key), all = roomsFor(key, s), n = slotsOf(s, key);
     let b = `<p class="sub" style="margin-top:0">${esc(F(W("Room spaces: {a}/{n}. A room stays for good, so pick the ones you'll use.", "Miejsca na pokoje: {a}/{n}. Pokój zostaje na stałe, więc wybierz te, których użyjesz."), { a: have.length, n }))}</p>`;
     for (const r of all) {
       const R = ROOMS[r], on = have.includes(r), why = on ? null : canBuild(s, key, r), cost = costOf(s, R.cost);
@@ -675,16 +728,18 @@ const HOMESMOD = (() => {
   }
   function houseHTML(s, key, esc) {
     const h = home(s, key); let b = "";
+    const stOpen = isOpen(s, "steward");
     if (kind(key) !== "p") {
       const nm = stewardName(key);
-      if (!h.stw) b += `<div class="item"><div class="t"><b>${esc(W("Steward", "Rządca"))}: ${esc(nm)}</b><span>${esc(W("Tends the garden, lets the guest room and stable while you're away, keeps the house tidy.", "Dba o ogród, wynajmuje pokój gościnny i stajnię pod twoją nieobecność, utrzymuje porządek."))}</span></div>${btn("hire", key, `${W("Hire", "Zatrudnij")} · ${stewardFee(s)}`, (s.gold || 0) >= stewardFee(s) && (key !== "w" || roofed(s)), "pri")}</div>`;
+      if (!h.stw && !stOpen) { /* opens after your second room */ }
+      else if (!h.stw) b += `<div class="item"><div class="t"><b>${esc(W("Steward", "Rządca"))}: ${esc(nm)}</b><span>${esc(W("Tends the garden, lets the guest room and stable while you're away, keeps the house tidy.", "Dba o ogród, wynajmuje pokój gościnny i stajnię pod twoją nieobecność, utrzymuje porządek."))}</span></div>${btn("hire", key, `${W("Hire", "Zatrudnij")} · ${stewardFee(s)}`, (s.gold || 0) >= stewardFee(s) && (key !== "w" || roofed(s)), "pri")}</div>`;
       else { const r = stewardReady(s, key); b += `<div class="item"><div class="t"><b>${esc(W("Steward", "Rządca"))}: ${esc(nm)}</b><span>${r.days ? esc(F(W("{d} day(s) waiting: {g} gold{l}", "Czeka {d} dni: {g} złota{l}"), { d: r.days, g: r.gold, l: r.lines.length ? ` (${r.lines.join(", ")})` : "" })) : esc(W("Nothing new yet.", "Na razie nic nowego."))} · ${esc(F(W("wage {w}/day", "pensja {w}/dzień"), { w: wage(s) }))}</span></div>${btn("collect", key, W("Collect", "Odbierz"), true, "pri")}</div>`; }
       if (hasRoom(s, key, "guest")) b += h.guest ? `<div class="item"><div class="t"><b>${esc(W("Guest room", "Pokój gościnny"))}</b><span>${esc(FOL(h.guest.id)?.[0] || "")} · ${esc(W("lives here", "mieszka tutaj"))}</span></div>${btn("callout", key, W("Take along", "Zabierz"), !s.follower, "pri")}</div>`
         : `<div class="item"><div class="t"><b>${esc(W("Guest room", "Pokój gościnny"))}</b><span>${esc(s.follower ? F(W("{n} could live here.", "{n} może tu zamieszkać."), { n: FOL(s.follower.id)?.[0] || "" }) : W("Empty. Bring a follower to settle them here.", "Pusty. Przyprowadź towarzysza, żeby tu zamieszkał."))}</span></div>${btn("movein", key, W("Move in", "Zamieszkaj"), !!s.follower, "pri")}</div>`;
       if (key === "w" && hasRoom(s, key, "kitchen")) b += `<div class="item"><div class="t"><b>${esc(W("Hearth", "Palenisko"))}</b><span>${esc(W("Light it and cook here, no firewood needed.", "Rozpal i gotuj tutaj, bez drewna na opał."))}</span></div>${btn("hearth", "w", W("Light", "Rozpal"))}</div>`;
     }
     if (hasRoom(s, key, "stable") && s.horse) b += `<div class="item"><div class="t"><b>${esc(W("Stable", "Stajnia"))}</b><span>${esc(s.horse.name)}</span></div>${btn("groom", key, W("Groom (free)", "Oporządź (za darmo)"))}</div>`;
-    if (!key.startsWith("t:")) {
+    if (!key.startsWith("t:") && (stOpen || h.shared)) {
       const who = Object.values(h.contrib).sort((a, c) => c.n - a.n);
       b += `<h3 class="hsh">${esc(W("Party", "Drużyna"))}</h3><div class="item"><div class="t"><b>${esc(h.shared ? W("Shared with your party", "Wspólny dla drużyny") : W("Yours alone", "Tylko twój"))}</b><span>${esc(W("Shared: party members here can sleep in it and chip in for the next step.", "Wspólny: członkowie drużyny na miejscu mogą tu spać i dokładać się do następnego etapu."))}</span></div>${btn("share", h.shared ? 0 : 1, h.shared ? W("Stop sharing", "Przestań dzielić") : W("Share", "Udostępnij"), true, h.shared ? "" : "pri")}</div>`
         + (who.length ? `<p class="sub">${esc(W("Built together", "Zbudowane wspólnie"))}: ${who.map((c) => `${esc(c.name)} ${c.n}`).join(" · ")}</p>` : "");
@@ -696,8 +751,10 @@ const HOMESMOD = (() => {
   /* the panel for one of your homes (key); empty when it isn't yours */
   function panel(s, key, esc = esc0) {
     if (!owns(s, key) || (key === "w" && !roofed(s))) return "";
-    if (!VIEWS(key).some(([k]) => k === view)) view = VIEWS(key)[0][0];
-    const tabs = `<div class="chips hmo-tabs">${VIEWS(key).map(([k, l]) => `<button class="chip ${view === k ? "on" : ""}" data-act="hmoact" data-id="view" data-c="${k}">${esc(l)}</button>`).join("")}</div>`;
+    sync(s);
+    const V = VIEWS(key, s); if (!V.length) return "";
+    if (!V.some(([k]) => k === view)) view = V[0][0];
+    const tabs = `<div class="chips hmo-tabs">${V.map(([k, l]) => `<button class="chip ${view === k ? "on" : ""}" data-act="hmoact" data-id="view" data-c="${k}">${esc(l)}</button>`).join("")}</div>`;
     const body = view === "rooms" ? roomsHTML(s, key, esc) : view === "decor" ? decorHTML(s, key, esc) : view === "store" ? storeHTML(s, key, esc) : houseHTML(s, key, esc);
     return `<div class="hmo">${header(s, key, esc)}${tabs}<div class="hmo-body">${body}</div></div>`;
   }
@@ -712,9 +769,11 @@ const HOMESMOD = (() => {
   }
   /* the wilds (ui.js wildsFood): your land, or a button to claim this spot */
   function wildHTML(s, esc = esc0) {
+    if (s) sync(s);
     if (!s || onRoad(s) || (s.location && typeof TOWNS !== "undefined" && TOWNS.isTown(s.location))) return "";
     const w = wild(s), guests = guestHTML(s, esc);
     if (!w) {
+      if (!isOpen(s, "cabin")) return guests;
       const e = canClaim(s);
       if (s.location) return guests;   // standing at a place on the map: the claim is for open land
       return guests + `<div class="panel hmo-claim"><h2>${esc(W("Wild land", "Dzika ziemia"))}</h2><p class="sub">${esc(W("Stake a claim here and build a cabin of your own: Foundation, Walls, Roof, then rooms. You gather stone and wood on the spot.", "Zajmij tę ziemię i zbuduj własną chatę: fundament, ściany, dach, a potem pokoje. Kamień i drewno zbierasz na miejscu."))}</p>
@@ -737,7 +796,8 @@ const HOMESMOD = (() => {
   function plotHTML(s, pid, esc = esc0) { return panel(s, "p:" + pid, esc); }
 
   /* ui.js data-act="hmoact": -> { text } | { title, text } | { err } | { send, text } | {} */
-  function act(s, id, c, t = now(), extra = {}) {
+  function act(s, id, c, t = now(), extra = {}) { const r = act0(s, id, c, t, extra); if (r && !r.err) sync(s); return r; }
+  function act0(s, id, c, t, extra) {
     const key = hereKey(s);
     const [a, b2, c2] = String(c ?? "").split(":");
     switch (id) {
@@ -787,6 +847,7 @@ const HOMESMOD = (() => {
   install();
 
   return { ROOMS, DECOR, PHASES, TIERS, GATHER, TOWN_SLOTS, WILD_SLOTS, CLAIM, STEWARD_FEE, WAGE, RENT, DAY, HOUR, REACH, PAIRS, PLOT_MAP, SLOTS_PER_ROOM, CHIP,
+    STEPS, GROUP, isOpen, sync, paced, roomCount, plotRoomOpen,
     st, home, owns, hereKey, homes, homeName, hasRoom, built, slotsOf, canBuild, build, lacking, costOf, canClaim, claim, gather, buildPhase, rename, roofed, nearCabin,
     place, clearDecor, comfort, tier, tierOf, restExtra, afterSleep, sleepCabin, put, takeOut, dress, strip, plant, harvest, bedReady, groom, moveIn, callOut, livesAt, hearth,
     station, pfx, hire, stewardReady, collect, stewardName, setShared, record, partyHomesHere, chipIn, receive, sleepOver, tasks, mount, panel, townHomeHTML, guestHTML, wildHTML, plotHTML, act,

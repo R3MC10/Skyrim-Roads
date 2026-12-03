@@ -430,7 +430,7 @@ const HOMESTEAD = (() => {
         + (wings.length < ns ? Object.keys(WINGS).filter((w) => !wings.includes(w)).map((w) => row(w, stTxt(w), !!h.hall, "Needs the main hall.")).join("") : "");
       if (XR()) { const R = XR().ROOMS, rooms = h.rooms || [];
         b += `<h3 class="hsh">Rooms</h3><p class="sub" style="margin-top:0">These don't use a wing space.</p>`
-          + Object.keys(R).map((r) => (rooms.includes(r) ? done(r, R[r]) : row(r, R[r], !XR().canBuild(s, pid, r), XR().canBuild(s, pid, r)))).join(""); }
+          + Object.keys(R).filter((r) => typeof HOMESMOD === "undefined" || HOMESMOD.plotRoomOpen(s, r)).map((r) => (rooms.includes(r) ? done(r, R[r]) : row(r, R[r], !XR().canBuild(s, pid, r), XR().canBuild(s, pid, r)))).join(""); }
       b += `<h3 class="hsh">At the plot</h3>` + stockHTML(h, esc);
     } else if (view === "gather") {
       b += Object.entries(GATHER).map(([k, g]) => { const left = cdLeft(h, k, t), tool = g[3] && !hasTool(s, g[3]);

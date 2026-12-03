@@ -221,6 +221,29 @@ const T0 = 1.8e9;
   const snug = Object.values(M.DECOR).reduce((a, d) => a + d.cost.gold, 0); ok(snug >= 500, "decorating to Snug costs " + snug + "+ gold");
 }
 
+// ---- 13. pacing: a fresh guided hero sees only the starter set; steps open one card at a time; veterans see all
+{ const cards = []; const R0 = globalThis.REWARDS; globalThis.REWARDS = { push: (r) => cards.push(r) };
+  const s = fresh(); FEATLOCK.newHero(s); s.level = 8; inTown(s, "Riften"); TOWNS.buyHome(s);
+  ok(M.paced(s), "a new hero is on the guided start");
+  M.act(s, "view", "rooms"); const html = M.panel(s, "t:Riften"); const ids = [...html.matchAll(/data-id="build" data-c="([a-z]+)"/g)].map((m) => m[1]);
+  ok(ids.length === 2 && ids.includes("bedroom") && ids.includes("kitchen"), "a fresh hero's first home offers only Bedroom and Kitchen: " + ids.join(","));
+  ok(!/data-c="decor"/.test(html) && !/hmo-comfort/.test(html), "no decor yet");
+  ok(cards.length === 1 && /Rooms/.test(cards[0].title), "one 'New: Rooms for your home' card: " + cards.map((c) => c.title).join(" | "));
+  ok(M.build(s, "t:Riften", "smithy").err && /later/.test(M.canBuild(s, "t:Riften", "smithy")), "workshops wait");
+  { const wl = wildSpot(fresh()); FEATLOCK.newHero(wl); wl.level = 20; ok(!M.wildHTML(wl).includes("hmo-claim") && /later/.test(M.canClaim(wl)), "no cabin claims before you own a home"); cards.length = 1; }
+  G.give(s, "mat_firewood", 20); G.give(s, "mat_leather", 4); G.give(s, "mat_iron", 4); s.gold = 99999;
+  M.act(s, "build", "bedroom", T0); ok(M.isOpen(s, "decor") && cards.length === 2 && /Decor/.test(cards[1].title), "the first room opens decor, with its own card");
+  ok(M.panel(s, "t:Riften").includes('data-c="decor"'), "the Decor tab shows now");
+  s.level = 16; M.act(s, "build", "kitchen", T0); const n = cards.length; M.panel(s, "t:Riften"); M.panel(s, "t:Riften"); M.panel(s, "t:Riften");
+  ok(cards.length === n + 3 && new Set(cards.map((c) => c.key)).size === cards.length, "several steps open one card per check, never twice: " + cards.map((c) => c.key).join(","));
+  ok(M.isOpen(s, "later") && M.isOpen(s, "work") && M.isOpen(s, "steward"), "later steps open by rooms and level");
+  const vet = fresh(); inTown(vet, "Riften"); TOWNS.buyHome(vet); M.act(vet, "view", "rooms"); const vh = M.panel(vet, "t:Riften");
+  ok([...vh.matchAll(/data-id="build" data-c="([a-z]+)"/g)].length >= 9 && !M.paced(vet), "an old hero sees every room");
+  const hs = fresh(); FEATLOCK.newHero(hs); hs.level = 8; inTown(hs, "Falkreath"); HOMESTEAD.buyDeed(hs, T0); hs.homestead.pinewatch.small = 1;
+  HOMESTEAD.setView("build"); const bh = HOMESTEAD.townHTML(hs, (x) => x).body; if (!bh.includes('data-c="bedroom"')) console.log(bh.slice(bh.indexOf("Rooms"), bh.indexOf("Rooms") + 600)); ok(bh.includes('data-c="bedroom"') && !bh.includes('data-c="stable"'), "homestead: Bedroom shows, Stable waits");
+  globalThis.REWARDS = R0;
+}
+
 console.log(fails ? "homes mod: " + fails + " failed, " + pass + " passed" : "homes mod ok (" + pass + " checks)");
 if (fails) process.exitCode = 1;
 `, c);

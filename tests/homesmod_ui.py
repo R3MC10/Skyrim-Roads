@@ -99,9 +99,12 @@ async def run(b, lang):
     await pg.evaluate("document.querySelector('.hmo-wild')?.scrollIntoView({block:'start'})"); await shot("cabin_start")
     check(await pg.evaluate("NPCTASKS.list(window.__dbg.save()).some(e => e.key === 'hmo:w:found')"), f"{lang}: the Journal has the foundation task")
     await pg.evaluate("window.__dbg.save().hmo.wild.stock.stone = 30")
+    await pg.evaluate("__ui.jump({ tab: 'town' })"); await pg.wait_for_timeout(700); await pg.evaluate(CLEAN)
     for ph in range(3):
         await tap(pg, ".hmo-wild [data-act=hmoact][data-id=phase]")
-    check(await pg.evaluate("HOMESMOD.roofed(window.__dbg.save())"), f"{lang}: Foundation, Walls and Roof built by tapping")
+    roofed = await pg.evaluate("HOMESMOD.roofed(window.__dbg.save())")
+    if not roofed: print("debug:", await pg.evaluate("(() => { const S = window.__dbg.save(); return [S.location, S.x, S.y, JSON.stringify(S.hmo.wild), HOMESMOD.nearCabin(S), JSON.stringify(HOMESMOD.buildPhase(S)), !!document.querySelector('.hmo-wild [data-id=phase]')]; })()"))
+    check(roofed, f"{lang}: Foundation, Walls and Roof built by tapping")
     await pg.evaluate("__ui.jump({ tab: 'town' })"); await pg.wait_for_timeout(700); await pg.evaluate(CLEAN)
     check(await pg.evaluate("!!document.querySelector('.hmo-wild .hmo .hmo-tabs')"), f"{lang}: the finished cabin has rooms, decor, storage and household")
     check(await pg.evaluate(fits), f"{lang}: the cabin fits 360 px")
@@ -118,7 +121,7 @@ async def main():
         async with async_playwright() as p:
             b = await p.chromium.launch(args=["--no-sandbox", "--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"])
             try:
-                for lang in ("en", "pl"): await run(b, lang)
+                for lang in (os.environ.get("LANGS") or "en,pl").split(","): await run(b, lang)
             finally: await b.close()
     finally:
         srv.terminate(); srv.wait()
