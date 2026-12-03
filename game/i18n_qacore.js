@@ -35,7 +35,7 @@ const I18N_QACORE = (() => {
   });
   // the title screen, its pages and the in-app updater (qa-core batch 2)
   Object.assign(I18N_EXTRA.words, {
-    "A shared journey across Skyrim": "Wspólna wędrówka przez Skyrim", "New Character": "Nowa postać", "Start over?": "Zacząć od nowa?",
+    "A shared journey across Skyrim": "Wspólna wędrówka przez Skarnvald", "New Character": "Nowa postać", "Start over?": "Zacząć od nowa?",
     "Yes, make a new character": "Tak, stwórz nową postać", "Change name": "Zmień imię", "Offline game": "Gra bez sieci",
     "Web version": "Wersja przeglądarkowa", "Saved in this browser": "Zapisane w tej przeglądarce", "App": "Aplikacja",
     "Controls": "Sterowanie", "Action bar": "Pasek akcji", "Cards / wheel": "Karty / koło", "Ideas on Travel": "Pomysły w Podróży",
