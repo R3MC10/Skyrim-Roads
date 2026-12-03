@@ -1,52 +1,76 @@
 /* mgcore.js: the shared mini-game core. [OURS] [mgcore]
-   Owner (3 Dec 2026, 22:00): "The minigames should be more unique, they shouldn't be timed, they should be mechanical to
-   perform ... These are boring and should have their uniqueness on mobile and PC." Survey: draw/trace shapes, physical
-   puzzles, aim & position, combos & stances. Every mini-game in the game is being rebuilt on this core, in four parts:
-   1 fight (mg_fight.js, the first user), 2 thief (locks, pockets), 3 craft (forge, enchanting, alchemy), 4 activities
-   (gathering, hunting, fishing, bard). Pure parts work in node (tests/test_mgcore.js); the DOM parts need a page.
+   Owner (3 Dec 2026): "The minigames should be more unique, they shouldn't be timed, they should be mechanical to
+   perform ... uniqueness on mobile and PC", then "AAA quality". Every mini-game in the game is rebuilt on this core, in
+   four parts: 1 fight (mg_fight.js, the first user), 2 thief (locks, pockets), 3 craft (forge, enchanting, alchemy),
+   4 activities (gathering, hunting, fishing, bard). It knows nothing about turns, fights or saves: input → score →
+   result. Pure parts run in node (tests/test_mgcore.js); the screen parts need a page.
 
-   HOW TO BUILD A MINI-GAME ON IT (parts 2-4: read this first)
-   A game is a plain object handed to MGCORE.define(def). No clocks: nothing in the core counts down. A game is a puzzle
-   you solve with your hands; it ends when you finish the gesture (lift the finger, press the last key, click), never
-   when a timer runs out. (Fights still have the 12 s party safety net in channel.js, far above any normal solve.)
-     def = {
-       id: "lockpick",                                  // unique; also the tip key
-       tip: "Turn the pick until the pin sits in the gap", // ONE line, shown the first few times (MGCORE.tip)
-       tipPC: "...",                                    // optional PC wording of the tip
-       setup(ctx) -> puzzle                             // pure: build the puzzle from ctx.g (what's being done), ctx.w
-                                                        //   (tolerance: 1 = normal, skill/perks/difficulty widen it), ctx.rnd
-       score(puzzle, answer, ctx) -> { score: 0..1, parts: {...} }   // pure: grade the answer (see "scoring" below)
-       sim(puzzle, skill, rnd) -> answer                // pure: what a model player of skill 0..1 answers (0.5 = average)
-       view(api, puzzle) -> void                        // DOM: draw it, wire input, call api.done(answer) once
-       viewPC(api, puzzle) -> void                      // optional: a different PC game (mouse + keys) for the same puzzle
-     }
-   Then MGCORE.play(def, host, g, o) -> Promise of a grade { score, tier, parts, ... }. The caller maps score to its own
-   result (fights: MINIGAME.grade → Perfect / Good / Miss). MGCORE.auto(def, g, o) is the Auto result (average, Good).
-   The view's api: { el, svg, root, P (svg-coord helpers), puzzle, ctx, pc (true on PC controls), reduced, big, pal,
-     done(answer), progress(0..1), pointer({down, move, up}) (multi-touch strokes in svg units), keys(fn) (key names, see
-     keyName), html(sel), setHint(text), sfx(name) }.
-   Scoring: fromError(err, tol) gives 1..0.75 inside tol (Perfect), 0.75..0.35 out to 2.6×tol (Good), less beyond. Make
-   tol scale with ctx.w; then calibrate tol so the AVERAGE model player (skill 0.5) lands near today's spread (about a
-   quarter Perfect, a fifth poor: TARGET below) with MGCORE.calibrate(def, g, n). tests/test_mgcore.js shows how.
+   ======================================================================================================== THE API
+   1. Define a game once:   MGCORE.define(def)   (returns def)
+        def = {
+          id: "lockpick",                       // unique; also the key of its tips and first-time lesson
+          tip: "One line of rules",             // shown on plays 2-3 (and on "?"); tipPC: the PC wording
+          setup(ctx) -> puzzle                  // PURE. ctx = { g, w, rnd, pc, quick, o }: g = what is being done (the
+                                                //   caller's object), w = tolerance (1 normal; skill / perks / Easy timing
+                                                //   widen it), rnd = random 0..1, pc = mouse+keys, quick = the short version
+                                                //   (see 4). puzzle.vb = [x, y, w, h] picture box (default 0 0 100 100).
+          score(puzzle, answer, ctx) -> { score 0..1, parts }   // PURE. Use fromError(err, tol × ctx.w) (see 6).
+          sim(puzzle, skill 0..1, rnd, ctx) -> answer           // PURE. A model player; 0.5 = average (balance).
+          view(api, puzzle)                     // SCREEN. Draw, wire input, call api.done(answer) exactly once.
+          viewPC(api, puzzle)                   // optional: a different PC game (mouse + keys) on the same puzzle.
+          demo(puzzle, pc) -> { strokes, taps, keys, line }     // optional: the first-time ghost-hand lesson.
+          reveal(api, puzzle, answer, r)        // optional: a last flourish when it ends.
+        }
+   2. Play it:   const run = MGCORE.play(def, host, g, o)  → a Promise of the result, plus run.cancel(why)
+        o = { label, icon, hint, cls (extra classes on the overlay), w (tolerance), pc (force mouse+keys / touch),
+              quick, rnd, onProgress(p 0..1) (how far the player got: for teammates' bars), labelOf(result) (the word
+              stamped at the end), hold (false: don't freeze the scene underneath via FIGHTHOLD),
+              signal (an AbortSignal: aborting cancels), limit (ms, OPT-IN, see 4), limitScore }
+        result = { score 0..1, tier "perfect" | "good" | "poor", parts, answer, id }
+               | { ..., auto: true }        the player pressed Auto (an average result: score 0.5, Good)
+               | { cancelled: true, score: null, tier: null }   run.cancel() / signal aborted: the overlay is gone at once
+               | { ..., timedOut: true }    only when the caller set o.limit
+        Nothing in the core counts down. A game ends when the player finishes the gesture, presses Auto, or the caller
+        cancels it. Callers map score to their own effect (fights: MINIGAME.grade → Perfect / Good / Miss).
+   3. Without a screen:   MGCORE.auto(def) (the Auto result) · MGCORE.scoreOf(def, g, answer, o) (score a known answer:
+        replays, a result a teammate sent) · MGCORE.simulate(def, g, skill, o) (a model player: AI allies, sims) ·
+        MGCORE.calibrate(def, g, n, skill, seed, w, quick) (tier shares over n plays, for tuning against TARGET).
+   4. Quick and real-time use (e.g. a game that has to fit inside a running time bar): pass o.quick = true and each game
+        gives its short version (one blow, the school's simplest rune, no feints...), same scoring scale. If the mode is
+        truly real-time the CALLER may add o.limit (ms): the overlay then closes by itself with o.limitScore (default
+        0.35). Keep the limit generous; the turn-by-turn fight never sets one. Cancel with run.cancel() or o.signal.
+   5. Party play: everything is decided on the player's own device; send only the result (score / tier). The puzzle's
+        randomness is local and never needs to match.
 
-   WHAT THE CORE GIVES YOU
-   - Geometry: dist, angOf (deg, 0 = right, 90 = down, screen style), angDiff, dir8 / DIRS (8 compass names U UR R ...),
+   ======================================================================================================== WHAT YOU GET
+   - Scoring: fromError(err, tol, goodAt = 2.6): 1..0.75 inside tol (Perfect), 0.75..0.35 out to goodAt × tol (Good),
+     then down to 0. TIERS (0.75 / 0.35), tierOf(score), blend(parts). TARGET = the old games' average spread (25%
+     Perfect, 55% Good, 20% Miss): calibrate each game so the model player at skill 0.5 lands near it.
+   - Geometry: dist, angOf (deg, 0 = right, 90 = down), angDiff, dir8 / DIRS / DIR_ANG (8 compass names U UR R ...),
      resample, pathLen, bbox, centroid, normalize.
-   - Shapes (runes, sigils, any traced figure): compare(strokes, template) → { score-ready err, coverage, ... } ($P-style
-     point clouds, order-free, plus a path check for one-stroke shapes so direction counts), recognize(strokes, list),
-     glyphOf(template) → the 8-way key path of a shape (for typing it on a PC), seqErr(typed, wanted) (edit distance).
-     Templates: { id, strokes: [[[x, y], ...], ...] } in a 0..100 box; one stroke = one-stroke shape.
-   - Gestures: swipe(points) → { ang, len, dir, straight }, ring/dial angle from a centre, ballistic arcs with wind.
-   - Keys: keyName(ev) (layout-safe: by code), DIR_KEYS (WASD, arrows, Q E Z C and the number pad as 8 directions),
-     parseSeq("W D Shift+S") and matchSeq for combos.
-   - Accessibility: reduced() (reduce motion: nothing moves on its own, sway is replaced by a fixed offset), big() (Settings
-     → Fights → Bigger targets: +25% tolerance and hit areas), PAL (Okabe-Ito colours, safe for colour blindness) and
-     every cue also has a shape (solid vs dashed, ring vs cross), never colour alone.
-   - Tips: tip(id) — one line, shown on the first 3 plays of a game, then only the short hint.
-   - Sims: rng(seed), noisy(template, sigma, rnd) (a human-ish trace), calibrate(def, g, n, skill) → tier shares,
-     TARGET (the old average spread). Use them in node tests; no DOM needed.
-   - Party fights: everything is computed on your own phone; only the result goes to the others (channel.js / tbfight.js
-     send the grade, as before). The puzzle's randomness is local and never needs to match. */
+   - Shapes (runes, sigils, any traced figure): compare(strokes, template) → { err, chamfer, path, coverage } (point to
+     line distance, size-free; one-stroke shapes also check direction), recognize(strokes, list), glyphOf(template)
+     (the shape as an 8-way key path, "|" = pen up: PC typing), seqErr(typed, wanted), pathD(template) (SVG path).
+     Templates: { id, strokes: [[[x, y], ...], ...] } in the picture's units.
+   - Gestures and aim: swipe(points) → { ang, len, dir, straight, from, to }, ballistic(), steady() / steadyStep() /
+     swayAt() (aim that settles when you hold still: steadiness as a mechanic, not a clock).
+   - Keys: keyName(ev) (by code: any layout), DIR_KEYS (WASD + Q E Z C, arrows, number pad → 8 directions), KEY_OF_DIR,
+     ARROW, parseSeq("W D Shift+S"), matchSeq(). Keys pressed during the opening flourish are buffered and replayed.
+   - Feel (api inside view): api.impact(x, y, {power, kind: fleck|spark|mote, col, ang, spread, sound, haptic}) = hit-stop
+     + bloom + gold-ink particles + a shake of the picture + sound + buzz in one call; api.fx.trail(keep) a glowing ink
+     trail (set .q 0..1: it brightens as the player gets it right); api.fx.bloom / burst / hitstop; api.press(key) lights
+     its key cap with a tock; api.ghost(demo) the lesson; api.sfx(name) (sfx-mg-* from tools/sfxgen.py: mg-ink, mg-rune,
+     mg-spark, mg-parry, mg-creak, mg-loose, mg-slash, mg-perfect, mg-tick); api.haptic(tap|tick|step|good|perfect|
+     poor|impact|clang|draw) (Settings → Fights → Vibration in mini-games); api.frame(fn(t, dt)) for animation (frozen
+     during hit-stop); api.pointer({down, move, up, hover, wheel}) multi-touch strokes in picture units (coalesced
+     events: exact lines); api.keys(fn, take); api.progress(p); api.setHint(html); api.cap(key) a key cap.
+   - Accessibility: reduced() (Settings → Accessibility → Reduce motion: no shake, no flying particles, still sway),
+     Easy timing (ACCESS.zoneEase) widens every tolerance, PAL (Okabe-Ito colours) and every cue also has a shape
+     (solid vs dashed, ring vs plate, hatched danger), never colour alone; the Auto button is always there.
+   - Tips: the first play shows the ghost-hand lesson (def.demo), plays 2-3 the one-line tip, then only the hint.
+   - Sims: rng(seed), gauss(rnd), noisy(template, sigma, rnd) (a human-ish trace), calibrate().
+   - Screen tests (navigator.webdriver only): an untouched game gives Auto after 6 s so old tests never hang (?mgwait
+     turns that off); the overlay element carries el._mg = { def, puzzle, ctx } for tests. */
 const MGCORE = (() => {
   const DOM = typeof document !== "undefined";
   const prefs = () => { try { return JSON.parse(localStorage.getItem("rotn_prefs") || "{}"); } catch (e) { return {}; } };
@@ -287,10 +311,10 @@ const MGCORE = (() => {
     });
   }
   /* play a def n times with the model player → share of each tier (and the mean score) */
-  function calibrate(def, g, n = 400, skill = 0.5, seed = 7, w = 1) {
+  function calibrate(def, g, n = 400, skill = 0.5, seed = 7, w = 1, quick = false) {
     const rnd = rng(seed), t = { perfect: 0, good: 0, poor: 0, mean: 0 };
     for (let i = 0; i < n; i++) {
-      const ctx = { g, w, rnd, pc: false };
+      const ctx = { g, w, rnd, pc: false, quick };
       const pz = def.setup(ctx), ans = def.sim(pz, skill, rnd, ctx), r = def.score(pz, ans, ctx);
       t[tierOf(r.score)]++; t.mean += r.score;
     }
@@ -476,12 +500,13 @@ const MGCORE = (() => {
     const w = (o.w || 1) * ease;
     const pc = o.pc != null ? !!o.pc : pcOn();
     const rnd = o.rnd || (typeof VRAND === "function" ? VRAND : Math.random);
-    const ctx = { g, w, rnd, pc, o };
+    const ctx = { g, w, rnd, pc, o, quick: !!o.quick };
     let pz;
     try { pz = def.setup(ctx); } catch (e) { console.error("mgcore setup", def.id, e); return Promise.resolve(auto(def)); }
     if (!DOM || !host) return Promise.resolve(auto(def));
     const still = reduced();
-    return new Promise((resolve) => {
+    let cancelFn = null;
+    const pr = new Promise((resolve) => {
       const vb = pz.vb || [0, 0, 100, 100];
       const el = document.createElement("div");
       el.className = `${o.cls || "mgc-ov"} mgc mgc-${def.id}${pc ? " mgc-pc" : " mgc-touch"}${still ? " mgc-still" : ""}${vb[2] / vb[3] > 1.4 ? " mgc-wide" : ""}`;
@@ -489,7 +514,8 @@ const MGCORE = (() => {
       const tipKey = def.id + (pc ? ":pc" : "");
       let seen = 0; try { seen = (JSON.parse(localStorage.getItem(TIP_KEY) || "{}")[tipKey]) || 0; } catch (e) { seen = 0; }
       const tipTxt = (pc && def.tipPC) || def.tip || "";
-      const showTip = tipTxt && tip(tipKey);
+      const showTip = !!tipTxt && seen > 0 && seen < TIP_SHOWS;   // the very first time the ghost lesson shows instead; then the one-line rule twice more
+      try { const all = JSON.parse(localStorage.getItem(TIP_KEY) || "{}"); all[tipKey] = Math.min(9, seen + 1); localStorage.setItem(TIP_KEY, JSON.stringify(all)); } catch (e) { /* storage blocked */ }
       el.innerHTML = `<div class="mgc-in">`
         + `<div class="mgc-top"><b class="tl">${o.icon || ""} ${esc(tr(o.label || ""))}</b></div>`
         + `<div class="mgc-stage" style="aspect-ratio:${vb[2]}/${vb[3]}"><svg class="mgc-svg" viewBox="${vb.join(" ")}" aria-hidden="true"></svg><div class="mgc-stamp" aria-live="polite"></div></div>`
@@ -499,6 +525,7 @@ const MGCORE = (() => {
         + `<div class="mgc-btns"><button type="button" class="mgc-btn mgc-help" aria-label="${esc(tr("How to play"))}" title="${esc(tr("How to play"))}">?</button><button type="button" class="mgc-btn mgc-auto" title="${esc(tr("Auto: an average result"))}">${esc(tr("Auto"))}</button></div>`
         + `</div>`;
       host.appendChild(el);
+      el._mg = { def, puzzle: pz, ctx };   // screen tests and the bug reporter read the puzzle from here
       if (typeof FIGHTHOLD !== "undefined" && o.hold !== false) try { FIGHTHOLD.hold(el); } catch (e) { /* ignore */ }
       const svg = el.querySelector("svg"), stage = el.querySelector(".mgc-stage"), offs = [], frames = [];
       const FX = fxLayer(stage, svg, vb, still);
@@ -585,7 +612,28 @@ const MGCORE = (() => {
       catch (e) { console.error("mgcore view", def.id, e); close(auto(def)); return; }
       if (def.demo && (seen === 0 || o.lesson)) try { api.ghost(def.demo(pz, pc)); } catch (e) { /* no lesson */ }   // the first time: the ghost hand shows the move
       try { el.focus({ preventScroll: true }); } catch (e) { /* ignore */ }
+      /* cancel from outside (the fight moved on, the player was knocked down, a real-time turn ended): closes at once,
+         resolves { cancelled: true, score: null, tier: null } */
+      cancelFn = (why) => { if (fin) return; fin = true; dropGhost(); cancelAnimationFrame(raf); for (const f of offs) try { f(); } catch (e) { /* ignore */ } if (typeof FIGHTHOLD !== "undefined" && o.hold !== false) try { FIGHTHOLD.drop(el); } catch (e) { /* ignore */ } el._fin = true; el.remove(); resolve({ cancelled: true, why: why || "cancel", score: null, tier: null, id: def.id }); };
+      if (o.signal) { if (o.signal.aborted) cancelFn("abort"); else o.signal.addEventListener("abort", () => cancelFn("abort"), { once: true }); }
+      /* opt-in time cap for real-time modes ONLY (o.limit ms; the turn-by-turn fight never sets it): when it runs out
+         the game closes with o.limitScore (default 0.35, the lowest Good) and timedOut: true */
+      if (o.limit > 0) { const lt = setTimeout(() => close({ score: o.limitScore ?? 0.35, tier: tierOf(o.limitScore ?? 0.35), parts: { timedOut: 1 }, timedOut: true, id: def.id }), o.limit); offs.push(() => clearTimeout(lt)); }
     });
+    pr.cancel = (why) => { if (cancelFn) cancelFn(why); };
+    return pr;
+  }
+  /* headless: score an answer without any screen (replays, a result sent by a teammate, tests) */
+  function scoreOf(def, g, answer, o = {}) {
+    const ctx = { g, w: o.w || 1, rnd: o.rnd || Math.random, pc: !!o.pc, o, quick: !!o.quick };
+    const pz = o.puzzle || def.setup(ctx), r = def.score(pz, answer, ctx), score = clamp(+r.score || 0);
+    return { score, tier: tierOf(score), parts: r.parts || {}, id: def.id };
+  }
+  /* headless: what a model player of skill 0..1 gets (AI allies, auto-resolve with skill, balance sims) */
+  function simulate(def, g, skill = 0.5, o = {}) {
+    const rnd = o.rnd || Math.random, ctx = { g, w: o.w || 1, rnd, pc: false, o, quick: !!o.quick };
+    const pz = def.setup(ctx), r = def.score(pz, def.sim(pz, skill, rnd, ctx), ctx), score = clamp(+r.score || 0);
+    return { score, tier: tierOf(score), parts: r.parts || {}, id: def.id };
   }
 
   return {
@@ -596,7 +644,7 @@ const MGCORE = (() => {
     keyName, DIR_KEYS, KEY_OF_DIR, ARROW, parseSeq, matchSeq,
     reduced, PAL, tip, tr, esc, cap, pcOn, EASE, INK, HAPTIC, haptic, hapticsOn,
     rng, gauss, noisy, calibrate,
-    define, DEFS, auto, play, pointer, keys, buzz, sfx, clamp,
+    define, DEFS, auto, play, scoreOf, simulate, pointer, keys, buzz, sfx, clamp,
   };
 })();
 if (typeof module !== "undefined") module.exports = MGCORE;

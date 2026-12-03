@@ -132,8 +132,8 @@ const MGFIGHT = (() => {
       const flip = (pl === "beast" || pl === "dragon") && rnd() < 0.5;   // beasts face either way
       const SW = { left: "right", right: "left" };
       const spots = SPOTS[pl].map(([x, y, r, side, name]) => { if (flip) { x = 100 - x; side = SW[side] || side; } return { x, y, r: r * grow, side, name, open: sneak || (side !== guard && !(arm && side === "centre")) }; });
-      const n = id === "dual" ? 2 : id === "fist" ? (pow(g) ? 3 : 2) : 1;
-      const follow = pow(g) && n === 1 && !sneak;
+      const n = ctx.quick ? 1 : id === "dual" ? 2 : id === "fist" ? (pow(g) ? 3 : 2) : 1;   // quick (real-time): one blow, no follow-through
+      const follow = pow(g) && n === 1 && !sneak && !ctx.quick;
       const want = guard ? SIDE_ANG[OPP[guard]] : null;
       const followAng = follow ? (cls === "slash" ? (want + 180) % 360 : want) : null;
       const b = BAND[cls], ext = (w - 1) * 6;
@@ -198,11 +198,11 @@ const MGFIGHT = (() => {
     };
     let guard = "";
     if (pz.guard) {
-      const gx = { left: 20, right: 80, high: 50, low: 50 }[pz.guard], gy = { left: 48, right: 48, high: 10, low: 88 }[pz.guard];
+      const gx = { left: 15, right: 85, high: 50, low: 50 }[pz.guard], gy = { left: 30, right: 30, high: 6.5, low: 97 }[pz.guard];
       const a0 = { left: 120, right: -60, high: 210, low: 30 }[pz.guard];
       guard = `<g class="mgf-guard"><path class="mgf-guard-arc" d="${arcD(50, 49, 43, a0, a0 + 120)}"/><path class="mgf-guard-hatch" d="${arcD(50, 49, 39, a0 + 8, a0 + 112)}"/><text class="mgf-guard-t" x="${gx}" y="${gy}">${esc(tr("Guard"))}</text></g>`;
       const oa = SIDE_ANG[OPP[pz.guard]];
-      if (pz.read) { const [ax, ay] = polar(50, 49, 47, oa); guard += `<g class="mgf-open">${arrowHead(ax, ay, oa, 5, "mgf-open-a")}</g>`; }   // Fighting Stance: the open side is marked
+      if (pz.read) { const [ax, ay] = polar(50, 49, 44, oa); guard += `<g class="mgf-open">${arrowHead(ax, ay, oa, 5, "mgf-open-a")}</g>`; }   // Fighting Stance: the open side is marked
     }
     return `${DEFS_SVG}<rect x="-20" y="-20" width="140" height="140" fill="url(#mgVig)"/>`
       + `<ellipse class="mgf-shadow" cx="50" cy="94" rx="26" ry="3.5"/>`
@@ -291,11 +291,11 @@ const MGFIGHT = (() => {
     setup(ctx) {
       const { g, w, rnd } = ctx, kind = g.toss ? "toss" : g.id === "crossbow" ? "crossbow" : "bow", hard = pow(g);
       const d = 0.35 + rnd() * 0.55 + (hard ? 0.1 : 0);
-      const wind = kind === "toss" ? 0 : Math.round((rnd() * 2 - 1) * (hard ? 3 : 2));   // ticks: -3..3
+      const wind = kind === "toss" ? 0 : Math.round((rnd() * 2 - 1) * (ctx.quick ? 1 : hard ? 3 : 2));   // ticks: -3..3 (quick: -1..1)
       const dropK = kind === "toss" ? 30 : kind === "crossbow" ? 24 : 18;
       const tgt = [50 + (rnd() - 0.5) * 24, 44 + (rnd() - 0.5) * 10];
       const sp = clamp(g.spFrac ?? 1);
-      const floor = kind === "toss" ? 0 : kind === "crossbow" ? 0.06 : (0.14 + 0.42 * (1 - sp)) * (g.steady ? 0.5 : 1);
+      const floor = (kind === "toss" ? 0 : kind === "crossbow" ? 0.06 : (0.14 + 0.42 * (1 - sp)) * (g.steady ? 0.5 : 1)) * (ctx.quick ? 0.5 : 1);
       return { kind, d, wind, dropK, windK: kind === "crossbow" ? 2.6 : 4, tgt, floor, w, hard, sway: kind === "toss" ? 0 : 6.5 };
     },
     drop: (pz) => pz.dropK * pz.d * pz.d,
@@ -337,7 +337,7 @@ const MGFIGHT = (() => {
       + `<g class="mgb-arrow" style="display:none"><path d="M-3 0H3"/></g>`);
     const sight = api.svg.querySelector(".mgb-sight"), str = api.svg.querySelector(".mgb-string"), arcP = api.svg.querySelector(".mgb-arcp"), bowArt = api.svg.querySelector(".mgb-bowart"), arrow = api.svg.querySelector(".mgb-arrow");
     if (toss) bowArt.style.display = "none";
-    let aim = [50, 50], drawn = false, drawT = 0, breath = false, moved = 0, startP = null, startAim = null, fired = false, creaked = false;
+    let aim = [50, 50], drawn = false, drawT = 0, drawAt = 0, breath = false, moved = 0, startP = null, startAim = null, fired = false, creaked = false;
     const st = C.steady({ start: pz.floor + 0.6, floor: pz.floor, settle: 700 });
     let sway = [0, 0];
     api.setHint(pc ? `${api.cap("LMB")} ${tr("hold to draw, let go to loose")} · ${api.cap("Shift")} ${tr("hold your breath")}` : esc(tr(toss ? "Hold, drag to aim, let go to throw" : "Hold to draw, drag the sight, let go to loose")));
@@ -352,7 +352,7 @@ const MGFIGHT = (() => {
     place();
     api.frame((t, dt) => {
       if (fired) return;
-      if (drawn) drawT += dt;
+      if (drawn) drawT = performance.now() - drawAt;   // wall time (a slow phone's frames don't stretch it)
       const hold = breath ? 0.4 : 1;
       st.floor = pz.floor * hold; st.settle = breath ? 380 : 700;
       const a = C.steadyStep(st, moved, dt); moved = 0;
@@ -363,7 +363,7 @@ const MGFIGHT = (() => {
     });
     const loose = () => {
       if (!drawn || fired) return;
-      if (drawT < 160) { drawn = false; drawT = 0; creaked = false; place(); return; }   // not drawn yet: the string just relaxes
+      if (performance.now() - drawAt < 160) { drawn = false; drawT = 0; creaked = false; place(); return; }   // not drawn yet: the string just relaxes
       fired = true;
       const ans = { aim: aim.slice(), sway: sway.slice() };
       const imp = [ans.aim[0] + ans.sway[0] + bow.drift(pz), ans.aim[1] + ans.sway[1] + bow.drop(pz)];
@@ -389,7 +389,7 @@ const MGFIGHT = (() => {
       down(p, id, ev) {
         if (fired) return;
         if (pc && ev && ev.button === 2) { breath = true; api.press("Shift", true); return; }
-        drawn = true; drawT = 0; creaked = false; startP = p; startAim = aim.slice();
+        drawn = true; drawT = 0; drawAt = performance.now(); creaked = false; startP = p; startAim = aim.slice();
         if (pc) aim = [clamp(p[0], 2, 98), clamp(p[1], 2, 98)];
         place();
       },
@@ -447,13 +447,14 @@ const MGFIGHT = (() => {
     setup(ctx) {
       const { g, w } = ctx, sp = g.spell || {};
       let words = null, tpls;
-      if (g.kind === "shout") { words = Math.max(1, Math.min(3, g.words || 1)); tpls = WORDS.slice(0, words); }
+      if (g.kind === "shout") { words = ctx.quick ? 1 : Math.max(1, Math.min(3, g.words || 1)); tpls = WORDS.slice(0, words); }
+      else if (ctx.quick) tpls = [runeFor(Object.assign({}, g, { staff: true, spell: Object.assign({}, sp, { kind: "" }) }))];   // quick (real-time): the school's simplest rune, one panel
       else if (g.dual) { const t = runeFor(g); tpls = [t, shift(t, 100, true)]; }
       else tpls = [runeFor(g)];
       const col = (sp.school === "Destruction" && ELEM_COL[sp.element]) || SCHOOL_COL[g.school || sp.school] || C.INK.gold;
       let link = null;
-      if (g.combo && !g.dual && !words) { const s0 = tpls[0].strokes[0][0]; link = [clamp(s0[0] + (s0[0] < 50 ? 18 : -18), 8, 92), clamp(s0[1] + (s0[1] < 50 ? 14 : -14), 8, 92)]; }
-      return { tpls, words, dual: !!g.dual, mirror: !!(g.dual && g.mirror), multi: tpls[0].strokes.length > 1, link, col, w, vb: g.dual ? [0, 0, 200, 100] : [0, 0, 100, 100], school: g.school || sp.school || "", glyphs: tpls.map(C.glyphOf) };
+      if (g.combo && !g.dual && !words && !ctx.quick) { const s0 = tpls[0].strokes[0][0]; link = [clamp(s0[0] + (s0[0] < 50 ? 18 : -18), 8, 92), clamp(s0[1] + (s0[1] < 50 ? 14 : -14), 8, 92)]; }
+      return { tpls, words, dual: !!g.dual && !ctx.quick, mirror: !!(g.dual && g.mirror && !ctx.quick), multi: tpls[0].strokes.length > 1, link, col, w, vb: g.dual && !ctx.quick ? [0, 0, 200, 100] : [0, 0, 100, 100], school: g.school || sp.school || "", glyphs: tpls.map(C.glyphOf) };
     },
     score(pz, ans) {
       const w = pz.w;
@@ -504,7 +505,7 @@ const MGFIGHT = (() => {
         if (pz.mirror && i === 1) s += `<g class="mgr-panel mirror"><text class="mgr-note" x="150" y="96">${esc(tr("mirrored for you"))}</text>`; else s += `<g class="mgr-panel">`;
         t.strokes.forEach((st, j) => {
           const d = "M" + st.map((p) => R1(p[0]) + " " + R1(p[1])).join(" L");
-          s += `<path class="mgr-guide" d="${d}"/><path class="mgr-fill" data-i="${i}" data-j="${j}" d="${d}" pathLength="1" style="stroke-dashoffset:1"/>`;
+          s += `<path class="mgr-guide" d="${d}"/><path class="mgr-fill" data-i="${i}" data-j="${j}" d="${d}" style="opacity:0"/>`;
           const a = st[0], b = st[Math.min(st.length - 1, 1)], ang = angOf(b[0] - a[0], b[1] - a[1]);
           s += `<circle class="mgr-start" cx="${R1(a[0])}" cy="${R1(a[1])}" r="3.2"/>` + arrowHead(a[0] + Math.cos(ang * Math.PI / 180) * 8, a[1] + Math.sin(ang * Math.PI / 180) * 8, ang, 3, "mgr-chev");
           if (t.strokes.length > 1) s += `<text class="mgr-num" x="${R1(a[0] + 4)}" y="${R1(a[1] - 4)}">${j + 1}</text>`;
@@ -516,6 +517,8 @@ const MGFIGHT = (() => {
       if (pz.words) s += `<text class="mgr-word" x="50" y="97">${esc(tr("Word"))} ${wi + 1}/${pz.words}</text>`;
       s += `<g class="mgr-typed"></g>`;
       api.draw(s);
+      // the light that fills the guide: a dash as long as the path, slid along it (real lengths: no pathLength tricks)
+      for (const el of api.svg.querySelectorAll(".mgr-fill")) { let L = 100; try { L = el.getTotalLength() || 100; } catch (e) { /* not laid out */ } el._L = L; el.style.strokeDasharray = `${L.toFixed(1)} ${(L + 1).toFixed(1)}`; el.style.strokeDashoffset = L.toFixed(1); el._u = 0; el.style.opacity = ""; }
     };
     draw();
     const hint = () => api.setHint(pc ? `${api.cap("LMB")} ${tr("draw")} · ${tr("or type")} ${["W", "A", "S", "D", "Q", "E", "Z", "C"].map((k) => api.cap(k)).join("")} ${api.cap("Space")} ${api.cap("Enter")}` : esc(tr(pz.multi ? "Trace every stroke (any order)" : pz.dual ? "Trace both runes (two thumbs work)" : "Trace the rune from the bright dot")));
@@ -531,13 +534,13 @@ const MGFIGHT = (() => {
       t.strokes.forEach((st, j) => { const r = C.resample(st, 40); r.forEach((q, k) => { const d = Math.hypot(q[0] - p[0], q[1] - p[1]); if (d < bd) { bd = d; bestJ = j; bestK = k; } }); });
       return { j: bestJ, u: bestK / 39, d: bd };
     };
-    const fillTo = (i, j, u) => { const el = api.svg.querySelector(`.mgr-fill[data-i="${i}"][data-j="${j}"]`); if (el) { const cur = 1 - (+el.style.strokeDashoffset || 0); if (u > cur && u - cur < 0.35) el.style.strokeDashoffset = (1 - u).toFixed(3); } };
+    const fillTo = (i, j, u, force) => { const el = api.svg.querySelector(`.mgr-fill[data-i="${i}"][data-j="${j}"]`); if (el && el._L) { if (force || (u > el._u && u - el._u < 0.35)) { el._u = u; el.style.strokeDashoffset = (el._L * (1 - u)).toFixed(1); } } };
     const nodes = (p) => { for (const n of api.svg.querySelectorAll(".mgr-node:not(.hit)")) { const x = +n.getAttribute("cx"), y = +n.getAttribute("cy"); if (Math.hypot(x - p[0], y - p[1]) < 5.5) { n.classList.add("hit"); api.sfx("mg-ink"); api.haptic("tick"); api.fx.burst(x, y, { n: 6, kind: "mote", speed: 25, c: pz.col, life: 420 }); } } };
     const finishPanel = (i) => {
       const box = pz.dual ? [i ? 150 : 50, 50] : [50, 50];
       api.fx.bloom(box[0], box[1], { r: 46, c: pz.col, a: 0.55 });
       api.fx.burst(box[0], box[1], { n: 24, kind: "mote", speed: 55, c: pz.col, life: 700, g: -30 });
-      for (const el of api.svg.querySelectorAll(`.mgr-fill[data-i="${i}"]`)) el.style.strokeDashoffset = "0";
+      for (const el of api.svg.querySelectorAll(`.mgr-fill[data-i="${i}"]`)) { el._u = 1; el.style.strokeDashoffset = "0"; }
       api.svg.querySelector(".mgr-panel")?.classList.add("lit");
       api.sfx("mg-rune"); api.haptic("good");
     };
@@ -627,7 +630,7 @@ const MGFIGHT = (() => {
       const fam = { blade: [270, 225, 315, 180, 0], claw: [225, 315, 200, 340], arrow: null, spell: null }[kind];
       const A0 = fam ? fam[Math.floor(rnd() * fam.length)] + (rnd() - 0.5) * 30 : rnd() * 360;
       const A = ((Math.round(A0 / 15) * 15) % 360 + 360) % 360;   // on the 15° steps Q / E turn in, so a keyboard can be exact too
-      const feint = g.clever && rnd() < 0.45 ? (A + 90 + rnd() * 180) % 360 : null;
+      const feint = g.clever && !ctx.quick && rnd() < 0.45 ? (A + 90 + rnd() * 180) % 360 : null;
       return { A, kind, feint, w, shove: !!g.shove, read: !!g.read, cone: g.read ? 0 : 14 };
     },
     score(pz, ans) {
@@ -649,14 +652,14 @@ const MGFIGHT = (() => {
   });
   const CX = 50, CY = 56, RD = 26;
   function blowLine(A, kind, cls) {
-    const o = polar(CX, CY, 47, A), i = polar(CX, CY, RD + 6, A), ang = angOf(i[0] - o[0], i[1] - o[1]);
+    const o = polar(CX, CY, 49, A), i = polar(CX, CY, RD + 3, A), ang = angOf(i[0] - o[0], i[1] - o[1]);
     const perp = ((A + 90) * Math.PI) / 180, px = Math.cos(perp), py = Math.sin(perp);
     let d;
     if (kind === "claw") d = [-4, 0, 4].map((k) => `M${R1(o[0] + px * k)} ${R1(o[1] + py * k)}L${R1(i[0] + px * k)} ${R1(i[1] + py * k)}`).join("");
     else if (kind === "spell") { const pts = []; for (let k = 0; k <= 10; k++) { const u = k / 10, w2 = Math.sin(u * Math.PI * 4) * 2.4; pts.push([o[0] + (i[0] - o[0]) * u + px * w2, o[1] + (i[1] - o[1]) * u + py * w2]); } d = "M" + pts.map((p) => R1(p[0]) + " " + R1(p[1])).join("L"); }
     else if (kind === "blade") { const m = [(o[0] + i[0]) / 2 + px * 7, (o[1] + i[1]) / 2 + py * 7]; d = `M${R1(o[0])} ${R1(o[1])}Q${R1(m[0])} ${R1(m[1])} ${R1(i[0])} ${R1(i[1])}`; }
     else d = `M${R1(o[0])} ${R1(o[1])}L${R1(i[0])} ${R1(i[1])}M${R1(o[0] + px * 2)} ${R1(o[1] + py * 2)}l${R1(-px * 4)} ${R1(-py * 4)}`;
-    return `<g class="mgp-blow ${cls}"><path class="mgp-line" d="${d}" pathLength="1"/>${arrowHead(i[0], i[1], ang, 4.5, "mgp-head")}</g>`;
+    return `<g class="mgp-blow ${cls}"><path class="mgp-line" d="${d}"/>${arrowHead(i[0], i[1], ang, 4.5, "mgp-head")}</g>`;
   }
   function parryView(api, pz, pc) {
     const cone = pz.cone ? `<path class="mgp-cone" d="M${CX} ${CY}L${polar(CX, CY, 47, pz.A - pz.cone).map(R1).join(" ")}A47 47 0 0 1 ${polar(CX, CY, 47, pz.A + pz.cone).map(R1).join(" ")}Z"/>` : "";
@@ -666,6 +669,8 @@ const MGFIGHT = (() => {
       + `<g class="mgp-me"><circle cx="${CX}" cy="${CY}" r="6"/><path d="M${CX - 3} ${CY + 1}h6M${CX} ${CY - 2}v6"/></g>`
       + `<g class="mgp-shield" transform="rotate(0 ${CX} ${CY})"><path class="mgp-sh" d="${arcD(CX, CY, RD, -32, 32)}"/><path class="mgp-sh-in" d="${arcD(CX, CY, RD - 3, -26, 26)}"/></g>`);
     const sh = api.svg.querySelector(".mgp-shield");
+    // the blow's line draws itself in (the foe winding up), then waits for you: no clock
+    if (!api.reduced) for (const ln of api.svg.querySelectorAll(".mgp-blow.real .mgp-line")) { try { const L = ln.getTotalLength(); ln.animate([{ strokeDasharray: `${L} ${L}`, strokeDashoffset: L }, { strokeDasharray: `${L} ${L}`, strokeDashoffset: 0 }], { duration: 520, easing: "cubic-bezier(.2,.8,.3,1)" }); } catch (e) { /* no WAAPI */ } }
     let ang = pz.A + 180, locked = false;
     const set = (a) => { ang = ((a % 360) + 360) % 360; sh.setAttribute("transform", `rotate(${R1(ang)} ${CX} ${CY})`); const near = angDiff(ang, pz.A) < 10; sh.classList.toggle("near", near); };
     set(ang);
