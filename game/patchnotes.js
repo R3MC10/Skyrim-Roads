@@ -10,6 +10,16 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
+    { id: "b455-qaplay2", build: 455, date: "4 Dec 2026", title: "First hours smoother, round two", items: [
+      "Krev, the first bandit chief, takes a few more hits to put down: a real fight for a fresh hero, still one you can win.",
+      "Lockpicking: let go of the lock for a moment and the pick eases off. Before, the bend stayed for good, so a new try snapped it almost at once.",
+      "Shops and stables open at 06:00, when the night ends, instead of staying shut two more hours of daylight. Knocking at night lasts till then.",
+      "After the escape, the \"New: The Area tab · Magic · Friends and party\" card waits a few seconds so you can look at the map first, instead of landing right on top of it.",
+      "On small phones the goal card's button (\"Go to Kornhald\") is on screen under the map without scrolling.",
+      "The round message-history button and the bug report button no longer sit on titles, hints or your level badge when you scroll.",
+      "The fight result button just says \"Continue\" when you're not on a road (it said \"Continue to the road\" in the cells under Helgen).",
+      "In Polish, the turn order shows foes' Polish names (Krev Obdzieracz).",
+    ] },
     { id: "b454-qatext2", build: 454, date: "3 Dec 2026", title: "Polish and phone screens, second pass", items: [
       "On narrow phones, world news, event strips, the \"Quest added\" card and townsfolk's lines wrap onto a second line instead of being cut off with \"…\". Rows of tabs that ran off the edge of the screen now break onto two rows.",
       "Nicknames that still gave away where they came from got our own: Polish ones that were translated word for word too.",

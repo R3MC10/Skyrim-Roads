@@ -7,6 +7,15 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b455-qaplay2": ["Płynniejsze pierwsze godziny, runda druga",
+      "Krev, pierwszy herszt bandytów, wytrzymuje kilka ciosów więcej: prawdziwa walka dla świeżego bohatera, ale wciąż do wygrania.",
+      "Otwieranie zamków: puść zamek na chwilę, a wytrych się prostuje. Wcześniej wygięcie zostawało na stałe, więc kolejna próba łamała go niemal od razu.",
+      "Sklepy i stajnie otwierają się o 06:00, gdy kończy się noc, a nie dwie godziny później, za dnia. Pukanie nocą działa do tej pory.",
+      "Po ucieczce karta „Nowe: zakładka Okolica · Magia · Znajomi i drużyna” czeka kilka sekund, żebyś mógł najpierw spojrzeć na mapę, zamiast spadać prosto na nią.",
+      "Na małych telefonach przycisk karty celu („Idź do: Kornhald”) jest widoczny pod mapą bez przewijania.",
+      "Okrągły przycisk historii wiadomości i przycisk zgłaszania błędów nie siadają już na tytułach, podpowiedziach ani na znaczku poziomu, gdy przewijasz.",
+      "Przycisk po walce mówi po prostu „Dalej”, kiedy nie jesteś w drodze (w lochach pod Hjelmundem mówił „Dalej do drogi”).",
+      "Kolejność tur pokazuje polskie imiona wrogów (Krev Obdzieracz)."],
     "b454-qatext2": ["Polski i ekrany telefonu, druga runda",
       "Na wąskich telefonach wieści ze świata, paski wydarzeń, karta „Nowe zadanie” i kwestie mieszkańców przechodzą do drugiej linijki, zamiast urywać się na „…”. Rzędy zakładek, które wychodziły poza ekran, łamią się teraz na dwa rzędy.",
       "Przydomki, które wciąż zdradzały, skąd pochodzą, dostały nasze własne, także polskie, przetłumaczone dawniej słowo w słowo.",
