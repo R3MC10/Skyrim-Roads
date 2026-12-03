@@ -16,6 +16,12 @@ const PATCHNOTES = (() => {
       "Act V: Morrowane's Collector gets its own scene before the fight, and there's a short moment on the sail home. The ship north now lands right where you need to be, and the long walks say where a carriage helps.",
       "Your companions have something to say at each of these moments.",
     ] },
+    { id: "b478-qaparty", build: 478, date: "4 Dec 2026", title: "Party play fixes", items: [
+      "Party fights: if someone's phone drops out right after their turn comes up, the fight no longer waits for them forever. After a short while they just guard and the fight goes on (the leader can still tap Skip sooner).",
+      "Party dungeons: if the leader walks out and the rest of you carry on, what you find after that stays with whoever found it. Before, it went into a loot pile that was already shared out and was lost.",
+      "Hunting bounties: handing one in right after taking it no longer leaves the Quest added card on screen.",
+      "Polish: family names that were still in English (Grimolf Secret-Fire, Hallgeir Ash-Hilt and about 40 more) now read in Polish.",
+    ] },
     { id: "b477-fightread", build: 477, date: "4 Dec 2026", title: "Fights and the map easier to read on phones", items: [
       "On phones the fight screen's small print is bigger: move names under the buttons, life numbers, names on the party cards, what the foe does next, the turn order, the round and the fight log.",
       "Move names can take two lines now, and long Polish words break neatly instead of being cut off.",
