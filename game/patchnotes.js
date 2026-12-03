@@ -10,6 +10,12 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
+    { id: "b455-combatmod", build: 455, date: "4 Dec 2026", title: "Combat mod: dodge rolls, smarter foes and injuries", items: [
+      "New in fights: Dodge roll (1 AP and some stamina). The next blow at you may miss you completely. Heavy armour makes it harder, Acrobatics and light armour easier. Roll before a big blow you can see coming! It works in party fights too, and everyone sees it.",
+      "Foes got smarter: wolf packs and bandits circle you and strike from the side, mages step back from your blade, archers take cover, fighters bandage their wounds, and some foes run when they're nearly beaten (hit them hard to stop them). They also go for whoever is most hurt, and a pack piles on one target. The intent chips always say what's coming and why.",
+      "Injuries: a big hit or being knocked below a quarter of your health can leave cracked ribs, a sprained wrist, a deep cut and so on. Each is a small minus until treated: sleep in a bed or at camp, drink a healing potion (cuts and burns), cast a healing spell or see a healer in town. You'll see them on your hero page and the survival sheet. Followers and horses only get knocked down, as always.",
+      "Five new perks: Tuck and Roll and Counter Roll (Acrobatics), Ready Feet (Light Armor), Thick-Skinned (Heavy Armor) and Field Dressing (Restoration).",
+    ] },
     { id: "b454-qatext2", build: 454, date: "3 Dec 2026", title: "Polish and phone screens, second pass", items: [
       "On narrow phones, world news, event strips, the \"Quest added\" card and townsfolk's lines wrap onto a second line instead of being cut off with \"…\". Rows of tabs that ran off the edge of the screen now break onto two rows.",
       "Nicknames that still gave away where they came from got our own: Polish ones that were translated word for word too.",

@@ -274,6 +274,7 @@ const TB = (() => {
       if (typeof FOEKIT !== "undefined") FOEKIT.setup(f);   // what the foe can do besides a plain blow (foekit.js)
       if (typeof BOSSFIGHT !== "undefined") BOSSFIGHT.setup(f, this);   // bosses: phases, big attacks you see coming (bossfight.js)
       if (typeof FOEFIELD !== "undefined") FOEFIELD.setup(this);   // [rows] a group stands together in a front and a back row
+      if (typeof CMOD !== "undefined") CMOD.setup(this);   // combatmod.js: dodge rolls, foes that may run, injuries
     }
     /* rough damage a round from you and your allies (a typical turn of weapon swings, or your best damage spell) */
     estimate(f) {
@@ -568,6 +569,7 @@ const TB = (() => {
       if (typeof FOEKIT !== "undefined") text += FOEKIT.defend(f, a, before);   // its raised shield, ward or dodge
       if (typeof FOEROLES !== "undefined") text += FOEROLES.answer(this, a, before);   // [rows] a bash, a shock or a stagger breaks a channelled spell
       text += rowNote;
+      if (typeof CMOD !== "undefined") text += CMOD.afterMove(this, a, myBefore);   // combatmod.js: potions and healing spells treat injuries
       if (f.bf && typeof BOSSFIGHT !== "undefined") text += BOSSFIGHT.answer(this, a, before);   // its helpers, and breaking a big attack
       const rx = typeof REACT !== "undefined" ? REACT.after(this, a, before, rxPre) : { text: "", key: null };   // Shatter, Exploit, Precision, Stagger exploit
       if (rx.key) { text += rx.text; setup = ""; f._rxPend = rx.key; }   // the combo replaces the plain opening
@@ -741,6 +743,7 @@ const TB = (() => {
       if (sameFoe && r.endWon && !f.endWon && f.ehp > 0) f.endWon = r.endWon;   // [fightsync] their spell turned or banished the foe: it's over here too (it used to stay on their screen only)
       if (typeof r.hp === "number" && typeof r.hp0 === "number") { if (r.hpMax > 0) al.maxHp = r.hpMax; al.hp = clamp((al.hp || 0) + (r.hp - r.hp0), 1, al.maxHp || Math.max(al.hp || 1, r.hp)); }
       al.tbGuard = clamp(+r.guard || 0, 0, al.s ? guardFor(al.s, kept) : Math.min(GUARD_MAX + 0.1, GUARD_AP * kept + Math.min(0.1, 0.05 * kept)));
+      if (typeof CMOD !== "undefined") CMOD.fromMate(al, r);   // combatmod.js: they rolled on their phone
       if (typeof MOUNTFIGHT !== "undefined") MOUNTFIGHT.fromMate(al, r.mt);   // they got on / off their horse on their phone
       if (r.self) {
         if (r.self.ward > 0) al.ward = Math.max(al.ward || 0, r.self.ward);
@@ -827,6 +830,7 @@ const TB = (() => {
       if (typeof REACT !== "undefined") t += REACT.foePost(this, hpB);
       const mh = G.maxHealth(f.s), cap = HIT_CAP * mh, loss2 = hpB - f.hp;
       if (loss2 > cap && hpB > cap) { f.hp = hpB - cap; t += " (you stay on your feet)"; }
+      if (typeof CMOD !== "undefined") t += CMOD.afterFoe(this, hpB, t);   // combatmod.js: a roll that came too late, and maybe an injury
       // [threeap] your kept guard stays up until your next turn (beginTurn), against every foe slot in between
       // the plan said a blow but the foe healed or drank instead (its own call in the engine): name what it really did
       if (act && /casts a healing spell|heals itself/i.test(t) && !/heal/i.test(act.name)) act = { ic: "", name: tr0("Heal self"), tgt: "", stk: "", big: false };

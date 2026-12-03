@@ -1024,6 +1024,7 @@ const G = (() => {
         return `${n} misses${back}`;
       }
       if (px && typeof PERKS2X !== "undefined") { const pr = PERKS2X.beforeHit(this); if (pr) { this.blocking = false; return pr; } }   // perks2x.js: parry, mirror image, a foe that hesitates
+      if (typeof CMOD !== "undefined" && this.cmDodge > 0) { const dg = CMOD.tryDodge(this); if (dg && dg.ok) { this.blocking = false; return `${n} attacks, but you dodge${dg.text}`; } }   // combatmod.js: your dodge roll
       const bareNow = !Object.values(this.armor).some((a) => ARMOR_SKILL[a.type]), lightNow = Object.values(this.armor).some((a) => a.type === "light");
       if ((typeof CURSE !== "undefined" && CURSE.dodge && CURSE.dodge(this)) || (P(s, "evasion") && Math.random() < 0.1) || (lightNow && P(s, "deft_movement") && Math.random() < 0.1) || (bareNow && P(s, "dodge") && Math.random() < 0.15) || (px && Math.random() < Math.min(0.3, PFX.sum(s, "dodge", this, {})))) {   // + Glancing Blows, Perfect Form, Roll, Nimble...
         if (px && PFX.has(s, "riposte", this, {})) this.riposte = true; this.blocking = false; return `${n} attacks, but you dodge`; }

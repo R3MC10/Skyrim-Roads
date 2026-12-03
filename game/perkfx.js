@@ -488,6 +488,8 @@ const PFX = (() => {
     if (typeof NCLEGEND !== "undefined" && NCLEGEND.pfx) for (const [k, v, c] of NCLEGEND.pfx(s)) if (k === key && ok(s, c, f, x)) fn(v, "legend");
     // [nc-factions] faction ranks (nc_factions.js, new campaign only)
     if (typeof NCFAC !== "undefined" && NCFAC.pfx) for (const [k, v, c] of NCFAC.pfx(s)) if (k === key && ok(s, c, f, x)) fn(v, "faction");
+    // injuries you carry (combatmod.js): a small lasting minus until treated
+    if (typeof CMOD !== "undefined" && s.cmInj && s.cmInj.length) for (const [k, v, c] of CMOD.pfx(s)) if (k === key && ok(s, c, f, x)) fn(v, "injury");
     // the company longhouse (longhouse.js): forge, library, trophy hall and battle plan lines
     if (typeof LONGHOUSE !== "undefined" && LONGHOUSE.pfx && s.lhId) for (const [k, v, c] of LONGHOUSE.pfx(s, f)) if (k === key && ok(s, c, f, x)) fn(v, "lh");
   }
