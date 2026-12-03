@@ -123,6 +123,8 @@ const HUD2 = (() => {
     const r = el.parentNode.getBoundingClientRect();
     if (r.bottom < 60 || r.top > innerHeight - 60) return false;
     el.classList.remove("hide"); el.classList.add("flash");
+    // [qa-text] translate the whole line BEFORE it is cut short: a cut line ("…has gone…") no longer matches any Polish
+    try { if (typeof I18N !== "undefined" && I18N.lang && I18N.lang() === "pl" && I18N.tr) text = I18N.tr(String(text)) ?? text; } catch (e) { /* English then */ }
     el.querySelector(".ho-t").innerHTML = `<small>New objective</small><b>${esc(short(text))}</b>`;
     flashUntil = now() + 5200; objKey = "";
     clearTimeout(flashT); flashT = setTimeout(() => { flashUntil = 0; objective(lastObj); }, 5300);
