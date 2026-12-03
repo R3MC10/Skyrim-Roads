@@ -7,6 +7,11 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b484-leaderdrop": ["Przywódca, który wypadł, przekazuje prowadzenie",
+      "Lochy drużyny: jeśli telefon przywódcy wypadnie z gry (gra zamknięta albo brak połączenia przez mniej więcej pół minuty), wyprawa już się nie kończy. Prowadzenie przejmuje następna osoba w drużynie (także w samej drużynie) i wszyscy idą dalej.",
+      "Każdy widzi, kto wypadł i kto teraz prowadzi. Otwarte głosowania, głosowanie o łupy i trwająca walka idą dalej z nowym przywódcą (wrogowie zachowują rany, które im zadaliście).",
+      "Gdy dawny przywódca wróci, jest przy wejściu do lochu jako zwykły członek i może wrócić na wyprawę. Jego część łupów na niego czeka.",
+      "Jeśli wypadnie ktoś inny, wyprawa nadal kończy się dla wszystkich, jak dotąd."],
     "b483-leaderout": ["Przywódca prowadzi do wyjścia",
       "Lochy drużyny: gdy przywódca drużyny opuszcza loch, cała drużyna wychodzi teraz razem z nim. Głosowanie o łupy odbywa się dla wszystkich jak zwykle (złoto po równo), a potem wszyscy jesteście razem na zewnątrz.",
       "Każdy widzi, kto go wyprowadził, i nikt nie zostaje na starym ekranie komnaty. Przycisk Wyjdź u przywódcy mówi teraz Wyprowadź drużynę.",
