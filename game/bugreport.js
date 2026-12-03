@@ -111,7 +111,7 @@ const BUGREPORT = (() => {
       character: S?.name ? String(S.name).slice(0, 40) : null,
       info: info(S, ctx),
       log: lines(),
-      state: stateSnapshot(S),
+      state: { ...stateSnapshot(S), diag: (() => { try { return typeof DIAG !== "undefined" ? DIAG.snapshot() : null; } catch (e) { return null; } })() },   // [blackmap2] the Diagnostics screen's data (diag.js)
       at: Date.now(),
     };
   }

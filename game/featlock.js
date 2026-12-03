@@ -13,7 +13,26 @@
    - Settings → Guidance → "Show all features" opens everything for veterans (and can be turned back off).
    API: FEATLOCK.isOpen(S, id) · FEATLOCK.on(id | "*", fn) · FEATLOCK.unlock(S, id, why) · FEATLOCK.grant(S, unlockId, why)
         FEATLOCK.sync(S) · FEATLOCK.apply(S) · FEATLOCK.FEATS · FEATLOCK.showAll() / setShowAll(on, S)
-   Menus (menus.js, the menus redesign) ask FEATLOCK.isOpen / UNLOCKS.tab; the tab bar and buttons are hidden by body classes. */
+   Menus (menus.js, the menus redesign) ask FEATLOCK.isOpen / UNLOCKS.tab; the tab bar and buttons are hidden by body classes.
+
+   ==== PACING: gate a NEW SYSTEM (Remigiusz, Dec 2026: "content should arrive gradually as the player progresses") ====
+   Every new system is gated by progress, never all at once for a new hero. The plan is in PACING.md; the gates of the
+   systems merged so far live in pacing.js. To gate yours (two calls, both safe when featlock.js isn't loaded):
+     1) once, at load:  FEATLOCK.add({ id: "my_thing", name: "Bard gigs", line: "One friendly sentence: what it is, where.",
+                          pl: { name: "Występy barda", line: "…" },          // the card in Polish
+                          when:  (s) => s.level >= 5 || FEATLOCK.act1(s) >= 3,   // opens by itself (level / story step)
+                          ready: (s) => !FEATLOCK.inIntro(s),               // optional: may it open by discovery (gate(..., {discover}))
+                          used:  (s) => !!s.myThing,                        // proof an existing hero already had it: stays open
+                          sections: ["bardhall"], acts: ["bardgo"], subs: [], sel: ["#bardBtn"] });   // optional: hidden while locked
+        A file that loads BEFORE featlock.js pushes the same object instead: (self.FEATLOCK_ADD = self.FEATLOCK_ADD || []).push({...}).
+     2) at run time:   if (typeof FEATLOCK !== "undefined" && !FEATLOCK.gate(S, "my_thing")) return "";   // hide / skip it
+                       FEATLOCK.gate(S, "my_thing", { discover: true })   // the first real use opens it (if ready) and shows its card
+     Area sections (UNLOCKS.section), button acts (UNLOCKS.act) and sub-tabs (UNLOCKS.tab) of a gated feature are refused
+     automatically; sel are hidden by a body class (fl-lock-<id>). Level-only unlocks with the big "Level N" scene use
+     UNLOCKS.add({ id, level, name, teaser, sections, acts, subs, hide, used }) instead (unlocks.js).
+   Each opening shows ONE short "New: …" card; cards wait in a queue (s.flk.q) and come one at a time, only when the
+   screen is calm (no window, no fight, no intro) and at least GAP seconds after the last one. Heroes from before a gate
+   existed open everything they already reached (when/used) quietly; old saves (no S.flk) and "Show all features" see all. */
 const FEATLOCK = (() => {
   const DOM = typeof document !== "undefined" && typeof document.createElement === "function" && typeof document.addEventListener === "function";
   const KEY = "rotn_showall";
@@ -49,6 +68,43 @@ const FEATLOCK = (() => {
   ];
   const BY = Object.fromEntries(FEATS.map((f) => [f.id, f]));
   const SUB = {}; for (const f of FEATS) for (const x of f.subs || []) SUB[x] = f.id;
+  const SECTION = {}, ACT = {};   // paced features (add): Area sections and button acts they own
+
+  // ------------------------------------------------------------ pacing: register a gate (see the top of this file)
+  /* the new campaign's act 1 (nc_act1.js): the stage you're on (0-13), 99 when done, -1 before it starts */
+  const act1 = (s) => { const v = s && s.quests && s.quests.nc_act1; return !v ? -1 : v.done ? 99 : +v.stage || 0; };
+  function add(def) {
+    if (!def || typeof def.id !== "string" || BY[def.id]) return false;
+    const f = { sel: [], subs: [], sections: [], acts: [], ...def, q: true, when: typeof def.when === "function" ? def.when : () => false };
+    FEATS.push(f); BY[f.id] = f;
+    for (const x of f.subs) SUB[x] = f.id;
+    for (const x of f.sections) SECTION[x] = f.id;
+    for (const x of f.acts) ACT[x] = f.id;
+    if (styled && DOM) { const st = document.getElementById("featlock-css"); if (st) st.textContent = css(); }
+    return true;
+  }
+  /* may this paced feature show for this hero? opt.discover: the first real use opens it now (when ready) */
+  function gate(s, id, opt) {
+    if (!s || isOpen(s, id)) return true;
+    const f = BY[id];
+    if (!(opt && opt.discover) || !s.flk) return false;
+    let ok = true; try { ok = typeof f.ready === "function" ? !!f.ready(s) : true; } catch { ok = false; }
+    return ok ? (unlock(s, id), true) : false;
+  }
+  const paced = () => FEATS.filter((f) => f.q);
+  /* heroes made before a gate existed: open (quietly, no card) everything they already reached */
+  const PACE_V = 1;
+  function migrate(s) {
+    if (!s || !s.flk || typeof s.flk !== "object" || (s.flk.pv || 0) >= PACE_V) return false;
+    const o = store(s); s.flk.seen = s.flk.seen || {};
+    for (const f of paced()) {
+      if (o[f.id] != null) continue;
+      let ok = false; try { ok = !!f.when(s) || (typeof f.used === "function" && !!f.used(s)); } catch { ok = false; }
+      if (ok) { o[f.id] = 0; s.flk.seen[f.id] = 1; }
+    }
+    s.flk.pv = PACE_V;
+    return true;
+  }
 
   // ------------------------------------------------------------ show all (veterans)
   let showAllMem = null;
@@ -82,12 +138,14 @@ const FEATLOCK = (() => {
   function newHero(s) {
     if (!s || typeof s !== "object") return s;
     const base = {}; for (const n of MAGIC_SKILLS) base[n] = skillXp(s, n);
-    s.flk = { v: 1, o: {}, base, seen: {} };
+    let disc = 0; try { disc = new Set(s.discovered || []).size; } catch { disc = 0; }
+    s.flk = { v: 1, pv: PACE_V, o: {}, base, disc, seen: {} };
     return s;
   }
   /* open by play: returns the features that opened now */
   function sync(s, quiet) {
     if (!gated(s)) return [];
+    migrate(s);
     const o = store(s), fresh = [];
     for (const f of FEATS) {
       if (o[f.id] != null) continue;
@@ -124,6 +182,8 @@ const FEATLOCK = (() => {
   let glowSel = [];
   function announce(s, id, name, line, sel, why) {
     for (const [k, fn] of subs.slice()) if (k === "*" || k === id) { try { fn({ s, id, name, why }); } catch { /* a listener never breaks play */ } }
+    // one card at a time (the queue below); the first-hour features opening during the escape still wait for the one batch card
+    if (BY[id] && s.flk && (BY[id].q || !quietNow(s))) { enqueue(s, id, why); return; }
     if (!DOM) return;
     if (s.flk && quietNow(s)) {   // [introfix] the escape (and its map reveal) is on: keep the card for later, one calm row after the reveal
       s.flk.held = Array.isArray(s.flk.held) ? s.flk.held : [];
@@ -136,6 +196,57 @@ const FEATLOCK = (() => {
     } catch { /* cards are optional */ }
     glow(sel);
   }
+  // ------------------------------------------------------------ pacing: the card queue (one at a time, when the screen is calm)
+  const GAP = 8;   // seconds between two "New:" cards at least
+  function enqueue(s, id, why) {
+    const fl = s.flk; fl.seen = fl.seen || {}; fl.q = Array.isArray(fl.q) ? fl.q : [];
+    if (fl.seen[id] || fl.q.some((x) => x.id === id)) return false;
+    fl.q.push(why ? { id, why } : { id });
+    pump(s);
+    return true;
+  }
+  /* pure: the next card to show now, or null. calm: nothing else on screen. t in seconds. */
+  function nextCard(s, t, calm) {
+    const fl = s && s.flk; if (!fl || !Array.isArray(fl.q) || !fl.q.length || !calm) return null;
+    if (t - (fl.lc || 0) < GAP) return null;
+    fl.seen = fl.seen || {};
+    while (fl.q.length) {
+      const x = fl.q.shift();
+      if (fl.seen[x.id] || !BY[x.id]) continue;
+      fl.seen[x.id] = 1; fl.lc = t;
+      return { ...x, name: BY[x.id].name, line: BY[x.id].line, sel: BY[x.id].sel || [] };
+    }
+    return null;
+  }
+  const plOn = () => { try { return typeof I18N !== "undefined" && I18N.lang && I18N.lang() === "pl"; } catch { return false; } };
+  /* the words on a paced feature's card, in the player's language */
+  const tr = (x) => { try { return plOn() && typeof I18N !== "undefined" && I18N.tr ? (I18N.tr(x) ?? x) : x; } catch { return x; } };
+  function cardText(id, why) {
+    const f = BY[id]; if (!f) return null;
+    const pl = plOn() && f.pl, line = pl ? f.pl.line : tr(f.line || "");
+    const k = tr("New");
+    return { kicker: plOn() && k === "New" ? "Nowość" : k, title: pl ? f.pl.name : tr(f.name), line: (why ? tr(why) + " " : "") + line };
+  }
+  let pumpT = 0, calmN = 0;
+  const fightOn = () => { try { return typeof NOTIFY !== "undefined" && NOTIFY.screen ? !!NOTIFY.screen().fight : false; } catch { return false; } };
+  const calmNow = (s) => !quietNow(s) && !(s.flk && Array.isArray(s.flk.held) && s.flk.held.length) && !busy() && !fightOn() && !(DOM && [...document.querySelectorAll("#lvlpick, #dun, .cg-over, #title, .pvote")].some((e) => e.offsetParent !== null || e.getClientRects().length > 0));
+  function pump(s) {
+    if (!DOM || pumpT || typeof setInterval !== "function") return;
+    calmN = 0;
+    pumpT = setInterval(() => {
+      const fl = s && s.flk;
+      if (!fl || !Array.isArray(fl.q) || !fl.q.length || !gated(s)) { clearInterval(pumpT); pumpT = 0; return; }
+      calmN = calmNow(s) ? calmN + 1 : 0;
+      if (calmN < CALM_TICKS) return;
+      const c = nextCard(s, Date.now() / 1000, true);
+      if (!c) return;
+      calmN = 0;
+      const tx = cardText(c.id, c.why);
+      try { if (typeof REWARDS !== "undefined" && REWARDS.push) REWARDS.push({ kind: "unlock", key: "fl:" + c.id, kicker: tx.kicker, title: tx.title, line: tx.line, sel: c.sel }); } catch { /* cards are optional */ }
+      glow(c.sel);
+      try { if (typeof window !== "undefined" && window.__ui && window.__ui.save) setTimeout(() => window.__ui.save(), 50); } catch { /* the next autosave keeps it */ }
+    }, 700);
+  }
   /* [introfix] no "New:" cards while the escape runs or the world map is being revealed */
   const quietNow = (s) => {
     try { if (typeof INTRO !== "undefined" && ((INTRO.active && INTRO.active(s)) || (INTRO.revealing && INTRO.revealing()))) return true; } catch { /* no intro */ }
@@ -146,6 +257,7 @@ const FEATLOCK = (() => {
   function release(s) {
     if (!s || !s.flk || !Array.isArray(s.flk.held) || !s.flk.held.length || quietNow(s)) return false;
     const held = s.flk.held.slice(); delete s.flk.held;
+    s.flk.lc = Date.now() / 1000;   // [pacing] the paced cards wait their turn after this one
     held.sort((a, b) => (ORDER.indexOf(a.id) + 99) % 99 - (ORDER.indexOf(b.id) + 99) % 99);
     if (held.length > 1 && DOM) {   // [firsthour] several things opened during the escape: ONE calm card listing them, not a pile of cards
       s.flk.seen = s.flk.seen || {};
@@ -195,10 +307,12 @@ const FEATLOCK = (() => {
 @media (prefers-reduced-motion:reduce){.fl-new{animation:none;box-shadow:0 0 0 2px rgba(255,214,120,.9)}}
 body.reduce-motion .fl-new{animation:none;box-shadow:0 0 0 2px rgba(255,214,120,.9)}`;
   }
+  let cur = null;   // the hero on screen (for code that has no S at hand: shop filters)
   function apply(s) {
+    if (s) cur = s;
     if (!DOM || !document.body) return;
     if (!styled) { styled = true; const st = document.createElement("style"); st.id = "featlock-css"; st.textContent = css(); document.head.appendChild(st); }
-    if (s) { sync(s); if (s.flk && s.flk.held && s.flk.held.length) waitCalm(s); }
+    if (s) { sync(s); if (s.flk && s.flk.held && s.flk.held.length) waitCalm(s); if (s.flk && Array.isArray(s.flk.q) && s.flk.q.length) pump(s); }
     for (const f of FEATS) document.body.classList.toggle("fl-lock-" + f.id, !!s && !isOpen(s, f.id));
     if (glowSel.length) for (const q of glowSel) for (const el of document.querySelectorAll(q)) el.classList.add("fl-new");
   }
@@ -213,6 +327,13 @@ body.reduce-motion .fl-new{animation:none;box-shadow:0 0 0 2px rgba(255,214,120,
     UNLOCKS.tab = (S, sub) => tab0(S, sub) && subOpen(S, sub);
     UNLOCKS.applyBody = (S) => { const r = apply0(S); try { apply(S); } catch (e) { console.warn("featlock", e); } return r; };
     UNLOCKS.newHero = (S) => { const r = new0(S); newHero(S); return r; };
+    // paced features (add): their Area sections, buttons and sub-tabs are refused while locked, like the level unlocks
+    const sec0 = UNLOCKS.section, secs0 = UNLOCKS.sections, act0 = UNLOCKS.act, sf0 = UNLOCKS.sectionFeature, ll0 = UNLOCKS.lockedLine;
+    UNLOCKS.section = (S, sec) => sec0(S, sec) && (!SECTION[sec] || isOpen(S, SECTION[sec]));
+    UNLOCKS.sections = (S, list) => secs0(S, list).filter((x) => !SECTION[x] || isOpen(S, SECTION[x]));
+    UNLOCKS.act = (S, a) => act0(S, a) || (ACT[a] && !isOpen(S, ACT[a]) ? "fl:" + ACT[a] : null);
+    UNLOCKS.sectionFeature = (sec) => sf0(sec) || (SECTION[sec] ? "fl:" + SECTION[sec] : null);
+    UNLOCKS.lockedLine = (id) => (typeof id === "string" && id.startsWith("fl:") ? (plOn() ? "Jeszcze nie teraz: to otworzy się, gdy pójdziesz dalej." : "Not yet: this opens as you go further.") : ll0(id));
   }
   if (typeof ONBOARD !== "undefined" && ONBOARD.settingsHTML) {
     const s0 = ONBOARD.settingsHTML;
@@ -225,6 +346,10 @@ body.reduce-motion .fl-new{animation:none;box-shadow:0 0 0 2px rgba(255,214,120,
     setShowAll(b.dataset.v === "true", S);
   }, true);
 
-  return { FEATS, isOpen, subOpen, newHero, sync, unlock, grant, on, apply, css, showAll, setShowAll, settingsRow, inIntro, release };
+  // files that loaded before this one queued their gates
+  try { const pend = typeof self !== "undefined" && self.FEATLOCK_ADD; if (Array.isArray(pend)) { for (const d of pend) add(d); pend.length = 0; pend.push = (d) => add(d); } } catch { /* none */ }
+
+  return { FEATS, isOpen, subOpen, newHero, sync, unlock, grant, on, apply, css, showAll, setShowAll, settingsRow, inIntro, release,
+    add, gate, migrate, nextCard, cardText, enqueue, gated, act1, hero: () => cur, GAP, PACE_V, get(id) { return BY[id] || null; } };
 })();
 if (typeof module !== "undefined") module.exports = FEATLOCK;

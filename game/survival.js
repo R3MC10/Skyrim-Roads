@@ -17,6 +17,8 @@ const SURV = (() => {
   const DAY = 2 * 3600;              // one in-game day in real seconds
   const STEP_CAP = 10;               // real minutes one update may count at most
   const NEAR = 12;                   // map pixels: "at the same camp"
+  /* [pacing] a new hero starts with warmth and food only; drink, rest and camping open as they go (pacing.js, PACING.md) */
+  const on = (s, k) => typeof FEATLOCK === "undefined" || !FEATLOCK.gate || FEATLOCK.gate(s, "surv_" + k);
 
   // ---------------------------------------------------------------- items: water, travel food, tents
   const ITEMS = {
@@ -169,8 +171,8 @@ const SURV = (() => {
     const hot = heat(s, t) * race(s, "heat");
     const cold = (s.coldV || 0) >= 40 ? 1.3 : 1;
     let food = 0.28 * act * keep * cold * race(s, "food");
-    let drink = 0.4 * act * keep * race(s, "drink") * (1 + 1.5 * hot + 0.5 * hot * warmth(s));
-    let rest = 0.2 * (town ? 0.5 : act) * keep * race(s, "rest") * (travelling(s) && typeof G !== "undefined" && G.isNight(t) ? 1.2 : 1);
+    let drink = !on(s, "drink") ? 0 : 0.4 * act * keep * race(s, "drink") * (1 + 1.5 * hot + 0.5 * hot * warmth(s));
+    let rest = !on(s, "rest") ? 0 : 0.2 * (town ? 0.5 : act) * keep * race(s, "rest") * (travelling(s) && typeof G !== "undefined" && G.isNight(t) ? 1.2 : 1);
     try { if (G.overweight && G.overweight(s)) rest *= 1.3; } catch { /* fine */ }
     // wet: rain and snow soak you outdoors; fires, towns and the sun dry you
     let wet = 0;
@@ -220,7 +222,7 @@ const SURV = (() => {
   const coldTier = (c) => (c >= 90 ? 3 : c >= 70 ? 2 : c >= 40 ? 1 : 0);
   function effects(s, t = nowS()) {
     const v = st(s, t), out = [];
-    for (const k of ["food", "drink", "rest"]) { const [, name, fx] = TIER[k][tierOf(k, v[k])]; if (name && fx.length) out.push({ name, fx }); }
+    for (const k of ["food", "drink", "rest"]) { if (k !== "food" && !on(s, k)) continue; const [, name, fx] = TIER[k][tierOf(k, v[k])]; if (name && fx.length) out.push({ name, fx }); }
     if ((s.coldV || 0) >= 90) out.push({ name: "Numb with cold", fx: [["max:health", -10]] });
     return out;
   }
@@ -438,6 +440,7 @@ const SURV = (() => {
     const v = st(s, t); v.told = v.told || {};
     const lines = { food: "You're getting hungry. Eat something (tap the meters).", drink: "You're thirsty. Drink some water (tap the meters).", rest: "You're tired. Sleep at an inn, at home or at a camp." };
     for (const k of ["drink", "food", "rest"]) {
+      if (k !== "food" && !on(s, k)) continue;
       const low = v[k] < 40;
       if (low && !v.told[k] && !(t - (v.tw || 0) < 45 * 60)) { v.told[k] = 1; v.tw = t; return lines[k]; }   // at most one heads-up every 45 minutes
       if (!low && v[k] >= 50) v.told[k] = 0;
@@ -457,17 +460,17 @@ const SURV = (() => {
     const cell = (label, val, word) => `<span class="svc ${cls(val)}"><b>${lbl(label)}</b><i><u style="width:${Math.round(val)}%"></u></i><em>${word}</em></span>`;
     const wt = wetTier(v.wet);
     const chips = `${wt >= 2 ? `<span class="svchip wet">${WORD.wet[wt]}</span>` : ""}${hot ? `<span class="svchip hot">Hot</span>` : ""}`;
-    return `<button class="svhud" data-act="survinfo" title="Survival">${cell("Warmth", warm, WORD.cold[coldTier(cold)])}${cell("Food", v.food, WORD.food[tierOf("food", v.food)])}${cell("Drink", v.drink, WORD.drink[tierOf("drink", v.drink)])}${cell("Rest", v.rest, WORD.rest[tierOf("rest", v.rest)])}${chips}</button>`;
+    return `<button class="svhud" data-act="survinfo" title="Survival">${cell("Warmth", warm, WORD.cold[coldTier(cold)])}${cell("Food", v.food, WORD.food[tierOf("food", v.food)])}${on(s, "drink") ? cell("Drink", v.drink, WORD.drink[tierOf("drink", v.drink)]) : ""}${on(s, "rest") ? cell("Rest", v.rest, WORD.rest[tierOf("rest", v.rest)]) : ""}${chips}</button>`;
   }
   const btn = (k, label, dis = false) => `<button class="btn sm ${dis ? "" : "pri"}" data-act="surv" data-k="${k}" ${dis ? "disabled" : ""}>${label}</button>`;
   /* buttons that make sense where you stand */
   function actionsHTML(s, t = nowS()) {
     const v = st(s, t), out = [];
     if (bestFood(s)) out.push(btn("eat", "Eat something"));
-    if (bestDrink(s)) out.push(btn("drink", "Drink"));
-    if (waterHere(s) && !travelling(s)) { out.push(btn("sip", inTown(s) ? "Drink at the well" : "Drink from the water")); if (countOf(s, "water_skin_empty")) out.push(btn("fill", "Fill waterskins")); }
+    if (bestDrink(s) && on(s, "drink")) out.push(btn("drink", "Drink"));
+    if (waterHere(s) && !travelling(s) && on(s, "drink")) { out.push(btn("sip", inTown(s) ? "Drink at the well" : "Drink from the water")); if (countOf(s, "water_skin_empty")) out.push(btn("fill", "Fill waterskins")); }
     if (atInn(s)) out.push(btn("meal", `Hot meal (${mealPrice(s)} gold)`, (s.gold || 0) < mealPrice(s)));
-    if (outdoors(s) && !travelling(s)) {
+    if (outdoors(s) && !travelling(s) && on(s, "camp")) {
       if (!ownFire(s, t) && (countOf(s, "mat_firewood") || s.follower)) out.push(btn("fire", "Light a fire"));
       if (countOf(s, "sv_tent")) out.push(tentHere(s) ? btn("untent", "Pack up the tent") : btn("tent", "Pitch the tent"));
       const c = canSleep(s, t); if (!c.err) out.push(btn("sleep", "Sleep here"));
@@ -485,8 +488,8 @@ const SURV = (() => {
     return `<div class="svsheet"><h2>Survival</h2><p class="sub">${esc(where)}</p>
       ${row("Warmth", 100 - cold, WORD.cold[coldTier(cold)], fireNear(s, t) ? "The fire warms you." : "")}
       ${row("Food", v.food, WORD.food[tierOf("food", v.food)], "")}
-      ${row("Drink", v.drink, WORD.drink[tierOf("drink", v.drink)], h >= 0.5 ? "It's hot: you get thirsty faster." : "")}
-      ${row("Rest", v.rest, WORD.rest[tierOf("rest", v.rest)], "")}
+      ${on(s, "drink") ? row("Drink", v.drink, WORD.drink[tierOf("drink", v.drink)], h >= 0.5 ? "It's hot: you get thirsty faster." : "") : ""}
+      ${on(s, "rest") ? row("Rest", v.rest, WORD.rest[tierOf("rest", v.rest)], "") : ""}
       ${row("Dry", 100 - v.wet, WORD.wet[wetTier(v.wet)], v.wet >= 10 ? (r.wet < 0 ? "Drying out." : "Wet clothes let the cold in faster. Dry off by a fire or in town.") : "")}
       <p class="svwarm"><b>Clothing warmth</b> <span>${w.pts} / ${w.of}</span></p><p class="sub">${wtxt}</p>
       ${fx.length ? `<p class="svfx">${fx.map(esc).join("<br>")}</p>` : `<p class="sub">No effects right now.</p>`}
@@ -507,6 +510,7 @@ const SURV = (() => {
   /* the extra lines for the Camp card (ui.js wildsFood) */
   function campHTML(s, t = nowS()) {
     if (!s || travelling(s) || s.dungeon) return "";
+    if (typeof FEATLOCK !== "undefined" && FEATLOCK.gate && !FEATLOCK.gate(s, "surv_camp", { discover: true })) return "";   // [pacing] the first stop in the wilds teaches camping
     const pf = !ownFire(s, t) && partyFire(s, t);
     const tent = countOf(s, "sv_tent"), up = tentHere(s), c = canSleep(s, t);
     return `${pf ? `<p class="sub">You sit at ${esc(pf.name || "your party")}'s fire: it warms you, dries you and you can cook and sleep here.</p>` : ""}

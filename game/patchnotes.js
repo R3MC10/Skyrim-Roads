@@ -10,10 +10,32 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
-    { id: "b460-screenfix", build: 460, date: "3 Dec 2026", title: "Small screen fixes", items: [
+    { id: "b463-screenfix", build: 463, date: "3 Dec 2026", title: "Small screen fixes", items: [
       "In long windows the Close button that stays at the bottom is now solid, so the list scrolling under it no longer shows through it.",
       "Fixed: World news could say \"Rumours heard: [object Object]\", and hearing a rumour could make big reward moments (your first horse, a new follower) play again. Rumours and rewards now keep their own notes in your save.",
       "Fixed: in your first fights the \"Tap Attack\" tip could sit on top of the timing ring and catch your tap. Tips now step aside while the ring is up.",
+    ] },
+    { id: "b462-pacing", build: 462, date: "4 Dec 2026", title: "New things arrive as you play", items: [
+      "A new hero no longer gets every system at once. You start with warmth and food, your first spells and the plain perk trees, and the rest opens as you go.",
+      "Drink joins your meters around level 3 and Rest around level 4. Camping shows the first time you stop out in the wilds.",
+      "The dodge roll comes after your first fights, injuries with your first really big hit, spell combos the first time you cast two different spells in a row, and spell research once you join the College.",
+      "The perk overhaul's styles and deeper perks show up as your skills grow. The hunters' lodge, tracks, the Hall of Finds, the map key and pouches open when you first need them.",
+      "Each one gets a short New card, one at a time, never in the middle of a fight.",
+      "Your existing heroes keep everything they already have. Want it all now? Settings → Show all features.",
+    ] },
+    { id: "b461-qaplay3", build: 461, date: "4 Dec 2026", title: "Story, side quests and fights: fixes from a long playthrough", items: [
+      "A story scene in the fourth act no longer throws an error on every frame, and the glows, patches and tints on the story maps show in their real colours (they were black or missing).",
+      "Side quests: when several people in a town want a word, the button says \"+5 more\" and a tap lists them all to pick from. Before it showed only one of them (Kornhald had 17), and a quest offered in every town could hide the local ones for good.",
+      "On phones the \"Quest added\" card is full width again: long quest names were squeezed to a letter or two per line.",
+      "Tapping a greyed-out Hire button now tells you why: your housecarl is already with you, the hireling wants more gold, and so on. Before, nothing happened.",
+      "Polish fight log: \"mistimed\", \"shaky\" and \"perfect!\" from the timing games, and the new flank attacks and dodge rolls, are in Polish now.",
+      "The Centurion master at the Great Dynamo hits a little softer: it was a wall for heroes at its level.",
+    ] },
+    { id: "b460-blackmap2", build: 460, date: "4 Dec 2026", title: "The world map no longer stays black, and a Diagnostics screen", items: [
+      "On some phones the World tab could open as a black map with an empty hero bar and no Favourites button. One part of the game failing on start-up stopped the rest of it from starting. Now each part starts on its own, so the map, the hero bar and Favourites always come up.",
+      "If the phone runs short of graphics memory and wipes the map, the map now paints itself again.",
+      "New Diagnostics screen: Menu → Diagnostics (or Settings → Help → Diagnostics). It shows the game version, your phone's browser engine, screen and memory, anything that failed and the last errors. If something looks wrong, take a screenshot of it and send it to us.",
+      "Report a problem now sends the same details along by itself.",
     ] },
     { id: "b459-qolmod", build: 459, date: "4 Dec 2026", title: "A clearer map, and pouches for more room", items: [
       "New Map key button on the map (under the zoom buttons): every marker with its word, main roads and paths, and Show toggles for Quests, Shops, Gathering and Dungeons. Turn off what you don't need right now and the rest is easier to read.",
