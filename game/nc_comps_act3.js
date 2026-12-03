@@ -67,7 +67,7 @@
     pairs: {
       nc_brenna: [[t("You opened the gate at Greenspring Hollow, Brenna? No. We did. I'm sorry.", "Myślisz, że to ty otworzyłaś wyrwę nad Jarem Zielone Źródło, Brenno? Nie. To my. Przepraszam."), t("Don't. Not yet. Ask me again in a year.", "Nie. Jeszcze nie. Zapytaj mnie za rok.")]],
       nc_veyla: [[t("How do you know where we're going? It's pitch dark.", "Skąd wiesz, dokąd idziemy? Jest ciemno choć oko wykol."), t("I'm blind, Torvar. It's always pitch dark. You'll get used to it.", "Jestem ślepa, Torvarze. Zawsze jest ciemno. Przyzwyczaisz się.")]],
-      nc_ottar: [[t("You burned books for the Vigil too?", "Ty też paliłeś księgi dla Czuwania?"), t("For honey cakes. You?", "Za miodowe ciastka. A ty?"), t("For my father's approval. Worse deal.", "Za aprobatę ojca. Gorszy interes.")]],
+      nc_ottar: [[t("You burned books for the Vigil too?", "Ty też {m:paliłeś} księgi dla Czuwania?"), t("For honey cakes. You?", "Za miodowe ciastka. A ty?"), t("For my father's approval. Worse deal.", "Za aprobatę ojca. Gorszy interes.")]],
       nc_kaskar: [[t("You keep memories in jars. I kept a person under watch. Same thing?", "Ty trzymasz wspomnienia w dzbanach. Ja trzymałem człowieka pod obserwacją. To samo?"), t("No. Jar not mind.", "Nie. Dzban się nie gniewa.")]],
     },
     saga: { title: t("Watch", "Warta"), at: 50,
@@ -84,7 +84,7 @@
 
   COMPANIONS.def("nc_veyla", {
     name: VEYLA, short: t("Veyla", "Veyla"), race: "altmer", sex: "f", arch: "mage", cap: 60, hp: 135, dmg: 11, kit: ["mage_robes", "steel_mace"],
-    personality: t("A Falmer seer who never forgot the Warm One. Calm, eerie, very literal; finds surface people hilarious. Sees by echoes and warmth.", "Falmerska wieszczka, która nigdy nie zapomniała o Ciepłej. Spokojna, niesamowita, bardzo dosłowna; ludzie z powierzchni ogromnie ją bawią. Widzi echem i ciepłem."),
+    personality: t("A Falmer seer who never forgot the Warm One. Calm, eerie, very literal; finds surface people hilarious. Sees by echoes and warmth.", "Wieszczka Mroczniaków, która nigdy nie zapomniała o Ciepłej. Spokojna, niesamowita, bardzo dosłowna; ludzie z powierzchni ogromnie ją bawią. Widzi echem i ciepłem."),
     humour: [t("You call this 'outdoors'. It's just a very big room someone forgot to finish.", "Nazywacie to „na zewnątrz”. To po prostu bardzo duży pokój, którego ktoś nie skończył."), t("Your heart beats faster when you lie. Also when you see cake. I've stopped telling the difference.", "Twoje serce bije szybciej, kiedy kłamiesz. Także na widok ciasta. Przestałam to rozróżniać.")],
     likes: { kind: 2, pious: 1, careful: 1 }, hates: { cruel: 2, greed: 1, daedra: 1 },
     yes: [t("Warm. Good.", "Ciepło. Dobrze.")], no: [t("That was cold.", "To było zimne.")],
@@ -104,7 +104,7 @@
       nc_torvar: [[t("Torvar laughs before the end of his jokes.", "Torvar śmieje się przed końcem swoich żartów."), t("It's a gift.", "To dar."), t("It's a warning.", "To ostrzeżenie.")]],
       nc_odalys: [[t("You write about the Hollow without ever having seen it.", "Piszesz o Pustce, nigdy jej nie widząc."), t("You see everything without ever having seen it. We should trade notes.", "Ty widzisz wszystko, nigdy nie widząc. Powinnyśmy wymienić się notatkami.")]],
       nc_kaskar: [[t("You smell of cheese and kindness, troll.", "Pachniesz serem i dobrocią, trollu."), t("Both good.", "Oba dobre.")]],
-      nc_ottar: [[t("You carried her books to the fire.", "Nosiłeś jej księgi do ognia."), t("I did. I'm sorry.", "Nosiłem. Przepraszam."), t("Then carry her name back. That's how sorry works down here.", "To przynieś z powrotem jej imię. Tak tu na dole wygląda przepraszanie.")]],
+      nc_ottar: [[t("You carried her books to the fire.", "{m:Nosiłeś} jej księgi do ognia."), t("I did. I'm sorry.", "Nosiłem. Przepraszam."), t("Then carry her name back. That's how sorry works down here.", "To przynieś z powrotem jej imię. Tak tu na dole wygląda przepraszanie.")]],
     },
     saga: { title: t("The Sorry Machines", "Przepraszające maszyny"), at: 50,
       stages: [

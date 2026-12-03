@@ -10,7 +10,7 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
-    { id: "b457-qolmod", build: 457, date: "4 Dec 2026", title: "A clearer map, and pouches for more room", items: [
+    { id: "b459-qolmod", build: 459, date: "4 Dec 2026", title: "A clearer map, and pouches for more room", items: [
       "New Map key button on the map (under the zoom buttons): every marker with its word, main roads and paths, and Show toggles for Quests, Shops, Gathering and Dungeons. Turn off what you don't need right now and the rest is easier to read.",
       "Show the way: tap a pin, a place or the quest in the Map key and pick Show the way. The road you'd take lights up in gold from where you stand, with how long it takes. It follows you as you walk and goes away when you get there.",
       "Pins can have a short note now (bears nearby, come back at level 10...). Add or change it from the pin's panel. When you share a pin with your party, the note goes along.",
@@ -19,6 +19,17 @@ const PATCHNOTES = (() => {
       "Pouches and bandoliers: carry one and you wear it, nothing to equip. Belt pouches give +15, +30 or +50 carry weight, bandoliers +20 or +40, and your best one of each counts. General stores and smiths sell the plain ones; make any of them at a forge from leather and strips.",
       "Put a pouch or bandolier in your follower's backpack and the backpack holds that much more, so errands sell more of your loot.",
       "New Smithing perk Strapwright: what you and your follower wear holds half again as much.",
+    ] },
+    { id: "b458-qatext3", build: 458, date: "3 Dec 2026", title: "The new story, read line by line in Polish", items: [
+      "Places in the new story's Polish text that still went by their old names (inns, forts, caves, tunnels, bridges and more) now use our own names everywhere, in the right form.",
+      "Lines said to someone else no longer turn feminine when you play a woman, and \"so that you…\" lines now speak to a woman hero properly.",
+      "Hollow foes, faction bosses and gear effects introduce themselves in Polish; a few English lines, awkward sentences and mixed-up names (the Moot, Rimehaven, the Stonehold League) got fixed.",
+    ] },
+    { id: "b457-combatmod", build: 457, date: "4 Dec 2026", title: "Combat mod: dodge rolls, smarter foes and injuries", items: [
+      "New in fights: Dodge roll (1 AP and some stamina). The next blow at you may miss you completely. Heavy armour makes it harder, Acrobatics and light armour easier. Roll before a big blow you can see coming! It works in party fights too, and everyone sees it.",
+      "Foes got smarter: wolf packs and bandits circle you and strike from the side, mages step back from your blade, archers take cover, fighters bandage their wounds, and some foes run when they're nearly beaten (hit them hard to stop them). They also go for whoever is most hurt, and a pack piles on one target. The intent chips always say what's coming and why.",
+      "Injuries: a big hit or being knocked below a quarter of your health can leave cracked ribs, a sprained wrist, a deep cut and so on. Each is a small minus until treated: sleep in a bed or at camp, drink a healing potion (cuts and burns), cast a healing spell or see a healer in town. You'll see them on your hero page and the survival sheet. Followers and horses only get knocked down, as always.",
+      "Five new perks: Tuck and Roll and Counter Roll (Acrobatics), Ready Feet (Light Armor), Thick-Skinned (Heavy Armor) and Field Dressing (Restoration).",
     ] },
     { id: "b456-qaplay2", build: 456, date: "4 Dec 2026", title: "First hours smoother, round two", items: [
       "Krev, the first bandit chief, takes a few more hits to put down: a real fight for a fresh hero, still one you can win.",

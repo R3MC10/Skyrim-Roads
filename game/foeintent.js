@@ -52,6 +52,7 @@ const FOEINTENT = (() => {
       if (rnd() < aw / (aw + 1) * 0.7) al = typeof FAI !== "undefined" ? FAI.pickAlly(f) : all[Math.floor(rnd() * all.length)];
     }
     if (al && al.coop) { const g = all.find((a) => a.coop && !a.down && a.role === "guard"); if (g && g !== al && rnd() < 0.5) al = g; }   // coop.js: a guard steps in
+    if (typeof CMOD !== "undefined") { const c = CMOD.tgt(f, al, rnd); if (c !== undefined) al = c; }   // combatmod.js: the most hurt, the least armoured, a boss's last stand
     if (typeof FOEFIELD !== "undefined") al = FOEFIELD.fixTarget(f, al, rnd);   // [rows] melee can't reach your back row while your front row stands
     return al;
   }
@@ -64,7 +65,7 @@ const FOEINTENT = (() => {
     const M = typeof FOEKIT !== "undefined" ? FOEKIT.MOVES[p.id] : null;
     return !!M && !M.buff && !M.tele && !HEALS.has(p.id);
   }
-  const aims = (p) => !!p && (p.id === "wind_up" || p.id === "take_aim");
+  const aims = (p) => !!p && (p.id === "wind_up" || p.id === "take_aim" || !!(typeof FOEKIT !== "undefined" && FOEKIT.MOVES[p.id] && FOEKIT.MOVES[p.id].aim));   // combatmod.js: Circle keeps its target for the Flank attack
   const foeSlots = (sess) => (typeof FIGHTREAD !== "undefined" ? FIGHTREAD.foeLeft(sess) : (sess.order || []).slice(sess.idx || 0).filter((o) => String(o.id).startsWith("foe")).length);
 
   /* roll a target for each foe action left this round (call right after FIGHTREAD.plan) */
@@ -77,7 +78,11 @@ const FOEINTENT = (() => {
       let d = null;
       if (i === 0 && p && p.id === "land" && sess.windTgt && findAlly(f, sess.windTgt.k) !== undefined) d = { ...sess.windTgt };   // last round's wind-up lands on the same one
       else if (i > 0 && aims(pl[i - 1]) && out[i - 1]) d = { ...out[i - 1], why: null };
-      else d = descOf(roll(f, rnd), f);
+      else {
+        d = descOf(roll(f, rnd), f);
+        if (f._cmWhy) { d.why = f._cmWhy; f._cmWhy = null; }   // combatmod.js: why it picked them (the chip says so)
+        if (typeof CMOD !== "undefined") { const pk = CMOD.pack(sess, out, i, d, rnd); if (pk) d = pk; }   // a pack piles on
+      }
       out.push(d);
     }
     sess.windTgt = null;
@@ -94,7 +99,7 @@ const FOEINTENT = (() => {
     for (let i = 0; i < ts.length; i++) {
       const t = ts[i]; if (!t) continue;
       if (findAlly(f, t.k) === undefined) {   // knocked down, faded away or left the fight
-        const was = t.n, nt = descOf(roll(f, rnd), f);
+        const was = t.n, nt = descOf(roll(f, rnd), f); f._cmWhy = null;
         ts[i] = { ...nt, why: "down", from: was }; changed = true;
         if (i + 1 < ts.length && aims(pl[i]) && ts[i + 1] && ts[i + 1].k === t.k) ts[i + 1] = { ...ts[i] };
       }
@@ -113,7 +118,7 @@ const FOEINTENT = (() => {
     refresh(sess, rnd);
     let d = Array.isArray(f.foeTgts) && f.foeTgts.length ? f.foeTgts.shift() : null;
     let al = d ? findAlly(f, d.k) : undefined;
-    if (!d || al === undefined) { al = roll(f, rnd); d = { ...descOf(al, f), why: d ? "down" : null, from: d ? d.n : null }; }   // no plan (an ambush before round 1): roll now
+    if (!d || al === undefined) { al = roll(f, rnd); f._cmWhy = null; d = { ...descOf(al, f), why: d ? "down" : null, from: d ? d.n : null }; }   // no plan (an ambush before round 1): roll now
     const cov = f.coverAl && (f.allies || []).includes(f.coverAl) ? f.coverAl : null;   // someone stepped in front (engine.js takes them first)
     if (cov && al !== cov) { d = { ...descOf(cov, f), why: "cover", from: d.n }; al = cov; }
     f.tgtNow = al;   // engine.js enemyTurnInner reads it
@@ -286,6 +291,6 @@ const FOEINTENT = (() => {
     });
   }
 
-  return { HOST, keyOf, kindOf, ICON, roll, hits, plan, refresh, next, done, say, myKey, label, allyBlow, tag, chipHTML, tipText, summary, decorate, rearrow };
+  return { WHY, HOST, keyOf, kindOf, ICON, roll, hits, plan, refresh, next, done, say, myKey, label, allyBlow, tag, chipHTML, tipText, summary, decorate, rearrow };
 })();
 if (typeof module !== "undefined") module.exports = FOEINTENT;

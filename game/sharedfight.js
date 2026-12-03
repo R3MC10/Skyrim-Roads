@@ -88,6 +88,7 @@ const SHAREDFIGHT = (() => {
         this.seen = e.n;
         if (e.by === me || e.kind === "end") continue;   // your own moves are already on your screen
         this.ev.push(this.view(e, myName));
+        if (typeof CMOD !== "undefined") CMOD.mirror(this, e);   // combatmod.js: a big hit on you can leave an injury
       }
       const ts = d.turns || (d.turn ? [d.turn] : []), mineT = ts.find((t) => t.pid === me) || null, other = ts.find((t) => t.pid !== me) || null;   // a shared turn waits for several players at once
       this.resend(mineT);
@@ -216,7 +217,7 @@ const SHAREDFIGHT = (() => {
       const mine = this.ev.slice(t0.ev).filter((e) => e.who === "me");
       const spells = typeof PARTYSPELLS !== "undefined" ? PARTYSPELLS.used(f.s, mine) : {};   // your crafted spells, so every phone knows them (partyspells.js)
       return { ...(Object.keys(spells).length ? { spells } : {}), pid: this.me, tid: this.myTurn?.tid || null, round: this.round, wave: this.wave, e0: t0.ehp, ehp: f.ehp, fs, fs0: t0.fs || null, ...(this.field ? { fi: this.field.tgt } : {}),
-        hp0: t0.hp, hp: f.hp, hpMax: G.maxHealth(f.s), guard: f.tbGuard || 0, ap: this.myActs || 0,   // ap: what you spent (the leader checks the guard against it)
+        hp0: t0.hp, hp: f.hp, hpMax: G.maxHealth(f.s), guard: f.tbGuard || 0, ap: this.myActs || 0, ...(f.cmDodge > 0 ? { dodge: f.cmDodge } : {}),   // dodge: your dodge roll (combatmod.js)   // ap: what you spent (the leader checks the guard against it)
         self: { ward: (f.ward || 0) > t0.ward ? f.ward : 0, armorRed: armorUp ? Math.min(0.5, f.armorSpell * 0.0012) : 0, armorT: armorUp ? 6 : 0 },   // [Skyrim] 0.12% less damage per armour point
         allies, summon: f.summonTurns > 0 ? { turns: f.summonTurns, dmg: f.summonDmg, name: f.summonName || "summon" } : null,
         hits: this.hitters - t0.hitters, fled: !!f.ranAway, wt: f.wt, ...(f.endWon ? { endWon: f.endWon } : {}),

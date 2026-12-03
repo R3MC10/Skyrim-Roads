@@ -28,7 +28,7 @@
           b: { say: t("\"Steamfell. Wear a wet cloth over your mouth. Or don't, and come back rich and terrible.\"", "„Parne Turnie. Zawiąż sobie mokrą szmatę na ustach. Albo nie, i wróć bogaty i okropny”."),
             opts: [{ text: t("Wet cloth.", "Mokra szmata."), adv: true }] },
         } },
-      { title: t("The Gilded Vent", "Złote ujście"), text: t("Shut the gold-cooking vent at Steamcrag Camp.", "Zamknij złote ujście w Obozie Parnych Turni."), clear: "Steamcrag Camp" },
+      { title: t("The Gilded Vent", "Złote ujście"), text: t("Shut the gold-cooking vent at Steamcrag Camp.", "Zamknij złote ujście w Obozie Parujących Skał."), clear: "Steamcrag Camp" },
       { title: t("Clean Water", "Czysta woda"), text: t("Report back in Windhelm.", "Zdaj relację w Wichrowym Tronie."),
         talk: "end", at: "Windhelm", nodes: {
           a: { say: t("Aval's prices drop to normal and he can't remember why he raised them. \"The springs are yours whenever you like. My cousin built a bath-house there. Free.\"", "Ceny Avala wracają do normy, a on nie pamięta, czemu je podniósł. „Źródła są twoje, kiedy chcesz. Mój kuzyn zbudował tam łaźnię. Za darmo”."),
@@ -99,7 +99,7 @@
             opts: [{ text: t("A star. I'll find it.", "Gwiazda. Znajdę ją."), adv: true }] },
         } },
       { title: t("The Crater", "Krater"), text: t("Reach the crater near Kynesgrove.", "Dotrzyj do krateru koło Kynesgrove."), go: "Kynesgrove" },
-      { title: t("Something Crawled Out", "Coś wypełzło"), text: t("Find what dragged the star-iron into Broken Helm Hollow.", "Znajdź, co zaciągnęło gwiezdne żelazo do Kotliny Rozbitego Hełmu."), clear: "Broken Helm Hollow" },
+      { title: t("Something Crawled Out", "Coś wypełzło"), text: t("Find what dragged the star-iron into Broken Helm Hollow.", "Znajdź, co zaciągnęło gwiezdne żelazo do Jaru Strzaskanego Hełmu."), clear: "Broken Helm Hollow" },
       { title: t("The Forging", "Kucie"), text: t("Bring the star-iron to Oengul.", "Zanieś gwiezdne żelazo Oengulowi."),
         talk: "end", at: "Windhelm", nodes: {
           a: { say: t("Oengul works all night. At dawn the hammer rings like a bell, and he weeps. \"Perfect. I can't keep it. I'd never make anything again. Take it.\"", "Oengul pracuje całą noc. O świcie młot dzwoni jak dzwon, a on płacze. „Doskonały. Nie mogę go zatrzymać. Już nigdy bym niczego nie zrobił. Weź go”."),
@@ -183,10 +183,10 @@
   NCSIDE.add("sq:rift:two_jarls", {
     batch: B, region: "rift", level: 15, place: "Riften", art: "npc-sq3-twojarls",
     giver: t("Anuriel, the steward", "Anuriel, zarządczyni"),
-    name: t("Riften's Two Jarls", "Dwóch jarlów Rifeten"),
+    name: t("Riften's Two Jarls", "Dwóch jarlów Słonawy"),
     surprise: "one of the two identical jarls is a Smiler, but both are equally horrible, and the Smiler is actually better at the job",
     stages: [
-      { title: t("Two Thrones", "Dwa trony"), text: t("Riften woke up with two identical jarls. One must be a Smiler.", "Rifeten obudziło się z dwoma identycznymi jarlami. Jeden musi być Uśmiechaczem."),
+      { title: t("Two Thrones", "Dwa trony"), text: t("Riften woke up with two identical jarls. One must be a Smiler.", "Słonawa obudziła się z dwoma identycznymi jarlami. Jeden musi być Uśmiechaczem."),
         talk: "start", nodes: {
           a: { say: t("Two of them. Same face, same voice, same terrible taste in mead. They each want the other hanged. Pick, please. Quickly.", "Dwóch. Ta sama twarz, ten sam głos, ten sam okropny gust do miodu. Każdy chce powiesić drugiego. Wybierz, proszę. Szybko."),
             opts: [{ text: t("Let me watch them both.", "Pozwól mi przyjrzeć się obu."), adv: true }] },
@@ -207,11 +207,11 @@
               { text: t("[Speech] Make the Smiler swear to keep doing the job. Honestly.", "[Retoryka] Każ Uśmiechaczowi przysiąc, że dalej będzie rządził. Uczciwie."), check: { skill: "Speech", dc: 55 }, okFin: "smiler", fail: "fight" },
               { text: t("Arrest them both.", "Aresztuj obu."), go: "fight" },
             ] },
-          fight: { say: t("Both jarls bolt for the Ratway, still arguing.", "Obaj jarlowie uciekają do Szczurowiska, wciąż się kłócąc."),
+          fight: { say: t("Both jarls bolt for the Ratway, still arguing.", "Obaj jarlowie uciekają do Rynsztokowych Przejść, wciąż się kłócąc."),
             opts: [{ text: t("Chase them.", "Goń ich."), adv: true }] },
         } },
-      { title: t("The Ratway Chase", "Pościg w Szczurowisku"), text: t("Catch the jarls in the Ratway's old hideout at Broken Helm Hollow.", "Złap jarlów w starej kryjówce w Kotlinie Rozbitego Hełmu."), clear: "Broken Helm Hollow" },
-      { title: t("One Throne", "Jeden tron"), text: t("Return to Riften.", "Wróć do Rifeten."),
+      { title: t("The Ratway Chase", "Pościg w Rynsztokowych Przejściach"), text: t("Catch the jarls in the Ratway's old hideout at Broken Helm Hollow.", "Złap jarlów w starej kryjówce w Jarze Strzaskanego Hełmu."), clear: "Broken Helm Hollow" },
+      { title: t("One Throne", "Jeden tron"), text: t("Return to Riften.", "Wróć do Słonawy."),
         talk: "end", at: "Riften", nodes: {
           a: { say: t("Dragged back, the Smiler confesses and vanishes. The real jarl sulks on one throne. Anuriel slips you a key. \"Honeyside's been empty. Call it thanks.\"", "Przyprowadzony z powrotem Uśmiechacz przyznaje się i znika. Prawdziwy jarl dąsa się na jednym tronie. Anuriel wsuwa ci klucz. „Miodowy Brzeg stoi pusty. Uznaj to za podziękowanie”."),
             opts: [{ text: t("Take the key.", "Weź klucz."), fin: "fight" }] },
@@ -231,7 +231,7 @@
     name: t("The Ash Archive", "Popielne Archiwum"),
     surprise: "the Vigil's secret archive holds every thing they ever erased, labelled; one shelf is empty except for a single label with a name nobody can read",
     stages: [
-      { title: t("A Vault Worth Robbing", "Skarbiec wart obrabowania"), text: t("Vex has found a vault under Riften the Guild can't open.", "Vex znalazła pod Rifeten skarbiec, którego Gildia nie potrafi otworzyć."),
+      { title: t("A Vault Worth Robbing", "Skarbiec wart obrabowania"), text: t("Vex has found a vault under Riften the Guild can't open.", "Vex znalazła pod Słonawą skarbiec, którego Gildia nie potrafi otworzyć."),
         talk: "start", nodes: {
           a: { say: t("Under the old Temple of Mara. Ash-grey door, no lock, no hinge. Whatever's in there, someone wanted it forgotten very badly. I want it.", "Pod starą Świątynią Mary. Popielate drzwi, bez zamka, bez zawiasów. Cokolwiek tam jest, ktoś bardzo chciał, żeby o tym zapomniano. A ja to chcę."),
             opts: [
@@ -243,7 +243,7 @@
           open: { say: t("The door sighs open. Inside, cold air and the smell of old smoke.", "Drzwi otwierają się z westchnieniem. W środku zimne powietrze i zapach starego dymu."),
             opts: [{ text: t("Go in.", "Wejdź."), adv: true }] },
         } },
-      { title: t("The Archive's Guards", "Strażnicy archiwum"), text: t("Get past the Vigil's archive-keepers in Fallowstone Cave's lower vault.", "Przejdź obok strażników archiwum Czuwania w dolnym skarbcu Jaskini Ugorowego Kamienia."), clear: "Fallowstone Cave" },
+      { title: t("The Archive's Guards", "Strażnicy archiwum"), text: t("Get past the Vigil's archive-keepers in Fallowstone Cave's lower vault.", "Przejdź obok strażników archiwum Czuwania w dolnym skarbcu Jaskini Polnego Kamienia."), clear: "Fallowstone Cave" },
       { title: t("The Shelves", "Półki"), text: t("Search the archive.", "Przeszukaj archiwum."),
         talk: "end", at: "Riften", who: { name: t("The archive", "Archiwum") }, nodes: {
           a: { say: t("Every box is a thing erased: a village's name, a song, a dead king. One shelf is empty but for one golden label. You can't read it. Your eyes slide off.", "Każde pudełko to coś wymazanego: nazwa wioski, pieśń, martwy król. Jedna półka jest pusta, poza jedną złotą etykietą. Nie umiesz jej przeczytać. Wzrok się po niej ześlizguje."),
@@ -273,7 +273,7 @@
           a: { say: t("Mercer's old mirror. Look in, see your future. Every lad who looks sees himself hanged or starving. Half of 'em have gone straight. STRAIGHT. It's a disaster.", "Stare lustro Mercera. Patrzysz i widzisz przyszłość. Każdy chłopak, który spojrzy, widzi siebie na szubienicy albo głodnego. Połowa poszła w uczciwość. W UCZCIWOŚĆ. Katastrofa."),
             opts: [{ text: t("Let me look in it.", "Pozwól mi w nie spojrzeć."), adv: true }] },
         } },
-      { title: t("The Mirror", "Lustro"), text: t("Look in Mercer's mirror in Riften.", "Spójrz w lustro Mercera w Rifeten."),
+      { title: t("The Mirror", "Lustro"), text: t("Look in Mercer's mirror in Riften.", "Spójrz w lustro Mercera w Słonawie."),
         talk: "mirror", who: { name: t("The mirror", "Lustro") }, nodes: {
           a: { say: t("You see yourself alone and forgotten in the snow, your name gone from every mouth. It feels true. It feels like a hand on your throat.", "Widzisz siebie samotnego i zapomnianego w śniegu, twoje imię zniknęło z każdych ust. To wydaje się prawdą. Czujesz to jak dłoń na gardle."),
             opts: [

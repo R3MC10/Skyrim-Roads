@@ -30,7 +30,7 @@
     "The Mudcrab King's Crown Shell": "Koronna skorupa Króla Błotnych Krabów", "A barnacled shell plate, shaped almost like a crown.": "Płyta skorupy obrośnięta pąklami, w kształcie niemal korony.",
     "Royal Mudcrab Chitin": "Królewski chitynowy pancerz kraba", "Shell as thick as a shield.": "Skorupa gruba jak tarcza.", "A smith can work it.": "Kowal da radę ją obrobić.",
     "The White Ghost, Sabre Cat": "Biały Duch, kot szablozębny", "The cat no hunter has seen twice": "Kot, którego żaden łowca nie widział dwa razy",
-    "A sabre cat white as fresh snow.": "Kot szablozębny biały jak świeży śnieg.", "It takes goats from the Reach and is gone before the dogs wake.": "Porywa kozy w Pogranizu i znika, zanim psy się obudzą.",
+    "A sabre cat white as fresh snow.": "Kot szablozębny biały jak świeży śnieg.", "It takes goats from the Reach and is gone before the dogs wake.": "Porywa kozy w Pograniczu i znika, zanim psy się obudzą.",
     "Something white moves against the rocks.": "Coś białego porusza się na tle skał.", "Then it isn't there.": "Potem go nie ma.", "Then it's right in front of you.": "A potem stoi tuż przed tobą.",
     "Big paw prints, wide apart.": "Wielkie ślady łap, daleko od siebie.", "It was running, and nothing was chasing it.": "Biegł, a nic go nie goniło.",
     "A goat lies across the path, killed with one bite to the neck.": "Na ścieżce leży koza zabita jednym ugryzieniem w szyję.",
