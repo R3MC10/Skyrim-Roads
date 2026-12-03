@@ -10,6 +10,16 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
+    { id: "b457-qolmod", build: 457, date: "4 Dec 2026", title: "A clearer map, and pouches for more room", items: [
+      "New Map key button on the map (under the zoom buttons): every marker with its word, main roads and paths, and Show toggles for Quests, Shops, Gathering and Dungeons. Turn off what you don't need right now and the rest is easier to read.",
+      "Show the way: tap a pin, a place or the quest in the Map key and pick Show the way. The road you'd take lights up in gold from where you stand, with how long it takes. It follows you as you walk and goes away when you get there.",
+      "Pins can have a short note now (bears nearby, come back at level 10...). Add or change it from the pin's panel. When you share a pin with your party, the note goes along.",
+      "Cities and towns you've heard of but haven't been to show on the map as a faint ring with a ?, so you know where they are before you go.",
+      "Main roads are a firmer ink line and paths a row of dots, so you can tell them apart at a glance.",
+      "Pouches and bandoliers: carry one and you wear it, nothing to equip. Belt pouches give +15, +30 or +50 carry weight, bandoliers +20 or +40, and your best one of each counts. General stores and smiths sell the plain ones; make any of them at a forge from leather and strips.",
+      "Put a pouch or bandolier in your follower's backpack and the backpack holds that much more, so errands sell more of your loot.",
+      "New Smithing perk Strapwright: what you and your follower wear holds half again as much.",
+    ] },
     { id: "b456-qaplay2", build: 456, date: "4 Dec 2026", title: "First hours smoother, round two", items: [
       "Krev, the first bandit chief, takes a few more hits to put down: a real fight for a fresh hero, still one you can win.",
       "Lockpicking: let go of the lock for a moment and the pick eases off. Before, the bend stayed for good, so a new try snapped it almost at once.",

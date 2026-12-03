@@ -7,6 +7,15 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b457-qolmod": ["Czytelniejsza mapa i sakiewki na więcej miejsca",
+      "Nowy przycisk Legenda na mapie (pod przyciskami przybliżania): każdy znacznik z opisem, główne drogi i ścieżki oraz przełączniki Pokaż: Zadania, Sklepy, Zbieranie i Lochy. Wyłącz to, czego teraz nie potrzebujesz, a reszta będzie czytelniejsza.",
+      "Pokaż drogę: stuknij pinezkę, miejsce albo zadanie w Legendzie i wybierz Pokaż drogę. Droga, którą byś poszedł, świeci na złoto od miejsca, w którym stoisz, z czasem podróży. Idzie za tobą, kiedy wędrujesz, i znika, gdy dotrzesz.",
+      "Pinezki mogą mieć krótką notatkę (niedźwiedzie w pobliżu, wróć na 10. poziomie...). Dodasz ją albo zmienisz w panelu pinezki. Kiedy udostępniasz pinezkę drużynie, notatka idzie razem z nią.",
+      "Miasta i miasteczka, o których słyszałeś, ale w których jeszcze nie byłeś, widać na mapie jako blade kółko ze znakiem ?, więc wiesz, gdzie są, zanim tam pójdziesz.",
+      "Główne drogi to wyraźniejsza linia tuszu, a ścieżki to rząd kropek, więc od razu widać różnicę.",
+      "Sakiewki i bandoliery: wystarczy mieć je w plecaku, a nosisz je, nic nie trzeba zakładać. Sakiewki u pasa dają +15, +30 albo +50 udźwigu, bandoliery +20 albo +40, a liczy się najlepsza rzecz każdego rodzaju. Sklepy wielobranżowe i kowale sprzedają te proste; każdą zrobisz w kuźni ze skóry i rzemieni.",
+      "Włóż sakiewkę albo bandolier do plecaka towarzysza, a plecak pomieści tyle więcej, więc sprawunki sprzedadzą więcej twoich łupów.",
+      "Nowa zdolność kowalstwa Rymarz: to, co nosisz ty i twój towarzysz, mieści o połowę więcej."],
     "b456-qaplay2": ["Płynniejsze pierwsze godziny, runda druga",
       "Krev, pierwszy herszt bandytów, wytrzymuje kilka ciosów więcej: prawdziwa walka dla świeżego bohatera, ale wciąż do wygrania.",
       "Otwieranie zamków: puść zamek na chwilę, a wytrych się prostuje. Wcześniej wygięcie zostawało na stałe, więc kolejna próba łamała go niemal od razu.",
