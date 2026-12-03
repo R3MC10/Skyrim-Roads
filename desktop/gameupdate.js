@@ -84,7 +84,10 @@ function parseManifest(j, releases) {
   const deltas = {};
   for (const [from, f] of Object.entries(j.deltas || {})) { const d = file(f); if (d && +from > 0) deltas[+from] = d; }
   const notes = String(j.notes || "").split(/\n-{3,}\s*\n/)[0].split("\n").filter((l) => !/^(Co-Authored-By|Claude-Session):/i.test(l.trim())).join("\n").trim();
-  return { build, pcshell: Math.floor(+j.pcshell) || 1, date: j.date || null, notes, game: file(j.game), deltas };
+  // [parity] the PC's own full-size game files (pcgame / pcdeltas) when the release has them; else the phone's (smaller pictures and music)
+  const pc = file(j.pcgame), pdeltas = {};
+  if (pc) for (const [from, f] of Object.entries(j.pcdeltas || {})) { const d = file(f); if (d && +from > 0) pdeltas[+from] = d; }
+  return { build, pcshell: Math.floor(+j.pcshell) || 1, date: j.date || null, notes, game: pc || file(j.game), deltas: pc ? pdeltas : deltas, full: !!pc };
 }
 
 /* download url to file, checking size and SHA-256 as it goes. onProgress(done, total). Gives up after `stall` ms of silence. */
@@ -126,6 +129,11 @@ function createGameUpdater(opts) {
   const dirOf = (e) => (e && SAFE.test(e.dir || "") ? path.join(base, e.dir) : null);
   const usable = (e) => { const d = dirOf(e); return !!(d && e.build > bundledBuild && fs.existsSync(path.join(d, "index.html"))); };
   const activeBuild = () => (st.cur ? st.cur.build : bundledBuild);
+  /* [parity] the files in use are full-size: the app's own (CI builds it before the phone shrink) or a full-size download.
+     Older downloads came from the phone zip (smaller pictures and music): a full-size release then comes whole, once,
+     never as a patch on top of them. */
+  const fullNow = () => !st.cur || !!st.cur.full;
+  const patchable = (lat) => !lat.full || fullNow();
   const root = () => dirOf(st.cur) || bundledDir;
   /* remove downloaded folders nothing points at any more */
   function tidy() {
@@ -172,7 +180,7 @@ function createGameUpdater(opts) {
     async check() {
       const lat = await api.latest(), cur = activeBuild();
       const quick = !!lat.game && lat.pcshell <= shell;
-      const patch = quick ? lat.deltas[cur] || null : null;
+      const patch = quick && patchable(lat) ? lat.deltas[cur] || null : null;
       return { current: api.info(), latest: lat, newer: lat.build > cur, quick, bad: st.bad.includes(lat.build), size: patch ? patch.size : quick ? lat.game.size : 0, patch: !!patch };
     },
     /* download the newest game files (a patch from this build when there is one, else the whole game; a damaged
@@ -190,11 +198,11 @@ function createGameUpdater(opts) {
         const finish = () => {
           if (!fs.existsSync(path.join(tmp, "index.html"))) throw new Error("the new files have no index.html");
           rm(path.join(base, dir)); fs.renameSync(tmp, path.join(base, dir)); rm(zip);
-          st.staged = { build: lat.build, dir }; save();
+          st.staged = { build: lat.build, dir, full: !!lat.full }; save();
           onProgress(100, "Ready");
           return { build: lat.build };
         };
-        const patch = lat.deltas[from];
+        const patch = patchable(lat) ? lat.deltas[from] : null;
         if (patch) {
           try {
             rm(tmp); rm(zip);

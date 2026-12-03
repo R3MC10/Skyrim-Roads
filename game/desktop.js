@@ -26,7 +26,7 @@
     const t = e.target, tag = (t && t.tagName) || "";
     if (/^(INPUT|TEXTAREA|SELECT)$/.test(tag) || t?.isContentEditable) return;   // typing a name or a chat line
     if (document.getElementById("nickbox") || document.getElementById("title") || document.getElementById("tbf") || document.getElementById("tbwatch")) return;
-    if (document.querySelector("#lockpick, #pickgame, #dgame, #dgwatch, .lockpick")) return;   // a minigame has the keys
+    if (document.querySelector("#lockpick, #pickgame, #dgame, #dgwatch, .lockpick, .craftgame, .smithgame, .xgame, .rct-wrap")) return;   // a minigame has the keys ([parity] incl. the bard's rhythm game, hunting, fishing, mining, the forge)
     if (e.key === "Tab") {
       if (typeof TABMENU === "undefined") return;
       e.preventDefault();
