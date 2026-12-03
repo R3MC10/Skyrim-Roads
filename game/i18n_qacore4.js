@@ -121,6 +121,7 @@ const I18N_QACORE4 = (() => {
       ["This is the master of {0}.", "Oto pan tego miejsca: {0}."],
       ["good from about level {0}.", "w sam raz mniej więcej od poziomu {0}."],
       ["You light a torch and step into {0}.", "Zapalasz pochodnię i wchodzisz do: {0}."],
+      ["You step into {0} with no light at all.", "Wchodzisz do: {0}, bez żadnego światła."],   // [qa4] a dark dungeon and no torch
       ["In the chest behind it: {0} gold{1}.", "W skrzyni za nim: {0} złota{1}."],
       ["Inside: {0} gold.", "W środku: {0} złota."],
       ["On a stone pedestal lies a dusty book: \"{0}\".", "Na kamiennym postumencie leży zakurzona książka: „{0}”."],

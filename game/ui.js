@@ -1914,7 +1914,7 @@
         ${e ? `<p class="sub" style="margin-bottom:0">You play the fight turn by turn.</p>` : ""}</div>`;
     } else {
       const nx = DUNGEONS.nextChoices(S), row = d.rows[d.row + 1];
-      main = `<div class="card">${d.row < 0 ? `<div class="dentrance">${PLACEART.scene(d.place, { indoor: true })}</div>` : ""}<h3>${d.row < 0 ? "The entrance" : "Which way?"}</h3><p class="sub">${d.row < 0 ? `You light a torch and step into ${esc(d.place)}.` : "The passage splits."} Tap a glowing room on the map, or pick here:</p>
+      main = `<div class="card">${d.row < 0 ? `<div class="dentrance">${PLACEART.scene(d.place, { indoor: true })}</div>` : ""}<h3>${d.row < 0 ? "The entrance" : "Which way?"}</h3><p class="sub">${d.row < 0 ? (d.dyn && d.dyn.tw === "dark" && !d.dyn.lit ? `You step into ${esc(d.place)} with no light at all.` : `You light a torch and step into ${esc(d.place)}.`) : "The passage splits."} Tap a glowing room on the map, or pick here:</p>
         ${typeof DUNCHOICE !== "undefined" ? DUNCHOICE.listHTML(S) : `<div class="evc">${nx.map((c) => `<button class="btn ${row[c].type === "boss" ? "danger" : ""}" data-act="droom" data-c="${c}">${DUNGEONS.ICON[row[c].type]} ${DUNGEONS.LABEL[row[c].type]}</button>`).join("")}</div>`}</div>`;   // each way as a card: picture, risk, reward, what's next (dunchoice.js)
     }
     const lvRun = lvUI && d.run && LOOTVOTE.partyRun(coopUI?.runs.find((x) => x.id === d.run));

@@ -255,6 +255,9 @@ const PLACES = ["Embershard Mine", "Wolfskull Cave", "Bleakcoast Cave", "Valthei
   for (const d of RT.DATA) { const pairs = [d.t]; for (const st of Object.values(d.s)) { pairs.push(st.x); for (const o of st.o) { pairs.push(o[1]); const sp = o[2] || {}; for (const out of [sp, sp.ok, sp.no, sp.win, sp.ok?.win, sp.no?.win]) if (out && typeof out === "object" && out.x) pairs.push(out.x); } }
     for (const p of pairs) { n++; if (!Array.isArray(p) || !p[1]) miss++; else if (p[0] === p[1] && p[0].length > 12) same++; } }
   ok(miss === 0 && same === 0, "every road tale line has Polish (" + n + " lines, " + miss + " missing, " + same + " untranslated)");
+  // [qa4] the twist chip must not wear a class the rest of the game styles as a full-screen layer (.tw is the compass menu)
+  { const sx = hero(30, "Wolfskull Cave"); DUNGEONS.enter(sx); if (sx.dungeon && sx.dungeon.dyn) { sx.dungeon.dyn.tw = "dark"; const bh = DY.bannerHTML(sx) || "";
+    ok(!/class="[^"]*\btw\b/.test(bh) && /ddtw-dark/.test(bh), "the twist chip uses its own ddtw class, not .tw"); } }
   // touch every dungeon line once in each language, then check the pairs
   const s = hero(30, "Wolfskull Cave"); DUNGEONS.enter(s); DY.bannerHTML(s); for (const k of Object.keys(DY.OCC)) { DY.OCC[k].name(); DY.OCC[k].line && DY.OCC[k].line(); } for (const k of Object.keys(DY.TW)) { DY.TW[k].name(); DY.TW[k].line(); DY.TW[k].short(); DY.TW[k].traps(); } for (const k of Object.keys(DY.AFF)) { DY.AFF[k].name(); DY.AFF[k].line(); } for (const k of Object.keys(DY.HZ)) { DY.HZ[k].name(); DY.HZ[k].line(); }
   const badP = DY.PAIRS.filter(([en, pl]) => !pl || (pl === en && en.length >= 10)); ok(DY.PAIRS.length > 40 && !badP.length, "dungeon lines all have Polish (" + DY.PAIRS.length + "): " + JSON.stringify(badP.slice(0, 3)));
