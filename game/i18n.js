@@ -297,9 +297,23 @@ const I18N = (() => {
     if (m) { const v = PL[m[1]] ?? ST.ex[m[1]] ?? PL["The " + m[1]] ?? PL["the " + m[1]]; if (v != null) return v; }
     return null;
   }
+  /* [plfinal] the same line with a different icon: icons (private-use glyphs) get swapped over time ("Area → \ue12f Docks"
+     where the dictionary still has "Area →  Docks"), so on a miss the line is looked up without its icons and they go back in */
+  const PUA = /[\uE000-\uF8FF]/g, noIcon = (x) => x.replace(PUA, "").replace(/\s+/g, " ").trim();
+  let ICONLESS = null;
+  function iconless(t) {
+    if (!/[\uE000-\uF8FF]|\s{2}/.test(t) || t.length < 8) return null;
+    if (!ICONLESS) { ICONLESS = new Map(); for (const k of Object.keys(PL)) if (k.length >= 8 && typeof PL[k] === "string") { const n = noIcon(k); if (!ICONLESS.has(n)) ICONLESS.set(n, k); } }
+    const k = ICONLESS.get(noIcon(t)); if (k == null || k === t) return null;
+    const icons = t.match(PUA) || [];
+    let v = PL[k], i = 0;
+    v = v.replace(PUA, (c) => (i < icons.length ? icons[i++] : c));   // the old icon spots get the new icons
+    while (i < icons.length && /\s{2}/.test(v)) v = v.replace(/\s{2}/, ` ${icons[i++]} `);   // an icon that was missing: where the gap is
+    return v;
+  }
   function tr0(t) {
     if (cache.has(t)) return cache.get(t);
-    let out = PL[t] ?? ST.ex[t] ?? null;
+    let out = PL[t] ?? ST.ex[t] ?? iconless(t) ?? null;
     if (out == null) {
       let a = pat(t); if (a === t) a = null;   // [pl-sweep] a pattern that gives the line back unchanged didn't translate it
       /* [pl-sweep] several sentences: also try each on its own (a line-wide regex can swallow the first one); keep whichever leaves less English */
@@ -403,7 +417,7 @@ const I18N = (() => {
     return pl ? fin(out) : out;
   }
   /* other modules' lists: tpl for t(), exact for text that shows up on screen as it is (perk names, titles) */
-  function add(tpl, exact, pats) { Object.assign(TPL, tpl || {}); Object.assign(PL, exact || {}); if (LCI && exact) for (const [k, v] of Object.entries(exact)) if (typeof v === "string" && k.length > 2) LCI.set(k.toLowerCase(), v); if (pats?.length) { ST.pats.push(...pats); STP = null; } cache.clear(); CV.clear(); }
+  function add(tpl, exact, pats) { ICONLESS = null; Object.assign(TPL, tpl || {}); Object.assign(PL, exact || {}); if (LCI && exact) for (const [k, v] of Object.entries(exact)) if (typeof v === "string" && k.length > 2) LCI.set(k.toLowerCase(), v); if (pats?.length) { ST.pats.push(...pats); STP = null; } cache.clear(); CV.clear(); }
   /* story patterns from a module loaded after this file: I18N.pats([["You give {item} to {name}.", "Dajesz {item} postaci {name}."]]) */
   const pats = (list) => add(null, null, list);
 

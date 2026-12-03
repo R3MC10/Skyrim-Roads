@@ -61,7 +61,9 @@ window.__txSeen = [];
 /* every text the page ever shows, read 400 ms after it appears (once Polish and the new names are on it): toasts, cards
    and log lines that are gone before the next look */
 addEventListener("DOMContentLoaded", () => {
-  const look = (n) => setTimeout(() => { try { const t = (n.nodeType === 3 ? n.nodeValue : n.innerText || "").trim(); if (t && window.__txSeen.length < 20000) for (const l of t.split(/\n+/)) if (l.trim().length > 1) window.__txSeen.push(l.trim()); } catch (e) {} }, 400);
+  const vis = (e) => { if (!e || !e.isConnected) return false; const st = getComputedStyle(e); if (st.display === "none" || st.visibility === "hidden" || +st.opacity === 0) return false; const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
+  const take = (tn) => { const t = tn.nodeValue.trim(); const p = tn.parentElement; if (t.length > 1 && tn.isConnected && p && !p.closest("script,style,#nm,input,textarea") && vis(p) && window.__txSeen.length < 20000) window.__txSeen.push(t); };
+  const look = (n) => setTimeout(() => { try { if (!n.isConnected) return; if (n.nodeType === 3) return take(n); const w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT); let x; while ((x = w.nextNode())) take(x); } catch (e) {} }, 1200);
   new MutationObserver((ms) => { for (const m of ms) { if (m.type === "characterData") look(m.target); else for (const n of m.addedNodes) if ((n.nodeType === 3 || n.nodeType === 1) && !(n.closest && n.closest("script,style,svg"))) look(n); } })
     .observe(document.body, { childList: true, subtree: true, characterData: true });
 });
