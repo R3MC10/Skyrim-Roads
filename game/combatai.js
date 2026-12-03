@@ -69,7 +69,10 @@ const COMBATAI = (() => {
     const [cc, cm] = f.critChance(); if (cc) d += cc * (f.weapon ? f.weapon.damage : 0) * cm;
     if (hasPw(f)) d *= POWERS.dmgOut(f);
     if (f.e.red) d *= 1 - f.e.red;
-    if (f.weapon?.enchant) { const row = G.invRow(s, f.weaponInv); const ch = f.charges[f.weaponInv] ?? row?.charge ?? 0; if (ch > 0) d += f.weapon.enchant.magnitude || 0; }
+    if (f.weapon?.enchant) {   // [bal3] what the rune really adds (ENCH.hitExpect): only damage runes add their magnitude, Deep Charge counted
+      const en = f.weapon.enchant, row = G.invRow(s, f.weaponInv), ch = f.charges[f.weaponInv] ?? row?.charge ?? 0;
+      if (ch > 0) { const em = (en.magnitude || 0) * (1 + (typeof PFX !== "undefined" ? PFX.sum(s, "enchhit", f, { power, sk, wt: f.wt }) : 0)); d += typeof ENCH !== "undefined" && ENCH.hitExpect ? ENCH.hitExpect(f, en, em, d) : em; }
+    }
     if (f.wt === "bow" && G.P(s, "quick_shot") && !(f.ammoKind && f.ammoKind() && !f.ammoRow())) d += 0.3 * f.weaponDamage() * avgSpread();   // [bal2] Quick Shot: a second arrow 30% of the time (engine.js), which foe health sizing (tbfight.js estimate) left out
     if (f.weapon && f.ammoKind && f.ammoKind() && !f.ammoRow()) d = Math.min(d, 3);
     return d * hit;

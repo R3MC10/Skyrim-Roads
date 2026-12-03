@@ -10,6 +10,14 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
+    { id: "b492-balance3", build: 492, date: "4 Dec 2026", title: "Balance fixes 3: fair fights for blades and bows", items: [
+      "Some weapon runes were counted as extra damage when the game sized a tough foe for you, even ones that don't add damage (Rending, Hollowbane, Leeching...). Foes got far more health than your blade could take off. Now only runes that really hurt count.",
+      "Rogues around level 10 win most of their fights with strong foes again (about 8 in 10, was about half).",
+      "Warriors at level 30-40 finish a dungeon master in about 7-8 rounds instead of 11-15.",
+      "Archers at level 30-40 beat the strongest dungeon masters about 3 times in 4 (was about half). Bows didn't get stronger: foes are now sized for how many arrows you can really loose in a round.",
+      "Frost runes (every power attack shatters the frost) and a sneak attack to open a fight now count when a foe's health is set, so high-level rogues don't end masters in a blink.",
+      "Auto no longer wastes the last action of a turn on a spell that barely scratches the foe when you're out of breath: it keeps your guard up instead.",
+    ] },
     { id: "b491-cinesubs", build: 491, date: "4 Dec 2026", title: "Story scenes look like a film", items: [
       "The opening and every story scene now play like a film: black bars slide in, the words fade in one by one on a soft dark band at the bottom of the picture, stay for a moment, then gently fade away.",
       "When someone speaks, their name appears in small gold letters above the line. Act cards get a gold title and a thin drawn line under it.",

@@ -7,6 +7,13 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b492-balance3": ["Poprawki balansu 3: uczciwe walki dla ostrzy i łuków",
+      "Niektóre runy na broni liczyły się jako dodatkowe obrażenia, gdy gra dobierała siłę twardego wroga, nawet te, które obrażeń nie dodają (Rozdzieranie, Zguba Pustki, Wysysanie...). Wrogowie dostawali dużo więcej zdrowia, niż twoje ostrze mogło im zabrać. Teraz liczą się tylko runy, które naprawdę ranią.",
+      "Skrytobójcy w okolicach 10. poziomu znowu wygrywają większość walk z silnymi wrogami (mniej więcej 8 na 10, było mniej więcej pół na pół).",
+      "Wojownicy na poziomach 30-40 kończą pana podziemi w jakieś 7-8 rund zamiast 11-15.",
+      "Łucznicy na poziomach 30-40 pokonują najsilniejszych panów podziemi mniej więcej 3 razy na 4 (było mniej więcej pół na pół). Łuki nie są silniejsze: wrogowie są teraz dobierani do tego, ile strzał naprawdę wypuszczasz w rundzie.",
+      "Runy mrozu (każdy silny atak rozbija szron) i atak z ukrycia na początek walki liczą się teraz przy ustalaniu zdrowia wroga, więc skrytobójcy na wysokich poziomach nie kończą panów podziemi w mgnieniu oka.",
+      "Auto nie marnuje już ostatniej akcji tury na czar, który ledwo drapie wroga, gdy brakuje ci tchu: zamiast tego trzyma gardę."],
     "b491-cinesubs": ["Sceny fabularne wyglądają jak film",
       "Wstęp i wszystkie sceny fabularne grają teraz jak film: wsuwają się czarne pasy, słowa pojawiają się po kolei na miękkim, ciemnym pasie u dołu obrazu, chwilę zostają, a potem łagodnie znikają.",
       "Gdy ktoś mówi, nad kwestią pojawia się jego imię małymi złotymi literami. Karty aktów mają złoty tytuł i cienką, rysowaną linię pod spodem.",
