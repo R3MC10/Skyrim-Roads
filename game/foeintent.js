@@ -163,7 +163,16 @@ const FOEINTENT = (() => {
   /* fightread.js intents(): put the target on each intent (and an ally's own numbers when it goes for them) */
   function tag(sess, its) {
     const f = sess?.f; if (!f || !Array.isArray(its)) return its;
-    const ts = Array.isArray(f.foeTgts) ? f.foeTgts : [];
+    let ts = Array.isArray(f.foeTgts) ? f.foeTgts : [];
+    /* [bal2] a teammate's phone with several foes on the field: f.foeTgts are only the loaded foe's own targets, but the
+       moves in this list come from every foe in turn. The leader's phone packed each foe's moves with their targets
+       (intentprev.js packAll → foefield.js view() → x.it), so read the target of move i from there, in the same order. */
+    const fd = sess.field;
+    if (fd && fd.view && Array.isArray(fd.foes) && fd.foes.some((x) => Array.isArray(x.it))) {
+      const list = []; for (const x of fd.foes) if (!x.down && Array.isArray(x.it)) for (const c of x.it) list.push(c);
+      list.sort((a, b) => a.o - b.o);
+      if (list.length) ts = list.map((c) => (c.t ? { ...c.t } : null));
+    }
     its.forEach((it, i) => {
       const d = ts[i]; if (!d || it.skip || it.heal || (it.buff && !it.tele)) return;
       it.tgt = { ...d, label: label(d, sess), me: d.k === myKey(sess) };

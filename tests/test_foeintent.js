@@ -8,7 +8,7 @@ const c = { process: { env: process.env }, console, Math, Date, JSON, Float64Arr
 vm.createContext(c);
 const tbsrc = fs.readFileSync(path.join(__dirname, "test_tbfight.js"), "utf8");
 const list = JSON.parse(tbsrc.match(/for \(const f of (\[[^\]]*"tbfight\.js"[^\]]*\])/)[1]);
-const EXTRA = ["guilds.js", "priests.js", "horsetravel.js", "market.js", "craftfair.js", "followers2.js", "followerai.js", "combo.js", "dragons.js", "foekit.js", "fightread.js", "foeintent.js", "initiative.js", "tbfight.js", "sharedfight.js"];
+const EXTRA = ["guilds.js", "priests.js", "horsetravel.js", "market.js", "craftfair.js", "followers2.js", "followerai.js", "combo.js", "dragons.js", "foekit.js", "fightread.js", "foeintent.js", "initiative.js", "tbfight.js", "sharedfight.js", "intentprev.js"];
 for (const f of [...new Set(list.filter((x) => x !== "foeintent.js" && x !== "tbfight.js").concat(EXTRA))]) if (fs.existsSync(W + f)) vm.runInContext(fs.readFileSync(W + f, "utf8").replace(/^const (\w+) =/m, "var $1 ="), c);
 const helpers = tbsrc.slice(tbsrc.indexOf("const LEVELS"), tbsrc.indexOf("if (!process.env.SIMONLY)"));
 vm.runInContext(helpers + `
@@ -118,8 +118,10 @@ if (!process.env.SIMONLY) {
     OK(heal / Math.max(1, acts) > 0.1, "healers draw a big share of the blows (since rows: melee foes can't reach a back-row healer while the front row stands): " + heal + "/" + acts);
     OK(guard > 0, "the guard steps in (shown on the chip): " + guard);
     // the shared screen: Beta's phone gets the same targets, and the blow aimed at her reads "→ you" there.
-    // Seeded dice: with rows a party meets two or three bandits, and whether the forced targets below reach every
-    // foe's plate depended on how the group rolled (it failed ~2 runs in 6); the same dice every run now.
+    // Seeded dice (FI_SEED): with rows a party meets two or three bandits. The forced targets below are the loaded foe's
+    // only; the other foes keep their own. [bal2] That was a real bug: a teammate's phone read every move's target from
+    // the loaded foe's list (foeintent.js tag), so the 2nd foe's move could say "→ Alfa" there and "→ Beta" on Alfa's.
+    // It now reads each foe's packed moves (intentprev.js packAll); seeds 1-8 pass.
     const rnd0 = Math.random; let seed = +(process.env.FI_SEED || 3) >>> 0;
     Math.random = () => { seed = (seed + 0x6D2B79F5) >>> 0; let t = seed; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
     let s, f, B, ss, r;
@@ -146,7 +148,8 @@ if (!process.env.SIMONLY) {
       const atB = pairs.find(([a]) => a.tgt.k === FI.keyOf(B));
       OK(!atB || (atB[0].tgt.label === "you" && atB[0].tgt.me && atB[1].tgt.label === "Beta" && !atB[1].tgt.me), "a blow at Beta reads '→ you' on Beta's phone and '→ Beta' on Alfa's");
       FI.plan = plan0;
-      OK(!mi[1]?.tgt || mi[1].tgt.label === "Alfa", "and the blow at Alfa reads '→ Alfa' on Beta's phone");
+      const atA = pairs.find(([, b]) => b.tgt.k === "host");   // with several foes, move 2 may be another foe's (its own target)
+      OK(!atA || atA[0].tgt.label === "Alfa", "and the blow at Alfa reads '→ Alfa' on Beta's phone");
       OK(FI.refresh(m) === false && m.f.foeTgts[0].k === FI.keyOf(B), "a teammate's phone never re-rolls targets");
     } else OK(false, "the party fight reached Beta's turn");
     Math.random = rnd0; }
