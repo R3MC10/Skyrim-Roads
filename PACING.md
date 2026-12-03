@@ -22,8 +22,8 @@ Rough clock (median, from `tests/sim_unlocktimes.js`): level 2 ≈ 20 min, 3 ≈
 | Gate id | What opens | When it opens (first of these) | What the "New:" card says |
 |---|---|---|---|
 | `surv_camp` | Camping: the Camp card (fire, tent, cook, sleep) and its buttons | The first time you stop in the wilds after the escape, from level 2 · or level 5 | Out in the wilds you can light a fire, pitch a tent, cook and sleep. |
-| `surv_drink` | The Drink meter, thirst, drinking and filling waterskins | Level 3 · or act 1 step 1 (the letter's first step) | Drink joins your meters. Carry a waterskin. |
-| `surv_rest` | The Rest meter and tiredness | Level 4 · or act 1 step 3 | Rest joins your meters. Sleep now and then. |
+| `surv_drink` | The Drink meter, thirst, drinking and filling waterskins | Level 3 · or act 1 reaches "The First Gate" | Drink joins your meters. Carry a waterskin. |
+| `surv_rest` | The Rest meter and tiredness | Level 4 · or act 1 reaches "Faces in Whiterun" | Rest joins your meters. Sleep now and then. |
 | `cm_dodge` | The Dodge roll on the fight bar | After the escape: level 2 · or your first two fights won | Tap Dodge when a big blow is coming. |
 | `cm_injury` | Injuries from big hits | The first big hit that would injure you, from level 3 · or level 6 | Big hits can leave an injury; a bed, a potion or a healer fixes it. |
 | `spl_combo` | Spell combos | The first time you cast two different spells in a row at the same foe (after the escape) · or level 10 | Two fitting spells one after the other make a combo. |

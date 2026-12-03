@@ -334,6 +334,7 @@ const SPELLSMOD = (() => {
     const cur = tagOf(sp), r = roundOf(f), prev = f.smLast;
     f.smLast = { ...cur, r, e: f.e, id };
     if (!prev || prev.e !== f.e || prev.r < r - 1 || f.ehp <= 0 || prev.id === id) return out;
+    if (f.s && typeof FEATLOCK !== "undefined" && FEATLOCK.gate && !FEATLOCK.gate(f.s, "spl_combo", { discover: true })) return out;   // [pacing] your first two different spells in a row teach combos
     const hit = COMBOS.find(([, , , when]) => { try { return when(prev, cur, f); } catch (e) { return false; } });
     if (!hit) return out;
     const [key, name, , , fx] = hit;

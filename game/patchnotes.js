@@ -10,6 +10,14 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
+    { id: "b460-pacing", build: 460, date: "4 Dec 2026", title: "New things arrive as you play", items: [
+      "A new hero no longer gets every system at once. You start with warmth and food, your first spells and the plain perk trees, and the rest opens as you go.",
+      "Drink joins your meters around level 3 and Rest around level 4. Camping shows the first time you stop out in the wilds.",
+      "The dodge roll comes after your first fights, injuries with your first really big hit, spell combos the first time you cast two different spells in a row, and spell research once you join the College.",
+      "The perk overhaul's styles and deeper perks show up as your skills grow. The hunters' lodge, tracks, the Hall of Finds, the map key and pouches open when you first need them.",
+      "Each one gets a short New card, one at a time, never in the middle of a fight.",
+      "Your existing heroes keep everything they already have. Want it all now? Settings → Show all features.",
+    ] },
     { id: "b459-qolmod", build: 459, date: "4 Dec 2026", title: "A clearer map, and pouches for more room", items: [
       "New Map key button on the map (under the zoom buttons): every marker with its word, main roads and paths, and Show toggles for Quests, Shops, Gathering and Dungeons. Turn off what you don't need right now and the rest is easier to read.",
       "Show the way: tap a pin, a place or the quest in the Map key and pick Show the way. The road you'd take lights up in gold from where you stand, with how long it takes. It follows you as you walk and goes away when you get there.",
