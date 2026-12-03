@@ -7,6 +7,11 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b460-blackmap2": ["Mapa świata już nie zostaje czarna, i ekran Diagnostyki",
+      "Na niektórych telefonach karta Świat mogła się otworzyć z czarną mapą, pustym paskiem bohatera i bez przycisku Ulubione. Gdy jedna część gry zawiodła przy starcie, reszta w ogóle nie ruszała. Teraz każda część startuje osobno, więc mapa, pasek bohatera i Ulubione zawsze się pojawiają.",
+      "Jeśli telefonowi zabraknie pamięci grafiki i wyczyści mapę, mapa sama rysuje się od nowa.",
+      "Nowy ekran Diagnostyki: Menu → Diagnostyka (albo Ustawienia → Pomoc → Diagnostyka). Pokazuje wersję gry, silnik przeglądarki telefonu, ekran i pamięć, to, co zawiodło, i ostatnie błędy. Jeśli coś wygląda źle, zrób zrzut ekranu i wyślij nam.",
+      "Zgłoś problem wysyła teraz te same dane samo z siebie."],
     "b459-qolmod": ["Czytelniejsza mapa i sakiewki na więcej miejsca",
       "Nowy przycisk Legenda na mapie (pod przyciskami przybliżania): każdy znacznik z opisem, główne drogi i ścieżki oraz przełączniki Pokaż: Zadania, Sklepy, Zbieranie i Lochy. Wyłącz to, czego teraz nie potrzebujesz, a reszta będzie czytelniejsza.",
       "Pokaż drogę: stuknij pinezkę, miejsce albo zadanie w Legendzie i wybierz Pokaż drogę. Droga, którą byś poszedł, świeci na złoto od miejsca, w którym stoisz, z czasem podróży. Idzie za tobą, kiedy wędrujesz, i znika, gdy dotrzesz.",
