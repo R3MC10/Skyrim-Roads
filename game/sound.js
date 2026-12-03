@@ -466,6 +466,19 @@ const SOUND = (() => {
   function decode(ab) {   // both the old callback form (older WebViews) and the promise form
     return new Promise((res, rej) => { try { const p = ctx.decodeAudioData(ab, res, rej); if (p && p.then) p.then(res, rej); } catch (e) { rej(e); } });
   }
+  const later = [];
+  function loadLater() {
+    setTimeout(function next() {
+      const it = later.shift(); if (!it) return;
+      fetch(it[1]).then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(it[1])))).then(decode).then((b) => { (sfxBuf[it[0]] ||= []).push(b); }).catch(() => { /* stays quiet */ }).then(() => setTimeout(next, 120));
+    }, 8000);
+  }
+  /* [feelfx] a piece that ended (or waited out its quiet gap) starts a fresh one, never the same file from the top */
+  function resume(T) {
+    if (!T || T.gapT || hidden) return;
+    if (T.el.ended) pickFile(T);
+    if (T.el.paused) T.el.play()?.catch?.(() => { /* next tap */ });
+  }
   function loadFiles() {
     if (filesAsked) return;
     filesAsked = true;
@@ -481,9 +494,10 @@ const SOUND = (() => {
         if (m[1] === "mus") { (musFile[m[2]] ||= []).push(f); continue; }
         if (m[1] === "amb" && m[2].startsWith("bed-")) { bedFile[m[2].slice(4)] = f; continue; }   // lazy: see wantBedFile   // mus-explore-1.mp3, mus-explore-2.mp3 … all play as "explore"
         const key = (m[1] === "amb" ? "amb-" : "") + m[2];
+        if (key.startsWith("bark-")) { later.push([key, f]); continue; }   // [feelfx] voices load a little later, one by one: the first tap stays light
         fetch(f).then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(f)))).then(decode).then((b) => { (sfxBuf[key] ||= []).push(b); }).catch(() => { /* that file stays procedural */ });
       }
-    }).catch(() => { /* no list: all procedural */ }).then(() => { done(); try { applyAmb(); } catch (e) { /* never break the game */ } });   // the loops this scene wants can load now
+    }).catch(() => { /* no list: all procedural */ }).then(() => { done(); try { applyAmb(); } catch (e) { /* never break the game */ } loadLater(); });   // the loops this scene wants can load now
   }
   /* play a decoded recording; base = the effect it stands in for (loudness, reverb) */
   function playFile(name, t, base, dest, opts) {
@@ -544,7 +558,7 @@ const SOUND = (() => {
     const t = ctx.currentTime;
     T.g.gain.cancelScheduledValues(t); T.g.gain.setValueAtTime(T.g.gain.value, t); T.g.gain.setTargetAtTime(T.routed ? MUS_FILE_VOL : 1, t, tau);   // ~3 s crossfade (musicdir.js: faster into a fight)
     if (!T.routed) T.el.volume = elVol();
-    if (!hidden && T.el.paused && !T.gapT) T.el.play()?.catch?.(() => { /* blocked until the next tap; unlock() retries */ });
+    resume(T);   // blocked until the next tap? unlock() retries
     return T;
   }
   /* a random piece of this kind, not the one that just played */
@@ -858,7 +872,7 @@ const SOUND = (() => {
     if (!unlocked) { if (!init()) return; unlocked = true; loadFiles(); }
     if (ctx.state !== "running" && !hidden) ctx.resume?.().catch(() => {});
     syncMusic();
-    if (curTrack && curTrack.el.paused && !curTrack.gapT && !hidden) curTrack.el.play()?.catch?.(() => {});   // a loop the phone blocked: this tap may free it (not during a quiet gap)
+    resume(curTrack);   // a loop the phone blocked: this tap may free it (not during a quiet gap)
     startAmb(); applyAmb();
   }
   if (typeof document !== "undefined") {
@@ -877,7 +891,7 @@ const SOUND = (() => {
         if (playing) { queue = []; nextBeat = ctx.currentTime + 0.25; }
         nextStep = 0; for (const k of Object.keys(nextAt)) nextAt[k] = 0;
         applyVolume();
-        if (curTrack && curTrack.el.paused && !curTrack.gapT) curTrack.el.play()?.catch?.(() => {});
+        resume(curTrack);
         syncMusic();   // the title wind comes back if it should
       });
     };
