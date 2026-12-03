@@ -10,6 +10,14 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
+    { id: "b454-worldmod", build: 454, date: "4 Dec 2026", title: "Livelier towns: districts, people with jobs, and real nights", items: [
+      "Every hold city and the bigger towns now have districts to walk into: market squares, docks, temples, guild yards, back alleys, noble quarters, mines, mills and the big graveyard. Tap one on the town picture, or find them under Districts in the list.",
+      "Each district has someone who needs a hand (the task goes straight into your Journal and can be tracked), a rumour that changes from day to night and sometimes marks a place on your map, and a small thing to do once a day, with a different one at night.",
+      "Towns keep hours: markets pack up in the evening, the alleys only wake up after dark, temples never close, and inns are open all night. Shops still trade from 08:00 to 20:00.",
+      "Day and night on the town pictures: golden mornings and evenings, blue nights, grey storms, and at night the windows, lanterns and torches light up. Fires flicker, and caves and halls feel warm. It all fades in slowly as the hours pass.",
+      "The road view fades smoothly from day to dusk to night now instead of switching all at once.",
+      "Towns sound busy by day and quiet at night; in the evening you can hear the inn from the street, and the docks sound like the water.",
+    ] },
     { id: "b453-gearmod", build: 453, date: "4 Dec 2026", title: "Gear of the North: 230 new weapons and armour, 36 new enchantments and the Hall of Finds", items: [
       "24 new families of armour and weapons, one for every hold, the far regions and the big orders: Wheatguard, Copperclad, Saltwake, Barrowborn, Gloamshell, Tuskbone, Hollowbound, Starwrought and more. Over 200 pieces, from the first roads to the very top, every slot.",
       "Wear three pieces of one family for its set bonus (the Barrowborn shrug off the dead, Saltwake keeps the frost out, Rimeweave brings magicka back faster...).",

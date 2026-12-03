@@ -7,6 +7,13 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b454-worldmod": ["Żywsze miasta: dzielnice, ludzie z zadaniami i prawdziwe noce",
+      "Każda stolica twierdzy i większe miasteczka mają teraz dzielnice do odwiedzenia: rynki, doki, świątynie, place gildii, zaułki, dzielnice szlacheckie, kopalnie, młyny i wielki cmentarz. Stuknij jedną na obrazku miasta albo znajdź je w liście pod Dzielnice.",
+      "W każdej dzielnicy ktoś potrzebuje pomocy (zadanie trafia prosto do dziennika i można je śledzić), krąży plotka, która zmienia się w dzień i w nocy i czasem zaznacza miejsce na mapie, a raz dziennie jest coś drobnego do zrobienia, w nocy coś innego.",
+      "Miasta mają godziny: targi zwijają się wieczorem, zaułki budzą się dopiero po zmroku, świątynie nigdy nie zamykają, a karczmy są otwarte całą noc. Sklepy wciąż handlują od 08:00 do 20:00.",
+      "Dzień i noc na obrazkach miast: złote poranki i wieczory, niebieskie noce, szare burze, a nocą zapalają się okna, latarnie i pochodnie. Ogień migocze, a jaskinie i sale są ciepłe. Wszystko zmienia się powoli wraz z godzinami.",
+      "Widok drogi płynnie przechodzi z dnia w zmierzch i noc, zamiast przeskakiwać od razu.",
+      "Miasta brzmią gwarnie w dzień i cicho w nocy; wieczorem słychać karczmę z ulicy, a w dokach słychać wodę."],
     "b453-gearmod": ["Sprzęt Północy: 230 nowych broni i zbroi, 36 nowych zaklęć i Sala Znalezisk",
       "24 nowe rodziny zbroi i broni, po jednej dla każdej twierdzy, dalekich krain i wielkich zakonów: Straż Łanów, Miedziane Zbroje, Słony Szlak, Kurhanowi Wojowie, Mroczna Skorupa, Kościane Kły, Spętani Pustką, Kuci w Gwiazdach i inne. Ponad 200 rzeczy, od pierwszych dróg po sam szczyt, na każde miejsce.",
       "Załóż trzy części jednej rodziny, a dostaniesz premię za komplet (Kurhanowi Wojowie lepiej znoszą umarłych, Słony Szlak chroni przed mrozem, Szronowy Splot szybciej oddaje magię...).",
