@@ -148,7 +148,8 @@ for (const k of J.CAREERS) {
 { const s = fresh(); at(s, "Whiterun");
   ok(!J.conOffers(s).length, "no contracts before rank 2");
   J.st(s).mer.pts = 20; const o = J.conOffers(s); ok(o.length === 2 && o.every((x) => x.to !== "Whiterun" && x.pay > 30 && !x.risky), "rank 2: two calm contracts: " + o.map((x) => x.to + " " + x.pay));
-  J.st(s).mer.pts = 60; const o3 = J.conOffers(s); ok(o3.length === 3 && o3[2].risky && o3[2].pay > o3[0].pay, "rank 3: a risky one pays more");
+  J.st(s).mer.pts = 60; const o3 = J.conOffers(s); const per = (x) => x.pay / (25 + G.pxDist(WORLD.places[x.from], WORLD.places[x.to]) / 5.5);   // pay for the same road (offers roll random towns)
+  ok(o3.length === 3 && o3[2].risky && per(o3[2]) > 1.4 * per(o3[0]), "rank 3: a risky one pays more for the same road: " + o3.map((x) => x.to + " " + x.pay));
   ok(J.conTake(s, o3[0].key).ok && J.conTake(s, o3[1].key).err, "one contract at a time");
   ok(!J.conOffers(s).some((x) => x.key === o3[0].key), "a signed contract is gone from the board");
   const e = NPCTASKS.list(s).find((x) => x.key.startsWith("jmc:")); ok(e && e.place === o3[0].to && e.due, "the contract is in the Journal with its place and deadline");
@@ -244,6 +245,7 @@ for (const k of J.CAREERS) {
   J.buy(s, "wine", 1); J.sell(s, "wine", 1); J.conDrop(s); J.learnSheet(s, "lantern");
   for (const [en, p] of J.PAIRS) ok(p && p.trim() && (p !== en || /^(Bard)$/.test(en)), "Polish for: " + en);
   ok(J.PAIRS.length > 80, "pairs collected: " + J.PAIRS.length);
+  { const far = at(fresh(), "Whiterun"), e = J.join(far); ok(e && /w Samotni\\./.test(e.err || ""), "PL: the Hall's town comes from NAMES in its case: " + (e && e.err)); }
   for (const n2 of ["Crowd Pleaser", "Wagon Master", "Market Sense", "Lodge Veteran", "Wagon robbers"]) ok(I18N.tr(n2) && I18N.tr(n2) !== n2, "PL: " + n2);
   ok(I18N.tr("Song Sheet: Seven Winters at the Ford") === "Karta z pieśnią: Siedem zim przy brodzie" || /Karta z pieśnią/.test(I18N.name ? I18N.name("item", "jm_sheet_ford", "Song Sheet: Seven Winters at the Ford") : ""), "PL: song sheet names");
   I18N.lang = () => "en";
