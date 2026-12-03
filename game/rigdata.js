@@ -12,6 +12,8 @@
        pelvis: hip = the point between the hip joints (the thighs hang from here)
        foot: sole = the row the boot stands on
        leg-bent: noBoot = the picture stops at the knee (no shin or boot): the rider's leg is built from thigh, shin and foot
+       shin, forearm, foot: top = [rigfix] the row above which the painted round top (a cloth "plug", a boot's opening)
+             is hidden: the joint is covered by the limb above (the thigh, the upper arm) or the boot goes over the shin
        head: nw = the neck's width (the other races' heads, HEADS below, are scaled to it)
              [rigfix] p sits in the middle of the neck (measured across the neck a little above the stump), so the
              head is centred on the collar's neck socket (torso n); it was at the back of the neck on most heads, which
@@ -28,12 +30,12 @@ const RIGDATA = (() => {
       torso: { w: 391, h: 503, p: [225, 452], s: [120, 205], n: [236, 52], cut: 440 },
       pelvis: { w: 423, h: 445, p: [225, 32], hip: [222, 150] },
       uparm: { w: 248, h: 372, p: [131, 84], e: [88, 321] },
-      forearm: { w: 156, h: 333, p: [76, 62], e: [73, 297] },
+      forearm: { w: 156, h: 333, p: [76, 62], e: [73, 297], top: 28 },
       "hand-open": { w: 145, h: 205, p: [56, 52], e: [84, 190] },
       "hand-fist": { w: 155, h: 141, p: [49, 61], e: [137, 75] },
       thigh: { w: 200, h: 414, p: [102, 63], e: [80, 335] },
-      shin: { w: 193, h: 393, p: [98, 63], e: [91, 345] },
-      foot: { w: 225, h: 148, p: [58, 40], sole: 140 },
+      shin: { w: 193, h: 393, p: [98, 63], e: [91, 345], top: 28 },
+      foot: { w: 225, h: 148, p: [58, 40], sole: 140, top: 14 },
       "leg-bent": { w: 285, h: 473, p: [107, 105], e: [140, 454] },
     } },
     "nordm-iron": { ppu: 23.6, parts: {
@@ -45,8 +47,8 @@ const RIGDATA = (() => {
       "hand-open": { w: 270, h: 182, p: [56, 64], e: [248, 104] },
       "hand-fist": { w: 230, h: 153, p: [56, 64], e: [212, 77] },
       thigh: { w: 211, h: 515, p: [111, 45], e: [79, 474] },
-      shin: { w: 214, h: 454, p: [112, 87], e: [101, 423] },
-      foot: { w: 288, h: 200, p: [70, 45], sole: 190 },
+      shin: { w: 214, h: 454, p: [112, 87], e: [101, 423], top: 42 },
+      foot: { w: 288, h: 200, p: [70, 45], sole: 190, top: 18 },
       "leg-bent": { w: 320, h: 497, p: [160, 64], e: [128, 476] },
     } },
     "nordm-steel": { ppu: 23.6, parts: {
@@ -54,12 +56,12 @@ const RIGDATA = (() => {
       torso: { w: 335, h: 475, p: [165, 430], s: [55, 140], n: [170, 30], cut: 420 },
       pelvis: { w: 419, h: 469, p: [215, 30], hip: [215, 150] },
       uparm: { w: 250, h: 342, p: [125, 73], e: [79, 303] },
-      forearm: { w: 139, h: 373, p: [71, 56], e: [71, 339] },
+      forearm: { w: 139, h: 373, p: [71, 56], e: [71, 339], top: 22 },
       "hand-open": { w: 271, h: 176, p: [54, 60], e: [247, 98] },
       "hand-fist": { w: 236, h: 153, p: [58, 65], e: [217, 79] },
       thigh: { w: 199, h: 511, p: [102, 44], e: [88, 455] },
-      shin: { w: 188, h: 456, p: [100, 80], e: [82, 430] },
-      foot: { w: 283, h: 184, p: [70, 40], sole: 176 },
+      shin: { w: 188, h: 456, p: [100, 80], e: [82, 430], top: 40 },
+      foot: { w: 283, h: 184, p: [70, 40], sole: 176, top: 14 },
       "leg-bent": { w: 321, h: 492, p: [159, 72], e: [149, 470] },
     } },
     "nordf-leather": { ppu: 21.5, parts: {
@@ -67,12 +69,12 @@ const RIGDATA = (() => {
       torso: { w: 291, h: 424, p: [150, 390], s: [68, 130], n: [150, 30], cut: 380 },
       pelvis: { w: 398, h: 357, p: [200, 25], hip: [200, 120] },
       uparm: { w: 223, h: 337, p: [109, 76], e: [64, 303] },
-      forearm: { w: 139, h: 301, p: [73, 64], e: [83, 273] },
+      forearm: { w: 139, h: 301, p: [73, 64], e: [83, 273], top: 32 },
       "hand-open": { w: 205, h: 133, p: [37, 42], e: [180, 72] },
       "hand-fist": { w: 175, h: 113, p: [41, 47], e: [159, 52] },
       thigh: { w: 217, h: 423, p: [117, 47], e: [77, 384] },
-      shin: { w: 198, h: 344, p: [103, 75], e: [98, 316] },
-      foot: { w: 268, h: 155, p: [60, 40], sole: 148 },
+      shin: { w: 198, h: 344, p: [103, 75], e: [98, 316], top: 38 },
+      foot: { w: 268, h: 155, p: [60, 40], sole: 148, top: 16 },
       "leg-bent": { w: 262, h: 431, p: [132, 60], e: [70, 401], noBoot: 1 },   // the thigh only: in the saddle rig.js folds the thigh, shin and boot instead
     } },
     "nordf-iron": { ppu: 23.6, parts: {
@@ -84,8 +86,8 @@ const RIGDATA = (() => {
       "hand-open": { w: 283, h: 186, p: [57, 64], e: [252, 104] },
       "hand-fist": { w: 230, h: 159, p: [60, 68], e: [211, 77] },
       thigh: { w: 208, h: 521, p: [106, 49], e: [81, 481] },
-      shin: { w: 217, h: 471, p: [112, 95], e: [98, 443] },
-      foot: { w: 285, h: 208, p: [75, 50], sole: 196 },
+      shin: { w: 217, h: 471, p: [112, 95], e: [98, 443], top: 44 },
+      foot: { w: 285, h: 208, p: [75, 50], sole: 196, top: 20 },
       "leg-bent": { w: 354, h: 516, p: [174, 78], e: [155, 496] },
     } },
     "nordf-steel": { ppu: 23.6, parts: {
@@ -97,8 +99,8 @@ const RIGDATA = (() => {
       "hand-open": { w: 293, h: 191, p: [61, 68], e: [265, 103] },
       "hand-fist": { w: 249, h: 166, p: [62, 70], e: [229, 87] },
       thigh: { w: 212, h: 521, p: [107, 44], e: [86, 483] },
-      shin: { w: 222, h: 472, p: [115, 95], e: [99, 448] },
-      foot: { w: 298, h: 216, p: [80, 45], sole: 205 },
+      shin: { w: 222, h: 472, p: [115, 95], e: [99, 448], top: 44 },
+      foot: { w: 298, h: 216, p: [80, 45], sole: 205, top: 16 },
       "leg-bent": { w: 359, h: 499, p: [179, 75], e: [165, 478] },
     } },
   };

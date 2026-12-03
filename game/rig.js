@@ -292,9 +292,12 @@ const PAINTRIG = (() => {
 
   // ---------------------------------------------------------------- drawing
   const angOf = (a, b) => Math.atan2(b[1] - a[1], b[0] - a[0]);
+  /* cut: rows below it are hidden; [rigfix] q.top: rows above it are hidden (the round "plug" painted on top of a shin,
+     a forearm or the opening of a boot, which showed as a flat disc at the knee, the elbow or beside the ankle) */
   function put(g, img, q, u, x, y, a, cut) {
     g.save(); g.translate(x, y); if (a) g.rotate(a);
-    if (cut) { const iw = img.width || img.naturalWidth, ih = img.height || img.naturalHeight; g.drawImage(img, 0, 0, iw, ih * cut / q.h, -q.p[0] * u, -q.p[1] * u, q.w * u, cut * u); }
+    const top = q.top || 0;
+    if (cut || top) { const iw = img.width || img.naturalWidth, ih = img.height || img.naturalHeight, bot = cut || q.h; g.drawImage(img, 0, ih * top / q.h, iw, ih * (bot - top) / q.h, -q.p[0] * u, (top - q.p[1]) * u, q.w * u, (bot - top) * u); }
     else g.drawImage(img, -q.p[0] * u, -q.p[1] * u, q.w * u, q.h * u);
     g.restore();
   }
@@ -399,10 +402,12 @@ const PAINTRIG = (() => {
     limbAt(g, ctx, "forearm", v, arm.el, arm.wr, arm.sh);
     return handPart ? handAt(g, ctx, arm, handPart, handV, want) : null;
   }
+  /* [rigfix] the boot goes on over the shin (the leg goes INTO the boot, the boot's opening trimmed by q.top); the shin
+     was drawn over the boot and the boot's round opening showed beside it */
   function legAt(g, ctx, L, v) {
     limbAt(g, ctx, "thigh", v, L.hip, L.knee);
-    uprightAt(g, ctx, "foot", v, L.ankle, L.toe);
     limbAt(g, ctx, "shin", v, L.knee, L.ankle, L.hip);
+    uprightAt(g, ctx, "foot", v, L.ankle, L.toe);
   }
   function flaskAt(g, x, y, col, k) {
     g.save(); g.translate(x, y); g.scale(k, k);
