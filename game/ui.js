@@ -2314,7 +2314,8 @@
       const rows = magicRows(); const sel = rows.find((r) => r.id === sky.sel) || null;
       const tiers = ["all", "Novice", "Apprentice", "Adept", "Expert", "Master"];
       head = `<div class="sb-tiers">${tiers.map((t) => `<button class="sb-tier ${(sky.tier || "all") === t ? "on" : ""} tier-${t.toLowerCase()}" data-act="skytier" data-id="${t}">${t === "all" ? "All tiers" : t}</button>`).join("")}</div>${typeof MENUS2 !== "undefined" ? MENUS2.magicSortBar(sky) : `<div class="sky-head sky-cols2"><button data-act="skymsort" data-id="name">Name${sky.msort !== "cost" ? " ▾" : ""}</button><button data-act="skymsort" data-id="cost">Cost${sky.msort === "cost" ? " ▾" : ""}</button></div>`}`;
-      list = rows.map((r) => `<button class="sky-row sky-cols2 ${r.id === sky.sel ? "sel" : ""} ${r.school ? ` sch-${r.school.toLowerCase()}` : ""}${r.el ? ` el-${r.el}` : ""}${r.support ? " sb-sup" : ""}" data-act="skysel" data-id="${esc(r.id)}"><span class="nm sk-nm ${typeof CC !== "undefined" ? `sch-${CC.school(r.id)} el-${CC.element(r.id) || "none"}` : ""}">${magicIcon(r.id, 26)}<span>${esc(r.name)}<small>${esc(r.sub)}</small></span></span><span class="num cost-mag">${r.cost ?? ""}</span></button>`).join("") || '<p class="sub sky-empty">Nothing here.</p>';
+      const LZ = typeof LAZYICO !== "undefined" ? LAZYICO : null; if (LZ) LZ.begin();   // [firstuse] rows past the first screen get their icons right after the menu shows
+      list = rows.map((r, ri) => `<button class="sky-row sky-cols2 ${r.id === sky.sel ? "sel" : ""} ${r.school ? ` sch-${r.school.toLowerCase()}` : ""}${r.el ? ` el-${r.el}` : ""}${r.support ? " sb-sup" : ""}" data-act="skysel" data-id="${esc(r.id)}"><span class="nm sk-nm ${typeof CC !== "undefined" ? `sch-${CC.school(r.id)} el-${CC.element(r.id) || "none"}` : ""}">${LZ ? LZ.icon(26, () => magicIcon(r.id, 26), ri < 18 || r.id === sky.sel) : magicIcon(r.id, 26)}<span>${esc(r.name)}<small>${esc(r.sub)}</small></span></span><span class="num cost-mag">${r.cost ?? ""}</span></button>`).join("") || '<p class="sub sky-empty">Nothing here.</p>';
       detail = sel ? magicDetail(sel) : "";
     } else {
       const rows = skillRows(); const sel = rows.find((r) => r.id === sky.sel) || null;
@@ -2342,6 +2343,7 @@
       <div class="sky-vitals"><div class="bar"><i style="width:${pct(hp, mh)}%;background:var(--hp)"></i></div><div class="bar"><i style="width:100%;background:var(--mp)"></i></div><div class="bar"><i style="width:100%;background:var(--sp)"></i></div></div>
     </div>`;
     if (mtRestore) mtRestore();
+    if (sky.page === "magic" && typeof LAZYICO !== "undefined") LAZYICO.fill(el);
     if (typeof FAVWHEEL !== "undefined") FAVWHEEL.afterMenu(el, S, sky);   // ★ Favourite in the details
     if (typeof MOTION !== "undefined") MOTION.menu(el, sky.page, sky.cat);
     if (typeof MENUS !== "undefined") MENUS.skyOn(sky.page, el);
@@ -2932,11 +2934,30 @@
   const myChannels = () => ["world", ...(party ? [party.id] : []), ...(myClan() ? ["clan:" + myClan().id] : [])];
   const curChannel = () => (chatCh === "clan" && myClan() ? "clan:" + myClan().id : chatCh !== "world" && chatCh !== "clan" && party ? party.id : "world");
   const chatUnread = () => { const ch = myChannels(); return chatDocs.filter((d) => d.from !== S?.id && d.t > chatSeen && ch.includes(d.ch)).length; };   // [perf] channels once, not per message
+  /* [firstuse] true when the fake chat's 3-hour window is worked out; else works it out a few ms at a time while the
+     page is idle and fills the chat when done (opening the chat does it at once) */
+  let chatWarm = 0;
+  function chatWarmUp(t, lang, at) {
+    if (!FAKECHAT.warm || FAKECHAT.warm(t, lang, at, 0) || (tab === "social" && socTab === "chat")) return true;
+    if (chatWarm) return false;
+    chatWarm = 1;
+    const ric = (fn) => (typeof requestIdleCallback === "function" ? requestIdleCallback(fn, { timeout: 1000 }) : setTimeout(() => fn({ timeRemaining: () => 8, didTimeout: true }), 50));
+    const step = (dl) => {
+      const ms = dl && !dl.didTimeout ? Math.max(3, Math.min(10, dl.timeRemaining() - 1)) : 6;
+      let doneW = true; try { doneW = FAKECHAT.warm(t, lang, at, ms); } catch { doneW = true; }
+      if (!doneW) return ric(step);
+      chatWarm = 0; try { onChat(chatRaw); } catch { /* next tick fills it */ }
+    };
+    ric(step);
+    return false;
+  }
   function onChat(docs) {
     chatRaw = docs;
     const mixed = typeof FAKECHAT !== "undefined" && typeof FAKEPLAY !== "undefined" && S ? fpSafe(() => { const t = G.now(), rc = FAKEPLAY.realOnline(realOthers, t);   // [fakeplay] the travellers' world chat
       const at = (tt) => FAKEPLAY.online(tt, rc); at.key = rc;   // [perf] key: past chat lines are kept per real-player count
-      return FAKECHAT.mix(docs, FAKEPLAY.online(t, rc), t, typeof I18N !== "undefined" ? I18N.lang() : "en", at); }, docs) : docs;
+      const lang = typeof I18N !== "undefined" ? I18N.lang() : "en";
+      if (!chatWarmUp(t, lang, at)) return docs;   // [firstuse] the travellers' last 3 hours are worked out in idle time first (the chat fills when they're ready)
+      return FAKECHAT.mix(docs, FAKEPLAY.online(t, rc), t, lang, at); }, docs) : docs;
     chatDocs = mixed.filter(chatOk).sort((a, b) => a.t - b.t);
     for (const d of chatDocs) {
       if (chatSeenIds.has(d.id)) continue;

@@ -7,6 +7,11 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b480-firstuse": ["Koniec z przycięciami za pierwszym razem",
+      "Twój malowany bohater na mapie nie zamraża już ekranu, gdy pojawia się pierwszy raz. Telefon szykuje części postaci w tle, a potem bohater wchodzi na mapę.",
+      "Gdy pierwszy raz otwierasz Magię z dużą liczbą czarów, menu pokazuje się od razu. Ikony niżej na liście dorysowują się chwilę później.",
+      "Start gry jest lżejszy: kępy ziół są szukane tylko wokół ciebie, nie na całej mapie, a czat świata zapełnia się, gdy telefon ma wolną chwilę.",
+      "Nic nie wygląda inaczej: te same obrazki, te same rozmiary, ta sama ostrość."],
     "b479-balance2": ["Poprawki balansu 2: walki trwają tyle, ile trzeba",
       "Twardzi wrogowie i panowie podziemi dostają teraz zdrowie według tego, ile naprawdę zadajesz w rundzie. Atuty, które wzmacniają tylko pierwszy cios walki (Wielka krytyczna szarża, Krytyczna szarża, Strzelec wyborowy, Atak z wyskoku), nie czynią już każdego wroga twardszym przez całą walkę.",
       "Wojownicy z bronią dwuręczną i łucznicy wygrywają dużo więcej trudnych walk w okolicach poziomu 25-30: dwuręczny wojownik na 25. poziomie pokonuje teraz herszta bandytów mniej więcej dwa razy na trzy (było mniej niż raz na dziesięć).",

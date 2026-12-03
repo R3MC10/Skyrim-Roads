@@ -11,7 +11,15 @@ Hard checks (counts, they don't depend on how busy the machine is):
   lang_parse    I18N.lang() asked 2,000 times parses the settings at most once
   hidden_work   with the app in the background (no frames) the UI pollers rest: DOM queries per second stay under
                 budget (what's left is the 1 s game update)
+  [firstuse] first-use checks:
+  hero_main_halvings  the painted hero's body parts are not halved on the page's own thread (rigmip.js makes them in a
+                      worker; before, ~40 halvings of the big part pictures froze the first map frame ~1.5 s)
+  magic_first_icons   the first open of a full spellbook draws at most a screen of icons before it shows (was all 171)
+  magic_lzi_left      ...and the rest are drawn right after (none left a few seconds later)
+  gather_all_built    the gathering patches of the whole map are not worked out at start-up (only where you look)
+  chat_sync_slots     the fake world chat's 3 hours are worked out in idle time, not inside one chat update
 Time budgets (generous, they catch big regressions; PERF_SCALE multiplies them on a slow machine):
+  hero_walk_worst_ms  the slowest map frame of the painted hero on foot (was ~0.8 s the first time)
   game_ms       Continue -> the World tab with the map drawn
   open_*_ms     Magic (all 171 spells), Items (260+ items), the perk stars, the Journal
   world_script  JavaScript ms per second on the World map, idle
@@ -25,14 +33,23 @@ SCALE = float(os.environ.get("PERF_SCALE", "1"))
 UA = "Mozilla/5.0 (Linux; Android 13; SM-A135F) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36"
 URL = f"http://localhost:{PORT}/index.html?released&nosamples&notut&net=bc&p=perfbudget"
 BUDGET = {"game_ms": 90000, "open_magic_ms": 9000, "open_items_ms": 6000, "open_stars_ms": 12000, "open_log_ms": 6000, "world_script_ms_per_s": 700,
-          "restyle_big": 0, "art_reencode": 2, "lang_parse": 1, "hidden_queries_per_s": 120}
-TIMED = {"game_ms", "open_magic_ms", "open_items_ms", "open_stars_ms", "open_log_ms", "world_script_ms_per_s"}
+          "restyle_big": 0, "art_reencode": 2, "lang_parse": 1, "hidden_queries_per_s": 120,
+          "hero_main_halvings": 0, "magic_first_icons": 30, "magic_lzi_left": 0, "gather_all_built": 0, "chat_sync_slots": 12, "hero_walk_worst_ms": 450}
+TIMED = {"game_ms", "open_magic_ms", "open_items_ms", "open_stars_ms", "open_log_ms", "world_script_ms_per_s", "hero_walk_worst_ms"}
 INIT = """
 try { Object.defineProperty(Navigator.prototype, 'webdriver', { get: () => false }); } catch (e) {}
 window.__pb = { td: 0, q: 0 };
 (() => { const o = HTMLCanvasElement.prototype.toDataURL; HTMLCanvasElement.prototype.toDataURL = function (...a) { __pb.td++; return o.apply(this, a); };
   for (const k of ['querySelector', 'querySelectorAll', 'getElementById']) { const f = Document.prototype[k]; Document.prototype[k] = function (...a) { __pb.q++; return f.apply(this, a); }; }
   for (const k of ['querySelector', 'querySelectorAll']) { const f = Element.prototype[k]; Element.prototype[k] = function (...a) { __pb.q++; return f.apply(this, a); }; } })();
+// [firstuse] halvings of the painted parts on the page's thread, and the painted hero's map frames
+__pb.halve = 0; __pb.walk = 0; __pb.painted = 0;
+(() => { const o = CanvasRenderingContext2D.prototype.drawImage; CanvasRenderingContext2D.prototype.drawImage = function (s, ...a) {
+    if (s instanceof HTMLImageElement && a.length >= 4 && /\\/rig-(nord[mf]|head)-/.test(s.src) && a[2] < s.naturalWidth * 0.55) __pb.halve++;
+    return o.call(this, s, ...a); };
+  const hook = () => { if (typeof MAPRIDE === 'undefined') return setTimeout(hook, 50);
+    const w = MAPRIDE.walker; MAPRIDE.walker = function (...a) { const t = performance.now(); const r = w.apply(this, a); const d = performance.now() - t; if (r) { __pb.painted = __pb.painted || performance.now(); __pb.walk = Math.max(__pb.walk, d); } return r; }; };
+  hook(); })();
 """
 RICH = """()=>{ const S=window.__dbg.save(); S.level=40; S.gold=50000; S.location='Whiterun'; [S.x,S.y]=WORLD.places.Whiterun;
   for (const k in S.skills) S.skills[k].lvl=70;
@@ -68,6 +85,16 @@ async def main():
         await pg.evaluate("() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))")
         out["game_ms"] = round(await pg.evaluate("performance.now()") - t0)
         await pg.wait_for_timeout(8000); await pg.evaluate(CLEAR)
+        # [firstuse] the painted hero on the map (its parts made off the page's thread), the start-up checks
+        try: await pg.wait_for_function("__pb.painted > 0", timeout=int(120000 * SCALE))
+        except Exception: pass
+        await pg.wait_for_timeout(3000)
+        fu = await pg.evaluate("""() => ({ halve: __pb.halve, walk: Math.round(__pb.walk), painted: __pb.painted ? Math.round(__pb.painted) : null,
+          gather: typeof GATHER !== 'undefined' && GATHER.built ? (GATHER.built().all ? 1 : 0) : null,
+          chat: typeof FAKECHAT !== 'undefined' && FAKECHAT.stats ? FAKECHAT.stats().sync : null, mip: typeof RIGMIP !== 'undefined' ? RIGMIP.stats() : null })""")
+        out["hero_main_halvings"] = fu["halve"]; out["hero_walk_worst_ms"] = fu["walk"] if fu["painted"] else None
+        out["hero_painted_after_game_ms"] = round(fu["painted"] - t0 - out["game_ms"]) if fu["painted"] else None
+        out["gather_all_built"] = fu["gather"]; out["chat_sync_slots"] = fu["chat"]; out["mip"] = fu["mip"]
         # the World map, idle: JavaScript per second
         m0 = {x["name"]: x["value"] for x in (await cdp.send("Performance.getMetrics"))["metrics"]}
         await pg.wait_for_timeout(6000)
@@ -83,7 +110,16 @@ async def main():
           try { for (let i = 0; i < 2000; i++) I18N.lang(); } finally { JSON.parse = P; } return n; }""")
         # screens
         for js, k in [("__ui.openMenu('magic')", "open_magic_ms"), ("__ui.closeMenu(); __ui.openMenu('items')", "open_items_ms")]:
-            await pg.evaluate(CLEAR); out[k] = await pg.evaluate(OPEN, js); await pg.wait_for_timeout(1500)
+            await pg.evaluate(CLEAR)
+            if k == "open_magic_ms":   # [firstuse] icons drawn before the menu shows (each one is encoded once), the rest right after
+                out[k] = await pg.evaluate("(js) => { __pb.td = 0; const a = performance.now(); (0, eval)(js); const n = __pb.td; return new Promise(r => requestAnimationFrame(() => setTimeout(() => r([Math.round(performance.now() - a), n]), 0))); }", js)
+                out[k], out["magic_first_icons"] = out[k]
+                try: await pg.wait_for_function("!document.querySelector('#sky .lzi[data-lzi]')", timeout=int(30000 * SCALE))
+                except Exception: pass
+                out["magic_lzi_left"] = await pg.evaluate("document.querySelectorAll('#sky .lzi[data-lzi]').length")
+                out["magic_rows"] = await pg.evaluate("document.querySelectorAll('#sky .sky-row').length")
+            else: out[k] = await pg.evaluate(OPEN, js)
+            await pg.wait_for_timeout(1500)
         # a node added with the Items menu open must not restyle the whole page
         await b.start_tracing(page=pg, categories=["devtools.timeline"])
         await pg.evaluate(POKE)

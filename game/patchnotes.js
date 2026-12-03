@@ -10,6 +10,12 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
+    { id: "b480-firstuse", build: 480, date: "4 Dec 2026", title: "No more freezes the first time", items: [
+      "Your painted hero on the map no longer freezes the screen the first time it shows up. The phone gets the body parts ready in the background, then your hero steps in.",
+      "The first time you open Magic with lots of spells, the menu shows up straight away. The icons further down are drawn a moment later.",
+      "Starting the game is lighter: herb patches are found only around you, not across the whole map, and the world chat fills in when the phone has a free moment.",
+      "Nothing looks different: same pictures, same sizes, same sharpness.",
+    ] },
     { id: "b479-balance2", build: 479, date: "4 Dec 2026", title: "Balance pass 2: fights that last the right time", items: [
       "Tough foes and dungeon masters now get their health from what you really deal each round. Perks that only boost your first blow of a fight (Great Critical Charge, Critical Charge, Marksman, Leap Attack) no longer make every foe tougher for the whole fight.",
       "Two-handed fighters and archers win far more of their hard fights around level 25-30: a level-25 two-hander now beats a Bandit chief about two times in three (it was less than one in ten).",
