@@ -32,7 +32,7 @@ async def main():
             # ---- rain in the wilds near Whiterun: the chip, the tooltip, the card
             await pg.evaluate(FORCE, "rain")
             await pg.evaluate("""()=>{const S=window.__dbg.save(); S.location=null; const p=WORLD.places.Whiterun; S.x=p[0]+0.012; S.y=p[1]+0.01;}""")
-            await tab("log"); await tab("world"); await pg.wait_for_timeout(600)
+            await tab("world" if "phone" in tag else "log"); await tab("log" if "phone" in tag else "world"); await pg.wait_for_timeout(600)   # the phone World screen hides the HUD chip (the map shows the weather): the Journal keeps it; on a PC the side panel covers it outside World
             chip = await pg.query_selector(".hstat .wxchip")
             ok(chip is not None, f"{tag}: weather chip in the HUD")
             tip = await pg.evaluate("document.querySelector('.hstat .wxchip')?.dataset.tip || ''")
@@ -61,18 +61,18 @@ async def main():
             # ---- Magic → Shouts: cooldown with Commanding Voice + Thu'um Mastery 2, and Fire Breath on the road
             await pg.evaluate("""()=>{const S=window.__dbg.save(); S.location=null; const p=WORLD.places.Winterhold; S.x=p[0]+0.01; S.y=p[1]+0.01; S.souls=1;
                 for (const id of ['fire_breath','slow_time']) for (const w of POWERS.SHOUTS[id][1]) { POWERS.learnWord(S,w); S.unlocked=[...new Set([...(S.unlocked||[]),w])]; }
-                S.perks=Object.assign(S.perks||{}, {commanding_voice:1, thuum_mastery:2}); S.voiceAt=0; S.coldV=70; S.coldT=G.now(); }""")
+                S.perks=Object.assign(S.perks||{}, {commanding_voice:1, thuum_mastery:2}); S.level=Math.max(S.level,12); S.voiceAt=0; S.coldV=70; S.coldT=G.now(); }""")
             await pg.evaluate(FORCE, "blizzard")
             await pg.evaluate("__ui.go('items')"); await pg.evaluate("document.querySelector('[data-act=skytab][data-id=magic]')?.click()"); await pg.wait_for_timeout(300)
             await pg.evaluate(clean); await pg.evaluate("document.querySelector('#sky .sky-cat[data-id=shouts]')?.click()"); await pg.wait_for_timeout(300)
             rows = await pg.evaluate("[...document.querySelectorAll('#sky .sky-row')].map(b=>b.textContent.trim())")
-            idx = next((i for i, t in enumerate(rows) if "Slow Time" in t), -1)
+            idx = next((i for i, t in enumerate(rows) if "Slow Time" in t or "Spowolnienie czasu" in t), -1)
             if idx >= 0:
                 await pg.click(f"#sky .sky-row >> nth={idx}"); await pg.wait_for_timeout(300)
                 det = await pg.inner_text("#sky .sky-detail")
                 ok("39" in det, f"{tag}: Slow Time shows the perk cooldown (39 s): {det[-90:]!r}")
             else: ok(False, f"{tag}: Slow Time row")
-            idx = next((i for i, t in enumerate(rows) if "Fire Breath" in t), -1)
+            idx = next((i for i, t in enumerate(rows) if "Fire Breath" in t or "Ognisty oddech" in t), -1)
             if idx >= 0:
                 await pg.click(f"#sky .sky-row >> nth={idx}"); await pg.wait_for_timeout(300)
                 btn = await pg.query_selector("#sky .sky-detail [data-act=roadshout]")

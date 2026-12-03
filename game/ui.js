@@ -681,6 +681,7 @@
       if (typeof BUGREPORT !== "undefined" && BUGREPORT.isOpen()) { BUGREPORT.close(); return true; }
       if (typeof DIAG !== "undefined" && DIAG.isOpen()) { DIAG.close(); return true; }   // [blackmap2] the Diagnostics screen
       if (typeof DIALOGUE2 !== "undefined" && DIALOGUE2.close()) return true;   // [nc-comps] a talk: back leaves it   // the report window sits on top of everything
+      if (typeof SEARCH !== "undefined" && SEARCH.isOpen) { SEARCH.close(); return true; }   // search sits on top of the Menu hub it was opened from: back closes search first
       if (typeof MENUHUB !== "undefined" && MENUHUB.close()) return true;   // [menus] the Menu hub
       if (typeof NOTIFY !== "undefined" && NOTIFY.closeHist()) return true;   // [notify] the message history
       if (S && typeof CHARGEN !== "undefined" && document.querySelector(".cg-over")) { CHARGEN.close(false); return true; }   // [qa-core] the barber / mirror: back = Cancel, never something hidden under it

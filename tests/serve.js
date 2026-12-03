@@ -46,8 +46,9 @@ const server = http.createServer((req, res) => {
         // the rags start unless the URL asks for it (?kitcard, or ?intro which plays the escape). Players unaffected.
         const kit = `if(!/[?&](kitcard|intro)/.test(location.search))addEventListener("load",()=>{try{if(typeof CGORIGIN!=="undefined")CGORIGIN.prison=function(){}}catch(e){}});`;
         // A test that jumps the hero to a high level gets a big "Level N: … unlocked" card (rewards.js) a moment later, on
-        // top of whatever it taps next; the same for the "New: <feature>" cards when a feature opens (rw:fl:). Skipped unless the URL asks for them (?rwcards, or ?flk for the new-player flow).
-        const rw = `if(!/[?&](rwcards|flk)/.test(location.search))addEventListener("load",()=>{try{if(typeof NOTICES!=="undefined"&&NOTICES.scene){const s0=NOTICES.scene;NOTICES.scene=function(k,run){return /^rw:(lvl|fl):/.test(k)?"seen":s0.apply(this,arguments)}}}catch(e){}});`;
+        // top of whatever it taps next; the same for the "New: <feature>" cards when a feature opens (rw:fl:) and the milestone cards
+        // ("Your first shout", "… joins you", "Your first horse", a legendary find: rw:w:/f:/h:/i:/d:) that tests trip over when they set up a hero. Skipped unless the URL asks for them (?rwcards, or ?flk for the new-player flow).
+        const rw = `if(!/[?&](rwcards|flk)/.test(location.search))addEventListener("load",()=>{try{if(typeof NOTICES!=="undefined"&&NOTICES.scene){const s0=NOTICES.scene;NOTICES.scene=function(k,run){return /^rw:/.test(k)?"seen":s0.apply(this,arguments)}}}catch(e){}});`;
         // The new campaign is RELEASED (release_build.js), so a real player has it on. Older screen tests were written for the
         // classic game: they run with the campaign off unless they ask for it (?nc2=1, ?released, or set rotn_nc2 themselves).
         const nc2 = `if(/[?&](nc2=1|released|nc2rel)/.test(location.search)){if(localStorage.getItem("rotn_nc2_t")){localStorage.removeItem("rotn_nc2");localStorage.removeItem("rotn_nc2_t");}}else if(localStorage.getItem("rotn_nc2")==null){localStorage.setItem("rotn_nc2","0");localStorage.setItem("rotn_nc2_t","1");}`;

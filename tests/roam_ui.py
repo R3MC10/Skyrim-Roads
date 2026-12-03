@@ -17,8 +17,8 @@ async def main():
         picked = None
         for fx, fy in [(0.62, 0.55), (0.4, 0.62), (0.55, 0.35), (0.3, 0.4), (0.7, 0.7)]:
             await pg.mouse.click(box["x"] + box["width"] * fx, box["y"] + box["height"] * fy); await pg.wait_for_timeout(300)
-            txt = await pg.inner_text("#picked")
-            if "\ue14c" in txt and "Walk here" in txt: picked = txt; break
+            el = await pg.query_selector("#picked"); txt = (await el.inner_text()) if el else ""
+            if "Walk here" in txt: picked = txt; break   # the spot card (placepanel.js): "The wilds near …" + Walk here
         print("picked:", (picked or txt).replace("\n", " | "))
         await pg.screenshot(path="roam_pick.png")
         await pg.click("#picked [data-act=go]"); await pg.wait_for_timeout(500)
@@ -33,14 +33,14 @@ async def main():
         print("toast:", await pg.evaluate("document.querySelector('#toast')?.textContent"))
         # tapping a town still works: select Whiterun via the map list? use the Where-to list Go button for a named place
         await pg.evaluate("document.querySelectorAll('#modal').forEach(m=>m.remove())")
-        go = await pg.query_selector("[data-act=go][data-place]:not([data-place='__spot'])")
-        name = await go.get_attribute("data-place"); await go.click(); await pg.wait_for_timeout(400)
+        # a Go button for a named place (the Where-to list may be folded away: press it from code)
+        name = await pg.evaluate("(() => { const g = document.querySelector(\"[data-act=go][data-place]:not([data-place='__spot'])\"); if (!g) return null; g.click(); return g.dataset.place; })()"); await pg.wait_for_timeout(400)
         print("town trip:", name, await pg.evaluate("window.__dbg.save().trip?.destName"), await pg.evaluate("!!window.__dbg.save().trip?.roam"))
         # water: tap the sea at the very top of the map
         await pg.click("[data-act=stop]") if await pg.query_selector("[data-act=stop]") else None
         await pg.evaluate("scrollTo(0,0)"); await pg.wait_for_timeout(300)
         await pg.mouse.click(box["x"] + box["width"] * 0.5, box["y"] + 4); await pg.wait_for_timeout(300)
-        print("sea tap:", (await pg.inner_text("#picked")).replace("\n", " | "))
+        el = await pg.query_selector("#picked"); print("sea tap:", ((await el.inner_text()) if el else "(no card)").replace("\n", " | "))
         # long-press still drops a pin
         x, y = box["x"] + box["width"] * 0.45, box["y"] + box["height"] * 0.5
         await pg.mouse.move(x, y); await pg.mouse.down(); await pg.wait_for_timeout(800); await pg.mouse.up(); await pg.wait_for_timeout(300)
