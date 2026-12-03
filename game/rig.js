@@ -350,6 +350,7 @@ const PAINTRIG = (() => {
      grip wants the hand turned right round (near half a turn) it settles back along the forearm, so the hand never flips
      from one limit to the other between frames */
   const WRIST_FLEX = 1.05, WRIST_EXT = 0.8;
+  const HOLD = [0.5, 0.38];   // [rigfix] how far a fist holding a weapon bends at most (toward the palm, back), softly
   function wristBend(d) {
     d = Math.atan2(Math.sin(d), Math.cos(d));
     const lim = d >= 0 ? WRIST_FLEX : WRIST_EXT, x = Math.abs(d), k = lim * 0.7;
@@ -401,6 +402,10 @@ const PAINTRIG = (() => {
     g.fillStyle = col; g.fill(); g.strokeStyle = "rgba(30,20,12,0.8)"; g.lineWidth = 0.4; g.stroke(); g.restore();
   }
   const WSC = 1.18;
+  /* [rigfix] which face of the shield shows. The shield is always on the far (left) arm with its face toward the foe, so
+     from the side we look at its back: boards, grip and strap (it showed its painted front and boss, as if the hero held it
+     facing us). A mirrored figure (facing left) is mirrored whole, so it is still the back. */
+  const SHIELD_FACE = "back";
   const TIPS = new Map(), LAST = new Map(); let drawN = 0;   // the last blade tip drawn for each fighter (PAINTRIG.tip)   // weapons a touch bigger than on the ink figures: painted hands are big
   /* [riding] a rider's leg in the saddle: thigh forward along the horse's back, knee bent, the shin down the flank and the
      boot in the stirrup. STIRRUP is where the painted saddle's stirrup hangs in figure units (the fight scene seats the
@@ -443,6 +448,22 @@ const PAINTRIG = (() => {
     const glowC = o.glow ? sp.ench || "#7fb6ff" : null, castC = wk === "staff" ? sp.staffC : sp.ench || "#9fd0f0";
     // where the far hand goes when it helps: on the bow string, under a crossbow, low on a two-handed grip
     const nearGrip = () => { const q = ctx.Q["hand-fist"], len = Math.hypot(q.e[0] - q.p[0], q.e[1] - q.p[1]) * G.u * GRIP_AT, wr = B.armN.wr, fa = angOf(B.armN.el, wr); return [wr[0] + Math.cos(fa) * len, wr[1] + Math.sin(fa) * len]; };
+    /* [rigfix] the weapon hand: the arm reaches so the forearm already points the way the fist must turn (the grip stays
+       where the clip put it), and what is left of the turn is shared: the wrist bends a little (HOLD, soft) and the
+       weapon follows the fist for the rest. The fist used to turn up to 60° off a forearm that pointed elsewhere: its fur
+       cuff stuck out at an angle and the sword hand looked detached from the arm. */
+    const armedEarly = !!wk && wk !== "fist" && !P.flask && !openAll && !ranged && !(P.down > 0) && !P.nearHand;
+    if (armedEarly) {
+      const want0 = wa + tipA + Math.PI / 2, q = ctx.Q["hand-fist"], glen = Math.hypot(q.e[0] - q.p[0], q.e[1] - q.p[1]) * G.u * GRIP_AT;
+      for (let it = 0; it < 3; it++) {
+        const wr = B.armN.wr, a = bendTo(angOf(B.armN.el, wr), want0), gp = [wr[0] + Math.cos(a) * glen, wr[1] + Math.sin(a) * glen];
+        const to = [gp[0] - Math.cos(want0) * glen, gp[1] - Math.sin(want0) * glen];
+        P.nearHand = [wr[0] + (to[0] - wr[0]) * 0.85, wr[1] + (to[1] - wr[1]) * 0.85]; Object.assign(B, solve(G, P));
+      }
+      let d = want0 - angOf(B.armN.el, B.armN.wr); d = Math.atan2(Math.sin(d), Math.cos(d));
+      const lim = d >= 0 ? HOLD[0] : HOLD[1];
+      wa += lim * Math.tanh(d / lim) - d;   // the weapon turns with the fist for the rest
+    }
     let farOn = null, bowPull = null, bowArrow = false;
     if (wk === "bow" && gear && !P.ride && !(P.down > 0) && !openAll) {
       /* a real draw: the bow arm goes out straight from the shoulder at cheek height, the string hand pulls back to the
@@ -485,10 +506,10 @@ const PAINTRIG = (() => {
       if (!kit || a < 0.01) return;
       g.save(); if (a < 1) g.globalAlpha *= a;
       g.translate(fist.grip[0], fist.grip[1]); g.rotate(B.sa); g.scale(kS, kS); g.translate(-1.2 * 1.12, 1 * 1.08);
-      if (gear) gear.shield(g, sp, true, st); else kit.shieldAt(g, sp, 0, 0, true, st);
+      if (gear) gear.shield(g, sp, true, st, SHIELD_FACE === "back"); else kit.shieldAt(g, sp, 0, 0, true, st);
       g.restore();
     };
-    if (shieldOn) { shieldHere(1); lay("shield"); rec.hands.shield = { grip: cpx(fist.grip), front: sF }; }
+    if (shieldOn) { shieldHere(1); lay("shield"); rec.hands.shield = { grip: cpx(fist.grip), front: sF, face: SHIELD_FACE }; }
     // the off-hand layer, in shade, behind the body: the left arm, a second blade by its grip, the left fist over it
     armAt(g, ctx, B.armF, "d", null); lay("offArm");
     if (offW) { g.save(); g.translate(fist.grip[0], fist.grip[1]); g.rotate(offA); g.scale(m * WSC, m * WSC); (gear || kit).weapon(g, sp, offW, st, { plain: true, glow: glowC }); g.restore(); lay("offWeapon"); rec.hands.off = { item: offW, grip: cpx(fist.grip) }; }
