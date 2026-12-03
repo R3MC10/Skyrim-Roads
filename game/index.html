@@ -6479,6 +6479,19 @@ body:has(.ncside) #side::after{content:"";display:block;height:calc(130px + env(
 .tlogo.tl-pl .tl-g{padding-top:.22em;margin-top:-.22em}
 /* [qa-text] narrow phones: Area tiles in two columns cut longer Polish lines ("Na sprzedaż · 12000 złota", "Posiłki ze wzmocnieniem"): wrap to two lines instead */
 @media (max-width:400px){.au-tiles.au-two .au-tile b,.au-tiles.au-two .au-tile small{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}}
+/* [qatext2] phones (360 px): no text cut with "…" and no tab strip running off the edge. Lines wrap instead (same font size),
+   tab strips break onto a second row. Fight-screen strips (#tbf) keep their single row: the fight layout counts on it. */
+@media (max-width:600px){
+  .gev-t b,.gev-t .sub,.wev-t b,.wev-t .sub,.gevs-txt,#tkadd .tka-t b,#tkadd .tka-t span,.au-in .npct q,.cr-strip span{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+  .cr-strip span{flex-wrap:wrap}
+  #gev .gevs-pill{border-radius:16px;height:auto}
+  .cgtabs,.mn-sub,.au-sibs,.mp-f,.chips.hstabs,.fol2tabs,.jnav,.rct-tabs,.chips.quick{flex-wrap:wrap;overflow-x:visible;-webkit-mask-image:none;mask-image:none}
+  .cgtabs>*,.mn-sub>*,.au-sibs>*,.mp-f>*,.chips.hstabs>*,.fol2tabs>*,.jnav>*,.rct-tabs>*,.chips.quick>*{flex:0 1 auto}
+  .sky-in>.sky-cats{flex-wrap:wrap;overflow-x:visible}
+  .setrow .seg{flex-wrap:wrap}.setrow .seg button{flex:1 1 auto}
+  #hudlane{max-width:calc(100vw - 16px)}
+  #hudlane #hudlog .toast{box-sizing:border-box;min-width:0}
+}
 </style>
 <script src="gameicons.js"></script>
 <script src="vrand.js"></script>

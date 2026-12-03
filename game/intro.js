@@ -41,6 +41,7 @@ const INTRO = (() => {
   };
   const ncOn = () => { try { return typeof CAMPAIGN2 !== "undefined" && CAMPAIGN2.on(); } catch { return false; } };
   const T = (s0, o) => { const s = ncOn() && NCX[s0] ? NCX[s0] : s0; if (typeof I18N !== "undefined" && I18N.t) try { return I18N.t(s, o); } catch { /* fall through */ } return o ? String(s).replace(/\{(\w+)\}/g, (m, k) => (o[k] ?? m)) : s; };
+  const RNL = (x) => { try { return typeof WORLDNAMES !== "undefined" && WORLDNAMES.on && WORLDNAMES.on() ? WORLDNAMES.rn(String(x)) : x; } catch (e) { return x; } };
   const sfx = (n, d) => { try { if (typeof SOUND !== "undefined") SOUND.fx(n, d); } catch { /* sound is optional */ } };
   const now = () => (typeof G !== "undefined" && G.now ? G.now() : Math.floor(Date.now() / 1000));
   const reduce = () => DOM && matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -455,7 +456,7 @@ const INTRO = (() => {
       if (typeof INTROART !== "undefined") INTROART.paint(c);
       sfx(snd, 0.2);
       const cap = c.querySelector(".ixc-cap");
-      const words = lines.map((l) => T(l)).join(" ¶ ").split(" ");
+      const words = lines.map((l) => RNL(T(l))).join(" ¶ ").split(" ");   // our own names on the whole line: the caption shows a word at a time
       let at = 400;
       for (const w of words) { timers.push(setTimeout(() => { if (w === "¶") cap.insertAdjacentHTML("beforeend", "<br>"); else cap.insertAdjacentText("beforeend", (cap.textContent && !cap.innerHTML.endsWith("<br>") ? " " : "") + w); }, at)); at += w === "¶" ? 500 : 140 + w.length * 22; }
       timers.push(setTimeout(() => { i++; show(); }, at + 1800));
