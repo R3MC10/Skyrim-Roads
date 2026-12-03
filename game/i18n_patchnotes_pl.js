@@ -7,6 +7,11 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b493-esnames": ["Ostatnie stare nazwy znikają",
+      "Z nową historią włączoną ostatnie słowa pożyczone ze starej gry też mają nasze własne nazwy. Każdą twierdzą rządzi namiestnik, a jego zaufany przyjaciel to powiernik, u którego boku stoi przyboczny.",
+      "Nowe tytuły i słowa: nadworni mędrcy, wielki magister magów, klejnoty ducha do zaklinania i korony w sakiewce.",
+      "Nowy sprzęt i towary: sprzęt z mrokostali i zielonego szkła, słodkie bułki u piekarza, Dzwonecznik Kostuchy i Elfi liść u alchemika.",
+      "Stwory, księżyce, artefakty i stare legendy też dostały nowe nazwy: szronowe upiory, popiołaki, iskrzaki, księżyce Karrow i Lysse, Rozdarta Korona, Wilkorąb i więcej. Twój bohater, przedmioty i zapisy zostają dokładnie takie, jakie były: zmieniły się tylko nazwy."],
     "b492-balance3": ["Poprawki balansu 3: uczciwe walki dla ostrzy i łuków",
       "Niektóre runy na broni liczyły się jako dodatkowe obrażenia, gdy gra dobierała siłę twardego wroga, nawet te, które obrażeń nie dodają (Rozdzieranie, Zguba Pustki, Wysysanie...). Wrogowie dostawali dużo więcej zdrowia, niż twoje ostrze mogło im zabrać. Teraz liczą się tylko runy, które naprawdę ranią.",
       "Skrytobójcy w okolicach 10. poziomu znowu wygrywają większość walk z silnymi wrogami (mniej więcej 8 na 10, było mniej więcej pół na pół).",

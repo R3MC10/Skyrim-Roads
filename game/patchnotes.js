@@ -10,6 +10,12 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
+    { id: "b493-esnames", build: 493, date: "4 Dec 2026", title: "The last old names are gone", items: [
+      "With the new story on, the last words borrowed from the old game have names of our own too. The blue bar is Mana now, each hold is ruled by an Earl, and the Earl's honoured friend is an Oathfriend with a Hearthguard at their side.",
+      "New titles and words: Court Sages, the High Magister of the mages, Spirit Gems for enchanting, and crowns in your purse.",
+      "New gear and goods: Gloomsteel, Greenglass, Wyrmbone and Wyrmscale gear, Honeybuns at the baker, Gravebell and Elfleaf at the alchemist.",
+      "Creatures, moons, artifacts and old legends got new names as well: Rime Wraiths, Ashwights, Cinderimps, the moons Karrow and Lysse, the Riven Crown, Wolfcleaver and more. Your hero, items and saves stay exactly as they were: only the names changed.",
+    ] },
     { id: "b492-balance3", build: 492, date: "4 Dec 2026", title: "Balance fixes 3: fair fights for blades and bows", items: [
       "Some weapon runes were counted as extra damage when the game sized a tough foe for you, even ones that don't add damage (Rending, Hollowbane, Leeching...). Foes got far more health than your blade could take off. Now only runes that really hurt count.",
       "Rogues around level 10 win most of their fights with strong foes again (about 8 in 10, was about half).",
