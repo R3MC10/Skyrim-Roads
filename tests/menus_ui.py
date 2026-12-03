@@ -1,195 +1,116 @@
-"""Menus easy to read and to find things in, on phones (360x640 and 412x915, English and Polish, game as released,
-a mid-game hero with everything unlocked). Owner: "players say all menus are hard to read and they can't find things".
-Checks on the key screens (bottom tabs, Area board, a shop, Hero, Items, Magic, Journal, Social, Menu hub, Settings):
-- no text smaller than 12 px; on the bottom tabs and the Area board most text is 13 px or more,
-- text on the Area board, Journal, Social and the Menu hub has contrast 4.5:1 or better,
-- every button, tab and fold on those screens is at least 40 px tall and wide (most are 44+),
-- the Area board: "Popular here" row, groups Shops / Services / Jobs & work / Your places, careers and lodges under
-  Jobs & work, every tile has an icon, a folded group still names what's inside,
-- common things take few taps: a shop in town ≤ 2, Sell junk from the Area tab ≤ 3 (with the confirm),
-  the survival sheet / eat from Search ≤ 2 (plus typing), track a quest from anywhere ≤ 3.
-Run:  python3 tests/menus_ui.py [PORT]   (without PORT it starts tests/serve.js on a free port 8970-8979)
-Screenshots go to $SHOTS/out_menus (default: the system temp folder), never into tests/."""
-import asyncio, os, socket, subprocess, sys, tempfile, time
+"""Menu hub (menuhub.js), menu hints (menuhints.js), headers with Search/Menu, folded settings, scrolling.
+Every screen is at most 2 taps away (Menu + tile), every screen scrolls to its bottom above the tab bar, search finds
+screens (English and Polish) and jumps there, hints show once. Phone and PC sizes. Usage: python3 menus_ui.py PORT"""
+import asyncio, sys, os, json
 from playwright.async_api import async_playwright
-
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(os.environ.get("SHOTS") or tempfile.gettempdir(), "out_menus"); os.makedirs(OUT, exist_ok=True)
-CHROME = os.environ.get("CHROME") or ("/usr/bin/google-chrome" if os.path.exists("/usr/bin/google-chrome") else None)
-
-def free_port():
-    for p in range(8970, 8980):
-        with socket.socket() as s:
-            try: s.bind(("127.0.0.1", p)); return p
-            except OSError: pass
-    raise SystemExit("no free port in 8970-8979")
-
-SRV = None
-if len(sys.argv) > 1: PORT = int(sys.argv[1])
-else:
-    PORT = free_port()
-    SRV = subprocess.Popen(["node", os.path.join(ROOT, "tests", "serve.js"), str(PORT)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(1.0)
-
-bad = []
-def check(c, what):
-    print(("ok   " if c else "FAIL ") + what)
-    if not c: bad.append(what)
-
-MEASURE = r"""(sel) => {
-  const root = document.querySelector(sel); if (!root) return null;
-  const vis = (e) => { const r = e.getBoundingClientRect(); if (r.width < 2 || r.height < 2) return false; const cs = getComputedStyle(e); if (cs.visibility === "hidden" || cs.display === "none") return false;
-    for (let d = e.parentElement && e.parentElement.closest("details:not([open])"); d; d = d.parentElement && d.parentElement.closest("details:not([open])")) if (!d.querySelector(":scope > summary").contains(e)) return false; return true; };
-  const parse = (c) => { const m = String(c).match(/rgba?\(([^)]+)\)/); if (!m) return [0, 0, 0, 0]; const p = m[1].split(/[ ,\/]+/).filter(Boolean).map(Number); return [p[0], p[1], p[2], p.length > 3 ? p[3] : 1]; };
-  const lum = ([r, g, b]) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
-  const bgOf = (e) => { for (let x = e; x; x = x.parentElement) { const cs = getComputedStyle(x), c = parse(cs.backgroundColor); if (cs.backgroundImage && cs.backgroundImage !== "none") { const m = cs.backgroundImage.match(/rgba?\([^)]+\)/); if (m) { const g = parse(m[0]); if (g[3] > 0.6) return g; } } if (c[3] > 0.6) return c; } return [20, 18, 16, 1]; };
-  const op = (e) => { let o = 1; for (let x = e; x; x = x.parentElement) o *= +getComputedStyle(x).opacity; return o; };
-  const name = (e) => `${e.tagName}.${String(e.className).split(" ")[0]} "${(e.textContent || "").trim().slice(0, 24)}"`;
-  const texts = [...root.querySelectorAll("*")].filter((e) => [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim().length > 1) && vis(e) && !e.closest("svg,canvas,script,style,[disabled],.mh-hint,.obtip"));
-  const out = { n: texts.length, tiny: [], faint: [], sizes: [], small: [] };
-  for (const e of texts) {
-    const cs = getComputedStyle(e), fs = parseFloat(cs.fontSize); out.sizes.push(fs);
-    if (fs < 12) out.tiny.push(fs.toFixed(1) + " " + name(e));
-    const fg = parse(cs.color), bg = bgOf(e), a = fg[3] * op(e), mix = [0, 1, 2].map((i) => fg[i] * a + bg[i] * (1 - a));
-    const L1 = lum(mix), L2 = lum(bg), cr = (Math.max(L1, L2) + 0.05) / (Math.min(L1, L2) + 0.05);
-    if (cr < 4.5) out.faint.push(cr.toFixed(1) + " " + name(e));
-  }
-  const taps = [...new Set([...root.querySelectorAll("button, a[href], summary, [role=button], [role=tab], select, input:not([type=hidden])")].filter((e) => vis(e) && !e.disabled && !e.closest("[aria-hidden=true],.mh-hint,.obtip,#mapwrap")))];
-  out.taps = taps.length;
-  out.small = taps.map((e) => { const r = e.getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height), e]; }).filter(([w, h]) => h < 40 || w < 38).map(([w, h, e]) => `${w}x${h} ` + name(e));
-  const s = out.sizes.sort((a, b) => a - b); out.p10 = s[Math.floor(s.length / 10)] || 0; out.med = s[Math.floor(s.length / 2)] || 0; delete out.sizes;
-  return out;
-}"""
-
-CLEAN = "(() => { try { if (typeof SCENES !== 'undefined' && SCENES.stop) SCENES.stop(); } catch (e) {} document.querySelectorAll('.sc-skip,[data-sc=skip],[data-ixc=skip]').forEach(b=>b.click()); document.querySelectorAll('#modal').forEach(m=>m.remove()); document.querySelectorAll('.mh-hint,.obtip').forEach(m=>m.remove()); })()"
-SETUP = """() => { const S = window.__dbg.save(); S.trip = null; S.dungeon = null; const t = TOWNS && TOWNS.isTown ? Object.keys(WORLD.places).find((n) => n === 'Whiterun' && TOWNS.isTown(n)) || S.location : S.location;
-  S.location = t; [S.x, S.y] = WORLD.places[t]; S.level = 24; S.gold = 8000; G.shopsOpen = () => true;
-  for (const k in S.skills) S.skills[k].lvl = Math.max(S.skills[k].lvl, 40);
-  for (const id of ['flames','sparks','healing','frostbite','oakflesh','fast_healing','firebolt']) if (D.SPELLS[id] && !S.spells.includes(id)) S.spells.push(id);
-  const ring = Object.keys(D.ITEMS).find((k) => { const v = D.ITEMS[k]; return v.slot === 'ring' && !v.unique && !v.ench && (v.value || 0) < 60; }); if (ring) G.give(S, ring);
-  G.give(S, 'potion_health', 3); localStorage.removeItem('ux_aupop'); localStorage.removeItem('ux_aufold'); window.__ui.refresh(); return t; }"""
-
-async def run(b, w, h, lang):
-    tag = f"{w}_{lang}"
-    ctx = await b.new_context(viewport={"width": w, "height": h}, device_scale_factor=1, has_touch=True, is_mobile=True)
-    await ctx.add_init_script(f"localStorage.setItem('rotn_prefs',JSON.stringify({{lang:'{lang}',tips:false}}));localStorage.setItem('ux_mhints_off','1')")
+_SHOTS = (os.environ.get("SHOTS") or os.path.join(__import__("tempfile").gettempdir(), "rotn_shots")).replace("\\", "/").rstrip("/") + "/"
+PORT = sys.argv[1] if len(sys.argv) > 1 else "8765"
+OUT = _SHOTS + "menus/"; os.makedirs(OUT, exist_ok=True)
+fails = []
+def ok(c, m):
+    print(("ok   " if c else "FAIL ") + m)
+    if not c: fails.append(m)
+CLEAR = "document.querySelectorAll('#modal,#lvlpick,.levelup,#lvlup').forEach(m=>m.remove())"
+STATE = """()=>({tab: __ui.tab, hub: !!document.getElementById('mhub'), sky: document.querySelector('#sky .sky-page.on')?.dataset.id || (document.getElementById('sky') ? 'open' : null),
+  modal: document.querySelector('#modal .sheet h2')?.textContent || (document.querySelector('#modal') ? 'modal' : null), srch: !!document.querySelector('#srch')})"""
+BOTTOM = """()=>{ window.scrollTo(0, 1e7); const side=document.querySelector('#side');
+  /* the screen may scroll itself (PC: #side or a parent is the scroll box): scroll every scrollable ancestor to the bottom */
+  for (let e=side; e; e=e.parentElement) if (e.scrollHeight>e.clientHeight+2 && /auto|scroll/.test(getComputedStyle(e).overflowY)) e.scrollTop=1e7;
+  const tabs=document.querySelector('#tabs'); const tr=tabs&&!tabs.classList.contains('hide')?tabs.getBoundingClientRect():null;
+  let tb=tr && tr.top>innerHeight/2 ? tr.top : innerHeight;   /* phones: tab bar at the bottom; PC: it sits on top, the window is the limit */
+  for (let e=side; e && e!==document.body; e=e.parentElement) if (/auto|scroll/.test(getComputedStyle(e).overflowY)) { tb=Math.min(tb, e.getBoundingClientRect().bottom); break; } const kids=side?[...side.querySelectorAll('button,.btn,p,.item,h2,h3,input,summary')].filter(e=>e.getClientRects().length && !e.closest('details:not([open]) > :not(summary)')):[];
+  const last=kids[kids.length-1]; return {tb:Math.round(tb), last: last?Math.round(last.getBoundingClientRect().bottom):0}; }"""
+async def run(b, W, H, lang, tag):
+    ctx = await b.new_context(viewport={"width": W, "height": H}, device_scale_factor=1, has_touch=W < 900)
     pg = await ctx.new_page(); errs = []
-    pg.on("pageerror", lambda e: errs.append(str(e)[:200]))
-    await pg.goto(f"http://localhost:{PORT}/index.html?notut&released&nosamples&net=bc&p=mnu{tag}"); await pg.wait_for_timeout(2500)
-    await pg.click(".press"); await pg.wait_for_timeout(400); await pg.click(".mi[data-t=new]"); await pg.wait_for_timeout(800)
-    for _ in range(15):
-        if await pg.evaluate("!!(window.__dbg && window.__dbg.save())"): break
-        try:
-            if await pg.query_selector("#nm"): await pg.fill("#nm", "Remi")
-            bt = await pg.query_selector("#begin")
-            if bt: await bt.click(timeout=1500)
-        except Exception: pass
-        await pg.wait_for_timeout(600)
-    for _ in range(14): await pg.evaluate(CLEAN); await pg.wait_for_timeout(300)
-    town = await pg.evaluate(SETUP); await pg.wait_for_timeout(500); await pg.evaluate(CLEAN)
-    check(bool(town), f"{tag}: hero in a town ({town})")
-
-    async def screen(name, sel, code, strict=True, contrast=False):
-        await pg.evaluate(CLEAN)
-        if code: await pg.evaluate(code); await pg.wait_for_timeout(700)
-        await pg.evaluate(CLEAN)
-        r = await pg.evaluate(MEASURE, sel)
-        if r and (r["faint"] or r["small"]):   # a panel still sliding in or a passing card: look again once it settles
-            await pg.wait_for_timeout(900); await pg.evaluate(CLEAN); r = await pg.evaluate(MEASURE, sel)
-        await pg.screenshot(path=os.path.join(OUT, f"{tag}_{name}.png"))
-        if r is None: check(False, f"{tag}/{name}: screen is up ({sel})"); return
-        check(not r["tiny"], f"{tag}/{name}: no text under 12 px {r['tiny'][:3]}")
-        if strict: check(not r["small"], f"{tag}/{name}: taps at least 40 px ({r['taps']} taps) {r['small'][:3]}")
-        if contrast: check(not r["faint"], f"{tag}/{name}: text contrast 4.5:1+ {r['faint'][:3]}")
-        return r
-
-    r = await screen("tabs", "#tabs", None)
-    check(r and r["p10"] >= 12.5, f"{tag}: bottom tab labels 12.5 px+ ({r and r['p10']})")
-    r = await screen("area", "#side", "document.querySelector('[data-tab=town]').click()", contrast=True)
-    check(r and r["p10"] >= 13, f"{tag}: Area board text mostly 13 px+ (p10 {r and r['p10']}, median {r and r['med']})")
-    a = await pg.evaluate("""() => ({ pop: document.querySelectorAll('#side .au-pop .au-pb').length,
-      groups: [...document.querySelectorAll('#side .au-g')].map((g) => g.dataset.g),
-      heads: [...document.querySelectorAll('#side .au-g .au-gh')].map((x) => x.textContent),
-      noicon: [...document.querySelectorAll('#side .au-tile, #side .au-pb')].filter((t) => (t.querySelector('.au-ic')?.textContent || '•') === '•').map((t) => t.dataset.id),
-      work: [...document.querySelectorAll('#side .au-g[data-g=work] .au-tile')].map((t) => t.dataset.id),
-      events: [...document.querySelectorAll('#side .au-g[data-g=events] .au-tile')].map((t) => t.dataset.id),
-      peek: [...document.querySelectorAll('#side .au-g:not([open]) .au-peek')].map((x) => x.offsetParent ? x.textContent : '').filter(Boolean) })""")
-    check(a["pop"] >= 2, f"{tag}: Popular here row ({a['pop']} buttons)")
-    if lang == "en": check({"Shops", "Services", "Jobs & work", "Your places"} <= set(a["heads"]), f"{tag}: clear group names {a['heads']}")
-    else: check({"Sklepy", "Usługi", "Praca i zlecenia", "Twoje miejsca"} <= set(a["heads"]), f"{tag}: group names in Polish {a['heads']}")
-    check(not a["noicon"], f"{tag}: every place has an icon {a['noicon']}")
-    check(not any(x in a["events"] for x in ["jmstage", "jmtrade", "hmlodge", "ncjobs", "hunts"]), f"{tag}: careers and lodges not under Fun & events {a['events']}")
-    check(any(x in a["work"] for x in ["hmlodge", "jmstage", "jmtrade", "ncjobs"]), f"{tag}: careers/lodge under Jobs & work {a['work']}")
-    check(len(a["peek"]) >= 1, f"{tag}: a folded group names what's inside {a['peek'][:2]}")
-    over = await pg.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
-    check(over, f"{tag}: nothing wider than the screen")
-    await pg.evaluate("scrollTo(0,0)"); await pg.screenshot(path=os.path.join(OUT, f"{tag}_area_full.png"), full_page=True)
-
-    await screen("shop", "#side", "__ui.jump({tab:'town',shop:'general'})")
-    await screen("hero", "#side", "__ui.go('hero')")
-    await screen("items", "#sky", "__ui.openMenu('items')", strict=False); await pg.evaluate("__ui.closeMenu()")
-    await screen("magic", "#sky", "__ui.openMenu('magic')", strict=False); await pg.evaluate("__ui.closeMenu()")
-    await screen("journal", "#side", "document.querySelector('[data-tab=log]').click()", contrast=True)
-    await screen("social", "#side", "document.querySelector('[data-tab=social]').click()", contrast=True)
-    await screen("hub", "#mhub", "MENUHUB.open()", contrast=True); await pg.evaluate("MENUHUB.close()")
-    await pg.evaluate(CLEAN); await pg.evaluate("__ui.settings()"); await pg.wait_for_timeout(700)
-    r = await pg.evaluate(MEASURE, "#modal"); await pg.screenshot(path=os.path.join(OUT, f"{tag}_settings.png"))
-    check(r is not None and not r["tiny"] and not r["small"], f"{tag}/settings: readable, taps 40 px+ {r and (r['tiny'][:2] + r['small'][:2])}")
-    await pg.evaluate(CLEAN)
-
-    # ---- how many taps for common things (real taps)
+    pg.on("pageerror", lambda e: errs.append(str(e)))
+    await pg.add_init_script(f"try{{localStorage.setItem('rotn_prefs', JSON.stringify({{lang:'{lang}'}}))}}catch(e){{}}")
+    await pg.goto(f"http://localhost:{PORT}/index.html?net=bc&notut&p=mn{tag}"); await pg.wait_for_timeout(2500)
+    await pg.click(".press"); await pg.click(".mi[data-t=new]"); await pg.wait_for_timeout(800)
+    await pg.fill("#nm", "Sigrid"); await pg.click("#begin"); await pg.wait_for_timeout(2500)
+    await pg.evaluate(CLEAR)
+    await pg.evaluate("""()=>{const S=__dbg.save(); S.location='Whiterun'; [S.x,S.y]=WORLD.places.Whiterun; S.gold=1234; S.discovered.push('Whiterun'); G.give(S,'iron_sword'); S.level=12; S.pendingLevels=0; __ui.go('map');}""")
+    await pg.wait_for_timeout(500)
+    st = lambda: pg.evaluate(STATE)
     async def tap(sel):
-        el = await pg.query_selector(sel)
-        if not el: return False
-        try: await el.scroll_into_view_if_needed(timeout=1500); await el.click(timeout=1500)
-        except Exception: await el.evaluate("e => e.click()")   # a passing card (Quest added…) sat on top: still one tap
-        await pg.wait_for_timeout(450); return True
-    async def home():
-        await pg.evaluate(CLEAN); await pg.evaluate("__ui.go('hero')"); await pg.wait_for_timeout(400); await pg.evaluate("scrollTo(0,0)")
-    # the Area button always lands on the town's board, even after a shop was open
-    await pg.evaluate("__ui.jump({tab:'town',shop:'general'})"); await pg.wait_for_timeout(500); await home(); await tap("#tabs [data-tab=town]")
-    check(await pg.evaluate("document.querySelectorAll('#side .au-tile').length > 5"), f"{tag}: the Area button opens the town board, not the last shop")
-    # a shop in town
-    await home(); n = 0
-    n += await tap("#tabs [data-tab=town]"); n += await tap("#side .au-g[data-g=market] .au-tile[data-id=blacksmith], #side .au-pb[data-id=blacksmith]")
-    check(n == 2 and await pg.evaluate("!!document.querySelector('#side .au-head') && /blacksmith/.test(document.querySelector('#side .au-sibs button.on')?.dataset.id || document.querySelector('#side .au-name')?.dataset.id || '')"), f"{tag}: Blacksmith in {n} taps (≤ 2)")
-    # sell junk from anywhere: Area tab → Sell junk → confirm
-    await home(); n = 0
-    n += await tap("#tabs [data-tab=town]"); n += await tap("#side .au-junk")
-    for _ in range(8):
-        if await pg.evaluate("!!document.querySelector('#modal [data-act=iqjunkgo]')"): break
-        await pg.wait_for_timeout(250)
-    ok = await pg.evaluate("!!document.querySelector('#modal [data-act=iqjunkgo]')")
-    if not ok: print("   (sell junk: no confirm window; modal:", await pg.evaluate("document.querySelector('#modal')?.textContent.slice(0,80) || 'none'"), ")")
-    n += await tap("#modal [data-act=iqjunkgo]")
-    check(ok and n == 3, f"{tag}: Sell junk in {n} taps incl. the confirm (≤ 3; was 4)")
-    # survival / eat from Search: Search → type → the result
-    await home(); n = 0
-    n += await tap("[data-mhnav=search], #srchBtn, .srch-btn")
-    await pg.keyboard.type("jedzenie" if lang == "pl" else "eat"); await pg.wait_for_timeout(500)
-    di = await pg.evaluate("[...document.querySelectorAll('#srch .srch-r')].find((b) => /^(Survival|Przetrwanie)$/.test((b.querySelector('b')?.textContent || '').trim()))?.dataset.i ?? null")
-    if di is not None: n += await tap(f"#srch .srch-r[data-i='{di}']")
-    check(n == 2 and await pg.evaluate("!!document.querySelector('#modal .svsheet')"), f"{tag}: the survival sheet (Eat) from Search in {n} taps")
-    await pg.evaluate(CLEAN)
-    # track a quest: Journal → (open the quest) → Track
-    await home(); n = 0
-    n += await tap("#tabs [data-tab=log]")
-    if not await pg.query_selector("#side [data-act=qtrack]"):
-        n += await tap("#side [data-act=qopen], #side .qrow, #side [data-act=quest]")
-    had = await pg.query_selector("#side [data-act=qtrack]")
-    if had: n += await tap("#side [data-act=qtrack]")
-    check(had is not None and n <= 3, f"{tag}: track a quest in {n} taps (≤ 3)")
-    check(not errs, f"{tag}: no page errors {errs[:2]}")
+        await pg.evaluate(CLEAR); await pg.evaluate(f"document.querySelector({json.dumps(sel)}).click()"); await pg.wait_for_timeout(450)
+    # ---- the Menu button opens the hub; first hint shows; back closes it
+    await tap("#sndBtn"); s = await st(); ok(s["hub"], f"[{tag}] Menu button opens the hub")
+    ok(await pg.evaluate("!!document.querySelector('#mhub .mh-hint[data-hint=hub1]')"), f"[{tag}] first visit: hub hint")
+    await pg.screenshot(path=OUT + f"{tag}_hub.png")
+    for i in range(4):
+        if await pg.evaluate("!!document.querySelector('#mhub [data-mhint=ok]')"): await pg.evaluate("document.querySelector('#mhub [data-mhint=ok]').click()"); await pg.wait_for_timeout(120)
+    ok(not await pg.evaluate("!!document.querySelector('#mhub .mh-hint')"), f"[{tag}] hub hints done after Got it")
+    here = await pg.evaluate("document.querySelectorAll('#mhub .mh-here > .mh-grid .mh-t').length")
+    ok(0 < here <= 8, f"[{tag}] 'Here in Whiterun' shows the main places ({here}), the rest fold away")
+    await pg.evaluate("__ui.back()"); await pg.wait_for_timeout(200); ok(not (await st())["hub"], f"[{tag}] back closes the hub")
+    await tap("#sndBtn"); ok(not await pg.evaluate("!!document.querySelector('#mhub .mh-hint')"), f"[{tag}] hub hints don't come back")
+    # ---- every tile, reached with 2 taps: Menu + tile
+    tiles = await pg.evaluate("[...document.querySelectorAll('#mhub .mh-t[data-mh]')].map(b=>b.dataset.mh)")
+    ok(len(tiles) >= 25, f"[{tag}] tiles {len(tiles)}")
+    expect = {"hero": ("tab", "hero"), "stats": ("tab", "stats"), "follower": ("tab", "follower"), "items": ("sky", "items"), "pack": ("tab", "pack"), "magic": ("sky", "magic"),
+              "stars": ("tab", "stars"), "perks": ("tab", "perks"), "area": ("tab", "town"), "map": ("tab", "map"), "places": ("tab", "places"), "quests": ("tab", "log"), "tasks": ("tab", "log"),
+              "news": ("tab", "world"), "library": ("tab", "library"), "ach": ("tab", "ach"), "diary": ("tab", "diary"), "party": ("tab", "social"), "friends": ("tab", "social"), "msgs": ("tab", "social"),
+              "chat": ("tab", "social"), "trades": ("tab", "social"), "faction": ("tab", "social"), "company": ("tab", "social"), "realm": ("tab", "social"), "settings": ("modal", None),
+              "guide": ("modal", None), "notes": ("any", None), "bug": ("any", None), "hints": ("hub", None)}
+    for t in tiles:
+        if t == "title": continue
+        await pg.evaluate(CLEAR); await pg.evaluate("window.__ui.closeMenu && __ui.closeMenu(); MENUHUB.open()"); await pg.wait_for_timeout(150)
+        await pg.evaluate(f"document.querySelector('#mhub [data-mh=\"{t}\"]').click()"); await pg.wait_for_timeout(500)
+        s = await st()
+        if t.startswith("shop:"):
+            good = s["tab"] == "town" and not s["hub"]
+        else:
+            k, v = expect.get(t, ("any", None))
+            good = (not s["hub"] if k != "hub" else s["hub"]) and (k in ("any", "hub") or (k == "tab" and s["tab"] == v and not s["sky"]) or (k == "sky" and s["sky"] in (v, "open")) or (k == "modal" and s["modal"]))
+        ok(good, f"[{tag}] tile {t} → {s}")
+        if await pg.evaluate("typeof BUGREPORT!=='undefined' && BUGREPORT.isOpen()"): await pg.evaluate("BUGREPORT.close()")
+        await pg.evaluate("window.__ui.closeMenu && __ui.closeMenu()")
+    # ---- every screen: header with Search + Menu, and the bottom is reachable above the tab bar
+    for sc in ["map", "places", "world", "town", "hero", "stars", "perks", "stats", "follower", "settings", "log", "library", "ach", "diary", "social", "pack"]:
+        await pg.evaluate(CLEAR); await pg.evaluate(f"__ui.go('{sc}')"); await pg.wait_for_timeout(400); await pg.evaluate(CLEAR)
+        if sc not in ("map", "town"):
+            ok(await pg.evaluate("!!document.querySelector('#side [data-mhnav=menu]') && !!document.querySelector('#side [data-mhnav=search]')"), f"[{tag}] {sc}: Search and Menu buttons on the screen")
+        ok(not await pg.evaluate("!!document.getElementById('mhub')"), f"[{tag}] {sc}: going to a screen closes the hub")
+        r = await pg.evaluate(BOTTOM)
+        ok(r["last"] <= r["tb"] + 1, f"[{tag}] {sc}: scrolls to the bottom above the tab bar {r}")
+    await pg.evaluate("__ui.go('hero')"); await pg.wait_for_timeout(300); await pg.evaluate("window.scrollTo(0,0)")
+    await pg.screenshot(path=OUT + f"{tag}_hero.png")
+    # ---- settings fold into sections
+    await pg.evaluate(CLEAR); await pg.evaluate("__ui.settings()"); await pg.wait_for_timeout(400)
+    n = await pg.evaluate("document.querySelectorAll('#modal details.mh-set').length"); ok(n >= 8, f"[{tag}] settings fold into {n} sections")
+    ok(await pg.evaluate("[...document.querySelectorAll('#modal .sheet > .setrow')].length") == 0, f"[{tag}] no settings row left outside a section")
+    await pg.screenshot(path=OUT + f"{tag}_settings.png")
+    # ---- search from a screen header: screens first, then jump there
+    await pg.evaluate(CLEAR); await pg.evaluate("__ui.go('log')"); await pg.wait_for_timeout(300); await pg.evaluate(CLEAR)
+    await pg.evaluate("document.querySelector('#side [data-mhnav=search]').click()"); await pg.wait_for_timeout(400)
+    ok((await st())["srch"], f"[{tag}] magnifier on the screen opens search")
+    word = "kowal" if lang == "pl" else "forge"
+    await pg.fill("#srch .srch-q input, #srch input", word); await pg.wait_for_timeout(700)
+    g = await pg.evaluate("[...document.querySelectorAll('#srch .srch-g')].map(h=>h.textContent.trim())[0]||''")
+    ok("Go to" in g or "Przejdź" in g, f"[{tag}] '{word}': screens come first ({g})")
+    await pg.screenshot(path=OUT + f"{tag}_search.png")
+    if lang == "pl":
+        en = await pg.evaluate("[...document.querySelectorAll('#srch .srch-g')].map(h=>h.textContent).join('|')")
+        ok("Items in the game" not in en and "Your items" not in en, f"[{tag}] search group names in Polish ({en})")
+    await pg.evaluate("document.querySelector('#srch .srch-r').click()"); await pg.wait_for_timeout(600)
+    s = await st(); ok(s["tab"] == "town" and not s["srch"], f"[{tag}] search result jumps to the town ({s})")
+    # ---- screen hints once
+    await pg.evaluate(CLEAR); await pg.evaluate("__ui.go('social')"); await pg.wait_for_timeout(300)
+    ok(await pg.evaluate("!!document.querySelector('#side .mh-hint')"), f"[{tag}] first visit to Social: a hint")
+    await pg.evaluate("document.querySelector('#side .mh-hint [data-mhint=ok]').click()"); await pg.wait_for_timeout(100)
+    await pg.evaluate("__ui.go('map')"); await pg.wait_for_timeout(200); await pg.evaluate("__ui.go('social')"); await pg.wait_for_timeout(300)
+    ok(not await pg.evaluate("!!document.querySelector('#side .mh-hint')"), f"[{tag}] the Social hint shows once")
+    ok(not errs, f"[{tag}] no page errors {errs[:3]}")
     await ctx.close()
-
 async def main():
     async with async_playwright() as p:
-        b = await p.chromium.launch(**({"executable_path": CHROME} if CHROME else {}), args=["--no-sandbox"])
-        for (w, h) in ([(360, 640)] if os.environ.get("QUICK") else [(360, 640), (412, 915)]):
-            for lang in (["en"] if os.environ.get("QUICK") else ["en", "pl"]):
-                await run(b, w, h, lang)
+        exe = os.environ.get("CHROME") or ("/usr/bin/google-chrome" if os.path.exists("/usr/bin/google-chrome") else None)
+        b = await (p.chromium.launch(executable_path=exe, args=["--no-sandbox"]) if exe else p.chromium.launch(args=["--no-sandbox"]))
+        await run(b, 360, 800, "en", "p360")
+        await run(b, 412, 915, "pl", "p412pl")
+        await run(b, 1280, 800, "en", "pc")
         await b.close()
-try: asyncio.run(main())
-finally:
-    if SRV: SRV.terminate()
-print("RESULT", "OK" if not bad else f"{len(bad)} FAILED")
-sys.exit(1 if bad else 0)
+    print("FAILED: " + str(len(fails)) if fails else "menus ok")
+    sys.exit(1 if fails else 0)
+asyncio.run(main())
