@@ -19,6 +19,7 @@ const PATCHNOTES = (() => {
       "The round message-history button and the bug report button no longer sit on titles, hints or your level badge when you scroll.",
       "The fight result button just says \"Continue\" when you're not on a road (it said \"Continue to the road\" in the cells under Helgen).",
       "In Polish, the turn order shows foes' Polish names (Krev Obdzieracz).",
+      "The \"Talk to Brenna\" chip no longer floats over fights and windows, where tapping it opened a talk in the middle of a fight.",
     ] },
     { id: "b454-qatext2", build: 454, date: "3 Dec 2026", title: "Polish and phone screens, second pass", items: [
       "On narrow phones, world news, event strips, the \"Quest added\" card and townsfolk's lines wrap onto a second line instead of being cut off with \"…\". Rows of tabs that ran off the edge of the screen now break onto two rows.",

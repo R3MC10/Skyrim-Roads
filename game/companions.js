@@ -374,7 +374,9 @@ const COMPANIONS = (() => {
     if (typeof document === "undefined") return;
     const m = meetable(S)[0] || waiting(S)[0];
     let el = document.getElementById("nc2meet");
-    if (!m || (typeof DIALOGUE2 !== "undefined" && DIALOGUE2.isOpen())) { if (el) el.remove(); return; }
+    // [qa2] not over a fight, a mini-game or a window: tapping it mid-fight opened a talk on top of the fight
+    const busy = (typeof TB !== "undefined" && TB.open) || !!document.querySelector("#tbf, #tbwatch, #craftgame, #smithgame, #lockpick, #pickgame, #modal .sheet, #sky");
+    if (!m || busy || (typeof DIALOGUE2 !== "undefined" && DIALOGUE2.isOpen())) { if (el) el.remove(); return; }
     if (!el) { el = document.createElement("button"); el.id = "nc2meet"; el.className = "nc2meet"; document.body.appendChild(el); el.addEventListener("click", () => { const c = comp(el.dataset.id); if (c && curS) { if (findable(curS, c.id)) { const m = rejoin(curS, c.id); if (m && typeof G !== "undefined" && G.note) G.note(curS, " " + m); } else DIALOGUE2.open(curS, c.recruit.dlg || `${c.id}_meet`); } el.remove(); }); }
     if (el.dataset.id !== m.id) { el.dataset.id = m.id; el.innerHTML = `${portrait(m.id, 34)}<span>${esc(F("Talk to {0}", L(m.name)))}</span>`; }
   }
