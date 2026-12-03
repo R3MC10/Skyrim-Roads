@@ -319,6 +319,7 @@ const TDIST = (() => {
       LIST.push(d); BY_ID[id] = d; BY_TOWN[town].push(id);
     }
   }
+  if (typeof AREAUI !== "undefined" && AREAUI.ICON) for (const d of LIST) AREAUI.ICON[d.id] = d.icon;   // the tile / signpost icon
   const isSection = (id) => typeof id === "string" && !!BY_ID[id];
   const get = (id) => BY_ID[id] || null;
   const of = (town) => (BY_TOWN[town] || []).map((id) => BY_ID[id]);

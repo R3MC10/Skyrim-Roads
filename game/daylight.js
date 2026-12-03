@@ -10,7 +10,7 @@
        fires and braziers that flicker (always a little, bright at night).
      The glow pictures are drawn once per painting and screen size (half resolution: they're soft anyway). The time of
      day only changes their opacity and the grade's colour through 4 s CSS transitions: smooth, and no drawing per frame.
-     The flicker is a CSS opacity animation (compositor only). Lighting Off (Settings → Graphics) leaves the old tint;
+     The flicker is a CSS opacity animation (compositor only; a filter animation made the blended layer repaint every frame). Lighting Off (Settings → Graphics) leaves the old tint;
      Low and Reduce motion keep the fires still.
    - Indoors (caves, barrows, temples): no sky, a warm torch-lit grade instead.
    - DAYLIGHT.blend(hour) → weights of dawn/day/dusk/night for the travel band, so it fades instead of jumping. */
@@ -104,13 +104,13 @@ const DAYLIGHT = (() => {
   // ------------------------------------------------------------ the scene layers (browser)
   const level = () => (typeof LIGHTFX !== "undefined" && LIGHTFX.level ? safe(() => LIGHTFX.level(), "high") : "high");
   const reduce = () => live && safe(() => matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("a11y-rm"), false);
-  let drawn = "", stat = { draws: 0, ms: 0, last: null };
+  let drawn = "", drawnFast = "", stat = { draws: 0, ms: 0, last: null };
   /* lay the light over an open place scene: r = #locs. Called by LOCSCREEN.show after every redraw (cheap when nothing changed). */
   function scene(r) {
     if (!live || !r) return null;
     const bg = r.querySelector(".ls-bg"), ls = r.querySelector(".ls");
     if (!bg || !ls) return null;
-    if (level() === "off") { r.classList.remove("dl-on"); bg.querySelector(".dl")?.remove(); drawn = ""; return null; }
+    if (level() === "off") { r.classList.remove("dl-on"); bg.querySelector(".dl")?.remove(); drawn = ""; drawnFast = ""; return null; }
     const indoor = ls.classList.contains("indoor");
     const wx = ([...ls.classList].find((c) => c.startsWith("wx-")) || "wx-clear").slice(3);
     const hour = safe(() => G.clock(G.now()).hour, 12);
@@ -120,28 +120,41 @@ const DAYLIGHT = (() => {
     let box = bg.querySelector(".dl");
     if (!box) {
       box = document.createElement("div"); box.className = "dl"; box.setAttribute("aria-hidden", "true");
-      box.innerHTML = `<i class="dl-grade"></i><canvas class="dl-glow"></canvas><canvas class="dl-fire"></canvas>`;
-      bg.appendChild(box); drawn = "";
+      box.innerHTML = `<i class="dl-grade on"></i><i class="dl-grade"></i><canvas class="dl-glow"></canvas><div class="dl-firew"><canvas class="dl-fire"></canvas></div>`;
+      bg.appendChild(box); drawn = ""; drawnFast = "";
     }
-    const w = bg.clientWidth, h = bg.clientHeight, sc = Math.min(0.5, 900 / Math.max(1, w));
-    const cw = Math.max(1, Math.round(w * sc)), ch = Math.max(1, Math.round(h * sc)), dkey = `${key}|${cw}x${ch}`;
-    if (dkey !== drawn && w > 0) {
+    /* measure the picture only when the painting or the window changed (reading its size would force a layout) */
+    const fast = `${key}|${innerWidth}x${innerHeight}|${r.style.getPropertyValue("--ls-bot")}`;
+    if (fast !== drawnFast || !box.querySelector(".dl-glow").width) {
+      const w = bg.clientWidth, h = bg.clientHeight, sc = Math.min(0.5, 900 / Math.max(1, w));
+      const cw = Math.max(1, Math.round(w * sc)), ch = Math.max(1, Math.round(h * sc)), dkey = `${key}|${cw}x${ch}`;
+      if (w > 0) drawnFast = fast;
+      if (dkey !== drawn && w > 0) {
       const t0 = performance.now();
       for (const [cls, kinds] of [["dl-glow", ["w", "l"]], ["dl-fire", ["f", "a"]]]) {
         const cv = box.querySelector("." + cls); if (cv.width !== cw || cv.height !== ch) { cv.width = cw; cv.height = ch; }
         const g = cv.getContext("2d"); if (g) paint(g, key, cw, ch, kinds);
       }
       drawn = dkey; stat.draws++; stat.ms = performance.now() - t0;
+      }
     }
-    box.style.setProperty("--dl-mul", `rgb(${S.mul.join(",")})`);
-    box.style.setProperty("--dl-lights", String(S.lights));
-    box.style.setProperty("--dl-fire", String(S.fire));
-    box.classList.toggle("still", level() === "low" || reduce());
-    r.classList.add("dl-on");
+    const still = level() === "low" || reduce(), sk = S.key + "|" + S.fire + "|" + still;
+    if (box.dataset.k !== sk) {   // only touch the styles when the light really changed a step
+      /* the grade cross-fades between two layers (opacity: the compositor does the fade, nothing repaints) */
+      const col = `rgb(${S.mul.join(",")})`, gs = box.querySelectorAll(".dl-grade"), cur = box.querySelector(".dl-grade.on") || gs[0];
+      if (cur.style.backgroundColor !== col) {
+        if (!cur.style.backgroundColor) cur.style.backgroundColor = col;
+        else { const nx = gs[0] === cur ? gs[1] : gs[0]; nx.style.backgroundColor = col; cur.classList.remove("on"); nx.classList.add("on"); }
+      }
+      box.style.setProperty("--dl-lights", String(S.lights));
+      box.style.setProperty("--dl-fire", String(S.fire));
+      box.classList.toggle("still", still); box.dataset.k = sk;
+    }
+    if (!r.classList.contains("dl-on")) r.classList.add("dl-on");
     stat.last = { key, phase: S.phase, lights: S.lights, mul: S.mul, indoor, wx, painted: (LIGHTS[key] || []).length };
     return S;
   }
-  if (live) window.addEventListener("resize", () => { drawn = ""; const r = document.getElementById("locs"); if (r && !r.hidden) scene(r); });
+  if (live) window.addEventListener("resize", () => { drawn = ""; drawnFast = ""; const r = document.getElementById("locs"); if (r && !r.hidden) scene(r); });
 
   return { PHASES, phaseAt, state, blend, LIGHTS, ASPECT, spot, paint, scene, get stat() { return { ...stat }; } };
 })();
