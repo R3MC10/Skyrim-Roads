@@ -37,7 +37,10 @@ const STUN = (() => {
     src: {                         // turns a source stuns for (perks may add)
       bash: 1, stagger: 1, power: 1, paralysis: 2, mass_paralysis: 3, shout: 2, trap: 1, poison: 1, foe_bash: 1, foe_smash: 1, foe_perk: 1,
     },
-    foe: { bash: 0.35, smash: 0.3 },    // a foe's shield bash / huge blow stuns the one it hits this often (else it only winds them)
+    // a foe's shield bash / huge blow stuns the one it hits this often (else it only winds them); perk: the share of a
+    // paralysing foe's procs (foeperks.js fp.paralyze) that stun you (the rest knock the wind out of you, as before).
+    // Tuned with tests/test_bal_stack.js: a lost turn costs a hero 3 AP, so these stay low (archers felt it most).
+    foe: { bash: 0.25, smash: 0.2, perk: 0.5 },
   };
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const tagsOf = (f) => f?.tags || new Set(f?.e?.tags || []);

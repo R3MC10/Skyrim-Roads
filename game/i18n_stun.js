@@ -26,16 +26,6 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     "Once a day: paralyze your foe for 3 turns and poison it for 25 damage.": "Raz dziennie: sparaliżuj wroga na 3 tury i zatruj go za 25 obrażeń.",
     "Stunned: skips its next turns": "Ogłuszony: traci następne tury",
     "Frozen: skips its next turns": "Zamrożony: traci następne tury",
-    // patch note
-    "Stun really stuns": "Ogłuszenie naprawdę ogłusza",
-    "A stunned fighter now really skips turns: a shield bash or a stagger costs 1 turn, paralysis 2 to 3. It works on everyone: foes, bosses, you, your followers and your friends in a party.":
-      "Ogłuszony wojownik naprawdę traci teraz tury: uderzenie tarczą albo zachwianie kosztuje 1 turę, paraliż 2 do 3. Działa na wszystkich: wrogów, bossów, ciebie, twoich towarzyszy i przyjaciół w drużynie.",
-    "Foes can stun you too: a shield bash or a huge wound-up blow sometimes knocks you senseless and you skip your next turn. Smarter foes go for whoever is stunned.":
-      "Wrogowie też mogą cię ogłuszyć: uderzenie tarczą albo potężny, zamachnięty cios czasem cię oszałamia i tracisz następną turę. Sprytniejsi wrogowie biją w tego, kto jest ogłuszony.",
-    "No stun-locking: when a stun ends, the fighter is braced until they've had a turn. Bosses hold a stun 1 turn at most and often shake it off, elites 2 turns; a boss changing phase breaks free.":
-      "Bez zamykania w ogłuszeniu: gdy ogłuszenie mija, wojownik jest czujny, dopóki nie wykona tury. Bossowie są ogłuszeni najwyżej 1 turę i często się otrząsają, elitarni 2 tury; boss w nowej fazie się wyrywa.",
-    "You see it everywhere: a stun mark with the turns left on the portrait, \"Stunned\" instead of the foe's next move, a line in the fight log and a pop-up over the fighter. Every phone in a party sees the same.":
-      "Widać to wszędzie: znak ogłuszenia z liczbą tur na portrecie, „Ogłuszony” zamiast następnego ruchu wroga, wpis w dzienniku walki i napis nad wojownikiem. Każdy telefon w drużynie widzi to samo.",
   });
   I18N_EXTRA.pat.push(
     [/^(.+) is stunned — skips this turn$/, (m) => `${tr(m[1])} jest ogłuszony — traci tę turę`],

@@ -7,6 +7,11 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b488-stun": ["Ogłuszenie naprawdę ogłusza",
+      "Ogłuszony wojownik naprawdę traci teraz tury: uderzenie tarczą kosztuje 1 turę, paraliż 2 do 3, Nieustępliwa siła i Lodowa postać 1 do 3. Działa na wszystkich: wrogów, bossów, ciebie, twoich towarzyszy i przyjaciół w drużynie.",
+      "Wrogowie też mogą cię ogłuszyć: uderzenie tarczą albo potężny, zamachnięty cios czasem cię oszałamia i tracisz następną turę. Sprytniejsi wrogowie biją w tego, kto jest ogłuszony.",
+      "Bez zamykania w ogłuszeniu: gdy ogłuszenie mija, wojownik jest czujny, dopóki nie wykona tury. Bossowie są ogłuszeni najwyżej 1 turę i często się otrząsają, elitarni 2 tury; boss w nowej fazie się wyrywa.",
+      "Widać to wszędzie: znak ogłuszenia z liczbą tur na portrecie, „Ogłuszony” zamiast następnego ruchu wroga, wpis w dzienniku walki i napis nad wojownikiem. Każdy telefon w drużynie widzi to samo."],
     "b486-oldnames": ["Koniec starych nazw na pierwszych ekranach",
       "Ekran tytułowy, opowieść na początek, tworzenie postaci, pomoc i podpowiedzi używają teraz wszędzie nowych nazw krainy, po polsku i po angielsku: starych już tam nie ma.",
       "Zdania, które porównywały grę do innej gry, są napisane od nowa, a powiadomienia w telefonie też używają nowych nazw."],

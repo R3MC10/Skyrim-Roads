@@ -10,6 +10,12 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
+    { id: "b488-stun", build: 488, date: "4 Dec 2026", title: "Stun really stuns", items: [
+      "A stunned fighter now really skips turns: a shield bash costs 1 turn, paralysis 2 to 3, Unrelenting Force and Ice Form 1 to 3. It works on everyone: foes, bosses, you, your followers and your friends in a party.",
+      "Foes can stun you too: a shield bash or a huge wound-up blow sometimes knocks you senseless and you skip your next turn. Smarter foes go for whoever is stunned.",
+      "No stun-locking: when a stun ends, the fighter is braced until they've had a turn. Bosses hold a stun 1 turn at most and often shake it off, elites 2 turns; a boss changing phase breaks free.",
+      "You see it everywhere: a stun mark with the turns left on the portrait, \"Stunned\" instead of the foe's next move, a line in the fight log and a pop-up over the fighter. Every phone in a party sees the same.",
+    ] },
     { id: "b486-oldnames", build: 486, date: "4 Dec 2026", title: "No old names left on the first screens", items: [
       "The title screen, the opening story, character creation, help and tips now use the land's new names everywhere, in English and Polish: the old ones are gone from there.",
       "Lines that compared the game to another game are reworded, and phone notifications use the new names too.",
