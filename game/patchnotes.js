@@ -15,7 +15,7 @@ const PATCHNOTES = (() => {
       "Destruction styles hit a bit softer: Pyromancer, Cryomancer and Stormcaller give +15/25% (was +20/35%), Elemental Focus 3/5/7% a stack, Overload +15%, Searing Brand +10%. Big mages still end bosses fast, just not in a blink.",
       "Dungeon masters' variants are a little less tanky: Scarred +12% health (was +20%), Armoured +10% (was +15%), Ancient +8% (was +12%).",
       "Hard difficulty: foes have +6% health (was +10%), so Hard fights stay tense without dragging on. Damage and tactics are unchanged.",
-      "Gold checked: dungeons still pay the best, then hunting, then caravans, the bard's stage and trading, then district errands; home rents are a small extra. Nothing prints money.",
+      "A dungeon master's own purse is a bit smaller. Gold checked: dungeons still pay the best, then hunting, then caravans, the bard's stage and trading, then district errands; home rents are a small extra. Nothing prints money.",
     ] },
     { id: "b467-homesmod", build: 467, date: "4 Dec 2026", title: "Homes mod: build and make your home your own", items: [
       "Build a cabin in the wilds: walk out to open land away from towns, claim it, then build it step by step (Foundation, Walls, Roof). Chop wood and haul stone right there; buy Iron Ingots and Leather in town. Building uses the materials up. It's a pin on your map, and the next step shows in your Journal.",

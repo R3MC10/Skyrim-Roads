@@ -572,7 +572,7 @@ const DYNDUN = (() => {
       const m = mem(s, d.place);
       m.last = { occ: d.dyn.occ, tw: d.dyn.tw }; m.clearedAt = t; delete m.keep;
       const a = AFF[d.dyn.aff];
-      if (a && a.gold > 1 && !res.partyChest) { const g = Math.round(40 * (d.tier || 1) * (a.gold - 1) * 1.5 * (1 + Math.min(0.4, pfx(s, "dynluck")))); s.gold += g; d.gold += g; add.push(W(`The ${a.name().toLowerCase()} master kept a purse of its own: ${g} gold.`, `Ten pan miał też własną sakiewkę: ${g} złota.`)); }
+      if (a && a.gold > 1 && !res.partyChest) { const g = Math.round(40 * (d.tier || 1) * (a.gold - 1) * (1 + Math.min(0.4, pfx(s, "dynluck")))); s.gold += g; d.gold += g; add.push(W(`The ${a.name().toLowerCase()} master kept a purse of its own: ${g} gold.`, `Ten pan miał też własną sakiewkę: ${g} złota.`)); }
       add.push(W("It will fill up again in a few days, and not with the same crowd.", "Za kilka dni znów się zapełni, i to nie tymi samymi."));
     }
     if (!d.room && !d.done && d.row >= 0 && s.dungeon === d) {
