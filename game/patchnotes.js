@@ -10,6 +10,16 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
+    { id: "b470-qaplay4", build: 470, date: "4 Dec 2026", title: "Playtest fixes: the first hours and the new mods", items: [
+      "Talking to people works again: the lines of a conversation no longer pile up on top of each other.",
+      "\"New: …\" cards really come one at a time now: careers, town districts, home rooms and road tales wait their turn too, and the next card waits a few seconds after you close the last one. No card pops up over a lost fight, a talk or a story scene.",
+      "The Trading post and new districts cards now tell you where to find them.",
+      "A brand-new hero (levels 1-2) no longer meets giants or trolls on the road.",
+      "Level up: long names like the Polish Stamina fit their column on small phones.",
+      "On the road in a party, the leader decides what to do in a road tale (the others' taps show what they'd pick). Dungeon choices are still voted.",
+      "Act IV, The Old Rites: the quest no longer tells you to go back to Vaalheim; lighting the third hearth finishes it, as it always did.",
+      "On a PC, the Close button at the bottom of long windows (realm runs, hunts) no longer lets the buttons underneath show through.",
+    ] },
     { id: "b469-qatext4", build: 469, date: "4 Dec 2026", title: "Polish read-through of the new mods", items: [
       "Town districts, road tales, changing dungeons, careers and homes were read line by line in Polish: smoother wording, right word endings and no stray English.",
       "Playing a woman in Polish? The new mods now talk to you as a woman too (tired, ready to roll, where you've been).",

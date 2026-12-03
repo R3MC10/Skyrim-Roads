@@ -7,6 +7,15 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b470-qaplay4": ["Poprawki z rozgrywki: pierwsze godziny i nowe mody",
+      "Rozmowy znowu działają: linijki rozmowy nie nakładają się już jedna na drugą.",
+      "Karty „Nowość: …” naprawdę przychodzą po jednej: kariery, dzielnice miast, pokoje w domu i opowieści z drogi też czekają na swoją kolej, a następna karta czeka kilka sekund po zamknięciu poprzedniej. Żadna karta nie wyskakuje na przegranej walce, w rozmowie ani w scenie fabularnej.",
+      "Karty Faktorii i nowych dzielnic mówią teraz, gdzie ich szukać.",
+      "Zupełnie nowy bohater (poziomy 1-2) nie spotyka już na drodze olbrzymów ani trolli.",
+      "Awans: długie nazwy, jak Wytrzymałość, mieszczą się w swojej kolumnie na małych telefonach.",
+      "W drodze z drużyną o opowieści z drogi decyduje przywódca (stuknięcia pozostałych pokazują, co by wybrali). Wybory w podziemiach nadal są głosowane.",
+      "Akt IV, Stare obrzędy: zadanie nie każe już wracać do Vaalheimu; rozpalenie trzeciego paleniska je kończy, tak jak zawsze.",
+      "Na komputerze przycisk Zamknij na dole długich okien (wyprawy do królestw, łowy) nie prześwituje już przyciskami spod spodu."],
     "b469-qatext4": ["Polskie teksty nowych modów przeczytane od nowa",
       "Dzielnice miast, opowieści z drogi, zmienne podziemia, kariery i domy przeczytane po polsku zdanie po zdaniu: gładsze zdania, poprawne końcówki i żadnych zabłąkanych angielskich słów.",
       "Grasz kobietą? Nowe mody mówią teraz do ciebie jak do kobiety („Byłaś tam”, „Jesteś zmęczona”, „Gotowa do przewrotu”).",
