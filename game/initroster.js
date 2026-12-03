@@ -62,7 +62,7 @@ const INITUI = (() => {
 
   /* what tapping a portrait says: initiative (roll + speed), its slot, statuses, its next move */
   function tip(sess, x, it) {
-    const o = x.o, nm = o.id === "me" ? T("You") : o.name;
+    const o = x.o, nm = o.id === "me" ? T("You") : T(o.name);   // [qa2] the foe's Polish name ("Krev Obdzieracz"), not the English one
     const parts = [`${nm}: ${T("initiative")} ${o.init}`];
     if (o.d != null && o.spd != null) parts[0] += ` (${T("roll")} ${o.d} + ${T("speed")} ${o.spd}${o.gap ? ` − ${o.gap}` : ""})`;
     if (isFoe(o) && (o.slot || 0) > 0 && x.o.gap) parts.push(T("its 2nd turn this round"));
@@ -95,7 +95,7 @@ const INITUI = (() => {
     try { return typeof INIT !== "undefined" && sess.ini ? INIT.predict(sess) : []; } catch (e) { return []; }
   }
   function nxChip(sess, o) {
-    return `<span class="tbini ini2 nx ${kind(o)}" data-u="${esc(o.uid || "nx." + o.id)}" role="listitem" data-tip="${esc(`${T("Next round")}: ${o.id === "me" ? T("You") : o.name} · ${T("initiative")} ${o.init}`)}"><span class="c2pt" aria-hidden="true">${portrait(o, sess.f)}</span>${isFoe(o) && o.slot > 1 ? `<b class="tbag inislot">${SLOT[o.slot] || o.slot}</b>` : ""}<i>${o.init}</i></span>`;
+    return `<span class="tbini ini2 nx ${kind(o)}" data-u="${esc(o.uid || "nx." + o.id)}" role="listitem" data-tip="${esc(`${T("Next round")}: ${o.id === "me" ? T("You") : T(o.name)} · ${T("initiative")} ${o.init}`)}"><span class="c2pt" aria-hidden="true">${portrait(o, sess.f)}</span>${isFoe(o) && o.slot > 1 ? `<b class="tbag inislot">${SLOT[o.slot] || o.slot}</b>` : ""}<i>${o.init}</i></span>`;
   }
   /* the strip (the inside of .tbord). o.acting(entry) / o.playing / o.actIdx: while the last moves play out on screen,
      the one acting in them is lit (tbfight.js render) */
