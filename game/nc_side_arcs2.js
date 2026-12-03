@@ -180,10 +180,10 @@
               { text: t("[Speech] What did you call the wine cart?", "[Retoryka] Jak nazwałaś wóz z winem?"), check: { skill: "Speech", dc: 40 }, okAdv: true, fail: "b" },
               { text: t("Ask them both to blink.", "Poproś obie, żeby mrugnęły."), go: "b" },
             ] },
-          b: { say: t("One of them laughs a heartbeat late, then runs. Toward Northwatch Keep.", "Jedna z nich śmieje się uderzenie serca za późno i ucieka. W stronę Twierdzy Północnej Straży."),
+          b: { say: t("One of them laughs a heartbeat late, then runs. Toward Northwatch Keep.", "Jedna z nich śmieje się uderzenie serca za późno i ucieka. W stronę Fortecy Mewiej Straży."),
             opts: [{ text: t("After it!", "Za nią!"), adv: true }] },
         } },
-      { title: t("The Chancellor of Smiles", "Kanclerz Uśmiechów"), text: t("Defeat the Smiling Chancellor at Northwatch Keep.", "Pokonaj Uśmiechniętego Kanclerza w Twierdzy Północnej Straży."), clear: "Northwatch Keep",
+      { title: t("The Chancellor of Smiles", "Kanclerz Uśmiechów"), text: t("Defeat the Smiling Chancellor at Northwatch Keep.", "Pokonaj Uśmiechniętego Kanclerza w Fortecy Mewiej Straży."), clear: "Northwatch Keep",
         boss: { name: t("The Smiling Chancellor", "Uśmiechnięty Kanclerz"), hollow: "smiler", prof: "ncb_arc_chancellor", hp: 1.3, dmg: 0.9,
           ep: t("Chancellor of Smiles", "Kanclerz Uśmiechów"),
           text: t("It wears ten years of stolen faces like a cloak. All of them are smiling.", "Nosi dziesięć lat skradzionych twarzy jak płaszcz. Wszystkie się uśmiechają.") } },
@@ -239,12 +239,12 @@
     name: t("The Archivist's Catalogue", "Katalog archiwisty"),
     surprise: "Ulfr isn't eating names: he's copying them into his own body, to keep them safe; but a catalogue of a thousand dead is turning him into a monster of a thousand voices",
     stages: [
-      { title: t("Ulfr's Rooms", "Komnaty Ulfra"), text: t("The College's records say Ulfr was an archivist who never left Ironbind Barrow.", "Zapiski Akademii mówią, że Ulfr był archiwistą, który nigdy nie opuścił Kurhanu Żelaznej Więzi."),
+      { title: t("Ulfr's Rooms", "Komnaty Ulfra"), text: t("The College's records say Ulfr was an archivist who never left Ironbind Barrow.", "Zapiski Akademii mówią, że Ulfr był archiwistą, który nigdy nie opuścił Spętanego Kurhanu."),
         talk: "start", nodes: {
           a: { say: t("Chainbound. He was cataloguing the dead there when the College forgot about him. Two hundred years ago.", "Żelazna Więź. Katalogował tam zmarłych, kiedy Akademia o nim zapomniała. Dwieście lat temu."),
             opts: [{ text: t("Then he'll be there.", "To tam będzie."), adv: true }] },
         } },
-      { title: t("Ironbind Barrow", "Kurhan Żelaznej Więzi"), text: t("Clear Ironbind Barrow and find Ulfr's catalogue.", "Oczyść Kurhan Żelaznej Więzi i znajdź katalog Ulfra."), clear: "Ironbind Barrow" },
+      { title: t("Ironbind Barrow", "Spętany Kurhan"), text: t("Clear Ironbind Barrow and find Ulfr's catalogue.", "Oczyść Spętany Kurhan i znajdź katalog Ulfra."), clear: "Ironbind Barrow" },
       { title: t("A Thousand Voices", "Tysiąc głosów"), text: t("The catalogue whispers in a thousand voices.", "Katalog szepcze tysiącem głosów."),
         talk: "cat", who: { name: t("Ulfr's catalogue", "Katalog Ulfra") }, nodes: {
           a: { say: t("Every page is a name, and every name is speaking. Under them all, one tired voice: \"Help me carry them.\"", "Każda strona to imię, a każde imię mówi. Pod nimi wszystkimi jeden zmęczony głos: „Pomóż mi je nieść.”"),
@@ -301,7 +301,7 @@
           a: { say: t("Three of ours, gone. We heard laughing. In their voices. The wolves in us want to run. I want to fight.", "Trzech naszych przepadło. Słyszeliśmy śmiech. Ich głosami. Wilki w nas chcą uciekać. Ja chcę walczyć."),
             opts: [{ text: t("Show me where.", "Pokaż mi gdzie."), adv: true }] },
         } },
-      { title: t("The Last Patrol", "Ostatni patrol"), text: t("Follow the laughter to the Western Watchtower.", "Idź za śmiechem do Zachodniej Strażnicy."), go: "Western Watchtower" },
+      { title: t("The Last Patrol", "Ostatni patrol"), text: t("Follow the laughter to the Western Watchtower.", "Idź za śmiechem do Zachodniej Iglicy."), go: "Western Watchtower" },
       { title: t("Voices You Know", "Znajome głosy"), text: t("The grass laughs in the missing Companions' voices.", "Trawa śmieje się głosami zaginionych Towarzyszy."),
         talk: "grass", at: "Western Watchtower", who: { name: t("The laughing grass", "Śmiejąca się trawa") }, nodes: {
           a: { say: t("\"Help me!\" calls a Companion's voice. Then the same voice, laughing. Grey shapes move in a circle around you.", "„Pomocy!” woła głos jednego z Towarzyszy. Potem ten sam głos, śmiejąc się. Szare kształty krążą wokół ciebie."),
@@ -360,10 +360,10 @@
     stages: [
       { title: t("She Comes Herself", "Przychodzi sama"), text: t("The Pack-Mother has come to Whiterun's walls.", "Matka Stada przyszła pod mury Białej Grani."),
         talk: "start", nodes: {
-          a: { say: t("She's at Graywinter Watch. Huge. Laughing in my brother's voice. The Circle says we should give her the blood back. I say we keep it.", "Jest w Strażnicy Szarej Zimy. Ogromna. Śmieje się głosem mojego brata. Krąg mówi, że powinniśmy oddać jej krew. Ja mówię, żeby ją zatrzymać."),
+          a: { say: t("She's at Graywinter Watch. Huge. Laughing in my brother's voice. The Circle says we should give her the blood back. I say we keep it.", "Jest w Strażnicy Popielnej Zimy. Ogromna. Śmieje się głosem mojego brata. Krąg mówi, że powinniśmy oddać jej krew. Ja mówię, żeby ją zatrzymać."),
             opts: [{ text: t("Then let's keep it.", "To ją zatrzymajmy."), adv: true }, { text: t("[Speech] Or bargain.", "[Retoryka] Albo się potargujmy."), check: { skill: "Speech", dc: 55 }, okFin: "bargain", failAdv: true }] },
         } },
-      { title: t("The Pack-Mother", "Matka Stada"), text: t("Defeat the Pack-Mother at Graywinter Watch.", "Pokonaj Matkę Stada w Strażnicy Szarej Zimy."), clear: "Graywinter Watch",
+      { title: t("The Pack-Mother", "Matka Stada"), text: t("Defeat the Pack-Mother at Graywinter Watch.", "Pokonaj Matkę Stada w Strażnicy Popielnej Zimy."), clear: "Graywinter Watch",
         boss: { name: t("The Pack-Mother", "Matka Stada"), hollow: "laughing_hound", prof: "ncb_arc_packmother", hp: 1.9, dmg: 1.05,
           ep: t("Mother of the Laughing Pack", "Matka Śmiejącego się Stada"),
           text: t("A grey hound as big as a horse grins at you with a Companion's smile.", "Szary ogar wielki jak koń szczerzy się do ciebie uśmiechem jednego z Towarzyszy.") } },

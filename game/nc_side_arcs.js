@@ -38,7 +38,7 @@
           b: { say: t("Toward the grey. The Ashfold. You'd think they wanted to be forgotten.", "W stronę szarości. Do Popieliska. Jakby chciały zostać zapomniane."),
             opts: [{ text: t("I'll follow them.", "Pójdę za nimi."), adv: true }] },
         } },
-      { title: t("An Empty Camp", "Pusty obóz"), text: t("Look around Halted Stream Camp.", "Rozejrzyj się po obozie Wstrzymanego Strumienia."), go: "Halted Stream Camp" },
+      { title: t("An Empty Camp", "Pusty obóz"), text: t("Look around Halted Stream Camp.", "Rozejrzyj się po Obozie przy Stojącym Strumieniu."), go: "Halted Stream Camp" },
       { title: t("The Old One", "Najstarszy"), text: t("One ancient giant stayed behind.", "Jeden prastary olbrzym został."),
         talk: "old", at: "Halted Stream Camp", who: { name: t("An ancient giant", "Prastary olbrzym") }, nodes: {
           a: { say: t("He hums the slow tune and draws in the dirt: a giant, a mammoth, a bell, and a man with a ledger.", "Nuci powolną melodię i rysuje w ziemi: olbrzyma, mamuta, dzwon i człowieka z księgą."),
@@ -75,7 +75,7 @@
               { text: t("[Pickpocket] Take the bell's clapper.", "[Kieszonkostwo] Zabierz serce dzwonu."), check: { skill: "Pickpocket", dc: 45 }, okFin: "sneak", fail: "b" },
               { text: t("Stop ringing.", "Przestań dzwonić."), go: "b" },
             ] },
-          b: { say: t("He smiles, closes the ledger and walks backwards into the grey. \"The herd-taker will finish my count. Halted Stream, at dusk.\"", "Uśmiecha się, zamyka księgę i cofa się w szarość. „Poborca stad dokończy rachunek. Wstrzymany Strumień, o zmierzchu.”"),
+          b: { say: t("He smiles, closes the ledger and walks backwards into the grey. \"The herd-taker will finish my count. Halted Stream, at dusk.\"", "Uśmiecha się, zamyka księgę i cofa się w szarość. „Poborca stad dokończy rachunek. Stojący Strumień, o zmierzchu.”"),
             opts: [{ text: t("Then I'll be there first.", "To będę tam pierwszy."), fin: "chased" }] },
         } },
     ],
@@ -94,7 +94,7 @@
           a: { say: t("It's in the camp now. Tall as two giants, made of tally-stones. It's counting.", "Teraz siedzi w obozie. Wysokie na dwóch olbrzymów, z kamieni do liczenia. Liczy."),
             opts: [{ text: t("Then it counts me next.", "To niech policzy teraz mnie."), adv: true }] },
         } },
-      { title: t("Break the Count", "Przerwij rachunek"), text: t("Defeat the herd-taker at Halted Stream Camp.", "Pokonaj poborcę stad w obozie Wstrzymanego Strumienia."), clear: "Halted Stream Camp",
+      { title: t("Break the Count", "Przerwij rachunek"), text: t("Defeat the herd-taker at Halted Stream Camp.", "Pokonaj poborcę stad w Obozie przy Stojącym Strumieniu."), clear: "Halted Stream Camp",
         boss: { name: t("The Herd-Taker", "Poborca Stad"), hollow: "tallyman", prof: "ncb_arc_tallyman", hp: 1.6, dmg: 1.05,
           ep: t("Herd-Taker of the Thousand Debts", "Poborca Stad Tysiąca Długów"),
           text: t("A thing of tally-stones and giant bones rings its bell. Every ring is a number. One of them is you.", "Stwór z kamieni rachunkowych i kości olbrzymów dzwoni dzwonem. Każde uderzenie to liczba. Jedna z nich to ty.") } },
@@ -216,7 +216,7 @@
           b: { say: t("Doesn't matter. There are more of us. All with bills. Glenmoril's witches know who's collecting.", "Nieważne. Jest nas więcej. Wszyscy z rachunkami. Wiedźmy z Glenmoril wiedzą, kto ściąga długi."),
             opts: [{ text: t("Then I'll ask the witches.", "To zapytam wiedźmy."), adv: true }] },
         } },
-      { title: t("The Witches of Glenmoril", "Wiedźmy z Glenmoril"), text: t("Go to Glenmoril Coven.", "Idź do kowenu wiedźm z Glenmoril."), go: "Glenmoril Coven" },
+      { title: t("The Witches of Glenmoril", "Wiedźmy z Glenmoril"), text: t("Go to Glenmoril Coven.", "Idź do Sabatu Mrocznej Doliny."), go: "Glenmoril Coven" },
       { title: t("Who Holds the Debt", "Kto trzyma dług"), text: t("The witches will talk, for a price.", "Wiedźmy będą mówić, za opłatą."),
         talk: "witch", at: "Glenmoril Coven", who: { name: t("A Glenmoril witch", "Wiedźma z Glenmoril") }, nodes: {
           a: { say: t("We sold the moon to a clerk with no eyes, long ago. He pays well. Now he collects. What will you pay to know his name?", "Dawno temu sprzedałyśmy księżyc urzędnikowi bez oczu. Dobrze płaci. Teraz ściąga długi. Ile zapłacisz, żeby poznać jego imię?"),
@@ -225,7 +225,7 @@
               { text: t("Pay 150 gold.", "Zapłać 150 sztuk złota."), if: { gold: 150 }, do: [{ gold: -150 }], fin: "paid" },
               { text: t("I'll find out myself.", "Sam się dowiem."), go: "b" },
             ] },
-          b: { say: t("The witch cackles. \"Then follow the howls in Bloated Man's Grotto. The debtors gather there to pay.\"", "Wiedźma rechocze. „To idź za wyciem do Groty Rozdętego. Tam zbierają się dłużnicy, żeby płacić.”"),
+          b: { say: t("The witch cackles. \"Then follow the howls in Bloated Man's Grotto. The debtors gather there to pay.\"", "Wiedźma rechocze. „To idź za wyciem do Groty Opuchlaka. Tam zbierają się dłużnicy, żeby płacić.”"),
             opts: [{ text: t("I will.", "Pójdę."), fin: "howls" }] },
         } },
     ],
@@ -244,7 +244,7 @@
           a: { say: t("I forgot my mother's face last moon. I won't forget my daughter's. Come with me. Stop me if I go in.", "W ostatnią pełnię zapomniałem twarzy matki. Nie zapomnę twarzy córki. Chodź ze mną. Zatrzymaj mnie, jeśli tam wejdę."),
             opts: [{ text: t("I'll stop you.", "Zatrzymam cię."), adv: true }] },
         } },
-      { title: t("The Paying Place", "Miejsce zapłaty"), text: t("Clear the debt-hounds out of Bloated Man's Grotto.", "Wypędź psy dłużne z Groty Rozdętego."), clear: "Bloated Man's Grotto" },
+      { title: t("The Paying Place", "Miejsce zapłaty"), text: t("Clear the debt-hounds out of Bloated Man's Grotto.", "Wypędź psy dłużne z Groty Opuchlaka."), clear: "Bloated Man's Grotto" },
       { title: t("Kept Faces", "Zachowane twarze"), text: t("The grotto is full of faces, glowing in jars.", "Grota jest pełna twarzy świecących w słojach."),
         talk: "faces", at: "Bloated Man's Grotto", who: { name: t("Asbjorn", "Asbjorn") }, nodes: {
           a: { say: t("Mother. That's my mother's face. In a jar. Can we… can I have it back?", "Mama. To twarz mojej matki. W słoju. Czy możemy… czy mogę ją odzyskać?"),
@@ -310,7 +310,7 @@
           b: { say: t("Half of Morthal. Your grandmothers. They'd sicken, all at once. Look at the ledger. Movarth's Lair. Please.", "Pół miasteczka. Wasze babcie. Zachorowałyby wszystkie naraz. Spójrz na księgę. Leże Movartha. Proszę."),
             opts: [{ text: t("Show me the ledger.", "Pokaż mi księgę."), adv: true }, { text: t("Pay your own debts.", "Spłacaj swoje długi sam."), end: true }] },
         } },
-      { title: t("The Count's Books", "Księgi hrabiego"), text: t("Go to Movarth's Lair and read the court's ledger.", "Idź do Leża Movartha i przeczytaj księgę dworu."), go: "Movarth's Lair" },
+      { title: t("The Count's Books", "Księgi hrabiego"), text: t("Go to Movarth's Lair and read the court's ledger.", "Idź do Leża Morveka i przeczytaj księgę dworu."), go: "Movarth's Lair" },
       { title: t("Red Ink", "Czerwony atrament"), text: t("The ledger is written in blood. It doesn't add up.", "Księga jest zapisana krwią. Rachunki się nie zgadzają."),
         talk: "books", at: "Movarth's Lair", who: { name: t("The Count's ledger", "Księga hrabiego") }, nodes: {
           a: { say: t("Every page adds the same debt twice. Someone has been padding the bill for three hundred years.", "Na każdej stronie ten sam dług dodano dwa razy. Ktoś przez trzysta lat zawyżał rachunek."),
@@ -332,12 +332,12 @@
     name: t("Creditors", "Wierzyciele"),
     surprise: "Morrowane's debt-clerks arrive early; Ivo offers his own blood to buy you time, and the clerks happily accept it as a down payment",
     stages: [
-      { title: t("They're Early", "Przyszli wcześniej"), text: t("The debt-clerks have reached Rannveig's Fast before the Count could run.", "Urzędnicy od długów dotarli do Postu Rannveig, zanim hrabia zdążył uciec."),
+      { title: t("They're Early", "Przyszli wcześniej"), text: t("The debt-clerks have reached Rannveig's Fast before the Count could run.", "Urzędnicy od długów dotarli do Postu Ragny, zanim hrabia zdążył uciec."),
         talk: "start", nodes: {
           a: { say: t("They took the Fast. The Count is gone. They'll start on Morthal tonight unless someone settles the account.", "Zajęli Post. Hrabia zniknął. Dziś w nocy zaczną od miasteczka Morthal, jeśli nikt nie ureguluje rachunku."),
             opts: [{ text: t("I'll settle it.", "Ja go ureguluję."), adv: true }] },
         } },
-      { title: t("Settle Accounts", "Uregulowanie rachunków"), text: t("Clear the debt-clerks out of Rannveig's Fast.", "Wypędź urzędników od długów z Postu Rannveig."), clear: "Rannveig's Fast" },
+      { title: t("Settle Accounts", "Uregulowanie rachunków"), text: t("Clear the debt-clerks out of Rannveig's Fast.", "Wypędź urzędników od długów z Postu Ragny."), clear: "Rannveig's Fast" },
       { title: t("Ivo's Offer", "Oferta Ivo"), text: t("Ivo has done something brave and stupid.", "Ivo zrobił coś odważnego i głupiego."),
         talk: "ivo", who: { name: t("Ivo the steward", "Ivo, rządca") }, nodes: {
           a: { say: t("I gave them my blood as a down payment. All of it, nearly. It bought a week. I'm… a bit faint.", "Dałem im swoją krew jako zaliczkę. Prawie całą. Kupiło to tydzień. Jestem… trochę słaby."),
@@ -346,7 +346,7 @@
               { text: t("[Alchemy] Drink this. It's not blood, but close.", "[Alchemia] Wypij to. To nie krew, ale blisko."), check: { skill: "Alchemy", dc: 40 }, okFin: "saved", fail: "b" },
               { text: t("Rest. I'll find the Count.", "Odpocznij. Znajdę hrabiego."), go: "b" },
             ] },
-          b: { say: t("He smiles weakly. \"The Count went to the Bloodlet Throne. His throne. Make him pay, for once.\"", "Uśmiecha się słabo. „Hrabia poszedł do Krwawego Tronu. Swojego tronu. Niech choć raz zapłaci.”"),
+          b: { say: t("He smiles weakly. \"The Count went to the Bloodlet Throne. His throne. Make him pay, for once.\"", "Uśmiecha się słabo. „Hrabia poszedł do Tronu Rozlanej Krwi. Swojego tronu. Niech choć raz zapłaci.”"),
             opts: [{ text: t("He'll pay.", "Zapłaci."), fin: "hunt" }] },
         } },
     ],
@@ -362,7 +362,7 @@
     stages: [
       { title: t("To the Bloodlet Throne", "Do Krwawego Tronu"), text: t("Ivo tells you where the Count is hiding.", "Ivo mówi, gdzie ukrywa się hrabia."),
         talk: "start", nodes: {
-          a: { say: t("Falkreath's Bloodlet Throne. He'll have every thrall he owns. And he won't be polite. He's never been polite.", "Krwawy Tron w Falkreath. Będzie miał wszystkich swoich niewolników. I nie będzie uprzejmy. Nigdy nie był."),
+          a: { say: t("Falkreath's Bloodlet Throne. He'll have every thrall he owns. And he won't be polite. He's never been polite.", "Tron Rozlanej Krwi w Gravenholcie. Będzie miał wszystkich swoich niewolników. I nie będzie uprzejmy. Nigdy nie był."),
             opts: [{ text: t("Neither am I, today.", "Ja dziś też nie."), adv: true }] },
         } },
       { title: t("The Count Must Pay", "Hrabia musi zapłacić"), text: t("Defeat Count Velmar at the Bloodlet Throne.", "Pokonaj hrabiego Velmara przy Krwawym Tronie."), clear: "Bloodlet Throne",

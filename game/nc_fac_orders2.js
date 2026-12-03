@@ -27,14 +27,14 @@
     name: t("The Gate That Knocks", "Wyrwa, która puka"),
     surprise: "the gate at Fort Snowhawk was closed twenty years ago by a Warden who walked in to shut it from inside, and the knocking every night is him, still trying to come home",
     stages: [
-      { title: t("Knock, Knock", "Puk, puk"), text: t("A gate closed twenty years ago at Fort Snowhawk has started knocking from the other side.", "Wyrwa zamknięta dwadzieścia lat temu w Forcie Śnieżnego Jastrzębia zaczęła pukać od drugiej strony."),
+      { title: t("Knock, Knock", "Puk, puk"), text: t("A gate closed twenty years ago at Fort Snowhawk has started knocking from the other side.", "Wyrwa zamknięta dwadzieścia lat temu w Forcie Szroniasty Jastrząb zaczęła pukać od drugiej strony."),
         talk: "start", nodes: {
           a: { say: t("Three knocks, every night, same rhythm. Old Warden signal: 'friend at the door'. Nobody's used it since Sigvald went in to close that gate himself.", "Trzy uderzenia, co noc, ten sam rytm. Stary sygnał Strażników: „przyjaciel u drzwi”. Nikt go nie używał, odkąd Sigvald sam wszedł zamknąć tę wyrwę."),
-            opts: [o("Then someone should answer.", "To ktoś powinien odpowiedzieć.", { adv: true }), o("[Speech] You knew Sigvald.", "[Retoryka] Znałeś Sigvalda.", { check: { skill: "Speech", dc: 30 }, ok: "knew", fail: "go" })] },
+            opts: [o("Then someone should answer.", "To ktoś powinien odpowiedzieć.", { adv: true }), o("[Speech] You knew Sigvald.", "[Retoryka] {m:Znałeś} Sigvalda.", { check: { skill: "Speech", dc: 30 }, ok: "knew", fail: "go" })] },
           knew: { say: t("He was my captain. He shoved me back through the gate and shut it on himself. I was nineteen. Go. I can't.", "Był moim kapitanem. Wepchnął mnie z powrotem przez wyrwę i zamknął ją za sobą. Miałem dziewiętnaście lat. Idź. Ja nie dam rady."), opts: [o("I'll answer the door.", "Otworzę drzwi.", { adv: true })] },
           go: { say: t("Fort Snowhawk. Take a lantern. Don't knock back unless you mean it.", "Fort Śnieżnego Jastrzębia. Weź latarnię. Nie odpukuj, chyba że tak myślisz."), opts: [o("Going.", "Idę.", { adv: true })] },
         } },
-      { title: t("Fort Snowhawk", "Fort Śnieżnego Jastrzębia"), text: t("Answer the knocking at Fort Snowhawk.", "Odpowiedz na pukanie w Forcie Śnieżnego Jastrzębia."), clear: "Fort Snowhawk", boss: "ncfb2_knocker" },
+      { title: t("Fort Snowhawk", "Fort Śnieżnego Jastrzębia"), text: t("Answer the knocking at Fort Snowhawk.", "Odpowiedz na pukanie w Forcie Szroniasty Jastrząb."), clear: "Fort Snowhawk", boss: "ncfb2_knocker" },
       { title: t("Friend at the Door", "Przyjaciel u drzwi"), text: t("Tell Asgeir what was knocking.", "Powiedz Asgeirowi, co pukało."),
         talk: "end", interject: { nc_brenna: t("Brenna: \"Twenty years holding a door shut with your back. That's a Warden. That's what we're supposed to be.\"", "Brenna: „Dwadzieścia lat trzymać drzwi plecami. To jest Strażnik. Tacy mamy być.”") }, nodes: {
           a: { say: t("At the end, half of him remembered. He gave you this? His badge. Asgeir holds it a long time. \"What do I write in the book?\"", "Na koniec połowa niego pamiętała. Dał ci to? Swoją odznakę. Asgeir długo ją trzyma. „Co mam wpisać do księgi?”"),
@@ -84,9 +84,9 @@
       { title: t("Seven Maps, Seven Hills", "Siedem map, siedem wzgórz"), text: t("Ysolde has seven maps of the same valley. The hill is in a different place on each.", "Ysolde ma siedem map tej samej doliny. Na każdej wzgórze jest gdzie indziej."),
         talk: "start", nodes: {
           a: { say: t("Seven mappers, seven hills, all honest. One of them is lying, or the hill is. I'd rather it's the hill. Go and stand on it.", "Siedmiu kartografów, siedem wzgórz, wszyscy uczciwi. Ktoś z nich kłamie albo kłamie wzgórze. Wolę, żeby to było wzgórze. Idź i na nim stań."),
-            opts: [o("Lost Tongue Overlook should see it all.", "Z Punktu Widokowego Zagubionego Języka widać wszystko.", { adv: true })] },
+            opts: [o("Lost Tongue Overlook should see it all.", "Ze Szczytu Zamilkłej Mowy widać wszystko.", { adv: true })] },
         } },
-      { title: t("The Overlook", "Punkt widokowy"), text: t("Climb to Lost Tongue Overlook and watch the hill.", "Wespnij się na Punkt Widokowy Zagubionego Języka i obserwuj wzgórze."), go: "Lost Tongue Overlook" },
+      { title: t("The Overlook", "Punkt widokowy"), text: t("Climb to Lost Tongue Overlook and watch the hill.", "Wespnij się na Szczyt Zamilkłej Mowy i obserwuj wzgórze."), go: "Lost Tongue Overlook" },
       { title: t("It Breathes", "Ono oddycha"), text: t("Decide what to do about the hill.", "Zdecyduj, co zrobić ze wzgórzem."),
         talk: "hill", at: "Lost Tongue Overlook", who: { name: t("The hill", "Wzgórze") }, nodes: {
           a: { say: t("From up here you see it: the hill rises and falls, slowly, every few minutes. Grass for hair. A boulder for an ear. A giant, asleep since before Skyrim had a name.", "Stąd to widać: wzgórze unosi się i opada, powoli, co kilka minut. Trawa zamiast włosów. Głaz zamiast ucha. Olbrzym, który śpi, odkąd Skyrim nie miało jeszcze nazwy."),
@@ -201,14 +201,14 @@
     name: t("The Pit That Remembers", "Studnia, która pamięta"),
     surprise: "the horror the old Vigil buried in the Sightless Pit is waking because the Remembering is working: every name the north gets back makes the pit's prisoner remember itself a little more",
     stages: [
-      { title: t("A Shape in the Dark", "Kształt w ciemności"), text: t("Something the old Vigil buried on purpose is waking in the Sightless Pit.", "W Ślepej Studni budzi się coś, co dawna Straż zakopała celowo."),
+      { title: t("A Shape in the Dark", "Kształt w ciemności"), text: t("Something the old Vigil buried on purpose is waking in the Sightless Pit.", "W Ślepym Szybie budzi się coś, co dawna Straż zakopała celowo."),
         talk: "start", nodes: {
           a: { say: t("We forgot it on purpose. Three hundred of us, a whole generation, unsaying its name. And now the north remembers, and it remembers too. That's the price of what you've been doing. I'm not angry. I'm afraid.", "Zapomniałyśmy o nim celowo. Trzysta nas, całe pokolenie, odmawiało jego imię. A teraz północ pamięta i ono też pamięta. Taka jest cena tego, co robisz. Nie jestem zła. Boję się."),
             opts: [o("Then I'll make it forget again.", "To sprawię, że znowu zapomni.", { adv: true }), o("[Speech] What was its name?", "[Retoryka] Jak brzmiało jego imię?", { check: { skill: "Speech", dc: 50 }, ok: "name", fail: "go" })] },
           name: { say: t("She almost says it. Her mouth makes the first shape and she clamps it shut so hard her lip bleeds. \"No. That's how it gets out.\"", "Prawie je wypowiada. Jej usta układają pierwszą głoskę i zaciska je tak mocno, że krwawi jej warga. „Nie. Tak właśnie się wydostaje.”"), opts: [o("Understood. The pit, then.", "Rozumiem. Zatem studnia.", { adv: true })] },
-          go: { say: t("The Sightless Pit. Don't let it learn your name.", "Ślepa Studnia. Nie pozwól mu poznać twojego imienia."), opts: [o("Going.", "Idę.", { adv: true })] },
+          go: { say: t("The Sightless Pit. Don't let it learn your name.", "Ślepy Szyb. Nie pozwól mu poznać twojego imienia."), opts: [o("Going.", "Idę.", { adv: true })] },
         } },
-      { title: t("The Sightless Pit", "Ślepa Studnia"), text: t("Put the thing in the Sightless Pit back to sleep.", "Uśpij z powrotem to, co jest w Ślepej Studni."), clear: "Sightless Pit", boss: "ncfb2_pitthing" },
+      { title: t("The Sightless Pit", "Ślepa Studnia"), text: t("Put the thing in the Sightless Pit back to sleep.", "Uśpij z powrotem to, co jest w Ślepym Szybie."), clear: "Sightless Pit", boss: "ncfb2_pitthing" },
       { title: t("Unsaying", "Odmawianie"), text: t("Report to Mother Ash.", "Zdaj raport Matce Popiół."),
         talk: "end", nodes: {
           a: { say: t("It's still. Not dead. Still. The Vigil will unsay it again, every night, for a generation. Will you sit with us the first night?", "Jest nieruchome. Nie martwe. Nieruchome. Straż znowu będzie je odmawiać, co noc, przez pokolenie. Posiedzisz z nami pierwszej nocy?"),
@@ -253,12 +253,12 @@
     name: t("The Toll Road", "Płatna droga"),
     surprise: "the League's hated refugee toll at White River Watch secretly pays a night watch that has saved more refugees than the Accord's open camps, and the captain is ashamed of both",
     stages: [
-      { title: t("A Coin Per Head", "Moneta od głowy"), text: t("The League charges refugees a toll at White River Watch. The Accord calls it robbery.", "Liga pobiera od uchodźców myto przy Strażnicy nad Białą Rzeką. Przymierze nazywa to rozbojem."),
+      { title: t("A Coin Per Head", "Moneta od głowy"), text: t("The League charges refugees a toll at White River Watch. The Accord calls it robbery.", "Liga pobiera od uchodźców myto przy Strażnicy Bladej Wody. Przymierze nazywa to rozbojem."),
         talk: "start", nodes: {
           a: { say: t("One coin per head at the Watch. Halla calls me a bandit with a banner. Go and look at what the coin buys before you agree with her.", "Jedna moneta od głowy przy Strażnicy. Halla nazywa mnie bandytą z chorągwią. Zanim się z nią zgodzisz, idź zobaczyć, co ta moneta kupuje."),
             opts: [o("I'll look.", "Popatrzę.", { adv: true })] },
         } },
-      { title: t("White River Watch", "Strażnica nad Białą Rzeką"), text: t("Go to White River Watch and see what the toll pays for.", "Idź do Strażnicy nad Białą Rzeką i zobacz, za co płaci myto."), clear: "White River Watch" },
+      { title: t("White River Watch", "Strażnica Bladej Wody"), text: t("Go to White River Watch and see what the toll pays for.", "Idź do Strażnicy Bladej Wody i zobacz, za co płaci myto."), clear: "White River Watch" },
       { title: t("What the Coin Buys", "Co kupuje moneta"), text: t("Decide what happens to the toll.", "Zdecyduj, co stanie się z mytem."),
         talk: "end", at: "Windhelm", nodes: {
           a: { say: t("Torches every hundred paces, a watch that walks all night, and graves for the ones they were too late for. Ironclasp won't meet your eye. \"Coins buy torches. Speeches don't.\"", "Pochodnie co sto kroków, straż, która chodzi całą noc, i groby dla tych, dla których przyszli za późno. Żelaznoklamra nie patrzy ci w oczy. „Monety kupują pochodnie. Przemowy nie.”"),
@@ -283,7 +283,7 @@
           a: { say: t("One letter swears Rorikstead for the League, one for the Accord. Same village, same day, two mayors. Bandits on the Red Road are using the mess to raid both sides.", "Jeden list przysięga Rorikstead Lidze, drugi Przymierzu. Ta sama wioska, ten sam dzień, dwóch sołtysów. Bandyci na Czerwonym Gościńcu korzystają z zamieszania i napadają na obie strony."),
             opts: [o("I'll clear the road first, then ask questions.", "Najpierw oczyszczę drogę, potem będę pytać.", { adv: true })] },
         } },
-      { title: t("Red Road Pass", "Przełęcz Czerwonego Gościńca"), text: t("Clear the bandits at Red Road Pass.", "Rozpraw się z bandytami na Przełęczy Czerwonego Gościńca."), clear: "Red Road Pass" },
+      { title: t("Red Road Pass", "Rdzawa Przełęcz"), text: t("Clear the bandits at Red Road Pass.", "Rozpraw się z bandytami na Rdzawej Przełęczy."), clear: "Red Road Pass" },
       { title: t("Heads or Tails", "Orzeł czy reszka"), text: t("Talk to Rorikstead's mayors.", "Porozmawiaj z sołtysami Rorikstead."),
         talk: "end", at: "Rorikstead", who: { name: t("Two old men sharing one pipe", "Dwóch starców z jedną fajką") }, nodes: {
           a: { say: t("\"Every spring we toss a coin,\" says one twin. \"Heads, I'm League, he's Accord,\" says the other. \"Whoever wins up there, Rorikstead has a friend.\" They grin the same grin.", "„Co wiosnę rzucamy monetą”, mówi jeden bliźniak. „Orzeł: ja jestem z Ligą, on z Przymierzem”, mówi drugi. „Kto by tam na górze nie wygrał, Rorikstead ma przyjaciela.” Uśmiechają się tym samym uśmiechem."),

@@ -20,7 +20,7 @@
     stages: [
       { title: t("A Lodge Test", "Próba Loży"), text: t("A grinning Orc with eight fingers wants to see if you blink.", "Uśmiechnięta Orczyca z ośmioma palcami chce sprawdzić, czy mrugasz."),
         talk: "start", nodes: {
-          a: { say: t("You. New blood. There's a troll in Bonechill Passage that's eaten two Lodge recruits. Kill it and I'll buy you a drink. Die and I'll drink yours.", "Ty. Świeża krew. W Przejściu Kościstego Chłodu siedzi troll, który zjadł dwóch rekrutów Loży. Zabij go, postawię ci kolejkę. Zgiń, wypiję twoją."),
+          a: { say: t("You. New blood. There's a troll in Bonechill Passage that's eaten two Lodge recruits. Kill it and I'll buy you a drink. Die and I'll drink yours.", "Ty. Świeża krew. W Przejściu Szpikowego Mrozu siedzi troll, który zjadł dwóch rekrutów Loży. Zabij go, postawię ci kolejkę. Zgiń, wypiję twoją."),
             opts: [
               { text: t("Just the one troll?", "Tylko jeden troll?"), go: "b" },
               { text: t("[Intimidate] Two recruits? Then send someone who isn't a recruit.", "[Zastrasz] Dwóch rekrutów? To wyślij kogoś, kto nie jest rekrutem."), check: { skill: "Speech", dc: 40, kind: "intimidate" }, ok: "brave", fail: "b" },
@@ -30,7 +30,7 @@
           brave: { say: t("Ha! I like you. Fine: I'll come too. Watch my back. Well, my front. The back's fine.", "Ha! Lubię cię. Dobra: idę z tobą. Pilnuj moich pleców. To znaczy przodu. Z plecami wszystko w porządku."),
             opts: [{ text: t("Let's go.", "Chodźmy."), adv: true }] },
         } },
-      { title: t("Bonechill Passage", "Przejście Kościstego Chłodu"), text: t("Clear Bonechill Passage. Don't blink.", "Oczyść Przejście Kościstego Chłodu. Nie mrugaj."), clear: "Bonechill Passage" },
+      { title: t("Bonechill Passage", "Przejście Szpikowego Mrozu"), text: t("Clear Bonechill Passage. Don't blink.", "Oczyść Przejście Szpikowego Mrozu. Nie mrugaj."), clear: "Bonechill Passage" },
       { title: t("The Drink", "Kolejka"), text: t("Back to the Lodge for that drink.", "Wróć do Loży po tę kolejkę."),
         talk: "end", at: "Kynesgrove", nodes: {
           a: { say: t("Grima isn't grinning. \"That troll. I tracked it for a year. Every time I got close, I turned back. Since Brokk died I can't finish a big hunt alone. You didn't blink. I did.\"", "Grima się nie uśmiecha. „Ten troll. Tropiłam go przez rok. Za każdym razem, gdy byłam blisko, zawracałam. Odkąd zginął Brokk, nie potrafię sama dokończyć wielkiego polowania. Ty nie mrugnąłeś. Ja tak.”"),
@@ -53,7 +53,7 @@
     stages: [
       { title: t("A Rude Old Woman", "Niegrzeczna staruszka"), text: t("An old woman with a cane wants you to tell her village she exists.", "Staruszka z laską chce, żeby powiedzieć jej wiosce, że istnieje."),
         talk: "start", nodes: {
-          a: { say: t("You. Yes, you, with the face. Walk to Anga's Mill and tell those idiots Gunnhild is alive. They walk past me in the market like I'm a fence post. I've known them since they were in nappies!", "Ty. Tak, ty, z tą twarzą. Idź do Młyna Angi i powiedz tym idiotom, że Gunnhild żyje. Mijają mnie na targu, jakbym była słupkiem od płotu. Znam ich, odkąd nosili pieluchy!"),
+          a: { say: t("You. Yes, you, with the face. Walk to Anga's Mill and tell those idiots Gunnhild is alive. They walk past me in the market like I'm a fence post. I've known them since they were in nappies!", "Ty. Tak, ty, z tą twarzą. Idź do Tartaku Asy i powiedz tym idiotom, że Gunnhild żyje. Mijają mnie na targu, jakbym była słupkiem od płotu. Znam ich, odkąd nosili pieluchy!"),
             opts: [
               { text: t("Why don't they know you?", "Czemu cię nie znają?"), go: "b" },
               { text: t("I'll go.", "Pójdę."), adv: true },
@@ -61,11 +61,11 @@
           b: { say: t("If I knew that, child, I wouldn't be asking a stranger. Something took me out of their heads. Go. And wear a coat, it's cold.", "Gdybym wiedziała, dziecko, nie prosiłabym obcego. Coś wyjęło mnie z ich głów. Idź. I włóż płaszcz, jest zimno."),
             opts: [{ text: t("I'll go.", "Pójdę."), adv: true }] },
         } },
-      { title: t("Anga's Mill", "Młyn Angi"), text: t("Go to Anga's Mill and ask about Gunnhild.", "Idź do Młyna Angi i zapytaj o Gunnhild."),
+      { title: t("Anga's Mill", "Tartak Asy"), text: t("Go to Anga's Mill and ask about Gunnhild.", "Idź do Tartaku Asy i zapytaj o Gunnhild."),
         talk: "mill", at: "Anga's Mill", nodes: {
           a: { say: t("A miller's wife in a lumpy hand-knitted scarf frowns. \"Gunnhild? No. Nobody by that name. Though... we do have the scarf ghost. Leaves scarves on doorsteps every winter. Fixed our roof once. We leave milk out for her.\"", "Żona młynarza w koślawym szaliku zrobionym na drutach marszczy brwi. „Gunnhild? Nie. Nikt taki. Chociaż... mamy szalikowego ducha. Co zimę zostawia szaliki na progach. Raz naprawił nam dach. Zostawiamy mu mleko.”"),
             opts: [
-              { text: t("[Persuade] The ghost is a real woman. She's in Dawnstar. She's furious.", "[Przekonaj] Ten duch to prawdziwa kobieta. Jest w Gwieździe Zarannej. Jest wściekła."), check: { skill: "Speech", dc: 45, kind: "persuade" }, ok: "ok", fail: "no" },
+              { text: t("[Persuade] The ghost is a real woman. She's in Dawnstar. She's furious.", "[Przekonaj] Ten duch to prawdziwa kobieta. Jest w Jutrzence. Jest wściekła."), check: { skill: "Speech", dc: 45, kind: "persuade" }, ok: "ok", fail: "no" },
               { text: t("Who knitted your scarf?", "Kto zrobił ci ten szalik?"), go: "no" } ] },
           ok: { say: t("\"...Furious? That sounds right, somehow. Tell her... tell her the milk's for her. It's always been for her.\"", "„...Wściekła? Jakoś to pasuje. Powiedz jej... powiedz jej, że mleko jest dla niej. Zawsze było dla niej.”"),
             opts: [{ text: t("I'll tell her.", "Powiem jej."), adv: true }] },
@@ -135,7 +135,7 @@
       { title: t("A Night to Think", "Noc do namysłu"), text: t("Elspeth asked you to come back tomorrow.", "Elspeth poprosiła, żeby wrócić jutro."), wait: 1800 },
       { title: t("Under the Mask", "Pod maską"), text: t("Meet Elspeth at the Bard College.", "Spotkaj się z Elspeth w Kolegium Bardów."),
         talk: "end", at: "Solitude", nodes: {
-          a: { say: t("\"I was made by a Smiler. A copy of a woman who lives near Dragon Bridge. My maker wanted a spy at court. I wanted... dancing. And tea. And to be someone. So I stayed, and I stopped smiling for him.\" She waits. \"Will you tell the Wardens?\"", "„Zrobił mnie Uśmiechnięty. Kopię kobiety, która mieszka koło Smoczego Mostu. Mój stwórca chciał mieć szpiega na dworze. Ja chciałam... tańczyć. I herbaty. I być kimś. Więc zostałam i przestałam się dla niego uśmiechać.” Czeka. „Powiesz Strażnikom?”"),
+          a: { say: t("\"I was made by a Smiler. A copy of a woman who lives near Dragon Bridge. My maker wanted a spy at court. I wanted... dancing. And tea. And to be someone. So I stayed, and I stopped smiling for him.\" She waits. \"Will you tell the Wardens?\"", "„Zrobił mnie Uśmiechnięty. Kopię kobiety, która mieszka koło Starego Łuku. Mój stwórca chciał mieć szpiega na dworze. Ja chciałam... tańczyć. I herbaty. I być kimś. Więc zostałam i przestałam się dla niego uśmiechać.” Czeka. „Powiesz Strażnikom?”"),
             opts: [
               { text: t("Your secret's safe with me.", "Twój sekret jest u mnie bezpieczny."), fin: "talk" },
               { text: t("I'll tell them you're the best ally they never knew they had.", "Powiem im, że jesteś najlepszą sojuszniczką, o jakiej nie wiedzieli."), fin: "honest" } ] },
@@ -287,17 +287,17 @@
     stages: [
       { title: t("Jars Again", "Znowu dzbany"), text: t("Kaskar's tribe has trouble again.", "Plemię Kaskara znowu ma kłopoty.") ,
         talk: "start", nodes: {
-          a: { say: t("Grandmother Moss rumbles, and the young trolls translate in grunts: a man in grey takes the small ones to Frostmere Crypt and fills jars with what they remember. Kaskar's pot rattles. He's shaking.", "Babcia Mech pomrukuje, a młode trolle tłumaczą chrząknięciami: człowiek w szarościach zabiera małych do Krypty Mroźnego Jeziora i napełnia dzbany tym, co pamiętają. Garnek Kaskara grzechocze. Kaskar się trzęsie."),
+          a: { say: t("Grandmother Moss rumbles, and the young trolls translate in grunts: a man in grey takes the small ones to Frostmere Crypt and fills jars with what they remember. Kaskar's pot rattles. He's shaking.", "Babcia Mech pomrukuje, a młode trolle tłumaczą chrząknięciami: człowiek w szarościach zabiera małych do Krypty Szronowego Jeziora i napełnia dzbany tym, co pamiętają. Garnek Kaskara grzechocze. Kaskar się trzęsie."),
             opts: [
               { text: t("We'll bring them back.", "Sprowadzimy ich."), adv: true },
               { text: t("[Speak to trolls] Ask what the man smelled like.", "[Mowa trolli] Zapytaj, czym pachniał ten człowiek."), check: { skill: "Speech", dc: 45 }, ok: "smell", fail: "b" },
               { text: t("Not yet.", "Jeszcze nie."), end: true } ] },
           smell: { say: t("Grandmother Moss sniffs Kaskar's pot, then sniffs the air, then sniffs Kaskar. Kaskar goes very still. \"Smell like... hermit.\"", "Babcia Mech wącha garnek Kaskara, potem powietrze, potem samego Kaskara. Kaskar zamiera. „Pachnieć jak... pustelnik.”"),
-            opts: [{ text: t("Let's go to Frostmere Crypt.", "Chodźmy do Krypty Mroźnego Jeziora."), adv: true }] },
-          b: { say: t("The trolls grunt and point north. Frostmere Crypt. Kaskar is already walking.", "Trolle chrząkają i wskazują północ. Krypta Mroźnego Jeziora. Kaskar już idzie."),
+            opts: [{ text: t("Let's go to Frostmere Crypt.", "Chodźmy do Krypty Szronowego Jeziora."), adv: true }] },
+          b: { say: t("The trolls grunt and point north. Frostmere Crypt. Kaskar is already walking.", "Trolle chrząkają i wskazują północ. Krypta Szronowego Jeziora. Kaskar już idzie."),
             opts: [{ text: t("Wait for me, Kaskar.", "Zaczekaj na mnie, Kaskar."), adv: true }] },
         } },
-      { title: t("Frostmere Crypt", "Krypta Mroźnego Jeziora"), text: t("Clear Frostmere Crypt and free the young trolls.", "Oczyść Kryptę Mroźnego Jeziora i uwolnij młode trolle."), clear: "Frostmere Crypt" },
+      { title: t("Frostmere Crypt", "Krypta Szronowego Jeziora"), text: t("Clear Frostmere Crypt and free the young trolls.", "Oczyść Kryptę Szronowego Jeziora i uwolnij młode trolle."), clear: "Frostmere Crypt" },
       { title: t("The Man in Grey", "Człowiek w szarościach"), text: t("Bring the young trolls home, and the man in grey with them.", "Odprowadź młode trolle do domu, a z nimi człowieka w szarościach."),
         talk: "end", at: "Red Road Pass", nodes: {
           a: { say: t("The man in grey is old, thin and crying. It's the hermit who raised Kaskar. \"I sold my wife's memory first. Then I couldn't stop. The Quiet pays in forgetting, Kaskar. I wanted to forget everything.\" Kaskar takes off his pot.", "Człowiek w szarościach jest stary, chudy i płacze. To pustelnik, który wychował Kaskara. „Najpierw sprzedałem pamięć o żonie. Potem nie mogłem przestać. Cisza płaci zapomnieniem, Kaskarze. Chciałem zapomnieć wszystko.” Kaskar zdejmuje garnek."),

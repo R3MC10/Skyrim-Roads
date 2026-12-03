@@ -56,7 +56,7 @@
               { text: { en: "[Illusion] Dispel whatever you're wearing.", pl: "[Iluzja] Rozprosz to, co masz na sobie." }, check: { skill: "Illusion", dc: 45 }, ok: "truth", fail: "slip" },
             ] },
           slip: { say: { en: "His smile freezes. For a heartbeat there's nothing behind it. Then it's back, warmer than before.", pl: "Jego uśmiech zamiera. Przez jedno uderzenie serca nic za nim nie ma. Potem wraca, cieplejszy niż wcześniej." },
-            opts: [{ text: { en: "I saw that. Talk.", pl: "Widziałem to. Gadaj." }, go: "truth" }] },
+            opts: [{ text: { en: "I saw that. Talk.", pl: "{g:Widziałem|Widziałam} to. Gadaj." }, go: "truth" }] },
           truth: { say: { en: "I'm… not anyone. I borrowed this face from a sleeping man. But the spells are mine. I learned them. Please.", pl: "Ja… nie jestem nikim. Pożyczyłem tę twarz od śpiącego człowieka. Ale zaklęcia są moje. Nauczyłem się ich. Proszę." },
             opts: [
               { text: { en: "Give the face back. Then study as yourself.", pl: "Oddaj twarz. Potem ucz się jako ty." }, fin: "teach" },

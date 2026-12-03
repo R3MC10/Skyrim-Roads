@@ -28,7 +28,7 @@
           vision: { say: t("A giant child holds a dying mammoth calf. A grown giant watches, crying. One tear falls and turns to stone. It's a memory.", "Mały olbrzym trzyma umierające mamucie cielę. Dorosły olbrzym patrzy i płacze. Jedna łza spada i zmienia się w kamień. To wspomnienie."),
             opts: [{ text: t("Somebody lost this.", "Ktoś to zgubił."), adv: true }] },
         } },
-      { title: t("Whose Tear", "Czyja łza"), text: t("Find the giant who wept it, near Bleakwind Basin.", "Znajdź olbrzyma, który ją wypłakał, przy Kotlinie Ponurego Wiatru."), go: "Bleakwind Basin" },
+      { title: t("Whose Tear", "Czyja łza"), text: t("Find the giant who wept it, near Bleakwind Basin.", "Znajdź olbrzyma, który ją wypłakał, przy Niecce Posępnego Wichru."), go: "Bleakwind Basin" },
       { title: t("The Giant's Grief", "Żal olbrzyma"), text: t("Talk to the old giant.", "Porozmawiaj ze starym olbrzymem."),
         talk: "end", at: "Bleakwind Basin", who: { name: t("Old Hrund", "Stary Hrund") }, nodes: {
           a: { say: t("A giant too old to stand rests by a fire. He gestures: the calf, his son, the tear. He forgot it. He wants to remember, even the sad part.", "Olbrzym zbyt stary, by wstać, odpoczywa przy ognisku. Pokazuje gestami: cielę, syn, łza. Zapomniał. Chce pamiętać, nawet to smutne."),
@@ -118,7 +118,7 @@
               { text: t("Hand him and his list to Falk.", "Przekaż go razem z listą Falkowi."), fin: "expose" },
             ] },
         } },
-      { title: t("The Night Visit", "Nocna wizyta"), text: t("Hold the envoy's house against the Smilers sent for him. They lair under the Solitude docks, in Brinewater Grotto.", "Obroń dom posła przed Uśmiechaczami, którzy po niego przyszli. Ich kryjówka jest pod dokami Samotni, w Grocie Słonej Wody."), clear: "Brinewater Grotto" },
+      { title: t("The Night Visit", "Nocna wizyta"), text: t("Hold the envoy's house against the Smilers sent for him. They lair under the Solitude docks, in Brinewater Grotto.", "Obroń dom posła przed Uśmiechaczami, którzy po niego przyszli. Ich kryjówka jest pod dokami Samotni, w Grocie Solnej Głębi."), clear: "Brinewater Grotto" },
       { title: t("A Name of His Own", "Własne imię"), text: t("Return to the envoy.", "Wróć do posła."),
         talk: "end", at: "Solitude", nodes: {
           a: { say: t("His face is a little less blurry tonight. \"Call me Halvard. I picked it from a gravestone. He won't mind.\"", "Dziś wieczorem twarz ma trochę mniej rozmytą. „Mów mi Halvard. Wybrałem to imię z nagrobka. Nie będzie miał nic przeciwko”."),
@@ -152,7 +152,7 @@
           speak: { say: t("The Moot's clerk sniffs, then reads the tusk. Then reads it again. \"Bring the ship's hold as evidence.\"", "Pisarz Wiecu prycha, potem czyta kieł. I czyta jeszcze raz. „Przynieście jako dowód ładunek statku”."),
             opts: [{ text: t("Let's see the hold.", "Zobaczmy ładownię."), adv: true }] },
         } },
-      { title: t("The Hold", "Ładownia"), text: t("Something got into the pirates' hold, moored by Broken Oar Grotto. Clear it.", "Coś wlazło do ładowni piratów zacumowanych przy Grocie Złamanego Wiosła. Oczyść ją."), clear: "Broken Oar Grotto" },
+      { title: t("The Hold", "Ładownia"), text: t("Something got into the pirates' hold, moored by Broken Oar Grotto. Clear it.", "Coś wlazło do ładowni piratów zacumowanych przy Grocie Strzaskanych Wioseł. Oczyść ją."), clear: "Broken Oar Grotto" },
       { title: t("Evidence", "Dowód"), text: t("Bring the pirates' cargo before the Moot in Solitude.", "Przedstaw ładunek piratów przed Wiecem w Samotni."),
         talk: "end", at: "Solitude", nodes: {
           a: { say: t("A block of ice with a moment inside it: a seagull, stopped mid-cry. The Moot goes silent. Saltjaw grins. \"One seat. And this is for you.\"", "Bryła lodu, a w niej uwięziona chwila: mewa zatrzymana w pół krzyku. Wiec milknie. Słona Szczęka się szczerzy. „Jedno miejsce. A to dla ciebie”."),
@@ -179,7 +179,7 @@
           a: { say: t("Lady Puddlepaws. Grey. Fat. A silver bell. She was last seen chasing a butterfly that had no colour. Into a crack in the wall.", "Lady Kałużołapka. Szara. Gruba. Srebrny dzwoneczek. Ostatnio widziano ją, jak goniła motyla bez koloru. Do szczeliny w murze."),
             opts: [{ text: t("A crack. Show me.", "Szczelina. Pokaż."), adv: true }] },
         } },
-      { title: t("Through the Crack", "Przez szczelinę"), text: t("Follow the cat through the Hollow crack near Solitude's walls, into the tunnels of Wolfskull Cave's back halls.", "Idź za kotem przez szczelinę Pustki przy murach Samotni, w tylne korytarze Jaskini Wilczej Czaszki."), clear: "Wolfskull Cave" },
+      { title: t("Through the Crack", "Przez szczelinę"), text: t("Follow the cat through the Hollow crack near Solitude's walls, into the tunnels of Wolfskull Cave's back halls.", "Idź za kotem przez szczelinę Pustki przy murach Samotni, w tylne korytarze Jaskini Kłoczerep."), clear: "Wolfskull Cave" },
       { title: t("The Prince's Favourite", "Ulubienica Księcia"), text: t("Persuade Lady Puddlepaws to come home.", "Przekonaj Lady Kałużołapkę, żeby wróciła do domu."),
         talk: "cat", at: "Wolfskull Cave", who: { name: t("Lady Puddlepaws", "Lady Kałużołapka") }, nodes: {
           a: { say: t("She lies on a floating cushion, eating grey cream. A voice from nowhere purrs: \"She stays. She is the only thing here that is never bored.\"", "Leży na lewitującej poduszce i je szarą śmietankę. Głos znikąd mruczy: „Zostaje. Jest tu jedyną istotą, która nigdy się nie nudzi”."),
@@ -253,7 +253,7 @@
           b: { say: t("\"Take this. Waterbreathing, brewed thick.\" She presses a bottle into your hand.", "„Weź to. Oddychanie pod wodą, gęsto uwarzone”. Wciska ci butelkę do ręki."),
             opts: [{ text: t("Down I go.", "Schodzę."), adv: true }] },
         } },
-      { title: t("The Sunken Shrine", "Zatopiona świątynia"), text: t("Dive to the sunken shrine below Chillwind Depths.", "Zanurz się do zatopionej świątyni pod Chłodną Głębią."), clear: "Chillwind Depths" },
+      { title: t("The Sunken Shrine", "Zatopiona świątynia"), text: t("Dive to the sunken shrine below Chillwind Depths.", "Zanurz się do zatopionej świątyni pod Głębinami Zimnego Podmuchu."), clear: "Chillwind Depths" },
       { title: t("The Choir", "Chór"), text: t("Listen to the drowned choir.", "Posłuchaj utopionego chóru."),
         talk: "end", at: "Morthal", who: { name: t("The stone faces", "Kamienne twarze") }, nodes: {
           a: { say: t("Twelve stone faces in a ring, mouths open, singing to a hearth carved on the floor. Their song has a gap in it, where a name should be.", "Dwanaście kamiennych twarzy w kręgu, z otwartymi ustami, śpiewa do paleniska wyrytego w posadzce. W pieśni jest luka, tam, gdzie powinno paść imię."),
@@ -299,7 +299,7 @@
           fight: { say: t("He pulls the ferry under the marsh and you with it.", "Wciąga prom pod bagno, a ciebie razem z nim."),
             opts: [{ text: t("Fight in the deep.", "Walcz w głębinie."), adv: true }] },
         } },
-      { title: t("Under the Marsh", "Pod bagnem"), text: t("Break the ferryman's claim in Movarth's Lair, where the drowned ferry sank.", "Złam roszczenie przewoźnika w Leżu Movartha, gdzie zatonął prom."), clear: "Movarth's Lair" },
+      { title: t("Under the Marsh", "Pod bagnem"), text: t("Break the ferryman's claim in Movarth's Lair, where the drowned ferry sank.", "Złam roszczenie przewoźnika w Leżu Morveka, gdzie zatonął prom."), clear: "Movarth's Lair" },
       { title: t("The Stew Recipe", "Przepis na gulasz"), text: t("Return to Morthal.", "Wróć do Morthal."),
         talk: "end", at: "Morthal", nodes: {
           a: { say: t("Jonna's cook is cooking, crying, laughing. The whole town smells of her mother's stew. Someone's set aside a coin for you: the one the ferryman never spent.", "Kucharka Jonny gotuje, płacze i się śmieje. Całe miasto pachnie gulaszem jej matki. Ktoś odłożył dla ciebie monetę: tę, której przewoźnik nigdy nie wydał."),

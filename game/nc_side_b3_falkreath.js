@@ -79,7 +79,7 @@
           angry: { say: t("The abacus clicks. Graves crack. The dead climb out to pay what's owed.", "Liczydło stuka. Groby pękają. Umarli wychodzą spłacić dług."),
             opts: [{ text: t("Fight.", "Walcz."), adv: true }] },
         } },
-      { title: t("The Dead Pay Up", "Umarli płacą"), text: t("Break the Tallyman's claim in Bloated Man's Grotto, where his ledger hides.", "Złam roszczenie Rachmistrza w Grocie Wzdętego, gdzie ukrył księgę."), clear: "Bloated Man's Grotto" },
+      { title: t("The Dead Pay Up", "Umarli płacą"), text: t("Break the Tallyman's claim in Bloated Man's Grotto, where his ledger hides.", "Złam roszczenie Rachmistrza w Grocie Opuchlaka, gdzie ukrył księgę."), clear: "Bloated Man's Grotto" },
       { title: t("Alive", "Żywy"), text: t("Tell Ulf he's free.", "Powiedz Ulfowi, że jest wolny."),
         talk: "end", at: "Falkreath", nodes: {
           a: { say: t("Ulf burns the coffin in the town square and hands you the spade he's dug three hundred graves with.", "Ulf pali trumnę na rynku i daje ci łopatę, którą wykopał trzysta grobów."),
@@ -118,7 +118,7 @@
           man: { say: t("A hunter's curse, old and simple. Glenmoril's witches sell the cure, or a collar to keep the man in charge of the wolf.", "Klątwa łowcy, stara i prosta. Wiedźmy z Glenmoril sprzedają lek albo obrożę, dzięki której człowiek panuje nad wilkiem."),
             opts: [{ text: t("I'll go to Glenmoril.", "Pójdę do Glenmoril."), adv: true }] },
         } },
-      { title: t("The Witches' Price", "Cena wiedźm"), text: t("Get the cure or the collar from Glenmoril Coven.", "Zdobądź lek albo obrożę w Kowenie Glenmoril."), clear: "Glenmoril Coven" },
+      { title: t("The Witches' Price", "Cena wiedźm"), text: t("Get the cure or the collar from Glenmoril Coven.", "Zdobądź lek albo obrożę w Sabacie Mrocznej Doliny."), clear: "Glenmoril Coven" },
       { title: t("Hakon's Choice", "Wybór dla Hakona"), text: t("Return to Half-Moon Mill.", "Wróć do Młyna Półksiężyca."),
         talk: "end", nodes: {
           a: { say: t("Dagny holds the cure in one hand and the collar in the other. \"As a man he'll remember the war. As a wolf he's... happy.\"", "Dagny trzyma lek w jednej ręce, a obrożę w drugiej. „Jako człowiek będzie pamiętał wojnę. Jako wilk jest... szczęśliwy”."),
@@ -196,7 +196,7 @@
         } },
     ],
     items: { nc_sq3_drowned_map: { name: t("A Drowned Man's Map", "Mapa topielca"), slot: "misc", value: 100, weight: 0.1,
-      desc: t("Lake-ink on lantern paper. An X near Bloated Man's Grotto, and \"for Signy's girl\".", "Jeziorny atrament na papierze latarni. Krzyżyk przy Grocie Wzdętego i dopisek „dla córki Signy”.") } },
+      desc: t("Lake-ink on lantern paper. An X near Bloated Man's Grotto, and \"for Signy's girl\".", "Jeziorny atrament na papierze latarni. Krzyżyk przy Grocie Opuchlaka i dopisek „dla córki Signy”.") } },
     reward: { gold: 50, items: ["nc_sq3_drowned_map"], xp: ["Speech", 20] },
     ways: { kind: { xp: ["Speech", 30] } },
   });
@@ -212,7 +212,7 @@
           a: { say: t("Mother says Uncle Torsten drew it for me. He drowned before I was born. Will you come?", "Mama mówi, że wujek Torsten narysował to dla mnie. Utonął, zanim się urodziłam. Pójdziesz ze mną?"),
             opts: [{ text: t("Let's dig.", "Kopiemy."), adv: true }] },
         } },
-      { title: t("Under the Grotto", "Pod grotą"), text: t("Dig near Bloated Man's Grotto.", "Kop przy Grocie Wzdętego."), go: "Bloated Man's Grotto" },
+      { title: t("Under the Grotto", "Pod grotą"), text: t("Dig near Bloated Man's Grotto.", "Kop przy Grocie Opuchlaka."), go: "Bloated Man's Grotto" },
       { title: t("The Dowry", "Posag"), text: t("Open the box with Asta.", "Otwórz skrzynkę z Astą."),
         talk: "end", at: "Bloated Man's Grotto", nodes: {
           a: { say: t("Silver, a lot of it, and a note: \"For the girl. Be braver than me.\" Asta counts it, then splits it. \"Half for the other lanterns. Everyone should get their letter.\"", "Srebro, dużo, i liścik: „Dla dziewczynki. Bądź odważniejsza niż ja”. Asta liczy, potem dzieli. „Połowa na inne latarnie. Każdy powinien dostać swój list”."),
@@ -233,15 +233,15 @@
     stages: [
       { title: t("A Truce Offered", "Propozycja rozejmu"), text: t("A werewolf messenger brings a torch and a request to parley.", "Wilkołaczy posłaniec przynosi pochodnię i prośbę o rozmowę."),
         talk: "start", nodes: {
-          a: { say: t("\"The alpha will speak to the one who isn't afraid. Moss Mother Cavern. Come alone. Come before the moon is full.\"", "„Alfa porozmawia z kimś, kto się nie boi. Jaskinia Matki Mchu. Przyjdź {g:sam|sama}. Przyjdź przed pełnią”."),
+          a: { say: t("\"The alpha will speak to the one who isn't afraid. Moss Mother Cavern. Come alone. Come before the moon is full.\"", "„Alfa porozmawia z kimś, kto się nie boi. Grota Porostowej Matki. Przyjdź {g:sam|sama}. Przyjdź przed pełnią”."),
             opts: [
               { text: t("I'll come.", "Przyjdę."), adv: true },
-              { text: t("[Speech] Why should I trust a wolf?", "[Retoryka] Czemu miałbym ufać wilkowi?"), check: { skill: "Speech", dc: 30 }, ok: "b", fail: "b" },
+              { text: t("[Speech] Why should I trust a wolf?", "[Retoryka] Czemu {g:miałbym|miałabym} ufać wilkowi?"), check: { skill: "Speech", dc: 30 }, ok: "b", fail: "b" },
             ] },
           b: { say: t("\"Because wolves who want to kill you don't send torches.\"", "„Bo wilki, które chcą cię zabić, nie wysyłają pochodni”."),
             opts: [{ text: t("Fair. I'll come.", "Słusznie. Przyjdę."), adv: true }] },
         } },
-      { title: t("The Alpha", "Alfa"), text: t("Meet the alpha at Moss Mother Cavern.", "Spotkaj alfę w Jaskini Matki Mchu."),
+      { title: t("The Alpha", "Alfa"), text: t("Meet the alpha at Moss Mother Cavern.", "Spotkaj alfę w Grocie Porostowej Matki."),
         talk: "alpha", at: "Moss Mother Cavern", who: { name: t("Hjordis", "Hjordis") }, nodes: {
           a: { say: t("She's huge and very pregnant. \"Grey hounds with no smell hunt us. My pups will be born in three nights. I need somewhere with walls.\"", "Jest ogromna i w zaawansowanej ciąży. „Szare psy bez zapachu na nas polują. Moje szczenięta urodzą się za trzy noce. Potrzebuję miejsca z murami”."),
             opts: [

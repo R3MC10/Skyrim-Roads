@@ -169,7 +169,7 @@
     name: t("Going Up", "Do góry"),
     surprise: "Bergfast rode the lift to the surface for the first time in two hundred years, saw the sky, and came straight back down. He wants you to bring the sky to him",
     stages: [
-      { title: t("Back Already?", "Już wróciłeś?"), text: t("Bergfast went up to see the sky. He's back, pale, and asks a favour.", "Bergfast pojechał na górę zobaczyć niebo. Wrócił blady i prosi o przysługę."),
+      { title: t("Back Already?", "Już {m:wróciłeś}?"), text: t("Bergfast went up to see the sky. He's back, pale, and asks a favour.", "Bergfast pojechał na górę zobaczyć niebo. Wrócił blady i prosi o przysługę."),
         talk: "start", nodes: {
           a: { say: t("Too big. Far too big. No ceiling at all! Could you bring a bit of it down here? Just a small bit.", "Za duże. O wiele za duże. Zero sufitu! Mógłbyś przynieść mi tu kawałek? Tylko mały kawałek."),
             opts: [
