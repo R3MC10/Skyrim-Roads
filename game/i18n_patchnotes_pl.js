@@ -8,7 +8,7 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
 (() => {
   const PN = {
     "b460-worldmod": ["Żywsze miasta: dzielnice, ludzie z zadaniami i prawdziwe noce",
-      "Każda stolica twierdzy i większe miasteczka mają teraz dzielnice do odwiedzenia: rynki, doki, świątynie, place gildii, zaułki, dzielnice szlacheckie, kopalnie, młyny i wielki cmentarz. Stuknij jedną na obrazku miasta albo znajdź je w liście pod Dzielnice.",
+      "Każda stolica twierdzy i większe miasteczka mają teraz dzielnice do odwiedzenia: rynki, doki, świątynie, place gildii, zaułki, dzielnice szlacheckie, kopalnie, młyny i wielki cmentarz. Stuknij jedną na obrazku miasta albo znajdź je w liście pod Dzielnice. Nowe postacie zaczynają od dwóch w każdym mieście; kolejne otwierają się wraz z poziomem (4, 8, 12) i gdy pomagasz mieszkańcom danego miasta.",
       "W każdej dzielnicy ktoś potrzebuje pomocy (zadanie trafia prosto do dziennika i można je śledzić), krąży plotka, która zmienia się w dzień i w nocy i czasem zaznacza miejsce na mapie, a raz dziennie jest coś drobnego do zrobienia, w nocy coś innego.",
       "Miasta mają godziny: targi zwijają się wieczorem, zaułki budzą się dopiero po zmroku, świątynie nigdy nie zamykają, a karczmy są otwarte całą noc. Sklepy wciąż handlują od 06:00 do 20:00.",
       "Dzień i noc na obrazkach miast: złote poranki i wieczory, niebieskie noce, szare burze, a nocą zapalają się okna, latarnie i pochodnie. Ogień migocze, a jaskinie i sale są ciepłe. Wszystko zmienia się powoli wraz z godzinami.",

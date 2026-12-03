@@ -11,7 +11,7 @@ const PATCHNOTES = (() => {
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
     { id: "b460-worldmod", build: 460, date: "4 Dec 2026", title: "Livelier towns: districts, people with jobs, and real nights", items: [
-      "Every hold city and the bigger towns now have districts to walk into: market squares, docks, temples, guild yards, back alleys, noble quarters, mines, mills and the big graveyard. Tap one on the town picture, or find them under Districts in the list.",
+      "Every hold city and the bigger towns now have districts to walk into: market squares, docks, temples, guild yards, back alleys, noble quarters, mines, mills and the big graveyard. Tap one on the town picture, or find them under Districts in the list. New heroes start with two in each town; more open as you level up (4, 8, 12) and as you help the folk of that town.",
       "Each district has someone who needs a hand (the task goes straight into your Journal and can be tracked), a rumour that changes from day to night and sometimes marks a place on your map, and a small thing to do once a day, with a different one at night.",
       "Towns keep hours: markets pack up in the evening, the alleys only wake up after dark, temples never close, and inns are open all night. Shops still trade from 06:00 to 20:00.",
       "Day and night on the town pictures: golden mornings and evenings, blue nights, grey storms, and at night the windows, lanterns and torches light up. Fires flicker, and caves and halls feel warm. It all fades in slowly as the hours pass.",

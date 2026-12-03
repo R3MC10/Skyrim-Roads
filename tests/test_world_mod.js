@@ -122,6 +122,18 @@ const ld = T.lead(S5, w); ok(ld && !S5.discovered.includes(ld), "a rumour can po
 r = T.markLead(S5, w.id); ok(r.ok && S5.discovered.includes(ld), "Mark it on the map: " + r.msg);
 ok(T.markLead(S5, w.id).err, "one lead a day per district");
 
+// ---- pacing: a fresh guided hero sees only the starter districts; more open with level and with tasks done in the town
+const FH = G.newSave("wmF", "New", "nord"); FH.flk = {}; FH.level = 1; FH.location = "Whiterun"; FH.discovered = ["Whiterun"];
+for (const l of MAJOR) ok(T.sections(l, FH).length === T.STARTER && T.sections(l, FH).join() === T.sections(l).slice(0, T.STARTER).join(), "fresh hero: only the " + T.STARTER + " starter districts in " + l);
+ok(T.take(FH, "d_whiterun_alley").err, "a locked district gives no task");
+ok(T.pace(FH).length === 0 && FH.tdist.seen.length === T.STARTER * MAJOR.length, "the starters are noted without a card");
+FH.level = 4; ok(T.sections("Whiterun", FH).length === T.STARTER + 1, "level 4 opens one more in every town");
+const freshN = T.pace(FH); ok(freshN.length === MAJOR.filter((l) => T.of(l).length > T.STARTER).length && T.pace(FH).length === 0, "newly opened districts are noted once (" + freshN.length + ")");
+FH.level = 1; FH.tdist.n.d_whiterun_market = 2; ok(T.sections("Whiterun", FH).length === T.STARTER + 2 && T.sections("Solitude", FH).length === T.STARTER, "tasks done in a town open more there only");
+FH.level = 30; ok(T.sections("Whiterun", FH).length === T.of("Whiterun").length, "a high level opens all");
+const V = G.newSave("wmV", "Old", "nord"); delete V.flk; ok(T.sections("Whiterun", V).length === T.of("Whiterun").length, "old saves see every district");
+ok(T.sections("Whiterun").length === T.of("Whiterun").length, "no hero: the full list");
+
 // ---- open hours
 ok(T.openAt([7, 19], 10) && !T.openAt([7, 19], 20) && T.openAt([18, 6], 23) && T.openAt([18, 6], 3) && !T.openAt([18, 6], 12) && T.openAt(null, 3), "openAt (day, through the night, always)");
 const SH = T.shopHours(); ok(SH[0] >= 5 && SH[0] <= 9 && SH[1] === 20, "shop hours read from the engine (" + SH + ")");
@@ -182,7 +194,7 @@ console.log("test_world_mod: " + pass + " checks passed");
 // ---- the hooks in the other files (static: they're browser files)
 const src = (f) => fs.readFileSync(W + f, "utf8");
 const okS = (v, m) => { if (!v) throw new Error("FAIL " + m); };
-okS(/TDIST\.sections\(l\)/.test(src("ui.js")) && /TDIST\.names\(l\)/.test(src("ui.js")) && /TDIST\.townHTML\(/.test(src("ui.js")) && /case "tdist"/.test(src("ui.js")), "ui.js: districts are sections with their own screen and clicks");
+okS(/TDIST\.sections\(l, S\)/.test(src("ui.js")) && /TDIST\.names\(l\)/.test(src("ui.js")) && /TDIST\.townHTML\(/.test(src("ui.js")) && /case "tdist"/.test(src("ui.js")), "ui.js: districts are sections with their own screen and clicks");
 okS(/DAYLIGHT\.scene\(r\)/.test(src("locscreen.js")), "locscreen.js lays the light over the scene");
 okS(/DAYLIGHT\.blend\(/.test(src("diorama.js")), "the road view fades between times of day");
 okS(/w\.crowd/.test(src("sound.js")) && /w\.tavern/.test(src("sound.js")), "sound.js: crowd and tavern levels");

@@ -54,6 +54,8 @@ const TDIST = (() => {
     lost: ["You lose {g} gold.", "Tracisz {g} złota."], won: ["You win {g} gold!", "Wygrywasz {g} złota!"], broke: ["You need at least {g} gold to play.", "Potrzebujesz co najmniej {g} złota, by zagrać."],
     note: ["A part of town: who's here, what they need, what folk say, and what's on today. Districts keep their own hours.", "Część miasta: kto tu jest, czego potrzebuje, co mówią ludzie i co się dziś dzieje. Dzielnice mają własne godziny."],
     giverAt: ["{n}, {d}", "{n}, {d}"], dtask: ["District task", "Zadanie w dzielnicy"],
+    newK: ["New", "Nowość"], newMany: ["{n} new districts", "Nowe dzielnice: {n}"],
+    newLine: ["{d} in {t} is open to you now: someone there needs a hand, and folk talk.", "{d} ({t}) stoi teraz dla ciebie otworem: ktoś tam potrzebuje pomocy, a ludzie gadają."],
   };
   const tx = (k, v) => { const p = TX[k]; return p ? fill(PL() ? p[1] : p[0], v) : k; };
   const hh = (h) => String(((h % 24) + 24) % 24).padStart(2, "0") + ":00";
@@ -324,6 +326,41 @@ const TDIST = (() => {
   const get = (id) => BY_ID[id] || null;
   const of = (town) => (BY_TOWN[town] || []).map((id) => BY_ID[id]);
 
+  // ------------------------------------------------------------ pacing: districts open as the hero grows (owner: "content should arrive gradually")
+  /* A hero made with the guided start (FEATLOCK: S.flk set) first sees STARTER districts per town (the first two listed).
+     One more opens per step, whichever comes first:
+       - the hero's level: 4, 8 and 12 (LEVEL_STEPS)
+       - that town's folk getting to know you: every district task you finish in the town opens the next one there.
+     Old saves and Settings → Show all features ("Everything") see every district. Lighting is a look, always on.
+     When a district opens in a town you've been to, one "New: …" card (rewards.js queue, never stacked) names it. */
+  const STARTER = 2, LEVEL_STEPS = [4, 8, 12];
+  const gated = (S) => !!(S && S.flk && typeof S.flk === "object") && !(typeof FEATLOCK !== "undefined" && safe(() => FEATLOCK.showAll(), false));
+  function openCount(S, town) {
+    const n = (BY_TOWN[town] || []).length;
+    if (!gated(S)) return n;
+    const lvl = Math.max(1, +(S.level || 1)), byLvl = LEVEL_STEPS.filter((x) => lvl >= x).length;
+    const done = (BY_TOWN[town] || []).reduce((a, id) => a + ((S.tdist && S.tdist.n && S.tdist.n[id]) || 0), 0);
+    return Math.min(n, STARTER + Math.max(byLvl, done));
+  }
+  /* is this district open for this hero? (no hero: everything, for the menus that only list) */
+  const unlocked = (S, id) => { const d = BY_ID[id]; if (!d || !S) return !!d; return BY_TOWN[d.town].indexOf(id) < openCount(S, d.town); };
+  /* note newly opened districts and queue one card for them (called from the Journal poll, cheap) */
+  function pace(S) {
+    if (!S || !gated(S)) return [];
+    const m = st(S); m.seen = m.seen || null;
+    const open = LIST.filter((d) => unlocked(S, d.id)).map((d) => d.id);
+    if (!m.seen) { m.seen = open; return []; }   // the hero's first look: the starters need no card
+    if (typeof FEATLOCK !== "undefined" && safe(() => FEATLOCK.inIntro(S), false)) return [];   // never during the escape
+    const fresh = open.filter((id) => !m.seen.includes(id));
+    if (!fresh.length) return [];
+    m.seen = [...m.seen, ...fresh];
+    const shown = fresh.filter((id) => (S.discovered || []).includes(BY_ID[id].town));
+    if (shown.length && typeof REWARDS !== "undefined" && REWARDS.push) safe(() => REWARDS.push({ kind: "unlock", key: "td:new:" + shown.join("+"), kicker: tx("newK"),
+      title: shown.length === 1 ? `${L(BY_ID[shown[0]].name)} · ${PN(BY_ID[shown[0]].town)}` : tx("newMany", { n: shown.length }),
+      line: shown.length === 1 ? tx("newLine", { d: L(BY_ID[shown[0]].name), t: PN(BY_ID[shown[0]].town) }) : shown.map((id) => `${L(BY_ID[id].name)} (${PN(BY_ID[id].town)})`).join(", ") }), null);
+    return fresh;
+  }
+
   // ------------------------------------------------------------ hours
   /* is a place with these hours open at this hour? null = always */
   function openAt(hours, h) {
@@ -354,7 +391,7 @@ const TDIST = (() => {
 
   // ------------------------------------------------------------ hooks for the Area tab (ui.js) and the board (areaui.js)
   /* the town's district sections (in the order they show) */
-  const sections = (l) => (BY_TOWN[l] || []).slice();
+  const sections = (l, S) => (BY_TOWN[l] || []).filter((id) => unlocked(S, id));   // only the ones this hero has opened
   /* shown names, already in the player's language */
   function names(l) { const o = {}; for (const d of of(l)) o[d.id] = L(d.name); return o; }
   /* the tile/signpost line: what's on right now */
@@ -418,6 +455,7 @@ const TDIST = (() => {
   function take(S, id) {
     const d = BY_ID[id]; if (!d) return { err: "?" };
     if (!S.location || S.location !== d.town || S.trip) return { err: tx("notHere") };
+    if (!unlocked(S, id)) return { err: tx("noTask") };
     if (safe(() => TOWNS.wanted(S), false)) return { err: tx("wanted") };
     if (!openAt(d.hours, hourNow())) return { err: tx("away", { n: d.npc.name, h: hh(d.hours[0]) }) };
     const m = st(S);
@@ -453,6 +491,7 @@ const TDIST = (() => {
   }
   /* Journal: one entry per task taken from a district's person */
   function journal(S) {
+    safe(() => pace(S), null);
     if (!S || !S.tdist || !S.tdist.t) return [];
     sync(S);
     return Object.entries(S.tdist.t).filter(([id]) => BY_ID[id]).map(([id, t]) => {
@@ -591,7 +630,7 @@ const TDIST = (() => {
     };
   }
 
-  return { KINDS, TOWNS_D, LIST, BY_TOWN, isSection, get, of, sections, names, status, openAt, openText, isOpen, hoursText, SHOP_HOURS, shopHours, offer, take, handIn, abandon, sync, journal,
+  return { KINDS, TOWNS_D, LIST, STARTER, LEVEL_STEPS, openCount, unlocked, pace, BY_TOWN, isSection, get, of, sections, names, status, openAt, openText, isOpen, hoursText, SHOP_HOURS, shopHours, offer, take, handIn, abandon, sync, journal,
     nearPlace, lead, rumour, markLead, eventOf, doEvent, townHTML, onClick, crowdAt, tavernAt, picture, TX, tx, MAX_TASKS, maxTasks };
 })();
 if (typeof module !== "undefined") module.exports = TDIST;
