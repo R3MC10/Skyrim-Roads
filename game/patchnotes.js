@@ -10,6 +10,12 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
+    { id: "b468-qatext4", build: 468, date: "4 Dec 2026", title: "Polish read-through of the new mods", items: [
+      "Town districts, road tales, changing dungeons, careers and homes were read line by line in Polish: smoother wording, right word endings and no stray English.",
+      "Playing a woman in Polish? The new mods now talk to you as a woman too (tired, ready to roll, where you've been).",
+      "One name for the bards' school everywhere: the Hall of Voices. The Smiler has one Polish name everywhere too.",
+      "Three perks that had no Polish (Ember Warmth, Hunter's Oils, Hired Hand) now have it, and a few lines that lost their icon or half their words in Polish are fixed.",
+    ] },
     { id: "b467-homesmod", build: 467, date: "4 Dec 2026", title: "Homes mod: build and make your home your own", items: [
       "Build a cabin in the wilds: walk out to open land away from towns, claim it, then build it step by step (Foundation, Walls, Roof). Chop wood and haul stone right there; buy Iron Ingots and Leather in town. Building uses the materials up. It's a pin on your map, and the next step shows in your Journal.",
       "Rooms with a real use for your town house and your cabin: a Bedroom (heals all injuries, longer and stronger Well Rested), Kitchen (pantry, breakfast, a hearth to cook at), Smithy, Alchemy lab and Enchanting room (work at home, potions and enchantments 10% stronger), Library (a book shelf, a small skill bonus), Trophy room (2 more trophies on your wall), Armoury (two mannequins for full armour sets), Garden, Stable (your horse heals at home, free grooming), Cellar and Guest room (a follower lives there). Homesteads get a Bedroom and a Stable too.",

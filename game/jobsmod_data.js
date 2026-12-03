@@ -14,7 +14,7 @@ const JOBSDATA = (() => {
       { at: 40, name: P("Inn Singer", "Śpiewak karczemny") },
       { at: 120, name: P("Hall Bard", "Bard sali") },
       { at: 300, name: P("Court Bard", "Bard dworski") },
-      { at: 650, name: P("Master Skald", "Mistrz skald") },
+      { at: 650, name: P("Master Skald", "Mistrz skaldów") },
     ],
     merchant: [
       { at: 0, name: P("Peddler", "Domokrążca") },

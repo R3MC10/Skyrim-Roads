@@ -7,6 +7,11 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b468-qatext4": ["Polskie teksty nowych modów przeczytane od nowa",
+      "Dzielnice miast, opowieści z drogi, zmienne podziemia, kariery i domy przeczytane po polsku zdanie po zdaniu: gładsze zdania, poprawne końcówki i żadnych zabłąkanych angielskich słów.",
+      "Grasz kobietą? Nowe mody mówią teraz do ciebie jak do kobiety („Byłaś tam”, „Jesteś zmęczona”, „Gotowa do przewrotu”).",
+      "Szkoła bardów ma wszędzie jedną nazwę: Sala Głosów. Uśmiechacz też nazywa się wszędzie tak samo.",
+      "Trzy atuty bez polskiego (Ciepło Żaru, Oleje łowcy, Najemna ręka) mają je teraz, a kilka linijek, które po polsku gubiły ikonę albo połowę słów, jest poprawionych."],
     "b467-homesmod": ["Mod domów: zbuduj i urządź dom po swojemu",
       "Zbuduj chatę w dziczy: wyjdź na otwarty teren z dala od miast, zajmij go i buduj krok po kroku (fundament, ściany, dach). Drewno rąbiesz, a kamienie nosisz na miejscu; sztabki żelaza i skóry kupisz w mieście. Budowa zużywa materiały. Chata to pinezka na mapie, a następny etap widać w Dzienniku.",
       "Pokoje, które naprawdę się przydają, w domu w mieście i w chacie: Sypialnia (leczy wszystkie rany, dłuższe i mocniejsze Wypoczęcie), Kuchnia (spiżarnia, śniadanie, palenisko do gotowania), Kuźnia, Pracownia alchemiczna i Komnata zaklinania (praca w domu, mikstury i zaklęcia o 10% silniejsze), Biblioteka (półka na księgi, mały bonus do umiejętności), Sala trofeów (2 trofea więcej na ścianie), Zbrojownia (dwa manekiny na pełne komplety zbroi), Ogród, Stajnia (koń leczy się w domu, darmowe oporządzanie), Piwnica i Pokój gościnny (może tam zamieszkać towarzysz). Zagrody też dostają Sypialnię i Stajnię.",
