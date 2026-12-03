@@ -10,6 +10,11 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
+    { id: "b488-slidetabs", build: 488, date: "4 Dec 2026", title: "Tabs you can slide", items: [
+      "Tab rows in the menus (Hero, Items and Magic categories, spell tiers, shops, map filters, character creation, Journal, Social, perk trees, the forge and more) now stay on one line and slide sideways, like in SkyUI. No more tabs squeezed together or stacked in two rows.",
+      "On a phone just swipe the row. A soft fade and a small arrow show when more tabs are hidden at that end: tap the arrow to slide. The tab you picked always slides into view.",
+      "On a PC: the mouse wheel, dragging with the mouse, the arrows, or the keyboard (← → to move between tabs, Q and E to pick the previous or next tab; Q and E also flip the Items and Magic categories).",
+    ] },
     { id: "b487-mapsafe", build: 487, date: "4 Dec 2026", title: "The map: sharp and steady on phones", items: [
       "The World map now always shows a map. If one of its sharp close-up layers ever fails on a phone, the painting stays and the problem shows up in Menu → Diagnostics, instead of a black frame.",
       "Panning and pinching close up is smoother on slower phones: the fine ink details fill in the moment you stop moving.",

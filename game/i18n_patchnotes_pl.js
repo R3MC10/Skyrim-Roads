@@ -7,6 +7,10 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b488-slidetabs": ["Zakładki, które się przesuwa",
+      "Rzędy zakładek w menu (Bohater, kategorie Przedmiotów i Magii, poziomy zaklęć, sklepy, filtry mapy, tworzenie postaci, Dziennik, Społeczność, drzewka atutów, kuźnia i inne) mieszczą się teraz w jednej linii i przesuwają się w bok, jak w SkyUI. Koniec ze ściśniętymi zakładkami i rzędami w dwóch linijkach.",
+      "Na telefonie po prostu przesuń rząd palcem. Delikatne wygaszenie i mała strzałka pokazują, że z tej strony są jeszcze inne zakładki: stuknij strzałkę, żeby przesunąć. Wybrana zakładka zawsze sama wjeżdża na widok.",
+      "Na PC: kółko myszy, przeciąganie myszą, strzałki albo klawiatura (← → przechodzą między zakładkami, Q i E wybierają poprzednią lub następną; Q i E przełączają też kategorie Przedmiotów i Magii)."],
     "b487-mapsafe": ["Mapa: ostra i stabilna na telefonach",
       "Mapa świata zawsze pokazuje teraz mapę. Jeśli któraś z jej ostrych warstw przy przybliżeniu kiedyś zawiedzie na telefonie, obraz mapy zostaje, a problem widać w Menu → Diagnostyka, zamiast czarnego ekranu.",
       "Przesuwanie i przybliżanie z bliska jest płynniejsze na słabszych telefonach: drobne szczegóły tuszem dorysowują się, gdy tylko przestaniesz przesuwać.",

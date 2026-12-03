@@ -86,7 +86,8 @@ async def run(b, w, h, lang, phone):
 
     async def look(screen):
         r = await pg.evaluate(ROWS)
-        await pg.screenshot(path=os.path.join(OUT, f"{tag}_{screen}.png"))
+        try: await pg.screenshot(path=os.path.join(OUT, f"{tag}_{screen}.png"), timeout=15000)
+        except Exception: print(f"   ({tag}/{screen}: no screenshot, the page was busy)")
         check(not r["wide"], f"{tag}/{screen}: the page doesn't scroll sideways")
         for x in r["rows"]:
             k = f"{screen}:{x['name']}"; seen[x["name"]] = x
