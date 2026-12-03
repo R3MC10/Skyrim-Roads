@@ -168,7 +168,9 @@ const LOOTVOTE = (() => {
       const dd = s.dungeon, pi = leader() ? lastAt(r.path, dd.row, dd.col, dd.deep?.level || 0) : -1;   // the leader files the choice under the room's place in the shared path, even if their own count drifted
       const step = pi >= 0 ? pi : Math.max(0, (dd.cstep || 1) - 1), before = snap(s);
       const res = doAct();
-      const got = strip(s, before);
+      // [qa-party] the pile was already shared out (the leader walked out and the others went on): finds stay with whoever
+      // found them, instead of going into a pile no second vote would ever share out
+      const got = r.vote ? { items: [], gold: 0 } : strip(s, before);
       if (leader()) {
         if ((got.items.length || got.gold) && res) res.text = `${res.text || ""} Into the party's loot pile: ${[got.gold ? got.gold + " gold" : "", ...got.items.map((x) => (x.qty > 1 ? `${x.qty}× ` : "") + (D.ITEMS[x.item]?.name || x.item))].filter(Boolean).join(", ")}.`.trim();
         const rec = res?.rec ? res.rec : c === "pick" && res ? (/^Click/.test(res.text || "") ? "pick@1" : "pick@0") : c;   // the lock: members replay whether it opened, not a roll of their own; a mystery room's check rides on res.rec (dunevents.js)
@@ -179,7 +181,7 @@ const LOOTVOTE = (() => {
           if (k) await new Promise((ok) => setTimeout(ok, 250 * k));
           if (await Store.change("runs", r.id, (x) => ((x.actIds || []).includes(tok) ? x : { ...poolAdd(recordAct(x, step, rec), got.items, got.gold), actIds: [...(x.actIds || []).slice(-40), tok] }))) break;
         } } finally { release(); }
-      } else if (res && (got.items.length || got.gold)) res.text = `${res.text || ""} (Finds go to the party's loot pile.)`.trim();
+      } else if (res && !r.vote && (got.items.length || got.gold)) res.text = `${res.text || ""} (Finds go to the party's loot pile.)`.trim();
       ctx.persist(true);
       return res;
     }

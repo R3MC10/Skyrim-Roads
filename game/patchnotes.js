@@ -10,12 +10,25 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
-    { id: "b478-endgame", build: 478, date: "4 Dec 2026", title: "The end of the story: fixes", items: [
+    { id: "b480-endgame", build: 480, date: "4 Dec 2026", title: "The end of the story: fixes", items: [
       "If you were already past the refugees' step in Act I or the start of Act VI when the last update came, the story put you one step back (a fight or talk again, rewards twice). You now stay where you were.",
       "Polish: the quest step card no longer mixes English into the next step's text, and the line about the story sharpening your skills is in Polish.",
       "After the story: realm runs, dragon hunts and seasonal hunts tell you what you won in your own language, and the realm avatars, ancient dragons and their trophies have their Polish names.",
       "Legend levels: the bonus to pick now also shows in the Journal, where the epilogue tells you to look (it's still in World news too).",
       "The Avatar of the Quiet That Eats was much harder than the other realm avatars at its top tier. Now it's in line with them.",
+    ] },
+    { id: "b479-balance2", build: 479, date: "4 Dec 2026", title: "Balance pass 2: fights that last the right time", items: [
+      "Tough foes and dungeon masters now get their health from what you really deal each round. Perks that only boost your first blow of a fight (Great Critical Charge, Critical Charge, Marksman, Leap Attack) no longer make every foe tougher for the whole fight.",
+      "Two-handed fighters and archers win far more of their hard fights around level 25-30: a level-25 two-hander now beats a Bandit chief about two times in three (it was less than one in ten).",
+      "Mages who dual cast no longer melt dungeon masters in three or four rounds: a master now lasts about 9-10 rounds against a level-20 mage, and low-level mages are as strong as before.",
+      "Party fights: when several foes are on the field, your teammate's phone now shows the same target as yours for every foe's next move.",
+      "Polish: the bards' Hall is now \"w Samotni\" (not \"w Solitude\") in every message.",
+    ] },
+    { id: "b478-qaparty", build: 478, date: "4 Dec 2026", title: "Party play fixes", items: [
+      "Party fights: if someone's phone drops out right after their turn comes up, the fight no longer waits for them forever. After a short while they just guard and the fight goes on (the leader can still tap Skip sooner).",
+      "Party dungeons: if the leader walks out and the rest of you carry on, what you find after that stays with whoever found it. Before, it went into a loot pile that was already shared out and was lost.",
+      "Hunting bounties: handing one in right after taking it no longer leaves the Quest added card on screen.",
+      "Polish: family names that were still in English (Grimolf Secret-Fire, Hallgeir Ash-Hilt and about 40 more) now read in Polish.",
     ] },
     { id: "b477-fightread", build: 477, date: "4 Dec 2026", title: "Fights and the map easier to read on phones", items: [
       "On phones the fight screen's small print is bigger: move names under the buttons, life numbers, names on the party cards, what the foe does next, the turn order, the round and the fight log.",

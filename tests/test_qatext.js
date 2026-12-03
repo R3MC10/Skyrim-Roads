@@ -193,5 +193,14 @@ try {
 // [endgame QA] nc_endgame_data.js loads after i18n.js: its avatar, dragon and artifact names still reach the translator
 ok(pl("The avatar of the quiet that eats falls. In the chest behind it: 321 gold, Elven Sword.").startsWith("Awatar Ciszy, Która Pożera pada."), "realm avatar name in a dungeon boss line in Polish: " + pl("The avatar of the quiet that eats falls. In the chest behind it: 321 gold, Elven Sword."));
 ok(pl("Skorvahl the Unburied") === "Skorvahl Niepogrzebany", "ancient dragon name in Polish: " + pl("Skorvahl the Unburied"));
+// [qa-party] English family names left in Polish ("Grimolf Secret-Fire", "Hallgeir Ash-Hilt"): every "First Family-Name" in the game's
+// files reads Polish on a Polish screen (titles, skills and words that aren't names are skipped)
+{ const NOTNAME = /^(The|An|A|Fortify|New|Uses|Mountain|Riekling|Taca|Hand|Halvard Nigdy|Kapitan Nigdy|Zegarek Nigdy)\b/;
+  const seen = new Set(), left = [];
+  for (const f of fs.readdirSync(W)) if (f.endsWith(".js") && !/^(i18n|worldnames|patchnotes)/.test(f))
+    for (const m of fs.readFileSync(W + f, "utf8").matchAll(/\b[A-Z][a-z]+ [A-Z][a-z]+-[A-Z][a-z]+\b/g)) if (!NOTNAME.test(m[0]) && !seen.has(m[0])) {
+      seen.add(m[0]); const p = pl(m[0]); if (p.includes(m[0].split(" ")[1])) left.push(m[0] + " → " + p); }
+  ok(!left.length, "English family names in Polish: " + left.slice(0, 8).join(", "));
+  ok(pl("Grimolf Secret-Fire") === "Grimolf Tajemny Ogień" && pl("Skulvar Sable-Hilt") === "Hallgeir Popielna Rękojeść", "court wizard and stablemaster in Polish: " + pl("Farengar Secret-Fire") + ", " + pl("Skulvar Sable-Hilt")); }
 console.log(fails ? `FAILED ${fails} of ${n}` : `qatext ok (${n} checks)`);
 process.exit(fails ? 1 : 0);
