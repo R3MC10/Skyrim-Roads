@@ -73,7 +73,7 @@ const COOP = (() => {
     return { run: { ...run, invites: [...(run.invites || []), { id: uid, name }] } };
   }
   function addMember(run, s) {
-    if (!live(run)) return null;
+    if (!live(run) || run.ended) return null;   // [party2] a run that ended (the leader led everyone out, someone dropped) takes nobody back
     if (isMember(run, s.id)) return { ...run, members: run.members.map((m) => (m.id === s.id ? { ...m, left: false } : m)), invites: (run.invites || []).filter((x) => x.id !== s.id) };
     if (activeMembers(run).length >= MAX_MEMBERS) return null;
     return { ...run, members: [...run.members, { id: s.id, name: s.name, level: s.level }], invites: (run.invites || []).filter((x) => x.id !== s.id) };
@@ -95,7 +95,7 @@ const COOP = (() => {
 
   /* step inside: your own copy of the shared map */
   function join(s, run, t = G.now()) {
-    if (!live(run, t)) return "That run is over.";
+    if (!live(run, t) || run.ended) return "That run is over.";
     if (!isMember(run, s.id)) return "You're not in that run.";
     if (s.trip) return "Finish your trip first.";
     if (s.dungeon) return s.dungeon.run === run.id ? null : "You're inside another dungeon.";
@@ -291,7 +291,7 @@ const COOP = (() => {
     /* invites from someone in your party never show: you're put in their run instead (partyFill) */
     const myInvites = () => pending().filter((r) => !inParty(party(), r.leader));
     /* the run your party is in that you stepped out of (you walk back in without an invite) */
-    const partyRun = () => { const p = party(); return p ? runs.find((r) => live(r) && r.leader !== S().id && inParty(p, r.leader) && isMember(r, S().id) && !mine()) || null : null; };
+    const partyRun = () => { const p = party(); return p ? runs.find((r) => live(r) && !r.ended && r.leader !== S().id && inParty(p, r.leader) && isMember(r, S().id) && !mine()) || null : null; };
     const cur = () => { const id = S().dungeon?.run; return id ? runs.find((r) => r.id === id) || null : null; };
 
     /* [party] keep the party in the run: the leader adds anyone in the party who isn't in it yet (and drops their
@@ -456,7 +456,7 @@ const COOP = (() => {
     async function afterAct(r, runId) {
       const s = S(), id = runId || cur()?.id;
       if (!id) return;
-      if (!s.dungeon) { await ctx.Store.change("runs", id, (x) => removeMember(x, s.id)); ctx.publishCard(); return; }
+      if (!s.dungeon) { await out(id); ctx.publishCard(); return; }
       if (r.cleared) await ctx.Store.change("runs", id, (x) => bossDown(x, s.id));
       report();
       if (!s.dungeon.room && sync()) { ctx.persist(true); }
@@ -468,11 +468,20 @@ const COOP = (() => {
       if (mineClaim || (s.coopClaims || {})[run.id]) return `<div class="card coop"><h3> Co-op chest</h3><p class="sub">You took your share${mineClaim ? `: ${mineClaim.gold} gold${mineClaim.items.length ? ", " + mineClaim.items.map((i) => esc(D.ITEMS[i]?.name || i)).join(", ") : ""}` : ""}. Everyone gets their own roll; nobody can take yours.</p></div>`;
       return `<div class="card coop"><h3> Co-op chest</h3><p class="sub">A second chest for the party. Each of you who beat the boss gets their own fair roll, once.</p><button class="btn pri" data-act="coopclaim" style="width:100%">Take your share</button></div>`;
     }
-    async function left() {
-      const s = S(), id = s.dungeon?.run;
-      if (!id) return;
+    /* [party2] Owner: "Leader leaves = all leave." The party leader walking out (or calling off a run under way) ends it for
+       everyone: they're all taken out and the loot vote runs for all (dundropout.js leaderOut). A member leaves alone and
+       the others carry on with the leader. If the store never answers, the old way: the pile goes to the vote, the lead passes. */
+    async function out(id) {
+      const s = S();
+      if (!id) return false;
+      if (ctx.leaderOut && await ctx.leaderOut(id)) return true;
+      if (ctx.leaderLeaving) { s.lastRun = id; await ctx.leaderLeaving(id); }
       await ctx.Store.change("runs", id, (x) => removeMember(x, s.id));
+      return false;
     }
+    async function left() { return out(S().dungeon?.run); }
+    /* I lead the party run I'm inside, with others in it: walking out takes them all out */
+    function leadsParty() { const r = cur(); return !!r && !r.ended && r.leader === S().id && activeMembers(r).length > 1; }
 
     async function act(b) {
       const a = b.dataset.act, s = S(), id = b.dataset.id;
@@ -507,8 +516,9 @@ const COOP = (() => {
         const res = await ctx.Store.change("runs", id, (x) => decline(x, s.id, s.name));
         toast(res ? `You declined ${res.before?.leaderName ? res.before.leaderName + "'s" : "the"} dungeon invite.` : "That invite is gone.");
       } else if (a === "coopleave") {
-        await ctx.Store.change("runs", id, (x) => removeMember(x, s.id));
-        toast("You left the run.");
+        const r0 = runs.find((r) => r.id === id);
+        if (r0 && r0.status === "in" && r0.leader === s.id && activeMembers(r0).length > 1) toast(await out(id) ? "You called the run off. Your party comes out with you." : "You left the run.");
+        else { await ctx.Store.change("runs", id, (x) => removeMember(x, s.id)); toast("You left the run."); }
       } else if (a === "coopgo") {
         const run = mine();
         if (!run) return;
@@ -534,7 +544,7 @@ const COOP = (() => {
       ctx.bump(); ctx.renderPanel?.(true);
     }
 
-    return { onRuns, onParty, sync, myInvites,card: () => card(S()), allies: () => allies(S(), ctx.others()), lobbyHTML, invitesHTML, bar, waiting, waitHTML, behindHTML, beforePick, afterPick, afterAct, chestHTML, left, act, get runs() { return runs; } };
+    return { onRuns, onParty, sync, myInvites,card: () => card(S()), allies: () => allies(S(), ctx.others()), lobbyHTML, invitesHTML, bar, waiting, waitHTML, behindHTML, beforePick, afterPick, afterAct, chestHTML, left, leadsParty, act, get runs() { return runs; } };
   }
 
   return { RUN_SECONDS, MAX_MEMBERS, FOE_BONUS, WAVE_BONUS, ROLE, live, isMember, activeMembers, inParty, fromParty, newRun, invite, addMember, decline, removeMember, join, foe, keyOf, canPick, recordPick, shape, follow, picked,

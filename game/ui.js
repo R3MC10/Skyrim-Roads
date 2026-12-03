@@ -937,6 +937,7 @@
     }); });
     step("COOP", () => { if (typeof COOP !== "undefined") {   // co-op dungeons (coop.js)
       coopUI = COOP.ui({ S: () => S, toast, esc, Store, others: () => others, party: () => party, cardOf, persist, publishCard, renderDungeon, renderPanel, bump,
+        leaderOut: (id) => (typeof DUNDROP !== "undefined" && DUNDROP.ui ? DUNDROP.ui.leaderOut(id) : false), leaderLeaving: (id) => lvUI?.leaderLeaving(id),   // [party2] leader leaves = all leave
         sendDm: (id, name, text) => { const r = SOCIAL.dm(S, id, name, text); if (!r.err && Store.online) Store.put("dms", r.id, r.doc); } });
       Store.watch("runs", (docs) => { coopUI.onRuns(docs); if (typeof INVITES !== "undefined") { for (const m of INVITES.notes(docs, S.id, seenNos, bootT - 60, "coop")) toast("\uE101 " + m); invRefresh(); } });
     } });
@@ -1924,7 +1925,7 @@
     if (lvRun && r && !d.done && lvUI.memberLocked() && !pvOn) main = lvUI.lockedHTML() + main.replace(/<div class="evc(?: [^"]*)?">[\s\S]*?<\/div>/, "");
     if (pvOn) main = pvUI.main(main);
     el.innerHTML = `<div class="in dgrid"><div class="dcol">
-      <div class="hd"><h2>\uE10E ${esc(d.place)}</h2><button class="btn sm" data-act="dmin">\uE152 Pack</button>${d.done || r?.type === "boss" ? "" : `<button class="btn sm" data-act="dleave">Leave</button>`}</div>
+      <div class="hd"><h2>\uE10E ${esc(d.place)}</h2><button class="btn sm" data-act="dmin">\uE152 Pack</button>${d.done || r?.type === "boss" ? "" : `<button class="btn sm" data-act="dleave">${coopUI && d.run && coopUI.leadsParty() ? "Lead the party out" : "Leave"}</button>`}</div>
       <div class="vital"><small><span>Health${r ? "" : " · no natural healing in here"}</span><span class="num">${Math.round(hp)}/${mh}</span></small><div class="bar"><i style="width:${pct(hp, mh)}%;background:var(--hp)"></i></div></div>
       ${typeof DEEPDELVE !== "undefined" ? DEEPDELVE.bannerHTML(S) : ""}${typeof DYNDUN !== "undefined" ? DYNDUN.bannerHTML(S) : ""}${coopUI && d.run ? coopUI.bar() : ""}<p class="sub" style="margin:0">Room ${step} of ${total} · found ${d.gold} gold${d.found.length ? ` and ${d.found.length} item${d.found.length > 1 ? "s" : ""}` : ""} · ${G.countRestore(S, "health")} healing potions</p>
       ${typeof DUNSTRIP !== "undefined" ? DUNSTRIP.html(d) : ""}${res}${main}</div>
@@ -4327,7 +4328,7 @@
       case "dact": if (pvUI && pvUI.gate("act", b.dataset.c)) break; dunChoice(b.dataset.c); break;
       case "dmapjump": if (typeof DUNSTRIP !== "undefined") DUNSTRIP.jump($("#dun")); break;
       case "dmin": closeDungeon(); tab = "pack"; renderTabs(); renderPanel(true); break;
-      case "dleave": { if (S.dungeon?.run && lvUI) { S.lastRun = S.dungeon.run; lvUI.leaderLeaving(); } if (S.dungeon?.run && coopUI) coopUI.left(); if (typeof IMM !== "undefined") IMM.loading("Back to the open road…"); const m = DUNGEONS.leave(S); dunNote = null; persist(true); closeDungeon(); renderPanel(true); showMessage("Back outside", m); break; }
+      case "dleave": { const ldOut = !!S.dungeon?.run && !!coopUI && coopUI.leadsParty(); if (S.dungeon?.run) S.lastRun = S.dungeon.run; if (S.dungeon?.run && coopUI) coopUI.left();   /* [party2] the leader walking out takes the whole party out (coop.js out) */ if (typeof IMM !== "undefined") IMM.loading("Back to the open road…"); const m = DUNGEONS.leave(S); dunNote = null; persist(true); closeDungeon(); renderPanel(true); showMessage("Back outside", m); if (ldOut) toast("Your party comes out with you: you led them out."); break; }
       case "ev": if (b.dataset.c === "pick" && typeof IMM !== "undefined" && IMM.wantsGame()) { IMM.pick("event", eventAction, S); break; } eventAction(b.dataset.c); break;
       case "evbuy": { const ev = S.trip?.event, m = typeof WAGONS !== "undefined" && ev?.cid && /^cvmeet_/.test(ev.id || "") ? WAGONS.buy(S, ev, b.dataset.item) : G.buyFrom(S, b.dataset.item); persist(); openEvent(m); break; }
       case "enc": encounterAction(b.dataset.a); break;

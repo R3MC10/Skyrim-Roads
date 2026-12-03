@@ -179,6 +179,7 @@ const HUNTMOD = (() => {
   }
   /* engine.js rollLoot: a beast you beat in a fight. Gives its graded pelt (predators), bones, fat, sinew, a head. -> names */
   function fightCarcass(s, e, rnd = Math.random) {
+    if (e && e.hmStory && !e.fled) { const sd = STORY.find((x) => x.id === e.hmStory); try { if (sd && sd.won) sd.won(s, e); } catch { /* the pelts still come */ } }
     const id = carcassOf(e); if (!id || !e || e.fled) return [];
     const c = CARCASS[id], many = /pack|wolves/i.test(e.name) ? 2 : 1, got = {};
     counted(s, id, many);
@@ -233,8 +234,26 @@ const HUNTMOD = (() => {
     }
     return null;
   }
+  /* story trails: a quest lays its own trail (nc_trail.js). def: { id, want(s) -> bool, animal (print + carcass id),
+     label/sign/note: [en, pl], end?(s) -> {pos, ang}, foe(s, trail) -> encounter, won?(s, e) }. While want(s) is true the
+     next tracks you find are that trail; at its end foe() replaces the animal; a won fight calls won() (fightCarcass). */
+  const STORY = [];
+  function addStory(def) { if (def && def.id && typeof def.want === "function" && !STORY.some((x) => x.id === def.id)) STORY.push(def); return def; }
+  const storyOf = (tr) => (tr && tr.sk ? STORY.find((x) => x.id === tr.sk) || null : null);
+  function storyFor(s) { for (const d of STORY) { try { if (d.want(s)) return d; } catch { /* a broken quest never blocks tracks */ } } return null; }
+  const tName = (tr) => { const d = storyOf(tr); return d && d.label ? W(...d.label) : aName(tr.id, tr.white); };
   /* fresh tracks near you -> the trail, or null */
   function spawn(s, t = now(), rnd = Math.random) {
+    const sd = storyFor(s);
+    if (sd) {
+      const h = st(s), pos = [s.x, s.y]; let end = null;
+      try { end = sd.end ? sd.end(s) : null; } catch { end = null; }
+      end = end || trailEnd(s, pos, rnd); if (!end) return null;
+      h.white = null;
+      h.trail = { id: sd.animal || "bear", sk: sd.id, white: false, x: pos[0], y: pos[1], tx: end.pos[0], ty: end.pos[1], ang: end.ang, t, until: t + LIFE * 2 };
+      h.next = t + GAP;
+      return h.trail;
+    }
     const h = st(s), pos = [s.x, s.y], id = pickAnimal(s, pos, rnd), end = trailEnd(s, pos, rnd);
     if (!end) return null;
     const hold = holdOf(pos), board = h.bnt.some((b) => b.kind === "white");
@@ -254,7 +273,10 @@ const HUNTMOD = (() => {
     const h = st(s);
     if (h.trail && (h.trail.until <= t || G.pxDist([s.x, s.y], [h.trail.x, h.trail.y]) > 80)) h.trail = null;   // gone cold, or you walked off
     expire(s, t);
+    const sd = storyFor(s);
+    if (sd && h.trail && !h.trail.sk && !s.trip) h.trail = null;   // the story's trail goes over an ordinary one
     if (h.trail || s.trip) return "";
+    if (sd) { const tr = spawn(s, t); return tr ? (sd.note ? W(...sd.note) : `${W("Fresh tracks nearby:", "Świeże tropy w pobliżu:")} ${tName(tr)}. ${W("Area tab: Follow.", "Zakładka Okolica: Idź tropem.")}`) : ""; }
     if (!h.next) { h.next = t + GAP / 2; return ""; }
     if (t < h.next) return "";
     const tr = spawn(s, t);
@@ -270,7 +292,7 @@ const HUNTMOD = (() => {
     h.looked = t;
     const tr = spawn(s, t);
     if (!tr) return { err: W("The ground here is too rough to read. Try somewhere else.", "Tu ziemia jest zbyt twarda, żeby coś odczytać. Spróbuj gdzie indziej.") };
-    return { text: tr.white ? W("You find pale tracks. Something white passed this way.", "Znajdujesz blade tropy. Przeszło tędy coś białego.") : `${W("You find tracks:", "Znajdujesz tropy:")} ${aName(tr.id).toLowerCase()}.` };
+    return { text: tr.white ? W("You find pale tracks. Something white passed this way.", "Znajdujesz blade tropy. Przeszło tędy coś białego.") : `${W("You find tracks:", "Znajdujesz tropy:")} ${tr.sk ? tName(tr) : aName(tr.id).toLowerCase()}.` };
   }
   /* "Follow": -> {go: {name, pos}} for ui.js travelTo (party rules apply there), or {err} */
   function follow(s, t = now()) {
@@ -286,6 +308,8 @@ const HUNTMOD = (() => {
   function found(s) {
     const h = st(s), tr = h.trail; h.trail = null;
     if (!tr) return null;
+    const sd = storyOf(tr);
+    if (sd && sd.foe) { let e = null; try { e = sd.foe(s, tr); } catch { e = null; } if (e) { e.hunt = true; e.hmStory = sd.id; return e; } }
     const id = tr.id, c = CARCASS[id];
     h.white = tr.white ? id : null;
     h.followed = (h.followed || 0) + 1;
@@ -483,9 +507,9 @@ const HUNTMOD = (() => {
     const tr = trail(s), h = st(s);
     let body;
     if (tr) {
-      const sign = W(...SIGN[PRINT[tr.id]]), d = dirOf(tr.ang);
+      const sd = storyOf(tr), sign = sd && sd.sign ? W(...sd.sign) : W(...SIGN[PRINT[tr.id] || "paw"]), d = dirOf(tr.ang);
       const mins = Math.max(1, Math.round((tr.until - now()) / 60));
-      body = `<div class="item hm-track${tr.white ? " white" : ""}"><div class="t">${glyph[PRINT[tr.id]]} <b>${esc(aName(tr.id, tr.white))}</b>
+      body = `<div class="item hm-track${tr.white ? " white" : ""}"><div class="t">${glyph[PRINT[tr.id]] || ""} <b>${esc(tName(tr))}</b>
         <span>${esc(tr.white ? W("Pale hairs on a branch, and prints in the snow", "Blade włosy na gałęzi i ślady w śniegu") : sign)} · ${esc(W("heading", "na"))} ${esc(W(...d))} · ${esc(W("fresh for", "świeże jeszcze"))} ${mins} min</span></div>
         <button class="btn sm pri" data-act="hmact" data-id="follow">${esc(W("Follow", "Idź tropem"))}</button></div>`;
     } else {
@@ -564,7 +588,7 @@ const HUNTMOD = (() => {
       drawPrint(g, kind, x0 + dx * f - Math.sin(a) * side, y0 + dy * f + Math.cos(a) * side, a, k, Math.max(0.15, (0.9 - f) * (0.75 + 0.25 * pu)));
     }
     g.save(); g.font = `bold ${Math.round(10 * (sc || 1))}px serif`; g.textAlign = "center"; g.fillStyle = tr.white ? "rgba(240,240,250,0.95)" : "rgba(40,24,12,0.9)";
-    g.fillText(aName(tr.id, tr.white), x0 + dx * 0.35, y0 + dy * 0.35 - 8 * (sc || 1)); g.restore();
+    g.fillText(tName(tr), x0 + dx * 0.35, y0 + dy * 0.35 - 8 * (sc || 1)); g.restore();
   }
 
   // ====================================================================== the Journal (npctasks.js)
@@ -585,7 +609,7 @@ const HUNTMOD = (() => {
   function init() { addItems(); addCrafting(); hookTasks(); }
   init();
   return { CARCASS, PRIME, TROPHY, FUR, PRINT, PAIRS, GAP, LIFE, LOOK_GAP, MAX_B, W, st, carcassOf, owns, skinScore, gradeChances, grade, byproducts, onSkin, fightCarcass,
-    pickAnimal, trailEnd, spawn, trail, tick, look, follow, mark, found, offers, progress, take, handIn, drop, expire, lodgePrice, sellAll, slots, hang, takeDown, pfx,
+    pickAnimal, trailEnd, spawn, trail, tick, addStory, storyFor, STORY, look, follow, mark, found, offers, progress, take, handIn, drop, expire, lodgePrice, sellAll, slots, hang, takeDown, pfx,
     wildHTML, townHTML, wallHTML, sections, names, act, mount, drawMap, primeOf, canTrack };
 })();
 if (typeof module !== "undefined") module.exports = HUNTMOD;

@@ -1,6 +1,8 @@
 // The party leader walks out of a dungeon: the loot vote shares out the pile, and the others may go on with a new leader.
 // What they find after that used to go into the same pile, which no second vote ever shared out (lost for good). Now finds
 // stay with whoever found them once the pile was shared out; before that they still go to the pile.   node tests/test_lootkeep.js
+// [party2] The leader walking out now takes everyone out (test_leaderleave.js); this still applies when the party goes on after
+// the boss vote opened (a deep expedition's next level) or a store never took the "all leave".
 const fs = require("fs"), vm = require("vm"), path = require("path");
 const W = process.env.W || path.join(__dirname, "../game/");
 let n = 0, fails = 0;

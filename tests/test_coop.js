@@ -83,5 +83,28 @@ ok(/cleared/.test(COOP.join(D2, run) || ""), "cleared recently blocks");
 // lair: single boss room
 const L = mk("L", "Lair"); L.location = Object.keys(WORLD.places).find((n) => DUNGEONS.info(n)?.theme === "lair");
 if (L.location) { const lr = COOP.newRun(L); ok(lr.doc.rows.length === 1 && lr.doc.boss === "dragon", "dragon lair run"); }
-console.log("coop ok");
+// [party2] a run that ended (the leader led everyone out) takes nobody back in
+const ended = { ...run, ended: { t: G.now(), out: { id: "A", name: "Alfa" } }, status: "ended" };
+ok(COOP.addMember(ended, mk("E", "Echo")) === null && COOP.join(mk("F", "Foxa"), ended) === "That run is over.", "an ended run takes nobody back");
 `, c);
+// [party2] walking out: the leader's way out goes through ctx.leaderOut (everyone leaves); if that can't happen, the old
+// way (vote opens, lead passes); a member just leaves alone
+(async () => {
+  const calls = [], DB = {};
+  const mkUi = (me, outOk) => c.COOP.ui({ S: () => me, toast() {}, esc: (x) => x, party: () => null,
+    Store: { online: true, async change(col, id, fn) { const nx = fn(JSON.parse(JSON.stringify(DB[id]))); DB[id] = nx; return { after: nx }; } },
+    leaderOut: async (id) => { calls.push(["out", me.id, id]); return outOk; }, leaderLeaving: async (id) => { calls.push(["vote", me.id, id]); } });
+  const base = { leader: "A", leaderName: "Alfa", status: "in", members: [{ id: "A", name: "Alfa" }, { id: "B", name: "Beta" }, { id: "C", name: "Ceta" }], t: c.G.now() };
+  const A = { id: "A", name: "Alfa", dungeon: { run: "r9" } };
+  DB.r9 = JSON.parse(JSON.stringify(base));
+  await mkUi(A, true).left();
+  if (!(calls.length === 1 && calls[0][0] === "out" && DB.r9.leader === "A" && !DB.r9.members.some((m) => m.left))) throw new Error("FAIL the leader's walk-out goes through leaderOut only " + JSON.stringify(calls));
+  calls.length = 0; DB.r9 = JSON.parse(JSON.stringify(base));
+  await mkUi(A, false).left();
+  if (!(calls.map((x) => x[0]).join() === "out,vote" && DB.r9.leader !== "A" && A.lastRun === "r9")) throw new Error("FAIL no store answer: the old way (vote, lead passes) " + JSON.stringify(calls));
+  calls.length = 0; DB.r9 = JSON.parse(JSON.stringify(base));
+  const B = { id: "B", name: "Beta", dungeon: { run: "r9" } };
+  await mkUi(B, false).left();
+  if (!(DB.r9.leader === "A" && DB.r9.members.find((m) => m.id === "B").left && !DB.r9.members.find((m) => m.id === "C").left)) throw new Error("FAIL a member leaves alone");
+  console.log("coop ok");
+})().catch((e) => { console.log(e.message); process.exit(1); });
