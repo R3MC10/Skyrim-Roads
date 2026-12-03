@@ -101,6 +101,7 @@ const ART = (() => {
     const want = opts.scale ? sc : budget(w);
     const k = opts.key ? `${opts.key}|${w}x${h}|${Math.round(want * 4)}` : null;
     if (k && cache.has(k)) return cache.get(k);
+    if (peek) return "";   // [firstuse] cachedOnly(): not drawn yet, the caller draws it later
     if (typeof document === "undefined") return "";   // no page to paint on (node sims): no picture, no warning
     let u = "";
     const A = typeof ASSETS !== "undefined" ? ASSETS : null, w0 = A ? A.waits : 0;
@@ -123,6 +124,10 @@ const ART = (() => {
   }
   /* an <img> keeps its shape (height follows width); one with a painted file inside is never shown wider than its own
      sharp pixels (--art-k = screen pixels per CSS pixel, kept by artfit.js) and sits centred when it stops short */
+  /* [firstuse] cachedOnly(fn): runs fn with every not-yet-drawn picture coming back empty ("") instead of being drawn
+     now, so a long list can show the pictures it already has and draw the rest a few at a time (the spell list) */
+  let peek = 0;
+  function cachedOnly(fn) { peek++; try { return fn(); } finally { peek--; } }
   const html = (w, h, draw, opts = {}) => {
     const u = url(w, h, draw, opts); if (!u) return "";
     const m = meta.get(u);
