@@ -4,6 +4,9 @@
   if (typeof I18N === "undefined") return;
   const W = {
     "taken": "wzięty",
+    // the Bounty board's lead line (ui.js), sentence by sentence
+    "The Jarls post three goals for the whole world each week.": "Jarlowie co tydzień wywieszają trzy cele dla całego świata.",
+    "Everyone who helps gets the reward once a goal is met; whoever did the most earns a title.": "Każdy, kto pomoże, dostaje nagrodę, gdy cel zostanie osiągnięty; kto zrobi najwięcej, zdobywa tytuł.",
     // travel times under a minute ("You set off for X. About under a minute.")
     "under a minute": "niecała minuta",
     "About under a minute.": "Niecała minuta drogi.",
@@ -108,6 +111,13 @@
     "{0} howls without sound. Every Skaal voice in the village answers it with one word": "{0} wyje bez dźwięku. Każdy głos Skaalów w wiosce odpowiada mu jednym słowem",
   };
   // perk tooltips: "Two-Handed perk · rank 0/5"
-  try { for (const sk of Object.keys(PERKS.TREES)) W[`${sk} perk`] = `Atut: ${I18N.t(sk)}`; } catch (e) { /* no perk trees */ }
+  try { for (const sk of Object.keys(PERKS.TREES)) W[`${sk} perk`] = `Atut: ${I18N.tr(sk) ?? sk}`; } catch (e) { /* no perk trees */ }
   I18N.add(null, W);
+  // lines with a name or number in them
+  I18N.pats([
+    ["{d}d {h}h left.", "Zostało {d} d {h} godz."],
+    ["{foe} blocks the road", "Drogę zagradza: {foe}"],
+    ["{foe} spotted", "Wypatrzono: {foe}"],
+    ["Spotted {place} in the distance", "W oddali widać: {place}"],
+  ]);
 })();

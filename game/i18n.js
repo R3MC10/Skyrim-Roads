@@ -320,6 +320,7 @@ const I18N = (() => {
       const b = SPLIT.test(t) && /[a-z]{2} [a-z\d]/i.test(t) ? story(t) : null;
       out = a != null && b != null ? (enLeft(b) < enLeft(a) ? b : a) : a ?? b;
     }
+    if (out == null && t.includes(" · ") && /[a-z]{2} [a-z\d]/i.test(t)) out = sentence(t);   // [plfinal] a pattern for the whole "a · b · c" line wins over piece by piece
     if (out == null && t.includes(" · ")) { const parts = t.split(" · "), tp = parts.map((p) => tr0(p) ?? p); if (tp.some((p, i) => p !== parts[i])) out = tp.join(" · "); }
     if (out == null && /[a-z]{2} [a-z\d]/i.test(t)) out = story(t);
     if ((out == null || out === t) && t.length < 120 && !BUSY.has(t)) { BUSY.add(t); try { out = around(t) ?? out; } finally { BUSY.delete(t); } }
