@@ -93,10 +93,10 @@ const DYNDUN = (() => {
 
   // ---------------------------------------------------------------- the master's variant
   const AFF = {
-    scarred: { name: () => W("Scarred", "Pokryty bliznami"), hp: 1.2, dmg: 1, gold: 1.2, line: () => W("This one is covered in old scars and won't go down easily.", "Ten jest pokryty starymi bliznami i nie padnie łatwo.") },
+    scarred: { name: () => W("Scarred", "Pokryty bliznami"), hp: 1.12, dmg: 1, gold: 1.2, line: () => W("This one is covered in old scars and won't go down easily.", "Ten jest pokryty starymi bliznami i nie padnie łatwo.") },
     frenzied: { name: () => W("Frenzied", "W szale"), hp: 0.95, dmg: 1.12, gold: 1.2, line: () => W("Its eyes are wild. It hits harder than it should, but it's careless.", "Ma dzikie oczy. Bije mocniej, niż powinien, ale jest nieostrożny.") },
-    ancient: { name: () => W("Ancient", "Prastary"), hp: 1.12, dmg: 1.05, gold: 1.5, line: () => W("Old beyond counting, and so is the treasure it guards.", "Stary ponad wszelką miarę, tak jak skarb, którego strzeże.") },
-    armoured: { name: () => W("Armoured", "Opancerzony"), hp: 1.15, dmg: 1, gold: 1.3, line: () => W("It wears armour patched from the last people who came in here.", "Nosi pancerz połatany z resztek tych, którzy przyszli tu ostatni.") },
+    ancient: { name: () => W("Ancient", "Prastary"), hp: 1.08, dmg: 1.05, gold: 1.5, line: () => W("Old beyond counting, and so is the treasure it guards.", "Stary ponad wszelką miarę, tak jak skarb, którego strzeże.") },
+    armoured: { name: () => W("Armoured", "Opancerzony"), hp: 1.1, dmg: 1, gold: 1.3, line: () => W("It wears armour patched from the last people who came in here.", "Nosi pancerz połatany z resztek tych, którzy przyszli tu ostatni.") },
     usurper: { name: () => W("Usurper", "Uzurpator"), hp: 1.08, dmg: 1.06, gold: 1.25, line: () => W("It took this place from the last master. It means to keep it.", "Odebrał to miejsce poprzedniemu panu. Zamierza go zatrzymać.") },
   };
   const AFFS = Object.keys(AFF);
@@ -572,7 +572,7 @@ const DYNDUN = (() => {
       const m = mem(s, d.place);
       m.last = { occ: d.dyn.occ, tw: d.dyn.tw }; m.clearedAt = t; delete m.keep;
       const a = AFF[d.dyn.aff];
-      if (a && a.gold > 1 && !res.partyChest) { const g = Math.round(40 * (d.tier || 1) * (a.gold - 1) * 1.5 * (1 + Math.min(0.4, pfx(s, "dynluck")))); s.gold += g; d.gold += g; add.push(W(`The ${a.name().toLowerCase()} master kept a purse of its own: ${g} gold.`, `Ten pan miał też własną sakiewkę: ${g} złota.`)); }
+      if (a && a.gold > 1 && !res.partyChest) { const g = Math.round(40 * (d.tier || 1) * (a.gold - 1) * (1 + Math.min(0.4, pfx(s, "dynluck")))); s.gold += g; d.gold += g; add.push(W(`The ${a.name().toLowerCase()} master kept a purse of its own: ${g} gold.`, `Ten pan miał też własną sakiewkę: ${g} złota.`)); }
       add.push(W("It will fill up again in a few days, and not with the same crowd.", "Za kilka dni znów się zapełni, i to nie tymi samymi."));
     }
     if (!d.room && !d.done && d.row >= 0 && s.dungeon === d) {

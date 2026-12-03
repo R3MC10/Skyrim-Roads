@@ -10,6 +10,13 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
+    { id: "b468-balance", build: 468, date: "4 Dec 2026", title: "Balance pass: all the new systems together", items: [
+      "We played every new system together (spells, perks, gear sets, the smarter foes, changing dungeons, hunting, jobs, homes) in thousands of test fights, and evened out what was off.",
+      "Destruction styles hit a bit softer: Pyromancer, Cryomancer and Stormcaller give +15/25% (was +20/35%), Elemental Focus 3/5/7% a stack, Overload +15%, Searing Brand +10%. Big mages still end bosses fast, just not in a blink.",
+      "Dungeon masters' variants are a little less tanky: Scarred +12% health (was +20%), Armoured +10% (was +15%), Ancient +8% (was +12%).",
+      "Hard difficulty: foes have +6% health (was +10%), so Hard fights stay tense without dragging on. Damage and tactics are unchanged.",
+      "A dungeon master's own purse is a bit smaller. Gold checked: dungeons still pay the best, then hunting, then caravans, the bard's stage and trading, then district errands; home rents are a small extra. Nothing prints money.",
+    ] },
     { id: "b467-homesmod", build: 467, date: "4 Dec 2026", title: "Homes mod: build and make your home your own", items: [
       "Build a cabin in the wilds: walk out to open land away from towns, claim it, then build it step by step (Foundation, Walls, Roof). Chop wood and haul stone right there; buy Iron Ingots and Leather in town. Building uses the materials up. It's a pin on your map, and the next step shows in your Journal.",
       "Rooms with a real use for your town house and your cabin: a Bedroom (heals all injuries, longer and stronger Well Rested), Kitchen (pantry, breakfast, a hearth to cook at), Smithy, Alchemy lab and Enchanting room (work at home, potions and enchantments 10% stronger), Library (a book shelf, a small skill bonus), Trophy room (2 more trophies on your wall), Armoury (two mannequins for full armour sets), Garden, Stable (your horse heals at home, free grooming), Cellar and Guest room (a follower lives there). Homesteads get a Bedroom and a Stable too.",

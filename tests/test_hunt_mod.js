@@ -152,7 +152,9 @@ const cnt = (s, id) => s.inv.filter((r) => r.item === id).reduce((a, r) => a + r
   ok(H.progress(s, H.st(s).bnt[0]).have === cull.n, "wolves killed count");
   const t2 = NPCTASKS.list(s).find((e) => e.key === "hmb:" + cull.key); ok(t2.act && t2.act.label, "in town the Journal offers Hand it in");
   const g0 = s.gold; const hr = H.handIn(s, cull.key); ok(!hr.err && s.gold === g0 + cull.reward, "hand in: paid " + cull.reward);
-  G.give(s, pelt.item, pelt.n - 1); G.give(s, "pelt_prime_" + Object.keys(H.PRIME).find((k) => H.PRIME[k][0] === pelt.item), 1);
+  // the board is the day's own (seeded by the date): some days want a pelt that has no prime kind (horker hide...), then all plain
+  const primeK = Object.keys(H.PRIME).find((k) => H.PRIME[k][0] === pelt.item);
+  if (primeK) { G.give(s, pelt.item, pelt.n - 1); G.give(s, "pelt_prime_" + primeK, 1); } else G.give(s, pelt.item, pelt.n);
   const g1 = s.gold; ok(!H.handIn(s, pelt.key).err && s.gold === g1 + pelt.reward && !cnt(s, pelt.item), "pelts handed in (a prime one counts)");
   ok(!NPCTASKS.list(s).some((e) => e.src === "hmbounty"), "done bounties leave the Journal");
   ok(H.take(s, cull.key).err, "a done bounty can't be taken again today");
