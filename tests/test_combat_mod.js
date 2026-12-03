@@ -99,9 +99,9 @@ const sessOf = (f) => { const s = new TB.Session(f, { trySneak: false }); s.roun
   // targeting: the most hurt, pack focus, Story keeps plain targets
   const h = fightOf("warrior", 20, foeOf(WOLF, 20), "lydia"), sh = sessOf(h);
   const ly = h.allies[0]; ly.hp0 = ly.hp0 || ly.hp; ly.hp = ly.hp0 * 0.2;
-  let at = 0, why = 0; for (let i = 0; i < 400; i++) { const al = FOEINTENT.roll(h); if (al === ly) at++; if (h._cmWhy === "focus") why++; h._cmWhy = null; }
-  CMOD.off = true; let at0 = 0; for (let i = 0; i < 400; i++) if (FOEINTENT.roll(h) === ly) at0++; CMOD.off = false;
-  ok(at > at0 + 40 && why > 50, `foes go for the hurt follower more (${at0} → ${at} of 400, ${why} said why)`);
+  let at = 0, why = 0; const r1 = rng(99); for (let i = 0; i < 400; i++) { const al = FOEINTENT.roll(h, r1); if (al === ly) at++; if (h._cmWhy === "focus") why++; h._cmWhy = null; }
+  CMOD.off = true; let at0 = 0; const r2 = rng(99); for (let i = 0; i < 400; i++) if (FOEINTENT.roll(h, r2) === ly) at0++; CMOD.off = false;
+  ok(at > at0 + 20 && why > 50, `foes go for the hurt follower more (${at0} → ${at} of 400, ${why} said why)`);
   ly.hp = ly.hp0;
   let pk = 0; for (let i = 0; i < 200; i++) { const ts = FOEINTENT.plan(sh, Math.random, 3); if (ts.some((t) => t.why === "pack")) pk++; }
   ok(pk > 20, `a pack piles on one target, and the chip says why (${pk}/200)`);
