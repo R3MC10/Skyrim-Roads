@@ -7,6 +7,12 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b473-balance2": ["Poprawki balansu 2: walki trwają tyle, ile trzeba",
+      "Twardzi wrogowie i panowie podziemi dostają teraz zdrowie według tego, ile naprawdę zadajesz w rundzie. Atuty, które wzmacniają tylko pierwszy cios walki (Wielka krytyczna szarża, Krytyczna szarża, Strzelec wyborowy, Atak z wyskoku), nie czynią już każdego wroga twardszym przez całą walkę.",
+      "Wojownicy z bronią dwuręczną i łucznicy wygrywają dużo więcej trudnych walk w okolicach poziomu 25-30: dwuręczny wojownik na 25. poziomie pokonuje teraz herszta bandytów mniej więcej dwa razy na trzy (było mniej niż raz na dziesięć).",
+      "Magowie rzucający oburącz nie topią już panów podziemi w trzy-cztery rundy: pan wytrzymuje teraz około 9-10 rund przeciw magowi na 20. poziomie, a magowie na niskich poziomach są tak samo silni jak wcześniej.",
+      "Walki w drużynie: gdy na polu jest kilku wrogów, telefon twojego towarzysza pokazuje ten sam cel następnego ruchu każdego wroga co twój.",
+      "Po polsku: Sala Głosów jest teraz „w Samotni” (a nie „w Solitude”) w każdym komunikacie."],
     "b472-menus": ["Menu łatwiejsze do czytania i szukania",
       "Na telefonach małe napisy i linie stanu są większe i jaśniejsze, a każdy przycisk, zakładka i zwijana sekcja ma co najmniej wysokość kciuka.",
       "Zakładka Okolica: na górze rząd „Popularne tutaj” z miejscami, które otwierasz najczęściej, i Sprzedaj graty jednym stuknięciem, gdy sklep tutaj to kupi.",

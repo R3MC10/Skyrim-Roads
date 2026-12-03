@@ -10,6 +10,13 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
+    { id: "b473-balance2", build: 473, date: "4 Dec 2026", title: "Balance pass 2: fights that last the right time", items: [
+      "Tough foes and dungeon masters now get their health from what you really deal each round. Perks that only boost your first blow of a fight (Great Critical Charge, Critical Charge, Marksman, Leap Attack) no longer make every foe tougher for the whole fight.",
+      "Two-handed fighters and archers win far more of their hard fights around level 25-30: a level-25 two-hander now beats a Bandit chief about two times in three (it was less than one in ten).",
+      "Mages who dual cast no longer melt dungeon masters in three or four rounds: a master now lasts about 9-10 rounds against a level-20 mage, and low-level mages are as strong as before.",
+      "Party fights: when several foes are on the field, your teammate's phone now shows the same target as yours for every foe's next move.",
+      "Polish: the bards' Hall is now \"w Samotni\" (not \"w Solitude\") in every message.",
+    ] },
     { id: "b472-menus", build: 472, date: "4 Dec 2026", title: "Menus easier to read and find things in", items: [
       "On phones, small labels and status lines are bigger and brighter, and every button, tab and fold is at least a thumb tall.",
       "Area tab: a \"Popular here\" row on top with the places you open most, and a one-tap Sell junk when a shop here would buy it.",

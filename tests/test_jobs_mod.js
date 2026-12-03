@@ -25,7 +25,7 @@ let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 21474836
 const J = JOBSMOD, DT = JOBSDATA, R = JMRHYTHM;
 const fresh = (lvl = 15, perks = {}) => { const s = G.newSave("j" + Math.random(), "Tester", "nord"); s._test = true; s.inv = []; s.gold = 100000; s.level = lvl; s.perks = { ...perks }; s.trip = null; s.dungeon = null; return s; };
 const at = (s, town) => { s.location = town; [s.x, s.y] = WORLD.places[town]; s.trip = null; return s; };
-const T0 = G.now();
+const T0 = process.env.JM_T0 ? +process.env.JM_T0 : 1800000000;   // [bal2] a fixed moment: prices wobble by the day, so a real clock made two checks fail on some days
 
 // ---- 1. ladders
 for (const k of J.CAREERS) {
@@ -122,7 +122,8 @@ for (const k of J.CAREERS) {
   // supply and demand from your own trading
   const p0 = J.sellAt(s, "Riften", "silver", 0, t); J.st(s).mer.cargo.silver = [12, 40]; at(s, "Riften"); J.sell(s, "silver", 12, t);
   const p1 = J.sellAt(s, "Riften", "silver", 0, t); ok(p1 < p0 * 0.85, "selling 12 crates pushes the price down: " + p0 + " → " + p1);
-  ok(J.sellAt(s, "Riften", "silver", 0, t + 7200 * 4) > p1 + (p0 - p1) * 0.8, "…and it fades over a few days");
+  { const later = J.sellAt(s, "Riften", "silver", 0, t + 7200 * 4), calm = J.sellAt(fresh(), "Riften", "silver", 0, t + 7200 * 4);   // the day's own wobble moves both
+    ok(later >= calm - (p0 - p1) * 0.2, "…and it fades over a few days: " + later + " vs " + calm + " without the sale"); }
   at(s, "Markarth"); const b0 = J.buyAt(s, "Markarth", "silver", 0, t); J.buy(s, "silver", 10, t); ok(J.buyAt(s, "Markarth", "silver", 0, t) > b0, "buying pushes the price up");
   const sx = fresh(); for (let k = 0; k < 40; k++) { J.st(sx).mer.cargo.grain = [16, 1]; at(sx, "Solitude"); J.sell(sx, "grain", 16, t); }
   ok(J.sellAt(sx, "Solitude", "grain", 0, t) >= DT.GOODS.grain.base * 0.4, "dumping hundreds never breaks the floor");
