@@ -7,6 +7,13 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b461-qaplay3": ["Fabuła, zadania poboczne i walki: poprawki po długim graniu",
+      "Scena fabularna w czwartym akcie nie wyrzuca już błędu w każdej klatce, a poświaty, plamy i zabarwienia na mapach fabularnych mają swoje prawdziwe kolory (były czarne albo ich nie było).",
+      "Zadania poboczne: gdy w mieście kilka osób chce zamienić słowo, przycisk mówi „+5 innych”, a stuknięcie pokazuje listę do wyboru. Wcześniej był widoczny tylko jeden z nich (w Kornhaldzie było ich 17), a zadanie dostępne w każdym mieście mogło na dobre schować miejscowych.",
+      "Na telefonach karta „Nowe zadanie” znów ma pełną szerokość: długie nazwy zadań były ściśnięte do litery czy dwóch w wierszu.",
+      "Stuknięcie w wyszarzony przycisk Najmij mówi teraz dlaczego: twój huskarl już jest z tobą, najemnik chce więcej złota i tak dalej. Wcześniej nic się nie działo.",
+      "Polski dziennik walki: „nie w porę”, „niepewnie” i „idealnie!” z minigier na wyczucie oraz nowe ataki z flanki i przewroty są już po polsku.",
+      "Centurion-mistrz przy Wielkim Dynamie bije trochę słabiej: dla bohaterów na jego poziomie był ścianą."],
     "b460-blackmap2": ["Mapa świata już nie zostaje czarna, i ekran Diagnostyki",
       "Na niektórych telefonach karta Świat mogła się otworzyć z czarną mapą, pustym paskiem bohatera i bez przycisku Ulubione. Gdy jedna część gry zawiodła przy starcie, reszta w ogóle nie ruszała. Teraz każda część startuje osobno, więc mapa, pasek bohatera i Ulubione zawsze się pojawiają.",
       "Jeśli telefonowi zabraknie pamięci grafiki i wyczyści mapę, mapa sama rysuje się od nowa.",

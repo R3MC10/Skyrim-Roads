@@ -157,7 +157,7 @@ for (const [dlg, flag] of [["nc2_hand", "nc2_hand"], ["nc2_miners", "nc2_miners"
 }
 
 // 5. Polish
-OK(I18N.PL["The Hungry Holds"] === "Głodne twierdze", "act name in Polish");
+OK(I18N.PL["The Hungry Holds"] === "Głodne władztwa", "act name in Polish");
 OK(I18N.PL["Mother Mawl"] === "Matka Mawl", "boss name in Polish");
 G.isNight = isNight0;
 console.log("ncact2 ok (" + n + " checks)");

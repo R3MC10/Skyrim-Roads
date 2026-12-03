@@ -52,7 +52,7 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
   // fight-log sentences (FIGHTLOG_PL): the new foe moves and the dodge lines; specific rules go first
   if (typeof FIGHTLOG_PL !== "undefined") {
     const L = FIGHTLOG_PL, N = (x) => L.N(x);
-    const res = (x) => { const m = x.match(/^(.+?) hits (\d+)(.*)$/); if (m) { const tl = L.tail(m[3]); return tl == null ? null : `${N(m[1])} zadaje ${m[2]}${tl}`; } return L.body(x); };
+    const res = (x) => { const m = x.match(/^(.+?) hits (\d+)(.*)$/); if (m) { const tl = L.tail(m[3]); return tl == null ? null : `${N(m[1])} zadaje ${m[2]}${tl}`; } return L.rt ? L.rt(x) : L.body(x); };   // [qa3] "misses", "hits 14", "attacks, but you dodge" after "darts in from the side:"
     L.S.unshift(
       [/^(.+?) attacks, but you dodge(.*)$/, (m) => `${N(m[1])} atakuje, ale robisz unik`, 2],
       [/^(.+?) swings at (.+?), but (.+?) rolls clear(.*)$/, (m) => `${N(m[1])} zamachuje się na: ${N(m[2])}, ale ${N(m[3])} odturla się`, 4],
