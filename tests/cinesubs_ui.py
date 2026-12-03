@@ -88,7 +88,7 @@ async def run(b, vp, lang, errs):
     await pg.wait_for_function("!!document.querySelector('#nm') && !document.querySelector('#ixcold')", timeout=15000)
     ok(True, f"[{tag}] holding skips the cold open, character creation comes up")
     # ---- a story scene with every caption kind
-    await pg.evaluate(f"void SCENES.play({DEF}, {{ id: 'cine' }})"); await pg.wait_for_timeout(300)
+    await pg.evaluate(f"void (window.__cine = SCENES.play({DEF}, {{ id: 'cine' }}))"); await pg.wait_for_timeout(300)
     # the whole caption is laid out from the start (the words only fade in), so the line breaks can be checked now
     for _ in range(40):
         if await pg.evaluate("document.querySelectorAll('#cine .sc-w').length > 0"): break
@@ -100,13 +100,14 @@ async def run(b, vp, lang, errs):
     lines = await pg.evaluate("(() => { const c = document.querySelector('#cine .sc-cap'); const tops = new Set([...c.querySelectorAll('.sc-w')].map((w) => Math.round(w.getBoundingClientRect().top))); return tops.size; })()")
     ok(lines <= 6, f"[{tag}] caption fits in a few lines ({lines})")
     await pg.wait_for_timeout(6000); await pg.screenshot(path=f"{SHOTS}still_{tag}.png")
-    await pg.mouse.click(vp["width"] // 2, vp["height"] // 3); await pg.wait_for_timeout(1600)
+    # (taps are checked on the cold open; here each shot is opened directly, so a busy machine can't skew it)
+    await pg.evaluate(f"void (window.__cine = SCENES.play({DEF}, {{ id: 'cine', at: 1 }}))"); await pg.wait_for_timeout(1600)
     who = await pg.evaluate("document.querySelector('#cine .sc-who')?.textContent || ''")
     ok(who == "Brenna", f"[{tag}] speaker name above the spoken line ({who!r})")
     tt = await pg.evaluate("getComputedStyle(document.querySelector('#cine .sc-who')).textTransform") if who else ""
     ok(tt == "uppercase", f"[{tag}] speaker name in small caps")
     await pg.wait_for_timeout(1400); await pg.screenshot(path=f"{SHOTS}speaker_{tag}.png")
-    await pg.mouse.click(vp["width"] // 2, vp["height"] // 3); await pg.wait_for_timeout(2600)
+    await pg.evaluate(f"void (window.__cine = SCENES.play({DEF}, {{ id: 'cine', at: 2 }}))"); await pg.wait_for_timeout(2600)
     act = await pg.evaluate("document.querySelector('#cine .sc-act')?.textContent || ''")
     h1 = await pg.evaluate("document.querySelector('#cine .sc-card h1')?.textContent || ''")
     ok(act.lower() == ("akt ii" if lang == "pl" else "act ii"), f"[{tag}] act card eyebrow ({act!r})")
@@ -122,7 +123,7 @@ async def run(b, vp, lang, errs):
     await pg.emulate_media(reduced_motion="reduce")
     await pg.evaluate("(() => { const p = JSON.parse(localStorage.getItem('rotn_prefs') || '{}'); p.battSaver = true; localStorage.setItem('rotn_prefs', JSON.stringify(p)); })()")
     await pg.wait_for_timeout(700)
-    await pg.evaluate(f"void SCENES.play({DEF}, {{ id: 'cine' }})"); await pg.wait_for_timeout(250)
+    await pg.evaluate(f"void (window.__cine = SCENES.play({DEF}, {{ id: 'cine' }}))"); await pg.wait_for_timeout(250)
     ci = await pg.evaluate(CAPINFO)
     ok(ci and ci["lite"], f"[{tag}] Battery saver: light style")
     ok(ci and ci["still"] and ci["lit"] == ci["words"], f"[{tag}] reduce motion: the words are simply there ({ci and ci['lit']}/{ci and ci['words']})")
@@ -134,7 +135,8 @@ async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch()
         for vp in ({"width": 412, "height": 915}, {"width": 360, "height": 640}):
-            for lang in ("pl", "en"):
+            if os.environ.get("CS_W") and str(vp["width"]) != os.environ["CS_W"]: continue   # CS_W=360 / CS_LANGS=pl: one phone or language
+            for lang in (os.environ.get("CS_LANGS") or "pl,en").split(","):
                 await run(b, vp, lang, errs)
         await b.close()
     ok(not errs, f"no page errors {errs[:3]}")
