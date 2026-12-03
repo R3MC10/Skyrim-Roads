@@ -119,6 +119,7 @@ var FAKECHAT = (() => {
         const t = s * SLOT + Math.floor(B().U("chat-off", s) * SLOT * 0.8);
         if (t > to) continue;   // not typed yet: work it out when its time comes
         const one = lines(online, s * SLOT, (s + 1) * SLOT - 1, lang, (tt) => onlineAt(tt))[0] || null;
+        if (inWarm) ST.warm++; else ST.sync++;
         if (slotMemo.size > 2000) slotMemo.clear();
         slotMemo.set(k, one); if (one && one.t >= from) out.push(one);
         continue;
@@ -168,6 +169,7 @@ var FAKECHAT = (() => {
   /* [firstuse] warm(now, lang, onlineAt, ms): works out the 3-hour window's lines a few slots at a time (ms of work at
      most) and says when they are all kept, so the chat's first fill after start-up can be done in idle time instead of
      in one go (~2 s on a slow phone: every traveller's day of walking between towns is worked out). ms 0: only asks. */
+  const ST = { warm: 0, sync: 0 }; let inWarm = false;   // slots worked out in idle time / inside mix() (perf_budget_ui.py)
   const SPAN = 3 * 3600, clock = () => (typeof performance !== "undefined" ? performance.now() : Date.now());
   function warm(now, lang = "en", onlineAt, ms = 8) {
     if (!onlineAt || onlineAt.key == null) return true;
@@ -177,7 +179,7 @@ var FAKECHAT = (() => {
       const t = s * SLOT + Math.floor(B().U("chat-off", s) * SLOT * 0.8);
       if (t > now) continue;   // not typed yet
       if (!ms || clock() - t0 > ms) return false;
-      lines(null, s * SLOT, (s + 1) * SLOT - 1, lang, onlineAt);   // keeps that slot's line (the same one mix() would make)
+      inWarm = true; try { lines(null, s * SLOT, (s + 1) * SLOT - 1, lang, onlineAt); } finally { inWarm = false; }   // keeps that slot's line (the same one mix() would make)
     }
     return true;
   }
@@ -185,6 +187,6 @@ var FAKECHAT = (() => {
     const real = (docs || []).filter((d) => !d.fp);
     return [...real, ...lines(online, now - 3 * 3600, now, lang, onlineAt), ...replies(real, online, now, lang)];
   }
-  return { lines, replies, mix, warm, lineFor, LINES, NC, SLOT };
+  return { lines, replies, mix, warm, stats: () => ({ ...ST }), lineFor, LINES, NC, SLOT };
 })();
 if (typeof module !== "undefined") module.exports = FAKECHAT;

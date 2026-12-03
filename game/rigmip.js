@@ -127,7 +127,7 @@ const RIGMIP = (() => {
       const t0 = now();
       try { return await job(files, n, pics, t0); } finally { done(); }
     })();
-    p.catch(() => { st.fails++; jobs.delete(key); });
+    p.then(() => jobs.delete(key), () => { st.fails++; jobs.delete(key); });   // the pictures live in rig.js's cache, not here
     jobs.set(key, p);
     return p;
   }

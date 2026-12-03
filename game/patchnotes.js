@@ -10,6 +10,12 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
+    { id: "b475-firstuse", build: 475, date: "4 Dec 2026", title: "No more freezes the first time", items: [
+      "Your painted hero on the map no longer freezes the screen the first time it shows up. The phone gets the body parts ready in the background, then your hero steps in.",
+      "The first time you open Magic with lots of spells, the menu shows up straight away. The icons further down are drawn a moment later.",
+      "Starting the game is lighter: herb patches are found only around you, not across the whole map, and the world chat fills in when the phone has a free moment.",
+      "Nothing looks different: same pictures, same sizes, same sharpness.",
+    ] },
     { id: "b474-scrfix", build: 474, date: "4 Dec 2026", title: "Small fixes: search and the Back button", items: [
       "Search: picking a setting (like Text size) opens Settings at that row again, instead of the menu.",
       "The Back button closes the search window first when you opened it from the menu, instead of closing the menu hidden behind it.",

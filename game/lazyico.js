@@ -14,13 +14,15 @@ const LAZYICO = (() => {
   const live = typeof document !== "undefined" && typeof window !== "undefined";
   const st = { boxed: 0, filled: 0, eager: 0 };
   let gen = 0, makers = new Map(), n = 0;
+  const EMPTY = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";   // 1x1, see-through
   function begin() { gen++; makers = new Map(); n = 0; }
   function icon(size, make, eager) {
     if (eager || !live || typeof ART === "undefined" || !ART.cachedOnly) { st.eager++; return make(); }
     const h = ART.cachedOnly(make);
     if (h) return h;
     const id = gen + "-" + n++; makers.set(id, make); st.boxed++;
-    return `<span class="art ico sico lzi" data-lzi="${id}" aria-hidden="true" style="display:inline-block;width:${size}px;height:${size}px"></span>`;
+    // an empty <img> with the same classes and size, so every rule for the icons (margins, alignment) holds for the box
+    return `<img class="art ico sico lzi" data-lzi="${id}" src="${EMPTY}" width="${size}" height="${size}" alt="" aria-hidden="true">`;
   }
   function put(el) {
     const make = makers.get(el.dataset.lzi); if (!make || !el.isConnected) return;

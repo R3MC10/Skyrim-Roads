@@ -404,6 +404,6 @@ const GATHER = (() => {
   }
 
   dungeonHooks(); gardenHooks();
-  return { NEW_ING, BIOME, HOLD_EXTRA, CAVE, WATER, COAST, WHERE, RESPAWN, SPOT_PX, REACH_PX, FORAGE_COOLDOWN, nodes, byId, around, plantsAt, pxd, onStep, nearby, pick, pickAll, canForage, forage,
+  return { NEW_ING, BIOME, HOLD_EXTRA, CAVE, WATER, COAST, WHERE, RESPAWN, SPOT_PX, REACH_PX, FORAGE_COOLDOWN, nodes, byId, around, built: () => ({ all: !!NODES, cells: CELLS.size }), plantsAt, pxd, onStep, nearby, pick, pickAll, canForage, forage,
     creatureParts, plant, unplant, beds, plantable, gardenHTML, fxHTML, card, notesHTML, marks, act, st, ripe, growsIn, name };
 })();

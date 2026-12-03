@@ -7,6 +7,11 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b475-firstuse": ["Koniec z przycięciami za pierwszym razem",
+      "Twój malowany bohater na mapie nie zamraża już ekranu, gdy pojawia się pierwszy raz. Telefon szykuje części postaci w tle, a potem bohater wchodzi na mapę.",
+      "Gdy pierwszy raz otwierasz Magię z dużą liczbą czarów, menu pokazuje się od razu. Ikony niżej na liście dorysowują się chwilę później.",
+      "Start gry jest lżejszy: kępy ziół są szukane tylko wokół ciebie, nie na całej mapie, a czat świata zapełnia się, gdy telefon ma wolną chwilę.",
+      "Nic nie wygląda inaczej: te same obrazki, te same rozmiary, ta sama ostrość."],
     "b474-scrfix": ["Drobne poprawki: wyszukiwarka i przycisk Wstecz",
       "Wyszukiwarka: wybranie ustawienia (np. Rozmiar tekstu) znowu otwiera Ustawienia przy tym wierszu, a nie menu.",
       "Przycisk Wstecz najpierw zamyka okno wyszukiwania otwarte z menu, zamiast zamykać menu schowane pod nim.",
