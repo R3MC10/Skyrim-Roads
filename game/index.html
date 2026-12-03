@@ -6821,6 +6821,91 @@ html[lang=pl] .au-tile b{-webkit-line-clamp:3}
 html.pcmap.pc-home .pcsurv.on{display:block;position:fixed;top:50px;left:50%;transform:translateX(-50%);z-index:4;width:min(440px,36vw)}
 html.pcmap .pcsurv .svhud{margin:0;box-shadow:0 6px 18px rgba(0,0,0,.45)}
 html.pcmap .pcsurv .wxcold{margin:0}
+/* [herotab] the skill sky (starsky.js): star signs in the painted night sky with a slow aurora */
+.panel.ss{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:8px;padding:10px 10px 8px;min-height:400px;margin-bottom:0;background:#04060c;border-color:rgba(226,187,100,.35)}
+:root.has-ui-nightsky .panel.ss{background:linear-gradient(rgba(2,4,10,.25),rgba(2,4,10,.6)),var(--asset-nightsky) center/cover #04060c}
+.ss>*{position:relative;z-index:1}
+.ss>.ss-dust,.ss>.ss-aur{position:absolute;inset:0;z-index:0;pointer-events:none}
+.ss-dust circle{fill:#dfe8ff}.ss-dust circle.tw{animation:sstw 4.5s ease-in-out infinite}
+@keyframes sstw{0%,100%{opacity:.25}50%{opacity:.95}}
+.ss-aur{overflow:hidden;mix-blend-mode:screen;opacity:.5}
+.ss-aur i{position:absolute;left:-30%;right:-30%;height:46%;top:-6%;border-radius:50%;filter:blur(26px);background:linear-gradient(90deg,transparent 0,rgba(64,220,160,.55) 22%,rgba(90,200,255,.45) 46%,rgba(150,110,255,.4) 70%,transparent 100%);transform:rotate(-8deg);animation:ssaur 26s ease-in-out infinite alternate}
+.ss-aur i+i{top:8%;height:30%;opacity:.6;transform:rotate(6deg);animation-duration:34s;animation-direction:alternate-reverse;background:linear-gradient(90deg,transparent 0,rgba(120,255,200,.4) 30%,rgba(70,160,255,.35) 60%,transparent 100%)}
+@keyframes ssaur{0%{transform:translateX(-8%) rotate(-8deg) scaleY(.9)}50%{transform:translateX(4%) rotate(-4deg) scaleY(1.15)}100%{transform:translateX(10%) rotate(-9deg) scaleY(.95)}}
+.ss-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ss-lv{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--ink)}
+.ss-lxp{display:inline-block;width:72px;height:4px;background:rgba(255,255,255,.12);border-radius:2px;overflow:hidden}.ss-lxp>i{display:block;height:100%;background:var(--gold)}
+.ss-pts{font-size:14px;margin-left:auto}
+.ss-planbtn{min-height:44px;min-width:64px;letter-spacing:.14em;border-color:rgba(159,208,255,.4)}
+.ss-planbtn.on{border-color:#9fd0ff;color:#cfe8ff;box-shadow:0 0 12px rgba(120,190,255,.45) inset}
+/* the sky: one row of signs, the middle one chosen */
+.ss-car{flex:1;min-height:170px;display:flex;align-items:center;gap:6px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;padding:0 calc(50% - 105px);scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.ss-car::-webkit-scrollbar{display:none}.ss-car.drag{scroll-snap-type:none;cursor:grabbing}
+.ss-card{flex:0 0 210px;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;padding:6px 4px;color:var(--ink);opacity:.5;transform:scale(.84);transition:opacity .35s,transform .35s;cursor:pointer;min-height:44px}
+.ss-card.on{opacity:1;transform:none}
+.ss-card .ss-sg{width:100%;height:auto;aspect-ratio:180/150;overflow:visible}
+.ss-card b{font-family:"Barlow Condensed",system-ui,sans-serif;font-weight:600;font-size:17px;letter-spacing:.16em;text-transform:uppercase;color:#efe6cf;text-shadow:0 0 10px rgba(0,0,0,.9)}
+.ss-card .num{font-size:14px;color:#bfc8da}
+.ss-card.on b{color:#fff3cf;text-shadow:0 0 14px rgba(255,220,140,.55)}
+.ss-sg line{stroke:#7584a0;stroke-width:1.1;opacity:.55}.ss-sg line.on{stroke:#e9c46a;opacity:1;stroke-width:1.5}.ss-sg line.pl{stroke:#9fd0ff;stroke-dasharray:3 3;opacity:.9}
+.ss-sg circle{fill:#9aa7bd}.ss-sg circle.on{fill:#ffd56e}.ss-sg circle.gl{fill:#ffd56e;opacity:.2}.ss-sg circle.can{fill:#fff}.ss-sg circle.goal{fill:#d6e9ff}.ss-sg circle.pl{fill:#9fd0ff}
+.ss-card.on .ss-sg circle.can{animation:sstw 2.4s ease-in-out infinite}
+.tw-noswipe .bst-card,.ss-car>.tw-card{flex:0 0 150px;scroll-snap-align:center}
+.ss-info{background:linear-gradient(rgba(5,8,14,.55),rgba(5,8,14,.88));border-top:1px solid rgba(226,187,100,.35);margin:0 -10px -8px;padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px}
+.ss-ih{display:flex;align-items:center;gap:8px;font-size:18px}.ss-ih b{font-family:"Barlow Condensed",system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase}.ss-ih .ss-lvn{font-size:18px;color:var(--gold)}.ss-ih .sub{margin-left:auto;font-size:13px}
+.ss-xpb{height:5px}.ss-xpb>i{background:var(--frost)}
+.ss-sum{font-size:14px;margin:0}
+.ss-nx{margin:0;font-size:14px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}.ss-lit b{color:var(--gold)}
+.ss-cantag{color:#f4f9ff;text-shadow:0 0 8px rgba(160,210,255,.8)}.ss-goaltag{color:#cfe3ff}
+.ss-enter{min-height:46px;width:100%;letter-spacing:.14em}
+/* inside a sign */
+.ss-head{display:flex;align-items:stretch;gap:6px}
+.ss-nav{min-width:44px;min-height:44px;font-size:26px;line-height:1;background:rgba(10,14,22,.55);border:1px solid rgba(226,187,100,.3);color:var(--gold);border-radius:4px}
+.ss-name{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;background:none;border:0;color:var(--ink);min-height:44px;gap:0}
+.ss-name small{font-size:13px;color:#aab5c8;letter-spacing:.08em}
+.ss-name b{font-family:"Barlow Condensed",system-ui,sans-serif;font-size:20px;letter-spacing:.18em;text-transform:uppercase;color:#fff3cf;text-shadow:0 0 14px rgba(255,220,140,.4)}
+.ss-name .num{font-size:14px;color:var(--gold)}
+.ss-signw{flex:1;min-height:0;display:flex;flex-direction:column;gap:6px}
+.ss-bigw{flex:1;min-height:220px;position:relative}
+.ss .ss-big.skc{position:absolute;inset:0;overflow:auto;background:none!important;border:0;margin:0;touch-action:pan-x pan-y;overscroll-behavior:contain}
+.ss .ss-big.drag{cursor:grabbing}
+.ss-det{max-height:42%;overflow:auto;background:rgba(6,9,16,.84);border:1px solid rgba(226,187,100,.28);border-radius:4px;padding:8px 10px;font-size:14px}
+.ss-hint{margin:0 0 6px;font-size:14px}
+.ss-goals{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.ss-gh{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#9fb6d6;width:100%}
+.ss-goal{min-height:44px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:4px 10px;background:rgba(140,190,255,.08);border:1px solid rgba(160,205,255,.45);border-radius:4px;color:#eef5ff;box-shadow:0 0 10px rgba(130,190,255,.25)}
+.ss-goal b{font-size:14px}.ss-goal small{font-size:13px;color:#a9c3e6}
+.ss-ph{display:flex;align-items:center;gap:8px;font-size:17px}.ss-ph b{font-family:"Barlow Condensed",system-ui,sans-serif;letter-spacing:.06em;color:#fff3cf}
+.ss-x{margin-left:auto;min-width:44px;min-height:44px;background:none;border:0;color:#aab5c8;font-size:18px}
+.ss-pd{margin:4px 0;font-size:14px;line-height:1.35}.ss-pn{margin:0 0 6px;font-size:14px}
+.ss-pltag{font-size:13px;color:#9fd0ff;border:1px dashed #9fd0ff;border-radius:3px;padding:0 5px}
+.ss-pb{display:flex;flex-wrap:wrap;gap:6px}.ss-pb .btn{min-height:44px}
+.ss-plan{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 -10px -8px;padding:8px 12px;background:rgba(8,16,30,.9);border-top:1px dashed rgba(159,208,255,.6);font-size:14px;color:#dbeaff}
+.ss-plan .ss-plt{flex:1 1 180px}.ss-plan .ss-plb{display:flex;gap:6px;flex-wrap:wrap}.ss-plan .btn{min-height:44px}
+.ss-sky .ss-info+.ss-plan{margin-top:0}
+.ss-lvl{max-height:40%;overflow:auto}
+.ss-short .ss-sum{display:none}.ss-short .ss-car{min-height:150px}
+/* star states added by the sky: next goals glow, planned stars are ghosts, a star just lit flares */
+.skc .st.goal circle.core{fill:#eaf4ff}.skc .st.goal .glow{opacity:.85;transform-box:fill-box;transform-origin:center;animation:ssgoal 2.8s ease-in-out infinite}.skc .st.goal .lbl{fill:#e2efff}
+@keyframes ssgoal{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:1;transform:scale(1.35)}}
+.skc .st .gh{fill:none;stroke:#9fd0ff;stroke-width:1.5;stroke-dasharray:3 2.6;transform-box:fill-box;transform-origin:center;animation:ssspin 14s linear infinite}
+.skc .st.plan circle.core{fill:#bfe0ff}.skc .st.plan .lbl{fill:#cfe8ff}
+@keyframes ssspin{to{transform:rotate(360deg)}}
+.skc line.pl{stroke:#9fd0ff;stroke-width:1.4;stroke-dasharray:4 3}.skc path.lk.pl{stroke:#9fd0ff;stroke-width:1.3;opacity:.9}
+.skc .st.lit-now .glow{transform-box:fill-box;transform-origin:center;animation:sslit 1.3s ease-out}
+.skc .st.lit-now circle.core{animation:sslitc 1.3s ease-out}
+@keyframes sslit{0%{opacity:0;transform:scale(.4)}25%{opacity:1;transform:scale(3.2)}100%{opacity:.95;transform:scale(1)}}
+@keyframes sslitc{0%{fill:#fff}60%{fill:#fff}100%{fill:#ffd56e}}
+.ss-big.planning .st{cursor:copy}
+.ss-flyin{animation:ssflyin .6s cubic-bezier(.2,.8,.2,1)}
+.ss-flyout{animation:ssflyout .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes ssflyin{from{transform:scale(.3);opacity:0;filter:blur(6px)}to{transform:none;opacity:1;filter:none}}
+@keyframes ssflyout{from{transform:scale(1.5);opacity:0}to{transform:none;opacity:1}}
+@media (min-width:900px){
+  .ss-car{padding:0 calc(50% - 140px);gap:14px}.ss-card{flex-basis:270px}.ss-card b{font-size:19px}
+  .ss-signw{flex-direction:row}.ss-det{width:340px;max-height:none;flex:0 0 340px}
+  .ss-info{flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:16px}.ss-info .ss-ih{flex:1 1 100%}.ss-info .ss-xpb{flex:1 1 100%}.ss-info .ss-sum{flex:1 1 60%}.ss-info .ss-enter{width:auto;flex:0 0 260px;margin-left:auto}
+}
+@media (prefers-reduced-motion:reduce){.ss-aur i,.ss-dust circle.tw,.ss-card.on .ss-sg circle.can,.skc .st.goal .glow,.skc .st .gh,.skc .st.lit-now .glow,.skc .st.lit-now circle.core,.ss-flyin,.ss-flyout{animation:none}.ss-card{transition:none}}
 </style>
 <script src="gameicons.js"></script>
 <script src="vrand.js"></script>
@@ -7146,6 +7231,7 @@ html.pcmap .pcsurv .wxcold{margin:0}
 <script src="menus.js"></script>
 <script src="menus2.js"></script>
 <script src="tabmenu.js"></script>
+<script src="starsky.js"></script>
 <script src="menutop.js"></script>
 <script src="perkkeys.js"></script>
 <script src="fabdodge.js"></script>
