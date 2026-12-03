@@ -159,6 +159,7 @@ const NPCTASKS = (() => {
     for (const [k, x] of [...m]) if (!keys.has(k)) { m.delete(k); logEnd(S, x, "done"); ended.push(x); if (S.trackQ === TK + k) S.trackQ = null; }
     S.taskSeen = [...m.values()];
     if (added.length) S.taskNew = [...new Set([...(S.taskNew || []), ...added.map((e) => e.key)])].slice(-20);
+    if (ended.length) unannounce(ended.map((x) => x.key));
     return { added, ended };
   }
   const isNew = (S, key) => (S.taskNew || []).includes(key);
@@ -221,13 +222,19 @@ const NPCTASKS = (() => {
     return false;
   }
 
+  /* a task that ended while its "Quest added" card is still up (a hunting bounty handed in right after taking it): the card goes */
+  function unannounce(keys) {
+    if (typeof document === "undefined") return;
+    const el = document.getElementById("tkadd");
+    if (el && el.className === "show" && keys.includes(el.dataset.key)) { clearTimeout(announce.t); el.className = ""; el.onclick = null; }
+  }
   /* "Quest added" card with Track, at the top of the screen for a few seconds */
   function announce(S, e, ctx) {
     if (typeof document === "undefined") return ctx.toast && ctx.toast(`Quest added: ${e.title}`);
     let el = document.getElementById("tkadd");
     if (!el) { el = document.createElement("div"); el.id = "tkadd"; el.setAttribute("role", "status"); document.body.appendChild(el); }
     el.innerHTML = `<div class="tka-t"><small>Quest added</small><b>${esc(e.title)}</b><span>${esc(e.giver)}</span></div><button class="btn sm pri" data-tk="track">☆ Track</button><button class="btn sm" data-tk="open">Journal</button>`;
-    el.className = "show";
+    el.className = "show"; el.dataset.key = e.key;
     try { if (typeof SOUND !== "undefined" && SOUND.fx) SOUND.fx("quest-add"); } catch (x) { /* sound is optional */ }
     el.onclick = (ev) => {
       const b = ev.target.closest("button"); if (!b) return;

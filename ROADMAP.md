@@ -72,6 +72,7 @@ our own marked [OURS]; plain-language UI; phone first.
 - Smart AI combat (default; custom tactics optional), crafting mini-games, motion design (63)
 
 ## In progress
+- Remi's Claude — **fight readability** (claude/fightread): fight screen (text 12 px+, taps 44 px+, Polish labels hyphenated, party of 8) and the World map's round buttons (44 px, wrap into two columns on the road) readable on phones; tests/fighttext_ui.py.
 - Remi's Claude — **perfpass** (claude/perfpass, b472): smoother on slow phones without lowering quality: two :has() rules (body:has(> #tbf) #tw *, html.pcmap div:has(> #mapwrap)) made every DOM insertion restyle the whole page, now a --tw-play custom property and div.mapcol; assets.js/art.js only redraw ART pictures drawn while a file was still loading (ASSETS.waits); i18n.js parses rotn_prefs once per change; art.js screenPx without getComputedStyle; nocover/bugbtn elementFromPoint first; UI pollers rest while hidden; worldnames.js builds only the English table for English players. tests/perf_budget_ui.py (Android profile, CPU x4) checks these.
 - Remi's Claude — **menus** (claude/menus): menus easier to read and find things in on phones (audit at 360/412 px EN+PL, Area grouping + Popular here, bigger/brighter text, tap sizes, search covers the new systems); tests/menusread_ui.py.
 - Remi's Claude — **homes mod** (claude/mod_homes): a cabin in the wilds built in phases (Foundation → Walls → Roof, materials used up), rooms with real effects for town houses / the cabin / homesteads (bedroom, kitchen, smithy, alchemy, enchanting, library, trophy room, armoury mannequins, garden, stable, cellar, guest room), decor slots and a Comfort score (Well Rested bonus), a steward for town houses and the cabin, party sharing with tracked help, Journal tasks, 4 perks (game/homesmod.js, i18n_homesmod.js). Tests: test_homes_mod.js, homesmod_ui.py.
@@ -450,6 +451,7 @@ our own marked [OURS]; plain-language UI; phone first.
 - Smart AI combat (default; custom tactics optional), crafting mini-games, motion design (63)
 
 ## In progress (write your name before you start)
+- Remigiusz's Claude (`claude/story`): story polish: every campaign step has a clear objective, map target or progress line; waits say so; choices echo later (nc_echoes.js); Act I district step, Act VI night before. Patch note b475.
 - Kacper (`p1-paint`): painting ART_NEEDS.md P1 with ChatGPT. Batch 1 (first hour, 39 pictures) in b460; next: gates & realms, regions & icons. Painted keys go in `ARTTODO.PAINTED` (arttodo.js).
 - Kacper (parked, ElevenLabs out of credits): audio: the rest of scripts/gen_audio.mjs (free ElevenLabs plan has ~4k credits a month; music needs a paid plan).
 

@@ -3755,7 +3755,7 @@
     if (!l || (!types.length && !TOWNS.isTown(l))) {
       if (l && WORLD.places[l]) townCtx = { l };   // locscreen.js: a place without shops (cave mouth, farm, stone...)
       if (l && (DUNGEONS.enterable(l) || POWERS.STONE_AT[l] || l === "High Hrothgar" || (typeof PLACESTUFF !== "undefined" && PLACESTUFF.offers(l).length))) return (typeof LEGHUNT !== "undefined" && ulOpen("legendary") ? LEGHUNT.wildHTML(S, esc) : "") + placeHere();
-      return (typeof LEGHUNT !== "undefined" && ulOpen("legendary") ? LEGHUNT.wildHTML(S, esc) : "") + wildsFood() + `<div class="panel"><h2>${l ? esc(l) : "The wilds"}</h2><p class="sub">${l ? "There's nothing to buy here." : "You're out on the road."} Cities and towns have shops, inns, trainers, alchemy labs, forges and jobs.</p></div>`;
+      return (typeof LEGHUNT !== "undefined" && ulOpen("legendary") ? LEGHUNT.wildHTML(S, esc) : "") + wildsFood() + `<div class="panel"><h2>${l ? esc(l) : "The wilds"}</h2><p class="sub">${l ? "There's nothing to buy here." : "You're out in the wilds."} Cities and towns have shops, inns, trainers, alchemy labs, forges and jobs.</p></div>`;
     }
     const open = G.shopsOpen() || (typeof RUMOURS !== "undefined" && RUMOURS.knocked(S, l)), wanted = TOWNS.wanted(S), hold = G.holdAt(WORLD.places[l]);   // knocked at night (rumours.js)
     const sections = townSectionsAt(l, types);
@@ -4062,7 +4062,8 @@
     let obj = "";
     if (st) {
       const o = st.obj || {}, n = QUESTS.target(st), here = n && S.location === n, rec = QUESTS.recOf ? QUESTS.recOf(id, cur) : 0;
-      const extra = `${o.count ? ` (${Math.max(0, ((S.stats || {})[o.count] || 0) - ((v.base || {})[o.count] || 0))}/${o.n})` : ""}${o.check ? ` · ${esc(o.check.skill)} check: ${Math.round(QUESTS.checkChance(S, o.check) * 100)}% chance${o.check.fight ? " (a fight if you're seen)" : o.check.bounty ? " (a bounty if you're seen)" : ""}` : ""}${(v.retryAt || 0) > G.now() ? ` · lie low ${Math.ceil((v.retryAt - G.now()) / 60)} more min` : ""}`;
+      const pg = typeof o.prog === "function" ? o.prog(S) : "";   // [story polish] "2 of 5 remembered" (nc_story.js)
+      const extra = `${pg ? ` (${esc(pg)})` : ""}${o.count ? ` (${Math.max(0, ((S.stats || {})[o.count] || 0) - ((v.base || {})[o.count] || 0))}/${o.n})` : ""}${o.check ? ` · ${esc(o.check.skill)} check: ${Math.round(QUESTS.checkChance(S, o.check) * 100)}% chance${o.check.fight ? " (a fight if you're seen)" : o.check.bounty ? " (a bounty if you're seen)" : ""}` : ""}${(v.retryAt || 0) > G.now() ? ` · lie low ${Math.ceil((v.retryAt - G.now()) / 60)} more min` : ""}`;
       const btns = [o.talk && here ? `<button class="btn sm pri" data-act="qtalk" data-id="${id}">${esc(o.label)}</button>` : "",
         n && !here && WORLD.places[n] ? `<button class="btn sm pri" data-act="go" data-place="${esc(n)}">Go to ${esc(NM.place(n))}</button>` : "",
         n && WORLD.places[n] ? `<button class="btn sm" data-act="qmap" data-place="${esc(n)}">Show on map</button>` : "",
@@ -4279,6 +4280,7 @@
       case "hmoact": {   // the homes mod: cabin, rooms, decor, steward, party help (homesmod.js)
         const r = HOMESMOD.act(S, b.dataset.id, b.dataset.c, undefined, { name: $("#hmoname")?.value }); if (r.err) return toast(r.err);
         if (r.send) Store.put("gifts", nid(), r.send);
+        if (b.dataset.id === "phase" && typeof RTIP !== "undefined") RTIP.forget();   // building uses wood up: the card must not show the logs you chopped a moment ago as a reward
         if (r.text) SOUND.fx(r.fx || "click"); persist(true); publishHome(); renderPanel(true); if (r.title) showMessage(r.title, r.text); else if (r.text) toast(r.text); break;
       }
       case "hmact": {   // the hunting mod: tracks, bounties, the lodge (huntmod.js)

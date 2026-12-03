@@ -268,13 +268,20 @@ const NCSIDE = (() => {
       const here = talksHere(S).find((x) => x.id === id);
       out.push({
         key: "ncsq:" + id, title: L(q.name), giver: L(q.giver), from: q.arc ? L(q.arc) : T(regionName(q.region)),
-        objective: L(g.title), text: L(g.text), place: where && where !== "*town" ? where : null, tab: "active",
+        objective: L(g.title), text: L(g.text) + waitHint(g, s), place: where && where !== "*town" ? where : null, tab: "active",
         reward: rewardLine(q),
         act: here ? { label: T("Talk"), run: (S2) => talk(S2, id) } : null,
         abandon: (S2) => abandon(S2, id),
       });
     }
     return out;
+  }
+  /* [story polish] a stage that moves on by itself after a while says so, with the time left, so nobody stands there
+     wondering what to tap (the wait runs in real time; you can go and do something else meanwhile) */
+  function waitHint(g, s) {
+    if (!g || !g.wait) return "";
+    const left = Math.max(1, Math.ceil((g.wait - (now() - (s.t0 || 0))) / 60));
+    return " " + (lang() === "pl" ? `(Samo ruszy dalej za ok. ${left} min. W międzyczasie możesz robić coś innego.)` : `(It moves on by itself in about ${left} min. You can do something else meanwhile.)`);
   }
   function rewardLine(q) {
     const r = q.reward || {}, bits = [];
@@ -358,6 +365,6 @@ const NCSIDE = (() => {
     } catch (e) { /* English only */ }
   }
   install();
-  return { Q, ORDER, pickTalk, picker, add, available, bossFor, makeBoss, startQ, advance, jump, finish, abandon, tick, talksHere, talk, session, tasks, stage, st, uiTick, tid, L, dock };
+  return { Q, ORDER, pickTalk, picker, add, available, bossFor, makeBoss, startQ, advance, jump, finish, abandon, tick, talksHere, talk, session, tasks, waitHint, stage, st, uiTick, tid, L, dock };
 })();
 if (typeof module !== "undefined") module.exports = NCSIDE;

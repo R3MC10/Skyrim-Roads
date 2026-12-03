@@ -161,5 +161,29 @@ ok(!sm, "Smiler / hold wording: " + sm);
 // test_polishsweep's two: a " · " piece inside a pattern, an icon in front of a dictionary line
 ok(I.tr("Attack: 8 · familiar 14") === "Atak: 8 · chowaniec 14", "' · ' pieces inside '{plot}: {what}'");
 ok(I.tr(" Something by the road") === " Coś przy drodze", "icon in front kept");
+// QA 5: leftovers from playing in Polish
+ok(pl("The Giant's Stomp did most of the damage (62%).") === "Najwięcej obrażeń zadał ruch „Tupnięcie” (Olbrzym): 62%.", "defeat line names the foe in Polish, no '(The Giant)': " + pl("The Giant's Stomp did most of the damage (62%)."));
+ok(pl("The Giant was too strong this time.") === "Tym razem za silny przeciwnik: Olbrzym.", "defeat line without 'The'");
+ok(pl("Set them to Down, Middle, Up") === "Ustaw je: w dół, w środek, w górę", "lever puzzle buttons: " + pl("Set them to Down, Middle, Up"));
+ok(pl("Set them to Eagle, Fox, Owl") === "Ustaw je: Orzeł, Lis, Sowa", "rune puzzle buttons");
+ok(/kolejność: \$\{order\.map\(say\)/.test(src4("dyndun.js")), "rune puzzle text names the runes in Polish");
+ok(pl("Quest added: Lesson: Saddle Up") === "Nowe zadanie: Lekcja: Na koń", "lesson in the Quest added toast: " + pl("Quest added: Lesson: Saddle Up"));
+ok(pl("My Thane. It's good to see you in Whiterun.") === "Mój tanie. Dobrze cię widzieć w Kornhaldzie.", "thane greeting: " + pl("My Thane. It's good to see you in Whiterun."));
+ok(R.rn("W Forcie Kastav trzymają jeńców. Idziesz do Fortu Kastav.", "pl") === "W Forcie Ravnsund trzymają jeńców. Idziesz do Fortu Ravnsund.", "forts renamed in every Polish case");
+ok(pl("You wander too close to a giant's camp. The giant raises its club.") === "Podchodzisz za blisko obozu olbrzyma. Olbrzym unosi maczugę.", "giants are olbrzymy");
+{ const fpsrc = src4("foeperks.js"); ok(/notable = [^\n]*\.map\(tr\)/.test(fpsrc) && /tr\(fp\.archName\)/.test(fpsrc), "foe perk line ('Warrior · Armsman, Shield Wall') translated piece by piece");
+  const FP = c.FOEPERKS; if (FP && FP.label) { const lab = FP.label({ name: "Bandit chief", level: 20, tags: ["humanoid", "elite"], dmg: 20, health: 200 }); ok(!lab || !/Armsman|Shield Wall|Warrior/.test(lab), "foe perk line in Polish: " + lab); } }
+ok(pl("The necromancer master falls. In the chest behind it: 246 gold, Bone Meal.") === "Mistrz nekromancji pada. W skrzyni za nim: 246 złota, Mączka kostna.", "dungeon boss (lower-case name) in Polish: " + pl("The necromancer master falls. In the chest behind it: 246 gold, Bone Meal."));
+ok(pl("Found so far: 542 gold, Bone Meal, Torn map piece 2/4 (ash).") === "Znalezione do tej pory: 542 złota, Mączka kostna, Podarty kawałek mapy 2/4 (popiół).", "dungeon finds list in Polish: " + pl("Found so far: 542 gold, Bone Meal, Torn map piece 2/4 (ash)."));
+ok(pl("1000 charge · 0.5 wt") === "ładunek 1000 · 0.5 wagi", "shop row weight and soul gem charge in Polish: " + pl("1000 charge · 0.5 wt"));
+// [qa-party] English family names left in Polish ("Grimolf Secret-Fire", "Hallgeir Ash-Hilt"): every "First Family-Name" in the game's
+// files reads Polish on a Polish screen (titles, skills and words that aren't names are skipped)
+{ const NOTNAME = /^(The|An|A|Fortify|New|Uses|Mountain|Riekling|Taca|Hand|Halvard Nigdy|Kapitan Nigdy|Zegarek Nigdy)\b/;
+  const seen = new Set(), left = [];
+  for (const f of fs.readdirSync(W)) if (f.endsWith(".js") && !/^(i18n|worldnames|patchnotes)/.test(f))
+    for (const m of fs.readFileSync(W + f, "utf8").matchAll(/\b[A-Z][a-z]+ [A-Z][a-z]+-[A-Z][a-z]+\b/g)) if (!NOTNAME.test(m[0]) && !seen.has(m[0])) {
+      seen.add(m[0]); const p = pl(m[0]); if (p.includes(m[0].split(" ")[1])) left.push(m[0] + " → " + p); }
+  ok(!left.length, "English family names in Polish: " + left.slice(0, 8).join(", "));
+  ok(pl("Grimolf Secret-Fire") === "Grimolf Tajemny Ogień" && pl("Skulvar Sable-Hilt") === "Hallgeir Popielna Rękojeść", "court wizard and stablemaster in Polish: " + pl("Farengar Secret-Fire") + ", " + pl("Skulvar Sable-Hilt")); }
 console.log(fails ? `FAILED ${fails} of ${n}` : `qatext ok (${n} checks)`);
 process.exit(fails ? 1 : 0);

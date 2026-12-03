@@ -10,11 +10,39 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
-    { id: "b475-firstuse", build: 475, date: "4 Dec 2026", title: "No more freezes the first time", items: [
+    { id: "b479-firstuse", build: 479, date: "4 Dec 2026", title: "No more freezes the first time", items: [
       "Your painted hero on the map no longer freezes the screen the first time it shows up. The phone gets the body parts ready in the background, then your hero steps in.",
       "The first time you open Magic with lots of spells, the menu shows up straight away. The icons further down are drawn a moment later.",
       "Starting the game is lighter: herb patches are found only around you, not across the whole map, and the world chat fills in when the phone has a free moment.",
       "Nothing looks different: same pictures, same sizes, same sharpness.",
+    ] },
+    { id: "b478-qaparty", build: 478, date: "4 Dec 2026", title: "Party play fixes", items: [
+      "Party fights: if someone's phone drops out right after their turn comes up, the fight no longer waits for them forever. After a short while they just guard and the fight goes on (the leader can still tap Skip sooner).",
+      "Party dungeons: if the leader walks out and the rest of you carry on, what you find after that stays with whoever found it. Before, it went into a loot pile that was already shared out and was lost.",
+      "Hunting bounties: handing one in right after taking it no longer leaves the Quest added card on screen.",
+      "Polish: family names that were still in English (Grimolf Secret-Fire, Hallgeir Ash-Hilt and about 40 more) now read in Polish.",
+    ] },
+    { id: "b477-fightread", build: 477, date: "4 Dec 2026", title: "Fights and the map easier to read on phones", items: [
+      "On phones the fight screen's small print is bigger: move names under the buttons, life numbers, names on the party cards, what the foe does next, the turn order, the round and the fight log.",
+      "Move names can take two lines now, and long Polish words break neatly instead of being cut off.",
+      "Small fight buttons are thumb-sized: the Magic and Items filters and stars, the \"+2 more\" button on the foe's card and the close buttons of the log and the turn order.",
+      "World map: the round buttons (zoom, centre, map key, hunt, sneak) are bigger. On the road, when the map is short, they line up in two columns instead of running off the bottom.",
+      "The message history and bug report buttons are bigger too, and messages on the map stop before the map's buttons.",
+    ] },
+    { id: "b476-qa5", build: 476, date: "4 Dec 2026", title: "Playtest fixes: dungeons, cabins, careers and Polish", items: [
+      "Dungeons: once you opened the shortcut gate, a dark layer covered the whole screen and nothing could be tapped. Fixed.",
+      "Dungeons: coming back through your shortcut no longer says the place has changed (it's the same map you left).",
+      "Cabins: help your party sends while the cabin is still being built now shows on the building site, where you can take it in.",
+      "Cabins: the roof card no longer shows the logs you just chopped as if building gave them to you.",
+      "Hunter, bard and merchant ranks earned from bounties, skinning or legendary beasts now get their own New rank card. The Market Sense perk no longer makes cheap crates sell for a coin less.",
+      "Polish: foe names in fight logs and on the knocked-down screen, the lever and rune puzzles, lesson names, the Thane greeting, dungeon bosses and finds, forts in every case form, shop weights and soul gem charge.",
+    ] },
+    { id: "b475-story", build: 475, date: "4 Dec 2026", title: "The new story: clearer steps", items: [
+      "Every step of the new story's quests now says what to do and where, and points at a place on the map (Go to, Show on map, Show the way).",
+      "Steps you can do anywhere show how far along you are in the Journal, like \"3 of 5 remembered\".",
+      "Side quests that move on by themselves after a while now say so, with the minutes left, so you can go and do something else.",
+      "Two new story moments: help the refugees settle in by doing a job in one of the town's districts, and one last night in a bed of your own before the end.",
+      "People in the story now remember what you chose earlier and bring it up when you see them again.",
     ] },
     { id: "b474-scrfix", build: 474, date: "4 Dec 2026", title: "Small fixes: search and the Back button", items: [
       "Search: picking a setting (like Text size) opens Settings at that row again, instead of the menu.",
@@ -3022,11 +3050,12 @@ const PATCHNOTES = (() => {
   ];
   // Coming next: refresh this list whenever you add a patch note that ships one of its lines (or every few builds).
   // NEXT_AT is the build it was last written for; tests/test_comingnext.js fails once it is 4+ builds behind the newest note.
-  const NEXT_AT = 436;
+  const NEXT_AT = 475;
   const NEXT = [
     "Our own campaign: a long new story with new regions, companions and enemies. It's a surprise, so no details yet",
-    "Hand-painted pictures replacing the simple placeholder ones",
-    "More bug fixes and polish for the new campaign, from your reports and our own playthroughs",
+    "More hand-painted pictures: gates, regions and icons",
+    "Menus that are easier to read and find things in on a phone",
+    "Fairer numbers for the new careers, homes and dungeons, and more fixes from playing them",
   ];
   /* release: hidden new-campaign entries show (at the top) only once the campaign is on; "Coming next" drops the surprise line */
   try {

@@ -179,6 +179,14 @@ const T0 = 1.8e9;
   const notParty = fresh(); notParty.id = "x9"; [notParty.x, notParty.y] = [owner.x, owner.y]; notParty.location = null; ok(M.sleepOver(notParty, "own1", "w").err, "strangers can't");
   M.mount({ party: () => null, homes: () => [], gifts: () => [] });
 }
+// ---- 8b. [qa5] help for a cabin still being built shows on the building site, where the owner can take it in
+{ const own = fresh(); own.id = "own2"; own.name = "Remi"; wildSpot(own); const cl = M.claim(own, T0); ok(!cl.err, "claim for 8b: " + (cl.err || ""));
+  M.home(own, "w").shared = true;
+  M.mount({ party: () => ({ leader: "own2", members: [{ id: "own2" }, { id: "m2" }] }), homes: () => [], gifts: () => [{ id: "gx", to: "own2", fromName: "Kacper", gold: 100, hmo: { key: "w" } }] });
+  const wh = M.wildHTML(own, (x) => x);
+  ok(/data-act="giftopen"/.test(wh) && /Shared with your party|Stop sharing/.test(wh), "before the roof: the building site shows the share switch and the help waiting");
+  M.mount({ party: () => null, homes: () => [], gifts: () => [] });
+}
 
 // ---- 9. Journal tasks
 { const s = wildSpot(fresh()); M.claim(s, T0);

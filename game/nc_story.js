@@ -13,6 +13,7 @@
        obj: { talk: place, label, dlg: "talk id", done: "flag" }       // a talk (dialogue2.js); the stage ends when the flag is set
           | { talk: place, label, fight: foe, allies: [[name, dmg]], win } // a fight (turn-based, as other quests)
           | { go: place } | { clear: place, ever? } | { flag: "flag" } | { test: (S) => bool },
+            (flag/test stages may add at: place (map target) and prog: (S) => {en,pl} (progress shown in the Journal))
        night?: true,                                                     // talk/fight only after dark
        scene?: "scene id",                                               // plays when this stage begins
        reward: { gold, items: [ids], flags: [flags], start: "quest id", run: (S) => text }
@@ -103,6 +104,11 @@ const NCQ = (() => {
     if (o.dlg) { out.dlg = o.dlg; const done = o.done || `${o.dlg}:done`; out.test = (S) => flag(S, done) || flag(S, `${id}:${i}`); }
     if (o.flag) out.test = (S) => flag(S, o.flag) || flag(S, `${id}:${i}`);
     if (typeof o.test === "function") out.test = o.test;
+    /* [story polish] a stage that completes by itself (test/flag) can still point somewhere: `at` is its map target (the
+       Journal's Go / Show on map, the compass, "Show the way"); `prog` (S) => {en,pl} | text is shown after the objective,
+       e.g. "2 of 5 remembered", so the player always sees how far along they are */
+    if (o.at) out.at = o.at;
+    if (typeof o.prog === "function") out.prog = (S) => { try { const x = o.prog(S); return x == null ? "" : typeof x === "string" ? x : (typeof I18N !== "undefined" && I18N.lang && I18N.lang() === "pl" ? (I18N.fin ? I18N.fin(x.pl ?? x.en) : x.pl ?? x.en) : x.en); } catch (e) { return ""; } };
     if (st.night || o.night) out.need = (S) => (typeof G !== "undefined" && G.isNight && !G.isNight(G.now()) ? (typeof I18N !== "undefined" && I18N.lang && I18N.lang() === "pl" ? "Wróć po zmroku." : "Come back after dark.") : null);
     return out;
   }

@@ -70,7 +70,7 @@
         obj: { talk: "Shor's Stone", label: t("Clear the mine mouth", "Oczyść wejście do kopalni"), fight: F(t("Rot-Swarm in the Web", "Rój zgnilizny w sieci"), 190, 14, ["demon", "beast"], { hollow: "rot_swarm" }),
           win: t("The swarm burns off the web like dew. Behind you, the spider-mother starts down the road with her children in a long silent line.", "Rój spala się z sieci jak rosa. Za tobą pajęcza matka rusza drogą z dziećmi w długim, cichym szeregu.") },
         reward: { gold: 160, run: (S) => { try { if (typeof NCREG !== "undefined" && NCREG.unlock) NCREG.unlock(S, "lifts"); } catch (e) { /* later */ } return pl() ? "Windy pod Markartem i Alftandem są otwarte." : "The lifts under Markarth and Alftand are open."; } } },
-      { title: t("Something Left on the Anvil", "Coś na kowadle"), text: t("Filnjar has something for you.", "Filnjar ma coś dla ciebie."),
+      { title: t("Something Left on the Anvil", "Coś na kowadle"), text: t("Filnjar has something for you at his forge in Shor's Stone.", "Filnjar ma coś dla ciebie w swojej kuźni w Skale Shora."),
         obj: { talk: "Shor's Stone", label: t("Talk to Filnjar", "Porozmawiaj z Filnjarem"), dlg: "nc_sqsp_2", done: "nc_sqsp_end" }, reward: { gold: 120, items: ["nc_silk_map", "tk_nc_spider_thread"] } },
     ],
   });
