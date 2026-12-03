@@ -31,7 +31,7 @@ async def main():
             await pg.click(".press"); await pg.click(".mi[data-t=new]"); await pg.fill("#nm", "Rumo"); await pg.click("#begin"); await pg.wait_for_timeout(1000)
             await close_modals(pg)
             await pg.evaluate("""(st)=>{ const S=window.__dbg.save(); S.location="Whiterun"; [S.x,S.y]=WORLD.places.Whiterun; S.trip=null; S.gold=3000; S.level=20; S.hpBonus=3000; G.setHealth(S,G.maxHealth(S));
-                S.dragons=1; S.cleared={"Bleak Falls Barrow":G.now()}; S.thaneWhiterun=true; S.homes={Whiterun:{}};
+                S.dragons=1; S.sideAsked=true; S.cleared={"Bleak Falls Barrow":G.now()}; S.thaneWhiterun=true; S.homes={Whiterun:{}};
                 for (let i=0;i<6;i++) QUESTS.check(S); window.__ui.save&&window.__ui.save(); }""", style)
             await pg.wait_for_timeout(3200); await close_modals(pg)
             await pg.evaluate(SET_HOUR, 21)
@@ -51,6 +51,8 @@ async def main():
             await pg.screenshot(path=f"{OUT}{style}_rumour.png")
             await close_modals(pg)
             # a closed shop at night: knock
+            await close_modals(pg); await pg.evaluate("document.querySelector('[data-act=areahub]')?.click()"); await pg.wait_for_timeout(300)   # out of the inn: a place opens on its own screen now
+            await pg.evaluate("(()=>{ const b=document.querySelector('[data-act=shop][data-id=general]'); for (let d=b&&b.closest('details'); d; d=d.parentElement&&d.parentElement.closest('details')) d.open=true; })()")   # shut shops fold under Closed (areaui.js)
             await tap(pg, "[data-act=shop][data-id=general]"); await pg.wait_for_timeout(300)
             dis = await pg.evaluate("[...document.querySelectorAll('[data-act=buy]')].every(b=>b.disabled)")
             res.append((f"{style} shop closed at night", dis))

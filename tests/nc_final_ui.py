@@ -13,7 +13,7 @@ Screenshots go to SHOTS (default /tmp/ncfinal), never into the repo."""
 import asyncio, os, sys
 from playwright.async_api import async_playwright
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from roadfight import open_fight
+from roadfight import open_fight, wait_my_turn
 
 PORT = sys.argv[1] if len(sys.argv) > 1 else "8890"
 OUT = os.environ.get("SHOTS", "/tmp/ncfinal"); os.makedirs(OUT, exist_ok=True)
@@ -260,7 +260,7 @@ async def story(b, lang):
       G.startTrip(S,'Riverwood',WORLD.places.Riverwood.slice(0,2)); const d=ENC.byId.banditToll; S.trip.status='event'; S.trip.event={id:d.id,title:d.title,enc:true,...d.make(S,ENC.ctx(S))}; window.__dbg.openEvent(); }""")
     ok(up, f"[{tag}] a road fight opens after the story")
     if up:
-        await pg.wait_for_timeout(600)
+        await wait_my_turn(pg, 30000); await pg.wait_for_timeout(600)   # the bar only shows on your turn (bandits may go first)
         has = await pg.evaluate("[...document.querySelectorAll('#tbf [data-tba]')].some(b=>/ember:/.test(b.dataset.tba))")
         ok(has, f"[{tag}] Ember powers are on the fight bar")
         await pg.screenshot(path=f"{OUT}/{tag}_ember_fight.png")

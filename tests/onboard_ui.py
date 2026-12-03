@@ -115,10 +115,13 @@ async def run(b, vw, vh, style, fails):
     # the card drops an idea for a place another row already sends you to (mappanel.js), so the dungeon may come as the quest's Go
     dgo = await pg.evaluate("[...document.querySelectorAll('.nextcard [data-act=go][data-place]')].map(b=>b.dataset.place).filter(n=>DUNGEONS.enterable(n))")
     check((any("dungeon" in x.lower() for x in nx3) or dgo) and not any("road fights" in x.lower() for x in nx3), f"level 3 with gold: expected a dungeon to go to, got {nx3} / {dgo}")
-    cand = await pg.evaluate("ONBOARD.candidates(__dbg.save(), {}).map(c=>c.id)"); check("horse" in cand and "dungeon" in cand, f"no horse/dungeon among the ideas: {cand}")
+    cand = await pg.evaluate("ONBOARD.candidates(__dbg.save(), {}).map(c=>c.id)"); check("dungeon" in cand, f"no dungeon among the ideas: {cand}")
+    # horses open at level 6 (unlocks.js): the idea comes once they do
+    cand6 = await pg.evaluate("(()=>{const S=__dbg.save(); const l0=S.level; S.level=Math.max(l0, UNLOCKS.TABLE?UNLOCKS.TABLE.find(f=>f.id==='horses').level:6); const c=ONBOARD.candidates(S, {}).map(c=>c.id); S.level=l0; return c;})()")
+    check("horse" in cand6, f"no horse among the ideas once horses open: {cand6}")
     await pg.evaluate("document.querySelector('.nextcard')?.scrollIntoView({block:'start'})"); await shot("ideas_lvl3")
     # 9. first dungeon
-    dn = await pg.evaluate("(()=>{const S=__dbg.save(); const n=Object.keys(WORLD.places).filter(x=>DUNGEONS.enterable(x)).sort((a,b)=>G.pxDist([S.x,S.y],WORLD.places[a])-G.pxDist([S.x,S.y],WORLD.places[b]))[0]; S.location=n; [S.x,S.y]=WORLD.places[n]; if(!S.discovered.includes(n)) S.discovered.push(n); return n;})()")
+    dn = await pg.evaluate("(()=>{const S=__dbg.save(); const n=Object.keys(WORLD.places).filter(x=>DUNGEONS.enterable(x)&&(typeof UNLOCKS==='undefined'||UNLOCKS.dungeon(S,x).ok)).sort((a,b)=>G.pxDist([S.x,S.y],WORLD.places[a])-G.pxDist([S.x,S.y],WORLD.places[b]))[0]; S.location=n; [S.x,S.y]=WORLD.places[n]; if(!S.discovered.includes(n)) S.discovered.push(n); return n;})()")
     await tab("world")
     if await pg.query_selector("#side [data-act=enter]"):
         await pg.click("#side [data-act=enter]"); await pg.wait_for_timeout(1800)

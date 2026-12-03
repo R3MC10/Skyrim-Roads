@@ -201,5 +201,5 @@ okS(/w\.crowd/.test(src("sound.js")) && /w\.tavern/.test(src("sound.js")), "soun
 const html = src("index.html");
 for (const f of ["daylight.js", "towndistricts.js", "i18n_worldmod.js"]) okS(html.includes(`<script src="${f}"></script>`), f + " is loaded");
 okS(html.indexOf('src="lightfx.js"') < html.indexOf('src="daylight.js"') && html.indexOf('src="npctasks.js"') < html.indexOf('src="towndistricts.js"') && html.indexOf('src="towndistricts.js"') < html.indexOf('src="ui.js"'), "load order");
-okS(/b460-worldmod/.test(src("patchnotes.js")) && /b460-worldmod/.test(src("i18n_patchnotes_pl.js")), "patch note EN + PL");
+okS(/b464-worldmod/.test(src("patchnotes.js")) && /b464-worldmod/.test(src("i18n_patchnotes_pl.js")), "patch note EN + PL");
 console.log("test_world_mod: hooks ok");
