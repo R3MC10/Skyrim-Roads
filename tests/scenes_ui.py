@@ -29,8 +29,14 @@ async def hero(pg, url):
     await pg.evaluate("""()=>{const S=window.__dbg.save(); if (typeof INTRO!=='undefined' && INTRO.skip) try{INTRO.skip(S)}catch(e){}
       if (S.intro) S.intro.done=true; document.querySelectorAll('#intro,.intro,#modal,.toast,.pbanner,#banner,#ixreveal').forEach(e=>e.remove());}""")
 
-async def shot_kind(pg):
-    return await pg.evaluate("document.querySelector('#scene')?.dataset.kind || ''")
+async def shot_kind(pg, want=None, ms=8000):
+    """the shot on screen; with want: wait (up to ms) until that shot is up, a busy machine draws slowly"""
+    k = ""
+    for _ in range(max(1, ms // 200) if want else 1):
+        k = await pg.evaluate("document.querySelector('#scene')?.dataset.kind || ''")
+        if not want or k == want: break
+        await pg.wait_for_timeout(200)
+    return k
 
 async def run(b, tag, vp, lang, errs):
     ctx = await b.new_context(viewport=vp, device_scale_factor=2 if tag == "phone" else 1, locale="pl-PL" if lang == "pl" else "en-US")
@@ -39,7 +45,7 @@ async def run(b, tag, vp, lang, errs):
     await hero(pg, f"http://localhost:{PORT}/index.html?net=bc&notut&nc2=1&p=sc{tag}{lang}")
     ok(await pg.evaluate("CAMPAIGN2.on(window.__dbg.save())"), f"[{tag}{lang}] switch on via ?nc2=1")
     await pg.evaluate("SCENES.demo()"); await pg.wait_for_timeout(1900)
-    ok(await shot_kind(pg) == "still", f"[{tag}{lang}] shot 1 is a painted still")
+    ok(await shot_kind(pg, "still") == "still", f"[{tag}{lang}] shot 1 is a painted still")
     cap = await pg.evaluate("document.querySelector('#scene .sc-cap')?.innerText || ''")
     ok(len(cap) > 3, f"[{tag}{lang}] captions come word by word: {cap[:40]!r}")
     if lang == "pl": ok("zimy" in cap or "Tej" in cap, f"[{tag}{lang}] Polish caption")
@@ -50,16 +56,16 @@ async def run(b, tag, vp, lang, errs):
     ok(sk[1] >= 44, f"[{tag}{lang}] Skip is thumb-sized {sk}")
     await pg.screenshot(path=f"{SHOTS}scene_still_{tag}{lang}.png")
     await pg.mouse.click(vp["width"] // 2, vp["height"] // 2); await pg.wait_for_timeout(2200)
-    ok(await shot_kind(pg) == "rig", f"[{tag}{lang}] tap → rig puppet shot")
+    ok(await shot_kind(pg, "rig") == "rig", f"[{tag}{lang}] tap → rig puppet shot")
     lit = await pg.evaluate("""(()=>{const c=document.querySelector('#scene .sc-rig'); if(!c||!c.width) return 0;
       const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data; let n=0; for(let i=3;i<d.length;i+=16) if(d[i]>0) n++; return n;})()""")
     ok(lit > 50, f"[{tag}{lang}] puppets drawn on the rig layer ({lit} px)")
     await pg.screenshot(path=f"{SHOTS}scene_rig_{tag}{lang}.png")
     await pg.mouse.click(vp["width"] // 2, vp["height"] // 2); await pg.wait_for_timeout(1500)
-    ok(await shot_kind(pg) == "talk", f"[{tag}{lang}] tap → talk close-up")
+    ok(await shot_kind(pg, "talk") == "talk", f"[{tag}{lang}] tap → talk close-up")
     await pg.screenshot(path=f"{SHOTS}scene_talk_{tag}{lang}.png")
     await pg.mouse.click(vp["width"] // 2, vp["height"] // 2); await pg.wait_for_timeout(600)
-    ok(await shot_kind(pg) == "map", f"[{tag}{lang}] tap → map cinematic")
+    ok(await shot_kind(pg, "map") == "map", f"[{tag}{lang}] tap → map cinematic")
     t1 = await pg.evaluate("document.querySelector('#scene .sc-world').style.transform")
     await pg.wait_for_timeout(2600)
     t2 = await pg.evaluate("document.querySelector('#scene .sc-world').style.transform")
@@ -70,7 +76,7 @@ async def run(b, tag, vp, lang, errs):
     ok(fx > 20, f"[{tag}{lang}] patches spread on the map ({fx})")
     await pg.screenshot(path=f"{SHOTS}scene_map_{tag}{lang}.png")
     await pg.mouse.click(vp["width"] // 2, vp["height"] // 2); await pg.wait_for_timeout(1600)
-    ok(await shot_kind(pg) == "card", f"[{tag}{lang}] tap → title card")
+    ok(await shot_kind(pg, "card") == "card", f"[{tag}{lang}] tap → title card")
     await pg.screenshot(path=f"{SHOTS}scene_card_{tag}{lang}.png")
     await pg.click("#scene .sc-skip"); await pg.wait_for_timeout(800)
     ok(await pg.evaluate("!document.querySelector('#scene') && !SCENES.playing"), f"[{tag}{lang}] Skip ends it")

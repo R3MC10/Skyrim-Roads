@@ -50,7 +50,8 @@ async def main():
         # tap to skip
         pg = await page("taskip", q="?net=bc&intro=1"); await pg.evaluate("localStorage.setItem('rotn_introdone','1')")
         await pg.click(".press"); await pg.click(".mi[data-t=new]"); await pg.fill("#nm", "Skip"); await skip_escape(pg); await pg.click("#begin"); await pg.wait_for_timeout(400)
-        await pg.click(".intro"); await pg.wait_for_timeout(400)
+        await pg.wait_for_selector(".intro", timeout=6000)
+        await pg.evaluate("document.querySelector('.intro')?.click()"); await pg.wait_for_timeout(400)   # a click right away: on a busy machine a mouse click can land after the intro's own 6 s end
         print("skipped:", await pg.evaluate("!document.querySelector('.intro')"))
         await pg.context.close()
         # 4) automation without ?intro: no intro
