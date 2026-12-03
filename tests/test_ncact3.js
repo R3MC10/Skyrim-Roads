@@ -70,7 +70,7 @@ for (const id of A3) {
   });
 }
 OK(NCQ.DEFS.nc_act3.stages.length === 15, "Act III has 15 stages");
-OK(NCQ.DEFS.nc_act2.stages[14].reward.start === "nc_act3", "Act II's last stage starts Act III");
+OK(NCQ.DEFS.nc_act2.stages[16].reward.start === "nc_act3", "Act II's last stage starts Act III");
 for (const [tid, tk] of Object.entries(DIALOGUE2.TALKS)) {
   if (!/^nc(3_|_sq(sp|lk|bp)_|_torvar|_veyla)/.test(tid)) continue;
   for (const [nid, nd] of Object.entries(tk.nodes)) {
@@ -103,7 +103,7 @@ for (const cid of ["nc_torvar", "nc_veyla"]) {
 // 2. from the end of Act II: Act III, the midpoint, every stage, rewards, companions
 {
   const s = hero("main"); s.level = 19; QUESTS.check(s);
-  s.quests.nc_act1 = { stage: 14, done: true, t: G.now() }; s.quests.nc_act2 = { stage: 15, done: true, t: G.now() };
+  s.quests.nc_act1 = { stage: 14, done: true, t: G.now() }; s.quests.nc_act2 = { stage: 17, done: true, t: G.now() };
   s.nc2f = { ...(s.nc2f || {}), nc_act1_done: 1, nc_act2_done: 1, nc2_vigil_named: 1, nc2_torvar_ring: 1 };
   NCQ.start(s, "nc_act3"); OK(s.quests.nc_act3 && s.quests.nc_act3.stage === 0, "Act III started");
   OK(s.nc2.scn && s.nc2.scn.includes("nc3_open"), "opening scene queued");

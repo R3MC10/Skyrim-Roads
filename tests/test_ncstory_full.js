@@ -10,6 +10,7 @@ c.NC2_FORCE = true;   // the Deepvault only joins the world when the campaign is
 vm.createContext(c);
 for (const f of fs.readFileSync(W + "index.html", "utf8").match(/<script src="[^"]+"/g).map((m) => m.slice(13, -1)))
   if (fs.existsSync(W + f) && !/^(store|ui)\.js$/.test(f)) { try { vm.runInContext(fs.readFileSync(W + f, "utf8").replace(/^const (\w+) =/gm, "var $1 ="), c, { filename: f }); } catch (e) { if (/^nc_/.test(f)) throw e; } }
+vm.runInContext(fs.readFileSync(path.join(__dirname, "nc_story2_walk.js"), "utf8"), c);
 vm.runInContext(`
 NC2_FORCE = undefined; CAMPAIGN2.set(true);
 let n = 0; const OK = (x, m) => { if (!x) throw new Error("FAIL " + m); n++; };
@@ -46,6 +47,8 @@ function extraStage(s, id) {
     if (o.type === "visit") { at(s, o.to); TDIST.sync(s); at(s, "Whiterun"); }
     const h = TDIST.handIn(s, tid); OK(h.ok, "district job handed in: " + (h.err || "")); QUESTS.check(s); return true;
   }
+  if (d.title.en === "The Troll Trail") { const b = v.stage; ncTrailStage(s); OK(s.quests[id].stage > b, "the troll trail moves Act II on"); return true; }
+  if (d.title.en === "Held Until Payment") { const b = v.stage; ncHeldStage(s); OK(s.quests[id].stage > b, "Orotheim moves Act IV on"); return true; }
   if (d.title.en === "The Night Before") {
     at(s, "Whiterun"); s.gold += 50; const b = v.stage, r = TOWNS.rentRoom(s); QUESTS.check(s); OK(s.quests[id].done || s.quests[id].stage > b, "a night at the inn moves on: " + r); return true;
   }
