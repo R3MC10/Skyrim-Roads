@@ -15,6 +15,8 @@
       "Możesz nosić jeden amulet i dwa pierścienie. Liczy się ich magia: zwykłe zaklnij przy magicznym zaklinaczu.",
     // the town page (fishhunt.js puts the hunting grounds into the Area tab)
     "Hunting grounds": "Tereny łowieckie", " Hunting grounds": " Tereny łowieckie",
+    // the Area tab out in the wilds (standing still, maybe at your own cabin): it said "You're out on the road."
+    "You're out in the wilds.": "Jesteś w dziczy.",
   };
   const P = [
     ["Wearing {item} ({n} armor).", "Masz na sobie: {item} ({n} pancerza)."],
