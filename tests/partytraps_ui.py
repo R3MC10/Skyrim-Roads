@@ -1,13 +1,13 @@
 """Party traps on three phones (BroadcastChannel test net): in a party dungeon run the leader taps "Look for the trigger"
-and EVERY hero gets the trap game. Alfa (leader) finds the plate, Beta runs out of time, Ceta closes the app (counts as
-caught after the time limit). Everyone sees the results card; Beta takes the hit. Then the leader picks a chest lock
+and EVERY hero gets the trap game. Alfa (leader) finds the plate, Beta runs out of time, Ceta puts the phone down without tapping (caught
+after the time limit; closing the app would end the whole run since dundropout.js, b316). Everyone sees the results card; Beta takes the hit. Then the leader picks a chest lock
 and Beta watches it live with Alfa's named cursor on screen. Both art styles.
-Screenshots go to tests/out_partytraps/. Usage: py partytraps_ui.py PORT   (serve: node tests/serve.js PORT)"""
+Screenshots go to outdir (default out_partytraps in the temp folder). Usage: py partytraps_ui.py PORT [outdir]   (serve: node tests/serve.js PORT)"""
 import asyncio, sys, os, time
 RUN = str(int(time.time()) % 100000)
 from playwright.async_api import async_playwright
 PORT = sys.argv[1] if len(sys.argv) > 1 else "8874"
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out_partytraps") + os.sep
+OUT = (sys.argv[2] if len(sys.argv) > 2 else os.path.join(__import__("tempfile").gettempdir(), "out_partytraps")) + os.sep   # never into the repo
 fails = []
 def ok(c, m):
     print(("ok   " if c else "FAIL ") + m)
@@ -80,8 +80,7 @@ async def main():
             seeds = [await pg.evaluate("() => DGAMES.live?.st.seed ?? null") for pg in (A, B, C)]
             ok(seeds[0] is not None and seeds[0] == seeds[1] == seeds[2], f"[{style}] same trap (seed) for everyone {seeds}")
             await B.screenshot(path=f"{OUT}{style}_member_plays_trap.png")
-            # Ceta puts the phone away for good
-            await C.close()
+            # Ceta puts the phone down without tapping (closing the app ends the run for everyone: dundropout.js)
             # Alfa finds the plate; Beta runs out of time
             await A.evaluate("() => { const st = DGAMES.live.st, cv = document.querySelector('#dgc'), r = cv.getBoundingClientRect(); const i = st.plate, x = 20 + (i % 5) * 54 + 26, y = 22 + Math.floor(i / 5) * 42 + 20; cv.dispatchEvent(new PointerEvent('pointerdown', { clientX: r.left + x * r.width / 300, clientY: r.top + y * r.height / 200, bubbles: true, pointerId: 1 })); }")
             await B.evaluate("() => { const st = DGAMES.live?.st; if (st) st.tick = DGAMES.LIMIT[st.kind] * DGAMES.HZ - 2; }")
@@ -89,6 +88,8 @@ async def main():
             wt = await A.query_selector("#ptwait")
             ok(wt is not None, f"[{style}] Alfa waits for the rest (Ceta still out)")
             if wt: await A.screenshot(path=f"{OUT}{style}_leader_waiting.png")
+            await C.evaluate("() => { const st = DGAMES.live?.st; if (st) st.tick = DGAMES.LIMIT[st.kind] * DGAMES.HZ - 2; }")
+            await A.wait_for_timeout(1500)
             # the time limit runs out → results everywhere
             got = {}
             for _ in range(40):
@@ -97,7 +98,7 @@ async def main():
                 if got["a"] and got["b"]: break
             ok(got.get("a") and got.get("b"), f"[{style}] results card on both phones")
             ra = got.get("a", "")
-            ok("Got through" in ra and "Caught" in ra and "ran out of time" in ra, f"[{style}] card: {ra[:160]!r}")
+            ok("Got through" in ra and ra.count("Caught") >= 2, f"[{style}] card: {ra[:160]!r}")
             await A.screenshot(path=f"{OUT}{style}_trap_results_leader.png")
             await B.screenshot(path=f"{OUT}{style}_trap_results_member.png")
             ok("It caught you" in got.get("b", ""), f"[{style}] Beta is told it caught them")
