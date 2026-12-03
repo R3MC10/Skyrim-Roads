@@ -10,6 +10,17 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
+    { id: "b456-qaplay2", build: 456, date: "4 Dec 2026", title: "First hours smoother, round two", items: [
+      "Krev, the first bandit chief, takes a few more hits to put down: a real fight for a fresh hero, still one you can win.",
+      "Lockpicking: let go of the lock for a moment and the pick eases off. Before, the bend stayed for good, so a new try snapped it almost at once.",
+      "Shops and stables open at 06:00, when the night ends, instead of staying shut two more hours of daylight. Knocking at night lasts till then.",
+      "After the escape, the \"New: The Area tab · Magic · Friends and party\" card waits a few seconds so you can look at the map first, instead of landing right on top of it.",
+      "On small phones the goal card's button (\"Go to Kornhald\") is on screen under the map without scrolling.",
+      "The round message-history button and the bug report button no longer sit on titles, hints or your level badge when you scroll.",
+      "The fight result button just says \"Continue\" when you're not on a road (it said \"Continue to the road\" in the cells under Helgen).",
+      "In Polish, the turn order shows foes' Polish names (Krev Obdzieracz).",
+      "The \"Talk to Brenna\" chip no longer floats over fights and windows, where tapping it opened a talk in the middle of a fight.",
+    ] },
     { id: "b455-huntmod", build: 455, date: "4 Dec 2026", title: "Hunting: tracks, skinning, pelts and trophies", items: [
       "Tracks: out in the wilds, fresh tracks turn up near you and show on your map as prints. The Area tab says what made them and where they lead: tap Follow and walk the trail to the animal. Deer and other game can be stalked and shot, wolves, bears and sabre cats fight. No tracks yet? Tap Look.",
       "Now and then the tracks are pale: a white wolf or a white stag, mostly in the cold north. Their white pelt is worth a lot.",

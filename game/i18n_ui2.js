@@ -315,7 +315,7 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     ["See {name}'s shop in the Market stalls", "Zobacz sklep: {name} na Straganach"], ["Sells best in {place} right now (about {g} gold each).", "Teraz najlepiej sprzedaje się w: {place} (około {g} złota za sztukę)."],
     ["Shared world · {n} other travellers", "Wspólny świat · {n} {n:pl:inny podróżny|innych podróżnych|innych podróżnych}"],
     ["The world · {n} other player online", "Świat · {n} inny gracz online"], ["The world · {n} other players online", "Świat · {n} {n:pl:inny gracz|innych graczy|innych graczy} online"],
-    ["Shops are closed for the night.", "Sklepy są zamknięte na noc."], ["They open at 08:00 ({t}).", "Otwierają się o 08:00 ({t})."],
+    ["Shops are closed for the night.", "Sklepy są zamknięte na noc."], ["They open at 06:00 ({t}).", "Otwierają się o 06:00 ({t})."],
     ["Smithing improves {p}% faster here", "Kowalstwo rośnie tu o {p}% szybciej"], ["The {what} is already built.", "{what} już jest zbudowane."],
     ["The {foe} is already dead.", "{foe} już nie żyje."], ["Back on the road.", "Z powrotem na drogę."],
     ["The barber trims, braids and paints.", "Fryzjer przycina, zaplata i maluje."], ["You look like a new person ({g} gold).", "Wyglądasz jak nowa osoba ({g} złota)."],

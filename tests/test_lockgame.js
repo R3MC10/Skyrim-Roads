@@ -67,6 +67,14 @@ ok(s1.w > s0.w * 1.25 && s1.smax > s0.smax * 1.45, "Steady Pick: wider spot and 
 { const a = G.newSave("A", "A", "nord"), b = G.newSave("B", "B", "nord"); a.skills.Lockpicking.lvl = 15; b.skills.Lockpicking.lvl = 80;
   const wa = L.optsFor(a, { chance: G.lockChance(a, 2), picks: 3 }).w, wb = L.optsFor(b, { chance: G.lockChance(b, 2), picks: 3 }).w;
   ok(wb > wa, "Lockpicking 80 has a wider spot than 15 (" + wa.toFixed(2) + " vs " + wb.toFixed(2) + ")"); }
+// 10b. a rested pick eases off (it used to keep its bend for good, so the next push snapped it at once)
+{ const st = L.make(7, { w: 3, picks: 3 }); st.spot = 170; L.input(st, [0, "a", 20]); L.input(st, [0, "d"]);
+  for (let i = 0; i < 10; i++) L.step(st);
+  const bent = st.strain; ok(bent > 0 && st.broken === 0, "forcing bends the pick (" + bent.toFixed(2) + ")");
+  L.input(st, [st.tick, "u"]); for (let i = 0; i < HZ; i++) L.step(st);
+  ok(st.strain < bent * 0.6, "a second at rest takes some of the bend out (" + st.strain.toFixed(2) + ")");
+  for (let i = 0; i < HZ * 3; i++) L.step(st);
+  ok(st.strain === 0, "a few seconds at rest: a straight pick again"); }
 // 11. an average player on the real rules (same habits as immerse.js's sim) opens about as often as the old roll
 function bot(seed, opt) {
   const st = L.make(seed, opt), r = L.rng(seed ^ 0x5bd1e995);

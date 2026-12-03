@@ -7,6 +7,16 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b456-qaplay2": ["Płynniejsze pierwsze godziny, runda druga",
+      "Krev, pierwszy herszt bandytów, wytrzymuje kilka ciosów więcej: prawdziwa walka dla świeżego bohatera, ale wciąż do wygrania.",
+      "Otwieranie zamków: puść zamek na chwilę, a wytrych się prostuje. Wcześniej wygięcie zostawało na stałe, więc kolejna próba łamała go niemal od razu.",
+      "Sklepy i stajnie otwierają się o 06:00, gdy kończy się noc, a nie dwie godziny później, za dnia. Pukanie nocą działa do tej pory.",
+      "Po ucieczce karta „Nowe: zakładka Okolica · Magia · Znajomi i drużyna” czeka kilka sekund, żebyś mógł najpierw spojrzeć na mapę, zamiast spadać prosto na nią.",
+      "Na małych telefonach przycisk karty celu („Idź do: Kornhald”) jest widoczny pod mapą bez przewijania.",
+      "Okrągły przycisk historii wiadomości i przycisk zgłaszania błędów nie siadają już na tytułach, podpowiedziach ani na znaczku poziomu, gdy przewijasz.",
+      "Przycisk po walce mówi po prostu „Dalej”, kiedy nie jesteś w drodze (w lochach pod Hjelmundem mówił „Dalej do drogi”).",
+      "Kolejność tur pokazuje polskie imiona wrogów (Krev Obdzieracz).",
+      "Przycisk „Porozmawiaj z: Brenna” nie unosi się już nad walką i oknami, gdzie dotknięcie go otwierało rozmowę w środku walki."],
     "b455-huntmod": ["Polowanie: tropy, skórowanie, futra i trofea",
       "Tropy: w dziczy koło ciebie pojawiają się świeże tropy, a na mapie widać ślady. Zakładka Okolica mówi, co je zostawiło i dokąd prowadzą: stuknij Idź tropem i dojdź do zwierzęcia. Jelenie i inną zwierzynę możesz podejść i ustrzelić, z wilkami, niedźwiedziami i tygrysami szablozębnymi walczysz. Brak tropów? Stuknij Szukaj.",
       "Czasem tropy są blade: biały wilk albo biały jeleń, głównie na zimnej północy. Ich biała skóra jest dużo warta.",

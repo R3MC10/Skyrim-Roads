@@ -5163,7 +5163,7 @@ button.ls-who{cursor:pointer}button.ls-who:hover,button.ls-who:focus-visible{bor
 .tw-perk button.pkk-no{animation:pkkno .3s}
 @keyframes pkkno{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 /* [gatherarea] the Gathering section of the Area tab (gatherui.js): SkyUI rows like the Area board */
-.gcard .ghead{display:flex;align-items:center;gap:8px}.gcard .ghead h2{margin:0;flex:0 1 auto}
+.gcard .ghead{display:flex;align-items:center;gap:4px 8px;flex-wrap:wrap}.gcard .ghead h2{margin:0;flex:none;max-width:100%}.gcard .ghead .au-gn{white-space:nowrap}
 .gcard .ghead .au-gn{color:var(--gold);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
 .gcard .gtip{margin-left:auto;position:relative}
 .gcard .gtip>summary{list-style:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1px solid var(--sk-line2,#666);color:var(--gold);font:600 15px "Barlow Semi Condensed",system-ui,sans-serif;cursor:pointer;user-select:none}
@@ -6492,6 +6492,10 @@ body:has(.ncside) #side::after{content:"";display:block;height:calc(130px + env(
 .mus-done{color:var(--gold,#d6b25e)}
 /* [qa-text] narrow phones: Area tiles in two columns cut longer Polish lines ("Na sprzedaż · 12000 złota", "Posiłki ze wzmocnieniem"): wrap to two lines instead */
 @media (max-width:400px){.au-tiles.au-two .au-tile b,.au-tiles.au-two .au-tile small{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}}
+/* [qa2] a short phone (360x640): while the opening's goal card shows, the map gives up some height so the card's button is on screen without scrolling */
+/* [qa2] the "Talk to Brenna" chip never floats over a fight, a window or a mini-game (it opened a talk mid-fight) */
+body:has(#tbf) .nc2meet,body:has(#tbwatch) .nc2meet,body:has(#modal) .nc2meet,body:has(#dlg2) .nc2meet,body:has(#sky) .nc2meet,body:has(#craftgame) .nc2meet,body:has(#smithgame) .nc2meet,body:has(#lockpick) .nc2meet{display:none}
+@media (max-width:700px) and (max-height:760px){body:has(#f30goal) .layout .mapwrap{height:max(190px,36vh)}body:has(#f30goal) .f30card{margin:6px 0 8px}}
 /* the hunting mod (huntmod.js): the lodge banner, bounty progress, tracks card (phone first) */
 .hm-banner{margin:0 0 8px;border-radius:6px;overflow:hidden;box-shadow:0 0 0 1px rgba(228,220,200,.18)}
 .hm-banner img{display:block;width:100%;height:auto;max-height:160px;object-fit:cover}

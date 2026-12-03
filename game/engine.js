@@ -7,7 +7,7 @@ const G = (() => {
   const discoverRadius = (kind) => ({ city: 90, town: 65, dungeon: 50, fort: 50, lair: 50, camp: 50 })[kind] || 40;
   const ENCOUNTER_PER_MIN = 0.16, DISCOVER_PX = 55, BAG_PICKUP_PX = 30, TRAIL_STEP_PX = 25;
   const STEP_SECONDS = 30;          // travel is simulated in 30-second steps (also while the page is closed)
-  const GAME_SPEED = 12, GAME_EPOCH = 1795132800, NIGHT_START = 20, NIGHT_END = 6, SHOP_OPEN = 8, SHOP_CLOSE = 20;
+  const GAME_SPEED = 12, GAME_EPOCH = 1795132800, NIGHT_START = 20, NIGHT_END = 6, SHOP_OPEN = 6, SHOP_CLOSE = 20;   // [qa2] shops open at dawn, when the night ends (they used to stay shut two more hours)
   const SLOTS = ["weapon", "shield", "head", "chest", "hands", "feet", "amulet", "ring"];
   const JEWEL_SLOTS = ["amulet", "ring", "ring2"];   // [Skyrim] one amulet, and (ours) two rings: "ring2" is the second ring finger
   const ARMOR_SLOTS = ["head", "chest", "hands", "feet", "shield"];
@@ -1510,7 +1510,7 @@ const G = (() => {
     if (!s.location || !shopTypes(s.location).length) return "There's no shop here.";
     if (typeof TOWNS !== "undefined" && TOWNS.wanted(s)) return "The merchant won't trade with a wanted criminal.";
     if (typeof BEASTPATH !== "undefined") { const no = BEASTPATH.refuse(s); if (no) return no; }   // a starving vampire
-    if (!shopsOpen(t) && !knockOk(s, t)) return `The shops are closed (${clockText(t)}). They open at 08:00.`;
+    if (!shopsOpen(t) && !knockOk(s, t)) return `The shops are closed (${clockText(t)}). They open at 06:00.`;
     if (typeof MAGIC !== "undefined") { const no = MAGIC.canBuy(s, item); if (no) return no; }
     if (typeof SHOPCAP !== "undefined" && !SHOPCAP.ok(item)) return SHOPCAP.why(item);
     if (item === "horse") {

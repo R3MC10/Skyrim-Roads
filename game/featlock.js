@@ -166,9 +166,12 @@ const FEATLOCK = (() => {
     held.forEach((h, i) => setTimeout(() => announce(s, h.id, h.name, h.line, h.sel, h.why), 600 + i * 900));   // one after another, not all at once
     return true;
   }
+  const CALM_TICKS = 4;   // ~2.8 s of nothing else on screen
+  const busy = () => { try { return DOM && !!document.querySelector("#modal, .rw-sheet"); } catch { return false; } };
   function waitCalm(s) {
     if (!DOM || calmT) return;
-    calmT = setInterval(() => { if (!quietNow(s)) { clearInterval(calmT); calmT = 0; release(s); } }, 700);
+    let calm = 0;   // [qa2] give the player a few seconds with the world map after the reveal before the "New:" card (it used to land straight on top)
+    calmT = setInterval(() => { calm = quietNow(s) || busy() ? 0 : calm + 1; if (calm >= CALM_TICKS) { clearInterval(calmT); calmT = 0; release(s); } }, 700);
   }
   /* the button that just opened glows until it's used (or a minute passes) */
   function glow(sel) {
