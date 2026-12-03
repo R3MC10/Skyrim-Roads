@@ -6438,6 +6438,8 @@ html.chipdock .ncside span{animation:none;max-width:none}
 body:has(.ncside) #side::after{content:"";display:block;height:calc(130px + env(safe-area-inset-bottom,0px))}
 /* [uitrap] a long window: its Close button stays at the bottom of the window while you scroll, so there is always a way out in view */
 .modal .sheet>.btn[data-act=close]:last-child,.modal .sheet>div:only-child>.btn[data-act=close]:last-child{position:sticky;bottom:0;z-index:3;box-shadow:0 -10px 18px rgba(0,0,0,.55);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.01)),#0c0d0f}   /* solid: what scrolls under it doesn't show through */
+/* [qa4] the framed-button skin (has-ui-frame-btn) out-ranked the rule above, so Go buttons showed through a see-through Close (PC endgame sheet): keep it solid, and cover the sheet's bottom padding under it too */
+:root.has-ui-frame-btn .modal .sheet>.btn[data-act=close]:last-child:not(#qa4x),:root.has-ui-frame-btn .modal .sheet>div:only-child>.btn[data-act=close]:last-child:not(#qa4x){background:linear-gradient(180deg,rgba(40,36,30,.72),rgba(14,13,12,.82)),#0c0d0f;background-clip:padding-box;box-shadow:0 30px 0 #0c0d0f,0 -10px 18px rgba(0,0,0,.55)}
 /* [artkeep] ready-made heroes show their painted race bust */
 .cgpre{position:relative}
 .cgpre .cgpf{float:left;width:40px;height:40px;margin:0 8px 0 0;border-radius:50%;overflow:hidden;border:1px solid rgba(214,190,130,.45);background:#1a140e}
