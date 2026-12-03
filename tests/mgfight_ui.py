@@ -58,6 +58,10 @@ BOW_TOUCH = """(good) => { const z = __mgt.pz(); const drop = z.dropK * z.d * z.
   ev('pointerdown', s); for (const p of __mgt.dense([s, e], 2)) ev('pointermove', p);
   return new Promise((res) => setTimeout(() => { ev('pointerup', e); res([z.d.toFixed(2), z.wind]); }, 1800)); }"""
 
+async def shot(pg, path):
+    try: await pg.screenshot(path=path, timeout=60000)
+    except Exception as e: print("note: screenshot skipped (busy machine):", os.path.basename(path), flush=True)
+
 async def solved(pg, ms=10000):
     for _ in range(ms // 100):
         r = await pg.evaluate("window.__r")
@@ -75,7 +79,7 @@ async def phone(b, lang):
     # strike: good and bad
     for good in (True, False):
         await pg.evaluate(f"__mgt.start({SPECS['strike']}, false)"); await pg.wait_for_timeout(500)
-        if good: await pg.screenshot(path=os.path.join(OUT, f"strike_phone_{lang}.png"))
+        if good: await shot(pg, os.path.join(OUT, f"strike_phone_{lang}.png"))
         info = await pg.evaluate(STRIKE_TOUCH, good); r = await solved(pg)
         ok(r is not None and (r["tier"] in ("perfect", "good")) == good, f"{tag}: strike {'on a weak spot, away from the guard' if good else 'on armour, into the guard'} -> {r and r['tier']} ({r and round(r['score'], 2)}) {info}")
     await pg.evaluate(f"__mgt.start({SPECS['power']}, false)"); await pg.wait_for_timeout(500)
@@ -85,7 +89,7 @@ async def phone(b, lang):
     for name, sloppy, want in (("rune", False, ("perfect",)), ("rune", True, ("poor", "good")), ("rite", False, ("perfect", "good")), ("dual", False, ("perfect", "good"))):
         await pg.evaluate(f"__mgt.start({SPECS[name]}, false)"); await pg.wait_for_timeout(500)
         ids = await pg.evaluate(RUNE_TOUCH, sloppy)
-        if name == "rune" and not sloppy: await pg.wait_for_timeout(120); await pg.screenshot(path=os.path.join(OUT, f"rune_lit_phone_{lang}.png"))
+        if name == "rune" and not sloppy: await pg.wait_for_timeout(120); await shot(pg, os.path.join(OUT, f"rune_lit_phone_{lang}.png"))
         r = await solved(pg)
         ok(r is not None and r["tier"] in want, f"{tag}: {name} {'sloppy' if sloppy else 'traced'} {ids} -> {r and r['tier']} ({r and round(r['score'], 2)})")
         if sloppy and r: ok(r["score"] < 0.75, f"{tag}: a sloppy trace is not Perfect ({round(r['score'], 2)})")
@@ -96,7 +100,7 @@ async def phone(b, lang):
         ok(r is not None and (r["tier"] != "poor") == good, f"{tag}: bow {'on target with drop and wind' if good else 'far off'} -> {r and r['tier']} ({r and round(r['score'], 2)}) {info}")
     # guard: drag the shield onto the real line (not the feint)
     await pg.evaluate(f"__mgt.start({SPECS['parry']}, false)"); await pg.wait_for_timeout(700)
-    await pg.screenshot(path=os.path.join(OUT, f"parry_phone_{lang}.png"))
+    await shot(pg, os.path.join(OUT, f"parry_phone_{lang}.png"))
     info = await pg.evaluate("() => { const z = __mgt.pz(); __mgt.touch(__mgt.dense([__mgt.polar(50, 56, 20, z.A + 90), __mgt.polar(50, 56, 22, z.A + 40), __mgt.polar(50, 56, 22, z.A)], 2)); return [z.A, z.feint]; }")
     r = await solved(pg); ok(r is not None and r["tier"] == "perfect", f"{tag}: guard turned onto the blow's line -> {r and r['tier']} {info}")
     # dodge: swipe straight away from the danger
@@ -141,11 +145,11 @@ async def pc(b, lang):
     glyph = await pg.evaluate("__mgt.pz().glyphs[0]")
     KEY = {"U": "w", "D": "s", "L": "a", "R": "d", "UL": "q", "UR": "e", "DL": "z", "DR": "c", "|": " "}
     for t in glyph: await pg.keyboard.press(KEY[t]); await pg.wait_for_timeout(40)
-    await pg.screenshot(path=os.path.join(OUT, f"rune_typed_pc_{lang}.png"))
+    await shot(pg, os.path.join(OUT, f"rune_typed_pc_{lang}.png"))
     r = await solved(pg); ok(r is not None and r["tier"] == "perfect", f"{tag}: rune typed as a key glyph {glyph} -> {r and r['tier']}")
     # strike: click a weak spot + the key away from the guard (keys pressed fast are buffered)
     await pg.evaluate(f"__mgt.start({SPECS['strike']}, true)"); await pg.wait_for_timeout(500)
-    await pg.screenshot(path=os.path.join(OUT, f"strike_pc_{lang}.png"))
+    await shot(pg, os.path.join(OUT, f"strike_pc_{lang}.png"))
     z = await pg.evaluate("(() => { const z = __mgt.pz(); const s = z.spots.find((x) => x.open); return { x: s.x, y: s.y, want: z.want, cls: z.cls }; })()")
     pxy = await pg.evaluate(f"__mgt.px({z['x']}, {z['y']})"); await pg.mouse.click(*pxy); await pg.wait_for_timeout(80)
     key = {0: "d", 90: "s", 180: "a", 270: "w"}[int(z["want"])]
@@ -200,7 +204,7 @@ async def fight(b, w, h, touch, tag):
     await pg.click("#tbf [data-tba=attack]"); await pg.wait_for_timeout(500)
     ok(await pg.evaluate("!!document.querySelector('#tbf .mgc.mgc-strike, .mgc.mgc-strike')"), f"{tag}: Attack opens the strike game (not a timing bar)")
     await pg.evaluate(HELP)
-    await pg.screenshot(path=os.path.join(OUT, f"fight_strike_{tag.replace('/', '_')}.png"))
+    await shot(pg, os.path.join(OUT, f"fight_strike_{tag.replace('/', '_')}.png"))
     await pg.evaluate(STRIKE_TOUCH, True); await pg.wait_for_timeout(1500)
     e1 = await pg.evaluate("TB.session.f.ehp")
     ok(e1 < e0 or await pg.evaluate("/perfect|dodge|block|miss|parr/i.test(document.querySelector('#tbf')?.textContent||'')"), f"{tag}: the blow lands after the game ({e0:.0f} -> {e1:.0f})")

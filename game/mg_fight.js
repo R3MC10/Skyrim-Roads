@@ -46,16 +46,17 @@ const MGFIGHT = (() => {
   const has = (x) => typeof x !== "undefined";
   const pow = (g) => g.kind === "power" || !!g.hard;
 
-  /* every game's tolerances in one table (×w: skill, perks, difficulty, Easy timing). Calibrated in test_mg_fight.js. */
+  /* every game's tolerances in one table (×w: skill, perks, difficulty, Easy timing). Calibrated in test_mg_fight.js so
+     the average player at a typical mid-game hero (w ≈ 1.15) gets the old spread: 25% Perfect, 55% Good, 20% Miss. */
   const TOL = {
-    spot: 0.62,     // strike: distance from the weak spot's centre, in spot radii
-    ang: 17,        // strike: degrees off the open side
+    spot: 0.546,     // strike: distance from the weak spot's centre, in spot radii
+    ang: 14.96,        // strike: degrees off the open side
     len: 0.3,       // strike: outside the weapon's length band, in band widths
-    bow: 0.35,      // bow: miss distance in bullseye radii
-    rune: 0.029,    // rune: shape error (unit box)
-    seq: 0.1,       // typed rune: edit share
-    parry: 5.2,      // guard: degrees off the blow's line
-    dodge: 7,      // dodge: degrees off the safest way (past the free 8°)
+    bow: 0.308,      // bow: miss distance in bullseye radii
+    rune: 0.026,    // rune: shape error (unit box)
+    seq: 0.088,       // typed rune: edit share
+    parry: 4.576,      // guard: degrees off the blow's line
+    dodge: 6.16,      // dodge: degrees off the safest way (past the free 8°)
   };
   const FREE = 0;          // dodge: degrees from straight away from the danger that count as straight (the pads sit on the 8 key directions)
   const ANG_GOOD = 5.5;   // guard and dodge: Good reaches 5.5 tolerances out (a near miss is still a guard)
@@ -149,7 +150,7 @@ const MGFIGHT = (() => {
         let best = null, bd = Infinity, any = null, ad = Infinity;
         pz.spots.forEach((s, i) => { const d = Math.hypot(p[0] - s.x, p[1] - s.y) / s.r; if (d < ad) { ad = d; any = s; } if (s.open && !used.has(i) && d < bd) { bd = d; best = i; } });
         if (best != null) used.add(best);
-        let sp = fromError(bd, TOL.spot * w);
+        let sp = fromError(bd, TOL.spot * w * (pz.n > 1 ? 1.3 : 1));   // two blades / fists: each blow a little looser
         if (any && !any.open && ad < 1 && ad < bd) { sp = Math.min(sp, 0.2); parts.armour++; }   // struck the guard / armour
         const sa = pz.want == null ? 1 : b.ang == null ? 0.2 : fromError(angDiff(b.ang, pz.want), TOL.ang * w);
         let sf;
@@ -439,6 +440,11 @@ const MGFIGHT = (() => {
     const set = sch === "Destruction" ? RUNES[sp.element === "frost" || sp.element === "shock" ? sp.element : "fire"] : RUNES[sch] || RUNES.Conjuration;
     return set[g.staff ? 0 : tierOf(sp)];
   }
+  /* every rune is as fair as the next: its tolerance is scaled by how much an ordinary hand wobbles on THAT shape (the
+     median trace error of the model player, measured once with MGCORE.noisy at the average hand, sigma 3.45), and a
+     Master rune is a little stricter. Re-measure when a rune changes (tests/test_mg_fight.js checks every one). */
+  const RUNE_REF = {"fire0": 0.0458, "fire1": 0.0462, "fire2": 0.0417, "frost0": 0.0328, "frost1": 0.0299, "frost2": 0.0328, "shock0": 0.0329, "shock1": 0.0341, "shock2": 0.0343, "rest0": 0.0242, "rest1": 0.0328, "rest2": 0.0336, "alt0": 0.028, "alt1": 0.0357, "alt2": 0.0329, "ill0": 0.0301, "ill1": 0.0291, "ill2": 0.0377, "con0": 0.03, "con1": 0.0417, "con2": 0.0433, "mys0": 0.0338, "mys1": 0.0302, "mys2": 0.033, "riteD": 0.032, "riteR": 0.0312, "riteA": 0.0329, "riteI": 0.0389, "riteC": 0.0309, "riteM": 0.0318, "w1": 0.0512, "w2": 0.0442, "w3": 0.0404};
+  const runeTol = (t) => { const id = String(t.id).replace(/m$/, ""); return (RUNE_REF[id] || 0.034) / 0.034 * (/2$/.test(id) ? 0.92 : 1); };
   const shift = (tpl, dx, mirror) => ({ id: tpl.id + (mirror ? "m" : ""), strokes: tpl.strokes.map((s) => s.map(([x, y]) => [(mirror ? 100 - x : x) + dx, y])) });
   const rune = C.define({
     id: "rune",
@@ -473,14 +479,14 @@ const MGFIGHT = (() => {
           const linked = { id: t.id + "+", strokes: [[pz.link].concat(t.strokes[0])].concat(t.strokes.slice(1)) };
           const e2 = C.compare(st, linked).err; if (e2 <= err + 0.01) { err = e2; chain = true; }
         }
-        return { err, chain, s: fromError(err, TOL.rune * w) + (chain ? 0.08 : 0) };
+        return { err, chain, s: fromError(err, TOL.rune * w * runeTol(t)) + (chain ? 0.08 : 0) };
       }).filter(Boolean);
       const ss = each.map((x) => clamp(x.s)), m = ss.reduce((a, b) => a + b, 0) / Math.max(1, ss.length);
       return { score: pz.dual && ss.length > 1 ? 0.65 * m + 0.35 * Math.min(...ss) : m, parts: { errs: each.map((x) => +x.err.toFixed(3)), chain: each.some((x) => x.chain) } };
     },
     sim(pz, skill, rnd) {
       const sig = (5.4 - 3.9 * skill) * (rnd() < 0.24 - 0.22 * skill ? 2.3 : 1);   // now and then a rushed, shaky trace
-      return { strokes: pz.tpls.map((t) => C.noisy(t, sig * (0.7 + rnd() * 0.6), rnd, { cut: rnd() < 0.05 * (1 - skill) ? 0.3 : 0 })) };
+      return { strokes: pz.tpls.map((t) => { const st = C.noisy(t, sig * (0.7 + rnd() * 0.6), rnd, { cut: rnd() < 0.05 * (1 - skill) ? 0.3 : 0 }); if (st.length > 1 && rnd() < 0.14 - 0.12 * skill) st.splice(Math.floor(rnd() * st.length), 1, st[0].slice(0, 3)); return st; }) };   // a sigil: now and then a stroke botched
     },
     demo(pz, pc) {
       const t = pz.tpls[0];
@@ -789,7 +795,7 @@ const MGFIGHT = (() => {
     ["quick_reflexes", [["mgread", 1, {}]], "When you guard, the blow's line is exact and feints are marked."],
   ];
   if ((typeof PFX !== "undefined") && PFX.FX) for (const [id, fx] of PERK_FX) { const cur = PFX.FX[id] || []; if (!cur.some(([k]) => k === fx[0][0])) PFX.FX[id] = cur.concat(fx); }
-  /* the new sentence goes before the trailing [Skyrim]/[OURS] note; Polish (PERKDESC_PL, keyed without that note) gets
+  /* the new sentence goes before the trailing [...] source note; Polish (PERKDESC_PL, keyed without that note) gets
      the old Polish plus the new sentence's Polish, so a translated description never falls back to English */
   const PERK_PL = {
     "In the strike mini-game weak spots are 25% bigger and the open side is marked.": "W minigrze ciosu słabe punkty są o 25% większe, a odsłonięta strona jest zaznaczona.",
@@ -857,6 +863,6 @@ const MGFIGHT = (() => {
     I18N_EXTRA.pat.push([/^Word (\d)\/(\d)$/, (m) => `Słowo ${m[1]}/${m[2]}`], [/^(\d+) paces$/, (m) => `${m[1]} kroków`]);
   }
 
-  return { TOL, SPOTS, SIDES, RUNES, SIGILS, WORDS, plan, armoured, clever, runeFor, describe, comboReady, strike, bow, rune, parry, dodge, PERK_FX, foePic };
+  return { TOL, RUNE_REF, runeTol, SPOTS, SIDES, RUNES, SIGILS, WORDS, plan, armoured, clever, runeFor, describe, comboReady, strike, bow, rune, parry, dodge, PERK_FX, foePic };
 })();
 if (typeof module !== "undefined") module.exports = MGFIGHT;

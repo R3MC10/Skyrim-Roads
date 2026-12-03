@@ -35,7 +35,7 @@ for (const k of ["Destruction", "Restoration", "Alteration", "Illusion", "Conjur
 const g = { kind: "strike" }, p = { kind: "power" };
 ok(M.grade(0.5, g).mult === 1 && M.grade(0.9, g).cls === "perfect" && M.grade(0.1, g).cls === "poor", "strike: Good = normal, Perfect and Miss");
 ok(M.grade(0.9, p).mult > M.grade(0.9, g).mult && M.grade(0.1, p).mult < M.grade(0.1, g).mult, "power: bigger Perfect, worse Miss");
-ok(M.grade(0.1, { kind: "rune" }).label === "Fizzled" && M.grade(0.1, { kind: "parry" }).label === "Late", "spell misses fizzle, guards are late");
+ok(M.grade(0.1, { kind: "rune" }).label === "Fizzled" && M.grade(0.1, { kind: "parry" }).label === "Off guard", "spell misses fizzle, a missed guard leaves you off guard");
 // 3. skill widens the zone
 const lo = fresh("warrior", 5), hi = fresh("warrior", 40);
 ok(M.width(new G.Fight(hi, enc("Bandit outlaw", 40)), "attack", g) > M.width(new G.Fight(lo, enc("Bandit outlaw", 5)), "attack", g), "more skill = a wider sweet zone");

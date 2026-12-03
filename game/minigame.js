@@ -112,6 +112,9 @@ const MINIGAME = (() => {
     const perk = typeof PFX !== "undefined" && s ? PFX.num(s, "timing") : 0;
     return Math.min(1.9, (1 + Math.max(0, skill - 15) / 100) * (1 + (perk || 0))) * (typeof DIFF !== "undefined" ? DIFF.window(f) : 1);   // Story wider, Hard tighter (difficulty.js)
   }
+  /* [mgfight] the mechanical games' tolerance: a third of the widening of the old timing zones (a careful hand already does
+     a lot; at full width the games would hand out Perfects). Skill 65 + a timing perk: about 1.27x. */
+  const tolOf = (f, a, g) => 1 + (width(f, a, g) - 1) * 0.3;
   /* turn a score (0..1, 1 = dead centre) into a grade */
   function grade(score, g) {
     const t = GRADES[g.kind === "power" || g.hard ? "power" : "normal"];
@@ -175,7 +178,7 @@ const MINIGAME = (() => {
     if (typeof MGFIGHT === "undefined" || !MGFIGHT.describe || typeof MGCORE === "undefined") return Promise.resolve(grade(0.5, g));
     let d = null; try { d = MGFIGHT.describe(f, a, g, o); } catch (e) { console.error("minigame", a, e); }
     if (!d) return Promise.resolve(grade(0.5, g));
-    const w = width(f, a, g);
+    const w = tolOf(f, a, g);
     return MGCORE.play(d.def, host, d.g, { cls: `tbtime mg mgc-fight mg-${g.kind}${g.id ? " mg-id-" + g.id : ""}${g.hard || g.kind === "power" ? " hard" : ""}${g.dual ? " dual" : ""}`, label: o.label, icon: o.icon, w, onProgress: o.onProgress, labelOf: (r) => grade(r.score, g).label })
       .then((r) => (r && r.auto ? Object.assign(grade(0.5, g), { auto: true }) : Object.assign(grade(r ? r.score : 0.5, g), { score: r ? r.score : 0.5, parts: r ? r.parts : {} })), (e) => { console.error("minigame", a, e); return grade(0.5, g); });
   }
@@ -187,6 +190,6 @@ const MINIGAME = (() => {
       + `<div class="setrow"><span>${tr("Mini-game controls")}</span>${seg("tbGamesCtl", [["auto", tr("Auto")], ["phone", tr("Phone (touch)")], ["pc", tr("PC (mouse + keys)")]], controls())}</div>`
       + `<div class="setrow"><span>${tr("Vibration in mini-games")}</span>${seg("mgHaptics", [[true, tr("On")], [false, tr("Off")]], prefs().mgHaptics !== false)}</div>`;
   }
-  return { on, kindFor, width, grade, simGrade, perfect, itemFx, play, settingsHTML, GRADES, SCHOOLS, pcOn, controls, pref, incoming, simple };
+  return { on, kindFor, width, tolOf, grade, simGrade, perfect, itemFx, play, settingsHTML, GRADES, SCHOOLS, pcOn, controls, pref, incoming, simple };
 })();
 if (typeof module !== "undefined") module.exports = MINIGAME;
