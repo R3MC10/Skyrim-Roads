@@ -10,6 +10,13 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
+    { id: "b451-qatext", build: 451, date: "3 Dec 2026", title: "Cleaner Polish and our own names everywhere", items: [
+      "Lots of lines that still showed up in English when you play in Polish are now in Polish: perk requirements, the perk tree's zoom buttons, the gear slot sheet, dragon flight progress, cooking ingredients, place offers, enchanted weapons and more.",
+      "Fixed rewards and war messages that showed a bit of code instead of the gold amount, and the rumours line that showed gibberish instead of a number.",
+      "The new objective banner no longer shows a cut-off English line.",
+      "Town and region names in Polish sentences now take the right form more often (\"nad Kornhaldem\", \"do Kornhaldu\") instead of \"nad: Kornhald\".",
+      "About 80 people and places that still had their old names got new ones of our own, like the rest of the north.",
+    ] },
     { id: "b449-blackmap", build: 449, date: "3 Dec 2026", title: "The map is back", items: [
       "Fixed: the World tab could open with an empty black map, no hero picture, name or gold at the top, and no road view on a trip. One small error somewhere in the game was enough to stop all of it. Now the map, the top bar and the road view always show, and the error goes into the bug report log instead."] },
     { id: "b448-roadart", build: 448, date: "3 Dec 2026", title: "World news and road pictures fixed", items: [

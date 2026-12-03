@@ -746,6 +746,57 @@ var WORLDNAMES_DATA = (() => {
     ["Vilemyr Inn", "Vellmere Inn", "", "Gospoda Vellmere", "a house, inn or shop"],
     ["Four Shields Tavern", "Three Oars Tavern", "", "Tawerna Trzech Wioseł", "a house, inn or shop"],
   ]);
+  /* [qa-text] 3 Dec 2026: Skyrim people and places still on screen after the rename (found by tests/test_qatext.js).
+     First names and family names get their own rows, so every combination in the game's text is covered. */
+  add("people", [
+    ["Skulvar", "Hallgeir", M("Skulvar"), M("Hallgeir"), "the stablemaster of Kornhald"], ["Sable-Hilt", "Ash-Hilt", I("Sable-Hilt"), I("Ash-Hilt"), "(Skulvar's family name)"],
+    ["Annekke", "Anneli", F("Annekke"), F("Anneli"), "a miner who follows you"], ["Crag-Jumper", "Cliff-Leaper", I("Crag-Jumper"), I("Cliff-Leaper"), "(Annekke's family name)"],
+    ["Verner", "Vemund", M("Verner"), M("Vemund"), "Annekke's husband"],
+    ["Elda", "Eydra", F("Elda"), F("Eydra"), "an innkeeper of Stormkrone"], ["Early-Dawn", "First-Light", I("Early-Dawn"), I("First-Light"), "(Elda's family name)"],
+    ["Galmar", "Gudmar", M("Galmar"), M("Gudmar"), "the rebels' war chief"], ["Stone-Fist", "Rock-Hand", I("Stone-Fist"), I("Rock-Hand"), "(Galmar's family name)"],
+    ["Rikke", "Rannveig", F("Rikke"), F("Rannveig"), "a legate of the Accord"],
+    ["Karliah", "Kaelira", F("Karliah"), F("Kaelira"), "a thief in hiding"], ["Gallus", "Galvus", M("Gallus"), M("Galvus"), "a dead guild master"],
+    ["Jurgen Windcaller", "Jostein Galecaller", I("Jurgen Windcaller"), I("Jostein Galecaller"), "the old master of the Stillbeards"], ["Jurgen", "Jostein", M("Jurgen"), M("Jostein"), "(the same man)"],
+    ["Sinding", "Sigvard", M("Sinding"), M("Sigvard"), "a cursed killer"],
+    ["Silver-Blood", "Copper-Vein", "Silver-Blood|Silver-Blooda|Silver-Bloodowi|Silver-Blooda|Silver-Bloodem|Silver-Bloodzie|Silver-Bloodowie|Silver-Bloodów|Silver-Bloodom|Silver-Bloodów|Silver-Bloodami|Silver-Bloodach", "Copper-Vein|Copper-Veina|Copper-Veinowi|Copper-Veina|Copper-Veinem|Copper-Veinie|Copper-Veinowie|Copper-Veinów|Copper-Veinom|Copper-Veinów|Copper-Veinami|Copper-Veinach", "a Dvergholm family"], ["Shatter-Shield", "Rimebrand", "Shatter-Shield|Shatter-Shielda|Shatter-Shieldowi|Shatter-Shielda|Shatter-Shieldem|Shatter-Shieldzie|Shatter-Shieldowie|Shatter-Shieldów|Shatter-Shieldom|Shatter-Shieldów|Shatter-Shieldami|Shatter-Shieldach", "Rimebrand|Rimebranda|Rimebrandowi|Rimebranda|Rimebrandem|Rimebrandzie|Rimebrandowie|Rimebrandów|Rimebrandom|Rimebrandów|Rimebrandami|Rimebrandach", "a Stormkrone family"],
+    ["Whitemane", "Frostmane", I("Whitemane"), I("Frostmane"), "(Asmund's family name)"],
+    ["Brunwulf", "Bergulf", M("Brunwulf"), M("Bergulf"), "a captain of Stormkrone"], ["Free-Winter", "Long-Winter", I("Free-Winter"), I("Long-Winter"), "(Brunwulf's family name)"],
+    ["Brina Merilis", "Brenna Meriel", I("Brina Merilis"), I("Brenna Meriel"), "a captain of the Accord"],
+    ["Yamarz", "Yazgul", M("Yamarz"), M("Yazgul"), "a Grul chief"], ["Urzoga", "Urgasha", F("Urzoga"), F("Urgasha"), "a Grul woman"],
+    ["Arvak", "Morvak", I("Arvak"), I("Morvak"), "a horse from the grave"],
+    ["Torbjorn", "Torgrim", M("Torbjorn"), M("Torgrim"), "a shipping master"], ["Erikur", "Ingolf", M("Erikur"), M("Ingolf"), "a thane of Arnhavn"],
+    ["Thonar", "Thorgest", M("Thonar"), M("Thorgest"), "a mine owner of Dvergholm"],
+    ["Arnbjorn", "Brandulf", M("Arnbjorn"), M("Brandulf"), "a smith"], ["Vipir", "Vigge", M("Vipir"), M("Vigge"), "a thief"], ["Vekel", "Veikko", M("Vekel"), M("Veikko"), "a barkeep"],
+    ["Babette", "Bettine", F("Babette"), F("Bettine"), "a very old child"], ["Oengul", "Ogvald", M("Oengul"), M("Ogvald"), "a smith of Stormkrone"],
+    ["War-Anvil", "Iron-Anvil", I("War-Anvil"), I("Iron-Anvil"), "(Oengul's family name)"], ["Enthir", "Enthal", M("Enthir"), M("Enthal"), "a sly mage"],
+    ["Gjalund", "Gjermund", M("Gjalund"), M("Gjermund"), "a ship's captain"], ["Salt-Sage", "Brine-Wise", I("Salt-Sage"), I("Brine-Wise"), "(Gjalund's family name)"],
+    ["Pure-Spring", "Clear-Well", I("Pure-Spring"), I("Clear-Well"), "a family name"],
+    ["Sergius Turrianus", "Servio Turrin", I("Sergius Turrianus"), I("Servio Turrin"), "an enchanter"], ["Gestor", "Gessel", I("Gestor"), I("Gessel"), "(a family name)"],
+    ["Neloren", "Nolaren", I("Neloren"), I("Nolaren"), "(a family name)"], ["Marence", "Mareille", I("Marence"), I("Mareille"), "(a family name)"],
+    ["Zaria", "Zarella", F("Zaria"), F("Zarella"), "an alchemist"], ["Talvas", "Talven", M("Talvas"), M("Talven"), "a young wizard"],
+    ["Borri", "Brodd", I("Borri"), M("Brodd"), "a Stillbeard"],
+    ["Falk", "Falke", M("Falk"), M("Falke"), "a steward of Arnhavn"],
+    ["Ahkari", "Akhira", F("Ahkari"), F("Akhira"), "a caravan leader"], ["Kharjo", "Khajo", M("Kharjo"), M("Khajo"), "a caravan guard"],
+    ["Ambarys", "Ambrel", M("Ambarys"), M("Ambrel"), "an innkeeper"], ["Aval Atheron", "Avel Athren", I("Aval Atheron"), I("Avel Athren"), "a merchant"],
+    ["Atub", "Atgra", F("Atub"), F("Atgra"), "a Grul wise woman"], ["Beitild", "Bothild", F("Beitild"), F("Bothild"), "a mine owner"],
+    ["Crescius Caerellius", "Crassus Calder", I("Crescius Caerellius"), I("Crassus Calder"), "an old miner"],
+    ["Ghorza", "Gharza", F("Ghorza"), F("Gharza"), "a smith"], ["Gunmar", "Gunnulf", M("Gunmar"), M("Gunnulf"), "a troll tamer"],
+    ["Ienith", "Ienne", I("Ienith"), I("Ienne"), "(a family name)"], ["Jordis", "Jodis", F("Jordis"), F("Jodis"), "a sword-maiden"],
+    ["Klimmek", "Klemet", M("Klimmek"), M("Klemet"), "a porter"], ["Kraldar", "Kalder", M("Kraldar"), M("Kalder"), "a jarl"],
+    ["Law-Giver", "Oath-Keeper", I("Law-Giver"), I("Oath-Keeper"), "(a family name)"], ["Mallory", "Mallard", I("Mallory"), I("Mallard"), "(a family name)"],
+    ["Maryon", "Marrin", I("Maryon"), I("Marrin"), "(a family name)"], ["Stonearm", "Flintarm", I("Stonearm"), I("Flintarm"), "(a family name)"],
+    ["Rhiada", "Rhona", F("Rhiada"), F("Rhona"), "a maid"], ["Runil", "Ruvel", M("Runil"), M("Ruvel"), "a priest"],
+    ["Ervine", "Elvine", I("Ervine"), I("Elvine"), "a lady of Arnhavn"], ["Lortheim", "Lodheim", M("Lortheim"), M("Lodheim"), "a dead man of Stormkrone"],
+    ["Thonnir", "Thorvin", M("Thonnir"), M("Thorvin"), "a dead man of Dvergholm"], ["Bryling", "Brynhild", I("Bryling"), I("Brynhild"), "a jarl"],
+    ["Mathies", "Matthew", M("Mathies"), M("Matthew"), "a grieving father"], ["Sadri", "Sadrel", M("Sadri"), M("Sadrel"), "a trader of Askholm"],
+  ], );
+  add("place", [
+    ["Sleeping Giant", "Dozing Ox", "", "", "Olszowy Bród's inn"], ["Palace of the Kings", "Hall of Crowns", "Pałac Królów", "Sala Koron", "Stormkrone's palace"],
+    ["Mistveil Keep", "Fogmantle Keep", "", "Twierdza Mglistego Płaszcza", "Brackwater's keep"], ["Honningbrew", "Goldcomb", I("Honningbrew"), I("Złoty Plaster"), "a meadery"],
+    ["Pelagius Wing", "Pellamar Wing", "", "Skrzydło Pellamara", "a shut wing of the Blue Palace"], ["Pelagius", "Pellamar", I("Pelagius"), I("Pellamar"), "a mad old king"],
+    ["Shroud Hearth", "Pallhearth", "", "", "a barrow"], ["Halted Stream", "Stillbrook", "", "", "a camp"], ["Wolfskull", "Fangskull", "", "", "a cave"],
+    ["Darkwater River", "Blackford River", "", "Rzeka Czarnego Brodu", "a river"], ["Retching Netch", "Sour Skyjelly", "", "", "Askholm's inn"], ["Retching Skyjelly", "Sour Skyjelly", "", "", "Askholm's inn"],
+  ]);
   return R;
 })();
 if (typeof globalThis !== "undefined") globalThis.WORLDNAMES_DATA = WORLDNAMES_DATA;
