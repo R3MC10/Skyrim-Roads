@@ -44,6 +44,7 @@ const FERRAND = (() => {
   const realFollower = (s) => !!(s.follower && typeof TOWNS !== "undefined" && TOWNS.FOLLOWERS[s.follower.id] && !isPet(s.follower.id));
   const away = (s) => (s && s.ferr && s.ferr.away) || null;
   function fdata(s, id) {
+    capOwner = s || capOwner;
     const F = F2(); if (!F || !id) return null;
     let f = s.folData && s.folData[id];
     if (!f) { if (s.follower?.id !== id) return null; f = F.st(s, id); }
@@ -54,7 +55,8 @@ const FERRAND = (() => {
   }
   const curId = (s) => (away(s) ? away(s).fid : realFollower(s) ? s.follower.id : null);
   const bagW = (f) => (f?.bag || []).reduce((a, r) => a + (itemOf(r)?.weight || 0) * r.qty, 0);
-  const bagCap = (f) => 60 + 4 * (f?.lvl || 1);
+  let capOwner = null;   // whose follower (the Strapwright perk works on what they wear too)
+  const bagCap = (f) => 60 + 4 * (f?.lvl || 1) + (typeof POUCHES !== "undefined" ? POUCHES.bagBonus(f?.bag, capOwner) : 0);   // [qolmod] a pouch / bandolier in the backpack is worn by them (pouches.js)
   const isShopTown = (n) => !!n && typeof G !== "undefined" && G.shopTypes(n).length > 0 && (typeof TOWNS === "undefined" || !TOWNS.isTown || TOWNS.isTown(n));
   function noteTown(s) { if (s && !s.trip?.status && isShopTown(s.location)) ferr(s).last = s.location; return ferr(s).last; }
   const lastTown = (s) => noteTown(s);
@@ -206,7 +208,8 @@ const FERRAND = (() => {
     const id = s.follower.id, f = fdata(s, id), town = lastTown(s);
     const plan = { kind, town, rows: null, list: null, gold: 0, roll: rnd(t * 1000 + (++rngSeed)) };
     if (kind === "sell" || kind === "store") {
-      const ids = (o.rows && o.rows.length ? o.rows.map(Number) : f.bag.map((r) => r.id)).filter((x) => f.bag.some((r) => r.id === x));
+      const keepW = typeof POUCHES !== "undefined" ? POUCHES.wornRows(f.bag) : new Set();   // [qolmod] "all" leaves the pouch and bandolier they wear on them
+      const ids = (o.rows && o.rows.length ? o.rows.map(Number) : f.bag.filter((r) => !keepW.has(r.id)).map((r) => r.id)).filter((x) => f.bag.some((r) => r.id === x));
       if (!ids.length) return { err: "The backpack is empty. Put the things to " + (kind === "sell" ? "sell" : "store") + " in it first." };
       if (kind === "store" && !homeAt(s, town)) return { err: `You don't own a house in ${town}.` };
       if (kind === "sell") { const q = sellQuote(s, f, town, f.bag.filter((r) => ids.includes(r.id))); if (!q.rows.some((x) => x.n > 0)) return { err: q.rows.some((x) => x.why === "stolen") ? `No one in ${town} buys stolen things from ${nameOf(id)}.` : `The merchants in ${town} won't buy any of that.` }; }
