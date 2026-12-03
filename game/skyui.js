@@ -38,7 +38,16 @@ const SKYUI = (() => {
     }
     return best;
   }
-  const labelText = (p) => p[1] + (p[2] > 1 ? ` 0/${p[2]}` : "");
+  /* [plfinal] the name is translated (and renamed) BEFORE it is wrapped: once split over lines, "Sons of / Skyrim" can't be matched */
+  const shownName = (p) => {
+    let t = p[1];
+    try {
+      if (typeof I18N !== "undefined" && I18N.lang() === "pl") t = I18N.name ? I18N.name("perk", p[0], t) : (I18N.tr(t) || t);
+      if (typeof WORLDNAMES !== "undefined" && WORLDNAMES.on && WORLDNAMES.on()) t = WORLDNAMES.rn(t);
+    } catch (e) { /* keep the name as it is */ }
+    return t;
+  };
+  const labelText = (p) => shownName(p) + (p[2] > 1 ? ` 0/${p[2]}` : "");
 
   // ---- tiers + barycenter order
   function tiers(tree, cols) {
@@ -145,7 +154,8 @@ const SKYUI = (() => {
     tree.forEach((p) => {
       const id = p[0], rk = PERKS.rank(s, id), d = PERKS.BY_ID?.[id], needs = (d?.needs || p[4] || []).filter((n) => pos[n] && n !== id);
       const can = rk < p[2] && !PERKS.canTake(s, id), met = !needs.length || needs.some((n) => PERKS.rank(s, n) > 0);
-      state[id] = { rk, can, lock: rk < p[2] && !can && !met, low: rk < p[2] && !can && met && d && sl < (d.req?.[rk] ?? 0) };
+      const sty = !!(PERKS.styleOf && PERKS.styleOf(id)), shut = sty && !rk && !!(PERKS.styleTaken && PERKS.styleTaken(s, id));   // perks2x.js: one style per tree
+      state[id] = { rk, can, sty, shut, lock: rk < p[2] && !can && !met, low: rk < p[2] && !can && met && d && sl < (d.req?.[rk] ?? 0) };
     });
     const selId = opt.sel != null ? tree[opt.sel]?.[0] : null;
     // lines: between neighbouring rows straight; a line that skips a row (a wide tier is drawn as several rows) is a faint dashed curve that lights up only when an end is picked or both are taken
@@ -174,10 +184,10 @@ const SKYUI = (() => {
       const ty0 = lb.y + GAP + L.fs * 0.95;
       const tsp = text.map((t, k) => `<tspan x="${Math.round(tx)}" y="${Math.round(ty0 + k * L.lh)}">${esc(t)}</tspan>`).join("");
       const tip = phone ? "" : ` data-tip-k="perk:${esc(p[0])}"`;   // no floating tooltip over the stars on a phone: the panel below says it
-      const cls = ["st", rk ? "on" : "", can ? "can" : "", st.low ? "low" : "", st.lock ? "lock" : "", opt.sel === i ? "sel" : ""].filter(Boolean).join(" ");
+      const cls = ["st", rk ? "on" : "", can ? "can" : "", st.low ? "low" : "", st.lock ? "lock" : "", st.sty ? "sty" : "", st.shut ? "shut" : "", opt.sel === i ? "sel" : ""].filter(Boolean).join(" ");
       stars += `<g class="${cls}" data-sk-perk="${i}"${tip} role="button" tabindex="0" aria-label="${esc(p[1])}${rk ? " (taken)" : can ? " (can take)" : st.lock ? " (needs another perk first)" : st.low ? " (skill too low)" : ""}">
         <circle class="glow" cx="${x}" cy="${y}" r="14"/><circle class="hit" data-sk-perk="${i}" cx="${x}" cy="${y}" r="${hitR}" fill="transparent"/>
-        <circle class="core" cx="${x}" cy="${y}" r="${rk ? 4.2 : 3.2}"/>${can ? `<circle class="ring" cx="${x}" cy="${y}" r="7.5"/>` : ""}${opt.sel === i ? `<circle class="pk" cx="${x}" cy="${y}" r="10"/>` : ""}
+        <circle class="core" cx="${x}" cy="${y}" r="${rk ? 4.2 : 3.2}"/>${st.sty ? `<path class="dia" d="M${x} ${y - 7}L${x + 7} ${y}L${x} ${y + 7}L${x - 7} ${y}Z"/>` : ""}${can ? `<circle class="ring" cx="${x}" cy="${y}" r="7.5"/>` : ""}${opt.sel === i ? `<circle class="pk" cx="${x}" cy="${y}" r="10"/>` : ""}
         <text class="lbl" text-anchor="${anchor}">${tsp}</text></g>`;
     });
     return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" data-w="${W}" data-h="${H}" data-sky="${esc(skill)}" data-mode="${L.mode}" data-fx="${pos[focus][0]}" data-fy="${pos[focus][1]}" style="--skfs:${L.fs}px" aria-label="${esc(skill)} perk stars"><defs><radialGradient id="skglow"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".4" stop-color="#bcd6ff" stop-opacity=".35"/><stop offset="1" stop-color="#bcd6ff" stop-opacity="0"/></radialGradient><radialGradient id="skglowg"><stop offset="0" stop-color="#fff6d8" stop-opacity=".95"/><stop offset=".4" stop-color="#f0c860" stop-opacity=".4"/><stop offset="1" stop-color="#f0c860" stop-opacity="0"/></radialGradient></defs>${bg}${lines}${stars}</svg>`;
@@ -260,6 +270,7 @@ const SKYUI = (() => {
     if (old && old.dataset.key === key) return;
     const div = document.createElement("div"); div.className = "skc"; div.dataset.key = key; div.innerHTML = svg(skill, s);
     if (old) old.replaceWith(div); else chips.after(div);
+    if (!div.nextElementSibling?.classList.contains("skz")) div.insertAdjacentHTML("afterend", `<div class="skz" role="group" aria-label="Zoom the stars"><button class="btn sm ghost" data-skz="-" aria-label="Zoom out">−</button><button class="btn sm ghost" data-skz="0" aria-label="Show the whole tree">⤢</button><button class="btn sm ghost" data-skz="+" aria-label="Zoom in">+</button><small>${typeof I18N !== "undefined" && I18N.lang && I18N.lang() === "pl" ? "◇ styl: jeden na drzewko" : "◇ style: one per tree"}</small></div>`);
     fit(div.parentElement);
   }
   let pending = false;
@@ -270,6 +281,14 @@ const SKYUI = (() => {
     decorate(side);
   }
   const live = typeof document !== "undefined" && typeof document.addEventListener === "function" && typeof requestAnimationFrame === "function";
+  /* the − / ⤢ / + buttons under the sky (perks2x.js: trees got big; pinching isn't easy for everyone) */
+  function zoomBtn(b) {
+    const box = b.closest(".skz")?.previousElementSibling; if (!box || !box.classList.contains("skc")) return;
+    const el = box.querySelector("svg[data-w]"); if (!el) return;
+    const v = view[el.dataset.sky + "|" + el.dataset.mode] || {}, z = v.z || 1, k = b.dataset.skz;
+    setZoom(box, k === "+" ? z * 1.25 : k === "-" ? z / 1.25 : Math.min(box.clientWidth / +el.dataset.w, (box.clientHeight || 9e9) / +el.dataset.h));
+  }
+  if (live) document.addEventListener("click", (e) => { const zb = e.target.closest?.("[data-skz]"); if (zb) zoomBtn(zb); });
   if (live) document.addEventListener("click", (e) => {
     const st = e.target.closest?.("[data-sk-perk]"); if (!st) return;
     const box = st.closest(".skc"), list = box?.parentElement?.querySelector(".skc ~ .list") || box?.nextElementSibling;
@@ -282,5 +301,5 @@ const SKYUI = (() => {
     document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", boot) : boot();
     setInterval(() => { const side = document.getElementById("side"); if (side && !side.dataset.skyui) init(); }, 1000);
   }
-  return { svg, layout, decorate, fit, setZoom, refocus, MODES };
+  return { svg, layout, decorate, fit, setZoom, refocus, zoomBtn, MODES };
 })();

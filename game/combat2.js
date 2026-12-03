@@ -350,6 +350,8 @@ const COMBAT2 = (() => {
     if (me) {
       me.classList.add("c2hud");
       orb(me, sess, o.playing);   // [fightdeclutter] the orb is the one place for your numbers: no slim bars over your head any more
+      // [fightui] the enchanted weapon's charge (chargebar.js) was inside the hidden slim bars: a thin meter beside the orb instead
+      const ch = me.querySelector(".tbsub .tbbar.ch"); if (ch) { ch.classList.add("c2ch"); me.appendChild(ch); }
       ov.appendChild(me);
     }
     // a hot spot over you in the scene: drag a heal or a potion onto yourself there

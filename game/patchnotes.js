@@ -10,7 +10,7 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
-    { id: "b441-spellsmod", build: 441, date: "4 Dec 2026", title: "A much bigger spellbook: combos, rituals and spell research", items: [
+    { id: "b447-spellsmod", build: 447, date: "4 Dec 2026", title: "A much bigger spellbook: combos, rituals and spell research", items: [
       "40 new spells across all six schools, from Novice to Master: over 170 in all. Find them at court wizards, at the College and in loot.",
       "New kinds of magic: hexes that make a foe hit softer, spells that crack its guard, war chants that make you and your friends hit harder, and drains that heal you as they hurt.",
       "School combos: cast two spells that go together at the same foe (fire then frost, frost then shock, a summon and a heal...) and a combo goes off, with its own banner.",
@@ -18,6 +18,29 @@ const PATCHNOTES = (() => {
       "Spell research at the College: pick a school, an effect and a shape, pay gold and reagents, and after a while it's your own spell.",
       "Seven new magic perks for combos, rituals, hexes, drains and research.",
       "The Magic menu has Favourites (star any spell), Rituals, and search by school or element (try \"frost\"). Each spell shows which combos it's part of.",
+    ] },
+    { id: "b446-perks", build: 446, date: "4 Dec 2026", title: "Perk overhaul: 175 new perks and fighting styles", items: [
+      "Every skill tree grew: 175 new perks, over 600 in all. They change how you fight, not just how hard.",
+      "Pick a style in most trees: parry, fury or spellsword with one-handed blades; quick-shot or sniper with a bow; pyromancer, cryomancer or stormcaller in Destruction; lightbringer, necromantic healing or warden of light in Restoration, and many more. One style per tree.",
+      "New ways to fight: momentum from hits in a row, fury from the blows you take, marks on a foe, dents in its guard, parries, mirror images, foes who hesitate, spiked armour, a last stand, life-draining spells, echoing spells and elements on your blade. Small marks on the fight screen show what's building up.",
+      "The perk stars show style perks with a diamond and have − / + buttons to zoom big trees.",
+      "Your old perks are kept, and everyone gets one free perk reset (on the Character screen) to try the new trees.",
+    ] },
+    { id: "b445-mapsharp", build: 445, date: "4 Dec 2026", title: "Sharper map when zoomed in", items: [
+      "Sharper map when zoomed in: close up, fine hand-inked detail is drawn over the painted map at your screen's full sharpness (slopes, grass, reeds, stones, shores and coasts), so it no longer looks smeared.",
+      "The phone app keeps the map painting at full size.",
+    ] },
+    { id: "b442-fightui", build: 442, date: "4 Dec 2026", title: "Fight screen fixes", items: [
+      "In a party, a teammate's channelled spell or crit now shows the same result on every phone (it could show as a fail on the other phones).",
+      "Small phones: the foe's card no longer sits on top of an empty strip of the fight log.",
+      "Your enchanted weapon's charge is back on the fight screen: a thin bar next to your health orb.",
+    ] },
+    { id: "b441-plfinal", build: 441, date: "3 Dec 2026", title: "Polish: everything translated", items: [
+      "In Polish, the title screen now reads Drogi Północy.",
+      "Perks are called atuty everywhere in Polish, like in Skyrim.",
+      "Boss fights in the new story speak Polish: every phase line and every helper that joins in.",
+      "Travel messages, the quest reminder when you arrive, demon gate news and item comparisons are no longer half in English.",
+      "The land's new name now bends properly in Polish: Synowie Skarnvaldu, cały Skarnvald.",
     ] },
     { id: "b440-sounds", build: 440, date: "4 Dec 2026", title: "New sounds: ambience and effects", items: [
       "The world sounds alive: wind, blizzards, rain and thunder, rivers, the sea, waterfalls, birds by day and crickets and owls at night, frogs in the marsh.",

@@ -6442,6 +6442,17 @@ body:has(.ncside) #side::after{content:"";display:block;height:calc(130px + env(
 .cgpre{position:relative}
 .cgpre .cgpf{float:left;width:40px;height:40px;margin:0 8px 0 0;border-radius:50%;overflow:hidden;border:1px solid rgba(214,190,130,.45);background:#1a140e}
 .cgpre .cgpf .bustslot,.cgpre .cgpf img,.cgpre .cgpf svg,.cgpre .cgpf canvas{width:40px;height:40px;display:block;object-fit:cover}
+/* perks2x.js: style stars (one per tree), zoom buttons under the sky, perk stacks in a fight */
+.skc .st .dia{fill:none;stroke:#d8b46a;stroke-width:1.2;opacity:.75}.skc .st.on .dia{opacity:1;stroke-width:1.6}.skc .st.shut{opacity:.35}.skc .st.shut .dia{stroke-dasharray:2 2}
+.skz{display:flex;align-items:center;gap:6px;margin:-2px 0 6px}.skz .btn{min-width:38px;min-height:34px;padding:2px 8px;font-size:16px}.skz small{opacity:.7;margin-left:auto;font-size:12px}
+.tbst .st.p2x{color:#f0dba8;border:1px solid rgba(216,180,106,.35)}.tbst .st.p2x-rage{color:#ff9b7a}.tbst .st.p2x-grit{color:#b9c7d8}.tbst .st.p2x-mark{color:#ffd36b}.tbst .st.p2x-sund{color:#c9c2b8}.tbst .st.p2x-focus{color:#9fd3ff}
+.p2x-card{border-color:var(--gold)}
+/* [fightui] an empty fight log is hidden: the scroll-back log's display:block (foepanel) left it as a thin strip under the foe's card on small phones */
+#tbf .tblog[hidden],#tbf.c2 .c2ov .tblog[hidden]{display:none!important}
+/* [fightui] the weapon charge meter beside your health orb: one thin line, under your name and statuses */
+#tbf.c2 .tbu.me>.tbbar.ch.c2ch{display:block;height:11px;margin:0 0 6px;border-radius:6px;background:rgba(8,10,14,.6);box-shadow:inset 0 0 0 1px rgba(180,156,255,.35)}
+#tbf.c2 .tbu.me>.tbbar.ch.c2ch .num{font-size:9px}
+#tbf.c2 .tbu.me>.tbbar.ch.c2ch.cb-empty{box-shadow:inset 0 0 0 1px rgba(212,72,58,.6)}
 
 /* survival.js: the warmth / food / drink / rest strip (SkyUI-style thin meters) and its sheet */
 .svhud{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;width:100%;margin:0 0 10px;padding:5px 9px;border:1px solid rgba(200,190,160,.28);border-radius:6px;background:rgba(10,12,16,.72);color:#e4dccb;font:inherit;font-size:.72rem;text-align:left;cursor:pointer}
@@ -6464,6 +6475,8 @@ body:has(.ncside) #side::after{content:"";display:block;height:calc(130px + env(
 .svsheet .svacts{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
 /* spellsmod: research chips wrap on a phone instead of squeezing; combos line in spell details */
 .sr-row{flex-wrap:wrap!important;overflow:visible!important;row-gap:6px}.sr-row .sb-tier{flex:0 0 auto!important;min-width:0!important;padding:7px 10px}.sm-combos{color:var(--gold,#d8b45a);margin-top:4px}
+/* [plfinal] Polish title: room above the gold letters so the accent of Ó is not cut off */
+.tlogo.tl-pl .tl-g{padding-top:.22em;margin-top:-.22em}
 </style>
 <script src="gameicons.js"></script>
 <script src="vrand.js"></script>
@@ -6495,6 +6508,7 @@ body:has(.ncside) #side::after{content:"";display:block;height:calc(130px + env(
 <script src="perks.js"></script>
 <script src="perkreset.js"></script>
 <script src="perkfx.js"></script>
+<script src="perks2x.js"></script>
 <script src="appear.js"></script>
 <script src="racefx.js"></script>
 <script src="foeperks.js"></script>
@@ -7002,6 +7016,7 @@ body:has(.ncside) #side::after{content:"";display:block;height:calc(130px + env(
 <script src="i18n_fightlog.js"></script>
 <script src="i18n_sweep3.js"></script>
 <script src="i18n_firsthour.js"></script>
+<script src="i18n_perks2x.js"></script>
 <script src="i18n.js"></script>
 <script src="i18n_intro.js"></script>
 <script src="i18n_ncpl.js"></script>
@@ -7141,6 +7156,7 @@ body:has(.ncside) #side::after{content:"";display:block;height:calc(130px + env(
 <script src="nc_endgame_data.js"></script>
 <script src="nc_endgame.js"></script>
 <script src="sfxhooks.js"></script>
+<script src="i18n_plfinal.js"></script>
 <script src="ui.js"></script>
 </body>
 </html>

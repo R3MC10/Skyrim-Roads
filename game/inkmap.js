@@ -183,6 +183,14 @@ const INKMAP = (() => {
   }
   /* the wash colour of a terrain cell (to tint the inked marks), or null before the wash is built */
   const cellRGB = (i) => (cellCol ? [cellCol[i * 3], cellCol[i * 3 + 1], cellCol[i * 3 + 2]] : null);
+  /* [mapsharp] the detail overlay only needs the painting's own colour per cell (cheap: a few halvings), not the wash */
+  let dCol = null, dColSrc = null;
+  function detailCols(img) {
+    if (!img || dColSrc === img) return;
+    dColSrc = img;
+    try { dCol = cellMeans(img); } catch { dCol = null; }
+  }
+  const dRGB = (i) => (dCol ? [dCol[i * 4], dCol[i * 4 + 1], dCol[i * 4 + 2]] : null);
 
   // ---------------------------------------------------------------- vector features, built once
   let F = null;
@@ -202,13 +210,27 @@ const INKMAP = (() => {
       slope[i] = clamp((dx + dy) * 9, -1, 1) * clamp((hg[i] - 0.16) * 2.6, 0, 1);
       dir[i] = Math.atan2(dy, dx);   // downhill is the other way: hachures run along the fall line
     }
-    F = { coast, lakes, rivers, border, slope, dir };
+    // [mapsharp] the same lines in short pieces with their boxes, so a close-up tile only strokes what crosses it
+    const pieces = (pts, close, n = 24) => {
+      const out = [], P2 = pts.map(P); if (close && P2.length) P2.push(P2[0]);
+      for (let i = 0; i < P2.length - 1; i += n) {
+        const seg = P2.slice(i, i + n + 1), p = new Path2D(); let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+        seg.forEach(([x, y], j) => { j ? p.lineTo(x, y) : p.moveTo(x, y); x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); });
+        out.push({ p, b: [x0, y0, x1, y1] });
+      }
+      return out;
+    };
+    const coastP = WORLD.coast ? pieces(WORLD.coast, false) : [], lakeP = (WORLD.lakePolys || []).flatMap((pl) => pieces(pl, true));
+    F = { coast, lakes, rivers, border, slope, dir, coastP, lakeP };
     return F;
   }
 
   // ---------------------------------------------------------------- one tile
   /* lv: zoom step (device px per map unit = 2^(lv/2)); tx, ty: tile index; dpr: device pixels per CSS pixel */
-  function renderTile(lv, tx, ty, dpr) {
+  /* detail: the overlay on top of the painting's tile pyramid (detail-on-zoom): only fine crisp ink that sits on the
+     painting's own shapes (slope hachures, grass tufts, reeds, stones in the painting's colours, sea ripples, the coast
+     and lake shores), lighter, with no wash and no trees or peaks of its own (the painting has those) */
+  function renderTile(lv, tx, ty, dpr, detail) {
     const ks = Math.pow(2, lv / 2), P = ks / dpr, px = dpr / ks;   // P: CSS px per map unit; px: map units per CSS px
     const c = mk(TILE, TILE), g = c.getContext("2d");
     const span = TILE / ks, x0 = tx * span, y0 = ty * span, x1 = x0 + span, y1 = y0 + span;
@@ -222,7 +244,7 @@ const INKMAP = (() => {
     const dens = clamp(Math.round((P * P) / 7), 1, 6);   // more, smaller marks the closer you look
     // hachures: short ink strokes down the shadowed slopes
     const hn = clamp(Math.round(P / 2.6), 1, 5), hlen = clamp(2.4 * P, 5, 11) * px;
-    g.strokeStyle = "rgba(52,36,22,.5)"; g.lineWidth = 0.7 * px;
+    g.strokeStyle = detail ? "rgba(40,28,18,.42)" : "rgba(52,36,22,.5)"; g.lineWidth = (detail ? 0.6 : 0.7) * px;
     g.beginPath();
     for (let y = cy0; y <= cy1; y++) for (let x = cx0; x <= cx1; x++) {
       const i = y * GW + x, s = f.slope[i], t = grid[i];
@@ -236,6 +258,7 @@ const INKMAP = (() => {
     }
     g.stroke();
     // the lands beyond Skyrim: light diagonal hatching
+    if (!detail) {
     g.strokeStyle = "rgba(60,44,28,.22)"; g.lineWidth = 0.6 * px; g.beginPath();
     const step = clamp(7 * px, 1.2, 6);
     for (let y = cy0; y <= cy1; y++) for (let x = cx0; x <= cx1; x++) {
@@ -244,6 +267,7 @@ const INKMAP = (() => {
       for (let d = -CELL; d < CELL; d += step) { const ax = Math.max(bx, bx + d), ay = by + Math.max(0, -d), bx2 = Math.min(bx + CELL, bx + CELL + d), by2 = by + CELL - Math.max(0, d); g.moveTo(ax, ay); g.lineTo(bx2, by2); }
     }
     g.stroke();
+    }
     // sea: a few wave strokes
     g.strokeStyle = "rgba(200,222,230,.28)"; g.lineWidth = 0.7 * px; g.beginPath();
     for (let y = cy0; y <= cy1; y++) for (let x = cx0; x <= cx1; x++) {
@@ -253,7 +277,7 @@ const INKMAP = (() => {
     }
     g.stroke();
     // glyphs
-    const ink = "rgba(30,22,14,.88)", lw = 0.85 * px;
+    const ink = detail ? "rgba(30,22,14,.62)" : "rgba(30,22,14,.88)", lw = (detail ? 0.7 : 0.85) * px;
     for (let y = cy0; y <= cy1; y++) for (let x = cx0; x <= cx1; x++) {
       const i = y * GW + x, t = grid[i], h = hgr[i];
       let prob = 0, kind = "";
@@ -263,15 +287,27 @@ const INKMAP = (() => {
       else if (t === T.TUNDRA || t === T.GRASS) { kind = "tuft"; prob = 0.2; }
       else if (t === T.VOLCANIC) { kind = "rock"; prob = 0.1; }
       else if (t === T.MOUNTAIN || t === T.PEAK) { kind = "peak"; prob = 0.05 + h * 0.07; }
-      if (!kind) continue;
+      if (!kind || (detail && (kind === "peak" || kind === "snowpine" || kind === "pine" || kind === "round"))) continue;   // the painting has its own trees and peaks
       const n = kind === "peak" ? clamp(Math.round(dens / 3), 1, 2) : dens;
       for (let k = 0; k < n; k++) {
         if (hash(x, y, k * 3 + 1) > prob) continue;
         const gx = x * CELL + hash(x, y, k * 3 + 2) * CELL, gy = y * CELL + hash(x, y, k * 3 + 3) * CELL, r = hash(x, y, k + 77);
-        glyph(g, kind, gx, gy, P, px, lw, ink, t === T.PINE, h, r, cellRGB(i));
+        glyph(g, kind, gx, gy, P, px, lw, ink, t === T.PINE, h, r, detail ? dRGB(i) : cellRGB(i));
       }
     }
     // ---- water and edges, as ink lines
+    if (detail) {   // the painting has the water: a fine crisp shore line on it, no second river or border
+      const m = 12 * px, hit = (b) => b[2] >= x0 - m && b[0] <= x1 + m && b[3] >= y0 - m && b[1] <= y1 + m;
+      g.strokeStyle = "rgba(24,34,38,.5)"; g.lineWidth = 0.8 * px;
+      for (const q of f.lakeP) if (hit(q.b)) g.stroke(q.p);
+      const cp = f.coastP.filter((q) => hit(q.b));
+      if (cp.length) {
+        g.strokeStyle = "rgba(220,234,238,.22)"; g.lineWidth = 0.6 * px;
+        for (let k = 1; k <= 2; k++) { g.save(); g.translate(0, -k * 3 * px); for (const q of cp) g.stroke(q.p); g.restore(); }
+        g.strokeStyle = "rgba(24,30,32,.55)"; g.lineWidth = 1 * px; for (const q of cp) g.stroke(q.p);
+      }
+      return c;
+    }
     if (f.lakes.length) {
       for (const lp of f.lakes) { g.strokeStyle = "rgba(220,236,240,.35)"; g.lineWidth = 2.2 * px; g.stroke(lp); g.strokeStyle = ink; g.lineWidth = 1.1 * px; g.stroke(lp); }
     }
@@ -348,26 +384,27 @@ const INKMAP = (() => {
   // ---------------------------------------------------------------- the cache and the per-frame draw
   const tiles = new Map();   // key → canvas, oldest first
   let missing = 0, lastLv = null;
-  const keyOf = (lv, tx, ty, dpr) => `${lv}|${tx}|${ty}|${dpr}`;
-  function get(lv, tx, ty, dpr, make) {
-    const k = keyOf(lv, tx, ty, dpr); let c = tiles.get(k);
+  const keyOf = (lv, tx, ty, dpr, d) => `${d ? "d" : ""}${lv}|${tx}|${ty}|${dpr}`;
+  function get(lv, tx, ty, dpr, make, d) {
+    const k = keyOf(lv, tx, ty, dpr, d); let c = tiles.get(k);
     if (c) { tiles.delete(k); tiles.set(k, c); return c; }
     if (!make) return null;
-    c = renderTile(lv, tx, ty, dpr); tiles.set(k, c);
+    c = renderTile(lv, tx, ty, dpr, d); tiles.set(k, c);
     while (tiles.size > MAX_TILES) tiles.delete(tiles.keys().next().value);
     return c;
   }
   /* the level whose tiles are drawn at k device px per map unit: never stretched up (drawn at 0.71…1×) */
   const levelFor = (k) => clamp(Math.ceil(2 * Math.log2(Math.max(0.5, k)) - 1e-6), -2, 14);
-  function drawLevel(g, lv, k, ox, oy, cw, ch, dpr, make, t0) {
+  function drawLevel(g, lv, k, ox, oy, cw, ch, dpr, make, t0, d, dry) {
     const ks = Math.pow(2, lv / 2), span = TILE / ks, sc = k / ks, sz = TILE * sc;
     const tx0 = Math.max(0, Math.floor(-ox / k / span)), tx1 = Math.min(Math.ceil(W / span) - 1, Math.floor((cw - ox) / k / span));
     const ty0 = Math.max(0, Math.floor(-oy / k / span)), ty1 = Math.min(Math.ceil(H / span) - 1, Math.floor((ch - oy) / k / span));
     let miss = 0;
     for (let ty = ty0; ty <= ty1; ty++) for (let tx = tx0; tx <= tx1; tx++) {
       const can = make && performance.now() - t0 < BUDGET_MS;
-      const c = get(lv, tx, ty, dpr, can);
+      const c = get(lv, tx, ty, dpr, can, d);
       if (!c) { miss++; continue; }
+      if (dry) continue;
       const X = Math.floor(ox + tx * sz), Y = Math.floor(oy + ty * sz), X2 = Math.ceil(ox + (tx + 1) * sz), Y2 = Math.ceil(oy + (ty + 1) * sz);
       g.drawImage(c, X, Y, X2 - X, Y2 - Y);
     }
@@ -393,9 +430,29 @@ const INKMAP = (() => {
     if (!missing) lastLv = lv;
     g.restore();
   }
-  const pending = () => missing > 0;
-  const stats = () => ({ tiles: tiles.size, missing, level: lastLv });
-  const reset = () => { tiles.clear(); missing = 0; lastLv = null; };
-  return { draw, pending, stats, reset, levelFor, TILE, wash: () => wash };
+  /* [mapsharp] detail-on-zoom over the painting's tile pyramid: the crisp ink (renderTile's detail mode) laid on the
+     painting with strength a (0..1, map.js fades it in as the painting runs out of its own pixels). The painting's
+     colours (cellCol) tint the little trees and stones, so the ink belongs to the painting. Tiles are inked at the
+     screen's own resolution and cached like the chart's; a whole new zoom step is shown at once (the previous step
+     stays until every tile in view is ready), so marks never double up. */
+  let dMissing = 0, dLast = null;
+  function drawDetail(g, img, k, ox, oy, cw, ch, dpr, a) {
+    if (a <= 0 || typeof Terrain === "undefined" || !Terrain.grid) { dMissing = 0; return; }
+    const t0 = performance.now();
+    detailCols(img);   // samples the painting's colours once
+    g.save(); g.globalAlpha = a;
+    g.beginPath(); g.rect(ox, oy, W * k, H * k); g.clip();
+    g.imageSmoothingEnabled = true; g.imageSmoothingQuality = "high";
+    const lv = levelFor(k);
+    dMissing = drawLevel(g, lv, k, ox, oy, cw, ch, dpr, true, t0, true, true);   // ink what's missing (within the budget), draw nothing yet
+    const show = !dMissing ? lv : dLast;
+    if (show != null) drawLevel(g, show, k, ox, oy, cw, ch, dpr, false, t0, true, false);
+    if (!dMissing) dLast = lv;
+    g.restore();
+  }
+  const pending = () => missing > 0 || dMissing > 0;
+  const stats = () => ({ tiles: tiles.size, missing, level: lastLv, detail: dLast, detailMissing: dMissing });
+  const reset = () => { tiles.clear(); missing = 0; lastLv = null; dMissing = 0; dLast = null; };
+  return { draw, drawDetail, pending, stats, reset, levelFor, TILE, wash: () => wash };
 })();
 if (typeof module !== "undefined") module.exports = INKMAP;

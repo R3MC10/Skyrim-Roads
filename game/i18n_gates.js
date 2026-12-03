@@ -43,7 +43,7 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     [/^If nobody closes it, it grows into the (.+) in (.+)\.$/, (m) => `Jeśli nikt jej nie zamknie, za ${m[2]} wyrośnie z niej ${tr(m[1])}.`],
     [/^Travel to (.+)$/, (m) => `Podróżuj do: ${tr(m[1])}`],
     [/^\s*A demon gate has torn open near (.+), in (.+)\.$/, (m) => `Wyrwa rozdarła się koło miejsca ${tr(m[1])} (${tr(m[2])}).`],
-    [/^\s*Nobody closed it: the gate near (.+) has grown into the (.+)\.$/, (m) => `Nikt jej nie zamknął: wyrwa koło miejsca ${tr(m[1])} wyrosła w ${tr(m[2])}.`],
+    [/^\s*Nobody closed it: the gate near (.+) has grown into the (.+)\.$/, (m) => `Nikt jej nie zamknął: wyrwa koło miejsca ${tr(m[1])} urosła. Teraz to ${tr(m[2])}.`],
     [/^\s*The (.+) near (.+) has been closed\.$/, (m) => `${tr(m[1])} koło miejsca ${tr(m[2])} została zamknięta.`],
     [/^\s*The gate weakens \(\+(\d+)\)\.$/, (m) => `Wyrwa słabnie (+${m[1]}).`],
     [/^\s*With a sound like the sky tearing, the (.+) collapses\.$/, (m) => `Z dźwiękiem jak rozdzierane niebo ${tr(m[1])} się zapada.`],
