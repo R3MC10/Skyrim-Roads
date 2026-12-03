@@ -200,7 +200,7 @@ const I18N_QACORE4 = (() => {
     [/^Loot: (.+)$/, (m) => `Łup: ${m[1]}`],
     [/^Found so far: (\d+) gold(.*)$/, (m) => `Znalezione do tej pory: ${m[1]} złota${m[2]}`],
     [/^\((.+) gear\)\.$/, (m) => `(zestaw: ${W(m[1])}).`],
-    [/^Set them to (\w+), (\w+), (\w+)$/, (m) => `Ustaw je: ${[m[1], m[2], m[3]].map(W).join(", ")}`],
+    [/^Set them to (\w+), (\w+), (\w+)$/, (m) => `Ustaw je: ${[m[1], m[2], m[3]].map((x) => ({ Up: "w górę", Down: "w dół", Middle: "w środek" })[x] || W(x)).join(", ")}`],
     [/^Pick the (.+) growing on the walls$/, (m) => `Zerwij ze ścian: ${W(m[1])}`],
     [/^In-game time: something new moves in on Day (\d+), (\d+:\d+) \(about (\d+) real (hours?|minutes)\)\.$/,
       (m) => `Czas w grze: coś nowego wprowadzi się w dniu ${m[1]}, o ${m[2]} (w prawdziwym czasie to mniej więcej ${m[3]} ${m[4].startsWith("hour") ? plural(m[3], "godzina", "godziny", "godzin") : "min"}).`],

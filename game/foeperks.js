@@ -129,12 +129,15 @@ const FOEPERKS = (() => {
   }
 
   /* the 1–3 names to show on encounter cards and at the top of the fight log */
-  const notable = (fp, k = 3) => (fp && fp.list.length ? fp.list.slice(0, k) : []);
-  const label = (e) => { const fp = build(e); return fp && fp.list.length ? `${fp.archName} · ${notable(fp).join(", ")}${fp.list.length > 3 ? ` +${fp.list.length - 3}` : ""}` : ""; };
+  /* in Polish each name is translated on its own ("Armsman 2" → "Zbrojny 2"): the joined line is one text node the dictionary can't split */
+  const isPl = () => { try { return typeof I18N !== "undefined" && I18N.lang() === "pl"; } catch (e) { return false; } };
+  const tr = (x) => { try { if (!isPl()) return x; const m = String(x).match(/^(.*?)( \d+)?$/); return (I18N.tr(m[1]) || m[1]) + (m[2] || ""); } catch (e) { return x; } };
+  const notable = (fp, k = 3) => (fp && fp.list.length ? fp.list.slice(0, k).map(tr) : []);
+  const label = (e) => { const fp = build(e); return fp && fp.list.length ? `${tr(fp.archName)} · ${notable(fp).join(", ")}${fp.list.length > 3 ? ` +${fp.list.length - 3}` : ""}` : ""; };
   const ELCLS = { fire: "el-fire", frost: "el-frost", shock: "el-shock", sun: "el-heal" };
   const html = (e, esc = (x) => x) => {
     const fp = build(e); if (!fp || !fp.list.length) return "";
-    return `<p class="foeperks ${ELCLS[fp.el] || ""}"><b>${esc(fp.archName)}</b> · ${notable(fp).map((p) => `<span>${esc(p)}</span>`).join(", ")}${fp.list.length > 3 ? ` <small>+${fp.list.length - 3} perks</small>` : ""}</p>`;
+    return `<p class="foeperks ${ELCLS[fp.el] || ""}"><b>${esc(tr(fp.archName))}</b> · ${notable(fp).map((p) => `<span>${esc(p)}</span>`).join(", ")}${fp.list.length > 3 ? ` <small>+${fp.list.length - 3} ${isPl() ? "atuty" : "perks"}</small>` : ""}</p>`;
   };
 
   /* expected damage multiplier of a foe's blows from its perks (Smart AI) */

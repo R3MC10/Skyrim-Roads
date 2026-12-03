@@ -161,5 +161,17 @@ ok(!sm, "Smiler / hold wording: " + sm);
 // test_polishsweep's two: a " · " piece inside a pattern, an icon in front of a dictionary line
 ok(I.tr("Attack: 8 · familiar 14") === "Atak: 8 · chowaniec 14", "' · ' pieces inside '{plot}: {what}'");
 ok(I.tr(" Something by the road") === " Coś przy drodze", "icon in front kept");
+// QA 5: leftovers from playing in Polish
+ok(pl("The Giant's Stomp did most of the damage (62%).") === "Najwięcej obrażeń zadał ruch „Tupnięcie” (Olbrzym): 62%.", "defeat line names the foe in Polish, no '(The Giant)': " + pl("The Giant's Stomp did most of the damage (62%)."));
+ok(pl("The Giant was too strong this time.") === "Tym razem za silny przeciwnik: Olbrzym.", "defeat line without 'The'");
+ok(pl("Set them to Down, Middle, Up") === "Ustaw je: w dół, w środek, w górę", "lever puzzle buttons: " + pl("Set them to Down, Middle, Up"));
+ok(pl("Set them to Eagle, Fox, Owl") === "Ustaw je: Orzeł, Lis, Sowa", "rune puzzle buttons");
+ok(/kolejność: \$\{order\.map\(say\)/.test(src4("dyndun.js")), "rune puzzle text names the runes in Polish");
+ok(pl("Quest added: Lesson: Saddle Up") === "Nowe zadanie: Lekcja: Na koń", "lesson in the Quest added toast: " + pl("Quest added: Lesson: Saddle Up"));
+ok(pl("My Thane. It's good to see you in Whiterun.") === "Mój tanie. Dobrze cię widzieć w Kornhaldzie.", "thane greeting: " + pl("My Thane. It's good to see you in Whiterun."));
+ok(R.rn("W Forcie Kastav trzymają jeńców. Idziesz do Fortu Kastav.", "pl") === "W Forcie Ravnsund trzymają jeńców. Idziesz do Fortu Ravnsund.", "forts renamed in every Polish case");
+ok(pl("You wander too close to a giant's camp. The giant raises its club.") === "Podchodzisz za blisko obozu olbrzyma. Olbrzym unosi maczugę.", "giants are olbrzymy");
+{ const fpsrc = src4("foeperks.js"); ok(/notable = [^\n]*\.map\(tr\)/.test(fpsrc) && /tr\(fp\.archName\)/.test(fpsrc), "foe perk line ('Warrior · Armsman, Shield Wall') translated piece by piece");
+  const FP = c.FOEPERKS; if (FP && FP.label) { const lab = FP.label({ name: "Bandit chief", level: 20, tags: ["humanoid", "elite"], dmg: 20, health: 200 }); ok(!lab || !/Armsman|Shield Wall|Warrior/.test(lab), "foe perk line in Polish: " + lab); } }
 console.log(fails ? `FAILED ${fails} of ${n}` : `qatext ok (${n} checks)`);
 process.exit(fails ? 1 : 0);

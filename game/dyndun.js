@@ -384,10 +384,11 @@ const DYNDUN = (() => {
     const opts = new Set([order.join("-")]);
     for (let k = 0; opts.size < 3 && k < 30; k++) opts.add([0, 1, 2].map(() => pickR(R, toks)).join("-"));
     const options = [...opts].sort(() => R() - 0.5);
-    const say = (x) => (lever ? { Up: W("up", "w górę"), Down: W("down", "w dół"), Middle: W("middle", "w środek") }[x] : x);
+    const RPL = { Eagle: "Orzeł", Snake: "Wąż", Wolf: "Wilk", Owl: "Sowa", Hawk: "Jastrząb", Fox: "Lis" };
+    const say = (x) => (lever ? { Up: W("up", "w górę"), Down: W("down", "w dół"), Middle: W("middle", "w środek") }[x] : W(x, RPL[x] || x));
     const text = lever
       ? W(`Three rusted levers stand by a sealed door. Someone scratched a note on the wall: "${order.map(say).join(", ")}. Not the other way."`, `Przy zamkniętych drzwiach stoją trzy zardzewiałe dźwignie. Ktoś wydrapał na ścianie: „${order.map(say).join(", ")}. Nie inaczej”.`)
-      : W(`Three rune stones turn in a wall. The floor mosaic shows them in order: ${order.join(", ")}.`, `W ścianie obracają się trzy kamienie z runami. Mozaika na posadzce pokazuje kolejność: ${order.join(", ")}.`);
+      : W(`Three rune stones turn in a wall. The floor mosaic shows them in order: ${order.join(", ")}.`, `W ścianie obracają się trzy kamienie z runami. Mozaika na posadzce pokazuje kolejność: ${order.map(say).join(", ")}.`);
     return { ...r, order: order.join("-"), options, text, dynPz: lever ? "lever" : "rune", title: lever ? W("Lever puzzle", "Zagadka z dźwigniami") : W("Rune stones", "Kamienie z runami") };
   }
   function secretRoom(s, kind) {
