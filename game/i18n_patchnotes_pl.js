@@ -7,6 +7,17 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b494-feelfx": ["Północ brzmi i czuje się jak trzeba",
+      "Muzyka podąża teraz za tobą: ekran tytułowy, miasta, każdy region dziczy, noc, karczmy, podziemia, walki i bossowie mają w ścieżce dźwiękowej swoje miejsce. Przechodzi płynnie z jednej w drugą: szybko w walkę, powoli z niej.",
+      "Jak za dawnych lat, muzyka w drodze robi sobie przerwy: po utworze w drodze, w mieście czy w podziemiach przychodzi cicha chwila, tylko wiatr i świat, zanim zagra następny, a ten sam utwór nigdy nie gra dwa razy z rzędu.",
+      "Gdy przy małym zdrowiu zaczyna walić ci serce, muzyka zamyka się wokół ciebie.",
+      "Nowe dźwięki menu: głębokie, miękkie stuknięcie przy otwieraniu menu, delikatne tyknięcie przy przewijaniu list, ciężkie przewracanie kartki w Dzienniku, dzwoneczek, gdy zapala się atut, a zdejmowanie ekwipunku brzmi inaczej niż zakładanie.",
+      "Ludzie mruczą, stękają i się śmieją (bez słów): kupcy witają cię „hm?”, karczmarz czasem się roześmieje, a nieprzyjaźni burczą. W walce słyszysz własny wysiłek, a jęk, gdy ktoś zostaje powalony. Zdarza się to rzadko, a każda rasa i każda osoba brzmi trochę inaczej.",
+      "Nowe zadania wsuwają się w lewym górnym rogu z niskim gongiem, nazwa zadania pojawia się eleganckim pismem, a pod nią rysuje się złota linia; dołącza do niej pierwszy cel. Ukończone zadania dostają krótką fanfarę.",
+      "Awans to teraz prawdziwa chwila: nowy poziom świeci na środku ekranu w złotym kręgu, wzbiera chór, a ty od razu możesz wybrać, co ma rosnąć.",
+      "Banery i awans czekają, aż skończy się walka albo scena fabularna, i nigdy się nie piętrzą.",
+      "Polskie litery (ą, ę, ł, ś, ż…) używają teraz wszędzie liter z gry zamiast innej, zastępczej czcionki.",
+      "Ustawienia → Dźwięk: włącz lub wyłącz muzykę w walkach, w miastach, w drodze i w podziemiach, wyłącz ciche przerwy, a jeśli chcesz, wyłącz też głosy."],
     "b492-balance3": ["Poprawki balansu 3: uczciwe walki dla ostrzy i łuków",
       "Niektóre runy na broni liczyły się jako dodatkowe obrażenia, gdy gra dobierała siłę twardego wroga, nawet te, które obrażeń nie dodają (Rozdzieranie, Zguba Pustki, Wysysanie...). Wrogowie dostawali dużo więcej zdrowia, niż twoje ostrze mogło im zabrać. Teraz liczą się tylko runy, które naprawdę ranią.",
       "Skrytobójcy w okolicach 10. poziomu znowu wygrywają większość walk z silnymi wrogami (mniej więcej 8 na 10, było mniej więcej pół na pół).",

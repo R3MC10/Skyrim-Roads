@@ -6833,6 +6833,44 @@ html[lang=pl] .au-tile b{-webkit-line-clamp:3}
 html.pcmap.pc-home .pcsurv.on{display:block;position:fixed;top:50px;left:50%;transform:translateX(-50%);z-index:4;width:min(440px,36vw)}
 html.pcmap .pcsurv .svhud{margin:0;box-shadow:0 6px 18px rgba(0,0,0,.45)}
 html.pcmap .pcsurv .wxcold{margin:0}
+/* ==== [feelfx] quest banners, top-left (feelfx.js): label in small caps, the quest's name in the serif, a gold ink rule that draws itself ==== */
+#qbanner{position:fixed;left:calc(8px + env(safe-area-inset-left));top:calc(env(safe-area-inset-top) + 56px);z-index:31;pointer-events:none;max-width:min(84vw,430px)}
+.qbn{display:flex;align-items:flex-start;gap:10px;padding:10px 34px 11px 14px;background:linear-gradient(90deg,rgba(5,6,7,.92) 0,rgba(5,6,7,.84) 62%,rgba(5,6,7,0) 100%);animation:qbnin .55s cubic-bezier(.2,.8,.2,1) both}
+.qbn.out{animation:qbnout .42s ease-in forwards}
+.qbn-ic{flex:none;line-height:0;margin-top:3px}.qbn-ic img,.qbn-ic svg{width:34px;height:34px}
+.qbn-tx{display:flex;flex-direction:column;min-width:0}
+.qbn-tx small{font:600 11px/1.2 Cinzel,Georgia,serif;letter-spacing:.24em;text-transform:uppercase;color:#cfc4a8}
+.qbn-tx b{font:700 23px/1.12 "Cormorant Garamond",Georgia,serif;letter-spacing:.01em;color:#f8efd8;text-shadow:0 1px 0 #000,0 0 14px rgba(226,187,100,.3);overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.qbn-done .qbn-tx b,.qbn-line .qbn-tx b{color:#ffe7ad}
+.qbn-rule{display:block;width:min(64vw,300px);height:12px;margin:3px 0 1px;overflow:visible}
+.qbn-rule path{fill:none;stroke:#d9b263;stroke-width:1.3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:qbnink .9s ease-out .25s forwards;vector-effect:non-scaling-stroke}
+.qbn-ob{margin:2px 0 0;font:500 14px/1.3 "Barlow Semi Condensed",system-ui,sans-serif;color:#e4dccb;animation:qbnfade .5s ease-out .5s both}
+.qbn-ob i{font-style:normal;font-family:Cinzel,Georgia,serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#cfb57a}
+@keyframes qbnin{from{opacity:0;transform:translateX(-36px)}to{opacity:1;transform:none}}
+@keyframes qbnout{to{opacity:0;transform:translateX(-18px)}}
+@keyframes qbnink{to{stroke-dashoffset:0}}
+@keyframes qbnfade{from{opacity:0}to{opacity:1}}
+.qbn.still,.qbn.still .qbn-ob{animation:none}.qbn.still .qbn-rule path{animation:none;stroke-dashoffset:0}
+@media (min-width:900px){.qbn-tx b{font-size:27px}.qbn{padding:12px 48px 13px 18px}}
+@media (prefers-reduced-motion:reduce){.qbn,.qbn.out,.qbn-ob{animation:none!important}.qbn-rule path{animation:none!important;stroke-dashoffset:0}}
+body.nf-p0 #qbanner{visibility:hidden}
+/* ==== [feelfx] level-up flourish, centre (levelup.js + feelfx.js): a ring of gold rays and diamonds behind the big number ==== */
+#lvln.lvn-mid{top:calc(26vh + env(safe-area-inset-top))}
+.lvn-flourish{position:relative;padding:22px 52px 18px;isolation:isolate}
+.lvn-flourish .lvn-n{font-size:58px;margin:4px 0 6px}
+.lvf{position:absolute;left:50%;top:50%;width:300px;height:300px;margin:-160px 0 0 -150px;z-index:-1;pointer-events:none}
+.lvf-rays i{position:absolute;left:50%;top:50%;width:2px;height:118px;margin-left:-1px;transform-origin:50% 0;transform:rotate(var(--r)) translateY(26px);background:linear-gradient(180deg,rgba(242,212,140,.9),rgba(226,187,100,0));opacity:0;animation:lvfray 1.6s cubic-bezier(.2,.8,.2,1) .1s forwards}
+.lvf-rays i:nth-child(even){height:84px;opacity:0}
+.lvf-gems b{position:absolute;left:50%;top:50%;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;background:#ecc874;box-shadow:0 0 8px rgba(236,200,116,.8);transform:rotate(var(--r)) translateY(-96px) rotate(45deg) scale(.2);opacity:0;animation:lvfgem 1.2s cubic-bezier(.2,.8,.2,1) .35s forwards}
+.lvf-ring{position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-75px 0 0 -75px;border:1px solid rgba(226,187,100,.55);border-radius:50%;box-shadow:0 0 24px rgba(226,187,100,.25),inset 0 0 18px rgba(226,187,100,.2);transform:scale(.4);opacity:0;animation:lvfring 1.1s cubic-bezier(.2,.8,.2,1) .05s forwards}
+@keyframes lvfray{0%{opacity:0;transform:rotate(var(--r)) translateY(10px) scaleY(.2)}40%{opacity:1}100%{opacity:.55;transform:rotate(var(--r)) translateY(26px) scaleY(1)}}
+@keyframes lvfgem{to{opacity:1;transform:rotate(var(--r)) translateY(-104px) rotate(45deg) scale(1)}}
+@keyframes lvfring{to{opacity:1;transform:none}}
+.lvf.still .lvf-rays i,.lvf.still .lvf-gems b,.lvf.still .lvf-ring{animation:none;opacity:.6}
+.lvf.still .lvf-rays i{transform:rotate(var(--r)) translateY(26px)}.lvf.still .lvf-gems b{transform:rotate(var(--r)) translateY(-104px) rotate(45deg)}.lvf.still .lvf-ring{transform:none}
+.lvf-go{pointer-events:auto;margin-top:8px;min-height:40px;animation:qbnfade .5s ease-out 1.6s both}
+@media (prefers-reduced-motion:reduce){.lvf *,.lvf-go{animation:none!important;opacity:.6}.lvf-go{opacity:1}}
+@media (max-width:420px){.lvf{transform:scale(.82)}.lvn-flourish .lvn-n{font-size:50px}}
 </style>
 <script src="gameicons.js"></script>
 <script src="vrand.js"></script>
@@ -7016,6 +7054,7 @@ html.pcmap .pcsurv .wxcold{margin:0}
 <script src="map.js"></script>
 <script src="backup.js"></script>
 <script src="sound.js"></script>
+<script src="musicdir.js"></script>
 <script src="fitcanvas.js"></script><script src="artfit.js"></script><script src="art.js"></script>
 <script src="assets.js"></script>
 <script src="horseart.js"></script>
@@ -7389,6 +7428,7 @@ html.pcmap .pcsurv .wxcold{margin:0}
 <script src="i18n_firsthour.js"></script>
 <script src="i18n_perks2x.js"></script>
 <script src="i18n_combatmod.js"></script>
+<script src="i18n_feelfx.js"></script>
 <script src="i18n.js"></script>
 <script src="i18n_huntmod.js"></script>
 <script src="i18n_homesmod.js"></script>
@@ -7542,6 +7582,8 @@ html.pcmap .pcsurv .wxcold{margin:0}
 <script src="nc_endgame_data.js"></script>
 <script src="nc_endgame.js"></script>
 <script src="sfxhooks.js"></script>
+<script src="barks.js"></script>
+<script src="feelfx.js"></script>
 <script src="i18n_plfinal.js"></script>
 <script src="i18n_qatext.js"></script>
 <script src="dyndun.js"></script>
