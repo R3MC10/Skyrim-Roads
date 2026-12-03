@@ -50,7 +50,10 @@ ok(/DIAG\.settingsHTML\(\)/.test(ui) && /DIAG\.isOpen\(\)\) \{ DIAG\.close\(\)/.
 
 // ---------------------------------------------------------------- map.js: repaint after a lost context
 const map = read("map.js");
-ok(/function lost\(\) \{[\s\S]{0,300}base = null; fog = null;[\s\S]{0,400}INKMAP\.reset\(\)[\s\S]{0,80}MAPTILES\.reset\(\)/.test(map) && /return \{ draw, lost,/.test(map), "WorldMap.lost() drops every cached picture");
+ok(/function lost\(\) \{[\s\S]{0,300}base = null; fog = null;[\s\S]{0,400}INKMAP\.reset\(\)[\s\S]{0,80}MAPTILES\.reset\(\)/.test(map) && /return \{ draw(: safeDraw)?, lost,/.test(map), "WorldMap.lost() drops every cached picture");
+// [mapcheck] a failing sharp layer or a failing frame never leaves the map black, and is listed in Diagnostics
+ok(/function layer\(name[\s\S]{0,200}DIAG\.fail\("map " \+ name/.test(map) && /layer\("tiles"/.test(map) && /layer\("detail"/.test(map), "the tile and detail layers are guarded and logged");
+ok(/function safeDraw\(canvas, v\) \{[\s\S]{0,200}DIAG\.fail\("map draw"[\s\S]{0,200}plain\(canvas, v\)/.test(map), "a failed map frame falls back to the plain painted map");
 
 // ---------------------------------------------------------------- diag.js without a page
 global.PATCHNOTES = { LIST: [{ id: "nc2", build: 0 }, { id: "b460", build: 460 }, { id: "b459", build: 459 }], latest: () => ({ build: 0 }) };

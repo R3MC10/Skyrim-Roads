@@ -10,6 +10,11 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
+    { id: "b487-mapsafe", build: 487, date: "4 Dec 2026", title: "The map: sharp and steady on phones", items: [
+      "The World map now always shows a map. If one of its sharp close-up layers ever fails on a phone, the painting stays and the problem shows up in Menu → Diagnostics, instead of a black frame.",
+      "Panning and pinching close up is smoother on slower phones: the fine ink details fill in the moment you stop moving.",
+      "The map uses less memory on phones (fewer pictures kept at once), so it's less likely to be wiped when you switch apps. It looks just as sharp as before.",
+    ] },
     { id: "b486-oldnames", build: 486, date: "4 Dec 2026", title: "No old names left on the first screens", items: [
       "The title screen, the opening story, character creation, help and tips now use the land's new names everywhere, in English and Polish: the old ones are gone from there.",
       "Lines that compared the game to another game are reworded, and phone notifications use the new names too.",

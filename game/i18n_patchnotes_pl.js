@@ -7,6 +7,10 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b487-mapsafe": ["Mapa: ostra i stabilna na telefonach",
+      "Mapa świata zawsze pokazuje teraz mapę. Jeśli któraś z jej ostrych warstw przy przybliżeniu kiedyś zawiedzie na telefonie, obraz mapy zostaje, a problem widać w Menu → Diagnostyka, zamiast czarnego ekranu.",
+      "Przesuwanie i przybliżanie z bliska jest płynniejsze na słabszych telefonach: drobne szczegóły tuszem dorysowują się, gdy tylko przestaniesz przesuwać.",
+      "Mapa zużywa mniej pamięci na telefonach (mniej obrazków trzymanych naraz), więc rzadziej znika po przełączeniu aplikacji. Wygląda tak samo ostro jak wcześniej."],
     "b486-oldnames": ["Koniec starych nazw na pierwszych ekranach",
       "Ekran tytułowy, opowieść na początek, tworzenie postaci, pomoc i podpowiedzi używają teraz wszędzie nowych nazw krainy, po polsku i po angielsku: starych już tam nie ma.",
       "Zdania, które porównywały grę do innej gry, są napisane od nowa, a powiadomienia w telefonie też używają nowych nazw."],
