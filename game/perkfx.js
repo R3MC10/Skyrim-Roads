@@ -194,6 +194,11 @@ const PFX = (() => {
     [ "Sneak", "hm_trail_reader", "Trail Reader", 1, [25], ["stealth"], "Out in the wilds, tracks turn up twice as often and stay fresh twice as long, and pale tracks of a white beast are twice as likely. [OURS]", [["hmtrack", 1, {}]]],
     [ "Mercantile", "hm_furrier", "Furrier", 1, [20], ["haggling"], "The hunters' lodge pays you 20% more for pelts, bones, fat and sinew, and its bounties pay 15% more. [OURS]", [["hmprice", 0.2, {}], ["hmbounty", 0.15, {}]]],
     [ "Smithing", "hm_taxidermist", "Taxidermist", 1, [30], ["steel_smithing"], "Your trophy wall holds 2 more trophies, and each trophy's bonus is half again as strong. [OURS]", [["hmwall", 2, {}], ["hmtrophy", 0.5, {}]]],
+    // the jobs mod: bard, merchant and hunter careers (jobsmod.js reads jmwin / jmtips / jmcap / jmrisk / jmspread / jmcon / jmhunt / jmhjob)
+    [ "Speechcraft", "jm_crowd_pleaser", "Crowd Pleaser", 2, [20, 45], ["silver_tongue"], "Shows at inns: the rhythm game's timing windows are 15/30% wider, and tips are 10/20% bigger. [OURS]", [["jmwin", [0.15, 0.3], {}], ["jmtips", [0.1, 0.2], {}]]],
+    [ "Mercantile", "jm_wagon_master", "Wagon Master", 1, [30], ["haggling"], "Your trade cart holds 3 more crates, and robbers find your caravan contracts 40% less often. [OURS]", [["jmcap", 3, {}], ["jmrisk", 0.4, {}]]],
+    [ "Mercantile", "jm_market_sense", "Market Sense", 1, [45], ["haggling"], "Crates of trade goods cost you 4% less and sell for 4% more, and caravan contracts pay 15% more. [OURS]", [["jmspread", 0.04, {}], ["jmcon", 0.15, {}]]],
+    [ "Archery", "jm_lodge_veteran", "Lodge Veteran", 1, [35], ["hunters_eye"], "Your renown at the hunters' lodge grows a quarter faster, and lodge jobs pay 15% more. [OURS]", [["jmhunt", 0.25, {}], ["jmhjob", 0.15, {}]]],
     [ "Sneak", "stalker", "Stalker", 2, [20, 45], ["stealth"], "Hunting game: animals take 25/50% longer to notice you creeping closer. [OURS]", [["huntstalk", [0.25, 0.5], {}]]],
     [ "Alchemy", "angler", "Angler", 2, [15, 40], ["alchemist"], "Fishing: the safe band on the tension meter is 20/40% wider, and fish tire 15/30% faster. [OURS, gathering]", [["fishband", [0.2, 0.4], {}], ["fishtire", [0.15, 0.3], {}]]],
     [ "Alchemy", "line_sense", "Line Sense", 1, [30], ["angler"], "Fishing: you feel the bite. You have half again as long to hook it, and a slack line takes longer to lose the fish. [OURS, gathering]", [["fishbite", 0.5, {}], ["fishslack", 0.5, {}]]],
@@ -497,6 +502,8 @@ const PFX = (() => {
     if (typeof CMOD !== "undefined" && s.cmInj && s.cmInj.length) for (const [k, v, c] of CMOD.pfx(s)) if (k === key && ok(s, c, f, x)) fn(v, "injury");
     // the hunting mod (huntmod.js): your trophy wall and the race touches (Wood Elf skinning, Khajiit night tracking, Nords in furs)
     if (typeof HUNTMOD !== "undefined" && HUNTMOD.pfx) for (const [k, v, c] of HUNTMOD.pfx(s)) if (k === key && ok(s, c, f, x)) fn(v, "trophy");
+    // the jobs mod (jobsmod.js): what your bard, merchant and hunter ranks give
+    if (typeof JOBSMOD !== "undefined" && JOBSMOD.pfx && s.jmod) for (const [k, v, c] of JOBSMOD.pfx(s)) if (k === key && ok(s, c, f, x)) fn(v, "career");
     // the company longhouse (longhouse.js): forge, library, trophy hall and battle plan lines
     if (typeof LONGHOUSE !== "undefined" && LONGHOUSE.pfx && s.lhId) for (const [k, v, c] of LONGHOUSE.pfx(s, f)) if (k === key && ok(s, c, f, x)) fn(v, "lh");
   }

@@ -6521,6 +6521,22 @@ body:has(#tbf) .nc2meet,body:has(#tbwatch) .nc2meet,body:has(#modal) .nc2meet,bo
 .tbst .st.cminj{background:rgba(170,60,50,.22);border-color:rgba(200,90,80,.5)}
 .cminjp .item.cminj b,.svinj .item.cminj b{color:#e0a090}
 .svinj{margin:8px 0}.svinj>b{display:block;margin-bottom:4px}
+/* the jobs mod (jobsmod.js): Bard's stage, Trading post, the lodge rank card, the rhythm game (phone first, 360px) */
+.jm-banner{margin:0 0 8px;border-radius:4px;overflow:hidden;max-height:120px}.jm-banner img{width:100%;height:120px;object-fit:cover;display:block}
+.jm-card{padding:8px 10px;margin:6px 0;background:rgba(255,240,210,.04);box-shadow:inset 0 0 0 1px rgba(228,220,200,.14)}
+.jm-rank{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}.jm-rank b{font-size:16px;letter-spacing:.06em}.jm-rank span{font-size:13px;color:var(--mute,#a9a395)}
+.jm-bar{height:6px;margin:5px 0 3px;background:rgba(255,255,255,.08);border-radius:3px;overflow:hidden}.jm-bar i{display:block;height:100%;background:linear-gradient(90deg,#8a6a2a,#e2bb64)}
+.jm-songs{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}
+.jm-song{flex:1 1 140px;min-height:44px;text-align:left;padding:6px 8px;background:rgba(0,0,0,.25);color:inherit;border:1px solid rgba(228,220,200,.18);border-radius:3px;font:inherit}
+.jm-song b{display:block;font-size:14px;font-weight:600}.jm-song span{font-size:12px;color:var(--mute,#a9a395)}
+.jm-song.on{border-color:#e2bb64;box-shadow:0 0 0 1px #e2bb64 inset;background:rgba(226,187,100,.12)}.jm-song.off{opacity:.55}
+.jm-btns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.jm-btns .btn{min-height:40px}
+.jm-venue .t,.jm-good .t,.jm-job .t{min-width:0;flex:1}.jm-job .jm-bar{max-width:180px}
+.jm-up{color:#9fd08a}.jm-down{color:#e48c7a}.jm-ev{color:#e9d49a}
+.jm-ledger{margin-top:10px}.jm-ledger summary{cursor:pointer;min-height:36px;padding:6px 0}
+.jm-lrow{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:3px 0;border-bottom:1px solid rgba(255,255,255,.05)}.jm-lrow span{min-width:0;overflow-wrap:anywhere}
+@media (max-width:400px){.jm-venue,.jm-good{flex-wrap:wrap}.jm-venue .jm-btns,.jm-good .jm-btns{width:100%}.jm-venue .jm-btns .btn,.jm-good .jm-btns .btn{flex:1}}
+.jm-rg canvas{max-width:300px}
 </style>
 <script src="gameicons.js"></script>
 <script src="vrand.js"></script>
@@ -6819,6 +6835,9 @@ body:has(#tbf) .nc2meet,body:has(#tbwatch) .nc2meet,body:has(#modal) .nc2meet,bo
 <script src="huntgame.js"></script>
 <script src="huntart.js"></script>
 <script src="huntmod.js"></script>
+<script src="jobsmod_data.js"></script>
+<script src="jobsmod_game.js"></script>
+<script src="jobsmod.js"></script>
 <script src="craftqol.js"></script>
 <script src="polish.js"></script>
 <script src="caravans.js"></script>
@@ -7067,6 +7086,7 @@ body:has(#tbf) .nc2meet,body:has(#tbwatch) .nc2meet,body:has(#modal) .nc2meet,bo
 <script src="i18n_combatmod.js"></script>
 <script src="i18n.js"></script>
 <script src="i18n_huntmod.js"></script>
+<script src="i18n_jobsmod.js"></script>
 <script src="i18n_intro.js"></script>
 <script src="i18n_ncpl.js"></script>
 <script src="i18n_names_items.js"></script>

@@ -7,6 +7,12 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b458-jobsmod": ["Mod zajęć: zostań bardem, kupcem albo myśliwym",
+      "Bard: wstąp do Sali Głosów w Solitude i graj w każdej karczmie (Okolica → Scena barda). Występ to szybka gra rytmiczna: na telefonie stukasz w tory, na PC klawisze D F J K. Dobra gra, trudniejsze pieśni i większe sceny to więcej napiwków i sławy. Zbieraj karty z pieśniami i lepsze instrumenty z drogi. Sława otwiera karczmy w wielkich miastach, scenę Sali i cotygodniowy Festiwal Głosów, a pokoje i ceny są tańsze. Twoja drużyna może grać z tobą za większe napiwki.",
+      "Kupiec: skrzynie 12 towarów w faktorii w 14 miastach. Kupuj tam, gdzie się je robi, sprzedawaj tam, gdzie ich chcą; ceny zmieniają się co dzień, przy świętach, atakach smoków i zimą, a także od twojego handlu. Ulepszaj od stelaża na plecy do wozu kupieckiego, prowadź księgę handlową, podpisuj kontrakty karawanowe (uważaj na rabusiów na drodze), a na szczycie kup udział w domu handlowym.",
+      "Myśliwy: chata myśliwych ma teraz drabinę rang, od Trapera do Starszego chaty. Liczą się zlecenia chaty, skórowanie i legendarne bestie, a każda ranga daje prawdziwy bonus.",
+      "Każde zajęcie ma pięć rang i własne roboty, które rzadko się powtarzają. Widać je w Dzienniku i można je śledzić.",
+      "Cztery nowe atuty: Ulubieniec tłumu (Retoryka), Mistrz wozu i Wyczucie rynku (Handel), Weteran chaty (Łucznictwo)."],
     "b457-combatmod": ["Mod walki: przewroty, sprytniejsi wrogowie i rany",
       "Nowość w walce: Przewrót (1 PA i trochę Wytrzymałości). Następny cios w ciebie może całkiem chybić. Ciężka zbroja to utrudnia, Akrobatyka i lekka zbroja ułatwiają. Turlaj się przed wielkim ciosem, który widać z daleka! Działa też w walkach drużynowych i wszyscy to widzą.",
       "Wrogowie są sprytniejsi: wilcze watahy i bandyci okrążają cię i atakują z flanki, magowie odskakują od twojego ostrza, łucznicy się kryją, wojownicy opatrują rany, a niektórzy wrogowie uciekają, gdy są prawie pokonani (trafiaj mocno, żeby ich zatrzymać). Idą też na najbardziej rannego, a wataha rzuca się na jeden cel. Zapowiedzi zawsze mówią, co nadchodzi i dlaczego.",

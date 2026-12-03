@@ -369,6 +369,7 @@ const HUNTMOD = (() => {
     if (b.kind !== "cull") { const got = takeN(s, b.item, b.n); const pr = primeOf(b.item); if (got < b.n && pr) takeN(s, pr, b.n - got); }
     s.gold = (s.gold || 0) + b.reward;
     h.bnt = h.bnt.filter((x) => x !== b); h.done[key] = today();
+    if (typeof JOBSMOD !== "undefined") JOBSMOD.onBounty(s);   // the jobs mod: lodge renown (jobsmod.js)
     try { if (typeof G !== "undefined" && G.useSkill) G.useSkill(s, "Archery", 10); } catch { /* fine */ }
     return { text: `${W("Bounty done:", "Zlecenie wykonane:")} ${bTitle(b)}. +${b.reward} ${W("gold", "złota")}.`, gold: b.reward };
   }
@@ -519,7 +520,7 @@ const HUNTMOD = (() => {
       <h3> ${esc(W("Sell to the hunters", "Sprzedaj myśliwym"))}</h3>
       <div class="item"><div class="t">${esc(W("Pelts and hides", "Futra i skóry"))}<span>${cnt(pelts)} · ${sum(pelts)} ${esc(W("gold", "złota"))}</span></div><button class="btn sm" data-act="hmact" data-id="sellp" ${cnt(pelts) ? "" : "disabled"}>${esc(W("Sell all", "Sprzedaj"))}</button></div>
       <div class="item"><div class="t">${esc(W("Bones, fat and sinew", "Kości, tłuszcz i ścięgna"))}<span>${cnt(parts)} · ${sum(parts)} ${esc(W("gold", "złota"))}</span></div><button class="btn sm" data-act="hmact" data-id="sellb" ${cnt(parts) ? "" : "disabled"}>${esc(W("Sell all", "Sprzedaj"))}</button></div>
-      ${wallHTML(s, esc)}
+      ${wallHTML(s, esc)}${typeof JOBSMOD !== "undefined" ? JOBSMOD.hunterHTML(s, esc) : ""}
       <p class="sub">${esc(W("Your skinning", "Twoje skórowanie"))}: <b>${skinScore(s)}</b>${RACE_LINE[s.race] ? ` · ${esc(W(...RACE_LINE[s.race]))}` : ""}</p>`;
     return { note, body };
   }

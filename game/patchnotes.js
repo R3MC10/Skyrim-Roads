@@ -10,6 +10,13 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
+    { id: "b458-jobsmod", build: 458, date: "4 Dec 2026", title: "Jobs mod: become a bard, a merchant or a hunter", items: [
+      "Bard: join the Hall of Voices in Solitude and play at any inn (Area → Bard's stage). A show is a quick rhythm game: tap the lanes on a phone, keys D F J K on PC. Good playing, harder songs and bigger stages mean more tips and fame. Collect song sheets and better instruments from the road. Fame opens city inns, the Hall's own stage and the weekly Festival of Voices, and makes rooms and prices cheaper. Your party can play along for bigger tips.",
+      "Merchant: crates of 12 trade goods at the Trading post in 14 towns. Buy where it's made, sell where it's wanted; prices change every day, with festivals, dragon raids and winter, and with your own trading. Upgrade from a backpack frame to a merchant's wagon, keep a trade ledger, sign caravan contracts (watch out for robbers on the road) and buy a share in a trading house at the top.",
+      "Hunter: the hunters' lodge now has a rank ladder, from Trapper to Lodge Elder. Lodge bounties, skinning and legendary beasts all count, and every rank brings a real bonus.",
+      "Every career has five ranks and its own jobs that rarely repeat. They show in your Journal and can be tracked.",
+      "Four new perks: Crowd Pleaser (Speechcraft), Wagon Master and Market Sense (Mercantile), Lodge Veteran (Archery).",
+    ] },
     { id: "b457-combatmod", build: 457, date: "4 Dec 2026", title: "Combat mod: dodge rolls, smarter foes and injuries", items: [
       "New in fights: Dodge roll (1 AP and some stamina). The next blow at you may miss you completely. Heavy armour makes it harder, Acrobatics and light armour easier. Roll before a big blow you can see coming! It works in party fights too, and everyone sees it.",
       "Foes got smarter: wolf packs and bandits circle you and strike from the side, mages step back from your blade, archers take cover, fighters bandage their wounds, and some foes run when they're nearly beaten (hit them hard to stop them). They also go for whoever is most hurt, and a pack piles on one target. The intent chips always say what's coming and why.",
