@@ -10,6 +10,14 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
+    { id: "b475-qa5", build: 475, date: "4 Dec 2026", title: "Playtest fixes: dungeons, cabins, careers and Polish", items: [
+      "Dungeons: once you opened the shortcut gate, a dark layer covered the whole screen and nothing could be tapped. Fixed.",
+      "Dungeons: coming back through your shortcut no longer says the place has changed (it's the same map you left).",
+      "Cabins: help your party sends while the cabin is still being built now shows on the building site, where you can take it in.",
+      "Cabins: the roof card no longer shows the logs you just chopped as if building gave them to you.",
+      "Hunter, bard and merchant ranks earned from bounties, skinning or legendary beasts now get their own New rank card. The Market Sense perk no longer makes cheap crates sell for a coin less.",
+      "Polish: foe names in fight logs and on the knocked-down screen, the lever and rune puzzles, lesson names, the Thane greeting, dungeon bosses and finds, forts in every case form, shop weights and soul gem charge.",
+    ] },
     { id: "b474-scrfix", build: 474, date: "4 Dec 2026", title: "Small fixes: search and the Back button", items: [
       "Search: picking a setting (like Text size) opens Settings at that row again, instead of the menu.",
       "The Back button closes the search window first when you opened it from the menu, instead of closing the menu hidden behind it.",
@@ -3016,12 +3024,11 @@ const PATCHNOTES = (() => {
   ];
   // Coming next: refresh this list whenever you add a patch note that ships one of its lines (or every few builds).
   // NEXT_AT is the build it was last written for; tests/test_comingnext.js fails once it is 4+ builds behind the newest note.
-  const NEXT_AT = 472;
+  const NEXT_AT = 475;
   const NEXT = [
     "Our own campaign: a long new story with new regions, companions and enemies. It's a surprise, so no details yet",
     "More hand-painted pictures: gates, regions and icons",
     "Menus that are easier to read and find things in on a phone",
-    "A smoother game on older, slower phones",
     "Fairer numbers for the new careers, homes and dungeons, and more fixes from playing them",
   ];
   /* release: hidden new-campaign entries show (at the top) only once the campaign is on; "Coming next" drops the surprise line */

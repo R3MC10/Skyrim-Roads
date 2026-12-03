@@ -7,6 +7,13 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b475-qa5": ["Poprawki z rozgrywki: lochy, chaty, kariery i polski",
+      "Lochy: po otwarciu kraty na skrót cały ekran przykrywała ciemna warstwa i nic nie dało się stuknąć. Naprawione.",
+      "Lochy: powrót skrótem nie mówi już, że miejsce się zmieniło (to ta sama mapa, którą zostawiłeś).",
+      "Chaty: pomoc od drużyny przy chacie, która jest jeszcze w budowie, widać teraz na placu budowy i można ją przyjąć.",
+      "Chaty: karta dachu nie pokazuje już świeżo narąbanego drewna, jakby dała je budowa.",
+      "Rangi myśliwego, barda i kupca zdobyte za zlecenia, skórowanie czy legendarne bestie mają teraz własną kartę Nowa ranga. Atut Wyczucie rynku nie obniża już ceny sprzedaży tanich skrzyń.",
+      "Po polsku: nazwy wrogów w przebiegu walki i na ekranie powalenia, zagadki z dźwigniami i runami, nazwy lekcji, powitanie tana, bossowie i łupy w lochach, forty w każdym przypadku, waga w sklepach i ładunek kamieni dusz."],
     "b474-scrfix": ["Drobne poprawki: wyszukiwarka i przycisk Wstecz",
       "Wyszukiwarka: wybranie ustawienia (np. Rozmiar tekstu) znowu otwiera Ustawienia przy tym wierszu, a nie menu.",
       "Przycisk Wstecz najpierw zamyka okno wyszukiwania otwarte z menu, zamiast zamykać menu schowane pod nim.",
@@ -1297,7 +1304,6 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     "More bug fixes and polish for the new campaign, from your reports and our own playthroughs": "Kolejne poprawki i szlify nowej kampanii, z waszych zgłoszeń i naszych przejść gry",
     "More hand-painted pictures: gates, regions and icons": "Więcej ręcznie malowanych obrazów: bramy, krainy i ikony",
     "Menus that are easier to read and find things in on a phone": "Menu, które na telefonie łatwiej czytać i łatwiej w nich coś znaleźć",
-    "A smoother game on older, slower phones": "Płynniejsza gra na starszych, wolniejszych telefonach",
     "Fairer numbers for the new careers, homes and dungeons, and more fixes from playing them": "Uczciwsze liczby dla nowych zawodów, domów i lochów oraz kolejne poprawki z grania w nie",
   };
   const W = I18N_EXTRA.words;

@@ -251,7 +251,10 @@ const JOBSMOD = (() => {
   }
   const spread = (s) => Math.min(0.1, pf(s, "jmspread") + (rank(s, "merchant") >= 4 ? 0.03 : 0));
   const buyAt = (s, town, g, k = 0, t = now()) => Math.max(1, Math.round(price(s, town, g, t, k) * 1.05 * (1 - spread(s))));
-  const sellAt = (s, town, g, k = 0, t = now()) => Math.min(buyAt(s, town, g, -k, t) - 1, Math.max(1, Math.round(price(s, town, g, t, -k) * 0.95 * (1 + spread(s)))));
+  /* [qa5] selling stays below buying only where the town sells that good (no buy-and-sell-back loop): elsewhere the cap made
+     Market Sense sell cheap goods for less (salt 15 → 14), because the perk's lower buy price pulled the cap down */
+  const sellAt = (s, town, g, k = 0, t = now()) => { const v = Math.max(1, Math.round(price(s, town, g, t, -k) * 0.95 * (1 + spread(s))));
+    return forSale(town, t).includes(g) ? Math.min(buyAt(s, town, g, -k, t) - 1, v) : Math.min(Math.max(1, Math.round(price(s, town, g, t, -k) * 1.05)) - 1, v); };
   /* what this town sells: what it makes, plus one other good as today's deal */
   function forSale(town, t = now()) {
     const T = DT.TOWNS[town]; if (!T) return [];
