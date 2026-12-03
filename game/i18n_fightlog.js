@@ -68,6 +68,7 @@ var FIGHTLOG_PL = (() => {
   };
   /* "(…)" notes after a blow */
   const PAREN = [
+    [/^(.+?) is already stunned$/, (m) => `${N(m[1])} już jest ogłuszony`], [/^(.+?) is still braced, no stun$/, (m) => `${N(m[1])} wciąż jest czujny, bez ogłuszenia`], [/^(.+?) shakes it off$/, (m) => `${N(m[1])} otrząsa się`],   // [stun]
     [/^guard −(\d+)$/, (m) => `garda −${m[1]}`], [/^blocked (\d+)%$/, (m) => `zablokowano ${m[1]}%`],
     [/^caught on your shield (\d+)%$/, (m) => `na tarczy ${m[1]}%`], [/^you're poisoned$/, () => "zatrucie"], [/^you're bleeding$/, () => "krwawisz"],
     [/^you're burning$/, () => "płoniesz"], [/^−(\d+) chilled\/weak$/, (m) => `−${m[1]} wychłodzenie/słabość`], [/^still rattled$/, () => "wciąż w szoku"],
@@ -132,6 +133,7 @@ var FIGHTLOG_PL = (() => {
         rest = rest.slice(m[0].length); continue;
       }
       if ((m = rest.match(/^\s*([+−-]?\d+%?)/))) { out += " " + m[1]; rest = rest.slice(m[0].length); continue; }
+      if ((m = rest.match(/^, (.+?) is stunned and skips (its next turn|(\d+) turns)(, their weapon knocked aside)?!/))) { out += `, ${N(m[1])}: ogłuszenie, traci ${m[3] ? `${m[3]} tury` : "następną turę"}${m[4] ? ", broń wytrącona" : ""}!`; rest = rest.slice(m[0].length); continue; }   // [stun]
       if ((m = rest.match(/^, (.+?) is stunned!/))) { out += `, ${N(m[1])}: ogłuszenie!`; rest = rest.slice(m[0].length); continue; }
       if ((m = rest.match(/^\s*×(\d+)/))) { out += " ×" + m[1]; rest = rest.slice(m[0].length); continue; }
       if ((m = rest.match(/^\s*(\.|!|…)/))) { out += m[1]; rest = rest.slice(m[0].length); continue; }
@@ -162,6 +164,7 @@ var FIGHTLOG_PL = (() => {
     [/^(.+?) misses(.*)$/, (m) => `${N(m[1])} pudłuje`, 2],
     [/^(.+?) goes for (.+?)$/, (m) => `${N(m[1])} rzuca się na: ${N(m[2])}`],
     [/^(.+?) slams you with a shield: (.+?)(\s*\(−\d+ stamina, winded\))?$/, (m) => `${N(m[1])} uderza cię tarczą: ${rt(m[2])}` + (m[3] ? tail(m[3]) : "")],
+    [/^(.+?) slams a shield into (.+?): (.+)$/, (m) => `${N(m[1])} uderza tarczą ${m[2] === "you" ? "ciebie" : N(m[2])}: ${rt(m[3])}`],   // [stun]
     [/^(.+?) swings a shield at (you|.+?): (.+)$/, (m) => `${N(m[1])} zamachuje się tarczą ${na(m[2])}: ${rt(m[3])}`],
     [/^(.+?) raises a shield and braces(.*)$/, (m) => `${N(m[1])} unosi tarczę i zapiera się`, 2],
     [/^(.+?) lifts the weapon high, winding up a huge blow\.?$/, (m) => `${N(m[1])} unosi broń wysoko i bierze zamach do potężnego ciosu.`],

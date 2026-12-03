@@ -211,8 +211,8 @@ const COMBATAI = (() => {
         return { v: Math.min(sp.turns || 3, remT) * wDef(p) * ok - mpV, why: "calms it and strikes freely" };
       }
       case "paralyze": {
-        if (f.tags.has("dragon") || f.eParalyzed > 0) return { v: -1 };
-        return { v: (f.tags.has("elite") ? 0.6 : 0.9) * Math.min(Math.round(amt), remT + 1) * wDef(p) * 1.05 * ok - mpV, why: "paralyzes it" };
+        if (f.tags.has("dragon") || f.eParalyzed > 0 || (typeof STUN !== "undefined" && !STUN.foeOpen(f))) return { v: -1 };   // [stun] already held or braced: don't waste it
+        return { v: (f.tags.has("elite") ? 0.6 : 0.9) * Math.min(Math.round(amt), remT + 1, typeof STUN !== "undefined" ? STUN.CFG.max : 99) * wDef(p) * 1.05 * (typeof STUN !== "undefined" ? Math.max(0.3, STUN.worth(f)) : 1) * ok - mpV, why: "paralyzes it" };
       }
       case "fear": {
         if (f.tags.has("undead") || f.tags.has("construct") || f.fearTurns > 0) return { v: -1 };
@@ -278,7 +278,8 @@ const COMBATAI = (() => {
     const s = f.s, danger = tough(f) || p.margin < 2;
     const lv = kind === "shout" ? POWERS.level(s, arg) : 0;
     const keep = kind === "shout" ? (danger ? 0.1 : clamp((POWERS.SHOUTS[arg][2][lv - 1] || 30) / 60, 0.4, 2.5)) : (danger ? 0.25 : 2.5);
-    const d = wDef(p), stun = (k) => Math.min(k, remT + 1) * d;
+    const sw = typeof STUN !== "undefined" ? STUN.worth(f) : 1;   // [stun] held or braced: a stun is wasted on it now; a boss shrugs it off often and holds 1 turn
+    const d = wDef(p), stun = (k) => Math.min(typeof STUN !== "undefined" ? STUN.CFG.max : k, k, remT + 1) * d * sw;
     let v = -1, why = danger ? "a dangerous fight" : "";
     if (kind === "shout") switch (arg) {
       case "unrelenting_force": v = (f.eParalyzed > 0 ? 0 : stun(lv)) + dmgV([10, 20, 35][lv - 1]); break;
