@@ -450,6 +450,7 @@ our own marked [OURS]; plain-language UI; phone first.
 - Smart AI combat (default; custom tactics optional), crafting mini-games, motion design (63)
 
 ## In progress (write your name before you start)
+- Remigiusz's Claude (`claude/story`): story polish: every campaign step has a clear objective, map target or progress line; waits say so; choices echo later (nc_echoes.js); Act I district step, Act VI night before. Patch note b475.
 - Kacper (`p1-paint`): painting ART_NEEDS.md P1 with ChatGPT. Batch 1 (first hour, 39 pictures) in b460; next: gates & realms, regions & icons. Painted keys go in `ARTTODO.PAINTED` (arttodo.js).
 - Kacper (parked, ElevenLabs out of credits): audio: the rest of scripts/gen_audio.mjs (free ElevenLabs plan has ~4k credits a month; music needs a paid plan).
 
