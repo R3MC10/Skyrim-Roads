@@ -20,7 +20,9 @@ async def main():
 
         # ---- new player
         pg = await ctx.new_page(); pg.on("pageerror", lambda e: errs.append(str(e)))
-        await pg.goto(f"http://localhost:{PORT}/index.html?net=bc&p=uxt1"); await pg.wait_for_timeout(1500)
+        # ?notut: a brand-new hero plays the opening line first (first30.js: its own goal card, tested in first30/onboard
+        # screen tests); this checks the "What to do next" card a player gets once that's done (Before the Storm → Whiterun)
+        await pg.goto(f"http://localhost:{PORT}/index.html?net=bc&notut&p=uxt1"); await pg.wait_for_timeout(1500)
         await pg.click(".press"); await pg.click(".mi[data-t=new]"); await pg.fill("#nm", "Remi"); await pg.click("#begin"); await pg.wait_for_timeout(1500)
         await clear(pg); await tab(pg, "world")
         card = await pg.evaluate("document.querySelector('.nextcard')?.innerText || ''")
