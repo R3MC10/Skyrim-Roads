@@ -523,7 +523,7 @@
     name: t("The Silent Choir", "Milczący chór"),
     surprise: "the missing students are singing silence on purpose: their silent song keeps something asleep under the ruins, and stopping them would wake it",
     stages: [
-      { title: t("Missing Students", "Zaginieni uczniowie"), text: t("Five Bards College students vanished into Kilkreath Ruins.", "Pięcioro uczniów Kolegium Bardów zniknęło w Ruinach Kelmoor."),
+      { title: t("Missing Students", "Zaginieni uczniowie"), text: t("Five students of the Hall of Voices vanished into Kilkreath Ruins.", "Pięcioro uczniów z Sali Głosów zniknęło w Ruinach Kelmoor."),
         talk: "start", nodes: {
           a: { say: t("Five of my students walked into Kelmoor singing and haven't come out. A shepherd says the ruins have been perfectly quiet for a week. Too quiet.", "Pięcioro moich uczniów weszło do Kelmoor, śpiewając, i nie wyszło. Pasterz mówi, że od tygodnia w ruinach jest idealnie cicho. Za cicho."),
             opts: [o("I'll bring them home.", "Przyprowadzę ich do domu.", { adv: true })] },

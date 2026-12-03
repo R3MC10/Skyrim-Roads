@@ -58,7 +58,7 @@ const NCFAC = (() => {
       token: { id: "tk_fac_thread", name: t("Shrouded Thread", "Całunowa Nić"), value: 900,
         desc: t("A black thread from a burial shroud. Every life you end gives you back a breath of time.", "Czarna nić z pogrzebowego całunu. Każde życie, które kończysz, oddaje ci chwilę czasu."),
         on: [{ ev: "kill", do: { ap: 1 }, say: "the thread pulls tight" }] } },
-    bards: { kind: "guild", name: t("The Bards College", "Kolegium Bardów"), hall: "Solitude", retire: [],
+    bards: { kind: "guild", name: t("The Hall of Voices", "Sala Głosów"), hall: "Solitude", retire: [],
       ranks: [t("Listener of Songs", "Słuchacz Pieśni"), t("Verse-Keeper", "Strażnik Wersów"), t("Song-Warden", "Opiekun Pieśni"), t("Loremaster", "Mistrz Opowieści"), t("Headmaster", "Rektor")],
       r: { 2: [["enctalk", 0.04, {}]], 4: [["bribe", 0.1, {}]], 5: [["enctalk", 0.06, {}], ["regenhp", 0.01, {}]] },
       token: { id: "tk_fac_lutepick", name: t("Lute-Pick of Olaf", "Kostka Olafa"), value: 800,

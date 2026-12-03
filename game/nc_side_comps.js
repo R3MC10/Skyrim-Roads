@@ -118,7 +118,7 @@
     name: t("The Masked Duelist", "Zamaskowana pojedynkowiczka"),
     surprise: "Elspeth duels everyone who might be a Smiler-hunter because she IS a Smiler's copy who chose to stay human; whatever the duel's result, she asks you to keep her secret",
     stages: [
-      { title: t("A Glove to the Face", "Rękawiczką w twarz"), text: t("A masked noble at the Bard College has challenged you. You're not sure why.", "Zamaskowana szlachcianka w Kolegium Bardów wyzwała cię na pojedynek. Nie wiesz czemu."),
+      { title: t("A Glove to the Face", "Rękawiczką w twarz"), text: t("A masked noble at the Bard College has challenged you. You're not sure why.", "Zamaskowana szlachcianka w Sali Głosów wyzwała cię na pojedynek. Nie wiesz czemu."),
         talk: "start", nodes: {
           a: { say: t("You've been asking about Smilers. How gauche. I challenge you, darling. First touch wins. Do try to make it interesting.", "Wypytujesz o Uśmiechniętych. Jakie to prostackie. Wyzywam cię, kochanie. Wygrywa pierwsze trafienie. Postaraj się, żeby było ciekawie."),
             opts: [
@@ -133,7 +133,7 @@
             opts: [{ text: t("Tomorrow, then.", "Jutro, więc."), adv: true }] },
         } },
       { title: t("A Night to Think", "Noc do namysłu"), text: t("Elspeth asked you to come back tomorrow.", "Elspeth poprosiła, żeby wrócić jutro."), wait: 1800 },
-      { title: t("Under the Mask", "Pod maską"), text: t("Meet Elspeth at the Bard College.", "Spotkaj się z Elspeth w Kolegium Bardów."),
+      { title: t("Under the Mask", "Pod maską"), text: t("Meet Elspeth at the Bard College.", "Spotkaj się z Elspeth w Sali Głosów."),
         talk: "end", at: "Solitude", nodes: {
           a: { say: t("\"I was made by a Smiler. A copy of a woman who lives near Dragon Bridge. My maker wanted a spy at court. I wanted... dancing. And tea. And to be someone. So I stayed, and I stopped smiling for him.\" She waits. \"Will you tell the Wardens?\"", "„Zrobił mnie Uśmiechnięty. Kopię kobiety, która mieszka koło Starego Łuku. Mój stwórca chciał mieć szpiega na dworze. Ja chciałam... tańczyć. I herbaty. I być kimś. Więc zostałam i przestałam się dla niego uśmiechać.” Czeka. „Powiesz Strażnikom?”"),
             opts: [

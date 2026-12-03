@@ -4,7 +4,7 @@
 (() => {
   if (typeof I18N === "undefined" || !I18N.add) return;
   const PERKS = {
-    Joiner: "Cieśla domowy", Homemaker: "Gospodarz", Landlord: "Właściciel czynszowy", "Barn Raiser": "Budowniczy stodół",
+    Joiner: "Stolarz", Homemaker: "Gospodarz", Landlord: "Pan na włościach", "Barn Raiser": "Budowniczy stodół",
     "Your cabin, rooms, decor and land grants cost 20% less gold and materials. [OURS]":
       "Twoja chata, pokoje, wystrój i nadania ziemi kosztują o 20% mniej złota i materiałów. [NASZE]",
     "Your homes feel 25% cosier: every point of Comfort counts a quarter more. [OURS]":

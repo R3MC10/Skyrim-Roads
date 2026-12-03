@@ -158,7 +158,7 @@ const DIAG = (() => {
       <h3>${L("Parts that failed", "Części, które zawiodły")}</h3>
       ${f.length ? f.map(([k, v]) => `<p class="dgerr"><b>${esc(k)}</b> ${esc(hhmmss(v.t))}: ${esc(v.text)}</p>`).join("") : `<p class="mute">${L("None. Everything started.", "Żadne. Wszystko ruszyło.")}</p>`}
       <h3>${L("Drawing surfaces", "Powierzchnie rysowania")}</h3>
-      ${lostAny ? `<p class="dgerr">${L("The phone took drawing memory away from a surface.", "Telefon odebrał pamięć rysowania którejś powierzchni.")}</p>` : ""}
+      ${lostAny ? `<p class="dgerr">${L("The phone took drawing memory away from a surface.", "Telefon zabrał grze pamięć potrzebną do rysowania jednego z obrazów.")}</p>` : ""}
       <div class="dgcv">${cs.length ? cs.map((c) => `<p><b>${esc(c.name)}</b> ${esc(c.css)} · ${esc(c.px)} px${c.lost ? ` · <em>${L("LOST", "UTRACONA")}</em>` : ""}${!c.shown ? " · " + L("hidden", "ukryta") : ""}${c.draws != null ? ` · ${L("drawn", "rysowana")} ${c.draws}×, ${L("last", "ostatnio")} ${esc(c.last || L("never", "nigdy"))}` : ""}${c.err ? ` · <em>${esc(c.err)}</em>` : ""}</p>`).join("") : `<p class="mute">${L("None on screen.", "Brak na ekranie.")}</p>`}</div>
       <h3>${L("Pictures", "Obrazki")}</h3>
       <p>${L("Loaded", "Wczytane")}: ${imgOk} · ${L("failed", "nieudane")}: ${imgs.length}</p>
