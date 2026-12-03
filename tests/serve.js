@@ -44,7 +44,10 @@ const server = http.createServer((req, res) => {
         // (no intro with ?notut). That card covers the screen in every test that makes a hero, so the test server skips
         // the rags start unless the URL asks for it (?kitcard, or ?intro which plays the escape). Players unaffected.
         const kit = `if(!/[?&](kitcard|intro)/.test(location.search))addEventListener("load",()=>{try{if(typeof CGORIGIN!=="undefined")CGORIGIN.prison=function(){}}catch(e){}});`;
-        const inj = `<script>try{${kit}${nc}${loc}${mg}if(!/[?&]p=wn/.test(location.search))localStorage.setItem("rotn_wipenotice_seen",new Date(Date.now()+3600e3).toISOString().slice(0,10));${flk}}catch(e){}</script>`;
+        // A test that jumps the hero to a high level gets a big "Level N: … unlocked" card (rewards.js) a moment later, on
+        // top of whatever it taps next. Skipped unless the URL asks for them (?rwcards, or ?flk for the new-player flow).
+        const rw = `if(!/[?&](rwcards|flk)/.test(location.search))addEventListener("load",()=>{try{if(typeof NOTICES!=="undefined"&&NOTICES.scene){const s0=NOTICES.scene;NOTICES.scene=function(k,run){return /^rw:lvl:/.test(k)?"seen":s0.apply(this,arguments)}}}catch(e){}});`;
+        const inj = `<script>try{${kit}${rw}${nc}${loc}${mg}if(!/[?&]p=wn/.test(location.search))localStorage.setItem("rotn_wipenotice_seen",new Date(Date.now()+3600e3).toISOString().slice(0,10));${flk}}catch(e){}</script>`;
         const out = Buffer.from(html.replace(/<head([^>]*)>/i, (m) => m + inj), "utf8");
         res.writeHead(200, { "Content-Type": type, "Content-Length": out.length, "Cache-Control": "no-store" });
         res.end(req.method === "HEAD" ? undefined : out);
