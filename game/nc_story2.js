@@ -149,7 +149,7 @@ const NCSTORY2 = (() => {
     const base = ESCROW(); if (!base) return;
     let e = base;
     try { e = G.scaleQuestFoe ? G.scaleQuestFoe({ ...base }, G.fightLevel ? G.fightLevel(S) : S.level, 29) : base; } catch (x) { e = base; }
-    e.health = Math.round(e.health * 0.8); e.hp = e.health; e.damage = Math.round(e.damage * 0.8 * 10) / 10;   // fought alone, at the end of a dungeon (as dungeons.js bosses)
+    e.health = Math.round(e.health * 0.75); e.hp = e.health; e.damage = Math.round(e.damage * 0.62 * 10) / 10;   // fought alone at the end of a dungeon, no story allies: sim (steel kit, level 29, no potions) wins ~80%, ~22 turns, ~1/3 health left
     e.boss = true; e.ncHeld = 1;
     try { if (typeof DEEPDELVE !== "undefined" && DEEPDELVE.scaleFoe) DEEPDELVE.scaleFoe(S, e, true); } catch (x) { /* fine */ }
     r.enemy = e;

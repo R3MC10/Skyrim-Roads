@@ -101,6 +101,28 @@ OK(D.ITEMS.tk_nc_heart_of_want && D.ITEMS.tk_nc_heart_of_want.slot === "trinket"
 const asy = NCQ.DEFS.nc_act4.line.stages[11].obj.fight;
 OK(asy.boss && asy.bossProf === "ncb_assayer" && BOSSFIGHT.PROF.ncb_assayer && BOSSFIGHT.PROF.ncb_assayer.th.length === 2, "the Assayer is a 3-phase boss");
 
+// story round 2: the Escrow-Keeper is fought alone at the bottom of Orotheim: a steel-kitted level-29 hero (no potions) wins
+// it reliably, but it's a real fight (sim: ~80% win, ~22 turns, about a third of your health left)
+{
+  let win = 0, turns = 0, hp = 0; const N = 40;
+  for (let i = 0; i < N; i++) {
+    const s = G.newSave("esc" + i, "T", "nord"); s.id = "esc" + i; delete s.intro; const lv = 29; s.level = lv; s.hpBonus = (lv - 1) * 6; s.spBonus = (lv - 1) * 4;
+    for (const sk of Object.values(s.skills)) sk.lvl = Math.min(100, sk.lvl + (lv - 1) * 2);
+    for (const it of ["steel_sword", "steel_armor", "steel_helmet", "steel_boots", "steel_gauntlets", "steel_shield"]) { G.give(s, it); G.equip(s, s.inv[s.inv.length - 1].id); }
+    G.setHealth(s, G.maxHealth(s), G.now());
+    s.nc2f = { nc_act3_done: 1, midpoint: 1 }; NCQ.start(s, "nc_act4"); s.quests.nc_act4.stage = NCSTORY2.idx("nc_act4", "Held Until Payment");
+    at(s, "Orotheim"); OK(!DUNGEONS.enter(s), "Orotheim opens (sim " + i + ")");
+    const d = s.dungeon; d.row = d.rows.length - 2; d.col = 0; d.room = null; DUNGEONS.enterRoom(s, 0);
+    OK(d.room.enemy && d.room.enemy.name === "The Escrow-Keeper", "the master is the Escrow-Keeper");
+    const res = DUNGEONS.act(s, "fight");
+    if (res.cleared) { win++; hp += G.curHealth(s) / G.maxHealth(s); }
+    turns += (res.fight && res.fight.turn) || 0;
+  }
+  OK(win / N >= 0.6, "a steel-kitted level-29 hero beats the Escrow-Keeper reliably: " + win + "/" + N);
+  OK(turns / N >= 10, "not a quick fight: " + (turns / N).toFixed(1) + " turns");
+  OK(win && hp / win < 0.8, "not a walkover: " + (hp / Math.max(1, win)).toFixed(2) + " health left");
+}
+
 // 1. switch off: nothing
 {
   CAMPAIGN2.set(false); const s = hero("off"); s.level = 30; s.nc2f = { nc_act3_done: 1, midpoint: 1, nc4_open: 1 }; at(s, "Riften"); QUESTS.check(s);
