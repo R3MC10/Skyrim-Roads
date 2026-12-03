@@ -2996,11 +2996,13 @@ const PATCHNOTES = (() => {
   ];
   // Coming next: refresh this list whenever you add a patch note that ships one of its lines (or every few builds).
   // NEXT_AT is the build it was last written for; tests/test_comingnext.js fails once it is 4+ builds behind the newest note.
-  const NEXT_AT = 436;
+  const NEXT_AT = 472;
   const NEXT = [
     "Our own campaign: a long new story with new regions, companions and enemies. It's a surprise, so no details yet",
-    "Hand-painted pictures replacing the simple placeholder ones",
-    "More bug fixes and polish for the new campaign, from your reports and our own playthroughs",
+    "More hand-painted pictures: gates, regions and icons",
+    "Menus that are easier to read and find things in on a phone",
+    "A smoother game on older, slower phones",
+    "Fairer numbers for the new careers, homes and dungeons, and more fixes from playing them",
   ];
   /* release: hidden new-campaign entries show (at the top) only once the campaign is on; "Coming next" drops the surprise line */
   try {

@@ -1278,6 +1278,10 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     "Hand-painted pictures replacing the simple placeholder ones": "Ręcznie malowane obrazy zamiast prostych zastępczych",
     "More bug fixes from playing the game end to end": "Kolejne poprawki błędów z przejścia całej gry",
     "More bug fixes and polish for the new campaign, from your reports and our own playthroughs": "Kolejne poprawki i szlify nowej kampanii, z waszych zgłoszeń i naszych przejść gry",
+    "More hand-painted pictures: gates, regions and icons": "Więcej ręcznie malowanych obrazów: bramy, krainy i ikony",
+    "Menus that are easier to read and find things in on a phone": "Menu, które na telefonie łatwiej czytać i łatwiej w nich coś znaleźć",
+    "A smoother game on older, slower phones": "Płynniejsza gra na starszych, wolniejszych telefonach",
+    "Fairer numbers for the new careers, homes and dungeons, and more fixes from playing them": "Uczciwsze liczby dla nowych zawodów, domów i lochów oraz kolejne poprawki z grania w nie",
   };
   const W = I18N_EXTRA.words;
   const put = (en, pl) => { if (en && pl && !(en in W)) W[en] = pl; };

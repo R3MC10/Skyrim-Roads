@@ -122,7 +122,9 @@ for (const k of J.CAREERS) {
   // supply and demand from your own trading
   const p0 = J.sellAt(s, "Riften", "silver", 0, t); J.st(s).mer.cargo.silver = [12, 40]; at(s, "Riften"); J.sell(s, "silver", 12, t);
   const p1 = J.sellAt(s, "Riften", "silver", 0, t); ok(p1 < p0 * 0.85, "selling 12 crates pushes the price down: " + p0 + " → " + p1);
-  ok(J.sellAt(s, "Riften", "silver", 0, t + 7200 * 4) > p1 + (p0 - p1) * 0.8, "…and it fades over a few days");
+  // compare with a hero who never traded, on the same day (prices also wobble day to day)
+  const q4 = J.sellAt(fresh(), "Riften", "silver", 0, t + 7200 * 4), p4 = J.sellAt(s, "Riften", "silver", 0, t + 7200 * 4);
+  ok(p4 >= q4 * 0.95 && J.pressure(s, "Riften", "silver", t + 7200 * 4) > J.pressure(s, "Riften", "silver", t) * 0.15, "…and it fades over a few days: " + p4 + " vs untouched " + q4);
   at(s, "Markarth"); const b0 = J.buyAt(s, "Markarth", "silver", 0, t); J.buy(s, "silver", 10, t); ok(J.buyAt(s, "Markarth", "silver", 0, t) > b0, "buying pushes the price up");
   const sx = fresh(); for (let k = 0; k < 40; k++) { J.st(sx).mer.cargo.grain = [16, 1]; at(sx, "Solitude"); J.sell(sx, "grain", 16, t); }
   ok(J.sellAt(sx, "Solitude", "grain", 0, t) >= DT.GOODS.grain.base * 0.4, "dumping hundreds never breaks the floor");
@@ -256,9 +258,9 @@ for (const k of J.CAREERS) {
 { const LVL = 20, REF = 600 + 20 * LVL, MC = {};
   const mins = (s, a, b) => { const k = a + ">" + b; if (MC[k] == null) { [s.x, s.y] = WORLD.places[a]; MC[k] = G.minutesTo(s, WORLD.places[b]); } return MC[k]; };
   // merchant: a sharp trader who always picks the best run (perfect knowledge, walking)
-  const merch = (cartLv, pts, hours = 4) => {
+  const merch = (cartLv, pts, hours = 4, startDay = 0) => {
     const s = fresh(LVL); s.gold = 1e6; J.st(s).mer.cart = cartLv; J.st(s).mer.pts = pts;
-    let town = "Whiterun", t = T0, end = t + hours * 3600; const g0 = s.gold; at(s, town);
+    let town = "Whiterun", t = T0 + (startDay || 0) * 7200, end = t + hours * 3600; const g0 = s.gold; at(s, town);
     const pool = ["Whiterun", "Solitude", "Riften", "Markarth", "Windhelm", "Falkreath", "Morthal", "Dawnstar", "Riverwood", "Rorikstead"];
     while (t < end) {
       for (const g of Object.keys(J.st(s).mer.cargo)) J.sell(s, g, 99, t);
@@ -273,7 +275,9 @@ for (const k of J.CAREERS) {
     for (const g of Object.keys(J.st(s).mer.cargo)) J.sell(s, g, 99, t);
     return Math.round((s.gold - g0) / hours);
   };
-  const m1 = merch(0, 0), m5 = merch(4, 260), m5p = (() => { const x = merch(4, 260); return x; })();
+  // averaged over a week of start days, so daily price wobble doesn't make the check flaky
+  const avg = (f) => Math.round([0, 1, 2, 3, 4, 5, 6].reduce((a, d) => a + f(d), 0) / 7);
+  const m1 = avg((d) => merch(0, 0, 4, d)), m5 = avg((d) => merch(4, 260, 4, d));
   console.log("  merchant, level " + LVL + ": backpack " + m1 + " gold/h, merchant's wagon " + m5 + " gold/h vs adventuring " + REF);
   ok(m1 > 40 && m1 < REF * 0.5, "a new peddler earns a little: " + m1);
   ok(m5 > REF * 0.3 && m5 < REF * 0.9, "a merchant prince pays like a job, less than dungeons: " + m5 + " vs " + REF);
