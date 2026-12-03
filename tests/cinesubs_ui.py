@@ -7,7 +7,7 @@ At 412x915 and 360x640, Polish and English, ?released&nosamples&intro (the page 
   - Polish: no line ends in a one-letter word (w, z, i, a, o, u) or a dash: they stay on the next word's line
   - a quoted line in a shot with one named stranger gets the speaker's name in small caps above it
   - act cards ("Akt II: Głodne władztwa") show a small gold "AKT II" over the title and a thin ornamental rule
-  - a tap goes to the next shot, holding skips the scene, Skip ends the cold open and character creation comes up
+  - a tap goes to the next shot, holding skips the cold open (character creation comes up), Skip ends a scene
   - reduce motion: the words are simply there; Battery saver: the light style (no blur/glow)
 No page errors. Screenshots go to /tmp/cinesubs/ (never commit them)."""
 import asyncio, sys, os
@@ -84,19 +84,22 @@ async def run(b, vp, lang, errs):
     n1 = await pg.evaluate("+(document.querySelector('#ixcold')?.dataset.shot ?? -1)")
     ok(n1 == n0 + 1, f"[{tag}] a tap goes to the next shot ({n0} -> {n1})")
     ok(await pg.evaluate("document.querySelectorAll('#ixcold .sc-bar.in').length") == 0, f"[{tag}] bars stay put between shots (slide in once)")
-    await pg.click("#ixcold .sc-skip")
+    await pg.mouse.move(vp["width"] // 2, vp["height"] // 2); await pg.mouse.down(); await pg.wait_for_timeout(900); await pg.mouse.up()
     await pg.wait_for_function("!!document.querySelector('#nm') && !document.querySelector('#ixcold')", timeout=15000)
-    ok(True, f"[{tag}] Skip ends the cold open, character creation comes up")
+    ok(True, f"[{tag}] holding skips the cold open, character creation comes up")
     # ---- a story scene with every caption kind
-    await pg.evaluate(f"SCENES.play({DEF}, {{ id: 'cine' }})"); await pg.wait_for_timeout(300)
-    # wait for every word of the first shot (the words come at reading speed)
-    await pg.wait_for_function("(() => { const w = [...document.querySelectorAll('#cine .sc-w')]; return w.length && w.every((x) => +getComputedStyle(x).opacity > 0.95); })()", timeout=45000)
+    await pg.evaluate(f"void SCENES.play({DEF}, {{ id: 'cine' }})"); await pg.wait_for_timeout(300)
+    # the whole caption is laid out from the start (the words only fade in), so the line breaks can be checked now
+    for _ in range(40):
+        if await pg.evaluate("document.querySelectorAll('#cine .sc-w').length > 0"): break
+        await pg.wait_for_timeout(250)
+    ok(await pg.evaluate("document.querySelector('#cine')?.dataset.shot") == "0", f"[{tag}] the story shot holds while the test looks")
     ok(not await pg.evaluate(ORPHANS), f"[{tag}] long caption: no line ends in a one-letter word or dash")
     nb = await pg.evaluate("[...document.querySelectorAll('#cine .sc-w')].filter((w) => /^\\p{L}$/u.test(w.textContent)).every((w) => w.closest('.sc-nb'))")
     ok(nb, f"[{tag}] one-letter words are glued to the next word")
     lines = await pg.evaluate("(() => { const c = document.querySelector('#cine .sc-cap'); const tops = new Set([...c.querySelectorAll('.sc-w')].map((w) => Math.round(w.getBoundingClientRect().top))); return tops.size; })()")
     ok(lines <= 6, f"[{tag}] caption fits in a few lines ({lines})")
-    await pg.screenshot(path=f"{SHOTS}still_{tag}.png")
+    await pg.wait_for_timeout(6000); await pg.screenshot(path=f"{SHOTS}still_{tag}.png")
     await pg.mouse.click(vp["width"] // 2, vp["height"] // 3); await pg.wait_for_timeout(1600)
     who = await pg.evaluate("document.querySelector('#cine .sc-who')?.textContent || ''")
     ok(who == "Brenna", f"[{tag}] speaker name above the spoken line ({who!r})")
@@ -112,20 +115,17 @@ async def run(b, vp, lang, errs):
     hs = await pg.evaluate("parseFloat(getComputedStyle(document.querySelector('#cine .sc-card h1')).fontSize)")
     ok(hs >= 26, f"[{tag}] act title is big ({hs:.0f}px)")
     await pg.wait_for_timeout(800); await pg.screenshot(path=f"{SHOTS}card_{tag}.png")
-    # hold to skip
-    await pg.evaluate("SCENES.stop(true)"); await pg.wait_for_timeout(600)
-    await pg.evaluate(f"SCENES.play({DEF}, {{ id: 'cine' }})"); await pg.wait_for_timeout(700)
-    await pg.mouse.move(vp["width"] // 2, vp["height"] // 2); await pg.mouse.down(); await pg.wait_for_timeout(900); await pg.mouse.up()
+    # the Skip button
+    await pg.click("#cine .sc-skip"); await pg.wait_for_timeout(700)
+    ok(not await pg.evaluate("!!document.querySelector('#cine')"), f"[{tag}] Skip ends the scene")
+    # reduce motion (the system setting) + Battery saver
+    await pg.emulate_media(reduced_motion="reduce")
+    await pg.evaluate("(() => { const p = JSON.parse(localStorage.getItem('rotn_prefs') || '{}'); p.battSaver = true; localStorage.setItem('rotn_prefs', JSON.stringify(p)); })()")
     await pg.wait_for_timeout(700)
-    ok(not await pg.evaluate("!!document.querySelector('#cine')"), f"[{tag}] holding skips the scene")
-    # reduce motion + Battery saver
-    await pg.evaluate("(() => { const p = JSON.parse(localStorage.getItem('rotn_prefs') || '{}'); p.a11yMotion = 'on'; p.battSaver = true; localStorage.setItem('rotn_prefs', JSON.stringify(p)); try { ACCESS.read && ACCESS.read(); ACCESS.apply && ACCESS.apply(); } catch (e) {} })()")
-    await pg.wait_for_timeout(700)
-    await pg.evaluate(f"SCENES.play({DEF}, {{ id: 'cine' }})"); await pg.wait_for_timeout(250)
+    await pg.evaluate(f"void SCENES.play({DEF}, {{ id: 'cine' }})"); await pg.wait_for_timeout(250)
     ci = await pg.evaluate(CAPINFO)
     ok(ci and ci["lite"], f"[{tag}] Battery saver: light style")
-    if ci and ci["still"]: ok(ci["lit"] == ci["words"], f"[{tag}] reduce motion: the words are simply there ({ci['lit']}/{ci['words']})")
-    else: print(f"note [{tag}] reduce motion setting not picked up by this page (checked in the scene class only)")
+    ok(ci and ci["still"] and ci["lit"] == ci["words"], f"[{tag}] reduce motion: the words are simply there ({ci and ci['lit']}/{ci and ci['words']})")
     await pg.evaluate("SCENES.stop(true)")
     await ctx.close()
 

@@ -277,8 +277,9 @@ const SCENES = (() => {
     el.setAttribute("role", "dialog"); el.setAttribute("aria-label", pick(def.title, lg) || T("Story. Tap to go on."));
     const me = cur = { def, TL, lg, el, i: -1, timers: [], raf: 0, over: false, onDone: o.onDone, lead, watch, hold: 0, waiting: false };
     if (def.mood) { try { me.mood0 = SOUND.curMood || null; SOUND.mood(def.mood); } catch { /* fine */ } }
-    el.addEventListener("pointerdown", (e) => { if (e.target.closest("[data-sc]")) return; me.hold = setTimeout(() => { me.hold = -1; finish(me, true); }, 600); });
-    el.addEventListener("pointerup", () => { if (me.hold > 0) clearTimeout(me.hold); });
+    el.addEventListener("pointerdown", (e) => { if (e.target.closest("[data-sc]")) return; me.downAt = e.timeStamp; me.hold = setTimeout(() => { me.hold = -1; finish(me, true); }, 600); });
+    /* [subs] a busy slow phone can run the 0.6 s timer after the finger is up: the press length decides, not the timer */
+    el.addEventListener("pointerup", (e) => { if (me.hold > 0) { clearTimeout(me.hold); if (me.downAt && e.timeStamp - me.downAt >= 600) { me.hold = -1; finish(me, true); } else me.hold = 0; } });
     el.addEventListener("click", (e) => {
       const b = e.target.closest("[data-sc]");
       if (b) { if (b.dataset.sc === "skip") finish(me, true); return; }
@@ -396,7 +397,12 @@ const SCENES = (() => {
         FIGART.draw(g, a.src, 0, 0, { h: 64, pose: st.pose, t: t / 1000, flip: st.flip, steps: 24 });
         g.restore();
       } catch (e) { g.restore(); }
-      if (a.name && st.pose !== "walk") { g.font = `${Math.round(h * 0.03)}px Georgia`; g.fillStyle = "rgba(239,227,195,.85)"; g.textAlign = "center"; g.fillText(pick(a.name, lang()), st.x * w, gy - hh - h * 0.02); }
+      if (a.name && st.pose !== "walk") {   // [subs] the speaker style: small gold capitals, a soft shadow
+        const fs = Math.max(12 * (devicePixelRatio || 1), Math.round(h * 0.022));
+        g.save(); g.font = `600 ${fs}px Cinzel, Georgia, serif`; try { g.letterSpacing = Math.round(fs * 0.2) + "px"; } catch (e) { /* older browsers */ }
+        g.textAlign = "center"; g.shadowColor = "rgba(0,0,0,.85)"; g.shadowBlur = fs * 0.5; g.fillStyle = "#e2c07a";
+        g.fillText(String(pick(a.name, lang())).toUpperCase(), st.x * w, gy - hh - h * 0.02); g.restore();
+      }
     }
   }
   function drawMap(world, fxc, tint, sh, t, dur) {
