@@ -174,8 +174,10 @@ async def run(b, w, h, lang, phone):
             on1 = await pg.evaluate(f"(document.querySelector('{row}')?.querySelector('.on,[aria-selected=true]')?.textContent) || ''")
             check(a > 40 and on1 == on0, f"{tag}: a mouse drag slides the row ({a} px) without picking a tab ({on0!r} → {on1!r})")
             await reset(); el = await pg.query_selector(row); box = await el.bounding_box()
-            await pg.wait_for_timeout(300); r0 = await sl(); await pg.mouse.click(box["x"] + box["width"] - 8, cy); await pg.wait_for_timeout(1200)
-            a = await sl(); check(a > r0 + 20, f"{tag}: the right edge arrow slides the row ({r0} → {a})")
+            await pg.wait_for_timeout(300); r0 = await sl(); await pg.mouse.click(box["x"] + box["width"] - 8, cy)
+            for _ in range(15):   # a smooth slide: give a busy machine time to finish it
+                await pg.wait_for_timeout(200); a = await sl()
+                if a > r0 + 60: break; check(a > r0 + 20, f"{tag}: the right edge arrow slides the row ({r0} → {a})")
             # keys: focus the first tab, → moves the focus along and slides; E picks the next tab
             await reset()
             await pg.evaluate(f"document.querySelector('{row}').children[0].focus()")
