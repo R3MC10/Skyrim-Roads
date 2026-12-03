@@ -390,8 +390,16 @@ const INKMAP = (() => {
     if (c) { tiles.delete(k); tiles.set(k, c); return c; }
     if (!make) return null;
     c = renderTile(lv, tx, ty, dpr, d); tiles.set(k, c);
-    while (tiles.size > MAX_TILES) tiles.delete(tiles.keys().next().value);
+    while (tiles.size > cap) { const [ok, oc] = tiles.entries().next().value; tiles.delete(ok); oc.width = oc.height = 0; }   // [mapcheck] hand the memory back at once (a phone's GPU is slow to collect canvases)
     return c;
+  }
+  /* [mapcheck] how many tiles to keep: enough for two zoom steps of the kept ground (the screen + 128 px a side) and a
+     few spare, never the whole 260 on a phone: 256 px tiles are GPU canvases on Android, 0.25 MB each. A 412x915 phone at
+     2x keeps ~128 (32 MB) instead of up to 260 (65 MB); a big PC monitor still keeps all it shows. */
+  let cap = 96;
+  function fitCap(cw, ch) {
+    const view = Math.ceil(cw / TILE + 1) * Math.ceil(ch / TILE + 1);   // cw, ch: the kept ground (screen + margins)
+    cap = clamp(view * 2 + 16, 64, MAX_TILES);
   }
   /* the level whose tiles are drawn at k device px per map unit: never stretched up (drawn at 0.71…1×) */
   const levelFor = (k) => clamp(Math.ceil(2 * Math.log2(Math.max(0.5, k)) - 1e-6), -2, 14);
@@ -404,7 +412,7 @@ const INKMAP = (() => {
       const can = make && performance.now() - t0 < BUDGET_MS;
       const c = get(lv, tx, ty, dpr, can, d);
       if (!c) { miss++; continue; }
-      if (dry) continue;
+      if (dry || !c.width) continue;
       const X = Math.floor(ox + tx * sz), Y = Math.floor(oy + ty * sz), X2 = Math.ceil(ox + (tx + 1) * sz), Y2 = Math.ceil(oy + (ty + 1) * sz);
       g.drawImage(c, X, Y, X2 - X, Y2 - Y);
     }
@@ -414,7 +422,7 @@ const INKMAP = (() => {
      painting (for the wash); a: how strongly to show the chart (0..1). Clipped to the map's own rectangle. */
   function draw(g, img, k, ox, oy, cw, ch, dpr, a) {
     if (a <= 0 || typeof Terrain === "undefined" || !Terrain.grid) { missing = 0; return; }
-    const t0 = performance.now();
+    const t0 = performance.now(); fitCap(cw, ch);
     g.save(); g.globalAlpha = a;
     g.beginPath(); g.rect(ox, oy, W * k, H * k); g.clip();
     g.imageSmoothingEnabled = true; g.imageSmoothingQuality = "high";
@@ -435,24 +443,30 @@ const INKMAP = (() => {
      colours (cellCol) tint the little trees and stones, so the ink belongs to the painting. Tiles are inked at the
      screen's own resolution and cached like the chart's; a whole new zoom step is shown at once (the previous step
      stays until every tile in view is ready), so marks never double up. */
-  let dMissing = 0, dLast = null;
+  /* [mapcheck] while you pan or pinch, no new tiles are inked (one costs tens of ms on a slow phone and made close-up
+     panning 2-7x slower): the tiles already inked keep showing, and the rest are inked once the view holds still for
+     STILL_MS. At rest the map is exactly as sharp as before. */
+  let dMissing = 0, dLast = null, mv = { k: 0, ox: 0, oy: 0, at: 0 };
+  const STILL_MS = 160;
   function drawDetail(g, img, k, ox, oy, cw, ch, dpr, a) {
     if (a <= 0 || typeof Terrain === "undefined" || !Terrain.grid) { dMissing = 0; return; }
-    const t0 = performance.now();
+    const t0 = performance.now(); fitCap(cw, ch);
+    if (k !== mv.k || Math.abs(ox - mv.ox) > 0.5 || Math.abs(oy - mv.oy) > 0.5) mv = { k, ox, oy, at: t0 };
+    const still = t0 - mv.at >= STILL_MS;
     detailCols(img);   // samples the painting's colours once
     g.save(); g.globalAlpha = a;
     g.beginPath(); g.rect(ox, oy, W * k, H * k); g.clip();
     g.imageSmoothingEnabled = true; g.imageSmoothingQuality = "high";
     const lv = levelFor(k);
-    dMissing = drawLevel(g, lv, k, ox, oy, cw, ch, dpr, true, t0, true, true);   // ink what's missing (within the budget), draw nothing yet
+    dMissing = drawLevel(g, lv, k, ox, oy, cw, ch, dpr, still, t0, true, true);   // ink what's missing (within the budget, view held still), draw nothing yet
     const show = !dMissing ? lv : dLast;
     if (show != null) drawLevel(g, show, k, ox, oy, cw, ch, dpr, false, t0, true, false);
     if (!dMissing) dLast = lv;
     g.restore();
   }
   const pending = () => missing > 0 || dMissing > 0;
-  const stats = () => ({ tiles: tiles.size, missing, level: lastLv, detail: dLast, detailMissing: dMissing });
-  const reset = () => { tiles.clear(); missing = 0; lastLv = null; dMissing = 0; dLast = null; };
+  const stats = () => ({ tiles: tiles.size, cap, missing, level: lastLv, detail: dLast, detailMissing: dMissing });
+  const reset = () => { for (const c of tiles.values()) c.width = c.height = 0; tiles.clear(); missing = 0; lastLv = null; dMissing = 0; dLast = null; mv = { k: 0, ox: 0, oy: 0, at: 0 }; };
   return { draw, drawDetail, pending, stats, reset, levelFor, TILE, wash: () => wash };
 })();
 if (typeof module !== "undefined") module.exports = INKMAP;
