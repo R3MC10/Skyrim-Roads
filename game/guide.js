@@ -19,7 +19,7 @@ const GUIDE = (() => {
     ["What happens when I die?", "You wake up in a nearby town's temple. Your gold and the things you carried lie in a bag where you fell, for a limited time. Go back for it before someone else takes it. Things in your house chest are always safe."],
     ["What's a bounty?", "Crimes like pickpocketing or attacking someone give you a bounty in that hold. Guards there stop you: pay the fine (stolen goods are taken), go to jail (you lose some skill progress), or resist and run."],
     ["Why am I so slow?", "Too heavy. Check Weight under the map. Sell things, store them in your house, or get a horse or a follower to carry more."],
-    ["How long is an in-game day?", "One in-game day is 2 real hours. Timers (cleared dungeons, mines) count in-game time; shops are open 08:00–20:00 in-game."],
+    ["How long is an in-game day?", "One in-game day is 2 real hours. Timers (cleared dungeons, mines) count in-game time; shops are open 06:00–20:00 in-game."],
     ["How do I get around faster?", "Roads are fastest. A horse makes you quicker, and carriages run between cities (Area → Carriage)."],
     ["How do I get to Solstheim?", "Go to Windhelm and open Area →  Docks. The Northern Maiden sails to Raven Rock for 250 gold (about 10 in-game hours at sea, safe). The map switches to the island while you're there, and you only see other players on the same map. The boat back leaves from the Raven Rock docks."],
     ["Do my bows need arrows?", "Yes. Bows shoot arrows and crossbows shoot bolts; the best ones you carry are used automatically. Buy them at blacksmiths and general stores, or make them at the forge."],

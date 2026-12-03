@@ -19,7 +19,7 @@
     "Your own spells": "Własne zaklęcia", "Safe, fast rides": "Bezpieczne, szybkie przejazdy", "Boats": "Łodzie", "Small paid work": "Drobna płatna robota", "This week's goals": "Cele na ten tydzień",
     "Guard for pay": "Ochrona za zapłatę", "Dig ore": "Kop rudę", "Pickpocket, bounty": "Kradzież, nagroda", "Your house": "Twój dom", "Build your own": "Zbuduj własny",
     "Players' houses": "Domy graczy", "Build a hall": "Zbuduj dwór", "Everyone builds it": "Budują go wszyscy", "Duel for a stake": "Pojedynek o stawkę", "Cast a line": "Zarzuć wędkę",
-    "Open": "Otwarte", "Night prices": "Nocne ceny", "Closed till 08:00": "Zamknięte do 08:00", "You have a follower": "Masz towarzysza", "None left this level": "Brak lekcji na tym poziomie",
+    "Open": "Otwarte", "Night prices": "Nocne ceny", "Closed till 06:00": "Zamknięte do 06:00", "You have a follower": "Masz towarzysza", "None left this level": "Brak lekcji na tym poziomie",
     "Garden ripe": "Ogród dojrzał", "Your horse": "Twój koń",
     // phone layout: shut places fold away; Social's More line
     "Closed": "Zamknięte", "Messages, trades, chat": "Wiadomości, wymiany, czat", "Sort by": "Sortuj według",
@@ -42,7 +42,7 @@
     "Places are grouped like a town: Inn, Market, Services & trainers, Work & jobs, Your home, and Events & fun.": "Miejsca są ułożone jak w mieście: Karczma, Targ, Usługi i trenerzy, Praca i zlecenia, Twój dom oraz Wydarzenia i rozrywka.",
     "Tap one to open it; the ‹ button brings you back.": "Dotknij jednego, by je otworzyć; przycisk ‹ zabiera cię z powrotem.",
     "Things ready for you show on top under Right now.": "To, co na ciebie czeka, jest na górze w sekcji Teraz.",
-    "Shops close at night (20:00–08:00).": "Sklepy są zamknięte w nocy (20:00–08:00).",
+    "Shops close at night (20:00–06:00).": "Sklepy są zamknięte w nocy (20:00–06:00).",
     // reminder rows (remind.js) that now sit in the merged "What to do next" card
     "ready now": "gotowe teraz", "On now": "Trwa teraz", "Starting soon": "Zaraz się zacznie", "You can level up": "Możesz awansować",
     "Pick Health, Magicka or Stamina.": "Wybierz Zdrowie, Magię lub Wytrzymałość.", "Open your perk trees.": "Otwórz drzewka atutów.",

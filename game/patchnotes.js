@@ -10,11 +10,31 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
-    { id: "b455-combatmod", build: 455, date: "4 Dec 2026", title: "Combat mod: dodge rolls, smarter foes and injuries", items: [
+    { id: "b457-combatmod", build: 457, date: "4 Dec 2026", title: "Combat mod: dodge rolls, smarter foes and injuries", items: [
       "New in fights: Dodge roll (1 AP and some stamina). The next blow at you may miss you completely. Heavy armour makes it harder, Acrobatics and light armour easier. Roll before a big blow you can see coming! It works in party fights too, and everyone sees it.",
       "Foes got smarter: wolf packs and bandits circle you and strike from the side, mages step back from your blade, archers take cover, fighters bandage their wounds, and some foes run when they're nearly beaten (hit them hard to stop them). They also go for whoever is most hurt, and a pack piles on one target. The intent chips always say what's coming and why.",
       "Injuries: a big hit or being knocked below a quarter of your health can leave cracked ribs, a sprained wrist, a deep cut and so on. Each is a small minus until treated: sleep in a bed or at camp, drink a healing potion (cuts and burns), cast a healing spell or see a healer in town. You'll see them on your hero page and the survival sheet. Followers and horses only get knocked down, as always.",
       "Five new perks: Tuck and Roll and Counter Roll (Acrobatics), Ready Feet (Light Armor), Thick-Skinned (Heavy Armor) and Field Dressing (Restoration).",
+    ] },
+    { id: "b456-qaplay2", build: 456, date: "4 Dec 2026", title: "First hours smoother, round two", items: [
+      "Krev, the first bandit chief, takes a few more hits to put down: a real fight for a fresh hero, still one you can win.",
+      "Lockpicking: let go of the lock for a moment and the pick eases off. Before, the bend stayed for good, so a new try snapped it almost at once.",
+      "Shops and stables open at 06:00, when the night ends, instead of staying shut two more hours of daylight. Knocking at night lasts till then.",
+      "After the escape, the \"New: The Area tab · Magic · Friends and party\" card waits a few seconds so you can look at the map first, instead of landing right on top of it.",
+      "On small phones the goal card's button (\"Go to Kornhald\") is on screen under the map without scrolling.",
+      "The round message-history button and the bug report button no longer sit on titles, hints or your level badge when you scroll.",
+      "The fight result button just says \"Continue\" when you're not on a road (it said \"Continue to the road\" in the cells under Helgen).",
+      "In Polish, the turn order shows foes' Polish names (Krev Obdzieracz).",
+      "The \"Talk to Brenna\" chip no longer floats over fights and windows, where tapping it opened a talk in the middle of a fight.",
+    ] },
+    { id: "b455-huntmod", build: 455, date: "4 Dec 2026", title: "Hunting: tracks, skinning, pelts and trophies", items: [
+      "Tracks: out in the wilds, fresh tracks turn up near you and show on your map as prints. The Area tab says what made them and where they lead: tap Follow and walk the trail to the animal. Deer and other game can be stalked and shot, wolves, bears and sabre cats fight. No tracks yet? Tap Look.",
+      "Now and then the tracks are pale: a white wolf or a white stag, mostly in the cold north. Their white pelt is worth a lot.",
+      "Skinning gives more now, and it depends on the animal: pelts and hides, meat, bones, fat, sinew, antlers and horns, sometimes a head for your wall. A clean heart shot and a practised hand give prime pelts (worth much more); a messy kill can tear them. You get better with every animal you skin.",
+      "Hunters' lodge in every town: a bounty board (cull wolves, bring pelts or meat, a rare white pelt) that shows in your Journal, a buyer who pays fair for pelts, bones, fat and sinew, and your trophy wall: hang heads, antlers, horns and tails for small bonuses.",
+      "At the forge (Furs & bone): fur hood, coat, mittens and boots, the warmest clothes you can wear, plus fur cloaks, bone arrows and bone meal. Prime pelts tan into twice the leather.",
+      "At the cooking pot: Hunter's Pemmican, Goat Crackling and a warming Bone Broth.",
+      "New perks: Field Dresser (Archery), Trail Reader (Sneak), Furrier (Mercantile) and Taxidermist (Smithing). Wood Elves skin better, Khajiit read tracks better at night, and Nords keep warmer in furs.",
     ] },
     { id: "b454-qatext2", build: 454, date: "3 Dec 2026", title: "Polish and phone screens, second pass", items: [
       "On narrow phones, world news, event strips, the \"Quest added\" card and townsfolk's lines wrap onto a second line instead of being cut off with \"…\". Rows of tabs that ran off the edge of the screen now break onto two rows.",
