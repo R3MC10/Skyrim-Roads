@@ -21,7 +21,7 @@ const FXICONS = (() => {
     bound: ["", "Bound weapon", true, (v) => `${v.name || "Bound weapon"}: a weapon of light doing ${r0(v.amt)} damage a blow, until the fight ends.`],
     invisible: ["", "Invisible", true, (v) => `Unseen: blows aimed at ${v.who || "you"} miss for ${v.n} more turn${v.n === 1 ? "" : "s"}.`],
     sneak: ["", "Sneak attack", true, () => "Your next blow is a sneak attack and does extra damage."],
-    courage: ["", "Courage", true, (v) => `Courage: your allies hit ${r0(v.amt)}% harder this fight.`],
+    courage: ["", "Steel Heart", true, (v) => `Steel Heart: your allies hit ${r0(v.amt)}% harder this fight.`],
     summon: ["✦", "Summon", true, (v) => `${v.name || "Your summon"} fights beside you for ${v.n} more turn${v.n === 1 ? "" : "s"}, ${r0(v.amt)} damage a blow.`],
     reanimate: ["", "Reanimate", true, (v) => `${v.name || "Reanimate"}: if the foe falls (level ${r0(v.amt)} or lower), it rises to fight for you for ${v.n} fights.`],
     guard: ["", "Guard", true, (v) => `Guard up: the next blows do ${r0(v.amt)}% less.`],

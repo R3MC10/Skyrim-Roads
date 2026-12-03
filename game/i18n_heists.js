@@ -28,7 +28,7 @@
     "Tap another choice to change your vote.": "Stuknij inny wybór, by zmienić głos.", "Most votes win; a tie goes to you.": "Wygrywa większość; przy remisie decydujesz ty.",
     "Decide now": "Zdecyduj teraz", "What do we do?": "Co robimy?",
     "Not enough gold.": "Za mało złota.", "You have no forged papers.": "Nie masz fałszywych dokumentów.",
-    "You need a Draught of Shadows or the Invisibility spell.": "Potrzebujesz Wywaru cieni albo zaklęcia Niewidzialność.",
+    "You need a Draught of Shadows or the Fade from Sight spell.": "Potrzebujesz Wywaru cieni albo zaklęcia Zniknięcie z oczu.",
     "Only when the guards are on to you.": "Tylko gdy straż już cię ściga.", "Already tried: they're watching for that now.": "Już próbowane: teraz na to uważają.",
     // prepare
     "Case the house first": "Najpierw obejrzyj dom", "Done: you know the guards' rounds": "Zrobione: znasz obchody strażników",

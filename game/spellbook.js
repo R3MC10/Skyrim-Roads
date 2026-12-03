@@ -179,18 +179,18 @@ const SPELLBOOK = (() => {
   });
   // ---- perks for the new spells ([OURS] unless marked; perk trees grow with the game). Effects read below.
   const PERK_ADD = [
-    ["Destruction", "storm_walls", "Storm Walls", 1, [70], ["rune_master"], "Walls, Blizzard and Searing Brand burn 25% harder every turn. [OURS: Skyrim's walls grow with Rune Master]", [["spell", 0.25, { kind: "dot" }]]],
+    ["Destruction", "storm_walls", "Storm Walls", 1, [70], ["rune_master"], "Ramparts, Whiteout and Searing Brand burn 25% harder every turn. [OURS: Skyrim's walls grow with Rune Master]", [["spell", 0.25, { kind: "dot" }]]],
     ["Restoration", "guardians_light", "Guardian's Light", 1, [40], ["regeneration"], "Turn, Circle and Bane spells work on undead 8 levels higher, and Guardian Circle also heals your allies. [OURS]", [["turnlvl", 8, {}], ["circleallies", 1, {}]]],
     ["Alteration", "stone_within", "Stone Within", 1, [60], ["mage_armor"], "Alteration wards like Stone Shell are 40% stronger, and with no armor on your flesh spells (Oakflesh to Dragonhide) are another 10% stronger. [OURS]", [["altward", 0.4, {}], ["armorspell", 0.1, { bare: 1 }]]],
     ["Conjuration", "oblivion_binding", "Oblivion Binding", 1, [80], ["summoner"], "Banish and Command Daedra work on daedra 10 levels higher, and summons stay 3 turns longer. [Skyrim]", [["banishlvl", 10, {}], ["summonturns", 3, {}]]],
-    ["Illusion", "voice_of_command", "Voice of Command", 1, [60], ["kindred_mage"], "Courage, Rally and Call to Arms are 30% stronger. [OURS]", [["courage", 0.3, {}]]],
+    ["Illusion", "voice_of_command", "Voice of Command", 1, [60], ["kindred_mage"], "Steel Heart, Bold Hearts and Call to Arms are 30% stronger. [OURS]", [["courage", 0.3, {}]]],
     // the Support branch of every school: helping teammates (party members, followers, summons) in your fight
     ["Destruction", "kindle_ally", "Kindle Ally", 1, [40], ["augmented_flames"], "Flame, Frost and Spark Blade on an ally do 50% more. [OURS · Support]", [["imbue", 0.5, { school: "Destruction" }]]],
     ["Destruction", "searing_aegis", "Searing Aegis", 1, [60], ["kindle_ally"], "Ward of Sparks hurts attackers 50% more and lasts 2 turns longer. [OURS · Support]", [["thorns", 0.5, {}], ["thornsturns", 2, {}]]],
     ["Restoration", "selfless_healer", "Selfless Healer", 1, [30], ["regeneration"], "Healing spells cast on others heal 50% more. [OURS · Support, after Skyrim's Benefactor, for others]", [["healally", 0.5, {}]]],
     ["Restoration", "ward_bearer", "Ward Bearer", 1, [50], ["selfless_healer"], "Wards you put on allies (Shelter, Guardian Spirit, Soul Shield) are 50% stronger. [OURS · Support]", [["allyward", 0.5, {}]]],
     ["Alteration", "shieldbearer", "Shieldbearer", 1, [40], ["mage_armor"], "Stoneskin and Ironskin Touch last 3 turns longer and stop another 10% of the damage. [OURS · Support]", [["allyarmorturns", 3, {}], ["allyarmor", 10, {}]]],
-    ["Illusion", "inspiring_presence", "Inspiring Presence", 1, [30], ["animage"], "Heroism on an ally gives another 25% damage, and Courage spells heal allies a little. [OURS · Support]", [["allycourage", 25, {}], ["courageheal", 10, {}]]],
+    ["Illusion", "inspiring_presence", "Inspiring Presence", 1, [30], ["animage"], "Heroism on an ally gives another 25% damage, and Steel Heart heals allies a little. [OURS · Support]", [["allycourage", 25, {}], ["courageheal", 10, {}]]],
     ["Conjuration", "summoners_bond", "Summoner's Bond", 1, [40], ["summoner"], "While your summon fights, your allies take 15% less damage: it steps in to guard them. [OURS · Support]", [["bond", 0.15, {}]]],
     ["Conjuration", "bound_brothers", "Bound Brothers", 1, [50], ["soul_stealer"], "Bound Arms on an ally do 50% more. [OURS · Support]", [["imbue", 0.5, { school: "Conjuration" }]]],
     ["Mysticism", "spirit_link", "Spirit Link", 1, [30], ["spell_absorption"], "A quarter of every blow aimed at an ally is taken by you instead. [OURS · Support]", [["spiritlink", 0.25, {}]]],
@@ -369,7 +369,7 @@ const SPELLBOOK = (() => {
       if (sp.use === "magelight") { add({ key: "trapdodge", mag: 25, until: t + 6 * hour, name: "Magelight" }); text = "Magelight: a bright orb hangs over you. Much better odds against dungeon traps for 6 in-game hours."; }
       else if (sp.use === "telekinesis") { add({ key: "carry", mag: 40, until: t + 2 * hour, name: "Telekinesis" }); text = "Telekinesis: heavy things float along beside you. +40 carry weight for 2 in-game hours."; }
       else if (sp.use === "featherweight") { add({ key: "carry", mag: 30, until: t + 3 * hour, name: "Featherweight" }); text = "Featherweight: your pack feels light. +30 carry weight for 3 in-game hours."; }
-      else if (sp.use === "waterbreathing") { add({ key: "warmth", mag: 30, until: t + 3 * hour, name: "Waterbreathing" }); text = "Waterbreathing: cold water can't touch you. Rivers and coasts won't chill you for 3 in-game hours."; }
+      else if (sp.use === "waterbreathing") { add({ key: "warmth", mag: 30, until: t + 3 * hour, name: "Waterbreathing" }); text = "Seal's Blood: cold water can't touch you. Rivers and coasts won't chill you for 3 in-game hours."; }
       else if (sp.use === "detect_dead") { add({ key: "hide", mag: 10, until: t + 3 * hour, name: "Detect Dead" }); add({ key: "trapdodge", mag: 8, until: t + 3 * hour, name: "Detect Dead (traps)" }); text = "Detect Dead: the restless dead glow red in your sight. +10% to stay hidden and better odds against traps for 3 in-game hours."; }
       else if (sp.use === "divine") {
         if (s.dungeon) return "Leave the dungeon first.";
