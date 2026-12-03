@@ -6906,6 +6906,29 @@ html.pcmap .pcsurv .wxcold{margin:0}
   .ss-info{flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:16px}.ss-info .ss-ih{flex:1 1 100%}.ss-info .ss-xpb{flex:1 1 100%}.ss-info .ss-sum{flex:1 1 60%}.ss-info .ss-enter{width:auto;flex:0 0 260px;margin-left:auto}
 }
 @media (prefers-reduced-motion:reduce){.ss-aur i,.ss-dust circle.tw,.ss-card.on .ss-sg circle.can,.skc .st.goal .glow,.skc .st .gh,.skc .st.lit-now .glow,.skc .st.lit-now circle.core,.ss-flyin,.ss-flyout{animation:none}.ss-card{transition:none}}
+/* [herotab] Items menu (invmarks.js): junk marks, the one-tap junk sale, colour on the stat, the big item picture */
+.sky-row .num.iq-up{color:var(--buff,#6fd36a);margin-left:0;font-size:inherit}.sky-row .num.iq-dn{color:var(--debuff,#e0584a);margin-left:0;font-size:inherit}
+.sky-row.is-junk .nm{opacity:.62}.sky-row .nm i.iq-jk{font-style:normal;color:#c9a36a;margin:0 5px 0 0;text-decoration:line-through}
+.btn.iq-j.on{border-color:#c9a36a;color:#f0d9a8}
+.iq-jbar{display:flex;gap:8px;align-items:center;padding:6px 0 2px;border-top:1px solid rgba(226,187,100,.3);margin-top:4px}
+.iq-jbar .iq-jnow{flex:1;min-height:44px}.iq-jbar .iq-jsee{min-height:44px;min-width:64px}
+.iq-jbar.off span{flex:1;font-size:13px;color:#cdbf9f}
+.iq-stage{position:relative;width:140px;height:140px;margin:2px auto 8px;display:grid;place-items:center}
+.iq-stage>:not(.iq-halo){position:relative;z-index:1;width:128px;height:128px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.55))}
+.iq-stage .iq-halo{position:absolute;inset:-8px;border-radius:50%;background:radial-gradient(circle,rgba(255,228,160,.32),rgba(255,228,160,.08) 45%,transparent 68%)}
+.iq-stage.q-rare .iq-halo{background:radial-gradient(circle,rgba(110,170,255,.38),transparent 68%)}.iq-stage.q-epic .iq-halo{background:radial-gradient(circle,rgba(180,120,255,.4),transparent 68%)}.iq-stage.q-legendary .iq-halo{background:radial-gradient(circle,rgba(255,170,60,.45),transparent 68%)}
+.sky-detail.iq-big{position:relative}.sky-detail.iq-big>h3{text-align:center}.sky-detail.iq-big>.tierline{text-align:center}
+.iq-dx{position:absolute;top:4px;right:4px;z-index:2;min-width:44px;min-height:44px;background:none;border:0;color:#b9b2a2;font-size:18px}
+@media (max-width:999px){
+  #sky .sky-in>.sky-detail.iq-big{position:fixed;left:0;right:0;bottom:0;z-index:6;}
+  body:has(.tabs.mn-bar:not(.hide)) #sky .sky-in>.sky-detail.iq-big{bottom:var(--mn-h,58px)}
+  #sky .sky-in>.sky-detail.iq-big{max-height:74vh;overflow:auto;background:linear-gradient(#141821,#0b0d12);border-top:1px solid rgba(226,187,100,.55);border-radius:12px 12px 0 0;box-shadow:0 -12px 30px rgba(0,0,0,.6);padding:10px 14px calc(14px + env(safe-area-inset-bottom));animation:iqsheet .26s cubic-bezier(.2,.8,.2,1)}
+  #sky .sky-in>.sky-detail.iq-big::before{content:"";position:absolute;top:6px;left:50%;width:42px;height:4px;margin-left:-21px;border-radius:2px;background:rgba(255,255,255,.25)}
+  #sky .sky-in>.sky-detail.iq-big .iq-stage{width:120px;height:120px}#sky .sky-in>.sky-detail.iq-big .iq-stage>:not(.iq-halo){width:108px;height:108px}
+}
+@media (min-width:1000px){.iq-dx{display:none}.iq-stage{width:176px;height:176px}.iq-stage>:not(.iq-halo){width:150px;height:150px}}
+@keyframes iqsheet{from{transform:translateY(40%);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){#sky .sky-in>.sky-detail.iq-big{animation:none}}
 </style>
 <script src="gameicons.js"></script>
 <script src="vrand.js"></script>
@@ -7499,6 +7522,7 @@ html.pcmap .pcsurv .wxcold{margin:0}
 <script src="mappanel.js"></script>
 <script src="beastpaths.js"></script>
 <script src="itemcmp.js"></script>
+<script src="invmarks.js"></script>
 <script src="tooltip.js"></script>
 <script src="rewardtips.js"></script>
 <script src="fighttips.js"></script>
