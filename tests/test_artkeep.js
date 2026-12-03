@@ -24,6 +24,12 @@ for (const f of fs.readdirSync(W).filter((f) => f.endsWith(".js"))) {
   }
 }
 
+// 1b) [p1-paint] every key ARTTODO lists as painted has its file, and add() really ignores it
+for (const k of global.ARTTODO.PAINTED || []) {
+  ok(has(k), `ARTTODO.PAINTED ${k}: no ${k}.webp in game/`);
+  ok(global.ARTTODO.add(k, { file: k + ".webp" }) === null && !global.ARTTODO.has(k), `ARTTODO.add(${k}) should be ignored once painted`);
+}
+
 // 2) every fallback target exists
 for (const [k, list] of Object.entries(ARTFALL.MAP)) {
   ok(list.length > 0, `ARTFALL.MAP ${k} has no fallback`);

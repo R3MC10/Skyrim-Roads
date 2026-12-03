@@ -10,6 +10,13 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
+    { id: "b470-firsthourart", build: 470, date: "4 Dec 2026", title: "The first hour, painted", items: [
+      "The escape from the cells is painted now: all fourteen scenes, from the cart on the road to the cave mouth, and Torvar has a real face.",
+      "Character creation got eight painted backdrops behind your hero and nine painted Origin cards.",
+      "Brenna, Odalys, Saska and Torbjorn have painted portraits, and the story's first letter and the mask's map have their own pictures.",
+      "The bug button is a little gold beetle now.",
+      "Fixed: a painting that arrived a moment late in the escape stayed as the rough drawing until you moved on.",
+    ] },
     { id: "b469-qatext4", build: 469, date: "4 Dec 2026", title: "Polish read-through of the new mods", items: [
       "Town districts, road tales, changing dungeons, careers and homes were read line by line in Polish: smoother wording, right word endings and no stray English.",
       "Playing a woman in Polish? The new mods now talk to you as a woman too (tired, ready to roll, where you've been).",

@@ -7,6 +7,13 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b470-firsthourart": ["Pierwsza godzina namalowana",
+      "Ucieczka z lochów jest teraz namalowana: wszystkie czternaście scen, od wozu na drodze po wylot jaskini, a Torvar ma prawdziwą twarz.",
+      "Tworzenie postaci dostało osiem malowanych teł za twoim bohaterem i dziewięć malowanych kart Pochodzenia.",
+      "Brenna, Odalys, Saska i Torbjorn mają malowane portrety, a pierwszy list w opowieści i mapa w masce mają własne obrazy.",
+      "Przycisk zgłaszania błędów to teraz mały złoty żuk.",
+      "Poprawka: obraz, który w ucieczce doczytał się chwilę później, zostawał szkicem, dopóki nie poszedłeś dalej.",
+    ],
     "b469-qatext4": ["Polskie teksty nowych modów przeczytane od nowa",
       "Dzielnice miast, opowieści z drogi, zmienne podziemia, kariery i domy przeczytane po polsku zdanie po zdaniu: gładsze zdania, poprawne końcówki i żadnych zabłąkanych angielskich słów.",
       "Grasz kobietą? Nowe mody mówią teraz do ciebie jak do kobiety („Byłaś tam”, „Jesteś zmęczona”, „Gotowa do przewrotu”).",
