@@ -109,6 +109,7 @@ const MAPHERO = (() => {
     return true;
   }
   function draw(g, x, y, s, o = {}) {
+    if ((o.id || "me") === "me" && typeof PAINTRIG !== "undefined" && PAINTRIG.prefer) PAINTRIG.prefer(o.look);   // [firstuse] your figure's pictures get ready first
     const st = stateOf(o.id || "me"), sc = o.scale || 1, ride = !!o.horse && MR(), h = (o.horse ? 30 : 36) * sc * s, k = KH * sc * s;
     face(st, x, y, o.heading, s);
     const tn = now(), hz = o.horse || null;

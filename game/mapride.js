@@ -247,7 +247,7 @@ const MAPRIDE = (() => {
   const painted = (look) => typeof PAINTRIG !== "undefined" && PAINTRIG.can(look);
   /* one picture: fn draws in figure units (feet at 0,0) into a box [x, y, w, h], scaled by px device pixels per unit */
   function pic(key, px, box, fn) {
-    const id = `${key}|${Math.round(px * 16) / 16}`;
+    const id = picId(key, px);
     let c = PICS.get(id);
     if (c) { PICS.delete(id); PICS.set(id, c); return c; }
     if (typeof document === "undefined") return null;
@@ -263,8 +263,45 @@ const MAPRIDE = (() => {
   }
   const put = (g, c, x, y, sc) => { if (c) g.drawImage(c, x + c.bx * sc, y + c.by * sc, c.width / c.q * sc, c.height / c.q * sc); };
   const RIDE_BOX = [-40, -100, 100, 104], FOOT_BOX = [-44, -96, 100, 104];
+  /* [firstuse] before the painted figure is first drawn at a size, every part it needs (all the frames: standing,
+     walking, riding) is listed with PAINTRIG.plan and baked a part at a time while the page is idle; until then the
+     ink figure stays. Before, all of it was baked inside one map frame (~0.6 s frozen on a slow phone). */
+  const WARM = new Map(), SHOWN = new Set();   // look|px -> "busy" | "done" · looks already shown painted
+  const idle = (fn) => (typeof requestIdleCallback === "function" ? requestIdleCallback(fn, { timeout: 300 }) : setTimeout(() => fn({ timeRemaining: () => 6, didTimeout: true }), 30));
+  /* tasks run while the page is idle (at least one per slice, up to ~8 ms; a page with no idle time gets one slice of
+     up to 40 ms per 300 ms, still short of a stutter); a task may add more tasks (planning a frame lists its bakes) */
+  function soon(tasks, done) {
+    const clock = () => (typeof performance !== "undefined" ? performance.now() : Date.now());
+    const step = (dl) => {
+      const t0 = clock(), cap = dl.didTimeout ? 40 : Math.max(4, Math.min(12, dl.timeRemaining() - 2));
+      do { const j = tasks.shift(); try { const more = j && j(); if (more && more.length) tasks.unshift(...more); } catch { /* drawn the old way when it's needed */ } } while (tasks.length && clock() - t0 < cap);
+      if (tasks.length) idle(step); else done();
+    };
+    idle(step);
+  }
+  const picId = (key, px) => `${key}|${Math.round(px * 16) / 16}`;   // the name pic() keeps a picture under
+  function warmed(look, px, frames, lk0) {
+    if (typeof PAINTRIG === "undefined" || typeof PAINTRIG.plan !== "function" || typeof document === "undefined") return true;
+    const lk = (lk0 || lookKey(look)) + "|" + frames[0][0], q = Math.round(px * 16) / 16, k = `${lk}|${q}`, w = WARM.get(k);
+    if (w === "done") return true; if (w === "busy") return false;
+    if (SHOWN.has(lk)) return true;   // already on screen once: a new zoom is drawn straight away as before (no swap back to ink)
+    let g = null;
+    try { const c = document.createElement("canvas"); c.width = c.height = 2; g = c.getContext("2d"); } catch { g = null; }
+    if (!g) return true;
+    g.scale(q, q);
+    // each frame is planned in its own slice (planning walks the whole figure), then its parts are baked one by one
+    const tasks = [];
+    for (const [clip, n, o] of frames) for (let fr = 0; fr < n; fr++) tasks.push(() => PAINTRIG.plan(() => { g.save(); try { PAINTRIG.draw(g, look, { ...(o || {}), clip, u: fr / n }); } finally { g.restore(); } }));
+    if (WARM.size > 64) WARM.delete(WARM.keys().next().value);
+    WARM.set(k, "busy");
+    soon(tasks, () => { WARM.set(k, "done"); SHOWN.add(lk); if (SHOWN.size > 64) SHOWN.delete(SHOWN.values().next().value); });
+    return false;
+  }
   function riderPic(look, px) {
-    const pnt = painted(look), key = `ride|${lookKey(look)}|${pnt ? "p" : "i"}`;
+    let pnt = painted(look);
+    const lk = lookKey(look);
+    if (pnt && !PICS.has(picId(`ride|${lk}|p`, px))) { let sp0 = null; try { sp0 = FIGART.specOf(FIGART.lookFor({ look })); } catch { /* no spec */ } if (!warmed(look, px, [["ride", 1, { stirrup: STIRRUP, shield: !!(sp0 && sp0.shield) }]], lk)) pnt = false; }   // [firstuse] the ink rider until the painted one is baked
+    const key = `ride|${lk}|${pnt ? "p" : "i"}`;
     return pic(key, px, RIDE_BOX, (g) => {
       let sp = null; try { sp = FIGART.specOf(FIGART.lookFor({ look })); } catch { /* no spec */ }
       if (pnt && PAINTRIG.draw(g, look, { clip: "ride", u: 0, stirrup: STIRRUP, shield: !!(sp && sp.shield) })) return;
@@ -277,7 +314,9 @@ const MAPRIDE = (() => {
     if (!painted(look)) return false;
     const clip = o.clip === "walk" ? "walk" : "idle", n = FOOT_N[clip], fr = Math.floor((((o.u || 0) % 1) + 1) % 1 * n) % n;
     const sc = h / 61, px = sc * devScale(g);
-    const c = pic(`foot|${lookKey(look)}|${clip}|${fr}`, px, FOOT_BOX, (gg) => { PAINTRIG.draw(gg, look, { clip, u: fr / n }); });
+    const lk = lookKey(look), key = `foot|${lk}|${clip}|${fr}`;
+    if (!PICS.has(picId(key, px)) && !warmed(look, px, [["idle", FOOT_N.idle], ["walk", FOOT_N.walk]], lk)) return false;   // [firstuse] baked in idle time first
+    const c = pic(key, px, FOOT_BOX, (gg) => { PAINTRIG.draw(gg, look, { clip, u: fr / n }); });
     if (!c) return false;
     g.save(); g.translate(x, y); if (o.flip) g.scale(-1, 1); put(g, c, 0, 0, sc); g.restore();
     return true;
