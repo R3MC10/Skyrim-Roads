@@ -76,3 +76,4 @@ tests/out_i18n/static.json
 tests/out_qa/
 tests/out_mapsharp/
 tests/out_huntmod/
+tests/out_homesmod/

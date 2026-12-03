@@ -716,8 +716,7 @@ const HOMESMOD = (() => {
     const w = wild(s), guests = guestHTML(s, esc);
     if (!w) {
       const e = canClaim(s);
-      if (e && /town|miasta|place|miejsc/i.test(e) && !s.location) return guests;   // only offer it where it's possible or just short of gold
-      if (s.location) return guests;
+      if (s.location) return guests;   // standing at a place on the map: the claim is for open land
       return guests + `<div class="panel hmo-claim"><h2>${esc(W("Wild land", "Dzika ziemia"))}</h2><p class="sub">${esc(W("Stake a claim here and build a cabin of your own: Foundation, Walls, Roof, then rooms. You gather stone and wood on the spot.", "Zajmij tę ziemię i zbuduj własną chatę: fundament, ściany, dach, a potem pokoje. Kamień i drewno zbierasz na miejscu."))}</p>
         ${btn("claim", "w", `${W("Claim this land", "Zajmij tę ziemię")} · ${cheap(s, CLAIM)} ${W("gold", "złota")}`, !e, "pri")}${e ? `<p class="sub">${esc(e)}</p>` : ""}</div>`;
     }
