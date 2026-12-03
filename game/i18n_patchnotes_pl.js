@@ -7,6 +7,11 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b457-combatmod": ["Mod walki: przewroty, sprytniejsi wrogowie i rany",
+      "Nowość w walce: Przewrót (1 PA i trochę Wytrzymałości). Następny cios w ciebie może całkiem chybić. Ciężka zbroja to utrudnia, Akrobatyka i lekka zbroja ułatwiają. Turlaj się przed wielkim ciosem, który widać z daleka! Działa też w walkach drużynowych i wszyscy to widzą.",
+      "Wrogowie są sprytniejsi: wilcze watahy i bandyci okrążają cię i atakują z flanki, magowie odskakują od twojego ostrza, łucznicy się kryją, wojownicy opatrują rany, a niektórzy wrogowie uciekają, gdy są prawie pokonani (trafiaj mocno, żeby ich zatrzymać). Idą też na najbardziej rannego, a wataha rzuca się na jeden cel. Zapowiedzi zawsze mówią, co nadchodzi i dlaczego.",
+      "Rany: mocny cios albo spadek poniżej ćwierci zdrowia może zostawić pęknięte żebra, skręcony nadgarstek, głębokie cięcie i tak dalej. Każda to mały minus, dopóki jej nie wyleczysz: prześpij się w łóżku albo w obozie, wypij miksturę leczenia (cięcia i oparzenia), rzuć czar leczący albo idź do uzdrowiciela w mieście. Widać je na stronie bohatera i w karcie przetrwania. Towarzysze i konie, jak zawsze, są tylko powalani.",
+      "Pięć nowych atutów: Zwiń się i przetocz oraz Kontrprzewrót (Akrobatyka), Czujne stopy (Lekka zbroja), Gruboskórny (Ciężka zbroja) i Opatrunek polowy (Przywracanie)."],
     "b456-qaplay2": ["Płynniejsze pierwsze godziny, runda druga",
       "Krev, pierwszy herszt bandytów, wytrzymuje kilka ciosów więcej: prawdziwa walka dla świeżego bohatera, ale wciąż do wygrania.",
       "Otwieranie zamków: puść zamek na chwilę, a wytrych się prostuje. Wcześniej wygięcie zostawało na stałe, więc kolejna próba łamała go niemal od razu.",

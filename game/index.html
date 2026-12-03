@@ -6517,6 +6517,12 @@ body:has(#tbf) .nc2meet,body:has(#tbwatch) .nc2meet,body:has(#modal) .nc2meet,bo
 }
 /* [qa3] a greyed Hire button still answers a tap with why (towns.js hire reasons) */
 .btn[data-act=hire][aria-disabled=true]{opacity:.45;filter:saturate(.4)}
+
+/* combatmod.js: ready-to-roll chip, injuries */
+.tbst .st.cmdg{background:rgba(120,190,140,.22);border-color:rgba(140,210,160,.55)}
+.tbst .st.cminj{background:rgba(170,60,50,.22);border-color:rgba(200,90,80,.5)}
+.cminjp .item.cminj b,.svinj .item.cminj b{color:#e0a090}
+.svinj{margin:8px 0}.svinj>b{display:block;margin-bottom:4px}
 </style>
 <script src="gameicons.js"></script>
 <script src="vrand.js"></script>
@@ -6674,6 +6680,7 @@ body:has(#tbf) .nc2meet,body:has(#tbwatch) .nc2meet,body:has(#modal) .nc2meet,bo
 <script src="folbuild.js"></script>
 <script src="combo.js"></script>
 <script src="reactions.js"></script>
+<script src="combatmod.js"></script>
 <script src="partyplay.js"></script>
 <script src="lootvote.js"></script>
 <script src="partyvote.js"></script>
@@ -7059,6 +7066,7 @@ body:has(#tbf) .nc2meet,body:has(#tbwatch) .nc2meet,body:has(#modal) .nc2meet,bo
 <script src="i18n_sweep3.js"></script>
 <script src="i18n_firsthour.js"></script>
 <script src="i18n_perks2x.js"></script>
+<script src="i18n_combatmod.js"></script>
 <script src="i18n.js"></script>
 <script src="i18n_huntmod.js"></script>
 <script src="i18n_intro.js"></script>
