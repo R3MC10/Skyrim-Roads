@@ -7,6 +7,10 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b483-leaderout": ["Przywódca prowadzi do wyjścia",
+      "Lochy drużyny: gdy przywódca drużyny opuszcza loch, cała drużyna wychodzi teraz razem z nim. Głosowanie o łupy odbywa się dla wszystkich jak zwykle (złoto po równo), a potem wszyscy jesteście razem na zewnątrz.",
+      "Każdy widzi, kto go wyprowadził, i nikt nie zostaje na starym ekranie komnaty. Przycisk Wyjdź u przywódcy mówi teraz Wyprowadź drużynę.",
+      "Jeśli wyjdzie ktoś inny, nadal wychodzi sam, a reszta idzie dalej z przywódcą."],
     "b482-story2": ["Nowa opowieść: trop trolli, zmienny skarbiec i Poborca",
       "Akt II: w drodze do jaskini trolli chata myśliwych w Gwieździe Zarannej daje ci zlecenie. Idź tropem trolli od wzgórz (zakładka Okolica, Tropienie) i sprawdź, kto jeszcze nim chodzi. Jeśli nie {g:byłeś|byłaś} jeszcze w chacie myśliwych, tu się dla ciebie otwiera.",
       "Akt IV: po komornikach z Rorikstead mieszkańcy wsi są przetrzymywani w podziemiach, które zmieniają się za każdym wejściem. Skarbiec i jego strażnik są zawsze na dnie. Uwolnij ich, a wrócą do domu.",

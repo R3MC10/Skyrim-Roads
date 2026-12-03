@@ -3,7 +3,8 @@
    Everything the leader finds (room loot, fight drops, the boss chest rolls) goes into one shared pile on the run record.
    At the end each member votes Want / Pass on every item. One wanter takes it; several roll a d100 (the same roll on every
    phone, seeded by run + item + hero), highest wins and ties roll again; nobody wants it → the leader. Gold is split evenly
-   among everyone still in the run (any leftover coins go to the leader).
+   among everyone still in the run (any leftover coins go to the leader). When the leader walks out, everyone leaves with them
+   and this vote runs for all (dundropout.js leaderLeft).
    Road encounters in a party work the same way for items (gold is already split by partyplay.js).
    Perk: Lucky Draw (Lockpicking) adds +5/+10 to your d100 rolls; the bonus is written into the vote with your choice, so
    every phone still works out the same winner. Parties hold up to 8 heroes; followers never vote. */
@@ -168,8 +169,9 @@ const LOOTVOTE = (() => {
       const dd = s.dungeon, pi = leader() ? lastAt(r.path, dd.row, dd.col, dd.deep?.level || 0) : -1;   // the leader files the choice under the room's place in the shared path, even if their own count drifted
       const step = pi >= 0 ? pi : Math.max(0, (dd.cstep || 1) - 1), before = snap(s);
       const res = doAct();
-      // [qa-party] the pile was already shared out (the leader walked out and the others went on): finds stay with whoever
-      // found them, instead of going into a pile no second vote would ever share out
+      // [qa-party] the pile was already shared out: finds stay with whoever found them, instead of going into a pile no second
+      // vote would ever share out. [party2] The leader walking out now takes everyone out, so this is the party going on
+      // after the boss vote opened (a deep expedition's next level, deepdelve.js), or a store that never took "all leave".
       const got = r.vote ? { items: [], gold: 0 } : strip(s, before);
       if (leader()) {
         if ((got.items.length || got.gold) && res) res.text = `${res.text || ""} Into the party's loot pile: ${[got.gold ? got.gold + " gold" : "", ...got.items.map((x) => (x.qty > 1 ? `${x.qty}× ` : "") + (D.ITEMS[x.item]?.name || x.item))].filter(Boolean).join(", ")}.`.trim();
@@ -209,8 +211,8 @@ const LOOTVOTE = (() => {
       if (r.vote) showVote(r.vote, `run:${r.id}`, r.id);
     }
     /* the leader ends the run early: the vote opens with what's in the pile */
-    async function leaderLeaving() {
-      const r = run(), s = S();
+    async function leaderLeaving(id) {
+      const s = S(), r = id ? (ctx.runs() || []).find((x) => x.id === id) || null : run();
       if (!partyRun(r) || r.leader !== s.id || r.vote) return;
       s.lastRun = r.id;
       await Store.change("runs", r.id, (x) => startRunVote(chestToPool(x)));
