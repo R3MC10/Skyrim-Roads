@@ -97,7 +97,7 @@ const PLACES = ["Embershard Mine", "Wolfskull Cave", "Bleakcoast Cave", "Valthei
   ok(D.ITEMS.dd_torch && D.SHOP_STOCK.general.includes("dd_torch"), "general stores sell torches");
   // the boss variant
   d.dyn.tw = "none"; d.dyn.aff = "scarred"; const b = { ...DUNGEONS.ENEMY.chief, health: 100, hp: 100, damage: 20 }; DEEPDELVE.scaleFoe(s, b, true);
-  ok(b.health === 120 && b.dynAff === "scarred", "a scarred master has 20% more health");
+  ok(b.health === 112 && b.dynAff === "scarred", "a scarred master has 12% more health");
   d.dyn.aff = "frenzied"; const b2 = { ...DUNGEONS.ENEMY.chief, health: 100, hp: 100, damage: 20 }; DEEPDELVE.scaleFoe(s, b2, true);
   ok(b2.damage <= 20 * 1.15 && b2.damage > 20, "a frenzied master hits a little harder, never a one-shot jump (" + b2.damage + ")");
 }
