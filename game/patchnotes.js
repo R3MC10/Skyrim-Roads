@@ -10,6 +10,12 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
+    { id: "b484-leaderdrop", build: 484, date: "4 Dec 2026", title: "A dropped leader hands over", items: [
+      "Party dungeons: if the party leader's phone drops out (the game closed or no connection for about half a minute), the run no longer ends. The next person in the party leads it, and the party too, and everyone carries on.",
+      "Everyone sees who dropped out and who leads now. Votes that were open, the loot vote and a fight that was going on carry on with the new leader (the foes keep the wounds you gave them).",
+      "When the old leader is back, they're at the dungeon's entrance as a normal member and can rejoin the run. Their share of the loot waits for them.",
+      "If anyone else drops out, the run still ends for everyone, as before.",
+    ] },
     { id: "b483-leaderout", build: 483, date: "4 Dec 2026", title: "The leader leads the way out", items: [
       "Party dungeons: when the party leader leaves a dungeon, the whole party now leaves with them. The loot vote runs for everyone as usual (gold split evenly), then you're all outside together.",
       "Everyone sees who led them out, and nobody is left on an old room screen. The leader's Leave button now says Lead the party out.",
