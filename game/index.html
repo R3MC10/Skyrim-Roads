@@ -6428,15 +6428,11 @@ html.chipdock .ncside span{animation:none;max-width:none}
 #title .list .item .t{flex:1;min-width:0}
 #title .list .item .btn{width:auto;flex:none;min-width:88px}
 
-/* wipenotice.js: heads-up before the new campaign (title main menu) */
-.title .wipenote{margin:0 auto 12px;max-width:420px;padding:10px 14px 12px;border:1px solid rgba(214,190,130,.55);background:rgba(16,13,9,.82);border-radius:4px;text-align:center;box-shadow:0 0 18px rgba(0,0,0,.6)}
-.title .wipenote b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:20px;color:#f1d58a;letter-spacing:.03em}
-.title .wipenote p{margin:6px 0 10px;color:#e8e0cc;font-size:15px;line-height:1.35}
+/* the release "Restart now" card (ui.js ncrel-card) */
 .wipenote.wnfloat{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 96px);transition:opacity .35s;transform:translateX(-50%);z-index:9000;width:min(92vw,420px);padding:10px 14px 12px;border:1px solid rgba(214,190,130,.55);background:rgba(16,13,9,.94);border-radius:4px;text-align:center;box-shadow:0 0 18px rgba(0,0,0,.7)}
 .wipenote.wnfloat b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:19px;color:#f1d58a}
 .wipenote.wnfloat p{margin:6px 0 10px;color:#e8e0cc;font-size:15px;line-height:1.35}
 .wipenote.wnfloat.wngone{opacity:0;pointer-events:none}
-.title .wipenote .btn{min-height:44px;min-width:120px}
 
 /* [uitrap] a "wants a word" chip floats over the bottom of lists: leave room so the last places can scroll out from under it */
 body:has(.ncside) #side::after{content:"";display:block;height:calc(130px + env(safe-area-inset-bottom,0px))}
@@ -6446,6 +6442,41 @@ body:has(.ncside) #side::after{content:"";display:block;height:calc(130px + env(
 .cgpre{position:relative}
 .cgpre .cgpf{float:left;width:40px;height:40px;margin:0 8px 0 0;border-radius:50%;overflow:hidden;border:1px solid rgba(214,190,130,.45);background:#1a140e}
 .cgpre .cgpf .bustslot,.cgpre .cgpf img,.cgpre .cgpf svg,.cgpre .cgpf canvas{width:40px;height:40px;display:block;object-fit:cover}
+/* perks2x.js: style stars (one per tree), zoom buttons under the sky, perk stacks in a fight */
+.skc .st .dia{fill:none;stroke:#d8b46a;stroke-width:1.2;opacity:.75}.skc .st.on .dia{opacity:1;stroke-width:1.6}.skc .st.shut{opacity:.35}.skc .st.shut .dia{stroke-dasharray:2 2}
+.skz{display:flex;align-items:center;gap:6px;margin:-2px 0 6px}.skz .btn{min-width:38px;min-height:34px;padding:2px 8px;font-size:16px}.skz small{opacity:.7;margin-left:auto;font-size:12px}
+.tbst .st.p2x{color:#f0dba8;border:1px solid rgba(216,180,106,.35)}.tbst .st.p2x-rage{color:#ff9b7a}.tbst .st.p2x-grit{color:#b9c7d8}.tbst .st.p2x-mark{color:#ffd36b}.tbst .st.p2x-sund{color:#c9c2b8}.tbst .st.p2x-focus{color:#9fd3ff}
+.p2x-card{border-color:var(--gold)}
+/* [fightui] an empty fight log is hidden: the scroll-back log's display:block (foepanel) left it as a thin strip under the foe's card on small phones */
+#tbf .tblog[hidden],#tbf.c2 .c2ov .tblog[hidden]{display:none!important}
+/* [fightui] the weapon charge meter beside your health orb: one thin line, under your name and statuses */
+#tbf.c2 .tbu.me>.tbbar.ch.c2ch{display:block;height:11px;margin:0 0 6px;border-radius:6px;background:rgba(8,10,14,.6);box-shadow:inset 0 0 0 1px rgba(180,156,255,.35)}
+#tbf.c2 .tbu.me>.tbbar.ch.c2ch .num{font-size:9px}
+#tbf.c2 .tbu.me>.tbbar.ch.c2ch.cb-empty{box-shadow:inset 0 0 0 1px rgba(212,72,58,.6)}
+
+/* survival.js: the warmth / food / drink / rest strip (SkyUI-style thin meters) and its sheet */
+.svhud{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;width:100%;margin:0 0 10px;padding:5px 9px;border:1px solid rgba(200,190,160,.28);border-radius:6px;background:rgba(10,12,16,.72);color:#e4dccb;font:inherit;font-size:.72rem;text-align:left;cursor:pointer}
+.svc{flex:1 1 0;min-width:58px;display:flex;flex-direction:column;gap:2px}
+.svc b{font-weight:600;letter-spacing:.04em;text-transform:uppercase;font-size:.62rem;opacity:.8}
+.svc i,.svrow i{display:block;height:3px;background:rgba(255,255,255,.12);border-radius:2px;overflow:hidden}
+.svc u,.svrow u{display:block;height:100%;background:linear-gradient(90deg,#c9b98f,#f2ead6);text-decoration:none;transition:width .4s}
+.svc em{font-style:normal;font-size:.62rem;opacity:.7}
+.svc.low u,.svrow.low u{background:linear-gradient(90deg,#c98a3a,#f0c070)}
+.svc.bad u,.svrow.bad u{background:linear-gradient(90deg,#a83a2a,#e07050)}
+.svc.low em,.svc.bad em{opacity:1;color:#f0c070}
+.svchip{padding:1px 6px;border-radius:9px;font-size:.62rem;border:1px solid rgba(255,255,255,.25)}
+.svchip.wet{color:#9cc8ee;border-color:rgba(140,190,235,.5)}
+.svchip.hot{color:#f0a070;border-color:rgba(235,150,110,.5)}
+.svsheet .svrow{display:grid;grid-template-columns:5.5em 1fr auto;align-items:center;gap:8px;margin:8px 0}
+.svsheet .svrow i{height:5px}
+.svsheet .svrow .sub{grid-column:1/-1;margin:0}
+.svsheet .svwarm{margin:12px 0 0;display:flex;justify-content:space-between}
+.svsheet .svfx{margin:10px 0;color:#f0c070;font-size:.85rem}
+.svsheet .svacts{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+/* spellsmod: research chips wrap on a phone instead of squeezing; combos line in spell details */
+.sr-row{flex-wrap:wrap!important;overflow:visible!important;row-gap:6px}.sr-row .sb-tier{flex:0 0 auto!important;min-width:0!important;padding:7px 10px}.sm-combos{color:var(--gold,#d8b45a);margin-top:4px}
+/* [plfinal] Polish title: room above the gold letters so the accent of Ó is not cut off */
+.tlogo.tl-pl .tl-g{padding-top:.22em;margin-top:-.22em}
 </style>
 <script src="gameicons.js"></script>
 <script src="vrand.js"></script>
@@ -6456,7 +6487,6 @@ body:has(.ncside) #side::after{content:"";display:block;height:calc(130px + env(
 <script src="worldnames_data.js"></script>
 <script src="worldnames.js"></script>
 <script src="ncrelease.js"></script>
-<script src="wipenotice.js"></script>
 <script src="pausemenu.js"></script>
 <script src="bugreport.js"></script>
 <script src="bugbtn.js"></script>
@@ -6478,6 +6508,7 @@ body:has(.ncside) #side::after{content:"";display:block;height:calc(130px + env(
 <script src="perks.js"></script>
 <script src="perkreset.js"></script>
 <script src="perkfx.js"></script>
+<script src="perks2x.js"></script>
 <script src="appear.js"></script>
 <script src="racefx.js"></script>
 <script src="foeperks.js"></script>
@@ -6514,6 +6545,7 @@ body:has(.ncside) #side::after{content:"";display:block;height:calc(130px + env(
 <script src="bounty.js"></script>
 <script src="visits.js"></script>
 <script src="cooking.js"></script>
+<script src="survival.js"></script>
 <script src="arena.js"></script>
 <script src="achievements.js"></script>
 <script src="clans.js"></script>
@@ -6724,6 +6756,8 @@ body:has(.ncside) #side::after{content:"";display:block;height:calc(130px + env(
 <script src="smithgame.js"></script>
 <script src="runecraft.js"></script>
 <script src="partyspells.js"></script>
+<script src="spellsmod.js"></script>
+<script src="spellresearch.js"></script>
 <script src="minegame.js"></script>
 <script src="dungeongames.js"></script>
 <script src="lockgame.js"></script>
@@ -6798,6 +6832,7 @@ body:has(.ncside) #side::after{content:"";display:block;height:calc(130px + env(
 <script src="i18n_lockgame.js"></script>
 <script src="i18n_accounts.js"></script>
 <script src="i18n_spells.js"></script>
+<script src="i18n_spellsmod.js"></script>
 <script src="i18n_potionfx.js"></script>
 <script src="i18n_itemgames.js"></script>
 <script src="i18n_backdrops2.js"></script>
@@ -6870,6 +6905,7 @@ body:has(.ncside) #side::after{content:"";display:block;height:calc(130px + env(
 <script src="i18n_netsync.js"></script>
 <script src="i18n_fightsync.js"></script>
 <script src="i18n_npctasks.js"></script>
+<script src="i18n_survival.js"></script>
 <script src="i18n_perfload.js"></script>
 <script src="i18n_netfix.js"></script>
 <script src="i18n_pcmap.js"></script>
@@ -6980,6 +7016,7 @@ body:has(.ncside) #side::after{content:"";display:block;height:calc(130px + env(
 <script src="i18n_fightlog.js"></script>
 <script src="i18n_sweep3.js"></script>
 <script src="i18n_firsthour.js"></script>
+<script src="i18n_perks2x.js"></script>
 <script src="i18n.js"></script>
 <script src="i18n_intro.js"></script>
 <script src="i18n_ncpl.js"></script>
@@ -7118,6 +7155,8 @@ body:has(.ncside) #side::after{content:"";display:block;height:calc(130px + env(
 <script src="nc_gear.js"></script>
 <script src="nc_endgame_data.js"></script>
 <script src="nc_endgame.js"></script>
+<script src="sfxhooks.js"></script>
+<script src="i18n_plfinal.js"></script>
 <script src="ui.js"></script>
 </body>
 </html>

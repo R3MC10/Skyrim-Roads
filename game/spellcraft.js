@@ -84,7 +84,7 @@ const SPELLCRAFT = (() => {
   }
   function craft(s, choices, name, t = G.now()) {
     if (s.location !== TOWN) return { err: "Spells are crafted at the College of Winterhold." };
-    if ((s.customSpells || []).length >= MAX) return { err: `You can keep ${MAX} crafted spells. Forget one first.` };
+    if ((s.customSpells || []).filter((c) => !c.rs).length >= MAX) return { err: `You can keep ${MAX} crafted spells. Forget one first.` };   // researched spells (spellresearch.js) have their own room
     const d = design(s, choices); if (d.err) return d;
     const price = fee(d);
     if (s.gold < price) return { err: `The College asks ${price} gold for the work. You have ${s.gold}.` };

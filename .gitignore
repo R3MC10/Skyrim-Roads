@@ -74,3 +74,4 @@ __pycache__/
 tests/out_i18n/shots/
 tests/out_i18n/static.json
 tests/out_qa/
+tests/out_mapsharp/

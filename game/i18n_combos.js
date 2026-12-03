@@ -9,6 +9,11 @@
     "Stagger exploit": "Cios w zachwianego", "Intercept": "Przechwycenie", "Cleansed": "Oczyszczono", "Combo": "Kombinacja", "Reaction": "Reakcja",
     "Shatter!": "Roztrzaskanie!", "Burning ground!": "Płonąca ziemia!", "Exploit!": "Wykorzystanie!", "Precision!": "Precyzja!",
     "Stagger exploit!": "Cios w zachwianego!", "Intercept!": "Przechwycenie!",
+    // school combos and rites from the spells mod (spellsmod.js adds them to the banner)
+    "Steam Burst": "Wybuch pary", "Brittle Spark": "Krucha iskra", "Arc Flash": "Błysk łuku", "Soul Mend": "Zszycie duszy", "Panic Strike": "Cios paniki",
+    "Stone Bloom": "Kamienny rozkwit", "Soul Leash": "Smycz duszy", "Hallowed Flame": "Uświęcony płomień", "Shatterpoint": "Punkt pęknięcia", "Dread Feast": "Uczta grozy",
+    "Emberfall Rite": "Obrzęd spadającego żaru", "Hoarfrost Rite": "Obrzęd szadzi", "Hearthwake Vigil": "Czuwanie przy palenisku", "Choir of the Drowned": "Chór utopionych",
+    "Hall of Mirrors": "Sala luster", "Rite of Unmaking": "Obrzęd rozplecenia",
     // what a combo does, in the log
     "Shatter! +{0}, the frost breaks": "Roztrzaskanie! +{0}, lód pęka",
     "Team shatter! +{0}, the frost breaks": "Roztrzaskanie drużynowe! +{0}, lód pęka",

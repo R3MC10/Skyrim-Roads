@@ -171,8 +171,10 @@ async def case(b, w, h, kind, errs):
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(); errs = []
-        for (w, h) in ((390, 844), (360, 640), (1920, 1080)):
-            for kind in ("road", "dungeon", "boss"):
+        sizes = [tuple(map(int, x.split("x"))) for x in os.environ["SIZES"].split(",")] if os.environ.get("SIZES") else ((390, 844), (360, 640), (1920, 1080))   # SIZES=360x640 runs one size
+        kinds = os.environ["KINDS"].split(",") if os.environ.get("KINDS") else ("road", "dungeon", "boss")
+        for (w, h) in sizes:
+            for kind in kinds:
                 try: await case(b, w, h, kind, errs)
                 except Exception as e: ok(False, f"{w}x{h} {kind}: ran ({e})")
         ok(not errs, f"no page errors {errs[:3]}")

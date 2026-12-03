@@ -256,6 +256,7 @@ const COMBATAI = (() => {
         if (f.reanimate || s.thrall || p.margin < 3 || f.tags.has("undead") || f.tags.has("construct") || f.tags.has("dragon") || (f.e.level ?? 1) > (sp.amount || 0)) return { v: -1 };
         return { v: 0.55 - mpV, why: "an easy fight: it will rise for you" };
       }
+      default: if (typeof SPELLSMOD !== "undefined" && SPELLSMOD.aiKinds.has(sp.kind)) return SPELLSMOD.aiValue(f, p, sp, id, { amt, ok, mpV, dmgV, healV: (h) => healV(f, p, h), wDef: wDef(p), remT, tough: tough(f) });   // spellsmod.js: hexes, drains, rites
     }
     return { v: -1 };
   }

@@ -22,10 +22,15 @@ const server = http.createServer((req, res) => {
   fs.stat(f, (err, st) => {
     if (err || !st.isFile()) { res.writeHead(404); return res.end(); }
     const type = TYPES[path.extname(f).toLowerCase()] || "application/octet-stream";
-    if (path.basename(f) === "index.html" && !process.env.SHOW_WIPENOTICE) {
-      // Screen tests play as a returning player who already dismissed today's "big update" notice
-      // (wipenotice.js), so the floating card doesn't cover the HUD. Real players are unaffected: only this
-      // test server adds the line. Tests that check the notice itself use ?p=wn… (or SHOW_WIPENOTICE=1).
+    if (path.basename(f) === "release_build.js" && (process.env.PRERELEASE || /[?&]prerelease/.test(req.headers.referer || ""))) {
+      // Test-only: play the game as it was BEFORE the release (the previous builds had no release_build.js), e.g. to
+      // make an "old" hero for the wipe tests. Page URL ?prerelease (seen here through the Referer) or PRERELEASE=1.
+      const out = Buffer.from("/* release_build.js skipped by the test server (?prerelease) */\n", "utf8");
+      res.writeHead(200, { "Content-Type": type, "Content-Length": out.length, "Cache-Control": "no-store" });
+      return res.end(req.method === "HEAD" ? undefined : out);
+    }
+    if (path.basename(f) === "index.html") {
+      // Screen tests get a few test-only defaults added to the page (real players are unaffected: only this test server does it).
       return fs.readFile(f, "utf8", (e, html) => {
         if (e) { res.writeHead(500); return res.end(); }
         // …and, like a veteran, see every feature (featlock.js "Show all features"), so tests of a screen don't trip over
@@ -36,10 +41,6 @@ const server = http.createServer((req, res) => {
         const loc = `if(!/[?&]locscene/.test(location.search)){const g=Storage.prototype.getItem;Storage.prototype.getItem=function(k){const v=g.call(this,k);return v==null&&/^ux_locmode_/.test(k)?"list":v};}`;
         // …and plays the touch mini-games (the tests press their keys/taps), unless a test asks for Auto/PC with ?mgauto.
         const mg = `if(!/[?&]mgauto/.test(location.search)){const p=JSON.parse(localStorage.getItem("rotn_prefs")||"{}");if(!p.tbGamesCtl){p.tbGamesCtl="phone";localStorage.setItem("rotn_prefs",JSON.stringify(p));}}`;
-        // The new campaign is RELEASED in the build (release_build.js), so every page starts with it on. Tests of the
-        // old content would all break, so the test server answers "campaign off" for an unset switch unless the URL asks
-        // for it (?nc2=1, ?nc2rel = the released default) or the test set rotn_nc2 itself. Real players are unaffected.
-        const nc = `if(!/[?&](nc2=1|nc2rel)/.test(location.search)){const g2=Storage.prototype.getItem;Storage.prototype.getItem=function(k){const v=g2.call(this,k);return v==null&&k==="rotn_nc2"?"0":v};}`;
         // Chargen starts heroes in prisoner rags and hands the kit back by a "Your belongings" card on the first trip
         // (no intro with ?notut). That card covers the screen in every test that makes a hero, so the test server skips
         // the rags start unless the URL asks for it (?kitcard, or ?intro which plays the escape). Players unaffected.
@@ -47,8 +48,14 @@ const server = http.createServer((req, res) => {
         // A test that jumps the hero to a high level gets a big "Level N: … unlocked" card (rewards.js) a moment later, on
         // top of whatever it taps next. Skipped unless the URL asks for them (?rwcards, or ?flk for the new-player flow).
         const rw = `if(!/[?&](rwcards|flk)/.test(location.search))addEventListener("load",()=>{try{if(typeof NOTICES!=="undefined"&&NOTICES.scene){const s0=NOTICES.scene;NOTICES.scene=function(k,run){return /^rw:lvl:/.test(k)?"seen":s0.apply(this,arguments)}}}catch(e){}});`;
-        const inj = `<script>try{${kit}${rw}${nc}${loc}${mg}if(!/[?&]p=wn/.test(location.search))localStorage.setItem("rotn_wipenotice_seen",new Date(Date.now()+3600e3).toISOString().slice(0,10));${flk}}catch(e){}</script>`;
-        const out = Buffer.from(html.replace(/<head([^>]*)>/i, (m) => m + inj), "utf8");
+        // The new campaign is RELEASED (release_build.js), so a real player has it on. Older screen tests were written for the
+        // classic game: they run with the campaign off unless they ask for it (?nc2=1, ?released, or set rotn_nc2 themselves).
+        const nc2 = `if(/[?&](nc2=1|released|nc2rel)/.test(location.search)){if(localStorage.getItem("rotn_nc2_t")){localStorage.removeItem("rotn_nc2");localStorage.removeItem("rotn_nc2_t");}}else if(localStorage.getItem("rotn_nc2")==null){localStorage.setItem("rotn_nc2","0");localStorage.setItem("rotn_nc2_t","1");}`;
+        const inj = `<script>try{${kit}${rw}${nc2}${loc}${mg}${flk}}catch(e){}</script>`;
+        // …and gets the test-only samples (testsamples.js: sample companions, trinkets, the demo scene) that tests use
+        // as fixtures; players never load that file. ?nosamples (or NOSAMPLES=1) shows the page exactly as players get it.
+        const smp = process.env.NOSAMPLES || /[?&]nosamples/.test(req.url) ? "" : '<script src="testsamples.js"></script>';
+        const out = Buffer.from(html.replace(/<head([^>]*)>/i, (m) => m + inj).replace('<script src="compdata.js"></script>', (m) => m + smp), "utf8");
         res.writeHead(200, { "Content-Type": type, "Content-Length": out.length, "Cache-Control": "no-store" });
         res.end(req.method === "HEAD" ? undefined : out);
       });

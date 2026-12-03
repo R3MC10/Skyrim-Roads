@@ -493,6 +493,11 @@ const WorldMap = (() => {
   }
   /* how big the painting may be drawn, in screen px per painting px: sharp up to PAINT_FADE, gone by PAINT_MAX */
   const PAINT_MAX = 1.3, PAINT_FADE = 1.0;
+  /* [mapsharp] the crisp detail over the tile pyramid: from DETAIL_FROM device px per top-level painting px it fades in,
+     full (DETAIL_MAX) by DETAIL_FULL. ?nodetail (or WorldMap.detail(false)) turns it off for comparisons */
+  const DETAIL_FROM = 0.55, DETAIL_FULL = 1.2, DETAIL_MAX = 1;
+  let DETAIL_OFF = false;
+  try { DETAIL_OFF = typeof location !== "undefined" && /[?&]nodetail\b/.test(location.search); } catch { /* node */ }
   const stats = {};   // what the last frame drew (tests read it: map.js → WorldMap.stats())
   /* beyond the map's edge (only when it's smaller than the window): dark sea-ink parchment, a soft shadow and an ink
      rule round the sheet, so the map reads as a chart laid on the table rather than a box floating in grey */
@@ -605,6 +610,11 @@ const WorldMap = (() => {
     const IK = painted && !MT && typeof INKMAP !== "undefined" ? INKMAP : null;
     const pscale = painted ? (W * Pcss) / (MT ? MT.LEVELS[MT.TOP][0] : painted.naturalWidth) : 0;
     const pa = !painted ? 1 : !IK ? 1 : Math.max(0, Math.min(1, (PAINT_MAX - pscale) / (PAINT_MAX - PAINT_FADE)));
+    // [mapsharp] detail-on-zoom: once even the top tiles are blown up past their own pixels (on this screen's device
+    // pixels), crisp hand-inked detail is laid on the painting, fading in (inkmap.js drawDetail)
+    const DK = MT && typeof INKMAP !== "undefined" && INKMAP.drawDetail && !DETAIL_OFF ? INKMAP : null;
+    const da = DK ? Math.max(0, Math.min(1, (pscale * dpr - DETAIL_FROM) / (DETAIL_FULL - DETAIL_FROM))) * DETAIL_MAX : 0;
+    stats.detail = +da.toFixed(2);
     // how far into the close-up we are (0 at the painting's own size ... 1 well into the ink chart): the sky's light shafts,
     // cloud shadows, mist and town glows tone down with it so the chart stays clear (lightfx.js, mapart.js)
     v.close = painted ? Math.max(0, Math.min(1, (pscale - PAINT_FADE) / 1.6)) : Math.max(0, Math.min(1, (v.zoom - 1.6) / 2.4));
@@ -620,6 +630,7 @@ const WorldMap = (() => {
       if (IK && pa < 1) { gx.save(); gx.setTransform(1, 0, 0, 1, 0, 0); IK.draw(gx, painted, k, ox2, oy2, cw2, ch2, dpr, 1); gx.restore(); }
       if (bimg && pa > 0) { gx.globalAlpha = pa; gx.drawImage(bimg, 0, 0, W, H); gx.globalAlpha = 1; }   // the painting is stretched over the world bounds: world (x, y) -> (x*W, y*H)
       if (MT) { const over = MT.draw(gx, k, ox2, oy2, cw2, ch2); const ts = MT.stats(); stats.tiles = ts.tiles; stats.tileLevel = ts.level; stats.grain = ts.grain; stats.tileOver = +over.toFixed(2); }   // sharp tiles over the base painting (same world -> screen mapping)
+      if (DK && da > 0) { gx.save(); gx.setTransform(1, 0, 0, 1, 0, 0); DK.drawDetail(gx, painted, k, ox2, oy2, cw2, ch2, dpr, da); gx.restore(); gx.setTransform(k, 0, 0, k, ox2, oy2); }
       else if (!bimg) { gx.fillStyle = "#26404c"; gx.fillRect(0, 0, W, H); }
       if (painted) { if (roadsOn) paintRoads(gx, s / UI); paintChrome(gx, s / UI); }   // roads (Settings -> Graphics), compass, frame (the names come after the places)
       const sl = seasonLayer(season); if (sl) gx.drawImage(sl, 0, 0, W, H);   // winter snow, autumn colours, spring green
@@ -630,8 +641,8 @@ const WorldMap = (() => {
        just slides it along (it is redrawn when the view has moved more than GM px). While tiles or the ink chart are still
        loading, and while you zoom, it is drawn fresh every frame */
     const cw0 = canvas.width, ch0 = canvas.height;
-    const gkey = [cw0, ch0, k, pa, idOf(bimg), idOf(painted), roadsOn, season, UI, dpr, MT ? MT.version() : -1, ROAD_STYLE].join("|");
-    const steady = (!MT || MT.settled()) && !(IK && pa < 1 && IK.pending()) && !(PM && PM.pending());
+    const gkey = [cw0, ch0, k, pa, idOf(bimg), idOf(painted), roadsOn, season, UI, dpr, MT ? MT.version() : -1, ROAD_STYLE, da > 0 ? DK.stats().detail : -1].join("|");
+    const steady = (!MT || MT.settled()) && !(IK && pa < 1 && IK.pending()) && !(da > 0 && DK.pending()) && !(PM && PM.pending());
     const near = Math.abs(ox - GC.ox) <= GM && Math.abs(oy - GC.oy) <= GM;
     /* [glmap] the map on the GPU (glmap.js): the kept ground and fog become textures on a WebGL canvas under this one.
        Only a settled view: while you zoom or tiles load, and on Solstheim, the PC map's weather or with lighting off,
@@ -1151,5 +1162,5 @@ const WorldMap = (() => {
     return best;
   }
   const ready = () => { if (typeof PAINTEDMAP !== "undefined" && (PAINTEDMAP.pending() || PAINTEDMAP.image(1))) return; base = base || drawBase(); };
-  return { draw, placeAt, kindIcon, ready, clusterMovers, exploredHolds, CLUSTER_ZOOM, LABEL_HALO, EXPLORED_CLEAR, W, H, base: () => (base = base || drawBase()), paintBase: drawBase, paintRoads, paintTop, stats: () => ({ ...stats }), PAINT_MAX, ROAD_STYLE };
+  return { draw, placeAt, kindIcon, ready, clusterMovers, exploredHolds, CLUSTER_ZOOM, LABEL_HALO, EXPLORED_CLEAR, W, H, base: () => (base = base || drawBase()), paintBase: drawBase, paintRoads, paintTop, stats: () => ({ ...stats }), detail: (on) => { DETAIL_OFF = !on; }, PAINT_MAX, ROAD_STYLE };
 })();

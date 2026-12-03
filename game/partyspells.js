@@ -22,7 +22,7 @@ const PARTYSPELLS = (() => {
   const LEVELS = ["Novice", "Apprentice", "Adept", "Expert", "Master"];
   const SCHOOLS = new Set(["Destruction", "Restoration", "Alteration", "Illusion", "Conjuration", "Mysticism"]);
   const RC_KINDS = new Set(["damage", "rune", "cloak", "dot", "heal", "regen", "ward"]);
-  const CS_KINDS = new Set(["damage", "dot", "cloak", "rune", "heal", "regen", "ward", "armor", "paralyze", "fear", "calm", "turn", "courage", "soultrap"]);
+  const CS_KINDS = new Set(["damage", "dot", "cloak", "rune", "heal", "regen", "ward", "armor", "paralyze", "fear", "calm", "turn", "courage", "soultrap", "hex", "expose", "empower", "drain", "absorb", "summon", "bound"]);   // the last ones: researched spells (spellresearch.js)
   const ELS = new Set(["fire", "frost", "shock", "poison", "sun"]);
 
   const idOf = (a) => { const m = /^(?:spell|dual):(.+)$/.exec(String(a || "")); return m && ID.test(m[1]) ? m[1] : null; };

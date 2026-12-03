@@ -10,9 +10,61 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
-    { id: "b439-roadart", build: 439, date: "3 Dec 2026", title: "World news and road pictures fixed", items: [
+    { id: "b448-roadart", build: 448, date: "3 Dec 2026", title: "World news and road pictures fixed", items: [
       "World news (the event notices and the news drawer) shows up again when you open World → World news, and once world events open at your level, without restarting the game.",
       "Meeko finding you again, the werewolf howling under the moon and the Ashen Court's black carriage now show a picture like every other road meeting."] },
+    { id: "b447-spellsmod", build: 447, date: "4 Dec 2026", title: "A much bigger spellbook: combos, rituals and spell research", items: [
+      "40 new spells across all six schools, from Novice to Master: over 170 in all. Find them at court wizards, at the College and in loot.",
+      "New kinds of magic: hexes that make a foe hit softer, spells that crack its guard, war chants that make you and your friends hit harder, and drains that heal you as they hurt.",
+      "School combos: cast two spells that go together at the same foe (fire then frost, frost then shock, a summon and a heal...) and a combo goes off, with its own banner.",
+      "Six rituals: big, slow spells that need a reagent or the right place, take two rounds of chanting and work once a fight. Worth it.",
+      "Spell research at the College: pick a school, an effect and a shape, pay gold and reagents, and after a while it's your own spell.",
+      "Seven new magic perks for combos, rituals, hexes, drains and research.",
+      "The Magic menu has Favourites (star any spell), Rituals, and search by school or element (try \"frost\"). Each spell shows which combos it's part of.",
+    ] },
+    { id: "b446-perks", build: 446, date: "4 Dec 2026", title: "Perk overhaul: 175 new perks and fighting styles", items: [
+      "Every skill tree grew: 175 new perks, over 600 in all. They change how you fight, not just how hard.",
+      "Pick a style in most trees: parry, fury or spellsword with one-handed blades; quick-shot or sniper with a bow; pyromancer, cryomancer or stormcaller in Destruction; lightbringer, necromantic healing or warden of light in Restoration, and many more. One style per tree.",
+      "New ways to fight: momentum from hits in a row, fury from the blows you take, marks on a foe, dents in its guard, parries, mirror images, foes who hesitate, spiked armour, a last stand, life-draining spells, echoing spells and elements on your blade. Small marks on the fight screen show what's building up.",
+      "The perk stars show style perks with a diamond and have − / + buttons to zoom big trees.",
+      "Your old perks are kept, and everyone gets one free perk reset (on the Character screen) to try the new trees.",
+    ] },
+    { id: "b445-mapsharp", build: 445, date: "4 Dec 2026", title: "Sharper map when zoomed in", items: [
+      "Sharper map when zoomed in: close up, fine hand-inked detail is drawn over the painted map at your screen's full sharpness (slopes, grass, reeds, stones, shores and coasts), so it no longer looks smeared.",
+      "The phone app keeps the map painting at full size.",
+    ] },
+    { id: "b442-fightui", build: 442, date: "4 Dec 2026", title: "Fight screen fixes", items: [
+      "In a party, a teammate's channelled spell or crit now shows the same result on every phone (it could show as a fail on the other phones).",
+      "Small phones: the foe's card no longer sits on top of an empty strip of the fight log.",
+      "Your enchanted weapon's charge is back on the fight screen: a thin bar next to your health orb.",
+    ] },
+    { id: "b441-plfinal", build: 441, date: "3 Dec 2026", title: "Polish: everything translated", items: [
+      "In Polish, the title screen now reads Drogi Północy.",
+      "Perks are called atuty everywhere in Polish, like in Skyrim.",
+      "Boss fights in the new story speak Polish: every phase line and every helper that joins in.",
+      "Travel messages, the quest reminder when you arrive, demon gate news and item comparisons are no longer half in English.",
+      "The land's new name now bends properly in Polish: Synowie Skarnvaldu, cały Skarnvald.",
+    ] },
+    { id: "b440-sounds", build: 440, date: "4 Dec 2026", title: "New sounds: ambience and effects", items: [
+      "The world sounds alive: wind, blizzards, rain and thunder, rivers, the sea, waterfalls, birds by day and crickets and owls at night, frogs in the marsh.",
+      "Towns murmur, inns clink with mugs by the fire, the forge rings, caves drip, the ice up north creaks, ash hisses in the Ashfold and demon gates hum.",
+      "A crackling campfire when you make camp, and footsteps that crunch in snow, squelch in the marsh and clop when you ride.",
+      "New effects: fire, frost and shock spells, critical hits, blocks, arrows, coins, picking things up, gear, lockpicks, chests, doors, the map, quests and level-ups.",
+      "The Ambience volume and Sound effects volume sliders control all of it. With Battery saver on, only the main background sounds play.",
+    ] },
+    { id: "b439-testleak", build: 439, date: "4 Dec 2026", title: "Removed test conversations that showed up by mistake", items: [
+      "Removed test conversations that showed up by mistake: the \"Talk to Sample…\" button that stayed on top of the map, and the sample companions behind it, are gone.",
+      "If one of them was travelling with you, they have left your side.",
+    ] },
+    { id: "b438-survival", build: 438, date: "4 Dec 2026", title: "Survival: warmth, food, drink, rest and camping", items: [
+      "Four small meters at the top show how warm, fed, watered and rested you are. Tap them to eat, drink or see what helps. It's always on, and it's gentle: nothing here can kill you, low meters only give small minuses, and nothing drops while the game is closed.",
+      "Every piece of armour and clothing keeps you warm: fur and hide the most, metal plate barely. The far north is bitter cold, the ash is hot and makes you thirsty, and rain or wading a river gets you wet, which lets the cold in.",
+      "Camp on the road: light a fire, pitch a Hide Tent, cook, dry off and sleep. Drink and fill waterskins at rivers and lakes. Inns serve a hot meal for a few coins.",
+      "In a party you share camps and meals at the fire. Each race copes in its own way (Nords with the cold, Dark Elves with the heat), and five new perks help on the road."] },
+    { id: "b437-newplayer", build: 437, date: "4 Dec 2026", title: "Polish fixes for new heroes", items: [
+      "In Polish, the goal on the map and your level on the hero page are fully in Polish again.",
+      "In Polish, the fight log marks Smart AI moves with [SI], like its legend.",
+    ] },
     { id: "b436-beastbar", build: 436, date: "3 Dec 2026", title: "Werewolves and vampires can change in fights again", items: [
       "Beast Form, Vampire Lord and a vampire's powers are back on the fight screen, next to Magic and Items. Since the quick bar arrived they had no button.",
       "When you beat a boss, its \"Boss defeated\" card stays up instead of being swapped for the plain victory banner.",
@@ -2777,11 +2829,11 @@ const PATCHNOTES = (() => {
   ];
   // Coming next: refresh this list whenever you add a patch note that ships one of its lines (or every few builds).
   // NEXT_AT is the build it was last written for; tests/test_comingnext.js fails once it is 4+ builds behind the newest note.
-  const NEXT_AT = 432;
+  const NEXT_AT = 436;
   const NEXT = [
     "Our own campaign: a long new story with new regions, companions and enemies. It's a surprise, so no details yet",
     "Hand-painted pictures replacing the simple placeholder ones",
-    "More bug fixes from playing the game end to end",
+    "More bug fixes and polish for the new campaign, from your reports and our own playthroughs",
   ];
   /* release: hidden new-campaign entries show (at the top) only once the campaign is on; "Coming next" drops the surprise line */
   try {

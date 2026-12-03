@@ -64,7 +64,7 @@ const COMBATFX = (() => {
   const WSND = { axe: "hit-axe", battleaxe: "hit-axe", mace: "hit-mace", warhammer: "hit-mace", bow: "hit-bow", crossbow: "hit-bow" };
   function soundOf(b, foeK, melee = false, goreOn = gore()) {
     if (!b) return null;
-    if (b.miss) return "swing";
+    if (b.miss) return b.who === "me" && WSND[b.wt] === "hit-bow" ? "arrow" : "swing";   // [sfxgen] a loosed arrow that misses
     if (b.blocked) return "clang";
     const el = b.el || (["fire", "frost", "shock"].includes(b.fx) ? b.fx : null);
     if (el && !melee) return "spell-" + el;
