@@ -9,14 +9,14 @@
    2. Live changes: the roll is kept all fight. When a speed changes (haste, slow, chill), the turns still to come are
       re-sorted. Nobody who already acted acts again, and nothing jumps ahead of the group acting now.
    3. Crowd control, on the statuses that already exist:
-        stunned (shield bash, f.tbStunLeft)  skips its next slot
-        frozen  (paralysis, f.eParalyzed)    skips its next slot, then thaws
+        stunned (stun.js: f.tbStunLeft; you f.meStun, allies al.stun)  skips its next N slots, one per turn of stun
+        frozen  (paralysis, f.eParalyzed)    skips its next N slots, then thaws
         staggered (f.stagger)                its next slot moves back 2 places (it still acts)
         slowed (f.slowed, Chill, Numbing Cold) -2 speed;   hasted (Haste stacks) +2 speed
         knocked down (thrown from the saddle, f.kitApLoss)  1 of the turn's 3 AP goes into standing up
         knocked out / dead                   its slots are taken out
-   4. No stun-lock: after losing a slot to a stun or a freeze, the fighter shrugs off stuns and freezes through the next
-      round. Bosses always have two slots, so they lose one, never the whole round. A slot moves back at most 2 places
+   4. No stun-lock (stun.js): when a stun or a freeze ends, the fighter is braced until it has had a real turn. Bosses
+      are held 1 turn at most and always have two slots, so they lose one, never the whole round. A slot moves back at most 2 places
       a round. Speed decides WHEN you act, never how many AP you get (3 a turn, followers 2).
    5. Shared turns: heroes next to each other in the order (players, followers, pets, summons) form one group and act at
       the same time. Followers act on their orders automatically; every player picks their own moves, each move
