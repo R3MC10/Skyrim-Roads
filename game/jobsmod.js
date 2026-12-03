@@ -34,8 +34,9 @@ const JOBSMOD = (() => {
   const DOM = typeof document !== "undefined";
   const PL = () => { try { return typeof I18N !== "undefined" && I18N.lang && I18N.lang() === "pl"; } catch (e) { return false; } };
   const PAIRS = [];   // every EN/PL pair this file shows (tests check none is missing)
-  const W = (en, pl) => { if (PAIRS.length < 600 && !PAIRS.some((p) => p[0] === en)) PAIRS.push([en, pl]); return PL() ? pl : en; };
-  const L = (p) => (p == null ? "" : typeof p === "string" ? p : PL() ? p.pl || p.en : p.en);
+  const W = (en, pl) => { if (PAIRS.length < 600 && !PAIRS.some((p) => p[0] === en)) PAIRS.push([en, pl]); return PL() ? FIN(pl) : en; };
+  const FIN = (s) => { try { return typeof I18N !== "undefined" && I18N.fin ? I18N.fin(s) : s; } catch (e) { return s; } };   // [qatext4] woman-hero forms ({g:…|…}, -łeś → -łaś)
+  const L = (p) => (p == null ? "" : typeof p === "string" ? p : PL() ? FIN(p.pl || p.en) : p.en);
   const fill = (s, v) => String(s).replace(/\{(\w+)\}/g, (m, k) => (v && v[k] != null ? v[k] : m));
   const esc0 = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const now = () => (typeof G !== "undefined" ? G.now() : Date.now() / 1000);
@@ -566,7 +567,7 @@ const JOBSMOD = (() => {
     const o = S.jmod && S.jmod.open; return !!(o && o[c]);
   }
   const NEW = {
-    bard: [["Bard's stage", "Scena barda"], ["Play at inns for tips and fame. Join the Hall of Voices in Solitude first.", "Graj w karczmach dla napiwków i sławy. Najpierw wstąp do Sali Głosów w Solitude."]],
+    bard: [["Bard's stage", "Scena barda"], ["Play at inns for tips and fame. Join the Hall of Voices in Solitude first.", "Graj w karczmach za napiwki i dla sławy. Najpierw wstąp do Sali Głosów w Solitude."]],
     merchant: [["Trading post", "Faktoria"], ["Buy crates where they're made, sell them where they're wanted.", "Kupuj skrzynie tam, gdzie się je robi, sprzedawaj tam, gdzie ich chcą."]],
     hunter: [["Hunter ranks", "Rangi myśliwego"], ["The hunters' lodge now keeps your renown: ranks with real bonuses, and lodge jobs.", "Chata myśliwych liczy teraz twoją renomę: rangi z prawdziwymi bonusami i roboty dla chaty."]],
   };
@@ -604,7 +605,7 @@ const JOBSMOD = (() => {
     const b = st(s).bard, town = s.location, t = now();
     let body = banner("jm-bard", "road-bard.webp", esc);
     const note = W("Play for tips and fame. Better songs and bigger stages pay more; fame opens city inns, the Hall's stage and the festival.",
-      "Graj dla napiwków i sławy. Lepsze pieśni i większe sceny płacą więcej; sława otwiera karczmy w wielkich miastach, scenę Sali i festiwal.");
+      "Graj za napiwki i dla sławy. Lepsze pieśni i większe sceny płacą więcej; sława otwiera karczmy w wielkich miastach, scenę Sali i festiwal.");
     if (!b.joined) {
       body += town === DT.HALL_TOWN ? `<div class="item"><div class="t">${esc(W("Join the Hall of Voices", "Wstąp do Sali Głosów"))}<span>${esc(W("A hand drum, your first song and a place on the Hall's book.", "Bębenek, pierwsza pieśń i miejsce w księdze Sali."))}</span></div><button class="btn sm pri" data-act="jobsmod" data-op="join">${DT.JOIN_FEE} ${esc(W("gold", "złota"))}</button></div>`
         : `<p class="sub">${esc(W("To play here, join the Hall of Voices in Solitude first. Bards get tips, fame, and a few friends in every town.", "Żeby tu grać, najpierw wstąp do Sali Głosów w Solitude. Bardowie dostają napiwki, sławę i paru przyjaciół w każdym mieście."))}</p>`;
@@ -622,7 +623,7 @@ const JOBSMOD = (() => {
     for (const v of venues(town)) {
       const V = DT.VENUE[v.tier], no = cantPlay(s, town, v.id, pick, t);
       const nm = v.id === "inn" ? `${(typeof TOWNS !== "undefined" && TOWNS.INNS[town]) || ""} · ${L(V.name)}` : L(V.name);
-      body += `<div class="item jm-venue"><div class="t">${esc(nm)}<span>${esc(no || W("Ready when you are.", "Gotowe, kiedy ty będziesz."))}</span></div>
+      body += `<div class="item jm-venue"><div class="t">${esc(nm)}<span>${esc(no || W("Ready when you are.", "Zaczynamy, kiedy zechcesz."))}</span></div>
         <div class="jm-btns"><button class="btn sm pri" data-act="jobsmod" data-op="perf" data-id="${v.id}" ${no ? "disabled" : ""}>${esc(W("Perform", "Graj"))}</button><button class="btn sm" data-act="jobsmod" data-op="quick" data-id="${v.id}" ${no ? "disabled" : ""}>${esc(W("Quick show", "Szybki występ"))}</button></div></div>`;
     }
     const sheets = Object.keys(DT.SONGS).filter((k) => count(s, "jm_sheet_" + k));

@@ -68,7 +68,7 @@
             ] },
           eat: { say: t("A bite, and you remember less of your mother's face. The host's belly grows a little. Oh.", "Jeden kęs i twarz własnej matki blednie ci w pamięci. Brzuch gospodarza trochę rośnie. Aha."),
             opts: [{ text: t("Stop eating. Stand up.", "Przestań jeść. Wstań."), go: "know" }] },
-          know: { say: t("Every plate is filled from a guest. He's eating them through their dinner. He sees that you know, and his smile opens to the ears.", "Każdy talerz napełnia się z jakiegoś gościa. Zjada ich przez ich własną kolację. Widzi, że wiesz, a uśmiech rozchodzi mu się do uszu."),
+          know: { say: t("Every plate is filled from a guest. He's eating them through their dinner. He sees that you know, and his smile opens to the ears.", "Każdy talerz napełnia się kimś z gości. To on ich zjada, przy ich własnej kolacji. Widzi, że wiesz, a uśmiech rozchodzi mu się do uszu."),
             opts: [
               { text: t("[Speech] Everyone! Stop eating! Look at him!", "[Retoryka] Wszyscy! Przestańcie jeść! Spójrzcie na niego!"), check: { skill: "Speech", dc: 50 }, ok: "flee", fail: "flee" },
               { text: t("Flip the table.", "Wywróć stół."), go: "flee" },

@@ -118,7 +118,7 @@
     name: t("More Faces", "Więcej twarzy"),
     surprise: "the masked ball wasn't the whole nest: two seats of the Moot are filled by Smilers, and they've been voting for a year",
     stages: [
-      { title: t("A Count of Faces", "Liczenie twarzy"), text: t("After the masked ball, Solitude's spymaster suspects more Smilers.", "Po balu maskowym szefowa szpiegów Samotni podejrzewa, że Uśmiechniętych jest więcej."),
+      { title: t("A Count of Faces", "Liczenie twarzy"), text: t("After the masked ball, Solitude's spymaster suspects more Smilers.", "Po balu maskowym szefowa szpiegów Samotni podejrzewa, że Uśmiechaczy jest więcej."),
         talk: "start", nodes: {
           a: { say: t("Three at the ball. I'd bet on more. The Moot voted against closing the Ashfold road. Unanimously. Nobody agrees unanimously.", "Trzech na balu. Założę się, że jest ich więcej. Zgromadzenie głosowało przeciw zamknięciu drogi do Popieliska. Jednogłośnie. Nikt nie głosuje jednogłośnie."),
             opts: [{ text: t("Who should I watch?", "Kogo mam obserwować?"), adv: true }] },
@@ -175,7 +175,7 @@
     stages: [
       { title: t("Two Hrefnas", "Dwie Hrefny"), text: t("You come back to the spymaster's office. There are two of her.", "Wracasz do biura szefowej szpiegów. Są dwie."),
         talk: "start", nodes: {
-          a: { say: t("Two identical spymasters point at each other. \"She's the Smiler.\" \"No, SHE is.\"", "Dwie identyczne szefowe szpiegów wskazują na siebie nawzajem. „To ona jest Uśmiechniętą.” „Nie, to ONA.”"),
+          a: { say: t("Two identical spymasters point at each other. \"She's the Smiler.\" \"No, SHE is.\"", "Dwie identyczne szefowe szpiegów wskazują na siebie nawzajem. „To ona jest Uśmiechaczem.” „Nie, to ONA.”"),
             opts: [
               { text: t("[Speech] What did you call the wine cart?", "[Retoryka] Jak nazwałaś wóz z winem?"), check: { skill: "Speech", dc: 40 }, okAdv: true, fail: "b" },
               { text: t("Ask them both to blink.", "Poproś obie, żeby mrugnęły."), go: "b" },
@@ -194,7 +194,7 @@
         } },
     ],
     items: { nc_arc_domino_mask: { name: t("Domino Mask of the Court", "Maska Dworu"), slot: "head", type: "light", armor: 14, weight: 1, value: 1400,
-      desc: t("A Smiler's mask, turned. Liars see their own face in it, and stumble.", "Maska Uśmiechniętego, odwrócona. Kłamcy widzą w niej własną twarz i się potykają.") } },
+      desc: t("A Smiler's mask, turned. Liars see their own face in it, and stumble.", "Maska Uśmiechacza, odwrócona. Kłamcy widzą w niej własną twarz i się potykają.") } },
     trinkets: [{ id: "tk_arc_domino", name: t("Chancellor's Domino", "Domino Kanclerza"), cat: "trophy", value: 2200, weight: 0.2,
       desc: t("The Chancellor's last face, folded small. Foes sometimes mistake you for a friend for a moment.", "Ostatnia twarz Kanclerza, złożona na małe. Wrogowie czasem przez chwilę biorą cię za przyjaciela."),
       pfx: [["dodge", 0.05, {}]], on: [{ ev: "intent", ch: 0.15, do: { guard: 1 }, say: "A foe hesitates at your borrowed smile." }] }],

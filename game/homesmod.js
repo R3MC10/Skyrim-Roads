@@ -28,7 +28,8 @@
 const HOMESMOD = (() => {
   const PL = () => { try { return typeof I18N !== "undefined" && I18N.lang() === "pl"; } catch (e) { return false; } };
   const PAIRS = [];   // every EN/PL pair this file shows (tests check none is missing)
-  const W = (en, pl) => { if (PAIRS.length < 600 && !PAIRS.some((p) => p[0] === en)) PAIRS.push([en, pl]); return PL() ? pl : en; };
+  const W = (en, pl) => { if (PAIRS.length < 600 && !PAIRS.some((p) => p[0] === en)) PAIRS.push([en, pl]); return PL() ? FIN(pl) : en; };
+  const FIN = (s) => { try { return typeof I18N !== "undefined" && I18N.fin ? I18N.fin(s) : s; } catch (e) { return s; } };   // [qatext4] woman-hero forms ({g:…|…}, -łeś → -łaś)
   const L = (p) => (Array.isArray(p) ? W(p[0], p[1]) : String(p || ""));
   const F = (t, v) => String(t).replace(/\{(\w+)\}/g, (m, k) => (v && v[k] != null ? v[k] : m));
   const esc0 = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -77,7 +78,7 @@ const HOMESMOD = (() => {
     ["roof", ["Roof", "Dach"], ["Rafters, a turf roof over leather and a chimney. Then it's a home: a bed and rooms.", "Krokwie, dach z darni na skórze i komin. Wtedy to już dom: łóżko i pokoje."], { mat_firewood: 12, mat_leather: 4, mat_iron: 2, gold: 250 }],
   ];
   const GATHER = { chop: ["mat_firewood", [3, 5], ["Chop wood", "Rąb drewno"], ["You split logs from the fallen pines around the clearing", "Rąbiesz kłody z powalonych sosen wokół polany"]],
-    haul: ["stone", [3, 5], ["Haul stone", "Nos kamienie"], ["You pry stones out of the slope and roll them over", "Wyważasz kamienie ze zbocza i przetaczasz je na miejsce"]] };
+    haul: ["stone", [3, 5], ["Haul stone", "Nos kamienie"], ["You pry stones out of the slope and roll them over", "Podważasz kamienie na zboczu i przetaczasz je na miejsce"]] };
 
   /* decor: n name, cost, cf comfort, and how its little picture is drawn */
   const DECOR = {
@@ -93,7 +94,7 @@ const HOMESMOD = (() => {
     chair: { n: ["Fur-lined chair", "Fotel z futrem"], cost: { gold: 50, mat_firewood: 3, mat_leather: 1 }, cf: 2 },
   };
   const SLOTS_PER_ROOM = 3, SAME_MAX = 2;   // a kind of decor counts in at most 2 slots of a home
-  const TIERS = [[0, ["Bare", "Goło"], 0, 1], [6, ["Homely", "Swojsko"], 0.01, 1.1], [14, ["Cosy", "Przytulnie"], 0.02, 1.25], [24, ["Snug", "Jak u siebie"], 0.04, 1.5]];
+  const TIERS = [[0, ["Bare", "Pusto"], 0, 1], [6, ["Homely", "Swojsko"], 0.01, 1.1], [14, ["Cosy", "Przytulnie"], 0.02, 1.25], [24, ["Snug", "Jak u siebie"], 0.04, 1.5]];
   const STEWARDS = ["Hild Ashbrook", "Torvan Elk-Eye", "Maren Saltwell", "Brynja Coldhearth", "Ottar Fennwick", "Sigrun Tallow"];
   const PANTRY_CAP = 30, CELLAR_CAP = 40, SHELF_CAP = 6, MANN = 2, BEDS = 4;
   const PLANTS = () => (typeof HSROOMS !== "undefined" && HSROOMS.PLANTS) || ["ing_blue_flower", "ing_lavender", "ing_wheat", "food_potato", "food_cabbage"];
@@ -277,13 +278,13 @@ const HOMESMOD = (() => {
     m.h.w = norm({}); credit(m.h.w, s.id, s.name, price);
     if (Array.isArray(s.pins) || !s.pins) { s.pins = (s.pins || []).filter((p) => p && p.id !== "hmo-wild"); s.pins.push({ id: "hmo-wild", x: s.x, y: s.y, label: W("My cabin", "Moja chata"), icon: "" }); }
     G.note(s, " " + W("Claimed wild land for a cabin.", "Zajęto dziką ziemię pod chatę."));
-    return { title: W("Land of your own", "Własna ziemia"), text: W("You drive four stakes into the ground and pay the hold's land grant. Haul stone and chop wood here, then build: Foundation, Walls, Roof. It's on your map as a pin.", "Wbijasz cztery paliki w ziemię i płacisz za nadanie ziemi. Noś tu kamienie i rąb drewno, potem buduj: fundament, ściany, dach. Masz to na mapie jako pinezkę.") };
+    return { title: W("Land of your own", "Własna ziemia"), text: W("You drive four stakes into the ground and pay the hold's land grant. Haul stone and chop wood here, then build: Foundation, Walls, Roof. It's on your map as a pin.", "Wbijasz cztery paliki w ziemię i płacisz za nadanie ziemi. Noś tu kamienie i rąb drewno, potem buduj: fundament, ściany, dach. Na mapie zaznacza ją pinezka.") };
   }
   const cdLeft = (w, k, t = now()) => Math.max(0, (w.cd[k] || 0) + HOUR - t);
   function gather(s, k, t = now()) {
     const w = wild(s), g = GATHER[k]; if (!w || !g) return { err: W("You have no land here.", "Nie masz tu ziemi.") };
     if (!nearCabin(s)) return { err: W("Your land is elsewhere. Follow the pin on your map.", "Twoja ziemia jest gdzie indziej. Idź za pinezką na mapie.") };
-    const left = cdLeft(w, k, t); if (left > 0) return { err: F(W("You need a breather. Again in {m} min.", "Musisz odsapnąć. Znowu za {m} min."), { m: Math.ceil(left / 60) }) };
+    const left = cdLeft(w, k, t); if (left > 0) return { err: F(W("You need a breather. Again in {m} min.", "Musisz odsapnąć. Spróbuj znowu za {m} min."), { m: Math.ceil(left / 60) }) };
     const n = Math.round(rint(g[1][0], g[1][1]) * (1 + fx(s, "hsyield")));   // Woodsman works here too
     if (g[0] === "stone") w.stock.stone = (w.stock.stone || 0) + n; else G.give(s, g[0], n);
     w.cd[k] = t;
@@ -376,7 +377,7 @@ const HOMESMOD = (() => {
     if (!roofed(s)) return { err: W("No roof yet: finish the cabin first.", "Jeszcze bez dachu: najpierw skończ chatę.") };
     G.setHealth(s, G.maxHealth(s), t); if (typeof WFX !== "undefined") WFX.warmUp(s, 100, t);
     s.rested = t + RESTED; s.restBonus = 0.05;   // a plain cabin bed: Rested +5%; rooms and comfort add the rest
-    return { text: W("You sleep under your own roof. Fully healed.", "Śpisz pod własnym dachem. W pełni zdrowy.") + " " + afterSleep(s, "w", t), fx: "click" };
+    return { text: W("You sleep under your own roof. Fully healed.", "Śpisz pod własnym dachem. W pełni {g:zdrowy|zdrowa}.") + " " + afterSleep(s, "w", t), fx: "click" };
   }
 
   // ====================================================================== storage: shelf, pantry, cellar, mannequins
@@ -452,7 +453,7 @@ const HOMESMOD = (() => {
     if (hereKey(s) !== key || !hasRoom(s, key, "stable")) return { err: W("Build a stable at home first.", "Najpierw zbuduj stajnię w domu.") };
     if (!s.horse) return { err: W("You don't have a horse.", "Nie masz konia.") };
     const B = typeof BONDS2 !== "undefined" ? BONDS2 : null, b = B && B.hb(s); if (!b) return { err: W("You don't have a horse.", "Nie masz konia.") };
-    if (t - (b.groomAt || 0) < DAY) return { err: F(W("{h} was groomed today already.", "{h} był już dziś oporządzony."), { h: s.horse.name }) };
+    if (t - (b.groomAt || 0) < DAY) return { err: F(W("{h} was groomed today already.", "Ten koń ({h}) był już dziś oporządzony."), { h: s.horse.name }) };
     b.groomAt = t; const up = B.hgain(s, B.GROOM_XP, "groom");
     return { text: F(W("You brush {h} down in your own stable and fill the manger.", "Czeszesz konia ({h}) we własnej stajni i napełniasz żłób."), { h: s.horse.name }) + (up ? " " + up : ""), fx: "click" };
   }
@@ -475,7 +476,7 @@ const HOMESMOD = (() => {
     const g = h.guest, days = Math.floor((t - g.since) / DAY); h.guest = null;
     s.follower = { id: g.id, hp: typeof TOWNS !== "undefined" && TOWNS.followerMax ? TOWNS.followerMax(s, g.id) : 100, ts: t };
     const up = days > 0 && typeof BONDS2 !== "undefined" ? BONDS2.addLoyal(s, Math.min(10, days * 2), W("Rested at your home", "Odpoczynek w twoim domu")) : 0;
-    return { text: F(W("{n} picks up their gear and follows you, well rested.", "{n} bierze ekwipunek i rusza z tobą, wypoczęty."), { n: FOL(g.id)?.[0] || "" }) + (up ? " " + W("More loyal after the time at home.", "Bardziej lojalny po czasie w domu.") : ""), fx: "click" };
+    return { text: F(W("{n} picks up their gear and follows you, well rested.", "{n} bierze ekwipunek i rusza z tobą, w pełni sił."), { n: FOL(g.id)?.[0] || "" }) + (up ? " " + W("More loyal after the time at home.", "Bardziej lojalny po czasie w domu.") : ""), fx: "click" };
   }
   function hearth(s, t = now()) {
     if (!nearCabin(s) || !hasRoom(s, "w", "kitchen")) return { err: W("Build a kitchen in your cabin first.", "Najpierw zbuduj kuchnię w chacie.") };
@@ -588,7 +589,7 @@ const HOMESMOD = (() => {
     if (gold) h.fund += gold;
     if (row) h.pile[row.item] = (h.pile[row.item] || 0) + row.qty;
     credit(h, g.from, g.fromName, gold + (row ? row.qty * ((D.ITEMS[row.item] || {}).value || 1) : 0));
-    return F(W("{n} chipped in for {h}: {w}. It waits on the building site.", "{n} dołożył(a) się do: {h}: {w}. Czeka na placu budowy."), { n: g.fromName, h: homeName(s, key), w: [gold ? `${gold} ${W("gold", "złota")}` : "", row ? `${nameOf(row.item)} ×${row.qty}` : ""].filter(Boolean).join(", ") });
+    return F(W("{n} chipped in for {h}: {w}. It waits on the building site.", "{n} dokłada się do budowy ({h}): {w}. Czeka na placu budowy."), { n: g.fromName, h: homeName(s, key), w: [gold ? `${gold} ${W("gold", "złota")}` : "", row ? `${nameOf(row.item)} ×${row.qty}` : ""].filter(Boolean).join(", ") });
   }
   function sleepOver(s, ownerId, key, t = now()) {
     const ph = partyHomesHere(s).find((x) => x.d.id === ownerId && x.key === key); if (!ph) return { err: W("You have to be at their home, in their party.", "Musisz być w ich domu i w ich drużynie.") };
@@ -596,7 +597,7 @@ const HOMESMOD = (() => {
     const T = TIERS[Math.max(0, Math.min(TIERS.length - 1, ph.r.tier | 0))];
     G.setHealth(s, G.maxHealth(s), t); if (typeof WFX !== "undefined") WFX.warmUp(s, 100, t);
     s.rested = t + RESTED * T[3]; s.restBonus = 0.1 + T[2];
-    return { text: F(W("You sleep at {o}'s {h} ({t}). Fully healed and Well Rested (+{p}%).", "Śpisz u gracza {o}: {h} ({t}). W pełni zdrowy i Wypoczęty (+{p}%)."), { o: ph.d.name, h: ph.r.name, t: L(T[1]), p: Math.round(s.restBonus * 100) }), fx: "click" };
+    return { text: F(W("You sleep at {o}'s {h} ({t}). Fully healed and Well Rested (+{p}%).", "Śpisz u gracza {o}: {h} ({t}). W pełni {g:zdrowy|zdrowa} i {g:wypoczęty|wypoczęta} (+{p}%)."), { o: ph.d.name, h: ph.r.name, t: L(T[1]), p: Math.round(s.restBonus * 100) }), fx: "click" };
   }
 
   // ====================================================================== Journal (npctasks.js)

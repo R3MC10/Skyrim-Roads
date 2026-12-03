@@ -16,8 +16,9 @@
 const ROADTALES = (() => {
   const PL = () => { try { return typeof I18N !== "undefined" && I18N.lang && I18N.lang() === "pl"; } catch { return false; } };
   const PAIRS = [];
-  const W = (en, pl) => { if (PAIRS.length < 300 && !PAIRS.some((p) => p[0] === en)) PAIRS.push([en, pl]); return PL() ? pl : en; };
-  const tr = (p) => (Array.isArray(p) ? (PL() ? p[1] : p[0]) : p == null ? "" : String(p));
+  const W = (en, pl) => { if (PAIRS.length < 300 && !PAIRS.some((p) => p[0] === en)) PAIRS.push([en, pl]); return PL() ? FIN(pl) : en; };
+  const FIN = (s) => { try { return typeof I18N !== "undefined" && I18N.fin ? I18N.fin(s) : s; } catch (e) { return s; } };   // [qatext4] woman-hero forms ({g:…|…}, -łeś → -łaś)
+  const tr = (p) => (Array.isArray(p) ? (PL() ? FIN(p[1]) : p[0]) : p == null ? "" : String(p));
   const now = () => (typeof G !== "undefined" && G.now ? G.now() : Date.now() / 1000);
   const DAY = 24 * 3600 / ((typeof G !== "undefined" && G.GAME_SPEED) || 12);
   const clamp = (x, a, b) => Math.max(a, Math.min(b, x));

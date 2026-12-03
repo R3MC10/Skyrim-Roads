@@ -34,7 +34,7 @@
           out: { say: { en: "He shrugs, stands, and walks into the snow toward Mzulft. The veterans blink, as if waking up.", pl: "Wzrusza ramionami, wstaje i idzie w śnieg w stronę Mzulft. Weterani mrugają, jakby się budzili." },
             opts: [{ text: { en: "Not so fast.", pl: "Nie tak szybko." }, adv: true }, { text: { en: "Let him go.", pl: "Niech idzie." }, fin: "mercy" }] },
         } },
-      { title: { en: "Into the Snow", pl: "W śnieg" }, text: { en: "Catch the Smiler at Mzulft.", pl: "Złap Uśmiechniętego w Mzulft." }, clear: "Mzulft" },
+      { title: { en: "Into the Snow", pl: "W śnieg" }, text: { en: "Catch the Smiler at Mzulft.", pl: "Złap Uśmiechacza w Mzulft." }, clear: "Mzulft" },
     ],
     items: { nc_sq_veteran_medal: { name: { en: "Veteran's Medal", pl: "Medal weterana" }, slot: "amulet", value: 600, weight: 0.3,
       desc: { en: "For a battle that really happened. Brunwulf insisted. Old soldiers nod when they see it.", pl: "Za bitwę, która naprawdę się odbyła. Brunwulf się upierał. Starzy żołnierze kiwają głowami, gdy go widzą." } } },

@@ -21,7 +21,8 @@
 const DYNDUN = (() => {
   const PL = () => { try { return typeof I18N !== "undefined" && I18N.lang && I18N.lang() === "pl"; } catch { return false; } };
   const PAIRS = [];   // every EN/PL pair shown (tests check none is missing)
-  const W = (en, pl) => { if (PAIRS.length < 600 && !PAIRS.some((p) => p[0] === en)) PAIRS.push([en, pl]); return PL() ? pl : en; };
+  const W = (en, pl) => { if (PAIRS.length < 600 && !PAIRS.some((p) => p[0] === en)) PAIRS.push([en, pl]); return PL() ? FIN(pl) : en; };
+  const FIN = (s) => { try { return typeof I18N !== "undefined" && I18N.fin ? I18N.fin(s) : s; } catch (e) { return s; } };   // [qatext4] woman-hero forms ({g:…|…}, -łeś → -łaś)
   const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const now = () => (typeof G !== "undefined" && G.now ? G.now() : Date.now() / 1000);
   const DAY = 24 * 3600 / ((typeof G !== "undefined" && G.GAME_SPEED) || 12);   // one in-game day in real seconds
@@ -80,7 +81,7 @@ const DYNDUN = (() => {
       traps: () => [W("a cracked ceiling ready to come down", "pęknięte sklepienie gotowe runąć"), W("a slope of loose scree over a drop", "zbocze luźnego żwiru nad przepaścią")] },
     cursed: { name: () => W("Cursed", "Przeklęte"), icon: "☠",
       line: () => W("A curse hangs over the place. Foes are tougher and healing works worse until you find the hidden shrine that lifts it. Cursed gold is still gold, and there's more of it.", "Nad tym miejscem wisi klątwa. Wrogowie są twardsi, a leczenie działa słabiej, dopóki nie znajdziesz ukrytej kapliczki, która ją zdejmuje. Przeklęte złoto to wciąż złoto, i jest go więcej."),
-      short: () => W("Foes +12% health, healing −25% until the shrine, gold +10%", "Wrogowie +12% zdrowia, leczenie −25% do kapliczki, złoto +10%"),
+      short: () => W("Foes +12% health, healing −25% until the shrine, gold +10%", "Wrogowie +12% zdrowia, leczenie −25% (aż znajdziesz kapliczkę), złoto +10%"),
       fits: ["barrow", "temple", "vampire", "fort", "cave", "banditcamp"], trap: [1.1, 1], foeHp: 1.12, heal: 0.75, gold: 1.1,
       traps: () => [W("a rune that wakes when you cross it", "runę, która budzi się, gdy ją przekroczysz")] },
     dark: { name: () => W("Pitch dark", "Ciemno choć oko wykol"), icon: "◑",
@@ -422,7 +423,7 @@ const DYNDUN = (() => {
     if (d.dyn.short) chips.push(`<span class="ddchip sc">${esc(W("Shortcut open", "Skrót otwarty"))}</span>`);
     if (a) chips.push(`<span class="ddchip af">${esc(W("Master", "Pan"))}: ${esc(a.name())}</span>`);
     const lines = [];
-    if (d.dyn.n > 1 && d.dyn.repop) lines.push(W(`Visit ${d.dyn.n}: it has changed since you were last here.`, `Wizyta ${d.dyn.n}: zmieniło się od twojej ostatniej wizyty.`));
+    if (d.dyn.n > 1 && d.dyn.repop) lines.push(W(`Visit ${d.dyn.n}: it has changed since you were last here.`, `Wizyta nr ${d.dyn.n}: sporo się tu zmieniło od ostatniego razu.`));
     if (o.line && d.row < 1) lines.push(o.line());
     if (tw && d.row < 1) lines.push(tw.line()); else if (tw) lines.push(tw.short());
     if (d.dyn.note) lines.push(d.dyn.note);
@@ -535,7 +536,7 @@ const DYNDUN = (() => {
       d.rows = m.keep.rows; d.dyn = { ...m.keep.dyn, note: "" };
       if (m.keep.short) {
         const [r, c] = m.keep.short;
-        if (d.rows[r]?.[c]) { d.row = r; d.col = c; d.dyn.short = [r, c]; d.dyn.note = W("You take the shortcut you opened last time and start where you left off.", "Idziesz skrótem otwartym ostatnio i zaczynasz tam, gdzie skończyłeś."); }
+        if (d.rows[r]?.[c]) { d.row = r; d.col = c; d.dyn.short = [r, c]; d.dyn.note = W("You take the shortcut you opened last time and start where you left off.", "Idziesz skrótem, który ostatnio otworzyłeś, i zaczynasz tam, gdzie skończyłeś."); }
       } else d.dyn.note = W("It's just as you left it.", "Wszystko jest tak, jak to zostawiłeś.");
       delete m.keep;
     } else {

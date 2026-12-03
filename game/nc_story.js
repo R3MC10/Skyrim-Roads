@@ -277,7 +277,7 @@ const NCSTORY = (() => {
       if (!d.hook || NCQ.started(S, d.id) || d.hook.place !== S.location) continue;
       if (d.hook.need && typeof DIALOGUE2 !== "undefined" && !DIALOGUE2.cond(S, d.hook.need)) continue;
       const g = L(d.giver).split(",")[0];
-      return { dlg: d.hook.dlg, label: { en: `${g} wants a word`, pl: `${g} chce zamienić słowo` }, qid: d.id, lead: true };
+      return { dlg: d.hook.dlg, label: { en: `${g} wants a word`, pl: `Chce pogadać: ${g}` }, qid: d.id, lead: true };
     }
     return null;
   }

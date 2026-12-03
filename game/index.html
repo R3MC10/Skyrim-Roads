@@ -6648,6 +6648,9 @@ body:has(#ncsidepick) #bugbtn,body:has(#ncsidepick) #nfhbtn,body:has(#ncsidepick
 .dgsheet .dgerr{color:#f0a08a;font-size:12px;line-height:1.35}.dgcv em{color:#f0a08a;font-style:normal;font-weight:700}
 .dglog{max-height:40vh;overflow:auto;padding:4px 6px;background:rgba(0,0,0,.25);border-radius:6px}
 .dgsheet .grid2{margin-top:12px}
+/* [qatext4] Polish names are longer ("Gospoda pod Malowaną Klaczą"): Area tile titles get a third line before "…" */
+html[lang=pl] .au-tile b{-webkit-line-clamp:3}
+@media (max-width:400px){html[lang=pl] .au-tiles.au-two .au-tile b{-webkit-line-clamp:3}}
 </style>
 <script src="gameicons.js"></script>
 <script src="vrand.js"></script>

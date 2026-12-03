@@ -99,7 +99,7 @@
   NCSIDE.add("sq:roaming:dinner_with_a_smiler", {
     region: "roaming", level: 16, place: "*town", art: "npc-sq-smiler-you",
     giver: { en: "Someone with your face", pl: "Ktoś z twoją twarzą" },
-    name: { en: "Dinner with a Smiler", pl: "Kolacja z Uśmiechniętym" },
+    name: { en: "Dinner with a Smiler", pl: "Kolacja z Uśmiechaczem" },
     surprise: "a Smiler wearing your own face invites you to dinner, as you, because it wants to know who you are; it doesn't know either",
     stages: [
       { title: { en: "A Table for Two", pl: "Stolik dla dwojga" }, text: { en: "Someone at the inn has your face and has ordered dinner for two.", pl: "Ktoś w karczmie ma twoją twarz i zamówił kolację dla dwojga." },

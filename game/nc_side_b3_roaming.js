@@ -114,7 +114,7 @@
               { text: t("Please don't.", "Proszę, nie rób tego."), go: "worse" },
               { text: t("[Pickpocket] Steal the scroll.", "[Kieszonkowstwo] Ukradnij zwój."), check: { skill: "Pickpocket", dc: 35 }, okFin: "sneak", fail: "worse" },
             ] },
-          fix: { say: t("You cut it to eight verses and fix the rhyme. It's still bad, but catchy-bad.", "Skracasz do ośmiu zwrotek i poprawiasz rymy. Dalej jest złe, ale chwytliwie złe."),
+          fix: { say: t("You cut it to eight verses and fix the rhyme. It's still bad, but catchy-bad.", "Skracasz do ośmiu zwrotek i poprawiasz rymy. Dalej jest kiepskie, ale chwytliwie kiepskie."),
             opts: [{ text: t("Let's hear it tonight.", "Posłuchajmy dziś wieczorem."), adv: true }] },
           worse: { say: t("\"You're right! It needs MORE verses!\" He's writing again.", "„Masz rację! Potrzeba WIĘCEJ zwrotek!” Już znowu pisze."),
             opts: [{ text: t("...I'll come to the premiere.", "...Przyjdę na premierę."), adv: true }] },

@@ -51,7 +51,7 @@
     stages: [
       { title: t("Cold Lanterns", "Zimne latarnie"), text: t("The Gray Quarter's lanterns go out and won't relight.", "Latarnie w Szarej Dzielnicy gasną i nie dają się ponownie zapalić."),
         talk: "start", nodes: {
-          a: { say: t("Not blown out. Emptied. The oil's there, the wick's there, but they won't take fire. Every night another house goes cold.", "Nie zdmuchnięte. Wypróżnione. Olej jest, knot jest, a ognia nie chcą przyjąć. Co noc kolejny dom stygnie."),
+          a: { say: t("Not blown out. Emptied. The oil's there, the wick's there, but they won't take fire. Every night another house goes cold.", "Nie zdmuchnięte. Opustoszałe. Olej jest, knot jest, a ognia nie chcą przyjąć. Co noc kolejny dom stygnie."),
             opts: [
               { text: t("[Sneak] I'll watch the street tonight.", "[Skradanie] Popilnuję dziś w nocy ulicy."), check: { skill: "Sneak", dc: 35 }, ok: "seen", fail: "b" },
               { text: t("Who benefits from a cold Gray Quarter?", "Komu zależy na zimnej Szarej Dzielnicy?"), go: "b" },

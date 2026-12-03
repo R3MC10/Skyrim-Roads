@@ -87,7 +87,7 @@
         } },
     ],
     items: { nc_sq3_gravedigger_spade: { name: t("Gravedigger's Spade", "Łopata grabarza"), slot: "weapon", hands: 2, skill: "Two-Handed", damage: 15, weight: 9, value: 800,
-      desc: t("Three hundred graves, and not one dug in anger. Treasure comes up faster for it.", "Trzysta grobów i żaden wykopany w gniewie. Skarby szybciej wychodzą spod niej.") } },
+      desc: t("Three hundred graves, and not one dug in anger. Treasure comes up faster for it.", "Trzysta grobów i żaden wykopany w gniewie. Dzięki niej skarby szybciej wychodzą na wierzch.") } },
     reward: { gold: 120, items: ["nc_sq3_gravedigger_spade"], xp: ["Speech", 30] },
     ways: { talk: { gold: 80 }, trick: { xp: ["Alchemy", 40] } },
   });

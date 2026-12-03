@@ -2,7 +2,7 @@
 
 Remigiusz, 2 Dec 2026: same map, same places and creatures, only new **original** names. They show only with the new campaign on (CAMPAIGN2), from `game/worldnames.js`; ids, saves and quest keys keep the old names.
 
-Generated from `game/worldnames_data.js` by `node tests/make_names2.js` — edit the data file, not this one. 849 names.
+Generated from `game/worldnames_data.js` by `node tests/make_names2.js` — edit the data file, not this one. 850 names.
 Polish column: the nominative; the data file has every case.
 
 ## The land and the lands around it (17)
@@ -203,7 +203,7 @@ Polish column: the nominative; the data file has every case.
 | Slaughterfish | Fangfish | kłoryba | biting fish in cold water |
 | Ash Hopper/Ash Hoppers | Ash Leaper/Ash Leapers | popielny susak | jumping insects of the ash island |
 
-## Words, things and artifacts (32)
+## Words, things and artifacts (33)
 
 | Old (Skyrim) | Ours (EN) | Ours (PL) | Note |
 |---|---|---|---|
@@ -232,6 +232,7 @@ Polish column: the nominative; the data file has every case.
 | Dagon | Kharvos | Kharvos | (prince of ruin, second name alone) |
 | Companions | Shieldkin | Druhowie | the warrior brotherhood of Ulfhall |
 | Thieves Guild | Gutter Guild | Gildia Rynsztoka | the thieves of Brackwater |
+| The Bards College/the Bards College/Bards College/Bards' College | The Hall of Voices/the Hall of Voices/Hall of Voices/Hall of Voices | Sala Głosów | the bards' school in Arnhavn (QA text 4: the jobs mod's name) |
 | The Blades/the Blades | The Wyrmwatch/the Wyrmwatch | Zakon Smoczej Straży | an old order that once hunted wyrms |
 | Apocrypha | the Endless Archive | Bezkresne Archiwum | the realm of forbidden books |
 | Soul Cairn | Soul Barrow | Kurhan Dusz | the realm where trapped souls go |

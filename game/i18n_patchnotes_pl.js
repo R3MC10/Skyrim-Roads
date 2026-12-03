@@ -7,6 +7,11 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b469-qatext4": ["Polskie teksty nowych modów przeczytane od nowa",
+      "Dzielnice miast, opowieści z drogi, zmienne podziemia, kariery i domy przeczytane po polsku zdanie po zdaniu: gładsze zdania, poprawne końcówki i żadnych zabłąkanych angielskich słów.",
+      "Grasz kobietą? Nowe mody mówią teraz do ciebie jak do kobiety („Byłaś tam”, „Jesteś zmęczona”, „Gotowa do przewrotu”).",
+      "Szkoła bardów ma wszędzie jedną nazwę: Sala Głosów. Uśmiechacz też nazywa się wszędzie tak samo.",
+      "Trzy atuty bez polskiego (Ciepło Żaru, Oleje łowcy, Najemna ręka) mają je teraz, a kilka linijek, które po polsku gubiły ikonę albo połowę słów, jest poprawionych."],
     "b468-balance": ["Poprawki balansu: wszystkie nowe systemy razem",
       "Rozegraliśmy tysiące próbnych walk ze wszystkimi nowymi systemami naraz (czary, atuty, komplety sprzętu, sprytniejsi wrogowie, zmienne podziemia, łowiectwo, zawody, domy) i wyrównaliśmy to, co odstawało.",
       "Style Zniszczenia biją trochę słabiej: Piromanta, Kriomanta i Przywoływacz burz dają +15/25% (było +20/35%), Żywiołowe skupienie 3/5/7% na ładunek, Przeładowanie +15%, Palące piętno +10%. Silni magowie nadal szybko kładą bossów, tylko nie w mgnieniu oka.",
