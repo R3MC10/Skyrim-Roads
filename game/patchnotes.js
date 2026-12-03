@@ -10,6 +10,14 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
+    { id: "b470-menus", build: 470, date: "4 Dec 2026", title: "Menus easier to read and find things in", items: [
+      "On phones, small labels and status lines are bigger and brighter, and every button, tab and fold is at least a thumb tall.",
+      "Area tab: a \"Popular here\" row on top with the places you open most, and a one-tap Sell junk when a shop here would buy it.",
+      "Area groups are now Inn, Districts, Shops, Services, Jobs & work, Your places and Fun & events. The bard's stage, trading post, hunters' lodge and work ranks moved to Jobs & work.",
+      "Folded groups still list what's inside, so you can see where things are without opening them. Fun & events starts folded.",
+      "Places that had no icon (bard's stage, trading post, lodges, work ranks) now have one.",
+      "Search finds the newer things too: survival (eat, drink, camp), sell junk, careers, the hunters' lodge, the Hall of Finds, spell research, favourite spells, districts, your homes, the map key and expeditions. Each one only shows once you've unlocked it.",
+    ] },
     { id: "b469-qatext4", build: 469, date: "4 Dec 2026", title: "Polish read-through of the new mods", items: [
       "Town districts, road tales, changing dungeons, careers and homes were read line by line in Polish: smoother wording, right word endings and no stray English.",
       "Playing a woman in Polish? The new mods now talk to you as a woman too (tired, ready to roll, where you've been).",

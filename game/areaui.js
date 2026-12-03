@@ -136,6 +136,13 @@ const AREAUI = (() => {
 
   /* [menus] count which places get opened from the board, its popular row or a neighbour tab (the popular row learns from it) */
   if (live) document.addEventListener("click", (e) => { const b = e.target.closest && e.target.closest("#side .au [data-act=shop][data-id], #side .au-sibs [data-act=shop][data-id]"); if (b) used(b.dataset.id); }, true);
+  /* [menus] the Area button on the tab bar always lands on the town's board (players got lost inside the last shop they
+     had open); inside a place, ‹ and the neighbours row move around as before */
+  if (live) document.addEventListener("click", (e) => {
+    if (!(e.target.closest && e.target.closest("#tabs [data-tab=town]"))) return;
+    setTimeout(() => { const side = document.getElementById("side"); if (!side || !side.querySelector(".au-head [data-act=areahub]")) return;
+      const b = document.createElement("button"); b.type = "button"; b.hidden = true; b.dataset.act = "areahub"; side.appendChild(b); b.click(); b.remove(); }, 0);
+  }, true);
   if (live) document.addEventListener("toggle", (e) => {
     const d = e.target; if (!d || !d.classList) return;
     const k = d.classList.contains("au-g") ? d.dataset.g : d.classList.contains("au-closed") ? "c_" + d.dataset.g : null; if (!k) return;

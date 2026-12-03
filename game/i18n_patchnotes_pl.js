@@ -7,6 +7,13 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b470-menus": ["Menu łatwiejsze do czytania i szukania",
+      "Na telefonach małe napisy i linie stanu są większe i jaśniejsze, a każdy przycisk, zakładka i zwijana sekcja ma co najmniej wysokość kciuka.",
+      "Zakładka Okolica: na górze rząd „Popularne tutaj” z miejscami, które otwierasz najczęściej, i Sprzedaj graty jednym stuknięciem, gdy sklep tutaj to kupi.",
+      "Grupy w Okolicy to teraz Karczma, Dzielnice, Sklepy, Usługi, Praca i zlecenia, Twoje miejsca oraz Rozrywka i wydarzenia. Scena barda, faktoria, chata myśliwych i rangi pracy są teraz w Praca i zlecenia.",
+      "Zwinięte grupy nadal pokazują, co jest w środku, więc widać, gdzie co jest, bez otwierania. Rozrywka i wydarzenia startują zwinięte.",
+      "Miejsca bez ikony (scena barda, faktoria, chaty, rangi pracy) mają ją teraz.",
+      "Wyszukiwarka znajduje też nowsze rzeczy: przetrwanie (jedz, pij, obóz), sprzedaż gratów, kariery, chatę myśliwych, Salę Znalezisk, badania zaklęć, ulubione zaklęcia, dzielnice, twoje domy, legendę mapy i wyprawy. Każda pokazuje się dopiero, gdy ją odblokujesz."],
     "b469-qatext4": ["Polskie teksty nowych modów przeczytane od nowa",
       "Dzielnice miast, opowieści z drogi, zmienne podziemia, kariery i domy przeczytane po polsku zdanie po zdaniu: gładsze zdania, poprawne końcówki i żadnych zabłąkanych angielskich słów.",
       "Grasz kobietą? Nowe mody mówią teraz do ciebie jak do kobiety („Byłaś tam”, „Jesteś zmęczona”, „Gotowa do przewrotu”).",
