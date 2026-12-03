@@ -3733,7 +3733,7 @@
     if (!l || (!types.length && !TOWNS.isTown(l))) {
       if (l && WORLD.places[l]) townCtx = { l };   // locscreen.js: a place without shops (cave mouth, farm, stone...)
       if (l && (DUNGEONS.enterable(l) || POWERS.STONE_AT[l] || l === "High Hrothgar" || (typeof PLACESTUFF !== "undefined" && PLACESTUFF.offers(l).length))) return (typeof LEGHUNT !== "undefined" && ulOpen("legendary") ? LEGHUNT.wildHTML(S, esc) : "") + placeHere();
-      return (typeof LEGHUNT !== "undefined" && ulOpen("legendary") ? LEGHUNT.wildHTML(S, esc) : "") + wildsFood() + `<div class="panel"><h2>${l ? esc(l) : "The wilds"}</h2><p class="sub">${l ? "There's nothing to buy here." : "You're out on the road."} Cities and towns have shops, inns, trainers, alchemy labs, forges and jobs.</p></div>`;
+      return (typeof LEGHUNT !== "undefined" && ulOpen("legendary") ? LEGHUNT.wildHTML(S, esc) : "") + wildsFood() + `<div class="panel"><h2>${l ? esc(l) : "The wilds"}</h2><p class="sub">${l ? "There's nothing to buy here." : "You're out in the wilds."} Cities and towns have shops, inns, trainers, alchemy labs, forges and jobs.</p></div>`;
     }
     const open = G.shopsOpen() || (typeof RUMOURS !== "undefined" && RUMOURS.knocked(S, l)), wanted = TOWNS.wanted(S), hold = G.holdAt(WORLD.places[l]);   // knocked at night (rumours.js)
     const sections = townSectionsAt(l, types);
@@ -4257,6 +4257,7 @@
       case "hmoact": {   // the homes mod: cabin, rooms, decor, steward, party help (homesmod.js)
         const r = HOMESMOD.act(S, b.dataset.id, b.dataset.c, undefined, { name: $("#hmoname")?.value }); if (r.err) return toast(r.err);
         if (r.send) Store.put("gifts", nid(), r.send);
+        if (b.dataset.id === "phase" && typeof RTIP !== "undefined") RTIP.forget();   // building uses wood up: the card must not show the logs you chopped a moment ago as a reward
         if (r.text) SOUND.fx(r.fx || "click"); persist(true); publishHome(); renderPanel(true); if (r.title) showMessage(r.title, r.text); else if (r.text) toast(r.text); break;
       }
       case "hmact": {   // the hunting mod: tracks, bounties, the lodge (huntmod.js)
