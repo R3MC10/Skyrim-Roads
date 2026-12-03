@@ -10,12 +10,25 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
-    { id: "b477-balance2", build: 477, date: "4 Dec 2026", title: "Balance pass 2: fights that last the right time", items: [
+    { id: "b479-balance2", build: 479, date: "4 Dec 2026", title: "Balance pass 2: fights that last the right time", items: [
       "Tough foes and dungeon masters now get their health from what you really deal each round. Perks that only boost your first blow of a fight (Great Critical Charge, Critical Charge, Marksman, Leap Attack) no longer make every foe tougher for the whole fight.",
       "Two-handed fighters and archers win far more of their hard fights around level 25-30: a level-25 two-hander now beats a Bandit chief about two times in three (it was less than one in ten).",
       "Mages who dual cast no longer melt dungeon masters in three or four rounds: a master now lasts about 9-10 rounds against a level-20 mage, and low-level mages are as strong as before.",
       "Party fights: when several foes are on the field, your teammate's phone now shows the same target as yours for every foe's next move.",
       "Polish: the bards' Hall is now \"w Samotni\" (not \"w Solitude\") in every message.",
+    ] },
+    { id: "b478-qaparty", build: 478, date: "4 Dec 2026", title: "Party play fixes", items: [
+      "Party fights: if someone's phone drops out right after their turn comes up, the fight no longer waits for them forever. After a short while they just guard and the fight goes on (the leader can still tap Skip sooner).",
+      "Party dungeons: if the leader walks out and the rest of you carry on, what you find after that stays with whoever found it. Before, it went into a loot pile that was already shared out and was lost.",
+      "Hunting bounties: handing one in right after taking it no longer leaves the Quest added card on screen.",
+      "Polish: family names that were still in English (Grimolf Secret-Fire, Hallgeir Ash-Hilt and about 40 more) now read in Polish.",
+    ] },
+    { id: "b477-fightread", build: 477, date: "4 Dec 2026", title: "Fights and the map easier to read on phones", items: [
+      "On phones the fight screen's small print is bigger: move names under the buttons, life numbers, names on the party cards, what the foe does next, the turn order, the round and the fight log.",
+      "Move names can take two lines now, and long Polish words break neatly instead of being cut off.",
+      "Small fight buttons are thumb-sized: the Magic and Items filters and stars, the \"+2 more\" button on the foe's card and the close buttons of the log and the turn order.",
+      "World map: the round buttons (zoom, centre, map key, hunt, sneak) are bigger. On the road, when the map is short, they line up in two columns instead of running off the bottom.",
+      "The message history and bug report buttons are bigger too, and messages on the map stop before the map's buttons.",
     ] },
     { id: "b476-qa5", build: 476, date: "4 Dec 2026", title: "Playtest fixes: dungeons, cabins, careers and Polish", items: [
       "Dungeons: once you opened the shortcut gate, a dark layer covered the whole screen and nothing could be tapped. Fixed.",

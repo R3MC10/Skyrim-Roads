@@ -476,7 +476,11 @@ const TB = (() => {
     }
     /* a player's phone dropped out: it never picked up the turn, and it's gone offline (or never answered for a while) */
     dropped(w, now = Date.now()) {
-      if (w.ack) return false;
+      if (w.ack) {   // [qa-party] they picked up the turn, then their phone went away (app closed, no signal): once their card says
+        // offline and nothing came from them for 90 s, they guard instead of the whole party waiting for the leader to tap Skip
+        const on = this.remote && this.remote.online ? this.remote.online(w.pid) : null;
+        return on === false && now - ((w.al && w.al.heardAt) || w.seen || w.t0) >= 90000;
+      }
       if (w.al && w.al.heardAt && now - w.al.heardAt < 90000) return false;   // [fightsync] their phone answered a turn lately: it's the network, not them (the record keeps going out again); the leader can still skip them
       const on = this.remote && this.remote.online ? this.remote.online(w.pid) : null;   // null: we can't tell
       return now - w.t0 >= INIT.CFG.lostAfter * 1000 && on !== true;
