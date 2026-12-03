@@ -10,9 +10,21 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
-    { id: "b484-oldnames", build: 484, date: "4 Dec 2026", title: "No old names left on the first screens", items: [
+    { id: "b486-oldnames", build: 486, date: "4 Dec 2026", title: "No old names left on the first screens", items: [
       "The title screen, the opening story, character creation, help and tips now use the land's new names everywhere, in English and Polish: the old ones are gone from there.",
       "Lines that compared the game to another game are reworded, and phone notifications use the new names too.",
+    ] },
+    { id: "b485-rigfix", build: 485, date: "4 Dec 2026", title: "Your painted hero, put together properly", items: [
+      "The head now sits on the neck and the neck goes into the collar, for every race and every armour. It used to look stuck on top of the collar.",
+      "The sword hand lines up with the forearm. The fist no longer bends at an odd angle off the arm, and the weapon turns with it.",
+      "The shield on your left arm now shows its back (boards, grip and strap), the side you really see from there. Its painted face points at the enemy.",
+      "Knees, elbows and ankles are cleaner: no flat round patches at the joints, and the leg goes into the boot.",
+    ] },
+    { id: "b484-leaderdrop", build: 484, date: "4 Dec 2026", title: "A dropped leader hands over", items: [
+      "Party dungeons: if the party leader's phone drops out (the game closed or no connection for about half a minute), the run no longer ends. The next person in the party leads it, and the party too, and everyone carries on.",
+      "Everyone sees who dropped out and who leads now. Votes that were open, the loot vote and a fight that was going on carry on with the new leader (the foes keep the wounds you gave them).",
+      "When the old leader is back, they're at the dungeon's entrance as a normal member and can rejoin the run. Their share of the loot waits for them.",
+      "If anyone else drops out, the run still ends for everyone, as before.",
     ] },
     { id: "b483-leaderout", build: 483, date: "4 Dec 2026", title: "The leader leads the way out", items: [
       "Party dungeons: when the party leader leaves a dungeon, the whole party now leaves with them. The loot vote runs for everyone as usual (gold split evenly), then you're all outside together.",

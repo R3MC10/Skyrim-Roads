@@ -233,6 +233,20 @@ const TB = (() => {
     try { return AISET.pickTarget(G.loadout(f.s), foes); } catch (e) { return foes; }
   }
   // ------------------------------------------------------------------ one fight, played round by round
+  /* [party3] a party fight picked up by a new leader (the old one dropped out, sharedfight.js handOver): the foes keep the
+     share of their health they had left (the whole foe side together, so a group with one already down stays as hurt) */
+  let carryNext = null;
+  function carry(c) { carryNext = c && c.frac > 0 ? { ...c, at: Date.now() } : null; }
+  function carryIn(sess, c) {
+    const f = sess.f, k = Math.max(0.05, Math.min(1, +c.frac || 1));
+    const fd = sess.field;
+    if (fd && Array.isArray(fd.foes) && fd.foes.length) {
+      for (const x of fd.foes) x.hp = Math.max(1, Math.round((x.max || x.hp || 1) * k));
+      const cur = fd.foes[fd.cur != null ? fd.cur : 0];
+      if (cur) f.ehp = cur.hp;
+    } else f.ehp = Math.max(1, Math.round((sess.ehpMax || f.ehp) * k));
+    sess.carried = { frac: k, from: c.from || null };
+  }
   class Session {
     constructor(f, opts = {}) {
       this.f = f; this.s = f.s; this.opts = opts; this.round = 0; this.order = []; this.idx = 0;
@@ -275,6 +289,7 @@ const TB = (() => {
       if (typeof BOSSFIGHT !== "undefined") BOSSFIGHT.setup(f, this);   // bosses: phases, big attacks you see coming (bossfight.js)
       if (typeof FOEFIELD !== "undefined") FOEFIELD.setup(this);   // [rows] a group stands together in a front and a back row
       if (typeof CMOD !== "undefined") CMOD.setup(this);   // combatmod.js: dodge rolls, foes that may run, injuries
+      if (carryNext) { const c = carryNext; carryNext = null; if (Date.now() - (c.at || 0) < 60000 && (!c.foe || c.foe === f.e.name)) carryIn(this, c); }   // [party3] the old leader's fight, picked up where it was
     }
     /* rough damage a round from you and your allies (a typical turn of weapon swings, or your best damage spell) */
     estimate(f) {
@@ -1655,5 +1670,5 @@ const TB = (() => {
 
   /* sharedfight.js: open a teammate's view of a fight, and redraw it when the leader's phone sends news */
   function redraw(sess, state) { if (ui && ui.sess === sess && open) render(state || sess.advance()); }
-  return { fingerprint, liveHp, T, sceneLines, stats, dprOf, cost, preview, aiPick, targetOrder, Session, simulate, call, enabled, init, remoteFor, watchTurns, safeSave, zoneOf, play, redraw, fightState, voice, FOE_KEYS, BUFF_KEYS, costTxt, costHTML, base, close: () => { if (open) close(); }, abort, get open() { return open; }, get session() { return open && ui ? ui.sess : null; }, ATK_SP, AP, GUARD_AP, GUARD_MAX, apOf, guardFor, MAX_ACTS, MAX_POTS, REPEAT, HIT_CAP, FOE_HP, PARTY_HP, TURN_SECONDS, syncInPlace, _origRun: origRun };
+  return { carry, get carrying() { return carryNext; }, fingerprint, liveHp, T, sceneLines, stats, dprOf, cost, preview, aiPick, targetOrder, Session, simulate, call, enabled, init, remoteFor, watchTurns, safeSave, zoneOf, play, redraw, fightState, voice, FOE_KEYS, BUFF_KEYS, costTxt, costHTML, base, close: () => { if (open) close(); }, abort, get open() { return open; }, get session() { return open && ui ? ui.sess : null; }, ATK_SP, AP, GUARD_AP, GUARD_MAX, apOf, guardFor, MAX_ACTS, MAX_POTS, REPEAT, HIT_CAP, FOE_HP, PARTY_HP, TURN_SECONDS, syncInPlace, _origRun: origRun };
 })();

@@ -127,7 +127,7 @@ const NAMES = ["Alfa", "Beta", "Ceta", "Delta", "Echo", "Foxa", "Gala", "Hela"];
     ok(res.items.h1.length === 1 && res.items.h0.length === 1, `${N}: the wanted item goes to who wanted it, the other to the leader`);
   }
 
-  // ---------------------------------------------------------------- the leader's phone drops: the run ends for everyone after the grace period (dundropout rule)
+  // ---------------------------------------------------------------- [party3] the leader's phone drops: after the grace period the lead passes, the run goes on
   {
     reset();
     const heroes = ["Alfa", "Beta", "Ceta"].map((nm, i) => hero("d" + i, nm));
@@ -137,10 +137,11 @@ const NAMES = ["Alfa", "Beta", "Ceta", "Delta", "Echo", "Foxa", "Gala", "Hela"];
     await tick(3);
     ps[0].gone = true;
     run(10, ps.slice(1));
-    ok(heroes[1].dungeon && heroes[2].dungeon, "a dropped leader doesn't pull everyone out at once");
+    ok(heroes[1].dungeon && heroes[2].dungeon && world.runs[id].leader === "d0", "a dropped leader doesn't change anything at once");
     run(DD.GRACE_MS / 1000 + 5, ps.slice(1)); await tick(2);
-    ok(!heroes[1].dungeon && !heroes[2].dungeon && world.runs[id].ended && !world.runs[id].ended.out, "after the grace period the run ends as a drop-out (not 'led out')");
-    ok(ps[1].notices.some((x) => x.n.kind === "left" && /Alfa left the game/.test(x.html)), "the drop-out notice names the leader");
+    const r = world.runs[id];
+    ok(heroes[1].dungeon && heroes[2].dungeon && !r.ended && r.leader === "d1" && r.handed?.from?.id === "d0", "after the grace period the lead passes to Beta and the run goes on (not 'led out', not ended)");
+    ok(ps[2].notices.some((x) => x.n.kind === "handed" && /Alfa dropped out — Beta leads the party now/.test(x.html)), "the notice names who dropped and who leads now");
   }
 
   console.log(fails ? `FAILED ${fails}` : "leaderleave: all ok");
