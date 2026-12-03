@@ -13,6 +13,7 @@ const PATCHNOTES = (() => {
     { id: "b450-screenfix", build: 450, date: "3 Dec 2026", title: "Small screen fixes", items: [
       "In long windows the Close button that stays at the bottom is now solid, so the list scrolling under it no longer shows through it.",
       "Fixed: World news could say \"Rumours heard: [object Object]\", and hearing a rumour could make big reward moments (your first horse, a new follower) play again. Rumours and rewards now keep their own notes in your save.",
+      "Fixed: in your first fights the \"Tap Attack\" tip could sit on top of the timing ring and catch your tap. Tips now step aside while the ring is up.",
     ] },
     { id: "b449-blackmap", build: 449, date: "3 Dec 2026", title: "The map is back", items: [
       "Fixed: the World tab could open with an empty black map, no hero picture, name or gold at the top, and no road view on a trip. One small error somewhere in the game was enough to stop all of it. Now the map, the top bar and the road view always show, and the error goes into the bug report log instead."] },

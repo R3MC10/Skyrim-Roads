@@ -9,7 +9,8 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
   const PN = {
     "b450-screenfix": ["Drobne poprawki ekranów",
       "W długich oknach przycisk Zamknij, który zostaje na dole, jest teraz pełny, więc lista przewijana pod nim już przez niego nie prześwituje.",
-      "Naprawione: Wieści ze świata mogły pokazywać „Usłyszane plotki: [object Object]”, a usłyszana plotka mogła sprawić, że duże chwile nagród (pierwszy koń, nowy towarzysz) pokazywały się jeszcze raz. Plotki i nagrody mają teraz w zapisie gry osobne notatki."],
+      "Naprawione: Wieści ze świata mogły pokazywać „Usłyszane plotki: [object Object]”, a usłyszana plotka mogła sprawić, że duże chwile nagród (pierwszy koń, nowy towarzysz) pokazywały się jeszcze raz. Plotki i nagrody mają teraz w zapisie gry osobne notatki.",
+      "Naprawione: w pierwszych walkach podpowiedź „Dotknij Atak” mogła leżeć na kółku wyczucia czasu i przechwytywać dotknięcie. Teraz podpowiedzi znikają, kiedy kółko jest na ekranie."],
     "b449-blackmap": ["Mapa wróciła",
       "Naprawione: zakładka Świat mogła się otworzyć z pustą czarną mapą, bez obrazka bohatera, imienia i złota na górze i bez widoku drogi w podróży. Wystarczył jeden drobny błąd gdzieś w grze, żeby to wszystko stanęło. Teraz mapa, górny pasek i widok drogi zawsze się pokazują, a błąd trafia do dziennika zgłoszeń błędów."],
     "b447-spellsmod": ["Dużo większa księga zaklęć: kombinacje, obrzędy i badania nad zaklęciami",
