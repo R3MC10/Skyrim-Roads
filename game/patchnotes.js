@@ -19,6 +19,9 @@ const PATCHNOTES = (() => {
       "On the road in a party, the leader decides what to do in a road tale (the others' taps show what they'd pick). Dungeon choices are still voted.",
       "Act IV, The Old Rites: the quest no longer tells you to go back to Vaalheim; lighting the third hearth finishes it, as it always did.",
       "On a PC, the Close button at the bottom of long windows (realm runs, hunts) no longer lets the buttons underneath show through.",
+      "Changing dungeons: the twist label (Pitch dark, Flooded …) no longer turns into an invisible layer over the whole screen, and a dark dungeon without a torch no longer says you lit one.",
+      "Bard shows no longer end with a hidden error, and no card pops up over the rhythm game or other mini-games. A card also waits until you stop tapping for a moment.",
+      "Small phones: tapping a place in the Area tab brings it into view, and long place names no longer break in the middle of a word. In Polish, your house chest is called a chest again.",
     ] },
     { id: "b469-qatext4", build: 469, date: "4 Dec 2026", title: "Polish read-through of the new mods", items: [
       "Town districts, road tales, changing dungeons, careers and homes were read line by line in Polish: smoother wording, right word endings and no stray English.",
