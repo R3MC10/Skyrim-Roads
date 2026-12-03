@@ -10,12 +10,22 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
-    { id: "b459-homesmod", build: 459, date: "4 Dec 2026", title: "Homes mod: build and make your home your own", items: [
+    { id: "b460-homesmod", build: 460, date: "4 Dec 2026", title: "Homes mod: build and make your home your own", items: [
       "Build a cabin in the wilds: walk out to open land away from towns, claim it, then build it step by step (Foundation, Walls, Roof). Chop wood and haul stone right there; buy Iron Ingots and Leather in town. Building uses the materials up. It's a pin on your map, and the next step shows in your Journal.",
       "Rooms with a real use for your town house and your cabin: a Bedroom (heals all injuries, longer and stronger Well Rested), Kitchen (pantry, breakfast, a hearth to cook at), Smithy, Alchemy lab and Enchanting room (work at home, potions and enchantments 10% stronger), Library (a book shelf, a small skill bonus), Trophy room (2 more trophies on your wall), Armoury (two mannequins for full armour sets), Garden, Stable (your horse heals at home, free grooming), Cellar and Guest room (a follower lives there). Homesteads get a Bedroom and a Stable too.",
       "Decorate: three spots in every room for rugs, banners, lamps, shelves, tapestries and more. Your home's Comfort goes from Bare to Homely, Cosy and Snug, and a cosier home makes Well Rested a bit stronger and longer.",
       "Hire a steward for your town house or cabin: they bring in the garden and small rents while you're away. Share your cabin or homestead with your party: friends there can sleep over and chip in materials or gold, and everyone's help is listed.",
       "Four new perks: Joiner (Smithing), Homemaker (Speechcraft), Landlord (Mercantile) and Barn Raiser (Athletics).",
+    ] },
+    { id: "b459-qolmod", build: 459, date: "4 Dec 2026", title: "A clearer map, and pouches for more room", items: [
+      "New Map key button on the map (under the zoom buttons): every marker with its word, main roads and paths, and Show toggles for Quests, Shops, Gathering and Dungeons. Turn off what you don't need right now and the rest is easier to read.",
+      "Show the way: tap a pin, a place or the quest in the Map key and pick Show the way. The road you'd take lights up in gold from where you stand, with how long it takes. It follows you as you walk and goes away when you get there.",
+      "Pins can have a short note now (bears nearby, come back at level 10...). Add or change it from the pin's panel. When you share a pin with your party, the note goes along.",
+      "Cities and towns you've heard of but haven't been to show on the map as a faint ring with a ?, so you know where they are before you go.",
+      "Main roads are a firmer ink line and paths a row of dots, so you can tell them apart at a glance.",
+      "Pouches and bandoliers: carry one and you wear it, nothing to equip. Belt pouches give +15, +30 or +50 carry weight, bandoliers +20 or +40, and your best one of each counts. General stores and smiths sell the plain ones; make any of them at a forge from leather and strips.",
+      "Put a pouch or bandolier in your follower's backpack and the backpack holds that much more, so errands sell more of your loot.",
+      "New Smithing perk Strapwright: what you and your follower wear holds half again as much.",
     ] },
     { id: "b458-qatext3", build: 458, date: "3 Dec 2026", title: "The new story, read line by line in Polish", items: [
       "Places in the new story's Polish text that still went by their old names (inns, forts, caves, tunnels, bridges and more) now use our own names everywhere, in the right form.",

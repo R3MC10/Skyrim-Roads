@@ -7,12 +7,21 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
-    "b459-homesmod": ["Mod domów: zbuduj i urządź dom po swojemu",
+    "b460-homesmod": ["Mod domów: zbuduj i urządź dom po swojemu",
       "Zbuduj chatę w dziczy: wyjdź na otwarty teren z dala od miast, zajmij go i buduj krok po kroku (fundament, ściany, dach). Drewno rąbiesz, a kamienie nosisz na miejscu; sztabki żelaza i skóry kupisz w mieście. Budowa zużywa materiały. Chata to pinezka na mapie, a następny etap widać w Dzienniku.",
       "Pokoje, które naprawdę się przydają, w domu w mieście i w chacie: Sypialnia (leczy wszystkie rany, dłuższe i mocniejsze Wypoczęcie), Kuchnia (spiżarnia, śniadanie, palenisko do gotowania), Kuźnia, Pracownia alchemiczna i Komnata zaklinania (praca w domu, mikstury i zaklęcia o 10% silniejsze), Biblioteka (półka na księgi, mały bonus do umiejętności), Sala trofeów (2 trofea więcej na ścianie), Zbrojownia (dwa manekiny na pełne komplety zbroi), Ogród, Stajnia (koń leczy się w domu, darmowe oporządzanie), Piwnica i Pokój gościnny (może tam zamieszkać towarzysz). Zagrody też dostają Sypialnię i Stajnię.",
       "Urządzaj wnętrza: w każdym pokoju trzy miejsca na dywaniki, chorągwie, lampy, półki, gobeliny i więcej. Wygoda domu rośnie od Goło przez Swojsko i Przytulnie do Jak u siebie, a przytulniejszy dom daje trochę mocniejsze i dłuższe Wypoczęcie.",
       "Zatrudnij rządcę w domu w mieście albo w chacie: pod twoją nieobecność zbiera plony z ogrodu i drobne czynsze. Udostępnij chatę albo zagrodę drużynie: przyjaciele na miejscu mogą u ciebie przenocować i dorzucić materiały albo złoto, a pomoc każdego jest zapisana.",
       "Cztery nowe atuty: Cieśla domowy (Kowalstwo), Gospodarz (Mowa), Właściciel czynszowy (Handel) i Budowniczy stodół (Atletyka)."],
+    "b459-qolmod": ["Czytelniejsza mapa i sakiewki na więcej miejsca",
+      "Nowy przycisk Legenda na mapie (pod przyciskami przybliżania): każdy znacznik z opisem, główne drogi i ścieżki oraz przełączniki Pokaż: Zadania, Sklepy, Zbieranie i Lochy. Wyłącz to, czego teraz nie potrzebujesz, a reszta będzie czytelniejsza.",
+      "Pokaż drogę: stuknij pinezkę, miejsce albo zadanie w Legendzie i wybierz Pokaż drogę. Droga, którą byś poszedł, świeci na złoto od miejsca, w którym stoisz, z czasem podróży. Idzie za tobą, kiedy wędrujesz, i znika, gdy dotrzesz.",
+      "Pinezki mogą mieć krótką notatkę (niedźwiedzie w pobliżu, wróć na 10. poziomie...). Dodasz ją albo zmienisz w panelu pinezki. Kiedy udostępniasz pinezkę drużynie, notatka idzie razem z nią.",
+      "Miasta i miasteczka, o których słyszałeś, ale w których jeszcze nie byłeś, widać na mapie jako blade kółko ze znakiem ?, więc wiesz, gdzie są, zanim tam pójdziesz.",
+      "Główne drogi to wyraźniejsza linia tuszu, a ścieżki to rząd kropek, więc od razu widać różnicę.",
+      "Sakiewki i bandoliery: wystarczy mieć je w plecaku, a nosisz je, nic nie trzeba zakładać. Sakiewki u pasa dają +15, +30 albo +50 udźwigu, bandoliery +20 albo +40, a liczy się najlepsza rzecz każdego rodzaju. Sklepy wielobranżowe i kowale sprzedają te proste; każdą zrobisz w kuźni ze skóry i rzemieni.",
+      "Włóż sakiewkę albo bandolier do plecaka towarzysza, a plecak pomieści tyle więcej, więc sprawunki sprzedadzą więcej twoich łupów.",
+      "Nowa zdolność kowalstwa Rymarz: to, co nosisz ty i twój towarzysz, mieści o połowę więcej."],
     "b458-qatext3": ["Nowa opowieść przeczytana po polsku linijka po linijce",
       "Miejsca, które w polskim tekście nowej opowieści wciąż nosiły stare nazwy (karczmy, forty, jaskinie, tunele, mosty i inne), mają teraz wszędzie nasze nazwy, w dobrej formie.",
       "Kwestie mówione do kogoś innego nie zmieniają się już na żeńskie, gdy grasz kobietą, a zdania typu „żebyś…” zwracają się do bohaterki jak należy.",
