@@ -5,7 +5,7 @@ var I18N_AFFL = (() => {
   const TPL = {
     // ---- names, stages, panel
     "Afflictions": "Przypadłości", "Lycanthropy": "Likantropia", "Vampirism": "Wampiryzm", "Draugr Curse": "Klątwa draugrów",
-    "Daedric Mark": "Znamię daedry", "Dwemer Resonance": "Rezonans Dwemerów",
+    "Daedric Mark": "Znamię daedr", "Dwemer Resonance": "Rezonans Dwemerów",
     "Faint": "Słaba", "Deep-rooted": "Zakorzeniona", "Consuming": "Pożerająca",
     "Stage {st} of 3 · {label}": "Etap {st} z 3 · {label}", "Hunger {st} of 4": "Głód {st} z 4", "Next stage: {a} of {b}.": "Następny etap: {a} z {b}.",
     "Dark gifts you carry. Each has an upside and a downside, and grows with what you do.": "Mroczne dary, które nosisz. Każdy ma dobrą i złą stronę i rośnie razem z tym, co robisz.",
@@ -50,13 +50,13 @@ var I18N_AFFL = (() => {
     "Starving, shops bar their doors.": "Gdy głodujesz, sklepy zamykają przed tobą drzwi.",
     // ---- catching, growing, curing
     "A cold that isn't the barrow's settles in your chest and doesn't leave. You carry the Draugr Curse now (see Character).": "W piersi osiada chłód, który nie jest chłodem kurhanu, i nie chce odejść. Nosisz teraz klątwę draugrów (zobacz: Postać).",
-    "The altar burns cold under your palm. When you pull it away, a black sigil is left on your skin. You carry a Daedric Mark now (see Character).": "Ołtarz pali zimnem pod dłonią. Gdy ją odrywasz, na skórze zostaje czarny znak. Nosisz teraz znamię daedry (zobacz: Postać).",
+    "The altar burns cold under your palm. When you pull it away, a black sigil is left on your skin. You carry a Daedric Mark now (see Character).": "Ołtarz pali zimnem pod dłonią. Gdy ją odrywasz, na skórze zostaje czarny znak. Nosisz teraz znamię daedr (zobacz: Postać).",
     "Your teeth start to hum along with the old machines, and the hum doesn't stop when you leave. You carry the Dwemer Resonance now (see Character).": "Zęby zaczynają ci brzęczeć razem ze starymi maszynami i brzęczenie nie mija, gdy wychodzisz. Nosisz teraz rezonans Dwemerów (zobacz: Postać).",
     "Your {name} grows: stage {st} ({label}).": "Twoja przypadłość rośnie ({name}): etap {st} ({label}).",
     "The priest's prayer to Arkay is long and the incense is thick. The cold drains out of your bones. The Draugr Curse is gone.": "Modlitwa kapłana do Arkaya jest długa, a kadzidło gęste. Chłód wycieka ci z kości. Klątwa draugrów zniknęła.",
-    "The third daedra falls and the sigil on your skin flakes away like ash. The Daedric Mark is gone.": "Trzecia daedra pada, a znak na skórze sypie się jak popiół. Znamię daedry zniknęło.",
+    "The third daedra falls and the sigil on your skin flakes away like ash. The Daedric Mark is gone.": "Pada trzeci z daedr, a znak na skórze sypie się jak popiół. Znamię daedr zniknęło.",
     "The salts fizz and taste of lightning. The hum in your skull winds down and stops. The Dwemer Resonance is gone.": "Sole musują i smakują jak piorun. Brzęczenie w czaszce zwalnia i cichnie. Rezonans Dwemerów zniknął.",
-    "You don't carry the Draugr Curse.": "Nie nosisz klątwy draugrów.", "You don't carry a Daedric Mark.": "Nie nosisz znamienia daedry.", "You don't carry the Dwemer Resonance.": "Nie nosisz rezonansu Dwemerów.",
+    "You don't carry the Draugr Curse.": "Nie nosisz klątwy draugrów.", "You don't carry a Daedric Mark.": "Nie nosisz znamienia daedr.", "You don't carry the Dwemer Resonance.": "Nie nosisz rezonansu Dwemerów.",
     "Find a temple first: Whiterun, Riften, Solitude, Markarth, Windhelm or Falkreath.": "Najpierw znajdź świątynię: Biała Grań, Pęknina, Samotnia, Markart, Wichrowy Tron albo Falkret.",
     "The priest asks for {n} gold for the rites.": "Kapłan chce {n} złota za obrzęd.",
     "You've already sworn the vow.": "Ślub już złożyłeś.",
@@ -120,7 +120,7 @@ var I18N_AFFL = (() => {
     "Keep away from my lamp, it flickers when you pass.": "Trzymaj się z dala od mojej lampy, mruga, gdy przechodzisz.",
     "You've got a hungry look about you.": "Wyglądasz na głodnego.",
     "Wolves were howling all night. Funny, they stopped when you arrived.": "Wilki wyły całą noc. Zabawne, przestały, gdy przyszedłeś.",
-    "Daedric favour": "Łaska daedry", "Ill omen": "Zły omen", "At the temple": "W świątyni",
+    "Daedric favour": "Łaska daedr", "Ill omen": "Zły omen", "At the temple": "W świątyni",
   };
   const words = {
     // ---- perks
@@ -129,7 +129,7 @@ var I18N_AFFL = (() => {
     "Old prayers and salt lines keep the worst at bay: every affliction's downsides are 40% weaker.": "Stare modlitwy i linie z soli trzymają najgorsze z daleka: złe strony każdej przypadłości są o 40% słabsze.",
     // ---- patch note
     "Afflictions": "Przypadłości",
-    "Dark gifts with an upside and a downside: catch the Draugr Curse in the deepest barrows, take a Daedric Mark at a black shrine by the road, or pick up the Dwemer Resonance in Dwemer ruins.": "Mroczne dary z dobrą i złą stroną: złap klątwę draugrów w najgłębszych kurhanach, przyjmij znamię daedry przy czarnej kapliczce przy drodze albo złap rezonans Dwemerów w ruinach Dwemerów.",
+    "Dark gifts with an upside and a downside: catch the Draugr Curse in the deepest barrows, take a Daedric Mark at a black shrine by the road, or pick up the Dwemer Resonance in Dwemer ruins.": "Mroczne dary z dobrą i złą stroną: złap klątwę draugrów w najgłębszych kurhanach, przyjmij znamię daedr przy czarnej kapliczce przy drodze albo złap rezonans Dwemerów w ruinach Dwemerów.",
     "Each grows in three stages with what you do, and works in every fight: frost hurts a Draugr-cursed hero less but potions heal them less, the marked hit daedra harder but bad luck follows them, the Dwemer hum boosts shock but drains your magicka outside the ruins.": "Każdy rośnie w trzech etapach razem z tym, co robisz, i działa w każdej walce: mróz mniej rani przeklętego przez draugrów, ale mikstury słabiej go leczą, naznaczony mocniej bije daedry, ale chodzi za nim pech, a brzęczenie Dwemerów wzmacnia porażenie, ale poza ruinami wysysa magię.",
     "Lycanthropy and Vampirism show up in the same place on the Character screen, with their stage.": "Likantropia i wampiryzm pokazują się w tym samym miejscu na ekranie postaci, razem z etapem.",
     "Cures: a priest at a temple, the Vow of Cleansing (slay three daedra), or two Void Salts.": "Lekarstwa: kapłan w świątyni, Ślub Oczyszczenia (zabij trzy daedry) albo dwie sole pustki.",

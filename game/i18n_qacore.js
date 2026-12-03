@@ -242,7 +242,7 @@ const I18N_QACORE = (() => {
       [/^The prisoner rubs his wrists\. "I owe you my life\." He gives you (\d+) gold(?: and an? (.+?))?\.$/, (m) => `Więzień rozciera nadgarstki. „Zawdzięczam ci życie.” Daje ci ${gld(m[1], m[2])}.`],
       [/^"Stendarr's thanks\." They give you (\d+) gold(?: and an? (.+?))?\.$/, (m) => `„Dzięki Stendarra.” Dają ci ${gld(m[1], m[2])}.`],
       [/^The Skaal clasps your arm\. "The All-Maker sent you\." She gives you (\d+) gold(?: and an? (.+?))?\.$/, (m) => `Skaalka ściska ci ramię. „Przysłał cię Stwórca Wszystkiego.” Daje ci ${gld(m[1], m[2])}.`],
-      [/^The wizard bows, sweating\. "Take this\. And tell no one at the College\." You get an? (.+)\.$/, (m) => `Czarodziej kłania się, spocony. „Weź to. I nikomu w Kolegium ani słowa.” Dostajesz: ${T1(m[1])}.`],
+      [/^The wizard bows, sweating\. "Take this\. And tell no one at the College\." You get an? (.+)\.$/, (m) => `Czarodziej kłania się, spocony. „Weź to. I nikomu w Akademii ani słowa.” Dostajesz: ${T1(m[1])}.`],
       [/^(On the body: a note\. "The Brotherhood has accepted a contract on your life\." Someone hates you\.) You take an? (.+)\.$/, (m) => `${T1(m[1])} Bierzesz: ${T1(m[2])}.`],
       [/^You seize the binding and snap it\. The atronach gutters out\. The wizard, mortified, hands you an? (.+)\.$/, (m) => `Chwytasz więź i ją zrywasz. Atronach gaśnie. Zawstydzony czarodziej wręcza ci: ${m[1] === "small purse" ? "małą sakiewkę" : T1(m[1])}.`],
       [/^Three thugs step out\. "(?:You've made the wrong people angry\.|Someone in (.+?) wants a word\. With our fists\.)" Word of your crimes travels\.$/,

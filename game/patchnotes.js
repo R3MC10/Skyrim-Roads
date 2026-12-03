@@ -10,7 +10,7 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
-    { id: "b454-huntmod", build: 454, date: "4 Dec 2026", title: "Hunting: tracks, skinning, pelts and trophies", items: [
+    { id: "b455-huntmod", build: 455, date: "4 Dec 2026", title: "Hunting: tracks, skinning, pelts and trophies", items: [
       "Tracks: out in the wilds, fresh tracks turn up near you and show on your map as prints. The Area tab says what made them and where they lead: tap Follow and walk the trail to the animal. Deer and other game can be stalked and shot, wolves, bears and sabre cats fight. No tracks yet? Tap Look.",
       "Now and then the tracks are pale: a white wolf or a white stag, mostly in the cold north. Their white pelt is worth a lot.",
       "Skinning gives more now, and it depends on the animal: pelts and hides, meat, bones, fat, sinew, antlers and horns, sometimes a head for your wall. A clean heart shot and a practised hand give prime pelts (worth much more); a messy kill can tear them. You get better with every animal you skin.",
@@ -18,6 +18,12 @@ const PATCHNOTES = (() => {
       "At the forge (Furs & bone): fur hood, coat, mittens and boots, the warmest clothes you can wear, plus fur cloaks, bone arrows and bone meal. Prime pelts tan into twice the leather.",
       "At the cooking pot: Hunter's Pemmican, Goat Crackling and a warming Bone Broth.",
       "New perks: Field Dresser (Archery), Trail Reader (Sneak), Furrier (Mercantile) and Taxidermist (Smithing). Wood Elves skin better, Khajiit read tracks better at night, and Nords keep warmer in furs.",
+    ] },
+    { id: "b454-qatext2", build: 454, date: "3 Dec 2026", title: "Polish and phone screens, second pass", items: [
+      "On narrow phones, world news, event strips, the \"Quest added\" card and townsfolk's lines wrap onto a second line instead of being cut off with \"…\". Rows of tabs that ran off the edge of the screen now break onto two rows.",
+      "Nicknames that still gave away where they came from got our own: Polish ones that were translated word for word too.",
+      "The story's word-by-word captions now show our own place names (the first letter named an old town).",
+      "More Polish fixes: the mages' academy has one name everywhere, enchantment names in a perk are in Polish, and a few typos are gone.",
     ] },
     { id: "b453-gearmod", build: 453, date: "4 Dec 2026", title: "Gear of the North: 230 new weapons and armour, 36 new enchantments and the Hall of Finds", items: [
       "24 new families of armour and weapons, one for every hold, the far regions and the big orders: Wheatguard, Copperclad, Saltwake, Barrowborn, Gloamshell, Tuskbone, Hollowbound, Starwrought and more. Over 200 pieces, from the first roads to the very top, every slot.",
