@@ -7,6 +7,12 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b452-qaplay": ["Płynniejsze pierwsze godziny",
+      "Torvar opatruje cię przy bramie: kończysz ucieczkę z pełnym zdrowiem, a nie kulejąc na pierwszą drogę.",
+      "Krev, pierwszy herszt bandytów, znów jest uczciwym pierwszym bossem: bez dodatkowych faz i pomocników w środku walki.",
+      "Nagrody pokazują właściwą liczbę: jeden nowy miecz to jeden, nie dwa.",
+      "Imiona wrogów brzmią dobrze: nikt już nie pisze \"the Krev the Skinner\".",
+      "W ucieczce krok z Dziennikiem nie mówi już \"Śledzone\", zanim sam zaczniesz śledzić zadanie."],
     "b449-blackmap": ["Mapa wróciła",
       "Naprawione: zakładka Świat mogła się otworzyć z pustą czarną mapą, bez obrazka bohatera, imienia i złota na górze i bez widoku drogi w podróży. Wystarczył jeden drobny błąd gdzieś w grze, żeby to wszystko stanęło. Teraz mapa, górny pasek i widok drogi zawsze się pokazują, a błąd trafia do dziennika zgłoszeń błędów."],
     "b447-spellsmod": ["Dużo większa księga zaklęć: kombinacje, obrzędy i badania nad zaklęciami",

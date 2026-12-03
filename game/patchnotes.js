@@ -10,6 +10,13 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
+    { id: "b452-qaplay", build: 452, date: "4 Dec 2026", title: "First hours smoother", items: [
+      "Torvar patches you up at the gate: you leave the escape at full health instead of limping onto the first road.",
+      "Krev, the first bandit chief, is a fair first boss again: no extra phases and helpers turning up mid-fight.",
+      "Rewards show the right amount: one new sword shows as one, not two.",
+      "Named foes read right: \"Beaten by Krev the Skinner\", not \"the Krev the Skinner\".",
+      "In the escape, the Journal step no longer says \"Tracked\" before you've tracked the quest.",
+    ] },
     { id: "b449-blackmap", build: 449, date: "3 Dec 2026", title: "The map is back", items: [
       "Fixed: the World tab could open with an empty black map, no hero picture, name or gold at the top, and no road view on a trip. One small error somewhere in the game was enough to stop all of it. Now the map, the top bar and the road view always show, and the error goes into the bug report log instead."] },
     { id: "b448-roadart", build: 448, date: "3 Dec 2026", title: "World news and road pictures fixed", items: [
