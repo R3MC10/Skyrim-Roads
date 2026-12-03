@@ -10,10 +10,16 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
-    { id: "b482-leaderout", build: 482, date: "4 Dec 2026", title: "The leader leads the way out", items: [
+    { id: "b483-leaderout", build: 483, date: "4 Dec 2026", title: "The leader leads the way out", items: [
       "Party dungeons: when the party leader leaves a dungeon, the whole party now leaves with them. The loot vote runs for everyone as usual (gold split evenly), then you're all outside together.",
       "Everyone sees who led them out, and nobody is left on an old room screen. The leader's Leave button now says Lead the party out.",
       "If someone else leaves, they still go alone and the rest of you carry on with the leader.",
+    ] },
+    { id: "b482-story2", build: 482, date: "4 Dec 2026", title: "The new story: a troll trail, a changing vault and the Collector", items: [
+      "Act II: on the way to the troll cave, Dawnstar's hunters' lodge gives you a contract. Follow the troll trail from the hills (Area tab, Tracking) and find out who else walks it. If you haven't been to a hunters' lodge yet, it opens for you here.",
+      "Act IV: after Rorikstead's bailiffs, the people of the village are held in a dungeon that changes every time you go in. The vault and its keeper are always at the bottom. Free them and they walk home.",
+      "Act V: Morrowane's Collector gets its own scene before the fight, and there's a short moment on the sail home. The ship north now lands right where you need to be, and the long walks say where a carriage helps.",
+      "Your companions have something to say at each of these moments.",
     ] },
     { id: "b481-endgame", build: 481, date: "4 Dec 2026", title: "The end of the story: fixes", items: [
       "If you were already past the refugees' step in Act I or the start of Act VI when the last update came, the story put you one step back (a fight or talk again, rewards twice). You now stay where you were.",

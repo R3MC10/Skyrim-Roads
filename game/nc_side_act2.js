@@ -118,7 +118,7 @@
   } });
   NCQ.add("nc_sq_bounty", {
     name: t("The Bounty Twice Claimed", "Nagroda odebrana dwa razy"), giver: t("A bounty poster, Riften", "List gończy, Pęknina"), rec: [14, 14, 15],
-    hook: { place: "Riften", dlg: "nc_sqb_hook", need: { flag: "nc_act2:9" }, lead: t("Someone has scrawled \"MINE — H.\" across a 600-gold bounty poster by Riften's gate.", "Ktoś nabazgrał „MOJE — H.” na liście gończym za 600 sztuk złota przy bramie Pękniny.") },
+    hook: { place: "Riften", dlg: "nc_sqb_hook", need: { flag: "nc_act2:11" }, lead: t("Someone has scrawled \"MINE — H.\" across a 600-gold bounty poster by Riften's gate.", "Ktoś nabazgrał „MOJE — H.” na liście gończym za 600 sztuk złota przy bramie Pękniny.") },
     stages: [
       { title: t("Red Ulla", "Czerwona Ulla"), text: t("Find Red Ulla at Broken Helm Hollow before \"H.\" does.", "Znajdź Czerwoną Ullę w Jarze Pękniętego Hełmu przed „H.”."),
         obj: { talk: "Broken Helm Hollow", label: t("Find Red Ulla", "Znajdź Czerwoną Ullę"), dlg: "nc_sqb_1", done: "nc_sqb_met" }, reward: { gold: 40 } },
