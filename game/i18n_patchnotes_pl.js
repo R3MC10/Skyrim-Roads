@@ -7,12 +7,18 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
-    "b477-endgame": ["Koniec opowieści: poprawki",
+    "b478-endgame": ["Koniec opowieści: poprawki",
       "Jeśli przy poprzedniej aktualizacji byłeś już za krokiem z uchodźcami w akcie I albo za początkiem aktu VI, opowieść cofała cię o jeden krok (walka albo rozmowa jeszcze raz, nagrody podwójnie). Teraz zostajesz tam, gdzie byłeś.",
       "Po polsku: karta kroku zadania nie wtrąca już angielskiego w opis następnego kroku, a zdanie o tym, że opowieść wyostrza twoje umiejętności, jest po polsku.",
       "Po opowieści: wyprawy do królestw, polowania na smoki i sezonowe łowy mówią, co zdobyłeś, w twoim języku, a awatary królestw, pradawne smoki i ich trofea mają polskie nazwy.",
       "Poziomy legendy: premię do wyboru widać teraz także w Dzienniku, tam gdzie odsyła epilog (w Wieściach ze świata też została).",
       "Awatar Ciszy, Która Pożera był na najwyższym stopniu dużo trudniejszy niż awatary innych królestw. Teraz jest na ich poziomie."],
+    "b477-fightread": ["Walki i mapa czytelniejsze na telefonach",
+      "Na telefonach drobny druk na ekranie walki jest większy: nazwy ruchów pod przyciskami, liczby życia, imiona na kartach drużyny, następny ruch wroga, kolejność tur, runda i dziennik walki.",
+      "Nazwy ruchów mogą zajmować dwie linijki, a długie polskie słowa dzielą się porządnie zamiast się urywać.",
+      "Małe przyciski w walce są na kciuk: filtry i gwiazdki w Magii i Przedmiotach, przycisk „+2 więcej” na karcie wroga i przyciski zamykania dziennika i kolejności tur.",
+      "Mapa świata: okrągłe przyciski (przybliżanie, środek, legenda, polowanie, skradanie) są większe. W drodze, gdy mapa jest niska, stają w dwóch kolumnach, zamiast uciekać poza dół.",
+      "Przyciski historii wiadomości i zgłaszania błędów też są większe, a wiadomości na mapie kończą się przed jej przyciskami."],
     "b476-qa5": ["Poprawki z rozgrywki: lochy, chaty, kariery i polski",
       "Lochy: po otwarciu kraty na skrót cały ekran przykrywała ciemna warstwa i nic nie dało się stuknąć. Naprawione.",
       "Lochy: powrót skrótem nie mówi już, że miejsce się zmieniło (to ta sama mapa, którą zostawiłeś).",
