@@ -2433,7 +2433,11 @@
     if (!r.fight && !r.msgs) return toast(r.text);
     if (r.fight && r.msgs?.length) SOUND.fx("quest", 2);
     if (r.fight) return showFightResult({ ...r, text: [r.text, ...(r.msgs || [])].join(" "), loot: [], gold: 0 });
-    showMessage("Quest", [r.text, ...(r.msgs || [])].join(" "));
+    // [qa] a talk step's text is just its title ("The Jarl's Ear"): end it like a sentence, or the Polish sentence
+    // matching misses the whole line ("Jarl's Ear  Before the Storm: …" stayed English)
+    let lead = r.text;
+    if (lead && !/[.!?…”"]\s*$/.test(lead)) { try { if (typeof I18N !== "undefined" && I18N.lang() === "pl") lead = I18N.tr(lead.trim()) || lead; } catch (e) { /* English */ } lead = lead.trim() + "."; }
+    showMessage("Quest", [lead, ...(r.msgs || [])].join(" "));
   }
 
   // ------------------------------------------------------------ the Jarl's bounty board
