@@ -7,6 +7,13 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b484-parity": ["PC i telefon: niczego nie brakuje",
+      "PC: ciepło, jedzenie, picie i sen widać teraz u góry mapy. Kliknij je, żeby zobaczyć szczegóły, zjeść, napić się albo rozbić obóz.",
+      "PC: przycisk ★ Ulubione na dolnym pasku albo klawisz F otwiera koło ulubionych (na telefonie jest na górnym pasku).",
+      "PC: piosenka barda, polowanie, łowienie ryb i inne minigry zachowują swoje klawisze. J albo K w trakcie piosenki nie otwierają już Dziennika ani umiejętności, a W A S D nie przesuwa mapy za polowaniem.",
+      "PC: miejsce do kopania z mapy skarbów i inne rzeczy o miejscu, w którym stoisz, widać teraz w panelu Okolica.",
+      "Aplikacja na PC: aktualizacje gry zachowują teraz obrazy i muzykę w pełnej jakości zamiast mniejszych, telefonowych.",
+    ],
     "b483-leaderout": ["Przywódca prowadzi do wyjścia",
       "Lochy drużyny: gdy przywódca drużyny opuszcza loch, cała drużyna wychodzi teraz razem z nim. Głosowanie o łupy odbywa się dla wszystkich jak zwykle (złoto po równo), a potem wszyscy jesteście razem na zewnątrz.",
       "Każdy widzi, kto go wyprowadził, i nikt nie zostaje na starym ekranie komnaty. Przycisk Wyjdź u przywódcy mówi teraz Wyprowadź drużynę.",

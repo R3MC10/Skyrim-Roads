@@ -10,6 +10,13 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
+    { id: "b484-parity", build: 484, date: "4 Dec 2026", title: "PC and phone: nothing missing on either", items: [
+      "PC: your warmth, food, drink and rest now show at the top of the map. Click them for the details, eating, drinking and camping.",
+      "PC: a ★ Favourites button on the bottom bar, or press F, opens your favourites wheel (phones have it in the top bar).",
+      "PC: the bard's song game, hunting, fishing and the other mini-games keep their keys. Pressing J or K mid-song no longer opens the Journal or your skills, and W A S D no longer pans the map behind a hunt.",
+      "PC: a treasure map's dig site and other things about the spot you stand on now show in the Area panel.",
+      "PC app: game updates now keep the full-size pictures and music instead of the smaller phone ones.",
+    ] },
     { id: "b483-leaderout", build: 483, date: "4 Dec 2026", title: "The leader leads the way out", items: [
       "Party dungeons: when the party leader leaves a dungeon, the whole party now leaves with them. The loot vote runs for everyone as usual (gold split evenly), then you're all outside together.",
       "Everyone sees who led them out, and nobody is left on an old room screen. The leader's Leave button now says Lead the party out.",
