@@ -29,6 +29,11 @@ async def hero(pg, url):
     await pg.evaluate("""()=>{const S=window.__dbg.save(); if (typeof INTRO!=='undefined' && INTRO.skip) try{INTRO.skip(S)}catch(e){}
       if (S.intro) S.intro.done=true; document.querySelectorAll('#intro,.intro,#modal,.toast,.pbanner,#banner,#ixreveal').forEach(e=>e.remove());}""")
 
+async def tap_scene(pg):
+    """a quick tap on the scene, sent from the page: on a very busy machine a mouse click's down and up can land more than
+    0.6 s apart, which the scene reads as hold-to-skip"""
+    await pg.evaluate("(() => { const s = document.querySelector('#scene'); if (!s) return; s.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })); s.dispatchEvent(new PointerEvent('pointerup', { bubbles: true })); s.click(); })()")
+
 async def shot_kind(pg, want=None, ms=8000):
     """the shot on screen; with want: wait (up to ms) until that shot is up, a busy machine draws slowly"""
     k = ""
@@ -55,16 +60,16 @@ async def run(b, tag, vp, lang, errs):
     sk = await pg.evaluate("(()=>{const r=document.querySelector('#scene .sc-skip').getBoundingClientRect();return [r.width,r.height]})()")
     ok(sk[1] >= 44, f"[{tag}{lang}] Skip is thumb-sized {sk}")
     await pg.screenshot(path=f"{SHOTS}scene_still_{tag}{lang}.png")
-    await pg.mouse.click(vp["width"] // 2, vp["height"] // 2); await pg.wait_for_timeout(2200)
+    await tap_scene(pg); await pg.wait_for_timeout(2200)
     ok(await shot_kind(pg, "rig") == "rig", f"[{tag}{lang}] tap → rig puppet shot")
     lit = await pg.evaluate("""(()=>{const c=document.querySelector('#scene .sc-rig'); if(!c||!c.width) return 0;
       const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data; let n=0; for(let i=3;i<d.length;i+=16) if(d[i]>0) n++; return n;})()""")
     ok(lit > 50, f"[{tag}{lang}] puppets drawn on the rig layer ({lit} px)")
     await pg.screenshot(path=f"{SHOTS}scene_rig_{tag}{lang}.png")
-    await pg.mouse.click(vp["width"] // 2, vp["height"] // 2); await pg.wait_for_timeout(1500)
+    await tap_scene(pg); await pg.wait_for_timeout(1500)
     ok(await shot_kind(pg, "talk") == "talk", f"[{tag}{lang}] tap → talk close-up")
     await pg.screenshot(path=f"{SHOTS}scene_talk_{tag}{lang}.png")
-    await pg.mouse.click(vp["width"] // 2, vp["height"] // 2); await pg.wait_for_timeout(600)
+    await tap_scene(pg); await pg.wait_for_timeout(600)
     ok(await shot_kind(pg, "map") == "map", f"[{tag}{lang}] tap → map cinematic")
     t1 = await pg.evaluate("document.querySelector('#scene .sc-world').style.transform")
     await pg.wait_for_timeout(2600)
@@ -75,7 +80,7 @@ async def run(b, tag, vp, lang, errs):
     fx = await pg.evaluate("""(()=>{const c=document.querySelector('#scene .sc-fx'); const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data; let n=0; for(let i=3;i<d.length;i+=64) if(d[i]>20) n++; return n;})()""")
     ok(fx > 20, f"[{tag}{lang}] patches spread on the map ({fx})")
     await pg.screenshot(path=f"{SHOTS}scene_map_{tag}{lang}.png")
-    await pg.mouse.click(vp["width"] // 2, vp["height"] // 2); await pg.wait_for_timeout(1600)
+    await tap_scene(pg); await pg.wait_for_timeout(1600)
     ok(await shot_kind(pg, "card") == "card", f"[{tag}{lang}] tap → title card")
     await pg.screenshot(path=f"{SHOTS}scene_card_{tag}{lang}.png")
     await pg.click("#scene .sc-skip"); await pg.wait_for_timeout(800)
