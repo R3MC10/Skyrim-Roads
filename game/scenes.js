@@ -100,7 +100,7 @@ const SCENES = (() => {
   /* an effect's progress 0..1 at t (ms) */
   const fxK = (f, t, shotDur) => { const t0 = f.t0 ?? f.at0 ?? 0, t1 = f.t1 ?? f.to ?? shotDur; return t1 <= t0 ? (t >= t0 ? 1 : 0) : ease((t - t0) / (t1 - t0)); };
   function fxAt(f, t, shotDur = 4000) {
-    const k = fxK(f, t, shotDur), r = f.r || [0, 0.1];
+    const k = fxK(f, t, shotDur), r = Array.isArray(f.r) ? f.r : typeof f.r === "number" ? [f.r, f.r] : [0, 0.1];   // [qa3] a single number is a fixed size (it gave NaN and a page error)
     switch (f.type) {
       case "tint": { const a = f.a || [0, 0.35]; return { k, alpha: lerp(a[0], a[1], k) }; }
       case "patches": case "glow": case "reveal": return { k, r: lerp(r[0], r[1], k) };
@@ -364,15 +364,15 @@ const SCENES = (() => {
         if (f.label) { g.font = `${Math.round(18 * k / Math.max(1, c.z) * 1.6)}px Georgia`; g.textAlign = "center"; g.fillStyle = "#1a130d"; g.fillText(pick(f.label, lang()), px, py - pr * 2.2); }
       }
     }
-    if (tint) { tint.style.background = tc; tint.style.opacity = String(ta); }
+    if (tint) { tint.style.background = /^\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*$/.test(tc) ? `rgb(${tc})` : tc; tint.style.opacity = String(ta); }
   }
   function blob(g, x, y, r, col, a) {
-    if (r <= 0.5) return;
+    if (!(r > 0.5) || !isFinite(x) || !isFinite(y)) return;
     const gr = g.createRadialGradient(x, y, 0, x, y, r);
     gr.addColorStop(0, hexA(col, a)); gr.addColorStop(0.7, hexA(col, a * 0.75)); gr.addColorStop(1, hexA(col, 0));
     g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
   }
-  function hexA(c, a) { const m = /^#?([0-9a-f]{6})$/i.exec(c || ""); if (!m) return `rgba(0,0,0,${a})`; const n = parseInt(m[1], 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; }
+  function hexA(c, a) { const rgb = /^\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})\s*$/.exec(c || ""); if (rgb) return `rgba(${rgb[1]},${rgb[2]},${rgb[3]},${a})`; const m = /^#?([0-9a-f]{6})$/i.exec(c || ""); if (!m) return `rgba(0,0,0,${a})`; const n = parseInt(m[1], 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; }
 
   function finish(me, skipped) {
     if (me.over) return; me.over = true; clear(me);

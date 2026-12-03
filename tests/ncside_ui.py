@@ -31,11 +31,15 @@ async def main():
             el = await pg.query_selector("#ncside")
             if el:
                 txt = await el.inner_text()
-                ok(("chce zamienić słowo" in txt) if lang == "pl" else ("wants a word" in txt), f"[{tag}] chip text in the right language: {txt!r}")
+                ok(("Chce pogadać" in txt) if lang == "pl" else ("wants a word" in txt), f"[{tag}] chip text in the right language: {txt!r}")
                 await pg.evaluate("document.querySelectorAll('#modal,.toast,.pbanner').forEach(e=>e.remove())"); await pg.wait_for_timeout(300)   # the chip hides under windows (nc-screens)
                 bb = await el.bounding_box(); ok(bb and bb["height"] >= 40, f"[{tag}] chip is thumb-sized")
                 await pg.screenshot(path=f"{SHOTS}ncside_chip_{tag}.png")
                 await pg.evaluate("document.querySelectorAll('#modal,.toast,.pbanner').forEach(e=>e.remove()); document.getElementById('ncside').click()"); await pg.wait_for_timeout(500)
+                if await pg.query_selector("#ncsidepick"):   # several people here want a word: pick Enmon's quest from the list
+                    ok(await pg.evaluate("document.querySelectorAll('#ncsidepick [data-ncsp]').length") >= 3, f"[{tag}] several talks here: the pick list shows them")
+                    await pg.screenshot(path=f"{SHOTS}ncside_pick_{tag}.png")
+                    await pg.evaluate("(document.querySelector(\"#ncsidepick [data-ncsp='sq:reach:silver_hunger']\") || document.querySelector('#ncsidepick [data-ncsp]')).click()"); await pg.wait_for_timeout(500)
             ok(await pg.query_selector("#dlg2") is not None, f"[{tag}] the quest talk opens")
             opts = await pg.evaluate("[...document.querySelectorAll('#dlg2 .dlg2-o')].map(b=>b.innerText)")
             ok(len(opts) >= 1, f"[{tag}] topics shown: {opts}")

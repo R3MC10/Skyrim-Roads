@@ -38,8 +38,12 @@ const ARTFALL = (() => {
     "nc6-ashfold": ["biome-ashlands"], "nc6-dragons": ["raid-dragon"], "nc3-first-sight": ["biome-cave"], "nc4-rorikstead": ["biome-tundra"],
     // the hunters' lodge (huntmod.js): the hunters on the road, then the hunting clearing
     "hm-lodge": ["road-hunters", "mg-hunting-bg"],
+    // the homes mod (homesmod.js): the cabin's clearing (a farm painting), a room in a home (the house painting, the longhouse)
+    "hmo-cabin": ["dio-place-farm", "road-camp"], "hmo-room": ["shop-home", "longhouse-plate-wide"],
     // gear mod: the Hall of Finds (museum.js)
     "museum-hall": ["room-treasure-barrow", "shop-hall"],
+    // the jobs mod (jobsmod.js): the bard on the road and the inn, the merchants' fair
+    "jm-bard": ["road-bard", "shop-inn"], "jm-trade": ["wev-fest-merchants", "shop-market"],
     "nc-mural": ["room-puzzle-barrow"], "nc3-falmer-mural": ["biome-falmercave"], "nc4-priest-mural": ["room-elite-barrow"],
   };
   /* key patterns (gates per prince: gate-<p>, gate-<p>-outpost/-fortress, gate room backdrops) */

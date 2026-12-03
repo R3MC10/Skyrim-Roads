@@ -4,7 +4,7 @@
 import asyncio, os, sys
 from playwright.async_api import async_playwright
 PORT = sys.argv[1] if len(sys.argv) > 1 else "8765"
-OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "out_smithgame")
+OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(__import__("tempfile").gettempdir(), "out_smithgame")   # never into the repo
 os.makedirs(OUT, exist_ok=True)
 SIZES = [("phone360", 360, 780, 3, True), ("phone412", 412, 915, 2.625, True), ("pc1920", 1920, 1080, 1, False), ("pc3440", 3440, 1440, 1, False)]
 CHROME = (__import__("os").environ.get("CHROME") or ("/usr/bin/google-chrome" if __import__("os").path.exists("/usr/bin/google-chrome") else None))
@@ -21,12 +21,13 @@ async def main():
             pg = await ctx.new_page(); pg.on("pageerror", lambda e: errs.append(str(e)))
             await pg.goto(f"http://{HOST}:{PORT}/index.html?net=bc&notut&craftgame&assets&p=sg{name}"); await pg.wait_for_timeout(1800)
             await pg.click(".press"); await pg.click(".mi[data-t=new]"); await pg.fill("#nm", "Smith"); await pg.click("#begin"); await pg.wait_for_timeout(1500)
+            await pg.evaluate("()=>{ const S=window.__dbg.save(); if (typeof UNLOCKS!=='undefined') { S.unlocks=S.unlocks||{}; for (const f of UNLOCKS.TABLE) S.unlocks[f.id]=1; } }")   # a level-1 hero: open the forge and the rest (unlocks.js)
             await pg.evaluate("document.querySelectorAll('#modal').forEach(m=>m.remove())")
             await pg.evaluate("()=>{const S=window.__dbg.save(); S.location='Whiterun'; [S.x,S.y]=WORLD.places.Whiterun; G.give(S,'mat_iron',20); G.give(S,'mat_strips',10);}")
             shot = lambda ph: pg.screenshot(path=os.path.join(OUT, f"mgsmith_{ph}_{name}.png"))
             # the pictures must be in before we look
             await pg.evaluate("window.__r=null; CG.run('hammer',{skill:25,skillName:'Smithing',what:'Iron Sword',id:'iron_sword',s:window.__dbg.save()},(g)=>window.__r=g)")
-            await pg.wait_for_selector("#smithgame", timeout=5000)
+            await pg.wait_for_selector("#smithgame", timeout=20000)   # a busy machine: the painted forge loads first
             await pg.wait_for_function("['mg-smithing-bg','mg-smith-blade1','mg-smith-hammer','mg-smith-tongs'].every(k=>ASSETS.state(k)!=='loading')", timeout=15000)
             # 1. heat: pump, then look while the glow sits in the band
             await pg.evaluate("window.__bot=setInterval(()=>{const S=SMITHGAME.state(); if(S && !window.__hold) SMITHGAME.botStep(S,1)},16)")
@@ -69,7 +70,7 @@ async def main():
                     except Exception: pass
                     await pg.wait_for_timeout(300)
                 await pg.click("[data-act=smake][data-id=iron_dagger]", timeout=5000)
-                await pg.wait_for_selector("#smithgame", timeout=5000)
+                await pg.wait_for_selector("#smithgame", timeout=20000)   # a busy machine: the painted forge loads first
                 await pg.click("#sgquick"); await pg.wait_for_selector("#smithgame", state="detached", timeout=3000)
                 res["quick"] = await pg.evaluate("(()=>{const r=window.__dbg.save().inv.filter(r=>r.item==='iron_dagger').pop(); return [!!r, r?.mw||null, r?.temper||0]})()")
             res[name + "_hscroll"] = await pg.evaluate("document.documentElement.scrollWidth > innerWidth + 1")

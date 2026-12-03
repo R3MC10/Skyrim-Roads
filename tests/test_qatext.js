@@ -128,5 +128,38 @@ for (const en of ["Someone you know steps out of the crowd, smiling a beat too l
 const a2 = fs.readFileSync(W + "nc_act2.js", "utf8");
 ok(a2.includes("Akt II: Głodne władztwa") && !/Głodne twierdze/.test(a2), "act II: Głodne władztwa");
 ok(!/Twierdze są głodne/.test(fs.readFileSync(W + "nc_act1.js", "utf8")), "act I ending: władztwa, not twierdze");
+
+// ---- round 4 (3 Dec 2026): the new mods read in Polish (districts, road tales, dungeons, careers, homes) + side/faction lines
+const src4 = (f) => fs.readFileSync(W + f, "utf8");
+// the mods' own Polish goes through I18N.fin, so a woman hero is spoken to as a woman
+for (const f of ["towndistricts.js", "dyndun.js", "roadtales.js", "jobsmod.js", "homesmod.js"]) ok(/const FIN = /.test(src4(f)) && /PL\(\) \? FIN\(/.test(src4(f)), f + ": Polish lines go through I18N.fin");
+I.setSex("f");
+ok(I.fin("„Nigdy go nie {g:widziałem|widziałam}”. Czujesz się {g:silniejszy|silniejsza}.") === "„Nigdy go nie widziałam”. Czujesz się silniejsza.", "{g:} picks the woman's form");
+ok(I.tr("Tired") === "Zmęczona" && I.tr("Ready to roll") === "Gotowa do przewrotu", "survival and dodge states for a woman hero: " + I.tr("Tired") + " / " + I.tr("Ready to roll"));
+I.setSex("m");
+ok(I.tr("Tired") === "Zmęczony" && I.tr("Ready to roll") === "Gotowy do przewrotu", "survival and dodge states for a man hero");
+const rt = src4("roadtales_data.js");
+for (const bad of ["„Nigdy go nie widziałem”", "„Już się zaciągnąłem gdzie indziej”", "Czujesz się silniejszy", "Odwabi go", "z szronu", "Wytargować uczciwą", "Myślisz życzenie", "z różańcem"]) ok(!rt.includes(bad), "road tales: " + bad);
+// districts: titles in front of names are Polish, the NPC isn't always a man, the alleys aren't the Pale
+const td = src4("towndistricts.js");
+ok(/"Sister Ylva": "Siostra Ylva"/.test(td) && /"Gravekeeper Orm": "Grabarz Orm"/.test(td) && !/esc\(d\.npc\.name\)/.test(td), "districts: Polish titles in people's names");
+ok(!/poszedł do domu|siostry tarczy|Domokrążczyni/.test(td), "districts: wording");
+ok(R.rn("Światła na masztach i plusk wody o pale.", "pl") === "Światła na masztach i plusk wody o pale.", "Polish 'pale' (stakes) is not the Frostfells");
+ok(R.rn("w Pale", "pl") !== "w Pale", "the old name Pale is still renamed");
+// one name for the bards' school: the Hall of Voices (jobs mod) = the old Bards College
+ok(ce.WORLDNAMES.rn("The Bards College", "en") === "The Hall of Voices" && R.rn("Wstąp do Kolegium Bardów.", "pl") === "Wstąp do Sali Głosów.", "Bards College → Hall of Voices");
+// job tasks: no wrong plural after a number, titles with a colon
+const jd = src4("jobsmod_data.js");
+ok(!/\{n\} (skrzyń|zwierząt|trofeów)|Mistrz skald(?!\p{L})|Tytuł [A-ZŁ]|Spółdzielnia/u.test(jd + src4("i18n_jobsmod.js")), "jobs: plurals and titles");
+// three perks that had no Polish
+ok(I.tr("Ember Warmth") === "Ciepło Żaru" && I.tr("Hired Hand") === "Najemna ręka", "perk names in Polish");
+ok(c.PERKDESC_PL && /^Twoje moce Żaru/.test(c.PERKDESC_PL["Your Ember powers heal and burn 15/30% more."] || ""), "perk description in Polish");
+// the Smiler is the Uśmiechacz everywhere (the main story's word), and holds are władztwa
+let sm = "";
+for (const f of fs.readdirSync(W).filter((f) => /^nc_.*\.js$/.test(f))) { const t = src4(f); const h = t.match(/Uśmiechnięt(?:ego|ych|ym)(?! Kanclerz)(?=[\s.,!?”"])|\bholdzie\b/); if (h) sm += f + ": " + h[0] + " "; }
+ok(!sm, "Smiler / hold wording: " + sm);
+// test_polishsweep's two: a " · " piece inside a pattern, an icon in front of a dictionary line
+ok(I.tr("Attack: 8 · familiar 14") === "Atak: 8 · chowaniec 14", "' · ' pieces inside '{plot}: {what}'");
+ok(I.tr(" Something by the road") === " Coś przy drodze", "icon in front kept");
 console.log(fails ? `FAILED ${fails} of ${n}` : `qatext ok (${n} checks)`);
 process.exit(fails ? 1 : 0);

@@ -54,7 +54,10 @@ const CMOD = (() => {
   }
   const costSp = (f) => R(DG.sp * (1 - Math.min(0.5, psum(f && f.s, "cmdodgecost", f))));
   const formOn = (f) => !!(f && f.pw && (f.pw.beast || f.pw.lord));
+  /* [pacing] the dodge roll is taught after your first fights; injuries come in with the first big hit (pacing.js) */
+  const paced = (s, id, disc) => !s || typeof FEATLOCK === "undefined" || !FEATLOCK.gate || FEATLOCK.gate(s, id, disc ? { discover: true } : undefined);
   function can(f) {
+    if (f && !paced(f.s, "cm_dodge")) return false;
     if (off || !f || !(f.ehp > 0) || formOn(f) || (f.mount && f.mount.up) || (typeof REACT !== "undefined" && REACT.off)) return false;
     return !(f.cmDodge > 0) && (f.sp || 0) >= costSp(f);
   }
@@ -276,6 +279,7 @@ const CMOD = (() => {
     if (!crit && !low) return out;
     const ch = Math.min(0.5, (crit ? 0.3 : 0) + (low ? 0.35 : 0)) * (1 - Math.min(0.9, psum(s, "cminjres", f))) * (typeof DIFF !== "undefined" && DIFF.tactics(f) === "basic" ? 0.5 : 1);
     if (Math.random() >= ch) return out;
+    if (!paced(s, "cm_injury", true)) return out;
     const id = kindFor(t);
     if (!give(s, id)) return out;
     f.cmInjGot = id;
@@ -294,6 +298,7 @@ const CMOD = (() => {
     if (!crit && !low) return;
     const ch = Math.min(0.5, (crit ? 0.3 : 0) + (low ? 0.35 : 0)) * (1 - Math.min(0.9, psum(s, "cminjres", f)));
     if (Math.random() >= ch) return;
+    if (!paced(s, "cm_injury", true)) return;
     const id = kindFor(t); if (give(s, id)) { f.cmInjGot = id; try { sess.ev.push({ who: "me", kind: "tick", text: fmt("Injured: {0}! ({1} Until it's treated.)", T(KINDS[id].name), T(KINDS[id].what)), round: sess.round }); } catch (x) { /* the save has it */ } }
   }
   /* tbfight.js act, after your move: potions and healing spells treat injuries */
@@ -386,7 +391,7 @@ const CMOD = (() => {
     REACT.cost = (f, a) => (a === MOVE ? { sp: costSp(f) } : R0.cost(f, a));
     REACT.can = (f, a) => (a === MOVE ? can(f) : R0.can(f, a));
     REACT.why = (f, a) => (a === MOVE ? why(f) : R0.why(f, a));
-    REACT.moves = (f) => { const m = R0.moves(f); if (!off && !REACT.off && f && !formOn(f) && !(f.mount && f.mount.up)) m.push([MOVE, "Dodge roll"]); return m; };
+    REACT.moves = (f) => { const m = R0.moves(f); if (!off && !REACT.off && f && !formOn(f) && !(f.mount && f.mount.up) && paced(f.s, "cm_dodge")) m.push([MOVE, "Dodge roll"]); return m; };
     REACT.act = (sess, a) => (a === MOVE ? act(sess) : R0.act(sess, a));
     REACT.tip = (f, a) => (a === MOVE ? fmt("Get ready to roll: until your next turn, the next blow at you has a {0}% chance to miss you completely. Heavy armour makes it harder, Acrobatics and light or no armour easier. Best before a big blow you can see coming.", R(chance(f) * 100)) : R0.tip(f, a));
     REACT.worth = (f, a) => (a === MOVE ? can(f) && (bigComing(f) || hurt(f)) : R0.worth ? R0.worth(f, a) : R0.can(f, a));

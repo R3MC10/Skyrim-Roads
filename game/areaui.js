@@ -14,6 +14,7 @@ const AREAUI = (() => {
   /* [group id, label, section ids in the order they show] — the most used places first in each group */
   const GROUPS = [
     ["inn", "Inn", ["inn", "cook", "hire"]],
+    ["districts", "Districts", []],   // the town's quarters (towndistricts.js: d_<town>_<kind>), filled by group()
     ["market", "Market", ["general", "blacksmith", "wizard", "market", "stables", "fence"]],
     ["services", "Services & trainers", ["train", "forge", "alchemy", "enchanter", "temple", "craft", "carriage", "docks"]],
     ["work", "Work & jobs", ["jobs", "notice", "hunts", "heist", "caravans", "mine", "streets"]],
@@ -38,11 +39,12 @@ const AREAUI = (() => {
   function group(sections) {
     const list = [...new Set(sections)], out = GROUPS.map(([g, label, ids]) => [g, label, ids.filter((id) => list.includes(id))]);
     const known = new Set(GROUPS.flatMap(([, , ids]) => ids));
-    const rest = list.filter((id) => !known.has(id));
+    const dg = out.find(([g]) => g === "districts"); if (dg) dg[2].push(...list.filter((id) => /^d_/.test(id) && !known.has(id)));   // world mod: districts
+    const rest = list.filter((id) => !known.has(id) && !/^d_/.test(id));
     out[out.length - 1][2].push(...rest);
     return out.filter(([, , ids]) => ids.length);
   }
-  const groupOf = (id) => GROUP_OF[id] || "events";
+  const groupOf = (id) => GROUP_OF[id] || (/^d_/.test(id) ? "districts" : "events");
   /* the other places in the same group (for the row under a place's header) */
   function siblings(sections, id) { const g = group(sections).find(([, , ids]) => ids.includes(id)); return g ? g[2] : [id]; }
   /* a tile's name without the emoji some screen names start with */
@@ -64,8 +66,8 @@ const AREAUI = (() => {
     const r = safe(() => {
       const open = o.open !== false;
       switch (id) {
-        case "general": case "blacksmith": case "wizard": case "fence": return { text: open ? (G.shopsOpen() ? "Open" : "Night prices") : "Closed till 06:00", dim: !open, closed: !open };
-        case "inn": return { text: `Room ${TOWNS.roomPrice(S)} gold` };
+        case "general": case "blacksmith": case "wizard": case "fence": return { text: open ? (G.shopsOpen() ? (typeof TDIST !== "undefined" ? TDIST.openText(id) : "") || "Open" : "Night prices") : (typeof TDIST !== "undefined" ? TDIST.openText(id) : "") || "Closed till 06:00", dim: !open, closed: !open };
+        case "inn": { const n = typeof TDIST !== "undefined" ? TDIST.openText("inn") : ""; return { text: n || `Room ${TOWNS.roomPrice(S)} gold` }; }   // inns never close (world mod)
         case "hire": return S.follower ? { text: "You have a follower" } : null;
         case "train": { const n = 5 - TOWNS.trainedThisLevel(S); return { text: n > 0 ? `${n} lesson${n > 1 ? "s" : ""} left` : "None left this level", dim: n <= 0 }; }
         case "jobs": { const mine = (S.jobs || []), ready = mine.filter((j) => j.type === "gather" && TOWNS.countItem(S, j.item) >= j.n).length;
@@ -78,7 +80,7 @@ const AREAUI = (() => {
         case "docks": return typeof NCRLIFE !== "undefined" ? NCRLIFE.dockStatus(l) : null;   // [nc-regpol] Stair / Lift / Ship
         case "temple": return typeof PERKRESET !== "undefined" ? PERKRESET.status(S) : null;   // perkreset.js
         case "museum": return typeof MUSEUM !== "undefined" ? MUSEUM.status(S) : null;   // museum.js
-        default: return null;
+        default: return typeof TDIST !== "undefined" && TDIST.isSection(id) ? TDIST.status(S, l, id) : null;   // a district (towndistricts.js)
       }
     }, null);
     return r || { text: TAG[id] || "" };

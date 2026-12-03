@@ -246,9 +246,11 @@ const HUNTMOD = (() => {
     return h.trail;
   }
   const trail = (s, t = now()) => { const h = st(s); return h.trail && h.trail.until > t ? h.trail : null; };
+  /* [pacing] tracks open after your first hunt or a visit to the hunters' lodge (pacing.js, PACING.md) */
+  const tracksOn = (s) => typeof FEATLOCK === "undefined" || !FEATLOCK.gate || FEATLOCK.gate(s, "hm_tracks");
   /* ui tick: tracks turn up when you've been out in the wilds a while. -> a line to show, or "" */
   function tick(s, t = now()) {
-    if (!s || !canTrack(s)) return "";
+    if (!s || !canTrack(s) || !tracksOn(s)) return "";
     const h = st(s);
     if (h.trail && (h.trail.until <= t || G.pxDist([s.x, s.y], [h.trail.x, h.trail.y]) > 80)) h.trail = null;   // gone cold, or you walked off
     expire(s, t);
@@ -369,6 +371,7 @@ const HUNTMOD = (() => {
     if (b.kind !== "cull") { const got = takeN(s, b.item, b.n); const pr = primeOf(b.item); if (got < b.n && pr) takeN(s, pr, b.n - got); }
     s.gold = (s.gold || 0) + b.reward;
     h.bnt = h.bnt.filter((x) => x !== b); h.done[key] = today();
+    if (typeof JOBSMOD !== "undefined") JOBSMOD.onBounty(s);   // the jobs mod: lodge renown (jobsmod.js)
     try { if (typeof G !== "undefined" && G.useSkill) G.useSkill(s, "Archery", 10); } catch { /* fine */ }
     return { text: `${W("Bounty done:", "Zlecenie wykonane:")} ${bTitle(b)}. +${b.reward} ${W("gold", "złota")}.`, gold: b.reward };
   }
@@ -476,7 +479,7 @@ const HUNTMOD = (() => {
   const glyph = { hoof: "", paw: "", bigpaw: "", hop: "", drag: "" };
   /* the Area tab out in the wilds: fresh tracks with Follow, or "Look for tracks" */
   function wildHTML(s, esc = esc0) {
-    if (!s || s.dungeon || inTown(s) || (s.trip && s.trip.status)) return "";
+    if (!s || s.dungeon || inTown(s) || (s.trip && s.trip.status) || !tracksOn(s)) return "";
     const tr = trail(s), h = st(s);
     let body;
     if (tr) {
@@ -507,7 +510,9 @@ const HUNTMOD = (() => {
   }
   /* the town section: bounty board, pelt buyer, trophy wall */
   function townHTML(s, esc = esc0) {
-    const h = st(s), l = s.location, mine = h.bnt, offer = offers(s, l).filter((o) => !mine.some((b) => b.key === o.key));
+    const h = st(s), l = s.location;
+    h.lv = 1;   // [pacing] you've been to a hunters' lodge
+    const mine = h.bnt, offer = offers(s, l).filter((o) => !mine.some((b) => b.key === o.key));
     const url = (typeof ARTFALL !== "undefined" && ARTFALL.url("hm-lodge")) || "road-hunters.webp";   // the hunters on the road (real painting); ARTFALL picks it once loaded
     const pelts = sellable(s, SELL_PELT), parts = sellable(s, SELL_PART);
     const sum = (m) => Object.entries(m).reduce((a, [id, q]) => a + q * lodgePrice(s, id), 0), cnt = (m) => Object.values(m).reduce((a, q) => a + q, 0);
@@ -519,7 +524,7 @@ const HUNTMOD = (() => {
       <h3> ${esc(W("Sell to the hunters", "Sprzedaj myśliwym"))}</h3>
       <div class="item"><div class="t">${esc(W("Pelts and hides", "Futra i skóry"))}<span>${cnt(pelts)} · ${sum(pelts)} ${esc(W("gold", "złota"))}</span></div><button class="btn sm" data-act="hmact" data-id="sellp" ${cnt(pelts) ? "" : "disabled"}>${esc(W("Sell all", "Sprzedaj"))}</button></div>
       <div class="item"><div class="t">${esc(W("Bones, fat and sinew", "Kości, tłuszcz i ścięgna"))}<span>${cnt(parts)} · ${sum(parts)} ${esc(W("gold", "złota"))}</span></div><button class="btn sm" data-act="hmact" data-id="sellb" ${cnt(parts) ? "" : "disabled"}>${esc(W("Sell all", "Sprzedaj"))}</button></div>
-      ${wallHTML(s, esc)}
+      ${wallHTML(s, esc)}${typeof JOBSMOD !== "undefined" ? JOBSMOD.hunterHTML(s, esc) : ""}
       <p class="sub">${esc(W("Your skinning", "Twoje skórowanie"))}: <b>${skinScore(s)}</b>${RACE_LINE[s.race] ? ` · ${esc(W(...RACE_LINE[s.race]))}` : ""}</p>`;
     return { note, body };
   }

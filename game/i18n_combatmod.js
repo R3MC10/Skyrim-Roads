@@ -7,12 +7,12 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
   const add = (o) => { for (const [k, v] of Object.entries(o)) if (!(k in W)) W[k] = v; };
   add({
     // the dodge roll
-    "Dodge roll": "Przewrót", "Already ready to roll": "Już gotowy do przewrotu", "Not on horseback": "Nie w siodle", "Not enough stamina": "Za mało Wytrzymałości",
+    "Dodge roll": "Przewrót", "Already ready to roll": "Już {g:gotowy|gotowa} do przewrotu", "Not on horseback": "Nie w siodle", "Not enough stamina": "Za mało Wytrzymałości",
     "You get light on your feet: {0}% to roll clear of the next blow at you": "Stajesz lekko na palcach: {0}% szans, że odturlasz się od następnego ciosu w ciebie",
     "Get ready to roll: until your next turn, the next blow at you has a {0}% chance to miss you completely. Heavy armour makes it harder, Acrobatics and light or no armour easier. Best before a big blow you can see coming.":
       "Szykujesz się do przewrotu: do twojej następnej tury następny cios w ciebie ma {0}% szans całkiem cię ominąć. Ciężka zbroja to utrudnia, Akrobatyka i lekka zbroja albo jej brak ułatwiają. Najlepsze przed wielkim ciosem, który widać z daleka.",
-    "Ready to roll: {0}% to dodge the next blow at you.": "Gotowy do przewrotu: {0}% szans na unik przed następnym ciosem w ciebie.",
-    "Ready to roll": "Gotowy do przewrotu", Injured: "Ranny",
+    "Ready to roll: {0}% to dodge the next blow at you.": "{g:Gotowy|Gotowa} do przewrotu: {0}% szans na unik przed następnym ciosem w ciebie.",
+    "Ready to roll": "{g:Gotowy|Gotowa} do przewrotu", Injured: "Ranny",
     "dodge roll": "przewrót", "quick reflexes: dodge roll": "refleks: przewrót", "counter roll: riposte ready": "kontrprzewrót: riposta gotowa",
     "too slow to roll clear": "za wolno, żeby się odturlać", "the dodge roll comes too late": "przewrót był za późno",
     // smarter foes: moves, intents, why they pick a target
@@ -52,7 +52,7 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
   // fight-log sentences (FIGHTLOG_PL): the new foe moves and the dodge lines; specific rules go first
   if (typeof FIGHTLOG_PL !== "undefined") {
     const L = FIGHTLOG_PL, N = (x) => L.N(x);
-    const res = (x) => { const m = x.match(/^(.+?) hits (\d+)(.*)$/); if (m) { const tl = L.tail(m[3]); return tl == null ? null : `${N(m[1])} zadaje ${m[2]}${tl}`; } return L.body(x); };
+    const res = (x) => { const m = x.match(/^(.+?) hits (\d+)(.*)$/); if (m) { const tl = L.tail(m[3]); return tl == null ? null : `${N(m[1])} zadaje ${m[2]}${tl}`; } return L.rt ? L.rt(x) : L.body(x); };   // [qa3] "misses", "hits 14", "attacks, but you dodge" after "darts in from the side:"
     L.S.unshift(
       [/^(.+?) attacks, but you dodge(.*)$/, (m) => `${N(m[1])} atakuje, ale robisz unik`, 2],
       [/^(.+?) swings at (.+?), but (.+?) rolls clear(.*)$/, (m) => `${N(m[1])} zamachuje się na: ${N(m[2])}, ale ${N(m[3])} odturla się`, 4],

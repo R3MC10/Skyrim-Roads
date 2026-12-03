@@ -195,7 +195,7 @@ const DUNGEONS = (() => {
   function goldFound(s, g) { if (typeof DEEPDELVE !== "undefined") g = Math.round(g * DEEPDELVE.goldMult(s)); s.gold += g; s.dungeon.gold += g; return g; }
 
   function buildRoom(s, type) {
-    const d = s.dungeon, T = THEMES[d.theme];
+    const d = s.dungeon, T = (typeof DYNDUN !== "undefined" && DYNDUN.themeFor(d)) || THEMES[d.theme];   // a changing dungeon's crowd and twist traps (dyndun.js)
     // road foes (bandits, wolves, spiders...) get an indoor line instead of their road text (dunlines.js)
     const inside = (key, e) => (typeof DUNLINES !== "undefined" && DUNLINES.line(key, d.theme)) || e.text;
     if (type === "fight") { const key = weighted(T.foes), e = foe(s, key, d.tier); return { type, enemy: e, text: inside(key, e) }; }

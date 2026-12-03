@@ -173,7 +173,7 @@
       { title: t("The Vault", "Skarbiec"), text: t("Shut down the gold scheme in Hob's Fall Cave.", "Zlikwiduj złoty interes w Jaskini Hoba."), clear: "Hob's Fall Cave" },
       { title: t("Cold Coins", "Zimne monety"), text: t("Return to Enthir.", "Wróć do Enthira."),
         talk: "end", at: "Winterhold", nodes: {
-          a: { say: t("With the vault broken, Enthir's coins go cold. He looks sick, then relieved. \"I owe you. At COST. Never say I said that.\"", "Gdy skarbiec padł, monety Enthira stygną. Wygląda na chorego, a potem na ulżonego. „Mam u ciebie dług. Po KOSZTACH. Nigdy nie mów, że to powiedziałem”."),
+          a: { say: t("With the vault broken, Enthir's coins go cold. He looks sick, then relieved. \"I owe you. At COST. Never say I said that.\"", "Gdy skarbiec padł, monety Enthira stygną. Wygląda na chorego, a potem widać, że mu ulżyło. „Mam u ciebie dług. Po KOSZTACH. Nigdy nie mów, że to powiedziałem”."),
             opts: [{ text: t("At cost. I'll remember.", "Po kosztach. Zapamiętam."), fin: "fight" }] },
         } },
     ],

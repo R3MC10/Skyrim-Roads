@@ -46,6 +46,7 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     [/^Bond with (.+)$/, (m) => `Więź z: ${m[1]}`],
     [/^You already have a pet with you \((.+)\)\.$/, (m) => `Masz już ze sobą zwierzaka (${m[1]}).`],
     [/^(.+) is already with you\.$/, (m) => `${m[1]} już jest z tobą.`],
+    [/^(.+) wants (\d+) gold\.$/, (m) => `${m[1]} chce ${m[2]} sztuk złota.`],   // [qa3] a greyed Hire button says why when tapped
     [/^(.+) trots off\.$/, (m) => `${m[1]} odbiega truchtem.`],
     [/^(.+) is a pet\. Pets don't wear gear\.$/, (m) => `${m[1]} to zwierzak. Zwierzaki nie noszą ekwipunku.`],
     [/^(.+) gets back up after the fight, a bit wobbly\.$/, (m) => `${m[1]} wstaje po walce, trochę chwiejnie.`],

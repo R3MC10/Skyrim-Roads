@@ -180,7 +180,7 @@ const LOCSCREEN = (() => {
     const indoor = INDOOR.test(pics.find((p) => !/^place-/.test(p)) || "") && !/^place-/.test(pics[0]);
     if (sheetOpen && !(o.sheets || {})[sheetOpen]) sheetOpen = "";
     const bg = pics.map((p) => (/^data:|\//.test(p) ? `url("${p}")` : `url("${p}.webp")`)).join(",");
-    const GRP = { inn: "Inn", market: "Market", services: "Services & trainers", work: "Work & jobs", home: "Your home", events: "Events & fun", here: "Here" };
+    const GRP = { inn: "Inn", districts: "Districts", market: "Market", services: "Services & trainers", work: "Work & jobs", home: "Your home", events: "Events & fun", here: "Here" };
     let lastG = null;
     const pins = sp.map((x) => {
       const [px, py] = pos[x.id], head = x.group !== lastG ? `<li class="ls-gh" aria-hidden="true">${esc(GRP[x.group] || "")}</li>` : ""; lastG = x.group;
@@ -227,6 +227,7 @@ const LOCSCREEN = (() => {
     }
     r.hidden = false; document.body.classList.add("locs-on");
     fitBottom();
+    if (typeof DAYLIGHT !== "undefined") { try { DAYLIGHT.scene(r); } catch (e) { /* the light never breaks the scene */ } }   // daylight.js: time of day and weather on the painting
     if (focusId != null) { const b = r.querySelector(`.ls-spot[data-id="${CSS.escape(focusId)}"]`); if (b) b.focus({ preventScroll: true }); }
   }
   const isOpen = () => !!(root && !root.hidden && lastHtml);

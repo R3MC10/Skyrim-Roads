@@ -158,11 +158,11 @@ function c_read(k) { return __code.includes('"' + k + '"') || (k === "edgefire" 
 { // spells: elemental styles, focus, preview = cast, leech, echo capped
   const s = mk(); s.perks = { novice_destruction: 1, de_pyro: 2, augmented_flames: 1, de_focus: 3 }; const f = fight(s);
   const fire = { element: "fire", school: "Destruction", amount: 30 }, frost = { element: "frost", school: "Destruction", amount: 30 };
-  ok(Math.abs(P2.spellMult(f, fire) - 1.35) < 1e-9 && Math.abs(P2.spellMult(f, frost) - 0.9) < 1e-9, "Pyromancer: fire +35%, frost −10%");
-  P2.onSpell(f, fire, 10); P2.onSpell(f, fire, 10); ok(Math.abs(P2.spellMult(f, fire) - 1.35 - 0.18) < 1e-9, "Elemental Focus: 2 fire casts in a row → +18%");
-  P2.onSpell(f, frost, 10); ok(Math.abs(P2.spellMult(f, fire) - 1.35) < 1e-9, "…switching element starts over");
+  ok(Math.abs(P2.spellMult(f, fire) - 1.25) < 1e-9 && Math.abs(P2.spellMult(f, frost) - 0.9) < 1e-9, "Pyromancer: fire +25%, frost −10%");
+  P2.onSpell(f, fire, 10); P2.onSpell(f, fire, 10); ok(Math.abs(P2.spellMult(f, fire) - 1.25 - 0.14) < 1e-9, "Elemental Focus: 2 fire casts in a row → +14%");
+  P2.onSpell(f, frost, 10); ok(Math.abs(P2.spellMult(f, fire) - 1.25) < 1e-9, "…switching element starts over");
   ok(P2.spellMult(f, fire, true) === P2.spellMult(f, fire), "the preview reads the same number as the cast");
-  if (typeof TB !== "undefined" && TB.preview) { s.spells = ["firebolt"]; const sp = D.SPELLS.firebolt; if (sp && sp.kind === "damage") { const g = fight(s); const pv = TB.preview(g, "spell:firebolt", null); const base = G.spellDamage(s, sp); ok(pv.raw[1] >= Math.round(base * 1.3), "TB preview shows the Pyromancer bonus (" + base + " → " + pv.raw[1] + ")"); } }
+  if (typeof TB !== "undefined" && TB.preview) { s.spells = ["firebolt"]; const sp = D.SPELLS.firebolt; if (sp && sp.kind === "damage") { const g = fight(s); const pv = TB.preview(g, "spell:firebolt", null); const base = G.spellDamage(s, sp); ok(pv.raw[1] >= Math.round(base * 1.2), "TB preview shows the Pyromancer bonus (" + base + " → " + pv.raw[1] + ")"); } }
   const n = mk(); n.perks = { novice_restoration: 1, re_necro: 2 }; const g = fight(n); g.hp = 10; P2.onSpell(g, frost, 100); ok(Math.abs(g.hp - 28) < 1e-6, "Necromantic Healing: 18% of 100 drained");
   ok(Math.abs(P2.healMult(g) - 0.9) < 1e-9, "…healing 10% weaker");
   const c2 = mk(); c2.perks = { novice_destruction: 1, apprentice_destruction: 1, de_chaos: 2 }; const h = fight(c2, foe(/bandit/i, 30, { boss: true }));
@@ -178,7 +178,7 @@ function c_read(k) { return __code.includes('"' + k + '"') || (k === "edgefire" 
   const s = mk(); s.perks = { novice_destruction: 1, de_pyro: 2 }; s.spells = Object.keys(D.SPELLS);
   const id = Object.keys(D.SPELLS).find((k) => D.SPELLS[k].kind === "damage" && D.SPELLS[k].element === "fire" && D.SPELLS[k].school === "Destruction");
   if (id) { const run = (perks) => avg(300, () => { s.perks = perks; const f = fight(s, foe(/bandit/i, 30)); f.mp = 9999; const e0 = f.ehp; f.cast(id, true); return e0 - f.ehp; });
-    const a = run({}), b = run({ novice_destruction: 1, de_pyro: 2 }); ok(b > a * 1.2, "cast(): Pyromancer really burns harder (" + a.toFixed(1) + " → " + b.toFixed(1) + ")"); }
+    const a = run({}), b = run({ novice_destruction: 1, de_pyro: 2 }); ok(b > a * 1.12, "cast(): Pyromancer really burns harder (" + a.toFixed(1) + " → " + b.toFixed(1) + ")"); }
   const t = wear(mk(), ["steel_sword"]); t.perks = { armsman: 1, oh_parry: 3 };
   let saw = 0; for (let i = 0; i < 300; i++) { const f = fight(t); f.allies = []; const l = f.enemyTurn(); if (/parry/.test(l)) saw++; }
   ok(saw > 10, "enemyTurn(): parries happen in real foe turns (" + saw + "/300)");

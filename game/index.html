@@ -6439,7 +6439,7 @@ html.chipdock .ncside span{animation:none;max-width:none}
 /* [uitrap] a "wants a word" chip floats over the bottom of lists: leave room so the last places can scroll out from under it */
 body:has(.ncside) #side::after{content:"";display:block;height:calc(130px + env(safe-area-inset-bottom,0px))}
 /* [uitrap] a long window: its Close button stays at the bottom of the window while you scroll, so there is always a way out in view */
-.modal .sheet>.btn[data-act=close]:last-child,.modal .sheet>div:only-child>.btn[data-act=close]:last-child{position:sticky;bottom:0;z-index:3;box-shadow:0 -10px 18px rgba(0,0,0,.55)}
+.modal .sheet>.btn[data-act=close]:last-child,.modal .sheet>div:only-child>.btn[data-act=close]:last-child{position:sticky;bottom:0;z-index:3;box-shadow:0 -10px 18px rgba(0,0,0,.55);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.01)),#0c0d0f}   /* solid: what scrolls under it doesn't show through */
 /* [artkeep] ready-made heroes show their painted race bust */
 .cgpre{position:relative}
 .cgpre .cgpf{float:left;width:40px;height:40px;margin:0 8px 0 0;border-radius:50%;overflow:hidden;border:1px solid rgba(214,190,130,.45);background:#1a140e}
@@ -6517,6 +6517,8 @@ body:has(#tbf) .nc2meet,body:has(#tbwatch) .nc2meet,body:has(#modal) .nc2meet,bo
   #hudlane{max-width:calc(100vw - 16px)}
   #hudlane #hudlog .toast{box-sizing:border-box;min-width:0}
 }
+/* [qa3] a greyed Hire button still answers a tap with why (towns.js hire reasons) */
+.btn[data-act=hire][aria-disabled=true]{opacity:.45;filter:saturate(.4)}
 /* [qolmod] the map key card (mapqol.js): Show toggles, the way, every marker with its word; phone first */
 .mq-key{position:absolute;left:8px;top:8px;right:58px;max-width:420px;max-height:calc(100% - 16px);overflow:auto;z-index:9;padding:10px 12px 8px;border-radius:10px;background:rgba(10,11,13,.9);box-shadow:0 0 0 1px rgba(226,187,100,.38),0 6px 18px rgba(0,0,0,.55);color:#efe8d6;font:500 14px/1.3 "Cormorant Garamond",Georgia,serif;-webkit-overflow-scrolling:touch}
 .mq-key .mq-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
@@ -6544,6 +6546,113 @@ html.mq-on .nc2meet,html.mq-on #nfhbtn,html.mq-on #bugbtn{visibility:hidden}
 .tbst .st.cminj{background:rgba(170,60,50,.22);border-color:rgba(200,90,80,.5)}
 .cminjp .item.cminj b,.svinj .item.cminj b{color:#e0a090}
 .svinj{margin:8px 0}.svinj>b{display:block;margin-bottom:4px}
+/* the homes mod (homesmod.js): comfort bar, room rows, decor slots and picker, cabin phases (360px phone first) */
+.hmo{margin-top:8px}
+.hmo-head{margin:0 0 6px}.hmo-comfort{display:flex;flex-direction:column;gap:3px}.hmo-comfort .bondbar{height:6px}
+.hmo-tabs{flex-wrap:wrap;margin:6px 0}
+.hmo-room .t span{overflow-wrap:anywhere}.hmo-room.on{opacity:.92}
+.hmo-cost{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}.hmo-cost i{font-style:normal;font-size:.82em;padding:1px 6px;border-radius:9px;border:1px solid rgba(228,220,200,.25)}
+.hmo-cost i.ok{color:#cfe3b0}.hmo-cost i.no{color:#e7a08f;border-color:rgba(231,160,143,.45)}
+.hmo-slots{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:4px 0 8px}
+.hmo-slot{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:72px;padding:6px 2px;background:rgba(0,0,0,.25);border:1px solid rgba(228,220,200,.22);border-radius:6px;color:inherit;font:inherit}
+.hmo-slot.on{border-color:#d6b25e;box-shadow:0 0 0 1px #d6b25e}.hmo-slot small{font-size:.74em;line-height:1.1;text-align:center;overflow-wrap:anywhere}
+.hmo-slot img.hmo-ico{width:40px;height:40px;border-radius:4px}.hmo-plus{font-size:1.6em;line-height:40px;opacity:.6}
+.hmo-picker{border:1px solid rgba(214,178,94,.4);border-radius:6px;padding:4px;margin-bottom:8px}
+.hmo-pickrow img.hmo-ico{width:32px;height:32px;flex:none;margin-right:6px;border-radius:4px}
+.hmo-sum{cursor:pointer;min-height:36px;display:flex;align-items:center}
+.hmo-banner{margin:0 0 8px;border-radius:6px;overflow:hidden;box-shadow:0 0 0 1px rgba(228,220,200,.18)}
+.hmo-banner>img{display:block;width:100%;height:auto;max-height:110px;object-fit:cover}.hmo-banner img.hmo-cabin{display:block;width:100%;height:auto}
+.hmo-phases{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:4px 0 8px;font-size:.86em}.hmo-phases span{padding:2px 7px;border-radius:9px;border:1px solid rgba(228,220,200,.25)}
+.hmo-phases span.done{color:#cfe3b0}.hmo-phases span.now{border-color:#d6b25e;color:#f0d68a}.hmo-phases b{opacity:.6;font-weight:400}
+.hmo-guest .hsbtns{display:flex;flex-wrap:wrap;gap:6px}.hmo-site{margin:4px 0 0}
+.hmo-mann .t span{overflow-wrap:anywhere}
+/* the jobs mod (jobsmod.js): Bard's stage, Trading post, the lodge rank card, the rhythm game (phone first, 360px) */
+.jm-banner{margin:0 0 8px;border-radius:4px;overflow:hidden;max-height:120px}.jm-banner img{width:100%;height:120px;object-fit:cover;display:block}
+.jm-card{padding:8px 10px;margin:6px 0;background:rgba(255,240,210,.04);box-shadow:inset 0 0 0 1px rgba(228,220,200,.14)}
+.jm-rank{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}.jm-rank b{font-size:16px;letter-spacing:.06em}.jm-rank span{font-size:13px;color:var(--mute,#a9a395)}
+.jm-bar{height:6px;margin:5px 0 3px;background:rgba(255,255,255,.08);border-radius:3px;overflow:hidden}.jm-bar i{display:block;height:100%;background:linear-gradient(90deg,#8a6a2a,#e2bb64)}
+.jm-songs{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}
+.jm-song{flex:1 1 140px;min-height:44px;text-align:left;padding:6px 8px;background:rgba(0,0,0,.25);color:inherit;border:1px solid rgba(228,220,200,.18);border-radius:3px;font:inherit}
+.jm-song b{display:block;font-size:14px;font-weight:600}.jm-song span{font-size:12px;color:var(--mute,#a9a395)}
+.jm-song.on{border-color:#e2bb64;box-shadow:0 0 0 1px #e2bb64 inset;background:rgba(226,187,100,.12)}.jm-song.off{opacity:.55}
+.jm-btns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.jm-btns .btn{min-height:40px}
+.jm-venue .t,.jm-good .t,.jm-job .t{min-width:0;flex:1}.jm-job .jm-bar{max-width:180px}
+.jm-up{color:#9fd08a}.jm-down{color:#e48c7a}.jm-ev{color:#e9d49a}
+.jm-ledger{margin-top:10px}.jm-ledger summary{cursor:pointer;min-height:36px;padding:6px 0}
+.jm-lrow{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:3px 0;border-bottom:1px solid rgba(255,255,255,.05)}.jm-lrow span{min-width:0;overflow-wrap:anywhere}
+@media (max-width:400px){.jm-venue,.jm-good{flex-wrap:wrap}.jm-venue .jm-btns,.jm-good .jm-btns{width:100%}.jm-venue .jm-btns .btn,.jm-good .jm-btns .btn{flex:1}}
+.jm-rg canvas{max-width:300px}
+/* the "Quest added" card on phones: the title wrapped letter by letter (flex column squeezed by its buttons); title on its own row */
+@media (max-width:600px){#tkadd{flex-wrap:wrap;width:min(94vw,460px)}#tkadd .tka-t{flex:1 1 100%}#tkadd .btn{flex:1}}
+
+/* the dungeons mod (dyndun.js): the visit banner (crowd, twist, light, shortcut, master) and hazard warnings on room cards */
+.ddban{margin:4px 0 2px}
+.ddchips{display:flex;flex-wrap:wrap;gap:4px}
+.ddchip{font-size:11px;line-height:1.2;padding:2px 7px;border:1px solid rgba(201,167,94,.45);border-radius:9px;background:rgba(20,16,12,.55);color:#e8dcc0;letter-spacing:.02em;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.ddchip b{font-weight:400;opacity:.85}
+.ddchip.tw-flooded{border-color:#5f8fb0}.ddchip.tw-collapsed{border-color:#a08a6a}.ddchip.tw-cursed{border-color:#9a5ab0}.ddchip.tw-dark{border-color:#777}
+.ddchip.lt.off{color:#e0a060;border-color:#a06a30}.ddchip.lt.on{color:#f6d36a}
+.ddchip.sc{border-color:#7fae6a}.ddchip.af{border-color:#c4572e}
+.ddline{margin:3px 0 0;font-size:12px}
+.dcwarn{display:block;font-size:11px;color:#e8b060;margin-top:2px;white-space:normal}
+/* world mod: day-night light over the place scenes (daylight.js) and the town districts (towndistricts.js) */
+.dl{position:absolute;inset:0;pointer-events:none}
+.dl>*,.dl-firew>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.dl-grade{mix-blend-mode:multiply;opacity:0;transition:opacity 4s ease}.dl-grade.on{opacity:1}
+.dl-glow,.dl-firew{mix-blend-mode:screen;transition:opacity 4s ease}
+.dl-glow{opacity:var(--dl-lights,0)}
+.dl-firew{opacity:var(--dl-fire,.45)}
+.dl-fire{animation:dlflick 2.6s ease-in-out infinite alternate;will-change:opacity}
+.dl.still .dl-fire{animation:none}
+@keyframes dlflick{0%{opacity:1}35%{opacity:.78}55%{opacity:1}80%{opacity:.86}100%{opacity:.97}}
+#locs.dl-on .ls .ls-tint::after{background:none}
+#locs.dl-on .wx-blizzard .ls-tint::after{background:rgba(220,230,240,.2)}
+#locs.dl-on .indoor .ls-tint::after{background:radial-gradient(ellipse at 50% 70%,rgba(255,170,90,.18),rgba(20,10,4,.35) 75%);mix-blend-mode:normal}
+@media (prefers-reduced-motion:reduce){.dl-fire{animation:none!important}.dl-grade,.dl-glow,.dl-firew{transition:none}}
+.td-card{display:flex;flex-direction:column;gap:8px;min-width:0}
+.td-pic{position:relative;height:132px;border-radius:6px;background-size:cover;background-repeat:no-repeat;overflow:hidden;border:1px solid rgba(200,190,160,.25)}
+.td-pic::before{content:"";position:absolute;inset:0;transition:background-color 4s ease;mix-blend-mode:multiply}
+.td-pic.tod-night::before{background:rgb(84,104,162)}.td-pic.tod-dusk::before{background:rgb(255,208,164)}.td-pic.tod-dawn::before{background:rgb(255,220,206)}
+.td-glow{position:absolute;inset:0;background:radial-gradient(circle at 30% 60%,rgba(255,190,110,.35),transparent 30%),radial-gradient(circle at 70% 55%,rgba(255,180,100,.3),transparent 26%);mix-blend-mode:screen;opacity:0;transition:opacity 4s ease}
+.td-pic.tod-night .td-glow{opacity:1}.td-pic.tod-dusk .td-glow{opacity:.55}
+.td-cap{position:absolute;left:0;right:0;bottom:0;padding:18px 10px 6px;background:linear-gradient(180deg,transparent,rgba(4,5,7,.85));display:flex;flex-direction:column}
+.td-cap b{font-size:1.1em;letter-spacing:.04em}.td-cap small{opacity:.85}
+.td-line{margin:0;font-style:italic;opacity:.9}
+.td-h{font-variant:small-caps;letter-spacing:.08em;opacity:.75;border-bottom:1px solid rgba(200,190,160,.2);margin-top:4px}
+.td-who{display:flex;gap:10px;align-items:center;min-width:0}.td-who .t{display:flex;flex-direction:column;min-width:0}.td-who small{opacity:.75}.td-away{opacity:.8}
+.td-task,.td-ev,.td-ru{display:flex;flex-direction:column;gap:4px;padding:8px;border-radius:6px;background:rgba(255,255,255,.04);border:1px solid rgba(200,190,160,.15);min-width:0;overflow-wrap:anywhere}
+.td-task .btn,.td-ev .btn,.td-ru .btn{align-self:flex-start;margin-top:2px}.td-task small,.td-ev span{opacity:.85}.td-ev.done{opacity:.65}
+.td-ru q{font-style:italic}.td-ru p{margin:0}
+.td-links{display:flex;flex-direction:column;gap:4px}
+.td-link{display:flex;gap:10px;align-items:center;text-align:left;padding:7px 9px;border-radius:6px;background:rgba(255,255,255,.04);border:1px solid rgba(200,190,160,.15);color:inherit;min-width:0}
+.td-link.dim{opacity:.6}.td-li{font-family:var(--icf,inherit);width:1.4em;text-align:center}.td-lt{display:flex;flex-direction:column;min-width:0}.td-lt small{opacity:.75}
+/* [qa3] the "wants a word" chip with several people here: +N more, and the pick list (nc_side.js) */
+.ncside .ncside-more{flex:none;font-style:normal;font-weight:500;color:#c9b07a;white-space:nowrap}
+.ncsidepick{position:fixed;inset:0;z-index:95;display:grid;place-items:end center;background:rgba(0,0,0,.45);padding:12px 12px calc(84px + env(safe-area-inset-bottom,0px))}
+.ncsidepick .ncsp-in{width:min(420px,100%);max-height:70vh;overflow:auto;background:rgba(20,16,10,.97);border:1px solid #c9b07a;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.ncsidepick h3{margin:0 0 4px;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:#e9d8a8}
+.ncsidepick .ncsp-o{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;min-height:48px;white-space:normal}
+.ncsidepick .ncsp-o span{font-size:13px;font-weight:400;opacity:.8}
+.ncsidepick .ncsp-x{align-self:flex-end}
+body:has(#ncsidepick) #bugbtn,body:has(#ncsidepick) #nfhbtn,body:has(#ncsidepick) .ncside{visibility:hidden}
+/* [qa3] the "Quest added" card on phones: left:50% left it only half the screen to shrink into, and with its text allowed
+   to wrap anywhere the quest name came out a letter or two per line. It takes its full width now. */
+@media (max-width:600px){#tkadd{width:min(94vw,460px);box-sizing:border-box}#tkadd .tka-t b,#tkadd .tka-t span{overflow-wrap:break-word}}
+/* diag.js: Menu → Diagnostics [blackmap2] (readable at 360 px, for a screenshot) */
+.modal.diagm{z-index:9996}
+.dgsheet{max-width:560px;font-size:14px;line-height:1.35;text-align:left}
+.dgsheet h3{margin:12px 0 4px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold,#c9a45c)}
+.dgsheet p{margin:2px 0;overflow-wrap:anywhere;word-break:break-word}
+.dgrow{display:flex;justify-content:space-between;gap:10px;padding:2px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.dgrow span{opacity:.75;flex:none}.dgrow b{font-weight:600;text-align:right;overflow-wrap:anywhere;min-width:0}
+.dgsheet .dgua,.dgsheet .dglog p,.dgsheet .dgcv p{font-size:11px;line-height:1.35;text-align:left;opacity:.85;font-family:ui-monospace,Menlo,Consolas,monospace}
+.dgsheet .mute,.dgsheet .dgerr{text-align:left}
+.dgsheet .dgerr{color:#f0a08a;font-size:12px;line-height:1.35}.dgcv em{color:#f0a08a;font-style:normal;font-weight:700}
+.dglog{max-height:40vh;overflow:auto;padding:4px 6px;background:rgba(0,0,0,.25);border-radius:6px}
+.dgsheet .grid2{margin-top:12px}
+/* [qatext4] Polish names are longer ("Gospoda pod Malowaną Klaczą"): Area tile titles get a third line before "…" */
+html[lang=pl] .au-tile b{-webkit-line-clamp:3}
+@media (max-width:400px){html[lang=pl] .au-tiles.au-two .au-tile b{-webkit-line-clamp:3}}
 </style>
 <script src="gameicons.js"></script>
 <script src="vrand.js"></script>
@@ -6556,6 +6665,7 @@ html.mq-on .nc2meet,html.mq-on #nfhbtn,html.mq-on #bugbtn{visibility:hidden}
 <script src="ncrelease.js"></script>
 <script src="pausemenu.js"></script>
 <script src="bugreport.js"></script>
+<script src="diag.js"></script>
 <script src="bugbtn.js"></script>
 <script src="access.js"></script>
 </head>
@@ -6763,6 +6873,7 @@ html.mq-on .nc2meet,html.mq-on #nfhbtn,html.mq-on #bugbtn{visibility:hidden}
 <script src="riding.js"></script>
 <script src="placeart.js"></script>
 <script src="lightfx.js"></script>
+<script src="daylight.js"></script>
 <script src="paintedmap.js"></script>
 <script src="mapsheet.js"></script>
 <script src="placepanel.js"></script>
@@ -6842,6 +6953,10 @@ html.mq-on .nc2meet,html.mq-on #nfhbtn,html.mq-on #bugbtn{visibility:hidden}
 <script src="huntgame.js"></script>
 <script src="huntart.js"></script>
 <script src="huntmod.js"></script>
+<script src="homesmod.js"></script>
+<script src="jobsmod_data.js"></script>
+<script src="jobsmod_game.js"></script>
+<script src="jobsmod.js"></script>
 <script src="pouches.js"></script>
 <script src="mapqol.js"></script>
 <script src="craftqol.js"></script>
@@ -6893,6 +7008,7 @@ html.mq-on .nc2meet,html.mq-on #nfhbtn,html.mq-on #bugbtn{visibility:hidden}
 <script src="i18n_dwemer.js"></script>
 <script src="i18n_leghunt.js"></script>
 <script src="i18n_areaui.js"></script>
+<script src="i18n_worldmod.js"></script>
 <script src="i18n_menus2.js"></script>
 <script src="i18n_followertab.js"></script>
 <script src="i18n_folbuild.js"></script>
@@ -7092,6 +7208,8 @@ html.mq-on .nc2meet,html.mq-on #nfhbtn,html.mq-on #bugbtn{visibility:hidden}
 <script src="i18n_combatmod.js"></script>
 <script src="i18n.js"></script>
 <script src="i18n_huntmod.js"></script>
+<script src="i18n_homesmod.js"></script>
+<script src="i18n_jobsmod.js"></script>
 <script src="i18n_qolmod.js"></script>
 <script src="i18n_intro.js"></script>
 <script src="i18n_ncpl.js"></script>
@@ -7232,11 +7350,17 @@ html.mq-on .nc2meet,html.mq-on #nfhbtn,html.mq-on #bugbtn{visibility:hidden}
 <script src="gearmod_ench.js"></script>
 <script src="gearmod.js"></script>
 <script src="museum.js"></script>
+<script src="towndistricts.js"></script>
+<script src="pacing.js"></script>
 <script src="nc_endgame_data.js"></script>
 <script src="nc_endgame.js"></script>
 <script src="sfxhooks.js"></script>
 <script src="i18n_plfinal.js"></script>
 <script src="i18n_qatext.js"></script>
+<script src="dyndun.js"></script>
+<script src="roadtales_data.js"></script>
+<script src="roadtales.js"></script>
+<script src="i18n_dynmod.js"></script>
 <script src="ui.js"></script>
 </body>
 </html>

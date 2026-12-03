@@ -6,7 +6,10 @@
 const fs = require("fs"), vm = require("vm"), path = require("path");
 const W = process.env.W || path.join(__dirname, "../game/");
 const scripts = fs.readFileSync(W + "index.html", "utf8").match(/<script src="[^"]+"/g).map((m) => m.slice(13, -1));
-const c = { console, Math, Date, JSON, Float64Array, Float32Array, Uint8Array, Int32Array, Uint16Array, Int16Array, Object, Array, Set, Map, WeakMap, Proxy, Number, String, RegExp, process, structuredClone };
+// a fixed dice roll (SEED=n to try others): with Math.random a road encounter (a wolf pack, a skeever) now and then met
+// you on the way to the trail's end first, and the trail checks failed by luck alone
+let sd = +(process.env.SEED || 1) >>> 0; const SMATH = Object.create(Math); SMATH.random = () => { sd = (sd + 0x6D2B79F5) >>> 0; let t = sd; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+const c = { console, Math: SMATH, Date, JSON, Float64Array, Float32Array, Uint8Array, Int32Array, Uint16Array, Int16Array, Object, Array, Set, Map, WeakMap, Proxy, Number, String, RegExp, process, structuredClone };
 c.localStorage = { getItem: () => null, setItem() {}, removeItem() {} };
 vm.createContext(c);
 for (const f of scripts) if (fs.existsSync(W + f) && !/^(store|ui)\.js$/.test(f)) { try { vm.runInContext(fs.readFileSync(W + f, "utf8").replace(/^const (\w+) =/m, "var $1 ="), c, { filename: f }); } catch (e) { /* page-only module */ } }
@@ -149,7 +152,9 @@ const cnt = (s, id) => s.inv.filter((r) => r.item === id).reduce((a, r) => a + r
   ok(H.progress(s, H.st(s).bnt[0]).have === cull.n, "wolves killed count");
   const t2 = NPCTASKS.list(s).find((e) => e.key === "hmb:" + cull.key); ok(t2.act && t2.act.label, "in town the Journal offers Hand it in");
   const g0 = s.gold; const hr = H.handIn(s, cull.key); ok(!hr.err && s.gold === g0 + cull.reward, "hand in: paid " + cull.reward);
-  G.give(s, pelt.item, pelt.n - 1); G.give(s, "pelt_prime_" + Object.keys(H.PRIME).find((k) => H.PRIME[k][0] === pelt.item), 1);
+  // the board is the day's own (seeded by the date): some days want a pelt that has no prime kind (horker hide...), then all plain
+  const primeK = Object.keys(H.PRIME).find((k) => H.PRIME[k][0] === pelt.item);
+  if (primeK) { G.give(s, pelt.item, pelt.n - 1); G.give(s, "pelt_prime_" + primeK, 1); } else G.give(s, pelt.item, pelt.n);
   const g1 = s.gold; ok(!H.handIn(s, pelt.key).err && s.gold === g1 + pelt.reward && !cnt(s, pelt.item), "pelts handed in (a prime one counts)");
   ok(!NPCTASKS.list(s).some((e) => e.src === "hmbounty"), "done bounties leave the Journal");
   ok(H.take(s, cull.key).err, "a done bounty can't be taken again today");

@@ -42,7 +42,7 @@ const NCSIDE = (() => {
   const FINPL = ((s) => { try { return typeof I18N !== "undefined" && I18N.fin ? I18N.fin(s) : s; } catch (e) { return s; } });
   const EN = (x) => (x == null ? "" : typeof x === "string" ? x : x.en ?? "");
   const PL = {
-    "{0} wants a word": "{0} chce zamienić słowo", "Quest done: {0}.": "Zadanie ukończone: {0}.", "You get {0}.": "Dostajesz: {0}.",
+    "{0} wants a word": "Chce pogadać: {0}", "+{0} more": "+{0} innych", "Who do you talk to?": "Z kim rozmawiasz?", "Not now": "Nie teraz", "Quest done: {0}.": "Zadanie ukończone: {0}.", "You get {0}.": "Dostajesz: {0}.",
     "You drop the quest. Its giver may still be around.": "Porzucasz zadanie. Zleceniodawca pewnie jeszcze gdzieś tu jest.",
     "something with a story": "coś z historią", "gold": "złota", "Talk": "Porozmawiaj", "On the road": "W drodze",
     "Whiterun Hold": "Biała Grań", "Falkreath Hold": "Falkret", "The Reach": "Pogranicze", "Haafingar": "Haafingar", "Hjaalmarch": "Hjaalmarch", "The Pale": "Biel", "Winterhold": "Zimowa Twierdza",
@@ -303,19 +303,36 @@ const NCSIDE = (() => {
       root.classList.toggle("chipdock", !!v);
     } catch (e) { /* no page */ }
   }
+  /* [qa3] one chip, several talks here: a quest you're on first, then a giver who lives here, and only then a quest
+     offered in any town (the roaming coin used to sit on every town's chip and hide the local givers for good) */
+  const pickTalk = (list) => list.find((x) => !x.fresh) || list.find((x) => Q[x.id] && Q[x.id].place !== "*town") || list[0];
   function uiTick(S) {
     if (typeof document === "undefined") return;
     if (S) curS = S;
     dock();
-    const h = talksHere(S)[0];
+    const list = talksHere(S), h = pickTalk(list);
+    const pk = document.getElementById("ncsidepick");   // the pick list goes when a talk opens or you leave the place
+    if (pk && (list.length < 2 || (typeof DIALOGUE2 !== "undefined" && DIALOGUE2.isOpen()))) pk.remove();
     let el = document.getElementById("ncside");
     if (!h || (typeof DIALOGUE2 !== "undefined" && DIALOGUE2.isOpen())) { if (el) el.remove(); return; }
     if (!el) {
       el = document.createElement("button"); el.id = "ncside"; el.className = "ncside"; document.body.appendChild(el);
-      el.addEventListener("click", () => { const id = el.dataset.id; if (curS && id) talk(curS, id); el.remove(); });
+      el.addEventListener("click", () => { const id = el.dataset.id; if (curS && +el.dataset.n > 1) return picker(curS); if (curS && id) talk(curS, id); el.remove(); });
     }
-    const key = h.id + "|" + lang();
-    if (el.dataset.k !== key) { el.dataset.k = key; el.dataset.id = h.id; el.innerHTML = `<b>!</b><span>${esc(T("{0} wants a word", [L(h.who)]))}</span>`; }
+    const more = list.length - 1, key = h.id + "|" + more + "|" + lang();
+    if (el.dataset.k !== key) { el.dataset.k = key; el.dataset.id = h.id; el.dataset.n = list.length; el.innerHTML = `<b>!</b><span>${esc(T("{0} wants a word", [L(h.who)]))}</span>${more > 0 ? `<i class="ncside-more">${esc(T("+{0} more", [more]))}</i>` : ""}`; }
+  }
+  /* [qa3] several people here want a word: a short list to pick from (one chip used to show only one of them, so a guild's
+     joining talk could wait behind five village quests) */
+  function picker(S) {
+    if (typeof document === "undefined") return;
+    document.getElementById("ncsidepick")?.remove();
+    const list = talksHere(S); if (!list.length) return;
+    const first = pickTalk(list), order = [first, ...list.filter((x) => x !== first)];
+    const el = document.createElement("div"); el.id = "ncsidepick"; el.className = "ncsidepick"; el.setAttribute("role", "dialog");
+    el.innerHTML = `<div class="ncsp-in"><h3>${esc(T("Who do you talk to?"))}</h3>${order.map((x) => `<button class="btn ncsp-o" data-ncsp="${esc(x.id)}"><b>${esc(L(x.who))}</b>${Q[x.id] ? `<span>${esc(x.fresh ? L(Q[x.id].name) : L((stage(S, x.id) || {}).title) || L(Q[x.id].name))}</span>` : ""}</button>`).join("")}<button class="btn sm ncsp-x" data-ncsp="">${esc(T("Not now"))}</button></div>`;
+    el.addEventListener("click", (e) => { const b = e.target.closest("[data-ncsp]"); if (!b && e.target !== el) return; const id = b ? b.dataset.ncsp : ""; el.remove(); if (id && curS) { document.getElementById("ncside")?.remove(); talk(curS, id); } });
+    document.body.appendChild(el);
   }
   function install() {
     if (typeof NPCTASKS !== "undefined") NPCTASKS.register("ncside", tasks);
@@ -331,7 +348,7 @@ const NCSIDE = (() => {
     }
     try {
       if (typeof I18N !== "undefined" && I18N.add) I18N.add(null, {
-        "{0} wants a word": "{0} chce zamienić słowo",
+        "{0} wants a word": "Chce pogadać: {0}",
         "Quest done: {0}.": "Zadanie ukończone: {0}.",
         "You get {0}.": "Dostajesz: {0}.",
         "You drop the quest. Its giver may still be around.": "Porzucasz zadanie. Zleceniodawca pewnie jeszcze gdzieś tu jest.",
@@ -341,6 +358,6 @@ const NCSIDE = (() => {
     } catch (e) { /* English only */ }
   }
   install();
-  return { Q, ORDER, add, available, bossFor, makeBoss, startQ, advance, jump, finish, abandon, tick, talksHere, talk, session, tasks, stage, st, uiTick, tid, L, dock };
+  return { Q, ORDER, pickTalk, picker, add, available, bossFor, makeBoss, startQ, advance, jump, finish, abandon, tick, talksHere, talk, session, tasks, stage, st, uiTick, tid, L, dock };
 })();
 if (typeof module !== "undefined") module.exports = NCSIDE;
