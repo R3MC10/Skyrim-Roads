@@ -284,8 +284,8 @@ const TDIST = (() => {
         { en: "Every window lit. The jarl doesn't sleep much.", pl: "Każde okno oświetlone. Jarlina mało śpi." }, [65, 40]],
     ],
     Winterhold: [
-      ["mage", { en: "College bridge", pl: "Most Kolegium" }, P("Master Ilvaine", "altmer", "f", "wizard", { en: "College master", pl: "Mistrzyni Kolegium" }),
-        { en: "A narrow bridge over the sea to the college. Wind, spray and magic.", pl: "Wąski most nad morzem do Kolegium. Wiatr, bryzgi i magia." },
+      ["mage", { en: "College bridge", pl: "Most Akademii" }, P("Master Ilvaine", "altmer", "f", "wizard", { en: "College master", pl: "Mistrzyni Akademii" }),
+        { en: "A narrow bridge over the sea to the college. Wind, spray and magic.", pl: "Wąski most nad morzem do Akademii. Wiatr, bryzgi i magia." },
         { en: "The towers glow blue and gold. Somebody is reading late.", pl: "Wieże świecą na niebiesko i złoto. Ktoś czyta do późna." }, [60, 45]],
       ["alley", { en: "Fallen streets", pl: "Zapadłe ulice" }, P("Rolf the Scavenger", "nord", "m", "thief", { en: "Scavenger", pl: "Szperacz" }),
         { en: "What's left of the old city, half fallen into the sea.", pl: "To, co zostało ze starego miasta, w połowie w morzu." },
