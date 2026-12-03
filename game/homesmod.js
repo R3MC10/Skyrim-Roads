@@ -575,8 +575,8 @@ const HOMESMOD = (() => {
     const ph = partyHomesHere(s).find((x) => x.d.id === ownerId && x.key === key); if (!ph) return { err: W("You have to be at their home, in their party.", "Musisz być w ich domu i w ich drużynie.") };
     const c = CHIP[what]; if (!c) return { err: W("Nothing to give.", "Nie ma czego dać.") };
     const boost = 1 + Math.min(0.5, fx(s, "hmoraise"));
-    const base = { to: ownerId, toName: ph.d.name, from: s.id, fromName: s.name, town: ph.r.town || ph.r.name || "wild", note: F(W("For {h}", "Na {h}"), { h: ph.r.name }), t, hmo: { key, raise: boost > 1 ? 1 : 0 } };
-    if (c[0] === "gold") { if ((s.gold || 0) < c[1]) return { err: F(W("You only have {g} gold.", "Masz tylko {g} złota."), { g: s.gold || 0 }) }; s.gold -= c[1]; return { send: { ...base, gold: Math.round(c[1] * boost) }, text: F(W("You put {g} gold towards {h}.", "Dokładasz {g} złota na {h}."), { g: c[1], h: ph.r.name }) }; }
+    const base = { to: ownerId, toName: ph.d.name, from: s.id, fromName: s.name, town: ph.r.town || ph.r.name || "wild", note: F(W("For {h}", "Na budowę: {h}"), { h: ph.r.name }), t, hmo: { key, raise: boost > 1 ? 1 : 0 } };
+    if (c[0] === "gold") { if ((s.gold || 0) < c[1]) return { err: F(W("You only have {g} gold.", "Masz tylko {g} złota."), { g: s.gold || 0 }) }; s.gold -= c[1]; return { send: { ...base, gold: Math.round(c[1] * boost) }, text: F(W("You put {g} gold towards {h}.", "Dokładasz {g} złota do budowy ({h})."), { g: c[1], h: ph.r.name }) }; }
     if (count(s, c[0]) < c[1]) return { err: F(W("You need {n} {i}.", "Potrzebujesz: {i} ×{n}."), { n: c[1], i: nameOf(c[0]) }) };
     takeN(s, c[0], c[1]);
     return { send: { ...base, row: { item: c[0], qty: Math.ceil(c[1] * boost), charge: null } }, text: F(W("You leave {n} {i} at {h}.", "Zostawiasz {i} ×{n} w: {h}."), { n: c[1], i: nameOf(c[0]), h: ph.r.name }) };
@@ -728,6 +728,20 @@ const HOMESMOD = (() => {
     }
     return b || `<p class="sub">${esc(W("Build a library, kitchen, armoury, trophy room, garden or cellar to keep things here.", "Zbuduj bibliotekę, kuchnię, zbrojownię, salę trofeów, ogród lub piwnicę, żeby coś tu trzymać."))}</p>`;
   }
+  /* [qa5] the Party bit (share, who built it, help waiting to be taken in): in the household tab, and on the building site
+     before the roof is on (party help is for the next building step, and it used to wait where the owner couldn't see it) */
+  function partyHTML(s, key, esc = esc0) {
+    const h = home(s, key); if (!h) return "";
+    const stOpen = isOpen(s, "steward"); let b = "";
+    if (!key.startsWith("t:") && (stOpen || h.shared)) {
+      const who = Object.values(h.contrib).sort((a, c) => c.n - a.n);
+      b += `<h3 class="hsh">${esc(W("Party", "Drużyna"))}</h3><div class="item"><div class="t"><b>${esc(h.shared ? W("Shared with your party", "Wspólny dla drużyny") : W("Yours alone", "Tylko twój"))}</b><span>${esc(W("Shared: party members here can sleep in it and chip in for the next step.", "Wspólny: członkowie drużyny na miejscu mogą tu spać i dokładać się do następnego etapu."))}</span></div>${btn("share", h.shared ? 0 : 1, h.shared ? W("Stop sharing", "Przestań dzielić") : W("Share", "Udostępnij"), true, h.shared ? "" : "pri")}</div>`
+        + (who.length ? `<p class="sub">${esc(W("Built together", "Zbudowane wspólnie"))}: ${who.map((c) => `${esc(c.name)} ${c.n}`).join(" · ")}</p>` : "");
+      const gifts = (ctx.gifts?.() || []).filter((g) => g && g.hmo && g.hmo.key === key && g.to === s.id);
+      if (gifts.length) b += `<h3 class="hsh">${esc(W("Help from your party", "Pomoc od drużyny"))} (${gifts.length})</h3>` + gifts.map((g) => `<div class="item on"><div class="t">${esc(g.fromName)}<span>${[g.gold ? `${g.gold} ${esc(W("gold", "złota"))}` : "", g.row && D.ITEMS[g.row.item] ? `${esc(nameOf(g.row.item))} ×${g.row.qty}` : ""].filter(Boolean).join(" · ")}</span></div><button class="btn sm pri" data-act="giftopen" data-id="${esc(g.id)}">${esc(W("Take in", "Przyjmij"))}</button></div>`).join("");
+    }
+    return b;
+  }
   function houseHTML(s, key, esc) {
     const h = home(s, key); let b = "";
     const stOpen = isOpen(s, "steward");
@@ -741,13 +755,7 @@ const HOMESMOD = (() => {
       if (key === "w" && hasRoom(s, key, "kitchen")) b += `<div class="item"><div class="t"><b>${esc(W("Hearth", "Palenisko"))}</b><span>${esc(W("Light it and cook here, no firewood needed.", "Rozpal i gotuj tutaj, bez drewna na opał."))}</span></div>${btn("hearth", "w", W("Light", "Rozpal"))}</div>`;
     }
     if (hasRoom(s, key, "stable") && s.horse) b += `<div class="item"><div class="t"><b>${esc(W("Stable", "Stajnia"))}</b><span>${esc(s.horse.name)}</span></div>${btn("groom", key, W("Groom (free)", "Oporządź (za darmo)"))}</div>`;
-    if (!key.startsWith("t:") && (stOpen || h.shared)) {
-      const who = Object.values(h.contrib).sort((a, c) => c.n - a.n);
-      b += `<h3 class="hsh">${esc(W("Party", "Drużyna"))}</h3><div class="item"><div class="t"><b>${esc(h.shared ? W("Shared with your party", "Wspólny dla drużyny") : W("Yours alone", "Tylko twój"))}</b><span>${esc(W("Shared: party members here can sleep in it and chip in for the next step.", "Wspólny: członkowie drużyny na miejscu mogą tu spać i dokładać się do następnego etapu."))}</span></div>${btn("share", h.shared ? 0 : 1, h.shared ? W("Stop sharing", "Przestań dzielić") : W("Share", "Udostępnij"), true, h.shared ? "" : "pri")}</div>`
-        + (who.length ? `<p class="sub">${esc(W("Built together", "Zbudowane wspólnie"))}: ${who.map((c) => `${esc(c.name)} ${c.n}`).join(" · ")}</p>` : "");
-      const gifts = (ctx.gifts?.() || []).filter((g) => g && g.hmo && g.hmo.key === key && g.to === s.id);
-      if (gifts.length) b += `<h3 class="hsh">${esc(W("Help from your party", "Pomoc od drużyny"))} (${gifts.length})</h3>` + gifts.map((g) => `<div class="item on"><div class="t">${esc(g.fromName)}<span>${[g.gold ? `${g.gold} ${esc(W("gold", "złota"))}` : "", g.row && D.ITEMS[g.row.item] ? `${esc(nameOf(g.row.item))} ×${g.row.qty}` : ""].filter(Boolean).join(" · ")}</span></div><button class="btn sm pri" data-act="giftopen" data-id="${esc(g.id)}">${esc(W("Take in", "Przyjmij"))}</button></div>`).join("");
-    }
+    b += partyHTML(s, key, esc);
     return b;
   }
   /* the panel for one of your homes (key); empty when it isn't yours */
@@ -789,6 +797,7 @@ const HOMESMOD = (() => {
       b += `<div class="hmo-phases">${PHASES.map((p, i) => `<span class="${i < w.phase ? "done" : i === w.phase ? "now" : ""}">${i < w.phase ? "✓ " : ""}${esc(L(p[1]))}</span>`).join("<b>→</b>")}<span>${esc(W("Rooms", "Pokoje"))}</span></div>
         <div class="item"><div class="t"><b>${esc(L(P[1]))}</b><span>${esc(L(P[2]))}</span>${costLine(s, "w", cost, esc)}</div>${btn("phase", "w", W("Build", "Buduj"), !Object.keys(l).length, "pri")}</div>`;
     } else b += `<div class="item"><div class="t"><b>${esc(W("Your bed", "Twoje łóżko"))}</b><span>${esc(W("Full health. Well Rested grows with your rooms and comfort.", "Pełnia zdrowia. Wypoczęcie rośnie z pokojami i wygodą."))}</span></div>${btn("sleep", "w", W("Sleep", "Śpij"), true, "pri")}</div>`;
+    if (!roofed(s)) b += partyHTML(s, "w", esc);
     b += `<h3 class="hsh">${esc(W("Gather here", "Zbieraj tutaj"))}</h3>` + Object.entries(GATHER).map(([k, g]) => { const left = cdLeft(w, k, t); return `<div class="item"><div class="t"><b>${esc(L(g[2]))}</b><span>+${g[1][0]}–${g[1][1]} ${esc(nameOf(g[0]))}${g[0] === "stone" ? ` · ${esc(W("on the pile", "na stosie"))}: ${w.stock.stone || 0}` : ` · ${esc(W("you have", "masz"))} ${count(s, g[0])}`}${left ? ` · ${esc(F(W("again in {m} min", "znowu za {m} min"), { m: Math.ceil(left / 60) }))}` : ""}</span></div>${btn("gather", k, W("Work", "Pracuj"), !left)}</div>`; }).join("");
     b += `<p class="sub">${esc(W("Iron Ingots and Leather: blacksmiths and general stores sell them. Firewood too, if you'd rather not chop.", "Sztabki żelaza i skóry kupisz u kowali i w sklepach. Drewno na opał też, jeśli nie chcesz rąbać."))}</p>`;
     return guests + `<div class="panel hmo-wild"><h2>${esc(w.name)}</h2><div class="hmo-banner"><img src="${esc(bannerUrl("w"))}" alt="">${cabinArt(w.phase)}</div>${b}${panel(s, "w", esc)}

@@ -70,15 +70,17 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
   const R = (n) => `${n} ${+n === 1 ? "runda" : +n % 10 >= 2 && +n % 10 <= 4 && (+n % 100 < 10 || +n % 100 >= 20) ? "rundy" : "rund"}`;
   const KO = { "everything is as it was before the fight, so try again or go another way": "wszystko jest jak przed walką, więc spróbuj ponownie albo idź inną drogą",
     "you get back up right here and the fight goes on": "wstajesz w tym miejscu, a walka trwa dalej", "get your breath back and carry on": "złap oddech i ruszaj dalej" };
+  /* "The Giant" → "Olbrzym": drop the English article and translate the foe's name (it showed as "(The Giant)") */
+  const F = (x) => { const n = String(x).replace(/^(the|a|an)\s+/i, ""); let p = n; try { p = I18N.name("foe", n, n); if (p === n) p = I18N.tr(n); } catch (e) { /* keep */ } return p ? p.charAt(0).toUpperCase() + p.slice(1) : n; };
   I18N_EXTRA.pat.push(
     [/^(.+) knocked you down\. You lose nothing: (everything is as it was before the fight, so try again or go another way|you get back up right here and the fight goes on|get your breath back and carry on)\.$/,
-      (m) => `Powala cię: ${m[1]}. Nic nie tracisz: ${KO[m[2]]}.`],
-    [/^(.+)'s (.+) did most of the damage \((\d+)%\)\.$/, (m) => `Najwięcej obrażeń zadał ruch „${typeof I18N !== "undefined" && I18N.tr ? I18N.tr(m[2]) : m[2]}” (${m[1]}): ${m[3]}%.`],
-    [/^(.+) landed one huge blow: (\d+) damage at once\.$/, (m) => `Jeden potężny cios (${m[1]}): ${m[2]} obrażeń naraz.`],
-    [/^(.+) wore you down over (\d+) rounds?; its hardest blow took (\d+) health\.$/, (m) => `${m[1]} wykańczał cię przez ${R(m[2])}; najmocniejszy cios zabrał ${m[3]} zdrowia.`],
-    [/^(.+) outlasted you over (\d+) rounds?\.$/, (m) => `${m[1]} wytrzymał dłużej (${R(m[2])}).`],
-    [/^(.+) was too strong this time\.$/, (m) => `Tym razem za silny przeciwnik: ${m[1]}.`],
-    [/^(.+) was too much for you\. Nothing is lost: try again when you're ready\.$/, (m) => `${m[1]} to dla ciebie za dużo. Nic nie tracisz: spróbuj ponownie, gdy będziesz gotów.`],
-    [/^(.+) was too much for you\. You're still where you were: try again when you're ready\.$/, (m) => `${m[1]} to dla ciebie za dużo. Jesteś tam, gdzie byłeś: spróbuj ponownie, gdy będziesz gotów.`],
+      (m) => `Powala cię: ${F(m[1])}. Nic nie tracisz: ${KO[m[2]]}.`],
+    [/^(.+)'s (.+) did most of the damage \((\d+)%\)\.$/, (m) => `Najwięcej obrażeń zadał ruch „${typeof I18N !== "undefined" && I18N.tr ? I18N.tr(m[2]) : m[2]}” (${F(m[1])}): ${m[3]}%.`],
+    [/^(.+) landed one huge blow: (\d+) damage at once\.$/, (m) => `Jeden potężny cios (${F(m[1])}): ${m[2]} obrażeń naraz.`],
+    [/^(.+) wore you down over (\d+) rounds?; its hardest blow took (\d+) health\.$/, (m) => `${F(m[1])} wykańczał cię przez ${R(m[2])}; najmocniejszy cios zabrał ${m[3]} zdrowia.`],
+    [/^(.+) outlasted you over (\d+) rounds?\.$/, (m) => `${F(m[1])} wytrzymał dłużej (${R(m[2])}).`],
+    [/^(.+) was too strong this time\.$/, (m) => `Tym razem za silny przeciwnik: ${F(m[1])}.`],
+    [/^(.+) was too much for you\. Nothing is lost: try again when you're ready\.$/, (m) => `${F(m[1])} to dla ciebie za dużo. Nic nie tracisz: spróbuj ponownie, gdy będziesz gotów.`],
+    [/^(.+) was too much for you\. You're still where you were: try again when you're ready\.$/, (m) => `${F(m[1])} to dla ciebie za dużo. Jesteś tam, gdzie byłeś: spróbuj ponownie, gdy będziesz gotów.`],
   );
 })();

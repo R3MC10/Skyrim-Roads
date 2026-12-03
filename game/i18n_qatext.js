@@ -15,6 +15,8 @@
       "Możesz nosić jeden amulet i dwa pierścienie. Liczy się ich magia: zwykłe zaklnij przy magicznym zaklinaczu.",
     // the town page (fishhunt.js puts the hunting grounds into the Area tab)
     "Hunting grounds": "Tereny łowieckie", " Hunting grounds": " Tereny łowieckie",
+    // the Area tab out in the wilds (standing still, maybe at your own cabin): it said "You're out on the road."
+    "You're out in the wilds.": "Jesteś w dziczy.",
   };
   const P = [
     ["Wearing {item} ({n} armor).", "Masz na sobie: {item} ({n} pancerza)."],
@@ -28,6 +30,9 @@
     ["{what} · in {n} days", "{what} · za {n} {n:pl:dzień|dni|dni}"], ["{what} · in {n} day", "{what} · za {n} dzień"],
     // a follower's card (tooltip.js): "Follower · from Whiterun"
     ["from {place}", "z {place}"],
+    // a jarl's or townsperson's greeting to their Thane (npcart.js): only "My Thane." was translated
+    ["My Thane. It's good to see you in {place}.", "Mój tanie. Dobrze cię widzieć w {place}."], ["It's good to see you in {place}.", "Dobrze cię widzieć w {place}."],
+    ["My Thane. It’s good to see you in {place}.", "Mój tanie. Dobrze cię widzieć w {place}."], ["It’s good to see you in {place}.", "Dobrze cię widzieć w {place}."],
     ["Follower · from {place}", "Towarzysz · z {place}"],
   ];
   /* enchanted gear (enchants2.js): "<item> of <suffix>" with the newer enchantments → "<przedmiot> <dopełniacz>" */

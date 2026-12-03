@@ -60,8 +60,11 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
       "Starsze postacie widzą wszystko jak dotąd. Weterani mogą otworzyć wszystko dla nowego bohatera w Ustawieniach → Pokaż wszystkie funkcje.",
   };
   for (const [k, v] of Object.entries(WORDS)) if (!(k in I18N_EXTRA.words)) I18N_EXTRA.words[k] = v;
+  if (!("Lesson" in I18N_EXTRA.words)) I18N_EXTRA.words.Lesson = "Lekcja";
   I18N_EXTRA.pat.push(
     [/^Lesson: (.+)$/, (m) => `Lekcja: ${(I18N_EXTRA.words[m[1]] || m[1])}`],
+    // the "Quest added" toast and card put the lesson after another prefix ("Nowe zadanie: Lesson: Na koń")
+    [/^Quest added: Lesson: (.+)$/, (m) => `Nowe zadanie: Lekcja: ${(I18N_EXTRA.words[m[1]] || m[1])}`],
     [/^Party progress: (.+)$/, (m) => `Postęp drużyny: ${m[1]}`],
     [/^(.+) shows you how\.$/, (m) => `${m[1]} pokazuje ci, jak to się robi.`],
   );

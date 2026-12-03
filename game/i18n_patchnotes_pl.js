@@ -7,6 +7,13 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b476-qa5": ["Poprawki z rozgrywki: lochy, chaty, kariery i polski",
+      "Lochy: po otwarciu kraty na skrót cały ekran przykrywała ciemna warstwa i nic nie dało się stuknąć. Naprawione.",
+      "Lochy: powrót skrótem nie mówi już, że miejsce się zmieniło (to ta sama mapa, którą zostawiłeś).",
+      "Chaty: pomoc od drużyny przy chacie, która jest jeszcze w budowie, widać teraz na placu budowy i można ją przyjąć.",
+      "Chaty: karta dachu nie pokazuje już świeżo narąbanego drewna, jakby dała je budowa.",
+      "Rangi myśliwego, barda i kupca zdobyte za zlecenia, skórowanie czy legendarne bestie mają teraz własną kartę Nowa ranga. Atut Wyczucie rynku nie obniża już ceny sprzedaży tanich skrzyń.",
+      "Po polsku: nazwy wrogów w przebiegu walki i na ekranie powalenia, zagadki z dźwigniami i runami, nazwy lekcji, powitanie tana, bossowie i łupy w lochach, forty w każdym przypadku, waga w sklepach i ładunek kamieni dusz."],
     "b475-story": ["Nowa opowieść: jaśniejsze kroki",
       "Każdy krok zadań nowej opowieści mówi teraz, co zrobić i gdzie, i wskazuje miejsce na mapie (Idź do, Pokaż na mapie, Pokaż drogę).",
       "Kroki, które można zrobić gdziekolwiek, pokazują w Dzienniku, ile już masz, na przykład „przypomniano 3 z 5”.",
@@ -1302,6 +1309,9 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     "Hand-painted pictures replacing the simple placeholder ones": "Ręcznie malowane obrazy zamiast prostych zastępczych",
     "More bug fixes from playing the game end to end": "Kolejne poprawki błędów z przejścia całej gry",
     "More bug fixes and polish for the new campaign, from your reports and our own playthroughs": "Kolejne poprawki i szlify nowej kampanii, z waszych zgłoszeń i naszych przejść gry",
+    "More hand-painted pictures: gates, regions and icons": "Więcej ręcznie malowanych obrazów: bramy, krainy i ikony",
+    "Menus that are easier to read and find things in on a phone": "Menu, które na telefonie łatwiej czytać i łatwiej w nich coś znaleźć",
+    "Fairer numbers for the new careers, homes and dungeons, and more fixes from playing them": "Uczciwsze liczby dla nowych zawodów, domów i lochów oraz kolejne poprawki z grania w nie",
   };
   const W = I18N_EXTRA.words;
   const put = (en, pl) => { if (en && pl && !(en in W)) W[en] = pl; };

@@ -89,7 +89,9 @@ const JOBSMOD = (() => {
   function rank(s, c) { const p = points(s, c), R = DT.RANKS[c]; let r = 1; for (let i = 0; i < R.length; i++) if (p >= R[i].at) r = i + 1; return r; }
   const rankName = (c, r) => L(DT.RANKS[c][r - 1].name);
   /* rank-ups since we last looked -> lines; rank 5 adds the title */
-  function checkRanks(s) {
+  /* card: true when a screen is only being drawn (the lodge, the stage, the trading post): renown from bounties, skinning or
+     legendary beasts raised the rank since, and nobody would see the line, so it goes out as a card (FEATLOCK queue) */
+  function checkRanks(s, card) {
     const j = st(s), out = [];
     for (const c of CAREERS) {
       if (c === "bard" && !j.bard.joined) continue;
@@ -97,6 +99,10 @@ const JOBSMOD = (() => {
       if (r > was) {
         j.rk[c] = r;
         out.push(`${W("New rank", "Nowa ranga")}: ${rankName(c, r)}. ${L(DT.RANK_GIFTS[c][r - 1])}`);
+        if (card) {
+          const cd = { key: `jmrank:${c}:${r}`, kicker: W("New rank", "Nowa ranga"), title: rankName(c, r), line: L(DT.RANK_GIFTS[c][r - 1]) };
+          try { if (typeof FEATLOCK !== "undefined" && FEATLOCK.card) FEATLOCK.card(s, cd); else if (typeof REWARDS !== "undefined" && REWARDS.push) REWARDS.push({ kind: "unlock", ...cd }); } catch (e) { /* cards are optional */ }
+        }
         if (r >= 5) { const t = DT.TITLES[c]; if (!(s.titles || []).includes(t)) s.titles = [...(s.titles || []), t]; }
       } else if (!j.rk[c]) j.rk[c] = r;
     }
@@ -245,7 +251,10 @@ const JOBSMOD = (() => {
   }
   const spread = (s) => Math.min(0.1, pf(s, "jmspread") + (rank(s, "merchant") >= 4 ? 0.03 : 0));
   const buyAt = (s, town, g, k = 0, t = now()) => Math.max(1, Math.round(price(s, town, g, t, k) * 1.05 * (1 - spread(s))));
-  const sellAt = (s, town, g, k = 0, t = now()) => Math.min(buyAt(s, town, g, -k, t) - 1, Math.max(1, Math.round(price(s, town, g, t, -k) * 0.95 * (1 + spread(s)))));
+  /* [qa5] selling stays below buying only where the town sells that good (no buy-and-sell-back loop): elsewhere the cap made
+     Market Sense sell cheap goods for less (salt 15 → 14), because the perk's lower buy price pulled the cap down */
+  const sellAt = (s, town, g, k = 0, t = now()) => { const v = Math.max(1, Math.round(price(s, town, g, t, -k) * 0.95 * (1 + spread(s))));
+    return forSale(town, t).includes(g) ? Math.min(buyAt(s, town, g, -k, t) - 1, v) : Math.min(Math.max(1, Math.round(price(s, town, g, t, -k) * 1.05)) - 1, v); };
   /* what this town sells: what it makes, plus one other good as today's deal */
   function forSale(town, t = now()) {
     const T = DT.TOWNS[town]; if (!T) return [];
@@ -612,7 +621,7 @@ const JOBSMOD = (() => {
         : `<p class="sub">${esc(W("To play here, join the Hall of Voices in Solitude first. Bards get tips, fame, and a few friends in every town.", "Żeby tu grać, najpierw wstąp do Sali Głosów w Solitude. Bardowie dostają napiwki, sławę i paru przyjaciół w każdym mieście."))}</p>`;
       return { note, body };
     }
-    checkRanks(s);
+    checkRanks(s, true);
     body += careerCard(s, "bard", esc);
     const songs = b.songs.filter((k) => DT.SONGS[k]), it = instrTier(s);
     if (!pick || !songs.includes(pick)) pick = songs.slice().sort((x, y) => DT.SONGS[y].tier - DT.SONGS[x].tier).find((k) => DT.SONGS[k].tier <= it) || songs[0];
@@ -639,7 +648,7 @@ const JOBSMOD = (() => {
   }
   function tradeHTML(s, esc) {
     const m = st(s).mer, town = s.location, t = now();
-    conExpire(s, t); checkRanks(s);
+    conExpire(s, t); checkRanks(s, true);
     const note = W("Buy crates where they're made, sell them where they're wanted. Every crate you sell pushes the price down a little, so mix your goods.",
       "Kupuj skrzynie tam, gdzie się je robi, sprzedawaj tam, gdzie ich chcą. Każda sprzedana skrzynia trochę zbija cenę, więc mieszaj towary.");
     let body = banner("jm-trade", "wev-fest-merchants.webp", esc) + careerCard(s, "merchant", esc);
@@ -683,7 +692,7 @@ const JOBSMOD = (() => {
   /* the hunters' lodge card (huntmod.js townHTML adds it): your rank and lodge jobs */
   function hunterHTML(s, esc = esc0) {
     if (!DT || !careerOpen(s, "hunter")) return "";
-    checkRanks(s);
+    checkRanks(s, true);
     return `<h3>${esc(W("Your standing at the lodge", "Twoja pozycja w chacie"))}</h3>${careerCard(s, "hunter", esc)}
       <p class="sub">${esc(W("Renown comes from lodge bounties, skinning, legendary beasts and lodge jobs.", "Renoma rośnie od zleceń chaty, skórowania, legendarnych bestii i robót dla chaty."))}</p>${jobsHTML(s, "hunter", esc)}`;
   }
