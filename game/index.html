@@ -6479,6 +6479,8 @@ body:has(.ncside) #side::after{content:"";display:block;height:calc(130px + env(
 .tlogo.tl-pl .tl-g{padding-top:.22em;margin-top:-.22em}
 /* [qa-text] narrow phones: Area tiles in two columns cut longer Polish lines ("Na sprzedaż · 12000 złota", "Posiłki ze wzmocnieniem"): wrap to two lines instead */
 @media (max-width:400px){.au-tiles.au-two .au-tile b,.au-tiles.au-two .au-tile small{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}}
+/* [qa2] a short phone (360x640): while the opening's goal card shows, the map gives up some height so the card's button is on screen without scrolling */
+@media (max-width:700px) and (max-height:760px){body:has(#f30goal) .layout .mapwrap{height:max(190px,36vh)}body:has(#f30goal) .f30card{margin:6px 0 8px}}
 </style>
 <script src="gameicons.js"></script>
 <script src="vrand.js"></script>

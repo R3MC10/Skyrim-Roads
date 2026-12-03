@@ -1732,7 +1732,7 @@
     if (typeof BOSSFIGHT !== "undefined") BOSSFIGHT.reveal(r);   // a beaten boss: the big loot card
     openModal(`<h2>${r.title ? esc(r.title) : r.fled ? "Got away" : r.fight ? "Victory" : "Away"}</h2><p>${esc(r.text)}</p>${r.fight ? fightLog(r.fight) : ""}
       ${loot.length ? lootList(r) : gotStrip}${typeof FASTQOL !== "undefined" ? FASTQOL.lootHTML(S, r) : ""}${skills}
-      <button class="btn pri" data-act="close" style="width:100%">Continue to ${esc(S.trip?.destName || "the road")}</button>`);
+      <button class="btn pri" data-act="close" style="width:100%">${S.trip?.destName ? `Continue to ${esc(S.trip.destName)}` : "Continue"}</button>`);   // [qa] not "to the road" in the cells, a dungeon or a town
   }
 
   // ------------------------------------------------------------ dungeons
