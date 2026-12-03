@@ -868,6 +868,9 @@
     step("LONGHOUSE", () => { if (typeof LONGHOUSE !== "undefined") LONGHOUSE.mount({ S: () => S, persist, toast, showMessage, render: () => renderPanel(true), party: () => party }); });   // the adventuring company longhouse (longhouse.js)
     step("COMMISSIONS", () => { if (typeof COMMISSIONS !== "undefined") COMMISSIONS.mount({ S: () => S, persist, toast, render: () => { if (document.getElementById("lng-root")) renderPanel(true); }, party: () => party }); });   // the company's Commissions board (commissions.js)
     step("HOLDUI", () => { if (typeof HOLDUI !== "undefined") HOLDUI.mount({ S: () => S, persist, toast, showFightResult, postNews, refresh: () => { bump(); renderPanel(true); }, party: () => party }); });   // player-run holds: Jarl, tax, raids (holdui.js)
+    step("TOGETHER", () => { if (typeof TOGETHER !== "undefined") TOGETHER.mount({ S: () => S, persist, toast, showFightResult, showMessage, postNews, tbCall, render: () => renderPanel(true), party: () => party, cardOf, others: () => others,
+      online: (id) => { const c = cardOf(id); return !!c && (typeof SOCIAL === "undefined" || SOCIAL.status(c).online); },
+      openSocial: (sub) => { closeMenu?.(); tab = "social"; socTab = sub || "together"; bump(); renderTabs(); renderPanel(true); } }); });   // [coop2] more to do with friends (together.js)
     step("TOURNEYUI", () => { if (typeof TOURNEYUI !== "undefined") TOURNEYUI.mount({ S: () => S, persist, toast, showFightResult, postNews, tbCall, refresh: () => { bump(); renderPanel(true); }, party: () => party, allies: () => allies() }); });   // festivals, contests and the Grand Arena (tourneyui.js)
     step("watch-trades", () => { Store.watch("trades", (docs) => onTrades(docs)); });
     step("watch-duels", () => { Store.watch("duels", (docs) => onDuels(docs)); });
@@ -3085,7 +3088,7 @@
        under them, badges and all, so every screen is still one tap away */
     const tabBtn = ([k, l]) => `<button class="${socTab === k ? "on" : ""}" data-act="soctab" data-id="${k}" aria-pressed="${socTab === k}">${l}</button>`;
     const cnt = (n) => n ? `<span class="socn"> (${n})</span>` : "";   // the counter sits in its own span so the label still translates
-    const prim = [["party", `Party${cnt(nParty)}`], ...(typeof LONGHOUSE !== "undefined" ? [["company", `Company${cnt(LONGHOUSE.badge(S) ? "!" : 0)}`]] : []), ["friends", `Friends${cnt(nAdd)}`], ["realm", "Realm"]];
+    const prim = [["party", `Party${cnt(nParty)}`], ...(typeof LONGHOUSE !== "undefined" ? [["company", `Company${cnt(LONGHOUSE.badge(S) ? "!" : 0)}`]] : []), ...(typeof TOGETHER !== "undefined" ? [["together", `Together${cnt(TOGETHER.badge(S))}`]] : []), ["friends", `Friends${cnt(nAdd)}`], ["realm", "Realm"]];   // [coop2] Together: bounties, raids and more with friends (together.js)
     const more = [["msgs", `Messages${cnt(nDm)}`], ["trades", `Trades${cnt(inc.length)}`], ["chat", `Chat${cnt(nChat)}`], ...(typeof SIDEUI !== "undefined" ? [["faction", `Faction${cnt(SIDEUI.badge() ? "!" : 0)}`]] : [])];
     /* [phonelayout] the More row folds under one "More" line (its badges add up on it) and opens by itself when you're on one of its screens */
     const moreN = nDm + inc.length + nChat + (typeof SIDEUI !== "undefined" && SIDEUI.badge() ? 1 : 0), inMore = more.some(([k]) => k === socTab);
@@ -3122,6 +3125,8 @@
       }
     } else if (socTab === "company" && typeof LONGHOUSE !== "undefined") {
       return `<div class="panel soc-co"><h2> Friends & messages</h2>${chips}${LONGHOUSE.panel({ inner: true })}${off}</div>`;   // longhouse.js: the adventuring company, its hall right under the tab row
+    } else if (socTab === "together" && typeof TOGETHER !== "undefined") {
+      return `<div class="panel soc-co"><h2> Friends & messages</h2>${chips}${off}</div>${TOGETHER.panel()}`;   // [coop2] together.js
     } else if (socTab === "faction" && typeof SIDEUI !== "undefined") {
       return `<div class="panel"><h2> Friends & messages</h2>${chips}${off}</div>${idPanel("faction", SIDEUI.panel())}`;   // sides.js: your side, rank, cloaks, the war
     } else if (socTab === "party" || socTab === "chat" || socTab === "realm") {

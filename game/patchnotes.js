@@ -10,6 +10,16 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
+    { id: "b494-coop2", build: 494, date: "4 Dec 2026", title: "More to do with friends: bounties, raids and a bigger hall", items: [
+      "New tab: Social → Together. Everything you can do with your party lives here, and more opens as you grow.",
+      "Party bounties (from level 8): every day your party gets three hard bounties on one named foe each: an outlaw warlord, a broodmother spider, a grave-witch, a hill giant... Only for a party of 2 to 8. The foe grows with every hero who fights.",
+      "Raids (from level 14): three fights in a row and a unique boss: the Drowned King under the barrow, the Cinder Colossus, Queen Veyra of the Hollow Crown, Skaldrith the Storm-Wyrm. Your company's new War table opens them.",
+      "Before every fight the war council shows the foe's habits (a charge, poison rain, a ritual, a swarm...). Everyone picks a role: Shield, Mender, Striker, Breaker or Scout. Cover every habit and the foe comes in weaker; leave one open and it hits back hard. Your own skills decide how much your role counts.",
+      "Losing a raid fight isn't death: the party is driven back and can try again after a minute (three tries).",
+      "Rewards: everyone who fought takes their own share of gold, gems and potions; raids add a trophy for the company hall and a title. Three bounty rewards a day and each raid once a week (more runs still give a helper's share).",
+      "The company longhouse grows: a War table and a Vault (a shared stash with a log of who put in or took what), a hall level that rises with every room you build (Longhouse up to Hall of Legends), and a Hall tab that shows who brought what.",
+      "New perks: Raid Captain (Etiquette: your role counts 25% more) and Quartermaster (Mercantile: a bigger vault, more you may take each day).",
+    ] },
     { id: "b492-balance3", build: 492, date: "4 Dec 2026", title: "Balance fixes 3: fair fights for blades and bows", items: [
       "Some weapon runes were counted as extra damage when the game sized a tough foe for you, even ones that don't add damage (Rending, Hollowbane, Leeching...). Foes got far more health than your blade could take off. Now only runes that really hurt count.",
       "Rogues around level 10 win most of their fights with strong foes again (about 8 in 10, was about half).",

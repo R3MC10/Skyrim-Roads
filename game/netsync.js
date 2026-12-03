@@ -54,6 +54,7 @@ const NETSYNC = (() => {
     lvotes: { votes: {}, bonus: {}, done: {} },
     pshare: { claims: {} },
     longhouse: { members: {}, invites: {}, tx: {} },
+    together: { roles: {}, claims: {}, votes: {}, by: {}, seats: {}, moves: {}, res: {}, ready: {} },   // [coop2] together.js: one key per player
   };
   const META = new Set(["_v", "_by", "_f", "id"]);
   const parts = (P) => { const i = P.indexOf("."); return i < 0 ? [null, P] : [P.slice(0, i), P.slice(i + 1)]; };

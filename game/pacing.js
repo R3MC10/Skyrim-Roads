@@ -99,6 +99,13 @@ const PACING = (() => {
       sel: ['[data-act="fgroup"][data-id="pouches"]'],
       when: (s) => { if (lv(s) >= 6) return true; try { return G.carried(s) >= 0.85 * G.capacity(s); } catch { return false; } },
       used: (s) => owned(s, (id) => /^qol_(pouch|band)_/.test(id)) },
+    // [coop2] more to do with friends (together.js): each activity opens on its own as the hero grows
+    { id: "co_bounty", name: "Party bounties", line: "Hard bounties for a party of 2 or more: Social → Together → Bounties & raids. Split the roles and charge together.",
+      pl: { name: "Drużynowe zlecenia", line: "Trudne zlecenia dla drużyny od 2 osób: Społeczność → Razem → Zlecenia i rajdy. Podzielcie się rolami i ruszajcie razem." },
+      when: (s) => lv(s) >= 8, used: (s) => !!(s.wb && s.wb.got && Object.keys(s.wb.got).length) },
+    { id: "co_raids", name: "Raids", line: "Raids: three fights in a row and a unique boss, for your party. Build a War table in your company's longhouse to open them.",
+      pl: { name: "Rajdy", line: "Rajdy: trzy walki z rzędu i wyjątkowy boss dla twojej drużyny. Zbuduj Stół wojenny w długim domu kompanii, żeby je otworzyć." },
+      when: (s) => lv(s) >= 14, used: (s) => !!(s.stats && s.stats.raids) },
   ];
   if (FL) for (const g of GATES) FL.add(g);
 

@@ -7,6 +7,15 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b494-coop2": ["Więcej do roboty ze znajomymi: zlecenia, rajdy i większa sala",
+      "Nowa zakładka: Społeczność → Razem. Wszystko, co możesz robić z drużyną, jest tutaj, a z czasem otwiera się więcej.",
+      "Drużynowe zlecenia (od 8. poziomu): co dzień twoja drużyna dostaje trzy trudne zlecenia na jednego imiennego wroga: watażkę banitów, pajęczą matkę, wiedźmę grobów, olbrzyma ze wzgórz... Tylko dla drużyny od 2 do 8 osób. Wróg rośnie z każdym walczącym bohaterem.",
+      "Rajdy (od 14. poziomu): trzy walki z rzędu i wyjątkowy boss: Utopiony Król pod kurhanem, Kolos z Żużlu, Królowa Veyra od Pustej Korony, Skaldrith, Burzowy Smok. Otwiera je nowy Stół wojenny twojej kompanii.",
+      "Przed każdą walką narada wojenna pokazuje sposoby walki wroga (szarża, trujący deszcz, rytuał, rój...). Każdy wybiera rolę: Tarcza, Uzdrowiciel, Siepacz, Łamacz albo Zwiadowca. Pokryjcie wszystko, a wróg wejdzie słabszy; zostawcie lukę, a mocno odda. Ile liczy się twoja rola, zależy od twoich umiejętności.",
+      "Przegrana walka w rajdzie to nie śmierć: drużyna zostaje odparta i po minucie może spróbować znowu (trzy próby).",
+      "Nagrody: każdy, kto walczył, bierze swój udział w złocie, klejnotach i miksturach; rajdy dają też trofeum do sali kompanii i tytuł. Trzy nagrody za zlecenia dziennie i każdy rajd raz w tygodniu (kolejne podejścia dają udział pomocnika).",
+      "Długi dom kompanii rośnie: Stół wojenny i Skarbiec (wspólny schowek z dziennikiem, kto co włożył i wziął), poziom sali rosnący z każdą zbudowaną komnatą (od Długiego domu do Sali legend) i zakładka Sala, która pokazuje, kto co wniósł.",
+      "Nowe atuty: Kapitan rajdu (Etykieta: twoja rola liczy się o 25% bardziej) i Kwatermistrz (Handel: większy skarbiec i więcej rzeczy do wzięcia dziennie)."],
     "b492-balance3": ["Poprawki balansu 3: uczciwe walki dla ostrzy i łuków",
       "Niektóre runy na broni liczyły się jako dodatkowe obrażenia, gdy gra dobierała siłę twardego wroga, nawet te, które obrażeń nie dodają (Rozdzieranie, Zguba Pustki, Wysysanie...). Wrogowie dostawali dużo więcej zdrowia, niż twoje ostrze mogło im zabrać. Teraz liczą się tylko runy, które naprawdę ranią.",
       "Skrytobójcy w okolicach 10. poziomu znowu wygrywają większość walk z silnymi wrogami (mniej więcej 8 na 10, było mniej więcej pół na pół).",
