@@ -23,6 +23,14 @@ const EXTRA = ("Skyrim|Tamriel|Whiterun|Solitude|Windhelm|Riften|Markarth|Falkre
   "Molag Bal|Namira|Nocturnal|Peryite|Sanguine|Sheogorath|Vaermina|Mehrunes|Dagon|Hermaeus Mora|Clavicus Vile|Thalmor|Stormcloak|Dawnguard|Volkihar|" +
   "Greybeards|Forsworn|Companions|Thieves Guild|Dark Brotherhood|Jorrvaskr|Dragonsreach|High Hrothgar|Blackreach|Septim|Dovahkiin|Dragonborn|Thu'um|" +
   "Ulfric|Balgruuf|Lydia|Alduin|Miraak|Paarthurnax|Serana|Harkon|Wabbajack|Oghma Infinium|Volendrung|Mzark|Glenmoril|Nirnroot|Skooma|" +
+  // magic (worldnames_magic.js): spells, schools, shouts, magic perks and tomes (plain words like Fear or Calm are renamed in the data only)
+  "Fireball|Firebolt|Ice Spike|Lightning Bolt|Chain Lightning|Ice Storm|Icy Spear|Incinerate|Thunderbolt|Fire Rune|Frost Rune|Lightning Rune|Flame Cloak|" +
+  "Wall of Flames|Fire Storm|Lightning Storm|Fast Healing|Close Wounds|Grand Healing|Healing Hands|Heal Other|Lesser Ward|Steadfast Ward|Greater Ward|" +
+  "Turn Undead|Repel Undead|Guardian Circle|Circle of Protection|Bane of the Undead|Vampire's Bane|Oakflesh|Stoneflesh|Ironflesh|Ebonyflesh|Dragonhide|" +
+  "Candlelight|Magelight|Telekinesis|Mass Paralysis|Conjure Familiar|Conjure Flame Atronach|Conjure Dremora Lord|Bound Sword|Bound Bow|Raise Zombie|" +
+  "Reanimate Corpse|Dead Thrall|Soul Trap|Detect Life|Clairvoyance|Call to Arms|Mayhem|Pacify|Hysteria|Spell Absorption|Divine Intervention|" +
+  "Destruction|Restoration|Alteration|Conjuration|Illusion|Mysticism|Spell Tome|Unrelenting Force|Whirlwind Sprint|Fus Ro Dah|Dragonrend|" +
+  "Augmented Flames|Necromage|Twin Souls|Atromancy|Avoid Death|Quiet Casting|Master of the Mind|Destruction Dual Casting|Dark Souls|" +
   "Morning Star|Sun's Dawn|First Seed|Rain's Hand|Second Seed|Midyear|Sun's Height|Last Seed|Hearthfire|Frostfall|Sun's Dusk|Evening Star").split("|");
 const ALLOW = new Set([]);   // add an old name here only with a reason
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");

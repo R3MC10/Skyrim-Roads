@@ -2,7 +2,7 @@
    from spells you already know into a spell of your own. Each effect keeps the strength limits of the spell it came
    from (you can make it weaker, never stronger), and the finished spell costs what its parts would cost to cast on
    their own — each at its own school's skill — times a crafting premium (×1.1 for one effect, ×1.35 for two), so a
-   crafted spell is never a cheaper way to do what a bought spell does. Paralyze, Fear, Calm and Turn Undead can't be
+   crafted spell is never a cheaper way to do what a bought spell does. Stillbind, Fright, Hush and Turn Undead can't be
    paired with each other (no locking a foe forever). Crafted spells live in your save (s.customSpells) and are
    registered into D.SPELLS as ordinary spells (kind "custom"), so the Magic menu, tactics, dual casting and costs work
    as for any other spell. Each effect is a hidden part-spell ("<id>~0") cast through the normal fight code. */
@@ -56,7 +56,7 @@ const SPELLCRAFT = (() => {
     if (choices.length === 2 && choices[0].key === choices[1].key) return { err: "Pick two different effects." };
     const parts = choices.map((c) => partFrom(s, c));
     if (parts.some((p) => !p)) return { err: "You can only use effects from spells you know." };
-    if (parts.filter((p) => CONTROL.has(p.kind)).length > 1) return { err: "Paralyze, Fear, Calm and Turn Undead can't be combined with each other." };
+    if (parts.filter((p) => CONTROL.has(p.kind)).length > 1) return { err: "Stillbind, Fright, Hush and Turn Undead can't be combined with each other." };
     const top = [...parts].sort((a, b) => b.cost - a.cost)[0];
     const level = LEVELS[Math.max(...parts.map((p) => LEVELS.indexOf(p.level)))];
     return { parts, school: top.school, level, base: Math.round(parts.reduce((a, p) => a + p.cost, 0) * PREMIUM[parts.length]) };
