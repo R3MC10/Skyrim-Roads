@@ -325,6 +325,8 @@ const MGCORE = (() => {
   // ================================================================== 8. the DOM side: overlay, feel, input, run
   const now = () => (typeof performance !== "undefined" ? performance.now() : Date.now());
   const DEFS = {};
+  let live = 0;   // games on screen (html.mcg-on while any)
+  const off1 = () => { live = Math.max(0, live - 1); if (!live && DOM) document.documentElement.classList.remove("mcg-on"); };
   function define(def) { if (!def || !def.id) throw new Error("mgcore: a game needs an id"); DEFS[def.id] = def; return def; }
   /* the Auto result: an average result, no game (Settings, the Auto button in every game) */
   function auto(def) { return { score: 0.5, tier: "good", parts: { auto: 1 }, auto: true, id: def && def.id }; }
@@ -353,7 +355,7 @@ const MGCORE = (() => {
   const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
   const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
   function fxLayer(stage, svg, vb, still) {
-    const cv = document.createElement("canvas"); cv.className = "mgc-fx"; cv.setAttribute("aria-hidden", "true"); stage.appendChild(cv);
+    const cv = document.createElement("canvas"); cv.className = "mcg-fx"; cv.setAttribute("aria-hidden", "true"); stage.appendChild(cv);
     const c2 = cv.getContext("2d");
     let W = 1, H = 1, dpr = 1, k = 1;
     const fit = () => { const r = stage.getBoundingClientRect(); dpr = Math.min(2, (typeof devicePixelRatio !== "undefined" && devicePixelRatio) || 1); W = Math.max(1, r.width); H = Math.max(1, r.height); cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); k = W / vb[2]; };
@@ -426,7 +428,7 @@ const MGCORE = (() => {
     const live = new Map();
     const at = (ev) => { const r = svg.getBoundingClientRect(), vb = svg.viewBox && svg.viewBox.baseVal; const W = vb && vb.width ? vb.width : 100, H = vb && vb.height ? vb.height : 100, X0 = vb ? vb.x : 0, Y0 = vb ? vb.y : 0; return [X0 + ((ev.clientX - r.left) / Math.max(1, r.width)) * W, Y0 + ((ev.clientY - r.top) / Math.max(1, r.height)) * H]; };
     const dn = (ev) => {
-      if (ev.target && ev.target.closest && ev.target.closest(".mgc-btn")) return;
+      if (ev.target && ev.target.closest && ev.target.closest(".mcg-btn")) return;
       if (ev.button > 0 && ev.pointerType === "mouse" && !h.right) return;
       ev.preventDefault(); ev.stopPropagation();
       try { el.setPointerCapture(ev.pointerId); } catch (e) { /* ignore */ }
@@ -467,14 +469,14 @@ const MGCORE = (() => {
   function ghost(api, demo) {
     if (!demo) return () => {};
     const ns = "http://www.w3.org/2000/svg", g = document.createElementNS(ns, "g");
-    g.setAttribute("class", "mgc-ghost"); g.setAttribute("aria-hidden", "true");
+    g.setAttribute("class", "mcg-ghost"); g.setAttribute("aria-hidden", "true");
     const strokes = demo.strokes || [], taps = demo.taps || [];
     const d = strokes.map((s) => "M" + s.map((p) => R1(p[0]) + " " + R1(p[1])).join(" L")).join(" ");
-    g.innerHTML = (d ? `<path class="mgc-gpath" d="${d}"/>` : "") + taps.map(([x, y]) => `<circle class="mgc-gtap" cx="${R1(x)}" cy="${R1(y)}" r="5"/>`).join("")
-      + `<g class="mgc-gfinger"><circle r="4.2"/><circle class="mgc-gcore" r="1.6"/></g>`;
+    g.innerHTML = (d ? `<path class="mcg-gpath" d="${d}"/>` : "") + taps.map(([x, y]) => `<circle class="mcg-gtap" cx="${R1(x)}" cy="${R1(y)}" r="5"/>`).join("")
+      + `<g class="mcg-gfinger"><circle r="4.2"/><circle class="mcg-gcore" r="1.6"/></g>`;
     api.svg.appendChild(g);
-    const finger = g.querySelector(".mgc-gfinger");
-    const line = api.html(".mgc-lesson"); if (line) { line.innerHTML = esc(tr(demo.line || "")) + (demo.keys && demo.keys.length ? `<span class="mgk-row">${demo.keys.map((k) => cap(k)).join("")}</span>` : ""); line.classList.add("on"); }
+    const finger = g.querySelector(".mcg-gfinger");
+    const line = api.html(".mcg-lesson"); if (line) { line.innerHTML = esc(tr(demo.line || "")) + (demo.keys && demo.keys.length ? `<span class="mgk-row">${demo.keys.map((k) => cap(k)).join("")}</span>` : ""); line.classList.add("on"); }
     const caps = line ? [...line.querySelectorAll(".mgk")] : [];
     const seq = []; strokes.forEach((s) => seq.push({ s: resample(s, 40) })); taps.forEach((p) => seq.push({ tap: p }));
     let off = false;
@@ -509,31 +511,33 @@ const MGCORE = (() => {
     const pr = new Promise((resolve) => {
       const vb = pz.vb || [0, 0, 100, 100];
       const el = document.createElement("div");
-      el.className = `${o.cls || "mgc-ov"} mgc mgc-${def.id}${pc ? " mgc-pc" : " mgc-touch"}${still ? " mgc-still" : ""}${vb[2] / vb[3] > 1.4 ? " mgc-wide" : ""}`;
+      el.className = `${o.cls || "mcg-ov"} mcg mcg-${def.id}${pc ? " mcg-pc" : " mcg-touch"}${still ? " mcg-still" : ""}${vb[2] / vb[3] > 1.4 ? " mcg-wide" : ""}`;
       el.setAttribute("role", "dialog"); el.setAttribute("aria-label", tr(o.label || def.id)); el.tabIndex = 0;
       const tipKey = def.id + (pc ? ":pc" : "");
       let seen = 0; try { seen = (JSON.parse(localStorage.getItem(TIP_KEY) || "{}")[tipKey]) || 0; } catch (e) { seen = 0; }
       const tipTxt = (pc && def.tipPC) || def.tip || "";
       const showTip = !!tipTxt && seen > 0 && seen < TIP_SHOWS;   // the very first time the ghost lesson shows instead; then the one-line rule twice more
       try { const all = JSON.parse(localStorage.getItem(TIP_KEY) || "{}"); all[tipKey] = Math.min(9, seen + 1); localStorage.setItem(TIP_KEY, JSON.stringify(all)); } catch (e) { /* storage blocked */ }
-      el.innerHTML = `<div class="mgc-in">`
-        + `<div class="mgc-top"><b class="tl">${o.icon || ""} ${esc(tr(o.label || ""))}</b></div>`
-        + `<div class="mgc-stage" style="aspect-ratio:${vb[2]}/${vb[3]}"><svg class="mgc-svg" viewBox="${vb.join(" ")}" aria-hidden="true"></svg><div class="mgc-stamp" aria-live="polite"></div></div>`
-        + `<div class="mgc-lesson" role="note"></div>`
-        + `<small class="mgc-hint mg-hint">${esc(tr(o.hint || ""))}</small>`
-        + `<div class="mgc-tip${showTip ? " on" : ""}" role="note">${esc(tr(tipTxt))}</div>`
-        + `<div class="mgc-btns"><button type="button" class="mgc-btn mgc-help" aria-label="${esc(tr("How to play"))}" title="${esc(tr("How to play"))}">?</button><button type="button" class="mgc-btn mgc-auto" title="${esc(tr("Auto: an average result"))}">${esc(tr("Auto"))}</button></div>`
+      el.innerHTML = `<div class="mcg-in">`
+        + `<div class="mcg-top"><b class="tl">${o.icon || ""} ${esc(tr(o.label || ""))}</b></div>`
+        + `<div class="mcg-stage" style="aspect-ratio:${vb[2]}/${vb[3]}"><svg class="mcg-svg" viewBox="${vb.join(" ")}" aria-hidden="true"></svg><div class="mcg-stamp" aria-live="polite"></div></div>`
+        + `<div class="mcg-lesson" role="note"></div>`
+        + `<small class="mcg-hint mg-hint">${esc(tr(o.hint || ""))}</small>`
+        + `<div class="mcg-tip${showTip ? " on" : ""}" role="note">${esc(tr(tipTxt))}</div>`
+        + `<div class="mcg-btns"><button type="button" class="mcg-btn mcg-help" aria-label="${esc(tr("How to play"))}" title="${esc(tr("How to play"))}">?</button><button type="button" class="mcg-btn mcg-auto" title="${esc(tr("Auto: an average result"))}">${esc(tr("Auto"))}</button></div>`
         + `</div>`;
       host.appendChild(el);
       el._mg = { def, puzzle: pz, ctx };   // screen tests and the bug reporter read the puzzle from here
+      // while a game is up, hover tooltips stay hidden (a cursor left over a button must not cover the picture)
+      const H = document.documentElement; H.classList.add("mcg-on"); live++;
       if (typeof FIGHTHOLD !== "undefined" && o.hold !== false) try { FIGHTHOLD.hold(el); } catch (e) { /* ignore */ }
-      const svg = el.querySelector("svg"), stage = el.querySelector(".mgc-stage"), offs = [], frames = [];
+      const svg = el.querySelector("svg"), stage = el.querySelector(".mcg-stage"), offs = [], frames = [];
       const FX = fxLayer(stage, svg, vb, still);
       const gate = { ready: false };
       let fin = false, raf = 0, last = now(), t0 = now(), dropGhost = () => {};
       const loop = () => {
         if (fin) return;
-        const t = now(), dt = Math.min(50, t - last); last = t;
+        const t = now(), dt = Math.min(250, t - last); last = t;   // real time even when frames come slowly (a busy phone)
         if (!FX.stopped()) for (const f of frames) { try { f(t - t0, dt); } catch (e) { console.error("mgcore frame", def.id, e); } }
         if (FX.alive()) FX.draw(t, dt); else if (FX._was) { FX.draw(t, dt); }
         FX._was = FX.alive();
@@ -559,7 +563,7 @@ const MGCORE = (() => {
         const lbl = o.labelOf ? o.labelOf(res) : { perfect: "Perfect!", good: "Good", poor: "Miss" }[res.tier];
         el.classList.add("hit", res.tier === "poor" ? "poor" : res.tier);
         const tl = el.querySelector(".tl"); if (tl && lbl) tl.textContent = tr(lbl);
-        const st = el.querySelector(".mgc-stamp"); if (st && lbl && !res.auto) { st.textContent = tr(lbl); st.className = "mgc-stamp on " + res.tier; }
+        const st = el.querySelector(".mcg-stamp"); if (st && lbl && !res.auto) { st.textContent = tr(lbl); st.className = "mcg-stamp on " + res.tier; }
         haptic(res.tier);
         if (!res.auto) { if (res.tier === "perfect") sfx("mg-perfect", 0.05); else if (res.tier === "poor") sfx("miss"); }
         // the result lingers a beat with its flourish (the canvas keeps drawing the last particles)
@@ -568,14 +572,14 @@ const MGCORE = (() => {
         setTimeout(() => {
           cancelAnimationFrame(r2);
           if (typeof FIGHTHOLD !== "undefined" && o.hold !== false) try { FIGHTHOLD.drop(el); } catch (e) { /* ignore */ }
-          el.remove(); resolve(res);
+          el.remove(); off1(); resolve(res);
         }, res.auto ? 60 : res.tier === "perfect" ? 760 : 560);
       };
       const api = {
         el, svg, stage, puzzle: pz, ctx, pc, reduced: still, pal: PAL, tr, esc, cap, EASE, fx: FX, vb,
         html: (sel) => el.querySelector(sel),
         draw: (s) => { svg.innerHTML = s; },
-        setHint: (t) => { const h = el.querySelector(".mgc-hint"); if (h) h.innerHTML = t; },
+        setHint: (t) => { const h = el.querySelector(".mcg-hint"); if (h) h.innerHTML = t; },
         progress: (p) => { if (o.onProgress) try { o.onProgress(clamp(p)); } catch (e) { /* ignore */ } },
         pointer: (h) => { const wrap = Object.assign({}, h, { down: (...a) => { dropGhost(); if (h.down) h.down(...a); } }); const off = pointer(el, svg, wrap); offs.push(off); return off; },
         keys: (fn, take) => { const off = keys((k, ev, d) => { if (d) dropGhost(); fn(k, ev, d); }, take, gate); offs.push(off); return off; },
@@ -604,17 +608,17 @@ const MGCORE = (() => {
           close(res);
         },
       };
-      el.querySelector(".mgc-auto").addEventListener("click", (ev) => { ev.preventDefault(); ev.stopPropagation(); close(auto(def)); });
-      el.querySelector(".mgc-help").addEventListener("click", (ev) => { ev.preventDefault(); ev.stopPropagation(); el.querySelector(".mgc-tip").classList.toggle("on"); if (def.demo) api.ghost(def.demo(pz, pc)); });
-      for (const b of el.querySelectorAll(".mgc-btn")) b.addEventListener("pointerdown", (ev) => ev.stopPropagation());
-      el.addEventListener("click", (ev) => { if (!(ev.target && ev.target.closest && ev.target.closest(".mgc-btn"))) { ev.preventDefault(); ev.stopPropagation(); } });
+      el.querySelector(".mcg-auto").addEventListener("click", (ev) => { ev.preventDefault(); ev.stopPropagation(); close(auto(def)); });
+      el.querySelector(".mcg-help").addEventListener("click", (ev) => { ev.preventDefault(); ev.stopPropagation(); el.querySelector(".mcg-tip").classList.toggle("on"); if (def.demo) api.ghost(def.demo(pz, pc)); });
+      for (const b of el.querySelectorAll(".mcg-btn")) b.addEventListener("pointerdown", (ev) => ev.stopPropagation());
+      el.addEventListener("click", (ev) => { if (!(ev.target && ev.target.closest && ev.target.closest(".mcg-btn"))) { ev.preventDefault(); ev.stopPropagation(); } });
       try { ((pc && def.viewPC) || def.view)(api, pz); }
       catch (e) { console.error("mgcore view", def.id, e); close(auto(def)); return; }
       if (def.demo && (seen === 0 || o.lesson)) try { api.ghost(def.demo(pz, pc)); } catch (e) { /* no lesson */ }   // the first time: the ghost hand shows the move
       try { el.focus({ preventScroll: true }); } catch (e) { /* ignore */ }
       /* cancel from outside (the fight moved on, the player was knocked down, a real-time turn ended): closes at once,
          resolves { cancelled: true, score: null, tier: null } */
-      cancelFn = (why) => { if (fin) return; fin = true; dropGhost(); cancelAnimationFrame(raf); for (const f of offs) try { f(); } catch (e) { /* ignore */ } if (typeof FIGHTHOLD !== "undefined" && o.hold !== false) try { FIGHTHOLD.drop(el); } catch (e) { /* ignore */ } el._fin = true; el.remove(); resolve({ cancelled: true, why: why || "cancel", score: null, tier: null, id: def.id }); };
+      cancelFn = (why) => { if (fin) return; fin = true; dropGhost(); cancelAnimationFrame(raf); for (const f of offs) try { f(); } catch (e) { /* ignore */ } if (typeof FIGHTHOLD !== "undefined" && o.hold !== false) try { FIGHTHOLD.drop(el); } catch (e) { /* ignore */ } el._fin = true; el.remove(); off1(); resolve({ cancelled: true, why: why || "cancel", score: null, tier: null, id: def.id }); };
       if (o.signal) { if (o.signal.aborted) cancelFn("abort"); else o.signal.addEventListener("abort", () => cancelFn("abort"), { once: true }); }
       /* opt-in time cap for real-time modes ONLY (o.limit ms; the turn-by-turn fight never sets it): when it runs out
          the game closes with o.limitScore (default 0.35, the lowest Good) and timedOut: true */

@@ -20,10 +20,10 @@ def ok(c, m):
 
 HELP = """() => {
   window.__mgt = {
-    ov: () => document.querySelector('.mgc:not(.hit)'),
-    pz: () => { const o = document.querySelector('.mgc:not(.hit)'); return o && o._mg ? o._mg.puzzle : null; },
+    ov: () => document.querySelector('.mcg:not(.hit)'),
+    pz: () => { const o = document.querySelector('.mcg:not(.hit)'); return o && o._mg ? o._mg.puzzle : null; },
     /* svg units -> page px */
-    px: (x, y) => { const s = document.querySelector('.mgc:not(.hit) svg.mgc-svg'), r = s.getBoundingClientRect(), vb = s.viewBox.baseVal; return [r.left + (x - vb.x) / vb.width * r.width, r.top + (y - vb.y) / vb.height * r.height]; },
+    px: (x, y) => { const s = document.querySelector('.mcg:not(.hit) svg.mcg-svg'), r = s.getBoundingClientRect(), vb = s.viewBox.baseVal; return [r.left + (x - vb.x) / vb.width * r.width, r.top + (y - vb.y) / vb.height * r.height]; },
     /* a touch stroke through svg points (pointer events, pointerType touch) */
     touch: (pts, id = 7) => { const o = __mgt.ov(); const ev = (t, p) => { const [cx, cy] = __mgt.px(p[0], p[1]); o.dispatchEvent(new PointerEvent(t, { pointerId: id, pointerType: 'touch', isPrimary: true, clientX: cx, clientY: cy, bubbles: true, cancelable: true, button: 0, buttons: t === 'pointerup' ? 0 : 1 })); };
       ev('pointerdown', pts[0]); for (const p of pts.slice(1)) ev('pointermove', p); ev('pointerup', pts[pts.length - 1]); },
@@ -56,7 +56,7 @@ BOW_TOUCH = """(good) => { const z = __mgt.pz(); const drop = z.dropK * z.d * z.
   const s = [50, 80], e = [s[0] + (aim[0] - 50) / 0.75, s[1] + (aim[1] - 50) / 0.75];
   const o = __mgt.ov(); const ev = (t, p) => { const [cx, cy] = __mgt.px(p[0], p[1]); o.dispatchEvent(new PointerEvent(t, { pointerId: 3, pointerType: 'touch', isPrimary: true, clientX: cx, clientY: cy, bubbles: true, cancelable: true, buttons: 1 })); };
   ev('pointerdown', s); for (const p of __mgt.dense([s, e], 2)) ev('pointermove', p);
-  return new Promise((res) => setTimeout(() => { ev('pointerup', e); res([z.d.toFixed(2), z.wind]); }, 1800)); }"""
+  return new Promise((res) => setTimeout(() => { ev('pointerup', e); res([z.d.toFixed(2), z.wind]); }, 2600)); }"""
 
 async def shot(pg, path):
     try: await pg.screenshot(path=path, timeout=60000)
@@ -71,9 +71,9 @@ async def solved(pg, ms=10000):
 
 async def phone(b, lang):
     ctx = await b.new_context(viewport={"width": 412, "height": 915}, has_touch=True, is_mobile=True, device_scale_factor=2)
+    await ctx.add_init_script(f"localStorage.setItem('rotn_prefs', JSON.stringify({{ lang: '{lang}' }}))")
     pg = await ctx.new_page(); errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
-    await pg.goto(f"http://localhost:{PORT}/index.html?released&nosamples&notut&mgwait" + ("&lang=pl" if lang == "pl" else ""), timeout=120000); await pg.wait_for_timeout(2500)
-    if lang == "pl": await pg.evaluate("(()=>{try{I18N.set('pl')}catch(e){}})()")
+    await pg.goto(f"http://localhost:{PORT}/index.html?released&nosamples&notut&mgwait", timeout=120000); await pg.wait_for_timeout(2500)
     await pg.evaluate(HELP)
     tag = f"phone/{lang}"
     # strike: good and bad
@@ -113,21 +113,21 @@ async def phone(b, lang):
     # no clock: a game left alone stays up; Auto gives the average result
     await pg.evaluate(f"__mgt.start({SPECS['rune']}, false)"); await pg.wait_for_timeout(5000)
     ok(await pg.evaluate("!!__mgt.ov() && !window.__r"), f"{tag}: nothing ends by itself (5 s later the rune still waits)")
-    hint = await pg.evaluate("__mgt.ov().querySelector('.mgc-hint').textContent")
+    hint = await pg.evaluate("__mgt.ov().querySelector('.mcg-hint').textContent")
     if lang == "pl": ok("runę" in hint.lower() or "obrysuj" in hint.lower(), f"{tag}: the hint is in Polish ({hint})")
     else: ok("rune" in hint.lower(), f"{tag}: the hint is in English ({hint})")
-    tb = await pg.evaluate("(()=>{const b=__mgt.ov().querySelector('.mgc-auto').getBoundingClientRect(); return [b.width, b.height]})()")
+    tb = await pg.evaluate("(()=>{const b=__mgt.ov().querySelector('.mcg-auto').getBoundingClientRect(); return [b.width, b.height]})()")
     ok(tb[0] >= 40 and tb[1] >= 38, f"{tag}: the Auto button is a real touch target ({tb})")
-    await pg.evaluate("__mgt.ov().querySelector('.mgc-auto').click()"); r = await solved(pg)
+    await pg.evaluate("__mgt.ov().querySelector('.mcg-auto').click()"); r = await solved(pg)
     ok(r is not None and r.get("auto") and r["tier"] == "good", f"{tag}: Auto gives the average result (Good)")
     ok(not errs, f"{tag}: no page errors {errs[:3]}")
     await ctx.close()
 
 async def pc(b, lang):
     ctx = await b.new_context(viewport={"width": 1280, "height": 800})
+    await ctx.add_init_script(f"localStorage.setItem('rotn_prefs', JSON.stringify({{ lang: '{lang}' }}))")
     pg = await ctx.new_page(); errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
-    await pg.goto(f"http://localhost:{PORT}/index.html?released&nosamples&notut&mgwait" + ("&lang=pl" if lang == "pl" else ""), timeout=120000); await pg.wait_for_timeout(2500)
-    if lang == "pl": await pg.evaluate("(()=>{try{I18N.set('pl')}catch(e){}})()")
+    await pg.goto(f"http://localhost:{PORT}/index.html?released&nosamples&notut&mgwait", timeout=120000); await pg.wait_for_timeout(2500)
     await pg.evaluate(HELP)
     tag = f"PC/{lang}"
     async def mouse_path(pts, steps=1):
@@ -202,13 +202,13 @@ async def fight(b, w, h, touch, tag):
     ok(mine, f"{tag}: my turn with Attack ready")
     e0 = await pg.evaluate("TB.session.f.ehp")
     await pg.click("#tbf [data-tba=attack]"); await pg.wait_for_timeout(500)
-    ok(await pg.evaluate("!!document.querySelector('#tbf .mgc.mgc-strike, .mgc.mgc-strike')"), f"{tag}: Attack opens the strike game (not a timing bar)")
+    ok(await pg.evaluate("!!document.querySelector('#tbf .mcg.mcg-strike, .mcg.mcg-strike')"), f"{tag}: Attack opens the strike game (not a timing bar)")
     await pg.evaluate(HELP)
     await shot(pg, os.path.join(OUT, f"fight_strike_{tag.replace('/', '_')}.png"))
     await pg.evaluate(STRIKE_TOUCH, True); await pg.wait_for_timeout(1500)
     e1 = await pg.evaluate("TB.session.f.ehp")
     ok(e1 < e0 or await pg.evaluate("/perfect|dodge|block|miss|parr/i.test(document.querySelector('#tbf')?.textContent||'')"), f"{tag}: the blow lands after the game ({e0:.0f} -> {e1:.0f})")
-    ok(not await pg.evaluate("!!document.querySelector('.mgc:not(.hit)')"), f"{tag}: the game closed")
+    ok(not await pg.evaluate("!!document.querySelector('.mcg:not(.hit)')"), f"{tag}: the game closed")
     ok(not errs, f"{tag}: no page errors {errs[:3]}")
     await ctx.close()
 

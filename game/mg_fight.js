@@ -77,7 +77,7 @@ const MGFIGHT = (() => {
   /* weak spots: [x, y, r, side, name] in a 100×100 picture. side: high / low / left / right / centre */
   const SPOTS = {
     humanoid: [[50, 16, 5.5, "high", "head"], [50, 27.5, 3.8, "high", "throat"], [33, 37, 5, "left", "sword arm"], [66, 44, 5.5, "right", "ribs"], [47, 40, 5, "centre", "heart"], [50, 55, 6.5, "centre", "gut"], [41, 80, 5, "low", "knee"], [59, 80, 5, "low", "knee"]],
-    beast: [[80, 38, 6, "right", "head"], [70, 52, 4.5, "right", "throat"], [48, 34, 4.5, "high", "spine"], [50, 53, 8, "centre", "flank"], [25, 47, 6, "left", "haunch"], [67, 76, 4.5, "low", "foreleg"], [31, 76, 4.5, "low", "hind leg"]],
+    beast: [[80, 38, 6, "right", "head"], [70, 52, 4.5, "right", "throat"], [48, 34, 4.5, "high", "spine"], [50, 53, 8, "centre", "flank"], [25, 47, 6, "left", "haunch"], [63, 75, 4.5, "low", "foreleg"], [33, 75, 4.5, "low", "hind leg"]],
     big: [[50, 13, 5, "high", "head"], [50, 36, 8.5, "centre", "chest"], [50, 56, 7.5, "centre", "belly"], [21, 52, 5, "left", "hand"], [79, 52, 5, "right", "hand"], [40, 81, 6, "low", "knee"], [60, 81, 6, "low", "knee"]],
     dragon: [[80, 24, 5.5, "high", "head"], [67, 40, 5, "right", "neck"], [41, 27, 6, "high", "wing joint"], [50, 57, 8, "centre", "belly"], [17, 56, 5, "left", "tail"], [59, 79, 5, "low", "leg"]],
     spirit: [[50, 28, 4.5, "high", "eyes"], [50, 48, 7, "centre", "core"], [30, 58, 4.2, "left", "wisp"], [70, 58, 4.2, "right", "wisp"], [50, 78, 5, "low", "tail"]],
@@ -88,7 +88,7 @@ const MGFIGHT = (() => {
   /* hand-drawn silhouettes (ink outline over dark wash; placeholder art, ARTTODO "mg-foe-silhouettes") */
   const SIL = {
     humanoid: "M50 7c5 0 8.5 4 8.5 9s-3.5 9-8.5 9-8.5-4-8.5-9 3.5-9 8.5-9zM43 26c-6 1-11 3-13 7l-5 17c-1 4 1 6 4 5l4-14 1 18-3 26c0 3 2 5 5 5l5-1 3-24h4l3 24 5 1c3 0 5-2 5-5l-3-26 1-18 4 14c3 1 5-1 4-5l-5-17c-2-4-7-6-13-7z",
-    beast: "M12 50c2-9 8-15 18-17l22-1c8 0 14-4 20-8l6-4c5-2 10 0 12 4l2 7-6 3c-3 2-4 5-6 8l-6 7v20l-4 1-3-15-6 1v14l-4 1-3-14-16 1-2 13h-4l-2-14-6-1-1 15h-4l-1-16c-3-3-5-8-6-13z",
+    beast: "M95 36c-1-3-5-5-9-6l-2-8-4 7c-6 0-10 2-13 5-11 2-24 2-35 0-7-1-13 1-17 6-4-2-8-6-10-10 0 6 3 11 7 14-1 5 0 10 2 14l-2 24h5l3-19c3 2 6 3 10 3l1 16h5l1-16c7 1 15 1 22 0l2 16h5l1-17c4-1 7-4 9-8l2 25h5l1-28c3-4 6-8 7-12 4 0 8-1 10-3z",
     big: "M50 3c6 0 10 4 10 10s-4 9-10 9-10-3-10-9 4-10 10-10zM35 23c-8 2-13 6-15 12l-6 20c-1 4 2 7 6 5l6-16-1 22-4 26c0 3 3 5 6 5h7l4-26h4l4 26h7c3 0 6-2 6-5l-4-26-1-22 6 16c4 2 7-1 6-5l-6-20c-2-6-7-10-15-12z",
     dragon: "M84 16c4 2 6 6 4 10l-8 4-8 10c-3 6-5 11-6 18l3 14 6 9h-5l-7-9-12 3-2 9h-5l-1-12c-8-2-14-6-18-12l-14 4c-4 1-7-1-6-4l18-6c2-6 5-10 9-13l-10-14 14 7 6-10 4 12c6 0 10-2 14-6l6-10c3-4 8-5 11-4z",
     spirit: "M50 18c10 0 17 8 17 19 0 9-3 15-6 21 3 7 2 14-3 20-2 3-5 6-8 8-3-2-6-5-8-8-5-6-6-13-3-20-3-6-6-12-6-21 0-11 7-19 17-19z",
@@ -257,7 +257,7 @@ const MGFIGHT = (() => {
           if (phase === "blow") { pick = st[0]; ret.setAttribute("cx", R1(pick[0])); ret.setAttribute("cy", R1(pick[1])); ret.setAttribute("r", "3.4"); const s = spotAt(pick); ret.setAttribute("class", "mgf-ret locked" + (s ? (s.open ? " on" : " shut") : "")); api.sfx("mg-tick"); api.haptic("tick"); setHint(); }
           return;
         }
-        if (sw.len < 3) { api.html(".mgc-hint").classList.remove("nudge"); void api.html(".mgc-hint").offsetWidth; api.html(".mgc-hint").classList.add("nudge"); return; }   // a tap on a phone: show the rule again
+        if (sw.len < 3) { api.html(".mcg-hint").classList.remove("nudge"); void api.html(".mcg-hint").offsetWidth; api.html(".mcg-hint").classList.add("nudge"); return; }   // a tap on a phone: show the rule again
         if (phase === "follow") { follow = { ang: sw.ang, len: sw.len }; api.impact(sw.to[0], sw.to[1], { power: 1.2, ang: sw.ang, spread: 90, sound: "mg-slash" }); return next(); }
         const b = { p: st[0], ang: sw.ang, len: sw.len }; blows.push(b); land(b); next();
       },
@@ -275,7 +275,7 @@ const MGFIGHT = (() => {
       if (!d) return;
       const ang = C.DIR_ANG[d];
       if (phase === "follow") { follow = { ang, pc: true, fin: true }; api.impact(50, 50, { power: 1.2, ang, spread: 90, sound: "mg-slash" }); return next(); }
-      if (!pick) { const h = api.html(".mgc-hint"); h.classList.remove("nudge"); void h.offsetWidth; h.classList.add("nudge"); return; }
+      if (!pick) { const h = api.html(".mcg-hint"); h.classList.remove("nudge"); void h.offsetWidth; h.classList.add("nudge"); return; }
       const b = { p: pick, ang, pc: true };
       if (pz.cls === "thrust") { b.fin = false; pendingThrust = b; api.setHint(`${api.cap("Space")} ${tr("to lunge")}`); return; }
       b.fin = pz.cls === "smash" ? shiftDown : pz.cls === "quiet" ? !shiftDown : true;
@@ -497,7 +497,7 @@ const MGFIGHT = (() => {
   });
   function runeView(api, pz, pc) {
     const col = `rgb(${pz.col.join(",")})`;
-    api.stage.style.setProperty("--mgc-col", col);
+    api.stage.style.setProperty("--mcg-col", col);
     let wi = 0;   // shouts: which word
     const panelsOf = () => (pz.words ? [pz.tpls[wi]] : pz.tpls);
     const strokes = pz.tpls.map(() => []);
@@ -583,7 +583,7 @@ const MGFIGHT = (() => {
         const L = live.get(id); live.delete(id); if (!L) return;
         L.tl.end();
         const len = C.pathLen(st), need = lens[L.i][Math.min(strokes[L.i].length, lens[L.i].length - 1)];
-        if (len < Math.max(6, need * (pz.multi ? 0.4 : 0.35))) { L.tl.t.keep = false; const h = api.html(".mgc-hint"); h.classList.remove("nudge"); void h.offsetWidth; h.classList.add("nudge"); return; }   // too short: not a stroke yet
+        if (len < Math.max(6, need * (pz.multi ? 0.4 : 0.35))) { L.tl.t.keep = false; const h = api.html(".mcg-hint"); h.classList.remove("nudge"); void h.offsetWidth; h.classList.add("nudge"); return; }   // too short: not a stroke yet
         strokes[L.i].push(st);
         if (L.i === 0) mirrorTrail(st);
         maybeEnd();

@@ -179,7 +179,7 @@ const MINIGAME = (() => {
     let d = null; try { d = MGFIGHT.describe(f, a, g, o); } catch (e) { console.error("minigame", a, e); }
     if (!d) return Promise.resolve(grade(0.5, g));
     const w = tolOf(f, a, g);
-    return MGCORE.play(d.def, host, d.g, { cls: `tbtime mg mgc-fight mg-${g.kind}${g.id ? " mg-id-" + g.id : ""}${g.hard || g.kind === "power" ? " hard" : ""}${g.dual ? " dual" : ""}`, label: o.label, icon: o.icon, w, onProgress: o.onProgress, labelOf: (r) => grade(r.score, g).label })
+    return MGCORE.play(d.def, host, d.g, { cls: `tbtime mg mcg-fight mg-${g.kind}${g.id ? " mg-id-" + g.id : ""}${g.hard || g.kind === "power" ? " hard" : ""}${g.dual ? " dual" : ""}`, label: o.label, icon: o.icon, w, onProgress: o.onProgress, labelOf: (r) => grade(r.score, g).label })
       .then((r) => (r && r.auto ? Object.assign(grade(0.5, g), { auto: true }) : Object.assign(grade(r ? r.score : 0.5, g), { score: r ? r.score : 0.5, parts: r ? r.parts : {} })), (e) => { console.error("minigame", a, e); return grade(0.5, g); });
   }
   /* Settings → Fights */
