@@ -7,6 +7,10 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b474-scrfix": ["Drobne poprawki: wyszukiwarka i przycisk Wstecz",
+      "Wyszukiwarka: wybranie ustawienia (np. Rozmiar tekstu) znowu otwiera Ustawienia przy tym wierszu, a nie menu.",
+      "Przycisk Wstecz najpierw zamyka okno wyszukiwania otwarte z menu, zamiast zamykać menu schowane pod nim.",
+      "Przycisk Ustawienia w menu Tab od razu otwiera Ustawienia."],
     "b473-perfpass": ["Płynniej na słabszych telefonach",
       "Menu, mapa i kompas nie zmuszają już telefonu do przeliczania wyglądu całego ekranu przy każdej drobnej zmianie. Długie listy, jak Przedmioty i Magia, działają lżej.",
       "Obrazki, które już widziałeś, zostają gotowe, gdy doczytują się nowe, więc obraz miasta nie jest malowany w kółko.",

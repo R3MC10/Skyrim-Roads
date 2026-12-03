@@ -10,6 +10,11 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
+    { id: "b474-scrfix", build: 474, date: "4 Dec 2026", title: "Small fixes: search and the Back button", items: [
+      "Search: picking a setting (like Text size) opens Settings at that row again, instead of the menu.",
+      "The Back button closes the search window first when you opened it from the menu, instead of closing the menu hidden behind it.",
+      "The Tab menu's Settings button opens Settings straight away.",
+    ] },
     { id: "b473-perfpass", build: 473, date: "4 Dec 2026", title: "Smoother on slow phones", items: [
       "Menus, the map and the compass no longer make the phone redo the look of the whole screen every time something small changes. Long lists like Items and Magic feel lighter.",
       "Pictures you've already seen stay ready when new ones finish loading, so the town picture isn't painted again and again.",

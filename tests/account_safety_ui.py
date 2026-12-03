@@ -9,6 +9,8 @@ Start the server first: (cd server && PORT=8788 node src/index.js). Prints RESUL
    the two copies are shown instead of the account's copy silently replacing the device's one."""
 import asyncio, sys, os, json
 from playwright.async_api import async_playwright
+# &released: the new campaign is out, so the account only plays heroes made with it on (older ones are wiped: ncrelease.js);
+# the test server runs the classic game unless asked
 GP = sys.argv[1] if len(sys.argv) > 1 else "8901"
 SP = sys.argv[2] if len(sys.argv) > 2 else "8788"
 CHROME = (__import__("os").environ.get("CHROME") or ("/usr/bin/google-chrome" if __import__("os").path.exists("/usr/bin/google-chrome") else None))
@@ -17,7 +19,7 @@ def ok(c, m):
     print(("ok   " if c else "FAIL ") + m)
     if not c: fails.append(m)
 TAG = str(os.getpid() % 100000)
-url = lambda dev: f"http://localhost:{GP}/index.html?net=bc&notut&p={dev}&server=http://localhost:{SP}"
+url = lambda dev: f"http://localhost:{GP}/index.html?net=bc&notut&p={dev}&released&server=http://localhost:{SP}"
 PW = "dragonborn1"
 
 async def menu(pg):

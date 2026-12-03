@@ -17,7 +17,7 @@
     "Careers": "Kariery", "Bard, merchant and hunter: ranks and career jobs": "Bard, kupiec i myśliwy: rangi i zlecenia kariery",
     "Hunters' lodge": "Chata myśliwych", "Pelt buyer, bounty board and your trophy wall": "Skup skór, tablica nagród i twoja ściana trofeów",
     "Hall of Finds": "Sala Znalezisk", "Put your one-of-a-kind finds on display": "Wystaw swoje wyjątkowe znaleziska",
-    "Spell research": "Badania zaklęć", "Design your own spells at the College": "Projektuj własne zaklęcia w Kolegium",
+    "Spell research": "Badania zaklęć", "Design your own spells at the College": "Projektuj własne zaklęcia w Akademii",
     "Favourite spells": "Ulubione zaklęcia", "Your starred spells, ready to cast": "Twoje oznaczone gwiazdką zaklęcia, gotowe do rzucenia",
     "The quarters of the town you're in": "Dzielnice miasta, w którym jesteś",
     "Your homes": "Twoje domy", "Your house: rooms, decor, steward, and the cabin": "Twój dom: pokoje, wystrój, zarządca i chata",

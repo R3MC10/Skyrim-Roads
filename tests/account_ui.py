@@ -7,6 +7,8 @@ A takes it back (password + Play here instead), sees the two copies and loads th
 menu has no Account item. Both art styles. Screenshots in tests/acct/."""
 import asyncio, sys, os
 from playwright.async_api import async_playwright
+# &released: the new campaign is out, so the account only plays heroes made with it on (older ones are wiped: ncrelease.js);
+# the test server runs the classic game unless asked
 GP = sys.argv[1] if len(sys.argv) > 1 else "8901"
 SP = sys.argv[2] if len(sys.argv) > 2 else "8788"
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "acct") + os.sep; os.makedirs(OUT, exist_ok=True)
@@ -17,7 +19,7 @@ def ok(c, m):
     if not c: fails.append(m)
 
 def url(dev, extra=""):
-    return f"http://localhost:{GP}/index.html?net=bc&notut&p={dev}&server=http://localhost:{SP}{extra}"
+    return f"http://localhost:{GP}/index.html?net=bc&notut&p={dev}&released&server=http://localhost:{SP}{extra}"
 
 async def title_menu(pg):
     for _ in range(30):
