@@ -294,7 +294,8 @@ const G = (() => {
     + (withHorse(s) ? (typeof HORSES !== "undefined" ? HORSES.carry(s) : D.HORSE_CARRY) : 0) + (P(s, "extra_pockets") ? 100 : 0) + fxSum(s, "carry") + (typeof PFX !== "undefined" ? PFX.num(s, "carry") : 0) + (s.stone === "steed" ? 100 : 0) + (s.follower ? 100 + (typeof BONDS2 !== "undefined" ? BONDS2.carry(s) : 0) : 0)   // [OURS] a follower carries 100 for you (more from Companion rank, bonds.js)
     + (typeof PETS !== "undefined" ? PETS.carry(s) : 0)   // a pet carries a little too (pets.js)
     + (typeof HALL !== "undefined" ? HALL.carryBonus() : 0)   // [OURS] Jarl's Keep tier of the shared hall
-    + (typeof CARAVANS !== "undefined" ? CARAVANS.cartCarry(s) : 0);   // [OURS] a cart behind your horse
+    + (typeof CARAVANS !== "undefined" ? CARAVANS.cartCarry(s) : 0)   // [OURS] a cart behind your horse
+    + (typeof POUCHES !== "undefined" ? POUCHES.carry(s) : 0);   // [OURS] the belt pouch and bandolier you wear (pouches.js)
   const overweight = (s) => carried(s) > capacity(s);
   const lo = (s) => s.loadouts[s.loadout] || Object.values(s.loadouts)[0];
   function equipment(s) {
