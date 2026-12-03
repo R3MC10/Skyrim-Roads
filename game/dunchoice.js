@@ -61,6 +61,7 @@ const DUNCHOICE = (() => {
       <span class="dchd"><span class="dcname"><span class="dcic" aria-hidden="true">${icon(n.type)}</span> <span>${esc(label(n.type))}</span>${same ? ` <small class="dcside">${esc(sideName(i, nx.length))}</small>` : ""}</span><span class="dcrisk r${h.risk < 0 ? "u" : h.risk}">${esc(h.riskTxt)}</span></span>
       <span class="dcwhat">${esc(h.what)}</span>
       <span class="dcgain${h.need ? " need" : ""}"><span class="dclab">Reward</span> <span>${esc(h.gain)}</span>${h.need ? ` <small>· you need it</small>` : ""}</span>
+      ${typeof DYNDUN !== "undefined" ? DYNDUN.cardTag(d, d.row + 1, +col) : ""}
       ${thenTxt ? `<span class="dcthen"><span class="dclab">Then</span> ${thenTxt}</span>` : ""}
     </span>`;
   }
