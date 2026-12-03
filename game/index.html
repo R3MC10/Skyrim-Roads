@@ -6552,6 +6552,7 @@ html.mq-on .nc2meet,html.mq-on #nfhbtn,html.mq-on #bugbtn{visibility:hidden}
 .ncsidepick .ncsp-o{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;min-height:48px;white-space:normal}
 .ncsidepick .ncsp-o span{font-size:13px;font-weight:400;opacity:.8}
 .ncsidepick .ncsp-x{align-self:flex-end}
+body:has(#ncsidepick) #bugbtn,body:has(#ncsidepick) #nfhbtn,body:has(#ncsidepick) .ncside{visibility:hidden}
 /* [qa3] the "Quest added" card on phones: left:50% left it only half the screen to shrink into, and with its text allowed
    to wrap anywhere the quest name came out a letter or two per line. It takes its full width now. */
 @media (max-width:600px){#tkadd{width:min(94vw,460px);box-sizing:border-box}#tkadd .tka-t b,#tkadd .tka-t span{overflow-wrap:break-word}}

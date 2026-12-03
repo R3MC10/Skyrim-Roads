@@ -311,6 +311,8 @@ const NCSIDE = (() => {
     if (S) curS = S;
     dock();
     const list = talksHere(S), h = pickTalk(list);
+    const pk = document.getElementById("ncsidepick");   // the pick list goes when a talk opens or you leave the place
+    if (pk && (list.length < 2 || (typeof DIALOGUE2 !== "undefined" && DIALOGUE2.isOpen()))) pk.remove();
     let el = document.getElementById("ncside");
     if (!h || (typeof DIALOGUE2 !== "undefined" && DIALOGUE2.isOpen())) { if (el) el.remove(); return; }
     if (!el) {
