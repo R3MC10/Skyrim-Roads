@@ -7,6 +7,13 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b472-menus": ["Menu łatwiejsze do czytania i szukania",
+      "Na telefonach małe napisy i linie stanu są większe i jaśniejsze, a każdy przycisk, zakładka i zwijana sekcja ma co najmniej wysokość kciuka.",
+      "Zakładka Okolica: na górze rząd „Popularne tutaj” z miejscami, które otwierasz najczęściej, i Sprzedaj graty jednym stuknięciem, gdy sklep tutaj to kupi.",
+      "Grupy w Okolicy to teraz Karczma, Dzielnice, Sklepy, Usługi, Praca i zlecenia, Twoje miejsca oraz Rozrywka i wydarzenia. Scena barda, faktoria, chata myśliwych i rangi pracy są teraz w Praca i zlecenia.",
+      "Zwinięte grupy nadal pokazują, co jest w środku, więc widać, gdzie co jest, bez otwierania. Rozrywka i wydarzenia startują zwinięte.",
+      "Miejsca bez ikony (scena barda, faktoria, chaty, rangi pracy) mają ją teraz.",
+      "Wyszukiwarka znajduje też nowsze rzeczy: przetrwanie (jedz, pij, obóz), sprzedaż gratów, kariery, chatę myśliwych, Salę Znalezisk, badania zaklęć, ulubione zaklęcia, dzielnice, twoje domy, legendę mapy i wyprawy. Każda pokazuje się dopiero, gdy ją odblokujesz."],
     "b471-qaplay4": ["Poprawki z rozgrywki: pierwsze godziny i nowe mody",
       "Rozmowy znowu działają: linijki rozmowy nie nakładają się już jedna na drugą.",
       "Karty „Nowość: …” naprawdę przychodzą po jednej: kariery, dzielnice miast, pokoje w domu i opowieści z drogi też czekają na swoją kolej, a następna karta czeka kilka sekund po zamknięciu poprzedniej. Żadna karta nie wyskakuje na przegranej walce, w rozmowie ani w scenie fabularnej.",
