@@ -185,5 +185,5 @@ const ART = (() => {
     if (o && o.waiting) { for (const k of waiting) cache.delete(k); waiting.clear(); return; }
     cache.clear(); waiting.clear();
   };
-  return { PAL, H, style, drawingStyle, canvas, url, html, seeded, clear, noteSrc, budget, sharpen };
+  return { PAL, H, style, drawingStyle, canvas, url, html, cachedOnly, seeded, clear, noteSrc, budget, sharpen };
 })();

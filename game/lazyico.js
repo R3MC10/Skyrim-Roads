@@ -28,7 +28,16 @@ const LAZYICO = (() => {
     const make = makers.get(el.dataset.lzi); if (!make || !el.isConnected) return;
     makers.delete(el.dataset.lzi);
     let h = ""; try { h = make(); } catch { h = ""; }
-    if (h) { el.insertAdjacentHTML("beforebegin", h); el.remove(); st.filled++; }
+    if (!h) return;
+    /* the box is an <img> of the same size: it takes the icon's picture and attributes in place, so nothing moves and
+       the menu isn't laid out again for each icon (anything else replaces the box) */
+    const tpl = document.createElement("template"); tpl.innerHTML = h.trim();
+    const n = tpl.content.firstElementChild;
+    if (n && n.tagName === "IMG" && tpl.content.childElementCount === 1) {
+      for (const a of [...el.attributes]) if (!n.hasAttribute(a.name)) el.removeAttribute(a.name);
+      for (const a of [...n.attributes]) if (el.getAttribute(a.name) !== a.value) el.setAttribute(a.name, a.value);
+    } else { el.insertAdjacentHTML("beforebegin", h); el.remove(); }
+    st.filled++;
   }
   const ric = (fn) => (live && typeof requestIdleCallback === "function" ? requestIdleCallback(fn, { timeout: 300 }) : setTimeout(() => fn({ timeRemaining: () => 8, didTimeout: true }), 16));
   function fill(root) {
@@ -48,7 +57,8 @@ const LAZYICO = (() => {
         if (my !== gen) return;
         const left = boxes(); if (!left.length) { list.removeEventListener("scroll", onScroll); return; }
         const t0 = performance.now();
-        for (const b of left) { put(b); if ((dl && !dl.didTimeout && dl.timeRemaining() < 2) || performance.now() - t0 > 8) break; }
+        const cap = dl && !dl.didTimeout ? Math.max(4, Math.min(12, dl.timeRemaining() - 1)) : 30;   // a page with no idle time still gets short slices
+        for (const b of left) { put(b); if (performance.now() - t0 > cap) break; }
         ric(step);
       };
       ric(step);
