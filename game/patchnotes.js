@@ -10,6 +10,13 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
+    { id: "b490-parity", build: 490, date: "4 Dec 2026", title: "PC and phone: nothing missing on either", items: [
+      "PC: your warmth, food, drink and rest now show at the top of the map. Click them for the details, eating, drinking and camping.",
+      "PC: a ★ Favourites button on the bottom bar, or press F, opens your favourites wheel (phones have it in the top bar).",
+      "PC: the bard's song game, hunting, fishing and the other mini-games keep their keys. Pressing J or K mid-song no longer opens the Journal or your skills, and W A S D no longer pans the map behind a hunt.",
+      "PC: a treasure map's dig site and other things about the spot you stand on now show in the Area panel.",
+      "PC app: game updates now keep the full-size pictures and music instead of the smaller phone ones.",
+    ] },
     { id: "b489-spellnames", build: 489, date: "4 Dec 2026", title: "Magic gets names of its own", items: [
       "Every old spell now has a name of our own, in English and Polish: Emberstream, Rime Shard, Blazing Orb, Leaping Storm, Mending Hand, Birch Hide, Wraith Sword, Call Spirit Wolf, Soul Snare, Steel Heart and about ninety more. Same spells, same effects, nothing to relearn.",
       "The schools of magic have new names too: Elementalism (fire, frost, lightning), Mending (healing and wards), Shaping, Summoning, Glamour and Soulcraft.",

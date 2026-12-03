@@ -6788,6 +6788,11 @@ html[lang=pl] .au-tile b{-webkit-line-clamp:3}
 #nfhbtn::before{inset:-2px}
 #hudlane.nc-hb{padding-left:52px}
 .bugbtn{width:44px;height:44px}
+/* [parity] PC map home: the survival strip floats under the compass (phones show it on the World screen, hidden under the PC map) */
+.pcsurv{display:none}
+html.pcmap.pc-home .pcsurv.on{display:block;position:fixed;top:50px;left:50%;transform:translateX(-50%);z-index:4;width:min(440px,36vw)}
+html.pcmap .pcsurv .svhud{margin:0;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+html.pcmap .pcsurv .wxcold{margin:0}
 </style>
 <script src="gameicons.js"></script>
 <script src="vrand.js"></script>

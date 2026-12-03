@@ -7,6 +7,13 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b490-parity": ["PC i telefon: niczego nie brakuje",
+      "PC: ciepło, jedzenie, picie i sen widać teraz u góry mapy. Kliknij je, żeby zobaczyć szczegóły, zjeść, napić się albo rozbić obóz.",
+      "PC: przycisk ★ Ulubione na dolnym pasku albo klawisz F otwiera koło ulubionych (na telefonie jest na górnym pasku).",
+      "PC: piosenka barda, polowanie, łowienie ryb i inne minigry zachowują swoje klawisze. J albo K w trakcie piosenki nie otwierają już Dziennika ani umiejętności, a W A S D nie przesuwa mapy za polowaniem.",
+      "PC: miejsce do kopania z mapy skarbów i inne rzeczy o miejscu, w którym stoisz, widać teraz w panelu Okolica.",
+      "Aplikacja na PC: aktualizacje gry zachowują teraz obrazy i muzykę w pełnej jakości zamiast mniejszych, telefonowych.",
+    ],
     "b489-spellnames": ["Magia dostaje własne nazwy",
       "Każde stare zaklęcie ma teraz naszą własną nazwę, po angielsku i po polsku: Strumień żaru, Szronowy odłamek, Płonąca kula, Skacząca burza, Kojąca dłoń, Brzozowa skóra, Widmowy miecz, Wezwanie widmowego wilka, Sidła duszy, Stalowe serce i jeszcze około dziewięćdziesięciu. Te same zaklęcia, te same efekty, nic do nauki od nowa.",
       "Szkoły magii też mają nowe nazwy: Magia żywiołów (ogień, mróz, błyskawice), Uzdrawianie (leczenie i osłony), Kształtowanie, Przyzywanie, Mamienie i Sztuka dusz.",
