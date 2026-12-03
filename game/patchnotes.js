@@ -10,6 +10,14 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
+    { id: "b484-balance3", build: 484, date: "4 Dec 2026", title: "Balance fixes 3: fair fights for blades and bows", items: [
+      "Some weapon runes were counted as extra damage when the game sized a tough foe for you, even ones that don't add damage (Rending, Hollowbane, Leeching...). Foes got far more health than your blade could take off. Now only runes that really hurt count.",
+      "Rogues around level 10 win most of their fights with strong foes again (about 8 in 10, was about half).",
+      "Warriors at level 30-40 finish a dungeon master in about 7-8 rounds instead of 11-15.",
+      "Archers at level 30-40 beat the strongest dungeon masters about 3 times in 4 (was about half). Bows didn't get stronger: foes are now sized for how many arrows you can really loose in a round.",
+      "Frost runes (every power attack shatters the frost) and a sneak attack to open a fight now count when a foe's health is set, so high-level rogues don't end masters in a blink.",
+      "Auto no longer wastes the last action of a turn on a spell that barely scratches the foe when you're out of breath: it keeps your guard up instead.",
+    ] },
     { id: "b483-leaderout", build: 483, date: "4 Dec 2026", title: "The leader leads the way out", items: [
       "Party dungeons: when the party leader leaves a dungeon, the whole party now leaves with them. The loot vote runs for everyone as usual (gold split evenly), then you're all outside together.",
       "Everyone sees who led them out, and nobody is left on an old room screen. The leader's Leave button now says Lead the party out.",
