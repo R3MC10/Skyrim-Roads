@@ -171,7 +171,7 @@ const LOCKGAME = (() => {
     const cv = el.querySelector("#lpc"), turn = el.querySelector("#lpturn"), ang = el.querySelector("#lpang");
     lp = { st, o, face, plate, done, el, cv, ang, acc: 0, last: performance.now(), t0: performance.now(), now: 0, fx: [], disp: 90, seenBroken: 0, insertAt: performance.now(), openAt: 0, finishAt: 0, jolt: 0, creak: 0, bg: null, lastHint: "" };
     const send = (k, a) => { if (!lp || lp.st.over) return; const ev = [lp.st.tick, k]; if (a !== undefined) ev.push(Math.round(a * 2) / 2); input(lp.st, ev); };
-    const hold = (v) => (e) => { e.preventDefault(); if (!lp) return; if (v && !lp.st.holding) { send("d"); if (lp.st.holding) sfx("click"); } else if (!v && lp.st.holding) send("u"); };
+    const hold = (v) => (e) => { e.preventDefault(); if (!lp) return; if (v && !lp.st.holding) { send("d"); if (lp.st.holding) sfx("lockpick"); } else if (!v && lp.st.holding) send("u"); };
     turn.addEventListener("pointerdown", hold(true));
     ["pointerup", "pointerleave", "pointercancel"].forEach((n) => turn.addEventListener(n, hold(false)));
     turn.addEventListener("contextmenu", (e) => e.preventDefault());
@@ -221,15 +221,15 @@ const LOCKGAME = (() => {
   function react(now, dt) {
     const L = lp, st = L.st, rm = reduce();
     if (st.broken > L.seenBroken) {
-      L.seenBroken = st.broken; sfx("clang"); breakFx(now, rm);
+      L.seenBroken = st.broken; sfx("lockpick-break"); breakFx(now, rm);
       L.insertAt = now + (rm ? 150 : 520); L.jolt = 1;
       const b = DOM && document.querySelector("#lpturn"); if (b) { b.classList.remove("snap"); void b.offsetWidth; b.classList.add("snap"); }
       try { navigator.vibrate?.(60); } catch { /* no vibration */ }
     }
-    if (st.forcing && !st.over) { L.creak -= dt; if (L.creak <= 0) { L.creak = 0.26; sfx("click"); } } else L.creak = 0;
+    if (st.forcing && !st.over) { L.creak -= dt; if (L.creak <= 0) { L.creak = 0.26; sfx("lockpick"); } } else L.creak = 0;
     L.jolt = Math.max(0, L.jolt - dt * 4);
     if (st.over && !L.finishAt) {
-      if (st.opened) { L.openAt = now; sfx("coin"); openFx(now, rm); L.finishAt = now + (rm ? 350 : 1250); L.el.classList.add("won"); }
+      if (st.opened) { L.openAt = now; sfx("lock-open"); openFx(now, rm); L.finishAt = now + (rm ? 350 : 1250); L.el.classList.add("won"); }
       else if (st.left) L.finishAt = now;
       else { L.finishAt = now + (rm ? 300 : 900); L.el.classList.add("out"); }
     }

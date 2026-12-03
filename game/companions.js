@@ -48,7 +48,13 @@ const COMPANIONS = (() => {
   }
   /* the companion's row in the followers table: only while the new campaign is on */
   function addRow(c) { if (typeof TOWNS !== "undefined" && !TOWNS.FOLLOWERS[c.id]) TOWNS.FOLLOWERS[c.id] = [EN(c.name), HOME, 0, c.hp || 140, c.dmg || 11, EN(c.personality), undefined, "nc2"]; }
-  function rowsOn(S) { if (on(S)) for (const c of D_().LIST) addRow(c); }
+  /* [testleak] the three test samples (testsamples.js) shipped by mistake for a while: a hero who took one along lets them go */
+  const GONE = /^nc_(veteran|bard|rival)$/;
+  function dropGone(S) {
+    if (!S || !S.follower || !GONE.test(S.follower.id || "") || comp(S.follower.id)) return;
+    S.follower = null; if (S.companions && GONE.test(S.companions.active || "")) S.companions.active = null;
+  }
+  function rowsOn(S) { dropGone(S); if (on(S)) for (const c of D_().LIST) addRow(c); }
   function installOne(c, pl, pair) {
     {
       pair(c.name); pair(c.personality);

@@ -3,7 +3,7 @@ import fs from "node:fs"; import path from "node:path"; import { fileURLToPath }
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const www = path.join(root, "www"), game = path.join(root, "game");
 fs.rmSync(www, { recursive: true, force: true }); fs.mkdirSync(path.join(www, "fonts"), { recursive: true });
-for (const f of fs.readdirSync(game)) fs.copyFileSync(path.join(game, f), path.join(www, f));
+for (const f of fs.readdirSync(game)) if (f !== "testsamples.js") fs.copyFileSync(path.join(game, f), path.join(www, f));   // testsamples.js is test-only
 fs.copyFileSync(path.join(root, "app.js"), path.join(www, "app.js"));
 // fonts bundled so the app looks right offline
 const fonts = [["cinzel", "Cinzel", [["600", "normal"], ["700", "normal"]]], ["cormorant-garamond", "Cormorant Garamond", [["600", "normal"], ["700", "normal"], ["600", "italic"]]],
