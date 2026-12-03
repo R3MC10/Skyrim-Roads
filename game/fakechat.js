@@ -165,10 +165,26 @@ var FAKECHAT = (() => {
     }
     return out;
   }
+  /* [firstuse] warm(now, lang, onlineAt, ms): works out the 3-hour window's lines a few slots at a time (ms of work at
+     most) and says when they are all kept, so the chat's first fill after start-up can be done in idle time instead of
+     in one go (~2 s on a slow phone: every traveller's day of walking between towns is worked out). ms 0: only asks. */
+  const SPAN = 3 * 3600, clock = () => (typeof performance !== "undefined" ? performance.now() : Date.now());
+  function warm(now, lang = "en", onlineAt, ms = 8) {
+    if (!onlineAt || onlineAt.key == null) return true;
+    const mk = `|${lang}|${onlineAt.key}`, t0 = clock();
+    for (let s = Math.floor((now - SPAN) / SLOT); s <= Math.floor(now / SLOT); s++) {
+      if (slotMemo.has(s + mk)) continue;
+      const t = s * SLOT + Math.floor(B().U("chat-off", s) * SLOT * 0.8);
+      if (t > now) continue;   // not typed yet
+      if (!ms || clock() - t0 > ms) return false;
+      lines(null, s * SLOT, (s + 1) * SLOT - 1, lang, onlineAt);   // keeps that slot's line (the same one mix() would make)
+    }
+    return true;
+  }
   function mix(docs, online, now, lang, onlineAt) {
     const real = (docs || []).filter((d) => !d.fp);
     return [...real, ...lines(online, now - 3 * 3600, now, lang, onlineAt), ...replies(real, online, now, lang)];
   }
-  return { lines, replies, mix, lineFor, LINES, NC, SLOT };
+  return { lines, replies, mix, warm, lineFor, LINES, NC, SLOT };
 })();
 if (typeof module !== "undefined") module.exports = FAKECHAT;

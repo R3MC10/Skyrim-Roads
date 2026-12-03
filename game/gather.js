@@ -145,34 +145,61 @@ const GATHER = (() => {
     if (near(pos, [TY.SEA], 12)) list.push(...COAST);
     return list;
   }
-  function build() {
-    NODES = []; BY = new Map();
-    const regions = [[0, "s"]]; if (WORLD.SOL_OY) regions.push([WORLD.SOL_OY, "o"]);
-    for (const [oy, tag] of regions) {
-      const CELL = tag === "o" ? 32 : 22;   // one possible patch per cell: denser on the mainland, sparser on the island
-      for (let gy = 0; gy < MH / CELL; gy++) for (let gx = 0; gx < MW / CELL; gx++) {
-        const r0 = hash(gx * 7 + (tag === "o" ? 911 : 0), gy * 13 + 3);
-        if (r0 > 0.42) continue;                                     // [OURS] about two cells in five have a patch
+  /* [firstuse] the patches are worked out per cell, only where someone looks (around / byId): the whole map at once
+     (~1,500 cells, each reading the terrain 17 times) froze the first map frame after start-up for ~0.7 s on a slow
+     phone. Same cells, same patches, same order as before; nodes() still makes the full list for whoever wants it. */
+  const regions = () => { const r = [[0, "s", 22]]; if (WORLD.SOL_OY) r.push([WORLD.SOL_OY, "o", 32]); return r; };   // one possible patch per cell: denser on the mainland, sparser on the island
+  const CELLS = new Map(), ORD = new Map();   // "tag gx gy" -> node | null · node -> its place in the full list
+  function cell(oy, tag, CELL, gx, gy) {
+    const ck = tag + gx + " " + gy;
+    if (CELLS.has(ck)) return CELLS.get(ck);
+    let n = null;
+    if (gx >= 0 && gy >= 0 && gx < MW / CELL && gy < MH / CELL) {
+      const r0 = hash(gx * 7 + (tag === "o" ? 911 : 0), gy * 13 + 3);
+      if (r0 <= 0.42) {                                              // [OURS] about two cells in five have a patch
         const x = (gx + 0.15 + 0.7 * hash(gx, gy * 5 + 17)) * CELL / MW, y = oy + (gy + 0.15 + 0.7 * hash(gx * 3 + 5, gy)) * CELL / MH;
         const pos = [+x.toFixed(4), +y.toFixed(4)];
         let list; try { list = plantsAt(pos); } catch (e) { list = null; }
-        if (!list) continue;
-        const ing = pickW(list, hash(gx * 31 + 7, gy * 17 + (tag === "o" ? 5 : 1)));
-        const n = { id: `${tag}${gx}-${gy}`, pos, ing };
-        NODES.push(n);
-        const k = bkey(pos); if (!BY.has(k)) BY.set(k, []); BY.get(k).push(n);
+        if (list) n = { id: `${tag}${gx}-${gy}`, pos, ing: pickW(list, hash(gx * 31 + 7, gy * 17 + (tag === "o" ? 5 : 1))) };
       }
     }
+    CELLS.set(ck, n); return n;
+  }
+  const ord = (tag, CELL, gx, gy) => (tag === "o" ? 1e7 : 0) + gy * Math.ceil(MW / CELL) + gx;   // the order the full build made them in
+  function build() {
+    NODES = []; BY = BY || new Map();
+    for (const [oy, tag, CELL] of regions())
+      for (let gy = 0; gy < MH / CELL; gy++) for (let gx = 0; gx < MW / CELL; gx++) { const n = cell(oy, tag, CELL, gx, gy); if (n) NODES.push(n); }
   }
   const bkey = (pos) => `${Math.floor(pos[0] * MW / BUCKET)}:${Math.floor(pos[1] * MH / BUCKET)}`;
+  /* the patches in one bucket (BUCKET map px square), made on first use */
+  function bucket(bx, by) {
+    BY = BY || new Map();
+    const k = `${bx}:${by}`; let L = BY.get(k); if (L) return L;
+    L = [];
+    for (const [oy, tag, CELL] of regions()) {
+      const x0 = Math.floor((bx * BUCKET) / CELL) - 1, x1 = Math.floor(((bx + 1) * BUCKET) / CELL) + 1;
+      const ly = by * BUCKET - oy * MH, y0 = Math.floor(ly / CELL) - 1, y1 = Math.floor((ly + BUCKET) / CELL) + 1;
+      for (let gy = Math.max(0, y0); gy <= y1; gy++) for (let gx = Math.max(0, x0); gx <= x1; gx++) {
+        const n = cell(oy, tag, CELL, gx, gy);
+        if (n && bkey(n.pos) === k) { ORD.set(n, ord(tag, CELL, gx, gy)); L.push(n); }
+      }
+    }
+    L.sort((a, b) => ORD.get(a) - ORD.get(b));
+    BY.set(k, L); return L;
+  }
   function nodes() { if (!NODES) build(); return NODES; }
   function around(pos, px) {
-    nodes();
     const bx = Math.floor(pos[0] * MW / BUCKET), by = Math.floor(pos[1] * MH / BUCKET), reach = Math.ceil(px / BUCKET), out = [];
-    for (let dy = -reach; dy <= reach; dy++) for (let dx = -reach; dx <= reach; dx++) for (const n of BY.get(`${bx + dx}:${by + dy}`) || []) if (pxd(pos, n.pos) <= px) out.push(n);
+    for (let dy = -reach; dy <= reach; dy++) for (let dx = -reach; dx <= reach; dx++) for (const n of bucket(bx + dx, by + dy)) if (pxd(pos, n.pos) <= px) out.push(n);
     return out;
   }
-  const byId = (id) => nodes().find((n) => n.id === id);
+  function byId(id) {
+    const m = /^([so])(\d+)-(\d+)$/.exec(String(id || ""));
+    if (!m) return null;
+    const R = regions().find((r) => r[1] === m[1]); if (!R) return null;
+    return cell(R[0], R[1], R[2], +m[2], +m[3]) || null;
+  }
 
   // ------------------------------------------------------------------ the player's record
   // a save can carry a half-filled record (an old build, a synced copy): fill in what's missing so picking never throws
