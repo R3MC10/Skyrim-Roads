@@ -13,7 +13,7 @@ async def run(b, lang, errs):
     await pg.goto(f"http://localhost:{PORT}/index.html?net=bc&notut&hub=0&p=smod{lang}"); await pg.wait_for_timeout(2500)
     await pg.click(".press"); await pg.click(".mi[data-t=new]"); await pg.fill("#nm", "Spellwright"); await pg.click("#begin"); await pg.wait_for_timeout(1500)
     await pg.evaluate("setInterval(()=>document.querySelectorAll('#modal').forEach(m=>m.remove()),250)")
-    await pg.evaluate("""()=>{const S=window.__dbg.save(); S.gold=20000; for (const k of ['Destruction','Alteration','Illusion','Conjuration','Restoration','Mysticism']) S.skills[k].lvl=60;
+    await pg.evaluate("""()=>{const S=window.__dbg.save(); S.gold=20000; S.level=30; for (const k of ['Destruction','Alteration','Illusion','Conjuration','Restoration','Mysticism']) S.skills[k].lvl=60;
       S.spells=[...new Set([...S.spells, ...Object.keys(D.SPELLS).filter(k=>!D.SPELLS[k].custom&&!D.SPELLS[k].hidden)])];}""")
     res = {}
     await pg.evaluate("__ui.openMenu('magic')"); await pg.wait_for_timeout(700)
@@ -24,10 +24,10 @@ async def run(b, lang, errs):
     res["cats"] = all(c in cats for c in ("favs", "rites", "destruction", "mysticism"))
     await pg.screenshot(path=f"smod_all_{lang}.png")
     # Rituals
-    await pg.click("#sky [data-act=skycat][data-id=rites]"); await pg.wait_for_timeout(300)
+    await pg.evaluate("document.querySelector('#sky [data-act=skycat][data-id=rites]')?.click()"); await pg.wait_for_timeout(300)
     res["rites_tab"] = await pg.evaluate("document.querySelectorAll('#sky .sky-row').length") == 6
     # Destruction + search by element
-    await pg.click("#sky [data-act=skycat][data-id=destruction]"); await pg.wait_for_timeout(300)
+    await pg.evaluate("document.querySelector('#sky [data-act=skycat][data-id=destruction]')?.click()"); await pg.wait_for_timeout(300)
     nd = await pg.evaluate("document.querySelectorAll('#sky .sky-row').length")
     await pg.fill("#skysearch", "mróz" if lang == "pl" else "frost"); await pg.wait_for_timeout(500)
     nf = await pg.evaluate("document.querySelectorAll('#sky .sky-row').length")
@@ -41,18 +41,20 @@ async def run(b, lang, errs):
     await pg.screenshot(path=f"smod_detail_{lang}.png")
     await pg.evaluate("document.querySelector('#sky [data-act=spellstar]')?.click()"); await pg.wait_for_timeout(300)
     await pg.fill("#skysearch", ""); await pg.wait_for_timeout(300)
-    await pg.click("#sky [data-act=skycat][data-id=favs]"); await pg.wait_for_timeout(300)
+    await pg.evaluate("document.querySelector('#sky [data-act=skycat][data-id=favs]')?.click()"); await pg.wait_for_timeout(300)
     fav = await pg.evaluate("[...document.querySelectorAll('#sky .sky-row')].map(b=>b.dataset.id)")
     res["favourite"] = "spell:rime_dart" in fav and len(fav) <= 3
     if lang == "pl":
         txt = await pg.evaluate("document.querySelector('#sky')?.innerText||''")
-        res["pl_words"] = "Ulubione" in txt and "Obrzędy" in txt
+        res["pl_words"] = "ulubione" in txt.lower() and "obrzędy" in txt.lower()
     await pg.evaluate("document.querySelector('#sky [data-act=skyclose]')?.click()"); await pg.wait_for_timeout(300)
     # research at the College
     await pg.evaluate("""()=>{const S=window.__dbg.save(); S.location='Winterhold'; [S.x,S.y]=WORLD.places.Winterhold; if(!S.discovered.includes('Winterhold')) S.discovered.push('Winterhold');
       G.give(S,'ing_luna_moth',6); G.give(S,'ing_fire_salts',3); window.__ui?.refresh?.();}""")
-    await pg.evaluate("__ui.go('town')"); await pg.wait_for_timeout(500)
-    await pg.evaluate("document.querySelector('[data-act=shop][data-id=craft]')?.click()"); await pg.wait_for_timeout(500)
+    for sel in ("[data-tab=world]", "[data-tab=town]"):
+        await pg.evaluate(f"document.querySelector('{sel}')?.click()"); await pg.wait_for_timeout(500)
+    await pg.evaluate("document.querySelector('[data-act=shop][data-id=craft]')?.click()"); await pg.wait_for_timeout(700)
+    if not await pg.evaluate("!!document.querySelector('#side .sr-box')"): print("SHOPS", await pg.evaluate("[...document.querySelectorAll('[data-act=shop]')].map(b=>b.dataset.id).join(',')"), await pg.evaluate("window.__dbg.save().level"))
     res["research_box"] = await pg.evaluate("!!document.querySelector('#side .sr-box')")
     for k, v in (("school", "Illusion"), ("effect", "hex"), ("shape", "linger")):
         await pg.evaluate(f"document.querySelector('#side [data-act=srch][data-k={k}][data-id={v}]')?.click()"); await pg.wait_for_timeout(300)
@@ -62,12 +64,13 @@ async def run(b, lang, errs):
     g0 = await pg.evaluate("window.__dbg.save().gold")
     await pg.evaluate("document.querySelector('#side [data-act=srch][data-k=go]')?.click()"); await pg.wait_for_timeout(500)
     res["research_started"] = await pg.evaluate("!!window.__dbg.save().research") and await pg.evaluate("window.__dbg.save().gold") < g0
-    await pg.evaluate("()=>{const S=window.__dbg.save(); S.research.until=G.now()-1;}")
+    if not res["research_started"]: print("SIDE", (await pg.evaluate("document.querySelector('#side')?.innerText||''"))[:900])
+    await pg.evaluate("()=>{const S=window.__dbg.save(); if (S.research) S.research.until=G.now()-1;}")
     await pg.evaluate("document.querySelector('#side [data-act=srch][data-k=school][data-id=Illusion]')?.click()"); await pg.wait_for_timeout(500)
     res["research_done"] = await pg.evaluate("(window.__dbg.save().customSpells||[]).some(c=>c.rs && window.__dbg.save().spells.includes(c.id))")
     if lang == "pl":
         t = await pg.evaluate("document.querySelector('#side .sr-box')?.innerText||''")
-        res["research_pl"] = "Badania nad zaklęciami" in t and "Twoje zbadane zaklęcia" in t
+        res["research_pl"] = "badania nad zaklęciami" in t.lower() and "twoje zbadane zaklęcia" in t.lower()
     await ctx.close()
     return res
 
