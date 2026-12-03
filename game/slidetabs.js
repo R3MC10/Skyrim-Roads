@@ -152,6 +152,7 @@ const SLIDETABS = (() => {
   // ---- drag with the mouse (fingers scroll natively)
   let drag = null, eatClick = 0;
   function onDown(e) {
+    eatClick = 0;   // a new press: an old drag (whose release fired no click) doesn't eat this tap
     if (e.pointerType === "touch" || e.button !== 0) return;
     const row = e.target.closest?.(".st-row.st-ov"); if (!row) return;
     drag = { row, x: e.clientX, left: row.scrollLeft, moved: false, id: e.pointerId };
