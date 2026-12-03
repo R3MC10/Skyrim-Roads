@@ -51,7 +51,7 @@ async def main():
         for t in ["map", "hero", "town", "log"]:
             if not await pg.query_selector(f"[data-tab={t}]"): continue   # tabs that moved into other screens
             await tab(pg, t)
-            await js(pg, "document.querySelector('.uxhead .uxi').click()")
+            await js(pg, "document.querySelector('.uxhead .uxi[data-act=uxhelp]').click()")
             txt = await pg.evaluate("document.querySelector('.uxpop')?.innerText || ''")
             check(len(txt) > 40, f"ⓘ help on {t}")
             await js(pg, "document.querySelector('.uxpop [data-act=uxhelp]').click()")

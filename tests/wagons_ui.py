@@ -11,7 +11,7 @@ EXE = os.environ.get("CHROME") or ("/usr/bin/google-chrome" if os.path.exists("/
 # a caravan halfway down its road; the hero stands back down that road (in sight, not beside them), the map centred on the wagons
 SETUP = """(z)=>{
   const S = window.__dbg.save(), t = G.now();
-  S.level = Math.max(S.level, 20);   // caravans show on the map once world events open (unlocks.js: a level)
+  S.level = Math.max(S.level, 20); S.sideAsked = true;   // (no Pick a Side letter on top)   // caravans show on the map once world events open (unlocks.js: a level)
   const c = CARAVANS.all(t).filter(x => x.phase === 'road').sort((a, b) => Math.abs(CVROAD.frac(a, t) - 0.5) - Math.abs(CVROAD.frac(b, t) - 0.5))[0];
   if (!c) return null;
   for (const n of Object.keys(WORLD.places)) if (!S.discovered.includes(n)) S.discovered.push(n);
