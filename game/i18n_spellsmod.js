@@ -54,7 +54,7 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     "Spell research": "Badania nad zaklęciami", "Pick a school, an effect and a shape. The scholars need gold, reagents and time; your skill sets how strong it gets.":
       "Wybierz szkołę, efekt i kształt. Uczeni potrzebują złota, składników i czasu; twoja umiejętność decyduje, jak silne będzie zaklęcie.",
     "Pick a school.": "Wybierz szkołę.", "Pick an effect.": "Wybierz efekt.", "Pick a shape.": "Wybierz kształt.", "Call off": "Przerwij", "None yet.": "Jeszcze żadnych.",
-    "Name it (optional)": "Nazwij je (opcjonalnie)", "Spells are researched at the College of Winterhold.": "Zaklęcia bada się w Kolegium Zimowej Twierdzy.",
+    "Name it (optional)": "Nazwij je (opcjonalnie)", "Spells are researched only at the mages' College.": "Zaklęcia bada się tylko w Akademii magów.",
     "The scholars are already working on one of your spells.": "Uczeni już pracują nad jednym z twoich zaklęć.", "Nothing is being researched.": "Nic nie jest badane.",
     "Bolt (row)": "Pocisk (rząd)", Bolt: "Pocisk", "Burst (row)": "Wybuch (rząd)", "Lingering (over time)": "Trwanie (z czasem)",
     Fire: "Ogień", Frost: "Mróz", Shock: "Porażenie", Healing: "Leczenie", Sunlight: "Słońce", "Stone skin": "Kamienna skóra", Expose: "Odsłonięcie", Summon: "Przyzwanie",

@@ -113,7 +113,7 @@ var I18N_SWEEP3 = (() => {
     "Telvanni master wizard": "Mistrz czarodziejów Telvanni", "Northern Maiden": "Północna Panna", "The Northern Maiden": "Północna Panna", "The Northern Maiden's the fastest ship on the Sea of Ghosts. Mostly.": "Północna Panna to najszybszy statek na Morzu Duchów. Przeważnie.",
     "Ash on the wind. We'll be at Raven Rock soon enough.": "Popiół na wietrze. Niedługo będziemy w Kruczej Skale.",
     "You? At this hour? ...Fine. But you pay extra.": "Ty? O tej porze? ...Niech będzie. Ale płacisz więcej.", "This better be worth it.": "Oby było warto.",
-    "Cooked at an inn's pot or your own campfire.": "Gotowane w kotle w karczmie albo przy własnym ognisku.", "Expert tomes are sold at the College of Winterhold.": "Księgi Eksperta sprzedaje Kolegium Zimowej Twierdzy.",
+    "Cooked at an inn's pot or your own campfire.": "Gotowane w kotle w karczmie albo przy własnym ognisku.", "Expert tomes are sold at the College of Winterhold.": "Księgi Eksperta sprzedaje Akademia w Zimowej Twierdzy.",
     "No shop you know has it for you right now.": "Żaden znany ci sklep nie ma tego teraz dla ciebie.",
     "You arrive at the border of Skyrim, in the back of a cart, with nothing but the road ahead.": "Docierasz do granicy Skyrim na pace wozu, a przed tobą tylko droga.",
     "Your road begins at Riverwood. Where it goes from here is up to you.": "Twoja droga zaczyna się w Rzecznej Puszczy. Dokąd poprowadzi, zależy od ciebie.",
