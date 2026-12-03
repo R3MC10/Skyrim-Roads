@@ -215,6 +215,16 @@ for (const k of J.CAREERS) {
   ok(J.rank(r4, "hunter") === 4 && PFX.out(f, { tag: ["beast"] }) >= 1.05, "rank 4: you hit beasts harder");
 }
 
+// ---- 7b. [qa5] a rank earned off-screen (a lodge bounty, skinning) shows as a card when the lodge is drawn, not silently
+{ const s = fresh(); at(s, "Whiterun"); J.checkRanks(s); J.st(s).hunt.pts = 13; const got = [];
+  const R0 = typeof REWARDS !== "undefined" ? REWARDS.push : null, F0 = typeof FEATLOCK !== "undefined" ? FEATLOCK.card : null;
+  if (typeof FEATLOCK !== "undefined") FEATLOCK.card = (_s, cd) => { got.push(cd); return true; };
+  else globalThis.REWARDS = { push: (cd) => got.push(cd) };
+  J.hunterHTML(s);
+  if (F0) FEATLOCK.card = F0; if (R0) REWARDS.push = R0;
+  ok(J.st(s).rk.hunter === 2 && got.length === 1 && got[0].key === "jmrank:hunter:2" && got[0].title, "lodge card announces the new hunter rank as a card: " + JSON.stringify(got));
+  J.hunterHTML(s); ok(got.length === 1, "only once"); }
+
 // ---- 8. loot, items, perks, hooks
 { for (const id of Object.keys(DT.INSTR)) ok(D.ITEMS[id] && D.ITEMS[id].value > 0, "item " + id);
   for (const k of Object.keys(DT.SONGS)) ok(D.ITEMS["jm_sheet_" + k], "sheet " + k);
