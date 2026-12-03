@@ -264,6 +264,13 @@ for (const [L, FL] of [[25, 25], [40, 40]]) for (const [fn, mk] of Object.entrie
   for (const e of ["mg_ember", "mg_rend", "mg_momentum", "mg_firstblood", "mg_starfall", "mg_leech"]) ok(R["steel + " + e].rate <= fire * 1.8 + 0.015, "rune not wildly above old fire: " + e + " " + Math.round(R["steel + " + e].rate * 100) + "% vs " + Math.round(fire * 100) + "%");
 }
 
+// [qa_top] item cards: a unique's story once (the card prints its desc already); 6 pieces of a family read 3/3, not 6/3
+{ const s = fresh(45); const rid = G.give(s, "mgu_oathring"); const L = GEARMOD.detailLines(s, s.inv.find((r) => r.id === rid));
+  ok(!L.some((l) => l === D.ITEMS.mgu_oathring.desc), "a unique's story isn't repeated under its desc: " + L.join(" | "));
+  for (const k of ["head", "chest", "hands", "feet", "shield", "sword"]) wear(s, "mg_hollowbound_" + k);
+  const L2 = GEARMOD.detailLines(s, s.inv.find((r) => r.item === "mg_hollowbound_chest"));
+  ok(L2.some((l) => l.startsWith("Set (3/3 worn)")) && !L2.some((l) => l.includes("6/3")), "a full set reads 3/3: " + L2.join(" | ")); }
+
 console.log(fails ? fails + " FAILED, " + pass + " passed" : "gear mod ok (" + pass + " checks)");
 if (fails) throw new Error(fails + " failed");
 `, c);

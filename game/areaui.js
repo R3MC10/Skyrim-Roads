@@ -64,7 +64,9 @@ const AREAUI = (() => {
   /* a long how-it-works note: the first sentence shows, the rest folds into "More" (plain text only) */
   function note(txt) {
     if (!txt) return "";
-    const s = String(txt);
+    let s = String(txt);
+    /* [qa_top] fold AFTER translating: the page translator only knows the whole note, not its two halves (the Hall of Finds' note stayed English) */
+    try { if (typeof I18N !== "undefined" && I18N.lang && I18N.lang() === "pl" && I18N.tr && !/</.test(s)) { const r = I18N.tr(s); if (r) s = r; } } catch (e) { /* as it is */ }
     if (s.length < 120 || /</.test(s)) return `<p class="sub au-note">${s}</p>`;
     const m = s.match(/^(.+?[.!?])\s+(.+)$/s);
     if (!m) return `<p class="sub au-note">${s}</p>`;
