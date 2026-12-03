@@ -194,11 +194,13 @@ const I18N_QACORE4 = (() => {
     [/^(.+) is cleared$/, (m) => `${typeof I18N !== "undefined" && I18N.name ? I18N.name("place", m[1], m[1]) : m[1]}: oczyszczone`],
     [/^hits for ~(\d+)$/, (m) => `trafia za ~${m[1]}`],
     [/^Room (\d+) of (\d+)$/, (m) => `Komnata ${m[1]} z ${m[2]}`],
+    // [qa5] shop rows on the road (a returning trader's cart, wagons) and soul gems: "0.5 wt", "1000 charge"
+    [/^(\d+(?:\.\d+)?) wt$/, (m) => `${m[1]} wagi`], [/^(\d+) charge$/, (m) => `ładunek ${m[1]}`],
     [/^found (\d+) gold(?: and (\d+) items?)?$/, (m) => `znaleziono ${m[1]} złota${m[2] ? ` i ${m[2]} ${plural(m[2], "przedmiot", "przedmioty", "przedmiotów")}` : ""}`],
     [/^(\d+) healing potions$/, (m) => `mikstury leczenia: ${m[1]}`],
-    [/^Loot: (\d+) gold(.*)$/, (m) => `Łup: ${m[1]} złota${m[2]}`],
+    [/^Loot: (\d+) gold(.*)$/, (m) => `Łup: ${m[1]} złota${m[2].replace(/[^,.]+(?=[,.]|$)/g, (x) => { const t = x.trim(); if (!t) return x; return x.replace(t, W(t)); })}`],
     [/^Loot: (.+)$/, (m) => `Łup: ${m[1]}`],
-    [/^Found so far: (\d+) gold(.*)$/, (m) => `Znalezione do tej pory: ${m[1]} złota${m[2]}`],
+    [/^Found so far: (\d+) gold(.*)$/, (m) => `Znalezione do tej pory: ${m[1]} złota${m[2].replace(/[^,.]+(?=[,.]|$)/g, (x) => { const t = x.trim(); if (!t) return x; return x.replace(t, W(t)); })}`],   // [qa5] each find in Polish ("Torn map piece 2/4 (ash)")
     [/^\((.+) gear\)\.$/, (m) => `(zestaw: ${W(m[1])}).`],
     [/^Set them to (\w+), (\w+), (\w+)$/, (m) => `Ustaw je: ${[m[1], m[2], m[3]].map((x) => ({ Up: "w górę", Down: "w dół", Middle: "w środek" })[x] || W(x)).join(", ")}`],
     [/^Pick the (.+) growing on the walls$/, (m) => `Zerwij ze ścian: ${W(m[1])}`],

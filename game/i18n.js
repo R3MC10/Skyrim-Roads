@@ -268,7 +268,8 @@ const I18N = (() => {
   /* [qatext4] "8 · familiar 14" inside a pattern ("{plot}: {what}"): each " · " piece on its own */
   const dots = (v) => { if (!v.includes(" · ")) return null; const p = v.split(" · "), q = p.map((x) => tr0(x) ?? x); return q.some((x, i) => x !== p[i]) ? q.join(" · ") : null; };
   const fillWord0 = (v, s, d) => PL[v] ?? ST.ex[v] ?? pat(v) ?? dots(v) ?? (d < 3 && v.length < s.length && /[a-z]{2} [a-z]/i.test(v) ? sentence(v, d + 1) : null)
-    ?? (/^[a-z][a-z' -]{3,40}$/.test(v) ? PL[v[0].toUpperCase() + v.slice(1)] ?? ST.ex[v[0].toUpperCase() + v.slice(1)] ?? lci().get(v) ?? null : null);   // [qa5] dungeon foes come lower-case ("The necromancer master falls."): the name, any case
+    ?? (/^[a-z][a-z' -]{3,40}$/.test(v) ? PL[v[0].toUpperCase() + v.slice(1)] ?? ST.ex[v[0].toUpperCase() + v.slice(1)] ?? lci().get(v) ?? null : null)
+    ?? (v.length < 60 && /\d|\(/.test(v) && !BUSY.has(v) ? (() => { BUSY.add(v); try { return around(v); } finally { BUSY.delete(v); } })() : null);   // [qa5] a name with a count in a list ("Torn map piece 2/4 (ash)")   // [qa5] dungeon foes come lower-case ("The necromancer master falls."): the name, any case
   /* [firsthour] "the Lone wolf" in a Polish sentence: Polish has no "the"; try the name without it */
   const fillWord = (v, s, d) => fillWord0(v, s, d) ?? (/^the [A-Z]/i.test(v) ? (fillWord0(v.slice(4), s, d) ?? v.slice(4)) : null) ?? v;
   /* a list of them ("200 gold, Dawnguard Rune Axe"): each piece on its own */

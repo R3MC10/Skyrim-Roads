@@ -174,5 +174,7 @@ ok(pl("You wander too close to a giant's camp. The giant raises its club.") === 
 { const fpsrc = src4("foeperks.js"); ok(/notable = [^\n]*\.map\(tr\)/.test(fpsrc) && /tr\(fp\.archName\)/.test(fpsrc), "foe perk line ('Warrior · Armsman, Shield Wall') translated piece by piece");
   const FP = c.FOEPERKS; if (FP && FP.label) { const lab = FP.label({ name: "Bandit chief", level: 20, tags: ["humanoid", "elite"], dmg: 20, health: 200 }); ok(!lab || !/Armsman|Shield Wall|Warrior/.test(lab), "foe perk line in Polish: " + lab); } }
 ok(pl("The necromancer master falls. In the chest behind it: 246 gold, Bone Meal.") === "Mistrz nekromancji pada. W skrzyni za nim: 246 złota, Mączka kostna.", "dungeon boss (lower-case name) in Polish: " + pl("The necromancer master falls. In the chest behind it: 246 gold, Bone Meal."));
+ok(pl("Found so far: 542 gold, Bone Meal, Torn map piece 2/4 (ash).") === "Znalezione do tej pory: 542 złota, Mączka kostna, Podarty kawałek mapy 2/4 (popiół).", "dungeon finds list in Polish: " + pl("Found so far: 542 gold, Bone Meal, Torn map piece 2/4 (ash)."));
+ok(pl("1000 charge · 0.5 wt") === "ładunek 1000 · 0.5 wagi", "shop row weight and soul gem charge in Polish: " + pl("1000 charge · 0.5 wt"));
 console.log(fails ? `FAILED ${fails} of ${n}` : `qatext ok (${n} checks)`);
 process.exit(fails ? 1 : 0);
