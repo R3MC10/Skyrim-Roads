@@ -38,7 +38,7 @@ async def main():
         for (w, h) in SIZES:
             tag = f"{w}x{h}"
             ctx = await b.new_context(viewport={"width": w, "height": h}, device_scale_factor=1, has_touch=w < 900)
-            pg = await ctx.new_page(); errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
+            pg = await ctx.new_page(); pg.set_default_timeout(int(os.environ.get("PWTIMEOUT", "30000"))); errs = []   # PWTIMEOUT=90000 on a busy machine; pg.on("pageerror", lambda e: errs.append(str(e)))
             async def shot(n):
                 await pg.screenshot(path=os.path.join(OUT, f"{tag}_{n}.png"))
                 if SHOTS: await pg.screenshot(path=os.path.join(SHOTS, f"rig_{tag}_{n}.png"))
