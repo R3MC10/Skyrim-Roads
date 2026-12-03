@@ -15,24 +15,35 @@ const AREAUI = (() => {
   const GROUPS = [
     ["inn", "Inn", ["inn", "cook", "hire"]],
     ["districts", "Districts", []],   // the town's quarters (towndistricts.js: d_<town>_<kind>), filled by group()
-    ["market", "Market", ["general", "blacksmith", "wizard", "market", "stables", "fence"]],
-    ["services", "Services & trainers", ["train", "forge", "alchemy", "enchanter", "temple", "craft", "carriage", "docks"]],
-    ["work", "Work & jobs", ["jobs", "notice", "hunts", "heist", "caravans", "mine", "streets"]],
-    ["home", "Your home", ["home", "homestead", "homes", "halls", "hall"]],
-    ["events", "Events & fun", ["festival", "pit", "arena", "fish", "hunt", "museum"]],
+    ["market", "Shops", ["general", "blacksmith", "wizard", "market", "stables", "fence"]],   // [menus] "Market" → "Shops": players looked for shops
+    ["services", "Services", ["train", "forge", "alchemy", "enchanter", "temple", "craft", "carriage", "docks"]],
+    ["work", "Jobs & work", ["jobs", "notice", "ncjobs", "jmstage", "jmtrade", "hmlodge", "nclodge", "hunts", "heist", "caravans", "mine", "streets"]],   // [menus] careers and lodges were under Events & fun
+    ["home", "Your places", ["home", "homestead", "homes", "halls", "hall"]],
+    ["events", "Fun & events", ["festival", "pit", "arena", "fish", "hunt", "museum"]],
   ];
   const GROUP_OF = {};
   for (const [g, , ids] of GROUPS) for (const id of ids) GROUP_OF[id] = g;
-  const ICON = { museum: "\uE133", inn: "\uE15A", cook: "\uE148", hire: "\uE102", general: "\uE197", blacksmith: "\uE14E", wizard: "\uE15D", market: "\uE133", stables: "\uE12D", fence: "\uE134", train: "\uE109", forge: "\uE104", alchemy: "\uE15B", enchanter: "\uE10A",
+  const ICON = { ncjobs: "\uE103", jmstage: "\uE175", jmtrade: "\uE13B", hmlodge: "\uE10C", nclodge: "\uE10C", hunts: "\uE10C", museum: "\uE133", inn: "\uE15A", cook: "\uE148", hire: "\uE102", general: "\uE197", blacksmith: "\uE14E", wizard: "\uE15D", market: "\uE133", stables: "\uE12D", fence: "\uE134", train: "\uE109", forge: "\uE104", alchemy: "\uE15B", enchanter: "\uE10A",
     craft: "\uE15C", carriage: "\uE13B", docks: "\uE12F", jobs: "\uE103", notice: "\uE103", caravans: "\uE13B", mine: "\uE12A", streets: "\uE119", home: "\uE11D", homestead: "\uE17A", homes: "\uE11C", halls: "\uE119", hall: "⚑", arena: "\uE101", fish: "\uE146", hunt: "\uE10C", festival: "\uE175", pit: "\uE11F", heist: "\uE10D", temple: "\uE11B" };
   /* short tile names where the screen's own name is long */
   const SHORT = { hunts: "Legendary hunts", heist: "Heist", fence: "Fence", hire: "Hirelings", wizard: "Court wizard", general: "General goods", cook: "Cooking pot", craft: "Spell crafting", homes: "Neighbours", hall: "Hall of the North", halls: "Halls & shops", notice: "Jarl's bounty", market: "Market stalls" };
   /* a few words when there's no live status */
-  const TAG = { museum: "Show what you found", hunts: "Jarl's beast contracts", temple: "Reset your perks", heist: "Rob a rich house", inn: "Sleep, rumours", cook: "Meals that buff", hire: "Fight beside you", general: "Food, potions, kit", blacksmith: "Weapons, armor, metal", wizard: "Tomes, staffs, soul gems",
+  const TAG = { ncjobs: "Careers and ranks", jmstage: "Play for tips and fame", jmtrade: "Buy cheap, sell dear", hmlodge: "Pelts, bounties, trophies", nclodge: "Monster contracts", museum: "Show what you found", hunts: "Jarl's beast contracts", temple: "Reset your perks", heist: "Rob a rich house", inn: "Sleep, rumours", cook: "Meals that buff", hire: "Fight beside you", general: "Food, potions, kit", blacksmith: "Weapons, armor, metal", wizard: "Tomes, staffs, soul gems",
     market: "Players' stalls", stables: "Horses and carts", fence: "Buys stolen goods", train: "Raise a skill", forge: "Make, smelt, improve", alchemy: "Brew potions", enchanter: "Enchant gear",
     craft: "Your own spells", carriage: "Safe, fast rides", docks: "Boats", jobs: "Small paid work", notice: "This week's goals", caravans: "Guard for pay", mine: "Dig ore", streets: "Pickpocket, bounty",
     home: "Your house", homestead: "Build your own", homes: "Players' houses", halls: "Build a hall", hall: "Everyone builds it", arena: "Duel for a stake", fish: "Cast a line", hunt: "Stalk deer and elk", festival: "Contests and prizes", pit: "Monster rounds" };
-  const DEFAULT_OPEN = { inn: true, market: true, services: true, work: true, home: true, events: true };
+  /* [menus] Fun & events and Districts start folded (their names still show on the folded heading); a tap opens them and that is remembered */
+  const DEFAULT_OPEN = { inn: true, market: true, services: true, work: true, home: true, events: false };
+  /* [menus] "Popular here": the places you open most (counted on this phone), else the usual first stops */
+  const POPULAR = ["general", "inn", "blacksmith", "forge", "train", "alchemy", "wizard", "home"];
+  const POP_N = 4;
+  function uses() { try { return JSON.parse(localStorage.getItem("ux_aupop") || "{}") || {}; } catch { return {}; } }
+  function used(id) { if (!id) return; try { const u = uses(); u[id] = Math.min(999, (u[id] || 0) + 1); localStorage.setItem("ux_aupop", JSON.stringify(u)); } catch { /* storage blocked */ } }
+  /* the popular row for these sections (pure: counts passed in for tests) */
+  function popular(sections, counts = {}) {
+    const list = [...new Set(sections)], base = (id) => { const i = POPULAR.indexOf(id); return i < 0 ? 99 : i; };
+    return list.filter((id) => (counts[id] || 0) > 0 || POPULAR.includes(id)).sort((a, b) => ((counts[b] || 0) - (counts[a] || 0)) || (base(a) - base(b))).slice(0, POP_N);
+  }
 
   // ------------------------------------------------------------ pure helpers (tested in node)
   /* sections of this town → [[group id, label, [ids]]]; anything unknown goes to the last group */
@@ -100,13 +111,18 @@ const AREAUI = (() => {
     const tile = (id) => { const st = status(S, l, id, o), hot = st.hot || hotShop.has(id);
       return `<button class="au-tile${hot ? " hot" : ""}${st.dim ? " dim" : ""}${st.warn ? " warn" : ""}" data-act="shop" data-id="${esc(id)}" aria-label="${esc(label(id, names))}"><span class="au-ic" aria-hidden="true">${ICON[id] || "•"}</span><b>${esc(label(id, names))}</b><small>${esc(st.text)}</small>${hot ? '<i class="au-dot" aria-hidden="true"></i>' : ""}</button>`; };
     const now = ready.slice(0, 4).map((x) => `<button class="au-now${x.state === "ready" ? " hot" : ""}" data-act="shop" data-id="${esc(x.go.shop)}"><span aria-hidden="true">${esc(x.icon)}</span><span class="t"><b>${esc(x.title)}</b><small>${esc(x.sub)}</small></span><span class="au-go">Open</span></button>`).join("");
+    /* [menus] "Popular here": the usual stops one tap away, plus Sell junk when a shop here would take it */
+    const pop = popular(sections, uses());
+    const junk = safe(() => { if (typeof INVQOL === "undefined" || !G.shopsOpen() || !sections.some((x) => x === "general" || x === "blacksmith" || x === "wizard")) return null; const j = INVQOL.junk(S, false); return j.length ? { n: j.length, g: j.reduce((a, x) => a + (x.price || 0), 0) } : null; }, null);
+    const popRow = pop.length >= 2 || junk ? `<div class="au-pop" role="group" aria-label="Popular here"><div class="au-gh">Popular here</div><div class="au-popr">${junk ? `<button class="au-pb au-junk" data-act="iqjunk" data-f="0"><span class="au-ic" aria-hidden="true">\uE197</span><b>Sell junk</b><small>${junk.n} · ${junk.g} gold</small></button>` : ""}${pop.slice(0, junk ? POP_N - 1 : POP_N).map((id) => `<button class="au-pb" data-act="shop" data-id="${esc(id)}"><span class="au-ic" aria-hidden="true">${ICON[id] || "•"}</span><b>${esc(label(id, names))}</b></button>`).join("")}</div></div>` : "";
     /* open places first; shut ones fold away under "Closed (N)" at the end of their group */
     const groups = group(sections).map(([g, lab, ids]) => {
       const st = ids.map((id) => [id, status(S, l, id, o)]), shut = st.filter(([id, x]) => x.closed && !hotShop.has(id)).map(([id]) => id), on = ids.filter((id) => !shut.includes(id));
       const closed = shut.length ? `<details class="au-closed" data-g="${g}" ${f["c_" + g] ? "open" : ""}><summary><span class="au-cl">Closed</span><span class="au-gn">${shut.length}</span></summary><div class="au-tiles">${shut.map(tile).join("")}</div></details>` : "";
-      return `<details class="au-g" data-g="${g}" ${f[g] ? "open" : ""}><summary><span class="au-gh">${esc(lab)}</span><span class="au-gn">${ids.length}</span></summary>${on.length ? `<div class="au-tiles">${on.map(tile).join("")}</div>` : ""}${closed}</details>`;
+      const peek = ids.slice(0, 4).map((id) => esc(label(id, names))).join(" · ") + (ids.length > 4 ? " …" : "");   // [menus] a folded group still says what's inside
+      return `<details class="au-g" data-g="${g}" ${f[g] ? "open" : ""}><summary><span class="au-gh">${esc(lab)}</span><span class="au-gn">${ids.length}</span><span class="au-peek">${peek}</span></summary>${on.length ? `<div class="au-tiles">${on.map(tile).join("")}</div>` : ""}${closed}</details>`;
     }).join("");
-    return `<div class="au">${now ? `<div class="au-nowl"><div class="au-gh">Right now</div>${now}</div>` : ""}${groups}</div>`;
+    return `<div class="au">${now ? `<div class="au-nowl"><div class="au-gh">Right now</div>${now}</div>` : ""}${popRow}${groups}</div>`;
   }
   /* the strip on top of an open place: back to the board, its name and what it's for, and its neighbours */
   const PN = (n) => { const e = typeof NAMES !== "undefined" ? NAMES.place(n) : n; return typeof I18N !== "undefined" && I18N.name ? I18N.name("place", n, e) : e; };   // the place's shown name (names.js); l stays its id
@@ -118,6 +134,8 @@ const AREAUI = (() => {
       ${desc ? `<p class="tg-desc">${esc(desc)}</p>` : ""}`;
   }
 
+  /* [menus] count which places get opened from the board, its popular row or a neighbour tab (the popular row learns from it) */
+  if (live) document.addEventListener("click", (e) => { const b = e.target.closest && e.target.closest("#side .au [data-act=shop][data-id], #side .au-sibs [data-act=shop][data-id]"); if (b) used(b.dataset.id); }, true);
   if (live) document.addEventListener("toggle", (e) => {
     const d = e.target; if (!d || !d.classList) return;
     const k = d.classList.contains("au-g") ? d.dataset.g : d.classList.contains("au-closed") ? "c_" + d.dataset.g : null; if (!k) return;
@@ -140,6 +158,6 @@ const AREAUI = (() => {
   function fitSoon(root) { fit(root); setTimeout(() => fit(root), 90); try { document.fonts.ready.then(() => fit(root)); } catch { /* no font API */ } }
   if (live && typeof window !== "undefined") window.addEventListener("resize", () => fit(document.getElementById("side")));
 
-  return { GROUPS, ICON, group, groupOf, siblings, plain, label, note, status, readyHere, hub, head, fit, fitSoon };
+  return { GROUPS, ICON, POPULAR, popular, uses, group, groupOf, siblings, plain, label, note, status, readyHere, hub, head, fit, fitSoon };
 })();
 if (typeof module !== "undefined") module.exports = AREAUI;

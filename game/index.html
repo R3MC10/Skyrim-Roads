@@ -6651,6 +6651,48 @@ body:has(#ncsidepick) #bugbtn,body:has(#ncsidepick) #nfhbtn,body:has(#ncsidepick
 /* [qatext4] Polish names are longer ("Gospoda pod Malowaną Klaczą"): Area tile titles get a third line before "…" */
 html[lang=pl] .au-tile b{-webkit-line-clamp:3}
 @media (max-width:400px){html[lang=pl] .au-tiles.au-two .au-tile b{-webkit-line-clamp:3}}
+/* [menus] phones: easier to read and to hit. Players said menus were hard to read and things hard to find.
+   Small labels and status lines go up to 12.5-13.5 px and get brighter; anything you tap is at least 44 px tall.
+   Area tab: a "Popular here" row and folded groups that still name what's inside (areaui.js). tests/menus_ui.py measures these. */
+.au-pop{display:grid;gap:6px;padding:2px 0 8px}
+.au-popr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#side .au-pb{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:8px;align-items:center;text-align:left;min-height:52px;padding:6px 10px;border-radius:6px;border:1px solid rgba(226,187,100,.45);background:linear-gradient(180deg,rgba(226,187,100,.10),rgba(226,187,100,.03));color:var(--sk-ink,#ece8de);font:inherit;cursor:pointer;min-width:0}
+#side .au-pb:active{transform:translateY(1px)}
+.au-pb .au-ic{grid-row:1/3;font-size:20px;line-height:1;width:24px;text-align:center;color:var(--gold)}
+.au-pb b{font-family:"Barlow Semi Condensed",system-ui,sans-serif;font-weight:600;font-size:15px;line-height:1.15;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.au-pb small{grid-column:2;font-size:13px;line-height:1.2;color:var(--gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.au-peek{flex:1 1 auto;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:13px;color:#b9b2a3;text-align:right}
+.au-g[open]>summary .au-peek{display:none}
+@media (max-width:700px){
+  .mn-bar .tab .mn-l{font-size:max(12.5px,1em)}
+  .au-gh{font-size:13.5px}
+  .au-gn{font-size:13px;color:#b9b2a3}
+  .au-tile small{font-size:13px;color:#b9b2a3}
+  .au-ht small{font-size:12.5px}
+  .au-go,.au-mt{font-size:13px}
+  .au-now .t small{font-size:13px;color:#b9b2a3}
+  .au-g>summary{min-height:48px}
+  .au-more>summary,.au-closed>summary{min-height:44px}
+  #side .au-sibs button,#side .mp-f button{font-size:14px;min-height:44px}
+  .mp-f small{font-size:12.5px}
+  .cr-chip{font-size:12.5px}
+  .econ-b{font-size:12.5px}
+  .npcrole{font-size:12.5px!important}
+  .rar{font-size:12px;line-height:15px}
+  .sky-row .nm .rar{font-size:12px;line-height:15px}
+  .sky-cat{font-size:13px;color:#a9a394}
+  .dslot .dsl{font-size:12px}
+  .dslot .dst{font-size:12.5px}
+  .sb-tier{font-size:13px;min-height:44px}
+  .socmore-l{font-size:12.5px}
+  .mh-b{font-size:13px}
+  .chip,.chips:has(>[data-act=shop]) .chip,.hallnav .chip,.fqrecent .chip{min-height:44px}
+  .cqstar{min-width:44px;min-height:44px}
+  .rowpick button{min-height:44px}
+  .uxi.uxhelp{min-width:44px;min-height:44px}
+  .obtip-b .linkbtn,.linkbtn{min-height:44px;display:inline-flex;align-items:center}
+  .econ-card>summary{min-height:44px;display:flex;align-items:center;flex-wrap:wrap;gap:0 4px}
+}
 </style>
 <script src="gameicons.js"></script>
 <script src="vrand.js"></script>
@@ -7228,8 +7270,10 @@ html[lang=pl] .au-tile b{-webkit-line-clamp:3}
 <script src="campaign.js"></script>
 <script src="search.js"></script>
 <script src="menuhub.js"></script>
+<script src="menufind.js"></script>
 <script src="menuhints.js"></script>
 <script src="i18n_menus.js"></script>
+<script src="i18n_menus3.js"></script>
 <script src="remind.js"></script>
 <script src="areaui.js"></script>
 <script src="locscreen.js"></script>
