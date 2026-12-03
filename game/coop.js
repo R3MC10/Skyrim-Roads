@@ -55,10 +55,11 @@ const COOP = (() => {
     if (s.dungeon) return { err: "You're already inside." };
     if (DUNGEONS.refillLeft(s, place, t)) return { err: `You cleared ${place} not long ago. Pick somewhere that has filled up again.` };
     const lone = i.theme === "giantcamp" || i.theme === "lair";
-    const rows = lone ? [[{ type: "boss", links: [] }]] : DUNGEONS.layout(i.theme, i.tier);
+    const dv = !lone && typeof DYNDUN !== "undefined" ? DYNDUN.forRun(s, place, i, t) : null;   // a changing dungeon: the leader rolls the visit once (dyndun.js)
+    const rows = lone ? [[{ type: "boss", links: [] }]] : dv ? dv.rows : DUNGEONS.layout(i.theme, i.tier);
     const id = `run-${s.id}-${Math.floor(t)}`;
     const doc = { place, theme: i.theme, tier: i.tier, rows, boss: lone ? (i.theme === "lair" ? "dragon" : "giant") : null,
-      leader: s.id, leaderName: s.name, members: [{ id: s.id, name: s.name, level: s.level }], invites: [], status: "lobby", path: [], rooms: [], claims: {}, chest: null, at: {}, t,
+      leader: s.id, leaderName: s.name, members: [{ id: s.id, name: s.name, level: s.level }], invites: [], status: "lobby", path: [], rooms: [], claims: {}, chest: null, at: {}, t, ...(dv ? { dyn: dv.dyn } : {}),
       ...(typeof DEEPDELVE !== "undefined" ? DEEPDELVE.runFields(s, place, t) : {}) };   // the leader's difficulty tier, the same for everyone
     return { id, doc: party && party.leader === s.id ? fromParty(doc, party) : doc };
   }
@@ -102,6 +103,7 @@ const COOP = (() => {
     if (DUNGEONS.refillLeft(s, run.place, t)) return `You cleared ${run.place} not long ago; there's nothing in there for you yet.`;
     s.dungeon = { place: run.place, theme: run.theme, tier: run.tier, rows: clone(run.rows), row: -1, col: 0, room: null, found: [], gold: 0, t, run: run.id, cstep: 0, path: [] };
     if (run.boss) s.dungeon.boss = run.boss;
+    if (run.dyn) s.dungeon.dyn = clone(run.dyn);   // the same crowd, twist and master for everyone (dyndun.js)
     if (typeof PRIESTS !== "undefined") PRIESTS.onEnter(s);   // a dragon priest sleeps there for you, unless you already have its mask
     if (typeof DEEPDELVE !== "undefined") DEEPDELVE.onEnter(s, run, t);   // the run's difficulty tier and modifiers
     G.setHealth(s, G.curHealth(s, t), t);

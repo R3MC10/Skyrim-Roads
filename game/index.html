@@ -6562,6 +6562,17 @@ html.mq-on .nc2meet,html.mq-on #nfhbtn,html.mq-on #bugbtn{visibility:hidden}
 .jm-rg canvas{max-width:300px}
 /* the "Quest added" card on phones: the title wrapped letter by letter (flex column squeezed by its buttons); title on its own row */
 @media (max-width:600px){#tkadd{flex-wrap:wrap;width:min(94vw,460px)}#tkadd .tka-t{flex:1 1 100%}#tkadd .btn{flex:1}}
+
+/* the dungeons mod (dyndun.js): the visit banner (crowd, twist, light, shortcut, master) and hazard warnings on room cards */
+.ddban{margin:4px 0 2px}
+.ddchips{display:flex;flex-wrap:wrap;gap:4px}
+.ddchip{font-size:11px;line-height:1.2;padding:2px 7px;border:1px solid rgba(201,167,94,.45);border-radius:9px;background:rgba(20,16,12,.55);color:#e8dcc0;letter-spacing:.02em;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.ddchip b{font-weight:400;opacity:.85}
+.ddchip.tw-flooded{border-color:#5f8fb0}.ddchip.tw-collapsed{border-color:#a08a6a}.ddchip.tw-cursed{border-color:#9a5ab0}.ddchip.tw-dark{border-color:#777}
+.ddchip.lt.off{color:#e0a060;border-color:#a06a30}.ddchip.lt.on{color:#f6d36a}
+.ddchip.sc{border-color:#7fae6a}.ddchip.af{border-color:#c4572e}
+.ddline{margin:3px 0 0;font-size:12px}
+.dcwarn{display:block;font-size:11px;color:#e8b060;margin-top:2px;white-space:normal}
 /* world mod: day-night light over the place scenes (daylight.js) and the town districts (towndistricts.js) */
 .dl{position:absolute;inset:0;pointer-events:none}
 .dl>*,.dl-firew>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -7319,6 +7330,10 @@ body:has(#ncsidepick) #bugbtn,body:has(#ncsidepick) #nfhbtn,body:has(#ncsidepick
 <script src="sfxhooks.js"></script>
 <script src="i18n_plfinal.js"></script>
 <script src="i18n_qatext.js"></script>
+<script src="dyndun.js"></script>
+<script src="roadtales_data.js"></script>
+<script src="roadtales.js"></script>
+<script src="i18n_dynmod.js"></script>
 <script src="ui.js"></script>
 </body>
 </html>
