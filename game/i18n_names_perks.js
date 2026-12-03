@@ -46,7 +46,7 @@
     "Novice Restoration": "Przywracanie: nowicjusz", "Apprentice Restoration": "Przywracanie: uczeń", "Adept Restoration": "Przywracanie: adept", "Expert Restoration": "Przywracanie: ekspert",
     "Master Restoration": "Przywracanie: mistrz", Regeneration: "Regeneracja", Recovery: "Powrót do sił", Respite: "Wytchnienie", Necromage: "Nekromag",
     "Ward Absorb": "Pochłanianie osłoną", "Ward Mender": "Naprawa osłony", "Avoid Death": "Uniknięcie śmierci", "Restoration Dual Casting": "Przywracanie: podwójne rzucanie",
-    Pilgrim: "Pielgrzym", "Guardian's Light": "Światło strażnika", "Selfless Healer": "Bezinteresowny uzdrowiciel", "Ward Bearer": "Nosiciel osłony",
+    Pilgrim: "Pielgrzym", "Town Regular": "Bywalec miasta", "Guardian's Light": "Światło strażnika", "Selfless Healer": "Bezinteresowny uzdrowiciel", "Ward Bearer": "Nosiciel osłony",
     // Alteration
     "Novice Alteration": "Przemiana: nowicjusz", "Apprentice Alteration": "Przemiana: uczeń", "Adept Alteration": "Przemiana: adept", "Expert Alteration": "Przemiana: ekspert",
     "Master Alteration": "Przemiana: mistrz", "Mage Armor": "Pancerz maga", "Magic Resistance": "Odporność na magię", Stability: "Stabilność", Atronach: "Atronach",

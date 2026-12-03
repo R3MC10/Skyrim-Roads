@@ -650,16 +650,23 @@ const DIORAMA = (() => {
     night: { tint: [0.5, 0.56, 0.76], grade: [0.92, 0.98, 1.12], dark: 0.28 },
   };
   function light(I, kit) {
-    const st = I.sky || null, tod = TOD[st?.tod] ? st.tod : "day", wx = st?.weather || "clear", L = TOD[tod];
-    let fog = new THREE.Color(kit.fog).lerp(new THREE.Color(0x5d7887), 0.45);
-    if (tod === "night") fog = new THREE.Color(0x1f2a40); else if (tod === "dusk") fog.lerp(new THREE.Color(0x9a8274), 0.6); else if (tod === "dawn") fog.lerp(new THREE.Color(0xb39a98), 0.35);
+    const st = I.sky || null, tod = TOD[st?.tod] ? st.tod : "day", wx = st?.weather || "clear";
+    /* [world mod] the four looks fade into each other by the hour (daylight.js) instead of jumping at 5, 8, 18 and 20 */
+    const wts = st && Number.isFinite(st.hour) && typeof DAYLIGHT !== "undefined" ? DAYLIGHT.blend(st.hour) : { [tod]: 1 };
+    const wsum = (f) => Object.entries(wts).reduce((a, [k, w]) => (TOD[k] ? a.map((v, i) => v + f(TOD[k])[i] * w) : a), [0, 0, 0]);
+    const L = { tint: wsum((x) => x.tint), grade: wsum((x) => x.grade), dark: wsum((x) => [x.dark, 0, 0])[0] };
+    const fog0 = new THREE.Color(kit.fog).lerp(new THREE.Color(0x5d7887), 0.45), fogOf = { day: fog0.clone(), night: new THREE.Color(0x1f2a40), dusk: fog0.clone().lerp(new THREE.Color(0x9a8274), 0.6), dawn: fog0.clone().lerp(new THREE.Color(0xb39a98), 0.35) };
+    let fog = new THREE.Color(0, 0, 0);
+    for (const [k, w] of Object.entries(wts)) if (fogOf[k]) { fog.r += fogOf[k].r * w; fog.g += fogOf[k].g * w; fog.b += fogOf[k].b * w; }
     const thick = { fog: 0.35, blizzard: 0.55, snow: 0.7, rain: 0.7, storm: 0.6, ashstorm: 0.4, cloudy: 0.9 }[wx] || 1;
     if (wx === "fog" || wx === "blizzard") fog.lerp(new THREE.Color(0xd6dadc), (wx === "fog" ? 0.45 : 0.3) * (tod === "night" ? 0.3 : 1));
     const dull = { cloudy: 0.9, rain: 0.78, storm: 0.62, fog: 0.9, snow: 0.92, blizzard: 0.85 }[wx] || 1;
     const t = new THREE.Color(L.tint[0] * dull, L.tint[1] * dull, L.tint[2] * dull);
     const W = { fog: [0.007, 0.03], blizzard: [0.0028, 0.008], snow: [0.0026, 0.006], rain: [0.0028, 0.006], storm: [0.0034, 0.008], ashstorm: [0.006, 0.016], cloudy: [0.0022, 0.005] }[wx] || [0.0018, 0.004];   // [haze per metre, ground mist]
     const haze = W[0], fogA = W[1], wisp = ({ fog: 0.85, blizzard: 1, snow: 0.45, rain: 0.4, storm: 0.5, ashstorm: 0.8, cloudy: 0.3 }[wx] || 0.18);
-    const sun = new THREE.Color({ night: 0x8b9bbd, dusk: 0xffae6a, dawn: 0xffc2a6 }[tod] || 0xffe9c4).lerp(fog, wx === "clear" ? 0 : ["cloudy", "snow", "rain"].includes(wx) ? 0.5 : 0.8);
+    const sun0 = new THREE.Color(0, 0, 0);
+    for (const [k, w] of Object.entries(wts)) { const c = new THREE.Color({ night: 0x8b9bbd, dusk: 0xffae6a, dawn: 0xffc2a6 }[k] || 0xffe9c4); sun0.r += c.r * w; sun0.g += c.g * w; sun0.b += c.b * w; }
+    const sun = sun0.lerp(fog, wx === "clear" ? 0 : ["cloudy", "snow", "rain"].includes(wx) ? 0.5 : 0.8);
     return { tod, wx, fog, fogA, haze, wisp, sun, near: 30 * thick, far: 190 * thick, tint: t, grade: L.grade, dark: L.dark + (wx === "storm" ? 0.15 : 0), snow: ["snow", "blizzard"].includes(wx) };
   }
 
