@@ -34,6 +34,10 @@ const WORLDNAMES = (() => {
     } catch (e) { /* fine */ }
     return "";
   }
+  function trPl(en) {
+    try { if (typeof I18N !== "undefined" && I18N.tr) { const t = I18N.tr(en); if (t && t !== en && !/[{}]/.test(t)) return t; } } catch (e) { /* fine */ }
+    return "";
+  }
   /* place names: the head word declines and the rest stays ("Kurhan pod Urwiskiem" → "Kurhanu pod Urwiskiem"), so a
      place given only in the nominative gets all six cases from its head word, old and new alike */
   const HEAD = {};
@@ -128,6 +132,12 @@ const WORLDNAMES = (() => {
         if (/^the /i.test(o) && o.split(" ").length > 2) { addPair(EN, o.slice(4), n.replace(/^the /i, "")); addPair(PLEN, o.slice(4), ""); PLEN.delete(o.slice(4)); }
       });
       const op = oldPl ? split(oldPl) : [], np = newPl ? split(newPl) : [];
+      /* the Polish the translator shows for the old English name ("Erik the Slayer" → "Erik Pogromca") is an old Polish form too,
+         when the row only gave English ones: otherwise a translated Skyrim name slips past (not for "cs" rows: common words) */
+      if (!e.flags.includes("cs") && !oldEn.startsWith("#")) {
+        const tp = trPl(oldEn.split("/")[0]);
+        if (tp && /^\p{Lu}/u.test(tp) && !op.some((x) => x.split(",").map((y) => y.trim()).includes(tp))) op[0] = op[0] ? op[0] + "," + tp : tp;
+      }
       const npNom = np[0] || ne[0], npPlNom = np[6] || np[0] || ne[1] || ne[0];
       const nf = []; for (let i = 0; i < Math.max(SLOTS, op.length); i++) nf[i] = np[i] || (i < 6 || i >= SLOTS ? npNom : npPlNom);
       for (let i = 0; i < op.length; i++) {

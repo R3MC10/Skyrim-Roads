@@ -9,7 +9,7 @@ Object.assign(I18N_EXTRA.words, {
   "Every blow looks different: swords and axes throw arcs of blood, arrows stick in, hammers splat and kick up dust, fire scorches and chars, frost throws ice shards, lightning throws sparks and poison drips green.":
     "Każdy cios wygląda inaczej: miecze i topory wyrzucają łuki krwi, strzały zostają w ciele, młoty rozbryzgują i wzbijają kurz, ogień przypala i zwęgla, mróz sypie odłamkami lodu, błyskawice sypią iskrami, a trucizna kapie na zielono.",
   "Not everything bleeds: skeletons and draugr chip bone and dust, dwarven machines leak oil and lose gears, ghosts lose wisps, daedra bleed black, dragons splash big and dark, and Falmer and chaurus bleed green.":
-    "Nie wszystko krwawi: szkieletom i draugrom odpryskują kości i kurz, krasnoludzkim maszynom cieknie olej i lecą zębatki, duchy tracą smugi ektoplazmy, daedra krwawią czernią, smoki chlapią dużo i ciemno, a Falmerowie i chaurusy krwawią na zielono.",
+    "Nie wszystko krwawi: szkieletom i draugrom odpryskują kości i kurz, krasnoludzkim maszynom cieknie olej i lecą zębatki, duchy tracą smugi ektoplazmy, daedry krwawią czernią, smoki chlapią dużo i ciemno, a Falmerowie i chaurusy krwawią na zielono.",
   "Wounds show: red streaks build up on a fighter as their health drops, a bleeding foe keeps dripping, and you get a red flash at the edges of the screen when you take a heavy hit.":
     "Rany widać: im mniej zdrowia, tym więcej czerwonych smug na walczącym, krwawiący wróg ciągle kapie, a gdy mocno oberwiesz, brzegi ekranu błyskają na czerwono.",
   "A killing blow leaves the body in a pool, and a strong finisher now and then knocks a helmet or weapon flying, or takes a limb off a beast or a skeleton.":
@@ -29,7 +29,7 @@ Object.assign(I18N_EXTRA.words, {
   "Critical hits and finishing blows add a jet of blood and a wide splash, splatter the ground and smear the foe. The stains slowly fade over the fight.":
     "Trafienia krytyczne i dobicia dodają strumień krwi i szeroki rozbryzg, plamią ziemię i brudzą wroga. Plamy powoli bledną w trakcie walki.",
   "Hammers and maces kick up dust and spill less blood. Draugr and skeletons burst into grave dust and bone chips, Dwemer machines spit oil and sparks, Falmer and chaurus bleed green and daedra dark ichor. A blade on armour throws sparks.":
-    "Młoty i buzdygany wzbijają kurz i leją mniej krwi. Draugry i szkielety rozsypują się w grobowy pył i odpryski kości, krasnoludzkie maszyny plują olejem i iskrami, Falmerowie i chaurusy krwawią na zielono, a daedra ciemną posoką. Ostrze na zbroi krzesze iskry.",
+    "Młoty i buzdygany wzbijają kurz i leją mniej krwi. Draugry i szkielety rozsypują się w grobowy pył i odpryski kości, krasnoludzkie maszyny plują olejem i iskrami, Falmerowie i chaurusy krwawią na zielono, a daedry ciemną posoką. Ostrze na zbroi krzesze iskry.",
   "Spells look better too: frost throws ice shards, fire throws embers and smoke, lightning crackles and other magic leaves glowing motes.":
     "Czary też wyglądają lepiej: mróz sypie odłamkami lodu, ogień sypie żarem i dymem, błyskawice trzaskają, a inna magia zostawia świecące drobinki.",
   "Followers and horses bleed a little but are never splattered or cut up, and still only get knocked down.":
@@ -63,7 +63,7 @@ Object.assign(I18N_EXTRA.words, {
   "Critical hits and finishing blows spray much more. Heavy hits leave blood running down the fighter, which fades after a while. A fallen foe lies in a pool that spreads out, and so do you when you're knocked down.":
     "Trafienia krytyczne i dobicia pryskają dużo mocniej. Po mocnych ciosach krew spływa po walczącym i po chwili blednie. Pokonany wróg leży w rozlewającej się kałuży, i ty też, gdy padniesz powalony.",
   "Skeletons and draugr still only throw bone and dust, Dwemer machines spit black oil and sparks, daedra bleed dark ichor, Falmer bleed green, and spriggans now bleed amber sap.":
-    "Szkielety i draugry dalej sypią tylko kośćmi i kurzem, krasnoludzkie maszyny plują czarnym olejem i iskrami, daedra krwawią ciemną posoką, Falmerowie na zielono, a sprigganom cieknie teraz bursztynowy sok.",
+    "Szkielety i draugry dalej sypią tylko kośćmi i kurzem, krasnoludzkie maszyny plują czarnym olejem i iskrami, daedry krwawią ciemną posoką, Falmerowie na zielono, a sprigganom cieknie teraz bursztynowy sok.",
   "New setting: Settings → Fights → Gore: Off, Reduced (just a mist and small splats) or Full. Full is the default.":
     "Nowe ustawienie: Ustawienia → Walki → Krew: Wył., Mniej (tylko mgiełka i małe plamy) albo Pełne. Domyślnie Pełne.",
   "Phones on Low or Medium fight quality show fewer splashes, so fights stay smooth. Followers and horses still only get knocked down: no pools under them.":
