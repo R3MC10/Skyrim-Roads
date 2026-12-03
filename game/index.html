@@ -2249,7 +2249,7 @@ p.au-note{margin-top:8px}
 @keyframes fitglow{50%{opacity:1}}
 @media (prefers-reduced-motion:reduce){.tbu.fit-next::after{animation:none!important}}
 /* [perf] the compass screen is fully hidden under a fight or the sky view: stop its twinkles and spins there */
-body:has(> #tbf) #tw *,body:has(> #sky) #tw *{animation-play-state:paused!important}
+/* [perfpass] the pause is handed down from #tw (one element to check) instead of "body:has(…) #tw *": that form made every node added anywhere re-check the style of the whole page (~1,100 elements, 50-400 ms on a slow phone, every second while the compass ticked) */ body:has(> #tbf) #tw,body:has(> #sky) #tw{--tw-play:paused}#tw *{animation-play-state:var(--tw-play,running)!important}
 /* ==== HUD tidy (hud2.js): one message lane, objective line, docked ★, one floating button, bars fade when full ==== */
 #hudlane{position:fixed;left:8px;top:calc(env(safe-area-inset-top) + 8px);z-index:25;width:min(82vw,440px);display:flex;flex-direction:column;align-items:flex-start;gap:6px;pointer-events:none;transition:top .18s ease}
 #hudlane .hl-log:empty,#hudlane .hl-say:empty{display:none}
@@ -2974,9 +2974,9 @@ html.pcmap .app{max-width:none;padding:0;margin:0}
 html.pcmap .top,html.pcmap #tabs,html.pcmap .hudobj{display:none!important}
 html.pcmap .layout{display:block}
 html.pcmap #mapwrap{position:fixed;inset:0;z-index:0;border-radius:0;aspect-ratio:auto;box-shadow:none;background:#0d0f12}
-html.pcmap div:has(> #mapwrap){position:fixed;top:50px;left:0;right:0;height:0;z-index:3;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none}
-html.pcmap div:has(> #mapwrap) > :not(#mapwrap,#vitals){width:min(620px,42vw);pointer-events:auto}
-html.pcmap div:has(> #mapwrap) > #mapwrap,html.pcmap div:has(> #mapwrap) > #vitals{pointer-events:auto}
+/* [perfpass] div:is(#mapcol,.mapcol) = the column that holds #mapwrap (ui.js), same weight as the old "div:has(> #mapwrap)": that :has() made every node added anywhere re-check the whole page */ html.pcmap div:is(#mapcol,.mapcol){position:fixed;top:50px;left:0;right:0;height:0;z-index:3;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none}
+html.pcmap div:is(#mapcol,.mapcol) > :not(#mapwrap,#vitals){width:min(620px,42vw);pointer-events:auto}
+html.pcmap div:is(#mapcol,.mapcol) > #mapwrap,html.pcmap div:is(#mapcol,.mapcol) > #vitals{pointer-events:auto}
 html.pcmap #mapwrap::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(140% 110% at 50% 50%,rgba(0,0,0,0) 62%,rgba(0,0,0,.42) 100%)}
 html.pcmap .mapbtns{top:auto;right:14px;bottom:62px;z-index:4}
 html.pcmap.pc-side .mapbtns{right:494px}
@@ -3492,7 +3492,7 @@ img.tn-art{display:block;width:100%;max-width:440px;height:auto;border-radius:8p
 .heroprev img,.herobox img{align-self:flex-start;object-fit:contain}
 /* [mapvisuals] PC map: the cards floating over the map (world events, news) sit above the fixed map canvas, so a
    card can never hide under the map and leave only its progress bar showing as a stray gold line */
-html.pcmap div:has(> #mapwrap) > :not(#mapwrap,#vitals){position:relative;z-index:1}
+html.pcmap div:is(#mapcol,.mapcol) > :not(#mapwrap,#vitals){position:relative;z-index:1}
 /* [mapvisuals] PC map: the compass is one centred Skyrim bar (not a strip stretched across a wide window): dark ink band,
    gold rules top and bottom fading at the ends, end caps */
 html.pcmap .compass{left:50%;right:auto;width:min(980px,52vw);transform:translateX(-50%);top:10px;height:32px;overflow:hidden;
@@ -3501,7 +3501,7 @@ html.pcmap .compass{left:50%;right:auto;width:min(980px,52vw);transform:translat
 html.pcmap .compass::before,html.pcmap .compass::after{left:3%;right:3%;background:linear-gradient(90deg,transparent,rgba(214,182,110,.7) 18%,rgba(214,182,110,.7) 82%,transparent)}
 html.pcmap .compass i.cl{left:5%}html.pcmap .compass i.cr{right:5%}
 /* [mappolish] mapdock.js: on a PC the event card, its notices, the raid card and the caravan strips sit in one column at the left edge */
-html.pcmap div:has(> #mapwrap) > #topcards,html.pcmap #topcards{position:fixed;z-index:6;left:14px;top:var(--dock-top,12px);transform:none;width:min(380px,30vw);max-height:var(--dock-max,calc(100vh - 220px));align-items:flex-start}
+html.pcmap div:is(#mapcol,.mapcol) > #topcards,html.pcmap #topcards{position:fixed;z-index:6;left:14px;top:var(--dock-top,12px);transform:none;width:min(380px,30vw);max-height:var(--dock-max,calc(100vh - 220px));align-items:flex-start}
 html.pcmap #topcards #wev{margin:0}
 /* Legendary hunts (leghunt.js): Jarl contract posters, the hunt card, the bestiary */
 .lh-poster,.lh-card{display:flex;gap:10px;align-items:flex-start;padding:10px;margin:8px 0;border:1px solid var(--line);border-radius:10px;background:rgba(40,30,18,.35)}
@@ -4427,7 +4427,7 @@ html.mo-on .evc-fx{display:block}
 @media (max-width:420px){.lng-seg button{font-size:12.5px;letter-spacing:.02em}}
 /* [smallpolish] PC map on big screens: the docked cards and the quest tracker read 10% larger */
 @media (min-width:1600px){
-  html.pcmap #topcards,html.pcmap div:has(> #mapwrap) > #topcards{zoom:1.1;max-height:calc(var(--dock-max,calc(100vh - 220px)) / 1.1)}
+  html.pcmap #topcards,html.pcmap div:is(#mapcol,.mapcol) > #topcards{zoom:1.1;max-height:calc(var(--dock-max,calc(100vh - 220px)) / 1.1)}
   html.pcmap .pcquest{zoom:1.1}
   html.pcmap .pcb-clock,html.pcmap .pcb-stat,html.pcmap .pcb-btn{font-size:14.5px}
 }

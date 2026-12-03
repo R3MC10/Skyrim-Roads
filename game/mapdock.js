@@ -57,7 +57,7 @@ const MAPDOCK = (() => {
     if (top) for (const c of top.children) if (shown(c)) { const b = c.getBoundingClientRect(); if (b.bottom > y && b.height > 2) r = Math.max(r, b.right); }
     return r;
   }
-  if (typeof window !== "undefined" && typeof document !== "undefined") { setInterval(tick, 400); addEventListener("resize", tick); }
+  if (typeof window !== "undefined" && typeof document !== "undefined") { setInterval(() => { if (!document.hidden) tick(); }, 400); addEventListener("resize", tick); }
   /* for tests: how far any visible part of the docked cards reaches into the Gathering card ([] = no overlap) */
   function overlaps() {
     const box = document.getElementById("topcards"), gp = document.getElementById("gpop");

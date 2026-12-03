@@ -7,6 +7,12 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b473-perfpass": ["Płynniej na słabszych telefonach",
+      "Menu, mapa i kompas nie zmuszają już telefonu do przeliczania wyglądu całego ekranu przy każdej drobnej zmianie. Długie listy, jak Przedmioty i Magia, działają lżej.",
+      "Obrazki, które już widziałeś, zostają gotowe, gdy doczytują się nowe, więc obraz miasta nie jest malowany w kółko.",
+      "Szybszy start po angielsku: gra nie przygotowuje polskich nazw, gdy grasz po angielsku.",
+      "Gdy aplikacja jest w tle, pomocnicy ekranu odpoczywają, więc zużywa mniej baterii.",
+      "Nic nie wygląda inaczej: te same obrazki, te same efekty, ta sama ostrość."],
     "b472-menus": ["Menu łatwiejsze do czytania i szukania",
       "Na telefonach małe napisy i linie stanu są większe i jaśniejsze, a każdy przycisk, zakładka i zwijana sekcja ma co najmniej wysokość kciuka.",
       "Zakładka Okolica: na górze rząd „Popularne tutaj” z miejscami, które otwierasz najczęściej, i Sprzedaj graty jednym stuknięciem, gdy sklep tutaj to kupi.",

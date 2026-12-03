@@ -44,7 +44,16 @@
    - No mention of Fallout. Buttons short enough for a phone (≈ the English length or a bit more). */
 const I18N = (() => {
   const KEY = "rotn_prefs";
-  const pref = () => { try { return JSON.parse(localStorage.getItem(KEY) || "{}").lang || "auto"; } catch { return "auto"; } };
+  /* [perfpass] the settings JSON is parsed again only when it changed: lang() is asked hundreds of times a second (every
+     label, every canvas text), and parsing the whole settings string each time was a steady cost on slow phones */
+  let prefRaw = null, prefLang = "auto";
+  const pref = () => {
+    try {
+      const raw = localStorage.getItem(KEY) || "{}";
+      if (raw !== prefRaw) { prefLang = JSON.parse(raw).lang || "auto"; prefRaw = raw; }
+      return prefLang;
+    } catch { return "auto"; }
+  };
   const auto = () => { try { return [...(navigator.languages || []), navigator.language || ""].some((l) => /^pl\b/i.test(l)) ? "pl" : "en"; } catch { return "en"; } };
   const lang = () => { const p = pref(); return p === "auto" ? auto() : p; };
 
