@@ -10,6 +10,9 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
+    { id: "b450-screenfix", build: 450, date: "3 Dec 2026", title: "Small screen fixes", items: [
+      "In long windows the Close button that stays at the bottom is now solid, so the list scrolling under it no longer shows through it.",
+    ] },
     { id: "b449-blackmap", build: 449, date: "3 Dec 2026", title: "The map is back", items: [
       "Fixed: the World tab could open with an empty black map, no hero picture, name or gold at the top, and no road view on a trip. One small error somewhere in the game was enough to stop all of it. Now the map, the top bar and the road view always show, and the error goes into the bug report log instead."] },
     { id: "b448-roadart", build: 448, date: "3 Dec 2026", title: "World news and road pictures fixed", items: [

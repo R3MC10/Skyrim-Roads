@@ -46,6 +46,7 @@ AUDIT = r"""(sel)=>{
   }
   for (let i = 0; i < inter.length; i++) for (let j = i + 1; j < inter.length; j++) {
     const a = inter[i], b = inter[j]; if (a.contains(b) || b.contains(a) || !(isNc(a) || isNc(b))) continue;
+    if (getComputedStyle(a).position === 'sticky' || getComputedStyle(b).position === 'sticky') continue;   // a long window's Close stays in view: the list scrolls under it
     const r = a.getBoundingClientRect(), s = b.getBoundingClientRect();
     const w = Math.min(r.right, s.right) - Math.max(r.left, s.left), h = Math.min(r.bottom, s.bottom) - Math.max(r.top, s.top);
     if (w > 4 && h > 4 && w * h > 0.25 * Math.min(r.width * r.height, s.width * s.height)) out.push('overlap: ' + name(a) + ' / ' + name(b));
