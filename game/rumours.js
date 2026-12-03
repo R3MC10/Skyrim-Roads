@@ -34,7 +34,10 @@ const RUMOURS = (() => {
     s.rw = s.rw || {};
     const r = s.rw;
     r.list = r.list || []; r.fame = r.fame || {}; r.next = r.next || {}; r.log = r.log || [];
-    r.seen = r.seen || 0; r.duds = r.duds || 0;
+    // [qa-text] s.rw is shared with rewards.js, whose s.rw.seen is an object ("Rumours heard: [object Object]"): count in r.heard
+    if (typeof r.heard !== "number") r.heard = typeof r.seen === "number" ? r.seen : 0;
+    if (typeof r.seen === "number" || Number.isNaN(r.seen)) delete r.seen;   // old saves: give rewards.js its object back
+    r.duds = r.duds || 0;
     return r;
   }
 
@@ -120,7 +123,7 @@ const RUMOURS = (() => {
     if (kind === "rescue") { lead.v = pick(WHO_MISSING, rnd); [lead.tpl, lead.k] = pick(KIDNAP, rnd); }
     if (kind === "beast") [lead.tpl, lead.name, lead.b] = pick(BEAST, rnd);
     lead.say = fill(pick(KINDS[kind].say, rnd), lead);
-    r.list.push(lead); r.seen++;
+    r.list.push(lead); r.heard++;
     if (!s.discovered.includes(where)) s.discovered.push(where);
     return lead;
   }
@@ -369,7 +372,7 @@ const RUMOURS = (() => {
       const r = st(s);
       return `<div class="panel rw-panel"><h2> Word around Skyrim</h2><p class="sub">Ask innkeepers what's new, or chat with the locals in the streets. Rumours put a mark on your map and last about a day and a half. Most are true. Some aren't.</p>
         ${rows ? `<div class="list">${rows}</div>` : `<p class="sub">No leads right now.</p>`}
-        ${r.seen ? `<p class="sub">Rumours heard: ${r.seen} · just talk: ${r.duds}</p>` : ""}
+        ${r.heard ? `<p class="sub">Rumours heard: ${r.heard} · just talk: ${r.duds}</p>` : ""}
         <h3 class="xh">Your name in the holds</h3><p class="sub">What you've done gets around. Friends of a hold get 3% off in its shops, heroes 6%. Crimes drag your name down.</p><div class="list">${reps}</div></div>` + ((typeof LIVING !== "undefined") ? LIVING.panel(s) : "");
     } catch { return ""; }
   }

@@ -83,7 +83,8 @@ const RTIP = (() => {
   // ------------------------------------------------------------ what you were just given (G.give)
   let gains = [];
   function watchGive() {
-    if (typeof G === "undefined" || !G.give || G.give._rt) return;
+    if (typeof G === "undefined" || !G.give || G.give._rt || watchGive.done) return;   // [qa] once: another wrapper on top (ncjobs.js) hid _rt and every reward showed twice ("Steel Sword ×2")
+    watchGive.done = true;
     const base = G.give;
     const w = function (s, item, qty = 1, ...rest) {
       const r = base.call(this, s, item, qty, ...rest);

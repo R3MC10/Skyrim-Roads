@@ -73,6 +73,7 @@ our own marked [OURS]; plain-language UI; phone first.
 
 ## In progress
 - Remi's Claude — **gear mod** (claude/mod_gear): 24 families of armour/weapons from the holds, regions and orders (217 pieces, tiers 1-5, gearmod_data.js/gearmod.js), 16 named uniques, 36 new enchantments (gearmod_ench.js, i18n_gearmod.js), the Hall of Finds museum in the city (museum.js: 6 wings, rewards, party donors), 4 perks (Kin-Forge Lore, Setwright, Wayrunes, Runekeeper); tests/test_gear_mod.js + museum_ui.py.
+- Remi's Claude — **QA text** (claude/qa_text): Polish/English text issues on the released build: English left in Polish, broken placeholders, Skyrim names the rename missed, place cases after prepositions; game/i18n_qatext.js, tests/test_qatext.js.
 - Remi's Claude — **spells mod** (claude/mod_spells): 171 spells (spellsmod.js: 40 new + 6 rites), school combos with a fight banner, rituals (reagent or place, 2-round chant, once a fight), spell research at the College (spellresearch.js), 7 new magic perks, spellbook Favourites/Rituals/search by school or element; i18n_spellsmod.js; tests/test_spells_mod.js.
 - Remi's Claude — mod_perks: Ordinator/Vokrii-style perk overhaul (`game/perks2x.js`): 175 new perks, one style per tree, momentum/fury/marks/sunder/parry/echo mechanics, one free reset (PR #483).
 - Remi's Claude — ncperf: faster start and Journal with the new campaign on (lazy region ground grids, lighter name tables in English, gathering spots per region, fake chat memo). (write your name before you start)

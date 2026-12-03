@@ -230,6 +230,9 @@ const INTRO = (() => {
     for (const sp of o.stash.spells || []) if (!s.spells.includes(sp)) s.spells.push(sp);
     s.gold = (s.gold || 0) + (o.stash.gold || 0);
     o.restGot = rest; o.done = true; o.skipped = !!opts.skipped; o.doneAt = t; delete o.stash;
+    // [qa] Torvar binds your wounds at the gate: health doesn't come back by itself, and the escape's two fights used
+    // to send a brand-new hero onto the first road (and into the bandit chief) at a quarter of their health
+    try { if (G.setHealth && G.maxHealth) G.setHealth(s, G.maxHealth(s), t); } catch { /* ok */ }
     const q = quests(s); if (q[QID]) { q[QID].done = true; q[QID].stage = QLINE.stages.length; }
     if (typeof FIRST30 !== "undefined") {
       if (FIRST30.start(s)) { const v = q.opening; if (v && !opts.skipped) v.stage = 2; }   // the cell taught the mill and the armour: on to Whiterun

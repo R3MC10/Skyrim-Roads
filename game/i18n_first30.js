@@ -37,6 +37,8 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     "The bandit drops his gear and runs for the hills.": "Bandyta rzuca swój sprzęt i ucieka w góry.",
     "Krev knocks you flat and laughs. Get your breath back and try again: you lose nothing.": "Krev rozkłada cię na ziemi i się śmieje. Złap oddech i spróbuj jeszcze raz: nic nie tracisz.",
     "Krev the Skinner falls. The farm is safe.": "Krev Obdzieracz pada. Farma jest bezpieczna.",
+    "The farm is safe.": "Farma jest bezpieczna.",
+    "Before the Storm complete!": "Przed burzą: ukończone!",   // [qa] the fight window splits it into sentences
     // (the fight hints' Polish sits with the others in overlays.js PL)
     // patch note
     "A guided start for new heroes": "Prowadzony start dla nowych bohaterów",
@@ -60,4 +62,7 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     [/^about (\d+) min$/, (m) => `ok. ${m[1]} min`],
     [/^Play the opening quest with (.+)$/, (m) => `Zagraj w zadanie na start jako ${m[1]}`],
   );
+  // [qa] the end of the opening line: "Coming up: Gathering at level 3." read "Wkrótce: Zbieractwo: level 3." (first, before the general patterns)
+  I18N_EXTRA.pat.unshift([/^Coming up: (.+?) at level (\d+)\.?$/, (m) => `Wkrótce: ${(typeof I18N !== "undefined" && I18N.tr(m[1])) || m[1]} na poziomie ${m[2]}.`]);
+  if (typeof I18N_STORY !== "undefined") (I18N_STORY.pats ||= []).unshift(["Coming up: {what} at level {n}.", "Wkrótce: {what} na poziomie {n}."]);   // inside a longer story line
 })();

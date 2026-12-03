@@ -2,7 +2,7 @@
 
 Remigiusz, 2 Dec 2026: same map, same places and creatures, only new **original** names. They show only with the new campaign on (CAMPAIGN2), from `game/worldnames.js`; ids, saves and quest keys keep the old names.
 
-Generated from `game/worldnames_data.js` by `node tests/make_names2.js` — edit the data file, not this one. 665 names.
+Generated from `game/worldnames_data.js` by `node tests/make_names2.js` — edit the data file, not this one. 747 names.
 Polish column: the nominative; the data file has every case.
 
 ## The land and the lands around it (17)
@@ -229,7 +229,7 @@ Polish column: the nominative; the data file has every case.
 | Valerica | Valeska | Valeska | an old vampire queen |
 | Mzark | Vorzak | Vorzak | a deepwrought tower |
 
-## Places on the map (280)
+## Places on the map (292)
 
 | Old (Skyrim) | Ours (EN) | Ours (PL) | Note |
 |---|---|---|---|
@@ -513,8 +513,20 @@ Polish column: the nominative; the data file has every case.
 | Frostfruit Inn | Rimeberry Inn | Gospoda pod Szronową Jagodą | a house, inn or shop |
 | Vilemyr Inn | Vellmere Inn | Gospoda Vellmere | a house, inn or shop |
 | Four Shields Tavern | Three Oars Tavern | Tawerna Trzech Wioseł | a house, inn or shop |
+| Sleeping Giant | Dozing Ox | Dozing Ox | Olszowy Bród's inn |
+| Palace of the Kings | Hall of Crowns | Sala Koron | Stormkrone's palace |
+| Mistveil Keep | Fogmantle Keep | Twierdza Mglistego Płaszcza | Brackwater's keep |
+| Honningbrew | Goldcomb | Złoty Plaster | a meadery |
+| Pelagius Wing | Pellamar Wing | Skrzydło Pellamara | a shut wing of the Blue Palace |
+| Pelagius | Pellamar | Pellamar | a mad old king |
+| Shroud Hearth | Pallhearth | Pallhearth | a barrow |
+| Halted Stream | Stillbrook | Stillbrook | a camp |
+| Wolfskull | Fangskull | Fangskull | a cave |
+| Darkwater River | Blackford River | Rzeka Czarnego Brodu | a river |
+| Retching Netch | Sour Skyjelly | Sour Skyjelly | Askholm's inn |
+| Retching Skyjelly | Sour Skyjelly | Sour Skyjelly | Askholm's inn |
 
-## People (181)
+## People (251)
 
 | Old (Skyrim) | Ours (EN) | Ours (PL) | Note |
 |---|---|---|---|
@@ -699,6 +711,76 @@ Polish column: the nominative; the data file has every case.
 | Elynea Mothren | Elyse Mothrel | Elyse Mothrel | a person of the north |
 | Skald the Elder | Hroald the Elder | Hroald the Elder | a person of the north |
 | Valga Vinicia | Valka Vincenza | Valka Vincenza | a person of the north |
+| Skulvar | Hallgeir | Hallgeir | the stablemaster of Kornhald |
+| Sable-Hilt | Ash-Hilt | Ash-Hilt | (Skulvar's family name) |
+| Annekke | Anneli | Anneli | a miner who follows you |
+| Crag-Jumper | Cliff-Leaper | Cliff-Leaper | (Annekke's family name) |
+| Verner | Vemund | Vemund | Annekke's husband |
+| Elda | Eydra | Eydra | an innkeeper of Stormkrone |
+| Early-Dawn | First-Light | First-Light | (Elda's family name) |
+| Galmar | Gudmar | Gudmar | the rebels' war chief |
+| Stone-Fist | Rock-Hand | Rock-Hand | (Galmar's family name) |
+| Rikke | Rannveig | Rannveig | a legate of the Accord |
+| Karliah | Kaelira | Kaelira | a thief in hiding |
+| Gallus | Galvus | Galvus | a dead guild master |
+| Jurgen Windcaller | Jostein Galecaller | Jostein Galecaller | the old master of the Stillbeards |
+| Jurgen | Jostein | Jostein | (the same man) |
+| Sinding | Sigvard | Sigvard | a cursed killer |
+| Silver-Blood | Copper-Vein | Copper-Vein | a Dvergholm family |
+| Shatter-Shield | Rimebrand | Rimebrand | a Stormkrone family |
+| Whitemane | Frostmane | Frostmane | (Asmund's family name) |
+| Brunwulf | Bergulf | Bergulf | a captain of Stormkrone |
+| Free-Winter | Long-Winter | Long-Winter | (Brunwulf's family name) |
+| Brina Merilis | Brenna Meriel | Brenna Meriel | a captain of the Accord |
+| Yamarz | Yazgul | Yazgul | a Grul chief |
+| Urzoga | Urgasha | Urgasha | a Grul woman |
+| Arvak | Morvak | Morvak | a horse from the grave |
+| Torbjorn | Torgrim | Torgrim | a shipping master |
+| Erikur | Ingolf | Ingolf | a thane of Arnhavn |
+| Thonar | Thorgest | Thorgest | a mine owner of Dvergholm |
+| Arnbjorn | Brandulf | Brandulf | a smith |
+| Vipir | Vigge | Vigge | a thief |
+| Vekel | Veikko | Veikko | a barkeep |
+| Babette | Bettine | Bettine | a very old child |
+| Oengul | Ogvald | Ogvald | a smith of Stormkrone |
+| War-Anvil | Iron-Anvil | Iron-Anvil | (Oengul's family name) |
+| Enthir | Enthal | Enthal | a sly mage |
+| Gjalund | Gjermund | Gjermund | a ship's captain |
+| Salt-Sage | Brine-Wise | Brine-Wise | (Gjalund's family name) |
+| Pure-Spring | Clear-Well | Clear-Well | a family name |
+| Sergius Turrianus | Servio Turrin | Servio Turrin | an enchanter |
+| Gestor | Gessel | Gessel | (a family name) |
+| Neloren | Nolaren | Nolaren | (a family name) |
+| Marence | Mareille | Mareille | (a family name) |
+| Zaria | Zarella | Zarella | an alchemist |
+| Talvas | Talven | Talven | a young wizard |
+| Borri | Brodd | Brodd | a Stillbeard |
+| Falk | Falke | Falke | a steward of Arnhavn |
+| Ahkari | Akhira | Akhira | a caravan leader |
+| Kharjo | Khajo | Khajo | a caravan guard |
+| Ambarys | Ambrel | Ambrel | an innkeeper |
+| Aval Atheron | Avel Athren | Avel Athren | a merchant |
+| Atub | Atgra | Atgra | a Grul wise woman |
+| Beitild | Bothild | Bothild | a mine owner |
+| Crescius Caerellius | Crassus Calder | Crassus Calder | an old miner |
+| Ghorza | Gharza | Gharza | a smith |
+| Gunmar | Gunnulf | Gunnulf | a troll tamer |
+| Ienith | Ienne | Ienne | (a family name) |
+| Jordis | Jodis | Jodis | a sword-maiden |
+| Klimmek | Klemet | Klemet | a porter |
+| Kraldar | Kalder | Kalder | a jarl |
+| Law-Giver | Oath-Keeper | Oath-Keeper | (a family name) |
+| Mallory | Mallard | Mallard | (a family name) |
+| Maryon | Marrin | Marrin | (a family name) |
+| Stonearm | Flintarm | Flintarm | (a family name) |
+| Rhiada | Rhona | Rhona | a maid |
+| Runil | Ruvel | Ruvel | a priest |
+| Ervine | Elvine | Elvine | a lady of Arnhavn |
+| Lortheim | Lodheim | Lodheim | a dead man of Stormkrone |
+| Thonnir | Thorvin | Thorvin | a dead man of Dvergholm |
+| Bryling | Brynhild | Brynhild | a jarl |
+| Mathies | Matthew | Matthew | a grieving father |
+| Sadri | Sadrel | Sadrel | a trader of Askholm |
 
 ## Calendar (20)
 

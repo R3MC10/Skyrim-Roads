@@ -10,7 +10,7 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
-    { id: "b450-gearmod", build: 450, date: "4 Dec 2026", title: "Gear of the North: 230 new weapons and armour, 36 new enchantments and the Hall of Finds", items: [
+    { id: "b453-gearmod", build: 453, date: "4 Dec 2026", title: "Gear of the North: 230 new weapons and armour, 36 new enchantments and the Hall of Finds", items: [
       "24 new families of armour and weapons, one for every hold, the far regions and the big orders: Wheatguard, Copperclad, Saltwake, Barrowborn, Gloamshell, Tuskbone, Hollowbound, Starwrought and more. Over 200 pieces, from the first roads to the very top, every slot.",
       "Wear three pieces of one family for its set bonus (the Barrowborn shrug off the dead, Saltwake keeps the frost out, Rimeweave brings magicka back faster...).",
       "Where to get them: each hold's smith sells its own plain and fine gear. Better families come from foes that fit (outlaws, the barrow dead, the cave folk, the Hollow), from bosses, and from your order if you're a member. Most can also be forged: three new forge groups, and the forge uses up the materials.",
@@ -18,6 +18,20 @@ const PATCHNOTES = (() => {
       "36 new enchantments: Ember Brand, Rime Bite, Rending, Momentum, Hexing, Starfall, Ironhide, Bulwark, Grit, Spell Mirror, Last Breath and more. Break gear down at an enchanter to learn them, then put them on your own.",
       "The Hall of Finds in the city: put the one-of-a-kind things you find on display in six wings. Fill a wing for gold, a title and sometimes a perk point; fill all six to become the Curator of the North. You can see which of your party has the same piece in their hall.",
       "Four new perks: Kin-Forge Lore and Setwright (Smithing), Wayrunes and Runekeeper (Enchanting).",
+    ] },
+    { id: "b452-qaplay", build: 452, date: "4 Dec 2026", title: "First hours smoother", items: [
+      "Torvar patches you up at the gate: you leave the escape at full health instead of limping onto the first road.",
+      "Krev, the first bandit chief, is a fair first boss again: no extra phases and helpers turning up mid-fight.",
+      "Rewards show the right amount: one new sword shows as one, not two.",
+      "Named foes read right: \"Beaten by Krev the Skinner\", not \"the Krev the Skinner\".",
+      "In the escape, the Journal step no longer says \"Tracked\" before you've tracked the quest.",
+    ] },
+    { id: "b451-qatext", build: 451, date: "3 Dec 2026", title: "Cleaner Polish and our own names everywhere", items: [
+      "Lots of lines that still showed up in English when you play in Polish are now in Polish: perk requirements, the perk tree's zoom buttons, the gear slot sheet, dragon flight progress, cooking ingredients, place offers, enchanted weapons and more.",
+      "Fixed rewards and war messages that showed a bit of code instead of the gold amount, and the rumours line that showed gibberish instead of a number.",
+      "The new objective banner no longer shows a cut-off English line.",
+      "Town and region names in Polish sentences now take the right form more often (\"nad Kornhaldem\", \"do Kornhaldu\") instead of \"nad: Kornhald\".",
+      "About 80 people and places that still had their old names got new ones of our own, like the rest of the north.",
     ] },
     { id: "b449-blackmap", build: 449, date: "3 Dec 2026", title: "The map is back", items: [
       "Fixed: the World tab could open with an empty black map, no hero picture, name or gold at the top, and no road view on a trip. One small error somewhere in the game was enough to stop all of it. Now the map, the top bar and the road view always show, and the error goes into the bug report log instead."] },

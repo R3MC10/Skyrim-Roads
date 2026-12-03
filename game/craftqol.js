@@ -10,7 +10,11 @@
 const CRAFTQOL = (() => {
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const MAX_LOOP = 500;                                  // a safety stop; nothing real gets near it
-  const nm = (i) => D.ITEMS[i]?.name || i;
+  // [qa-text] Polish names here: lists built from them ("Leg of Goat, Salt Pile", "2 any fish") never matched a known line
+  const PLON = () => { try { return typeof I18N !== "undefined" && I18N.lang && I18N.lang() === "pl"; } catch (e) { return false; } };
+  const nm = (i) => { const en = D.ITEMS[i]?.name || i; if (!PLON()) return en; try { return (I18N.name ? I18N.name("item", i, en) : I18N.tr(en)) || en; } catch (e) { return en; } };
+  const FISH = () => (PLON() ? "szt. dowolnej ryby" : "any fish");
+  const fishQ = (q) => (PLON() ? (q > 1 ? `${q} szt. dowolnej ryby` : "dowolna ryba") : `${q > 1 ? q + " " : ""}any fish`);
   const cnt = (s, i) => s.inv.filter((r) => r.item === i).reduce((a, r) => a + r.qty, 0);
   const QUICK = () => (typeof CG !== "undefined" ? CG.QUICK : "good");
 
@@ -51,7 +55,7 @@ const CRAFTQOL = (() => {
     }
     if (kind === "cook") {
       const rc = COOK.RECIPES[id]; if (!rc) return null;
-      return { name: rc[0], out: 1, mats: rc[1].map(([it, q]) => [it === "fish" ? "any fish" : nm(it), q, COOK.countOf(s, it)]), hard: null };
+      return { name: rc[0], out: 1, mats: rc[1].map(([it, q]) => [it === "fish" ? FISH() : nm(it), q, COOK.countOf(s, it)]), hard: null };
     }
     if (kind === "alch") {
       const items = String(id).split("+").filter((x) => TOWNS.INGREDIENT_FX[x]);
@@ -186,7 +190,7 @@ const CRAFTQOL = (() => {
     const ids = Object.keys(COOK.RECIPES);
     return bar(s, "cook", ids) + order(s, "cook", ids).map((id) => {
       const [name, ings, , what] = COOK.RECIPES[id], c = can(s, "cook", id);
-      return `<div class="item cqrow"><div class="t">${esc(name)}<span>${esc(what)} · ${ings.map(([it, q]) => `${q > 1 ? q + " " : ""}${it === "fish" ? "any fish" : esc(nm(it))}`).join(", ")}</span>${status(s, "cook", id, c)}</div>
+      return `<div class="item cqrow"><div class="t">${esc(name)}<span>${esc(what)} · ${ings.map(([it, q]) => (it === "fish" ? fishQ(q) : `${q > 1 ? q + " " : ""}${esc(nm(it))}`)).join(", ")}</span>${status(s, "cook", id, c)}</div>
         <div class="cqbtns">${star(s, "cook", id, name)}<button class="btn sm ${c.n ? "pri" : ""}" data-act="cook" data-id="${id}" ${c.n && canCook ? "" : "disabled"}>Cook</button>${canCook ? qty(s, "cook", id, c) : ""}</div></div>`;
     }).join("");
   }

@@ -346,7 +346,7 @@ const I18N_QACORE = (() => {
     [/^You set off (for|into) (.+)\. About (.+)\.$/, (m) => { const C = typeof I18N !== "undefined" && I18N.CASES && I18N.CASES[m[2]], into = m[1] === "into"; return `Wyruszasz ${into ? "w" : "do"} ${C ? C[into ? 3 : 1] || C[0] : m[2]}. ${m[3] === "under a minute" ? "Niecała minuta drogi" : `Około ${m[3]}`}.`; }],   // the place in its case: "do Białej Grani"
     [/^(.+) \(level (\d+)\) and everything they carry will be gone for good\. Other players' worlds aren't affected\.$/, (m) => `${m[1]} (poziom ${m[2]}) i wszystko, co ta postać niesie, zniknie na zawsze. Światy innych graczy się nie zmienią.`],
     [/^(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{4})$/, (m) => `${m[1]} ${{ Jan: "sty", Feb: "lut", Mar: "mar", Apr: "kwi", May: "maj", Jun: "cze", Jul: "lip", Aug: "sie", Sep: "wrz", Oct: "paź", Nov: "lis", Dec: "gru" }[m[2]]} ${m[3]}`],
-    [/^needs (.+?) (\d+)(?: and (.+))?$/, (m) => `wymaga: ${T(m[1])} ${m[2]}${m[3] ? ` i ${T(m[3])}` : ""}`],
+    [/^needs (.+?) (\d+)(?: and (.+))?$/, (m) => `wymaga: ${T(m[1])} ${m[2]}${m[3] ? ` i ${m[3].split(" or ").map(T).join(" lub ")}` : ""}`],   // [qa-text] "A or B or C": each perk name
     [/^You need ([\d,]+) gold\.$/, (m) => `Potrzebujesz ${m[1].replace(/,/g, " ")} złota.`],
     [/^Sure\? This takes back (\d+) perk points? and (\d+) level-up choices? for ([\d,]+) gold\.$/, (m) => `Na pewno? Odbierze to punkty atutów: ${m[1]} i wybory przy awansie: ${m[2]} za ${m[3].replace(/,/g, " ")} złota.`],
     [/^build (\d+)$/, (m) => `wersja ${m[1]}`],

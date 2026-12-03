@@ -6490,6 +6490,8 @@ body:has(.ncside) #side::after{content:"";display:block;height:calc(130px + env(
 .mus-q{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;flex:0 0 34px;border:1px dashed rgba(228,220,200,.3);color:var(--mute);font-size:18px}
 .mus-who{display:block;color:#9fd0f0!important;font-size:12px!important}
 .mus-done{color:var(--gold,#d6b25e)}
+/* [qa-text] narrow phones: Area tiles in two columns cut longer Polish lines ("Na sprzedaż · 12000 złota", "Posiłki ze wzmocnieniem"): wrap to two lines instead */
+@media (max-width:400px){.au-tiles.au-two .au-tile b,.au-tiles.au-two .au-tile small{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}}
 </style>
 <script src="gameicons.js"></script>
 <script src="vrand.js"></script>
@@ -7175,6 +7177,7 @@ body:has(.ncside) #side::after{content:"";display:block;height:calc(130px + env(
 <script src="nc_endgame.js"></script>
 <script src="sfxhooks.js"></script>
 <script src="i18n_plfinal.js"></script>
+<script src="i18n_qatext.js"></script>
 <script src="ui.js"></script>
 </body>
 </html>
