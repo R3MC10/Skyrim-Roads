@@ -54,6 +54,11 @@ for (const [en, pl] of [["Attack: 9 (mistimed) +flank", "Atak: 9 (nie w porę) +
     seen++; ok(h && NCSIDE.Q[h.id].place === town, `${town}: the chip offers a local giver first (${h && h.id}), not the any-town quest`);
   }
   ok(seen >= 2, "found towns with both a local giver and an any-town quest (" + seen + ")");
+  // many people want a word in one town (17 in Kornhald at level 20): the chip says "+N more" and opens a pick list
+  s.location = "Whiterun"; [s.x, s.y] = WORLD.places.Whiterun;
+  const many = NCSIDE.talksHere(s).length, src = fs.readFileSync(W + "nc_side.js", "utf8");
+  ok(many > 3 && typeof NCSIDE.picker === "function" && /\+\{0\} more/.test(src) && /data-ncsp/.test(src), "several talks here: +N more on the chip and a pick list (" + many + " here)");
+  ok(/#tkadd\{width:min\(94vw,460px\)/.test(fs.readFileSync(W + "index.html", "utf8")), "the Quest added card takes its full width on phones");
 }
 
 // ---- story scenes: every map effect's size is a real number at every moment

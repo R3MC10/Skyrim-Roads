@@ -6544,6 +6544,17 @@ html.mq-on .nc2meet,html.mq-on #nfhbtn,html.mq-on #bugbtn{visibility:hidden}
 .tbst .st.cminj{background:rgba(170,60,50,.22);border-color:rgba(200,90,80,.5)}
 .cminjp .item.cminj b,.svinj .item.cminj b{color:#e0a090}
 .svinj{margin:8px 0}.svinj>b{display:block;margin-bottom:4px}
+/* [qa3] the "wants a word" chip with several people here: +N more, and the pick list (nc_side.js) */
+.ncside .ncside-more{flex:none;font-style:normal;font-weight:500;color:#c9b07a;white-space:nowrap}
+.ncsidepick{position:fixed;inset:0;z-index:95;display:grid;place-items:end center;background:rgba(0,0,0,.45);padding:12px 12px calc(84px + env(safe-area-inset-bottom,0px))}
+.ncsidepick .ncsp-in{width:min(420px,100%);max-height:70vh;overflow:auto;background:rgba(20,16,10,.97);border:1px solid #c9b07a;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.ncsidepick h3{margin:0 0 4px;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:#e9d8a8}
+.ncsidepick .ncsp-o{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;min-height:48px;white-space:normal}
+.ncsidepick .ncsp-o span{font-size:13px;font-weight:400;opacity:.8}
+.ncsidepick .ncsp-x{align-self:flex-end}
+/* [qa3] the "Quest added" card on phones: left:50% left it only half the screen to shrink into, and with its text allowed
+   to wrap anywhere the quest name came out a letter or two per line. It takes its full width now. */
+@media (max-width:600px){#tkadd{width:min(94vw,460px);box-sizing:border-box}#tkadd .tka-t b,#tkadd .tka-t span{overflow-wrap:break-word}}
 </style>
 <script src="gameicons.js"></script>
 <script src="vrand.js"></script>
