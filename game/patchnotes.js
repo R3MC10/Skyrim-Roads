@@ -10,6 +10,13 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
+    { id: "b477-fightread", build: 477, date: "4 Dec 2026", title: "Fights and the map easier to read on phones", items: [
+      "On phones the fight screen's small print is bigger: move names under the buttons, life numbers, names on the party cards, what the foe does next, the turn order, the round and the fight log.",
+      "Move names can take two lines now, and long Polish words break neatly instead of being cut off.",
+      "Small fight buttons are thumb-sized: the Magic and Items filters and stars, the \"+2 more\" button on the foe's card and the close buttons of the log and the turn order.",
+      "World map: the round buttons (zoom, centre, map key, hunt, sneak) are bigger. On the road, when the map is short, they line up in two columns instead of running off the bottom.",
+      "The message history and bug report buttons are bigger too, and messages on the map stop before the map's buttons.",
+    ] },
     { id: "b476-qa5", build: 476, date: "4 Dec 2026", title: "Playtest fixes: dungeons, cabins, careers and Polish", items: [
       "Dungeons: once you opened the shortcut gate, a dark layer covered the whole screen and nothing could be tapped. Fixed.",
       "Dungeons: coming back through your shortcut no longer says the place has changed (it's the same map you left).",
