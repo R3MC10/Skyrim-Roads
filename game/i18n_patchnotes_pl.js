@@ -7,6 +7,10 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b487-plitems": ["Polski na każdej karcie przedmiotu, zaklęcia i atutu",
+      "Po polsku sprzęt ulepszony przy kamieniu szlifierskim (\"+2\", \"+3\") pokazuje teraz polską nazwę zamiast angielskiej, tak samo sprzęt wymieniony obok siebie na karcie przedmiotu.",
+      "Karty ksiąg zaklęć, obrzędów, zwojów, jedzenia i zaklęć na sprzęcie są teraz w całości po polsku, tak samo opisy na kartach atutów, linijka \"jak podnieść\" przy umiejętnościach walki bronią i karty \"nowe dla ciebie\".",
+      "Poprawione polskie nazwy, które się nie zgadzały (\"Głębokute buty\"), i kilka linijek, w których błędna reguła przecinała zdanie w pół."],
     "b486-oldnames": ["Koniec starych nazw na pierwszych ekranach",
       "Ekran tytułowy, opowieść na początek, tworzenie postaci, pomoc i podpowiedzi używają teraz wszędzie nowych nazw krainy, po polsku i po angielsku: starych już tam nie ma.",
       "Zdania, które porównywały grę do innej gry, są napisane od nowa, a powiadomienia w telefonie też używają nowych nazw."],
