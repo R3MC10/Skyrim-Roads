@@ -206,7 +206,7 @@ const NOTIFY = (() => {
   const save = () => { if (!DOM) return; clearTimeout(saveT); saveT = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(C.hist.map((h) => ({ t: h.t, kind: h.kind, cat: h.cat, title: h.title, text: h.text })))); } catch { /* storage full or off */ } }, 800); };
   const shownEl = (el) => !!el && el.isConnected && el.getClientRects().length > 0 && getComputedStyle(el).visibility !== "hidden" && getComputedStyle(el).display !== "none";
   const any = (q) => { for (const el of document.querySelectorAll(q)) if (shownEl(el)) return true; return false; };
-  const BLOCK = ["#tip.on", ".cgrow", ".cg-over", "#lockpick", "#pickgame", "#smithgame", "#minegame", "#huntgame", "#craftgame", "#fishgame", "#dgame", "#xgame", "#rct", ".tw-big [data-sk-perk]", "#sky svg[aria-label$='perk stars']", "#lvlpick", "#nfhist"];
+  const BLOCK = ["#tip.on", ".cgrow", ".cg-over", "#lockpick", "#pickgame", "#smithgame", "#minegame", "#huntgame", "#craftgame", ".craftgame", "#fishgame", "#dgame", "#xgame", "#rct", ".tw-big [data-sk-perk]", "#sky svg[aria-label$='perk stars']", "#lvlpick", "#nfhist"];
   let p0 = new Map();   // id → text (lost connection and the like)
   /* what the screen allows right now */
   function screen() {

@@ -241,7 +241,7 @@ const FEATLOCK = (() => {
     return true;
   }
   let pumpT = 0, calmN = 0, cardUp = false;
-  const fightOn = () => { try { return typeof NOTIFY !== "undefined" && NOTIFY.screen ? !!NOTIFY.screen().fight : false; } catch { return false; } };
+  const fightOn = () => { try { if (typeof NOTIFY === "undefined" || !NOTIFY.screen) return false; const sc = NOTIFY.screen(); return !!(sc.fight || sc.msg); } catch { return false; } };   // [qa4] .msg: a mini-game (lockpicking, the bard rhythm game …) is on screen
   /* [qa4] a card that lands just as you tap eats the tap: wait until the player has paused for a moment */
   let lastInput = 0;
   if (DOM) for (const ev of ["pointerdown", "keydown", "wheel"]) document.addEventListener(ev, () => { lastInput = Date.now(); }, { capture: true, passive: true });

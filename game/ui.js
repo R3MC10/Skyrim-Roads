@@ -4355,7 +4355,7 @@
       case "m2mdir": sky.mdir = -(sky.mdir || 1); renderMenu(); break;
       case "buy": { const m = G.buy(S, b.dataset.item, 1); if (/^Bought/.test(m)) GUIDE.mark(S, "trade"); say(m); break; }
       case "buyn": { const m = G.buy(S, b.dataset.item, +b.dataset.n || 1); if (/^Bought/.test(m)) GUIDE.mark(S, "trade"); say(m); break; }
-      case "shop": { const fromHub = tab === "town" && !townShop && typeof AREAUI !== "undefined"; townShop = b.dataset.id; if (townShop === "halls") hallView = null; renderPanel(true); if (fromHub) $("#side .au-head")?.scrollIntoView({ block: "nearest" }); break; }
+      case "shop": { const fromHub = tab === "town" && !townShop && typeof AREAUI !== "undefined"; townShop = b.dataset.id; if (townShop === "halls") hallView = null; renderPanel(true); if (fromHub) { const pn = $("#side .au-back")?.parentElement || $("#side .au-head"); pn?.scrollIntoView({ block: pn.getBoundingClientRect().top < 0 || pn.getBoundingClientRect().bottom > innerHeight - 140 ? "start" : "nearest" }); } break; }   // [qa4] on a small phone the opened place sat below the fold (looked like a dead tap): bring its head up
       case "townnews": townNews = !townNews; renderPanel(true); break;   // [stations] the folded town lines on a place's page
       case "areahub": townShop = ""; renderPanel(true); $("#side")?.scrollIntoView({ block: "start" }); break;   // areaui.js: back to the board
       case "pskill": perkSkill = b.dataset.id; renderPanel(true); break;
