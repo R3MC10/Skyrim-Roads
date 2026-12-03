@@ -143,7 +143,33 @@ const DYNDUN = (() => {
     if (!d || !s) return false;
     if (!DYN_THEMES.has(d.theme)) return false;
     if (d.boss || d.deep?.level || d.realmRun || d.gate || d.ncRun) return false;
+    if (stage(s) < 1) return false;   // a brand-new hero: the plain dungeons first
     return !isStory(s, d.place);
+  }
+  /* pacing (owner: content arrives gradually): new heroes (FEATLOCK-gated, S.flk) start with the old hand-made-style dungeons.
+     stage 0 (level 1-3): no changes at all · 1 (4-5): new crowds, branches, dead ends, hazards with warning ·
+     2 (6-8): twists (not curses), secret rooms and puzzles, the shortcut gate, milder masters · 3 (9+): everything.
+     Old saves and "Show all features" get stage 3. */
+  const STAGE_LV = [4, 6, 9];
+  function stage(s) {
+    try { if (!s || !s.flk || typeof s.flk !== "object" || (typeof FEATLOCK !== "undefined" && FEATLOCK.showAll())) return 3; } catch { return 3; }
+    const lv = s.level || 1;
+    return lv >= STAGE_LV[2] ? 3 : lv >= STAGE_LV[1] ? 2 : lv >= STAGE_LV[0] ? 1 : 0;
+  }
+  const CARDS = [null, () => [W("Changing dungeons", "Zmienne podziemia"), W("Ordinary dungeons now change between visits: new crowds move in, the ways through shift, and some passages have hazards (the room card warns you).", "Zwykłe podziemia zmieniają się teraz między wizytami: wprowadzają się nowi lokatorzy, przejścia się przesuwają, a na niektórych korytarzach czyhają zagrożenia (karta komnaty cię ostrzeże).")],
+    () => [W("Dungeon twists and secrets", "Odmiany i sekrety podziemi"), W("Dungeons can now be flooded, collapsed or pitch dark (bring a torch), hide secret doors with vaults and puzzles, and some have a gate that opens a shortcut back.", "Podziemia mogą być teraz zalane, zawalone albo ciemne choć oko wykol (weź pochodnię), kryją ukryte drzwi ze skarbcami i zagadkami, a w niektórych jest krata otwierająca skrót z powrotem.")],
+    () => [W("Cursed places and fierce masters", "Przeklęte miejsca i groźni panowie"), W("Some dungeons are now cursed until you find their hidden shrine, and their masters come in fiercer kinds.", "Niektóre podziemia są teraz przeklęte, dopóki nie znajdziesz ich ukrytej kapliczki, a ich panowie bywają groźniejsi.")]];
+  /* one short "New:" card the first time a stage shows up for a gated hero (queued by rewards.js, never twice) */
+  function newCard(s, st) {
+    try {
+      if (!s?.flk || !CARDS[st] || (typeof FEATLOCK !== "undefined" && FEATLOCK.showAll())) return false;
+      s.flk.seen = s.flk.seen || {};
+      if (s.flk.seen["dyn" + st]) return false;
+      s.flk.seen["dyn" + st] = 1;
+      const [title, line] = CARDS[st]();
+      if (typeof REWARDS !== "undefined" && REWARDS.push) REWARDS.push({ kind: "unlock", key: "fl:dyn" + st, kicker: W("New", "Nowość"), title, line });
+      return true;
+    } catch { return false; }
   }
   const mem = (s, place) => { s.dyndun = s.dyndun && typeof s.dyndun === "object" ? s.dyndun : {}; return (s.dyndun[place] = s.dyndun[place] || { n: 0 }); };
 
@@ -169,14 +195,16 @@ const DYNDUN = (() => {
     }
     return out.map(([k, w]) => [k, k === last ? w * 0.2 : w]);
   }
-  function twistWeights(theme, lastTw, repop) {
+  function twistWeights(theme, lastTw, repop, st = 3) {
+    if (st < 2) return [["none", 1]];
     const out = [["none", repop ? 0 : 1.2]];
-    for (const k of TWISTS) if (TW[k].fits.includes(theme)) out.push([k, k === lastTw ? (repop ? 0 : 0.25) : 1]);
+    for (const k of TWISTS) if (TW[k].fits.includes(theme) && (st >= 3 || k !== "cursed")) out.push([k, k === lastTw ? (repop ? 0 : 0.25) : 1]);
+    if (out.every(([, w]) => w <= 0)) out[0][1] = 1;
     return out;
   }
 
   /* the map: rows of 2-4 rooms, branches, dead ends, secret doors, a shortcut gate and hazards, then the boss */
-  function layout(theme, tier, tw, R) {
+  function layout(theme, tier, tw, R, st = 3) {
     const n = 4 + tier + (R() < 0.5 ? 1 : 0), rows = [];
     const puzzle = true;   // levers and runes turn up anywhere in a changing dungeon
     for (let r = 0; r < n; r++) {
@@ -208,7 +236,7 @@ const DYNDUN = (() => {
     const free = () => mid.filter(([r, c]) => { const nd = rows[r][c]; return !nd.dead && !nd.sec && !nd.exit && !nd.shrine; });
     const take = (list) => (list.length ? list.splice(Math.floor(R() * list.length), 1)[0] : null);
     // dead ends: a side pocket; every way into it also leads somewhere else
-    const wantDead = tw === "collapsed" ? 2 : R() < 0.75 ? 1 : 0;
+    const wantDead = st < 1 ? 0 : tw === "collapsed" ? 2 : R() < 0.75 ? 1 : 0;
     for (let k = 0; k < wantDead; k++) {
       const cand = free().filter(([r]) => rows[r].length >= 2);
       const at = take(cand); if (!at) break;
@@ -223,16 +251,16 @@ const DYNDUN = (() => {
       nd.links = [...sib.links];   // in a party run it doesn't send you back (everyone walks the same record), it leads on like its neighbour
     }
     // secret doors (noticed after you clear that room)
-    const nSec = 1 + (tier >= 2 ? 1 : 0);
+    const nSec = st < 2 ? 0 : 1 + (tier >= 2 ? 1 : 0);
     for (let k = 0; k < nSec; k++) { const at = take(free()); if (!at) break; rows[at[0]][at[1]].sec = pickR(R, ["vault", "vault", "puzzle", "shrine"]); }
     // the shortcut gate back to the entrance, past the halfway mark
-    { const cand = free().filter(([r]) => r >= Math.floor(n / 2)); const at = take(cand) || take(free()); if (at) rows[at[0]][at[1]].exit = 1; }
+    if (st >= 2) { const cand = free().filter(([r]) => r >= Math.floor(n / 2)); const at = take(cand) || take(free()); if (at) rows[at[0]][at[1]].exit = 1; }
     // a cursed place hides the shrine that lifts the curse
     if (tw === "cursed") { const at = take(free()); if (at) { const nd = rows[at[0]][at[1]]; nd.type = "mystery"; nd.shrine = 1; } }
     // a flood or a cave-in uncovers one more chest
     if (tw === "flooded" || tw === "collapsed") { const at = take(free().filter(([r, c]) => rows[r][c].type === "fight")); if (at) { rows[at[0]][at[1]].type = "treasure"; rows[at[0]][at[1]].bonus = 1; } }
     // hazards on some passages
-    const kinds = hzFor(theme, tw), nHz = 1 + (tier >= 2 ? 1 : 0) + (["collapsed", "flooded", "dark"].includes(tw) ? 1 : 0);
+    const kinds = hzFor(theme, tw), nHz = st < 1 ? -1 : 1 + (tier >= 2 ? 1 : 0) + (["collapsed", "flooded", "dark"].includes(tw) ? 1 : 0);
     const hzSpots = [];
     for (let r = 1; r < n; r++) rows[r].forEach((nd, c) => { if (!nd.dead) hzSpots.push([r, c]); });
     for (let k = 0; k < nHz; k++) { const at = take(hzSpots); if (!at) break; rows[at[0]][at[1]].hz = pickR(R, kinds); }
@@ -254,15 +282,15 @@ const DYNDUN = (() => {
 
   /* a fresh visit: who, what twist, which master, which map. place may be in a party run (seed: the run) */
   function rollVisit(s, place, info, t = now(), seedExtra = "") {
-    const m = mem(s, place), last = m.last || {}, repop = !!(s.cleared && s.cleared[place]) || m.n > 0;
+    const st = stage(s), m = mem(s, place), last = m.last || {}, repop = !!(s.cleared && s.cleared[place]) || m.n > 0;
     const seed = `${s.id || "?"}|${place}|${m.n}|${Math.floor(t)}|${seedExtra}`, R = rng(seed);
-    const occ = wpick(R, occWeights(s, place, info.theme, last.occ, t));
-    let tw = wpick(R, twistWeights(info.theme, last.tw, repop && last.tw === "none"));
-    if (repop && occ === last.occ && tw === last.tw) { const alt = twistWeights(info.theme, last.tw, true).filter(([k, w]) => w > 0 && k !== last.tw); if (alt.length) tw = wpick(R, alt); }
-    const aff = pickR(R, AFFS);
-    let rows = layout(info.theme, info.tier, tw, R);
-    for (let k = 0; k < 6 && !completable(rows); k++) rows = layout(info.theme, info.tier, tw, R);
-    const dyn = { v: 1, seed, occ, tw, aff, n: m.n + 1, repop: repop ? 1 : 0, prevOcc: last.occ || null, prevTw: last.tw || null };
+    const occ = wpick(R, occWeights(s, place, info.theme, last.occ, t));   // (stage 1+: new crowds can move in)
+    let tw = wpick(R, twistWeights(info.theme, last.tw, repop && last.tw === "none", st));
+    if (repop && occ === last.occ && tw === last.tw) { const alt = twistWeights(info.theme, last.tw, true, st).filter(([k, w]) => w > 0 && k !== last.tw); if (alt.length) tw = wpick(R, alt); }
+    const aff = st < 2 ? null : st < 3 ? pickR(R, ["scarred", "armoured"]) : pickR(R, AFFS);
+    let rows = layout(info.theme, info.tier, tw, R, st);
+    for (let k = 0; k < 6 && !completable(rows); k++) rows = layout(info.theme, info.tier, tw, R, st);
+    const dyn = { v: 1, st, seed, occ, tw, aff, n: m.n + 1, repop: repop ? 1 : 0, prevOcc: last.occ || null, prevTw: last.tw || null };
     return { rows, dyn };
   }
 
@@ -428,7 +456,7 @@ const DYNDUN = (() => {
     return (theme, tier) => {
       if (first) { first = false; return doc.rows.map((row) => row.map((n) => ({ ...n, links: [...n.links] }))); }
       const R = rng(`${doc.dyn?.seed}|grow|${Math.random()}`);
-      return layout(theme, tier, doc.dyn?.tw || "none", R);
+      return layout(theme, tier, doc.dyn?.tw || "none", R, doc.dyn?.st ?? 3);
     };
   }
 
@@ -515,6 +543,7 @@ const DYNDUN = (() => {
       const v = rollVisit(s, d.place, info, t);
       d.rows = v.rows; d.dyn = v.dyn; m.n += 1;
     }
+    for (let k = 1; k <= d.dyn.st; k++) if (newCard(s, k)) break;   // one card at a time; the next one waits for the next visit
     try { G.note(s, ` ${W("Inside", "W środku")}: ${OCC[d.dyn.occ].name()}${TW[d.dyn.tw] ? ", " + TW[d.dyn.tw].name().toLowerCase() : ""}`); } catch { /* fine */ }
   }
   /* a room was just rolled: its hazard, light, puzzles, the cursed shrine, the master's variant */
@@ -568,6 +597,6 @@ const DYNDUN = (() => {
   }
 
   install();
-  return { OCC, TW, AFF, HZ, FITS, STORY, PAIRS, W, DAY, KEEP_DAYS, isStory, eligible, mem, occWeights, twistWeights, layout, completable, rollVisit, themeFor, lightUp, dark,
+  return { OCC, TW, AFF, HZ, FITS, STORY, PAIRS, W, DAY, STAGE_LV, stage, newCard, KEEP_DAYS, isStory, eligible, mem, occWeights, twistWeights, layout, completable, rollVisit, themeFor, lightUp, dark,
     trapMult, healMult, goldMult, scaleFoe, opening, oddsAdj, hazard, dressPuzzle, secretRoom, notices, bannerHTML, cardTag, forRun, layoutFn, install, rng, hash };
 })();
