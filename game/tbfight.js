@@ -50,7 +50,9 @@ const TB = (() => {
     /* [bal3] from level floorLvl the floor above never stretches a fight past floorCap times its aimed length: at level
        30-40 a dungeon master's own health is already more than 7 rounds of a warrior's (or rogue's, or archer's) blows,
        and the 1.3x floor on top sized it for ~1.9x what they really deal (12-15 rounds, the stack sim's e column).
-       Fresh heroes keep the floor: their estimate reads low (test_first30: the Bandit chief would fall in ~3 rounds). */
+       Fresh heroes keep the floor: their estimate reads low (test_first30: the Bandit chief would fall in ~3 rounds).
+       So do the endgame realms' foes (e.nc): their tiers' extra health is the challenge (test_ncendgame: T5 avatars
+       at level 40 would be won 90%+ instead of 15-85%). */
     floorCap: 1, floorLvl: 20,
     /* [partyboss] party fights (build 354): every teammate plays a full 3 AP turn on their own phone, so the foe is sized
        for what each of them really deals a round (COOP.profile publishes it: dprOf), not one plain blow each. On top of
@@ -258,7 +260,7 @@ const TB = (() => {
       // the foe gets enough health for a fight of about T.rounds rounds against what you (and friends) deal a round,
       // within bounds, so fights don't end in two rounds at one level and drag on at another
       const dpr = this.estimate(f);   // you, your followers and summons, and every teammate's own turn
-      const base = Math.max(1, f.ehp), raw = dpr * T.rounds[this.kind] / base, kk = dpr > 0 ? clamp(raw, (f.s.level || 1) >= T.floorLvl ? Math.min(T.min[this.kind], raw * T.floorCap) : T.min[this.kind], T.max[this.kind] * (1 + this.players)) : T.hp[this.kind];
+      const base = Math.max(1, f.ehp), raw = dpr * T.rounds[this.kind] / base, kk = dpr > 0 ? clamp(raw, (f.s.level || 1) >= T.floorLvl && !f.e.nc ? Math.min(T.min[this.kind], raw * T.floorCap) : T.min[this.kind], T.max[this.kind] * (1 + this.players)) : T.hp[this.kind];
       // a party faces more foes, not one sponge: the same total toughness, split over the foes. [rows] they stand on the
       // field together (foefield.js): a party of 2 meets 2-3, of 8 meets 6
       this.waves = this.players > 0 && !f.e.boss && !f.e.pool ? (typeof FOEFIELD !== "undefined" ? FOEFIELD.count(this.players + 1) : Math.min(MAX_FOES, 1 + this.players)) : grp.n; this.wave = 1;
