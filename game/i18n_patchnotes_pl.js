@@ -7,6 +7,11 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b478-qaparty": ["Poprawki gry w drużynie",
+      "Walki drużyny: jeśli komuś padnie telefon zaraz po tym, jak przyszła jego kolej, walka nie czeka już na niego bez końca. Po krótkiej chwili ta osoba po prostu się broni, a walka toczy się dalej (przywódca nadal może wcześniej stuknąć Pomiń).",
+      "Lochy drużyny: jeśli przywódca wyjdzie, a reszta idzie dalej, to, co potem znajdziecie, zostaje u tego, kto to znalazł. Wcześniej trafiało do już rozdzielonej puli łupów i przepadało.",
+      "Zlecenia myśliwych: oddanie zlecenia zaraz po wzięciu nie zostawia już na ekranie karty Nowe zadanie.",
+      "Po polsku: nazwiska, które były jeszcze po angielsku (Grimolf Secret-Fire, Hallgeir Ash-Hilt i około 40 innych), są teraz po polsku."],
     "b477-fightread": ["Walki i mapa czytelniejsze na telefonach",
       "Na telefonach drobny druk na ekranie walki jest większy: nazwy ruchów pod przyciskami, liczby życia, imiona na kartach drużyny, następny ruch wroga, kolejność tur, runda i dziennik walki.",
       "Nazwy ruchów mogą zajmować dwie linijki, a długie polskie słowa dzielą się porządnie zamiast się urywać.",
