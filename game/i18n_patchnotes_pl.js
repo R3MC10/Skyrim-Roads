@@ -7,6 +7,12 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b488-qatop": ["Poprawki na szczycie gry",
+      "Kariery: Mistrz skaldów, który zna już każdą pieśń, nie dostaje już roboty „naucz się nowej pieśni”, a Książę kupców, który handlował już wszędzie, nie dostaje robót „sprzedaj w nowych miastach”. Obu nie dało się skończyć.",
+      "Karty przedmiotów: noszony pierścień znów to mówi (pisało „Nic tam jeszcze nie nosisz”, gdy drugi palec był wolny), rzecz jedyna w swoim rodzaju opowiada swoją historię raz, nie dwa razy, a pełny komplet pokazuje 3/3 zamiast 6/3.",
+      "Po polsku: ukryte ruchy w wyprawach do królestw, cios Wymazywaczy, obrzędy w przebiegu walki, cios bossa, który widziałeś w porę, Ognista burza pradawnego smoka i opis Sali Znalezisk.",
+      "Opis snu w twoim domu ma polski przecinek w liczbie.",
+    ],
     "b487-mapsafe": ["Mapa: ostra i stabilna na telefonach",
       "Mapa świata zawsze pokazuje teraz mapę. Jeśli któraś z jej ostrych warstw przy przybliżeniu kiedyś zawiedzie na telefonie, obraz mapy zostaje, a problem widać w Menu → Diagnostyka, zamiast czarnego ekranu.",
       "Przesuwanie i przybliżanie z bliska jest płynniejsze na słabszych telefonach: drobne szczegóły tuszem dorysowują się, gdy tylko przestaniesz przesuwać.",

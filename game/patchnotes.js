@@ -10,6 +10,12 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
+    { id: "b488-qatop", build: 488, date: "4 Dec 2026", title: "Fixes for the top of the game", items: [
+      "Careers: a Master Skald who knows every song is no longer offered a job to learn a new one, and a Merchant Prince who has traded everywhere no longer gets 'sell in new towns' jobs. Both could never be finished.",
+      "Item cards: a ring you wear says so again (it said 'Nothing worn there yet' while your other finger was free), a one-of-a-kind item tells its story once, not twice, and a full set reads 3/3 instead of 6/3.",
+      "Polish: the realm runs' veiled moves, the Erasers' blow, rituals in the fight log, a boss blow you saw coming, the ancient dragon's Firestorm and the Hall of Finds' note now come out in Polish.",
+      "Your home's rest line uses a Polish decimal comma.",
+    ] },
     { id: "b487-mapsafe", build: 487, date: "4 Dec 2026", title: "The map: sharp and steady on phones", items: [
       "The World map now always shows a map. If one of its sharp close-up layers ever fails on a phone, the painting stays and the problem shows up in Menu → Diagnostics, instead of a black frame.",
       "Panning and pinching close up is smoother on slower phones: the fine ink details fill in the moment you stop moving.",

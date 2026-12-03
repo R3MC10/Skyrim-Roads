@@ -69,6 +69,7 @@ var FIGHTLOG_PL = (() => {
   /* "(…)" notes after a blow */
   const PAREN = [
     [/^guard −(\d+)$/, (m) => `garda −${m[1]}`], [/^blocked (\d+)%$/, (m) => `zablokowano ${m[1]}%`],
+    [/^(?:you saw it coming|widzisz, co nadchodzi): (blocked|warded|dodged|covered|zablokowane|osłonięte|uniknięte)$/, (m) => `widzisz, co nadchodzi: ${{ blocked: "zablokowane", warded: "osłonięte", dodged: "uniknięte", covered: "osłonięte" }[m[1]] || m[1]}`],   // [qa_top] a boss's big blow, answered
     [/^caught on your shield (\d+)%$/, (m) => `na tarczy ${m[1]}%`], [/^you're poisoned$/, () => "zatrucie"], [/^you're bleeding$/, () => "krwawisz"],
     [/^you're burning$/, () => "płoniesz"], [/^−(\d+) chilled\/weak$/, (m) => `−${m[1]} wychłodzenie/słabość`], [/^still rattled$/, () => "wciąż w szoku"],
     [/^warded$/, () => "osłonięty"], [/^it reels but stays up$/, () => "chwieje się, ale stoi"], [/^it reels, but stands$/, () => "chwieje się, ale stoi"],
@@ -240,6 +241,7 @@ var FIGHTLOG_PL = (() => {
     [/^Drinks (.+?)$/, (m) => `Pijesz: ${N(m[1])}`],
     [/^sets it burning: (\d+)(.*)$/, (m) => `podpala: ${m[1]}`, 2], [/^sets it burning(.*)$/, () => "podpala", 1],
     [/^chilled(.*)$/, () => "wychłodzony", 1], [/^you're burning(.*)$/, () => "płoniesz", 1],
+    [/^jolted(.*)$/, () => "porażenie", 1],   // [qa_top] "jolted (−4 magicka) (guard −2)" stayed English when guard followed
     [/^fire cloak (\d+)$/, (m) => `płaszcz ognia ${m[1]}`], [/^frost cloak (\d+)$/, (m) => `płaszcz mrozu ${m[1]}`], [/^lightning cloak (\d+)$/, (m) => `płaszcz błyskawic ${m[1]}`],
     [/^you burn for (\d+)$/, (m) => `płoniesz: ${m[1]}`], [/^(?:the )?(.+?) burns for (\d+)$/, (m) => `${N(m[1])} płonie: ${m[2]}`],
     [/^you bleed (\d+)(.*)$/, (m) => `krwawisz: ${m[1]}`, 2], [/^(?:the )?(.+?) bleeds (\d+)$/, (m) => `${N(m[1])} krwawi: ${m[2]}`],
@@ -295,16 +297,20 @@ var FIGHTLOG_PL = (() => {
       const l2 = s.match(ICON)[1]; head += l2; s = s.slice(l2.length);
     }
     // "Move → target: text"
-    if ((m = s.match(/^([A-Z][A-Za-z' -]*?) → (.+?): (.+)$/)) && moveName(m[1]) != null) {
+    if ((m = s.match(/^([A-Z][A-Za-z' -]*?|\?\?\?) → (.+?): (.+)$/)) && moveName(m[1]) != null) {   // [qa_top] "???": a move hidden by the Veiled / Hush rooms
       const r = any(m[3]); if (r != null) return lead + head + `${moveName(m[1])} → ${Ntg(m[2])}: ${r}`;
     }
-    if ((m = s.match(/^([A-Z][A-Za-z' -]*?) → (.+)$/)) && moveName(m[1]) != null) return lead + head + `${moveName(m[1])} → ${Ntg(m[2])}`;
+    if ((m = s.match(/^([A-Z][A-Za-z' -]*?|\?\?\?) → (.+)$/)) && moveName(m[1]) != null) return lead + head + `${moveName(m[1])} → ${Ntg(m[2])}`;
     // "Move: text" (a foe's move, or a spell of yours: "Flames: 12")
     if ((m = s.match(/^([A-Z][A-Za-z' -]*?): (.+)$/)) && moveName(m[1]) != null && !/^(Power attack|Attack|Bash|Shield bash|Night Eye|Ancestor's Wrath)$/.test(m[1])) {
       const r = any(m[2]) ?? (/^[+−-]?\d/.test(m[2]) ? tail(" " + m[2])?.trim() ?? null : null);
       if (r != null) return lead + head + `${moveName(m[1])}: ${r}`;
     }
     const r = any(s);
+    if (r == null && (/^[A-Z][A-Za-z' -]*: \S/.test(s) || /^Combo! /.test(s))) {   // [qa_top] only "Name: text" pieces; a whole piece another file's patterns know ("Rite of Unmaking: you begin the rite (1× Void Salts used)…", "Unmaking: the … comes apart at the seams…")
+      let w = null; try { w = typeof I18N !== "undefined" && I18N.tr ? I18N.tr(s) : null; } catch (e) { w = null; }
+      if (w && w !== s && !left(w)) return lead + head + w;
+    }
     return r == null ? null : lead + head + r;
   }
   /* a sentence, an already-Polish bit, or two sentences in one piece */
@@ -322,6 +328,7 @@ var FIGHTLOG_PL = (() => {
   }
   /* a spell/move name: known word, or the game's dictionary; "Flames (dual)" too */
   function moveName(x) {
+    if (x === "???") return x;   // [qa_top] a veiled move keeps its question marks
     if (W[x] != null) return W[x];
     const d = x.match(/^(.+) \(dual\)$/); if (d) { const b = moveName(d[1]); return b == null ? null : b + " (podwójnie)"; }
     busy++; let r = null; try { r = T(x); } finally { busy--; }
@@ -390,6 +397,7 @@ I18N_EXTRA.pat.unshift([/^[\s\S]{3,600}$/, (m) => FIGHTLOG_PL.tr(m[0])]);   // f
 
 /* ---------------------------------------------------------------- more fight lines, for FIGHTLOG_PL (they can sit inside a log line) */
 FIGHTLOG_PL.S.push(
+  [/^(.+? reaches into you and .+: (?:hits \d+|misses|.+))$/, (m) => { const r = I18N.tr(m[1]); return r && r !== m[1] ? r : null; }],   // [qa_top] the Erasers' blow (i18n_ncfoes.js says it) inside a log line
   [/^drains them$/, () => "wysysa z nich siły"], [/^Meridia's light bursts$/, () => "rozbłyska światło Meridii"],
   [/^(A|Another) (.+?) steps in!$/, (m) => `${m[1] === "A" ? "Wkracza" : "Wkracza kolejny"}: ${FIGHTLOG_PL.N(m[2])}!`],
   [/^Your (.+?) strikes (\d+)(.*)$/, (m) => `Twój przywołaniec (${FIGHTLOG_PL.N(m[1] === "summon" ? "Summon" : m[1])}) uderza: ${m[2]}`, 3],
