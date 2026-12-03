@@ -37,6 +37,8 @@ const ARTFALL = (() => {
     "nc3-riften-night": ["place-riften"], "nc4-vaalheim": ["biome-hotsprings"], "nc5-glass-sea": ["biome-coast", "biome-snowfield"],
     "nc6-ashfold": ["biome-ashlands"], "nc6-dragons": ["raid-dragon"], "nc3-first-sight": ["biome-cave"], "nc4-rorikstead": ["biome-tundra"],
     // the hunters' lodge (huntmod.js): the hunters on the road, then the hunting clearing
+    // [rigfix] the painted hero's shield seen from behind (riggear.js makes its stand-in from the painted front)
+    "rig-w-shield-back": ["rig-w-shield"], "rig-w-shield-kite-back": ["rig-w-shield-kite"],
     "hm-lodge": ["road-hunters", "mg-hunting-bg"],
     // the homes mod (homesmod.js): the cabin's clearing (a farm painting), a room in a home (the house painting, the longhouse)
     "hmo-cabin": ["dio-place-farm", "road-camp"], "hmo-room": ["shop-home", "longhouse-plate-wide"],
