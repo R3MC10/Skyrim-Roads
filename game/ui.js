@@ -441,7 +441,7 @@
       ${typeof PERFMODE !== "undefined" ? PERFMODE.settingsHTML(seg) : ""}${typeof GLR !== "undefined" ? GLR.settingsHTML(seg) : ""}
       ${typeof ACCESS !== "undefined" ? ACCESS.settingsHTML(seg) : ""}
       ${typeof ONBOARD !== "undefined" ? ONBOARD.settingsHTML(seg) : ""}
-      ${typeof BUGREPORT !== "undefined" ? BUGREPORT.settingsHTML() : ""}${typeof BUGBTN !== "undefined" ? BUGBTN.settingsHTML(seg) : ""}
+      ${typeof BUGREPORT !== "undefined" ? BUGREPORT.settingsHTML() : ""}${typeof BUGBTN !== "undefined" ? BUGBTN.settingsHTML(seg) : ""}${typeof DIAG !== "undefined" ? DIAG.settingsHTML() : ""}
       ${typeof GATHER2 !== "undefined" ? GATHER2.settingsHTML(seg, S) : ""}
       <h3>Crafting</h3><div class="setrow"><span>When you craft</span>${seg("craftGame", [[true, "Mini-games"], [false, "Quick craft"]], getPref("craftGame", true))}</div>${typeof LOCKGAME !== "undefined" ? `<div class="setrow"><span>When you pick a lock</span>${seg("lockGame", [[true, "Mini-game"], [false, "Quick pick"]], getPref("lockGame", true))}</div>` : ""}
       <h3>Map</h3><div class="setrow"><span>Map opens</span>${seg("zoomFar", [[false, "Close up"], [true, "All Skyrim"]], getPref("zoomFar", false))}</div>${typeof PCMAP !== "undefined" ? PCMAP.settingsHTML(seg) : ""}
@@ -679,6 +679,7 @@
       const escKey = !!(opts && opts.esc);
       if (typeof PAUSEM !== "undefined" && PAUSEM.isOpen()) { PAUSEM.close(); return true; }   // the Esc menu is the very top
       if (typeof BUGREPORT !== "undefined" && BUGREPORT.isOpen()) { BUGREPORT.close(); return true; }
+      if (typeof DIAG !== "undefined" && DIAG.isOpen()) { DIAG.close(); return true; }   // [blackmap2] the Diagnostics screen
       if (typeof DIALOGUE2 !== "undefined" && DIALOGUE2.close()) return true;   // [nc-comps] a talk: back leaves it   // the report window sits on top of everything
       if (typeof MENUHUB !== "undefined" && MENUHUB.close()) return true;   // [menus] the Menu hub
       if (typeof NOTIFY !== "undefined" && NOTIFY.closeHist()) return true;   // [notify] the message history
@@ -1087,7 +1088,7 @@
      once (console.error → the bug report's error log) and the rest carries on. */
   const tickFailed = {};
   function guard(tag, fn) {
-    try { return fn(); } catch (e) { if (!tickFailed[tag]) { tickFailed[tag] = 1; console.error(`[tick] ${tag} failed:`, e); } }
+    try { return fn(); } catch (e) { if (!tickFailed[tag]) { tickFailed[tag] = 1; console.error(`[tick] ${tag} failed:`, e); if (typeof DIAG !== "undefined") DIAG.fail(tag, e); } }   // diag.js: Menu → Diagnostics lists it
   }
   /* [blackmap2] start-up: every part that start() sets up (each mount, each watcher, the map's drawing loop, the first
      update, Favourites) runs on its own. Before, one part throwing on one hero's save (on the owner's phone, a part set up
@@ -1398,10 +1399,11 @@
   const mapCovered = () => !!(document.getElementById("tbf") || document.getElementById("sky") || document.querySelector("#tw > .tw-bg > *"));
   function frame(ts) {
     let wait = 16;
-    try { wait = mapFrame(ts); } catch (e) { if (typeof DIAG !== "undefined") DIAG.canvasFail("map", e); if (!tickFailed.mapframe) { tickFailed.mapframe = 1; console.error("[tick] map frame failed:", e); } } finally { nextFrame(wait); }   // [blackmap2] logged once, the loop keeps going
+    try { wait = mapFrame(ts); } catch (e) { if (typeof DIAG !== "undefined") DIAG.canvasFail("map", e); if (!tickFailed.mapframe) { tickFailed.mapframe = 1; console.error("[tick] map frame failed:", e); if (typeof DIAG !== "undefined") DIAG.fail("map frame", e); } } finally { nextFrame(wait); }   // [blackmap2] logged once, the loop keeps going
   }
   function mapFrame(ts) {   // draws the map if it's time; returns ms until it should look again
     const m = $("#map");
+    if (m && typeof DIAG !== "undefined") DIAG.track("map", m, () => { if (typeof WorldMap !== "undefined" && WorldMap.lost) WorldMap.lost(); mapResized = true; kickMap(); });   // [blackmap2] the phone gave the drawing memory back: paint everything again
     if (m && mapObserved !== m && window.IntersectionObserver) { mapObserved = m; new IntersectionObserver((es) => { mapOnScreen = es[0].isIntersecting; if (mapOnScreen) kickMap(); }).observe(m);
       if (typeof FITCANVAS !== "undefined") FITCANVAS.watch(m, () => { mapResized = true; kickMap(); }); }   // phone turned / window resized: redraw at once (no stretched map)
     if (document.hidden || !m) return 250;
@@ -1456,6 +1458,7 @@
     if (typeof WAGONS !== "undefined") WAGONS.decorate(view, S);   // hovered wagons, wagons in trouble
     if (typeof MAPQOL !== "undefined") MAPQOL.decorate(view, S, { questPos, known, toast });   // [qolmod] the map key's toggles, the way you asked for, towns heard of (mapqol.js)
     WorldMap.draw($("#map"), view);
+    if (typeof DIAG !== "undefined") DIAG.drew("map");
     return Math.min(snowWait, gap);
   }
   /* cones of sight (vision.js): yours, then each party member's (fainter); none inside a dungeon */

@@ -6542,6 +6542,18 @@ html.mq-on .nc2meet,html.mq-on #nfhbtn,html.mq-on #bugbtn{visibility:hidden}
 .tbst .st.cminj{background:rgba(170,60,50,.22);border-color:rgba(200,90,80,.5)}
 .cminjp .item.cminj b,.svinj .item.cminj b{color:#e0a090}
 .svinj{margin:8px 0}.svinj>b{display:block;margin-bottom:4px}
+/* diag.js: Menu → Diagnostics [blackmap2] (readable at 360 px, for a screenshot) */
+.modal.diagm{z-index:9996}
+.dgsheet{max-width:560px;font-size:14px;line-height:1.35;text-align:left}
+.dgsheet h3{margin:12px 0 4px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold,#c9a45c)}
+.dgsheet p{margin:2px 0;overflow-wrap:anywhere;word-break:break-word}
+.dgrow{display:flex;justify-content:space-between;gap:10px;padding:2px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.dgrow span{opacity:.75;flex:none}.dgrow b{font-weight:600;text-align:right;overflow-wrap:anywhere;min-width:0}
+.dgsheet .dgua,.dgsheet .dglog p,.dgsheet .dgcv p{font-size:11px;line-height:1.35;text-align:left;opacity:.85;font-family:ui-monospace,Menlo,Consolas,monospace}
+.dgsheet .mute,.dgsheet .dgerr{text-align:left}
+.dgerr{color:#f0a08a;font-size:12.5px}.dgcv em{color:#f0a08a;font-style:normal;font-weight:700}
+.dglog{max-height:40vh;overflow:auto;padding:4px 6px;background:rgba(0,0,0,.25);border-radius:6px}
+.dgsheet .grid2{margin-top:12px}
 </style>
 <script src="gameicons.js"></script>
 <script src="vrand.js"></script>
@@ -6554,6 +6566,7 @@ html.mq-on .nc2meet,html.mq-on #nfhbtn,html.mq-on #bugbtn{visibility:hidden}
 <script src="ncrelease.js"></script>
 <script src="pausemenu.js"></script>
 <script src="bugreport.js"></script>
+<script src="diag.js"></script>
 <script src="bugbtn.js"></script>
 <script src="access.js"></script>
 </head>
