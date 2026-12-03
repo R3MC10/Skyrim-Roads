@@ -10,6 +10,11 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
+    { id: "b458-qatext3", build: 458, date: "3 Dec 2026", title: "The new story, read line by line in Polish", items: [
+      "Places in the new story's Polish text that still went by their old names (inns, forts, caves, tunnels, bridges and more) now use our own names everywhere, in the right form.",
+      "Lines said to someone else no longer turn feminine when you play a woman, and \"so that you…\" lines now speak to a woman hero properly.",
+      "Hollow foes, faction bosses and gear effects introduce themselves in Polish; a few English lines, awkward sentences and mixed-up names (the Moot, Rimehaven, the Stonehold League) got fixed.",
+    ] },
     { id: "b457-combatmod", build: 457, date: "4 Dec 2026", title: "Combat mod: dodge rolls, smarter foes and injuries", items: [
       "New in fights: Dodge roll (1 AP and some stamina). The next blow at you may miss you completely. Heavy armour makes it harder, Acrobatics and light armour easier. Roll before a big blow you can see coming! It works in party fights too, and everyone sees it.",
       "Foes got smarter: wolf packs and bandits circle you and strike from the side, mages step back from your blade, archers take cover, fighters bandage their wounds, and some foes run when they're nearly beaten (hit them hard to stop them). They also go for whoever is most hurt, and a pack piles on one target. The intent chips always say what's coming and why.",

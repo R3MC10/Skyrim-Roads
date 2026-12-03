@@ -7,6 +7,10 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b458-qatext3": ["Nowa opowieść przeczytana po polsku linijka po linijce",
+      "Miejsca, które w polskim tekście nowej opowieści wciąż nosiły stare nazwy (karczmy, forty, jaskinie, tunele, mosty i inne), mają teraz wszędzie nasze nazwy, w dobrej formie.",
+      "Kwestie mówione do kogoś innego nie zmieniają się już na żeńskie, gdy grasz kobietą, a zdania typu „żebyś…” zwracają się do bohaterki jak należy.",
+      "Stwory Pustki, bossowie frakcji i efekty ekwipunku przedstawiają się po polsku; poprawiono kilka angielskich linijek, sztywnych zdań i pomylonych nazw (Wiec, Szronowa Przystań, Liga Kamiennych Twierdz)."],
     "b457-combatmod": ["Mod walki: przewroty, sprytniejsi wrogowie i rany",
       "Nowość w walce: Przewrót (1 PA i trochę Wytrzymałości). Następny cios w ciebie może całkiem chybić. Ciężka zbroja to utrudnia, Akrobatyka i lekka zbroja ułatwiają. Turlaj się przed wielkim ciosem, który widać z daleka! Działa też w walkach drużynowych i wszyscy to widzą.",
       "Wrogowie są sprytniejsi: wilcze watahy i bandyci okrążają cię i atakują z flanki, magowie odskakują od twojego ostrza, łucznicy się kryją, wojownicy opatrują rany, a niektórzy wrogowie uciekają, gdy są prawie pokonani (trafiaj mocno, żeby ich zatrzymać). Idą też na najbardziej rannego, a wataha rzuca się na jeden cel. Zapowiedzi zawsze mówią, co nadchodzi i dlaczego.",
