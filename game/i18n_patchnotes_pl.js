@@ -7,6 +7,14 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b999-mgfight": ["Minigry walki, w które grasz rękami",
+      "Każda minigra walki jest nowa: koniec z paskami i pierścieniami wyczucia, nic nie odlicza czasu. Czytasz wroga i wykonujesz ruch rękami, we własnym tempie.",
+      "Ataki: wróg stoi w gardzie, a jego słabe punkty świecą. Na telefonie zacznij przeciągnięcie na słabym punkcie i przeciągnij z dala od gardy (krótkie pchnięcie sztyletem i włócznią, cięcie ostrzem i toporem, długi zamach buzdyganem i młotem). Na PC kliknij punkt i naciśnij klawisz kierunku. Opancerzeni wrogowie pokazują tylko luki, a luki przesuwają się razem z gardą. Potężne ataki mają dociągnięcie.",
+      "Łuki: przytrzymaj, by naciągnąć, przeciągnij celownik, puść. Strzała opada z odległością i znosi ją wiatr; gdy trzymasz nieruchomo, celownik się uspokaja. Na PC celownik idzie za myszą, a Shift wstrzymuje oddech.",
+      "Czary: obrysuj runę szkoły. Większe czary mają trudniejsze runy, rytuały to pieczęcie z kilku pociągnięć, podwójny czar to dwie runy, a kombinacja czarów pokazuje złoty łącznik, od którego zaczynasz. Na PC możesz rysować myszą albo wpisać runę klawiszami kierunku.",
+      "Garda i uderzenie tarczą: obróć tarczę w stronę linii ciosu (uważaj na zwody). Przewrót: przeciągnij albo naciśnij klawisz ku bezpiecznemu miejscu. Okrzyki: obrysuj każde Słowo.",
+      "Nowe dźwięki, iskry i efekty atramentu, krótka lekcja przy pierwszej grze, przycisk Auto w każdej grze (przeciętny wynik) i Ustawienia → Walka → Wibracje w minigrach. Łatwiejsze wyczucie czasu (Dostępność) powiększa każdy cel; Mniej ruchu wycisza efekty.",
+      "Atuty: dawne atuty „wyczucia” sprawiają teraz, że minigry wybaczają więcej; Postawa bojowa i Postawa czempiona pokazują większe słabe punkty, Orle oko uspokaja łuk, Szybki refleks pokazuje dokładną linię ciosu, a atuty Podwójnego czarowania odbijają twoją drugą runę. Przeciętny gracz radzi sobie tak samo jak wcześniej."],
     "b483-leaderout": ["Przywódca prowadzi do wyjścia",
       "Lochy drużyny: gdy przywódca drużyny opuszcza loch, cała drużyna wychodzi teraz razem z nim. Głosowanie o łupy odbywa się dla wszystkich jak zwykle (złoto po równo), a potem wszyscy jesteście razem na zewnątrz.",
       "Każdy widzi, kto go wyprowadził, i nikt nie zostaje na starym ekranie komnaty. Przycisk Wyjdź u przywódcy mówi teraz Wyprowadź drużynę.",

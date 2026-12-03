@@ -858,6 +858,7 @@ const MGFIGHT = (() => {
       "Dual cast runes: you trace one, the second mirrors it.": "Runy podwójnego czaru: obrysowujesz jedną, druga odbija się sama.",
       "Your mini-games are 30% more forgiving.": "Twoje minigry wybaczają o 30% więcej.",
       "(perfect strike!)": "(idealny cios!)", "(off the mark)": "(nie w punkt)",
+      "Mechanical": "Mechaniczne", "Auto (average result)": "Auto (przeciętny wynik)", "Vibration in mini-games": "Wibracje w minigrach", "to roll clear": "szans na przewrót",
       "Click": "Klik", "Right click": "Prawy klik", "Space": "Spacja", "Enter": "Enter", "Backspace": "Backspace",
     });
     I18N_EXTRA.pat.push([/^Word (\d)\/(\d)$/, (m) => `Słowo ${m[1]}/${m[2]}`], [/^(\d+) paces$/, (m) => `${m[1]} kroków`]);

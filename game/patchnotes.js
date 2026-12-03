@@ -10,6 +10,15 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
+    { id: "b999-mgfight", build: 999, date: "4 Dec 2026", title: "Fight mini-games you play with your hands", items: [
+      "Every fight mini-game is new: no more timing bars or rings, and nothing counts down. You read the foe and do the move with your hands, at your own pace.",
+      "Attacks: the foe stands in its guard and its weak spots glow. On a phone, start your swipe on a weak spot and swipe away from the guard (a short jab for daggers and spears, a cut for blades and axes, a long swing for maces and hammers). On a PC, click the spot and press the direction key. Armoured foes only show gaps, and the gaps move with the guard. Power attacks add a follow-through.",
+      "Bows: hold to draw, drag the sight, let go. The arrow drops with distance and drifts with the wind; hold still and your aim steadies. On a PC the sight follows the mouse and Shift holds your breath.",
+      "Spells: trace the school's rune. Bigger spells have harder runes, rites are sigils of several strokes, dual casts are two runes, and a spell combo shows a gold link to chain from. On a PC you can draw with the mouse or type the rune with the direction keys.",
+      "Guard and shield bash: turn your shield to face the blow's line (watch out for feints). The dodge roll: swipe or press a key toward safe ground. Shouts: trace each Word.",
+      "New sounds, sparks and ink effects, a short first-time lesson for each game, an Auto button in every game (an average result), and Settings → Fights → Vibration in mini-games. Easy timing (Accessibility) makes every target bigger; Reduce motion stills the effects.",
+      "Perks: the old \"timing\" perks now make the mini-games more forgiving; Fighting Stance and Champion's Stance show bigger weak spots, Eagle Eye steadies your bow, Quick Reflexes shows the exact blow line, and Dual Casting perks mirror your second rune. An average player does as well as before.",
+    ] },
     { id: "b483-leaderout", build: 483, date: "4 Dec 2026", title: "The leader leads the way out", items: [
       "Party dungeons: when the party leader leaves a dungeon, the whole party now leaves with them. The loot vote runs for everyone as usual (gold split evenly), then you're all outside together.",
       "Everyone sees who led them out, and nobody is left on an old room screen. The leader's Leave button now says Lead the party out.",
