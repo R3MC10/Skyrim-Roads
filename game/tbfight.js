@@ -47,10 +47,11 @@ const TB = (() => {
     rounds: { normal: 4, tough: 6, boss: 7 },   // how long a fight should roughly last (build 350, 3 AP: sims give medians of about 4-5 / 6 / 10-11 rounds)
     est: { k: 0.7, pool: 1, mk: 0.85, mix: 0.25, sum: 0.8 },   // [post-combat2] share of the damage your stamina / magicka pays for in a round that foe health is sized for
     min: { normal: 1, tough: 1.2, boss: 1.3 }, max: { normal: 7, tough: 9, boss: 10 },   // bounds on the health boost
-    /* [bal3] the floor above never stretches a fight past this many times its aimed length: at level 30-40 a dungeon
-       master's own health is already more than 7 rounds of a warrior's (or rogue's, or archer's) blows, and the 1.3x
-       floor on top sized it for ~1.9x what they really deal (12-15 rounds, the stack sim's e column) */
-    floorCap: 1.15,
+    /* [bal3] from level floorLvl the floor above never stretches a fight past floorCap times its aimed length: at level
+       30-40 a dungeon master's own health is already more than 7 rounds of a warrior's (or rogue's, or archer's) blows,
+       and the 1.3x floor on top sized it for ~1.9x what they really deal (12-15 rounds, the stack sim's e column).
+       Fresh heroes keep the floor: their estimate reads low (test_first30: the Bandit chief would fall in ~3 rounds). */
+    floorCap: 1, floorLvl: 20,
     /* [partyboss] party fights (build 354): every teammate plays a full 3 AP turn on their own phone, so the foe is sized
        for what each of them really deals a round (COOP.profile publishes it: dprOf), not one plain blow each. On top of
        that a party foe gets a little more health (a party also heals, shields and covers each other: hp) and 0.6 more
@@ -257,7 +258,7 @@ const TB = (() => {
       // the foe gets enough health for a fight of about T.rounds rounds against what you (and friends) deal a round,
       // within bounds, so fights don't end in two rounds at one level and drag on at another
       const dpr = this.estimate(f);   // you, your followers and summons, and every teammate's own turn
-      const base = Math.max(1, f.ehp), raw = dpr * T.rounds[this.kind] / base, kk = dpr > 0 ? clamp(raw, Math.min(T.min[this.kind], raw * T.floorCap), T.max[this.kind] * (1 + this.players)) : T.hp[this.kind];
+      const base = Math.max(1, f.ehp), raw = dpr * T.rounds[this.kind] / base, kk = dpr > 0 ? clamp(raw, (f.s.level || 1) >= T.floorLvl ? Math.min(T.min[this.kind], raw * T.floorCap) : T.min[this.kind], T.max[this.kind] * (1 + this.players)) : T.hp[this.kind];
       // a party faces more foes, not one sponge: the same total toughness, split over the foes. [rows] they stand on the
       // field together (foefield.js): a party of 2 meets 2-3, of 8 meets 6
       this.waves = this.players > 0 && !f.e.boss && !f.e.pool ? (typeof FOEFIELD !== "undefined" ? FOEFIELD.count(this.players + 1) : Math.min(MAX_FOES, 1 + this.players)) : grp.n; this.wave = 1;
