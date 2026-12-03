@@ -269,7 +269,7 @@ const DUNDROP = (() => {
         lastNotice = { run: r, n }; show(r, n);
         return;
       }
-      const carry = typeof SHAREDFIGHT !== "undefined" && SHAREDFIGHT.handOver ? SHAREDFIGHT.handOver(h.from.id) : null;   // the old leader's fight on my screen: closed, its state kept
+      const carry = typeof SHAREDFIGHT !== "undefined" && SHAREDFIGHT && SHAREDFIGHT.handOver ? SHAREDFIGHT.handOver(h.from.id) : null;   // the old leader's fight on my screen: closed, its state kept
       ctx.persist?.(true);
       if (h.to.id === me) {
         const p = ctx.party?.();
