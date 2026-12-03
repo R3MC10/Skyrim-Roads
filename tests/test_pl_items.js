@@ -190,6 +190,8 @@ function collect(c) {
   for (const id of ids) { let st = null; try { st = G.itemStats(id); } catch (e) { /* fine */ } if (st) txt("shop rows", "stats:" + id, st + " · 2 wt"); }
   const EC = c.ECON;
   if (EC) for (const cat of Object.keys(EC.LABEL || {})) for (const why of [`local ${EC.LABEL[cat]}`, `${EC.LABEL[cat]} are scarce here`]) for (const extra of ["", ", short supply today", ", a glut today", ", a caravan brought some", ", players are buying it up", ", players have been selling it"]) txt("shop rows", "econ:" + cat, `+15%: ${why}${extra}`);
+  const some = ids.filter((k) => !k.includes("|")).filter((_, i) => i % 97 === 0).slice(0, 6).map((k) => inner[k].name);
+  for (const w of ["is in town", "just left"]) txt("shop rows", "caravan", `\ue13b Akhira's caravan ${w}: ${some.join(", ")} are cheaper.`);
   // career ranks (bard, merchant, hunter)
   const JM = c.JOBSMOD; if (JM && JM.rankName) for (const cr of JM.CAREERS || []) for (let r = 1; r <= 8; r++) { let n = null; try { n = JM.rankName(cr, r); } catch (e) { break; } if (!n) break; txt("careers", "rank:" + cr + r, n); }
   // researched spells: every school × effect × shape gets a generated Polish name ("Ogień: wybuch (adept)")

@@ -230,4 +230,10 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     for (const k of [w[0].toUpperCase() + w.slice(1), w.replace(/\b[a-z]/g, (x) => x.toUpperCase())]) { const v = tr(k); if (v !== k) return `+${m[1]} ${v.toLocaleLowerCase("pl")}`; }
     return null;
   }]);
+  // the caravan note at a trader (economy.js): "Akhira's caravan just left: Garnet, Silver Ring are cheaper."
+  I18N_EXTRA.pat.unshift([/^([\uE000-\uF8FF]\s*)?(.+?) (is in town|just left): (.+) are cheaper\.$/, (m) => {
+    const who = m[2].match(/^(.+)'s caravan$/), list = m[4].split(", ").map((x) => tr(x)).join(", ");
+    const head = who ? `Karawana, którą prowadzi ${who[1]},` : tr(m[2]);
+    return `${m[1] || ""}${head} ${m[3] === "is in town" ? "jest w mieście" : "właśnie wyjechała"}: ${list} są tańsze.`;
+  }]);
 })();
