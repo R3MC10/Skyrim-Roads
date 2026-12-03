@@ -298,6 +298,14 @@ const PAINTRIG = (() => {
     else g.drawImage(img, -q.p[0] * u, -q.p[1] * u, q.w * u, q.h * u);
     g.restore();
   }
+  /* [rigfix] where a part went (PAINTRIG.last(who).parts, for tests/test_rigjoints.js): each measured point of the part
+     (p, e, s, n, hip...) in canvas px, tagged with which side it is on (ctx.tag: "near" / "far" / "") */
+  function note(ctx, part, at, ang, q, u) {
+    if (!ctx.parts) return;
+    const pts = {};
+    for (const k of ["p", "e", "s", "n", "hip"]) if (Array.isArray(q[k])) { const v = rot(ang, [(q[k][0] - q.p[0]) * u, (q[k][1] - q.p[1]) * u]); pts[k] = ctx.cpx([at[0] + v[0], at[1] + v[1]]); }
+    ctx.parts.push({ part, tag: ctx.tag || "", pts });
+  }
   /* a limb part along its bone: the part's p→e line turned onto the bone a→b */
   function limbAt(g, ctx, part, v, a, b, from) {
     const q = ctx.Q[part], img = pic(ctx.r, part, v, q.w * ctx.G.u * ctx.dev), axis = Math.atan2(q.e[1] - q.p[1], q.e[0] - q.p[0]), ang = angOf(a, b);
@@ -308,7 +316,7 @@ const PAINTRIG = (() => {
         g.save(); g.beginPath(); g.arc(a[0], a[1], r, 0, TAU); g.clip(); put(g, img, q, ctx.G.u, a[0], a[1], par + d * 0.5 - axis); g.restore();
       }
     }
-    put(g, img, q, ctx.G.u, a[0], a[1], ang - axis);
+    put(g, img, q, ctx.G.u, a[0], a[1], ang - axis); note(ctx, part, a, ang - axis, q, ctx.G.u);
   }
   /* [rigcohesion] an upright part drawn in pieces: R = [[x0, y0, x1, y1, k, ky], ...] in the part's measured pixels; a piece
      with k is sheared about row ky (hair, braids, belt flaps and fur swinging), so it stays joined to the row above it */
@@ -340,7 +348,7 @@ const PAINTRIG = (() => {
   }
   function uprightAt(g, ctx, part, v, at, a, cut) {
     const q = ctx.Q[part], img = pic(ctx.r, part, v, q.w * ctx.G.u * ctx.dev);
-    put(g, img, q, ctx.G.u, at[0], at[1], a, cut);
+    put(g, img, q, ctx.G.u, at[0], at[1], a, cut); note(ctx, part, at, a, q, ctx.G.u);
   }
   /* [riglayers] where a closed hand holds its grip, along the hand from wrist to knuckles: in the curled fingers (it was
      0.55, the back of the hand, so a staff or a haft showed beside the fist instead of through it) */
@@ -375,7 +383,7 @@ const PAINTRIG = (() => {
   function handAt(g, ctx, arm, part, v, want) {
     const q = ctx.Q[part], fa = angOf(arm.el, arm.wr), a = bendTo(fa, want);
     const img = pic(ctx.r, part, v, q.w * ctx.G.u * ctx.dev);
-    putHand(g, img, q, ctx.G.u, arm.wr, fa, a);
+    putHand(g, img, q, ctx.G.u, arm.wr, fa, a); note(ctx, part, arm.wr, a - Math.atan2(q.e[1] - q.p[1], q.e[0] - q.p[0]), q, ctx.G.u);
     if (ctx.wrists) ctx.wrists.push({ at: ctx.cpx(arm.wr), el: ctx.cpx(arm.el), fa, a, want, part });
     const len = Math.hypot(q.e[0] - q.p[0], q.e[1] - q.p[1]) * ctx.G.u * GRIP_AT;
     return [arm.wr[0] + Math.cos(a) * len, arm.wr[1] + Math.sin(a) * len];   // the middle of the hand: where a grip sits
@@ -492,7 +500,7 @@ const PAINTRIG = (() => {
     /* [dollrig2] the off hand: the shield or a second blade (never both), always in the left (far) hand */
     const shieldOn = !!o.shield && !two && !ranged, offW = !shieldOn && !two && !ranged && o.off && kit ? o.off : null;
     const kS = m * 1.35, T0 = g.getTransform(), cpx = (p) => [T0.a * p[0] + T0.c * p[1] + T0.e, T0.b * p[0] + T0.d * p[1] + T0.f];
-    const rec = { hands: {}, order: [], wrists: [] }; LAST.set(o.who || "me", rec); ctx.wrists = rec.wrists; ctx.cpx = cpx;
+    const rec = { hands: {}, order: [], wrists: [], parts: [] }; LAST.set(o.who || "me", rec); ctx.wrists = rec.wrists; ctx.cpx = cpx; ctx.parts = rec.parts;
     const lay = (n) => rec.order.push(n);
     const offA = B.sa + 0.55 + (o.lunge || 0) * 0.7, offTip = offW && kit.TIP[offW] ? Math.atan2(kit.TIP[offW][1], kit.TIP[offW][0]) : -Math.PI / 4;
     const farPart = shieldOn || offW || farOn ? "hand-fist" : "hand-open", farWant = offW ? offA + offTip + Math.PI / 2 : farOn && wk === "bow" ? wa : null;
@@ -511,14 +519,14 @@ const PAINTRIG = (() => {
     };
     if (shieldOn) { shieldHere(1); lay("shield"); rec.hands.shield = { grip: cpx(fist.grip), front: sF, face: SHIELD_FACE }; }
     // the off-hand layer, in shade, behind the body: the left arm, a second blade by its grip, the left fist over it
-    armAt(g, ctx, B.armF, "d", null); lay("offArm");
+    ctx.tag = "far"; armAt(g, ctx, B.armF, "d", null); lay("offArm");
     if (offW) { g.save(); g.translate(fist.grip[0], fist.grip[1]); g.rotate(offA); g.scale(m * WSC, m * WSC); (gear || kit).weapon(g, sp, offW, st, { plain: true, glow: glowC }); g.restore(); lay("offWeapon"); rec.hands.off = { item: offW, grip: cpx(fist.grip) }; }
     const fg = handAt(g, ctx, B.armF, farPart, sv(true), farWant); lay("offFist"); rec.hands.offFist = cpx(fg);
     if (P.cast > 0.05 && kit) kit.glowAt(g, fg[0], fg[1], (3.6 + P.cast * 2.2) * m, castC, 0.45, st);   // [paintclean] a soft light in the hand, not a big orb over the painting
     // legs: the far one in shade (in the saddle only the near leg here, bent over the horse's flank: the far one went first, behind the horse)
     if (P.ride) rideLeg(g, ctx, B, false, P.stir);   // [riding] thigh, shin and boot folded over the flank into the stirrup (every set: the old one-piece bent-leg picture stopped short of it)
-    else { legAt(g, ctx, B.legF, "d"); legAt(g, ctx, B.legN, "n"); }
-    lay("legs");
+    else { ctx.tag = "far"; legAt(g, ctx, B.legF, "d"); ctx.tag = "near"; legAt(g, ctx, B.legN, "n"); }
+    lay("legs"); ctx.tag = "";
     // the body: torso (its waist plug hidden), the hips over it, then the head
     const hk = B.sa * 0.55 + (P.tilt || 0), sw = ctx.sway ? ctx.sway.a : 0;
     // the head: the race's own (scaled so its neck fills this set's collar like the Nord neck) or the set's; its braids below the collar go behind the torso
@@ -528,7 +536,9 @@ const PAINTRIG = (() => {
     uprightAt(g, ctx, "torso", "n", B.W, B.sa, ctx.Q.torso.cut);
     { const q = ctx.Q.pelvis, ky = q.hip[1] - 10; putR(g, pic(ctx.r, "pelvis", "n", q.w * G.u * ctx.dev), q, G.u, B.W[0], B.W[1], B.pa, [[0, 0, q.w, ky + 1], [0, ky, q.w, q.h, clamp(sw * 0.55 - B.pa * 0.3, -0.25, 0.25), ky]]); }   // belt flaps, pouches and fur swing a little
     putR(g, himg, hq, hu, B.N[0], B.N[1], hk, headR(hq, hairK, "front"));
-    lay("body");
+    note(ctx, "pelvis", B.W, B.pa, ctx.Q.pelvis, G.u); note(ctx, "head", B.N, hk, hq, hu);
+    rec.joints = { S: cpx(B.S), SF: cpx(B.SF), N: cpx(B.N), W: cpx(B.W), H: cpx(B.H), m: Math.hypot(T0.a, T0.b) * m };   // m: canvas px per figure unit
+    lay("body"); ctx.tag = "near";
     // the near arm: upper arm, forearm, then whatever is in the hand, then the hand over its grip
     limbAt(g, ctx, "uparm", "n", B.armN.sh, B.armN.el);
     limbAt(g, ctx, "forearm", "n", B.armN.el, B.armN.wr, B.armN.sh); lay("mainArm");
