@@ -210,7 +210,7 @@ I18N_EXTRA.pat.push(
   [/^The College of Winterhold sent you out into the world to learn by doing\.$/, () => "Akademia w Zimowej Twierdzy wysłała cię w świat, by uczyć się w praktyce."],
   [/^You left Riften after a job went wrong\. The Guild remembers its own\.$/, () => "Opuściłeś Riften po nieudanej robocie. Gildia pamięta swoich."],
   [/^You left the mines of Dawnstar with a pickaxe and strong arms\.$/, () => "Opuściłeś kopalnie Gwiazdy Zarannej z kilofem i mocnymi rękami."],
-  [/^You travel from inn to inn with songs and stories\. Bards' College would love to hear you\.$/, () => "Wędrujesz od karczmy do karczmy z pieśniami i opowieściami. Kolegium Bardów chętnie by cię posłuchało."],
+  [/^You travel from inn to inn with songs and stories\. Bards' College would love to hear you\.$/, () => "Wędrujesz od karczmy do karczmy z pieśniami i opowieściami. Sala Głosów chętnie by cię posłuchała."],
   [/^The Temple of Kynareth sent you out to help those on the roads\.$/, () => "Świątynia Kynaret wysłała cię do pomocy podróżnym na szlakach."],
 );
 I18N_EXTRA.words["Prisoner Rags"] = "Więzienne łachmany";

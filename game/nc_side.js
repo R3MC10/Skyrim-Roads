@@ -42,7 +42,7 @@ const NCSIDE = (() => {
   const FINPL = ((s) => { try { return typeof I18N !== "undefined" && I18N.fin ? I18N.fin(s) : s; } catch (e) { return s; } });
   const EN = (x) => (x == null ? "" : typeof x === "string" ? x : x.en ?? "");
   const PL = {
-    "{0} wants a word": "{0} chce zamienić słowo", "+{0} more": "+{0} innych", "Who do you talk to?": "Z kim rozmawiasz?", "Not now": "Nie teraz", "Quest done: {0}.": "Zadanie ukończone: {0}.", "You get {0}.": "Dostajesz: {0}.",
+    "{0} wants a word": "Chce pogadać: {0}", "+{0} more": "+{0} innych", "Who do you talk to?": "Z kim rozmawiasz?", "Not now": "Nie teraz", "Quest done: {0}.": "Zadanie ukończone: {0}.", "You get {0}.": "Dostajesz: {0}.",
     "You drop the quest. Its giver may still be around.": "Porzucasz zadanie. Zleceniodawca pewnie jeszcze gdzieś tu jest.",
     "something with a story": "coś z historią", "gold": "złota", "Talk": "Porozmawiaj", "On the road": "W drodze",
     "Whiterun Hold": "Biała Grań", "Falkreath Hold": "Falkret", "The Reach": "Pogranicze", "Haafingar": "Haafingar", "Hjaalmarch": "Hjaalmarch", "The Pale": "Biel", "Winterhold": "Zimowa Twierdza",
@@ -348,7 +348,7 @@ const NCSIDE = (() => {
     }
     try {
       if (typeof I18N !== "undefined" && I18N.add) I18N.add(null, {
-        "{0} wants a word": "{0} chce zamienić słowo",
+        "{0} wants a word": "Chce pogadać: {0}",
         "Quest done: {0}.": "Zadanie ukończone: {0}.",
         "You get {0}.": "Dostajesz: {0}.",
         "You drop the quest. Its giver may still be around.": "Porzucasz zadanie. Zleceniodawca pewnie jeszcze gdzieś tu jest.",

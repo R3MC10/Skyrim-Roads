@@ -74,7 +74,7 @@
     stages: [
       { title: t("Doors Going Missing", "Znikające drzwi"), text: t("Every closed gate's stones have vanished overnight. Asgeir knows where they went.", "Kamienie każdej zamkniętej wyrwy zniknęły w nocy. Asgeir wie, dokąd trafiły."),
         talk: "start", nodes: {
-          a: { say: t("Every gate we ever sealed, the stones walked off last night. Shepherds saw them marching to Fort Amol. Something's building itself out of our work.", "Każda wyrwa, jaką zapieczętowaliśmy, jej kamienie odeszły zeszłej nocy. Pasterze widzieli, jak maszerują do Fortu Amol. Coś buduje się z naszej roboty."),
+          a: { say: t("Every gate we ever sealed, the stones walked off last night. Shepherds saw them marching to Fort Amol. Something's building itself out of our work.", "Kamienie z każdej wyrwy, którą zapieczętowaliśmy, odeszły zeszłej nocy. Pasterze widzieli, jak maszerują do Fortu Amol. Coś buduje się z naszej roboty."),
             opts: [o("Then we take it apart.", "To go rozbierzemy.", { adv: true })] },
         } },
       { title: t("Fort Amol", "Fort Amol"), text: t("Destroy the Door-Eater at Fort Amol.", "Zniszcz Pożeracza Drzwi w Forcie Amol."), clear: "Fort Amol", boss: "ncfb_dooreater" },

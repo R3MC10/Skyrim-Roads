@@ -169,7 +169,7 @@ const MUSEUM = (() => {
     I18N.add({
       "{w} is complete: {gold} gold, the title {t}{p}{i}.": "Skrzydło {w} jest pełne: {gold} sztuk złota, tytuł {t}{p}{i}.",
       ", a perk point": ", punkt atutu", " and {n}": " i {n}",
-      "{n} now has a place in {w} ({h}/{t}).": "{n} ma teraz swoje miejsce w skrzydle {w} ({h}/{t}).",
+      "{n} now has a place in {w} ({h}/{t}).": "{n} ma teraz swoje miejsce w skrzydle „{w}” ({h}/{t}).",
       "You take {n} back. Its place in the hall stands empty, but what the wing gave you is yours to keep.": "Zabierasz {n} z powrotem. Miejsce w sali stoi puste, ale to, co dało ci skrzydło, zostaje twoje.",
       "Fill it: {gold} gold, the title {t}{p}.": "Zapełnij je: {gold} sztuk złota, tytuł {t}{p}.",
       "Where: {w}.": "Gdzie: {w}.", "Also shown by: {n}": "Pokazują też: {n}", "{h}/{t} on display": "{h}/{t} na wystawie",

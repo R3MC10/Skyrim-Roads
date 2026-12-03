@@ -49,7 +49,7 @@ const near = (a, b, t = 0.02) => Math.abs(a - b) <= t * Math.max(1, Math.abs(b))
 { const L = DIFF.LEVELS;
   ok(L.story.hp === 0.85 && L.story.dmg === 0.7 && L.story.win === 1.4 && L.story.tac === "basic", "Story: health 85%, damage 70%, windows 140%, plain tactics");
   ok(L.normal.hp === 1 && L.normal.dmg === 1 && L.normal.win === 1, "Normal: everything 100%");
-  ok(L.hard.hp === 1.1 && L.hard.dmg === 1.25 && L.hard.win === 0.8 && L.hard.tac === "smart", "Hard: health 110%, damage 125%, windows 80%, smart tactics");
+  ok(L.hard.hp === 1.06 && L.hard.dmg === 1.25 && L.hard.win === 0.8 && L.hard.tac === "smart", "Hard: health 106%, damage 125%, windows 80%, smart tactics");
   const s = make("warrior", 10); ok(DIFF.own(s) === "normal", "a hero without a setting plays Normal");
   ok(DIFF.set(s, "hard") && s.diff === "hard" && !DIFF.set(s, "nightmare") && s.diff === "hard", "set() keeps only real levels"); }
 
@@ -66,7 +66,7 @@ const near = (a, b, t = 0.02) => Math.abs(a - b) <= t * Math.max(1, Math.abs(b))
 // 3. foe health: the turn-based fight sizes the foe, then the difficulty scales it
 { const hpOf = (diff) => { let t = 0; for (let i = 0; i < 30; i++) { const s = make("warrior", 20, diff), f = new G.Fight(s, enc("Draugr", 20)); f.allies = []; const ss = new TB.Session(f, { trySneak: false }); t += ss.ehpBase; } return t / 30; };
   const n = hpOf("normal"), st = hpOf("story"), h = hpOf("hard");
-  ok(near(st / n, 0.85, 0.08) && near(h / n, 1.1, 0.08), "foe health Story/Normal/Hard ≈ 85/100/110% (" + Math.round(st) + "/" + Math.round(n) + "/" + Math.round(h) + ")"); }
+  ok(near(st / n, 0.85, 0.08) && near(h / n, 1.06, 0.08), "foe health Story/Normal/Hard ≈ 85/100/106% (" + Math.round(st) + "/" + Math.round(n) + "/" + Math.round(h) + ")"); }
 
 // 4. snapshot: changing the setting mid-fight changes nothing in the fight already on
 { const s = make("warrior", 20, "hard"), f = new G.Fight(s, enc("Bandit outlaw", 20)), ss = new TB.Session(f, { trySneak: false }); ss.begin();
