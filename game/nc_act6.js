@@ -371,6 +371,7 @@
   }
   NCQ.add("nc_act6", {
     main: true, story: "claw",
+    added: [{ at: 1, flag: "nc6_night" }],   // The Night Before came in build 475 (NCQ.relayout)
     name: t("The Unwritten", "Niezapisane"), giver: ODALYS,
     rec: [39, 39, 39, 40, 40, 41, 41, 42, 42, 43, 43, 44, 44, 45, 45],
     stages: [
