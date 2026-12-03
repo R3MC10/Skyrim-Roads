@@ -108,8 +108,8 @@ const foesIn = (ord) => ord.filter((o) => o.side === "foe");
   ok(lines.some((l) => /shrugs it off/.test(l)) && foesIn(ss.order).filter((o) => o.skip).length === sk.length, "no stun-lock: a second stun before it acts again is shrugged off");
   ok(c.STUN.foe(f, 1, { f }).why === "braced", "a shield bash on a braced foe: no stun");
   // it plays a real turn: the brace wears off, a stun works again
-  const real = pending()[0]; INIT.acted(ss, real); real.done = true;
-  ok(!(f.stunImm > 0), "after a real turn it's no longer braced");
+  const real = pending()[0]; let k = 0; while (f.stunImm > 0 && k < 9) { INIT.acted(ss, real); k++; } real.done = true;
+  ok(!(f.stunImm > 0) && k === c.STUN.CFG.imm + c.STUN.CFG.immBoss, "a boss stays braced for " + k + " of its turns, then it's no longer braced");
   ss.round++; ss.idx = 0; ss.order = INIT.build(ss, 2); f.tbStunLeft = 1; f.stunSure = true; INIT.refresh(ss);
   ok(foesIn(ss.order).some((o) => o.skip === "stun"), "after that a stun works again");
 }

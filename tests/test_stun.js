@@ -109,7 +109,7 @@ function rounds(ss, k, hook) {
   f.meStun = 0;
   // a whole session: your stunned turn is never handed to you, and the AI never plays it
   const { f: f2 } = fight(); f2.allies.push(follower("Faendal"));
-  const s2 = new TB.Session(f2, { trySneak: false, auto: true }); let r = s2.begin(); f2.meStun = 1; f2.meStunImm = 0; f2.kit = null;   // no shield bash of its own in the way
+  const s2 = new TB.Session(f2, { trySneak: false, auto: true }); f2.meStun = 1; f2.meStunImm = 0; let r = s2.begin();   // stunned from the start (an auto fight may play out inside begin)
   let asked = 0, g = 0; const r0 = s2.round;
   while (!s2.done && s2.round <= r0 + 2 && g++ < 200) { if (r.turn === "me") { asked++; r = s2.act("end"); } else r = s2.advance(); if (r && r.turn === "next") r = s2.advance(); if (s2.over) break; }
   ok(s2.ev.some((e) => e.text === "You're stunned — you skip this turn" && e.stun), "in a real fight your stunned turn is lost (and logged)");
@@ -153,8 +153,8 @@ function rounds(ss, k, hook) {
   if (CMOD && CMOD.tgt) { let hit = 0; for (let i = 0; i < 300; i++) { const t = CMOD.tgt(f, null); if (t === ly) hit++; } ok(hit > 60, "smarter foes go for the stunned Lydia (" + hit + "/300)"); }
   ly.stun = 0;
   // the player's Auto/Smart AI: a stunned hero is skipped before the AI is asked
-  const { f: f2 } = fight(); const s2 = new TB.Session(f2, { trySneak: false, auto: true }); let r = s2.begin(); let g = 0;
-  f2.meStun = 1; let aiTurns = 0; const r0 = s2.round, at0 = s2.autoTurn.bind(s2); s2.autoTurn = function () { aiTurns++; return at0(); };
+  const { f: f2 } = fight(); const s2 = new TB.Session(f2, { trySneak: false, auto: true }); f2.meStun = 1; let r = s2.begin(); let g = 0;
+  let aiTurns = 0; const r0 = s2.round, at0 = s2.autoTurn.bind(s2); s2.autoTurn = function () { aiTurns++; return at0(); };
   while (!s2.done && s2.round <= r0 + 1 && g++ < 100) { r = s2.advance(); if (s2.over) break; }
   ok(s2.ev.some((e) => e.stun && e.who === "me"), "Auto: your stunned turn is skipped (the AI doesn't play it)");
 }
