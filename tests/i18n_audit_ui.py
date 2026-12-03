@@ -3,10 +3,13 @@ test hooks (__ui, __dbg, MENUS, encounters, events, menus, settings, guide, patc
 is still on screen: visible text, title/placeholder/aria-label, and text drawn on canvas. Then it merges what the static
 scan found (node i18n_audit.js, run first if static.json is missing) into tests/out_i18n/untranslated.json, grouped by area.
 Usage: node serve.js 8899 &  python3 i18n_audit_ui.py 8899
-Exit code is 0 unless the page breaks (this is an audit, not a pass/fail test)."""
+Exit code is 0 unless the page breaks (this is an audit, not a pass/fail test).
+STRICT=1: the real thing a player gets. Serve the built app (node serve.js 8899 ../www, after node scripts/build.mjs) so the
+bundle and the campaign (release_build.js) are on, play as a new player (no veteran show-all), and exit 1 on any English."""
 import asyncio, sys, os, json, re, subprocess
 from playwright.async_api import async_playwright
 PORT = sys.argv[1] if len(sys.argv) > 1 else "8899"
+STRICT = os.environ.get("STRICT") == "1"
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "out_i18n")
 os.makedirs(OUT, exist_ok=True)
@@ -20,12 +23,23 @@ EN = set("the and you your of to is in with for on at from this that it are be h
 PLCH = re.compile(r"[ąćęłńóśźżĄĆĘŁŃÓŚŹŻ]")
 # Polish words without Polish letters ("Co to za ekran?", "Szybki start"): such a line isn't English
 PLW = set("co za na nie jest tylko się z w i do od po o że jak ale czy tak już też tu tam ty mi cię twoje twój twoja wszystko porady szybki cichy imiona zostaje nosisz tobie to".split()) - {"to"}
+# words that are English and never Polish: two of them in a line with Polish letters is a half-translated line
+STRONG = set("""the and you your with from this that are have has will into under minute minutes hour hours waiting journal gold armor armour damage
+ health worn unvisited rank perk perks taken needs need level quest quests about near gate closed grown set off for of is in at it be not can
+ more all they them their there here what when where who how which was were been being would could should our we us he she his her him its
+ than then only also just still every each other some any one two three four five day days night back out up down over again new old best
+ better worse first last next fight foe foes attack defend shop sell buy town road travel place places open close show hide take give get
+ makes make made keep keeps left right while before after until because without within around through enough nothing something anything""".split())
+def strong_en(t):
+    words = re.findall(r"[^\W\d_]+'?[^\W\d_]*", t.lower())
+    return sum(1 for w in words if w in STRONG and w not in PLW)
 def english(t):
     t = t.strip()
-    if len(t) < 3 or not re.search(r"[A-Za-z]{2}", t) or PLCH.search(t): return False
-    words = re.findall(r"[A-Za-z']+", t.lower())
+    if len(t) < 3 or not re.search(r"[A-Za-z]{2}", t): return False
+    if PLCH.search(t): return STRICT and strong_en(t) >= 2   # half-translated: Polish with English bits in it
+    words = re.findall(r"[^\W\d_]+'?[^\W\d_]*", t.lower())
     if any(w in PLW for w in words): return False
-    return any(w in EN for w in words)
+    return any(w in EN for w in words) or (STRICT and strong_en(t) >= 2)
 
 COLLECT = r"""() => {
   const out = [];
@@ -35,12 +49,24 @@ COLLECT = r"""() => {
   let n; while ((n = w.nextNode())) { const t = n.nodeValue.trim(); const p = n.parentElement; if (t.length > 1 && p && !p.closest("script,style,#nm,input,textarea") && vis(p)) out.push([typeof PLD[t] === "string" && PLD[t] !== t && /[A-Za-z]{3}/.test(t) ? "known" : "text", t, (p.id || p.className || p.tagName).toString().slice(0, 40)]); }
   for (const e of document.querySelectorAll("[title],[placeholder],[aria-label]")) for (const a of ["title", "placeholder", "aria-label"]) { const v = e.getAttribute(a); if (v && v.trim().length > 1) out.push(["attr:" + a, v.trim(), (e.id || e.className || e.tagName).toString().slice(0, 40)]); }
   for (const t of (window.__cvSeen || [])) out.push(["canvas", t, "canvas"]);
+  for (const t of (window.__txSeen || [])) out.push(["seen", t, "seen"]);
+  window.__txSeen = [];
   window.__cvSeen = [];
   return out;
 }"""
 INIT = r"""
 try { localStorage.setItem("rotn_prefs", JSON.stringify(Object.assign(JSON.parse(localStorage.getItem("rotn_prefs") || "{}"), { lang: "pl" }))); } catch (e) {}
 window.__cvSeen = [];
+window.__txSeen = [];
+/* every text the page ever shows, read 400 ms after it appears (once Polish and the new names are on it): toasts, cards
+   and log lines that are gone before the next look */
+addEventListener("DOMContentLoaded", () => {
+  const vis = (e) => { if (!e || !e.isConnected) return false; const st = getComputedStyle(e); if (st.display === "none" || st.visibility === "hidden" || +st.opacity === 0) return false; const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
+  const take = (tn) => { const t = tn.nodeValue.trim(); const p = tn.parentElement; if (t.length > 1 && tn.isConnected && p && !p.closest("script,style,#nm,input,textarea") && vis(p) && window.__txSeen.length < 20000) window.__txSeen.push(t); };
+  const look = (n) => setTimeout(() => { try { if (!n.isConnected) return; if (n.nodeType === 3) return take(n); const w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT); let x; while ((x = w.nextNode())) take(x); } catch (e) {} }, 1200);
+  new MutationObserver((ms) => { for (const m of ms) { if (m.type === "characterData") look(m.target); else for (const n of m.addedNodes) if ((n.nodeType === 3 || n.nodeType === 1) && !(n.closest && n.closest("script,style,svg"))) look(n); } })
+    .observe(document.body, { childList: true, subtree: true, characterData: true });
+});
 addEventListener("load", () => {
   const C = CanvasRenderingContext2D.prototype;
   for (const k of ["fillText", "strokeText"]) { const f = C[k]; C[k] = function (t, ...a) { try { const x = typeof I18N !== "undefined" && I18N.canvas ? I18N.canvas(t) : t; if (typeof x === "string" && window.__cvSeen.length < 4000) window.__cvSeen.push(x.trim()); } catch (e) {} return f.call(this, t, ...a); }; }
@@ -49,6 +75,7 @@ addEventListener("load", () => {
 
 async def main():
     found = {}   # text -> {kind, screens:set}
+    cand = {}    # STRICT: every line with two+ Latin words and nothing Polish in it, for a human look (candidates.json)
     errs = []
     async with async_playwright() as p:
         exe = os.environ.get("CHROME") or ("/usr/bin/google-chrome" if os.path.exists("/usr/bin/google-chrome") else None)
@@ -61,6 +88,7 @@ async def main():
             try: items = await pg.evaluate(COLLECT)
             except Exception as e: errs.append(f"{screen}: {e}"[:160]); return
             for kind, t, where in items:
+                if STRICT and ((not PLCH.search(t) and re.search(r"[A-Za-z]{3,} [A-Za-z]{2,}", t) and not any(w in PLW for w in re.findall(r"[a-z']+", t.lower()))) or strong_en(t) >= 1): cand.setdefault(t, screen)
                 if kind != "known" and not english(t): continue
                 e = found.setdefault(t, {"kind": kind, "screens": set(), "where": where})
                 e["screens"].add(screen)
@@ -69,7 +97,10 @@ async def main():
                 await pg.evaluate("document.querySelectorAll('#modal').forEach(m=>m.remove())")
                 await pg.evaluate(js); await grab(screen)
             except Exception as e: errs.append(f"{screen}: {str(e)[:140]}")
-        await pg.goto(f"http://127.0.0.1:{PORT}/index.html?net=bc&notut&p=i18naudit"); await pg.wait_for_timeout(1800)
+        await pg.goto(f"http://127.0.0.1:{PORT}/index.html?net=bc&notut&p=i18naudit" + ("&flk&released" if STRICT else "")); await pg.wait_for_timeout(1800)
+        if STRICT:
+            ok = await pg.evaluate("!!document.querySelector('script[src*=bundle]') && !!(window.ROTN_RELEASE && window.ROTN_RELEASE.live) && typeof CAMPAIGN2!=='undefined' && CAMPAIGN2.on() && typeof I18N!=='undefined' && Object.keys(I18N.PL).length>1000")
+            if not ok: print("STRICT: not the bundled release build (serve ../www after node scripts/build.mjs)"); sys.exit(2)
         await grab("title")
         await pg.click(".press"); await pg.wait_for_timeout(300); await grab("title-menu")
         await pg.click(".mi[data-t=new]"); await pg.wait_for_timeout(500); await grab("chargen")
@@ -82,7 +113,22 @@ async def main():
                     await step(f"chargen:{tb}:{attr}:{i}", f"document.querySelector('[data-{attr}=\"{i}\"]')?.click()")
         await step("chargen:presets", "document.querySelector('[data-tab=race]')?.click()")
         await pg.evaluate("(()=>{document.querySelector('[data-tab=calling]')?.click(); document.querySelector('[data-calling]')?.click(); document.querySelector('[data-tab=origin]')?.click(); document.querySelector('[data-origin]')?.click(); document.querySelector('[data-tab=start]')?.click();})()"); await pg.wait_for_timeout(300)
-        await pg.fill("#nm", "Ola"); await pg.click("#begin"); await pg.wait_for_function("window.__dbg && window.__dbg.save()", timeout=20000); await pg.wait_for_timeout(1500)
+        await pg.fill("#nm", "Ola"); await pg.evaluate("document.querySelector('#begin').click()"); await pg.wait_for_timeout(2500)
+        # the opening a new player really sees (cold open, escape, letter, first steps): read, then press the main button
+        for k in range(30 if STRICT else 0):
+            await grab(f"opening:{k}")
+            more = await pg.evaluate("""(()=>{ const vis=e=>e&&e.offsetParent!==null; const bs=[...document.querySelectorAll('#modal button, .cold button, [id*=intro] button, [class*=intro] button, [class*=cold] button, .btn.pri')].filter(vis);
+                const b=bs.find(x=>/pri|next|go|ok/.test(x.className+x.id+(x.dataset.act||'')))||bs[0]; if(!b) return ''; const t=b.textContent.trim().slice(0,30); b.click(); return t; })()""")
+            await pg.wait_for_timeout(900)
+            if not more: break
+        await pg.wait_for_function("window.__dbg && window.__dbg.save()", timeout=20000); await pg.wait_for_timeout(1500)
+        # STRICT: play the first quest a little like a player (talk, fight, walk), so road toasts and quest cards show up
+        for k in range(40 if STRICT else 0):
+            await grab(f"play:{k}")
+            await pg.evaluate("""(()=>{ const vis=e=>e&&e.offsetParent!==null&&e.getBoundingClientRect().width>0; const bs=[...document.querySelectorAll('button,.btn,[data-act]')].filter(vis);
+               const pick = bs.find(b=>b.id==='qtalk') || bs.find(b=>/^(ev|tba|obt|dact)$/.test(b.dataset.act||'')) || bs.find(b=>/rozumiem|dalej|jasne|ok$|zamknij|weź|walcz|atak/i.test(b.textContent)) || bs.find(b=>/pri/.test(b.className));
+               if (pick) pick.click(); document.querySelector('#tbf [data-tba=attack]:not([disabled])')?.click(); document.querySelector('#tbf [data-tba=end]:not([disabled])')?.click(); })()""")
+            await pg.wait_for_timeout(1500)
         await grab("start")
         await pg.evaluate("""()=>{const S=__dbg.save(); S.sex='f'; S.gold=900; S.level=12; S.location='Whiterun'; [S.x,S.y]=WORLD.places.Whiterun; S.discovered.push('Whiterun','Riverwood','Solitude');
           for (const id of ['iron_sword','steel_sword','potion_health','tome_firebolt','iron_armor','hide_boots']) { try { G.give(S,id,2) } catch(e){} } }""")
@@ -190,4 +236,10 @@ async def main():
         print(a.ljust(26), str(v["static"]).rjust(7), str(v["runtime"]).rjust(7))
     print("page errors:", len(errs), errs[:5])
     print("wrote", os.path.join(OUT, "untranslated.json"))
+    json.dump(sorted(found), open(os.path.join(OUT, "screen_english.json"), "w"), ensure_ascii=False, indent=1)
+    if STRICT:
+        json.dump(cand, open(os.path.join(OUT, "candidates.json"), "w"), ensure_ascii=False, indent=1)
+        print("English on screen:", len(found))
+        for t in sorted(found)[:60]: print("  ", repr(t[:100]), sorted(found[t]["screens"])[:2])
+        if found: sys.exit(1)
 asyncio.run(main())

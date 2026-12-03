@@ -68,8 +68,11 @@ const INVQOL = (() => {
   function arrow(s, itemId, r = null) {
     const c = compare(s, itemId, r); if (c == null || c === 0) return "";
     const it = D.ITEMS[itemId], w = G.equipment(s)[it.slot], word = it.slot === "weapon" ? "damage" : "armor";
-    const t = w ? `${statOf(it, r)} ${word} vs ${statOf(D.ITEMS[w.item], w)} worn` : `Nothing worn there`;
-    return c > 0 ? `<i class="iq-up" title="Better than worn: ${esc(t)}" aria-label="Better than what you wear">▲</i>` : `<i class="iq-dn" title="Worse than worn: ${esc(t)}" aria-label="Worse than what you wear">▼</i>`;
+    const pl = typeof I18N !== "undefined" && I18N.lang && I18N.lang() === "pl";   // [plfinal] the title is read by touch tooltips, so it is built in Polish here
+    const t = pl ? (w ? `${statOf(it, r)} ${word === "damage" ? "obrażeń" : "pancerza"}, a noszone: ${statOf(D.ITEMS[w.item], w)}` : "Nic tam nie nosisz")
+      : w ? `${statOf(it, r)} ${word} vs ${statOf(D.ITEMS[w.item], w)} worn` : `Nothing worn there`;
+    const [up, dn, upA, dnA] = pl ? ["Lepsze niż noszone", "Gorsze niż noszone", "Lepsze niż to, co nosisz", "Gorsze niż to, co nosisz"] : ["Better than worn", "Worse than worn", "Better than what you wear", "Worse than what you wear"];
+    return c > 0 ? `<i class="iq-up" title="${up}: ${esc(t)}" aria-label="${upA}">▲</i>` : `<i class="iq-dn" title="${dn}: ${esc(t)}" aria-label="${dnA}">▼</i>`;
   }
   /* the little marks after an item's name in lists */
   const badge = (s, itemId, r = null) => (r && (isKeep(r) || isFav(s, r)) ? `<i class="iq-keep" title="${isKeep(r) ? "Keep" : "Favourite"}" aria-label="${isKeep(r) ? "Kept" : "Favourite"}">${isKeep(r) ? "" : "★"}</i>` : "") + arrow(s, itemId, r);

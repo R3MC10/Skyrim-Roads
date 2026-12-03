@@ -12,10 +12,10 @@ Everything the game still shows as a placeholder tagged "to replace" (`ARTTODO`)
 - **Priority:** P1 = seen by every player in the first hour of the new campaign, plus Remigiusz's top asks (realm + gate art,
   new region map paintings); P2 = Acts II–III; P3 = everything else.
 
-Totals: **367** pictures — P1 **91**, P2 **19**, P3 **257**
-(287 of them show only a code-drawn stand-in today; within each tier those come first).
+Totals: **364** pictures — P1 **92**, P2 **19**, P3 **253**
+(284 of them show only a code-drawn stand-in today; within each tier those come first).
 
-## P1 — first hour, realms, gates, new regions (91)
+## P1 — first hour, realms, gates, new regions (92)
 
 | Key | Deliver as | Size | What to paint | Where it shows | Today it borrows |
 |---|---|---|---|---|---|
@@ -38,6 +38,7 @@ Totals: **367** pictures — P1 **91**, P2 **19**, P3 **257**
 | `map-deepvault` | `map-deepvault.webp` | 2000×1400 (same grid as map-world) | The Deepvault's map: a cavern bigger than a hold, glowing light rivers, stone pillars, a Falmer city on a giant mushroom, Dwemer roads | nc_regionart.js (map layer, new campaign) | code-drawn placeholder |
 | `map-farnorth` | `map-farnorth.webp` | 2000×1400 | The Far-North's map: ice islands and the Stilled Sea, waves frozen into glass mountains, ships stuck mid-sink | nc_regionart.js (map layer, new campaign) | code-drawn placeholder |
 | `map-vaalheim` | `map-vaalheim.webp` | 2048×2048 inset | Vaalheim, the lost valley: a green summer bowl inside the winter mountains behind the Throat of the World, a village of hearths | nc_regionart.js (Skyrim map overlay) | code-drawn placeholder |
+| `map-world-hd` | `map-world-hd.webp` | 8000×5600 (exactly 4× map-world, 10:7, tiled) | map-world HD painting (8000x5600, tiled): the same world map as map-world.webp, repainted at four times the size with real brushwork at close range (trees, rocks, ridges, shores, snow), same layout, same colours. Run scripts/map_tiles.py map-world-hd.webp to cut it into the mapt-* tiles (the big file itself does not ship) | maptiles.js (the world map, zoomed in) | code-drawn placeholder |
 | `nc1-letter` | `nc1-letter.webp` | 1600×900 | A sealed letter on a traveller's knee by a small campfire; the wax seal glows like an ember | nc_act1.js scene nc1_letter | code-drawn placeholder |
 | `nc1-mask-map` | `nc1-mask-map.webp` | 1600×900 | Inside a cracked mirror mask: a hand-drawn map of Skyrim with little doors inked where gates later opened, Nordic runes in the margin | nc_act1.js scene nc1_end | code-drawn placeholder |
 | `prisoner-rags` | `rig-<who>-rags-<part>.webp` | rig part sheet like rig-nordm-leather-* | Gear look for Prisoner's Rags (rig chest part): torn grey roughspun tunic and trousers, bare feet | introart.js / intro.js (the escape intro) | code-drawn placeholder |
@@ -135,7 +136,7 @@ Totals: **367** pictures — P1 **91**, P2 **19**, P3 **257**
 | `nc3-first-sight` | `nc3-first-sight.webp` | 1600×900 | The Deepvault from the foot of the Vigil's Stair: a cavern bigger than a hold, rivers of light, mountain-sized pillars, a far Falmer city on a giant glowing mushroom (WOW reveal) | nc_act3.js scene nc3_first_sight | `biome-cave` |
 | `nc3-riften-night` | `nc3-riften-night.webp` | 1600×900 | Riften at night from the canal; a broad Nord with a notched ear sits alone on the dock steps, an iron ring on the step beside him | nc_act3.js scene nc3_open | `place-riften` |
 
-## P3 — the rest (257)
+## P3 — the rest (253)
 
 | Key | Deliver as | Size | What to paint | Where it shows | Today it borrows |
 |---|---|---|---|---|---|
@@ -154,17 +155,14 @@ Totals: **367** pictures — P1 **91**, P2 **19**, P3 **257**
 | `boss-fac-unsigned` | `boss-fac-unsigned.webp` | 512×512 | Hjalmund the Unsigned: a draugr in a founder's mail, jaw nailed shut with iron, buried standing up | nc_fac_guilds2.js (faction quest talk portrait) | code-drawn placeholder |
 | `boss-fac-unsinger` | `boss-fac-unsinger.webp` | 512×512 | The Unsinger: a choirmaster of grey ash conducting with a broken baton; every note it beats erases a sound | nc_fac_guilds.js (faction quest talk portrait) | code-drawn placeholder |
 | `comp-nc_arnbjorn` | `comp-nc_arnbjorn.webp` | 512×512 | Portrait of Arnbjorn the Ashborn: A Nord blacksmith from a town the Ashfold ate, ash still in his beard. A gentle giant, grieving, who can't stop making puns about metal. | companions.js (dialogue close-up, journal, chips) | code-drawn placeholder |
-| `comp-nc_bard` | `comp-nc_bard.webp` | 512×512 | Portrait of Sample: Funny Bard: A wandering bard who turns every disaster into a song, usually while it is still happening. | companions.js (dialogue close-up, journal, chips) | code-drawn placeholder |
 | `comp-nc_elspeth` | `comp-nc_elspeth.webp` | 512×512 | Portrait of Lady Elspeth Coldharbour: A Breton noble duelist in a mask she never removes. Elegant, vain and secretly kind. Duels for sport. Once a Smiler's copy who chose to stay human. | companions.js (dialogue close-up, journal, chips) | code-drawn placeholder |
 | `comp-nc_grima` | `comp-nc_grima.webp` | 512×512 | Portrait of Grima Thrice-Bitten: An Orc monster hunter missing two fingers, wearing her trophies. Blunt, cheerful, loves big monsters, hates small talk. | companions.js (dialogue close-up, journal, chips) | code-drawn placeholder |
 | `comp-nc_gunnhild` | `comp-nc_gunnhild.webp` | 512×512 | Portrait of Old Gunnhild: A Nord grandmother in her seventies with a cane and the sharpest tongue in the Pale. Blunt and hilarious. Insults bandits into retreating. | companions.js (dialogue close-up, journal, chips) | code-drawn placeholder |
 | `comp-nc_hrolf` | `comp-nc_hrolf.webp` | 512×512 | Portrait of Hrolf of the Barrow: A draugr who remembers. Speaks slowly, wears ancient armour, has glowing blue eyes. Courtly, old-fashioned, horrified by modern food. | companions.js (dialogue close-up, journal, chips) | code-drawn placeholder |
 | `comp-nc_ingrid` | `comp-nc_ingrid.webp` | 512×512 | Portrait of Ingrid Snow-in-Summer: A Nord woman from Vaalheim, the first in centuries to leave it. Wide-eyed and brave; everything surprises her: chickens, bards, money. | companions.js (dialogue close-up, journal, chips) | code-drawn placeholder |
 | `comp-nc_mirri` | `comp-nc_mirri.webp` | 512×512 | Portrait of Mirri Underhill: A Bosmer hedge-mage, very short and very angry about it (she's an adult). Sarcastic and fierce, with a pet spider named Duchess. | companions.js (dialogue close-up, journal, chips) | code-drawn placeholder |
-| `comp-nc_rival` | `comp-nc_rival.webp` | 512×512 | Portrait of Sample: Proud Rival: A sellsword who thinks he is the best fighter in the north and wants to prove it on you. | companions.js (dialogue close-up, journal, chips) | code-drawn placeholder |
 | `comp-nc_sela` | `comp-nc_sela.webp` | 512×512 | Portrait of Sela Brightwater: A Redguard sailor and Far-North expert with sea-charts tattooed down her arms. Swaggering, generous, sings shanties badly. | companions.js (dialogue close-up, journal, chips) | code-drawn placeholder |
 | `comp-nc_unnamed` | `comp-nc_unnamed.webp` | 512×512 | Portrait of The Unnamed: A Blank that found a name (yours, misspelled). Faceless and silent; writes in the dirt. Oddly funny in one-word jokes, and fiercely protective. | companions.js (dialogue close-up, journal, chips) | code-drawn placeholder |
-| `comp-nc_veteran` | `comp-nc_veteran.webp` | 512×512 | Portrait of Sample: Grumpy Veteran: An old shield-man who has seen too many wars and complains about all of them. | companions.js (dialogue close-up, journal, chips) | code-drawn placeholder |
 | `foe-ancient-draumgrav` | `foe-ancient-draumgrav.webp` | 1536×1024 | Draumgrav the Storm-Throat: Where it breathes, the weather forgets what season it is. | nc_endgame.js (ancient dragon hunt) | code-drawn placeholder |
 | `foe-ancient-hrimnaxa` | `foe-ancient-hrimnaxa.webp` | 1536×1024 | Hrimnaxa, Queen of the Rime: She slept inside the Glass Wave for an age, mid-fall. Now she has landed. | nc_endgame.js (ancient dragon hunt) | code-drawn placeholder |
 | `foe-ancient-kahvrosk` | `foe-ancient-kahvrosk.webp` | 1536×1024 | Kahvrosk the Last Ember: The oldest of them. It remembers Hjarta's first fire, and it is not grateful. | nc_endgame.js (ancient dragon hunt) | code-drawn placeholder |
@@ -381,7 +379,6 @@ Totals: **367** pictures — P1 **91**, P2 **19**, P3 **257**
 | `npc-urtha` | `npc-urtha.webp` | 512×512 | Urtha, Orc librarian of the Arcanaeum: spectacles on a chain, ink on her tusks, a stack of books under one arm | nc_side_act4.js Shalidor's Index | code-drawn placeholder |
 | `npc-valdemar` | `npc-valdemar.webp` | 512×512 | Valdemar the Unaging, High Vigilant: grey hood, ageless forty-year-old face, ancient eyes, iron ring | nc_act4.js talk nc4_valdemar | code-drawn placeholder |
 | `npc-vigdis` | `npc-vigdis.webp` | 512×512 | Captain Vigdis Ormsdottir: young Nord captain with frost in her eyebrows, surrounded by an aged crew in boys' clothes on an ice-locked ship | nc_side_act5.js talks nc_sqib_* | code-drawn placeholder |
-| `sc-demo-hearth` | `sc-demo-hearth.webp` | 1600×900 | Demo still: a cold hearth in an empty Nord longhouse at night, frost on the beams | scenes.js scene nc_demo | code-drawn placeholder |
 | `view-firstsight` | `view-firstsight.webp` | 1600×900 | The Deepvault seen from the ledge at First Sight: a cavern bigger than a hold, rivers of light, stone pillars, a Falmer city on a giant mushroom | scenes.js scene ncv_firstsight | code-drawn placeholder |
 | `view-glasswave` | `view-glasswave.webp` | 1600×900 | The Glass Wave: a sea wave frozen mid-break, tall as a mountain, a ship caught inside near the top | scenes.js scene ncv_glasswave | code-drawn placeholder |
 | `view-vaalheim` | `view-vaalheim.webp` | 1600×900 | Vaalheim seen from the Hidden Pass: a green summer valley inside the winter mountains, hearth smoke rising from every house, the Throat of the World above | scenes.js scene ncv_vaalheim | code-drawn placeholder |

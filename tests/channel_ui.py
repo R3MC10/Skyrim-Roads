@@ -90,8 +90,11 @@ async def main():
             ok(await caster.evaluate("!!document.querySelector('#tbf .tbtime.mg-rune')"), f"[{size}] {cname}'s minigame (the rune) opens on their own phone")
             mine = await caster.evaluate(BAR, cname)
             ok(BEFORE or (mine and mine["mine"] and mine["st"] == "live"), f"[{size}] {cname}'s own hero shows the bar behind the minigame: {mine}")
-            if outcome == "crit":   # a Perfect needs the rune done fast (a busy test machine is slow): all three points now
-                for _ in range(3): await caster.keyboard.press("Space"); await caster.wait_for_timeout(30)
+            if outcome == "crit":   # a Perfect needs the rune done fast (a busy test machine is slow): every point now
+                # (the fire rune has its own flame shape with more than three points: three presses left it unfinished,
+                #  so the caster's own game graded it a fizzle and every phone rightly showed a fail)
+                npts = await caster.evaluate("document.querySelectorAll('.mg-rune .mg-pt').length") or 3
+                for _ in range(npts): await caster.keyboard.press("Space"); await caster.wait_for_timeout(30)
             bar = None
             for _ in range(15):
                 bar = await watcher.evaluate(BAR, cname)
@@ -110,9 +113,11 @@ async def main():
             await caster.bring_to_front()
             if outcome == "cancel":
                 await caster.wait_for_timeout(500); await caster.evaluate("() => typeof CHANNEL !== 'undefined' && CHANNEL.cancelMine(TB.session, 'test')")
-            # fail: let the rune fizzle out
+            # fail: let the rune fizzle out. The watcher is a real phone in someone's hand: keep it in front while the result comes
+            # (a background test page gets no animation frames, so its bar can't update)
+            await watcher.bring_to_front()
             res = None
-            for _ in range(40):
+            for _ in range(60):
                 r = await watcher.evaluate(BAR, cname)
                 if r and r["st"] == "end": res = r; break
                 await watcher.wait_for_timeout(150)

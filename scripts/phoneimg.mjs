@@ -21,10 +21,13 @@ const RULES = [
   [/^dio-floor/, 768],
   [/^dio-(?!sky|far|mid|road|floor)/, 512],
 ];
+// [mapsharp] the map paintings and their zoom tiles keep every pixel, whatever a rule above might match
+const KEEP = /^(map-|mapt-|sol-map|tv-map)/;
 const dir = process.argv[2] || "www";
 let before = 0, after = 0, n = 0;
 const files = fs.readdirSync(dir).filter((f) => /\.webp$/i.test(f)).sort();
 for (const f of files) {
+  if (KEEP.test(f)) continue;   // the world map and its tiles: never shrunk (zoomed in, every pixel shows)
   const rule = RULES.find(([re]) => re.test(f));
   const p = path.join(dir, f), size = fs.statSync(p).size;
   if (!rule) continue;
