@@ -66,13 +66,13 @@ async def main():
             await pg.evaluate("__ui.go('items')"); await pg.evaluate("document.querySelector('[data-act=skytab][data-id=magic]')?.click()"); await pg.wait_for_timeout(300)
             await pg.evaluate(clean); await pg.evaluate("document.querySelector('#sky .sky-cat[data-id=shouts]')?.click()"); await pg.wait_for_timeout(300)
             rows = await pg.evaluate("[...document.querySelectorAll('#sky .sky-row')].map(b=>b.textContent.trim())")
-            idx = next((i for i, t in enumerate(rows) if "Slow Time" in t), -1)
+            idx = next((i for i, t in enumerate(rows) if "Slow Time" in t or "Spowolnienie czasu" in t), -1)
             if idx >= 0:
                 await pg.click(f"#sky .sky-row >> nth={idx}"); await pg.wait_for_timeout(300)
                 det = await pg.inner_text("#sky .sky-detail")
                 ok("39" in det, f"{tag}: Slow Time shows the perk cooldown (39 s): {det[-90:]!r}")
             else: ok(False, f"{tag}: Slow Time row")
-            idx = next((i for i, t in enumerate(rows) if "Fire Breath" in t), -1)
+            idx = next((i for i, t in enumerate(rows) if "Fire Breath" in t or "Ognisty oddech" in t), -1)
             if idx >= 0:
                 await pg.click(f"#sky .sky-row >> nth={idx}"); await pg.wait_for_timeout(300)
                 btn = await pg.query_selector("#sky .sky-detail [data-act=roadshout]")
