@@ -10,6 +10,9 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
+    { id: "b448-roadart", build: 448, date: "3 Dec 2026", title: "World news and road pictures fixed", items: [
+      "World news (the event notices and the news drawer) shows up again when you open World → World news, and once world events open at your level, without restarting the game.",
+      "Meeko finding you again, the werewolf howling under the moon and the Ashen Court's black carriage now show a picture like every other road meeting."] },
     { id: "b447-spellsmod", build: 447, date: "4 Dec 2026", title: "A much bigger spellbook: combos, rituals and spell research", items: [
       "40 new spells across all six schools, from Novice to Master: over 170 in all. Find them at court wizards, at the College and in loot.",
       "New kinds of magic: hexes that make a foe hit softer, spells that crack its guard, war chants that make you and your friends hit harder, and drains that heal you as they hurt.",

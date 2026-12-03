@@ -37,7 +37,7 @@ async def main():
                 txt = await chip.inner_text()
                 ok(("Porozmawiaj" in txt) if lang == "pl" else ("Talk to" in txt), f"[{tag}] chip text in the right language: {txt!r}")
                 await chip.click(); await pg.wait_for_timeout(400)
-            ok(await pg.query_selector("#dlg2 .dlg2-npc svg") is not None, f"[{tag}] the talk opens with a portrait")
+            ok(await pg.query_selector("#dlg2 .dlg2-npc :is(svg,img,canvas)") is not None, f"[{tag}] the talk opens with a portrait")
             opts = await pg.evaluate("[...document.querySelectorAll('#dlg2 .dlg2-o')].map(b=>({t:b.innerText,h:b.getBoundingClientRect().height}))")
             ok(len(opts) >= 3, f"[{tag}] topic list ({len(opts)} options)")
             ok(all(o["h"] >= 44 for o in opts), f"[{tag}] options are thumb-sized")
@@ -72,7 +72,8 @@ async def main():
                 await chk.click(); await pg.wait_for_timeout(150)
                 dice = await pg.query_selector("#dlg2 .dlg2-dice")
                 ok(dice is not None, f"[{tag}] the dice roll")
-                await pg.wait_for_timeout(900)
+                try: await pg.wait_for_selector("#dlg2 .dl-roll", timeout=5000)
+                except Exception: pass
                 roll = await pg.evaluate("(document.querySelector('#dlg2 .dl-roll')||{}).innerText||''")
                 ok("/" in roll, f"[{tag}] the roll is written: {roll!r}")
                 await pg.screenshot(path=f"{SHOTS}dlg2_roll_{tag}.png")

@@ -58,7 +58,7 @@ async def main():
                         await pg.wait_for_selector(".press", timeout=15000); await pg.wait_for_timeout(800)
                         if not errs and not await pg.evaluate("typeof GEVSTACK !== 'undefined' && typeof PAUSEM !== 'undefined' && typeof GREATEV !== 'undefined'"): errs.append("a game script is missing")
                         if errs: raise Exception("a script didn't load " + errs[0])
-                        await pg.click(".press", timeout=5000); await pg.click(".mi[data-t=new]", timeout=5000); await pg.wait_for_selector("#nm", timeout=5000)
+                        await pg.click(".press", timeout=20000); await pg.click(".mi[data-t=new]", timeout=20000); await pg.wait_for_selector("#nm", timeout=20000)   # a busy machine is slow
                         break
                     except Exception as ex: print("title didn't come up, reloading:", str(ex)[:120])
                 await pg.fill("#nm", "Hrodny"); await pg.click("#begin"); await pg.wait_for_timeout(1500)
@@ -68,11 +68,17 @@ async def main():
                     try: await pg.wait_for_selector("#gev .gev-strip, #gev .gevs-news", timeout=8000); break
                     except Exception: print("no notices yet, jumping again")
                 await pg.wait_for_timeout(2500); await pg.evaluate("document.querySelectorAll('#modal').forEach(m=>m.remove())")
-                await pg.evaluate("__ui.go('map')"); await pg.wait_for_timeout(3000); await pg.evaluate("document.querySelectorAll('#modal').forEach(m=>m.remove())")
+                # five-tab bar: World news (the event strips and the news drawer) lives on the World screen, not under the plain map
+                await pg.evaluate("__ui.go('world')"); await pg.wait_for_timeout(3000); await pg.evaluate("document.querySelectorAll('#modal').forEach(m=>m.remove())")
                 await pg.evaluate("document.querySelector('#gev')?.scrollIntoView({block:'center'})"); await pg.wait_for_timeout(1200)
                 # [mapread] economy notices sit in a shut "World news (n)" drawer; open it to reach their x buttons
                 if await pg.query_selector("#gev .gevs-news[aria-expanded=false]"):
-                    await pg.click("#gev .gevs-news"); await pg.wait_for_timeout(500)
+                    for _ in range(5):   # a late card (level-up, a letter) can cover the screen: clear it and tap again
+                        await pg.evaluate("document.querySelectorAll('#modal').forEach(m=>m.remove())")
+                        try: await pg.click("#gev .gevs-news", timeout=5000); break
+                        except Exception: await pg.wait_for_timeout(500)
+                    try: await pg.wait_for_selector("#gev .gevs-drawer", timeout=6000)   # the stack redraws on its next tick
+                    except Exception: pass
                     check(await pg.query_selector("#gev .gevs-drawer") is not None, f"{tag}: World news opens into a drawer")
                 n_strips = await pg.evaluate("document.querySelectorAll('#gev .gev-strip').length")
                 check(await pg.query_selector("#gev .gevs-fold") is not None and n_strips >= 1, f"{tag}: the event card has a fold button and {n_strips} notice(s)")

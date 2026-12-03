@@ -41,10 +41,17 @@ const server = http.createServer((req, res) => {
         const loc = `if(!/[?&]locscene/.test(location.search)){const g=Storage.prototype.getItem;Storage.prototype.getItem=function(k){const v=g.call(this,k);return v==null&&/^ux_locmode_/.test(k)?"list":v};}`;
         // …and plays the touch mini-games (the tests press their keys/taps), unless a test asks for Auto/PC with ?mgauto.
         const mg = `if(!/[?&]mgauto/.test(location.search)){const p=JSON.parse(localStorage.getItem("rotn_prefs")||"{}");if(!p.tbGamesCtl){p.tbGamesCtl="phone";localStorage.setItem("rotn_prefs",JSON.stringify(p));}}`;
+        // Chargen starts heroes in prisoner rags and hands the kit back by a "Your belongings" card on the first trip
+        // (no intro with ?notut). That card covers the screen in every test that makes a hero, so the test server skips
+        // the rags start unless the URL asks for it (?kitcard, or ?intro which plays the escape). Players unaffected.
+        const kit = `if(!/[?&](kitcard|intro)/.test(location.search))addEventListener("load",()=>{try{if(typeof CGORIGIN!=="undefined")CGORIGIN.prison=function(){}}catch(e){}});`;
+        // A test that jumps the hero to a high level gets a big "Level N: … unlocked" card (rewards.js) a moment later, on
+        // top of whatever it taps next. Skipped unless the URL asks for them (?rwcards, or ?flk for the new-player flow).
+        const rw = `if(!/[?&](rwcards|flk)/.test(location.search))addEventListener("load",()=>{try{if(typeof NOTICES!=="undefined"&&NOTICES.scene){const s0=NOTICES.scene;NOTICES.scene=function(k,run){return /^rw:lvl:/.test(k)?"seen":s0.apply(this,arguments)}}}catch(e){}});`;
         // The new campaign is RELEASED (release_build.js), so a real player has it on. Older screen tests were written for the
         // classic game: they run with the campaign off unless they ask for it (?nc2=1, ?released, or set rotn_nc2 themselves).
-        const nc2 = `if(/[?&](nc2=1|released)/.test(location.search)){if(localStorage.getItem("rotn_nc2_t")){localStorage.removeItem("rotn_nc2");localStorage.removeItem("rotn_nc2_t");}}else if(localStorage.getItem("rotn_nc2")==null){localStorage.setItem("rotn_nc2","0");localStorage.setItem("rotn_nc2_t","1");}`;
-        const inj = `<script>try{${nc2}${loc}${mg}${flk}}catch(e){}</script>`;
+        const nc2 = `if(/[?&](nc2=1|released|nc2rel)/.test(location.search)){if(localStorage.getItem("rotn_nc2_t")){localStorage.removeItem("rotn_nc2");localStorage.removeItem("rotn_nc2_t");}}else if(localStorage.getItem("rotn_nc2")==null){localStorage.setItem("rotn_nc2","0");localStorage.setItem("rotn_nc2_t","1");}`;
+        const inj = `<script>try{${kit}${rw}${nc2}${loc}${mg}${flk}}catch(e){}</script>`;
         // …and gets the test-only samples (testsamples.js: sample companions, trinkets, the demo scene) that tests use
         // as fixtures; players never load that file. ?nosamples (or NOSAMPLES=1) shows the page exactly as players get it.
         const smp = process.env.NOSAMPLES || /[?&]nosamples/.test(req.url) ? "" : '<script src="testsamples.js"></script>';

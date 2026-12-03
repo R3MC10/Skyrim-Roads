@@ -27,7 +27,7 @@ async def run(p, name, vp, mobile, style):
     await pg.wait_for_function("window.__dbg && window.__dbg.save && window.__dbg.save()", timeout=60000); await pg.wait_for_timeout(1500)
     clear = "document.querySelectorAll('#modal').forEach(m=>m.remove()); document.querySelectorAll('.lvn').forEach(m=>m.remove())"
     await pg.evaluate(clear)
-    await pg.evaluate(f"()=>{{ ART.setStyle('{style}'); if (typeof POLISH!=='undefined') POLISH.texture(); }}")
+    await pg.evaluate(f"()=>{{ if (ART.setStyle) ART.setStyle('{style}'); if (typeof POLISH!=='undefined') POLISH.texture(); }}")
     await pg.evaluate("""()=>{const S=window.__dbg.save(); S.location='Whiterun'; [S.x,S.y]=WORLD.places.Whiterun; S.discovered.push('Whiterun');
       S.level=6; S.charXp=60; S.skills['One-Handed'].lvl=35; S.skills['One-Handed'].xp=0; window.__ui.refresh(); }""")
     await pg.wait_for_timeout(600); await pg.evaluate(clear)

@@ -1338,6 +1338,7 @@
       stop: tr.status === "event" && tr.event ? { id: tr.event.id, enc: !!tr.event.enc } : tr.status === "encounter" && tr.encounter ? { foe: tr.encounter.name, kind: tr.encounter.kind, arch: tr.encounter.arch, n: tr.encounter.count || tr.encounter.n || 1 } : null };   // [road-view] who's on the road ahead (diorama.js)   // pos/path: the road view reads the real land, places and bends round you (fpreal.js)   // pos: the road view reads the land around you (fpscene.js)
   }
   function renderTabs() {
+    if (typeof MENUS !== "undefined" && MENUS.mark) MENUS.mark(tab, S);   // World news under the map and the world-events lock follow the open screen, not only the first draw
     tabsEl.querySelectorAll(".tab").forEach((b) => {
       const on = b.dataset.tab === (typeof MENUS !== "undefined" ? MENUS.activeGroup(tab, $("#sky") ? sky?.page : null) : tab);
       b.classList.toggle("on", on); b.setAttribute("aria-selected", on);

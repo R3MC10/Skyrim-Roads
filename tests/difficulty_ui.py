@@ -63,14 +63,14 @@ async def case(b, w, h, errs):
     # Settings
     await pg.evaluate("document.querySelectorAll('#modal').forEach(m=>m.remove()); __ui.settings()"); await pg.wait_for_timeout(500)
     if not BEFORE:
-        await pg.evaluate("document.querySelector('#modal .diffrow')?.scrollIntoView({block:'center'})"); await pg.wait_for_timeout(200)
+        await pg.evaluate("(()=>{const r=document.querySelector('#modal .diffrow'); const d=r?.closest('details'); if(d) d.open=true; r?.scrollIntoView({block:'center'})})()"); await pg.wait_for_timeout(200)
         on = await pg.evaluate("document.querySelector('#modal .diffrow .seg button.on')?.dataset.v")
         ok(on == "hard", f"{size}: Settings shows Hard ({on})")
         await pg.click("#modal .diffrow [data-v=story]"); await pg.wait_for_timeout(400)
         st = await pg.evaluate("[__dbg.save().diff, document.querySelector('#modal .diffrow .seg button.on')?.dataset.v, document.querySelector('#modal .diffnote')?.textContent||'']")
         ok(st[0] == "story" and st[1] == "story" and "same on every difficulty" in st[2], f"{size}: tapping Story saves it and the note follows {st[:2]}")
         await pg.click("#modal .diffrow [data-v=hard]"); await pg.wait_for_timeout(400)
-        await pg.evaluate("document.querySelector('#modal .diffrow')?.scrollIntoView({block:'center'})"); await pg.wait_for_timeout(200)
+        await pg.evaluate("(()=>{const r=document.querySelector('#modal .diffrow'); const d=r?.closest('details'); if(d) d.open=true; r?.scrollIntoView({block:'center'})})()"); await pg.wait_for_timeout(200)
     else:
         await pg.evaluate("[...document.querySelectorAll('#modal h3, #modal h4, #modal .setrow')].find(e=>/Fight/i.test(e.textContent))?.scrollIntoView({block:'center'})"); await pg.wait_for_timeout(200)
     await pg.screenshot(path=f"{OUT}difficulty_{TAG}_{size}_settings.png")

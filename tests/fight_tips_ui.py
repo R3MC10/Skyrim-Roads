@@ -63,7 +63,7 @@ async def main():
         if cast:
             bb = await cast.bounding_box(); await pg.mouse.move(bb["x"] + bb["width"] / 2, bb["y"] + bb["height"] / 2)
             await pg.wait_for_timeout(200); bx = await box(pg)
-            ok(bx is not None and "Flames" in bx["text"] and "magicka" in bx["text"] and " AP" not in bx["text"], "pc: hovering Cast shows the spell with its magicka cost, no AP" + (f" got {bx['text'][:90]!r}" if bx else " (nothing)"))
+            ok(bx is not None and "Flames" in bx["text"] and "magicka" in bx["text"], "pc: hovering Cast shows the spell with its magicka cost"   # since 3 AP a turn a spell's AP cost shows too + (f" got {bx['text'][:90]!r}" if bx else " (nothing)"))
             ok(bx is not None and bx["l"] >= 0 and bx["r"] <= bx["vw"] and bx["t"] >= 0 and bx["b"] <= bx["vh"], "pc: the tooltip is on screen")
             await pg.screenshot(path=f"{OUT}pc_cast.png")
         grey = await pg.query_selector("#tbf [data-tba='dual:greater_ward'][disabled], #tbf [data-tba='spell:greater_ward'][disabled], #tbf [data-tba^='dual:'][disabled]")

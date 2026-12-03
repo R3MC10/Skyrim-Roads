@@ -532,7 +532,16 @@ const EVENTART = (() => {
   if (typeof ASSETS !== "undefined" && ASSETS.on) ASSETS.on(swapPainted);
 
   // ---------------------------------------------------------------- public: <img> strings, cached
+  /* road events added by later modules that had no picture: they borrow the closest one we already have */
+  const ROAD_ALIAS = { dogback: "dog", moonhunt: "wolf", palecourt: "blood" };   // wolf/blood are story scenes (the werewolf at the moon, the vampire's eyes)
+  function aliasRoad(id) {
+    const k = ROAD_ALIAS[id]; if (!k || ROAD[id]) return;
+    const f = ROAD[k] || STORY[k]; if (!f) return;
+    ROAD[id] = (g, H, w, h, ev) => f(g, H, w, h, ev || {});
+    if (!PAINTED.road[id]) { const a = PAINTED.road[k] || (PAINTED.story && PAINTED.story[k]); if (a) PAINTED.road[id] = a; }
+  }
   function road(ev, opts = {}) {
+    if (ev && !ROAD[ev.id]) aliasRoad(ev.id);
     if (!ev || !ROAD[ev.id]) return "";
     const pd = paintedHTML("road", ev.id); if (pd) return pd;
     return waitPaint(drawnRoad(ev, opts), "road", ev.id);

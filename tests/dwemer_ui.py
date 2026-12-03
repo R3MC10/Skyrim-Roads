@@ -15,7 +15,7 @@ def ok(c, m):
     print(("ok   " if c else "FAIL ") + m)
     if not c: fails.append(m)
 
-SETUP = """(st) => { ART.setStyle(st); const S = window.__dbg.save(); S.gold = 5000; S.level = 26; S.trip = null; S.dungeon = null;
+SETUP = """(st) => { if (ART.setStyle) ART.setStyle(st);   /* one art style since pixel art went (24 Nov 2026) */ const S = window.__dbg.save(); S.gold = 5000; S.level = 26; S.trip = null; S.dungeon = null;
   S.quests = S.quests || {}; S.quests.dw_lexicon = { stage: DWEMER.STAGE.lexicon, t: G.now() }; G.give(S, 'dwemer_lexicon'); S.trackQ = 'dw_lexicon';
   S.location = 'Markarth'; [S.x, S.y] = WORLD.places['Markarth']; S.discovered = [...new Set([...(S.discovered || []), 'Markarth', 'Alftand', 'Raldbthar', 'Mzinchaleft'])];
   G.setHealth(S, G.maxHealth(S)); window.__dbg.publish(); return QUESTS.L.dw_lexicon.stages[S.quests.dw_lexicon.stage].title; }"""
@@ -28,7 +28,7 @@ async def main():
         kw = {"executable_path": CHROME, "args": ["--no-sandbox"]} if CHROME and os.path.exists(CHROME) else {}
         b = await p.chromium.launch(**kw)
         errs = []
-        for style, dev in [("ink", "phone"), ("pixel", "phone"), ("ink", "pc")]:
+        for style, dev in [("ink", "phone"), ("ink", "pc")]:   # pixel art was removed (24 Nov 2026)
             name = f"{dev}_{style}" + ("" if LANG == "en" else "_" + LANG)
             vp = {"width": 390, "height": 844} if dev == "phone" else {"width": 1280, "height": 800}
             ctx = await b.new_context(viewport=vp, device_scale_factor=2 if dev == "phone" else 1, has_touch=dev == "phone")

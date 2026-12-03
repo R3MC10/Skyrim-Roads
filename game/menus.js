@@ -157,5 +157,5 @@ const MENUS = (() => {
     if (typeof ResizeObserver !== "undefined") document.addEventListener("DOMContentLoaded", () => { const t = document.getElementById("tabs"); if (t) new ResizeObserver(fit).observe(t); });
     setInterval(fit, 2000);
   }
-  return { HOTKEYS, GROUPS, OLD, SCREEN, GATE, opened, subsOf, groupOf, route, home, activeGroup, pick, charTabs, screens, bar, subnav, afterPanel, skyOn, panels };
+  return { HOTKEYS, GROUPS, OLD, SCREEN, GATE, opened, subsOf, groupOf, route, home, activeGroup, pick, charTabs, screens, bar, mark, subnav, afterPanel, skyOn, panels };
 })();

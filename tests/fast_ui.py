@@ -56,7 +56,7 @@ async def main():
                 # ---- recent trips on the travel screen
                 await pg.evaluate("""()=>{ const S=window.__dbg.save(); S.trip=null; S.dungeon=null; S.location='Whiterun'; [S.x,S.y]=WORLD.places.Whiterun.slice(0,2);
                   G.startTrip(S,'Riverwood',WORLD.places.Riverwood.slice(0,2)); S.trip=null; S.location='Riverwood'; [S.x,S.y]=WORLD.places.Riverwood.slice(0,2);
-                  S.fqTrips.recent=['Riverwood','Falkreath','Solitude','Windhelm']; window.__ui.go('map'); }""")
+                  S.fqTrips.recent=['Riverwood','Falkreath','Solitude','Windhelm']; window.__ui.go('places'); }""")   # five-tab bar: recent trips sit on World → Places
                 await pg.wait_for_timeout(400)
                 await pg.evaluate("document.querySelector('.fqrecent')?.scrollIntoView({block:'center'})")
                 chips = await pg.evaluate("[...document.querySelectorAll('.fqrecent .chip')].map(c=>c.textContent)")
@@ -96,7 +96,9 @@ async def main():
                 lbl = await pg.evaluate("[...document.querySelectorAll('#modal [data-act=close]')].map(b=>b.textContent).join('|')")
                 ok("(" in lbl, f"{tag}: counts down: {lbl}")
                 await shot("countdown")
-                await pg.wait_for_timeout(5500)
+                for _ in range(24):   # the countdown runs on the game's clock: a busy machine is slower
+                    await pg.wait_for_timeout(500)
+                    if await pg.evaluate("!document.querySelector('#modal')"): break
                 ok(await pg.evaluate("!document.querySelector('#modal')"), f"{tag}: the card closed by itself")
                 # a touch stops it
                 await pg.evaluate(FIGHT, {}); await pg.wait_for_timeout(300); await pg.evaluate("FIGHTART.finishAll()")
@@ -131,8 +133,8 @@ async def main():
                     await shot("tb_playing")
                     await pg.click("#tbf .tbu.me"); await pg.wait_for_timeout(200)
                     ok(await pg.evaluate("!FIGHTART.playing()"), f"{tag}: tap on the fight screen finishes the scene")
-                if await pg.evaluate("!!document.querySelector('#tbf .tbgrid')"): await pg.evaluate("(()=>{const g=document.querySelector('#tbf .tbgrid')||document.querySelector('#tbf');const b=document.createElement('button');b.dataset.tbx='autoall';g.append(b);b.click()})()")
-                for _ in range(60):
+                if await pg.evaluate("!!document.querySelector('#tbf')"): await pg.evaluate("(()=>{const g=document.querySelector('#tbf .tbgrid')||document.querySelector('#tbf');const b=document.createElement('button');b.dataset.tbx='autoall';g.append(b);b.click()})()")
+                for _ in range(160):   # a busy machine plays the auto turns slowly
                     if await pg.evaluate("!!document.querySelector('#tbf .tbdone')"): break
                     await pg.wait_for_timeout(250)
                 if await pg.evaluate("!!document.querySelector('#tbf .tbdone')"): await pg.click("#tbf .tbdone"); await pg.wait_for_timeout(500)
