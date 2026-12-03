@@ -31,6 +31,7 @@ const LOCKGAME = (() => {
   const HZ = 30, TICK = 1 / HZ;
   const STRAIN = 0.5;   // seconds of forcing a pick takes before it snaps (same as immerse.js, so its calibration holds)
   const SPEED = 2;      // the lock turns fully in half a second
+  const EASE = 0.25;    // a pick at rest loses its bend at a quarter of the speed forcing puts it in (2 s from the edge to straight)
   const COOL = 15;      // ticks after a snap before a fresh pick is in
   const fall = (w) => 4 + 2.5 * w;   // degrees outside the sweet spot over which the lock still turns a little
   const allowed = (d, w) => (d <= w ? 1 : Math.max(0, 1 - (d - w) / fall(w)));
@@ -102,6 +103,7 @@ const LOCKGAME = (() => {
     } else {
       st.forcing = false;
       st.rot = Math.max(0, st.rot - SPEED * 2 * TICK);
+      st.strain = Math.max(0, st.strain - EASE * TICK);   // let go: the bend slowly comes out of the pick (it used to stay for good, so a rested pick snapped at the first push)
     }
   }
   /* run the events up to a tick (the events must be in tick order) */

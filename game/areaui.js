@@ -64,7 +64,7 @@ const AREAUI = (() => {
     const r = safe(() => {
       const open = o.open !== false;
       switch (id) {
-        case "general": case "blacksmith": case "wizard": case "fence": return { text: open ? (G.shopsOpen() ? "Open" : "Night prices") : "Closed till 08:00", dim: !open, closed: !open };
+        case "general": case "blacksmith": case "wizard": case "fence": return { text: open ? (G.shopsOpen() ? "Open" : "Night prices") : "Closed till 06:00", dim: !open, closed: !open };
         case "inn": return { text: `Room ${TOWNS.roomPrice(S)} gold` };
         case "hire": return S.follower ? { text: "You have a follower" } : null;
         case "train": { const n = 5 - TOWNS.trainedThisLevel(S); return { text: n > 0 ? `${n} lesson${n > 1 ? "s" : ""} left` : "None left this level", dim: n <= 0 }; }

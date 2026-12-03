@@ -541,7 +541,7 @@ if (typeof I18N_STORY !== "undefined") I18N_STORY.pats.push(
   ["Your gear ({n} item) and {g} gold dropped where you fell; you kept the rest of your gold and your pack.", "Twój ekwipunek ({n} przedmiot) i {g} złota zostały tam, gdzie padłeś; resztę złota i plecak zachowujesz."],
   ["Your gear ({n} items) and {g} gold dropped where you fell; you kept the rest of your gold and your pack.", "Twój ekwipunek ({n} {n:pl:przedmiot|przedmioty|przedmiotów}) i {g} złota zostały tam, gdzie padłeś; resztę złota i plecak zachowujesz."],
   ["Never used: rule {n} (always attack) is above it.", "Nigdy nieużywana: wyżej stoi zasada {n} (zawsze atakuj)."],
-  ["The shops are closed ({t}).", "Sklepy są zamknięte ({t})."], ["They open at 08:00.", "Otwierają się o 8:00."],
+  ["The shops are closed ({t}).", "Sklepy są zamknięte ({t})."], ["They open at 06:00.", "Otwierają się o 6:00."],
   ["The world map was redrawn.", "Mapę świata narysowano od nowa."], ["You find yourself in {place}.", "Jesteś w: {place}."],
   ["The {item} is bound to you.", "{item} jest z tobą związany."], ["No merchant will take it.", "Żaden kupiec tego nie weźmie."],
   ["Weak to {el}: {el2} spells do {n}% more.", "Słaby na {el}: czary tego żywiołu zadają o {n}% więcej."],
