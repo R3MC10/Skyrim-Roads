@@ -1191,8 +1191,9 @@ const G = (() => {
     if (e.fled || e.guard) return got;   // [OURS] guards can't be farmed for gear
     for (const table of [...(tags.has("humanoid") ? ["humanoid"] : []), ...(tags.has("elite") ? ["elite"] : [])])
       for (const [item, ch] of D.LOOT[table]) if (Math.random() < ch) { const q = ammoQty(item); give(s, item, q); got.push(D.ITEMS[item].name + (q > 1 ? ` ×${q}` : "")); }
-    if (tags.has("beast") && typeof SMITH !== "undefined") { const p = SMITH.peltFor(e.name); if (p && Math.random() < 0.7) { give(s, p); got.push(D.ITEMS[p].name); } }   // [Skyrim] pelts from animals
+    if (tags.has("beast") && typeof SMITH !== "undefined" && !(typeof HUNTMOD !== "undefined" && HUNTMOD.owns(e))) { const p = SMITH.peltFor(e.name); if (p && Math.random() < 0.7) { give(s, p); got.push(D.ITEMS[p].name); } }   // [Skyrim] pelts from animals
     if (e.hunt && typeof HUNT !== "undefined") got.push(...HUNT.loot(s, e));
+    if (tags.has("beast") && typeof HUNTMOD !== "undefined") got.push(...HUNTMOD.fightCarcass(s, e));   // skinning: graded pelt, bones, fat, sinew, a head (huntmod.js)
     if (typeof JEWELRY !== "undefined") got.push(...JEWELRY.loot(s, e));   // rings and amulets, often enchanted (jewelry.js)   // venison and hides from game (hunting.js)
     if (typeof TREASURE !== "undefined") got.push(...TREASURE.loot(s, e));   // treasure maps, old journals, torn map pieces (treasure.js)
     if (typeof GATHER !== "undefined") got.push(...GATHER.creatureParts(s, e));   // [Skyrim] claws, teeth, eggs, jelly (gather.js)
@@ -1331,6 +1332,10 @@ const G = (() => {
       pk.msgs.forEach((m) => tripLog(s, " " + m));
 
       if (s.x === tr.dest[0] && s.y === tr.dest[1]) {
+        if (tr.hmTrail && typeof HUNTMOD !== "undefined") {   // the end of a trail you followed: the animal is here (huntmod.js)
+          tr.hmTrail = 0; const fe = HUNTMOD.found(s);
+          if (fe) { const e = scaleEnemy(fe, fightLevel(s)); e.hold = holdAt([s.x, s.y]); tr.status = "encounter"; tr.encounter = e; out.encounter = e; note(s, ` Tracked down: ${e.name}`); return out; }
+        }
         if (PLACES[tr.destName]) { s.location = tr.destName; if (!s.discovered.includes(tr.destName)) s.discovered.push(tr.destName); }
         tripLog(s, ` Arrived at ${tr.destName}`);
         s.trip = null;

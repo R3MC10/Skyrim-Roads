@@ -1106,6 +1106,7 @@ const WorldMap = (() => {
     if (typeof NCFAC2 !== "undefined") NCFAC2.drawMap(g, P, s, v.t, v.reduceMotion);   // faction tokens: secret places (Loupe), gates (Brand) (nc_fac_extra.js; new campaign, hidden)   // white patches + Remembering marks (new campaign, hidden)   // demon gates and their corruption (nc_gates.js; new campaign, hidden)
     if (typeof GREATEV !== "undefined" && UL("worldbosses")) GREATEV.drawMap(g, P, s, v.t, v.reduceMotion, gevPlan);
     if (typeof CRISES !== "undefined" && UL("worldevents")) CRISES.drawMap(g, P, s, v.t, v.reduceMotion, dockBoxes, crSigns);   // a hold in crisis: sign and stage pips by its capital, kept clear of the docked cards (crises.js)
+    if (typeof HUNTMOD !== "undefined" && !SV) HUNTMOD.drawMap(g, P, s, v.t, v.reduceMotion);   // fresh tracks near you, leading off along the trail (huntmod.js)
     if (typeof LEGHUNT !== "undefined" && !SV && UL("legendary")) LEGHUNT.drawMap(g, P, s, null, v.t, v.reduceMotion);   // legendary hunts: rough search areas, never exact (leghunt.js)   // dragon assaults, rifts, sieges, fairs and what they leave behind (greatevents.js)
     if (typeof TOURNEYUI !== "undefined" && UL("worldevents")) TOURNEYUI.drawMap(g, P, s, v.t, v.reduceMotion, tnPlan);   // a festival banner over the host town (tourneyui.js)
     if (v.cart && typeof CARAVANS !== "undefined") { const sp = CARAVANS.sprite(false, false); if (sp) { const back = HF && MAPHERO.flipped("me") ? 16 : -50; g.drawImage(sp, hx + back * s, hy - 16 * s, 34 * s, 24 * s); } }

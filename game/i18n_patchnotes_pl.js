@@ -7,7 +7,7 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
-    "b455-qaplay2": ["Płynniejsze pierwsze godziny, runda druga",
+    "b456-qaplay2": ["Płynniejsze pierwsze godziny, runda druga",
       "Krev, pierwszy herszt bandytów, wytrzymuje kilka ciosów więcej: prawdziwa walka dla świeżego bohatera, ale wciąż do wygrania.",
       "Otwieranie zamków: puść zamek na chwilę, a wytrych się prostuje. Wcześniej wygięcie zostawało na stałe, więc kolejna próba łamała go niemal od razu.",
       "Sklepy i stajnie otwierają się o 06:00, gdy kończy się noc, a nie dwie godziny później, za dnia. Pukanie nocą działa do tej pory.",
@@ -17,6 +17,14 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
       "Przycisk po walce mówi po prostu „Dalej”, kiedy nie jesteś w drodze (w lochach pod Hjelmundem mówił „Dalej do drogi”).",
       "Kolejność tur pokazuje polskie imiona wrogów (Krev Obdzieracz).",
       "Przycisk „Porozmawiaj z: Brenna” nie unosi się już nad walką i oknami, gdzie dotknięcie go otwierało rozmowę w środku walki."],
+    "b455-huntmod": ["Polowanie: tropy, skórowanie, futra i trofea",
+      "Tropy: w dziczy koło ciebie pojawiają się świeże tropy, a na mapie widać ślady. Zakładka Okolica mówi, co je zostawiło i dokąd prowadzą: stuknij Idź tropem i dojdź do zwierzęcia. Jelenie i inną zwierzynę możesz podejść i ustrzelić, z wilkami, niedźwiedziami i tygrysami szablozębnymi walczysz. Brak tropów? Stuknij Szukaj.",
+      "Czasem tropy są blade: biały wilk albo biały jeleń, głównie na zimnej północy. Ich biała skóra jest dużo warta.",
+      "Skórowanie daje teraz więcej i zależy od zwierzęcia: futra i skóry, mięso, kości, tłuszcz, ścięgna, poroża i rogi, czasem łeb na ścianę. Czysty strzał w serce i wprawna ręka dają wyborne skóry (warte dużo więcej), a niechlujne zabicie potrafi je podrzeć. Z każdym oskórowanym zwierzęciem idzie ci lepiej.",
+      "Chata myśliwych w każdym mieście: tablica zleceń (przetrzebić wilki, przynieść futra albo mięso, rzadka biała skóra), które widać w Dzienniku, kupiec, który uczciwie płaci za futra, kości, tłuszcz i ścięgna, i twoja ściana trofeów: powieś łby, poroża, rogi i ogony, a dostaniesz małe bonusy.",
+      "W kuźni (Futra i kości): futrzany kaptur, kożuch, rękawice i buty, najcieplejsze ubrania, jakie możesz nosić, a do tego futrzane płaszcze, kościane strzały i mączka kostna. Wyborne skóry dają dwa razy więcej wyprawionej skóry.",
+      "Przy kociołku: Pemikan myśliwego, Skwarki z koziny i rozgrzewający Rosół na kościach.",
+      "Nowe atuty: Patroszenie w polu (Łucznictwo), Czytacz tropów (Skradanie), Kuśnierz (Handel) i Wypychacz trofeów (Kowalstwo). Leśne elfy lepiej skórują, Khajiici nocą lepiej czytają tropy, a Nordom jest cieplej w futrach."],
     "b454-qatext2": ["Polski i ekrany telefonu, druga runda",
       "Na wąskich telefonach wieści ze świata, paski wydarzeń, karta „Nowe zadanie” i kwestie mieszkańców przechodzą do drugiej linijki, zamiast urywać się na „…”. Rzędy zakładek, które wychodziły poza ekran, łamią się teraz na dwa rzędy.",
       "Przydomki, które wciąż zdradzały, skąd pochodzą, dostały nasze własne, także polskie, przetłumaczone dawniej słowo w słowo.",
