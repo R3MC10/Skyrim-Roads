@@ -56,6 +56,7 @@ const TDIST = (() => {
     giverAt: ["{n}, {d}", "{n}, {d}"], dtask: ["District task", "Zadanie w dzielnicy"],
     newK: ["New", "Nowość"], newMany: ["{n} new districts", "Nowe dzielnice: {n}"],
     newLine: ["{d} in {t} is open to you now: someone there needs a hand, and folk talk.", "{d} ({t}) stoi teraz dla ciebie otworem: ktoś tam potrzebuje pomocy, a ludzie gadają."],
+    newWhere: ["Find them in the Area tab under Districts.", "Znajdziesz je w zakładce Okolica, w części Dzielnice."],
   };
   const tx = (k, v) => { const p = TX[k]; return p ? fill(PL() ? p[1] : p[0], v) : k; };
   const hh = (h) => String(((h % 24) + 24) % 24).padStart(2, "0") + ":00";
@@ -358,7 +359,7 @@ const TDIST = (() => {
     const push = (c) => (typeof FEATLOCK !== "undefined" && FEATLOCK.card ? FEATLOCK.card(S, c) : REWARDS.push(c));   // [qa4] waits in the pacing queue
     if (shown.length && typeof REWARDS !== "undefined" && REWARDS.push) safe(() => push({ kind: "unlock", key: "td:new:" + shown.join("+"), kicker: tx("newK"),
       title: shown.length === 1 ? `${L(BY_ID[shown[0]].name)} · ${PN(BY_ID[shown[0]].town)}` : tx("newMany", { n: shown.length }),
-      line: shown.length === 1 ? tx("newLine", { d: L(BY_ID[shown[0]].name), t: PN(BY_ID[shown[0]].town) }) : shown.map((id) => `${L(BY_ID[id].name)} (${PN(BY_ID[id].town)})`).join(", ") }), null);
+      line: shown.length === 1 ? tx("newLine", { d: L(BY_ID[shown[0]].name), t: PN(BY_ID[shown[0]].town) }) : shown.map((id) => `${L(BY_ID[id].name)} (${PN(BY_ID[id].town)})`).join(", ") + ". " + tx("newWhere") }), null);   // [qa4] the card says where to look
     return fresh;
   }
 

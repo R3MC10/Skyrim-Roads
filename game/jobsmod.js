@@ -567,7 +567,7 @@ const JOBSMOD = (() => {
   }
   const NEW = {
     bard: [["Bard's stage", "Scena barda"], ["Play at inns for tips and fame. Join the Hall of Voices in Solitude first.", "Graj w karczmach dla napiwków i sławy. Najpierw wstąp do Sali Głosów w Solitude."]],
-    merchant: [["Trading post", "Faktoria"], ["Buy crates where they're made, sell them where they're wanted.", "Kupuj skrzynie tam, gdzie się je robi, sprzedawaj tam, gdzie ich chcą."]],
+    merchant: [["Trading post", "Faktoria"], ["Buy crates where they're made, sell them where they're wanted. Area tab → Trading post, in trading towns.", "Kupuj skrzynie tam, gdzie się je robi, sprzedawaj tam, gdzie ich chcą. Zakładka Okolica → Faktoria, w miastach handlowych."]],
     hunter: [["Hunter ranks", "Rangi myśliwego"], ["The hunters' lodge now keeps your renown: ranks with real bonuses, and lodge jobs.", "Chata myśliwych liczy teraz twoją renomę: rangi z prawdziwymi bonusami i roboty dla chaty."]],
   };
   /* ui tick: open what the hero has met -> the careers opened now */
