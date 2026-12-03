@@ -7,7 +7,7 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
-    "b460-pacing": ["Nowe rzeczy przychodzą w miarę gry",
+    "b462-pacing": ["Nowe rzeczy przychodzą w miarę gry",
       "Nowa postać nie dostaje już wszystkiego naraz. Zaczynasz z ciepłem i jedzeniem, pierwszymi zaklęciami i zwykłymi drzewkami atutów, a reszta otwiera się po drodze.",
       "Picie dochodzi do wskaźników mniej więcej na 3. poziomie, a sen na 4. Obozowanie pojawia się, gdy pierwszy raz zatrzymasz się na dziczy.",
       "Przewrót przychodzi po pierwszych walkach, rany z pierwszym naprawdę mocnym ciosem, kombinacje zaklęć, gdy pierwszy raz rzucisz dwa różne zaklęcia jedno po drugim, a badania nad zaklęciami, gdy wstąpisz do Akademii.",
@@ -15,6 +15,18 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
       "Każda nowość dostaje krótką kartę, po jednej naraz i nigdy w środku walki.",
       "Twoje obecne postacie zachowują wszystko, co już mają. Chcesz wszystko od razu? Ustawienia → Pokaż wszystkie funkcje.",
     ],
+    "b461-qaplay3": ["Fabuła, zadania poboczne i walki: poprawki po długim graniu",
+      "Scena fabularna w czwartym akcie nie wyrzuca już błędu w każdej klatce, a poświaty, plamy i zabarwienia na mapach fabularnych mają swoje prawdziwe kolory (były czarne albo ich nie było).",
+      "Zadania poboczne: gdy w mieście kilka osób chce zamienić słowo, przycisk mówi „+5 innych”, a stuknięcie pokazuje listę do wyboru. Wcześniej był widoczny tylko jeden z nich (w Kornhaldzie było ich 17), a zadanie dostępne w każdym mieście mogło na dobre schować miejscowych.",
+      "Na telefonach karta „Nowe zadanie” znów ma pełną szerokość: długie nazwy zadań były ściśnięte do litery czy dwóch w wierszu.",
+      "Stuknięcie w wyszarzony przycisk Najmij mówi teraz dlaczego: twój huskarl już jest z tobą, najemnik chce więcej złota i tak dalej. Wcześniej nic się nie działo.",
+      "Polski dziennik walki: „nie w porę”, „niepewnie” i „idealnie!” z minigier na wyczucie oraz nowe ataki z flanki i przewroty są już po polsku.",
+      "Centurion-mistrz przy Wielkim Dynamie bije trochę słabiej: dla bohaterów na jego poziomie był ścianą."],
+    "b460-blackmap2": ["Mapa świata już nie zostaje czarna, i ekran Diagnostyki",
+      "Na niektórych telefonach karta Świat mogła się otworzyć z czarną mapą, pustym paskiem bohatera i bez przycisku Ulubione. Gdy jedna część gry zawiodła przy starcie, reszta w ogóle nie ruszała. Teraz każda część startuje osobno, więc mapa, pasek bohatera i Ulubione zawsze się pojawiają.",
+      "Jeśli telefonowi zabraknie pamięci grafiki i wyczyści mapę, mapa sama rysuje się od nowa.",
+      "Nowy ekran Diagnostyki: Menu → Diagnostyka (albo Ustawienia → Pomoc → Diagnostyka). Pokazuje wersję gry, silnik przeglądarki telefonu, ekran i pamięć, to, co zawiodło, i ostatnie błędy. Jeśli coś wygląda źle, zrób zrzut ekranu i wyślij nam.",
+      "Zgłoś problem wysyła teraz te same dane samo z siebie."],
     "b459-qolmod": ["Czytelniejsza mapa i sakiewki na więcej miejsca",
       "Nowy przycisk Legenda na mapie (pod przyciskami przybliżania): każdy znacznik z opisem, główne drogi i ścieżki oraz przełączniki Pokaż: Zadania, Sklepy, Zbieranie i Lochy. Wyłącz to, czego teraz nie potrzebujesz, a reszta będzie czytelniejsza.",
       "Pokaż drogę: stuknij pinezkę, miejsce albo zadanie w Legendzie i wybierz Pokaż drogę. Droga, którą byś poszedł, świeci na złoto od miejsca, w którym stoisz, z czasem podróży. Idzie za tobą, kiedy wędrujesz, i znika, gdy dotrzesz.",

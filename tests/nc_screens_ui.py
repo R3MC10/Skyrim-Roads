@@ -57,7 +57,7 @@ AUDIT = r"""(sel)=>{
   return [...new Set(out)].slice(0, 25);
 }"""
 
-CLEAN = "()=>{ if (typeof SCENES!=='undefined' && SCENES.playing) try{SCENES.stop()}catch(e){} document.querySelectorAll('#modal,.toast,.pbanner,#scene,#nc2card,#tkadd').forEach(e=>e.remove()); if (typeof DIALOGUE2!=='undefined') try{DIALOGUE2.close()}catch(e){} if (typeof MENUHUB!=='undefined') try{MENUHUB.close(true)}catch(e){} }"
+CLEAN = "()=>{ if (typeof SCENES!=='undefined' && SCENES.playing) try{SCENES.stop()}catch(e){} document.querySelectorAll('#modal,.toast,.pbanner,#scene,#nc2card,#tkadd,#ncsidepick').forEach(e=>e.remove()); if (typeof DIALOGUE2!=='undefined') try{DIALOGUE2.close()}catch(e){} if (typeof MENUHUB!=='undefined') try{MENUHUB.close(true)}catch(e){} }"
 
 SETUP = r"""(late)=>{ const S=window.__dbg.save(); S.dungeon=null; S.trip=null; S.encounter=null; if (S.intro) S.intro.done=true;
   try { const p=JSON.parse(localStorage.getItem('rotn_prefs')||'{}'); p.tbFast=true; p.tips=false; p.hints=false; localStorage.setItem('rotn_prefs', JSON.stringify(p)); } catch(e){}
@@ -163,6 +163,9 @@ async def run(p, vw, vh, lang="en"):
         await go(pg, "map")
         chip = await pg.evaluate("(()=>{ const c=document.querySelector('#ncstory, #ncside, .ncs-chip, [data-act=ncstalk]'); if (!c) return ''; c.click(); return c.id||c.className; })()")
         await pg.wait_for_timeout(600)
+        if await pg.evaluate("!!document.querySelector('#ncsidepick')"):   # several people want a word here: pick the first
+            await shot(pg, tag, "sidepick", "#ncsidepick")
+            await pg.evaluate("document.querySelector('#ncsidepick [data-ncsp]')?.click()"); await pg.wait_for_timeout(600)
         if not await pg.evaluate("!!document.querySelector('#dlg2')"):
             await pg.evaluate("""()=>{ try { const ids=Object.keys((DIALOGUE2.all&&DIALOGUE2.all())||DIALOGUE2.TALKS||{}); const id=ids.find(i=>/^nc1_/.test(i))||ids[0]; if (id) DIALOGUE2.open(window.__dbg.save(), id); } catch(e){} }""")
             await pg.wait_for_timeout(600)
