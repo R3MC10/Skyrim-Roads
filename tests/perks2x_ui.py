@@ -18,11 +18,12 @@ async def main():
                 pg = await ctx.new_page(); pg.set_default_timeout(180000); pg.on("pageerror", lambda e: errs.append(str(e)))
                 await pg.goto(f"http://localhost:{PORT}/index.html?net=bc&notut&p=p2x{lang}"); await pg.wait_for_selector(".press", timeout=180000)
                 await pg.click(".press"); await pg.click(".mi[data-t=new]"); await pg.fill("#nm", "Brynja"); await pg.evaluate("document.querySelector('#begin').click()"); await pg.wait_for_timeout(4000)
+                await pg.wait_for_function("!!(window.__dbg && window.__dbg.save && window.__dbg.save() && document.querySelector('[data-tab=hero]'))", timeout=240000)
                 async def clean(): await pg.evaluate("document.querySelectorAll('#modal').forEach(m=>m.remove())")
                 async def tab(t):
                     await clean(); await pg.evaluate(f"document.querySelector('[data-tab={t}]').click()"); await pg.wait_for_timeout(600); await clean()
                 await pg.evaluate("""()=>{const S=window.__dbg.save(); S.level=40; for (const k in S.skills) S.skills[k].lvl=80; S.perks={armsman:2,fighting_stance:1,oh_parry:2}; }""")
-                await tab("hero")
+                await tab("hero"); await tab("hero")   # the level-40 unlock notice pops up after the first draw
                 # 1. the free reset card
                 card = await pg.evaluate("document.querySelector('.p2x-card')?.innerText || ''")
                 ok(("Drzewka atutów urosły" if lang == "pl" else "The perk trees have grown").lower() in card.lower(), f"[{lang}] the free reset card shows: {card[:60]!r}")
