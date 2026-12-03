@@ -119,6 +119,9 @@ async def run(b, name, kind, opts, port, built):
         await home()
         if t == "world": await pg.evaluate("window.__ui.go('log')"); await pg.wait_for_timeout(500)
         v = await vis(tabsel(t))
+        if not v:   # say what covers it
+            v2 = await pg.evaluate(f"(() => {{ const e = document.querySelector({tabsel(t)!r}); if (!e) return 'no button'; const r = e.getBoundingClientRect(); const x = document.elementFromPoint(r.x + r.width / 2, r.y + Math.min(r.height / 2, 10)); return [Math.round(r.x), Math.round(r.y), Math.round(r.width), x ? (x.id || x.className || x.tagName) : null]; }})()")
+            print("     ", label, v2)
         check(v, f"{P} {label} has a button on screen")
         if not v: continue
         await press(tabsel(t)); await skip(pg, 3)
@@ -215,13 +218,13 @@ async def main():
         else:
             p, pr = serve(os.path.join(ROOT, "game")); procs.append(pr); ports = {"pc": p, "phone": p}
         async with async_playwright() as pw:
-            b = await pw.chromium.launch(args=["--use-gl=swiftshader", "--enable-unsafe-swiftshader"])
             for name, kind, opts in PROFILES:
                 if os.environ.get("ONLY") and os.environ["ONLY"] != name: continue
                 built = bool(pc_dir if kind == "pc" else ph_dir)
+                b = await pw.chromium.launch(args=["--use-gl=swiftshader", "--enable-unsafe-swiftshader"])   # a fresh browser per profile (memory)
                 try: await run(b, name, kind, opts, ports[kind], built)
                 except Exception as e: check(False, f"[{name}] crashed: {str(e)[:300]}")
-            await b.close()
+                await b.close()
     finally:
         for pr in procs: pr.terminate()
     print("RESULT " + ("OK" if not bad else "FAIL " + "; ".join(bad[:12])))
