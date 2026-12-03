@@ -56,5 +56,13 @@ const show = process.env.LIST ? bad : bad.sort((x, y) => y[1].n - x[1].n).slice(
 for (const [en, e] of show) console.log("  ×" + e.n + "  " + en + (process.env.PL ? "\n        => " + e.pl : ""));
 if (process.env.SAMPLE) for (const [en, e] of all.filter((_, i) => i % Math.max(1, Math.floor(all.length / +process.env.SAMPLE)) === 0)) console.log("  " + en + "\n   → " + e.pl);
 if (process.env.OUT) fs.writeFileSync(process.env.OUT, bad.map(([en]) => en).join("\n"));
+{ const v = c.FIGHTLOG_PL.tr("??? → you: Bandit hits 57 (blocked 52%)"), j = c.FIGHTLOG_PL.tr("Strike → you: Bandit hits 19 ·  jolted (−4 magicka) (guard −2)");
+  const er = c.FIGHTLOG_PL.tr("Erase → you: Bandit reaches into you and wymazuje z twojego paska Płomienie na 2 tury: hits 38 ·  jolted (−8 magicka) (guard −7)");
+  for (const l of ["Rite of Unmaking: you begin the rite (1× Void Salts used). It lands in 2 rounds, keep chanting! · Rite of Unmaking: the chant goes on (1 more round)",
+    " · Unmaking: the avatar of the hollow smile comes apart at the seams (Vulnerable ×6), +148 magicka"]) { const x = c.FIGHTLOG_PL.tr(l);
+    if (!x || /begin the rite|comes apart|avatar of/.test(x)) { console.log("FAIL: rite line stays English: " + x); process.exit(1); } }
+  if (!er || /hits|jolted|guard/.test(er)) { console.log("FAIL: the Erasers' blow stays English: " + er); process.exit(1); }
+  if (!j || /jolted|guard/.test(j)) { console.log("FAIL: jolted + guard stays English: " + j); process.exit(1); }   // [qa_top] a move veiled by the realm's Veiled rooms
+  if (!v || /\byou\b/.test(v) || !/^\?\?\? → ty/.test(v)) { console.log("FAIL: veiled move line stays English: " + v); process.exit(1); } }
 if (share < MIN) { console.log("FAIL: under " + MIN * 100 + "%"); process.exit(1); }
 console.log("ALL OK");

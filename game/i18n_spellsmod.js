@@ -5,7 +5,9 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const N = (t) => { if (typeof I18N === "undefined") return t; const r = I18N.tr(t); return r == null ? t : r; };
-  const FOE = (t) => { const a = N(t); if (a !== t) return a; const c = t.charAt(0).toUpperCase() + t.slice(1); const b = N(c); return b !== c ? b.toLowerCase() : t; };
+  const FOE = (t) => { const a = N(t); if (a !== t) return a; const c = t.charAt(0).toUpperCase() + t.slice(1); const b = N(c); if (b !== c) return b.toLowerCase();
+    /* [qa_top] named bosses come lower-cased in the line ("the avatar of the hollow smile"): try them in Title Case too */
+    const tc = t.split(" ").map((w, i) => (i && /^(of|the|and|in|on|at)$/.test(w) ? w : w.charAt(0).toUpperCase() + w.slice(1))).join(" "), d = N(tc); return d !== tc ? d : t; };
   const TB = (n) => { n = +n; return `${n} ${n === 1 ? "turę" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? "tury" : "tur"}`; };
   const RD = (n) => { n = +n; return `${n} ${n === 1 ? "rundę" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? "rundy" : "rund"}`; };
   const NAMES = {
