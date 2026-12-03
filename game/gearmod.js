@@ -231,9 +231,9 @@ const GEARMOD = (() => {
 
   // ------------------------------------------------------------------ item card lines (ui.js)
   const TPL_PL = {
-    "Gear of the North: {f} (tier {t}).": "Sprzęt Północy: {f} (poziom {t}).",
+    "Gear of the North: {f} (tier {t}).": "Sprzęt Północy: rodzina {f} (poziom {t}).",
     "Set ({n}/{m} worn): {b}": "Komplet ({n}/{m} założone): {b}",
-    "Found: {w}.": "Gdzie: {w}.",
+    "Where: {w}.": "Gdzie: {w}.",
     "Needs Smithing {n}.": "Wymaga Kowalstwa {n}.",
     "Sold in {t}.": "Sprzedawane w: {t}.",
     "on outlaws and foes like them": "u banitów i im podobnych", "in its hold": "w swojej twierdzy", "with the order's members": "u członków zakonu",
@@ -245,7 +245,7 @@ const GEARMOD = (() => {
     const id = String(row.item).startsWith("ench|") ? String(row.item).split("|")[1] : row.item, out = [];
     if (META[id]) {
       const m = META[id], F = DATA.FAMILIES[m.fam], n = S ? (setCounts(S)[m.fam] || 0) : 0;
-      out.push(T("Gear of the North: {f} (tier {t}).", { f: PL() ? F[1].replace(/^./, (c) => c.toUpperCase()) : F[0], t: m.tier }));
+      out.push(T("Gear of the North: {f} (tier {t}).", { f: PL() ? F[1] : F[0], t: m.tier }));
       out.push(T("Set ({n}/{m} worn): {b}", { n, m: S ? need(S) : 3, b: L(F[7]) }));
       if (F[5].town && F[2] <= 2) out.push(T("Sold in {t}.", { t: T(F[5].town) }));
     }
@@ -253,7 +253,7 @@ const GEARMOD = (() => {
       const u = UNIQ[id];
       out.push(L(u.story));
       const src = u.src, where = src.reward ? "a reward from the Hall of Finds" : src.craft ? "forged at a forge" : "on tough foes and bosses";
-      out.push(T("Found: {w}.", { w: T(where) }));
+      out.push(T("Where: {w}.", { w: T(where) }));
     }
     return out;
   }

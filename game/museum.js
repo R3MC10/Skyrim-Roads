@@ -21,7 +21,11 @@ const MUSEUM = (() => {
   const L = (b) => (b && typeof b === "object" ? (PL() && b.pl ? b.pl : b.en) : b || "");
   const esc0 = (x) => String(x ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const now = () => (typeof G !== "undefined" && G.now ? G.now() : Date.now() / 1000);
-  const itemName = (id) => { const it = typeof D !== "undefined" && D.ITEMS[id]; if (!it) return id; try { return typeof NM !== "undefined" && NM.item ? NM.item(id) : T(it.name); } catch (e) { return T(it.name); } };
+  const itemName = (id) => {
+    const it = typeof D !== "undefined" && D.ITEMS[id]; if (!it) return id;
+    if (PL()) { try { const p = I18N.tr(it.name); if (p && p !== it.name) return p; } catch (e) { /* English */ } }
+    try { return typeof NM !== "undefined" && NM.item ? NM.item(id) : it.name; } catch (e) { return it.name; }
+  };
 
   /* the wings with the slots this build has (built once the items exist) */
   let WINGS = null, ALL = null;
@@ -64,7 +68,7 @@ const MUSEUM = (() => {
       if (r.title && !(S.titles || []).includes(r.title.en)) S.titles = [...(S.titles || []), r.title.en];
       if (r.perk) S.perkGift = (S.perkGift || 0) + r.perk;
       if (r.item && D.ITEMS[r.item]) G.give(S, r.item, 1);
-      got.push(T("{w} is complete: {g} gold, the title {t}{p}{i}.", { w: name, g: r.gold || 0, t: L(r.title), p: r.perk ? T(", a perk point") : "", i: r.item && D.ITEMS[r.item] ? T(" and {n}", { n: itemName(r.item) }) : "" }));
+      got.push(T("{w} is complete: {gold} gold, the title {t}{p}{i}.", { w: name, gold: r.gold || 0, t: L(r.title), p: r.perk ? T(", a perk point") : "", i: r.item && D.ITEMS[r.item] ? T(" and {n}", { n: itemName(r.item) }) : "" }));
     };
     for (const w of wings()) { const p = progress(S, w); if (p.have >= p.total && !m.w[w.id]) { m.w[w.id] = now(); give(w.reward, L(w.name)); } }
     if (!m.all && wings().length && wings().every((w) => m.w[w.id])) { m.all = now(); give(DATA.ALL_DONE, T("The whole Hall of Finds")); }
@@ -123,13 +127,13 @@ const MUSEUM = (() => {
     const w = W.find((x) => x.id === cur), p = progress(S, w), tt = total(S), mates = partyCards(ctx), m = st(S);
     const chips = W.map((x) => { const q = progress(S, x); return `<button class="chip ${x.id === cur ? "on" : ""}${q.have >= q.total ? " mus-full" : ""}" data-act="museum" data-op="wing" data-id="${esc(x.id)}">${esc(L(x.name))} <b class="num">${q.have}/${q.total}</b></button>`; }).join("");
     const r = w.reward;
-    const rewardTxt = T("Fill it: {g} gold, the title {t}{p}.", { g: r.gold, t: L(r.title), p: r.perk ? T(", a perk point") : "" });
+    const rewardTxt = T("Fill it: {gold} gold, the title {t}{p}.", { gold: r.gold, t: L(r.title), p: r.perk ? T(", a perk point") : "" });
     const rows = w.slots.map((id) => {
       const on = shown(S, id), have = !on && (S.inv || []).some((x) => x.item === id), canRow = have && rowFor(S, id);
       const who = donors(id, mates);
       const icon = typeof ICONART !== "undefined" && (on || have) ? ICONART.item(id, 34) : `<span class="mus-q" aria-hidden="true">?</span>`;
       const label = on || have ? esc(itemName(id)) : esc(T("Not found yet"));
-      const sub = on ? esc(T("On display")) : have ? esc(canRow ? T("In your pack") : T("You're wearing it")) : esc(T("Found: {w}.", { w: where(S, id) }));
+      const sub = on ? esc(T("On display")) : have ? esc(canRow ? T("In your pack") : T("You're wearing it")) : esc(T("Where: {w}.", { w: where(S, id) }));
       const party = who.length ? `<span class="mus-who">${esc(T("Also shown by: {n}", { n: who.join(", ") }))}</span>` : "";
       const btn = on ? `<button class="btn sm" data-act="museum" data-op="back" data-id="${esc(id)}">${esc(T("Take back"))}</button>`
         : have ? `<button class="btn sm pri" data-act="museum" data-op="give" data-id="${esc(id)}"${canRow ? "" : " disabled"}>${esc(T("Donate"))}</button>` : "";
@@ -163,12 +167,12 @@ const MUSEUM = (() => {
   // ------------------------------------------------------------------ Polish (exact lines and templates)
   if (typeof I18N !== "undefined" && I18N.add) {
     I18N.add({
-      "{w} is complete: {g} gold, the title {t}{p}{i}.": "Skrzydło {w} jest pełne: {g} sztuk złota, tytuł {t}{p}{i}.",
+      "{w} is complete: {gold} gold, the title {t}{p}{i}.": "Skrzydło {w} jest pełne: {gold} sztuk złota, tytuł {t}{p}{i}.",
       ", a perk point": ", punkt atutu", " and {n}": " i {n}",
       "{n} now has a place in {w} ({h}/{t}).": "{n} ma teraz swoje miejsce w skrzydle {w} ({h}/{t}).",
       "You take {n} back. Its place in the hall stands empty, but what the wing gave you is yours to keep.": "Zabierasz {n} z powrotem. Miejsce w sali stoi puste, ale to, co dało ci skrzydło, zostaje twoje.",
-      "Fill it: {g} gold, the title {t}{p}.": "Zapełnij je: {g} sztuk złota, tytuł {t}{p}.",
-      "Found: {w}.": "Gdzie: {w}.", "Also shown by: {n}": "Pokazują też: {n}", "{h}/{t} on display": "{h}/{t} na wystawie",
+      "Fill it: {gold} gold, the title {t}{p}.": "Zapełnij je: {gold} sztuk złota, tytuł {t}{p}.",
+      "Where: {w}.": "Gdzie: {w}.", "Also shown by: {n}": "Pokazują też: {n}", "{h}/{t} on display": "{h}/{t} na wystawie",
     }, {
       "That doesn't belong in the Hall of Finds.": "To nie pasuje do Sali Znalezisk.", "It's already on display.": "To już jest na wystawie.",
       "The Hall of Finds is in the city.": "Sala Znalezisk jest w mieście.", "You haven't found it yet.": "Jeszcze tego nie znalazłeś.", "Take it off first.": "Najpierw to zdejmij.",
