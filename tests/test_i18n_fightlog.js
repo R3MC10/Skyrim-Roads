@@ -62,6 +62,8 @@ if (process.env.OUT) fs.writeFileSync(process.env.OUT, bad.map(([en]) => en).joi
     if (!x || /chilled|guard/.test(x)) { console.log("FAIL: answered boss blow stays English: " + x); process.exit(1); } }
   { const miss = new Set(), walk = (o) => { if (!o || typeof o !== "object") return; if (Array.isArray(o)) return o.forEach(walk); for (const [k, v] of Object.entries(o)) { if ((k === "hz" || k === "add") && typeof v === "string") { if (I18N.tr(v) == null) miss.add(v); } else walk(v); } };
     walk(c.NCENDDATA.DRAGONS); walk(c.NCENDDATA.SEASONS); if (miss.size) { console.log("FAIL: endgame hazard/add names with no Polish: " + [...miss].join(", ")); process.exit(1); } }
+  { const x = c.FIGHTLOG_PL.tr("Rime Dart: 6 · Combo! Steam Burst +55 +flank");
+    if (!x || /Combo|Steam/.test(x) || x.includes("+flank")) { console.log("FAIL: a combo with +flank stays English: " + x); process.exit(1); } }
   for (const l of ["Rite of Unmaking: you begin the rite (1× Void Salts used). It lands in 2 rounds, keep chanting! · Rite of Unmaking: the chant goes on (1 more round)",
     " · Unmaking: the avatar of the hollow smile comes apart at the seams (Vulnerable ×6), +148 magicka"]) { const x = c.FIGHTLOG_PL.tr(l);
     if (!x || /begin the rite|comes apart|avatar of/.test(x)) { console.log("FAIL: rite line stays English: " + x); process.exit(1); } }

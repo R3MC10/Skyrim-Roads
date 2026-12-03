@@ -105,7 +105,7 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     [/^Hall of Mirrors: a hundred of you surround the (.+?); it lashes at reflections$/, (m) => `Sala luster: setka twoich odbić otacza ${FOE(m[1])}; wróg rzuca się na odbicia`],
     [/^Unmaking: the (.+?) comes apart at the seams \(Vulnerable ×(\d+)\)(, its magic ward torn in half)?, \+(\d+) magicka$/, (m) => `Rozplecenie: ${FOE(m[1])} rozpada się w szwach (Podatność ×${m[2]})${m[3] ? ", jego magiczna osłona rozdarta na pół" : ""}, +${m[4]} magii`],
     // combos (log: "Combo! Steam Burst +23", banners use the names above)
-    [/^Combo! (.+?) (\+.*)$/, (m) => `Kombo! ${N(m[1])} ${m[2].replace(/Vulnerable ×/, "Podatność ×").replace(/Burn ×/, "Podpalenie ×").replace(/ health$/, " zdrowia").replace(/ ward$/, " osłony")
+    [/^Combo! (.+?) (\+.*)$/, (m) => `Kombo! ${N(m[1])} ${m[2].replace(/ \+flank\b/g, " +z flanki").replace(/Vulnerable ×/, "Podatność ×").replace(/Burn ×/, "Podpalenie ×").replace(/ health$/, " zdrowia").replace(/ ward$/, " osłony")
       .replace(/, your summon stays 3 turns longer/, ", twoje przyzwanie zostaje 3 tury dłużej").replace(/\+25% summon damage \((\d+)\)/, "+25% obrażeń przyzwania ($1)").replace(/\+25% bound weapon damage/, "+25% obrażeń przywołanej broni").replace(/\+25% to your next summon/, "+25% dla następnego przyzwania")}`],
     // research
     [/^(Novice|Apprentice|Adept|Expert|Master) (.+?) (Bolt|Burst|Lingering)( II)?$/, (m) => `${SR_PL[m[2]] || N(m[2])}: ${SR_PL[m[3]]} (${SR_PL[m[1]]})${m[4] || ""}`],
