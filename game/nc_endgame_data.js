@@ -36,7 +36,7 @@ const NCENDDATA = (() => {
       text: t("Ithrael is already standing there. It has been standing there for a thousand years, waiting for this exact moment.",
         "Ithrael już tam stoi. Stoi tak od tysiąca lat i czeka na dokładnie tę chwilę."),
       mods: ["frozen_order", "hush_rooms"] },
-    nhal: { hold: "Whiterun", avHp: 1.15, avatar: t("Avatar of the Quiet That Eats", "Awatar Ciszy, Która Pożera"), avatarEl: "frost",
+    nhal: { hold: "Whiterun", avHp: 1.0, avatar: t("Avatar of the Quiet That Eats", "Awatar Ciszy, Która Pożera"), avatarEl: "frost",
       text: t("The last shelf of the white library is empty. Then the emptiness turns around.",
         "Ostatnia półka białej biblioteki jest pusta. A potem pustka się odwraca."),
       mods: ["erasers", "veiled"] },

@@ -7,6 +7,12 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b477-endgame": ["Koniec opowieści: poprawki",
+      "Jeśli przy poprzedniej aktualizacji byłeś już za krokiem z uchodźcami w akcie I albo za początkiem aktu VI, opowieść cofała cię o jeden krok (walka albo rozmowa jeszcze raz, nagrody podwójnie). Teraz zostajesz tam, gdzie byłeś.",
+      "Po polsku: karta kroku zadania nie wtrąca już angielskiego w opis następnego kroku, a zdanie o tym, że opowieść wyostrza twoje umiejętności, jest po polsku.",
+      "Po opowieści: wyprawy do królestw, polowania na smoki i sezonowe łowy mówią, co zdobyłeś, w twoim języku.",
+      "Poziomy legendy: premię do wyboru widać teraz także w Dzienniku, tam gdzie odsyła epilog (w Wieściach ze świata też została).",
+      "Awatar Ciszy, Która Pożera był na najwyższym stopniu dużo trudniejszy niż awatary innych królestw. Teraz jest na ich poziomie."],
     "b476-qa5": ["Poprawki z rozgrywki: lochy, chaty, kariery i polski",
       "Lochy: po otwarciu kraty na skrót cały ekran przykrywała ciemna warstwa i nic nie dało się stuknąć. Naprawione.",
       "Lochy: powrót skrótem nie mówi już, że miejsce się zmieniło (to ta sama mapa, którą zostawiłeś).",
