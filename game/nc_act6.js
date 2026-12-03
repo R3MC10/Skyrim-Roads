@@ -357,14 +357,32 @@
 
   // ---------------------------------------------------------------- the act
   const TV = [TORVAR, 12], OD = [ODALYS, 11], BR = [BRENNA, 11];
+  /* the night before: who comes by depends on what you did (one line each, in the hero's language) */
+  function nightBefore(S) {
+    const P = pl(), f = (k) => NCQ.flag(S, k), out = [];
+    out.push(P ? "Śpisz źle i budzisz się przed świtem. Brenna siedzi w nogach łóżka, z mieczem na kolanach. „Nie mogłam spać. Pomyślałam, że ty też nie.”"
+      : "You sleep badly and wake before dawn. Brenna is sitting at the foot of the bed with her sword across her knees. \"Couldn't sleep. Figured you couldn't either.\"");
+    if (f("nc1_second_soft")) out.push(P ? "Ktoś zostawił pod drzwiami gorący placek. Liścik od Aldisa z Pijanego Jelenia: „Dla tego, kto grzał krzesło.”" : "Someone has left a hot pie outside the door. A note from Aldis at the Drunken Huntsman: \"For the one who kept the chair warm.\"");
+    else if (f("nc1_second_hard")) out.push(P ? "Eirik, syn karczmarza, przynosi na górę placek od ojca. Kiedy mu dziękujesz, już się nie wzdryga." : "Eirik, the innkeeper's son, carries up a pie from his father. When you thank him, he doesn't flinch any more.");
+    if (f("nc3_father_spared")) out.push(P ? "Torvar zostawia na stole starą osełkę ojca. Nic nie mówi. Nie musi." : "Torvar leaves his father's old whetstone on the table. He doesn't say anything. He doesn't have to.");
+    else out.push(P ? "Torvar przesiedział całą noc pod drzwiami, jak ktoś, kto pilnuje czegoś, czego nie umie nazwać." : "Torvar sat by the door all night, like a man guarding something he can't name.");
+    if (f("nc2_morthal_exposed")) out.push(P ? "Z Morthalu przyszedł kruk z liścikiem od jarlini: „Cień wciąż ma inny kapelusz? Uważaj na siebie, Tanie.”" : "A raven from Morthal, with a note from the Jarl: \"Still checking people's shadows? Mind your own, Thane.\"");
+    return out.join(" ");
+  }
   NCQ.add("nc_act6", {
     main: true, story: "claw",
     name: t("The Unwritten", "Niezapisane"), giver: ODALYS,
-    rec: [39, 39, 40, 40, 41, 41, 42, 42, 43, 43, 44, 44, 45, 45],
+    rec: [39, 39, 39, 40, 40, 41, 41, 42, 42, 43, 43, 44, 44, 45, 45],
     stages: [
       { title: t("The Ash at the Gate", "Popiół u bram"), scene: "nc6_open",
         text: t("The Ashfold has reached the foot of Whiterun's hill. Odalys has called a council in Dragonsreach.", "Popielisko dotarło do stóp wzgórza Białej Grani. Odalys zwołała naradę w Smoczej Przystani."),
-        obj: { talk: "Whiterun", label: t("Join Odalys's council", "Dołącz do narady Odalys"), dlg: "nc6_council", done: "nc6_council" }, reward: { gold: 200 } },
+        obj: { talk: "Whiterun", label: t("Join Odalys's council", "Dołącz do narady Odalys"), dlg: "nc6_council", done: "nc6_council" }, reward: { gold: 200, run: (S) => { (S.nc2 = S.nc2 || {}).rest6 = +S.rested || 0; return ""; } } },
+      // [story polish] the breath before the end: one night in a bed of your own (homesmod.js / towns.js), and the people
+      // whose lives you changed come by, each remembering what you chose (nc1 Eirik, nc3 Captain Eirik, nc2 Morthal, nc4 trial)
+      { title: t("The Night Before", "Noc przed"),
+        text: t("The banners march at first light. Odalys tells you to sleep while you still can, in a bed of your own if you have one: your house, your cabin, your homestead. If not, the Bannered Mare keeps a room. Sleep one night, then go.", "Chorągwie ruszają o świcie. Odalys każe ci się wyspać, póki możesz, najlepiej we własnym łóżku: w domu, w chacie, w zagrodzie. Jeśli go nie masz, w Gospodzie pod Malowaną Klaczą czeka pokój. Prześpij jedną noc i ruszaj."),
+        obj: { test: (S) => (+S.rested || 0) > ((S.nc2 && S.nc2.rest6) || 0) + 1, at: "Whiterun" },
+        reward: { gold: 100, flags: ["nc6_night"], run: (S) => nightBefore(S) } },
       { title: t("Banners to the Ashfold", "Chorągwie na Popielisko"), scene: "nc6_march",
         text: t("Every banner the north has left is gathering at the rim camp on the edge of the grey. Go and stand with them.", "Każda chorągiew, jaka jeszcze została północy, zbiera się w obozie na skraju szarości. Idź i stań z nimi."),
         obj: { talk: "Ashfold Rim Camp", label: t("Walk the line with Brenna", "Przejdź szereg z Brenną"), dlg: "nc6_banners", done: "nc6_banners" }, reward: { gold: 220 } },
@@ -398,10 +416,10 @@
           win: t("As each soldier falls, its banner fills with colour: a sheaf of wheat, a bear, a ship. Somebody, once, knew what they died for. Now you do too.", "Kiedy pada każdy żołnierz, jego chorągiew wypełnia się barwą: snop zboża, niedźwiedź, statek. Ktoś kiedyś wiedział, za co zginęli. Teraz ty też wiesz.") },
         reward: { gold: 520, flags: ["nc6_war"] } },
       { title: t("The Wing of a Forgotten Child", "Skrzydło Zapomnianego Dziecka"),
-        text: t("A small wing with low shelves. One book has a child's ring on its cover.", "Małe skrzydło z niskimi półkami. Na okładce jednej książki leży dziecięcy pierścień."),
+        text: t("A small wing with low shelves. One book has a child's ring on its cover. Open it.", "Małe skrzydło z niskimi półkami. Na okładce jednej książki leży dziecięcy pierścień. Otwórz ją."),
         obj: { talk: "The White Horizon", label: t("Open the book with the ring", "Otwórz książkę z pierścieniem"), dlg: "nc6_child", done: "nc6_child" }, reward: { gold: 220 } },
       { title: t("The Wing of a Forgotten God", "Skrzydło Zapomnianej Bogini"),
-        text: t("At the end of the longest aisle, a single shelf with a single book. You know whose.", "Na końcu najdłuższego przejścia pojedyncza półka z pojedynczą księgą. Wiesz czyja."),
+        text: t("At the end of the longest aisle, a single shelf with a single book. You know whose. Take it down.", "Na końcu najdłuższego przejścia pojedyncza półka z pojedynczą księgą. Wiesz czyja. Zdejmij ją z półki."),
         obj: { talk: "The White Horizon", label: t("Take down Hjarta's book", "Zdejmij księgę Hjarty"), dlg: "nc6_hjarta", done: "nc6_hjarta" }, reward: { gold: 260 } },
       { title: t("The Quiet That Eats", "Cisza, Która Pożera"), scene: "nc6_nhal",
         text: t("In the last reading room, in the heart of the white, Nhal is waiting. Everything you remembered goes in with you.", "W ostatniej czytelni, w sercu bieli, czeka Nhal. Wszystko, co przywróciłeś pamięci, wchodzi tam z tobą."),

@@ -180,16 +180,18 @@
 
   // ---------------------------------------------------------------- the act
   const BR = [BRENNA, 10], OD = [ODALYS, 9];
+  /* district jobs finished, in every town (towndistricts.js S.tdist.n); no districts module → the step can't hold you up */
+  const tdDone = (S) => { const n = (S && S.tdist && S.tdist.n) || {}; return Object.values(n).reduce((a, v) => a + (+v || 0), 0); };
   NCQ.add("nc_act1", {
     main: true, story: "claw",
     name: t("Ash on the Wind", "Popiół na wietrze"), giver: t("A letter with no sender", "List bez nadawcy"),
-    rec: [3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 9, 10, 12, 12],
+    rec: [3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 10, 12, 12],
     stages: [
       { title: t("A Letter With No Sender", "List bez nadawcy"), scene: "nc1_letter",
         text: t("One line in a hand you somehow know: \"The fire above Riverwood has gone out. Go and see why.\" Climb to Riverwood Folly.", "Jedna linijka pismem, które jakimś cudem znasz: „Ogień nad Rzeczną Puszczą zgasł. Idź i sprawdź, czemu.” Wejdź do Wybryku Rzecznej Puszczy."),
         obj: { talk: "Riverwood Folly", label: t("Look at the dead fire", "Obejrzyj wygasły ogień"), dlg: "nc1_watchfire", done: "nc1_met_brenna" }, reward: { gold: 20 } },
       { title: t("The First Gate", "Pierwsza wyrwa"), scene: "nc1_gate",
-        text: t("A door hangs in the bare cliff below the folly, slightly ajar. Music and warm light spill out. Brenna says gates close when you take back what holds them open.", "W gołej skale pod ruiną wiszą uchylone drzwi. Wylewa się z nich muzyka i ciepłe światło. Brenna mówi, że wyrwy zamykają się, gdy odbierzesz to, co je trzyma."),
+        text: t("A door hangs in the bare cliff below the folly, slightly ajar. Music and warm light spill out. Brenna says gates close when you take back what holds them open. Step through and take it.", "W gołej skale pod ruiną wiszą uchylone drzwi. Wylewa się z nich muzyka i ciepłe światło. Brenna mówi, że wyrwy zamykają się, gdy odbierzesz to, co je trzyma. Przejdź przez drzwi i odbierz to."),
         obj: { talk: "Riverwood Folly", label: t("Step through the door", "Przejdź przez drzwi"), fight: FOES.knight, allies: [BR],
           win: t("The knight's mask clatters to the floor. In its gauntlet: a woman's wedding ring, warm as a hand. Behind you the door folds shut like a book.", "Maska rycerza spada z brzękiem. W jego rękawicy: damska obrączka, ciepła jak dłoń. Za tobą drzwi zamykają się jak księga.") },
         reward: { gold: 60, flags: ["nc1_ring"] } },
@@ -220,12 +222,20 @@
         reward: { gold: 90 } },
       { title: t("Two Banners at the Gate", "Dwa sztandary u bram"),
         text: t("Bring the refugees to Whiterun. At the gate, grey banners and green ones are already shouting at each other.", "Doprowadź uchodźców do Białej Grani. Pod bramą szare i zielone sztandary już na siebie krzyczą."),
-        obj: { talk: "Whiterun", label: t("Bring the refugees in", "Wprowadź uchodźców"), dlg: "nc1_banners", done: "nc1_banners" }, reward: { gold: 60 } },
+        obj: { talk: "Whiterun", label: t("Bring the refugees in", "Wprowadź uchodźców"), dlg: "nc1_banners", done: "nc1_banners" }, reward: { gold: 60, run: (S) => { (S.nc2 = S.nc2 || {}).td1 = tdDone(S); return ""; } } },
+      // [story polish] a step that sends you into the town's districts (towndistricts.js): the refugees need a town that
+      // trusts them, and the quickest way to that is a stranger who makes themselves useful
+      { title: t("Room for Them", "Miejsce dla nich"),
+        text: t("The camp outside the walls needs bread, blankets and a town that doesn't spit at it. Brenna says Whiterun listens to people who help. Do a job for someone in one of Whiterun's districts (Area tab, Districts): the healer on the temple steps never closes and the sick room is full. If Whiterun has nothing for you today, any town's districts will do.", "Obóz pod murami potrzebuje chleba, koców i miasta, które na niego nie pluje. Brenna mówi, że Biała Grań słucha tych, którzy pomagają. Zrób coś dla kogoś w jednej z dzielnic Białej Grani (zakładka Okolica, Dzielnice): uzdrowicielka na schodach świątyni nigdy nie zamyka, a izba chorych jest pełna. Jeśli dziś nikt tam nic nie ma, nada się dzielnica każdego miasta."),
+        obj: { test: (S) => typeof TDIST === "undefined" || tdDone(S) > ((S.nc2 && S.nc2.td1) || 0), at: "Whiterun" },
+        reward: { gold: 80, flags: ["nc1_room"], run: (S) => (typeof I18N !== "undefined" && I18N.lang && I18N.lang() === "pl"
+          ? "Wieść się niesie. Następnego ranka strażnik przy bramie przepuszcza dzieci z obozu bez słowa. Brenna udaje, że tego nie widzi, i się uśmiecha."
+          : "Word gets around. Next morning the gate guard waves the camp's children through without a word. Brenna pretends not to notice, and smiles.") } },
       { title: t("Wardens' Oath", "Przysięga Strażników"),
         text: t("Brenna wants you to see Fort Greymoor, the Gate Wardens' old hall, rebuilt from ruins. Their captain doesn't take oaths lightly.", "Brenna chce, żebyś {g:zobaczył|zobaczyła} Fort Szara Przystań, starą siedzibę Strażników Wyrw, odbudowaną z ruin. Ich kapitan nie traktuje przysiąg lekko."),
         obj: { talk: "Fort Greymoor", label: t("Take the Wardens' oath", "Złóż przysięgę Strażników"), dlg: "nc1_wardens", done: "nc1_warden" }, reward: { gold: 100, title: t("Gate Warden", "Strażnik Wyrw") } },
       { title: t("The Falkreath Funerals", "Pogrzeby w Falkrecie"),
-        text: t("Graves in Falkreath are being dug up at night, and the dead are missing their faces. The priest of Arkay is out of prayers.", "W Falkrecie nocą rozkopuje się groby, a zmarłym brakuje twarzy. Kapłanowi Arkaya skończyły się modlitwy."),
+        text: t("Graves in Falkreath are being dug up at night, and the dead are missing their faces. The priest of Arkay is out of prayers. Find him in Falkreath.", "W Falkrecie nocą rozkopuje się groby, a zmarłym brakuje twarzy. Kapłanowi Arkaya skończyły się modlitwy. Znajdź go w Falkrecie."),
         obj: { talk: "Falkreath", label: t("Speak with the priest", "Porozmawiaj z kapłanem"), dlg: "nc1_falkpriest", done: "nc1_graves" }, reward: { gold: 50, start: "nc_sq_tengraves" } },
       { title: t("The Guest List", "Lista gości"), night: true,
         text: t("Wait among the graves after dark and catch the diggers at work.", "Zaczekaj między grobami po zmroku i złap kopaczy przy robocie."),

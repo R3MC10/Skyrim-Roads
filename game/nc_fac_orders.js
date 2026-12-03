@@ -255,7 +255,7 @@
           and: { say: t("And you're the only one who should lead what we've become. Sit vigil one night with us. Then decide.", "I tylko ty możesz prowadzić to, czym się staliśmy. Przesiedź z nami jedną noc czuwania. Potem zdecyduj."),
             opts: [o("One night.", "Jedna noc.", { adv: true })] },
         } },
-      { title: t("A Night's Vigil", "Nocne czuwanie"), text: t("Keep the vigil at Shearpoint.", "Czuwaj w Szczycie Ostrza."), wait: 1800 },
+      { title: t("A Night's Vigil", "Nocne czuwanie"), text: t("Keep the vigil at Shearpoint through the night. Nothing to do but stay awake and listen.", "Czuwaj w Szczycie Ostrza przez całą noc. Nic, tylko nie zasnąć i nasłuchiwać."), wait: 1800 },
       { title: t("Dawn", "Świt"), text: t("Give Mother Ash your answer.", "Daj Matce Popiół odpowiedź."),
         talk: "end", nodes: {
           a: { say: t("Dawn. You stayed. Will you wear the ring?", "Świt. Zostałeś. Założysz pierścień?"),

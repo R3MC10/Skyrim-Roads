@@ -10,6 +10,13 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
+    { id: "b475-story", build: 475, date: "4 Dec 2026", title: "The new story: clearer steps", items: [
+      "Every step of the new story's quests now says what to do and where, and points at a place on the map (Go to, Show on map, Show the way).",
+      "Steps you can do anywhere show how far along you are in the Journal, like \"3 of 5 remembered\".",
+      "Side quests that move on by themselves after a while now say so, with the minutes left, so you can go and do something else.",
+      "Two new story moments: help the refugees settle in by doing a job in one of the town's districts, and one last night in a bed of your own before the end.",
+      "People in the story now remember what you chose earlier and bring it up when you see them again.",
+    ] },
     { id: "b474-scrfix", build: 474, date: "4 Dec 2026", title: "Small fixes: search and the Back button", items: [
       "Search: picking a setting (like Text size) opens Settings at that row again, instead of the menu.",
       "The Back button closes the search window first when you opened it from the menu, instead of closing the menu hidden behind it.",

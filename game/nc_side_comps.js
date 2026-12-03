@@ -226,7 +226,7 @@
           b: { say: t("Singing, cheese, crying. Then something with the hearth-stone. Nobody remembers what. It's been three hundred years.", "Śpiewy, ser, płacz. A potem coś z kamieniem paleniska. Nikt nie pamięta co. Minęło trzysta lat."),
             opts: [{ text: t("I'll stay.", "Zostanę."), adv: true }] },
         } },
-      { title: t("The Feast", "Uczta"), text: t("The valley sings Ingrid goodbye.", "Dolina żegna Ingrid pieśnią."), wait: 1800 },
+      { title: t("The Feast", "Uczta"), text: t("The valley sings Ingrid goodbye. Stay for the feast; it goes on into the night.", "Dolina żegna Ingrid pieśnią. Zostań na uczcie, potrwa do nocy."), wait: 1800 },
       { title: t("The Hearth-Stone", "Kamień paleniska"), text: t("Something is happening at the hearth-stone.", "Przy kamieniu paleniska coś się dzieje."),
         talk: "end", at: "Vaalheim", nodes: {
           a: { say: t("An elder reads from an old tablet: whoever leaves is chiselled off the hearth-stone, and forgotten. The valley goes silent. Then a young man, Eirik, takes the chisel, and carves INGRID again, bigger, right in the middle. \"Then I'll remember her for all of us.\"", "Starszy czyta ze starej tabliczki: kto odchodzi, tego imię zostaje skute z kamienia paleniska, a on sam zapomniany. Dolina milknie. Wtedy młody mężczyzna, Eirik, bierze dłuto i wykuwa INGRID od nowa, większymi literami, na samym środku. „To ja będę ją pamiętał za nas wszystkich.”"),

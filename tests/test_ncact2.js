@@ -68,7 +68,7 @@ for (const id of A2) {
   });
 }
 OK(NCQ.DEFS.nc_act2.stages.length === 15, "Act II has 15 stages");
-OK(NCQ.DEFS.nc_act1.stages[13].reward.start === "nc_act2", "Act I's last stage starts Act II");
+OK(NCQ.DEFS.nc_act1.stages[14].reward.start === "nc_act2", "Act I's last stage starts Act II");
 for (const [tid, tk] of Object.entries(DIALOGUE2.TALKS)) {
   if (!/^nc(2_|_sq[sjb]_|_nilsa|_kaskar|_hessa|_ottar)/.test(tid)) continue;
   for (const [nid, nd] of Object.entries(tk.nodes)) {
