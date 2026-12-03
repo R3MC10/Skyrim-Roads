@@ -323,7 +323,28 @@ const SHAREDFIGHT = (() => {
       if (Date.now() - mir.sess.heard > SILENT * 1000) { mir.sess.end("broke"); TB.redraw(mir.sess); }
     }, 1000);
   }
+  /* [party3] the leader whose fight this is dropped out of the run (dundropout.js handOver): close their fight on this
+     screen without a result and say how it stood, so the new leader's phone can pick it up from there (tbfight.js carry).
+     Your own health from the fight is kept (knocked down: back up at 10%). null when no fight of theirs is on screen. */
+  function handOver(hostId) {
+    if (!mir || mir.sess.done || (hostId && mir.sess.host !== hostId)) return null;
+    const sess = mir.sess, f = sess.f, fd = sess.field;
+    let frac;
+    if (fd && Array.isArray(fd.foes) && fd.foes.length) {
+      const mx = fd.foes.reduce((a, x) => a + Math.max(1, +x.max || 0), 0), hp = fd.foes.reduce((a, x) => a + (x.down ? 0 : Math.max(0, +x.hp || 0)), 0);
+      frac = hp / mx;
+    } else frac = (+f.ehp || 0) / Math.max(1, sess.ehpMax || f.ehp0 || f.ehp || 1);
+    const carry = { foe: f.e?.name || null, frac: Math.max(0.05, Math.min(1, Number.isFinite(frac) ? frac : 1)), round: sess.round || 0, from: hostId || sess.host || null };
+    closed[sess.fid] = true; sess.done = true; sess.how = "handed"; mir = null;
+    const S = hooks.S ? hooks.S() : null;
+    if (S && f.s === S && typeof G !== "undefined" && G.setHealth && G.maxHealth) {
+      const hp = f.hp > 0 && !sess.meDown ? f.hp : G.maxHealth(S) * 0.1;
+      try { G.setHealth(S, Math.max(1, Math.min(G.maxHealth(S), Math.round(hp)))); } catch (e) { /* keep the save's health */ }
+    }
+    if (typeof TB !== "undefined" && TB.open && TB.abort) TB.abort();
+    return carry;
+  }
   /* tbfight.js asks: is this record mine to show? (v2 records open the full fight screen instead of the small box) */
   const claims = (x) => !!store && !!x && x.v >= 2;
-  return { Mirror, build, finish, mount, claims, SILENT, _onDocs: (d) => onDocs(d), _closed: closed, get active() { return mir ? mir.sess : null; } };
+  return { Mirror, build, finish, mount, claims, handOver, SILENT, _onDocs: (d) => onDocs(d), _closed: closed, get active() { return mir ? mir.sess : null; } };
 })();

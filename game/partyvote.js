@@ -255,6 +255,26 @@ const PARTYVOTE = (() => {
       ctx.persist(false);
       if (document.getElementById("dun")) ctx.renderDungeon();
     }
+    /* [party3] the old leader dropped out and I lead now: a choice the party already settled that never happened (it's
+       still the one on my screen) is carried out by my phone. pick: a fight to pick up (the old leader's fight was going
+       on): carry out the settled room choice even if my own list of choices is worded differently. true when it did. */
+    function takeOver(pick = null) {
+      const r = run(), s = S();
+      if (!isLeader(r) || !s.dungeon || s.dungeon.done) return false;
+      const pv = r.pv, res = pv?.res;
+      const sp = spec();
+      let key = null, kind = null;
+      if (res && sp && sp.did === pv.did) { key = res.key; kind = pv.kind; }
+      else if (pick && s.dungeon.room) {   // a fight was going on: the room's settled choice (or a plain fight)
+        const have = DUNGEONS.roomChoices(s).map((o) => String(o[0]));
+        key = res && pv.kind === "act" && have.includes(res.key) ? res.key : have.includes("fight") ? "fight" : null; kind = "act";
+      }
+      if (key == null) return false;
+      seen = Math.max(seen, res?.seq || 0); s.dungeon.pvSeen = Math.max(s.dungeon.pvSeen || 0, res?.seq || 0);
+      ctx.persist(true); executing = true;
+      try { ctx.choose(kind, key); } finally { executing = false; }
+      return true;
+    }
     function onRuns() { if (!active()) return; ensure(); tryClose(); apply(); paint(); }
     function tick() { if (!active()) return; ensure(); tryClose(); apply(); paint(); }
     async function act(b) {
@@ -262,7 +282,7 @@ const PARTYVOTE = (() => {
       if (a === "pvv") { const pv = r?.pv; if (pv) gate(pv.kind, b.dataset.k); return; }
       if (a === "pvnow") { if (!isLeader(r)) return; if (!voted(r?.pv || {})) return toast("Nobody has voted yet: tap a choice first."); await tryClose(true); }
     }
-    return { showing, main, paint, gate, act, onRuns, tick, active };
+    return { showing, main, paint, gate, act, onRuns, tick, active, takeOver };
   }
 
   return { VOTE_SECONDS, MAX_HEROES, partyRun, cleanOpts, open, cast, weightOf, score, tally, voted, winner, due, settle, fresh, left, ui };
