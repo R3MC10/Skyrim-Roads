@@ -10,13 +10,28 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
-    { id: "b458-jobsmod", build: 458, date: "4 Dec 2026", title: "Jobs mod: become a bard, a merchant or a hunter", items: [
+    { id: "b460-jobsmod", build: 460, date: "4 Dec 2026", title: "Jobs mod: become a bard, a merchant or a hunter", items: [
       "Bard: join the Hall of Voices in Solitude and play at any inn (Area → Bard's stage). A show is a quick rhythm game: tap the lanes on a phone, keys D F J K on PC. Good playing, harder songs and bigger stages mean more tips and fame. Collect song sheets and better instruments from the road. Fame opens city inns, the Hall's own stage and the weekly Festival of Voices, and makes rooms and prices cheaper. Your party can play along for bigger tips.",
       "Merchant: crates of 12 trade goods at the Trading post in 14 towns. Buy where it's made, sell where it's wanted; prices change every day, with festivals, dragon raids and winter, and with your own trading. Upgrade from a backpack frame to a merchant's wagon, keep a trade ledger, sign caravan contracts (watch out for robbers on the road) and buy a share in a trading house at the top.",
       "Hunter: the hunters' lodge now has a rank ladder, from Trapper to Lodge Elder. Lodge bounties, skinning and legendary beasts all count, and every rank brings a real bonus.",
       "Every career has five ranks and its own jobs that rarely repeat. They show in your Journal and can be tracked.",
       "New heroes find these as they go: the bard's stage after an evening at an inn or a visit to Solitude (or level 6), the trading post when you meet a caravan or get a cart (or level 5), hunter ranks after skinning a few animals or taking a lodge bounty (or level 4). Older heroes and \"Show all features\" have them all now.",
       "Four new perks: Crowd Pleaser (Speechcraft), Wagon Master and Market Sense (Mercantile), Lodge Veteran (Archery).",
+    ] },
+    { id: "b459-qolmod", build: 459, date: "4 Dec 2026", title: "A clearer map, and pouches for more room", items: [
+      "New Map key button on the map (under the zoom buttons): every marker with its word, main roads and paths, and Show toggles for Quests, Shops, Gathering and Dungeons. Turn off what you don't need right now and the rest is easier to read.",
+      "Show the way: tap a pin, a place or the quest in the Map key and pick Show the way. The road you'd take lights up in gold from where you stand, with how long it takes. It follows you as you walk and goes away when you get there.",
+      "Pins can have a short note now (bears nearby, come back at level 10...). Add or change it from the pin's panel. When you share a pin with your party, the note goes along.",
+      "Cities and towns you've heard of but haven't been to show on the map as a faint ring with a ?, so you know where they are before you go.",
+      "Main roads are a firmer ink line and paths a row of dots, so you can tell them apart at a glance.",
+      "Pouches and bandoliers: carry one and you wear it, nothing to equip. Belt pouches give +15, +30 or +50 carry weight, bandoliers +20 or +40, and your best one of each counts. General stores and smiths sell the plain ones; make any of them at a forge from leather and strips.",
+      "Put a pouch or bandolier in your follower's backpack and the backpack holds that much more, so errands sell more of your loot.",
+      "New Smithing perk Strapwright: what you and your follower wear holds half again as much.",
+    ] },
+    { id: "b458-qatext3", build: 458, date: "3 Dec 2026", title: "The new story, read line by line in Polish", items: [
+      "Places in the new story's Polish text that still went by their old names (inns, forts, caves, tunnels, bridges and more) now use our own names everywhere, in the right form.",
+      "Lines said to someone else no longer turn feminine when you play a woman, and \"so that you…\" lines now speak to a woman hero properly.",
+      "Hollow foes, faction bosses and gear effects introduce themselves in Polish; a few English lines, awkward sentences and mixed-up names (the Moot, Rimehaven, the Stonehold League) got fixed.",
     ] },
     { id: "b457-combatmod", build: 457, date: "4 Dec 2026", title: "Combat mod: dodge rolls, smarter foes and injuries", items: [
       "New in fights: Dodge roll (1 AP and some stamina). The next blow at you may miss you completely. Heavy armour makes it harder, Acrobatics and light armour easier. Roll before a big blow you can see coming! It works in party fights too, and everyone sees it.",

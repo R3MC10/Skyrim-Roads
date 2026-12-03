@@ -50,7 +50,7 @@
       end("Which book?", "Jakiej księgi?", { do: [go("nc_sq_index")] }), end("Libraries aren't my thing.", "Biblioteki to nie moja działka.") ] },
   } });
   R("nc_sqsi_end", { who: who(t("The Hearth Before the Nine", "Ognisko przed Dziewiątką"), t("the Midden", "Gnojownik")), party: true, tags: ["magic", "pious"], start: "a", nodes: {
-    a: { say: t("The book the index was guarding is on a shelf in the Midden, under the Eraser's nest. Its pages are white. Every one. Then you touch the first page, and a word appears. Then another. In your handwriting.", "Księga, której pilnował indeks, leży na półce w Gnojowniku, pod gniazdem Wymazywacza. Jej strony są białe. Wszystkie. Potem dotykasz pierwszej strony i pojawia się słowo. Potem następne. Twoim pismem."), opts: [
+    a: { say: t("The book the index was guarding is on a shelf in the Midden, under the Eraser's nest. Its pages are white. Every one. Then you touch the first page, and a word appears. Then another. In your handwriting.", "Księga, której pilnował indeks, leży na półce w Mętach, pod gniazdem Wymazywacza. Jej strony są białe. Wszystkie. Potem dotykasz pierwszej strony i pojawia się słowo. Potem następne. Twoim pismem."), opts: [
       { text: t("Read on.", "Czytaj dalej."), go: "read" },
       { text: t("[Enchanting] Is it enchanted?", "[Zaklinanie] Czy jest zaklęta?"), check: { skill: "Enchanting", dc: 45 }, ok: "ench", fail: "read" } ] },
     ench: { say: t("No. That's the strange part. It isn't magic at all. It's just remembering, the way paper remembers a hand that pressed on it a thousand years ago. Your hand. Hers.", "Nie. I to jest dziwne. To w ogóle nie jest magia. To po prostu pamiętanie, tak jak papier pamięta dłoń, która nacisnęła na niego tysiąc lat temu. Twoją dłoń. Jej."), opts: [ { text: t("Read on.", "Czytaj dalej."), go: "read" } ] },
@@ -61,8 +61,8 @@
     name: t("Shalidor's Index", "Indeks Shalidora"), giver: t("Librarian Urtha, Winterhold", "Bibliotekarka Urtha, Zimowa Twierdza"), rec: [24, 25, 25],
     hook: { place: "Winterhold", dlg: "nc_sqsi_hook", need: { flag: "midpoint" }, lead: t("The College has found Shalidor's lost index to every book ever written. Something is eating it, and one entry is for a book nobody has.", "Akademia odnalazła zaginiony Indeks Shalidora, spis wszystkich ksiąg. Coś go zjada, a jeden wpis dotyczy księgi, której nikt nie ma.") },
     stages: [
-      { title: t("The Index-Eater", "Zjadacz indeksu"), text: t("Follow the chewed pages down into the Midden, under the College.", "Idź za nadgryzionymi stronami w dół, do Gnojownika pod Akademią."),
-        obj: { talk: "The Midden", label: t("Find what's eating the index", "Znajdź to, co zjada indeks"), fight: F(t("The Eraser in the Midden", "Wymazywacz w Gnojowniku"), 150, 13, ["demon", "humanoid"], { hollow: "eraser",
+      { title: t("The Index-Eater", "Zjadacz indeksu"), text: t("Follow the chewed pages down into the Midden, under the College.", "Idź za nadgryzionymi stronami w dół, do Mętów pod Akademią."),
+        obj: { talk: "The Midden", label: t("Find what's eating the index", "Znajdź to, co zjada indeks"), fight: F(t("The Eraser in the Midden", "Wymazywacz w Mętach"), 150, 13, ["demon", "humanoid"], { hollow: "eraser",
           text: t("A faceless thing curled up in a nest of white pages, chewing slowly, like a cow.", "Bezwłosa, bezimienna rzecz zwinięta w gnieździe z białych kartek, żuje powoli jak krowa.") }),
           win: t("The Eraser comes apart into blank paper. Behind its nest, on a shelf nobody has dusted in a thousand years, is a single book.", "Wymazywacz rozpada się na czysty papier. Za jego gniazdem, na półce, której nikt nie odkurzał od tysiąca lat, stoi jedna księga.") },
         reward: { gold: 160 } },

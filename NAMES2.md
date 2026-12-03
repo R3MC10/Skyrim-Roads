@@ -2,7 +2,7 @@
 
 Remigiusz, 2 Dec 2026: same map, same places and creatures, only new **original** names. They show only with the new campaign on (CAMPAIGN2), from `game/worldnames.js`; ids, saves and quest keys keep the old names.
 
-Generated from `game/worldnames_data.js` by `node tests/make_names2.js` — edit the data file, not this one. 804 names.
+Generated from `game/worldnames_data.js` by `node tests/make_names2.js` — edit the data file, not this one. 849 names.
 Polish column: the nominative; the data file has every case.
 
 ## The land and the lands around it (17)
@@ -75,7 +75,7 @@ Polish column: the nominative; the data file has every case.
 | Mor Khazgur | Khazhar Tor | Khazhar Tor | a stronghold of the Gruls |
 | Largashbur | Ulgrash | Ulgrash | a stronghold of the Gruls |
 
-## Races (30)
+## Races (36)
 
 | Old (Skyrim) | Ours (EN) | Ours (PL) | Note |
 |---|---|---|---|
@@ -107,6 +107,12 @@ Polish column: the nominative; the data file has every case.
 | (Polish only) | Sylvar woman | Sylwarka | (Polish: a Sylvar woman) |
 | (Polish only) | Marshling woman | Bagnianka | (Polish: a Marshling woman) |
 | (Polish only) | Varnish (adj.) | varnijski | (Polish adjective of the Varn) |
+| (Polish only) | Gloamkin (adj.) | mroczniacki | (Polish adjective of the Gloamkin) |
+| (Polish only) | Marshling (adj.) | bagniański | (Polish adjective of the Marshlings) |
+| (Polish only) | Vellan (adj.) | wellański | (Polish adjective of the Vellans) |
+| (Polish only) | Sundrak (adj.) | sundracki | (Polish adjective of the Sundraki) |
+| (Polish only) | Aurelin (adj.) | aureliński | (Polish adjective of the Aurelin) |
+| (Polish only) | Cindran (adj.) | cindrański | (Polish adjective of the Cindran) |
 | (Polish only) | Gilded Eye agent | agent Złotego Oka | (Polish: a Gilded Eye agent) |
 | (Polish only) | Aureans (Polish) | Aureańscy | (Polish: the people of the heartland, capitalised) |
 
@@ -234,7 +240,7 @@ Polish column: the nominative; the data file has every case.
 | Valerica | Valeska | Valeska | an old vampire queen |
 | Mzark | Vorzak | Vorzak | a deepwrought tower |
 
-## Places on the map (292)
+## Places on the map (295)
 
 | Old (Skyrim) | Ours (EN) | Ours (PL) | Note |
 |---|---|---|---|
@@ -426,6 +432,9 @@ Polish column: the nominative; the data file has every case.
 | Salvius Farm | Sallus Farm | Farma Sallusa | a place on the map |
 | Left Hand Mine | Crooked Hand Mine | Kopalnia Krzywej Ręki | a place on the map |
 | Kolskeggr Mine | Kolsvartr Mine | Kopalnia Kolsvartr | a place on the map |
+| Cidhna Mine | Gaolstone Mine | Więzienna Kopalnia | the prison mine under Dvergholm |
+| Arcanaeum | Lorevault | Skarbiec Wiedzy | the Rimeholt academy's library |
+| Lake Honrich | Lake Hollmere | Jezioro Hollmere | the big lake by Brackwater |
 | Druadach Redoubt | Druimach Redoubt | Reduta Druimach | a place on the map |
 | Liar's Retreat | Fibber's Retreat | Ostoja Bajarza | a place on the map |
 | Red Eagle Redoubt | Crimson Hawk Redoubt | Reduta Karmazynowego Jastrzębia | a place on the map |
@@ -531,7 +540,7 @@ Polish column: the nominative; the data file has every case.
 | Retching Netch | Sour Skyjelly | Sour Skyjelly | Askholm's inn |
 | Retching Skyjelly | Sour Skyjelly | Sour Skyjelly | Askholm's inn |
 
-## People (303)
+## People (339)
 
 | Old (Skyrim) | Ours (EN) | Ours (PL) | Note |
 |---|---|---|---|
@@ -834,6 +843,42 @@ Polish column: the nominative; the data file has every case.
 | (Polish only) | Iron-Anvil (Polish) | Żelazne Kowadło | (Polish: Ogvald's family name) |
 | (Polish only) | Steelborn (Polish) | Stalorodny | (Polish: the old Kornhald clan) |
 | (Polish only) | Steelborn (Polish, a woman) | Stalorodna | (Polish: a woman of the Steelborns) |
+| (Polish only) | Tipsy Stag (Polish) | Pijany Jeleń | (Polish text only) |
+| (Polish only) | Tipsy Stag (Polish) | Pijany Jeleń | (Polish text only) |
+| (Polish only) | Painted Mare (Polish) | Gospoda pod Malowaną Klaczą | (Polish text only) |
+| (Polish only) | Hall of Crowns (Polish) | Sala Koron | (Polish text only) |
+| (Polish only) | Oldarch (Polish) | Stary Łuk | (Polish text only) |
+| (Polish only) | Gullwatch Keep (Polish) | Forteca Mewiej Straży | (Polish text only) |
+| (Polish only) | Westward Spire (Polish) | Zachodnia Iglica | (Polish text only) |
+| (Polish only) | Fieldstone Cave (Polish) | Jaskinia Polnego Kamienia | (Polish text only) |
+| (Polish only) | Redspill Throne (Polish) | Tron Rozlanej Krwi | (Polish text only) |
+| (Polish only) | Hive and Hook (Polish) | Ul i Haczyk | (Polish text only) |
+| (Polish only) | Wyrmforge (Polish) | Smocza Kuźnia | (Polish text only) |
+| (Polish only) | Amberdale (Polish) | Bursztynowa Dolina | (Polish text only) |
+| (Polish only) | Marrowfrost Passage (Polish) | Przejście Szpikowego Mrozu | (Polish text only) |
+| (Polish only) | Swollen Man's Grotto (Polish) | Grota Opuchlaka | (Polish text only) |
+| (Polish only) | Brightwell Tarn (Polish) | Staw Jasnej Studni | (Polish text only) |
+| (Polish only) | Thrush Hall (Polish) | Komnata Drozda | (Polish text only) |
+| (Polish only) | Hornmead Hall (Polish) | Sala Rogu | (Polish text only) |
+| (Polish only) | Drowned Fens (Polish) | Utopione Moczary | (Polish text only) |
+| (Polish only) | Frostfells (Polish) | Szronne Wzgórza | (Polish text only) |
+| (Polish only) | Frostfells (Polish) | Szronne Wzgórza | (Polish text only) |
+| (Polish only) | Gilded Dominion (Polish) | Złote Dominium | (Polish text only) |
+| (Polish only) | Endless Archive (Polish) | Bezkresne Archiwum | (Polish text only) |
+| (Polish only) | Tidewise (Polish) | Zakon Przypływów | (Polish text only) |
+| (Polish only) | Codex Unending (Polish) | Kodeks Bez Końca | (Polish text only) |
+| (Polish only) | Grinfellow (Polish) | Grinfellow | (Polish text only) |
+| (Polish only) | Dreamdust (Polish) | senny pył | (Polish text only) |
+| (Polish only) | Sundraki (Polish) | Sundrakowie | (Polish text only) |
+| (Polish only) | Aurean (Polish, neuter) | Aureańskie | (Polish text only) |
+| (Polish only) | Fort Ashmere (Polish) | Fort Popielne Jezioro | (Polish text only) |
+| (Polish only) | Coldfurrow Farm (Polish) | Farma Zimnej Bruzdy | (Polish text only) |
+| (Polish only) | Mudclaw King (Polish) | Król Błotoszczypów | (Polish text only) |
+| (Polish only) | Tuskseal (Polish) | kłofoka | (Polish text only) |
+| (Polish only) | Cracked Tankard (Polish) | Pęknięty Kufel | (Polish text only) |
+| (Polish only) | Wayfarer Stones (Polish) | Kamienie Wędrowców | (Polish text only) |
+| (Polish only) | Oathless (Polish) | Bezprzysiężny | (Polish text only) |
+| (Polish only) | Mharra (adj.) | mharrański | (Polish adjective of the Mharra) |
 | (Polish only) | Thornmoor (Polish) | Thornmoor | (Polish: Ottilie's family name) |
 | (Polish only) | Thornmoor mead (Polish) | Thornmoor | (Polish: the family's mead) |
 | (Polish only) | Long-Winter (Polish) | Długozimy | (Polish: Bergulf's family name) |

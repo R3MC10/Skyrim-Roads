@@ -70,13 +70,13 @@
         { type: "pin", at: [0.413, 0.819], label: t("Falkreath", "Falkret"), t0: 1200 },
         { type: "pin", at: [0.551, 0.52], label: t("Whiterun", "Biała Grań"), t0: 1800 }],
       lines: [t("Someone inside Skyrim knew where the doors would open. Someone is opening them.", "Ktoś w Skyrim wiedział, gdzie otworzą się drzwi. Ktoś je otwiera.")] },
-    { kind: "card", title: t("End of Act I: Ash on the Wind", "Koniec aktu I: Popiół na wietrze"), text: t("The holds are hungry. The story goes on.", "Twierdze są głodne. Opowieść toczy się dalej.") },
+    { kind: "card", title: t("End of Act I: Ash on the Wind", "Koniec aktu I: Popiół na wietrze"), text: t("The holds are hungry. The story goes on.", "Władztwa głodują. Opowieść toczy się dalej.") },
   ] });
 
   // ---------------------------------------------------------------- talks
   // 0 · the dead watch-fire: Brenna
   R("nc1_watchfire", { who: who(BRENNA, t("Gate Warden", "Strażniczka Wyrw")), party: true, tags: ["story", "gate"], start: "a", nodes: {
-    a: { say: say("Don't waste your flint. This fire hasn't caught in nine days.", "Nie marnuj krzesiwa. Ten ogień nie chwyta od dziewięciu dni."), opts: [
+    a: { say: say("Don't waste your flint. This fire hasn't caught in nine days.", "Nie marnuj krzesiwa. Ten ogień nie chce się rozpalić od dziewięciu dni."), opts: [
       { text: t("Who are you?", "Kim jesteś?"), go: "who" },
       { text: t("Someone sent me a letter. It said this fire went out.", "Ktoś przysłał mi list. Pisał, że ten ogień zgasł."), go: "letter" },
       { text: t("[Alchemy] That isn't wood ash on the stones.", "[Alchemia] To na kamieniach to nie jest popiół z drewna."), check: { skill: "Alchemy", dc: 25 }, ok: "ash", fail: "noash" } ] },
@@ -111,14 +111,14 @@
     jar: { say: say("A smile. Peeled off a thing that wore my cousin's face. It still twitches when someone tells a joke.", "Uśmiech. Zdjęty z czegoś, co nosiło twarz mojego kuzyna. Wciąż drga, gdy ktoś opowiada żart."), opts: [{ text: t("...Right. The gates.", "...Jasne. Wyrwy."), go: "study" }] },
     study: { say: say("Things come through them that wear faces. Faces nobody was looking at anymore. I call them Smilers.", "Przez nie przychodzą rzeczy, które noszą twarze. Twarze, na które nikt już nie patrzył. Nazywam je Uśmiechaczami."), opts: [
       { text: t("How do you spot one?", "Jak takiego rozpoznać?"), go: "spot" } ] },
-    spot: { say: say("They laugh a beat too late. And there's one drinking in the Drunken Huntsman. I'd go, but they smell magic on me.", "Śmieją się o chwilę za późno. I jeden pije w Pijanym Myśliwym. Poszłabym, ale wyczuwają na mnie magię."), opts: [
+    spot: { say: say("They laugh a beat too late. And there's one drinking in the Drunken Huntsman. I'd go, but they smell magic on me.", "Śmieją się o chwilę za późno. I jeden pije w Pijanym Jeleniu. Poszłabym, ale wyczuwają na mnie magię."), opts: [
       end("I'll find it.", "Znajdę go.", { do: [{ flag: "nc1_odalys_case" }] }),
       { text: t("[Illusion] Then mask the smell. You can, can't you?", "[Iluzja] To zamaskuj zapach. Umiesz, prawda?"), check: { skill: "Illusion", dc: 30 }, ok: "mask", fail: "nomask" } ] },
     mask: { say: say("...I hadn't thought of that. I'll come next time. This time, you go.", "...Nie pomyślałam o tym. Następnym razem idę z tobą. Tym razem idź {g:sam|sama}."), do: [{ flag: "nc1_odalys_case" }, { flag: "nc1_odalys_impressed" }], opts: [end("Fine.", "Dobra.")] },
     nomask: { say: say("Illusion doesn't work on noses, darling. Go.", "Iluzja nie działa na nosy, kochanie. Idź."), do: [{ flag: "nc1_odalys_case" }], opts: [end("Fine.", "Dobra.")] },
   } });
   // 4 · watching the regulars at the Drunken Huntsman
-  R("nc1_huntsman", { who: who(t("The Drunken Huntsman", "Pijany Myśliwy"), t("a quiet evening", "spokojny wieczór")), party: true, tags: ["story", "crime"], start: "a", nodes: {
+  R("nc1_huntsman", { who: who(t("The Drunken Huntsman", "Pijany Jeleń"), t("a quiet evening", "spokojny wieczór")), party: true, tags: ["story", "crime"], start: "a", nodes: {
     a: { say: say("Six regulars, one fire, one bard who knows two songs. Somebody here isn't who they say.", "Sześciu stałych bywalców, jeden kominek, jeden bard, który zna dwie piosenki. Ktoś tu nie jest tym, za kogo się podaje."), opts: [
       { text: t("[Sneak] Sit in the corner and watch.", "[Skradanie] Usiądź w kącie i patrz."), check: { skill: "Sneak", dc: 25 }, ok: "late", fail: "round" },
       { text: t("[Speech] Buy a round and tell a joke.", "[Retoryka] Postaw kolejkę i opowiedz żart."), check: { skill: "Speech", dc: 30 }, ok: "late", fail: "round" },
@@ -130,7 +130,7 @@
   // 6 · the second face
   R("nc1_second", { who: who(t("Eirik", "Eirik"), t("the innkeeper's son", "syn karczmarza")), party: true, tags: ["story", "kind"], start: "a", nodes: {
     a: { say: say("Thank you for that. Dad was so scared. More mead?", "Dzięki za to. Tata strasznie się bał. Jeszcze miodu?"), opts: [
-      { text: t("You laughed a beat late just now.", "Właśnie zaśmiałeś się o chwilę za późno."), go: "late" },
+      { text: t("You laughed a beat late just now.", "Właśnie {m:zaśmiałeś} się o chwilę za późno."), go: "late" },
       { text: t("[Sneak] Watch his hands.", "[Skradanie] Patrz mu na ręce."), check: { skill: "Sneak", dc: 20 }, ok: "late", fail: "late" } ] },
     late: { say: say("...Please don't. He's happier where he is. I'm only keeping his chair warm.", "...Proszę, nie. Jemu jest lepiej tam, gdzie jest. Ja tylko grzeję mu krzesło."), opts: [
       { text: t("Where is the real Eirik?", "Gdzie jest prawdziwy Eirik?"), go: "where" } ] },
@@ -139,11 +139,11 @@
       end("Keep the chair warm. I'll go find him.", "Grzej krzesło. Pójdę go poszukać.", { do: [{ flag: "nc1_second_done" }, { flag: "nc1_second_soft" }] }) ] },
   } });
   // 8 · two banners at the gate
-  R("nc1_banners", { who: who(t("Captain Ulfgar", "Kapitan Ulfgar"), t("Stonehold League", "Liga Kamiennej Twierdzy")), party: true, tags: ["story", "law", "war"], start: "a", nodes: {
+  R("nc1_banners", { who: who(t("Captain Ulfgar", "Kapitan Ulfgar"), t("Stonehold League", "Liga Kamiennych Twierdz")), party: true, tags: ["story", "law", "war"], start: "a", nodes: {
     a: { say: say("Halt. Every one of these people could be a Smiler. Nobody comes through this gate.", "Stać. Każdy z tych ludzi może być Uśmiechaczem. Nikt nie przejdzie przez tę bramę."), opts: [{ text: t("They're freezing.", "Oni zamarzają."), go: "accord" }] },
     accord: { say: say("\"Then check them, don't drown them,\" says a woman under a green banner. \"Walls didn't stop the Long Dark.\"", "„To ich sprawdźcie, a nie topcie” — mówi kobieta pod zielonym sztandarem. — „Mury nie zatrzymały Długiej Ciemności.”"), opts: [
       { text: t("[Speech] I'll vouch for them. All of them.", "[Retoryka] Poręczę za nich. Za wszystkich."), check: { skill: "Speech", dc: 35 }, ok: "in", fail: "test" },
-      { text: t("[Alchemy] I can test them. Smilers don't bleed warm.", "[Alchemia] Mogę ich sprawdzić. Uśmiechacze nie krwawią ciepło."), check: { skill: "Alchemy", dc: 25 }, ok: "tested", fail: "test" },
+      { text: t("[Alchemy] I can test them. Smilers don't bleed warm.", "[Alchemia] Mogę ich sprawdzić. Uśmiechacze nie mają ciepłej krwi."), check: { skill: "Alchemy", dc: 25 }, ok: "tested", fail: "test" },
       { text: t("Let the Jarl decide.", "Niech zdecyduje jarl."), go: "jarl" } ] },
     in: { say: say("The captain spits. \"Your name on it, then.\" The gate creaks open for the camp outside the walls.", "Kapitan spluwa. „Na twoją odpowiedzialność.” Brama skrzypi i otwiera się na obóz pod murami."), do: [{ flag: "nc1_banners" }, { flag: "nc_rep_accord" }], opts: [end("Thank you.", "Dziękuję.")] },
     tested: { say: say("A prick of the thumb each. Warm blood, every one. Even the captain looks relieved.", "Każdemu ukłucie w kciuk. Ciepła krew u wszystkich. Nawet kapitan wygląda na uspokojonego."), do: [{ flag: "nc1_banners" }, { flag: "nc_rep_accord" }, { flag: "nc_rep_league" }], opts: [end("See?", "Widzicie?")] },
@@ -201,8 +201,8 @@
       { title: t("Faces in Whiterun", "Twarze w Białej Grani"),
         text: t("Brenna says the Jarl's new court wizard, Odalys Varn, has been studying the doors. Find her in Dragonsreach.", "Brenna mówi, że nowa nadworna czarodziejka jarla, Odalys Varn, bada te drzwi. Znajdź ją w Smoczej Przystani."),
         obj: { talk: "Whiterun", label: t("Speak with Odalys Varn", "Porozmawiaj z Odalys Varn"), dlg: "nc1_odalys", done: "nc1_odalys_case" }, reward: { gold: 40 } },
-      { title: t("The Huntsman's Guest", "Gość Pijanego Myśliwego"),
-        text: t("Odalys thinks a Smiler drinks at the Drunken Huntsman. Watch the regulars and find the one who laughs a beat too late.", "Odalys sądzi, że w Pijanym Myśliwym pije Uśmiechacz. Obserwuj stałych bywalców i znajdź tego, kto śmieje się o chwilę za późno."),
+      { title: t("The Huntsman's Guest", "Gość Pijanego Jelenia"),
+        text: t("Odalys thinks a Smiler drinks at the Drunken Huntsman. Watch the regulars and find the one who laughs a beat too late.", "Odalys sądzi, że w Pijanym Jeleniu pije Uśmiechacz. Obserwuj stałych bywalców i znajdź tego, kto śmieje się o chwilę za późno."),
         obj: { talk: "Whiterun", label: t("Watch the regulars", "Obserwuj bywalców"), dlg: "nc1_huntsman", done: "nc1_smiler_found" }, reward: { gold: 30 } },
       { title: t("A Beat Too Late", "O chwilę za późno"),
         text: t("Old Hjalmar has gone out back. Follow him before he finds a new face to wear.", "Stary Hjalmar wyszedł na zaplecze. Idź za nim, zanim znajdzie sobie nową twarz."),
@@ -233,7 +233,7 @@
           win: t("Among their tools: a long list of names, every one a grave nobody visits. At the top, in fresh ink: \"Guests for the Masquerade.\"", "Wśród ich narzędzi: długa lista imion, same groby, których nikt nie odwiedza. Na górze świeżym atramentem: „Goście na Maskaradę”.") },
         reward: { gold: 120 } },
       { title: t("The Masquerade Opens", "Maskarada się otwiera"), scene: "nc1_masq",
-        text: t("Above Falkreath a great door stands wide open in the hillside, gilded, music pouring out. Whoever collects the forgotten dead is throwing a party.", "Nad Falkretem w zboczu stoją szeroko otwarte wielkie, złocone drzwi, z których płynie muzyka. Ktoś, kto zbiera zapomnianych zmarłych, wyprawia bal."),
+        text: t("Above Falkreath a great door stands wide open in the hillside, gilded, music pouring out. Whoever collects the forgotten dead is throwing a party.", "Nad Falkretem, w zboczu góry, stoją otworem wielkie złocone drzwi i płynie z nich muzyka. Ktoś, kto zbiera zapomnianych zmarłych, wyprawia bal."),
         obj: { talk: "Falkreath", label: t("Walk into the Masquerade", "Wejdź na Maskaradę"), fight: FOES.never, allies: [BR, OD],
           win: t("Lady Never's mirror mask cracks down the middle. For a moment you see your own face in it, smiling. Then the ballroom folds away like a fan.", "Lustrzana maska Pani Nigdy pęka na pół. Przez chwilę widzisz w niej własną twarz, uśmiechniętą. Potem sala balowa składa się jak wachlarz.") },
         reward: { gold: 300, items: ["nc_never_mask"], flags: ["nc1_masq_won"] } },

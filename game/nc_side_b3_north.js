@@ -16,12 +16,12 @@
     name: t("The Snow Bear Census", "Spis śnieżnych niedźwiedzi"),
     surprise: "while you count the snow bears, the bears are counting you: they leave tally marks on trees for every human they see, and they're worried",
     stages: [
-      { title: t("Tally Marks", "Kreski w księdze"), text: t("A scholar in Dawnstar needs help counting snow bears.", "Uczony w Gwieździe Zarannej potrzebuje pomocy w liczeniu śnieżnych niedźwiedzi."),
+      { title: t("Tally Marks", "Kreski w księdze"), text: t("A scholar in Dawnstar needs help counting snow bears.", "Uczony w Jutrzence potrzebuje pomocy w liczeniu śnieżnych niedźwiedzi."),
         talk: "start", nodes: {
-          a: { say: t("For the Imperial Bestiary! I've counted forty. Someone else has counted me, I think. There are marks on my tent pole.", "Do Cesarskiego Bestiariusza! Naliczyłem czterdzieści. Chyba ktoś też liczy mnie. Na maszcie namiotu są kreski."),
+          a: { say: t("For the Imperial Bestiary! I've counted forty. Someone else has counted me, I think. There are marks on my tent pole.", "Do Aureańskiego Bestiariusza! Naliczyłem czterdzieści. Chyba ktoś też liczy mnie. Na maszcie namiotu są kreski."),
             opts: [{ text: t("I'll go count. And look at those marks.", "Pójdę liczyć. I przyjrzę się tym kreskom."), adv: true }] },
         } },
-      { title: t("The Count", "Liczenie"), text: t("Count snow bears near Silverdrift Lair.", "Policz śnieżne niedźwiedzie przy Srebrnym Legowisku."), go: "Silverdrift Lair" },
+      { title: t("The Count", "Liczenie"), text: t("Count snow bears near Silverdrift Lair.", "Policz śnieżne niedźwiedzie przy Leżu Srebrnego Szronu."), go: "Silverdrift Lair" },
       { title: t("Who Counts Whom", "Kto kogo liczy"), text: t("Watch the bears.", "Obserwuj niedźwiedzie."),
         talk: "bears", at: "Silverdrift Lair", who: { name: t("An old she-bear", "Stara niedźwiedzica") }, nodes: {
           a: { say: t("An old she-bear scratches a tree: one mark, then looks at you, then a second. There are hundreds of marks. More every winter.", "Stara niedźwiedzica drapie drzewo: jedna kreska, spojrzenie na ciebie, druga. Kresek są setki. Co zima więcej."),
@@ -56,7 +56,7 @@
           a: { say: t("Every year the ice cracks and the lake whispers \"give\". Every year someone walks in. This year it's my Hilde.", "Co roku lód pęka, a jezioro szepcze „daj”. Co roku ktoś wchodzi. W tym roku to moja Hilde."),
             opts: [{ text: t("Nobody walks in. Let me talk to it.", "Nikt nie wchodzi. Pozwól mi z nim porozmawiać."), adv: true }] },
         } },
-      { title: t("The Lake's Voice", "Głos jeziora"), text: t("Go to Frostmere Crypt, where the lake's voice comes from.", "Idź do Krypty Mroźnego Jeziora, skąd dochodzi głos."), clear: "Frostmere Crypt" },
+      { title: t("The Lake's Voice", "Głos jeziora"), text: t("Go to Frostmere Crypt, where the lake's voice comes from.", "Idź do Krypty Szronowego Jeziora, skąd dochodzi głos."), clear: "Frostmere Crypt" },
       { title: t("Give", "Daj"), text: t("Answer the lake.", "Odpowiedz jezioru."),
         talk: "end", at: "Dawnstar", who: { name: t("Rimemere", "Mroźne Jezioro") }, nodes: {
           a: { say: t("A face under the ice, very old, very lonely. \"Give,\" it whispers. \"A song. Nobody has sung to me in four hundred years.\"", "Twarz pod lodem, bardzo stara i bardzo samotna. „Daj”, szepcze. „Pieśń. Od czterystu lat nikt mi nie śpiewał”."),
@@ -88,7 +88,7 @@
           a: { say: t("Rorlund sends up a note a day: \"Fine. Busy. Send bread.\" And the mine's gold seam is getting thinner. Bring him up.", "Rorlund co dzień przysyła liścik: „W porządku. Zajęty. Przyślijcie chleb”. A złota żyła w kopalni chudnie. Wyciągnij go stamtąd."),
             opts: [{ text: t("I'll go down.", "Zejdę."), adv: true }] },
         } },
-      { title: t("Down the Shaft", "W dół szybem"), text: t("Find Rorlund in the Whistling Mine.", "Znajdź Rorlunda w Gwiżdżącej Kopalni."), go: "Whistling Mine" },
+      { title: t("Down the Shaft", "W dół szybem"), text: t("Find Rorlund in the Whistling Mine.", "Znajdź Rorlunda w Kopalni Zawodzenie."), go: "Whistling Mine" },
       { title: t("The Egg", "Jajo"), text: t("Talk to Rorlund.", "Porozmawiaj z Rorlundem."),
         talk: "egg", at: "Whistling Mine", who: { name: t("Rorlund", "Rorlund") }, nodes: {
           a: { say: t("\"Shh! She's hatching!\" A gold-scaled egg cracks in his blanket. A tiny wyrm pokes out, sees Rorlund, and eats his belt buckle. Lovingly.", "„Ciii! Wykluwa się!” W kocu pęka złotołuskie jajo. Wystawia się z niego maleńki smoczek, widzi Rorlunda i zjada mu sprzączkę od pasa. Czule."),
@@ -126,7 +126,7 @@
           a: { say: t("Warm beds, hot mead, a lovely innkeeper. I stayed one night. I came out and a whole week had passed. Or none had. My letters were still warm.", "Ciepłe łóżka, gorący miód pitny, urocza karczmarka. Zostałem jedną noc. Wyszedłem, a minął cały tydzień. Albo nie minęło nic. Listy były jeszcze ciepłe."),
             opts: [{ text: t("Where was it?", "Gdzie to było?"), adv: true }] },
         } },
-      { title: t("Wait for a Whiteout", "Czekaj na zamieć"), text: t("Go to Blizzard Rest and wait for the storm.", "Idź do Zamieciowego Spoczynku i czekaj na burzę."), go: "Blizzard Rest" },
+      { title: t("Wait for a Whiteout", "Czekaj na zamieć"), text: t("Go to Blizzard Rest and wait for the storm.", "Idź do Spoczynku w Zadymce i czekaj na burzę."), go: "Blizzard Rest" },
       { title: t("The Innkeeper", "Karczmarka"), text: t("Step into the inn.", "Wejdź do karczmy."),
         talk: "inn", at: "Blizzard Rest", who: { name: t("Mistress Hrim", "Pani Hrim") }, nodes: {
           a: { say: t("The innkeeper's breath doesn't steam. \"Sit. Nothing gets old in here. Not the bread, not the guests. Not me. She can't find me here.\"", "Oddech karczmarki nie paruje. „Siadaj. Nic się tu nie starzeje. Ani chleb, ani goście. Ani ja. Ona mnie tu nie znajdzie”."),
