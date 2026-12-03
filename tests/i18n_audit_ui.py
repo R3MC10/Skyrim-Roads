@@ -97,9 +97,9 @@ async def main():
                 await pg.evaluate("document.querySelectorAll('#modal').forEach(m=>m.remove())")
                 await pg.evaluate(js); await grab(screen)
             except Exception as e: errs.append(f"{screen}: {str(e)[:140]}")
-        await pg.goto(f"http://127.0.0.1:{PORT}/index.html?net=bc&notut&p=i18naudit" + ("&flk" if STRICT else "")); await pg.wait_for_timeout(1800)
+        await pg.goto(f"http://127.0.0.1:{PORT}/index.html?net=bc&notut&p=i18naudit" + ("&flk&released" if STRICT else "")); await pg.wait_for_timeout(1800)
         if STRICT:
-            ok = await pg.evaluate("!!document.querySelector('script[src*=bundle]') && !!(window.ROTN_RELEASE && window.ROTN_RELEASE.live) && typeof I18N!=='undefined' && Object.keys(I18N.PL).length>1000")
+            ok = await pg.evaluate("!!document.querySelector('script[src*=bundle]') && !!(window.ROTN_RELEASE && window.ROTN_RELEASE.live) && typeof CAMPAIGN2!=='undefined' && CAMPAIGN2.on() && typeof I18N!=='undefined' && Object.keys(I18N.PL).length>1000")
             if not ok: print("STRICT: not the bundled release build (serve ../www after node scripts/build.mjs)"); sys.exit(2)
         await grab("title")
         await pg.click(".press"); await pg.wait_for_timeout(300); await grab("title-menu")

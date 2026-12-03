@@ -4,6 +4,8 @@
   if (typeof I18N === "undefined") return;
   const W = {
     "taken": "wzięty",
+    "Nothing finished yet.": "Na razie nic nie ukończono.",
+    "too risky: you won't try.": "zbyt ryzykowne: nie spróbujesz.",
     // the Bounty board's lead line (ui.js), sentence by sentence
     "The Jarls post three goals for the whole world each week.": "Jarlowie co tydzień wywieszają trzy cele dla całego świata.",
     "Everyone who helps gets the reward once a goal is met; whoever did the most earns a title.": "Każdy, kto pomoże, dostaje nagrodę, gdy cel zostanie osiągnięty; kto zrobi najwięcej, zdobywa tytuł.",
@@ -110,6 +112,13 @@
     "Hush Hounds": "Ogary Ciszy",
     "{0} howls without sound. Every Skaal voice in the village answers it with one word": "{0} wyje bez dźwięku. Każdy głos Skaalów w wiosce odpowiada mu jednym słowem",
   };
+  // item tooltips: "Heavy body armor", "Light head" (tooltip.js), and an empty slot on the paper doll: "Nothing (ring)" (dollart.js)
+  const TYPE = { Heavy: "Ciężki pancerz", Medium: "Średni pancerz", Light: "Lekki pancerz", Cloth: "Ubranie" };
+  const SLOT = { "body armor": "tułów", head: "głowa", hands: "dłonie", feet: "stopy", shield: "tarcza" };
+  for (const [te, tp] of Object.entries(TYPE)) for (const [se, sp] of Object.entries(SLOT)) W[`${te} ${se}`] = `${tp}: ${sp}`;
+  const EMPTY = { weapon: "broń", shield: "tarcza", head: "głowa", chest: "tułów", hands: "dłonie", feet: "stopy", ammo: "amunicja", amulet: "amulet", ring: "pierścień", trinket: "talizman" };
+  for (const [se, sp] of Object.entries(EMPTY)) W[`Nothing (${se})`] = `Nic (${sp})`;
+  if (!I18N.PL.Ring) W.Ring = "Pierścień"; if (!I18N.PL.Trinket) W.Trinket = "Talizman";
   // perk tooltips: "Two-Handed perk · rank 0/5"
   try { for (const sk of Object.keys(PERKS.TREES)) W[`${sk} perk`] = `Atut: ${I18N.tr(sk) ?? sk}`; } catch (e) { /* no perk trees */ }
   I18N.add(null, W);
@@ -119,5 +128,8 @@
     ["{foe} blocks the road", "Drogę zagradza: {foe}"],
     ["{foe} spotted", "Wypatrzono: {foe}"],
     ["Spotted {place} in the distance", "W oddali widać: {place}"],
+    ["Discovered {place}", "Odkryto: {place}"],
+    ["Discovered: {list} and {n} more · {a}/{b} places", "Odkryto: {list} i jeszcze {n} · miejsca: {a}/{b}"],
+    ["Discovered: {list} · {a}/{b} places", "Odkryto: {list} · miejsca: {a}/{b}"],
   ]);
 })();
