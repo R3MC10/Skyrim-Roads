@@ -144,6 +144,12 @@ for (const g of P.GATES.filter((g) => !g.hidden)) {
 }
 LANG = "pl"; const tp = FL.cardText("surv_drink"); ok(tp.kicker === "Nowość" && tp.title === "Pragnienie", "the card reads Polish in Polish");
 LANG = "en"; const te = FL.cardText("surv_drink"); ok(te.kicker === "New" && te.title === "Thirst", "and English in English");
+// [qa4] a brand-new hero's first trips: no giant or troll (high danger) on the road before level 3
+{ const r = G.newSave("rd" + Math.random(), "Remi", "nord"); r.location = null; r.x = 400; r.y = 300; let hi = 0;
+  for (let i = 0; i < 300; i++) { const e = G.rollEncounter(r, 1e6 + i * 977); if (e && e.danger === "high") hi++; }
+  ok(hi === 0, "level 1: no high-danger road foes (" + hi + ")");
+  r.level = 5; let hi5 = 0; for (let i = 0; i < 300; i++) { const e = G.rollEncounter(r, 1e6 + i * 977); if (e && e.danger === "high") hi5++; }
+  ok(hi5 > 0, "level 5: they come back (" + hi5 + ")"); }
 `, c);
 
 // ---- files and docs

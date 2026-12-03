@@ -160,9 +160,19 @@ const LEVELUP = (() => {
       el = document.createElement("div"); el.id = "lvlpick"; el.className = "lvk";
       el.addEventListener("click", onPick); document.body.appendChild(el);
     }
-    el.innerHTML = pickHTML(S);
+    el.innerHTML = pickHTML(S); fitCols(el);
     try { SOUND.fx("page"); } catch { /* ignore */ }
     return true;
+  }
+  /* [qa4] a long name (Polish "Wytrzymałość") ran out of its column on a phone: shrink it until it fits, after the translation pass */
+  function fitCols(el) {
+    const run = () => { for (const b of el.querySelectorAll(".lvk-p b")) {
+      b.style.fontSize = ""; b.style.letterSpacing = "";
+      const room = b.parentElement.clientWidth - 8; let f = parseFloat(getComputedStyle(b).fontSize) || 17;
+      if (room > 0 && b.scrollWidth > room) b.style.letterSpacing = ".02em";
+      while (room > 0 && b.scrollWidth > room && f > 9) { f -= 1; b.style.fontSize = f + "px"; }
+    } };
+    try { requestAnimationFrame(() => requestAnimationFrame(run)); } catch { /* no layout here */ }
   }
   function close() {
     document.getElementById("lvlpick")?.remove();
@@ -175,7 +185,7 @@ const LEVELUP = (() => {
     const S = api.S(), msg = G.levelUp(S, a);
     try { SOUND.fx("levelup", 0.25); } catch { /* ignore */ }
     api.persist(true); api.toast(msg);
-    if (pending(S)) { const el = document.getElementById("lvlpick"); el.innerHTML = pickHTML(S); el.querySelector(`.lvk-${a}`)?.classList.add("lvk-took"); }
+    if (pending(S)) { const el = document.getElementById("lvlpick"); el.innerHTML = pickHTML(S); el.querySelector(`.lvk-${a}`)?.classList.add("lvk-took"); fitCols(el); }
     else close();
     try { api.refresh(); } catch { /* ignore */ }
   }
