@@ -429,6 +429,7 @@ var WORLDNAMES_DATA = (() => {
     ["Left Hand Mine", "Crooked Hand Mine", "", "Kopalnia Krzywej Ręki", "a place on the map"],
     ["Kolskeggr Mine", "Kolsvartr Mine", "", "Kopalnia Kolsvartr", "a place on the map"],
     ["Cidhna Mine", "Gaolstone Mine", "Kopalnia Cidhna|Kopalni Cidhna|Kopalni Cidhna|Kopalnię Cidhna|Kopalnią Cidhna|Kopalni Cidhna", "Więzienna Kopalnia|Więziennej Kopalni|Więziennej Kopalni|Więzienną Kopalnię|Więzienną Kopalnią|Więziennej Kopalni", "the prison mine under Dvergholm"],
+    ["Arcanaeum", "Lorevault", "Arcanaeum|Arcanaeum|Arcanaeum|Arcanaeum|Arcanaeum|Arcanaeum", "Skarbiec Wiedzy|Skarbca Wiedzy|Skarbcowi Wiedzy|Skarbiec Wiedzy|Skarbcem Wiedzy|Skarbcu Wiedzy", "the Rimeholt academy's library"],
     ["Lake Honrich", "Lake Hollmere", "Jezioro Honrich|Jeziora Honrich|Jezioru Honrich|Jezioro Honrich|Jeziorem Honrich|Jeziorze Honrich", "Jezioro Hollmere|Jeziora Hollmere|Jezioru Hollmere|Jezioro Hollmere|Jeziorem Hollmere|Jeziorze Hollmere", "the big lake by Brackwater"],
     ["Druadach Redoubt", "Druimach Redoubt", "", "Reduta Druimach", "a place on the map"],
     ["Liar's Retreat", "Fibber's Retreat", "", "Ostoja Bajarza", "a place on the map"],

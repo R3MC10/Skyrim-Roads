@@ -139,7 +139,7 @@
       end("Keep the chair warm. I'll go find him.", "Grzej krzesło. Pójdę go poszukać.", { do: [{ flag: "nc1_second_done" }, { flag: "nc1_second_soft" }] }) ] },
   } });
   // 8 · two banners at the gate
-  R("nc1_banners", { who: who(t("Captain Ulfgar", "Kapitan Ulfgar"), t("Stonehold League", "Liga Kamiennej Twierdzy")), party: true, tags: ["story", "law", "war"], start: "a", nodes: {
+  R("nc1_banners", { who: who(t("Captain Ulfgar", "Kapitan Ulfgar"), t("Stonehold League", "Liga Kamiennych Twierdz")), party: true, tags: ["story", "law", "war"], start: "a", nodes: {
     a: { say: say("Halt. Every one of these people could be a Smiler. Nobody comes through this gate.", "Stać. Każdy z tych ludzi może być Uśmiechaczem. Nikt nie przejdzie przez tę bramę."), opts: [{ text: t("They're freezing.", "Oni zamarzają."), go: "accord" }] },
     accord: { say: say("\"Then check them, don't drown them,\" says a woman under a green banner. \"Walls didn't stop the Long Dark.\"", "„To ich sprawdźcie, a nie topcie” — mówi kobieta pod zielonym sztandarem. — „Mury nie zatrzymały Długiej Ciemności.”"), opts: [
       { text: t("[Speech] I'll vouch for them. All of them.", "[Retoryka] Poręczę za nich. Za wszystkich."), check: { skill: "Speech", dc: 35 }, ok: "in", fail: "test" },

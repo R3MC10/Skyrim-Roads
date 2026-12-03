@@ -14,7 +14,7 @@
     name: t("The Glass Wave", "Szklana Fala"),
     surprise: "at the top of the frozen wave, inside the ice, a dragon hangs mid-fall; it is alive, and its eye follows you",
     stages: [
-      { title: t("A Wave to Climb", "Fala do wspinaczki"), text: t("A climber in Rimehaven wants a partner for the Glass Wave.", "Wspinaczka z Rimehaven szuka partnera na Szklaną Falę."),
+      { title: t("A Wave to Climb", "Fala do wspinaczki"), text: t("A climber in Rimehaven wants a partner for the Glass Wave.", "Wspinaczka ze Szronowej Przystani szuka partnera na Szklaną Falę."),
         talk: "start", nodes: {
           a: { say: t("Nobody's ever topped it. The ice sings when the wind hits it. Want to hear what it sings at the top?", "Nikt jeszcze nie wszedł na szczyt. Lód śpiewa, kiedy uderza w niego wiatr. Chcesz usłyszeć, co śpiewa na samej górze?"),
             opts: [{ text: t("Lead the way.", "Prowadź."), adv: true }, { text: t("I'll pass.", "Odpuszczę."), end: true }] },
@@ -207,7 +207,7 @@
     name: t("Moment Thieves", "Złodzieje chwil"),
     surprise: "the guests keep living the same supper twice: tricksters from the Last Frost steal moments and sell them back; the only way to catch them is in a mirror, where they can't rewind",
     stages: [
-      { title: t("Supper, Again", "Kolacja, znowu"), text: t("Rimehaven's inn keeps serving the same supper twice.", "Karczma w Rimehaven ciągle podaje tę samą kolację dwa razy."),
+      { title: t("Supper, Again", "Kolacja, znowu"), text: t("Rimehaven's inn keeps serving the same supper twice.", "Karczma w Szronowej Przystani ciągle podaje tę samą kolację dwa razy."),
         talk: "start", nodes: {
           a: { say: t("You've asked me that already. Twice. And I've answered twice. And the stew's gone twice. Somebody's stealing our evenings.", "Już mnie o to pytałeś. Dwa razy. I dwa razy odpowiedziałam. I gulasz zniknął dwa razy. Ktoś kradnie nam wieczory."),
             opts: [{ text: t("I'll catch them.", "Złapię ich."), adv: true }, { text: t("Have I asked you that already?", "Czy ja już cię o to {g:pytałem|pytałam}?"), go: "b" }] },
