@@ -165,10 +165,19 @@ const REWARDS = (() => {
   const mine = (s) => !!s && (s === me() || !DOM);
   const reduce = () => DOM && ((typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches) || document.documentElement.classList.contains("a11y-still"));
   /* the record that stops a scene from playing twice (kept in the save, so a reload never replays one) */
+  /* kept in s.rwd. Before build 450 it was s.rw, which rumours.js also uses (its leads, hold fame and a "rumours heard"
+     count in rw.seen): the two kept overwriting each other's seen. Old saves move over once, and rumours get theirs back. */
+  const FIELDS = ["fol", "horse", "words", "spells", "dragons", "clan"];
   function rec(s) {
-    if (!s.rw || typeof s.rw !== "object") s.rw = { seen: {}, fol: s.follower?.id ? [s.follower.id] : [], horse: s.horse ? 1 : 0, words: (s.words || []).length, spells: (s.spells || []).length, dragons: +s.dragons || 0, clan: s.clan || "" };
-    if (!s.rw.seen) s.rw.seen = {};
-    return s.rw;
+    if (!s.rwd || typeof s.rwd !== "object") {
+      const o = s.rw && typeof s.rw === "object" ? s.rw : null, has = (k) => o && o[k] != null;
+      const oldSeen = o && o.seen && typeof o.seen === "object" ? o.seen : null;
+      s.rwd = { seen: oldSeen || {}, fol: has("fol") && Array.isArray(o.fol) ? o.fol : s.follower?.id ? [s.follower.id] : [], horse: has("horse") ? o.horse : s.horse ? 1 : 0,
+        words: has("words") ? +o.words || 0 : (s.words || []).length, spells: has("spells") ? +o.spells || 0 : (s.spells || []).length, dragons: has("dragons") ? +o.dragons || 0 : +s.dragons || 0, clan: has("clan") ? o.clan : s.clan || "" };
+      if (o) { for (const k of FIELDS) delete o[k]; if (oldSeen) o.seen = 0; }
+    }
+    if (!s.rwd.seen || typeof s.rwd.seen !== "object") s.rwd.seen = {};
+    return s.rwd;
   }
   const seen = (s, k) => !!(s && rec(s).seen[k]);
   const see = (s, k) => { if (s) rec(s).seen[k] = 1; };

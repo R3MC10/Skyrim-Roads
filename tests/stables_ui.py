@@ -17,6 +17,7 @@ async def main():
         pg = await ctx.new_page(); pg.on("pageerror", lambda e: errs.append(str(e)))
         await pg.goto(f"http://localhost:{PORT}/index.html?net=bc&notut&p=stab1"); await pg.wait_for_timeout(1800)
         await pg.click(".press"); await pg.click(".mi[data-t=new]"); await pg.fill("#nm", "Rider"); await pg.click("#begin"); await pg.wait_for_timeout(2500)
+        await pg.evaluate("()=>{ const S=window.__dbg.save(); if (typeof UNLOCKS!=='undefined') { S.unlocks=S.unlocks||{}; for (const f of UNLOCKS.TABLE) S.unlocks[f.id]=1; } }")   # a level-1 hero: open every feature (unlocks.js levels)
         await pg.evaluate("""()=>{ const S=window.__dbg.save(); S.location='Whiterun'; [S.x,S.y]=WORLD.places.Whiterun; S.gold=9000; delete S.horse;
           if(!S.discovered.includes('Whiterun')) S.discovered.push('Whiterun'); G.shopsOpen=()=>true; }""")
         for t in ["map", "town"]:
@@ -32,6 +33,8 @@ async def main():
         await pg.fill("#hname", "Sirocco"); await pg.click("[data-act=hbuy]"); await pg.wait_for_timeout(400)
         h = await pg.evaluate("window.__dbg.save().horse")
         ok(h and h["breed"] == "courser" and h["stats"]["speed"] > 1.9, f"bought a courser: {h and h['stats']}")
+        await pg.wait_for_timeout(1200); await pg.evaluate("document.querySelector('#modal.rw-scene .rw-go')?.click()"); await pg.wait_for_timeout(400)   # the "Your first horse" moment (rewards.js)
+        await pg.evaluate("document.querySelectorAll('#modal').forEach(m=>m.remove())")
         await pg.click("[data-act=hbags]"); await pg.wait_for_timeout(300)
         await pg.click("[data-act=hshoes][data-id=steel]"); await pg.wait_for_timeout(300)
         h = await pg.evaluate("window.__dbg.save().horse")

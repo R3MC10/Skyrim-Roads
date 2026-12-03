@@ -3,7 +3,7 @@ from playwright.async_api import async_playwright
 _SHOTS = (__import__("os").environ.get("SHOTS") or __import__("os").path.join(__import__("tempfile").gettempdir(), "rotn_shots")).replace("\\", "/").rstrip("/") + "/"   # screenshots: $SHOTS or the temp folder
 __import__("os").makedirs(_SHOTS, exist_ok=True)
 PORT = sys.argv[1] if len(sys.argv) > 1 else "8774"
-OUT = _SHOTS + "vplace/"
+OUT = _SHOTS + "vplace/"; __import__("os").makedirs(OUT, exist_ok=True)
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path=(__import__("os").environ.get("CHROME") or ("/usr/bin/google-chrome" if __import__("os").path.exists("/usr/bin/google-chrome") else None)), args=["--no-sandbox"])
@@ -12,6 +12,7 @@ async def main():
         pg = await ctx.new_page(); pg.on("pageerror", lambda e: errs.append(str(e)))
         await pg.goto(f"http://localhost:{PORT}/index.html?net=bc&notut&p=pa"); await pg.wait_for_timeout(1500)
         await pg.click(".press"); await pg.click(".mi[data-t=new]"); await pg.fill("#nm", "Painter"); await pg.click("#begin"); await pg.wait_for_timeout(1200)
+        await pg.evaluate("()=>{ const S=window.__dbg.save(); if (typeof UNLOCKS!=='undefined') { S.unlocks=S.unlocks||{}; for (const f of UNLOCKS.TABLE) S.unlocks[f.id]=1; } }")   # a level-1 hero: open every Area service (unlocks.js) so the forge shows
         async def clear(): await pg.evaluate("document.querySelectorAll('#modal').forEach(m=>m.remove())")
         # every drawer runs for every place, section and room, day/night/weather
         res = await pg.evaluate("""()=>{ const bad=[]; let n=0, maxLen=0;

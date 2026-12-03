@@ -7,6 +7,10 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b463-screenfix": ["Drobne poprawki ekranów",
+      "W długich oknach przycisk Zamknij, który zostaje na dole, jest teraz pełny, więc lista przewijana pod nim już przez niego nie prześwituje.",
+      "Naprawione: Wieści ze świata mogły pokazywać „Usłyszane plotki: [object Object]”, a usłyszana plotka mogła sprawić, że duże chwile nagród (pierwszy koń, nowy towarzysz) pokazywały się jeszcze raz. Plotki i nagrody mają teraz w zapisie gry osobne notatki.",
+      "Naprawione: w pierwszych walkach podpowiedź „Dotknij Atak” mogła leżeć na kółku wyczucia czasu i przechwytywać dotknięcie. Teraz podpowiedzi znikają, kiedy kółko jest na ekranie."],
     "b462-pacing": ["Nowe rzeczy przychodzą w miarę gry",
       "Nowa postać nie dostaje już wszystkiego naraz. Zaczynasz z ciepłem i jedzeniem, pierwszymi zaklęciami i zwykłymi drzewkami atutów, a reszta otwiera się po drodze.",
       "Picie dochodzi do wskaźników mniej więcej na 3. poziomie, a sen na 4. Obozowanie pojawia się, gdy pierwszy raz zatrzymasz się na dziczy.",

@@ -10,6 +10,11 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
+    { id: "b463-screenfix", build: 463, date: "3 Dec 2026", title: "Small screen fixes", items: [
+      "In long windows the Close button that stays at the bottom is now solid, so the list scrolling under it no longer shows through it.",
+      "Fixed: World news could say \"Rumours heard: [object Object]\", and hearing a rumour could make big reward moments (your first horse, a new follower) play again. Rumours and rewards now keep their own notes in your save.",
+      "Fixed: in your first fights the \"Tap Attack\" tip could sit on top of the timing ring and catch your tap. Tips now step aside while the ring is up.",
+    ] },
     { id: "b462-pacing", build: 462, date: "4 Dec 2026", title: "New things arrive as you play", items: [
       "A new hero no longer gets every system at once. You start with warmth and food, your first spells and the plain perk trees, and the rest opens as you go.",
       "Drink joins your meters around level 3 and Rest around level 4. Camping shows the first time you stop out in the wilds.",

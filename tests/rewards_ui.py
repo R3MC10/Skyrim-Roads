@@ -98,12 +98,14 @@ async def run(p, name, vp, mobile):
     await pg.evaluate("()=>{ const S=__dbg.save(); S.horse={ name:'Frost', id:'frost' }; }")
     await pg.wait_for_timeout(2500)
     ok(not await pg.evaluate("!!document.querySelector('#modal.rw-scene')"), f"{name}: your first horse waits while you fight")
-    ok(await pg.evaluate("REWARDS.queued>0 && __dbg.save().rw.seen['h:1']!==1"), f"{name}: it is queued")
+    ok(await pg.evaluate("REWARDS.queued>0 && __dbg.save().rwd.seen['h:1']!==1"), f"{name}: it is queued")
     await pg.screenshot(path=f"{OUT}{PRE}{name}_3_heldinfight.png")
     await pg.evaluate("TB.close(); document.querySelectorAll('#tbf').forEach(e=>e.remove()); document.querySelectorAll('#modal:not(.rw-scene)').forEach(m=>m.remove()); __dbg.save().trip=null; window.__ui.refresh()")
-    for _ in range(20):
-        if await pg.evaluate("!!document.querySelector('#modal.rw-scene')"): break
-        await pg.evaluate("document.querySelectorAll('#modal:not(.rw-scene)').forEach(m=>m.remove())"); await pg.wait_for_timeout(400)
+    for _ in range(40):   # the jump to level 20 for the fight queued its own "Level 20: … unlocked" scenes first: tap through them
+        t = await pg.evaluate("document.querySelector('#modal.rw-scene')?.innerText||''")
+        if "Frost" in t: break
+        if t: await pg.evaluate("document.querySelector('#modal.rw-scene [data-rw=close], #modal.rw-scene .rw-go')?.click()")
+        await pg.evaluate("document.querySelectorAll('#modal:not(.rw-scene)').forEach(m=>m.remove()); document.querySelectorAll('#lvln .lvn').forEach(e=>e.remove())"); await pg.wait_for_timeout(400)
     t = await pg.evaluate("document.querySelector('#modal.rw-scene')?.innerText||''")
     ok("Frost" in t and "first horse" in t.lower(), f"{name}: after the fight the scene plays: {t[:60]!r}")
     ok(await pg.evaluate("document.querySelectorAll('#modal').length") == 1, f"{name}: one window at a time")
