@@ -7,6 +7,9 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b445-mapsharp": ["Ostrzejsza mapa po przybliżeniu",
+      "Ostrzejsza mapa po przybliżeniu: z bliska na malowaną mapę nakładane są drobne, ręcznie kreślone szczegóły w pełnej ostrości ekranu (zbocza, trawa, trzciny, kamienie, brzegi i wybrzeża), więc nie wygląda już na rozmazaną.",
+      "Aplikacja na telefon zachowuje obraz mapy w pełnym rozmiarze."],
     "b442-fightui": ["Poprawki ekranu walki",
       "W drużynie wynik skupianego czaru lub trafienia krytycznego kolegi pokazuje się teraz tak samo na każdym telefonie (na innych telefonach mógł wyglądać na porażkę).",
       "Małe telefony: karta wroga nie leży już na pustym pasku dziennika walki.",

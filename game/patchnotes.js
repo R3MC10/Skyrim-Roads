@@ -10,6 +10,10 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
+    { id: "b445-mapsharp", build: 445, date: "4 Dec 2026", title: "Sharper map when zoomed in", items: [
+      "Sharper map when zoomed in: close up, fine hand-inked detail is drawn over the painted map at your screen's full sharpness (slopes, grass, reeds, stones, shores and coasts), so it no longer looks smeared.",
+      "The phone app keeps the map painting at full size.",
+    ] },
     { id: "b442-fightui", build: 442, date: "4 Dec 2026", title: "Fight screen fixes", items: [
       "In a party, a teammate's channelled spell or crit now shows the same result on every phone (it could show as a fail on the other phones).",
       "Small phones: the foe's card no longer sits on top of an empty strip of the fight log.",

@@ -10,6 +10,12 @@
    Closer than the top level's own pixels, a fine hand-painted grain (paper tooth and short brush strokes, made
    here, crisp at the screen's own resolution and fixed to the map) is laid over the painting so it never smears.
    Only asked for while the painting itself is in (so never in node tests or ?noassets runs). */
+/* [mapsharp] the world painting is only 2000×1400 underneath: the pyramid's 8000 px are a careful upscale of it, so very
+   close up it is soft whatever we do in code (inkmap.js lays crisp ink detail on top). A real 8000×5600 painting would
+   make every zoom sharp: asked for here, cut into the same tiles by scripts/map_tiles.py <that file>. */
+if (typeof ARTTODO !== "undefined") ARTTODO.add("map-world-hd", { size: "8000×5600 (exactly 4× map-world, 10:7, tiled)", file: "map-world-hd.webp",
+  what: "map-world HD painting (8000x5600, tiled): the same world map as map-world.webp, repainted at four times the size with real brushwork at close range (trees, rocks, ridges, shores, snow), same layout, same colours. Run scripts/map_tiles.py map-world-hd.webp to cut it into the mapt-* tiles (the big file itself does not ship)",
+  where: "maptiles.js (the world map, zoomed in) " });
 const MAPTILES = (() => {
   const W = 1000, H = 700, TILE = 512, LEVELS = [null, [4000, 2800], [8000, 5600]], TOP = 2;
   const MAX_TILES = 64, MAX_LOADING = 6;
