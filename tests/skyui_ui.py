@@ -23,8 +23,7 @@ async def main():
           const t=G.now(); let k=t; while(!G.shopsOpen(k)) k+=600; window.__shopT=k; }""")
         await pg.wait_for_timeout(500); await clear()
         async def tab(t, name, full=True):
-            await clear(); await (pg.click("[data-tab=hero]") if t == "follower" else pg.click(f"[data-tab={t}]")); await pg.wait_for_timeout(300)
-            if t == "follower": await pg.click("[data-act=tabgo][data-id=follower]")   # Character -> Follower (the Tactics page is gone)
+            await clear(); await pg.evaluate("(t)=>window.__ui.go(t)", "map" if t == "world" else t); await pg.wait_for_timeout(300)   # World → Travel; the Follower page opens straight (its Character link needs a follower)
             await pg.wait_for_timeout(600); await clear()
             await pg.screenshot(path=OUT + f"{TAG}_{name}.png", full_page=full)
             el = await pg.query_selector("#side")
