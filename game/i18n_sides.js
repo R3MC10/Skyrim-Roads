@@ -73,7 +73,7 @@
     "Elenwen smiles without warmth.": "Elenwen uśmiecha się bez ciepła.",
     "\"Humans fight over a frozen rock while the world turns.": "„Ludzie biją się o zamarznięty kamień, a świat toczy się dalej.",
     "The Dominion thinks in centuries.": "Dominium myśli stuleciami.",
-    "Serve us, and you'll learn magic the College only dreams of, and stand with the winners when these little wars are over.\"": "Służ nam, a poznasz magię, o której Kolegium tylko śni, i staniesz po stronie zwycięzców, gdy te wojenki się skończą.”",
+    "Serve us, and you'll learn magic the College only dreams of, and stand with the winners when these little wars are over.\"": "Służ nam, a poznasz magię, o której Akademia tylko śni, i staniesz po stronie zwycięzców, gdy te wojenki się skończą.”",
     "A courier finds you on the road with three sealed letters: one stamped with Ulfric's bear, one with the Legion's dragon, one with the Thalmor's gold eagle.": "Kurier znajduje cię na drodze z trzema zapieczętowanymi listami: jeden z niedźwiedziem Ulfrika, drugi ze smokiem Legionu, trzeci ze złotym orłem Thalmoru.",
     "Each side wants you.": "Każda strona cię chce.",
     "Visit their recruiters, hear them out, and pick one.": "Odwiedź ich werbowników, wysłuchaj ich i wybierz jedną.",

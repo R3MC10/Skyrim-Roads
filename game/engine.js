@@ -1197,6 +1197,7 @@ const G = (() => {
     if (typeof TREASURE !== "undefined") got.push(...TREASURE.loot(s, e));   // treasure maps, old journals, torn map pieces (treasure.js)
     if (typeof GATHER !== "undefined") got.push(...GATHER.creatureParts(s, e));   // [Skyrim] claws, teeth, eggs, jelly (gather.js)
     if (typeof GATES !== "undefined") got.push(...GATES.loot(s, e));   // realm shards from demon-touched foes (nc_gates.js, hidden)
+    if (typeof GEARMOD !== "undefined") got.push(...GEARMOD.loot(s, e));   // gear of the north: family pieces and named uniques (gearmod.js)
     if (e.nc && typeof NCHOLLOW !== "undefined") got.push(...NCHOLLOW.loot(s, e, give));   // [nc-foes] Hollow ash (and a soul gem from a Hollow boss)
     return got;
   }

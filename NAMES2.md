@@ -2,7 +2,7 @@
 
 Remigiusz, 2 Dec 2026: same map, same places and creatures, only new **original** names. They show only with the new campaign on (CAMPAIGN2), from `game/worldnames.js`; ids, saves and quest keys keep the old names.
 
-Generated from `game/worldnames_data.js` by `node tests/make_names2.js` — edit the data file, not this one. 747 names.
+Generated from `game/worldnames_data.js` by `node tests/make_names2.js` — edit the data file, not this one. 804 names.
 Polish column: the nominative; the data file has every case.
 
 ## The land and the lands around it (17)
@@ -75,7 +75,7 @@ Polish column: the nominative; the data file has every case.
 | Mor Khazgur | Khazhar Tor | Khazhar Tor | a stronghold of the Gruls |
 | Largashbur | Ulgrash | Ulgrash | a stronghold of the Gruls |
 
-## Races (29)
+## Races (30)
 
 | Old (Skyrim) | Ours (EN) | Ours (PL) | Note |
 |---|---|---|---|
@@ -108,8 +108,9 @@ Polish column: the nominative; the data file has every case.
 | (Polish only) | Marshling woman | Bagnianka | (Polish: a Marshling woman) |
 | (Polish only) | Varnish (adj.) | varnijski | (Polish adjective of the Varn) |
 | (Polish only) | Gilded Eye agent | agent Złotego Oka | (Polish: a Gilded Eye agent) |
+| (Polish only) | Aureans (Polish) | Aureańscy | (Polish: the people of the heartland, capitalised) |
 
-## Gods and princes (30)
+## Gods and princes (31)
 
 | Old (Skyrim) | Ours (EN) | Ours (PL) | Note |
 |---|---|---|---|
@@ -143,8 +144,9 @@ Polish column: the nominative; the data file has every case.
 | Daedric Prince/Daedric Princes | Abyssal Prince/Abyssal Princes | Książę Bezdni | the old princes of the Abyss (background) |
 | Daedric | Abyssal | bezdenny | of the Abyss (gear, shrines, artifacts) |
 | Daedra | Abyssals | Bezdeńcy | beings of the Abyss |
+| daedra | abyssals | bezdeniec | the same, in lower case ("kill three daedra"); Polish "daedry" is read as the plural |
 
-## Factions and orders (22)
+## Factions and orders (24)
 
 | Old (Skyrim) | Ours (EN) | Ours (PL) | Note |
 |---|---|---|---|
@@ -165,8 +167,10 @@ Polish column: the nominative; the data file has every case.
 | Ysgramor | Ingvarr | Ingvarr | the first conqueror from across the sea |
 | Black-Briar | Thornmoor | Thornmoor | the honey-and-poison family of Brackwater |
 | Battle-Born | Steelborn | Steelborn | an old Kornhald clan |
-| Gray-Mane | Ashmane | Ashmane | an old Kornhald clan |
+| Gray-Mane | Ashmane | Popielna Grzywa | an old Kornhald clan |
 | Snow-Shod | Frostfoot | Frostfoot | a Brackwater family |
+| (Polish only) | Argent Brand (Polish) | Srebrne Piętno | (Polish: the werewolf hunters, as some text had them) |
+| (Polish only) | Oathless (Polish) | Bezprzysiężni | (Polish: the other old spelling) |
 | (Polish only) | Frostmantle (adj.) | szronopłaszczny | Polish adjective forms of the Frostmantles |
 | (Polish only) | Oathless (adj.) | bezprzysiężny | Polish adjective forms of the Oathless |
 | (Polish only) | Stillbeard | Milczący Starzec | one of the Stillbeards |
@@ -193,10 +197,11 @@ Polish column: the nominative; the data file has every case.
 | Slaughterfish | Fangfish | kłoryba | biting fish in cold water |
 | Ash Hopper/Ash Hoppers | Ash Leaper/Ash Leapers | popielny susak | jumping insects of the ash island |
 
-## Words, things and artifacts (31)
+## Words, things and artifacts (32)
 
 | Old (Skyrim) | Ours (EN) | Ours (PL) | Note |
 |---|---|---|---|
+| (Polish only) | Wyrmforge (Polish) | Smocza Kuźnia | (Polish: the ancient forge in Kornhald) |
 | Stalhrim | Frostsilver | mroźsrebro | ice that never melts, worked like metal |
 | Stalhrimowy | Mroźsrebrny | mroźsrebrny | (Polish adjective of Stalhrim) |
 | Septim/Septims | Crown/Crowns | korona | the heartland coin |
@@ -526,7 +531,7 @@ Polish column: the nominative; the data file has every case.
 | Retching Netch | Sour Skyjelly | Sour Skyjelly | Askholm's inn |
 | Retching Skyjelly | Sour Skyjelly | Sour Skyjelly | Askholm's inn |
 
-## People (251)
+## People (303)
 
 | Old (Skyrim) | Ours (EN) | Ours (PL) | Note |
 |---|---|---|---|
@@ -569,7 +574,7 @@ Polish column: the nominative; the data file has every case.
 | Siddgeir | Ketil | Ketil | jarl of Gravenholt |
 | Dengeir | Alrik | Alrik | old jarl of Gravenholt |
 | Maven | Ottilie | Ottilie | head of the Thornmoor family |
-| Hemming | Hjalti | Hjalti | Ottilie's son |
+| Hemming | Hjorvard | Hjorvard | Ottilie's son |
 | Ondolemar | Aerindel | Aerindel | a Gilded Eye justiciar in Dvergholm |
 | Elenwen | Silvaine | Silvaine | the Gilded Eye ambassador |
 | Faendal | Faelorn | Faelorn | a Sylvar archer in Alderbrook |
@@ -618,7 +623,7 @@ Polish column: the nominative; the data file has every case.
 | Tiber Septim | Tiber Aurelan | Tiber Aurelan | the hero who became a god |
 | Kyne | Vindra | Vindra | the old northern name of the sky goddess |
 | Shalidor | Halvidor | Halvidor | an old arch-mage |
-| Skyforge | Wyrmforge | Wyrmforge | the ancient forge in Kornhald |
+| Skyforge | Wyrmforge | Smocza Kuźnia | the ancient forge in Kornhald |
 | Alvor | Bjarke | Bjarke | a townsman |
 | Sven | Arvid | Arvid | a townsman |
 | Delvin | Dellan | Dellan | a townsman |
@@ -683,7 +688,7 @@ Polish column: the nominative; the data file has every case.
 | Keerava | Keeriva | Keeriva | a townswoman |
 | Tonilia | Tonia | Tonia | a townswoman |
 | Anuriel | Aneriel | Aneriel | a townswoman |
-| Lisbet | Lisette | Lisette | a townswoman |
+| Lisbet | Liesl | Liesl | a townswoman |
 | Bothela | Bothild | Bothild | a townswoman |
 | Frida | Fridrun | Fridrun | a townswoman |
 | Madena | Madlen | Madlen | a townswoman |
@@ -701,7 +706,7 @@ Polish column: the nominative; the data file has every case.
 | Sybille Stentor | Sabine Stellor | Sabine Stellor | a person of the north |
 | Corpulus Vinius | Corvinus Vell | Corvinus Vell | a person of the north |
 | Angeline Morrard | Angelique Morel | Angelique Morel | a person of the north |
-| Falk Firebeard | Falke Emberbeard | Falke Emberbeard | a person of the north |
+| Falk Firebeard | Falke Emberbeard | Falke Żarobrody | a person of the north |
 | Revyn Sadri | Revan Sadrel | Revan Sadrel | a person of the north |
 | Wuunferth the Unliving | Wynfrith the Unliving | Wynfrith the Unliving | a person of the north |
 | Milore Ienth | Milaye Ienne | Milaye Ienne | a person of the north |
@@ -719,18 +724,18 @@ Polish column: the nominative; the data file has every case.
 | Elda | Eydra | Eydra | an innkeeper of Stormkrone |
 | Early-Dawn | First-Light | First-Light | (Elda's family name) |
 | Galmar | Gudmar | Gudmar | the rebels' war chief |
-| Stone-Fist | Rock-Hand | Rock-Hand | (Galmar's family name) |
+| Stone-Fist | Rock-Hand | Skalna Dłoń | (Galmar's family name) |
 | Rikke | Rannveig | Rannveig | a legate of the Accord |
 | Karliah | Kaelira | Kaelira | a thief in hiding |
 | Gallus | Galvus | Galvus | a dead guild master |
 | Jurgen Windcaller | Jostein Galecaller | Jostein Galecaller | the old master of the Stillbeards |
 | Jurgen | Jostein | Jostein | (the same man) |
 | Sinding | Sigvard | Sigvard | a cursed killer |
-| Silver-Blood | Copper-Vein | Copper-Vein | a Dvergholm family |
+| Silver-Blood | Copper-Vein | Miedziany | a Dvergholm family |
 | Shatter-Shield | Rimebrand | Rimebrand | a Stormkrone family |
-| Whitemane | Frostmane | Frostmane | (Asmund's family name) |
+| Whitemane | Frostmane | Szronogrzywy | (Asmund's family name) |
 | Brunwulf | Bergulf | Bergulf | a captain of Stormkrone |
-| Free-Winter | Long-Winter | Long-Winter | (Brunwulf's family name) |
+| Free-Winter | Long-Winter | Długozimy | (Brunwulf's family name) |
 | Brina Merilis | Brenna Meriel | Brenna Meriel | a captain of the Accord |
 | Yamarz | Yazgul | Yazgul | a Grul chief |
 | Urzoga | Urgasha | Urgasha | a Grul woman |
@@ -743,7 +748,7 @@ Polish column: the nominative; the data file has every case.
 | Vekel | Veikko | Veikko | a barkeep |
 | Babette | Bettine | Bettine | a very old child |
 | Oengul | Ogvald | Ogvald | a smith of Stormkrone |
-| War-Anvil | Iron-Anvil | Iron-Anvil | (Oengul's family name) |
+| War-Anvil | Iron-Anvil | Żelazne Kowadło | (Oengul's family name) |
 | Enthir | Enthal | Enthal | a sly mage |
 | Gjalund | Gjermund | Gjermund | a ship's captain |
 | Salt-Sage | Brine-Wise | Brine-Wise | (Gjalund's family name) |
@@ -781,6 +786,58 @@ Polish column: the nominative; the data file has every case.
 | Bryling | Brynhild | Brynhild | a jarl |
 | Mathies | Matthew | Matthew | a grieving father |
 | Sadri | Sadrel | Sadrel | a trader of Askholm |
+| Aela the Huntress | Ylva Redbrow | Ylva Rudobrewa | the huntress of Ulfhall |
+| Uthgerd the Unbroken | Unnbjorg the Ram | Unnbjorg Taran | a brawler of Kornhald |
+| Mjoll the Lioness | Ragna Brightshield | Ragna Jasna Tarcza | an adventurer of Brackwater |
+| Elisif the Fair | Svanhild the Gentle | Svanhild Łagodna | jarl of Arnhavn |
+| Balgruuf the Greater | Hallvard the Broad | Hallvard Szeroki | jarl of Kornhald |
+| Vipir the Fleet | Vigge the Nimble | Vigge Zwinny | a thief |
+| Vekel the Man | Veikko the Mountain | Veikko Góra | a barkeep |
+| Sorli the Builder | Solveig the Mason | Solveig Murarka | a jarl for the Accord |
+| Ravencrone | Crowmother | Wronia Matka | (Gudrid's family name) |
+| Honey-Hand | Waxhand | Woskodłoń | (Bodvar's family name) |
+| Gormlaith Golden-Hilt | Gunnhild Goldguard | Gunnhild Złota Straż | a hero in the hall of the dead |
+| Gormlaith | Gunnhild | Gunnhild | (the same hero) |
+| Felldir the Old | Fridleif the Old | Fridleif Stary | a hero in the hall of the dead |
+| Felldir | Fridleif | Fridleif | (the same hero) |
+| Hakon One-Eye | Haldor One-Eye | Haldor Jednooki | a hero in the hall of the dead |
+| Kesh the Clean | Mirrka the Clean | Mirrka Czysta | a priestess at a mountain tarn |
+| Kesh | Mirrka | Mirrka | (the same priestess) |
+| Dravynea | Dreveni | Dreveni | a stoneweaver of Kynesgrove |
+| Scouts-Many-Marshes | Wades-Deep-Reeds | Wades-Deep-Reeds | a Marshling at the docks |
+| Wuunferth | Wynfrith | Wynfrith | the court mage of Stormkrone |
+| Lisette | Lisanne | Lisanne | a bard |
+| Nilsine | Nilsa | Nilsa | a bard |
+| Leigelf | Leifgar | Leifgar | a fisherman |
+| Olfina | Ylfa | Ylfa | a woman of Kornhald |
+| Alfhild | Alfrun | Alfrun | a bride of the Steelborns |
+| Vittoria | Verena | Verena | a cousin of the jarl of Arnhavn |
+| Camilla | Cornelia | Cornelia | a shopkeeper's sister |
+| Brenuin | Brannoc | Brannoc | a beggar's name |
+| Jouane | Josselin | Josselin | a villager |
+| Reldith | Rendra | Rendra | a villager |
+| Lemkil | Lennart | Lennart | a farmer |
+| Ennis | Envar | Envar | a farmer |
+| Silda | Sunnva | Sunnva | a beggar |
+| Karita | Kaisa | Kaisa | a bard |
+| Talsgar | Haldgar | Haldgar | a wandering bard |
+| Giraud | Gauvain | Gauvain | a bard teacher |
+| Lurbuk | Grubak | Grubak | a bad bard |
+| Lleril | Llevar | Llevar | a councillor of Askholm |
+| Morvayn | Morvel | Morvel | (Llevar's family name) |
+| Hjalti | Hjalmar | Hjalmar | a name from an old tale |
+| (Polish only) | Copper-Vein (Polish) | Miedziany | (Polish: the old Dvergholm family, as the Polish text had it) |
+| (Polish only) | Ashmane (Polish) | Popielna Grzywa | (Polish: the old Kornhald clan) |
+| (Polish only) | Ashmane (Polish adj.) | Popielogrzywy | (Polish: one of the Ashmanes) |
+| (Polish only) | Frostmane (Polish) | Szronogrzywy | (Polish: Asmund's family name) |
+| (Polish only) | Rock-Hand (Polish) | Skalna Dłoń | (Polish: Gudmar's family name) |
+| (Polish only) | Iron-Anvil (Polish) | Żelazne Kowadło | (Polish: Ogvald's family name) |
+| (Polish only) | Steelborn (Polish) | Stalorodny | (Polish: the old Kornhald clan) |
+| (Polish only) | Steelborn (Polish, a woman) | Stalorodna | (Polish: a woman of the Steelborns) |
+| (Polish only) | Thornmoor (Polish) | Thornmoor | (Polish: Ottilie's family name) |
+| (Polish only) | Thornmoor mead (Polish) | Thornmoor | (Polish: the family's mead) |
+| (Polish only) | Long-Winter (Polish) | Długozimy | (Polish: Bergulf's family name) |
+| (Polish only) | Emberbeard (Polish) | Falke Żarobrody | (Polish: the steward of Arnhavn) |
 
 ## Calendar (20)
 

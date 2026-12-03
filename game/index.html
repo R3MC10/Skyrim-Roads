@@ -6477,10 +6477,36 @@ body:has(.ncside) #side::after{content:"";display:block;height:calc(130px + env(
 .sr-row{flex-wrap:wrap!important;overflow:visible!important;row-gap:6px}.sr-row .sb-tier{flex:0 0 auto!important;min-width:0!important;padding:7px 10px}.sm-combos{color:var(--gold,#d8b45a);margin-top:4px}
 /* [plfinal] Polish title: room above the gold letters so the accent of Ó is not cut off */
 .tlogo.tl-pl .tl-g{padding-top:.22em;margin-top:-.22em}
+/* gear mod: the Hall of Finds (museum.js) — one column, fits a 360px phone */
+.mus-art{height:96px;margin:0 0 8px;border-radius:2px;background:#1b1712 center/cover no-repeat;border:1px solid rgba(228,220,200,.18)}
+.mus-art-ph{display:flex;align-items:flex-end;justify-content:space-around;padding:10px 14px;background:linear-gradient(#2a2118,#120e0a)}
+.mus-art-ph i{display:block;width:22%;height:62%;border:1px solid rgba(240,208,138,.5);background:linear-gradient(rgba(240,208,138,.22),rgba(240,208,138,.04));box-shadow:0 0 14px rgba(240,190,90,.25)}
+.mus-total{margin:4px 0 8px}.mus-total small{display:flex;justify-content:space-between}
+.mus-wings{display:grid!important;grid-template-columns:1fr 1fr;gap:4px 8px;margin:0 0 6px;overflow:visible!important}.mus-wings .chip{min-width:0;white-space:normal;text-align:left;line-height:1.2}.mus-wings .chip{font-size:13px;padding:5px 9px;min-height:34px}.mus-wings .chip b{margin-left:4px;opacity:.8}
+.mus-wings .chip.mus-full{border-color:rgba(214,178,94,.7)}
+.mus-h{margin:8px 0 2px;display:flex;justify-content:space-between;align-items:baseline}
+.mus-list .item{min-height:48px}.mus-list .item .t{min-width:0;overflow-wrap:anywhere}
+.mus-row.mus-on{border-left-color:var(--gold,#d6b25e)}
+.mus-q{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;flex:0 0 34px;border:1px dashed rgba(228,220,200,.3);color:var(--mute);font-size:18px}
+.mus-who{display:block;color:#9fd0f0!important;font-size:12px!important}
+.mus-done{color:var(--gold,#d6b25e)}
 /* [qa-text] narrow phones: Area tiles in two columns cut longer Polish lines ("Na sprzedaż · 12000 złota", "Posiłki ze wzmocnieniem"): wrap to two lines instead */
 @media (max-width:400px){.au-tiles.au-two .au-tile b,.au-tiles.au-two .au-tile small{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}}
 /* [qa2] a short phone (360x640): while the opening's goal card shows, the map gives up some height so the card's button is on screen without scrolling */
 @media (max-width:700px) and (max-height:760px){body:has(#f30goal) .layout .mapwrap{height:max(190px,36vh)}body:has(#f30goal) .f30card{margin:6px 0 8px}}
+/* [qatext2] phones (360 px): no text cut with "…" and no tab strip running off the edge. Lines wrap instead (same font size),
+   tab strips break onto a second row. Fight-screen strips (#tbf) keep their single row: the fight layout counts on it. */
+@media (max-width:600px){
+  .gev-t b,.gev-t .sub,.wev-t b,.wev-t .sub,.gevs-txt,#tkadd .tka-t b,#tkadd .tka-t span,.au-in .npct q,.cr-strip span{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+  .cr-strip span{flex-wrap:wrap}
+  #gev .gevs-pill{border-radius:16px;height:auto}
+  .cgtabs,.mn-sub,.au-sibs,.mp-f,.chips.hstabs,.fol2tabs,.jnav,.rct-tabs,.chips.quick{flex-wrap:wrap;overflow-x:visible;-webkit-mask-image:none;mask-image:none}
+  .cgtabs>*,.mn-sub>*,.au-sibs>*,.mp-f>*,.chips.hstabs>*,.fol2tabs>*,.jnav>*,.rct-tabs>*,.chips.quick>*{flex:0 1 auto}
+  .sky-in>.sky-cats{flex-wrap:wrap;overflow-x:visible}
+  .setrow .seg{flex-wrap:wrap}.setrow .seg button{flex:1 1 auto}
+  #hudlane{max-width:calc(100vw - 16px)}
+  #hudlane #hudlog .toast{box-sizing:border-box;min-width:0}
+}
 </style>
 <script src="gameicons.js"></script>
 <script src="vrand.js"></script>
@@ -6898,6 +6924,7 @@ body:has(.ncside) #side::after{content:"";display:block;height:calc(130px + env(
 <script src="i18n_paintedmap.js"></script>
 <script src="i18n_horsedown.js"></script>
 <script src="i18n_enchants2.js"></script>
+<script src="i18n_gearmod.js"></script>
 <script src="i18n_invites.js"></script>
 <script src="i18n_tabkeys.js"></script>
 <script src="i18n_perkkeys.js"></script>
@@ -7157,6 +7184,10 @@ body:has(.ncside) #side::after{content:"";display:block;height:calc(130px + env(
 <script src="nc_side_b3_roaming.js"></script>
 <script src="nc_side_solstheim.js"></script>
 <script src="nc_gear.js"></script>
+<script src="gearmod_data.js"></script>
+<script src="gearmod_ench.js"></script>
+<script src="gearmod.js"></script>
+<script src="museum.js"></script>
 <script src="nc_endgame_data.js"></script>
 <script src="nc_endgame.js"></script>
 <script src="sfxhooks.js"></script>

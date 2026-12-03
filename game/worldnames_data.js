@@ -139,7 +139,8 @@ var WORLDNAMES_DATA = (() => {
     ["Vaermina", "Somnara", F("Vaermina"), F("Somnara"), "princess of nightmares (background)"],
     ["Daedric Prince/Daedric Princes", "Abyssal Prince/Abyssal Princes", "Książę Daedra|Księcia Daedra|Księciu Daedra|Księcia Daedra|Księciem Daedra|Księciu Daedra|Książęta Daedra|Książąt Daedra|Książętom Daedra|Książąt Daedra|Książętami Daedra|Książętach Daedra", "Książę Bezdni|Księcia Bezdni|Księciu Bezdni|Księcia Bezdni|Księciem Bezdni|Księciu Bezdni|Książęta Bezdni|Książąt Bezdni|Książętom Bezdni|Książąt Bezdni|Książętami Bezdni|Książętach Bezdni", "the old princes of the Abyss (background)"],
     ["Daedric", "Abyssal", A("daedryczn"), A("bezdenn"), "of the Abyss (gear, shrines, artifacts)"],
-    ["Daedra", "Abyssals", "Daedra|Daedr|Daedrom|Daedra|Daedrami|Daedrach,daedrów", "Bezdeńcy|Bezdeńców|Bezdeńcom|Bezdeńców|Bezdeńcami|Bezdeńcach", "beings of the Abyss", "cs"],
+    ["Daedra", "Abyssals", "Daedra,Daedry|Daedr|Daedrom|Daedra|Daedrami|Daedrach,daedrów", "Bezdeńcy|Bezdeńców|Bezdeńcom|Bezdeńców|Bezdeńcami|Bezdeńcach", "beings of the Abyss", "cs"],
+    ["daedra", "abyssals", "daedra||daedrze|daedrę|daedrą||daedry|daedr|daedrom||daedrami|daedrach", "bezdeniec|bezdeńca|bezdeńcowi|bezdeńca|bezdeńcem|bezdeńcu|bezdeńce|bezdeńców|bezdeńcom|bezdeńce|bezdeńcami|bezdeńcach", "the same, in lower case (\"kill three daedra\"); Polish \"daedry\" is read as the plural", "cs"],
   ]);
   // ------------------------------------------------------------------ factions and orders that came from Skyrim (the new campaign's own orders keep their names)
   add("faction", [
@@ -160,7 +161,7 @@ var WORLDNAMES_DATA = (() => {
     ["Ysgramor", "Ingvarr", M("Ysgramor", "Ysgramorze"), M("Ingvarr", "Ingvarrze"), "the first conqueror from across the sea"],
         ["Black-Briar", "Thornmoor", "Black-Briar|Black-Briara|Black-Briarowi|Black-Briara|Black-Briarem|Black-Briarze|Black-Briarowie|Black-Briarów|Black-Briarom|Black-Briarów|Black-Briarami|Black-Briarach", "Thornmoor|Thornmoora|Thornmoorowi|Thornmoora|Thornmoorem|Thornmoorze|Thornmoorowie|Thornmoorów|Thornmoorom|Thornmoorów|Thornmoorami|Thornmoorach", "the honey-and-poison family of Brackwater"],
         ["Battle-Born", "Steelborn", "Battle-Born|Battle-Borna|Battle-Bornowi|Battle-Borna|Battle-Bornem|Battle-Bornie|Battle-Bornowie|Battle-Bornów|Battle-Bornom|Battle-Bornów|Battle-Bornami|Battle-Bornach", "Steelborn|Steelborna|Steelbornowi|Steelborna|Steelbornem|Steelbornie|Steelbornowie|Steelbornów|Steelbornom|Steelbornów|Steelbornami|Steelbornach", "an old Kornhald clan"],
-        ["Gray-Mane", "Ashmane", "", "", "an old Kornhald clan"],
+        ["Gray-Mane", "Ashmane", "Gray-Mane|Gray-Mane|Gray-Mane|Gray-Mane|Gray-Mane|Gray-Mane", "Popielna Grzywa|Popielnej Grzywy|Popielnej Grzywie|Popielną Grzywę|Popielną Grzywą|Popielnej Grzywie", "an old Kornhald clan"],
         ["Snow-Shod", "Frostfoot", "", "", "a Brackwater family"],
   ]);
   // bare hold names left in English inside Polish text ("Wyzwolenie Rift"): Polish only, so English "rift"/"reach" stay words
@@ -183,6 +184,16 @@ var WORLDNAMES_DATA = (() => {
     ["#pl:argonianka", "Marshling woman", "Argonianka|Argonianki|Argoniance|Argoniankę|Argonianką|Argoniance|Argonianki|Argonianek|Argoniankom|Argonianki|Argoniankami|Argoniankach", "Bagnianka|Bagnianki|Bagniance|Bagniankę|Bagnianką|Bagniance|Bagnianki|Bagnianek|Bagniankom|Bagnianki|Bagniankami|Bagniankach", "(Polish: a Marshling woman)"],
     ["#pl:nordic", "Varnish (adj.)", A("nordyck", true), A("varnijsk", true), "(Polish adjective of the Varn)"],
     ["#pl:thalmorczyk", "Gilded Eye agent", "Thalmorczyk|Thalmorczyka|Thalmorczykowi|Thalmorczyka|Thalmorczykiem|Thalmorczyku|Thalmorczycy|Thalmorczyków|Thalmorczykom|Thalmorczyków|Thalmorczykami|Thalmorczykach", "agent Złotego Oka|agenta Złotego Oka|agentowi Złotego Oka|agenta Złotego Oka|agentem Złotego Oka|agencie Złotego Oka|agenci Złotego Oka|agentów Złotego Oka|agentom Złotego Oka|agentów Złotego Oka|agentami Złotego Oka|agentach Złotego Oka", "(Polish: a Gilded Eye agent)"],
+  ]);
+  add("race", [
+    ["#pl:cesarscy", "Aureans (Polish)", "Cesarscy|Cesarskich|Cesarskim|Cesarskich|Cesarskimi|Cesarskich", "Aureańscy|Aureańskich|Aureańskim|Aureańskich|Aureańskimi|Aureańskich", "(Polish: the people of the heartland, capitalised)"],
+  ]);
+  add("faction", [
+    ["#pl:srebrna-dlon", "Argent Brand (Polish)", "Srebrna Dłoń|Srebrnej Dłoni|Srebrnej Dłoni|Srebrną Dłoń|Srebrną Dłonią|Srebrnej Dłoni", "Srebrne Piętno|Srebrnego Piętna|Srebrnemu Piętnu|Srebrne Piętno|Srebrnym Piętnem|Srebrnym Piętnie", "(Polish: the werewolf hunters, as some text had them)"],
+    ["#pl:krzywoprzysiezcy", "Oathless (Polish)", "Krzywoprzysięzcy|Krzywoprzysięzców|Krzywoprzysięzcom|Krzywoprzysięzców|Krzywoprzysięzcami|Krzywoprzysięzcach|Krzywoprzysięzca|Krzywoprzysięzcy|Krzywoprzysięzcy|Krzywoprzysięzcę|Krzywoprzysięzcą|Krzywoprzysięzcy", "Bezprzysiężni|Bezprzysiężnych|Bezprzysiężnym|Bezprzysiężnych|Bezprzysiężnymi|Bezprzysiężnych|Bezprzysiężny|Bezprzysiężnego|Bezprzysiężnemu|Bezprzysiężnego|Bezprzysiężnym|Bezprzysiężnym", "(Polish: the other old spelling)"],
+  ]);
+  add("word", [
+    ["#pl:niebianska-kuznia", "Wyrmforge (Polish)", "Niebiańska Kuźnia|Niebiańskiej Kuźni|Niebiańskiej Kuźni|Niebiańską Kuźnię|Niebiańską Kuźnią|Niebiańskiej Kuźni", "Smocza Kuźnia|Smoczej Kuźni|Smoczej Kuźni|Smoczą Kuźnię|Smoczą Kuźnią|Smoczej Kuźni", "(Polish: the ancient forge in Kornhald)"],
   ]);
   add("people", [
     ["Septimus Signus", "Sorrel Vane", I("Septimus Signus"), I("Sorrel Vane"), "a scholar who lives in the ice"],
@@ -516,7 +527,7 @@ var WORLDNAMES_DATA = (() => {
     ["Siddgeir", "Ketil", M("Siddgeir"), M("Ketil"), "jarl of Gravenholt"],
     ["Dengeir", "Alrik", M("Dengeir"), M("Alrik"), "old jarl of Gravenholt"],
     ["Maven", "Ottilie", F("Maven"), F("Ottilie"), "head of the Thornmoor family", "cs"],
-    ["Hemming", "Hjalti", M("Hemming"), M("Hjalti"), "Ottilie's son", "cs"],
+    ["Hemming", "Hjorvard", M("Hemming"), M("Hjorvard"), "Ottilie's son", "cs"],
     ["Ondolemar", "Aerindel", M("Ondolemar"), M("Aerindel"), "a Gilded Eye justiciar in Dvergholm"],
     ["Elenwen", "Silvaine", F("Elenwen"), F("Silvaine"), "the Gilded Eye ambassador"],
     ["Faendal", "Faelorn", M("Faendal"), M("Faelorn"), "a Sylvar archer in Alderbrook"],
@@ -565,7 +576,7 @@ var WORLDNAMES_DATA = (() => {
     ["Tiber Septim", "Tiber Aurelan", I("Tiber Septim"), I("Tiber Aurelan"), "the hero who became a god"],
     ["Kyne", "Vindra", I("Kyne"), I("Vindra"), "the old northern name of the sky goddess", "cs"],
     ["Shalidor", "Halvidor", I("Shalidor"), I("Halvidor"), "an old arch-mage"],
-    ["Skyforge", "Wyrmforge", I("Skyforge"), I("Wyrmforge"), "the ancient forge in Kornhald"],
+    ["Skyforge", "Wyrmforge", I("Skyforge"), I("Smocza Kuźnia"), "the ancient forge in Kornhald"],
   ]);
   // ------------------------------------------------------------------ the calendar (months and days; dates use the genitive)
   add("calendar", [
@@ -695,7 +706,7 @@ var WORLDNAMES_DATA = (() => {
     ["Keerava", "Keeriva", F("Keerava"), F("Keeriva"), "a townswoman"],
     ["Tonilia", "Tonia", F("Tonilia"), F("Tonia"), "a townswoman"],
     ["Anuriel", "Aneriel", F("Anuriel"), F("Aneriel"), "a townswoman"],
-    ["Lisbet", "Lisette", F("Lisbet"), F("Lisette"), "a townswoman"],
+    ["Lisbet", "Liesl", F("Lisbet"), F("Liesl"), "a townswoman"],
     ["Bothela", "Bothild", F("Bothela"), F("Bothild"), "a townswoman"],
     ["Frida", "Fridrun", F("Frida"), F("Fridrun"), "a townswoman"],
     ["Madena", "Madlen", F("Madena"), F("Madlen"), "a townswoman"],
@@ -713,7 +724,7 @@ var WORLDNAMES_DATA = (() => {
     ["Sybille Stentor", "Sabine Stellor", I("Sybille Stentor"), I("Sabine Stellor"), "a person of the north"],
     ["Corpulus Vinius", "Corvinus Vell", I("Corpulus Vinius"), I("Corvinus Vell"), "a person of the north"],
     ["Angeline Morrard", "Angelique Morel", I("Angeline Morrard"), I("Angelique Morel"), "a person of the north"],
-    ["Falk Firebeard", "Falke Emberbeard", I("Falk Firebeard"), I("Falke Emberbeard"), "a person of the north"],
+    ["Falk Firebeard", "Falke Emberbeard", I("Falk Firebeard"), I("Falke Żarobrody"), "a person of the north"],
     ["Revyn Sadri", "Revan Sadrel", I("Revyn Sadri"), I("Revan Sadrel"), "a person of the north"],
     ["Wuunferth the Unliving", "Wynfrith the Unliving", I("Wuunferth the Unliving"), I("Wynfrith the Unliving"), "a person of the north"],
     ["Milore Ienth", "Milaye Ienne", I("Milore Ienth"), I("Milaye Ienne"), "a person of the north"],
@@ -753,14 +764,14 @@ var WORLDNAMES_DATA = (() => {
     ["Annekke", "Anneli", F("Annekke"), F("Anneli"), "a miner who follows you"], ["Crag-Jumper", "Cliff-Leaper", I("Crag-Jumper"), I("Cliff-Leaper"), "(Annekke's family name)"],
     ["Verner", "Vemund", M("Verner"), M("Vemund"), "Annekke's husband"],
     ["Elda", "Eydra", F("Elda"), F("Eydra"), "an innkeeper of Stormkrone"], ["Early-Dawn", "First-Light", I("Early-Dawn"), I("First-Light"), "(Elda's family name)"],
-    ["Galmar", "Gudmar", M("Galmar"), M("Gudmar"), "the rebels' war chief"], ["Stone-Fist", "Rock-Hand", I("Stone-Fist"), I("Rock-Hand"), "(Galmar's family name)"],
+    ["Galmar", "Gudmar", M("Galmar"), M("Gudmar"), "the rebels' war chief"], ["Stone-Fist", "Rock-Hand", I("Stone-Fist"), I("Skalna Dłoń"), "(Galmar's family name)"],
     ["Rikke", "Rannveig", F("Rikke"), F("Rannveig"), "a legate of the Accord"],
     ["Karliah", "Kaelira", F("Karliah"), F("Kaelira"), "a thief in hiding"], ["Gallus", "Galvus", M("Gallus"), M("Galvus"), "a dead guild master"],
     ["Jurgen Windcaller", "Jostein Galecaller", I("Jurgen Windcaller"), I("Jostein Galecaller"), "the old master of the Stillbeards"], ["Jurgen", "Jostein", M("Jurgen"), M("Jostein"), "(the same man)"],
     ["Sinding", "Sigvard", M("Sinding"), M("Sigvard"), "a cursed killer"],
-    ["Silver-Blood", "Copper-Vein", "Silver-Blood|Silver-Blooda|Silver-Bloodowi|Silver-Blooda|Silver-Bloodem|Silver-Bloodzie|Silver-Bloodowie|Silver-Bloodów|Silver-Bloodom|Silver-Bloodów|Silver-Bloodami|Silver-Bloodach", "Copper-Vein|Copper-Veina|Copper-Veinowi|Copper-Veina|Copper-Veinem|Copper-Veinie|Copper-Veinowie|Copper-Veinów|Copper-Veinom|Copper-Veinów|Copper-Veinami|Copper-Veinach", "a Dvergholm family"], ["Shatter-Shield", "Rimebrand", "Shatter-Shield|Shatter-Shielda|Shatter-Shieldowi|Shatter-Shielda|Shatter-Shieldem|Shatter-Shieldzie|Shatter-Shieldowie|Shatter-Shieldów|Shatter-Shieldom|Shatter-Shieldów|Shatter-Shieldami|Shatter-Shieldach", "Rimebrand|Rimebranda|Rimebrandowi|Rimebranda|Rimebrandem|Rimebrandzie|Rimebrandowie|Rimebrandów|Rimebrandom|Rimebrandów|Rimebrandami|Rimebrandach", "a Stormkrone family"],
-    ["Whitemane", "Frostmane", I("Whitemane"), I("Frostmane"), "(Asmund's family name)"],
-    ["Brunwulf", "Bergulf", M("Brunwulf"), M("Bergulf"), "a captain of Stormkrone"], ["Free-Winter", "Long-Winter", I("Free-Winter"), I("Long-Winter"), "(Brunwulf's family name)"],
+    ["Silver-Blood", "Copper-Vein", "Silver-Blood|Silver-Blooda|Silver-Bloodowi|Silver-Blooda|Silver-Bloodem|Silver-Bloodzie|Silver-Bloodowie|Silver-Bloodów|Silver-Bloodom|Silver-Bloodów|Silver-Bloodami|Silver-Bloodach", "Miedziany|Miedzianego|Miedzianemu|Miedzianego|Miedzianym|Miedzianym|Miedziani|Miedzianych|Miedzianym|Miedzianych|Miedzianymi|Miedzianych", "a Dvergholm family"], ["Shatter-Shield", "Rimebrand", "Shatter-Shield|Shatter-Shielda|Shatter-Shieldowi|Shatter-Shielda|Shatter-Shieldem|Shatter-Shieldzie|Shatter-Shieldowie|Shatter-Shieldów|Shatter-Shieldom|Shatter-Shieldów|Shatter-Shieldami|Shatter-Shieldach", "Rimebrand|Rimebranda|Rimebrandowi|Rimebranda|Rimebrandem|Rimebrandzie|Rimebrandowie|Rimebrandów|Rimebrandom|Rimebrandów|Rimebrandami|Rimebrandach", "a Stormkrone family"],
+    ["Whitemane", "Frostmane", I("Whitemane"), I("Szronogrzywy"), "(Asmund's family name)"],
+    ["Brunwulf", "Bergulf", M("Brunwulf"), M("Bergulf"), "a captain of Stormkrone"], ["Free-Winter", "Long-Winter", I("Free-Winter"), I("Długozimy"), "(Brunwulf's family name)"],
     ["Brina Merilis", "Brenna Meriel", I("Brina Merilis"), I("Brenna Meriel"), "a captain of the Accord"],
     ["Yamarz", "Yazgul", M("Yamarz"), M("Yazgul"), "a Grul chief"], ["Urzoga", "Urgasha", F("Urzoga"), F("Urgasha"), "a Grul woman"],
     ["Arvak", "Morvak", I("Arvak"), I("Morvak"), "a horse from the grave"],
@@ -768,7 +779,7 @@ var WORLDNAMES_DATA = (() => {
     ["Thonar", "Thorgest", M("Thonar"), M("Thorgest"), "a mine owner of Dvergholm"],
     ["Arnbjorn", "Brandulf", M("Arnbjorn"), M("Brandulf"), "a smith"], ["Vipir", "Vigge", M("Vipir"), M("Vigge"), "a thief"], ["Vekel", "Veikko", M("Vekel"), M("Veikko"), "a barkeep"],
     ["Babette", "Bettine", F("Babette"), F("Bettine"), "a very old child"], ["Oengul", "Ogvald", M("Oengul"), M("Ogvald"), "a smith of Stormkrone"],
-    ["War-Anvil", "Iron-Anvil", I("War-Anvil"), I("Iron-Anvil"), "(Oengul's family name)"], ["Enthir", "Enthal", M("Enthir"), M("Enthal"), "a sly mage"],
+    ["War-Anvil", "Iron-Anvil", I("War-Anvil"), I("Żelazne Kowadło"), "(Oengul's family name)"], ["Enthir", "Enthal", M("Enthir"), M("Enthal"), "a sly mage"],
     ["Gjalund", "Gjermund", M("Gjalund"), M("Gjermund"), "a ship's captain"], ["Salt-Sage", "Brine-Wise", I("Salt-Sage"), I("Brine-Wise"), "(Gjalund's family name)"],
     ["Pure-Spring", "Clear-Well", I("Pure-Spring"), I("Clear-Well"), "a family name"],
     ["Sergius Turrianus", "Servio Turrin", I("Sergius Turrianus"), I("Servio Turrin"), "an enchanter"], ["Gestor", "Gessel", I("Gestor"), I("Gessel"), "(a family name)"],
@@ -790,6 +801,53 @@ var WORLDNAMES_DATA = (() => {
     ["Thonnir", "Thorvin", M("Thonnir"), M("Thorvin"), "a dead man of Dvergholm"], ["Bryling", "Brynhild", I("Bryling"), I("Brynhild"), "a jarl"],
     ["Mathies", "Matthew", M("Mathies"), M("Matthew"), "a grieving father"], ["Sadri", "Sadrel", M("Sadri"), M("Sadrel"), "a trader of Askholm"],
   ], );
+  // ------------------------------------------------------------------ nicknames (QA text 2, 3 Dec 2026): Skyrim's own nicknames, in English and
+  // as the old Polish text translated them word for word ("Srebrnokrwisty", "Wojenne Kowadło"): a Polish player still knew who they were
+  add("people", [
+    ["Aela the Huntress", "Ylva Redbrow", "Aela Łowczyni|Aeli Łowczyni|Aeli Łowczyni|Aelę Łowczynię|Aelą Łowczynią|Aeli Łowczyni", "Ylva Rudobrewa|Ylvy Rudobrewej|Ylvie Rudobrewej|Ylvę Rudobrewą|Ylvą Rudobrewą|Ylvie Rudobrewej", "the huntress of Ulfhall"],
+    ["Uthgerd the Unbroken", "Unnbjorg the Ram", "Uthgerd Niezłomna|Uthgerd Niezłomnej|Uthgerd Niezłomnej|Uthgerd Niezłomną|Uthgerd Niezłomną|Uthgerd Niezłomnej", "Unnbjorg Taran|Unnbjorg Taran|Unnbjorg Taran|Unnbjorg Taran|Unnbjorg Taran|Unnbjorg Taran", "a brawler of Kornhald"],
+    ["Mjoll the Lioness", "Ragna Brightshield", "Mjoll Lwica|Mjoll Lwicy|Mjoll Lwicy|Mjoll Lwicę|Mjoll Lwicą|Mjoll Lwicy", "Ragna Jasna Tarcza|Ragny Jasnej Tarczy|Ragnie Jasnej Tarczy|Ragnę Jasną Tarczę|Ragną Jasną Tarczą|Ragnie Jasnej Tarczy", "an adventurer of Brackwater"],
+    ["Elisif the Fair", "Svanhild the Gentle", "Elisif Piękna|Elisif Pięknej|Elisif Pięknej|Elisif Piękną|Elisif Piękną|Elisif Pięknej", "Svanhild Łagodna|Svanhild Łagodnej|Svanhild Łagodnej|Svanhild Łagodną|Svanhild Łagodną|Svanhild Łagodnej", "jarl of Arnhavn"],
+    ["Balgruuf the Greater", "Hallvard the Broad", "Balgruuf Wielki|Balgruufa Wielkiego|Balgruufowi Wielkiemu|Balgruufa Wielkiego|Balgruufem Wielkim|Balgruufie Wielkim", "Hallvard Szeroki|Hallvarda Szerokiego|Hallvardowi Szerokiemu|Hallvarda Szerokiego|Hallvardem Szerokim|Hallvardzie Szerokim", "jarl of Kornhald"],
+    ["Vipir the Fleet", "Vigge the Nimble", "Vipir Chyży|Vipira Chyżego|Vipirowi Chyżemu|Vipira Chyżego|Vipirem Chyżym|Vipirze Chyżym", "Vigge Zwinny|Viggego Zwinnego|Viggemu Zwinnemu|Viggego Zwinnego|Viggem Zwinnym|Viggem Zwinnym", "a thief"],
+    ["Vekel the Man", "Veikko the Mountain", "Vekel Człowiek|Vekela Człowieka|Vekelowi Człowiekowi|Vekela Człowieka|Vekelem Człowiekiem|Vekelu Człowieku", "Veikko Góra|Veikko Góry|Veikko Górze|Veikko Górę|Veikko Górą|Veikko Górze", "a barkeep"],
+    ["Sorli the Builder", "Solveig the Mason", "Sorli Budowniczy|Sorli Budowniczego|Sorli Budowniczemu|Sorli Budowniczego|Sorli Budowniczym|Sorli Budowniczym", "Solveig Murarka|Solveig Murarki|Solveig Murarce|Solveig Murarkę|Solveig Murarką|Solveig Murarce", "a jarl for the Accord"],
+    ["Ravencrone", "Crowmother", "Ravencrone|Ravencrone|Ravencrone|Ravencrone|Ravencrone|Ravencrone", "Wronia Matka|Wroniej Matki|Wroniej Matce|Wronią Matkę|Wronią Matką|Wroniej Matce", "(Gudrid's family name)"],
+    ["Honey-Hand", "Waxhand", "Honey-Hand|Honey-Hand|Honey-Hand|Honey-Hand|Honey-Hand|Honey-Hand", "Woskodłoń|Woskodłoń|Woskodłoń|Woskodłoń|Woskodłoń|Woskodłoń", "(Bodvar's family name)"],
+    // Skyrim people still on screen (QA text 2): heroes of the hall of the dead, trainers, bards, villagers, a Talos nod
+    ["Gormlaith Golden-Hilt", "Gunnhild Goldguard", I("Gormlaith Golden-Hilt"), I("Gunnhild Złota Straż"), "a hero in the hall of the dead"],
+    ["Gormlaith", "Gunnhild", I("Gormlaith"), I("Gunnhild"), "(the same hero)"],
+    ["Felldir the Old", "Fridleif the Old", "Felldir Stary|Felldira Starego|Felldirowi Staremu|Felldira Starego|Felldirem Starym|Felldirze Starym", "Fridleif Stary|Fridleifa Starego|Fridleifowi Staremu|Fridleifa Starego|Fridleifem Starym|Fridleifie Starym", "a hero in the hall of the dead"],
+    ["Felldir", "Fridleif", M("Felldir"), M("Fridleif"), "(the same hero)"],
+    ["Hakon One-Eye", "Haldor One-Eye", "Hakon Jednooki|Hakona Jednookiego|Hakonowi Jednookiemu|Hakona Jednookiego|Hakonem Jednookim|Hakonie Jednookim", "Haldor Jednooki|Haldora Jednookiego|Haldorowi Jednookiemu|Haldora Jednookiego|Haldorem Jednookim|Haldorze Jednookim", "a hero in the hall of the dead"],
+    ["Kesh the Clean", "Mirrka the Clean", I("Kesh the Clean"), I("Mirrka Czysta"), "a priestess at a mountain tarn"], ["Kesh", "Mirrka", I("Kesh"), I("Mirrka"), "(the same priestess)"],
+    ["Dravynea", "Dreveni", F("Dravynea"), I("Dreveni"), "a stoneweaver of Kynesgrove"],
+    ["Scouts-Many-Marshes", "Wades-Deep-Reeds", I("Scouts-Many-Marshes"), I("Wades-Deep-Reeds"), "a Marshling at the docks"],
+    ["Wuunferth", "Wynfrith", M("Wuunferth"), M("Wynfrith"), "the court mage of Stormkrone"],
+    ["Lisette", "Lisanne", I("Lisette"), I("Lisanne"), "a bard"], ["Nilsine", "Nilsa", F("Nilsine"), F("Nilsa"), "a bard"],
+    ["Leigelf", "Leifgar", M("Leigelf"), M("Leifgar"), "a fisherman"], ["Olfina", "Ylfa", F("Olfina"), F("Ylfa"), "a woman of Kornhald"],
+    ["Alfhild", "Alfrun", I("Alfhild"), I("Alfrun"), "a bride of the Steelborns"], ["Vittoria", "Verena", F("Vittoria"), F("Verena"), "a cousin of the jarl of Arnhavn"],
+    ["Camilla", "Cornelia", F("Camilla"), F("Cornelia"), "a shopkeeper's sister"], ["Brenuin", "Brannoc", M("Brenuin"), M("Brannoc"), "a beggar's name"],
+    ["Jouane", "Josselin", I("Jouane"), I("Josselin"), "a villager"], ["Reldith", "Rendra", I("Reldith"), F("Rendra"), "a villager"],
+    ["Lemkil", "Lennart", M("Lemkil"), M("Lennart"), "a farmer"], ["Ennis", "Envar", M("Ennis"), M("Envar"), "a farmer"],
+    ["Silda", "Sunnva", F("Silda"), F("Sunnva"), "a beggar"], ["Karita", "Kaisa", F("Karita"), F("Kaisa"), "a bard"],
+    ["Talsgar", "Haldgar", M("Talsgar"), M("Haldgar"), "a wandering bard"], ["Giraud", "Gauvain", I("Giraud"), I("Gauvain"), "a bard teacher"],
+    ["Lurbuk", "Grubak", M("Lurbuk"), M("Grubak"), "a bad bard"], ["Lleril", "Llevar", M("Lleril"), M("Llevar"), "a councillor of Askholm"],
+    ["Morvayn", "Morvel", I("Morvayn"), I("Morvel"), "(Llevar's family name)"], ["Hjalti", "Hjalmar", M("Hjalti"), M("Hjalmar"), "a name from an old tale"],
+    // Polish text translated Skyrim's nicknames word for word: those forms get our own names too
+    ["#pl:srebrnokrwisty", "Copper-Vein (Polish)", "Srebrnokrwisty|Srebrnokrwistego|Srebrnokrwistemu|Srebrnokrwistego|Srebrnokrwistym|Srebrnokrwistym|Srebrnokrwiści|Srebrnokrwistych|Srebrnokrwistym|Srebrnokrwistych|Srebrnokrwistymi|Srebrnokrwistych", "Miedziany|Miedzianego|Miedzianemu|Miedzianego|Miedzianym|Miedzianym|Miedziani|Miedzianych|Miedzianym|Miedzianych|Miedzianymi|Miedzianych", "(Polish: the old Dvergholm family, as the Polish text had it)"],
+    ["#pl:szara-grzywa", "Ashmane (Polish)", "Szara Grzywa|Szarej Grzywy|Szarej Grzywie|Szarą Grzywę|Szarą Grzywą|Szarej Grzywie", "Popielna Grzywa|Popielnej Grzywy|Popielnej Grzywie|Popielną Grzywę|Popielną Grzywą|Popielnej Grzywie", "(Polish: the old Kornhald clan)"],
+    ["#pl:szarogrzywy", "Ashmane (Polish adj.)", "Szarogrzywy|Szarogrzywego|Szarogrzywemu|Szarogrzywego|Szarogrzywym|Szarogrzywym|Szarogrzywi|Szarogrzywych|Szarogrzywym|Szarogrzywych|Szarogrzywymi|Szarogrzywych", "Popielogrzywy|Popielogrzywego|Popielogrzywemu|Popielogrzywego|Popielogrzywym|Popielogrzywym|Popielogrzywi|Popielogrzywych|Popielogrzywym|Popielogrzywych|Popielogrzywymi|Popielogrzywych", "(Polish: one of the Ashmanes)"],
+    ["#pl:bialogrzywy", "Frostmane (Polish)", "Białogrzywy|Białogrzywego|Białogrzywemu|Białogrzywego|Białogrzywym|Białogrzywym|Białogrzywi|Białogrzywych|Białogrzywym|Białogrzywych|Białogrzywymi|Białogrzywych", "Szronogrzywy|Szronogrzywego|Szronogrzywemu|Szronogrzywego|Szronogrzywym|Szronogrzywym|Szronogrzywi|Szronogrzywych|Szronogrzywym|Szronogrzywych|Szronogrzywymi|Szronogrzywych", "(Polish: Asmund's family name)"],
+    ["#pl:kamienna-piesc", "Rock-Hand (Polish)", "Kamienna Pięść|Kamiennej Pięści|Kamiennej Pięści|Kamienną Pięść|Kamienną Pięścią|Kamiennej Pięści", "Skalna Dłoń|Skalnej Dłoni|Skalnej Dłoni|Skalną Dłoń|Skalną Dłonią|Skalnej Dłoni", "(Polish: Gudmar's family name)"],
+    ["#pl:wojenne-kowadlo", "Iron-Anvil (Polish)", "Wojenne Kowadło|Wojennego Kowadła|Wojennemu Kowadłu|Wojenne Kowadło|Wojennym Kowadłem|Wojennym Kowadle", "Żelazne Kowadło|Żelaznego Kowadła|Żelaznemu Kowadłu|Żelazne Kowadło|Żelaznym Kowadłem|Żelaznym Kowadle", "(Polish: Ogvald's family name)"],
+    ["#pl:zrodzony-w-boju", "Steelborn (Polish)", "Zrodzony w Boju,Zrodzony w Bitwie|Zrodzonego w Boju|Zrodzonemu w Boju|Zrodzonego w Boju|Zrodzonym w Boju|Zrodzonym w Boju|Zrodzeni w Boju|Zrodzonych w Boju|Zrodzonym w Boju|Zrodzonych w Boju|Zrodzonymi w Boju|Zrodzonych w Boju", "Stalorodny|Stalorodnego|Stalorodnemu|Stalorodnego|Stalorodnym|Stalorodnym|Stalorodni|Stalorodnych|Stalorodnym|Stalorodnych|Stalorodnymi|Stalorodnych", "(Polish: the old Kornhald clan)"],
+    ["#pl:zrodzona-w-boju", "Steelborn (Polish, a woman)", "Zrodzona w Boju|Zrodzonej w Boju|Zrodzonej w Boju|Zrodzoną w Boju|Zrodzoną w Boju|Zrodzonej w Boju", "Stalorodna|Stalorodnej|Stalorodnej|Stalorodną|Stalorodną|Stalorodnej", "(Polish: a woman of the Steelborns)"],
+    ["#pl:czarny-wrzos", "Thornmoor (Polish)", "Czarny Wrzos|Czarnego Wrzosu,Czarnego Wrzosa|Czarnemu Wrzosowi|Czarny Wrzos|Czarnym Wrzosem|Czarnym Wrzosie|Czarne Wrzosy|Czarnych Wrzosów|Czarnym Wrzosom|Czarne Wrzosy|Czarnymi Wrzosami|Czarnych Wrzosach", "Thornmoor|Thornmoora|Thornmoorowi|Thornmoora|Thornmoorem|Thornmoorze|Thornmoorowie|Thornmoorów|Thornmoorom|Thornmoorów|Thornmoorami|Thornmoorach", "(Polish: Ottilie's family name)"],
+    ["#pl:czarny-wrzosiec", "Thornmoor mead (Polish)", "Czarny Wrzosiec|Czarnego Wrzośca|Czarnemu Wrzoścowi|Czarny Wrzosiec|Czarnym Wrzoścem|Czarnym Wrzoścu", "Thornmoor|Thornmoorów|Thornmoorom|Thornmoor|Thornmoorem|Thornmoorze", "(Polish: the family's mead)"],
+    ["#pl:wolnozimy", "Long-Winter (Polish)", "Wolnozimy|Wolnozimego|Wolnozimemu|Wolnozimego|Wolnozimym|Wolnozimym|Wolnozimi|Wolnozimych|Wolnozimym|Wolnozimych|Wolnozimymi|Wolnozimych", "Długozimy|Długozimego|Długozimemu|Długozimego|Długozimym|Długozimym|Długozimi|Długozimych|Długozimym|Długozimych|Długozimymi|Długozimych", "(Polish: Bergulf's family name)"],
+    ["#pl:ognista-broda", "Emberbeard (Polish)", "Falk Ognista Broda|Falka Ognistej Brody|Falkowi Ognistej Brodzie|Falka Ognistą Brodę|Falkiem Ognistą Brodą|Falku Ognistej Brodzie", "Falke Żarobrody|Falkego Żarobrodego|Falkemu Żarobrodemu|Falkego Żarobrodego|Falkem Żarobrodym|Falkem Żarobrodym", "(Polish: the steward of Arnhavn)"],
+  ]);
   add("place", [
     ["Sleeping Giant", "Dozing Ox", "", "", "Olszowy Bród's inn"], ["Palace of the Kings", "Hall of Crowns", "Pałac Królów", "Sala Koron", "Stormkrone's palace"],
     ["Mistveil Keep", "Fogmantle Keep", "", "Twierdza Mglistego Płaszcza", "Brackwater's keep"], ["Honningbrew", "Goldcomb", I("Honningbrew"), I("Złoty Plaster"), "a meadery"],
