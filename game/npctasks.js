@@ -45,16 +45,19 @@ const NPCTASKS = (() => {
     const who = isTown ? whoAt(town, "notice") : null;
     const giver = who?.name ? `${who.name}${who.title ? `, ${who.title}` : ""}` : isTown ? (place(town)?.[2] === "city" ? "The Jarl's steward" : "A worried local") : `Someone at ${town}`;
     const have = j.type === "gather" ? (S.inv || []).filter((r) => r.item === j.item && !r.stolen).reduce((a, r) => a + r.qty, 0) : 0;
-    const title = j.type === "clear" ? `Clear out ${j.target}` : j.type === "deliver" ? `A parcel for ${j.target}` : `${j.n} ${itemName(j.item)}`;
-    const objective = j.type === "clear" ? `Clear ${j.target} to its end. You're paid the moment you're back on the road.`
-      : j.type === "deliver" ? `Take the parcel to ${j.target}.` : `Bring ${j.n} ${itemName(j.item)} to any town's notice board.`;
-    const atBoard = typeof TOWNS !== "undefined" && S.location && TOWNS.isTown(S.location) && !S.trip?.status;
+    const title = j.title || (j.type === "clear" ? `Clear out ${j.target}` : j.type === "deliver" ? `A parcel for ${j.target}` : `${j.n} ${itemName(j.item)}`);
+    const ready = typeof TOWNS !== "undefined" && TOWNS.jobReady ? TOWNS.jobReady(S, j) : false;   // [journal] the giver pays: done work waits to be handed in
+    const lc = (g) => (/^(The|A|An) /.test(g) ? g.charAt(0).toLowerCase() + g.slice(1) : g);
+    const atG = ready && TOWNS.atGiver(S, j), back = `${lc(j.giver || giver)} in ${j.town}`;
+    const objective = ready ? (atG ? `Hand it in to ${lc(j.giver || giver)}.` : `Go back to ${back} for your pay.`)
+      : j.type === "clear" ? `Clear ${j.target} to its end, then go back to ${back}.`
+      : j.type === "deliver" ? `Take the parcel to ${j.target}, then go back to ${back}.` : `Bring ${j.n} ${itemName(j.item)} to ${back}.`;
     return {
-      key: `job:${j.id}`, title, giver, giverPic: (sz) => pic(who, sz), from: town, objective, text: j.text || "",
-      prog: j.type === "gather" ? { have: Math.min(have, j.n), need: j.n } : null,
-      reward: `${j.reward} gold`, place: j.type === "gather" ? null : j.target, tab: "active", cat: "Jobs",
+      key: `job:${j.id}`, title, giver: j.giver || giver, giverPic: (sz) => pic(who, sz), from: town, objective, text: j.text || "",
+      prog: j.type === "gather" ? { have: Math.min(have, j.n), need: j.n } : null, ready, giverAt: town,
+      reward: `${j.reward} gold`, place: ready || j.type === "gather" ? town : j.target, tab: "active", cat: "Jobs",
       abandon: (s) => TOWNS.dropJob(s, j.id),
-      act: j.type === "gather" && atBoard && have >= j.n ? { label: "Hand it in", run: (s) => TOWNS.handIn(s, j.id) } : null,
+      act: atG ? { label: "Hand it in", run: (s) => TOWNS.handIn(s, j.id) } : null,
     };
   }));
   /* rumour leads (rumours.js): something heard over a drink or in the street, that might be true */

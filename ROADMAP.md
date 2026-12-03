@@ -452,6 +452,7 @@ our own marked [OURS]; plain-language UI; phone first.
 - Smart AI combat (default; custom tactics optional), crafting mini-games, motion design (63)
 
 ## In progress (write your name before you start)
+- Remigiusz's Claude (`claude/journal`): Journal rework: tabs Main / Side / Jobs / Factions / Done, quest type banners, colours and frames, one next step + Show the way, step checklist, story so far, rewards, distance + map preview, "What should I do now?"; jobs unlimited, no time-outs on taken jobs, every job paid by its giver (hand in where you took it). Town Regular perk: the next district task is ready at once.
 - Remigiusz's Claude (`claude/rigfix`): painted hero rig: head centred on the neck and set into the collar, sword hand lined up with the forearm, shield shows its back on the far arm, no painted plugs at knees/elbows/ankles; joint tests (test_rigjoints.js, rigfix_ui.py). Shield-back art requested from Kacper.
 - Remigiusz's Claude (`claude/party3`): party: a leader whose phone drops out of a dungeon run hands over (next member leads the run and the party, the run goes on, open votes and a fight in progress are picked up by the new leader; the old leader comes back as a member and can rejoin). A non-leader who drops still ends the run for everyone (dundropout.js b325 rule).
 - Remigiusz's Claude (`claude/story`): story polish: every campaign step has a clear objective, map target or progress line; waits say so; choices echo later (nc_echoes.js); Act I district step, Act VI night before. Patch note b475.
