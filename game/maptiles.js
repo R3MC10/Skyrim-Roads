@@ -21,7 +21,7 @@ const MAPTILES = (() => {
   const MAX_TILES = 64, MAX_LOADING = 6;
   const cache = new Map();   // "L-c-r" -> { st: "loading"|"ok"|"none", img, used }
   let off = false, okCount = 0, failCount = 0, frame = 0, loading = 0, lastDraw = { level: 0, tiles: 0, wanted: 0 };
-  let grainTex = null;
+  let grainTex = null, epoch = 0;   // epoch: a reset forgets tiles still on their way
 
   const cols = (L) => Math.ceil(LEVELS[L][0] / TILE), rows = (L) => Math.ceil(LEVELS[L][1] / TILE);
   const key = (L, c, r) => `${L}-${c}-${r}`;
@@ -48,16 +48,23 @@ const MAPTILES = (() => {
     t = { st: "loading", img: null, used: frame, L, c, r };
     cache.set(k, t); loading++;
     const im = new Image(); im.decoding = "async";
-    im.onload = () => { t.st = "ok"; t.img = im; loading--; okCount++; };   // the map loop redraws while pending() and every 125 ms anyway
-    im.onerror = () => { t.st = "none"; t.at = Date.now(); loading--; if (++failCount >= 4 && !okCount) off = true; };   // no pyramid in this build: the old ink close-up
+    /* [mapcheck] decoded off the main thread (img.decode) before it counts as arrived: drawing a tile the first time
+       used to decode it right inside the frame (30-170 ms of a pan on a slow phone) */
+    const ep = epoch;
+    const arrived = () => { if (t.st !== "loading" || ep !== epoch) return; t.st = "ok"; t.img = im; loading--; okCount++; };   // the map loop redraws while pending() and every 125 ms anyway
+    im.onload = () => { if (im.decode) im.decode().then(arrived, arrived); else arrived(); };
+    im.onerror = () => { if (t.st !== "loading" || ep !== epoch) return; t.st = "none"; t.at = Date.now(); loading--; if (++failCount >= 4 && !okCount) off = true; };   // no pyramid in this build: the old ink close-up
     im.src = `mapt-${k}.webp`;
     return t;
   }
   /* keep the cache small: drop the tiles left out of view longest ago (of those, other levels first) */
+  /* [mapcheck] how many decoded tiles to keep (1 MB each): what the view needs at this zoom (every level drawn) plus spare,
+     at most MAX_TILES. Zoomed in on a phone that is ~24 MB instead of 64; zoomed out it is all the 30-odd tiles in view. */
+  let cap = MAX_TILES;
   function evict(level) {
-    if (cache.size <= MAX_TILES) return;
+    if (cache.size <= cap) return;
     const list = [...cache.entries()].filter(([, t]) => t.st !== "loading").sort((a, b) => (a[1].used - b[1].used) || ((a[1].L === level) - (b[1].L === level)));
-    for (const [k, t] of list) { if (cache.size <= MAX_TILES) break; if (t.used === frame) continue; if (t.img) t.img.src = ""; cache.delete(k); }
+    for (const [k, t] of list) { if (cache.size <= cap) break; if (t.used === frame) continue; if (t.img) t.img.src = ""; cache.delete(k); }
   }
   /* a fine painted grain, 256 px, tiles seamlessly: paper tooth + short strokes, mid grey (soft-light leaves mid grey unchanged) */
   function grain() {
@@ -91,7 +98,7 @@ const MAPTILES = (() => {
     frame++;
     const devW = W * k, level = off ? 0 : levelFor(devW);
     const box = [-ox / k, -oy / k, (cw - ox) / k, (ch - oy) / k];
-    let drawn = 0, wanted = 0;
+    let drawn = 0, wanted = 0, shown = 0;
     if (level) {
       g.save(); g.setTransform(1, 0, 0, 1, 0, 0);
       g.imageSmoothingEnabled = true; g.imageSmoothingQuality = "high";
@@ -101,6 +108,7 @@ const MAPTILES = (() => {
         for (const [c, r] of tilesIn(L, box)) {
           const t = L === level ? request(L, c, r) : cache.get(key(L, c, r));
           if (L === level) wanted++;
+          shown++;
           if (!t || t.st !== "ok") continue;
           t.used = frame;
           const x0 = Math.round(ox + c * TILE * px), y0 = Math.round(oy + r * TILE * py);
@@ -110,6 +118,7 @@ const MAPTILES = (() => {
         }
       }
       g.restore();
+      cap = Math.max(24, Math.min(MAX_TILES, Math.ceil(shown * 1.5) + 8));
       evict(level);
     }
     lastDraw = { level, tiles: drawn, wanted };
@@ -133,9 +142,9 @@ const MAPTILES = (() => {
     return over;
   }
   const pending = () => !off && loading > 0;
-  const stats = () => ({ ...lastDraw, cached: cache.size, loading, off });
+  const stats = () => ({ ...lastDraw, cached: cache.size, cap, loading, off });
   /* tests: forget everything */
-  const reset = () => { cache.clear(); off = false; okCount = failCount = 0; loading = 0; frame = 0; };
+  const reset = () => { epoch++; cap = MAX_TILES; cache.clear(); off = false; okCount = failCount = 0; loading = 0; frame = 0; };
   /* switch the pyramid off/on (tests that hand the game a placeholder painting turn it off so only theirs is seen) */
   const enable = (v = true) => { off = !v; };
   /* [perf] map.js keeps the painted ground as one finished picture while the view stays put; it changes when a tile

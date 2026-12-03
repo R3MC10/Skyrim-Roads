@@ -41,12 +41,12 @@
     "Old Nord door. The carving above shows the order. Turn the pillars to match, then pull the lever. Wrong order, and it bites.":
       "Stare nordyckie drzwi. Rzeźba nad nimi pokazuje kolejność. Obróć filary tak samo i pociągnij dźwignię. Zła kolejność gryzie.",
     "Turn the three pillars to match the carving, then pull the lever.": "Obróć trzy filary jak na rzeźbie i pociągnij dźwignię.",
-    "Some court mage hid here. That tome on the desk: read it and you'll know Flames. Fire is good against looters.":
-      "Ukrywał się tu jakiś nadworny mag. Ta księga na biurku: przeczytaj ją, a poznasz Płomienie. Ogień dobrze działa na szabrowników.",
-    "Read the spell tome to learn Flames.": "Przeczytaj księgę zaklęć, by poznać Płomienie.",
+    "Some court mage hid here. That tome on the desk: read it and you'll know Emberstream. Fire is good against looters.":
+      "Ukrywał się tu jakiś nadworny mag. Ta księga na biurku: przeczytaj ją, a poznasz Strumień żaru. Ogień dobrze działa na szabrowników.",
+    "Read the spell tome to learn Emberstream.": "Przeczytaj księgę zaklęć, by poznać Strumień żaru.",
     "Two of them. The one in front protects the one behind. Hit the front one first with your blade, or burn the back one with Flames.":
       "Dwóch. Ten z przodu osłania tego z tyłu. Najpierw tnij przedniego albo spal tylnego Płomieniami.",
-    "Beat both looters. Front row first, or Flames for the back.": "Pokonaj obu szabrowników. Najpierw przedni rząd albo Płomienie na tylny.",
+    "Beat both looters. Front row first, or Emberstream for the back.": "Pokonaj obu szabrowników. Najpierw przedni rząd albo Strumień żaru na tylny.",
     "Both looters are down. Daylight ahead.": "Obaj szabrownicy leżą. Przed tobą światło dnia.",
     "The looters knock you flat. Torvar holds them off while you get up.": "Szabrownicy powalają cię. Torvar ich powstrzymuje, aż wstaniesz.",
     "Here. A journal. I keep one; you should too. Everything you're working on goes in there. Open it and Track \"Unbound\", so you always know what's next.":
@@ -73,7 +73,7 @@
     "Weapon in hand.": "Broń w dłoni.", "Armour on.": "Pancerz założony.",
     "The door grinds open.": "Drzwi otwierają się ze zgrzytem.",
     "Darts hiss out of the wall! Wrong order. Look at the carving again.": "Ze ściany syczą strzałki! Zła kolejność. Spójrz jeszcze raz na rzeźbę.",
-    "You learned Flames.": "Poznałeś Płomienie.",
+    "You learned Emberstream.": "Poznałeś Strumień żaru.",
     // reveal
     Skyrim: "Skyrim", "The world is open. Your road starts here, at Helgen.": "Świat stoi otworem. Twoja droga zaczyna się tutaj, w Helgen.",
     "Next: warn the Jarl of Whiterun about the dragon.": "Dalej: ostrzeż Jarla Białej Grani przed smokiem.",

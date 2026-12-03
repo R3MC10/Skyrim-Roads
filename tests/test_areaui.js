@@ -77,5 +77,12 @@ for (const m of [pn.title, ...pn.items]) for (const part of m.split(/(?<=[.!?])\
 ok(miss.length === 0, "Polish for every patch note line: " + miss.slice(0, 3).join(" | "));
 for (const w of ["Inn", "Market", "Services & trainers", "Work & jobs", "Your home", "Events & fun", "Right now", "What to do next", "Not visited"]) ok(I18N.tr(w) != null || I18N.story(w) != null, "Polish for " + w);
 
+// [qa_top] a long note is translated whole, then folded (the halves alone aren't in the dictionary)
+{ const en = "Put the one-of-a-kind things you've found on display. Each full wing pays a reward once. You can take a piece back, but its place stands empty.";
+  I18N.add(null, { [en]: "Wystaw jedyne w swoim rodzaju rzeczy, które znalazłeś. Każde pełne skrzydło raz daje nagrodę. Możesz zabrać rzecz z powrotem, ale jej miejsce stanie puste." });
+  const was = localStorage.getItem("rotn_prefs"); localStorage.setItem("rotn_prefs", JSON.stringify({ lang: "pl" }));
+  if (I18N.lang() === "pl") { const h = AREAUI.note(en); ok(/Wystaw jedyne/.test(h) && /Każde pełne skrzydło/.test(h) && !/one-of-a-kind/.test(h), "a long note comes out Polish, then folds: " + h); }
+  else ok(false, "could not switch to Polish: " + I18N.lang());
+  if (was == null) localStorage.removeItem("rotn_prefs"); else localStorage.setItem("rotn_prefs", was); }
 console.log("test_areaui: " + pass + " checks passed");
 `, c);

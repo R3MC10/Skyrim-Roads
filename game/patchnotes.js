@@ -10,11 +10,49 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
-    { id: "b487-plitems", build: 487, date: "4 Dec 2026", title: "Polish for every item, spell and perk card", items: [
+    { id: "b493-plitems", build: 493, date: "4 Dec 2026", title: "Polish for every item, spell and perk card", items: [
       "In Polish, gear you've improved at the grindstone (\"+2\", \"+3\") now shows its Polish name instead of the English one, and so does gear named side by side on an item card.",
       "Spell tome, ritual, scroll, food and enchantment cards now read fully in Polish, and so do the perk texts on a perk's card, the weapon skills' \"how to raise it\" line and the \"new for you\" cards.",
       "Fixed a few Polish names that didn't agree (\"Głębokute buty\") and some lines where a word was cut in half by a wrong rule.",
       "Shops in Polish: the line under each item (armour, damage, enchantments, arrows), why a price is up or down, and what a court wizard sells are now Polish too.",
+    ] },
+    { id: "b492-balance3", build: 492, date: "4 Dec 2026", title: "Balance fixes 3: fair fights for blades and bows", items: [
+      "Some weapon runes were counted as extra damage when the game sized a tough foe for you, even ones that don't add damage (Rending, Hollowbane, Leeching...). Foes got far more health than your blade could take off. Now only runes that really hurt count.",
+      "Rogues around level 10 win most of their fights with strong foes again (about 8 in 10, was about half).",
+      "Warriors at level 30-40 finish a dungeon master in about 7-8 rounds instead of 11-15.",
+      "Archers at level 30-40 beat the strongest dungeon masters about 3 times in 4 (was about half). Bows didn't get stronger: foes are now sized for how many arrows you can really loose in a round.",
+      "Frost runes (every power attack shatters the frost) and a sneak attack to open a fight now count when a foe's health is set, so high-level rogues don't end masters in a blink.",
+      "Auto no longer wastes the last action of a turn on a spell that barely scratches the foe when you're out of breath: it keeps your guard up instead.",
+    ] },
+    { id: "b491-cinesubs", build: 491, date: "4 Dec 2026", title: "Story scenes look like a film", items: [
+      "The opening and every story scene now play like a film: black bars slide in, the words fade in one by one on a soft dark band at the bottom of the picture, stay for a moment, then gently fade away.",
+      "When someone speaks, their name appears in small gold letters above the line. Act cards get a gold title and a thin drawn line under it.",
+      "Polish: short words like w, z, i and a no longer hang alone at the end of a line.",
+      "Tap still goes to the next picture and holding still skips. With reduced motion the words just appear, and Battery saver uses a lighter look.",
+    ] },
+    { id: "b490-parity", build: 490, date: "4 Dec 2026", title: "PC and phone: nothing missing on either", items: [
+      "PC: your warmth, food, drink and rest now show at the top of the map. Click them for the details, eating, drinking and camping.",
+      "PC: a ★ Favourites button on the bottom bar, or press F, opens your favourites wheel (phones have it in the top bar).",
+      "PC: the bard's song game, hunting, fishing and the other mini-games keep their keys. Pressing J or K mid-song no longer opens the Journal or your skills, and W A S D no longer pans the map behind a hunt.",
+      "PC: a treasure map's dig site and other things about the spot you stand on now show in the Area panel.",
+      "PC app: game updates now keep the full-size pictures and music instead of the smaller phone ones.",
+    ] },
+    { id: "b489-spellnames", build: 489, date: "4 Dec 2026", title: "Magic gets names of its own", items: [
+      "Every old spell now has a name of our own, in English and Polish: Emberstream, Rime Shard, Blazing Orb, Leaping Storm, Mending Hand, Birch Hide, Wraith Sword, Call Spirit Wolf, Soul Snare, Steel Heart and about ninety more. Same spells, same effects, nothing to relearn.",
+      "The schools of magic have new names too: Elementalism (fire, frost, lightning), Mending (healing and wards), Shaping, Summoning, Glamour and Soulcraft.",
+      "Spell books are now Grimoires, the magic perks copied from the old game have names of their own (Hotter Embers, Twinned Elements, Gravewise, Mindlord…), and the old shouts and their words are ours too.",
+      "Your spells, hotbar and perks stay exactly as they were: only the names changed.",
+    ] },
+    { id: "b488-qatop", build: 488, date: "4 Dec 2026", title: "Fixes for the top of the game", items: [
+      "Careers: a Master Skald who knows every song is no longer offered a job to learn a new one, and a Merchant Prince who has traded everywhere no longer gets 'sell in new towns' jobs. Both could never be finished.",
+      "Item cards: a ring you wear says so again (it said 'Nothing worn there yet' while your other finger was free), a one-of-a-kind item tells its story once, not twice, and a full set reads 3/3 instead of 6/3.",
+      "Polish: the realm runs' veiled moves, the Erasers' blow, rituals in the fight log, a boss blow you saw coming, the ancient dragon's Firestorm and the Hall of Finds' note now come out in Polish.",
+      "Your home's rest line uses a Polish decimal comma.",
+    ] },
+    { id: "b487-mapsafe", build: 487, date: "4 Dec 2026", title: "The map: sharp and steady on phones", items: [
+      "The World map now always shows a map. If one of its sharp close-up layers ever fails on a phone, the painting stays and the problem shows up in Menu → Diagnostics, instead of a black frame.",
+      "Panning and pinching close up is smoother on slower phones: the fine ink details fill in the moment you stop moving.",
+      "The map uses less memory on phones (fewer pictures kept at once), so it's less likely to be wiped when you switch apps. It looks just as sharp as before.",
     ] },
     { id: "b486-oldnames", build: 486, date: "4 Dec 2026", title: "No old names left on the first screens", items: [
       "The title screen, the opening story, character creation, help and tips now use the land's new names everywhere, in English and Polish: the old ones are gone from there.",

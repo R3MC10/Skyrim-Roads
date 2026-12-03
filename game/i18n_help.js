@@ -135,8 +135,8 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     "Mysticism spells cost less as it grows.": "Zaklęcia Mistycyzmu kosztują mniej, gdy rośnie.",
     "Its perks absorb enemy spells, help you stay hidden and recharge your enchanted weapon on kills.":
       "Jego atuty pochłaniają wrogie zaklęcia, pomagają ci pozostać w ukryciu i ładują twoją zaklętą broń przy zabójstwach.",
-    "Cast Mysticism spells: Soul Trap in fights, Detect Life, Dispel, Mark and Recall from the Magic menu.":
-      "Rzucaj zaklęcia Mistycyzmu: Pułapkę dusz w walkach, Wykrycie życia, Rozproszenie, Znak i Przywołanie do znaku z menu Magii.",
+    "Cast Mysticism spells: Soul Trap in fights, Detect Life, Unweave, Waystone and Waystone Return from the Magic menu.":
+      "Rzucaj zaklęcia Mistycyzmu: Sidła duszy w walkach, Wyczucie serc, Rozsupłanie, Kamień drogi i Powrót do kamienia z menu Magii.",
     "Trap souls in empty soul gems (a greater soul teaches more).": "Łap dusze do pustych klejnotów dusz (większa dusza uczy więcej).",
     "Pray at roadside shrines.": "Módl się w przydrożnych kapliczkach.",
     "Learn Mysticism tomes from court wizards and the College.": "Ucz się z ksiąg Mistycyzmu od nadwornych czarodziejów i w Akademii.",
@@ -182,7 +182,7 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     ["A 20-armor shield stops: {v}", "Tarcza z 20 pancerza zatrzymuje: {v}"],
     ["Armor per empty slot: {v}", "Pancerz za każde puste miejsce: {v}"],
     ["Spells of this school cost: {v}", "Zaklęcia tej szkoły kosztują: {v}"],
-    ["Mysticism spells cost less as it grows (Recall: {n} magicka now).", "Zaklęcia Mistycyzmu kosztują mniej, gdy rośnie (Przywołanie do znaku: teraz {n} magii)."],
+    ["Mysticism spells cost less as it grows (Waystone Return: {n} magicka now).", "Zaklęcia Mistycyzmu kosztują mniej, gdy rośnie (Powrót do kamienia: teraz {n} magii)."],
     ["Chance to stay hidden (daytime, normal foe): {v}", "Szansa, że zostaniesz w ukryciu (w dzień, zwykły wróg): {v}"],
     ["Novice lock: {v}", "Zamek Nowicjusza: {v}"],
     ["Expert lock: {v}", "Zamek Eksperta: {v}"],
