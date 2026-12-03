@@ -143,6 +143,9 @@ async def fight(b, w, h, lang, kind):
 
     async def look(name, roots=FIGHT, strict=True, minp10=12):
         r = await pg.evaluate(MEASURE, roots)
+        for _ in range(4):   # a sheet still sliding in (opacity 0): look again once it's up
+            if not r or r["n"]: break
+            await pg.wait_for_timeout(600); r = await pg.evaluate(MEASURE, roots)
         await pg.screenshot(path=os.path.join(OUT, f"{tag}_{name}.png"))
         if r is None: check(False, f"{tag}/{name}: screen is up"); return None
         if DUMP: print(f"   [{tag}/{name}] texts {r['n']} min {r['min']} p10 {r['p10']} med {r['med']} | taps {r['taps']}\n     tiny:\n       " + "\n       ".join(r['tiny'][:70]) + f"\n     small taps:\n       " + "\n       ".join(r['small'][:40]) + f"")
