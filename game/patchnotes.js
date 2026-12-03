@@ -10,6 +10,11 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
+    { id: "b468-scrfix", build: 468, date: "4 Dec 2026", title: "Small fixes: search and the Back button", items: [
+      "Search: picking a setting (like Text size) opens Settings at that row again, instead of the menu.",
+      "The Back button closes the search window first when you opened it from the menu, instead of closing the menu hidden behind it.",
+      "The Tab menu's Settings button opens Settings straight away.",
+    ] },
     { id: "b467-homesmod", build: 467, date: "4 Dec 2026", title: "Homes mod: build and make your home your own", items: [
       "Build a cabin in the wilds: walk out to open land away from towns, claim it, then build it step by step (Foundation, Walls, Roof). Chop wood and haul stone right there; buy Iron Ingots and Leather in town. Building uses the materials up. It's a pin on your map, and the next step shows in your Journal.",
       "Rooms with a real use for your town house and your cabin: a Bedroom (heals all injuries, longer and stronger Well Rested), Kitchen (pantry, breakfast, a hearth to cook at), Smithy, Alchemy lab and Enchanting room (work at home, potions and enchantments 10% stronger), Library (a book shelf, a small skill bonus), Trophy room (2 more trophies on your wall), Armoury (two mannequins for full armour sets), Garden, Stable (your horse heals at home, free grooming), Cellar and Guest room (a follower lives there). Homesteads get a Bedroom and a Stable too.",

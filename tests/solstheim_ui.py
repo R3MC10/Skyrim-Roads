@@ -8,7 +8,7 @@ PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8803
 OUT = _SHOTS
 STRONG = """()=>{const S=window.__dbg.save(); S.level=40; S.hpBonus=234; S.spBonus=156; for(const k of Object.keys(S.skills)) S.skills[k].lvl=100;
   for(const it of ["stalhrim_heavy_armor","stalhrim_heavy_helmet","bonemold_gauntlets","bonemold_boots","bonemold_shield","stalhrim_sword"]){const id=G.give(S,it); G.equip(S,id);}
-  for(let i=0;i<10;i++) G.give(S,"potion_health"); S.perks={...(S.perks||{}),armsman:5,juggernaut:5}; G.setHealth(S,G.maxHealth(S)); return G.maxHealth(S);}"""
+  for(let i=0;i<10;i++) G.give(S,"potion_health"); S.perks={...(S.perks||{}),armsman:5,juggernaut:5}; S.sideAsked=true; G.setHealth(S,G.maxHealth(S)); return G.maxHealth(S);}"""
 async def close_modals(pg):
     await pg.evaluate("document.querySelectorAll('#modal').forEach(m=>m.remove())")
 async def main():
@@ -22,6 +22,7 @@ async def main():
         await close_modals(pg)
         print("hp:", await pg.evaluate(STRONG))
         await pg.evaluate("()=>{const S=window.__dbg.save(); S.trip=null; S.location='Windhelm'; [S.x,S.y]=WORLD.places.Windhelm; S.gold=1200; if(!S.discovered.includes('Windhelm')) S.discovered.push('Windhelm'); S.explored.push([S.x,S.y]);}")
+        await pg.wait_for_timeout(600); await close_modals(pg)   # a level-40 hero gets quest notices (e.g. Pick a Side)
         await pg.click("[data-tab=town]"); await pg.wait_for_timeout(500)
         chips = await pg.eval_on_selector_all("#side [data-act=shop]", "e=>e.map(x=>x.dataset.id)")
         print("Windhelm sections have docks:", "docks" in chips)
