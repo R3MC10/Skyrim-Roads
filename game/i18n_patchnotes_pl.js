@@ -7,6 +7,14 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b493-journal": ["Dziennik, w którym łatwo się połapać",
+      "Dziennik ma teraz zakładki: Główne, Poboczne, Zlecenia, Frakcje i Ukończone. Zadania towarzyszy są w Pobocznych.",
+      "Od razu widać, czym jest każde zadanie: główna historia ma złotą ramę, zadania poboczne są na pergaminie, zlecenia to przypięte kartki, a zadania frakcji noszą jej barwy. Każde ma na górze duży napis.",
+      "Każde zadanie pokazuje jeden jasny następny krok, nagrodę, jak daleko to jest i kawałek mapy. Pokaż drogę podświetla trasę na złoto i otwiera mapę. Dotknij Szczegóły, żeby zobaczyć kroki (zrobione są odhaczone) i to, co się dotąd wydarzyło.",
+      "Nowość: „Co mam teraz robić?” podpowiada najlepszy następny ruch: odpocznij albo zjedz, gdy padasz z nóg, oddaj zlecenie w pobliżu, ruszaj z główną historią, gdy pasuje do twojego poziomu, albo weź najbliższe zlecenie.",
+      "Zlecenia: koniec z limitem trzech. Bierz, ile chcesz, i nie przepadają z czasem (tablice dalej co dzień mają nowe oferty).",
+      "Za każde zlecenie płaci teraz ten, kto ci je dał: zrób robotę i wróć do niego. Dziennik pisze „Gotowe do oddania” i stawia takie zlecenia na górze. Zlecenia, które już masz, dalej działają, a nic, co ci zapłacono, nie przepada.",
+      "Atut Bywalec miasta: ludzie z dzielnic mają dla ciebie od razu następne zadanie (wcześniej pozwalał mieć więcej zadań naraz)."],
     "b492-balance3": ["Poprawki balansu 3: uczciwe walki dla ostrzy i łuków",
       "Niektóre runy na broni liczyły się jako dodatkowe obrażenia, gdy gra dobierała siłę twardego wroga, nawet te, które obrażeń nie dodają (Rozdzieranie, Zguba Pustki, Wysysanie...). Wrogowie dostawali dużo więcej zdrowia, niż twoje ostrze mogło im zabrać. Teraz liczą się tylko runy, które naprawdę ranią.",
       "Skrytobójcy w okolicach 10. poziomu znowu wygrywają większość walk z silnymi wrogami (mniej więcej 8 na 10, było mniej więcej pół na pół).",
