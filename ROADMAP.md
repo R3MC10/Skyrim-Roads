@@ -452,6 +452,7 @@ our own marked [OURS]; plain-language UI; phone first.
 - Smart AI combat (default; custom tactics optional), crafting mini-games, motion design (63)
 
 ## In progress (write your name before you start)
+- Remigiusz's Claude (`claude/feelfx`): feel pass: music by situation (music director, slots + MUSIC_LIST.md for Suno), classic-style menu sounds and voice-like barks (tools/sfxgen.py), top-left quest banners, centre level-up flourish, Polish letters in every bundled font.
 - Remigiusz's Claude (`claude/subs`): cinematic subtitles for the escape's cold open and every story scene (scenes.js): letterbox slide-in, lower-third band, word fade/rise, speaker names, act cards with a gold rule, Polish no-orphan line breaks; tests/cinesubs_ui.py.
 - Remigiusz's Claude (`claude/party2`): party: when the leader leaves a dungeon, everyone leaves (loot vote for all, then all outside); a member still leaves alone; a dropped leader stays a drop-out (dundropout.js).
 - Remigiusz's Claude (`claude/rigfix`): painted hero rig: head centred on the neck and set into the collar, sword hand lined up with the forearm, shield shows its back on the far arm, no painted plugs at knees/elbows/ankles; joint tests (test_rigjoints.js, rigfix_ui.py). Shield-back art requested from Kacper.

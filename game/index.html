@@ -22,6 +22,18 @@
 @font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:600;font-display:swap;src:url(font-cormorant-garamond-600.woff2) format("woff2")}
 @font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:700;font-display:swap;src:url(font-cormorant-garamond-700.woff2) format("woff2")}
 @font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:600;font-display:swap;src:url(font-cormorant-garamond-600-italic.woff2) format("woff2")}
+/* Polish and other accented letters (ą ć ę ł ń ś ź ż …): the Latin Extended-A part of each font, from @fontsource (subset). A page
+   only fetches one of these when such a letter is on screen, so English players never download them. */
+@font-face{font-family:"Cinzel";font-style:normal;font-weight:600;font-display:swap;unicode-range:U+0100-017F,U+0304,U+0308;src:url(font-cinzel-600-ext.woff2) format("woff2")}
+@font-face{font-family:"Cinzel";font-style:normal;font-weight:700;font-display:swap;unicode-range:U+0100-017F,U+0304,U+0308;src:url(font-cinzel-700-ext.woff2) format("woff2")}
+@font-face{font-family:"Barlow Semi Condensed";font-style:normal;font-weight:400;font-display:swap;unicode-range:U+0100-017F,U+0304,U+0308;src:url(font-barlow-semi-condensed-400-ext.woff2) format("woff2")}
+@font-face{font-family:"Barlow Semi Condensed";font-style:normal;font-weight:500;font-display:swap;unicode-range:U+0100-017F,U+0304,U+0308;src:url(font-barlow-semi-condensed-500-ext.woff2) format("woff2")}
+@font-face{font-family:"Barlow Semi Condensed";font-style:normal;font-weight:600;font-display:swap;unicode-range:U+0100-017F,U+0304,U+0308;src:url(font-barlow-semi-condensed-600-ext.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:500;font-display:swap;unicode-range:U+0100-017F,U+0304,U+0308;src:url(font-barlow-condensed-500-ext.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:600;font-display:swap;unicode-range:U+0100-017F,U+0304,U+0308;src:url(font-barlow-condensed-600-ext.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:600;font-display:swap;unicode-range:U+0100-017F,U+0304,U+0308;src:url(font-cormorant-garamond-600-ext.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:700;font-display:swap;unicode-range:U+0100-017F,U+0304,U+0308;src:url(font-cormorant-garamond-700-ext.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:600;font-display:swap;unicode-range:U+0100-017F,U+0304,U+0308;src:url(font-cormorant-garamond-600-italic-ext.woff2) format("woff2")}
 /* game icons (gameicons.js): line icons on U+E100-E1FF. Each UI font face above has an icon twin (same family, style and
    weight) so an icon is just a character in any text. GameIcons is the font alone (for canvas text in other fonts). */
 @font-face{font-family:"GameIcons";font-weight:100 900;font-display:block;unicode-range:U+E100-E1FF;src:url(font-gameicons.woff2) format("woff2")}
