@@ -6537,6 +6537,8 @@ body:has(#tbf) .nc2meet,body:has(#tbwatch) .nc2meet,body:has(#modal) .nc2meet,bo
 .jm-lrow{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:3px 0;border-bottom:1px solid rgba(255,255,255,.05)}.jm-lrow span{min-width:0;overflow-wrap:anywhere}
 @media (max-width:400px){.jm-venue,.jm-good{flex-wrap:wrap}.jm-venue .jm-btns,.jm-good .jm-btns{width:100%}.jm-venue .jm-btns .btn,.jm-good .jm-btns .btn{flex:1}}
 .jm-rg canvas{max-width:300px}
+/* the "Quest added" card on phones: the title wrapped letter by letter (flex column squeezed by its buttons); title on its own row */
+@media (max-width:600px){#tkadd{flex-wrap:wrap;width:min(94vw,460px)}#tkadd .tka-t{flex:1 1 100%}#tkadd .btn{flex:1}}
 </style>
 <script src="gameicons.js"></script>
 <script src="vrand.js"></script>
