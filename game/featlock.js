@@ -250,7 +250,7 @@ const FEATLOCK = (() => {
       const fl = s && s.flk;
       if (!fl || !Array.isArray(fl.q) || !fl.q.length || !gated(s)) { clearInterval(pumpT); pumpT = 0; return; }
       const calm = calmNow(s);
-      if (!calm && cardUp) fl.lc = Date.now() / 1000;   // [qa4] the gap counts from when the last card was closed, not from when it came up
+      if (!calm && (cardUp || (DOM && document.querySelector(".rw-sheet")))) fl.lc = Date.now() / 1000;   // [qa4] the gap counts from when the last card (any reward card) was closed, not from when it came up
       if (calm) cardUp = false;
       calmN = calm ? calmN + 1 : 0;
       if (calmN < CALM_TICKS) return;
