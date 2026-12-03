@@ -113,6 +113,7 @@ var FIGHTLOG_PL = (() => {
     if ((m = x.match(/^hits (\d+)(.*)$/))) return dmg(m[1]) + tail(m[2]);
     if ((m = x.match(/^hits (.+?) (\d+)(.*)$/))) return `${N(m[1])}: ${dmg(m[2])}` + tail(m[3]);
     if ((m = x.match(/^misses(.*)$/))) return "pudło" + tail(m[1]);
+    if ((m = x.match(/^attacks, but you dodge(.*)$/))) { const tl = tail(m[1]); return tl == null ? null : "atakuje, ale robisz unik" + tl; }   // [qa3] the combat mod's dodge roll
     if ((m = x.match(/^([+−-]?\d+)(\s*\(.*|\s*\+flank.*)?$/))) { const tl = tail(m[2] || ""); return tl == null ? null : m[1] + tl; }
     if ((m = x.match(/^goes for (.+?)(\s*\(.*)?$/))) return `rzuca się na: ${N(m[1])}` + tail(m[2] || "");
     return body(x);
@@ -383,7 +384,7 @@ var FIGHTLOG_PL = (() => {
       return res;
     } finally { busy--; }
   }
-  return { tr, body, tail, paren, N, W, AI, PAREN, S };
+  return { tr, body, tail, paren, rt, N, W, AI, PAREN, S };
 })();
 I18N_EXTRA.pat.unshift([/^[\s\S]{3,600}$/, (m) => FIGHTLOG_PL.tr(m[0])]);   // first: it only answers when the whole line comes out Polish
 

@@ -15,7 +15,7 @@ const PATCHNOTES = (() => {
       "Side quests: when several people in a town want a word, the button says \"+5 more\" and a tap lists them all to pick from. Before it showed only one of them (Kornhald had 17), and a quest offered in every town could hide the local ones for good.",
       "On phones the \"Quest added\" card is full width again: long quest names were squeezed to a letter or two per line.",
       "Tapping a greyed-out Hire button now tells you why: your housecarl is already with you, the hireling wants more gold, and so on. Before, nothing happened.",
-      "Polish fight log: \"mistimed\", \"shaky\" and \"perfect!\" from the timing games are in Polish now.",
+      "Polish fight log: \"mistimed\", \"shaky\" and \"perfect!\" from the timing games, and the new flank attacks and dodge rolls, are in Polish now.",
       "The Centurion master at the Great Dynamo hits a little softer: it was a wall for heroes at its level.",
     ] },
     { id: "b459-qolmod", build: 459, date: "4 Dec 2026", title: "A clearer map, and pouches for more room", items: [

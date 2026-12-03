@@ -1,7 +1,8 @@
 /* Gameplay QA round 3 (Dec 2026): regressions for what turned up while playing acts 2-6, side and faction quests,
    jobs, hunting, spells, gear and a 2-player party on a phone, in English and Polish.
    node test_qa_play3.js   (W=/path/to/game/ for another copy)
-   - the Polish fight log: the timing mini-game notes ("(mistimed)", "(shaky)", "(perfect!)") come out Polish
+   - the Polish fight log: the timing mini-game notes ("(mistimed)", "(shaky)", "(perfect!)") and the combat mod's
+     flank attacks and dodge rolls ("darts in from the side: misses", "attacks, but you dodge") come out Polish
    - a greyed Hire button answers a tap with why, in Polish too ("Jenassa wants 500 gold.")
    - the "wants a word" chip offers a local quest giver before a quest offered in any town
    - story scenes: every map effect has a finite size (a single-number radius gave NaN: a page error in Act IV) */
@@ -26,7 +27,9 @@ let n = 0, fails = 0; const ok = (x, m) => { n++; if (!x) { fails++; console.err
 
 // ---- the Polish fight log: timing notes
 for (const [en, pl] of [["Attack: 9 (mistimed) +flank", "Atak: 9 (nie w porę) +z flanki"], ["Power attack: 20 (mistimed)", "Potężny atak: 20 (nie w porę)"],
-  ["Healing: +20 (shaky)", "Leczenie: +20 (niepewnie)"], ["Healing: +20 (perfect!)", "Leczenie: +20 (idealnie!)"], ["Attack: 12 (perfect timing!) +flank", "Atak: 12 (idealne wyczucie!) +z flanki"]])
+  ["Healing: +20 (shaky)", "Leczenie: +20 (niepewnie)"],
+  [" Flank attack → you: Lone wolf darts in from the side: misses", " Atak z flanki → ty: Samotny wilk doskakuje z boku: pudło"],
+  ["Ash wraith's aimed shot flies: attacks, but you dodge (dodge roll)", "Popielny upiór oddaje wycelowany strzał: atakuje, ale robisz unik (przewrót)"], ["Healing: +20 (perfect!)", "Leczenie: +20 (idealnie!)"], ["Attack: 12 (perfect timing!) +flank", "Atak: 12 (idealne wyczucie!) +z flanki"]])
   ok(I18N.tr(en) === pl, `fight log in Polish: ${en} -> ${I18N.tr(en)}`);
 
 // ---- hiring: every reason a greyed Hire button gives has Polish
