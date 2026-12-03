@@ -91,8 +91,11 @@ const NOCOVER = (() => {
       const m = 4, pts = [[(c.left + c.right) / 2, (c.top + c.bottom) / 2], [c.left + m, c.top + m], [c.right - m, c.top + m], [c.left + m, c.bottom - m], [c.right - m, c.bottom - m]];
       for (const [px, py] of pts) {
         if (px < 0 || py < 0 || px >= innerWidth || py >= innerHeight) continue;
-        for (const e of document.elementsFromPoint(px, py)) {
-          if (e === document.body || e === document.documentElement || e.closest(FLOAT) || e.closest("#nfhbtn, #bugbtn")) continue;
+        /* [perfpass] the top element alone (elementFromPoint) is several times cheaper than the whole stack; the stack is
+           only read when the top one is skipped (the page, a floating button), so the answer is the same as before */
+        const top = document.elementFromPoint(px, py), skip = (e) => !e || e === document.body || e === document.documentElement || e.closest(FLOAT) || e.closest("#nfhbtn, #bugbtn");
+        for (const e of skip(top) ? document.elementsFromPoint(px, py) : [top]) {
+          if (skip(e)) continue;
           if (seen.has(e)) break;
           seen.add(e);
           for (const n of e.childNodes) {

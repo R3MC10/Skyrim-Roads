@@ -80,7 +80,9 @@ const ART = (() => {
     const t = typeof performance !== "undefined" ? performance.now() : Date.now();
     if (boxPx && innerWidth === boxW && t - boxAt < 15000) return boxPx;   // [perf] a resize clears it at once (below); the rest of the time 15 s is plenty
     if (!screenPx.hooked && typeof addEventListener === "function") { screenPx.hooked = true; addEventListener("resize", () => { boxPx = 0; }, { passive: true }); }
-    const z = parseFloat(getComputedStyle(document.documentElement).zoom) || 1, d = (typeof devicePixelRatio !== "undefined" && devicePixelRatio) || 1;
+    /* [perfpass] the page zoom is read from what access.js set (html.a11y-zoom + --tz), not getComputedStyle(): that made
+       the browser restyle the whole page in the middle of a tick (up to ~1 s on a slow phone with the Items list open) */
+    const h = document.documentElement, z = (h.classList.contains("a11y-zoom") && parseFloat(h.style.getPropertyValue("--tz"))) || 1, d = (typeof devicePixelRatio !== "undefined" && devicePixelRatio) || 1;
     const side = innerWidth >= 1100 ? document.getElementById("side") : null, sw = side ? side.getBoundingClientRect().width : 0;
     const box = innerWidth >= 1100 ? Math.max(sw, Math.min(innerWidth * 0.5, 980) * z) : Math.min(innerWidth, 640) * z;   // screen px the picture may fill
     boxPx = box * Math.min(3, d); boxAt = t; boxW = innerWidth;
