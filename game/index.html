@@ -2119,6 +2119,7 @@ html.a11y-hc .ti-box,html.a11y-hc .ti-box i,html.a11y-hc .ti-what{color:#ece6d8}
 .au-ht{min-width:0;flex:1}.au-ht small{display:block;font-family:"Cinzel",serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
 .au-ht b{display:block;font-family:"Cinzel",serif;font-size:18px;line-height:1.2;color:var(--sk-ink,#ece8de);overflow-wrap:anywhere}
 .au-ht b.au-name{cursor:pointer}
+@media (max-width:380px){#side .au-back{max-width:40%;padding:0 8px}.au-ht b{font-size:16px;overflow-wrap:break-word}}   /* [qa4] 360px: "GUSTHOL/M" broke mid-word beside a wide back button */
 .au-sibs,.mp-f{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--sk-line,#3a3a3a);margin:0 0 6px}
 .au-sibs::-webkit-scrollbar,.mp-f::-webkit-scrollbar{display:none}
 #side .au-sibs button,#side .mp-f button{flex:none;white-space:nowrap;background:none;border:0;border-bottom:2px solid transparent;color:var(--sk-mute,#9d978a);font-family:var(--sk-ui,GameIcons,system-ui);font-weight:600;font-size:13px;letter-spacing:.05em;text-transform:uppercase;padding:6px 8px;min-height:40px;cursor:pointer}
