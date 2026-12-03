@@ -303,11 +303,14 @@ const NCSIDE = (() => {
       root.classList.toggle("chipdock", !!v);
     } catch (e) { /* no page */ }
   }
+  /* [qa3] one chip, several talks here: a quest you're on first, then a giver who lives here, and only then a quest
+     offered in any town (the roaming coin used to sit on every town's chip and hide the local givers for good) */
+  const pickTalk = (list) => list.find((x) => !x.fresh) || list.find((x) => Q[x.id] && Q[x.id].place !== "*town") || list[0];
   function uiTick(S) {
     if (typeof document === "undefined") return;
     if (S) curS = S;
     dock();
-    const h = talksHere(S)[0];
+    const h = pickTalk(talksHere(S));
     let el = document.getElementById("ncside");
     if (!h || (typeof DIALOGUE2 !== "undefined" && DIALOGUE2.isOpen())) { if (el) el.remove(); return; }
     if (!el) {
@@ -341,6 +344,6 @@ const NCSIDE = (() => {
     } catch (e) { /* English only */ }
   }
   install();
-  return { Q, ORDER, add, available, bossFor, makeBoss, startQ, advance, jump, finish, abandon, tick, talksHere, talk, session, tasks, stage, st, uiTick, tid, L, dock };
+  return { Q, ORDER, pickTalk, add, available, bossFor, makeBoss, startQ, advance, jump, finish, abandon, tick, talksHere, talk, session, tasks, stage, st, uiTick, tid, L, dock };
 })();
 if (typeof module !== "undefined") module.exports = NCSIDE;

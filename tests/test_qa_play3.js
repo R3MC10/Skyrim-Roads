@@ -2,7 +2,8 @@
    jobs, hunting, spells, gear and a 2-player party on a phone, in English and Polish.
    node test_qa_play3.js   (W=/path/to/game/ for another copy)
    - the Polish fight log: the timing mini-game notes ("(mistimed)", "(shaky)", "(perfect!)") come out Polish
-   - a greyed Hire button answers a tap with why, in Polish too ("Jenassa wants 500 gold.") */
+   - a greyed Hire button answers a tap with why, in Polish too ("Jenassa wants 500 gold.")
+   - the "wants a word" chip offers a local quest giver before a quest offered in any town */
 const fs = require("fs"), path = require("path"), vm = require("vm");
 const W = process.env.W || path.join(__dirname, "../game/");
 const html = fs.readFileSync(W + "index.html", "utf8");
@@ -11,13 +12,14 @@ const c = { process: { env: {} }, console: { log() {}, warn() {}, error() {}, in
   Object, Array, Set, Map, WeakMap, WeakSet, Proxy, Reflect, Number, String, RegExp, Symbol, Promise, Error, TypeError, structuredClone, performance: { now: () => 0 },
   setTimeout: () => 0, clearTimeout() {}, setInterval: () => 0, clearInterval() {}, requestAnimationFrame: () => 0,
   navigator: { language: "pl-PL", languages: ["pl-PL"] }, localStorage: { getItem: (k) => (k === "rotn_prefs" ? JSON.stringify({ lang: "pl" }) : null), setItem() {}, removeItem() {} } };
-c.window = c; c.globalThis = c;
+c.window = c; c.globalThis = c; c.NC2_FORCE = true;
 vm.createContext(c);
 for (const f of files) {
   if (!fs.existsSync(W + f)) continue;
   try { vm.runInContext(fs.readFileSync(W + f, "utf8").replace(/^(const|let|class) (\w+)/gm, (m, k, n) => (k === "class" ? `var ${n} = class ${n}` : `var ${n}`)), c, { filename: f }); } catch (e) { /* screens that need a browser */ }
 }
-const { I18N, G, TOWNS } = c;
+const { I18N, G, TOWNS, NCSIDE, CAMPAIGN2, WORLD } = c;
+c.NC2_FORCE = undefined; CAMPAIGN2.set(true);
 I18N.setSex("m");
 let n = 0, fails = 0; const ok = (x, m) => { n++; if (!x) { fails++; console.error("FAIL " + m); } };
 
@@ -38,6 +40,19 @@ for (const [en, pl] of [["Attack: 9 (mistimed) +flank", "Atak: 9 (nie w porę) +
   ok(I18N.tr(again) && !/already/.test(I18N.tr(again)), "…in Polish too: " + I18N.tr(again));
   const ui = fs.readFileSync(W + "ui.js", "utf8"), line = ui.split("\n").find((l) => l.includes('data-act="hire"'));
   ok(line && !/\? "disabled" : ""\}>\$\{S\.follower\?\.id === id/.test(line) && /aria-disabled/.test(line), "the Hire button stays tappable when greyed (aria-disabled), so a tap explains why");
+}
+
+// ---- the side-quest chip: a quest offered in every town doesn't hide the local givers
+{
+  const s = G.newSave("c" + Math.random(), "Tess", "nord"); s.level = 20; delete s.intro;
+  let seen = 0;
+  for (const town of ["Riften", "Morthal", "Markarth", "Solitude", "Windhelm"]) {
+    s.location = town; [s.x, s.y] = WORLD.places[town]; s.trip = null; s.dungeon = null;
+    const list = NCSIDE.talksHere(s), h = NCSIDE.pickTalk(list);
+    if (!list.some((x) => NCSIDE.Q[x.id].place === "*town") || !list.some((x) => NCSIDE.Q[x.id].place === town)) continue;
+    seen++; ok(h && NCSIDE.Q[h.id].place === town, `${town}: the chip offers a local giver first (${h && h.id}), not the any-town quest`);
+  }
+  ok(seen >= 2, "found towns with both a local giver and an any-town quest (" + seen + ")");
 }
 
 console.log(fails ? `qa_play3 FAILED ${fails}/${n}` : `qa_play3 ok · ${n} checks`);
