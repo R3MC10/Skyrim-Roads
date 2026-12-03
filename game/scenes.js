@@ -207,16 +207,16 @@ const SCENES = (() => {
       if (!ws.length) return "";
       if (first < 0) first = ws[0].at;
       const who = o.noWho ? "" : whoOf(sh, li, ws.map((w) => w.w).join(" "), lg);
-      const head = who && who !== prevWho ? `<span class="sc-who" style="--d:${Math.max(0, ws[0].at - 250)}ms">${esc(who)}</span>` : "";
+      const head = who && who !== prevWho ? `<span class="sc-who" data-d="${Math.max(0, ws[0].at - 250)}">${esc(who)}</span>` : "";
       prevWho = who;
       const parts = []; let glue = [];
       for (const w of ws) {
-        const span = `<span class="sc-w" style="--d:${w.at}ms">${esc(w.w)}</span>`;
+        const span = `<span class="sc-w" data-d="${w.at}">${esc(w.w)}</span>`;
         if (GLUE.test(w.w)) { glue.push(span); continue; }
         if (glue.length) { parts.push(`<span class="sc-nb">${glue.join(" ")} ${span}</span>`); glue = []; } else parts.push(span);
       }
       if (glue.length) parts.push(glue.join(" "));
-      return `${head}<span class="sc-ln${who ? " said" : ""}">${parts.join(" ")}</span>`;
+      return `${head}<span class="sc-ln${who ? " said" : ""}" data-d="${ws[0].at}">${parts.join(" ")}</span>`;
     }).join("");
     return { html: out, first: Math.max(0, first) };
   }
@@ -317,7 +317,7 @@ const SCENES = (() => {
     if (!paintBackdrop.hooked && typeof ASSETS !== "undefined" && ASSETS.on) { paintBackdrop.hooked = 1; ASSETS.on(() => { try { for (const cv of document.querySelectorAll("canvas[data-scart]:not([data-screal])")) if (realPic(cv.dataset.scart, cv.dataset.scpaint)) paintBackdrop(cv, cv.dataset.scart, cv.dataset.scpaint); } catch (e) { /* fine */ } }); }
     if (sh.sfx) me.timers.push(setTimeout(() => sfx(sh.sfx), sh.sfxAt || 200));
     const cap = kind === "talk" ? null : me.el.querySelector(".sc-cap");
-    if (cap && tl.words.length) dissolve(me, cap, tl);
+    if (cap && tl.words.length) { reveal(me, cap); dissolve(me, cap, tl); }
     const still = reduce();
     if (kind === "still" || kind === "rig") {
       const img = me.el.querySelector(".sc-img"), pn = panOf(sh, i);
@@ -329,6 +329,12 @@ const SCENES = (() => {
     if (kind === "talk") talk(me, sh, tl);
     if (kind === "rig" || kind === "map") loop(me, sh, tl);
     if (kind !== "talk") me.timers.push(setTimeout(() => { if (!me.watch) show(me, i + 1); }, tl.dur));
+  }
+  /* each word (and name, and line for Battery saver) starts its short fade when its time comes: only a few
+     animations run at once (a page full of waiting CSS animations cost a slow phone style work every frame) */
+  function reveal(me, root) {
+    const now = reduce();
+    for (const e of root.querySelectorAll("[data-d]")) { const d = +e.dataset.d || 0; if (now || d <= 0) e.classList.add("on"); else me.timers.push(setTimeout(() => e.classList.add("on"), d)); }
   }
   /* the lines hold after the last word, then dissolve just before the next shot comes in */
   function dissolve(me, cap, tl) {
@@ -343,6 +349,7 @@ const SCENES = (() => {
     if (h && me.watch) { line.textContent = T("Your leader is talking"); return; }   // dialogue2.js shows the leader's lines read-only; the leader's next shot moves us on
     if (h) { me.waiting = true; try { h(sh, { S: S0(), lang: me.lg }, () => { me.waiting = false; show(me, me.i + 1); }); return; } catch (e) { console.warn("scenes talk", e); me.waiting = false; } }
     line.innerHTML = capHTML(sh, tl, me.lg, { noWho: true }).html;   // the name is already above the line
+    reveal(me, line);
     me.timers.push(setTimeout(() => { if (!me.watch) show(me, me.i + 1); }, tl.dur));
   }
   function mapURL() { let u = ""; try { u = typeof ASSETS !== "undefined" && ASSETS.url ? ASSETS.url("map-world") : ""; } catch { /* below */ } return u || "map-world.webp"; }
