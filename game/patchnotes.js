@@ -10,11 +10,18 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
-    { id: "b490-cinesubs", build: 490, date: "4 Dec 2026", title: "Story scenes look like a film", items: [
+    { id: "b491-cinesubs", build: 491, date: "4 Dec 2026", title: "Story scenes look like a film", items: [
       "The opening and every story scene now play like a film: black bars slide in, the words fade in one by one on a soft dark band at the bottom of the picture, stay for a moment, then gently fade away.",
       "When someone speaks, their name appears in small gold letters above the line. Act cards get a gold title and a thin drawn line under it.",
       "Polish: short words like w, z, i and a no longer hang alone at the end of a line.",
       "Tap still goes to the next picture and holding still skips. With reduced motion the words just appear, and Battery saver uses a lighter look.",
+    ] },
+    { id: "b490-parity", build: 490, date: "4 Dec 2026", title: "PC and phone: nothing missing on either", items: [
+      "PC: your warmth, food, drink and rest now show at the top of the map. Click them for the details, eating, drinking and camping.",
+      "PC: a ★ Favourites button on the bottom bar, or press F, opens your favourites wheel (phones have it in the top bar).",
+      "PC: the bard's song game, hunting, fishing and the other mini-games keep their keys. Pressing J or K mid-song no longer opens the Journal or your skills, and W A S D no longer pans the map behind a hunt.",
+      "PC: a treasure map's dig site and other things about the spot you stand on now show in the Area panel.",
+      "PC app: game updates now keep the full-size pictures and music instead of the smaller phone ones.",
     ] },
     { id: "b489-spellnames", build: 489, date: "4 Dec 2026", title: "Magic gets names of its own", items: [
       "Every old spell now has a name of our own, in English and Polish: Emberstream, Rime Shard, Blazing Orb, Leaping Storm, Mending Hand, Birch Hide, Wraith Sword, Call Spirit Wolf, Soul Snare, Steel Heart and about ninety more. Same spells, same effects, nothing to relearn.",

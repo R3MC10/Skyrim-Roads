@@ -1,7 +1,7 @@
 // Builds www/ (what goes inside the app) from game/ (the same files as the online game).
 import fs from "node:fs"; import path from "node:path"; import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const www = path.join(root, "www"), game = path.join(root, "game");
+const www = process.env.WWW ? path.resolve(process.env.WWW) : path.join(root, "www"), game = path.join(root, "game");   // WWW=dir: build elsewhere (tests/test_buildparity.js)
 fs.rmSync(www, { recursive: true, force: true }); fs.mkdirSync(path.join(www, "fonts"), { recursive: true });
 for (const f of fs.readdirSync(game)) if (f !== "testsamples.js") fs.copyFileSync(path.join(game, f), path.join(www, f));   // testsamples.js is test-only
 fs.copyFileSync(path.join(root, "app.js"), path.join(www, "app.js"));

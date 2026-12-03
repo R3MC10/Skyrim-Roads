@@ -9,7 +9,8 @@
    - Hero, Journal, Social... open full-screen over a blurred map; Items and Magic too; Tab's compass over a dimmed map
    Mouse: drag to pan (any zoom), wheel to zoom smoothly toward the cursor (from all of Skyrim to close up),
    click a place to pick it, double-click to set off. Keys: W A S D / arrows pan (the compass takes them while it's open),
-   Space back to your hero, M world, L places, 1-5 the five tabs, C hero, J journal, I items, K skills, P magic, Q quest tracker. Nothing fires while typing,
+   Space back to your hero, M world, L places, 1-5 the five tabs, C hero, J journal, I items, K skills, P magic, Q quest tracker,
+   F the favourites wheel (★ on the bar; phones have it in the top bar). Nothing fires while typing,
    in fights or mini-games.
    Phones keep their layout: all of this switches on only for a fine pointer (mouse) and a window ≥ 1100 × 620.
    Hero → Settings → Map → Map quality (Low / Medium / High) sets how alive the map is (mapfx.js). */
@@ -94,19 +95,38 @@ const PCMAP = (() => {
       t.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10a2 2 0 0 1 2 2v14l-3-2-3 2-3-2-3 2V5a2 2 0 0 1 0 0z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 8h6M9 11.5h6M9 15h3" stroke="currentColor" stroke-width="1.4"/></svg>`;
       t.onclick = () => toggleQuest(true); document.body.appendChild(t);
     }
+    if (!$("#pcsurv")) {   // [parity] the warmth / food / drink / rest strip: phones see it on the World screen, which the PC map covers
+      const v = document.createElement("div"); v.id = "pcsurv"; v.className = "pcsurv";
+      v.addEventListener("click", (e) => { const b = e.target.closest("[data-act]"); if (b) fireSide(b.dataset.act); });
+      document.body.appendChild(v);
+    }
     if (!$("#pcclose")) { const x = document.createElement("button"); x.id = "pcclose"; x.className = "pcclose"; x.innerHTML = `✕ <span>${esc(L("Back to the map"))}</span>`; x.onclick = () => ctx.go("map"); document.body.appendChild(x); }
     html().classList.toggle("pcq-off", prefs().pcQuest === false);
-    lastBar = lastQuest = lastParty = "";
+    lastBar = lastQuest = lastParty = lastSurv = "";
     refresh();
   }
-  function teardown() { for (const id of ["pcbar", "pcparty", "pcquest", "pcqtab", "pcclose"]) document.getElementById(id)?.remove(); for (const c of [...html().classList]) if (/^pc-/.test(c)) html().classList.remove(c); }
+  function teardown() { for (const id of ["pcbar", "pcparty", "pcquest", "pcqtab", "pcclose", "pcsurv"]) document.getElementById(id)?.remove(); for (const c of [...html().classList]) if (/^pc-/.test(c)) html().classList.remove(c); }
 
   function refresh() {
     const S = ctx.S(); if (!S || !$("#pcbar")) return;
     const tab = ctx.tab(), mode = modeOf(tab), h = html();
     h.classList.toggle("pc-home", mode === "home"); h.classList.toggle("pc-side", mode === "side"); h.classList.toggle("pc-full", mode === "full");
     h.classList.toggle("pc-reduce", reduce());
-    paintBar(S); paintQuest(S); paintParty(S);
+    paintBar(S); paintQuest(S); paintParty(S); paintSurv(S);
+  }
+  /* [parity] a panel button outside #side: the game's own click handler runs it (a hidden twin inside #side) */
+  function fireSide(act) {
+    const side = $("#side"); if (!side) return;
+    const b = document.createElement("button"); b.type = "button"; b.hidden = true; b.dataset.act = act;
+    side.appendChild(b); try { b.click(); } finally { b.remove(); }
+  }
+  let lastSurv = "";
+  function paintSurv(S) {
+    const el = $("#pcsurv"); if (!el) return;
+    let out = "";
+    try { out = typeof WFX !== "undefined" && WFX.coldHTML ? WFX.coldHTML(S) : ""; } catch { /* no survival */ }
+    if (out === lastSurv) return;
+    lastSurv = out; el.innerHTML = out; el.classList.toggle("on", !!out);
   }
   // ---- the bottom bar
   function paintBar(S) {
@@ -123,6 +143,7 @@ const PCMAP = (() => {
       social: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 20c.6-3.6 3-5.5 6-5.5s5.4 1.9 6 5.5M16 5.5a3 3 0 0 1 0 5.6M18 14.8c1.6.7 2.6 2.4 3 5.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>',
       menu: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" stroke="currentColor" stroke-width="1.6"/></svg>',
       world: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>',
+      fav: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.5 5.4 5.9.7-4.4 4 1.2 5.8L12 16.6l-5.2 2.9 1.2-5.8-4.4-4 5.9-.7z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>',
       hero: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="3.4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5 21c.8-4.6 3.5-7 7-7s6.2 2.4 7 7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>',
     };
     const out = `<div class="pcb-who"><span class="pcb-lv num" aria-label="${esc(L("Level"))}">${b.level}</span><div class="pcb-nm"><b>${esc(S.name)}</b>
@@ -131,7 +152,7 @@ const PCMAP = (() => {
       <span class="pcb-stat num${b.over ? " over" : ""}" title="${esc(L("Carry weight"))}"> ${b.w}/${b.cap}</span>
       ${clock ? `<span class="pcb-stat pcb-clock">${esc(clock)}</span>` : ""}
       <span class="pcb-sp"></span>
-      ${btn("world", "M", "World", I.world, 1)}${btn("town", "A", "Area", I.town, 2)}${btn("hero", "C", "Hero", I.hero, 3)}${btn("log", "J", "Journal", I.log, 4)}${btn("social", "O", "Social", I.social, 5)}${btn("menu", "", "Menu", I.menu)}`;
+      ${btn("world", "M", "World", I.world, 1)}${btn("town", "A", "Area", I.town, 2)}${btn("hero", "C", "Hero", I.hero, 3)}${btn("log", "J", "Journal", I.log, 4)}${btn("social", "O", "Social", I.social, 5)}${typeof FAVWHEEL !== "undefined" ? btn("fav", "F", "Favourites", I.fav) : ""}${btn("menu", "", "Menu", I.menu)}`;   // [parity] ★ favourites: phones have it in the top bar, which the PC map hides
     if (out === lastBar) return;
     lastBar = out; $("#pcbar").innerHTML = out;
   }
@@ -148,6 +169,7 @@ const PCMAP = (() => {
     if (a === "hero") { const M = typeof MENUS !== "undefined" ? MENUS : null; ctx.closeMenu(); ctx.go(M && M.groupOf(ctx.tab()) === "hero" ? "map" : M ? M.pick("hero") : "hero"); refresh(); return; }
     if (a === "skills") { if (typeof TABMENU !== "undefined" && TABMENU.go) TABMENU.go("char", false); else ctx.go("hero"); return; }
     if (a === "social") { $("#socBtn")?.click(); return; }
+    if (a === "fav") { if (typeof FAVWHEEL !== "undefined") { FAVWHEEL.open ? FAVWHEEL.hide() : FAVWHEEL.show(); } return; }
     if (a === "menu") { $("#sndBtn")?.click(); return; }
     ctx.closeMenu();
     ctx.go(ctx.tab() === a ? "map" : a);   // the same button again: back to the map
@@ -251,7 +273,7 @@ const PCMAP = (() => {
     const t = e.target, tag = (t && t.tagName) || "";
     if (/^(INPUT|TEXTAREA|SELECT)$/.test(tag) || t?.isContentEditable) return true;
     if (BUSY.some((id) => document.getElementById(id))) return true;
-    if (document.querySelector(".mg-on, [data-minigame], #fishbar")) return true;
+    if (document.querySelector(".mg-on, [data-minigame], #fishbar, .craftgame, .smithgame, .xgame, .lockpick, .rct-wrap")) return true;   // [parity] every mini-game has the keys (the bard's D F J K, hunting's W A S D / F...)
     if (typeof TB !== "undefined" && TB.open) return true;
     return false;
   }
@@ -267,7 +289,7 @@ const PCMAP = (() => {
     }
     if (e.repeat) return;
     if (k === " " || k === "spacebar") { if (tw || sky || modal) return; e.preventDefault(); e.stopPropagation(); ctx.recentre(); return; }
-    const map = { m: "world", c: "hero", j: "log", i: "items", k: "skills", p: "magic", l: "places" };   // A (Area) and O (Social): desktop.js; A also pans the map
+    const map = { m: "world", c: "hero", j: "log", i: "items", k: "skills", p: "magic", l: "places", f: "fav" };   // A (Area) and O (Social): desktop.js; A also pans the map
     if (modal || tw && !map[k]) return;
     if (map[k]) { e.preventDefault(); e.stopPropagation(); act(map[k]); return; }
     if (k === "q" && !sky) { e.preventDefault(); e.stopPropagation(); toggleQuest(); }
