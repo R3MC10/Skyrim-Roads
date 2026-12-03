@@ -278,13 +278,13 @@
   } });
   COMPANIONS.def("nc_elspeth", {
     name: ELS, short: t("Elspeth", "Elspeth"), race: "breton", sex: "f", arch: "spellsword", cap: 60, hp: 150, dmg: 13, kit: ["elven_sword", "leather_armor"],
-    personality: t("A Breton noble duelist in a mask she never removes. Elegant, vain and secretly kind. Duels for sport. Once a Smiler's copy who chose to stay human.", "Wellańska szlachcianka i pojedynkowiczka w masce, której nigdy nie zdejmuje. Elegancka, próżna i potajemnie dobra. Pojedynkuje się dla sportu. Kiedyś kopia Uśmiechniętego, która wybrała bycie człowiekiem."),
+    personality: t("A Breton noble duelist in a mask she never removes. Elegant, vain and secretly kind. Duels for sport. Once a Smiler's copy who chose to stay human.", "Wellańska szlachcianka i pojedynkowiczka w masce, której nigdy nie zdejmuje. Elegancka, próżna i potajemnie dobra. Pojedynkuje się dla sportu. Kiedyś kopia Uśmiechacza, która wybrała bycie człowiekiem."),
     humour: [t("I don't sweat. I glisten. Strategically.", "Ja się nie pocę. Ja lśnię. Strategicznie."), t("Mud. On my boots. I shall be writing to someone about this.", "Błoto. Na moich butach. Napiszę w tej sprawie do kogoś.")],
     likes: { brave: 1, kind: 1, careful: 1 }, hates: { cruel: 2, greed: 1 },
     yes: [t("Exquisite.", "Wyborne.")], no: [t("How dreadfully common.", "Jakie okropnie pospolite.")],
     recruit: { how: "rival", place: "Solitude", need: { flag: "nc_elspeth_ok" }, dlg: "nc_elspeth_meet", hint: t("Lady Elspeth is in Solitude, pretending she didn't enjoy losing to you. Or winning. She's vague about it.", "Lady Elspeth jest w Samotni i udaje, że nie sprawiła jej przyjemności porażka z tobą. Albo zwycięstwo. Mówi o tym mgliście.") },
     banter: {
-      road: [t("Walk with your chin up. The road should feel honoured.", "Idź z podniesioną głową. Droga powinna czuć się zaszczycona."), t("I've counted four Smilers in this hold. Three are tax collectors. One is a very good baker.", "Naliczyłam w tym holdzie czterech Uśmiechniętych. Trzech to poborcy. Jeden to bardzo dobry piekarz."),
+      road: [t("Walk with your chin up. The road should feel honoured.", "Idź z podniesioną głową. Droga powinna czuć się zaszczycona."), t("I've counted four Smilers in this hold. Three are tax collectors. One is a very good baker.", "Naliczyłam w tym władztwie czterech Uśmiechaczy. Trzech to poborcy. Jeden to bardzo dobry piekarz."),
         t("A duel is a conversation with better posture.", "Pojedynek to rozmowa z lepszą postawą."), t("Sometimes I forget whose memories I'm having. Then I have tea.", "Czasem zapominam, czyje wspomnienia mam. Wtedy piję herbatę."),
         t("Do try not to bleed on my cloak. It's borrowed. From myself.", "Postaraj się nie krwawić na mój płaszcz. Jest pożyczony. Od samej siebie."), t("I'm told I was 'made'. Darling, everyone is made. I simply had a stranger tailor.", "Mówią, że zostałam »zrobiona«. Kochanie, każdy jest zrobiony. Ja po prostu miałam dziwniejszego krawca."),
         t("When I lunge, look away. It's rude to stare at genius.", "Kiedy robię wypad, odwróć wzrok. Gapienie się na geniusz jest niegrzeczne."), t("You'd look wonderful in a mask. Not mine. Get your own.", "Wyglądałbyś cudownie w masce. Nie w mojej. Zdobądź własną.")],
@@ -297,7 +297,7 @@
     },
     interject: [{ tags: ["town"], line: t("Let me. I speak fluent noble.", "Pozwól mi. Mówię płynnie po szlachecku.") }, { tags: ["daedra"], line: t("It's smiling too much. I'd know.", "Za dużo się uśmiecha. Ja bym wiedziała.") }],
     pairs: {
-      nc_odalys: [[t("You keep notes on me, wizard.", "Robisz o mnie notatki, czarodziejko."), t("You're the most interesting Smiler I've ever met. Former Smiler.", "Jesteś najciekawszym Uśmiechniętym, jakiego spotkałam. Byłym Uśmiechniętym."), t("Underline 'former', darling.", "Podkreśl »byłym«, kochanie.")]],
+      nc_odalys: [[t("You keep notes on me, wizard.", "Robisz o mnie notatki, czarodziejko."), t("You're the most interesting Smiler I've ever met. Former Smiler.", "Jesteś najciekawszym Uśmiechaczem, jakiego spotkałam. Byłym Uśmiechaczem."), t("Underline 'former', darling.", "Podkreśl »byłym«, kochanie.")]],
       nc_saska: [[t("Your bracelets clash.", "Twoje bransoletki się gryzą."), t("Saska's bracelets are having a conversation.", "Bransoletki Saski rozmawiają ze sobą.")]],
       nc_hrolf: [[t("Ser Hrolf, may I have this dance?", "Panie Hrolfie, czy mogę prosić o ten taniec?"), t("I have not danced in three thousand years, my lady. I shall step on everything.", "Nie tańczyłem od trzech tysięcy lat, pani. Nadepnę na wszystko.")]],
       nc_mirri: [[t("Little mage, your spider is staring at me.", "Mała magiczko, twój pająk się na mnie gapi."), t("I'm NOT little. And Duchess stares at everyone who wears lace.", "NIE jestem mała. A Duchess gapi się na każdego, kto nosi koronki.")]],

@@ -92,7 +92,7 @@
     stages: [
       { title: { en: "A New Song", pl: "Nowa piosenka" }, text: { en: "Lisette wants you to hear something.", pl: "Lisette chce, żebyś czegoś posłuchał." },
         talk: "start", nodes: {
-          a: { say: { en: "I won the other two back! And I wrote a new one. About you. It rhymes 'hero' with 'zero'. Affectionately.", pl: "Odzyskałam pozostałe dwie! I napisałam nową. O tobie. Rymuje się „bohater” z „ciężki kater”. Czule." },
+          a: { say: { en: "I won the other two back! And I wrote a new one. About you. It rhymes 'hero' with 'zero'. Affectionately.", pl: "Odzyskałam pozostałe dwie! I napisałam nową. O tobie. Rymuje „bohatera” z „frajerem”. Czule." },
             opts: [
               { text: { en: "[Speech] Change one line and it's a deal.", pl: "[Retoryka] Zmień jeden wers i mamy umowę." }, check: { skill: "Speech", dc: 30 }, okFin: "talk", fail: "b" },
               { text: { en: "Sing it, then.", pl: "No to śpiewaj." }, go: "b" },

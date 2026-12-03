@@ -14,7 +14,7 @@ const JOBSDATA = (() => {
       { at: 40, name: P("Inn Singer", "Śpiewak karczemny") },
       { at: 120, name: P("Hall Bard", "Bard sali") },
       { at: 300, name: P("Court Bard", "Bard dworski") },
-      { at: 650, name: P("Master Skald", "Mistrz skald") },
+      { at: 650, name: P("Master Skald", "Mistrz skaldów") },
     ],
     merchant: [
       { at: 0, name: P("Peddler", "Domokrążca") },
@@ -38,21 +38,21 @@ const JOBSDATA = (() => {
       P("City inns open to you. Innkeepers know your face: rooms cost 10% less.", "Otwierają się karczmy w wielkich miastach. Karczmarze cię znają: pokoje o 10% taniej."),
       P("The Hall of Voices lets you on its own stage. People like you: prices 3% better.", "Sala Głosów wpuszcza cię na swoją scenę. Ludzie cię lubią: ceny o 3% lepsze."),
       P("The Festival of Voices (once a week). After a great show, fans tell you rumours.", "Festiwal Głosów (raz w tygodniu). Po świetnym występie fani zdradzają ci plotki."),
-      P("The title Master Skald. Prices another 3% better, and tips grow by a fifth.", "Tytuł Mistrz skald. Ceny o kolejne 3% lepsze, a napiwki rosną o jedną piątą."),
+      P("The title Master Skald. Prices another 3% better, and tips grow by a fifth.", "Tytuł: Mistrz skaldów. Ceny o kolejne 3% lepsze, a napiwki rosną o jedną piątą."),
     ],
     merchant: [
       P("Buy and sell crates of trade goods. A backpack frame holds 3.", "Kupujesz i sprzedajesz skrzynie towarów. Stelaż na plecy mieści 3."),
       P("Caravan contracts open. A handcart and a mule cart can be bought.", "Otwierają się kontrakty karawanowe. Można kupić wózek ręczny i wóz z mułem."),
       P("Risky contracts (more pay, more ambushes). The covered wagon.", "Ryzykowne kontrakty (więcej zapłaty, więcej zasadzek). Kryty wóz."),
       P("The merchant's wagon. Trading posts give you 3% better prices on crates.", "Wóz kupiecki. Faktorie dają ci o 3% lepsze ceny za skrzynie."),
-      P("The title Merchant Prince, and you can buy a share in a trading house.", "Tytuł Książę kupców i możesz kupić udział w domu handlowym."),
+      P("The title Merchant Prince, and you can buy a share in a trading house.", "Tytuł: Książę kupców. Możesz kupić udział w domu handlowym."),
     ],
     hunter: [
       P("Lodge bounties and the trophy wall.", "Zlecenia chaty i ściana trofeów."),
       P("Tracks turn up a quarter more often.", "Tropy pojawiają się o jedną czwartą częściej."),
-      P("The lodge pays 10% more for pelts, and its bounties pay 10% more.", "Chata płaci o 10% więcej za futra, a jej zlecenia płacą o 10% więcej."),
+      P("The lodge pays 10% more for pelts, and its bounties pay 10% more.", "Chata płaci o 10% więcej za futra i za swoje zlecenia."),
       P("You hit beasts 5% harder. The lodge sends you after legendary beasts.", "Bijesz bestie o 5% mocniej. Chata wysyła cię na legendarne bestie."),
-      P("The title Lodge Elder, and one more spot on your trophy wall.", "Tytuł Starszy chaty i jedno miejsce więcej na ścianie trofeów."),
+      P("The title Lodge Elder, and one more spot on your trophy wall.", "Tytuł: Starszy chaty i jedno miejsce więcej na ścianie trofeów."),
     ],
   };
   const TITLES = { bard: "Master Skald", merchant: "Merchant Prince", hunter: "Lodge Elder" };
@@ -174,8 +174,8 @@ const JOBSDATA = (() => {
         P("A one-eyed caravan master", "Jednooki karawaniarz"), P("A brewer with big plans", "Piwowar z wielkimi planami"), P("The Jarl's purse-keeper", "Skarbnik jarla"),
         P("A widowed farmer", "Owdowiała rolniczka"), P("Two quarrelling brothers", "Dwaj skłóceni bracia"), P("A smith short of iron", "Kowal, któremu brakuje żelaza"), P("A pale scholar", "Blady uczony")],
       tasks: [
-        { id: "sellg", kind: "good:sold", rank: 1, n: [3, 4, 6], pay: 40, pts: 4, text: P("Sell {n} crates of {g} anywhere.", "Sprzedaj {n} skrzyń: {g}, gdziekolwiek.") },
-        { id: "bring", kind: "goodtown:sold", rank: 1, n: [2, 3, 4], pay: 60, pts: 5, text: P("Bring {n} crates of {g} to {t} and sell them there.", "Przywieź {n} skrzyń: {g} do miejsca {t} i tam je sprzedaj.") },
+        { id: "sellg", kind: "good:sold", rank: 1, n: [3, 4, 6], pay: 40, pts: 4, text: P("Sell {n} crates of {g} anywhere.", "Sprzedaj gdziekolwiek skrzynie z towarem: {g} (sztuk: {n}).") },
+        { id: "bring", kind: "goodtown:sold", rank: 1, n: [2, 3, 4], pay: 60, pts: 5, text: P("Bring {n} crates of {g} to {t} and sell them there.", "Przywieź do {t} skrzynie z towarem: {g} (sztuk: {n}) i tam je sprzedaj.") },
         { id: "profit", kind: "c:profit", rank: 1, n: [80, 150, 260], pay: 45, pts: 5, text: P("Make {n} gold of profit trading crates.", "Zarób {n} złota czystego zysku na skrzyniach.") },
         { id: "contract", kind: "c:cons", rank: 2, n: [1, 1, 2], pay: 70, pts: 7, text: P("Finish {n} caravan contract(s).", "Wykonaj kontrakty karawanowe ({n}).") },
         { id: "towns", kind: "c:towns", rank: 2, n: [2, 3, 3], pay: 65, pts: 6, text: P("Sell crates in {n} different towns.", "Sprzedaj skrzynie w {n} różnych miastach.") },
@@ -197,10 +197,10 @@ const JOBSDATA = (() => {
         P("The Jarl's huntmaster", "Łowczy jarla"), P("An old trapper with one hand", "Stary traper z jedną ręką"), P("A noble collector", "Szlachecki kolekcjoner"),
         P("The lodge's cook", "Kucharz chaty"), P("A frightened woodcutter", "Przestraszony drwal"), P("A healer who needs fat and bone", "Uzdrowicielka, która potrzebuje tłuszczu i kości"), P("A young hunter's mother", "Matka młodego myśliwego")],
       tasks: [
-        { id: "skin", kind: "x:skins", rank: 1, n: [3, 4, 6], pay: 45, pts: 3, text: P("Skin {n} animals.", "Oskóruj {n} zwierząt.") },
+        { id: "skin", kind: "x:skins", rank: 1, n: [3, 4, 6], pay: 45, pts: 3, text: P("Skin {n} animals.", "Oskóruj zwierzęta (sztuk: {n}).") },
         { id: "bounty", kind: "x:bounties", rank: 1, n: [1, 2, 2], pay: 50, pts: 4, text: P("Finish {n} lodge bounties.", "Wykonaj zlecenia chaty ({n}).") },
-        { id: "prime", kind: "hand:prime", rank: 2, n: [1, 1, 2], pay: 70, pts: 5, text: P("Bring {n} prime pelt(s), any animal.", "Przynieś wyborne skóry ({n}), dowolnego zwierzęcia.") },
-        { id: "wall", kind: "x:wall", rank: 2, n: [1, 2, 3], pay: 55, pts: 4, text: P("Have {n} trophies hanging on your wall.", "Miej {n} trofeów na swojej ścianie.") },
+        { id: "prime", kind: "hand:prime", rank: 2, n: [1, 1, 2], pay: 70, pts: 5, text: P("Bring {n} prime pelt(s), any animal.", "Przynieś wyborne skóry dowolnych zwierząt (sztuk: {n}).") },
+        { id: "wall", kind: "x:wall", rank: 2, n: [1, 2, 3], pay: 55, pts: 4, text: P("Have {n} trophies hanging on your wall.", "Powieś na swojej ścianie trofea (sztuk: {n}).") },
         { id: "white", kind: "hand:white", rank: 3, n: [1, 1, 1], pay: 120, pts: 9, text: P("Bring a white pelt.", "Przynieś białą skórę.") },
         { id: "legend", kind: "x:legend", rank: 3, n: [1, 1, 1], pay: 140, pts: 12, text: P("Slay a legendary beast (a Jarl's hunt contract).", "Zabij legendarną bestię (kontrakt łowiecki jarla).") },
       ],
@@ -212,7 +212,7 @@ const JOBSDATA = (() => {
         { pay: 1.1, pts: 0, item: "trophy_foxtail", text: P("They'll add a lucky fox tail.", "Dorzucą szczęśliwy lisi ogon.") },
         { pay: 0.9, pts: 2, text: P("A child's coat for the winter depends on it.", "Od tego zależy dziecięcy kożuch na zimę.") },
         { pay: 1.25, pts: -1, text: P("They want it quiet: no questions at the lodge.", "Chcą, żeby było cicho: żadnych pytań w chacie.") },
-        { pay: 1, pts: 1, text: P("It's the first job the lodge ever gave, done again.", "To pierwsza robota, jaką chata kiedykolwiek dała, zrobiona od nowa.") },
+        { pay: 1, pts: 1, text: P("It's the first job the lodge ever gave, done again.", "To powtórka pierwszej roboty, jaką chata kiedykolwiek zleciła.") },
       ],
     },
   };
@@ -220,7 +220,7 @@ const JOBSDATA = (() => {
   // ====================================================================== caravan contracts
   const CON_GIVERS = [P("The Riverside merchants' house", "Dom kupiecki Nadrzeczny"), P("Old Merrit's trading company", "Kompania handlowa starego Merrita"),
     P("The salt-road guild", "Cech solnego szlaku"), P("A brewery in need", "Browar w potrzebie"), P("The temple's almoner", "Jałmużnik świątyni"),
-    P("A smith's cooperative", "Spółdzielnia kowali"), P("The Jarl's quartermaster", "Kwatermistrz jarla"), P("A family of furriers", "Rodzina kuśnierzy")];
+    P("A smith's cooperative", "Cech kowali"), P("The Jarl's quartermaster", "Kwatermistrz jarla"), P("A family of furriers", "Rodzina kuśnierzy")];
   const AMBUSH = [
     P("Wagon robbers jump out of the ditch and grab the lead mule.", "Rabusie wozów wyskakują z rowu i chwytają pierwszego muła."),
     P("A log across the road, and men with axes behind it. \"The crates. Now.\"", "Kłoda w poprzek drogi, a za nią ludzie z toporami. „Skrzynie. Już.”"),

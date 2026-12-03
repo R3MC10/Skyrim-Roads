@@ -223,6 +223,7 @@ const T0 = 1.8e9;
 
 // ---- 13. pacing: a fresh guided hero sees only the starter set; steps open one card at a time; veterans see all
 { const cards = []; const R0 = globalThis.REWARDS; globalThis.REWARDS = { push: (r) => cards.push(r) };
+  const C0 = FEATLOCK.card; FEATLOCK.card = (h, c) => { ok(!!(h && h.flk), "a paced card goes through the pacing queue"); cards.push(c); return true; };   // [qa4] the cards wait in the queue
   const s = fresh(); FEATLOCK.newHero(s); s.level = 8; inTown(s, "Riften"); TOWNS.buyHome(s);
   ok(M.paced(s), "a new hero is on the guided start");
   M.act(s, "view", "rooms"); const html = M.panel(s, "t:Riften"); const ids = [...html.matchAll(/data-id="build" data-c="([a-z]+)"/g)].map((m) => m[1]);
@@ -241,7 +242,7 @@ const T0 = 1.8e9;
   ok([...vh.matchAll(/data-id="build" data-c="([a-z]+)"/g)].length >= 9 && !M.paced(vet), "an old hero sees every room");
   const hs = fresh(); FEATLOCK.newHero(hs); hs.level = 8; inTown(hs, "Falkreath"); HOMESTEAD.buyDeed(hs, T0); hs.homestead.pinewatch.small = 1;
   HOMESTEAD.setView("build"); const bh = HOMESTEAD.townHTML(hs, (x) => x).body; if (!bh.includes('data-c="bedroom"')) console.log(bh.slice(bh.indexOf("Rooms"), bh.indexOf("Rooms") + 600)); ok(bh.includes('data-c="bedroom"') && !bh.includes('data-c="stable"'), "homestead: Bedroom shows, Stable waits");
-  globalThis.REWARDS = R0;
+  globalThis.REWARDS = R0; FEATLOCK.card = C0;
 }
 
 console.log(fails ? "homes mod: " + fails + " failed, " + pass + " passed" : "homes mod ok (" + pass + " checks)");

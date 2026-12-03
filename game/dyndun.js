@@ -21,7 +21,8 @@
 const DYNDUN = (() => {
   const PL = () => { try { return typeof I18N !== "undefined" && I18N.lang && I18N.lang() === "pl"; } catch { return false; } };
   const PAIRS = [];   // every EN/PL pair shown (tests check none is missing)
-  const W = (en, pl) => { if (PAIRS.length < 600 && !PAIRS.some((p) => p[0] === en)) PAIRS.push([en, pl]); return PL() ? pl : en; };
+  const W = (en, pl) => { if (PAIRS.length < 600 && !PAIRS.some((p) => p[0] === en)) PAIRS.push([en, pl]); return PL() ? FIN(pl) : en; };
+  const FIN = (s) => { try { return typeof I18N !== "undefined" && I18N.fin ? I18N.fin(s) : s; } catch (e) { return s; } };   // [qatext4] woman-hero forms ({g:…|…}, -łeś → -łaś)
   const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const now = () => (typeof G !== "undefined" && G.now ? G.now() : Date.now() / 1000);
   const DAY = 24 * 3600 / ((typeof G !== "undefined" && G.GAME_SPEED) || 12);   // one in-game day in real seconds
@@ -80,7 +81,7 @@ const DYNDUN = (() => {
       traps: () => [W("a cracked ceiling ready to come down", "pęknięte sklepienie gotowe runąć"), W("a slope of loose scree over a drop", "zbocze luźnego żwiru nad przepaścią")] },
     cursed: { name: () => W("Cursed", "Przeklęte"), icon: "☠",
       line: () => W("A curse hangs over the place. Foes are tougher and healing works worse until you find the hidden shrine that lifts it. Cursed gold is still gold, and there's more of it.", "Nad tym miejscem wisi klątwa. Wrogowie są twardsi, a leczenie działa słabiej, dopóki nie znajdziesz ukrytej kapliczki, która ją zdejmuje. Przeklęte złoto to wciąż złoto, i jest go więcej."),
-      short: () => W("Foes +12% health, healing −25% until the shrine, gold +10%", "Wrogowie +12% zdrowia, leczenie −25% do kapliczki, złoto +10%"),
+      short: () => W("Foes +12% health, healing −25% until the shrine, gold +10%", "Wrogowie +12% zdrowia, leczenie −25% (aż znajdziesz kapliczkę), złoto +10%"),
       fits: ["barrow", "temple", "vampire", "fort", "cave", "banditcamp"], trap: [1.1, 1], foeHp: 1.12, heal: 0.75, gold: 1.1,
       traps: () => [W("a rune that wakes when you cross it", "runę, która budzi się, gdy ją przekroczysz")] },
     dark: { name: () => W("Pitch dark", "Ciemno choć oko wykol"), icon: "◑",
@@ -93,10 +94,10 @@ const DYNDUN = (() => {
 
   // ---------------------------------------------------------------- the master's variant
   const AFF = {
-    scarred: { name: () => W("Scarred", "Pokryty bliznami"), hp: 1.2, dmg: 1, gold: 1.2, line: () => W("This one is covered in old scars and won't go down easily.", "Ten jest pokryty starymi bliznami i nie padnie łatwo.") },
+    scarred: { name: () => W("Scarred", "Pokryty bliznami"), hp: 1.12, dmg: 1, gold: 1.2, line: () => W("This one is covered in old scars and won't go down easily.", "Ten jest pokryty starymi bliznami i nie padnie łatwo.") },
     frenzied: { name: () => W("Frenzied", "W szale"), hp: 0.95, dmg: 1.12, gold: 1.2, line: () => W("Its eyes are wild. It hits harder than it should, but it's careless.", "Ma dzikie oczy. Bije mocniej, niż powinien, ale jest nieostrożny.") },
-    ancient: { name: () => W("Ancient", "Prastary"), hp: 1.12, dmg: 1.05, gold: 1.5, line: () => W("Old beyond counting, and so is the treasure it guards.", "Stary ponad wszelką miarę, tak jak skarb, którego strzeże.") },
-    armoured: { name: () => W("Armoured", "Opancerzony"), hp: 1.15, dmg: 1, gold: 1.3, line: () => W("It wears armour patched from the last people who came in here.", "Nosi pancerz połatany z resztek tych, którzy przyszli tu ostatni.") },
+    ancient: { name: () => W("Ancient", "Prastary"), hp: 1.08, dmg: 1.05, gold: 1.5, line: () => W("Old beyond counting, and so is the treasure it guards.", "Stary ponad wszelką miarę, tak jak skarb, którego strzeże.") },
+    armoured: { name: () => W("Armoured", "Opancerzony"), hp: 1.1, dmg: 1, gold: 1.3, line: () => W("It wears armour patched from the last people who came in here.", "Nosi pancerz połatany z resztek tych, którzy przyszli tu ostatni.") },
     usurper: { name: () => W("Usurper", "Uzurpator"), hp: 1.08, dmg: 1.06, gold: 1.25, line: () => W("It took this place from the last master. It means to keep it.", "Odebrał to miejsce poprzedniemu panu. Zamierza go zatrzymać.") },
   };
   const AFFS = Object.keys(AFF);
@@ -417,12 +418,12 @@ const DYNDUN = (() => {
     if (!d?.dyn) return "";
     const o = OCC[d.dyn.occ], tw = TW[d.dyn.tw], a = AFF[d.dyn.aff];
     const chips = [`<span class="ddchip occ">${esc(o.name())}</span>`];
-    if (tw) chips.push(`<span class="ddchip tw tw-${esc(d.dyn.tw)}"><b aria-hidden="true">${tw.icon}</b> ${esc(tw.name())}${d.dyn.tw === "cursed" && d.dyn.lifted ? " · " + esc(W("lifted", "zdjęta")) : ""}</span>`);
+    if (tw) chips.push(`<span class="ddchip ddtw ddtw-${esc(d.dyn.tw)}"><b aria-hidden="true">${tw.icon}</b> ${esc(tw.name())}${d.dyn.tw === "cursed" && d.dyn.lifted ? " · " + esc(W("lifted", "zdjęta")) : ""}</span>`);
     if (d.dyn.tw === "dark") chips.push(`<span class="ddchip lt ${d.dyn.lit ? "on" : "off"}">${esc(d.dyn.lit ? W("Lit", "Oświetlone") : W("No light", "Brak światła"))}</span>`);
     if (d.dyn.short) chips.push(`<span class="ddchip sc">${esc(W("Shortcut open", "Skrót otwarty"))}</span>`);
     if (a) chips.push(`<span class="ddchip af">${esc(W("Master", "Pan"))}: ${esc(a.name())}</span>`);
     const lines = [];
-    if (d.dyn.n > 1 && d.dyn.repop) lines.push(W(`Visit ${d.dyn.n}: it has changed since you were last here.`, `Wizyta ${d.dyn.n}: zmieniło się od twojej ostatniej wizyty.`));
+    if (d.dyn.n > 1 && d.dyn.repop) lines.push(W(`Visit ${d.dyn.n}: it has changed since you were last here.`, `Wizyta nr ${d.dyn.n}: sporo się tu zmieniło od ostatniego razu.`));
     if (o.line && d.row < 1) lines.push(o.line());
     if (tw && d.row < 1) lines.push(tw.line()); else if (tw) lines.push(tw.short());
     if (d.dyn.note) lines.push(d.dyn.note);
@@ -535,7 +536,7 @@ const DYNDUN = (() => {
       d.rows = m.keep.rows; d.dyn = { ...m.keep.dyn, note: "" };
       if (m.keep.short) {
         const [r, c] = m.keep.short;
-        if (d.rows[r]?.[c]) { d.row = r; d.col = c; d.dyn.short = [r, c]; d.dyn.note = W("You take the shortcut you opened last time and start where you left off.", "Idziesz skrótem otwartym ostatnio i zaczynasz tam, gdzie skończyłeś."); }
+        if (d.rows[r]?.[c]) { d.row = r; d.col = c; d.dyn.short = [r, c]; d.dyn.note = W("You take the shortcut you opened last time and start where you left off.", "Idziesz skrótem, który ostatnio otworzyłeś, i zaczynasz tam, gdzie skończyłeś."); }
       } else d.dyn.note = W("It's just as you left it.", "Wszystko jest tak, jak to zostawiłeś.");
       delete m.keep;
     } else {
@@ -572,7 +573,7 @@ const DYNDUN = (() => {
       const m = mem(s, d.place);
       m.last = { occ: d.dyn.occ, tw: d.dyn.tw }; m.clearedAt = t; delete m.keep;
       const a = AFF[d.dyn.aff];
-      if (a && a.gold > 1 && !res.partyChest) { const g = Math.round(40 * (d.tier || 1) * (a.gold - 1) * 1.5 * (1 + Math.min(0.4, pfx(s, "dynluck")))); s.gold += g; d.gold += g; add.push(W(`The ${a.name().toLowerCase()} master kept a purse of its own: ${g} gold.`, `Ten pan miał też własną sakiewkę: ${g} złota.`)); }
+      if (a && a.gold > 1 && !res.partyChest) { const g = Math.round(40 * (d.tier || 1) * (a.gold - 1) * (1 + Math.min(0.4, pfx(s, "dynluck")))); s.gold += g; d.gold += g; add.push(W(`The ${a.name().toLowerCase()} master kept a purse of its own: ${g} gold.`, `Ten pan miał też własną sakiewkę: ${g} złota.`)); }
       add.push(W("It will fill up again in a few days, and not with the same crowd.", "Za kilka dni znów się zapełni, i to nie tymi samymi."));
     }
     if (!d.room && !d.done && d.row >= 0 && s.dungeon === d) {

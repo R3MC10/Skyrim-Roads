@@ -98,7 +98,18 @@
     "a mask turns them around": "maska ich odwraca", "you take a bite of their strength": "odgryzasz kawałek ich siły", "a debt repaid": "dług spłacony", "kiln burst": "wybuch pieca",
     "time skips a beat": "czas gubi jedno uderzenie", "a page turns blank": "strona robi się pusta",
   });
+  // ---- round 4 (3 Dec 2026): three perks of the new campaign had no Polish at all (name and description)
+  Object.assign(W, { "Ember Warmth": "Ciepło Żaru", "Hunter's Oils": "Oleje łowcy", "Hired Hand": "Najemna ręka" });
+  const PD4 = {
+    "Your Ember powers heal and burn 15/30% more.": "Twoje moce Żaru leczą i parzą o 15/30% mocniej.",
+    "The right oil on a named monster hunt bites 15/30% deeper (and Hush-Ward dulls Hollow blows more).":
+      "Właściwy olej na łowach na znanego potwora wgryza się o 15/30% głębiej (a Ciszochron mocniej tłumi ciosy Pustki).",
+    "Jobs from the work boards (bounty, courier, guard, caravan, monster hunter) pay 10/20% more.":
+      "Roboty z tablic ogłoszeń (nagrody za głowy, poczta, straż, karawany, łowy na potwory) płacą o 10/20% więcej.",
+  };
+  if (typeof PERKDESC_PL !== "undefined") for (const [k, v] of Object.entries(PD4)) if (!PERKDESC_PL[k]) PERKDESC_PL[k] = v;
+  Object.assign(W, PD4);
   for (const [en, pl] of Object.entries(OF)) P.push([`{item} of ${en}`, `{item} ${pl}`]);
   I18N.add(null, W, P);
-  if (typeof globalThis !== "undefined") globalThis.I18N_QATEXT = { W, P, OF };
+  if (typeof globalThis !== "undefined") globalThis.I18N_QATEXT = { W, P, OF, PD4 };
 })();

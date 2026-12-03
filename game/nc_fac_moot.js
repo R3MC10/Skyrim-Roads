@@ -24,7 +24,7 @@
     stages: [
       { title: t("Mud and Names", "Błoto i imiona"), text: t("A refugee camp has grown outside Whiterun. Its reeve needs help.", "Pod Białą Granią wyrósł obóz uchodźców. Jego sołtyska potrzebuje pomocy."),
         talk: "start", nodes: {
-          a: { say: t("The guards want one man out. Says he's from the Ashfold, says he's a Smiler, says a lot. Nobody's asked him anything. You ask.", "Strażnicy chcą jednego człowieka wyrzucić. Mówią, że jest z Popielnicy, że to Uśmiechnięty, mówią dużo. Nikt go o nic nie zapytał. Ty zapytaj."),
+          a: { say: t("The guards want one man out. Says he's from the Ashfold, says he's a Smiler, says a lot. Nobody's asked him anything. You ask.", "Strażnicy chcą jednego człowieka wyrzucić. Mówią, że jest z Popielnicy, że to Uśmiechacz, mówią dużo. Nikt go o nic nie zapytał. Ty zapytaj."),
             opts: [o("I'll talk to him.", "Porozmawiam z nim.", { adv: true })] },
         } },
       { title: t("The Man With Ash in His Hair", "Mężczyzna z popiołem we włosach"), text: t("Talk to the accused refugee.", "Porozmawiaj z oskarżonym uchodźcą."),
@@ -49,10 +49,10 @@
     stages: [
       { title: t("A Burning Cart", "Płonący wóz"), text: t("The League has stopped a refugee cart at Windhelm's gate and means to burn it.", "Liga zatrzymała wóz uchodźców u bramy Wichrowego Tronu i chce go spalić."),
         talk: "start", nodes: {
-          a: { say: t("One of them is a Smiler. Maybe all of them. I've buried three patrols who trusted faces. The cart burns. Unless you can tell me which one.", "Jeden z nich to Uśmiechnięty. Może wszyscy. Pochowałem trzy patrole, które ufały twarzom. Wóz spłonie. Chyba że powiesz mi, który to."),
+          a: { say: t("One of them is a Smiler. Maybe all of them. I've buried three patrols who trusted faces. The cart burns. Unless you can tell me which one.", "Jeden z nich to Uśmiechacz. Może wszyscy. Pochowałem trzy patrole, które ufały twarzom. Wóz spłonie. Chyba że powiesz mi, który to."),
             opts: [o("Give me a moment with them.", "Daj mi chwilę z nimi.", { adv: true }), o("Burn it, then.", "To go spal.", { fin: "league" })] },
         } },
-      { title: t("Seven Faces", "Siedem twarzy"), text: t("Find the Smiler among the seven refugees.", "Znajdź Uśmiechniętego wśród siedmiorga uchodźców."),
+      { title: t("Seven Faces", "Siedem twarzy"), text: t("Find the Smiler among the seven refugees.", "Znajdź Uśmiechacza wśród siedmiorga uchodźców."),
         talk: "cart", at: "Windhelm", who: { name: t("Seven frightened refugees", "Siedmioro przerażonych uchodźców") }, nodes: {
           a: { say: t("Six of them sit silent, shaking. One woman is on her knees in front of the captain, begging so beautifully it's hard to look away.", "Sześcioro siedzi w milczeniu, trzęsąc się. Jedna kobieta klęczy przed kapitanem i błaga tak pięknie, że trudno oderwać wzrok."),
             opts: [

@@ -60,7 +60,7 @@
           truth: { say: { en: "I'm… not anyone. I borrowed this face from a sleeping man. But the spells are mine. I learned them. Please.", pl: "Ja… nie jestem nikim. Pożyczyłem tę twarz od śpiącego człowieka. Ale zaklęcia są moje. Nauczyłem się ich. Proszę." },
             opts: [
               { text: { en: "Give the face back. Then study as yourself.", pl: "Oddaj twarz. Potem ucz się jako ty." }, fin: "teach" },
-              { text: { en: "Out. The College isn't for Smilers.", pl: "Wynocha. Akademia nie jest dla Uśmiechniętych." }, fin: "expel" },
+              { text: { en: "Out. The College isn't for Smilers.", pl: "Wynocha. Akademia nie jest dla Uśmiechaczy." }, fin: "expel" },
             ] },
         } },
     ],

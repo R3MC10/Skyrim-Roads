@@ -274,7 +274,9 @@ const I18N = (() => {
     return STP;
   }
   /* a filled-in {marker}: a known word, a number pattern, or (if shorter) a sentence of its own */
-  const fillWord0 = (v, s, d) => PL[v] ?? ST.ex[v] ?? pat(v) ?? (d < 3 && v.length < s.length && /[a-z]{2} [a-z]/i.test(v) ? sentence(v, d + 1) : null);
+  /* [qatext4] "8 · familiar 14" inside a pattern ("{plot}: {what}"): each " · " piece on its own */
+  const dots = (v) => { if (!v.includes(" · ")) return null; const p = v.split(" · "), q = p.map((x) => tr0(x) ?? x); return q.some((x, i) => x !== p[i]) ? q.join(" · ") : null; };
+  const fillWord0 = (v, s, d) => PL[v] ?? ST.ex[v] ?? pat(v) ?? dots(v) ?? (d < 3 && v.length < s.length && /[a-z]{2} [a-z]/i.test(v) ? sentence(v, d + 1) : null);
   /* [firsthour] "the Lone wolf" in a Polish sentence: Polish has no "the"; try the name without it */
   const fillWord = (v, s, d) => fillWord0(v, s, d) ?? (/^the [A-Z]/i.test(v) ? (fillWord0(v.slice(4), s, d) ?? v.slice(4)) : null) ?? v;
   /* a list of them ("200 gold, Dawnguard Rune Axe"): each piece on its own */
@@ -356,6 +358,8 @@ const I18N = (() => {
     let v = PL[k], i = 0;
     v = v.replace(PUA, (c) => (i < icons.length ? icons[i++] : c));   // the old icon spots get the new icons
     while (i < icons.length && /\s{2}/.test(v)) v = v.replace(/\s{2}/, ` ${icons[i++]} `);   // an icon that was missing: where the gap is
+    if (i < icons.length && /^[\uE000-\uF8FF]/.test(t)) v = icons[i++] + " " + v;   // [qatext4] an icon in front that the dictionary line never had
+    if (i < icons.length && /[\uE000-\uF8FF]$/.test(t)) v = v + " " + icons[i++];
     return v;
   }
   function tr0(t) {

@@ -117,7 +117,11 @@ if (!process.env.SIMONLY) {
     OK(acts > 50 && same === acts, "party: shown == hit " + same + "/" + acts);
     OK(heal / Math.max(1, acts) > 0.1, "healers draw a big share of the blows (since rows: melee foes can't reach a back-row healer while the front row stands): " + heal + "/" + acts);
     OK(guard > 0, "the guard steps in (shown on the chip): " + guard);
-    // the shared screen: Beta's phone gets the same targets, and the blow aimed at her reads "→ you" there
+    // the shared screen: Beta's phone gets the same targets, and the blow aimed at her reads "→ you" there.
+    // Seeded dice: with rows a party meets two or three bandits, and whether the forced targets below reach every
+    // foe's plate depended on how the group rolled (it failed ~2 runs in 6); the same dice every run now.
+    const rnd0 = Math.random; let seed = +(process.env.FI_SEED || 3) >>> 0;
+    Math.random = () => { seed = (seed + 0x6D2B79F5) >>> 0; let t = seed; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
     let s, f, B, ss, r;
     for (let tries = 0; tries < 8; tries++) {
       s = fresh("warrior", 20); s.id = "p1"; s.name = "Alfa";
@@ -144,7 +148,8 @@ if (!process.env.SIMONLY) {
       FI.plan = plan0;
       OK(!mi[1]?.tgt || mi[1].tgt.label === "Alfa", "and the blow at Alfa reads '→ Alfa' on Beta's phone");
       OK(FI.refresh(m) === false && m.f.foeTgts[0].k === FI.keyOf(B), "a teammate's phone never re-rolls targets");
-    } else OK(false, "the party fight reached Beta's turn"); }
+    } else OK(false, "the party fight reached Beta's turn");
+    Math.random = rnd0; }
 
   // 8. the log names who a shot or a wind-up is for
   { const ss = { tgtLast: { k: "i9", n: "Lydia" } };

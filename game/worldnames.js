@@ -182,7 +182,7 @@ const WORLDNAMES = (() => {
      word is case-sensitive (Blades, Companions…); ALL CAPS map labels match too; whole words only (Unicode letters) */
   /* old Polish names that are also everyday words ("biel" = whiteness, "pogranicze" = borderland): only the
      capitalised form is a name, so "zdrapywać malunki do bieli" stays whiteness */
-  for (const w of ["Biel", "Bieli", "Bielą", "Pogranicze", "Pogranicza", "Pograniczu", "Pograniczem", "Lod", "Loda", "Lodowi", "Lodem", "Lodzie", "Lodu"]) CS.add(w);
+  for (const w of ["Pale", "Biel", "Bieli", "Bielą", "Pogranicze", "Pogranicza", "Pograniczu", "Pograniczem", "Lod", "Loda", "Lodowi", "Lodem", "Lodzie", "Lodu"]) CS.add(w);
   const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   function rx(keys) {
     const parts = [];
