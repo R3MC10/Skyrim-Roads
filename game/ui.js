@@ -681,6 +681,7 @@
       if (typeof BUGREPORT !== "undefined" && BUGREPORT.isOpen()) { BUGREPORT.close(); return true; }
       if (typeof DIAG !== "undefined" && DIAG.isOpen()) { DIAG.close(); return true; }   // [blackmap2] the Diagnostics screen
       if (typeof DIALOGUE2 !== "undefined" && DIALOGUE2.close()) return true;   // [nc-comps] a talk: back leaves it   // the report window sits on top of everything
+      if (typeof SEARCH !== "undefined" && SEARCH.isOpen) { SEARCH.close(); return true; }   // search sits on top of the Menu hub it was opened from: back closes search first
       if (typeof MENUHUB !== "undefined" && MENUHUB.close()) return true;   // [menus] the Menu hub
       if (typeof NOTIFY !== "undefined" && NOTIFY.closeHist()) return true;   // [notify] the message history
       if (S && typeof CHARGEN !== "undefined" && document.querySelector(".cg-over")) { CHARGEN.close(false); return true; }   // [qa-core] the barber / mirror: back = Cancel, never something hidden under it
@@ -791,7 +792,7 @@
         <button class="iconbtn soc" id="socBtn" aria-label="Friends, messages and trades">${hudIcon("people", "")}<small class="ibl" aria-hidden="true">Friends</small></button>
         <button class="iconbtn snd" id="sndBtn" aria-label="Settings and menu">${hudIcon(SOUND.settings.mute ? "mute" : "gear", SOUND.settings.mute ? "" : "")}<small class="ibl" aria-hidden="true">Menu</small></button></div>
       <div class="layout">
-        <div>
+        <div class="mapcol">
           <div class="mapwrap" id="mapwrap"><canvas id="map" aria-label="Map of Skyrim"></canvas>
             <div class="mapbtns">${typeof RIDING !== "undefined" ? RIDING.button(S) : ""}<button class="iconbtn" id="zoomBtn" aria-label="Zoom map">${zoom === 1 ? "＋" : "－"}</button><button class="iconbtn" id="centerBtn" aria-label="Centre on me">◎</button>${typeof MAPQOL !== "undefined" ? MAPQOL.button() : ""}${typeof HUNT !== "undefined" ? `<button class="iconbtn sneakbtn huntbtn${S?.hunting ? " on" : ""}" id="huntBtn" aria-label="Hunt" aria-pressed="${!!S?.hunting}" title="Hunt: slower, but you run into animals far more often"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path d="M6 3c5 3 5 15 0 18" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6 3v18" stroke="currentColor" stroke-width="1" opacity=".7"/><path d="M4 12h15m0 0-3-3m3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>` : ""}${typeof SNEAKMODE !== "undefined" ? `<button class="iconbtn sneakbtn${S?.sneak ? " on" : ""}" id="sneakBtn" aria-label="Sneak" aria-pressed="${!!S?.sneak}" title="Sneak: slower, fewer fights, harder to spot"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg></button>` : ""}</div>
 </div>

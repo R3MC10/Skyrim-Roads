@@ -380,7 +380,7 @@ const SEARCH = (() => {
   }
   function toPlace(n) { fire("qmap", { place: n }); later(() => { document.getElementById("mapwrap")?.scrollIntoView({ block: "start" }); flash(document.getElementById("picked")); }); }
   function toSetting(find) {
-    document.getElementById("sndBtn")?.click();
+    const u = ui(); if (u.settings) u.settings(); else document.getElementById("sndBtn")?.click();   // the Menu button opens the menu hub now (menuhub.js): open Settings itself
     later(() => {
       const m = $("#modal"); if (!m) return;
       let el = null;

@@ -54,6 +54,10 @@ const MENUHUB = (() => {
     search: '<circle cx="10.5" cy="10.5" r="6.2"/><path d="M15.2 15.2l5.6 5.6"/>',
     where: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>',
     close: '<path d="M6 6l12 12M18 6L6 18"/>',
+    fire: '<path d="M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-4 2.5-5 .3 1.6 1.2 2.6 2.5 3-1-3 0-6 0-8z"/>',   // [menus] menufind.js
+    key: '<rect x="4" y="4" width="16" height="16" rx="1"/><path d="M8 9h8M8 13h8M8 17h5"/>',
+    paw: '<circle cx="7" cy="9" r="1.8"/><circle cx="12" cy="6.5" r="1.8"/><circle cx="17" cy="9" r="1.8"/><path d="M8 17c0-3 2-5 4-5s4 2 4 5c0 2-2 2.5-4 2.5S8 19 8 17z"/>',
+    coin: '<circle cx="12" cy="12" r="8"/><path d="M12 7v10M9.5 9.5h4a1.5 1.5 0 0 1 0 3h-3a1.5 1.5 0 0 0 0 3h4"/>',
   };
   /* placeholder art (standing rule): the tiles use code-drawn line icons until painted ones exist */
   if (typeof ARTTODO !== "undefined") ARTTODO.add("menu-hub-icons", { size: "64×64 each (transparent, gold ink)", file: "mh-<id>.webp (hero, items, magic, skills, perks, map, places, quest, task, news, book, trophy, diary, town, party, friend, msg, chat, trade, banner, crown, company, gear, guide, notes, bug, hint, door, shop, sword, follower, stats)", what: "Hand-drawn SkyUI-style tile icons for the Menu hub, one per tile", where: "menuhub.js (Menu button top right → tiles; also search results)" });
@@ -140,6 +144,7 @@ const MENUHUB = (() => {
     if (!lockOpen(id, S)) return false;   // [menus] not unlocked yet (featlock.js): the tile is simply not there
     const f = BY[id]; if (!f) return false;
     if (f.need && !safe(() => NEED[f.need](), false)) return false;
+    if (typeof f.ok === "function" && !safe(() => f.ok(S), false)) return false;   // [menus] menufind.js: is this system open for this hero?
     if (f.gate && S && typeof MENUS !== "undefined") return safe(() => MENUS.opened(S, f.gate) !== false, true);
     if (id === "bug") return typeof BUGREPORT !== "undefined";
     if (id === "diag") return typeof DIAG !== "undefined";
@@ -160,7 +165,7 @@ const MENUHUB = (() => {
   }
   /* the hub's content for this hero: { here, groups: [{id, label, line, tiles}] , where } (pure: tested in node) */
   function list(S, ctx = {}) {
-    const groups = GROUPS.map(([id, label, line]) => ({ id, label, line, tiles: FEATURES.filter((f) => f.group === id && available(S, f.id)).map((f) => ({ id: f.id, label: f.label, line: f.line, icon: f.icon, badge: badge(S, f.id) })) })).filter((g) => g.tiles.length);
+    const groups = GROUPS.map(([id, label, line]) => ({ id, label, line, tiles: FEATURES.filter((f) => f.group === id && f.hub !== false && available(S, f.id)).map((f) => ({ id: f.id, label: f.label, line: f.line, icon: f.icon, badge: badge(S, f.id) })) })).filter((g) => g.tiles.length);
     const th = ctx.town || null;
     const rank = (id) => { const i = TOP.indexOf(id.slice(5)); return i < 0 ? 99 : i; };
     const here = th && th.sections && th.sections.length ? { place: th.l, tiles: [...th.sections].filter((x) => lockOpen("shop:" + x, S)).sort((a, b) => rank("shop:" + a) - rank("shop:" + b)).map((s) => ({ id: "shop:" + s, label: String((th.names || {})[s] || s).replace(/^[-]\s*/, ""), line: (th.desc || {})[s] || "", icon: SHOP_IC[s] || "door" })) } : null;
@@ -181,6 +186,7 @@ const MENUHUB = (() => {
     close(true);
     if (id.startsWith("shop:")) { const shop = id.slice(5); u.jump?.({ tab: "town", shop }); ensureTips(); return true; }
     const f = BY[id]; if (!f) { u.go?.(id); return true; }
+    if (typeof f.fn === "function") { safe(() => f.fn(u), null); ensureTips(); return true; }   // [menus] screens added by menufind.js (the new systems)
     if (f.menu) { u.openMenu?.(f.menu); return true; }
     if (f.jump) { u.jump?.(f.jump); ensureTips(); return true; }
     if (f.go) { u.go?.(f.go); ensureTips(); scrollToPanel(); return true; }

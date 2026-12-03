@@ -11,6 +11,7 @@ async def main():
         await pg.click(".press"); await pg.click(".mi[data-t=new]"); await pg.fill("#nm", "Sage"); await pg.click("#begin"); await pg.wait_for_timeout(1000)
         async def clear(): await pg.evaluate("document.querySelectorAll('#modal').forEach(m=>m.remove())")
         await clear()
+        await pg.evaluate("window.__dbg.save().level = 5")   # Perks open at level 2 (unlocks.js)
         await pg.click("[data-tab=hero]"); await pg.wait_for_timeout(400); await clear()
         if await pg.query_selector("[data-act=guideno]"): await pg.click("[data-act=guideno]"); await pg.wait_for_timeout(200)
         await pg.evaluate("document.querySelectorAll('#side details[data-m2f]').forEach(d=>d.open=true)")   # Skills and Perks fold away now (menus2.js)

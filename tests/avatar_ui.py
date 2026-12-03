@@ -63,7 +63,7 @@ async def main():
         await B.wait_for_timeout(800)
         async def friends(pg):
             await pg.evaluate("() => window.__ui.go('social')"); await pg.wait_for_timeout(300)
-            await pg.click("[data-act=soctab][data-id=friends]"); await pg.wait_for_timeout(1500)
+            await pg.evaluate("document.querySelector('[data-act=soctab][data-id=friends]')?.click()"); await pg.wait_for_timeout(1500)   # the Social panel redraws as cards arrive: press it from the page
             await pg.evaluate("document.querySelector('[data-act=soctab][data-id=friends]')?.scrollIntoView()"); await pg.wait_for_timeout(300)
         await friends(B)
         await B.screenshot(path=os.path.join(OUT, PRE + "friends_phone.png"))

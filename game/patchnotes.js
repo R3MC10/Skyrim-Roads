@@ -10,6 +10,26 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
+    { id: "b474-scrfix", build: 474, date: "4 Dec 2026", title: "Small fixes: search and the Back button", items: [
+      "Search: picking a setting (like Text size) opens Settings at that row again, instead of the menu.",
+      "The Back button closes the search window first when you opened it from the menu, instead of closing the menu hidden behind it.",
+      "The Tab menu's Settings button opens Settings straight away.",
+    ] },
+    { id: "b473-perfpass", build: 473, date: "4 Dec 2026", title: "Smoother on slow phones", items: [
+      "Menus, the map and the compass no longer make the phone redo the look of the whole screen every time something small changes. Long lists like Items and Magic feel lighter.",
+      "Pictures you've already seen stay ready when new ones finish loading, so the town picture isn't painted again and again.",
+      "A faster start in English: the game no longer prepares the Polish names when you play in English.",
+      "When the app is in the background, the screen's helpers rest, so it uses less battery.",
+      "Nothing looks different: same pictures, same effects, same sharpness.",
+    ] },
+    { id: "b472-menus", build: 472, date: "4 Dec 2026", title: "Menus easier to read and find things in", items: [
+      "On phones, small labels and status lines are bigger and brighter, and every button, tab and fold is at least a thumb tall.",
+      "Area tab: a \"Popular here\" row on top with the places you open most, and a one-tap Sell junk when a shop here would buy it.",
+      "Area groups are now Inn, Districts, Shops, Services, Jobs & work, Your places and Fun & events. The bard's stage, trading post, hunters' lodge and work ranks moved to Jobs & work.",
+      "Folded groups still list what's inside, so you can see where things are without opening them. Fun & events starts folded.",
+      "Places that had no icon (bard's stage, trading post, lodges, work ranks) now have one.",
+      "Search finds the newer things too: survival (eat, drink, camp), sell junk, careers, the hunters' lodge, the Hall of Finds, spell research, favourite spells, districts, your homes, the map key and expeditions. Each one only shows once you've unlocked it.",
+    ] },
     { id: "b471-qaplay4", build: 471, date: "4 Dec 2026", title: "Playtest fixes: the first hours and the new mods", items: [
       "Talking to people works again: the lines of a conversation no longer pile up on top of each other.",
       "\"New: …\" cards really come one at a time now: careers, town districts, home rooms and road tales wait their turn too, and the next card waits a few seconds after you close the last one. No card pops up over a lost fight, a talk or a story scene.",

@@ -7,6 +7,23 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b474-scrfix": ["Drobne poprawki: wyszukiwarka i przycisk Wstecz",
+      "Wyszukiwarka: wybranie ustawienia (np. Rozmiar tekstu) znowu otwiera Ustawienia przy tym wierszu, a nie menu.",
+      "Przycisk Wstecz najpierw zamyka okno wyszukiwania otwarte z menu, zamiast zamykać menu schowane pod nim.",
+      "Przycisk Ustawienia w menu Tab od razu otwiera Ustawienia."],
+    "b473-perfpass": ["Płynniej na słabszych telefonach",
+      "Menu, mapa i kompas nie zmuszają już telefonu do przeliczania wyglądu całego ekranu przy każdej drobnej zmianie. Długie listy, jak Przedmioty i Magia, działają lżej.",
+      "Obrazki, które już widziałeś, zostają gotowe, gdy doczytują się nowe, więc obraz miasta nie jest malowany w kółko.",
+      "Szybszy start po angielsku: gra nie przygotowuje polskich nazw, gdy grasz po angielsku.",
+      "Gdy aplikacja jest w tle, pomocnicy ekranu odpoczywają, więc zużywa mniej baterii.",
+      "Nic nie wygląda inaczej: te same obrazki, te same efekty, ta sama ostrość."],
+    "b472-menus": ["Menu łatwiejsze do czytania i szukania",
+      "Na telefonach małe napisy i linie stanu są większe i jaśniejsze, a każdy przycisk, zakładka i zwijana sekcja ma co najmniej wysokość kciuka.",
+      "Zakładka Okolica: na górze rząd „Popularne tutaj” z miejscami, które otwierasz najczęściej, i Sprzedaj graty jednym stuknięciem, gdy sklep tutaj to kupi.",
+      "Grupy w Okolicy to teraz Karczma, Dzielnice, Sklepy, Usługi, Praca i zlecenia, Twoje miejsca oraz Rozrywka i wydarzenia. Scena barda, faktoria, chata myśliwych i rangi pracy są teraz w Praca i zlecenia.",
+      "Zwinięte grupy nadal pokazują, co jest w środku, więc widać, gdzie co jest, bez otwierania. Rozrywka i wydarzenia startują zwinięte.",
+      "Miejsca bez ikony (scena barda, faktoria, chaty, rangi pracy) mają ją teraz.",
+      "Wyszukiwarka znajduje też nowsze rzeczy: przetrwanie (jedz, pij, obóz), sprzedaż gratów, kariery, chatę myśliwych, Salę Znalezisk, badania zaklęć, ulubione zaklęcia, dzielnice, twoje domy, legendę mapy i wyprawy. Każda pokazuje się dopiero, gdy ją odblokujesz."],
     "b471-qaplay4": ["Poprawki z rozgrywki: pierwsze godziny i nowe mody",
       "Rozmowy znowu działają: linijki rozmowy nie nakładają się już jedna na drugą.",
       "Karty „Nowość: …” naprawdę przychodzą po jednej: kariery, dzielnice miast, pokoje w domu i opowieści z drogi też czekają na swoją kolej, a następna karta czeka kilka sekund po zamknięciu poprzedniej. Żadna karta nie wyskakuje na przegranej walce, w rozmowie ani w scenie fabularnej.",

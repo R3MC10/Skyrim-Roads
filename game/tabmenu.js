@@ -278,7 +278,7 @@ const TABMENU = (() => {
     const q = e.target.closest("[data-twq]");
     if (q) {
       const id = q.dataset.twq; closeHub();
-      if (id === "settings") { document.getElementById("sndBtn")?.click(); return; }
+      if (id === "settings") { const u = ui(); if (u.settings) u.settings(); else document.getElementById("sndBtn")?.click(); return; }   // Settings itself, not the menu hub the Menu button opens
       if (id === "search") { if (typeof SEARCH !== "undefined") SEARCH.open(); return; }
       ui().go?.(id); return;   // go() shows the screen's top (menutop.js)
     }
