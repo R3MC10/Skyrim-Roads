@@ -3988,7 +3988,8 @@
   /* one quest in the book: emblem, giver, current objective with buttons, the stages so far */
   function questCard(id, v, done) {
     const def = QUESTS.L[id]; if (!def) return "";
-    const tracked = !done && QUESTS.tracked(S)?.id === id;
+    // [qa] the escape's Journal lesson asks you to Track the quest: until you do, it doesn't already say "Tracked"
+    const tracked = !done && QUESTS.tracked(S)?.id === id && !(S.trackQ !== id && typeof INTRO !== "undefined" && INTRO.active && INTRO.active(S) && INTRO.beatOf(S)?.kind === "journal");
     const stages = def.stages || [];
     const cur = done ? stages.length : Math.min(v.stage || 0, stages.length - 1);
     const st = done ? null : (QUESTS.active(S).find((a) => a.id === id)?.st || stages[cur]);

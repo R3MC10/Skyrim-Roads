@@ -288,7 +288,7 @@ const G = (() => {
   /* horses: riding gives speed; a horse that's with you (ridden or led) carries for you */
   const riding = (s) => (typeof HORSES !== "undefined" ? HORSES.riding(s) : !!s.horse);
   /* "the wolf", but just "Whitefang the Frost Troll" or "the Mudcrab King": named foes don't take another "the" */
-  const theFoe = (e, cap) => { const n = String((e && e.name) || "foe"), named = !!(e && (e.named || e.unique || e.legend)) || /^the\s/i.test(n); const t = named ? n.replace(/^The\s/, "the ") : "the " + n; return cap ? t.charAt(0).toUpperCase() + t.slice(1) : t; };
+  const theFoe = (e, cap) => { const n = String((e && e.name) || "foe"), named = !!(e && (e.named || e.unique || e.legend || e.qboss)) || /^the\s/i.test(n) || /^[A-Z][\w'-]* the [A-Z]/.test(n); const t = named ? n.replace(/^The\s/, "the ") : "the " + n; return cap ? t.charAt(0).toUpperCase() + t.slice(1) : t; };   // [qa] "Krev the Skinner", never "the Krev the Skinner"
   const withHorse = (s) => (typeof HORSES !== "undefined" ? HORSES.present(s) : !!s.horse);
   const capacity = (s) => F.BASE_CARRY + Math.floor(s.spBonus / F.ATTRIBUTE_PER_LEVEL) * F.CARRY_PER_STAMINA_LEVEL
     + (withHorse(s) ? (typeof HORSES !== "undefined" ? HORSES.carry(s) : D.HORSE_CARRY) : 0) + (P(s, "extra_pockets") ? 100 : 0) + fxSum(s, "carry") + (typeof PFX !== "undefined" ? PFX.num(s, "carry") : 0) + (s.stone === "steed" ? 100 : 0) + (s.follower ? 100 + (typeof BONDS2 !== "undefined" ? BONDS2.carry(s) : 0) : 0)   // [OURS] a follower carries 100 for you (more from Companion rank, bonds.js)
