@@ -69,24 +69,24 @@ const DYNDUN = (() => {
   // ---------------------------------------------------------------- twists
   const TW = {
     flooded: { name: () => W("Flooded", "Zalane"), icon: "≈",
-      line: () => W("Water has risen into the halls. Wading is slow and slippery: dashing and running away are harder, traps catch you more easily, but the water washed up a few lost things.", "Woda wdarła się do korytarzy. Brodzi się powoli i ślisko: trudniej przebiec i uciec, pułapki łatwiej cię łapią, ale woda wyrzuciła parę zgubionych rzeczy."),
-      short: () => W("Dashing and running harder, traps +15%, gold +5%", "Trudniej przebiec i uciec, pułapki +15%, złoto +5%"),
-      fits: ["cave", "mine", "barrow", "dwemer", "vampire", "forsworn"], trap: [1.15, 1.1], odds: -0.1, gold: 1.05,
+      line: () => W("Water has risen into the halls. Wading is slow and slippery: dashing and running away are harder, traps catch you more easily, but the water washed a lost chest into reach.", "Woda wdarła się do korytarzy. Brodzi się powoli i ślisko: trudniej przebiec i uciec, pułapki łatwiej cię łapią, ale woda przyniosła w zasięg zgubioną skrzynię."),
+      short: () => W("Dashing and running harder, traps +15%", "Trudniej przebiec i uciec, pułapki +15%"),
+      fits: ["cave", "mine", "barrow", "dwemer", "vampire", "forsworn"], trap: [1.15, 1.1], odds: -0.1, gold: 1,
       traps: () => [W("a sluice gate that bursts open", "śluzę, która nagle puszcza"), W("a sunken pressure plate under black water", "zatopioną płytę naciskową pod czarną wodą")] },
     collapsed: { name: () => W("Collapsed", "Zawalone"), icon: "▲",
       line: () => W("Part of the place has caved in. Fewer ways through, falling rock in the traps, but the collapse broke open an old stash.", "Część miejsca się zawaliła. Mniej przejść, w pułapkach lecą kamienie, ale zawał odsłonił starą skrytkę."),
       short: () => W("Fewer ways, more dead ends, traps +25%, an extra chest", "Mniej przejść, więcej ślepych zaułków, pułapki +25%, dodatkowa skrzynia"),
-      fits: ["cave", "mine", "fort", "banditcamp", "barrow", "dwemer", "temple"], trap: [1.25, 1.25], gold: 1.05,
+      fits: ["cave", "mine", "fort", "banditcamp", "barrow", "dwemer", "temple"], trap: [1.25, 1.25], gold: 1,
       traps: () => [W("a cracked ceiling ready to come down", "pęknięte sklepienie gotowe runąć"), W("a slope of loose scree over a drop", "zbocze luźnego żwiru nad przepaścią")] },
     cursed: { name: () => W("Cursed", "Przeklęte"), icon: "☠",
       line: () => W("A curse hangs over the place. Foes are tougher and healing works worse until you find the hidden shrine that lifts it. Cursed gold is still gold, and there's more of it.", "Nad tym miejscem wisi klątwa. Wrogowie są twardsi, a leczenie działa słabiej, dopóki nie znajdziesz ukrytej kapliczki, która ją zdejmuje. Przeklęte złoto to wciąż złoto, i jest go więcej."),
-      short: () => W("Foes +12% health, healing −25% until the shrine, gold +15%", "Wrogowie +12% zdrowia, leczenie −25% do kapliczki, złoto +15%"),
-      fits: ["barrow", "temple", "vampire", "fort", "cave", "banditcamp"], trap: [1.1, 1], foeHp: 1.12, heal: 0.75, gold: 1.15,
+      short: () => W("Foes +12% health, healing −25% until the shrine, gold +10%", "Wrogowie +12% zdrowia, leczenie −25% do kapliczki, złoto +10%"),
+      fits: ["barrow", "temple", "vampire", "fort", "cave", "banditcamp"], trap: [1.1, 1], foeHp: 1.12, heal: 0.75, gold: 1.1,
       traps: () => [W("a rune that wakes when you cross it", "runę, która budzi się, gdy ją przekroczysz")] },
     dark: { name: () => W("Pitch dark", "Ciemno choć oko wykol"), icon: "◑",
       line: () => W("Not a single torch burns down here. Without a light, traps hurt more and foes can catch you first. Fewer people dare to come, so more is left to find.", "Nie płonie tu ani jedna pochodnia. Bez światła pułapki ranią mocniej, a wrogowie mogą zaskoczyć cię pierwsi. Mało kto tu zagląda, więc więcej zostało do znalezienia."),
-      short: () => W("Needs light: without it traps +40% and foes may strike first; gold +10%", "Potrzeba światła: bez niego pułapki +40%, a wrogowie mogą uderzyć pierwsi; złoto +10%"),
-      fits: ["cave", "mine", "barrow", "dwemer", "temple", "vampire", "forsworn", "fort"], trap: [1, 1.4], gold: 1.1,
+      short: () => W("Needs light: without it traps +40% and foes may strike first; gold +5%", "Potrzeba światła: bez niego pułapki +40%, a wrogowie mogą uderzyć pierwsi; złoto +5%"),
+      fits: ["cave", "mine", "barrow", "dwemer", "temple", "vampire", "forsworn", "fort"], trap: [1, 1.4], gold: 1.05,
       traps: () => [W("a pit you can barely see", "dół, którego prawie nie widać")] },
   };
   const TWISTS = Object.keys(TW);
@@ -543,6 +543,7 @@ const DYNDUN = (() => {
       const v = rollVisit(s, d.place, info, t);
       d.rows = v.rows; d.dyn = v.dyn; m.n += 1;
     }
+    if (d.dyn.tw === "dark" && d.dyn.lit == null) { const lt = lightUp(s); if (lt) d.dyn.note = `${d.dyn.note || ""} ${lt}`.trim(); }   // light up at the door, so the room cards are honest
     for (let k = 1; k <= d.dyn.st; k++) if (newCard(s, k)) break;   // one card at a time; the next one waits for the next visit
     try { G.note(s, ` ${W("Inside", "W środku")}: ${OCC[d.dyn.occ].name()}${TW[d.dyn.tw] ? ", " + TW[d.dyn.tw].name().toLowerCase() : ""}`); } catch { /* fine */ }
   }

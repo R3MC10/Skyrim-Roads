@@ -265,7 +265,7 @@ const PLACES = ["Embershard Mine", "Wolfskull Cave", "Bleakcoast Cave", "Valthei
 }
 
 // ---- 11. balance sim: changing dungeons next to the plain ones (gold, rooms, health left at the boss, how often you win)
-{ function sim(dyn, lv, N = +(process.env.SIM_N || 36)) {
+{ function sim(dyn, lv, N = +(process.env.SIM_N || 60)) {
     const out = { gold: 0, rooms: 0, cleared: 0, hp: 0, bossN: 0, fights: 0, turns: 0 };
     for (let k = 0; k < N; k++) {
       const place = PLACES[k % PLACES.length], s = hero(lv, place); s.dyndun = {}; s.cleared = {}; s.gold = 0;
@@ -292,7 +292,7 @@ const PLACES = ["Embershard Mine", "Wolfskull Cave", "Bleakcoast Cave", "Valthei
     const a = sim(false, lv), b = sim(true, lv);
     console.log("  sim L" + lv + " plain   " + JSON.stringify(Object.fromEntries(Object.entries(a).map(([k, v]) => [k, +v.toFixed(2)]))));
     console.log("  sim L" + lv + " changing" + JSON.stringify(Object.fromEntries(Object.entries(b).map(([k, v]) => [k, +v.toFixed(2)]))));
-    ok(b.gold > a.gold * 0.85 && b.gold < a.gold * 1.6, "L" + lv + ": gold per run stays in line (" + Math.round(a.gold) + " -> " + Math.round(b.gold) + ")");
+    const ga = a.gold / Math.max(1, a.rooms), gb = b.gold / Math.max(1, b.rooms); ok(gb > ga * 0.85 && gb < ga * 1.5, "L" + lv + ": gold per room (time spent) stays in line (" + ga.toFixed(1) + " -> " + gb.toFixed(1) + ")");
     ok(b.rooms < a.rooms * 1.45, "L" + lv + ": not much longer (" + a.rooms.toFixed(1) + " -> " + b.rooms.toFixed(1) + " rooms)");
     ok(b.cleared > a.cleared - 0.15, "L" + lv + ": about as winnable (" + a.cleared.toFixed(2) + " -> " + b.cleared.toFixed(2) + ")");
     ok(b.hpAtBoss > 0.2, "L" + lv + ": you reach the boss with health left (" + b.hpAtBoss.toFixed(2) + ")");
