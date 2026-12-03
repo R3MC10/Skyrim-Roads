@@ -36,8 +36,8 @@ const MAGIC = (() => {
     // Alteration
     ["candlelight", "Candlelight", "Alteration", "Novice", 21, "utility", 0, { use: "candlelight" }],
     ["transmute", "Transmute Mineral Ore", "Alteration", "Adept", 138, "utility", 0, { use: "transmute" }],
-    ["paralyze", "Paralyze", "Alteration", "Expert", 247, "paralyze", 3, {}],
-    ["mass_paralysis", "Mass Paralysis", "Alteration", "Master", 420, "paralyze", 5, {}],
+    ["paralyze", "Paralyze", "Alteration", "Expert", 247, "paralyze", 2, {}],   // [stun] 2 turns really skipped (was 3, held 1)
+    ["mass_paralysis", "Mass Paralysis", "Alteration", "Master", 420, "paralyze", 3, {}],   // [stun] 3 turns at most (stun.js)
     ["dragonhide", "Dragonhide", "Alteration", "Master", 400, "armor", 160, {}],
     // Conjuration
     ["bound_sword", "Bound Sword", "Conjuration", "Novice", 52, "bound", 9, { skill: "One-Handed", wt: "sword" }],

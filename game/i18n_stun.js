@@ -21,6 +21,11 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     "Paralyzed: skips its next turn, then thaws.": "Sparaliżowany: traci następną turę, potem taje.",
     "Slam your shield into the foe: small damage and they're stunned and skip their next turn (bosses often shake it off). Costs a lot of stamina.":
       "Uderz wroga tarczą: małe obrażenia, a wróg jest ogłuszony i traci następną turę (bossowie często się otrząsają). Kosztuje dużo wytrzymałości.",
+    "Stuns the foe (it skips 1/2/3 turns) and hits for 10/20/35.": "Ogłusza wroga (traci 1/2/3 tury) i zadaje 10/20/35.",
+    "Freezes the foe solid: it skips 1/2/3 turns.": "Zamraża wroga na kość: traci 1/2/3 tury.",
+    "Once a day: paralyze your foe for 3 turns and poison it for 25 damage.": "Raz dziennie: sparaliżuj wroga na 3 tury i zatruj go za 25 obrażeń.",
+    "Stunned: skips its next turns": "Ogłuszony: traci następne tury",
+    "Frozen: skips its next turns": "Zamrożony: traci następne tury",
     // patch note
     "Stun really stuns": "Ogłuszenie naprawdę ogłusza",
     "A stunned fighter now really skips turns: a shield bash or a stagger costs 1 turn, paralysis 2 to 3. It works on everyone: foes, bosses, you, your followers and your friends in a party.":

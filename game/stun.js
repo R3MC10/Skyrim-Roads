@@ -14,11 +14,24 @@
    - Where it lives: foes keep it on their state (f.tbStunLeft / f.eParalyzed, field foes on x.st, both shared with the
      party's phones through tbfight.js FOE_KEYS); you on f.meStun, allies on al.stun (BUFF_KEYS, so every phone sees it).
      initiative.js marks the stunned fighter's next slot "skip" and spends a turn of the stun when that slot comes up.
+   ONE PLACE FOR A STUN (for the turn order today, and the time-bar combat being built on claude/atb):
+     a stun is always "a duration in turns" on a target, read and changed only through these:
+       STUN.apply(target, turns, src, ctx)  → { ok, n, why }   stun a foe state or a hero (ctx.f = the fight for heroes,
+                                                               ctx.hero = true; ctx.sure, ctx.shake for foes)
+       STUN.tick(target, ctx)               → turns left       one of its turns went by while stunned (a lost turn)
+       STUN.isStunned(target, ctx)          → bool             it loses its next turn
+       STUN.left(target, ctx)               → turns left
+       STUN.immune(target, ctx)             → bool             braced: a new stun won't land
+       STUN.acted(target, ctx)                                 it took a real turn: the brace wears off
+       STUN.seconds(turns, secPerTurn)      → seconds          a time-bar system maps turns to time (freeze/drain the bar
+                                                               for that long; CFG.secPerTurn is the default)
+     initiative.js (skipping slots) and everything else go through the lower-level helpers below, which these wrap.
    Pure (works in node). Checked by tests/test_stun.js. */
 const STUN = (() => {
   const CFG = {
     max: 3,                        // turns at most, whatever stunned you
     imm: 1,                        // turns braced after a stun ends: no stun-lock
+    secPerTurn: 3,                 // a time-bar combat (claude/atb) can map a turn of stun to this many seconds
     res: { boss: 0.35, elite: 0.15 },   // the chance a boss / an elite shrugs a stun off
     cap: { boss: 1, elite: 2 },    // turns at most on a boss / an elite
     src: {                         // turns a source stuns for (perks may add)
@@ -129,6 +142,20 @@ const STUN = (() => {
   const turns = (n) => `${n} turn${n === 1 ? "" : "s"}`;
   const skipLine = (nm, me, kind) => (kind === "freeze" ? `${nm} is frozen solid — skips this turn` : me ? "You're stunned — you skip this turn" : `${nm} is stunned — skips this turn`);
 
-  return { CFG, tier, foeLeft, foeKind, foeOpen, take, clear, spendFoe, actedFoe, foe, heroLeft, heroImm, heroOpen, hero, spendHero, actedHero, worth, helpless, turns, skipLine };
+  // ------------------------------------------------------------------ the one API (see the top of the file)
+  const isHero = (t, ctx) => !!(ctx && (ctx.hero || ctx.me)) || !!(t && (t.pid || t.follower || t.fid || t.player || t.summon || t.pet));
+  const heroArgs = (t, ctx) => (ctx && ctx.me ? [ctx.f || t, null] : [ctx && ctx.f, t]);
+  function apply(t, turns, src, ctx = {}) {
+    if (isHero(t, ctx)) { const [f, who] = heroArgs(t, ctx); const line = hero(f, who, turns, src); return { ok: heroLeft(f, who) > 0 && !!line && !/footing/.test(line), n: heroLeft(f, who), why: line ? "" : "held", line }; }
+    return foe(t, turns || CFG.src[src] || 1, { ...ctx, f: ctx.f || t });
+  }
+  function tick(t, ctx = {}) { if (isHero(t, ctx)) { const [f, who] = heroArgs(t, ctx); return spendHero(f, who); } return spendFoe(t); }
+  function left(t, ctx = {}) { if (isHero(t, ctx)) { const [f, who] = heroArgs(t, ctx); return heroLeft(f, who); } return foeLeft(t); }
+  const isStunned = (t, ctx) => left(t, ctx) > 0;
+  function immune(t, ctx = {}) { if (isHero(t, ctx)) { const [f, who] = heroArgs(t, ctx); return heroImm(f, who) > 0; } return (t && t.stunImm) > 0; }
+  function acted(t, ctx = {}) { if (isHero(t, ctx)) { const [f, who] = heroArgs(t, ctx); return actedHero(f, who); } return actedFoe(t); }
+  const seconds = (turns, secPerTurn = CFG.secPerTurn) => Math.max(0, turns || 0) * secPerTurn;
+
+  return { apply, tick, left, isStunned, immune, acted, seconds, CFG, tier, foeLeft, foeKind, foeOpen, take, clear, spendFoe, actedFoe, foe, heroLeft, heroImm, heroOpen, hero, spendHero, actedHero, worth, helpless, turns, skipLine };
 })();
 if (typeof module !== "undefined") module.exports = STUN;

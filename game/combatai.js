@@ -285,7 +285,7 @@ const COMBATAI = (() => {
       case "unrelenting_force": v = (f.eParalyzed > 0 ? 0 : stun(lv)) + dmgV([10, 20, 35][lv - 1]); break;
       case "fire_breath": v = dmgV([50, 70, 90][lv - 1] * (hasM() ? MAGIC.elem(f, "fire") : 1)); break;
       case "frost_breath": v = dmgV([50, 70, 90][lv - 1]) + Math.min(3, remT) * 0.5 * d; break;
-      case "ice_form": v = f.eParalyzed > 0 ? -1 : stun([3, 5, 8][lv - 1]); break;
+      case "ice_form": v = f.eParalyzed > 0 ? -1 : stun([1, 2, 3][lv - 1]); break;
       case "become_ethereal": v = f.pw.ether > 0 ? -1 : stun([3, 5, 8][lv - 1]) - 0.6; break;   // you still swing while ethereal? no: it only saves blows
       case "disarm": v = f.pw.disarm ? -1 : [0.3, 0.45, 0.6][lv - 1] * Math.min(remT, 15) * d; break;
       case "kynes_peace": v = f.tags.has("beast") && !(f.calmTurns > 0) ? stun([5, 8, 12][lv - 1]) : -1; break;
@@ -298,7 +298,7 @@ const COMBATAI = (() => {
         : r === "dunmer" ? 8 * Math.min(10, remT) / p.dps : r === "khajiit" ? Math.max(0, swing({ __proto__: f, sneakNext: true }, false) - swing(f, false)) / p.dps : r === "breton" ? ((tg.has("mage") || tg.has("dragon")) ? 0.5 * Math.min(10, remT) * d : 0) : r === "redguard" ? (f.sp < f.paCost ? 3 : 0.5) : r === "altmer" ? (p.bestSpell && f.mp < p.bestSpell.c ? 4 : 0.3) : 0;
     } else if (arg === "stone") {
       const st = POWERS.stone(s);
-      v = st === "serpent" ? stun(5) + dmgV(25) : st === "ritual" ? 8 * Math.min(remT, 10) / p.dps : st === "shadow" ? 1 : 0;
+      v = st === "serpent" ? stun(3) + dmgV(25) : st === "ritual" ? 8 * Math.min(remT, 10) / p.dps : st === "shadow" ? 1 : 0;
     } else if (arg === "beast" || arg === "lord") {   // a form for the rest of the fight: worth it when the fight is long enough to use it
       const reliant = (p.margin < 0.6 && s.inv.some((r) => D.ITEMS[r.item]?.restore?.[0] === "health")) ? 1 : 0;   // no potions while changed
       v = typeof CURSE.formValue === "function" ? CURSE.formValue(f, arg, remT, d, p.dps) - 1 - reliant : (danger && p.margin < 1 ? 3 : -1);
