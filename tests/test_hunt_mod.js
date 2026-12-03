@@ -55,6 +55,12 @@ const cnt = (s, id) => s.inv.filter((r) => r.item === id).reduce((a, r) => a + r
   ok(whites > 0 && whites < n0 * 0.06, "white beasts are rare even in the north: " + whites + "/" + n0);
 }
 
+// ---- 1b. the map: prints drawn along the trail (a stub canvas counts the marks)
+{ const s = fresh(); H.look(s); let marks = 0, txt = "";
+  const g = new Proxy({}, { get: (o, k) => (k === "fillText" ? (t) => { txt = t; } : k === "fill" || k === "fillRect" ? () => { marks++; } : typeof k === "string" && /^(save|restore|translate|rotate|beginPath|ellipse|arc)$/.test(k) ? () => {} : o[k]), set: (o, k, v) => { o[k] = v; return true; } });
+  H.drawMap(g, (p) => [p[0] * 1000, p[1] * 700], 1, 0, true, s);
+  ok(marks >= 4 && txt, "the map draws prints along the trail and names the animal: " + marks + " marks, " + txt);
+}
 // ---- 2. skinning: clean kills and skill give better pelts
 { const share = (s, q) => { let p = 0, t = 0; for (let k = 0; k < 4000; k++) { const g = H.grade(s, q, rnd); if (g === "prime") p++; if (g === "torn") t++; } return { p: p / 4000, t: t / 4000 }; };
   const novice = fresh(), expert = fresh("nord", { hm_field_dresser: 2 }); H.st(expert).skins = 60; G.give(expert, "skin_knife_steel");
