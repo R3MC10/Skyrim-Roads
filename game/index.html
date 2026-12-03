@@ -6556,6 +6556,18 @@ body:has(#ncsidepick) #bugbtn,body:has(#ncsidepick) #nfhbtn,body:has(#ncsidepick
 /* [qa3] the "Quest added" card on phones: left:50% left it only half the screen to shrink into, and with its text allowed
    to wrap anywhere the quest name came out a letter or two per line. It takes its full width now. */
 @media (max-width:600px){#tkadd{width:min(94vw,460px);box-sizing:border-box}#tkadd .tka-t b,#tkadd .tka-t span{overflow-wrap:break-word}}
+/* diag.js: Menu → Diagnostics [blackmap2] (readable at 360 px, for a screenshot) */
+.modal.diagm{z-index:9996}
+.dgsheet{max-width:560px;font-size:14px;line-height:1.35;text-align:left}
+.dgsheet h3{margin:12px 0 4px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold,#c9a45c)}
+.dgsheet p{margin:2px 0;overflow-wrap:anywhere;word-break:break-word}
+.dgrow{display:flex;justify-content:space-between;gap:10px;padding:2px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.dgrow span{opacity:.75;flex:none}.dgrow b{font-weight:600;text-align:right;overflow-wrap:anywhere;min-width:0}
+.dgsheet .dgua,.dgsheet .dglog p,.dgsheet .dgcv p{font-size:11px;line-height:1.35;text-align:left;opacity:.85;font-family:ui-monospace,Menlo,Consolas,monospace}
+.dgsheet .mute,.dgsheet .dgerr{text-align:left}
+.dgsheet .dgerr{color:#f0a08a;font-size:12px;line-height:1.35}.dgcv em{color:#f0a08a;font-style:normal;font-weight:700}
+.dglog{max-height:40vh;overflow:auto;padding:4px 6px;background:rgba(0,0,0,.25);border-radius:6px}
+.dgsheet .grid2{margin-top:12px}
 </style>
 <script src="gameicons.js"></script>
 <script src="vrand.js"></script>
@@ -6568,6 +6580,7 @@ body:has(#ncsidepick) #bugbtn,body:has(#ncsidepick) #nfhbtn,body:has(#ncsidepick
 <script src="ncrelease.js"></script>
 <script src="pausemenu.js"></script>
 <script src="bugreport.js"></script>
+<script src="diag.js"></script>
 <script src="bugbtn.js"></script>
 <script src="access.js"></script>
 </head>
