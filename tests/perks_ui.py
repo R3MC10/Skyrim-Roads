@@ -5,6 +5,9 @@ _SHOTS = (__import__("os").environ.get("SHOTS") or __import__("os").path.join(__
 __import__("os").makedirs(_SHOTS, exist_ok=True)
 PORT = sys.argv[1] if len(sys.argv) > 1 else "8843"
 OUT = _SHOTS + "perks/"; os.makedirs(OUT, exist_ok=True)
+async def snap(el, path):   # a screenshot is not a check: a screen that redraws under us mustn't stop the test
+    try: await el.screenshot(path=path, timeout=10000)
+    except Exception as e: print("  (no screenshot:", path.split("/")[-1], str(e).split(chr(10))[0][:60] + ")")
 fails = []
 def ok(c, m):
     print(("ok  " if c else "FAIL ") + m)
@@ -32,12 +35,12 @@ async def main():
                   for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){const a=L[i],b=L[j]; if(a.left<b.right-2&&b.left<a.right-2&&a.top<b.bottom-2&&b.top<a.bottom-2)o++;} return o;}""")
                 ok(over == 0, f"{style} {sk}: no overlapping labels ({over})")
                 el = await pg.query_selector("#side .tw-big")
-                if el: await el.screenshot(path=OUT + f"tree_{style}_{sk.replace(' ', '_')}.png")
+                if el: await snap(el, OUT + f"tree_{style}_{sk.replace(' ', '_')}.png")
             # old perk list screen too (Hero → Perks)
             await pg.evaluate("__ui.go('hero')"); await pg.wait_for_timeout(400); await pg.evaluate(clear)
             await pg.evaluate("document.querySelector('[data-act=pskill][data-id=\"Destruction\"]')?.click()"); await pg.wait_for_timeout(500)
             el = await pg.query_selector("#side .skc")
-            if el: await el.screenshot(path=OUT + f"hero_tree_{style}.png")
+            if el: await snap(el, OUT + f"hero_tree_{style}.png")
             # a fight with statuses: fire mage vs you, your firebolt on a troll
             r = await pg.evaluate("""()=>{const S=__dbg.save(); S.spells=[...new Set([...(S.spells||[]),'firebolt','flames'])];
               const troll=D.ENCOUNTERS.find(e=>/troll/i.test(e.name)); const f=new G.Fight(S, G.scaleEnemy({...troll}, 20));
@@ -52,7 +55,7 @@ async def main():
             await pg.wait_for_timeout(300)
             await pg.evaluate("FIGHTART.advance(2600)"); await pg.wait_for_timeout(100)
             box = await pg.query_selector("#pkbox")
-            if box: await box.screenshot(path=OUT + f"fight_burn_{style}.png")
+            if box: await snap(box, OUT + f"fight_burn_{style}.png")
             chips = await pg.evaluate("(()=>{ const c=document.querySelector('#pkbox canvas'); return !!c; })()")
             ok(chips, f"{style}: fight scene drawn")
             await pg.evaluate("FIGHTART.manual(false); document.getElementById('pkbox')?.remove()")
@@ -88,8 +91,8 @@ async def main():
                 if res["lines"] > 2: bad.append(f"{sk}: a label on {res['lines']} lines")
                 if w == 390 and sk == "One-Handed":
                     await q.evaluate("document.querySelector('#side .tw-big')?.scrollIntoView({block:'start'})"); await q.wait_for_timeout(200)
-                    await q.screenshot(path=OUT + "layout_phone_One-Handed.png")
-                if w == 1920 and sk == "One-Handed": await q.screenshot(path=OUT + "layout_pc_One-Handed.png")
+                    await snap(q, OUT + "layout_phone_One-Handed.png")
+                if w == 1920 and sk == "One-Handed": await snap(q, OUT + "layout_pc_One-Handed.png")
             ok(seen == len(trees) and seen > 20, f"{w}px: measured all {seen} trees ({onscreen} on the Skills screen)")
             ok(not bad, f"{w}px: no label overlaps in any tree {bad[:4]}")
             ok(not dots, f"{w}px: no label cut short with … {dots[:4]}")
@@ -109,7 +112,7 @@ async def main():
                 ok(sky["ncan"] > 0 and sky["can"] > 0, f"phone: a perk you can take is in view when One-Handed opens ({sky['can']}/{sky['ncan']})")
                 ok(not sky["over"], "phone: the 'Tap a star' hint sits under the sky, not over it")
                 ok(sky["n"] == sky["stars"] and sky["small"] == 0, f"phone: every star has a 44px hit target ({sky['n']} stars, {sky['small']} too small)")
-                await q.screenshot(path=OUT + "layout_phone_open.png")
+                await snap(q, OUT + "layout_phone_open.png")
                 tips = await q.evaluate("document.querySelectorAll('#side .tw-big [data-tip-k]').length")
                 ok(tips == 0, f"phone: no floating tooltips on the stars ({tips})")
                 await q.evaluate("SKYUI.setZoom(document.querySelector('#side .tw-big'), 0.6)")
@@ -127,7 +130,7 @@ async def main():
                 await q.wait_for_timeout(200)
                 top = await q.evaluate("document.querySelector('#side .tw-big').getBoundingClientRect().top")
                 ok(gap >= -6 and top >= 0, f"phone: the sky fits above the details panel (gap {gap:.0f}, top {top:.0f})")
-                await q.screenshot(path=OUT + "layout_phone_picked.png")
+                await snap(q, OUT + "layout_phone_picked.png")
             ok(not e2, f"{w}px: no page errors {e2[:3]}")
             await c2.close()
         await b.close()
