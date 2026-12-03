@@ -45,6 +45,19 @@ for (const id of ["town", "skills", "magic", "social"]) ok(FL.isOpen(o, id), "ol
 ok(U.tab(o, "@magic") !== false && U.tab(o, "stars") !== false, "old save: sub-tabs open");
 ok(C.offers(o).length === 0, "old save: no lessons pushed on them");
 
+// ---- [qa4] a system's own "New:" card (careers, districts, homes, road tales) waits in the same queue: one at a time
+{ const h = hero(3); h.intro = { done: true }; h.flk.q = [];
+  ok(FL.card(h, { key: "jm:hunter", kicker: "New", title: "Hunter ranks", line: "Ranks." }) === true, "a mod card is queued for a paced hero");
+  ok(FL.card(h, { key: "jm:hunter", title: "Hunter ranks" }) === false, "the same card is never queued twice");
+  FL.enqueue(h, "skills");
+  const a = FL.nextCard(h, 1000, true), b = FL.nextCard(h, 1003, true), b2 = FL.nextCard(h, 1009, true);
+  ok(a && a.name === "Hunter ranks" && a.card, "the mod card comes out of the queue first: " + (a && a.name));
+  ok(!b && b2 && b2.id === "skills", "the next card waits the gap (GAP seconds)");
+  ok(FL.card(h, { key: "jm:hunter", title: "Hunter ranks" }) === false, "a card already shown never comes back");
+  const pushed = []; const R0 = globalThis.REWARDS; globalThis.REWARDS = { push: (r) => pushed.push(r) };
+  ok(FL.card(old(3), { key: "td:new:x", title: "District" }) === false && pushed.length === 1, "an old save (no pacing) gets the card at once");
+  globalThis.REWARDS = R0; }
+
 // ---- show all features (veterans)
 const v = hero(1); v.intro = { done: false };
 FL.setShowAll(true, v);

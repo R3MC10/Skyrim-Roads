@@ -2119,6 +2119,7 @@ html.a11y-hc .ti-box,html.a11y-hc .ti-box i,html.a11y-hc .ti-what{color:#ece6d8}
 .au-ht{min-width:0;flex:1}.au-ht small{display:block;font-family:"Cinzel",serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
 .au-ht b{display:block;font-family:"Cinzel",serif;font-size:18px;line-height:1.2;color:var(--sk-ink,#ece8de);overflow-wrap:anywhere}
 .au-ht b.au-name{cursor:pointer}
+@media (max-width:380px){#side .au-back{max-width:40%;padding:0 8px}.au-ht b{font-size:16px;overflow-wrap:break-word}}   /* [qa4] 360px: "GUSTHOL/M" broke mid-word beside a wide back button */
 .au-sibs,.mp-f{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--sk-line,#3a3a3a);margin:0 0 6px}
 .au-sibs::-webkit-scrollbar,.mp-f::-webkit-scrollbar{display:none}
 #side .au-sibs button,#side .mp-f button{flex:none;white-space:nowrap;background:none;border:0;border-bottom:2px solid transparent;color:var(--sk-mute,#9d978a);font-family:var(--sk-ui,GameIcons,system-ui);font-weight:600;font-size:13px;letter-spacing:.05em;text-transform:uppercase;padding:6px 8px;min-height:40px;cursor:pointer}
@@ -6210,6 +6211,8 @@ html:has(body.locs-on){overflow:hidden}
 .bugbtn:focus-visible{outline:2px solid var(--gold,#d8b65e);outline-offset:2px}
 .bugbtn.bbdrag{opacity:1;transform:scale(1.12);cursor:grabbing;transition:none}
 .bugbtn.bbhide,.bugbtn.bbcover{display:none}
+.bugbtn.bbpaint{background:none;border-color:transparent;box-shadow:0 4px 12px rgba(0,0,0,.55)}
+.bugbtn.bbpaint img{width:52px;height:52px;max-width:none;pointer-events:none;-webkit-user-drag:none}
 html.a11y-still .bugbtn{transition:none}html.a11y-still .bugbtn.bbdrag{transform:none}
 .bugbtnmenu{position:fixed;z-index:9991;min-width:170px;display:flex;flex-direction:column;padding:4px 0;background:linear-gradient(180deg,#0e0f11,#040405);border:1px solid var(--sk-line2,rgba(236,232,222,.32));border-left:0;border-right:0;box-shadow:0 10px 28px rgba(0,0,0,.65)}
 .bugbtnmenu button{all:unset;box-sizing:border-box;min-height:44px;padding:10px 16px;font-family:var(--sk-ui,system-ui);font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--sk-ink,#ece8de);cursor:pointer}
@@ -6438,6 +6441,8 @@ html.chipdock .ncside span{animation:none;max-width:none}
 body:has(.ncside) #side::after{content:"";display:block;height:calc(130px + env(safe-area-inset-bottom,0px))}
 /* [uitrap] a long window: its Close button stays at the bottom of the window while you scroll, so there is always a way out in view */
 .modal .sheet>.btn[data-act=close]:last-child,.modal .sheet>div:only-child>.btn[data-act=close]:last-child{position:sticky;bottom:0;z-index:3;box-shadow:0 -10px 18px rgba(0,0,0,.55);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.01)),#0c0d0f}   /* solid: what scrolls under it doesn't show through */
+/* [qa4] the framed-button skin (has-ui-frame-btn) out-ranked the rule above, so Go buttons showed through a see-through Close (PC endgame sheet): keep it solid, and cover the sheet's bottom padding under it too */
+:root.has-ui-frame-btn .modal .sheet>.btn[data-act=close]:last-child:not(#qa4x),:root.has-ui-frame-btn .modal .sheet>div:only-child>.btn[data-act=close]:last-child:not(#qa4x){background:linear-gradient(180deg,rgba(40,36,30,.72),rgba(14,13,12,.82)),#0c0d0f;background-clip:padding-box;box-shadow:0 30px 0 #0c0d0f,0 -10px 18px rgba(0,0,0,.55)}
 /* [artkeep] ready-made heroes show their painted race bust */
 .cgpre{position:relative}
 .cgpre .cgpf{float:left;width:40px;height:40px;margin:0 8px 0 0;border-radius:50%;overflow:hidden;border:1px solid rgba(214,190,130,.45);background:#1a140e}
@@ -6588,20 +6593,20 @@ html.mq-on .nc2meet,html.mq-on #nfhbtn,html.mq-on #bugbtn{visibility:hidden}
 .ddchips{display:flex;flex-wrap:wrap;gap:4px}
 .ddchip{font-size:11px;line-height:1.2;padding:2px 7px;border:1px solid rgba(201,167,94,.45);border-radius:9px;background:rgba(20,16,12,.55);color:#e8dcc0;letter-spacing:.02em;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .ddchip b{font-weight:400;opacity:.85}
-.ddchip.tw-flooded{border-color:#5f8fb0}.ddchip.tw-collapsed{border-color:#a08a6a}.ddchip.tw-cursed{border-color:#9a5ab0}.ddchip.tw-dark{border-color:#777}
+.ddchip.ddtw-flooded{border-color:#5f8fb0}.ddchip.ddtw-collapsed{border-color:#a08a6a}.ddchip.ddtw-cursed{border-color:#9a5ab0}.ddchip.ddtw-dark{border-color:#777}   /* [qa4] ddtw, not tw: .tw is the full-screen compass menu (position:fixed; inset:0), the twist chip took its layout */
 .ddchip.lt.off{color:#e0a060;border-color:#a06a30}.ddchip.lt.on{color:#f6d36a}
 .ddchip.sc{border-color:#7fae6a}.ddchip.af{border-color:#c4572e}
 .ddline{margin:3px 0 0;font-size:12px}
 .dcwarn{display:block;font-size:11px;color:#e8b060;margin-top:2px;white-space:normal}
-/* world mod: day-night light over the place scenes (daylight.js) and the town districts (towndistricts.js) */
-.dl{position:absolute;inset:0;pointer-events:none}
-.dl>*,.dl-firew>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* world mod: day-night light over the place scenes (daylight.js) and the town districts (towndistricts.js); the box is .dnl (.dl is a dialogue line, dialogue2.js) */
+.dnl{position:absolute;inset:0;pointer-events:none}
+.dnl>*,.dl-firew>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .dl-grade{mix-blend-mode:multiply;opacity:0;transition:opacity 4s ease}.dl-grade.on{opacity:1}
 .dl-glow,.dl-firew{mix-blend-mode:screen;transition:opacity 4s ease}
 .dl-glow{opacity:var(--dl-lights,0)}
 .dl-firew{opacity:var(--dl-fire,.45)}
 .dl-fire{animation:dlflick 2.6s ease-in-out infinite alternate;will-change:opacity}
-.dl.still .dl-fire{animation:none}
+.dnl.still .dl-fire{animation:none}
 @keyframes dlflick{0%{opacity:1}35%{opacity:.78}55%{opacity:1}80%{opacity:.86}100%{opacity:.97}}
 #locs.dl-on .ls .ls-tint::after{background:none}
 #locs.dl-on .wx-blizzard .ls-tint::after{background:rgba(220,230,240,.2)}

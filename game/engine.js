@@ -1222,6 +1222,7 @@ const G = (() => {
     if (night) w.high *= D.NIGHT_HIGH_MULT;
     let r = Math.random() * Object.values(w).reduce((a, b) => a + b), danger = "low";
     for (const [k, v] of Object.entries(w)) { if (r < v) { danger = k; break; } r -= v; }
+    if (danger === "high" && (s.level || 1) < 3) danger = "medium";   // [qa4] no giants or trolls on a brand-new hero's first trips (levels 1-2)
     const ground = Terrain.NAMES[Terrain.typeAtPos([s.x, s.y])];
     const zone = (typeof NCREGIONS !== "undefined" && NCREGIONS.ON && NCREGIONS.zoneAt([s.x, s.y], s)) || hold;   // [nc-regions] the new campaign's Deepvault, Far-North, Ashfold
     const inHold = (e) => (e.holds ? e.holds.includes(zone) : !(WORLD.OWN_FOES || ["Solstheim"]).includes(zone));   // Solstheim (and the new regions) have their own creatures

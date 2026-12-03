@@ -193,7 +193,8 @@ const HOMESMOD = (() => {
     for (const [id, name, line, when] of STEPS) {
       if (m.open[id] || !when(s)) continue;
       m.open[id] = 1;
-      if (!quiet) { try { if (typeof REWARDS !== "undefined" && REWARDS.push) REWARDS.push({ kind: "unlock", key: "hmo:" + id, kicker: W("New", "Nowość"), title: `${W("New", "Nowość")}: ${L(name)}`, line: L(line), text: L(line) }); } catch (e) { /* cards are optional */ } }
+      if (!quiet) { try { const c = { kind: "unlock", key: "hmo:" + id, kicker: W("New", "Nowość"), title: L(name), line: L(line), text: L(line) };   // [qa4] waits in the pacing queue (one card at a time)
+        if (typeof FEATLOCK !== "undefined" && FEATLOCK.card) FEATLOCK.card(s, c); else if (typeof REWARDS !== "undefined" && REWARDS.push) REWARDS.push(c); } catch (e) { /* cards are optional */ } }
       return id;
     }
     return null;

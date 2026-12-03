@@ -418,7 +418,7 @@ const DYNDUN = (() => {
     if (!d?.dyn) return "";
     const o = OCC[d.dyn.occ], tw = TW[d.dyn.tw], a = AFF[d.dyn.aff];
     const chips = [`<span class="ddchip occ">${esc(o.name())}</span>`];
-    if (tw) chips.push(`<span class="ddchip tw tw-${esc(d.dyn.tw)}"><b aria-hidden="true">${tw.icon}</b> ${esc(tw.name())}${d.dyn.tw === "cursed" && d.dyn.lifted ? " · " + esc(W("lifted", "zdjęta")) : ""}</span>`);
+    if (tw) chips.push(`<span class="ddchip ddtw ddtw-${esc(d.dyn.tw)}"><b aria-hidden="true">${tw.icon}</b> ${esc(tw.name())}${d.dyn.tw === "cursed" && d.dyn.lifted ? " · " + esc(W("lifted", "zdjęta")) : ""}</span>`);
     if (d.dyn.tw === "dark") chips.push(`<span class="ddchip lt ${d.dyn.lit ? "on" : "off"}">${esc(d.dyn.lit ? W("Lit", "Oświetlone") : W("No light", "Brak światła"))}</span>`);
     if (d.dyn.short) chips.push(`<span class="ddchip sc">${esc(W("Shortcut open", "Skrót otwarty"))}</span>`);
     if (a) chips.push(`<span class="ddchip af">${esc(W("Master", "Pan"))}: ${esc(a.name())}</span>`);

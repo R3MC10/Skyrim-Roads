@@ -110,16 +110,16 @@ const DAYLIGHT = (() => {
     if (!live || !r) return null;
     const bg = r.querySelector(".ls-bg"), ls = r.querySelector(".ls");
     if (!bg || !ls) return null;
-    if (level() === "off") { r.classList.remove("dl-on"); bg.querySelector(".dl")?.remove(); drawn = ""; drawnFast = ""; return null; }
+    if (level() === "off") { r.classList.remove("dl-on"); bg.querySelector(".dnl")?.remove(); drawn = ""; drawnFast = ""; return null; }
     const indoor = ls.classList.contains("indoor");
     const wx = ([...ls.classList].find((c) => c.startsWith("wx-")) || "wx-clear").slice(3);
     const hour = safe(() => G.clock(G.now()).hour, 12);
     const S = state(hour, wx, indoor);
     // the painting on top of the list of backdrops (the first that names a known painting)
     const m = /url\("([^"]+?)(?:\.webp)?"\)/.exec(bg.style.backgroundImage || ""), key = m ? m[1].replace(/^.*\//, "") : "";
-    let box = bg.querySelector(".dl");
+    let box = bg.querySelector(".dnl");
     if (!box) {
-      box = document.createElement("div"); box.className = "dl"; box.setAttribute("aria-hidden", "true");
+      box = document.createElement("div"); box.className = "dnl"; box.setAttribute("aria-hidden", "true");
       box.innerHTML = `<i class="dl-grade on"></i><i class="dl-grade"></i><canvas class="dl-glow"></canvas><div class="dl-firew"><canvas class="dl-fire"></canvas></div>`;
       bg.appendChild(box); drawn = ""; drawnFast = "";
     }

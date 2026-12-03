@@ -168,7 +168,7 @@
       { text: t("I don't deserve it.", "Nie {g:zasłużyłem|zasłużyłam} na to."), go: "deserve" } ] },
     deserve: { say: t("\"Nobody deserves a chair, child,\" Sigrún says. \"You just sit in it, and then you're home. Sit.\"", "„Nikt nie zasługuje na krzesło, dziecko” — mówi Sigrún. — „Po prostu się w nim siada i wtedy jest się w domu. Siadaj.”"), opts: [
       { text: t("Sit down.", "Usiądź."), go: "sit" } ] },
-    sit: { say: t("You sit. Somewhere in the valley, someone starts to sing, then everyone. Sigrún wipes her eyes with a floury hand. \"Now. The old rites. You've been lighting fires like a soldier. I'll teach you to light them like a daughter. Three hearths, the old way. Then come back.\"", "Siadasz. Gdzieś w dolinie ktoś zaczyna śpiewać, potem wszyscy. Sigrún ociera oczy dłonią w mące. „A teraz stare obrzędy. Rozpalasz ognie jak żołnierz. Nauczę cię je rozpalać jak {g:syn|córka} tej doliny. Trzy paleniska, po staremu. Potem wróć.”"), opts: [
+    sit: { say: t("You sit. Somewhere in the valley, someone starts to sing, then everyone. Sigrún wipes her eyes with a floury hand. \"Now. The old rites. You've been lighting fires like a soldier. I'll teach you to light them like a daughter. Three hearths, the old way. I'll know when they burn.\"", "Siadasz. Gdzieś w dolinie ktoś zaczyna śpiewać, potem wszyscy. Sigrún ociera oczy dłonią w mące. „A teraz stare obrzędy. Rozpalasz ognie jak żołnierz. Nauczę cię je rozpalać jak {g:syn|córka} tej doliny. Trzy paleniska, po staremu. Będę wiedziała, kiedy zapłoną.”"), opts: [
       end("Three hearths, the old way.", "Trzy paleniska, po staremu.", { do: [{ flag: "nc4_sigrun" }] }) ] },
   } });
   // 8 · the Long Truce at the foot of the mountain
@@ -271,7 +271,7 @@
         obj: { talk: "Vaalheim", label: t("Meet the valley's elder", "Poznaj starszyznę doliny"), dlg: "nc4_sigrun", done: "nc4_sigrun" },
         reward: { gold: 200, items: ["tk_nc_empty_chair"] } },
       { title: t("The Old Rites", "Stare obrzędy"),
-        text: t("Sigrún taught you the old way to light a hearth. Relight three old hearths anywhere in the north, then come back to Vaalheim.", "Sigrún nauczyła cię dawnego sposobu rozpalania paleniska. Rozpal trzy stare paleniska gdziekolwiek na północy, a potem wróć do Vaalheimu."),
+        text: t("Sigrún taught you the old way to light a hearth. Relight three old hearths anywhere in the north: she will know when they burn.", "Sigrún nauczyła cię dawnego sposobu rozpalania paleniska. Rozpal trzy stare paleniska gdziekolwiek na północy: ona będzie wiedziała, kiedy zapłoną."),
         obj: { test: (S) => (score(S).hearths || 0) >= 3 },
         reward: { gold: 260, items: ["nc_vaal_ember_brand"], flags: ["nc4_rites"], run: () => (pl() ? "Sigrún przysyła ci miecz z doliny: „Dla tego, kto wrócił”." : "Sigrún sends you a sword from the valley: 'For whoever came back.'") } },
       { title: t("A Village Gone", "Wieś, której nie ma"), scene: "nc4_rorik",
