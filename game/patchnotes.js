@@ -10,6 +10,13 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
+    { id: "b452-qaplay", build: 452, date: "4 Dec 2026", title: "First hours smoother", items: [
+      "Torvar patches you up at the gate: you leave the escape at full health instead of limping onto the first road.",
+      "Krev, the first bandit chief, is a fair first boss again: no extra phases and helpers turning up mid-fight.",
+      "Rewards show the right amount: one new sword shows as one, not two.",
+      "Named foes read right: \"Beaten by Krev the Skinner\", not \"the Krev the Skinner\".",
+      "In the escape, the Journal step no longer says \"Tracked\" before you've tracked the quest.",
+    ] },
     { id: "b451-qatext", build: 451, date: "3 Dec 2026", title: "Cleaner Polish and our own names everywhere", items: [
       "Lots of lines that still showed up in English when you play in Polish are now in Polish: perk requirements, the perk tree's zoom buttons, the gear slot sheet, dragon flight progress, cooking ingredients, place offers, enchanted weapons and more.",
       "Fixed rewards and war messages that showed a bit of code instead of the gold amount, and the rumours line that showed gibberish instead of a number.",

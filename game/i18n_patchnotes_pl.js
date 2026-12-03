@@ -7,6 +7,12 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b452-qaplay": ["Płynniejsze pierwsze godziny",
+      "Torvar opatruje cię przy bramie: kończysz ucieczkę z pełnym zdrowiem, a nie kulejąc na pierwszą drogę.",
+      "Krev, pierwszy herszt bandytów, znów jest uczciwym pierwszym bossem: bez dodatkowych faz i pomocników w środku walki.",
+      "Nagrody pokazują właściwą liczbę: jeden nowy miecz to jeden, nie dwa.",
+      "Imiona wrogów brzmią dobrze: nikt już nie pisze \"the Krev the Skinner\".",
+      "W ucieczce krok z Dziennikiem nie mówi już \"Śledzone\", zanim sam zaczniesz śledzić zadanie."],
     "b451-qatext": ["Czystszy polski i nasze własne nazwy wszędzie",
       "Mnóstwo linijek, które w polskiej wersji wciąż wyskakiwały po angielsku, jest już po polsku: wymagania atutów, przyciski przybliżania drzewka atutów, okno miejsca na ekwipunek, postęp przelotu smoków, składniki do gotowania, oferty miejsc, zaklęte bronie i więcej.",
       "Naprawione nagrody i wiadomości wojenne, które zamiast ilości złota pokazywały kawałek kodu, i linijka plotek, w której zamiast liczby był bełkot.",

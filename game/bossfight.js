@@ -75,7 +75,7 @@ const BOSSFIGHT = (() => {
 
   // ------------------------------------------------------------------ who counts
   function isBoss(f, sess) {
-    const e = f && f.e; if (!e || e.player || e.ally || e.pool) return false;
+    const e = f && f.e; if (!e || e.player || e.ally || e.pool || e.noBoss) return false;   // [qa] noBoss: the first-trip bandit chief stays a plain (tested) fight, no phases or helpers
     if (sess && (sess.mirror || (sess.waves || 1) > 1)) return false;
     const tags = f.tags || new Set(e.tags || []);
     return !!(e.boss || e.priest || e.qboss || tags.has("dragon"));

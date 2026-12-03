@@ -163,7 +163,7 @@ const MAGIC = (() => {
     turn(f, sp) {
       if (!f.tags.has("undead")) return `${sp.name}: no effect (undead only)`;
       if (!flees(f) || (f.e.level ?? 1) > sp.max_level) return `${sp.name}: the ${f.e.name.toLowerCase()} is too strong to turn`;
-      f.endWon = "turned"; return `${sp.name}: the ${f.e.name.toLowerCase()} flees in terror`;
+      f.endWon = "turned"; return `${sp.name}: ${typeof G !== "undefined" && G.theFoe && G.theFoe(f.e) !== "the " + f.e.name ? G.theFoe(f.e) : "the " + f.e.name.toLowerCase()} flees in terror`;
     },
     paralyze(f, sp) {
       if (f.tags.has("dragon")) return `${sp.name}: the dragon shrugs it off`;
