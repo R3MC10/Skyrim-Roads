@@ -12,7 +12,7 @@ async def run(b, lang, errs):
     pg = await ctx.new_page(); pg.on("pageerror", lambda e: errs.append(f"{lang}: {e}"))
     await pg.goto(f"http://localhost:{PORT}/index.html?net=bc&notut&hub=0&p=smod{lang}"); await pg.wait_for_timeout(2500)
     await pg.click(".press"); await pg.click(".mi[data-t=new]"); await pg.fill("#nm", "Spellwright"); await pg.click("#begin"); await pg.wait_for_timeout(1500)
-    await pg.evaluate("setInterval(()=>document.querySelectorAll('#modal').forEach(m=>m.remove()),250)")
+    await pg.evaluate("setInterval(()=>document.querySelectorAll('#modal,#scene,.sc,#ixcold,.toast').forEach(m=>m.remove()),250)")
     await pg.evaluate("""()=>{const S=window.__dbg.save(); S.gold=20000; S.level=30; for (const k of ['Destruction','Alteration','Illusion','Conjuration','Restoration','Mysticism']) S.skills[k].lvl=60;
       S.spells=[...new Set([...S.spells, ...Object.keys(D.SPELLS).filter(k=>!D.SPELLS[k].custom&&!D.SPELLS[k].hidden)])];}""")
     res = {}
@@ -66,7 +66,8 @@ async def run(b, lang, errs):
     res["research_started"] = await pg.evaluate("!!window.__dbg.save().research") and await pg.evaluate("window.__dbg.save().gold") < g0
     if not res["research_started"]: print("SIDE", (await pg.evaluate("document.querySelector('#side')?.innerText||''"))[:900])
     await pg.evaluate("()=>{const S=window.__dbg.save(); if (S.research) S.research.until=G.now()-1;}")
-    await pg.evaluate("document.querySelector('#side [data-act=srch][data-k=school][data-id=Illusion]')?.click()"); await pg.wait_for_timeout(500)
+    for sel in ("[data-tab=world]", "[data-tab=town]", "[data-act=shop][data-id=craft]"):   # open the College's spellcraft again: finished research lands
+        await pg.evaluate(f"document.querySelector('{sel}')?.click()"); await pg.wait_for_timeout(500)
     res["research_done"] = await pg.evaluate("(window.__dbg.save().customSpells||[]).some(c=>c.rs && window.__dbg.save().spells.includes(c.id))")
     if lang == "pl":
         t = await pg.evaluate("document.querySelector('#side .sr-box')?.innerText||''")

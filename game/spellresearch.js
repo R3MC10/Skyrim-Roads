@@ -27,7 +27,7 @@ const SPELLRESEARCH = (() => {
     bound: ["Bound blade", "Conjuration", "bound", [8, 14, 22, 28, 36], [45, 80, 120, 180, 300], { skill: "One-Handed", wt: "sword" }, ["bolt"], "ing_bone_meal"],
     fear: ["Fear", "Illusion", "fear", [2, 3, 4, 5, 6], [35, 89, 170, 270, 400], {}, ["bolt"], "ing_luna_moth"],
     hex: ["Hex", "Illusion", "hex", [2, 3, 4, 5, 6], [24, 55, 125, 190, 380], {}, ["bolt", "linger"], "ing_luna_moth"],
-    empower: ["Might", "Illusion", "empower", [2, 3, 4, 5, 6], [30, 55, 125, 190, 380], {}, ["bolt", "linger"], "ing_luna_moth"],
+    empower: ["Empower", "Illusion", "empower", [2, 3, 4, 5, 6], [30, 55, 125, 190, 380], {}, ["bolt", "linger"], "ing_luna_moth"],
     drain: ["Drain life", "Mysticism", "drain", [8, 18, 32, 46, 80], [24, 58, 120, 180, 400], {}, ["bolt"], "ing_ectoplasm"],
     absorb: ["Absorb magicka", "Mysticism", "absorb", [20, 26, 36, 55, 75], [40, 60, 150, 190, 330], {}, ["bolt"], "ing_ectoplasm"],
   };
@@ -36,7 +36,7 @@ const SPELLRESEARCH = (() => {
   const SCHOOLS = ["Destruction", "Restoration", "Alteration", "Conjuration", "Illusion", "Mysticism"];
   const PL = {
     Fire: "Ogień", Frost: "Mróz", Shock: "Porażenie", Healing: "Leczenie", Sunlight: "Słońce", Ward: "Osłona", "Stone skin": "Kamienna skóra", Expose: "Odsłonięcie",
-    Summon: "Przyzwanie", "Bound blade": "Przywołane ostrze", Fear: "Strach", Hex: "Klątwa", Might: "Moc", "Drain life": "Wysysanie życia", "Absorb magicka": "Pochłonięcie magii",
+    Summon: "Przyzwanie", "Bound blade": "Przywołane ostrze", Fear: "Strach", Hex: "Klątwa", Empower: "Wzmocnienie", "Drain life": "Wysysanie życia", "Absorb magicka": "Pochłonięcie magii",
     Bolt: "pocisk", Burst: "wybuch", Lingering: "trwanie", Novice: "nowicjusz", Apprentice: "uczeń", Adept: "adept", Expert: "ekspert", Master: "mistrz",
   };
   const tierOf = (s, school) => Math.max(0, Math.min(4, Math.floor(G.skill(s, school) / 25)));

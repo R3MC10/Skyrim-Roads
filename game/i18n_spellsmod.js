@@ -58,10 +58,10 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     "The scholars are already working on one of your spells.": "Uczeni już pracują nad jednym z twoich zaklęć.", "Nothing is being researched.": "Nic nie jest badane.",
     "Bolt (row)": "Pocisk (rząd)", Bolt: "Pocisk", "Burst (row)": "Wybuch (rząd)", "Lingering (over time)": "Trwanie (z czasem)",
     Fire: "Ogień", Frost: "Mróz", Shock: "Porażenie", Healing: "Leczenie", Sunlight: "Słońce", "Stone skin": "Kamienna skóra", Expose: "Odsłonięcie", Summon: "Przyzwanie",
-    "Bound blade": "Przywołane ostrze", Fear: "Strach", Hex: "Klątwa", "Drain life": "Wysysanie życia", "Absorb magicka": "Pochłonięcie magii",
+    "Bound blade": "Przywołane ostrze", Fear: "Strach", Hex: "Klątwa", Empower: "Wzmocnienie", "Drain life": "Wysysanie życia", "Absorb magicka": "Pochłonięcie magii",
   });
   const SR_PL = { Fire: "Ogień", Frost: "Mróz", Shock: "Porażenie", Healing: "Leczenie", Sunlight: "Słońce", Ward: "Osłona", "Stone skin": "Kamienna skóra", Expose: "Odsłonięcie", Summon: "Przyzwanie",
-    "Bound blade": "Przywołane ostrze", Fear: "Strach", Hex: "Klątwa", Might: "Moc", "Drain life": "Wysysanie życia", "Absorb magicka": "Pochłonięcie magii", Bolt: "pocisk", Burst: "wybuch", Lingering: "trwanie",
+    "Bound blade": "Przywołane ostrze", Fear: "Strach", Hex: "Klątwa", Empower: "Wzmocnienie", "Drain life": "Wysysanie życia", "Absorb magicka": "Pochłonięcie magii", Bolt: "pocisk", Burst: "wybuch", Lingering: "trwanie",
     Novice: "nowicjusz", Apprentice: "uczeń", Adept: "adept", Expert: "ekspert", Master: "mistrz" };
   const STACK = { Weak: "Osłabienie", Vulnerable: "Podatność", Might: "Siła", Burn: "Podpalenie" };
   const PLACE = { "in a town": "w mieście", "in a dungeon": "w lochu", "at night": "nocą" };
@@ -95,7 +95,7 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     [/^You keep chanting (.+?): end your turn \(it lands at the end of this round\)$/, (m) => `Wciąż odprawiasz ${N(m[1])}: zakończ turę (obrzęd zadziała na końcu tej rundy)`],
     [/^Chanting (.+)$/, (m) => `Odprawiasz: ${N(m[1])}`],
     [/^(.+?): needs (\d+)× (.+?)(?: \(or cast it (in a town|in a dungeon|at night)\))?$/, (m) => `${N(m[1])}: wymaga ${m[2]}× ${N(m[3])}${m[4] ? ` (albo rzuć je ${PLACE[m[4]]})` : ""}`],
-    [/^Needs (\d+)× (.+)$/, (m) => `Wymaga ${m[1]}× ${N(m[2])}`],
+    [/^Needs (\d+)× ([^·]+)$/, (m) => `Wymaga ${m[1]}× ${N(m[2])}`],
     [/^Emberfall: fire rains from the sky \((\d+)\), the ground keeps burning \(Burn ×(\d+)\)$/, (m) => `Spadający żar: ogień spada z nieba (${m[1]}), ziemia dalej płonie (Podpalenie ×${m[2]})`],
     [/^Hoarfrost: ice locks the (.+?) \((\d+)\)(, frozen solid for (\d+) turns?)?$/, (m) => `Szadź: lód więzi ${FOE(m[1])} (${m[2]})${m[3] ? `, zamarza na ${TB(m[4])}` : ""}`],
     [/^Hearthwake: warm light fills everyone \(\+(\d+) health, a ward of (\d+)\)(, (\d+) fallen friends? stands? again)?$/, (m) => `Czuwanie: ciepłe światło wypełnia wszystkich (+${m[1]} zdrowia, osłona ${m[2]})${m[3] ? `, powaleni przyjaciele wstają (${m[4]})` : ""}`],
@@ -107,8 +107,8 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
       .replace(/, your summon stays 3 turns longer/, ", twoje przyzwanie zostaje 3 tury dłużej").replace(/\+25% summon damage \((\d+)\)/, "+25% obrażeń przyzwania ($1)").replace(/\+25% bound weapon damage/, "+25% obrażeń przywołanej broni").replace(/\+25% to your next summon/, "+25% dla następnego przyzwania")}`],
     // research
     [/^(Novice|Apprentice|Adept|Expert|Master) (.+?) (Bolt|Burst|Lingering)( II)?$/, (m) => `${SR_PL[m[2]] || N(m[2])}: ${SR_PL[m[3]]} (${SR_PL[m[1]]})${m[4] || ""}`],
-    [/^(Destruction|Restoration|Alteration|Conjuration|Illusion|Mysticism) · (Novice|Apprentice|Adept|Expert|Master) · (\d+) magicka$/, (m) => `${SCH[m[1]]} · ${LV[m[2]]} · ${m[3]} magii`],
-    [/^(Destruction|Restoration|Alteration|Conjuration|Illusion|Mysticism) · (Novice|Apprentice|Adept|Expert|Master) · ready in about (\d+) in-game (hours|minutes)$/, (m) => `${SCH[m[1]]} · ${LV[m[2]]} · gotowe za około ${m[3]} ${m[4] === "hours" ? "godz." : "min"} w grze`],
+    [/^(Destruction|Restoration|Alteration|Conjuration|Illusion|Mysticism) · (Novice|Apprentice|Adept|Expert|Master) · (\d+) magicka$/, (m) => `${N(m[1])} · ${LV[m[2]]} · ${m[3]} magii`],
+    [/^(Destruction|Restoration|Alteration|Conjuration|Illusion|Mysticism) · (Novice|Apprentice|Adept|Expert|Master) · ready in about (\d+) in-game (hours|minutes)$/, (m) => `${N(m[1])} · ${LV[m[2]]} · gotowe za około ${m[3]} ${m[4] === "hours" ? "godz." : "min"} w grze`],
     [/^Needs (.+) · (\d+) in-game hours$/, (m) => `Wymaga: ${m[1].split(", ").map((x) => x.replace(/^(\d+)× (.+?) \((\d+)\)$/, (q, a, b, c) => `${a}× ${N(b)} (${c})`)).join(", ")} · ${m[2]} godz. w grze`],
     [/^Research for (\d+) gold$/, (m) => `Zbadaj za ${m[1]} zł`],
     [/^Your researched spells · (\d+)\/(\d+)$/, (m) => `Twoje zbadane zaklęcia · ${m[1]}/${m[2]}`],
