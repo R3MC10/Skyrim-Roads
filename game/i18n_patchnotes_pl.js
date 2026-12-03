@@ -7,6 +7,9 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b484-oldnames": ["Koniec starych nazw na pierwszych ekranach",
+      "Ekran tytułowy, opowieść na początek, tworzenie postaci, pomoc i podpowiedzi używają teraz wszędzie nowych nazw krainy, po polsku i po angielsku: starych już tam nie ma.",
+      "Zdania, które porównywały grę do innej gry, są napisane od nowa, a powiadomienia w telefonie też używają nowych nazw."],
     "b483-leaderout": ["Przywódca prowadzi do wyjścia",
       "Lochy drużyny: gdy przywódca drużyny opuszcza loch, cała drużyna wychodzi teraz razem z nim. Głosowanie o łupy odbywa się dla wszystkich jak zwykle (złoto po równo), a potem wszyscy jesteście razem na zewnątrz.",
       "Każdy widzi, kto go wyprowadził, i nikt nie zostaje na starym ekranie komnaty. Przycisk Wyjdź u przywódcy mówi teraz Wyprowadź drużynę.",

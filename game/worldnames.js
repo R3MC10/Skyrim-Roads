@@ -489,7 +489,7 @@ const WORLDNAMES = (() => {
 
   // ---------------------------------------------------------------- the page: DOM text + canvas
   const SKIP = "script,style,textarea,input,[data-norename],[contenteditable=true]";
-  const ATTRS = ["placeholder", "aria-label", "title"];
+  const ATTRS = ["placeholder", "aria-label", "title", "alt"];   // alt: read aloud by screen readers, shown when a picture fails
   const done = new WeakMap();
   function textNode(n) {
     const v = n.nodeValue; if (!v || v.length < 2 || done.get(n) === v) return;
