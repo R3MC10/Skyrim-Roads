@@ -10,6 +10,12 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
+    { id: "b460-blackmap2", build: 460, date: "4 Dec 2026", title: "The world map no longer stays black, and a Diagnostics screen", items: [
+      "On some phones the World tab could open as a black map with an empty hero bar and no Favourites button. One part of the game failing on start-up stopped the rest of it from starting. Now each part starts on its own, so the map, the hero bar and Favourites always come up.",
+      "If the phone runs short of graphics memory and wipes the map, the map now paints itself again.",
+      "New Diagnostics screen: Menu → Diagnostics (or Settings → Help → Diagnostics). It shows the game version, your phone's browser engine, screen and memory, anything that failed and the last errors. If something looks wrong, take a screenshot of it and send it to us.",
+      "Report a problem now sends the same details along by itself.",
+    ] },
     { id: "b459-qolmod", build: 459, date: "4 Dec 2026", title: "A clearer map, and pouches for more room", items: [
       "New Map key button on the map (under the zoom buttons): every marker with its word, main roads and paths, and Show toggles for Quests, Shops, Gathering and Dungeons. Turn off what you don't need right now and the rest is easier to read.",
       "Show the way: tap a pin, a place or the quest in the Map key and pick Show the way. The road you'd take lights up in gold from where you stand, with how long it takes. It follows you as you walk and goes away when you get there.",
