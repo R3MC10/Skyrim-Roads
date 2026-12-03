@@ -9,7 +9,7 @@ async def main():
         pg = await ctx.new_page(); pg.on("pageerror", lambda e: errs.append(str(e)))
         await pg.goto(f"http://localhost:{PORT}/index.html?net=bc&notut&p=lg"); await pg.wait_for_timeout(1800)
         await pg.click(".press"); await pg.click(".mi[data-t=new]"); await pg.fill("#nm", "Lyra"); await pg.click("#begin"); await pg.wait_for_timeout(1000)
-        await pg.evaluate("""()=>{const S=window.__dbg.save(); S.level=30; S.skills["Smithing"].lvl=100; S.skills["One-Handed"].lvl=62; S.skills["One-Handed"].xp=F.skillXpNeeded("One-Handed",62)*0.8; S.legend={"Archery":2};}""")
+        await pg.evaluate("""()=>{const S=window.__dbg.save(); S.level=19; S.skills["Smithing"].lvl=100; S.skills["One-Handed"].lvl=62; S.skills["One-Handed"].xp=F.skillXpNeeded("One-Handed",62)*0.8; S.legend={"Archery":2};}""")
         async def shut():
             for _ in range(5):
                 m = await pg.query_selector("#modal [data-act=close]")
