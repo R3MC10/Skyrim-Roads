@@ -247,7 +247,7 @@ const MAPRIDE = (() => {
   const painted = (look) => typeof PAINTRIG !== "undefined" && PAINTRIG.can(look);
   /* one picture: fn draws in figure units (feet at 0,0) into a box [x, y, w, h], scaled by px device pixels per unit */
   function pic(key, px, box, fn) {
-    const id = `${key}|${Math.round(px * 16) / 16}`;
+    const id = picId(key, px);
     let c = PICS.get(id);
     if (c) { PICS.delete(id); PICS.set(id, c); return c; }
     if (typeof document === "undefined") return null;
@@ -279,9 +279,10 @@ const MAPRIDE = (() => {
     };
     idle(step);
   }
-  function warmed(look, px, frames) {
+  const picId = (key, px) => `${key}|${Math.round(px * 16) / 16}`;   // the name pic() keeps a picture under
+  function warmed(look, px, frames, lk0) {
     if (typeof PAINTRIG === "undefined" || typeof PAINTRIG.plan !== "function" || typeof document === "undefined") return true;
-    const lk = lookKey(look) + "|" + frames[0][0], q = Math.round(px * 16) / 16, k = `${lk}|${q}`, w = WARM.get(k);
+    const lk = (lk0 || lookKey(look)) + "|" + frames[0][0], q = Math.round(px * 16) / 16, k = `${lk}|${q}`, w = WARM.get(k);
     if (w === "done") return true; if (w === "busy") return false;
     if (SHOWN.has(lk)) return true;   // already on screen once: a new zoom is drawn straight away as before (no swap back to ink)
     let g = null;
@@ -298,8 +299,9 @@ const MAPRIDE = (() => {
   }
   function riderPic(look, px) {
     let pnt = painted(look);
-    if (pnt) { let sp0 = null; try { sp0 = FIGART.specOf(FIGART.lookFor({ look })); } catch { /* no spec */ } if (!warmed(look, px, [["ride", 1, { stirrup: STIRRUP, shield: !!(sp0 && sp0.shield) }]])) pnt = false; }   // [firstuse] the ink rider until the painted one is baked
-    const key = `ride|${lookKey(look)}|${pnt ? "p" : "i"}`;
+    const lk = lookKey(look);
+    if (pnt && !PICS.has(picId(`ride|${lk}|p`, px))) { let sp0 = null; try { sp0 = FIGART.specOf(FIGART.lookFor({ look })); } catch { /* no spec */ } if (!warmed(look, px, [["ride", 1, { stirrup: STIRRUP, shield: !!(sp0 && sp0.shield) }]], lk)) pnt = false; }   // [firstuse] the ink rider until the painted one is baked
+    const key = `ride|${lk}|${pnt ? "p" : "i"}`;
     return pic(key, px, RIDE_BOX, (g) => {
       let sp = null; try { sp = FIGART.specOf(FIGART.lookFor({ look })); } catch { /* no spec */ }
       if (pnt && PAINTRIG.draw(g, look, { clip: "ride", u: 0, stirrup: STIRRUP, shield: !!(sp && sp.shield) })) return;
@@ -312,8 +314,9 @@ const MAPRIDE = (() => {
     if (!painted(look)) return false;
     const clip = o.clip === "walk" ? "walk" : "idle", n = FOOT_N[clip], fr = Math.floor((((o.u || 0) % 1) + 1) % 1 * n) % n;
     const sc = h / 61, px = sc * devScale(g);
-    if (!warmed(look, px, [["idle", FOOT_N.idle], ["walk", FOOT_N.walk]])) return false;   // [firstuse] baked in idle time first
-    const c = pic(`foot|${lookKey(look)}|${clip}|${fr}`, px, FOOT_BOX, (gg) => { PAINTRIG.draw(gg, look, { clip, u: fr / n }); });
+    const lk = lookKey(look), key = `foot|${lk}|${clip}|${fr}`;
+    if (!PICS.has(picId(key, px)) && !warmed(look, px, [["idle", FOOT_N.idle], ["walk", FOOT_N.walk]], lk)) return false;   // [firstuse] baked in idle time first
+    const c = pic(key, px, FOOT_BOX, (gg) => { PAINTRIG.draw(gg, look, { clip, u: fr / n }); });
     if (!c) return false;
     g.save(); g.translate(x, y); if (o.flip) g.scale(-1, 1); put(g, c, 0, 0, sc); g.restore();
     return true;

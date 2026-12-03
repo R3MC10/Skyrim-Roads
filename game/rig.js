@@ -587,9 +587,10 @@ const PAINTRIG = (() => {
     } catch (e) { broken = true; if (typeof console !== "undefined") console.warn("paintrig", e); return false; }
   }
   /* [firstuse] your own figure's smaller copies are made before anyone else's (maphero.js asks for "me") */
-  let prefK = "";
+  let prefK = "", prefL = null;
   function prefer(look) {
-    if (typeof RIGMIP === "undefined" || !paintable(look)) return;
+    if (look === prefL || typeof RIGMIP === "undefined" || !paintable(look)) return;   // the same look as last frame: nothing new
+    prefL = look;
     try {
       const sp = specFor(look); if (!sp) return;
       const set = setOf(sp, look), hk = sp.r && sp.r !== "nord" ? "head:" + sp.r + (sp.fem ? "f" : "m") : "", k = set + "|" + hk;
