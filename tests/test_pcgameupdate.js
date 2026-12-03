@@ -171,6 +171,32 @@ const tree = (dir) => { const out = {}; const walk = (d, r) => { for (const x of
   const mm = makeManifest(rel, 300, 2, "- n", undefined, 1);
   ok(mm.pcshell === 1 && G.parseManifest(mm, "https://x").game.sha256 === sha("zip!"), "latestjson.mjs output reads back on PC");
 
+  // 11. [parity] the PC's own full-size game files (game-pc.zip) beat the phone's shrunk ones; files that came from the
+  // phone zip are replaced whole once, never patched (a patch keeps unchanged pictures at phone size)
+  fs.writeFileSync(path.join(rel, "game-pc.zip"), "PCzip"); fs.writeFileSync(path.join(rel, "game-pc-from299.zip"), "pcd");
+  const mp = makeManifest(rel, 300, 2, "", undefined, 1), pp = G.parseManifest(mp, "https://x");
+  ok(mp.pcgame.name === "game-pc.zip" && mp.pcdeltas[299] && pp.full && pp.game.sha256 === sha("PCzip") && pp.deltas[299] && /game-pc-from299/.test(pp.deltas[299].url), "latest.json: the PC reads its full-size game-pc.zip and its patches");
+  ok(!G.parseManifest(mm, "https://x").full, "an older latest.json without game-pc.zip: the phone files as before");
+  const base2 = path.join(tmp, "ud2", "game-updates"), V = { "index.html": "<b>200</b>", "a.webp": "PHONE-SIZE" };
+  const make2 = () => G.createGameUpdater({ base: base2, bundledDir: bundled, bundledBuild: 100, shell: 1, manifestUrl: URLB + "/latest.json", releases: URLB, fetch });
+  publish(200, V); let u2 = make2(); u2.boot(); await u2.check(); await u2.download(); u2.apply(); u2.ready();
+  ok(u2.activeBuild() === 200 && !JSON.parse(fs.readFileSync(path.join(base2, "state.json"), "utf8")).cur.full, "an old-style release: phone files, marked as not full-size");
+  const pcFull = { "index.html": "<b>201</b>", "a.webp": "FULL-SIZE" }, pz = zip(pcFull), pd = zip({ "_delta.json": JSON.stringify({ from: 200, to: 201, remove: [] }), "index.html": "<b>201</b>" });
+  files["201/game-pc.zip"] = pz; files["201/game-pc-from200.zip"] = pd;
+  publish(201, { "index.html": "<b>201</b>", "a.webp": "PHONE-SIZE" }, {}, { pcgame: { name: "game-pc.zip", size: pz.length, sha256: sha(pz) }, pcdeltas: { 200: { name: "game-pc-from200.zip", size: pd.length, sha256: sha(pd) } } });
+  u2 = make2(); u2.boot(); r = await u2.check();
+  ok(r.quick && !r.patch && r.size === pz.length, "phone files under us: the full-size game comes whole, not as a patch");
+  hits.length = 0; await u2.download(); u2.apply(); u2.ready();
+  ok(hits.some((h) => /build-201\/game-pc\.zip$/.test(h)) && fs.readFileSync(path.join(base2, "b201", "a.webp"), "utf8") === "FULL-SIZE", "the PC got full-size pictures back");
+  const pd2 = zip({ "_delta.json": JSON.stringify({ from: 201, to: 202, remove: [] }), "index.html": "<b>202</b>" }), pz2 = zip({ "index.html": "<b>202</b>", "a.webp": "FULL-SIZE" });
+  files["202/game-pc.zip"] = pz2; files["202/game-pc-from201.zip"] = pd2;
+  publish(202, { "index.html": "<b>202</b>" }, {}, { pcgame: { name: "game-pc.zip", size: pz2.length, sha256: sha(pz2) }, pcdeltas: { 201: { name: "game-pc-from201.zip", size: pd2.length, sha256: sha(pd2) } } });
+  u2 = make2(); u2.boot(); r = await u2.check();
+  ok(r.patch && r.size === pd2.length, "full-size files under us: the small full-size patch is used");
+  hits.length = 0; await u2.download(); u2.apply();
+  ok(hits.some((h) => /game-pc-from201/.test(h)) && fs.readFileSync(path.join(base2, "b202", "a.webp"), "utf8") === "FULL-SIZE", "patched, pictures still full-size");
+  ok(/game-pc\.zip/.test(yml) && /game-pc\*\.zip/.test(yml) && yml.indexOf("game-pc.zip") < yml.indexOf("node scripts/phoneimg.mjs"), "CI packs game-pc.zip before the phone shrink and publishes it");
+
   server.close();
   fs.rmSync(tmp, { recursive: true, force: true });
   console.log(fails ? `failed: ${fails}` : `pcgameupdate: all ok · ${n} checks`);
