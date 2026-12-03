@@ -37,8 +37,8 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     "Too heavy. Check Weight under the map. Sell things, store them in your house, or get a horse or a follower to carry more.":
       "Za dużo dźwigasz. Sprawdź Wagę pod mapą. Sprzedaj rzeczy, schowaj je w domu albo weź konia czy towarzysza, żeby nieść więcej.",
     "How long is an in-game day?": "Ile trwa dzień w grze?",
-    "One in-game day is 2 real hours. Timers (cleared dungeons, mines) count in-game time; shops are open 08:00–20:00 in-game.":
-      "Jeden dzień w grze to 2 prawdziwe godziny. Liczniki (oczyszczone lochy, kopalnie) liczą czas w grze; sklepy są otwarte 08:00–20:00 czasu gry.",
+    "One in-game day is 2 real hours. Timers (cleared dungeons, mines) count in-game time; shops are open 06:00–20:00 in-game.":
+      "Jeden dzień w grze to 2 prawdziwe godziny. Liczniki (oczyszczone lochy, kopalnie) liczą czas w grze; sklepy są otwarte 06:00–20:00 czasu gry.",
     "How do I get around faster?": "Jak szybciej się przemieszczać?",
     "Roads are fastest. A horse makes you quicker, and carriages run between cities (Area → Carriage).":
       "Drogami jest najszybciej. Koń cię przyspiesza, a między miastami jeżdżą powozy (Okolica → Powóz).",

@@ -90,11 +90,13 @@ async def run(b, lang):
     ok("dragon" not in rv and "smok" not in rv, f"[{tag}] the reveal's next goal has no dragon")
     ok(await pg.query_selector("#modal") is None, f"[{tag}] no 'New:' card under the reveal")
     await pg.screenshot(path=f"{OUT}/reveal_{tag}.png")
-    await pg.click("#ixreveal [data-ixr=go]"); await pg.wait_for_timeout(2500)
+    await pg.click("#ixreveal [data-ixr=go]"); await pg.wait_for_timeout(1300)
+    ok(await pg.query_selector("#modal") is None, f"[{tag}] a moment with the map before the 'New:' card (it used to land straight after the reveal)")
+    await pg.wait_for_timeout(1700)
     cards = []
     for _ in range(8):
         m = await pg.query_selector("#modal")
-        if not m: await pg.wait_for_timeout(900); m = await pg.query_selector("#modal")
+        if not m: await pg.wait_for_timeout(2500); m = await pg.query_selector("#modal")
         if not m: break
         cards.append((await m.inner_text())[:120].replace("\n", " | "))
         bt = await pg.query_selector("#modal [data-act=close], #modal .btn.pri, #modal button")

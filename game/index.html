@@ -5163,7 +5163,7 @@ button.ls-who{cursor:pointer}button.ls-who:hover,button.ls-who:focus-visible{bor
 .tw-perk button.pkk-no{animation:pkkno .3s}
 @keyframes pkkno{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 /* [gatherarea] the Gathering section of the Area tab (gatherui.js): SkyUI rows like the Area board */
-.gcard .ghead{display:flex;align-items:center;gap:8px}.gcard .ghead h2{margin:0;flex:0 1 auto}
+.gcard .ghead{display:flex;align-items:center;gap:4px 8px;flex-wrap:wrap}.gcard .ghead h2{margin:0;flex:none;max-width:100%}.gcard .ghead .au-gn{white-space:nowrap}
 .gcard .ghead .au-gn{color:var(--gold);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
 .gcard .gtip{margin-left:auto;position:relative}
 .gcard .gtip>summary{list-style:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1px solid var(--sk-line2,#666);color:var(--gold);font:600 15px "Barlow Semi Condensed",system-ui,sans-serif;cursor:pointer;user-select:none}
@@ -6477,6 +6477,71 @@ body:has(.ncside) #side::after{content:"";display:block;height:calc(130px + env(
 .sr-row{flex-wrap:wrap!important;overflow:visible!important;row-gap:6px}.sr-row .sb-tier{flex:0 0 auto!important;min-width:0!important;padding:7px 10px}.sm-combos{color:var(--gold,#d8b45a);margin-top:4px}
 /* [plfinal] Polish title: room above the gold letters so the accent of Ó is not cut off */
 .tlogo.tl-pl .tl-g{padding-top:.22em;margin-top:-.22em}
+/* gear mod: the Hall of Finds (museum.js) — one column, fits a 360px phone */
+.mus-art{height:96px;margin:0 0 8px;border-radius:2px;background:#1b1712 center/cover no-repeat;border:1px solid rgba(228,220,200,.18)}
+.mus-art-ph{display:flex;align-items:flex-end;justify-content:space-around;padding:10px 14px;background:linear-gradient(#2a2118,#120e0a)}
+.mus-art-ph i{display:block;width:22%;height:62%;border:1px solid rgba(240,208,138,.5);background:linear-gradient(rgba(240,208,138,.22),rgba(240,208,138,.04));box-shadow:0 0 14px rgba(240,190,90,.25)}
+.mus-total{margin:4px 0 8px}.mus-total small{display:flex;justify-content:space-between}
+.mus-wings{display:grid!important;grid-template-columns:1fr 1fr;gap:4px 8px;margin:0 0 6px;overflow:visible!important}.mus-wings .chip{min-width:0;white-space:normal;text-align:left;line-height:1.2}.mus-wings .chip{font-size:13px;padding:5px 9px;min-height:34px}.mus-wings .chip b{margin-left:4px;opacity:.8}
+.mus-wings .chip.mus-full{border-color:rgba(214,178,94,.7)}
+.mus-h{margin:8px 0 2px;display:flex;justify-content:space-between;align-items:baseline}
+.mus-list .item{min-height:48px}.mus-list .item .t{min-width:0;overflow-wrap:anywhere}
+.mus-row.mus-on{border-left-color:var(--gold,#d6b25e)}
+.mus-q{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;flex:0 0 34px;border:1px dashed rgba(228,220,200,.3);color:var(--mute);font-size:18px}
+.mus-who{display:block;color:#9fd0f0!important;font-size:12px!important}
+.mus-done{color:var(--gold,#d6b25e)}
+/* [qa-text] narrow phones: Area tiles in two columns cut longer Polish lines ("Na sprzedaż · 12000 złota", "Posiłki ze wzmocnieniem"): wrap to two lines instead */
+@media (max-width:400px){.au-tiles.au-two .au-tile b,.au-tiles.au-two .au-tile small{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}}
+/* [qa2] a short phone (360x640): while the opening's goal card shows, the map gives up some height so the card's button is on screen without scrolling */
+/* [qa2] the "Talk to Brenna" chip never floats over a fight, a window or a mini-game (it opened a talk mid-fight) */
+body:has(#tbf) .nc2meet,body:has(#tbwatch) .nc2meet,body:has(#modal) .nc2meet,body:has(#dlg2) .nc2meet,body:has(#sky) .nc2meet,body:has(#craftgame) .nc2meet,body:has(#smithgame) .nc2meet,body:has(#lockpick) .nc2meet{display:none}
+@media (max-width:700px) and (max-height:760px){body:has(#f30goal) .layout .mapwrap{height:max(190px,36vh)}body:has(#f30goal) .f30card{margin:6px 0 8px}}
+/* the hunting mod (huntmod.js): the lodge banner, bounty progress, tracks card (phone first) */
+.hm-banner{margin:0 0 8px;border-radius:6px;overflow:hidden;box-shadow:0 0 0 1px rgba(228,220,200,.18)}
+.hm-banner img{display:block;width:100%;height:auto;max-height:160px;object-fit:cover}
+.hm-prog{font-variant-numeric:tabular-nums;opacity:.85;padding:0 6px;white-space:nowrap}
+.hm-bounty .t span,.hm-track .t span,.hm-trophy .t span{overflow-wrap:anywhere}
+.hm-track.white .t b{color:#eef1f6;text-shadow:0 0 6px rgba(200,220,255,.6)}
+/* [qatext2] phones (360 px): no text cut with "…" and no tab strip running off the edge. Lines wrap instead (same font size),
+   tab strips break onto a second row. Fight-screen strips (#tbf) keep their single row: the fight layout counts on it. */
+@media (max-width:600px){
+  .gev-t b,.gev-t .sub,.wev-t b,.wev-t .sub,.gevs-txt,#tkadd .tka-t b,#tkadd .tka-t span,.au-in .npct q,.cr-strip span{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+  .cr-strip span{flex-wrap:wrap}
+  #gev .gevs-pill{border-radius:16px;height:auto}
+  .cgtabs,.mn-sub,.au-sibs,.mp-f,.chips.hstabs,.fol2tabs,.jnav,.rct-tabs,.chips.quick{flex-wrap:wrap;overflow-x:visible;-webkit-mask-image:none;mask-image:none}
+  .cgtabs>*,.mn-sub>*,.au-sibs>*,.mp-f>*,.chips.hstabs>*,.fol2tabs>*,.jnav>*,.rct-tabs>*,.chips.quick>*{flex:0 1 auto}
+  .sky-in>.sky-cats{flex-wrap:wrap;overflow-x:visible}
+  .setrow .seg{flex-wrap:wrap}.setrow .seg button{flex:1 1 auto}
+  #hudlane{max-width:calc(100vw - 16px)}
+  #hudlane #hudlog .toast{box-sizing:border-box;min-width:0}
+}
+/* [qolmod] the map key card (mapqol.js): Show toggles, the way, every marker with its word; phone first */
+.mq-key{position:absolute;left:8px;top:8px;right:58px;max-width:420px;max-height:calc(100% - 16px);overflow:auto;z-index:9;padding:10px 12px 8px;border-radius:10px;background:rgba(10,11,13,.9);box-shadow:0 0 0 1px rgba(226,187,100,.38),0 6px 18px rgba(0,0,0,.55);color:#efe8d6;font:500 14px/1.3 "Cormorant Garamond",Georgia,serif;-webkit-overflow-scrolling:touch}
+.mq-key .mq-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.mq-key .mq-head b{font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:#f2e3bb}
+.mq-key .mq-x{min-width:36px;min-height:36px;border:0;background:transparent;color:#efe8d6;font-size:18px;cursor:pointer}
+.mq-key .mq-show{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:8px}
+.mq-key .mq-lbl{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#9d978a;margin-right:2px}
+.mq-key .mq-chip{min-height:34px;padding:4px 11px;border-radius:17px;border:1px solid rgba(226,187,100,.3);background:rgba(255,255,255,.04);color:#9d978a;font:600 14px/1 "Cormorant Garamond",Georgia,serif;text-decoration:line-through;cursor:pointer}
+.mq-key .mq-chip.on{color:#fff3d2;background:rgba(226,187,100,.2);border-color:rgba(226,187,100,.75);text-decoration:none}
+.mq-key .mq-way{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 8px;padding:6px 0;border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08)}
+.mq-key .mq-way span{flex:1;min-width:120px}
+.mq-key .mq-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:3px 10px}
+.mq-key .mq-list li{display:flex;align-items:center;gap:7px;min-height:28px;font-size:14px}
+.mq-key .mq-list li img,.mq-key .mq-list li svg{flex:none;width:24px;height:24px;object-fit:contain}
+.mq-key .mq-list li svg[width="34"]{width:34px;height:14px}
+.mq-key .mq-list li.mq-off{opacity:.38}
+.mq-key .mq-tip{margin:8px 0 2px;font-size:13px;color:#b9b1a0}
+@media (max-width:380px){.mq-key{right:50px;padding:8px 9px 6px}.mq-key .mq-list{grid-template-columns:1fr}.mq-key .mq-chip{padding:4px 9px}}
+.mapbtns .mqbtn{display:grid;place-items:center}.mapbtns .mqbtn.on{color:#ffe6a6;box-shadow:inset 0 0 0 1px rgba(226,187,100,.55)}
+html.a11y-1h-left .mq-key{left:58px;right:8px}
+html.mq-on .nc2meet,html.mq-on #nfhbtn,html.mq-on #bugbtn{visibility:hidden}
+
+/* combatmod.js: ready-to-roll chip, injuries */
+.tbst .st.cmdg{background:rgba(120,190,140,.22);border-color:rgba(140,210,160,.55)}
+.tbst .st.cminj{background:rgba(170,60,50,.22);border-color:rgba(200,90,80,.5)}
+.cminjp .item.cminj b,.svinj .item.cminj b{color:#e0a090}
+.svinj{margin:8px 0}.svinj>b{display:block;margin-bottom:4px}
 </style>
 <script src="gameicons.js"></script>
 <script src="vrand.js"></script>
@@ -6634,6 +6699,7 @@ body:has(.ncside) #side::after{content:"";display:block;height:calc(130px + env(
 <script src="folbuild.js"></script>
 <script src="combo.js"></script>
 <script src="reactions.js"></script>
+<script src="combatmod.js"></script>
 <script src="partyplay.js"></script>
 <script src="lootvote.js"></script>
 <script src="partyvote.js"></script>
@@ -6773,6 +6839,9 @@ body:has(.ncside) #side::after{content:"";display:block;height:calc(130px + env(
 <script src="fishing.js"></script>
 <script src="huntgame.js"></script>
 <script src="huntart.js"></script>
+<script src="huntmod.js"></script>
+<script src="pouches.js"></script>
+<script src="mapqol.js"></script>
 <script src="craftqol.js"></script>
 <script src="polish.js"></script>
 <script src="caravans.js"></script>
@@ -6894,6 +6963,7 @@ body:has(.ncside) #side::after{content:"";display:block;height:calc(130px + env(
 <script src="i18n_paintedmap.js"></script>
 <script src="i18n_horsedown.js"></script>
 <script src="i18n_enchants2.js"></script>
+<script src="i18n_gearmod.js"></script>
 <script src="i18n_invites.js"></script>
 <script src="i18n_tabkeys.js"></script>
 <script src="i18n_perkkeys.js"></script>
@@ -7017,7 +7087,10 @@ body:has(.ncside) #side::after{content:"";display:block;height:calc(130px + env(
 <script src="i18n_sweep3.js"></script>
 <script src="i18n_firsthour.js"></script>
 <script src="i18n_perks2x.js"></script>
+<script src="i18n_combatmod.js"></script>
 <script src="i18n.js"></script>
+<script src="i18n_huntmod.js"></script>
+<script src="i18n_qolmod.js"></script>
 <script src="i18n_intro.js"></script>
 <script src="i18n_ncpl.js"></script>
 <script src="i18n_names_items.js"></script>
@@ -7153,10 +7226,15 @@ body:has(.ncside) #side::after{content:"";display:block;height:calc(130px + env(
 <script src="nc_side_b3_roaming.js"></script>
 <script src="nc_side_solstheim.js"></script>
 <script src="nc_gear.js"></script>
+<script src="gearmod_data.js"></script>
+<script src="gearmod_ench.js"></script>
+<script src="gearmod.js"></script>
+<script src="museum.js"></script>
 <script src="nc_endgame_data.js"></script>
 <script src="nc_endgame.js"></script>
 <script src="sfxhooks.js"></script>
 <script src="i18n_plfinal.js"></script>
+<script src="i18n_qatext.js"></script>
 <script src="ui.js"></script>
 </body>
 </html>

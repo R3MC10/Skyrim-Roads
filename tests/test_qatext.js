@@ -1,0 +1,132 @@
+// QA text pass (3 Dec 2026): lines a Polish player saw in English, half-translated or with a broken placeholder on the
+// released build, plus the world rename: no Skyrim person or place name left in the game's text.
+//   node tests/test_qatext.js  -> "qatext ok (N checks)"
+const fs = require("fs"), vm = require("vm"), path = require("path");
+const W = process.env.W || path.join(__dirname, "../game/");
+let n = 0, fails = 0;
+const ok = (c, m) => { n++; if (!c) { fails++; console.log("FAIL " + m); } };
+function load(lang) {
+  const c = { console: { log() {}, warn() {}, error() {} }, Math, Date, JSON, Float64Array, Float32Array, Uint8Array, Uint8ClampedArray, Int32Array, Uint16Array, Int16Array, Uint32Array,
+    Object, Array, Set, Map, WeakMap, WeakSet, Proxy, Reflect, Number, String, RegExp, Symbol, Promise, Error, TypeError, process, structuredClone,
+    performance: { now: () => 0 }, setTimeout: () => 0, clearTimeout() {}, setInterval: () => 0, clearInterval() {}, requestAnimationFrame: () => 0, navigator: { language: lang, languages: [lang] } };
+  c.localStorage = { getItem: (k) => (k === "rotn_prefs" ? JSON.stringify({ lang }) : null), setItem() {}, removeItem() {} };
+  c.NC2_FORCE = true; c.window = c; c.globalThis = c; vm.createContext(c);
+  for (const f of fs.readFileSync(W + "index.html", "utf8").match(/<script src="[^"]+"/g).map((m) => m.slice(13, -1)))
+    if (fs.existsSync(W + f) && !/^(store|ui)\.js$/.test(f)) { try { vm.runInContext(fs.readFileSync(W + f, "utf8").replace(/^(const|let) (\w+) =/gm, "var $2 =").replace(/^class (\w+)/gm, "var $1 = class $1"), c, { filename: f }); } catch (e) { /* page-only module */ } }
+  try { c.I18N.add(null, c.I18N_SWEEP3_FIX); } catch (e) { /* fine */ }
+  return c;
+}
+const c = load("pl"), I = c.I18N, R = c.WORLDNAMES;
+const pl = (en) => R.rn(I.tr(en) ?? en, "pl");   // what the screen shows: Polish, then our own names
+// English, broken placeholders and half-translated lines that were on screen
+const WANT = {
+  "Reward: 25 gold, Potion of Health": "Nagroda: 25 złota, Mikstura zdrowia",
+  "+25 gold; your side gets war points in The Pale.": /^\+25 złota; twoja strona zdobywa punkty wojenne/,
+  "needs One-Handed 80 and Bladesman or Bone Breaker or Hack and Slash": "wymaga: Broń jednoręczna 80 i Szermierz lub Łamacz kości lub Siekanina",
+  "Zoom the stars": "Przybliżanie gwiazd", "Show the whole tree": "Pokaż całe drzewko", "Zoom in": "Przybliż", "Zoom out": "Oddal",
+  "Dragons over The Pale · in 3 days": /^Smoki nad: \S.* · za 3 dni$/,
+  "2/3 dragons down": "Strącone smoki: 2/3",
+  "Follower · from Whiterun": "Towarzysz · z Kornhaldu",
+  "Dragons over Whiterun": "Smoki nad Kornhaldem",
+  "Hide Armor ✓": "Futrzana zbroja ✓",
+  "Steel Mace of Sundering": "Stalowy buzdygan skruszenia",
+  "Wearing Hide Armor (20 armor). Tap one to put it on.": "Masz na sobie: Futrzana zbroja (20 pancerza). Stuknij, żeby założyć.",
+  "Hunting grounds": "Tereny łowieckie",
+};
+for (const [en, want] of Object.entries(WANT)) { const got = pl(en); ok(want instanceof RegExp ? want.test(got) : got === want, `${en} → ${got} (want ${want})`); }
+ok(!/\{g\}/.test(I.tr("You beat Bob in the Arena and took your 30 gold. Rating 5.") || ""), "{g} left unfilled in a story line");
+// the rumour counter no longer shares s.rw.seen with rewards.js ("Rumours heard: [object Object]")
+const rsrc = fs.readFileSync(W + "rumours.js", "utf8");
+ok(!/r\.seen\+\+|Rumours heard: \$\{r\.seen\}/.test(rsrc), "rumours.js counts in r.seen (clashes with rewards.js)");
+// the objective banner translates the whole line before cutting it short
+ok(/I18N\.tr\(String\(text\)\)[\s\S]{0,200}short\(text\)/.test(fs.readFileSync(W + "hud2.js", "utf8")), "hud2.js objFlash cuts the English line before translating");
+// cooking lists: no English ingredient names in Polish
+ok(/szt\. dowolnej ryby/.test(fs.readFileSync(W + "craftqol.js", "utf8")), "craftqol.js: 'any fish' has no Polish");
+// Skyrim people and places that the rename table missed (seen on screen in the released game)
+const OLD = ["Skulvar", "Annekke", "Crag-Jumper", "Elda Early-Dawn", "Galmar", "Stone-Fist", "Rikke", "Karliah", "Gallus", "Jurgen Windcaller", "Sinding",
+  "Battle-Born", "Black-Briar", "Silver-Blood", "Shatter-Shield", "Gray-Mane", "Whitemane", "Brunwulf", "Sleeping Giant", "Honningbrew", "Pelagius", "Mistveil",
+  "Palace of the Kings", "Arnbjorn", "Babette", "Vekel", "Vipir", "Enthir", "Urzoga", "Yamarz", "Borri", "Talvas", "Gjalund", "Erikur", "Thonar", "Torbjorn", "Verner",
+  "Brina Merilis", "Sergius Turrianus", "Dalia Pure-Spring", "Gestor", "Neloren", "Marence", "Oengul", "War-Anvil", "Sadri", "Zaria", "Retching", "Arvak"];
+const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const rx = new RegExp(`(?<![\\p{L}])(${OLD.map(esc).join("|")})(?![\\p{L}])`, "u");
+const ce = load("en");
+const left = {};
+for (const f of fs.readdirSync(W)) {
+  if (!/\.js$/.test(f) || /^(i18n|worldnames|patchnotes|names2)/i.test(f)) continue;
+  const s = fs.readFileSync(W + f, "utf8");
+  for (const m of s.matchAll(/"((?:[^"\\\n]|\\.){3,400})"|`((?:[^`\\]|\\.){3,400})`/g)) {
+    const t = m[1] ?? m[2];
+    for (const [lang, ctx] of [["en", ce], ["pl", c]]) { const r = ctx.WORLDNAMES.rn(t, lang); const h = r.match(rx); if (h) { left[h[1]] = left[h[1]] || `${f} (${lang}): ${r.slice(0, 90)}`; } }
+  }
+}
+for (const [k, v] of Object.entries(left)) ok(false, `old name "${k}" left: ${v}`);
+n += OLD.length;
+
+// ---- round 2 (3 Dec 2026): Skyrim nicknames, word-for-word Polish nicknames, lower-case daedra, captions, phone wrap
+const OLD2 = ["Gormlaith", "Felldir", "Hakon One-Eye", "Kesh", "Dravynea", "Scouts-Many-Marshes", "Wuunferth", "Lisette", "Nilsine", "Leigelf", "Olfina",
+  "Alfhild", "Vittoria", "Brenuin", "Jouane", "Reldith", "Lemkil", "Talsgar", "Lurbuk", "Lleril", "Morvayn", "Ravencrone", "Honey-Hand", "the Huntress", "the Unbroken",
+  "the Lioness", "the Fair", "the Greater", "the Fleet", "the Builder", "Vekel the Man"];
+const rx2 = new RegExp(`(?<![\\p{L}])(${OLD2.map(esc).join("|")})(?![\\p{L}])`, "u");
+// the Polish text had translated Skyrim's nicknames word for word: a Polish player still knew who they were
+const PLNICK = /(?<![\p{L}])(Srebrnokrwi\p{Ll}*|Wojenn\p{Ll}* Kowad\p{Ll}*|Szar\p{Ll}* Grzyw\p{Ll}*|Szarogrzyw\p{Ll}*|Białogrzyw\p{Ll}*|Kamienn\p{Ll}* Pięś\p{Ll}*|Zrodzon\p{Ll}* w (?:Boju|Bitwie)|Czarn\p{Ll}* Wrzo\p{Ll}*|Wolnozim\p{Ll}*|Ognist\p{Ll}* Brod\p{Ll}*|Niebiańsk\p{Ll}* Kuźn\p{Ll}*|Krzywoprzysi\p{Ll}*|Srebrn\p{Ll}* Dło\p{Ll}*|(?:Ylva|Aela) Łowczyni|(?:Unnbjorg|Uthgerd) Niezłomn\p{Ll}*|(?:Ragna|Mjoll) Lwic\p{Ll}*|(?:Svanhild|Elisif) Piękn\p{Ll}*|(?:Hallvard|Balgruuf) Wielki|(?:Vigge|Vipir) Chyż\p{Ll}*|(?:Veikko|Vekel) Człowiek|Kolegium(?! Bardów))(?![\p{L}])/u;
+const left2 = {};
+for (const f of fs.readdirSync(W)) {
+  if (!/\.js$/.test(f) || /^(worldnames|patchnotes|names2|testsamples)/i.test(f)) continue;
+  const s = fs.readFileSync(W + f, "utf8"), i18n = /^i18n/.test(f);
+  for (const m of s.matchAll(/"((?:[^"\\\n]|\\.){3,600})"|`((?:[^`\\]|\\.){3,600})`/g)) {
+    const t = m[1] ?? m[2];
+    if (!i18n) { const r = ce.WORLDNAMES.rn(t, "en"), h = r.match(rx2); if (h && !/[ąćęłńóśźż]/.test(t)) left2[h[1]] = left2[h[1]] || `${f} (en): ${r.slice(0, 90)}`; }
+    if (/[ąćęłńóśźżĄĆĘŁŃÓŚŹŻ]/.test(t) && f !== "i18n_patchnotes_pl.js" && f !== "nc_side_haafingar.js") { const r = c.WORLDNAMES.rn(t, "pl"), h = r.match(PLNICK); if (h) left2[h[1]] = left2[h[1]] || `${f} (pl): ${r.slice(0, 90)}`; }
+  }
+}
+for (const [k, v] of Object.entries(left2)) ok(false, `old name "${k}" left: ${v}`);
+n += OLD2.length;
+ok(ce.WORLDNAMES.rn("Kill three daedra.", "en") === "Kill three abyssals.", "lower-case daedra renamed in English");
+ok(c.WORLDNAMES.rn("Zabij trzy daedry.", "pl") === "Zabij trzy bezdeńce.", "lower-case daedry renamed in Polish");
+ok(c.WORLDNAMES.rn("Gudmar Kamienna Pięść", "pl") === "Gudmar Skalna Dłoń" && c.WORLDNAMES.rn("Skarbiec Srebrnokrwistych", "pl") === "Skarbiec Miedzianych", "Polish nicknames get our own Polish names");
+ok(!/Thorns|Last Ward|Executioner/.test(I.tr("Thorns, Last Ward, Fortune, Mana Shield, Swiftness, Executioner, Huntsman and Ambusher enchantments are 25% stronger.") || ""), "perk: enchantment names in Polish");
+// captions that appear a word at a time get our own names on the whole line first (a two-word name can't be renamed in halves)
+ok(/RN\(typeof l === "string"/.test(fs.readFileSync(W + "scenes.js", "utf8")), "scenes.js renames a caption line before splitting it into words");
+ok(/RNL\(T\(l\)\)/.test(fs.readFileSync(W + "intro.js", "utf8")), "intro.js renames a caption line before splitting it into words");
+// phones: news lines, quest cards and NPC lines wrap; tab strips break onto two rows
+const css = fs.readFileSync(W + "index.html", "utf8"), q2 = css.slice(css.indexOf("[qatext2]"));
+ok(css.includes("[qatext2]") && css.indexOf("[qatext2]") > css.indexOf("<style>", css.indexOf("</style>")), "qatext2 CSS in the second style block");
+for (const sel of [".gev-t b", ".wev-t .sub", "#tkadd .tka-t b", ".au-in .npct q", ".cgtabs", ".mn-sub", ".au-sibs", ".chips.hstabs", ".jnav"]) ok(q2.includes(sel), "qatext2 CSS covers " + sel);
+
+// ---- round 3 (3 Dec 2026): a line-by-line read of the new campaign in Polish
+// hand-written Polish in the story named places its own way: every one now matches our names (NAMES2.md)
+const RN = (t) => c.WORLDNAMES.rn(t, "pl");
+const SAME = { "W Pijanym Myśliwym pije.": "W Pijanym Jeleniu pije.", "Idź do Gospody pod Chorągwią.": "Idź do Gospody pod Malowaną Klaczą.",
+  "Jest w drodze do Smoczego Mostu.": "Jest w drodze do Starego Łuku.", "Schody w Rifcie.": "Schody w Bursztynowej Dolinie.",
+  "Przebij się do Pałacu Królów.": "Przebij się do Sali Koron.", "W Wąskim Gardle.": "W Pękniętym Kuflu.", "Stado morsów.": "Stado kłofok.",
+  "Falmerska wieszczka.": "Mroczniacka wieszczka.", "Argoniańska najemniczka.": "Bagniańska najemniczka.", "Wróć do Cicera.": "Wróć do Pellina.",
+  "Przynieś księgę do Arcanaeum.": "Przynieś księgę do Skarbca Wiedzy.", "Wyklęty z sercem z ciernia.": "Bezprzysiężny z sercem z ciernia.",
+  "Pewien wyklęty kapłan.": "Pewien wyklęty kapłan.", "„Tak.” Cała ta biel drży.": "„Tak.” Cała ta biel drży." };
+for (const [pl0, want] of Object.entries(SAME)) ok(RN(pl0) === want, `rename: ${pl0} → ${RN(pl0)} (want ${want})`);
+ok(ce.WORLDNAMES.rn("My sisters rot in Cidhna Mine. An X by Lake Honrich.", "en") === "My sisters rot in Gaolstone Mine. An X by Lake Hollmere.", "Cidhna Mine and Lake Honrich renamed");
+const NCOLD = /Szczurz\p{Ll}+ Nor\p{Ll}+|Szczurowisk|Smocz\p{Ll}+ Mo[sś]\p{Ll}*|Rifeten|Roriksted|Ivarsted|Kami\p{Ll}+ Shora|Glenmoril|Pszczo\p{Ll}+ i (?:Żąd|Kol)|Blad\p{Ll}+ Rubie|Pijan\p{Ll}+ Myśliw|Kra[ńn]c[ae]?\b|Rimehaven|\bMoot\p{Ll}*|Wiedźmokruk|Shroud Hearth|Gwieździe Zarannej|Kotlin\p{Ll}+ (?:Złamanego|Rozbitego) Hełmu|Jaskini\p{Ll}* Wilczej Czaszki|Thirsk|[Ff]almersk/u;
+const ncLeft = [];
+for (const f of fs.readdirSync(W).filter((f) => /^(nc_|ncjobs)/.test(f))) {
+  for (const m of fs.readFileSync(W + f, "utf8").matchAll(/"((?:[^"\\\n]|\\.){3,900})"/g)) {
+    if (!/[ąćęłńóśźż„]/.test(m[1])) continue; const r = RN(m[1]), h = r.match(NCOLD); if (h) ncLeft.push(`${f}: "${h[0]}" in ${r.slice(0, 80)}`);
+  }
+}
+for (const x of ncLeft.slice(0, 15)) ok(false, "old Polish place name left in the new campaign: " + x);
+n++;
+// the hero's sex: lines said TO a man keep the man's form ({m:…}); "żebyś rozpalił" becomes "rozpaliła" for a woman
+I.setSex("f");
+ok(I.fin("Torvar. {m:Miałeś} jeden rozkaz. Ty {g:sam|sama}.") === "Torvar. Miałeś jeden rozkaz. Ty sama.", "{m:} keeps a man's form for a woman hero");
+ok(I.fin("Gunnhilda prosi, żebyś rozpalił palenisko. Chcę, żebyś mi pomógł.") === "Gunnhilda prosi, żebyś rozpaliła palenisko. Chcę, żebyś mi pomogła.", "żebyś + past tense turns feminine");
+ok(I.fin("Znalazłeś?") === "Znalazłaś?", "plain -łeś still turns feminine");
+I.setSex("m");
+ok(I.fin("{m:Miałeś} i {g:sam|sama}, żebyś rozpalił") === "Miałeś i sam, żebyś rozpalił", "{m:} and żebyś unchanged for a man hero");
+ok(/\{m:(?:Miałeś|zaśmiałeś|Uczyłeś)\}/.test(fs.readFileSync(W + "nc_act3.js", "utf8") + fs.readFileSync(W + "nc_act1.js", "utf8")), "story lines said to men are marked {m:}");
+// Hollow foes, faction bosses and gear log lines no longer introduce themselves in English
+for (const en of ["Someone you know steps out of the crowd, smiling a beat too late.", "A Warden in rusted plate turns from the door he's been pounding for twenty years. Half of him is grey, and that half is smiling.",
+  "Mother of the Laughing Hounds", "you hear a howl", "The realms are still sealed. Finish the story first."]) ok(/[ąćęłńóśźż]|^[A-ZŻ][a-ząćęłńóśźż]+ [A-Z]/.test(I.tr(en) || "") && (I.tr(en) || en) !== en, "Polish for: " + en);
+// story wording: holds are władztwa, the Moot is the Wiec, act II's title
+const a2 = fs.readFileSync(W + "nc_act2.js", "utf8");
+ok(a2.includes("Akt II: Głodne władztwa") && !/Głodne twierdze/.test(a2), "act II: Głodne władztwa");
+ok(!/Twierdze są głodne/.test(fs.readFileSync(W + "nc_act1.js", "utf8")), "act I ending: władztwa, not twierdze");
+console.log(fails ? `FAILED ${fails} of ${n}` : `qatext ok (${n} checks)`);
+process.exit(fails ? 1 : 0);

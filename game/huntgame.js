@@ -96,7 +96,7 @@ const HUNTGAME = (() => {
     Solstheim: { boar: 4, snowfox: 2, hare: 1 },
   };
   const DEFAULT_HAB = { deer: 3, hare: 3, fox: 2, elk: 1 };
-  const ROAD = { Deer: "deer", Elk: "elk", "Mountain goat": "goat", Horker: "horker" };
+  const ROAD = { Deer: "deer", Elk: "elk", "Mountain goat": "goat", Horker: "horker", Fox: "fox", "Snow fox": "snowfox", Hare: "hare", Bristleback: "boar", "White stag": "deer" };   // the last five come from tracks (huntmod.js)
   const fromEncounter = (e) => (e && e.prey ? ROAD[e.name] || null : null);
   function habitat(s, pos) {
     let hold = ""; try { hold = G.holdAt(pos); } catch { /* no map */ }
@@ -225,6 +225,7 @@ const HUNTGAME = (() => {
       add(a.pelt[0], n);
     }
     if (a.trophy && rnd() < Math.min(0.95, a.trophy[1] * (quality === "clean" ? 1.5 : 0.6) * (1 + perk(s, "trophy")) * (knife >= 2 ? 1.25 : 1))) add(a.trophy[0], 1);
+    if (typeof HUNTMOD !== "undefined") HUNTMOD.onSkin(s, id, quality, got, rnd);   // the hunting mod: pelt grade, bones, fat, sinew, heads, white pelts (huntmod.js)
     return got;
   }
   /* settle a hunt for this hero: skin, ammo, skill xp, stats. -> {text, got, kill} */

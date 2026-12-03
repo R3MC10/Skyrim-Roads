@@ -19,7 +19,7 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     // the buy card's paragraph as a whole (a general "X: Y" pattern would otherwise split it at the colon)
     "Riding, you travel faster and flee more easily. Your horse carries things for you even when you walk beside it. Horses never die: at 0 health they are downed. A downed horse stays with you and still carries your things, but you can't ride it until it gets back up (a few hours, a night's sleep, or a stablehand's care).":
       "Konno podróżujesz szybciej i łatwiej uciekasz. Koń niesie twoje rzeczy, nawet gdy idziesz obok niego. Konie nigdy nie giną: przy 0 zdrowia padają. Powalony koń zostaje z tobą i dalej niesie twoje rzeczy, ale nie pojedziesz na nim, dopóki nie wstanie (kilka godzin, noc snu albo opieka stajennego).",
-    "The all-rounder.": "Wszechstronny.", "The stables open at 08:00.": "Stajnia otwiera się o 08:00.",
+    "The all-rounder.": "Wszechstronny.", "The stables open at 06:00.": "Stajnia otwiera się o 06:00.",
     // the cart
     "A cart": "Wóz", "Your cart": "Twój wóz", "Buy the cart": "Kup wóz", "You need a horse first": "Najpierw potrzebujesz konia",
     "Leave it here": "Zostaw go tutaj", "Hitch it up": "Zaprzęgnij", "Iron wheels fitted": "Okute koła założone",

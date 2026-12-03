@@ -8,6 +8,7 @@ const PLACEPANEL = (() => {
   const T = (en, v) => (typeof I18N !== "undefined" && I18N.t ? I18N.t(en, v) : v ? en.replace(/\{(\w+)\}/g, (m, k) => (k in v ? String(v[k]) : m)) : en);
   const safe = (f, d = null) => { try { return f(); } catch (e) { return d; } };
   const pic = (kind) => { const u = typeof WorldMap !== "undefined" && WorldMap.kindIcon ? WorldMap.kindIcon(kind) : ""; return u ? `<img src="${u}" width="40" height="40" alt="">` : ""; };
+  const MQ = () => typeof MAPQOL !== "undefined";
   const glyph = (g) => `<span class="mp-glyph" aria-hidden="true">${String(g || "").replace(/[&<>"']/g, "")}</span>`;
   const hrs = (sec) => { const m = Math.max(1, Math.round(sec / 60)); return m >= 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${m} min`; };
 
@@ -45,8 +46,10 @@ const PLACEPANEL = (() => {
     if (sel.startsWith("__pin:")) {
       const p = (S.pins || []).find((x) => "__pin:" + x.id === sel); if (!p) return null;
       return { ...base, id: sel, icon: glyph(p.icon), title: p.label, sub: `${T("Your pin")} · ${G.holdAt([p.x, p.y])}`,
-        rows: [[T("Travel time"), fm(G.minutesTo(S, [p.x, p.y]))]],
+        rows: [[T("Travel time"), fm(G.minutesTo(S, [p.x, p.y]))], p.note ? [T("Note"), p.note] : null].filter(Boolean),
         actions: [{ label: T("Travel"), sub: T("Set off for your pin"), pri: true, data: { act: "go", place: sel } },
+          MQ() ? MAPQOL.routeAction(S, "pin", p.id) : null,   // [qolmod] light the road there (mapqol.js)
+          MQ() ? { label: p.note ? T("Edit note") : T("Add a note"), sub: T("A few words for later"), data: { act: "mqnote", id: p.id } } : null,
           ctx.party ? { label: T("Share"), sub: T("Your party sees it on their maps"), data: { act: "pinshare", id: p.id } } : null,
           { label: T("Remove"), sub: T("Take the pin off your map"), danger: true, data: { act: "pindel", id: p.id } }] };
     }
@@ -58,7 +61,7 @@ const PLACEPANEL = (() => {
     if (here) {
       if (safe(() => DUNGEONS.enterable(sel)) && !S.trip && (typeof UNLOCKS === "undefined" || UNLOCKS.dungeon(S, sel).ok)) acts.push({ label: T("Go inside"), sub: T("Fight your way through, room by room"), danger: true, pri: true, data: { act: "enter" } });
       if (safe(() => SMITH.MINES[sel]) && !S.trip) acts.push({ label: T("Mine ore"), sub: T("Swing a pick for iron and more"), data: { act: "mine" } });
-    } else acts.push({ label: T("Travel"), sub: T("About {n}", { n: fm(mins) }), pri: true, data: { act: "go", place: sel } });
+    } else { acts.push({ label: T("Travel"), sub: T("About {n}", { n: fm(mins) }), pri: true, data: { act: "go", place: sel } }); if (MQ()) acts.push(MAPQOL.routeAction(S, "place", sel)); }   // [qolmod] Show the way
     return { ...base, id: "place:" + sel, icon: pic(kind), title: sel, sub: `${T(ctx.KIND[kind] || "Place")} · ${hold}`,
       rows: [[T("Where"), here ? T("You are here") : T("{n} away", { n: fm(mins) }), here ? "good" : ""], [T("Visited"), visited ? T("Yes") : T("Not yet")], ...placeRows(S, sel, hold)],
       actions: acts, pre: !acts.length && here ? `<p class="wg-note">${T("You're here.")}</p>` : "" };

@@ -12,14 +12,14 @@
     name: { en: "Veterans' Table", pl: "Stół weteranów" },
     surprise: "one of the battles they argue about never happened; its memories were planted by a Smiler hiding among them",
     stages: [
-      { title: { en: "Old Wars", pl: "Stare wojny" }, text: { en: "Three veterans in Candlehearth Hall argue about a battle.", pl: "Trzech weteranów w Sali Świecznika kłóci się o pewną bitwę." },
+      { title: { en: "Old Wars", pl: "Stare wojny" }, text: { en: "Three veterans in Candlehearth Hall argue about a battle.", pl: "Trzech weteranów w Sali Łojowego Ognia kłóci się o pewną bitwę." },
         talk: "start", nodes: {
           a: { say: { en: "The Battle of Grey Ford! We held the bridge for three days. Tell him, he says it never happened!", pl: "Bitwa pod Szarym Brodem! Trzymaliśmy most przez trzy dni. Powiedz mu, bo twierdzi, że jej nie było!" },
             opts: [
               { text: { en: "[Streetwise] Who first told the Grey Ford story?", pl: "[Obeznanie] Kto pierwszy opowiedział o Szarym Brodzie?" }, check: { skill: "Streetwise", dc: 35 }, ok: "who", fail: "b" },
               { text: { en: "Let me check the regiment rolls.", pl: "Sprawdzę rejestry pułku." }, go: "b" },
             ] },
-          b: { say: { en: "The rolls in the Palace of the Kings show no Grey Ford. No bridge. Only a fourth name at the table, added last spring.", pl: "W rejestrach w Pałacu Królów nie ma żadnego Szarego Brodu. Żadnego mostu. Jest tylko czwarte imię przy stole, dopisane zeszłej wiosny." },
+          b: { say: { en: "The rolls in the Palace of the Kings show no Grey Ford. No bridge. Only a fourth name at the table, added last spring.", pl: "W rejestrach w Sali Koron nie ma żadnego Szarego Brodu. Żadnego mostu. Jest tylko czwarte imię przy stole, dopisane zeszłej wiosny." },
             opts: [{ text: { en: "A fourth veteran?", pl: "Czwarty weteran?" }, go: "who" }] },
           who: { say: { en: "There's a fourth chair. The man in it smiles and pours everyone more mead. Nobody remembers him joining.", pl: "Jest czwarte krzesło. Człowiek na nim się uśmiecha i dolewa wszystkim miodu. Nikt nie pamięta, kiedy się przysiadł." },
             opts: [{ text: { en: "Excuse me, friend.", pl: "Przepraszam, przyjacielu." }, adv: true }] },
@@ -89,7 +89,7 @@
           b: { say: { en: "Bite marks, ash-grey, on all four legs. Out on the plain, something howls. The mammoth trembles.", pl: "Ślady ugryzień, szare od popiołu, na wszystkich czterech nogach. Na równinie coś wyje. Mamut drży." },
             opts: [{ text: { en: "I'll deal with what's out there.", pl: "Zajmę się tym, co tam jest." }, adv: true }] },
         } },
-      { title: { en: "The Hounds", pl: "Ogary" }, text: { en: "Hunt the pack in Bleakwind Basin.", pl: "Dopadnij sforę w Kotlinie Przejmującego Wiatru." }, clear: "Bleakwind Basin" },
+      { title: { en: "The Hounds", pl: "Ogary" }, text: { en: "Hunt the pack in Bleakwind Basin.", pl: "Dopadnij sforę w Niecce Posępnego Wichru." }, clear: "Bleakwind Basin" },
       { title: { en: "Safe Again", pl: "Znowu bezpiecznie" }, text: { en: "Go back to the mammoth in Windhelm.", pl: "Wróć do mamuta w Wichrowym Tronie." },
         talk: "end", who: { name: { en: "The mammoth", pl: "Mamut" } }, nodes: {
           a: { say: { en: "The mammoth stands, sniffs your hair, and walks out of the gate. Behind it, from under the cart, a calf follows.", pl: "Mamut wstaje, obwąchuje ci włosy i wychodzi z bramy. Spod wozu wychodzi za nim młode." },

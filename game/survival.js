@@ -490,6 +490,7 @@ const SURV = (() => {
       ${row("Dry", 100 - v.wet, WORD.wet[wetTier(v.wet)], v.wet >= 10 ? (r.wet < 0 ? "Drying out." : "Wet clothes let the cold in faster. Dry off by a fire or in town.") : "")}
       <p class="svwarm"><b>Clothing warmth</b> <span>${w.pts} / ${w.of}</span></p><p class="sub">${wtxt}</p>
       ${fx.length ? `<p class="svfx">${fx.map(esc).join("<br>")}</p>` : `<p class="sub">No effects right now.</p>`}
+      ${typeof CMOD !== "undefined" ? CMOD.sheetHTML(s) : ""}
       <div class="svacts">${actionsHTML(s, t)}</div>
       ${rn ? `<p class="sub">${esc(rn)}</p>` : ""}
       <details class="faq"><summary>How it works</summary>${HELP.map((x) => `<p class="sub">${esc(x)}</p>`).join("")}</details>

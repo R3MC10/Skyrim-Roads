@@ -117,7 +117,7 @@
     { kind: "rig", paint: "fire", ground: 0.86, actors: [{ who: "party", x: 0.26 }, { who: "npc", name: t("Torvar", "Torvar"), x: 0.58 }, { who: "npc", name: t("Veyla", "Veyla"), x: 0.78, flip: true }],
       lines: [t("A village hearth catches. Somebody in a doorway says a name out loud and doesn't know why. The white patch over the next hill shrinks, a little.", "Wiejskie palenisko łapie ogień. Ktoś w drzwiach wypowiada na głos imię i sam nie wie czemu. Biała plama nad następnym wzgórzem trochę się kurczy."),
         t("\"Then that's the work,\" Veyla says. \"Make them remember her. Every mural, every song, every fire. Faster than he can eat.\"", "„To jest robota” — mówi Veyla. — „Sprawić, żeby o niej pamiętali. Każdy malunek, każda pieśń, każdy ogień. Szybciej, niż on zdąży zjeść.”")] },
-    { kind: "card", title: t("End of Act III: Below", "Koniec aktu III: W głębi"), text: t("You are the Ember. Nhal, the Quiet That Eats, knows where you are.", "Jesteś Żarzewiem. Nhal, Cisza Która Pożera, wie, gdzie jesteś.") },
+    { kind: "card", title: t("End of Act III: Below", "Koniec aktu III: W głębi"), text: t("You are the Ember. Nhal, the Quiet That Eats, knows where you are.", "Jesteś Żarzewiem. Nhal, Cisza, Która Pożera, wie, gdzie jesteś.") },
   ] });
 
   // ---------------------------------------------------------------- talks
@@ -127,13 +127,13 @@
       { text: t("Below where?", "Na dół, czyli gdzie?"), go: "below" },
       { text: t("[Speech] Why did they want me watched?", "[Retoryka] Czemu kazali mnie pilnować?"), check: { skill: "Speech", dc: 40 }, ok: "why", fail: "below" } ] },
     why: { say: t("They never told me. Only that you were \"the one with no page\", and that if you ever found the stair, everything the Vigil did for a thousand years would be for nothing.", "Nigdy mi nie powiedzieli. Tylko tyle, że jesteś „tym bez strony” i że jeśli kiedyś znajdziesz schody, wszystko, co Czuwanie robiło przez tysiąc lat, pójdzie na marne."), do: [{ flag: "nc3_no_page" }], opts: [{ text: t("Which stair?", "Jakie schody?"), go: "below" }] },
-    below: { say: t("Under Riften there's a stair that goes down further than the Ratway, further than anything. The Vigil guards the top. I have a key.", "Pod Pękniną są schody, które schodzą niżej niż Szczurza Nora, niżej niż cokolwiek. Czuwanie pilnuje góry. Mam klucz."), opts: [
+    below: { say: t("Under Riften there's a stair that goes down further than the Ratway, further than anything. The Vigil guards the top. I have a key.", "Pod Pękniną są schody, które schodzą niżej niż Rynsztokowe Przejścia, niżej niż cokolwiek. Czuwanie pilnuje góry. Mam klucz."), opts: [
       end("Show me.", "Pokaż.", { do: [{ flag: "nc3_torvar" }, { flag: "nc3_torvar_with" }] }),
-      end("And when they find out you lied?", "A kiedy się dowiedzą, że kłamałeś?", { do: [{ flag: "nc3_torvar" }, { flag: "nc3_torvar_with" }, { flag: "nc3_torvar_worry" }] }) ] },
+      end("And when they find out you lied?", "A kiedy się dowiedzą, że {m:kłamałeś}?", { do: [{ flag: "nc3_torvar" }, { flag: "nc3_torvar_with" }, { flag: "nc3_torvar_worry" }] }) ] },
   } });
   // 2 · Vigil's Landing: the empty outpost
   R("nc3_landing", { who: who(t("Asgerd Lamp-Keeper", "Asgerd Strażniczka Lamp"), t("last keeper at Vigil's Landing", "ostatnia strażniczka Przystani Czuwania")), party: true, tags: ["story", "careful"], start: "a", nodes: {
-    a: { say: t("Torvar? You're supposed to be up top. And who's this? ...Oh. Oh, no. It's the one with no page.", "Torvar? Miałeś być na górze. A to kto? ...O. O nie. To ten bez strony."), opts: [
+    a: { say: t("Torvar? You're supposed to be up top. And who's this? ...Oh. Oh, no. It's the one with no page.", "Torvar? {m:Miałeś} być na górze. A to kto? ...O. O nie. To ten bez strony."), opts: [
       { text: t("Where is everyone?", "Gdzie są wszyscy?"), go: "where" },
       { text: t("[Intimidate] Step aside, lamp-keeper.", "[Zastraszanie] Zejdź z drogi, strażniczko lamp."), check: { skill: "Speech", dc: 35, kind: "intimidate" }, ok: "aside", fail: "where" } ] },
     aside: { say: t("She steps aside so fast she knocks over a lamp. \"I wasn't going to stop you. Nobody could stop anything down here anymore.\"", "Usuwa się tak szybko, że przewraca lampę. „Nie zamierzałam cię zatrzymywać. Tu na dole nikt już niczego nie zatrzyma.”"), opts: [{ text: t("Where is everyone?", "Gdzie są wszyscy?"), go: "where" }] },
@@ -143,7 +143,7 @@
       end("Then we go down.", "To schodzimy.", { do: [{ flag: "nc3_landing" }] }) ] },
   } });
   // 3 · the Falmer who remember
-  R("nc3_veyla", { who: who(VEYLA, t("Falmer seer of the Painted Hollow", "falmerska wieszczka z Malowanej Groty")), party: true, tags: ["story", "pious"], start: "a", nodes: {
+  R("nc3_veyla", { who: who(VEYLA, t("Falmer seer of the Painted Hollow", "wieszczka Mroczniaków z Malowanej Groty")), party: true, tags: ["story", "pious"], start: "a", nodes: {
     a: { say: t("You smell of snow and of being looked at. Surface people. You've come about the Warm One. Everyone who comes this far comes about her, in the end.", "Pachniesz śniegiem i tym, że ktoś na ciebie patrzy. Ludzie z powierzchni. Przyszliście w sprawie Ciepłej. Każdy, kto zachodzi tak daleko, w końcu przychodzi w jej sprawie."), opts: [
       { text: t("Who is the Warm One?", "Kim jest Ciepła?"), go: "who" },
       { text: t("[Restoration] Let me touch the mural.", "[Przywracanie] Pozwól mi dotknąć malunku."), check: { skill: "Restoration", dc: 35 }, ok: "touch", fail: "who" } ] },
@@ -166,14 +166,14 @@
   } });
   // 7 · Torvar's father
   R("nc3_father", { who: who(t("Captain Eirik Ashring", "kapitan Eirik Popielny Pierścień"), t("Ash Vigil, the Under-Moon", "Popielne Czuwanie, Podksiężyc")), party: true, tags: ["story", "war"], start: "a", nodes: {
-    a: { say: t("Torvar. You had one order. And you've brought it all the way down here, to the one place it must never be.", "Torvar. Miałeś jeden rozkaz. A przyprowadziłeś to aż tutaj, w jedyne miejsce, gdzie nigdy nie może się znaleźć."), opts: [
+    a: { say: t("Torvar. You had one order. And you've brought it all the way down here, to the one place it must never be.", "Torvar. {m:Miałeś} jeden rozkaz. A {m:przyprowadziłeś} to aż tutaj, w jedyne miejsce, gdzie nigdy nie może się znaleźć."), opts: [
       { text: t("I'm standing right here.", "Stoję tutaj."), go: "it" },
       { text: t("[Speech] What happens if I reach the hearth?", "[Retoryka] Co się stanie, jeśli dojdę do paleniska?"), check: { skill: "Speech", dc: 45 }, ok: "truth", fail: "it" } ] },
-    truth: { say: t("\"Then you'll learn a name, and something that has been looking for that name for twelve hundred years will hear you learn it.\" He says it quietly, like a prayer he doesn't like.", "„Wtedy poznasz imię, a coś, co szuka tego imienia od tysiąca dwustu lat, usłyszy, jak je poznajesz.” Mówi to cicho, jak modlitwę, której nie lubi."), do: [{ flag: "nc3_father_warned" }], opts: [{ text: t("And you'd kill me to stop it.", "I zabiłbyś mnie, żeby to powstrzymać."), go: "it" }] },
+    truth: { say: t("\"Then you'll learn a name, and something that has been looking for that name for twelve hundred years will hear you learn it.\" He says it quietly, like a prayer he doesn't like.", "„Wtedy poznasz imię, a coś, co szuka tego imienia od tysiąca dwustu lat, usłyszy, jak je poznajesz.” Mówi to cicho, jak modlitwę, której nie lubi."), do: [{ flag: "nc3_father_warned" }], opts: [{ text: t("And you'd kill me to stop it.", "I {m:zabiłbyś} mnie, żeby to powstrzymać."), go: "it" }] },
     it: { say: t("The hearth must stay cold. That is the whole of the Vigil. Torvar, step away from it.", "Palenisko musi zostać zimne. Na tym polega całe Czuwanie. Torvarze, odsuń się od tego."), opts: [
       { text: t("[Torvar] Let him answer.", "[Torvar] Niech on odpowie."), if: { comp: "nc_torvar" }, go: "son" },
       end("Torvar stays with me.", "Torvar zostaje ze mną.", { do: [{ flag: "nc3_father" }] }) ] },
-    son: { say: t("Torvar puts his ring in his father's hand. \"You taught me to keep watch, Da. I watched. I liked what I saw.\" The old man closes his fist around the ring and nods to his guards.", "Torvar wkłada pierścień w dłoń ojca. „Uczyłeś mnie pilnować, tato. Pilnowałem. Spodobało mi się, co zobaczyłem.” Stary zaciska pięść na pierścieniu i kiwa na swoją straż."), do: [{ loyal: ["nc_torvar", 10] }, { flag: "nc3_torvar_ring_given" }], opts: [end("Here they come.", "Idą.", { do: [{ flag: "nc3_father" }] })] },
+    son: { say: t("Torvar puts his ring in his father's hand. \"You taught me to keep watch, Da. I watched. I liked what I saw.\" The old man closes his fist around the ring and nods to his guards.", "Torvar wkłada pierścień w dłoń ojca. „{m:Uczyłeś} mnie pilnować, tato. Pilnowałem. Spodobało mi się, co zobaczyłem.” Stary zaciska pięść na pierścieniu i kiwa na swoją straż."), do: [{ loyal: ["nc_torvar", 10] }, { flag: "nc3_torvar_ring_given" }], opts: [end("Here they come.", "Idą.", { do: [{ flag: "nc3_father" }] })] },
   } });
   // 12 · MIDPOINT: the name
   R("nc3_name", { who: who(t("Haldor the Unsleeping", "Haldor Bezsenny"), t("last Warden of the Hearthpact", "ostatni Strażnik Paktu Ogniska")), party: true, tags: ["story", "pious"], start: "a", nodes: {
@@ -186,7 +186,7 @@
       end("Say nothing. Hold his hand.", "Nic nie mów. Trzymaj go za rękę.", { do: [{ flag: "nc3_name" }, { flag: "midpoint" }, { flag: "nc3_held_hand" }, { item: "nc_hearth_ember" }] }) ] },
   } });
   // 14 · act end
-  R("nc3_turn", { who: who(VEYLA, t("Falmer seer", "falmerska wieszczka")), party: true, tags: ["story", "kind"], start: "a", nodes: {
+  R("nc3_turn", { who: who(VEYLA, t("Falmer seer", "wieszczka Mroczniaków")), party: true, tags: ["story", "kind"], start: "a", nodes: {
     a: { say: t("Do you feel it? Up there, things are going white. The faceless ones have stopped scraping our walls. They're all looking at the same place now. At you.", "Czujesz? Tam na górze rzeczy bieleją. Ci bez twarzy przestali zdrapywać nasze ściany. Wszyscy patrzą teraz w jedno miejsce. Na ciebie."), opts: [
       { text: t("Then let them look.", "To niech patrzą."), go: "look" },
       { text: t("[Torvar] What does the Vigil do now?", "[Torvar] Co teraz zrobi Czuwanie?"), if: { comp: "nc_torvar" }, go: "vigil" } ] },
@@ -210,7 +210,7 @@
         obj: { talk: "Riften", label: t("Find Torvar on the docks", "Znajdź Torvara na przystani"), dlg: "nc3_torvar", done: "nc3_torvar" },
         reward: { gold: 80, run: (S) => { act(S, 3); return ""; } } },
       { title: t("The Order's Knife", "Nóż Zakonu"), night: true,
-        text: t("Torvar's key opens the Vigil's Stair under the Rift. The Vigil knows he's late reporting. Go at night, and expect company.", "Klucz Torvara otwiera Schody Czuwania pod Rubieżą. Czuwanie wie, że Torvar spóźnia się z raportem. Idź nocą i spodziewaj się towarzystwa."),
+        text: t("Torvar's key opens the Vigil's Stair under the Rift. The Vigil knows he's late reporting. Go at night, and expect company.", "Klucz Torvara otwiera Schody Czuwania pod Bursztynową Doliną. Czuwanie wie, że Torvar spóźnia się z raportem. Idź nocą i spodziewaj się towarzystwa."),
         obj: { talk: "The Vigil's Stair", label: t("Open the stair", "Otwórz schody"), fight: FOES.knives, allies: [TV],
           win: t("The last knife drops. \"They sent Hakon,\" Torvar says, looking at one of the faces. \"We learned to swim together.\" He turns the key without looking back.", "Ostatni nóż upada. „Przysłali Hakona” — mówi Torvar, patrząc na jedną z twarzy. — „Razem uczyliśmy się pływać.” Przekręca klucz, nie oglądając się za siebie.") },
         reward: { gold: 200, flags: ["nc3_stair_open"], run: (S) => { reg(S, "deepvault"); NCSTORY.queueScene(S, "nc3_first_sight"); return pl() ? "Odkryto Głębiny." : "The Deepvault is open."; } } },
@@ -219,7 +219,7 @@
         obj: { talk: "Vigil's Landing", label: t("Talk to the lamp-keeper", "Porozmawiaj ze strażniczką lamp"), dlg: "nc3_landing", done: "nc3_landing" }, reward: { gold: 100 } },
       { title: t("The Falmer Who Remember", "Falmerowie, którzy pamiętają"), scene: "nc3_mural",
         text: t("Asgerd says the blind people of the Painted Hollow paint the same woman over and over. Go and see.", "Asgerd mówi, że ślepcy z Malowanej Groty malują w kółko tę samą kobietę. Idź i zobacz."),
-        obj: { talk: "The Painted Hollow", label: t("Meet the Falmer seer", "Poznaj falmerską wieszczkę"), dlg: "nc3_veyla", done: "nc3_veyla" }, reward: { gold: 120 } },
+        obj: { talk: "The Painted Hollow", label: t("Meet the Falmer seer", "Poznaj wieszczkę Mroczniaków"), dlg: "nc3_veyla", done: "nc3_veyla" }, reward: { gold: 120 } },
       { title: t("The Scrapers", "Zdrapywacze"), night: true,
         text: t("The faceless ones come at night to scrape the murals white. Wait for them in the Painted Hollow.", "Ci bez twarzy przychodzą nocą zdrapywać malunki do bieli. Zaczekaj na nich w Malowanej Grocie."),
         obj: { talk: "The Painted Hollow", label: t("Guard the murals", "Pilnuj malunków"), fight: FOES.blanks, allies: [TV, VY],
