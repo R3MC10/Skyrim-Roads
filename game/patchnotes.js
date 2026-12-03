@@ -10,6 +10,13 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
+    { id: "b460-firsthourart", build: 460, date: "4 Dec 2026", title: "The first hour, painted", items: [
+      "The escape from the cells is painted now: all fourteen scenes, from the cart on the road to the cave mouth, and Torvar has a real face.",
+      "Character creation got eight painted backdrops behind your hero and nine painted Origin cards.",
+      "Brenna, Odalys, Saska and Torbjorn have painted portraits, and the story's first letter and the mask's map have their own pictures.",
+      "The bug button is a little gold beetle now.",
+      "Fixed: a painting that arrived a moment late in the escape stayed as the rough drawing until you moved on.",
+    ] },
     { id: "b459-qolmod", build: 459, date: "4 Dec 2026", title: "A clearer map, and pouches for more room", items: [
       "New Map key button on the map (under the zoom buttons): every marker with its word, main roads and paths, and Show toggles for Quests, Shops, Gathering and Dungeons. Turn off what you don't need right now and the rest is easier to read.",
       "Show the way: tap a pin, a place or the quest in the Map key and pick Show the way. The road you'd take lights up in gold from where you stand, with how long it takes. It follows you as you walk and goes away when you get there.",

@@ -14,6 +14,7 @@ const RULES = [
   [/^bs-/, 1800],                    // fight backdrops (2808 wide; the fight camera pans and zooms a little)
   [/^foe-/, 900],                    // foe paintings (1254; a foe is ~300 css px tall on a phone)
   [/^(road|room|biome|place|fest|heist|gev|wev|exp|raid|longhouse)-/, 1280],   // full-width scene cards
+  [/^(intro|nc\d+)-(?!guide)/, 1280],   // [p1-paint] the opening escape and story stills (1600x900 cards)
   [/^title-wide-2x\./, 1774],        // the wide title's 2x copy (3548): a phone turned sideways never needs more
   // the road view (diorama.js): a tree is at most ~300 real px tall in the phone band, a town ~900 wide; the ground tile
   // repeats every 9 m. The sky and ridge strips wrap round the horizon and keep their size, as does the road.

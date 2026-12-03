@@ -7,6 +7,13 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b460-firsthourart": ["Pierwsza godzina namalowana",
+      "Ucieczka z lochów jest teraz namalowana: wszystkie czternaście scen, od wozu na drodze po wylot jaskini, a Torvar ma prawdziwą twarz.",
+      "Tworzenie postaci dostało osiem malowanych teł za twoim bohaterem i dziewięć malowanych kart Pochodzenia.",
+      "Brenna, Odalys, Saska i Torbjorn mają malowane portrety, a pierwszy list w opowieści i mapa w masce mają własne obrazy.",
+      "Przycisk zgłaszania błędów to teraz mały złoty żuk.",
+      "Poprawka: obraz, który w ucieczce doczytał się chwilę później, zostawał szkicem, dopóki nie poszedłeś dalej.",
+    ],
     "b459-qolmod": ["Czytelniejsza mapa i sakiewki na więcej miejsca",
       "Nowy przycisk Legenda na mapie (pod przyciskami przybliżania): każdy znacznik z opisem, główne drogi i ścieżki oraz przełączniki Pokaż: Zadania, Sklepy, Zbieranie i Lochy. Wyłącz to, czego teraz nie potrzebujesz, a reszta będzie czytelniejsza.",
       "Pokaż drogę: stuknij pinezkę, miejsce albo zadanie w Legendzie i wybierz Pokaż drogę. Droga, którą byś poszedł, świeci na złoto od miejsca, w którym stoisz, z czasem podróży. Idzie za tobą, kiedy wędrujesz, i znika, gdy dotrzesz.",

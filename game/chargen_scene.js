@@ -153,17 +153,7 @@ const CGSCENE = (() => {
      (cg-scene-<kind>.webp in game/, 2400×1350, the hero stands in the left half, keep the right 40% calm: the
      options panel covers it on a PC), remove its ARTTODO entry and it is drawn instead of the code-drawn layers
      (the fire glow, snow, embers and fog still move on top). */
-  /* one line per scene, written out so tests/test_arttodo.js can list them */
-  if (typeof ARTTODO !== "undefined") {
-    ARTTODO.add("cg-scene-helgen", { size: "2400×1350", file: "cg-scene-helgen.webp", what: "Character creation backdrop: Helgen at dusk: stone wall and tower, burning roofs, smoke, the prisoner cart, embers", where: "chargen_scene.js (full screen behind character creation; the Origin picks it)" });
-    ARTTODO.add("cg-scene-forest", { size: "2400×1350", file: "cg-scene-forest.webp", what: "Character creation backdrop: Misty pine forest at dawn in the Rift, a small campfire", where: "chargen_scene.js (full screen behind character creation; the Origin picks it)" });
-    ARTTODO.add("cg-scene-fort", { size: "2400×1350", file: "cg-scene-fort.webp", what: "Character creation backdrop: A snowy fort gate at dusk with torches and banners (works for both Legion red and Stormcloak blue)", where: "chargen_scene.js (full screen behind character creation; the Origin picks it)" });
-    ARTTODO.add("cg-scene-college", { size: "2400×1350", file: "cg-scene-college.webp", what: "Character creation backdrop: The College of Winterhold on its cliff at night under the aurora, snow", where: "chargen_scene.js (full screen behind character creation; the Origin picks it)" });
-    ARTTODO.add("cg-scene-docks", { size: "2400×1350", file: "cg-scene-docks.webp", what: "Character creation backdrop: Riften's canals at night: wooden houses, lanterns, the dark canal", where: "chargen_scene.js (full screen behind character creation; the Origin picks it)" });
-    ARTTODO.add("cg-scene-mine", { size: "2400×1350", file: "cg-scene-mine.webp", what: "Character creation backdrop: A snowy Dawnstar mine mouth with timber frame, rails and a lantern", where: "chargen_scene.js (full screen behind character creation; the Origin picks it)" });
-    ARTTODO.add("cg-scene-tavern", { size: "2400×1350", file: "cg-scene-tavern.webp", what: "Character creation backdrop: Inside a warm Nord inn: hearth fire, beams, tables, barrels", where: "chargen_scene.js (full screen behind character creation; the Origin picks it)" });
-    ARTTODO.add("cg-scene-temple", { size: "2400×1350", file: "cg-scene-temple.webp", what: "Character creation backdrop: The Temple of Kynareth in Whiterun at dawn: columns, the Gildergreen tree, light shafts", where: "chargen_scene.js (full screen behind character creation; the Origin picks it)" });
-  }
+  /* [p1-paint] all eight scenes are painted now (cg-scene-<kind>.webp); a new scene kind adds its own ARTTODO.add line here */
   const imgs = {};
   /* the painted picture for a scene, once it exists and has loaded (null until then) */
   function painted(kind) {
