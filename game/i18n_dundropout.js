@@ -12,6 +12,13 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     "Back to the map": "Wróć na mapę", "Ask the group to go again": "Poproś grupę o kolejne wejście",
     "Stop waiting": "Przestań czekać", "Not now": "Nie teraz",
     "Finish where you are first.": "Najpierw skończ to, co robisz.",
+    // [party2] the leader leaves = everyone leaves
+    "Your party left the dungeon": "Drużyna opuściła loch",
+    "Everyone is back outside at the entrance. You keep everything you found, and the party's loot is voted on as usual, gold split evenly.":
+      "Wszyscy są z powrotem na zewnątrz, przy wejściu. Zatrzymujesz wszystko, co znalazłeś, a o łupach drużyny głosujecie jak zwykle, złoto po równo.",
+    "Lead the party out": "Wyprowadź drużynę",
+    "Your party comes out with you: you led them out.": "Drużyna wychodzi z tobą: to ty ją wyprowadziłeś.",
+    "You called the run off. Your party comes out with you.": "Odwołujesz wyprawę. Drużyna wychodzi razem z tobą.",
     // patch note
     "When someone leaves a dungeon run": "Gdy ktoś opuści wyprawę do lochu",
     "If someone in a co-op dungeon run closes the game or loses their connection for about half a minute, the run now ends for everyone in it, party or not. A short network hiccup or a quick switch to another app doesn't count.":
@@ -25,6 +32,7 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
   });
   I18N_EXTRA.pat.push(
     [/^(.+) left the game — the run in (.+) has ended\.$/, (m) => `${m[1]} ${/ and /.test(m[1]) ? "wyszli z gry" : "wyszedł(-a) z gry"} — wyprawa do: ${m[2]} się skończyła.`],
+    [/^(.+) \(the party leader\) left (.+), so the whole party left with them\.$/, (m) => `${m[1]} (przywódca drużyny) opuszcza: ${m[2]}, więc cała drużyna wychodzi razem z nim.`],
     [/^Your run in (.+) ended while you were away\.$/, (m) => `Twoja wyprawa do: ${m[1]} skończyła się, gdy cię nie było.`],
     [/^Wait for (.+)$/, (m) => `Poczekaj na: ${m[1]}`],
     [/^Waiting for (.+) to come back…$/, (m) => `Czekasz, aż ${m[1]} wróci…`],

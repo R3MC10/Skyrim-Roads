@@ -11,7 +11,11 @@
    - Notice: "<name> left the game — the run in <dungeon> has ended." Go back in together / Wait for <name> / OK.
      The one who dropped, when they come back: "Your run in <dungeon> ended while you were away." Back to the map /
      Ask the group to go again.
-   Solo dungeons have no run and are never touched. Clocks: only this phone's own clock is used for "how long since". */
+   Solo dungeons have no run and are never touched. Clocks: only this phone's own clock is used for "how long since".
+   [party2] Owner: "Leader leaves = all leave." When the run's leader walks out (or calls the run off), `leaderLeft` ends the
+   run the same way, with `ended.out` = the leader: everyone is taken out, the loot vote runs for all, and the notice says
+   "<leader> led the party out of <dungeon>". A member who walks out still leaves alone (coop.js removeMember). A leader
+   whose phone drops is a drop like any other: after the grace period the run ends for everyone (the rule above). */
 const DUNDROP = (() => {
   const BEAT_MS = 7000;          // an "I'm here" every 7 s
   const GRACE_MS = 25000;        // not heard for 25 s = dropped (owner: 20-30 s, so a blip or an app switch doesn't end the run)
@@ -59,7 +63,7 @@ const DUNDROP = (() => {
   // ---------------------------------------------------------------- ending the run (pure; inside Store.change)
   /* drops: [{id, name}]. Everyone is out, the loot pile goes to the usual vote (LV = LOOTVOTE), nothing is lost or doubled.
      Writing it twice (two phones noticed at once) only adds names; the vote is opened once. */
-  function endRun(run, drops, by, t, LV) {
+  function endRun(run, drops, by, t, LV, out0 = null) {
     if (!run) return run;
     const ds = { ...(run.ended?.drops || {}) };
     for (const m of drops || []) if (m?.id) ds[m.id] = m.name || ds[m.id] || "Someone";
@@ -78,14 +82,24 @@ const DUNDROP = (() => {
     out.members = (run.members || []).map((m) => (m.left ? m : { ...m, left: true }));
     out.invites = [];   // nobody can still accept a way into a run that's over
     out.status = "ended";
-    out.ended = { t, by: by || null, place: run.place, drops: ds, group: everyone.map((m) => ({ id: m.id, name: m.name })) };
+    out.ended = { t, by: by || null, place: run.place, drops: ds, group: everyone.map((m) => ({ id: m.id, name: m.name })), ...(out0 ? { out: out0 } : {}) };
     return out;
+  }
+  /* [party2] the run's leader walks out of a party run (2+ heroes in it): the whole party leaves with them. Anything else
+     (not the leader, alone in the run, already over) is returned unchanged. */
+  function leaderLeft(run, who, t, LV) {
+    if (!run || run.ended || !who?.id || run.leader !== who.id || act(run).length < 2) return run;
+    return endRun(run, [], who.id, t, LV, { id: who.id, name: who.name || run.leaderName || "The leader" });
   }
   /* what this player is told */
   function noticeFor(run, me) {
     const e = run?.ended;
     if (!e) return null;
     const drops = e.drops || {}, place = e.place || run.place || "the dungeon";
+    if (e.out && !Object.keys(drops).length) {   // [party2] the leader led everyone out (they know: they walked out themselves)
+      if (e.out.id === me) return null;
+      return { kind: "leader", place, ids: [e.out.id], names: [e.out.name], who: e.out.name };
+    }
     if (drops[me]) return { kind: "away", place };
     const ids = Object.keys(drops).filter((id) => id !== me);
     const names = ids.map((id) => drops[id]);
@@ -127,6 +141,21 @@ const DUNDROP = (() => {
       if (!run || !s?.id || !Store.online) return;
       beats++;
       Store.put(COL, beatId(s.id), { run: run.id, uid: s.id, n: `${sess}:${beats}`, ...(bye ? { bye: true } : {}) });
+    }
+    /* [party2] I lead this party run and walk out: end it for everyone (retried; a busy store answers null).
+       true when the run now says the leader led everyone out; false when it doesn't apply or the store never answered. */
+    async function leaderOut(runId) {
+      const s = S(), r = runs.find((x) => x.id === runId);
+      if (!s || !r || r.ended || r.leader !== s.id || act(r).length < 2 || !Store.online) return false;
+      const who = { id: s.id, name: s.name };
+      for (let k = 0; k < 4; k++) {
+        if (k) await new Promise((ok) => setTimeout(ok, 250 * k));
+        const res = await Promise.resolve(Store.change("runs", runId, (x) => (x ? leaderLeft(x, who, gnow(), LV()) : x))).catch(() => null);
+        const a = res?.after;
+        if (a?.ended) { if (a.ended.out?.id === s.id) { seen(s, runId); if (beatRun === runId) { beatRun = null; Store.remove?.(COL, beatId(s.id)); } return true; } return false; }
+        if (a && (a.leader !== s.id || act(a).length < 2)) return false;
+      }
+      return false;
     }
     function bye() { const r = myRun(); if (r) beat(r, true); }
     function onBeats(docs) { const t = nowMs(), me = S()?.id; for (const d of docs || []) if (d && d.uid !== me) hear(tr, d, t); }
@@ -193,7 +222,11 @@ const DUNDROP = (() => {
     // -- the notice
     function noticeHTML(run, n) {
       if (!n) return "";
-      if (n.kind === "away") return `<div class="ddrop away"><h2> The run is over</h2>
+      if (n.kind === "leader") return `<div class="ddrop leader"><h2> Your party left the dungeon</h2>
+        <p class="ddrop-line">${esc(n.who)} (the party leader) left ${esc(n.place)}, so the whole party left with them.</p>
+        <p class="sub">Everyone is back outside at the entrance. You keep everything you found, and the party's loot is voted on as usual, gold split evenly.</p>
+        <div class="ddrop-acts"><button class="btn pri" data-dd="ok">OK</button></div></div>`;
+    if (n.kind === "away") return `<div class="ddrop away"><h2> The run is over</h2>
         <p class="ddrop-line">Your run in ${esc(n.place)} ended while you were away.</p>
         <p class="sub">You're back at the entrance with everything you had. Anything the party found is shared out as usual.</p>
         <div class="ddrop-acts"><button class="btn pri" data-dd="ok">Back to the map</button><button class="btn" data-dd="again">Ask the group to go again</button></div></div>`;
@@ -287,11 +320,11 @@ const DUNDROP = (() => {
       addEventListener("beforeunload", bye);
       addEventListener("pageshow", () => { lastBeat = 0; });   // came back from the page cache: beat again straight away
     }
-    mounted = { tick, check, onRuns, onBeats, bye, again, doAct, show, noticeHTML, get waiting() { return waitFor; }, get runs() { return runs; }, tracker: tr };
+    mounted = { tick, check, onRuns, onBeats, bye, leaderOut, again, doAct, show, noticeHTML, get waiting() { return waitFor; }, get runs() { return runs; }, tracker: tr };
     return mounted;
   }
 
   let mounted = null;   // the screens of this game (tests and the browser console)
-  return { BEAT_MS, GRACE_MS, UNKNOWN_MS, GONE_MS, COL, beatId, tracker, hear, wake, dropped, endRun, noticeFor, leaveSafely, againDoc, mount, get ui() { return mounted; } };
+  return { BEAT_MS, GRACE_MS, UNKNOWN_MS, GONE_MS, COL, beatId, tracker, hear, wake, dropped, endRun, leaderLeft, noticeFor, leaveSafely, againDoc, mount, get ui() { return mounted; } };
 })();
 if (typeof module !== "undefined") module.exports = DUNDROP;

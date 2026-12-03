@@ -90,10 +90,15 @@ for (const [tid, tk] of Object.entries(DIALOGUE2.TALKS)) {
     for (const o of nd.opts || []) OK(o.text && o.text.en && o.text.pl, tid + "." + nid + " option EN+PL");
   }
 }
-for (const sc of ["nc5_open", "nc5_north", "nc5_ice", "nc5_moment", "nc5_massacre", "nc5_valdemar", "nc5_end"]) OK(SCENEHOOK.get(sc) && SCENEHOOK.get(sc).shots.length, "scene " + sc);
+for (const sc of ["nc5_open", "nc5_north", "nc5_ice", "nc5_moment", "nc5_massacre", "nc5_valdemar", "nc5_end", "nc5_deck", "nc5_collector"]) OK(SCENEHOOK.get(sc) && SCENEHOOK.get(sc).shots.length, "scene " + sc);
 OK(SCENEHOOK.get("nc5_north").shots.some((x) => x.kind === "map"), "Far-North map cinematic");
 OK(SCENEHOOK.get("nc5_end").shots.some((x) => x.kind === "map" && x.fx.some((f) => f.type === "border")), "act-end map cinematic moves the Ashfold border");
 for (const tk of ["tk_nc_held_breath", "tk_nc_unpaid_coin", "tk_nc_small_mercies"]) OK(D.ITEMS[tk] && D.ITEMS[tk].slot === "trinket", tk + " is a trinket");
+OK(NCQ.DEFS.nc_act5.stages[12].scene === "nc5_collector" && NCQ.DEFS.nc_act5.stages[9].scene === "nc5_deck", "the Collector has its own scene; a moment on the sail home");
+OK(NCQ.DEFS.nc_act5.stages[4].obj.go === "Rimehaven" && NCQ.DEFS.nc_act5.stages[5].obj.talk === "Rimehaven", "the ship north lands where the next talk is (no detour)");
+OK(SCENEHOOK.get("nc5_collector").shots.every((x) => (x.lines || []).every((l) => l.en && l.pl)) && SCENEHOOK.get("nc5_deck").shots.every((x) => (x.lines || []).every((l) => l.en && l.pl)), "new scenes EN+PL");
+OK(SCENEHOOK.get("nc5_collector").shots[0].art === "realm-morrowane" && ARTFALL.keys("realm-morrowane").includes("room-treasure-barrow"), "the Collector's scene uses a real painting (ARTFALL)");
+OK([11, 14].every((i) => /carriage/.test(NCQ.DEFS.nc_act5.stages[i].text.en) && /powozem/.test(NCQ.DEFS.nc_act5.stages[i].text.pl)), "carriage hints on the long walks");
 const kp = NCQ.DEFS.nc_act5.line.stages[8].obj.fight, cl = NCQ.DEFS.nc_act5.line.stages[12].obj.fight;
 OK(kp.boss && kp.bossProf === "ncb_stillkeeper" && BOSSFIGHT.PROF.ncb_stillkeeper && BOSSFIGHT.PROF.ncb_stillkeeper.th.length === 2, "the Stillkeeper is a 3-phase boss");
 OK(cl.boss && cl.bossProf === "ncb_the_collector" && BOSSFIGHT.PROF.ncb_the_collector, "the Collector uses its siege-horror phases");
@@ -110,7 +115,7 @@ OK(cl.boss && cl.bossProf === "ncb_the_collector" && BOSSFIGHT.PROF.ncb_the_coll
 {
   const s = hero("hand"); s.level = 33; QUESTS.check(s);
   s.nc2f = { ...(s.nc2f || {}), nc_act1_done: 1, nc_act2_done: 1, nc_act3_done: 1, midpoint: 1 };
-  NCQ.start(s, "nc_act4"); s.quests.nc_act4.stage = 15; QUESTS.check(s);
+  NCQ.start(s, "nc_act4"); s.quests.nc_act4.stage = NCQ.DEFS.nc_act4.stages.length - 1; QUESTS.check(s);
   doStage(s, "nc_act4");
   OK(s.quests.nc_act4.done && s.quests.nc_act5 && s.quests.nc_act5.stage === 0, "Act IV's end starts Act V");
   OK(s.nc2.reg.act === 5, "region act 5");
@@ -121,7 +126,7 @@ OK(cl.boss && cl.bossProf === "ncb_the_collector" && BOSSFIGHT.PROF.ncb_the_coll
 // 3. from the end of Act IV: every stage, rewards, the Far-North, the crawl at the end
 {
   const s = hero("main"); s.level = 33; QUESTS.check(s);
-  s.quests.nc_act4 = { stage: 16, done: true, t: G.now() };
+  s.quests.nc_act4 = { stage: NCQ.DEFS.nc_act4.stages.length, done: true, t: G.now() };
   s.nc2f = { ...(s.nc2f || {}), nc_act1_done: 1, nc_act2_done: 1, nc_act3_done: 1, nc_act4_done: 1, midpoint: 1 };
   NCREG.setAct(s, 5); OK(s.nc2.reg.since == null, "setAct(5) during Act V: no crawl");
   NCQ.start(s, "nc_act5"); OK(s.quests.nc_act5 && s.quests.nc_act5.stage === 0, "Act V started");
@@ -135,7 +140,7 @@ OK(cl.boss && cl.bossProf === "ncb_the_collector" && BOSSFIGHT.PROF.ncb_the_coll
   OK(s.nc2.scn.includes("nc5_north"), "Far-North map cinematic queued");
   while (!s.quests.nc_act5.done) { const b = s.quests.nc_act5.stage; doStage(s, "nc_act5"); OK(s.quests.nc_act5.done || s.quests.nc_act5.stage > b, "nc_act5 moves on from " + b); }
   OK(s.nc2f.nc_act5_done && s.nc2f.nc5_lie_seen && s.nc2f.nc5_signature && s.nc2f.nc5_truce_held && s.nc2f.nc5_debt_void && s.nc2f.nc5_valdemar_end, "Act V finished");
-  for (const sc of ["nc5_ice", "nc5_moment", "nc5_massacre", "nc5_valdemar", "nc5_end"]) OK(s.nc2.scn.includes(sc), "scene queued " + sc);
+  for (const sc of ["nc5_ice", "nc5_moment", "nc5_massacre", "nc5_valdemar", "nc5_end", "nc5_deck", "nc5_collector"]) OK(s.nc2.scn.includes(sc), "scene queued " + sc);
   for (const it of ["nc_rime_harpoon", "nc_frozen_signature", "tk_nc_held_breath", "tk_nc_unpaid_coin", "tk_nc_small_mercies"]) OK((s.inv || []).some((r) => r.item === it), "act reward " + it);
   OK(s.gold > g0 + 4500, "gold rewards paid");
   OK(s.nc2.reg.act === 6 && s.nc2.reg.since != null, "the Ashfold starts to crawl (act 6)");
