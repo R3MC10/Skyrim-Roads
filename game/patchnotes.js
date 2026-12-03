@@ -10,6 +10,12 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
+    { id: "b479-story2", build: 479, date: "4 Dec 2026", title: "The new story: a troll trail, a changing vault and the Collector", items: [
+      "Act II: on the way to the troll cave, Dawnstar's hunters' lodge gives you a contract. Follow the troll trail from the hills (Area tab, Tracking) and find out who else walks it. If you haven't been to a hunters' lodge yet, it opens for you here.",
+      "Act IV: after Rorikstead's bailiffs, the people of the village are held in a cave that changes every time you go in. The vault and its keeper are always at the bottom. Free them and they walk home.",
+      "Act V: Morrowane's Collector gets its own scene before the fight, and there's a short moment on the sail home. The ship north now lands right where you need to be, and the long walks say where a carriage helps.",
+      "Your companions have something to say at each of these moments.",
+    ] },
     { id: "b477-fightread", build: 477, date: "4 Dec 2026", title: "Fights and the map easier to read on phones", items: [
       "On phones the fight screen's small print is bigger: move names under the buttons, life numbers, names on the party cards, what the foe does next, the turn order, the round and the fight log.",
       "Move names can take two lines now, and long Polish words break neatly instead of being cut off.",

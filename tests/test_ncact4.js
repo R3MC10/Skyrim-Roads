@@ -11,6 +11,7 @@ c.NC2_FORCE = true;   // the Deepvault only joins the world when the campaign is
 vm.createContext(c);
 for (const f of fs.readFileSync(W + "index.html", "utf8").match(/<script src="[^"]+"/g).map((m) => m.slice(13, -1)))
   if (fs.existsSync(W + f) && !/^(store|ui)\.js$/.test(f)) { try { vm.runInContext(fs.readFileSync(W + f, "utf8").replace(/^const (\w+) =/gm, "var $1 ="), c, { filename: f }); } catch (e) { if (/^nc_/.test(f)) throw e; } }
+vm.runInContext(fs.readFileSync(path.join(__dirname, "nc_story2_walk.js"), "utf8"), c);
 vm.runInContext(`
 NC2_FORCE = undefined; CAMPAIGN2.set(true);
 let n = 0; const OK = (x, m) => { if (!x) throw new Error("FAIL " + m); n++; };
@@ -41,6 +42,7 @@ function doStage(s, id) {
   const v = s.quests[id], st = QUESTS.L[id].stages[v.stage], o = st.obj, d = NCQ.DEFS[id].stages[v.stage].obj;
   const where = o.talk || o.go; if (where) at(s, where);
   night(!!NCQ.DEFS[id].stages[v.stage].night);
+  if (NCQ.DEFS[id].stages[v.stage].title.en === "Held Until Payment") { ncHeldStage(s); night(false); return; }
   if (o.dlg) { OK(NCSTORY.talkHere(s) && NCSTORY.talkHere(s).dlg === o.dlg, id + "#" + v.stage + " talk is offered here"); OK(talkThrough(s, o.dlg, d.done), id + "#" + v.stage + " talk reaches " + d.done); }
   else if (o.fight) { strong(s, (QUESTS.REC[id] || [])[v.stage] || 5); let won = false; for (let k = 0; k < 25 && !won; k++) { const r = QUESTS.talk(s, id, G.now() + k * 3 * 3600e3); won = !!(r.fight && r.fight.won); strong(s, (QUESTS.REC[id] || [])[v.stage] || 5); if (!won && k === 24) console.log("talk:", id, v.stage, r.text, G.maxHealth(s), G.curHealth(s, G.now()), s.level, JSON.stringify(G.equipment(s)).slice(0,300), r.fight && r.fight.e && [r.fight.e.health, r.fight.e.damage, r.fight.e.level]); } OK(won, id + "#" + v.stage + " fight can be won"); }
   QUESTS.check(s);
@@ -82,7 +84,10 @@ for (const id of A4) {
     for (const it of (st.reward || {}).items || []) OK(D.ITEMS[it], id + "#" + i + " reward item " + it);
   });
 }
-OK(NCQ.DEFS.nc_act4.stages.length === 16, "Act IV has 16 stages");
+OK(NCQ.DEFS.nc_act4.stages.length === 17, "Act IV has 17 stages");
+OK(NCQ.DEFS.nc_act4.stages[8].title.en === "Held Until Payment" && NCQ.DEFS.nc_act4.stages[8].obj.at === "Orotheim" && WORLD.places.Orotheim, "Act IV #8: Orotheim has a map target");
+OK(NCQ.DEFS.nc_act4.stages[8].title.pl && NCQ.DEFS.nc_act4.stages[8].text.pl && NCQ.DEFS.nc_act4.stages[8].text.en, "Act IV #8 EN+PL");
+OK(!DYNDUN.STORY.has("Orotheim") && WORLD.placeThemes.Orotheim && DYNDUN.FITS[WORLD.placeThemes.Orotheim[0]], "Orotheim is a changing-dungeon place");
 for (const [tid, tk] of Object.entries(DIALOGUE2.TALKS)) {
   if (!/^nc(4_|_sq(si|or|lt)_)/.test(tid)) continue;
   for (const [nid, nd] of Object.entries(tk.nodes)) {
@@ -93,7 +98,7 @@ for (const [tid, tk] of Object.entries(DIALOGUE2.TALKS)) {
 for (const sc of ["nc4_open", "nc4_priest", "nc4_valley", "nc4_rorik", "nc4_gold", "nc4_trial", "nc4_valdemar", "nc4_end"]) OK(SCENEHOOK.get(sc) && SCENEHOOK.get(sc).shots.length, "scene " + sc);
 OK(SCENEHOOK.get("nc4_valley").shots.some((x) => x.kind === "map"), "Vaalheim map cinematic");
 OK(D.ITEMS.tk_nc_heart_of_want && D.ITEMS.tk_nc_heart_of_want.slot === "trinket", "Kaelhurn's artifact is a trinket");
-const asy = NCQ.DEFS.nc_act4.line.stages[10].obj.fight;
+const asy = NCQ.DEFS.nc_act4.line.stages[11].obj.fight;
 OK(asy.boss && asy.bossProf === "ncb_assayer" && BOSSFIGHT.PROF.ncb_assayer && BOSSFIGHT.PROF.ncb_assayer.th.length === 2, "the Assayer is a 3-phase boss");
 
 // 1. switch off: nothing
@@ -139,14 +144,15 @@ OK(asy.boss && asy.bossProf === "ncb_assayer" && BOSSFIGHT.PROF.ncb_assayer && B
   QUESTS.check(s); const h0 = NCREM.score(s).hearths;
   if (h0 < 3) { OK(s.quests.nc_act4.stage === 5, "The Old Rites waits for three hearths"); OK(remember(s, 0, { hearthsOnly: true, hearths: 3 }), "relight three hearths"); QUESTS.check(s); }
   OK(s.quests.nc_act4.stage === 6 && s.nc2f.nc4_rites, "the old rites done");
-  while (s.quests.nc_act4.stage < 11) { const b = s.quests.nc_act4.stage; doStage(s, "nc_act4"); OK(s.quests.nc_act4.stage > b, "nc_act4 moves on from " + b); }
+  while (s.quests.nc_act4.stage < 12) { const b = s.quests.nc_act4.stage; doStage(s, "nc_act4"); OK(s.quests.nc_act4.stage > b, "nc_act4 moves on from " + b); }
   OK(s.nc2f.nc4_guarantor && s.nc2f.nc4_truce && s.nc2f.nc4_gold && s.nc2f.nc4_assayer_won, "Rorikstead, the truce, the gold, the Assayer");
   // stage 11 waits for twelve things in three holds
-  QUESTS.check(s); if (NCREM.score(s).total < 12) OK(s.quests.nc_act4.stage === 11, "The North Remembers waits");
+  QUESTS.check(s); if (NCREM.score(s).total < 12) OK(s.quests.nc_act4.stage === 12, "The North Remembers waits");
   OK(remember(s, 12, { holds: 3 }), "remember twelve things in three holds"); QUESTS.check(s);
-  OK(s.quests.nc_act4.stage === 12 && s.nc2f.nc4_kindle, "twelve remembered move the act on");
+  OK(s.quests.nc_act4.stage === 13 && s.nc2f.nc4_kindle, "twelve remembered move the act on");
   OK(NCEMBER.known(s, "kindle") || NCEMBER.list(s).includes("kindle"), "Kindle wakes");
   while (!s.quests.nc_act4.done) { const b = s.quests.nc_act4.stage; doStage(s, "nc_act4"); OK(s.quests.nc_act4.done || s.quests.nc_act4.stage > b, "nc_act4 moves on from " + b); }
+  OK(s.nc2f.nc4_rorik_back && (s.inv || []).some((r) => r.item === "nc_rorik_drawer_label"), "Rorikstead freed from Orotheim");
   OK(s.nc2f.nc_act4_done && s.nc2f.nc4_valdemar && s.nc2f.nc4_trial && s.nc2f.nc4_torvar_stood, "Act IV finished");
   OK(s.nc2.reg.act === 5, "region act set to 5");
   OK(s.nc2.scn.includes("nc4_end"), "act-end scene queued");

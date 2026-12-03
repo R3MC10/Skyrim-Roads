@@ -16,7 +16,7 @@
    Built on nc_story.js (NCQ), dialogue2.js, scenes.js, nc_bossphases.js, nc_regions.js (Vaalheim), nc_remember.js (the
    Remembering score gates stages 1, 5 and 11) and nc_ember.js (Speak the Name at 5, Kindle at 12: its defaults).
    Flags other content reads: nc4_open, nc4_five, nc4_priest_seen, nc4_shepherd, vaalheim opened (S.nc2.reg.open.vaalheim),
-   nc4_sigrun, nc4_rites, nc4_guarantor, nc4_truce (the story's truce; the Moot's own quest keeps nc_long_truce),
+   nc4_sigrun, nc4_rites, nc4_guarantor, nc4_held_won / nc4_rorik_back (Orotheim, the changing vault: story round 2), nc4_truce (the story's truce; the Moot's own quest keeps nc_long_truce),
    nc4_gold, nc4_assayer_won, nc4_kindle, nc4_trial, nc4_eirik_vote, nc4_torvar_stood, nc4_valdemar, nc_act4_done. */
 (() => {
   const t = NCQ.t;
@@ -46,6 +46,8 @@
       text: t("A thin man made of cooling gold, scales in one hand, a jeweller's loupe in his eye. He looks at you the way a buyer looks at a horse.", "Chudy mężczyzna ze stygnącego złota, z wagą w jednej ręce i lupą jubilera w oku. Patrzy na ciebie tak, jak kupiec patrzy na konia.") }),
     inquisitors: F(t("Vigil Inquisitors", "Inkwizytorzy Czuwania"), 200, 16.5, ["humanoid", "mage"], {
       text: t("Grey hoods with lamps. They don't want to kill you. They want you to forget. They have the tools for it.", "Szare kaptury z lampami. Nie chcą cię zabić. Chcą, żebyś {g:zapomniał|zapomniała}. Mają do tego narzędzia.") }),
+    escrow: F(t("The Escrow-Keeper", "Strażnik Zastawu"), 240, 17, ["demon", "humanoid", "elite"], { hollow: "tallyman", boss: true, epithet: "Keeper of What Is Held",
+      text: t("A clerk as tall as the vault, made of drawer-fronts. Each drawer is labelled with a name from Rorikstead. \"Collateral is not released,\" it says, \"until the account is closed.\"", "Urzędnik wysoki jak skarbiec, zbudowany z frontów szuflad. Na każdej szufladzie imię kogoś z Rorikstead. „Zastawu się nie wydaje” — mówi — „dopóki rachunek nie jest zamknięty.”") }),
     tallymen: F(t("Morrowane's Tallymen", "Rachmistrze Morrowane"), 200, 15, ["demon", "humanoid", "elite"], { hollow: "tallyman",
       text: t("They come through the wall of the fort as if it were a page being turned. Each one holds a pen. Each pen is pointed at you.", "Przechodzą przez mur fortu, jakby był przewracaną kartką. Każdy trzyma pióro. Każde pióro wskazuje na ciebie.") }),
   };
@@ -57,6 +59,7 @@
       enchant: { effect: "fire", magnitude: 12, max_magnitude: 26, base_cost: 12, capacity: 1600 } },
     nc_assayer_loupe: { name: "The Assayer's Loupe", slot: "misc", weight: 0.2, value: 1800, unique: true, desc: "A jeweller's glass of smoky gold. Through it every coin shows the face of whoever paid for it. Through it, you have no price at all." },
     nc_guarantor_receipt: { name: "A Receipt for Rorikstead", slot: "misc", weight: 0, value: 0, noTrade: true, quest: true, desc: "Debt-silver paper. 'One village, held until payment. Guarantor:' and then your name, in a hand you know. The ink is still wet." },
+    nc_rorik_drawer_label: { name: "Drawer Label: Account One", slot: "misc", weight: 0, value: 0, noTrade: true, quest: true, desc: "Brass, from the oldest drawer under Orotheim. 'Account One. Collateral: one name. Held since the first winter.' The drawer was empty, and the name on the label has been scraped off." },
     nc_valdemar_ring: { name: "The First Vigil Ring", slot: "misc", weight: 0.1, value: 0, noTrade: true, quest: true, desc: "Iron, worn thin as wire. Twelve hundred years on one finger. Inside, one word: 'Later.'" },
   });
   if (typeof TRINKETS !== "undefined") {
@@ -69,6 +72,7 @@
   }
   if (typeof I18N !== "undefined" && I18N.add) I18N.add(null, {
     "Sigrún's Ember-Brand": "Żarzący miecz Sigrún", "A short sword forged in Vaalheim from a hearth-iron that has never once gone cold. Sigrún says it was made for 'whoever came back'. The grip fits you.": "Krótki miecz wykuty w Vaalheimie z żelaza paleniskowego, które nigdy nie wystygło. Sigrún mówi, że zrobiono go „dla tego, kto wróci”. Rękojeść pasuje do twojej dłoni.",
+    "Drawer Label: Account One": "Etykieta szuflady: Rachunek Pierwszy", "Brass, from the oldest drawer under Orotheim. 'Account One. Collateral: one name. Held since the first winter.' The drawer was empty, and the name on the label has been scraped off.": "Mosiądz, z najstarszej szuflady pod Orotheimem. „Rachunek Pierwszy. Zastaw: jedno imię. Przetrzymywane od pierwszej zimy.” Szuflada była pusta, a imię na etykiecie ktoś zeskrobał.",
     "The Assayer's Loupe": "Lupa Probierza", "A jeweller's glass of smoky gold. Through it every coin shows the face of whoever paid for it. Through it, you have no price at all.": "Jubilerskie szkiełko z dymnego złota. Przez nie na każdej monecie widać twarz tego, kto nią zapłacił. Przez nie ty nie masz żadnej ceny.",
     "A Receipt for Rorikstead": "Pokwitowanie za Rorikstead", "Debt-silver paper. 'One village, held until payment. Guarantor:' and then your name, in a hand you know. The ink is still wet.": "Papier ze srebra długu. „Jedna wieś, zatrzymana do spłaty. Poręczyciel:” a potem twoje imię, pismem, które znasz. Atrament jeszcze nie wysechł.",
     "The First Vigil Ring": "Pierwszy pierścień Czuwania", "Iron, worn thin as wire. Twelve hundred years on one finger. Inside, one word: 'Later.'": "Żelazo starte cienko jak drut. Tysiąc dwieście lat na jednym palcu. W środku jedno słowo: „Później”.",
@@ -174,6 +178,7 @@
   // 8 · the Long Truce at the foot of the mountain
   R("nc4_truce", { who: who(t("Jarl's Steward and Accord Speaker", "Zarządca jarla i rzeczniczka Przymierza"), t("the foot of High Hrothgar", "podnóże Wysokiego Hrothgaru")), party: true, tags: ["story", "war"], start: "a", nodes: {
     a: { say: t("Grey iron on one side of the frozen field, green and gold on the other. They've been shouting for an hour. When you walk in, they stop. \"You were in Rorikstead,\" says the League's steward. \"Tell them what you saw.\"", "Szare żelazo po jednej stronie zamarzniętego pola, zieleń i złoto po drugiej. Krzyczą od godziny. Kiedy wchodzisz, milkną. „Byłeś w Rorikstead” — mówi zarządca Ligi. — „Powiedz im, co widziałeś.”"), opts: [
+      { text: t("[Rorikstead] I brought its people back out of a ledger. Next time the drawer could have your name on it.", "[Rorikstead] {g:Wyciągnąłem|Wyciągnęłam} jej ludzi z księgi. Następnym razem na szufladzie może być wasze imię."), if: { flag: "nc4_rorik_back" }, go: "heads" },
       { text: t("Supper on the tables. Nobody to eat it.", "Kolacja na stołach. I nikogo, kto by ją zjadł."), go: "seen" },
       { text: t("[Speech] It doesn't care what banner you fly. It counts heads.", "[Retoryka] Jemu wszystko jedno, pod jaką chorągwią stoicie. On liczy głowy."), check: { skill: "Speech", dc: 50 }, ok: "heads", fail: "seen" } ] },
     heads: { say: t("Silence. Then an old Accord woman laughs, once, ugly. \"Then we'd better have fewer heads to count,\" she says, and walks across the field, and holds out her hand to the steward. He takes it.", "Cisza. Potem stara kobieta z Przymierza śmieje się raz, brzydko. „To lepiej, żeby miał mniej głów do liczenia” — mówi, przechodzi przez pole i wyciąga rękę do zarządcy. On ją ujmuje."), opts: [
@@ -249,7 +254,7 @@
   NCQ.add("nc_act4", {
     main: true, story: "claw",
     name: t("The Remembering", "Pamiętanie"), giver: ODALYS,
-    rec: [26, 26, 27, 27, 27, 28, 28, 29, 29, 30, 31, 31, 32, 32, 33, 33],
+    rec: [26, 26, 27, 27, 27, 28, 28, 29, 29, 29, 30, 31, 31, 32, 32, 33, 33],
     stages: [
       { title: t("The White Map", "Biała mapa"), scene: "nc4_open",
         text: t("Odalys Varn has been mapping the white patches from her tower in Whiterun. She says there's a race on, and you're in it. Go up and hear her out.", "Odalys Varn mapuje białe plamy ze swojej wieży w Białej Grani. Mówi, że trwa wyścig, a ty w nim biegniesz. Wejdź na górę i jej wysłuchaj."),
@@ -281,7 +286,12 @@
         text: t("Someone stayed behind in Rorikstead to count the chairs. Wait for them at dark.", "Ktoś został w Rorikstead, żeby policzyć krzesła. Zaczekaj na nich po zmroku."),
         obj: { talk: "Rorikstead", label: t("Face whoever stayed behind", "Zmierz się z tymi, którzy zostali"), fight: FOES.bailiffs, allies: [TV],
           win: t("The last bailiff kneels and holds out a slip of paper, politely, the way a clerk does. 'One village, held until payment. Guarantor:' and then your name.", "Ostatni komornik klęka i uprzejmie, jak urzędnik, podaje ci karteczkę. „Jedna wieś, zatrzymana do spłaty. Poręczyciel:” a potem twoje imię.") },
-        reward: { gold: 320, items: ["nc_guarantor_receipt"], flags: ["nc4_guarantor"] } },
+        reward: { gold: 320, items: ["nc_guarantor_receipt"], flags: ["nc4_guarantor"], run: (S) => { (S.nc2f = S.nc2f || {}).nc4_held_t = Math.floor(typeof G !== "undefined" && G.now ? G.now() : Date.now() / 1000); return ""; } } },
+      { title: t("Held Until Payment", "Zatrzymane do spłaty"),
+        text: t("On the back of the receipt, an address: Orotheim, the caves north-east of Rorikstead. Morrowane files what he holds there, and the caves re-file themselves every time the door opens, so no two visits look alike. Go in, find the vault where Rorikstead is kept, and close the account.", "Na odwrocie pokwitowania adres: Orotheim, jaskinie na północny wschód od Rorikstead. Morrowane trzyma tam to, co zatrzymał, a jaskinie same się przekładają za każdym otwarciem drzwi, więc żadna wizyta nie wygląda tak samo. Wejdź, znajdź skarbiec, w którym trzymają Rorikstead, i zamknij rachunek."),
+        obj: { test: (S) => typeof NCSTORY2 !== "undefined" ? NCSTORY2.heldDone(S) : NCQ.flag(S, "nc4_held_won"), at: "Orotheim",
+          prog: (S) => (typeof NCSTORY2 !== "undefined" ? NCSTORY2.heldProg(S) : null) },
+        reward: { gold: 420, items: ["nc_rorik_drawer_label"], flags: ["nc4_rorik_back"], run: (S) => (pl() ? "Mieszkańcy Rorikstead wracają do domu, mrugając, jakby spali jedną noc. Na najstarszej szufladzie była etykieta: „Rachunek Pierwszy. Zastaw: jedno imię”." : "Rorikstead's people walk home blinking, as if they'd slept one night. The oldest drawer had a label: 'Account One. Collateral: one name.'") } },
       { title: t("The Long Truce", "Długi Rozejm"),
         text: t("The League and the Accord are meeting on the frozen field at the foot of High Hrothgar, by Ivarstead. They want someone who's been to Rorikstead to speak.", "Liga i Przymierze spotykają się na zamarzniętym polu u stóp Wysokiego Hrothgaru, pod Ivarstead. Chcą, żeby przemówił ktoś, kto był w Rorikstead."),
         obj: { talk: "Ivarstead", label: t("Speak between the banners", "Przemów między chorągwiami"), dlg: "nc4_truce", done: "nc4_truce" },

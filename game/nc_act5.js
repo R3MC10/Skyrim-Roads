@@ -129,6 +129,22 @@
         t("\"One more,\" he whispers. \"The Ashfold. I opened the first door to it, to hide her. It's my last debt. And it's coming for Whiterun.\"", "„Jeszcze jeden” — szepcze. — „Popielisko. To ja otworzyłem do niego pierwsze drzwi, żeby ją ukryć. To mój ostatni dług. I idzie na Białą Grań.”")] },
   ] });
   const ring = (cx, cy, r, n = 12) => Array.from({ length: n }, (_, i) => [+(cx + Math.cos((i / n) * Math.PI * 2) * r).toFixed(4), +(cy + Math.sin((i / n) * Math.PI * 2) * r * 0.8).toFixed(4)]);
+  // [story round 2] a breath on the long sail home (the act is mostly travel), and the Collector's own scene before its fight
+  SC({ id: "nc5_deck", title: t("The Sea Breathes Out", "Morze robi wydech"), mood: "dawn", shots: [
+    { kind: "rig", paint: "dawn", ground: 0.86, actors: [{ who: "party", x: 0.26 }, { who: "npc", name: SELA, x: 0.72, flip: true, pose: "idle" }],
+      lines: [t("Halfway home the sails fill with a wind that smells of thawed earth. Behind the ship, the Stilled Sea creaks, the way ice does in spring.", "W połowie drogi do domu żagle łapią wiatr, który pachnie odmarzniętą ziemią. Za statkiem Zastygłe Morze trzeszczy, jak lód na wiosnę."),
+        t("\"Forty times I've sailed this water,\" Sela says, \"and it never once breathed out behind me. Whatever you took from that library, it was holding a lot of air.\"", "„Czterdzieści razy pływałam po tej wodzie” — mówi Sela — „i ani razu nie zrobiła za mną wydechu. Cokolwiek zabrałeś z tej biblioteki, trzymało w sobie mnóstwo powietrza.”")] },
+    { kind: "card", title: t("Home Across the Ice", "Do domu przez lód"), text: t("The proof is in your pack. The debt doesn't know it yet.", "Dowód jest w twoim plecaku. Dług jeszcze o tym nie wie.") },
+  ] });
+  SC({ id: "nc5_collector", title: t("The Collector Stands Up", "Poborca wstaje"), mood: "fight", shots: [
+    { kind: "still", art: "realm-morrowane", paint: "hall", pan: "in", sfx: "page",
+      lines: [t("The counting table at Shor's Stone has grown. Its legs go down through the road and the rock, into the Counting House, and every coin you ever spent is stacked on it. Each one has your face.", "Stół rachunkowy przy Skale Shora urósł. Jego nogi schodzą przez drogę i skałę aż do Domu Rachunków, a na blacie leży każda moneta, jaką kiedykolwiek {g:wydałeś|wydałaś}. Na każdej jest twoja twarz."),
+        t("Across the table, something made of signed paper unfolds, and unfolds, and keeps unfolding, until it has to stoop under the sky.", "Po drugiej stronie stołu coś z podpisanego papieru rozkłada się, i rozkłada, i wciąż się rozkłada, aż musi się garbić pod niebem.")] },
+    { kind: "rig", paint: "hall", ground: 0.86, actors: [{ who: "party", x: 0.24 }, { who: "npc", name: t("Morrowane's Collector", "Poborca Morrowane"), x: 0.8, h: 0.5, flip: true, moves: [{ at: 600, dur: 1600, to: 0.66, pose: "walk" }] }],
+      lines: [t("\"A blank page,\" the Collector says, in the voice of every clerk who ever smiled at a debtor. \"Do you know what a blank page is, to me? Room.\"", "„Pusta strona” — mówi Poborca głosem każdego urzędnika, który kiedykolwiek uśmiechnął się do dłużnika. — „Wiesz, czym jest dla mnie pusta strona? Miejscem.”"),
+        t("\"Everything in the north is owed to someone. You were never born, so nobody ever owned you. I'll take you anyway. At a loss.\"", "„Wszystko na północy jest komuś winne. Ty się nie {g:urodziłeś|urodziłaś}, więc nikt cię nigdy nie miał. I tak cię wezmę. Ze stratą.”")] },
+    { kind: "card", title: t("Morrowane's Collector", "Poborca Morrowane"), text: t("Siege horror of the Thousand Debts", "Oblężnicza groza Tysiąca Długów") },
+  ] });
   SC({ id: "nc5_end", title: t("End of Act V", "Koniec aktu V"), mood: "night", shots: [
     { kind: "map", cam: [{ at: 0, x: 0.6, y: 0.57, z: 1.6 }, { at: 4200, x: 0.57, y: 0.56, z: 2.2 }], land: true,
       fx: [{ type: "border", from: ring(0.652, 0.588, 0.05), to: ring(0.6, 0.57, 0.08), color: "#3a3532", edge: "#d8d4cc", t0: 400, t1: 4000 },
@@ -282,8 +298,8 @@
         obj: { talk: "Dawnstar", label: t("Find a captain", "Znajdź kapitana"), dlg: "nc5_ship", done: "nc5_ship" },
         reward: { gold: 150, run: (S) => { reg(S, "farnorth"); NCSTORY.queueScene(S, "nc5_north"); return pl() ? "Na mapie pojawia się Daleka Północ." : "The Far-North appears on your map."; } } },
       { title: t("The Sea of Ice", "Morze Lodu"),
-        text: t("Sail north to the edge of the frozen sea. From Dawnstar or Winterhold, take ship for Rime Landing.", "Płyń na północ, na skraj zamarzniętego morza. Z Gwiazdy Zarannej albo Zimowej Twierdzy weź statek na Szronowe Nabrzeże."),
-        obj: { go: "Rime Landing" }, reward: { gold: 200, run: (S) => { NCSTORY.queueScene(S, "nc5_ice"); return ""; } } },
+        text: t("Sail north to the whalers at Rimehaven. The Ice Hawk leaves from Dawnstar's docks (Area tab) and lands right there; the Grey Gull from Winterhold lands at Rime Landing, a walk away.", "Płyń na północ, do wielorybników ze Szronowej Przystani. Lodowy Jastrząb odpływa z przystani w Gwieździe Zarannej (zakładka Okolica) i przybija prosto tam; Szara Mewa z Zimowej Twierdzy przybija do Szronowego Nabrzeża, kawałek drogi dalej."),
+        obj: { go: "Rimehaven" }, reward: { gold: 200, run: (S) => { NCSTORY.queueScene(S, "nc5_ice"); return ""; } } },
       { title: t("Rimehaven", "Rimehaven"),
         text: t("The whalers of Rimehaven live closest to the Stilled Sea. Somebody there knows the way in.", "Wielorybnicy ze Szronowej Przystani mieszkają najbliżej Zastygłego Morza. Ktoś tam zna drogę."),
         obj: { talk: "Rimehaven", label: t("Go into the long hall", "Wejdź do długiej sali"), dlg: "nc5_rimehaven", done: "nc5_town" },
@@ -301,17 +317,17 @@
         obj: { talk: "The Ice Library", label: t("Face the Stillkeeper", "Stań przed Strażnikiem Bezruchu"), fight: FOES.keeper, allies: [TV, SL],
           win: t("The Stillkeeper cracks from top to bottom like a frozen lake in spring. Its drawer slides open by itself. Inside, the moment of the signing, and next to it, a bead of frozen air: the breath Ithrael was holding.", "Strażnik Bezruchu pęka od góry do dołu jak zamarznięte jezioro na wiosnę. Jego szuflada sama się wysuwa. W środku chwila podpisu, a obok kropla zamrożonego powietrza: oddech, który wstrzymywał Ithrael.") },
         reward: { gold: 700, items: ["nc_frozen_signature", "tk_nc_held_breath"], flags: ["nc5_signature"] } },
-      { title: t("Home Across the Ice", "Do domu przez lód"),
-        text: t("You have the proof. Sail home to Dawnstar. Sela says the sea feels different behind you, as if it's breathing.", "Masz dowód. Płyń do domu, do Gwiazdy Zarannej. Sela mówi, że morze za wami jest jakieś inne, jakby oddychało."),
+      { title: t("Home Across the Ice", "Do domu przez lód"), scene: "nc5_deck",
+        text: t("You have the proof. Sail home to Dawnstar: the Ice Hawk waits at Rimehaven's pier. Sela says the sea feels different behind you, as if it's breathing.", "Masz dowód. Płyń do domu, do Gwiazdy Zarannej: Lodowy Jastrząb czeka przy molo w Szronowej Przystani. Sela mówi, że morze za wami jest jakieś inne, jakby oddychało."),
         obj: { go: "Dawnstar" }, reward: { gold: 160, flags: ["nc5_home"] } },
       { title: t("The Truce Cracks", "Rozejm pęka"), scene: "nc5_massacre",
-        text: t("A League patrol has been slaughtered outside Windhelm, with Accord colours left on the bodies. The Long Truce is breaking. Talk to Captain Ironclasp before the League marches.", "Patrol Ligi wyrżnięto pod Wichrowym Tronem, a na ciałach zostawiono barwy Przymierza. Długi Rozejm się łamie. Porozmawiaj z kapitanem Żelaznoklamrą, zanim Liga wyruszy."),
+        text: t("A League patrol has been slaughtered outside Windhelm, with Accord colours left on the bodies. The Long Truce is breaking. Talk to Captain Ironclasp in Windhelm before the League marches. It's a long road east from Dawnstar: ride if you have a horse.", "Patrol Ligi wyrżnięto pod Wichrowym Tronem, a na ciałach zostawiono barwy Przymierza. Długi Rozejm się łamie. Porozmawiaj z kapitanem Żelaznoklamrą w Wichrowym Tronie, zanim Liga wyruszy. Z Gwiazdy Zarannej to daleka droga na wschód: jeśli masz konia, jedź konno."),
         obj: { talk: "Windhelm", label: t("Talk to Captain Ironclasp", "Porozmawiaj z kapitanem Żelaznoklamrą"), dlg: "nc5_crack", done: "nc5_truce_held" },
         reward: { gold: 260, run: (S) => (pl() ? "Ironclasp daje ci trzy dni. Kto naprawdę nosił twarz marszałka, możesz ustalić w zadaniu „Dwie chorągwie, jedna twarz”." : "Ironclasp gives you three days. Who really wore the marshal's face can be found out in \"Two Banners, One Face\".") } },
       { title: t("Back to the Counting Table", "Z powrotem przy stole rachunkowym"),
-        text: t("Take the proof to where the debt was written. The counting table has appeared again on the road at Shor's Stone.", "Zanieś dowód tam, gdzie spisano dług. Stół rachunkowy znów pojawił się na drodze przy Skale Shora."),
+        text: t("Take the proof to where the debt was written. The counting table has appeared again on the road at Shor's Stone. Quickest way: a carriage from Windhelm's stables to Riften, then a short walk north.", "Zanieś dowód tam, gdzie spisano dług. Stół rachunkowy znów pojawił się na drodze przy Skale Shora. Najszybciej: powozem ze stajni w Wichrowym Tronie do Pękniny, a stamtąd kawałek pieszo na północ."),
         obj: { talk: "Shor's Stone", label: t("Sit at the counting table", "Usiądź przy stole rachunkowym"), dlg: "nc5_counting", done: "nc5_valdemar_found" }, reward: { gold: 200 } },
-      { title: t("The Breaking of the Debt", "Zerwanie długu"),
+      { title: t("The Breaking of the Debt", "Zerwanie długu"), scene: "nc5_collector",
         text: t("Morrowane's Collector has stood up to collect you in person. Break the debt.", "Poborca Morrowane wstał, żeby ściągnąć cię osobiście. Zerwij dług."),
         obj: { talk: "Shor's Stone", label: t("Face the Collector", "Stań przed Poborcą"), fight: FOES.collector, allies: [TV],
           win: t("The Collector unfolds, page by page, until it's just paper drifting through the Counting House like snow. Every page is a debt. Every one of them is blank now. On the floor where it stood, a single coin with your face on it.", "Poborca rozkłada się, strona po stronie, aż zostaje tylko papier, który sypie się przez Dom Rachunków jak śnieg. Każda strona to dług. Każda jest teraz pusta. Na podłodze, gdzie stał, jedna moneta z twoją twarzą.") },
@@ -321,7 +337,7 @@
         obj: { talk: "Shor's Stone", label: t("Hear Valdemar out", "Wysłuchaj Valdemara"), dlg: "nc5_valdemar", done: "nc5_valdemar_end" },
         reward: { gold: 250, items: ["tk_nc_small_mercies"] } },
       { title: t("The Ash Moves", "Popiół rusza"),
-        text: t("Valdemar's last words named the Ashfold. Go to Whiterun and look south-east from the walls.", "Ostatnie słowa Valdemara nazwały Popielisko. Idź do Białej Grani i spójrz z murów na południowy wschód."),
+        text: t("Valdemar's last words named the Ashfold. Go to Whiterun and look south-east from the walls. A carriage from Riften's stables gets you there fastest.", "Ostatnie słowa Valdemara nazwały Popielisko. Idź do Białej Grani i spójrz z murów na południowy wschód. Najszybciej dojedziesz powozem ze stajni w Pękninie."),
         obj: { go: "Whiterun" },
         reward: { gold: 1000, flags: ["nc_act5_done"], run: (S) => { act(S, 5); act(S, 6); NCSTORY.queueScene(S, "nc5_end"); return NCQ.DEFS.nc_act6 ? NCQ.start(S, "nc_act6") : ""; } } },   // Act VI (when written) starts here
     ],

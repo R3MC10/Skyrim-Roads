@@ -7,7 +7,7 @@
    Built on nc_story.js (NCQ), talks through dialogue2.js, scenes through scenes.js, bosses through nc_bossphases.js.
    Flags other content reads: nc2_matron_deal (Prison Sisters opens), nc2_morthal_* (how Morthal swung), nc2_kaskar_spared
    (Kaskar can join), nc2_jars (Memory Jars opens), nc2_ottar_met (Ottar can join after the act), nc2_nilsa_free (Nilsa can
-   join), nc2_page_blank, nc2_mawl_won, nc2_vigil_named, nc2_torvar_ring, nc_act2_done. */
+   join), nc2_lodge / nc2_trail_won / nc2_trail_collar (the hunters' lodge contract on the troll trail, story round 2), nc2_page_blank, nc2_mawl_won, nc2_vigil_named, nc2_torvar_ring, nc_act2_done. */
 (() => {
   const t = NCQ.t;
   const F = NCQ.foe;
@@ -38,6 +38,7 @@
     nc_mawl_ladle: { name: "Mother Mawl's Ladle", slot: "weapon", hands: 1, skill: "One-Handed", damage: 15, weight: 12, value: 1800, unique: true,
       desc: "Iron, the size of a mace. Everything it hits feels a little hungrier afterwards.", enchant: { effect: "absorb", magnitude: 9, max_magnitude: 22, base_cost: 12, capacity: 1500 } },
     nc_vigil_ring: { name: "Grey Vigil Ring", slot: "misc", weight: 0, value: 50, quest: true, desc: "Iron, plain, warm. The inside is engraved with one word: WATCH." },
+    nc_vigil_collar: { name: "Iron Collar from the Troll Trail", slot: "misc", weight: 0.5, value: 0, noTrade: true, quest: true, desc: "Off a grey wolf that was following Hob's Fall's trolls. Plain iron, warm, one word stamped inside: WATCH." },
     nc_blank_page: { name: "Your Own Page", slot: "misc", weight: 0, value: 0, noTrade: true, quest: true, desc: "Torn from a ledger in the Counting House. Your name at the top. Nothing underneath." },
   });
   if (typeof TRINKETS !== "undefined") {
@@ -51,6 +52,8 @@
   if (typeof I18N !== "undefined" && I18N.add) I18N.add(null, {
     "Mother Mawl's Ladle": "Chochla Matki Mawl", "Iron, the size of a mace. Everything it hits feels a little hungrier afterwards.": "Żelazo wielkości buzdyganu. Wszystko, w co trafi, robi się potem trochę głodniejsze.",
     "Grey Vigil Ring": "Szary pierścień Czuwania", "Iron, plain, warm. The inside is engraved with one word: WATCH.": "Żelazo, zwykłe, ciepłe. Od środka wygrawerowano jedno słowo: PILNUJ.",
+    "Iron Collar from the Troll Trail": "Żelazna obroża z trollego tropu", "Off a grey wolf that was following Hob's Fall's trolls. Plain iron, warm, one word stamped inside: WATCH.": "Z szarego wilka, który szedł za trollami z Jaskini Hoba. Zwykłe żelazo, ciepłe, w środku wybite jedno słowo: PILNUJ.",
+    "Grey wolf pack": "Wataha szarych wilków",
     "Your Own Page": "Twoja własna strona", "Torn from a ledger in the Counting House. Your name at the top. Nothing underneath.": "Wyrwana z księgi w Domu Rachunków. Twoje imię na górze. Pod spodem nic.",
     "Artifact: Gnawing Ring": "Artefakt: Gryzący Pierścień", "Mother Mawl wore it on her smallest finger. Each bite on the same foe goes a little deeper.": "Matka Mawl nosiła go na najmniejszym palcu. Każde ugryzienie tego samego wroga sięga trochę głębiej.",
     "the ring gnaws deeper": "pierścień gryzie głębiej",
@@ -152,6 +155,27 @@
     son: { say: t("He's seven. He sings off-key on purpose so I'll laugh. He doesn't sing at all now.", "Ma siedem lat. Fałszuje celowo, żebym się śmiała. Teraz w ogóle nie śpiewa."), do: [{ flag: "nc2_sigvor_son" }], opts: [{ text: t("I'll bring his songs back.", "Przyniosę mu z powrotem jego piosenki."), go: "go" }] },
     go: { say: t("Be careful. People who go up there come back fine. That's what frightens me.", "Uważaj. Ludzie, którzy tam idą, wracają cali. To mnie właśnie przeraża."), opts: [end("I'll be careful.", "Będę uważać.", { do: [{ flag: "nc2_pale" }] })] },
   } });
+  // 7 · [story2] the hunters' lodge in Dawnstar: a contract on the troll trail (huntmod.js tracking, nc_story2.js)
+  const ASLAUG = t("Aslaug Longstride", "Aslaug Długi Krok");
+  R("nc2_lodge", { who: who(ASLAUG, t("master of the hunters' lodge, Dawnstar", "mistrzyni chaty myśliwych, Gwiazda Zaranna")), party: true, tags: ["story", "beast", "nature"], start: "a",
+    interject: {
+      nc_brenna: t("Trolls walking in a line, carrying things? In eight years of closing gates I've never seen that. I want to see it.", "Trolle idące gęsiego i niosące rzeczy? Przez osiem lat zamykania wyrw czegoś takiego nie widziałam. Chcę to zobaczyć."),
+      nc_odalys: t("Someone sweeping tracks behind trolls is someone who knows exactly where the trolls are going. Find the broom, find the hand.", "Ktoś, kto zamiata ślady za trollami, wie dokładnie, dokąd trolle idą. Znajdź miotłę, a znajdziesz rękę."),
+      nc_saska: t("Hunting trolls for a lodge. My mother would be so proud. She'd also say: aim for the knees.", "Polowanie na trolle dla chaty myśliwych. Matka byłaby dumna. Powiedziałaby też: celuj w kolana."),
+      nc_torb: t("Tracks swept behind them, aye? That's not an animal's work. Animals don't tidy up.", "Ślady zamiecione za nimi, co? To nie robota zwierzęcia. Zwierzęta po sobie nie sprzątają."),
+      nc_kaskar: t("Kaskar know these feet. Big feet. Careful feet. Not Kaskar's feet, Kaskar's feet small.", "Kaskar znać te stopy. Duże stopy. Ostrożne stopy. Nie stopy Kaskara, stopy Kaskara małe."),
+    },
+    nodes: {
+    a: { say: t("You're asking about Hob's Fall. Sit. Every hunter in this lodge has lost that troll trail this month. Not lost it: had it taken. Somebody sweeps the snow behind those trolls, neat as a maid sweeps a floor.", "Pytasz o Jaskinię Hoba. Siadaj. W tym miesiącu każdy myśliwy z tej chaty zgubił trop tych trolli. Nie zgubił: ktoś mu go zabrał. Ktoś zamiata śnieg za tymi trollami, starannie, jak służąca podłogę."), opts: [
+      { text: t("Who sweeps a troll's tracks?", "Kto zamiata ślady trolla?"), go: "who" },
+      { text: t("[Sneak] Show me one of the swept prints.", "[Skradanie] Pokaż mi któryś z zamiecionych śladów."), check: { skill: "Sneak", dc: 30 }, ok: "boot", fail: "who" } ] },
+    boot: { say: t("She takes you to the edge of town. Under the swept snow you find what the broom missed: a boot heel. Narrow, iron-shod. Not a hunter's, and not a troll's.", "Prowadzi cię na skraj miasta. Pod zamiecionym śniegiem znajdujesz to, co ominęła miotła: obcas buta. Wąski, podkuty żelazem. Nie myśliwego i nie trolla."), do: [{ flag: "nc2_bootprint" }], opts: [{ text: t("Then someone's following the trolls.", "Czyli ktoś idzie za trollami."), go: "who" }] },
+    who: { say: t("That's what the contract's for. Follow the jar-carriers from the hills to wherever they're going and come back to tell me who else is on that trail. The lodge pays, and I come with you when you go in after them.", "Po to jest to zlecenie. Idź za nosicielami dzbanów od wzgórz, dokądkolwiek idą, i wróć mi powiedzieć, kto jeszcze jest na tym tropie. Chata płaci, a kiedy pójdziesz za nimi do środka, idę z tobą."), opts: [
+      end("I'll take the contract.", "Biorę to zlecenie.", { do: [{ flag: "nc2_lodge" }] }),
+      { text: t("[Speech] The lodge can pay more for trolls than that.", "[Retoryka] Za trolle chata może zapłacić więcej."), check: { skill: "Speech", dc: 35, kind: "persuade" }, ok: "more", fail: "less" } ] },
+    more: { say: t("Ha. Fine. Another hundred, and you skin anything that bites you on the way. The pelts are yours.", "Ha. Niech będzie. Jeszcze sto, a wszystko, co cię po drodze ugryzie, oskórujesz. Skóry są twoje."), do: [{ gold: 100 }], opts: [end("Deal.", "Umowa stoi.", { do: [{ flag: "nc2_lodge" }] })] },
+    less: { say: t("The lodge pays what it pays. Trolls don't pay at all. Take it or leave it to someone who will.", "Chata płaci, ile płaci. Trolle nie płacą wcale. Bierz albo zostaw komuś, kto weźmie."), opts: [end("I'll take it.", "Biorę.", { do: [{ flag: "nc2_lodge" }] })] },
+  } });
   // 8 · Kaskar and the jars: the first word of the Quiet
   R("nc2_kaskar", { who: who(t("A troll in a cooking pot", "Troll w garnku"), t("Hob's Fall Cave", "Jaskinia Hoba")), party: true, tags: ["story", "kind", "beast"], start: "a", nodes: {
     a: { say: t("Not eat. Keep.", "Nie jeść. Trzymać."), opts: [
@@ -194,7 +218,9 @@
       { text: t("Why would anyone do that?", "Po co ktokolwiek miałby to robić?"), go: "why" } ] },
     why: { say: t("To feed the Princes a village now and then. Keep them busy. Keep them away from \"the buried one\". He wouldn't say what that is.", "Żeby co jakiś czas rzucić Książętom wioskę. Zająć ich. Trzymać z dala od „zakopanego”. Nie chciał powiedzieć, co to jest."), opts: [
       { text: t("[Speech] Brenna. Greenspring Hollow was one of theirs.", "[Retoryka] Brenno. Jar Zielone Źródło to była ich robota."), check: { skill: "Speech", dc: 30 }, ok: "green", fail: "door" },
+      { text: t("[The collar] The wolves on the troll trail wore this. Same word.", "[Obroża] Wilki z trollego tropu nosiły to. To samo słowo."), if: { flag: "nc2_trail_collar" }, go: "collar" },
       { text: t("Someone's at the door.", "Ktoś jest pod drzwiami."), go: "door" } ] },
+    collar: { say: t("Brenna turns the collar over. \"WATCH. They weren't hunting the trolls. They were hunting the jars. Whatever the Vigil buries, it starts with what people remember.\"", "Brenna obraca obrożę w dłoniach. „PILNUJ. Nie polowali na trolle. Polowali na dzbany. Cokolwiek Czuwanie zakopuje, zaczyna od tego, co ludzie pamiętają.”"), do: [{ flag: "nc2_jars_hunted" }], opts: [{ text: t("Someone's at the door.", "Ktoś jest pod drzwiami."), go: "door" }] },
     green: { say: t("Brenna goes very still. \"Eight years I've blamed myself for holding that door. Somebody opened it for me.\"", "Brenna nieruchomieje. „Osiem lat obwiniam się, że trzymałam te drzwi. Ktoś mi je otworzył.”"), do: [{ loyal: ["nc_brenna", 10] }, { flag: "nc2_brenna_green" }], opts: [{ text: t("Someone's at the door.", "Ktoś jest pod drzwiami."), go: "door" }] },
     door: { say: t("Torvar, from the Helgen cells, stamping snow off his boots. On his hand, an iron ring. \"I was told to watch you,\" he says. \"I was never told why.\"", "Torvar, którego znasz z cel w Helgen, otrzepuje śnieg z butów. Na dłoni żelazny pierścień. „Kazano mi cię pilnować” — mówi. — „Nigdy mi nie powiedziano, czemu.”"), opts: [
       end("Then we'll find out together.", "To dowiemy się razem.", { do: [{ flag: "nc2_vigil_named" }, { flag: "nc2_torvar_ring" }, { item: "nc_vigil_ring" }] }),
@@ -202,11 +228,11 @@
   } });
 
   // ---------------------------------------------------------------- the act
-  const BR = [BRENNA, 9], OD = [ODALYS, 8];
+  const BR = [BRENNA, 9], OD = [ODALYS, 8], AS = [ASLAUG, 6];
   NCQ.add("nc_act2", {
     main: true, story: "claw",
     name: t("The Hungry Holds", "Głodne władztwa"), giver: t("The map in the mask", "Mapa z maski"),
-    rec: [12, 12, 13, 13, 14, 14, 15, 15, 15, 16, 16, 17, 17, 18, 19],
+    rec: [12, 12, 13, 13, 14, 14, 15, 15, 15, 15, 15, 16, 16, 17, 17, 18, 19],
     stages: [
       { title: t("A Hand You Know", "Pismo, które znasz"), scene: "nc2_open",
         text: t("Odalys has been comparing the mask's map with old gate reports. She's found the same hand. Talk to her in Whiterun.", "Odalys porównuje mapę z maski ze starymi raportami o wyrwach. Znalazła to samo pismo. Porozmawiaj z nią w Białej Grani."),
@@ -239,9 +265,18 @@
       { title: t("The Pale's Hunger", "Głód Szronnych Wzgórz"),
         text: t("In Dawnstar, a woman from the Pale says her whole village has forgotten her. Find her by the docks.", "W Gwieździe Zarannej kobieta ze Szronnych Wzgórz mówi, że cała wioska o niej zapomniała. Znajdź ją przy przystani."),
         obj: { talk: "Dawnstar", label: t("Find the forgotten woman", "Znajdź zapomnianą kobietę"), dlg: "nc2_pale", done: "nc2_pale" }, reward: { gold: 80 } },
+      { title: t("The Lodge's Contract", "Zlecenie chaty myśliwych"),
+        text: t("Dawnstar's hunters keep losing the trail of the jar-carrying trolls: somebody sweeps it away behind them. Talk to the master of the hunters' lodge in Dawnstar.", "Myśliwi z Gwiazdy Zarannej wciąż gubią trop trolli z dzbanami: ktoś go za nimi zamiata. Porozmawiaj z mistrzynią chaty myśliwych w Gwieździe Zarannej."),
+        obj: { talk: "Dawnstar", label: t("Talk to the lodge master", "Porozmawiaj z mistrzynią chaty"), dlg: "nc2_lodge", done: "nc2_lodge" },
+        reward: { gold: 150, run: (S) => (typeof NCSTORY2 !== "undefined" ? NCSTORY2.openLodge(S) : "") } },
+      { title: t("The Troll Trail", "Trop trolli"),
+        text: t("Walk out to the hills between Dawnstar and Hob's Fall Cave and stop there. Troll prints will turn up near you (Area tab, Tracking): Follow them to the end and see who else walks that trail.", "Wyjdź na wzgórza między Gwiazdą Zaranną a Jaskinią Hoba i zatrzymaj się tam. W pobliżu pojawią się ślady trolli (zakładka Okolica, Tropienie): idź nimi do końca i zobacz, kto jeszcze chodzi tym tropem."),
+        obj: { test: (S) => NCQ.flag(S, "nc2_trail_won"), at: "Hob's Fall Cave",
+          prog: (S) => (typeof NCSTORY2 !== "undefined" ? NCSTORY2.trailProg(S) : null) },
+        reward: { gold: 250, flags: ["nc2_trail_done"], run: (S) => (pl() ? "Aslaug czeka na ciebie pod Jaskinią Hoba z łukiem. „Wchodzimy razem” — mówi." : "Aslaug meets you outside Hob's Fall Cave with her bow. \"We go in together,\" she says.") } },
       { title: t("The Jar-Keepers", "Strażnicy dzbanów"), scene: "nc2_jars",
-        text: t("Trolls came down from Hob's Fall Cave with jars. Go up there. Something is guarding them very carefully.", "Trolle zeszły z Jaskini Hoba z dzbanami. Idź tam. Coś bardzo starannie ich pilnuje."),
-        obj: { talk: "Hob's Fall Cave", label: t("Enter the troll cave", "Wejdź do jaskini trolli"), fight: FOES.jarguards, allies: [BR],
+        text: t("The trail ends at Hob's Fall Cave, and the trolls inside are guarding something very carefully. Go in with Aslaug.", "Trop kończy się przy Jaskini Hoba, a trolle w środku czegoś bardzo starannie pilnują. Wejdź tam z Aslaug."),
+        obj: { talk: "Hob's Fall Cave", label: t("Enter the troll cave", "Wejdź do jaskini trolli"), fight: FOES.jarguards, allies: [BR, AS],
           win: t("The trolls go down without a single swing at the jars. Behind them, a smaller troll in a cooking pot raises both hands. \"Not eat,\" it says. \"Keep.\"", "Trolle padają, ani razu nie zahaczając o dzbany. Za nimi mniejszy troll w garnku na głowie unosi obie ręce. „Nie jeść” — mówi. — „Trzymać.”") },
         reward: { gold: 140 } },
       { title: t("Not Eat. Keep.", "Nie jeść. Trzymać."),

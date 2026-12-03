@@ -7,6 +7,11 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b479-story2": ["Nowa opowieść: trop trolli, zmienny skarbiec i Poborca",
+      "Akt II: w drodze do jaskini trolli chata myśliwych w Gwieździe Zarannej daje ci zlecenie. Idź tropem trolli od wzgórz (zakładka Okolica, Tropienie) i sprawdź, kto jeszcze nim chodzi. Jeśli nie {g:byłeś|byłaś} jeszcze w chacie myśliwych, tu się dla ciebie otwiera.",
+      "Akt IV: po komornikach z Rorikstead mieszkańcy wsi są przetrzymywani w jaskini, która zmienia się za każdym wejściem. Skarbiec i jego strażnik są zawsze na dnie. Uwolnij ich, a wrócą do domu.",
+      "Akt V: Poborca Morrowane dostaje własną scenę przed walką, a w drodze powrotnej po morzu jest krótka chwila wytchnienia. Statek na północ przybija teraz dokładnie tam, gdzie trzeba, a przy długich wędrówkach jest podpowiedź, gdzie pomoże powóz.",
+      "Twoi towarzysze mają coś do powiedzenia w każdej z tych chwil."],
     "b477-fightread": ["Walki i mapa czytelniejsze na telefonach",
       "Na telefonach drobny druk na ekranie walki jest większy: nazwy ruchów pod przyciskami, liczby życia, imiona na kartach drużyny, następny ruch wroga, kolejność tur, runda i dziennik walki.",
       "Nazwy ruchów mogą zajmować dwie linijki, a długie polskie słowa dzielą się porządnie zamiast się urywać.",
