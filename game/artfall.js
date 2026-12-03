@@ -36,6 +36,8 @@ const ARTFALL = (() => {
     // story stills with an obvious real painting
     "nc3-riften-night": ["place-riften"], "nc4-vaalheim": ["biome-hotsprings"], "nc5-glass-sea": ["biome-coast", "biome-snowfield"],
     "nc6-ashfold": ["biome-ashlands"], "nc6-dragons": ["raid-dragon"], "nc3-first-sight": ["biome-cave"], "nc4-rorikstead": ["biome-tundra"],
+    // gear mod: the Hall of Finds (museum.js)
+    "museum-hall": ["room-treasure-barrow", "shop-hall"],
     "nc-mural": ["room-puzzle-barrow"], "nc3-falmer-mural": ["biome-falmercave"], "nc4-priest-mural": ["room-elite-barrow"],
   };
   /* key patterns (gates per prince: gate-<p>, gate-<p>-outpost/-fortress, gate room backdrops) */

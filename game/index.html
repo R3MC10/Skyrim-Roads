@@ -6477,6 +6477,19 @@ body:has(.ncside) #side::after{content:"";display:block;height:calc(130px + env(
 .sr-row{flex-wrap:wrap!important;overflow:visible!important;row-gap:6px}.sr-row .sb-tier{flex:0 0 auto!important;min-width:0!important;padding:7px 10px}.sm-combos{color:var(--gold,#d8b45a);margin-top:4px}
 /* [plfinal] Polish title: room above the gold letters so the accent of Ó is not cut off */
 .tlogo.tl-pl .tl-g{padding-top:.22em;margin-top:-.22em}
+/* gear mod: the Hall of Finds (museum.js) — one column, fits a 360px phone */
+.mus-art{height:96px;margin:0 0 8px;border-radius:2px;background:#1b1712 center/cover no-repeat;border:1px solid rgba(228,220,200,.18)}
+.mus-art-ph{display:flex;align-items:flex-end;justify-content:space-around;padding:10px 14px;background:linear-gradient(#2a2118,#120e0a)}
+.mus-art-ph i{display:block;width:22%;height:62%;border:1px solid rgba(240,208,138,.5);background:linear-gradient(rgba(240,208,138,.22),rgba(240,208,138,.04));box-shadow:0 0 14px rgba(240,190,90,.25)}
+.mus-total{margin:4px 0 8px}.mus-total small{display:flex;justify-content:space-between}
+.mus-wings{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}.mus-wings .chip{font-size:13px;padding:5px 9px;min-height:34px}.mus-wings .chip b{margin-left:4px;opacity:.8}
+.mus-wings .chip.mus-full{border-color:rgba(214,178,94,.7)}
+.mus-h{margin:8px 0 2px;display:flex;justify-content:space-between;align-items:baseline}
+.mus-list .item{min-height:48px}.mus-list .item .t{min-width:0;overflow-wrap:anywhere}
+.mus-row.mus-on{border-left-color:var(--gold,#d6b25e)}
+.mus-q{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;flex:0 0 34px;border:1px dashed rgba(228,220,200,.3);color:var(--mute);font-size:18px}
+.mus-who{display:block;color:#9fd0f0!important;font-size:12px!important}
+.mus-done{color:var(--gold,#d6b25e)}
 </style>
 <script src="gameicons.js"></script>
 <script src="vrand.js"></script>
@@ -6894,6 +6907,7 @@ body:has(.ncside) #side::after{content:"";display:block;height:calc(130px + env(
 <script src="i18n_paintedmap.js"></script>
 <script src="i18n_horsedown.js"></script>
 <script src="i18n_enchants2.js"></script>
+<script src="i18n_gearmod.js"></script>
 <script src="i18n_invites.js"></script>
 <script src="i18n_tabkeys.js"></script>
 <script src="i18n_perkkeys.js"></script>
@@ -7153,6 +7167,10 @@ body:has(.ncside) #side::after{content:"";display:block;height:calc(130px + env(
 <script src="nc_side_b3_roaming.js"></script>
 <script src="nc_side_solstheim.js"></script>
 <script src="nc_gear.js"></script>
+<script src="gearmod_data.js"></script>
+<script src="gearmod_ench.js"></script>
+<script src="gearmod.js"></script>
+<script src="museum.js"></script>
 <script src="nc_endgame_data.js"></script>
 <script src="nc_endgame.js"></script>
 <script src="sfxhooks.js"></script>
