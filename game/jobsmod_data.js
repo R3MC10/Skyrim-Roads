@@ -201,8 +201,8 @@ const JOBSDATA = (() => {
         { id: "bounty", kind: "x:bounties", rank: 1, n: [1, 2, 2], pay: 50, pts: 4, text: P("Finish {n} lodge bounties.", "Wykonaj zlecenia chaty ({n}).") },
         { id: "prime", kind: "hand:prime", rank: 2, n: [1, 1, 2], pay: 70, pts: 5, text: P("Bring {n} prime pelt(s), any animal.", "Przynieś wyborne skóry ({n}), dowolnego zwierzęcia.") },
         { id: "wall", kind: "x:wall", rank: 2, n: [1, 2, 3], pay: 55, pts: 4, text: P("Have {n} trophies hanging on your wall.", "Miej {n} trofeów na swojej ścianie.") },
-        { id: "white", kind: "hand:white", rank: 3, n: [1, 1, 1], pay: 160, pts: 9, text: P("Bring a white pelt.", "Przynieś białą skórę.") },
-        { id: "legend", kind: "x:legend", rank: 3, n: [1, 1, 1], pay: 180, pts: 12, text: P("Slay a legendary beast (a Jarl's hunt contract).", "Zabij legendarną bestię (kontrakt łowiecki jarla).") },
+        { id: "white", kind: "hand:white", rank: 3, n: [1, 1, 1], pay: 120, pts: 9, text: P("Bring a white pelt.", "Przynieś białą skórę.") },
+        { id: "legend", kind: "x:legend", rank: 3, n: [1, 1, 1], pay: 140, pts: 12, text: P("Slay a legendary beast (a Jarl's hunt contract).", "Zabij legendarną bestię (kontrakt łowiecki jarla).") },
       ],
       twists: [
         { pay: 1, pts: 0, text: P("Before the thaw, they say.", "Przed odwilżą, tak mówią.") },

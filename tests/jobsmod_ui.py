@@ -64,7 +64,11 @@ async def run(b, lang):
         await pg.wait_for_timeout(600)
     check(await pg.evaluate("typeof JOBSMOD !== 'undefined' && typeof JMRHYTHM !== 'undefined' && !!window.__dbg.save()"), f"{lang}: game up with the jobs mod")
     await pg.wait_for_timeout(1500); await skip(pg)
-    await pg.evaluate("() => { const S = window.__dbg.save(); S.level = 15; S.gold = 3000; G.give(S, 'jm_sheet_salt', 1); }")
+    # pacing: a brand-new hero sees no career menus at first
+    await town("Whiterun"); await pg.evaluate("() => { const S = window.__dbg.save(); S.level = 1; S.inv = (S.inv || []).filter(r => !/^jm_/.test(r.item)); }")
+    check(await pg.evaluate("(() => { const S = window.__dbg.save(); const sa = FEATLOCK.showAll(); FEATLOCK.setShowAll(false, S); const r = !!S.flk && !JOBSMOD.sections('Whiterun', S).length && !JOBSMOD.hunterHTML(S); FEATLOCK.setShowAll(sa, S); return r; })()"), f"{lang}: a fresh hero has no career menus yet (Show all off)")
+    await pg.evaluate("() => { const S = window.__dbg.save(); S.level = 15; S.gold = 3000; G.give(S, 'jm_sheet_salt', 1); JOBSMOD.meet(S); }")
+    check(await pg.evaluate("JOBSMOD.sections('Whiterun', window.__dbg.save()).length === 2"), f"{lang}: they open with progress")
     await town("Solitude")
     # ---- the Bard's stage
     await open_sec("jmstage")

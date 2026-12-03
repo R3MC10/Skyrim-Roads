@@ -445,7 +445,7 @@ const JOBSMOD = (() => {
       const key = `${c}|${gi}|${task.id}|${ti}`;
       if (out.some((o) => o.key === key || o.task === task.id) || remembered(s, key, t, d0)) continue;
       const ni = Math.min(2, Math.floor((r - 1) / 2)), tw = J.twists[ti];
-      const pay = Math.round(task.pay * (1 + 0.3 * (r - 1)) * tw.pay * (1 + 0.3 * ni) * (1 + (c === "hunter" ? pf(s, "jmhjob") : 0)) * (1 + pf(s, "job") * 0.5));
+      const pay = Math.round(task.pay * (1 + 0.25 * (r - 1)) * tw.pay * (1 + 0.3 * ni) * (1 + (c === "hunter" ? pf(s, "jmhjob") : 0)) * (1 + pf(s, "job") * 0.5));
       out.push({ key, c, gi, task: task.id, ti, n: task.n[ni], pay, pts: Math.max(1, task.pts + tw.pts), p: paramsFor(c, task, town, R), from: town });
     }
     /* the board is the same all day: what you took today just leaves it */
@@ -540,6 +540,45 @@ const JOBSMOD = (() => {
         act: S.location === c.to && here ? { label: W("Deliver", "Dostarcz"), run: (s) => { const r = conDeliver(s); return r.err ? { err: r.err } : r.text; } } : null });
       return out;
     });
+  }
+
+  // ====================================================================== pacing: careers open as you go (owner: "content should arrive gradually")
+  /* A hero made after the progression build (S.flk, featlock.js) starts with no career menus. Each career opens at a level,
+     or earlier the first time the hero meets it; then one short "New: …" card (rewards.js queues them, never stacked).
+     Old heroes (no S.flk) and Settings → Guidance → "Show all features" see everything. Ranks open with play as before.
+       bard      level 6, or: in Solitude (the Hall of Voices), in an inn town in the evening, or carrying a song sheet / instrument
+       merchant  level 5, or: in a town while a caravan stands there, after guarding a caravan, or owning a cart
+       hunter    level 4, or: 3 animals skinned, or a lodge bounty taken or done */
+  const OPEN_LV = { bard: 6, merchant: 5, hunter: 4 };
+  const gated = (S) => !!(S && S.flk && typeof S.flk === "object") && !(typeof FEATLOCK !== "undefined" && FEATLOCK.showAll && FEATLOCK.showAll());
+  const hourOf = (t) => { try { return G.clock(t).hour; } catch (e) { return 12; } };
+  function met(S, c, t = now()) {
+    if ((S.level || 1) >= OPEN_LV[c]) return true;
+    if (typeof FEATLOCK !== "undefined" && FEATLOCK.inIntro && FEATLOCK.inIntro(S)) return false;
+    const town = inTown(S) ? S.location : null, h = S.hmod || {};
+    if (c === "bard") return town === DT.HALL_TOWN || (!!town && !!(typeof TOWNS !== "undefined" && TOWNS.INNS && TOWNS.INNS[town]) && hourOf(t) >= 18)
+      || (S.inv || []).some((r) => /^jm_(sheet_|drum|lute|flute|fiddle)/.test(r.item));
+    if (c === "merchant") { let cv = false; try { cv = !!town && typeof ECON !== "undefined" && ECON.caravanGoods(town, t).some((x) => x.here); } catch (e) { /* fine */ } return cv || !!(S.cvDone || S.caravanDone || S.cart); }
+    return (h.skins || 0) >= 3 || (h.bdone || 0) > 0 || (Array.isArray(h.bnt) && h.bnt.length > 0);
+  }
+  function careerOpen(S, c) {
+    if (!gated(S)) return true;
+    const o = S.jmod && S.jmod.open; return !!(o && o[c]);
+  }
+  const NEW = {
+    bard: [["Bard's stage", "Scena barda"], ["Play at inns for tips and fame. Join the Hall of Voices in Solitude first.", "Graj w karczmach dla napiwków i sławy. Najpierw wstąp do Sali Głosów w Solitude."]],
+    merchant: [["Trading post", "Faktoria"], ["Buy crates where they're made, sell them where they're wanted.", "Kupuj skrzynie tam, gdzie się je robi, sprzedawaj tam, gdzie ich chcą."]],
+    hunter: [["Hunter ranks", "Rangi myśliwego"], ["The hunters' lodge now keeps your renown: ranks with real bonuses, and lodge jobs.", "Chata myśliwych liczy teraz twoją renomę: rangi z prawdziwymi bonusami i roboty dla chaty."]],
+  };
+  /* ui tick: open what the hero has met -> the careers opened now */
+  function meet(S, t = now()) {
+    if (!S || !DT || !gated(S)) return [];
+    const j = st(S), o = (j.open = j.open || {}), out = [];
+    for (const c of CAREERS) if (!o[c] && met(S, c, t)) {
+      o[c] = Math.round(t); out.push(c);
+      try { if (typeof REWARDS !== "undefined" && REWARDS.push) { const [n, l] = NEW[c]; REWARDS.push({ kind: "unlock", key: "jm:" + c, kicker: W("New", "Nowe"), title: W(...n), line: W(...l), text: W(...l) }); } } catch (e) { /* cards are optional */ }
+    }
+    return out;
   }
 
   // ====================================================================== screens
@@ -641,15 +680,15 @@ const JOBSMOD = (() => {
   }
   /* the hunters' lodge card (huntmod.js townHTML adds it): your rank and lodge jobs */
   function hunterHTML(s, esc = esc0) {
-    if (!DT) return "";
+    if (!DT || !careerOpen(s, "hunter")) return "";
     checkRanks(s);
     return `<h3>${esc(W("Your standing at the lodge", "Twoja pozycja w chacie"))}</h3>${careerCard(s, "hunter", esc)}
       <p class="sub">${esc(W("Renown comes from lodge bounties, skinning, legendary beasts and lodge jobs.", "Renoma rośnie od zleceń chaty, skórowania, legendarnych bestii i robót dla chaty."))}</p>${jobsHTML(s, "hunter", esc)}`;
   }
   const owns = (id) => id === "jmstage" || id === "jmtrade";
-  function sections(l) {
+  function sections(l, S) {
     if (!DT || !l || !isTown(l)) return [];
-    return [...(typeof TOWNS !== "undefined" && TOWNS.INNS && TOWNS.INNS[l] ? ["jmstage"] : []), ...(DT.TOWNS[l] ? ["jmtrade"] : [])];
+    return [...(typeof TOWNS !== "undefined" && TOWNS.INNS && TOWNS.INNS[l] && careerOpen(S, "bard") ? ["jmstage"] : []), ...(DT.TOWNS[l] && careerOpen(S, "merchant") ? ["jmtrade"] : [])];
   }
   const names = () => ({ jmstage: " " + W("Bard's stage", "Scena barda"), jmtrade: " " + W("Trading post", "Faktoria") });
   function townHTML(s, id, ctx, esc = esc0) { return id === "jmstage" ? stageHTML(s, ctx, esc) : tradeHTML(s, esc); }
@@ -689,6 +728,6 @@ const JOBSMOD = (() => {
   return { PAIRS, W, L, CAREERS, GIG_REST, VENUE_REST, st, points, rank, rankName, checkRanks, instrTier, venueTier, venues, join, knows, learnSheet, hallStock, hallBuy, cantPlay,
     timingW, bandOf, perform, local, events, price, buyAt, sellAt, forSale, cap, load, buy, sell, buyCart, runs, conOffers, conTake, conPay, conDeliver, conDrop, conExpire,
     roadFoe, onFlee, buyShare, dividends, collect, offers, takeJob, handIn, dropJob, progress, jobText, loot, sheetLoot, pfx, onBounty, cardBits, hunterHTML,
-    owns, sections, names, townHTML, onClick, stageHTML, tradeHTML, pressure, depth };
+    owns, sections, names, townHTML, onClick, stageHTML, tradeHTML, pressure, depth, OPEN_LV, met, meet, careerOpen };
 })();
 if (typeof module !== "undefined") module.exports = JOBSMOD;

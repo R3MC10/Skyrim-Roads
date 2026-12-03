@@ -15,6 +15,7 @@ const PATCHNOTES = (() => {
       "Merchant: crates of 12 trade goods at the Trading post in 14 towns. Buy where it's made, sell where it's wanted; prices change every day, with festivals, dragon raids and winter, and with your own trading. Upgrade from a backpack frame to a merchant's wagon, keep a trade ledger, sign caravan contracts (watch out for robbers on the road) and buy a share in a trading house at the top.",
       "Hunter: the hunters' lodge now has a rank ladder, from Trapper to Lodge Elder. Lodge bounties, skinning and legendary beasts all count, and every rank brings a real bonus.",
       "Every career has five ranks and its own jobs that rarely repeat. They show in your Journal and can be tracked.",
+      "New heroes find these as they go: the bard's stage after an evening at an inn or a visit to Solitude (or level 6), the trading post when you meet a caravan or get a cart (or level 5), hunter ranks after skinning a few animals or taking a lodge bounty (or level 4). Older heroes and \"Show all features\" have them all now.",
       "Four new perks: Crowd Pleaser (Speechcraft), Wagon Master and Market Sense (Mercantile), Lodge Veteran (Archery).",
     ] },
     { id: "b457-combatmod", build: 457, date: "4 Dec 2026", title: "Combat mod: dodge rolls, smarter foes and injuries", items: [

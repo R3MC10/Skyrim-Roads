@@ -305,6 +305,28 @@ for (const k of J.CAREERS) {
   console.log("  hunter, lodge elder: a lodge job pays about " + Math.round(hjob) + " (on top of hunting)");
   ok(hjob > 60 && hjob < 500, "lodge jobs are a top-up, not a goldmine: " + hjob);
 }
+// ---- 11. pacing: a brand-new hero sees no career menus until the hero meets them (or levels up)
+{ const nh = (lvl = 1) => { const s = fresh(lvl); FEATLOCK.newHero(s); s.intro = null; return s; };
+  const s = nh(); at(s, "Whiterun"); s.inv = [];
+  const noon = (() => { let t = G.now(); while (G.clock(t).hour < 9 || G.clock(t).hour > 15) t += 600; return t; })();
+  const evening = (() => { let t = G.now(); while (G.clock(t).hour < 19 || G.clock(t).hour > 22) t += 600; return t; })();
+  const realCv = ECON.caravanGoods; ECON.caravanGoods = () => [];
+  ok(!J.sections("Whiterun", s).length && !J.hunterHTML(s) && !J.meet(s, noon).length, "a fresh hero sees no Bard's stage, Trading post or hunter ranks");
+  ok(J.sections("Whiterun", fresh()).length === 2, "an old hero (made before pacing) keeps everything");
+  FEATLOCK.setShowAll(true, s); ok(J.sections("Whiterun", s).length === 2 && J.hunterHTML(s), "Show all features opens them all"); FEATLOCK.setShowAll(false, s);
+  // the triggers
+  const b = nh(); at(b, "Riverwood"); ok(J.meet(b, evening).join() === "bard" && J.sections("Riverwood", b).includes("jmstage") && !J.sections("Riverwood", b).includes("jmtrade"), "an inn in the evening opens the Bard's stage, alone");
+  ok(!J.meet(b, evening).length, "…and only once (one card)");
+  const b2 = nh(); at(b2, "Solitude"); ok(J.meet(b2, noon).includes("bard"), "Solitude (the Hall of Voices) opens it too");
+  const b3 = nh(); at(b3, "Whiterun"); G.give(b3, "jm_sheet_salt", 1); ok(J.meet(b3, noon).includes("bard"), "finding a song sheet opens it too");
+  const m = nh(); at(m, "Whiterun"); ECON.caravanGoods = () => [{ here: true, goods: [] }]; ok(J.meet(m, noon).join() === "merchant", "a caravan in town opens the Trading post"); ECON.caravanGoods = () => [];
+  const m2 = nh(); at(m2, "Whiterun"); m2.cart = { wheels: 0 }; ok(J.meet(m2, noon).includes("merchant"), "owning a cart opens it");
+  const h = nh(); at(h, "Whiterun"); HUNTMOD.st(h).skins = 3; ok(J.meet(h, noon).join() === "hunter" && /Your standing/.test(J.hunterHTML(h)), "three animals skinned open the hunter ranks");
+  const lv = nh(4); at(lv, "Whiterun"); ok(J.meet(lv, noon).join() === "hunter", "level 4: hunter"); lv.level = 5; ok(J.meet(lv, noon).join() === "merchant", "level 5: merchant"); lv.level = 6; ok(J.meet(lv, noon).join() === "bard", "level 6: bard");
+  const intro = nh(); intro.intro = { done: false }; at(intro, "Solitude"); ok(!J.meet(intro, evening).length, "nothing opens during the escape");
+  ok(/guard\\("jobsmod"[^;]*JOBSMOD\\.meet/.test(__ui) && /JOBSMOD\\.sections\\(l, S\\)/.test(__ui), "ui.js checks the triggers and passes the hero");
+  ECON.caravanGoods = realCv;
+}
 console.log(fails ? fails + " FAILED, " + pass + " passed" : "jobs mod ok (" + pass + " checks)");
 if (fails) process.exitCode = 1;
 `, c);
