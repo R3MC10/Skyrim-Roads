@@ -59,8 +59,8 @@ const I18N_QACORE = (() => {
     // Credits
     "Created by": "Autor", "Built with": "Zbudowane z pomocą", "Music and sound": "Muzyka i dźwięk", "composed live on your device": "komponowane na żywo na twoim urządzeniu",
     "Fonts": "Czcionki", "Networking": "Sieć", "Trystero, phone to phone": "Trystero, z telefonu do telefonu",
-    "A fan project inspired by The Elder Scrolls V: Skyrim. Not made by or affiliated with Bethesda.":
-      "Projekt fanowski inspirowany The Elder Scrolls V: Skyrim. Nie jest dziełem Bethesdy ani nie jest z nią powiązany.",
+    "An independent fan project made by friends, for friends. Not made by or affiliated with any game studio.":
+      "Niezależny projekt fanowski, robiony przez znajomych dla znajomych. Nie jest dziełem żadnego studia gier ani nie jest z żadnym powiązany.",
     // what each skill is for (skillinfo.js, shown over the perk list)
     "Swords, axes, maces and daggers held in one hand hit harder.": "Miecze, topory, buzdygany i sztylety trzymane w jednej ręce biją mocniej.",
     "Greatswords and battleaxes hit harder.": "Miecze dwuręczne i topory bojowe biją mocniej.", "Bows and crossbows hit harder.": "Łuki i kusze biją mocniej.",

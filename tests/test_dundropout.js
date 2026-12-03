@@ -152,22 +152,23 @@ const card = (id, name) => { cards[id] = { id, name, updated: clock.ms }; };
     ok(DD.dropped(tr, r1, "A", 61000 + DD.GRACE_MS + 1000).length === 1, "…but B still has to beat again within the grace time");
   }
 
-  // ================================================================ 4. the leader drops mid-fight on B's screen; expedition finds kept
+  // ================================================================ 4. a member drops mid-fight on the leader's screen; expedition finds kept
+  // [party3] (a dropped LEADER now hands over instead: tests/test_leaderdrop.js)
   {
     reset();
     const A = phone(hero("A", "Alfa")), B = phone(hero("B", "Beta"));
     const id = await openRun(A.s, [B.s], { items: [{ item: "iron_sword", qty: 1 }], gold: 10 });
-    B.s.dungeon.deep = { snap: { gold: 0 }, extracted: false };
+    A.s.dungeon.deep = { snap: { gold: 0 }, extracted: false };
     run(10);
-    const pre = JSON.parse(JSON.stringify(B.s));
-    B.s.hp = 1;   // a fight going badly…
-    cx.TB = { open: true, abort() { this.open = false; this.aborted = true; for (const k of Object.keys(B.s)) delete B.s[k]; Object.assign(B.s, JSON.parse(JSON.stringify(pre))); return true; } };
-    A.api.bye(); A.gone = true;
-    run(2, [B]);
+    const pre = JSON.parse(JSON.stringify(A.s));
+    A.s.hp = 1;   // a fight going badly…
+    cx.TB = { open: true, abort() { this.open = false; this.aborted = true; for (const k of Object.keys(A.s)) delete A.s[k]; Object.assign(A.s, JSON.parse(JSON.stringify(pre))); return true; } };
+    B.api.bye(); B.gone = true;
+    run(2, [A]);
     ok(cx.TB.aborted && !cx.TB.open, "the fight on screen ended");
-    ok(!B.s.dungeon && B.s.hp === 80, "B is out, health as before the fight (nobody dies)");
-    ok(B.s.leftWithSnap === null, "the expedition's finds weren't dropped on the way out");
-    ok(world.runs[id].vote?.leader === "B", "the leader dropped: B leads the loot vote");
+    ok(!A.s.dungeon && A.s.hp === 80, "A is out, health as before the fight (nobody dies)");
+    ok(A.s.leftWithSnap === null, "the expedition's finds weren't dropped on the way out");
+    ok(world.runs[id].vote?.leader === "A", "a member dropped: A still leads the loot vote");
     ok(world.runs[id].deepMark === null, "no expedition rollback of the pile");
     delete cx.TB;
   }

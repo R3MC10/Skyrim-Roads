@@ -675,7 +675,7 @@ const HOMESMOD = (() => {
     const pile = Object.entries(h.pile || {}).filter(([, n]) => n > 0);
     if (!isOpen(s, "decor")) return pile.length || h.fund ? `<div class="hmo-head"><p class="sub hmo-site">${esc(W("On the building site", "Na placu budowy"))}: ${[h.fund ? `${h.fund} ${esc(W("gold", "złota"))}` : "", ...pile.map(([k, n]) => `${esc(nameOf(k))} ×${n}`)].filter(Boolean).join(", ")}</p></div>` : "";
     return `<div class="hmo-head"><div class="hmo-comfort"><span>${esc(W("Comfort", "Wygoda"))}: <b>${esc(L(T[1]))}</b> · ${c}</span><div class="bondbar"><i style="width:${pct}%"></i></div>
-      <span class="sub">${esc(F(W("Sleeping here: Well Rested +{p}%, {m}× as long", "Sen tutaj: Wypoczęcie +{p}%, {m}× dłużej"), { p: Math.round((restExtra(s, key).add) * 100), m: +restExtra(s, key).mult.toFixed(2) }))}${nx ? ` · ${esc(F(W("{n} more for {t}", "jeszcze {n} do: {t}"), { n: nx[0] - c, t: L(nx[1]) }))}` : ""}</span></div>
+      <span class="sub">${esc(F(W("Sleeping here: Well Rested +{p}%, {m}× as long", "Sen tutaj: Wypoczęcie +{p}%, {m}× dłużej"), { p: Math.round((restExtra(s, key).add) * 100), m: String(+restExtra(s, key).mult.toFixed(2)).replace(".", PL() ? "," : ".") }))}${nx ? ` · ${esc(F(W("{n} more for {t}", "jeszcze {n} do: {t}"), { n: nx[0] - c, t: L(nx[1]) }))}` : ""}</span></div>
       ${h.fund || pile.length ? `<p class="sub hmo-site">${esc(W("On the building site", "Na placu budowy"))}: ${[h.fund ? `${h.fund} ${esc(W("gold", "złota"))}` : "", ...pile.map(([k, n]) => `${esc(nameOf(k))} ×${n}`)].filter(Boolean).join(", ")}</p>` : ""}</div>`;
   }
   const VIEWS = (key, s) => [["rooms", W("Rooms", "Pokoje")], ["decor", W("Decor", "Wystrój")], ["store", W("Storage", "Schowki")], ["house", W("Household", "Domownicy")]]

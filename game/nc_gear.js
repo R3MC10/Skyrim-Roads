@@ -416,7 +416,7 @@ const NCGEAR = (() => {
     if (!S || !row || !isOn(S) || !installed) return [];
     const id = baseOf(row.item), u = REG[id], out = [];
     if (u) {
-      if (!u.adopted && u.story) out.push(L(u.story));
+      if (!u.adopted && u.story && !(typeof D !== "undefined" && D.ITEMS[id] && D.ITEMS[id].desc === u.story.en)) out.push(L(u.story));   // [qa_top] not twice: the card prints the item's desc already
       if (typeof TRINKETS !== "undefined" && TRINKETS.describe && (u.fx.p || u.fx.on)) out.push(...TRINKETS.describe({ tfx: { pfx: u.fx.p || [], on: u.fx.on || [] } }));
       if (u.set) { const S2 = SETS[u.set]; out.push(T("Set: {s} ({n}/{m} worn)", { s: L(S2.name), n: setCount(S, u.set), m: S2.size })); for (const [need, b] of Object.entries(S2.b)) out.push(`${need}: ${(typeof TRINKETS !== "undefined" ? TRINKETS.describe({ tfx: { pfx: b.p || [], on: b.on || [] } }) : []).join(", ")}`); }
     }

@@ -74,7 +74,7 @@ const COOP = (() => {
   }
   function addMember(run, s) {
     if (!live(run) || run.ended) return null;   // [party2] a run that ended (the leader led everyone out, someone dropped) takes nobody back
-    if (isMember(run, s.id)) return { ...run, members: run.members.map((m) => (m.id === s.id ? { ...m, left: false } : m)), invites: (run.invites || []).filter((x) => x.id !== s.id) };
+    if (isMember(run, s.id)) return { ...run, members: run.members.map((m) => { if (m.id !== s.id) return m; const { dropped, ...b } = m; return { ...b, left: false }; }), invites: (run.invites || []).filter((x) => x.id !== s.id) };   // [party3] a dropped leader comes back as a member
     if (activeMembers(run).length >= MAX_MEMBERS) return null;
     return { ...run, members: [...run.members, { id: s.id, name: s.name, level: s.level }], invites: (run.invites || []).filter((x) => x.id !== s.id) };
   }
@@ -204,10 +204,11 @@ const COOP = (() => {
   const card = (s) => (s.dungeon?.run ? { run: s.dungeon.run, step: s.dungeon.cstep || 0, busy: !!s.dungeon.room, prof: profile(s),
     ...(typeof DUNEVENTS !== "undefined" ? { msk: DUNEVENTS.sheet(s) } : {}) } : null);   // msk: the skills a mystery room's check can use (the party's best rolls)
   /* players in your room: same run, same step */
-  function allies(s, cards) {
+  function allies(s, cards, run = null) {
     const d = s.dungeon;
     if (!d?.run) return [];
-    return cards.filter((c) => c.id !== s.id && c.coop?.run === d.run && c.coop.step === (d.cstep || 0) && (c.cur ?? 1) > 0).slice(0, MAX_MEMBERS - 1).flatMap((c) => [allyFromCard(c), ...(typeof FOL2 !== "undefined" ? FOL2.cardAllies(c) : [])]);   // their followers fight too, never counted as members
+    const gone = new Set((run?.id === d.run ? run.members || [] : []).filter((m) => m.left).map((m) => m.id));   // [party3] someone who dropped out (their old card still says "here") isn't beside you
+    return cards.filter((c) => c.id !== s.id && !gone.has(c.id) && c.coop?.run === d.run && c.coop.step === (d.cstep || 0) && (c.cur ?? 1) > 0).slice(0, MAX_MEMBERS - 1).flatMap((c) => [allyFromCard(c), ...(typeof FOL2 !== "undefined" ? FOL2.cardAllies(c) : [])]);   // their followers fight too, never counted as members
   }
   function allyFromCard(c) {
     const p = c.coop?.prof || { dmg: c.dmg || 5, hp: c.hp || 100, red: c.red || 0, role: "fighter" };
@@ -442,7 +443,7 @@ const COOP = (() => {
       let nr = null;
       for (let k = 0; k < 4 && !nr; k++) {   // a busy store (someone else holds the lease) answers null: try again
         if (k) { await new Promise((ok) => setTimeout(ok, 250 * k)); if (!here()) break; }   // already in another room: that pick writes the way on
-        nr = (await ctx.Store.change("runs", run.id, (r) => recordPick(r, pre) || r))?.after || null;
+        nr = (await ctx.Store.change("runs", run.id, (r) => (r.leader === s.id ? recordPick(r, pre) || r : r)))?.after || null;   // [party3] the lead passed meanwhile (I dropped out): not my pick to write
       }
       const mine = nr && nr.path.length && nr.path[nr.path.length - 1][0] === at[0] && nr.path[nr.path.length - 1][1] === at[1] && lvOf(nr.path[nr.path.length - 1]) === levelOf(d);
       if (mine) { if (here()) S().dungeon.cstep = nr.path.length; }
@@ -544,7 +545,7 @@ const COOP = (() => {
       ctx.bump(); ctx.renderPanel?.(true);
     }
 
-    return { onRuns, onParty, sync, myInvites,card: () => card(S()), allies: () => allies(S(), ctx.others()), lobbyHTML, invitesHTML, bar, waiting, waitHTML, behindHTML, beforePick, afterPick, afterAct, chestHTML, left, leadsParty, act, get runs() { return runs; } };
+    return { onRuns, onParty, sync, myInvites,card: () => card(S()), allies: () => { const r = cur(); return allies(S(), ctx.others(), r ? { ...r, id: S().dungeon?.run } : null); }, lobbyHTML, invitesHTML, bar, waiting, waitHTML, behindHTML, beforePick, afterPick, afterAct, chestHTML, left, leadsParty, act, get runs() { return runs; } };
   }
 
   return { RUN_SECONDS, MAX_MEMBERS, FOE_BONUS, WAVE_BONUS, ROLE, live, isMember, activeMembers, inParty, fromParty, newRun, invite, addMember, decline, removeMember, join, foe, keyOf, canPick, recordPick, shape, follow, picked,
