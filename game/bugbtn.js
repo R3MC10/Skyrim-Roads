@@ -67,9 +67,12 @@ const BUGBTN = (() => {
     const m = 3, pts = [[x + SIZE / 2, y + SIZE / 2], [x + m, y + m], [x + SIZE - m, y + m], [x + m, y + SIZE - m], [x + SIZE - m, y + SIZE - m]];
     for (const [px, py] of pts) {
       let hit = 0;
-      for (const n of document.elementsFromPoint(px, py)) {
-        if (n === el || (el && el.contains(n)) || n === menu || n === document.body || n === document.documentElement) continue;
-        if (n.closest?.("#bugbtn,#bugbtnmenu")) continue;
+      /* [perfpass] judged by the top thing at the point and what it sits in (elementFromPoint, several times cheaper
+         than the whole stack on a long list); the stack is read only when the top one is the page or this button */
+      const skip = (n) => !n || n === el || (el && el.contains(n)) || n === menu || n === document.body || n === document.documentElement || n.closest?.("#bugbtn,#bugbtnmenu");
+      const top = document.elementFromPoint(px, py);
+      for (const n of skip(top) ? document.elementsFromPoint(px, py) : [top]) {
+        if (skip(n)) continue;
         if (n.closest?.(HARD)) { hit = 10; break; }
         if (!hit && n.closest?.(SOFT)) hit = 1;
       }

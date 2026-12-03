@@ -82,7 +82,7 @@
   NCQ.add("nc_sq_twosons", {
     name: t("Two Sons", "Dwóch synów"), giver: t("Aldis, Whiterun", "Aldis, Biała Grań"), rec: [6, 6, 7],
     stages: [
-      { title: t("The Chair Kept Warm", "Krzesło trzymane w cieple"), text: t("The innkeeper of the Drunken Huntsman wants his real son back.", "Karczmarz Pijanego Jelenia chce odzyskać prawdziwego syna."),
+      { title: t("The Chair Kept Warm", "Krzesło trzymane w cieple"), text: t("Aldis, the innkeeper of the Drunken Huntsman in Whiterun, wants his real son back. Hear him out.", "Aldis, karczmarz Pijanego Jelenia w Białej Grani, chce odzyskać prawdziwego syna. Wysłuchaj go."),
         obj: { talk: "Whiterun", label: t("Talk to Aldis", "Porozmawiaj z Aldisem"), dlg: "nc_sqt_1", done: "nc_sqt_ask" }, reward: { gold: 20 } },
       { title: t("Music on the Wind", "Muzyka na wietrze"), text: t("Find the music at Gjukar's Monument. Something there doesn't want guests.", "Znajdź muzykę przy Pomniku Gjukara. Coś tam nie chce gości."),
         obj: { talk: "Gjukar's Monument", label: t("Follow the music", "Idź za muzyką"), fight: F(t("Masked revellers", "Zamaskowani biesiadnicy"), 150, 13, ["demon", "humanoid"], { hollow: "masked_knight" }),

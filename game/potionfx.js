@@ -276,7 +276,7 @@ const POTFX = (() => {
       setTimeout(() => fl.remove(), 1300);
     }
   }
-  if (typeof document !== "undefined" && typeof setInterval !== "undefined") setInterval(() => { try { mapTick(); } catch (e) { /* never break the game */ } }, 500);
+  if (typeof document !== "undefined" && typeof setInterval !== "undefined") setInterval(() => { if (document.hidden) return; try { mapTick(); } catch (e) { /* never break the game */ } }, 500);
   /* the app loaded a save with a potion still working: let the map show it */
   function watch(s) { if (s && !s._test) liveS = s; }
 

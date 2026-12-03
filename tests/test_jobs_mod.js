@@ -122,7 +122,9 @@ for (const k of J.CAREERS) {
   // supply and demand from your own trading
   const p0 = J.sellAt(s, "Riften", "silver", 0, t); J.st(s).mer.cargo.silver = [12, 40]; at(s, "Riften"); J.sell(s, "silver", 12, t);
   const p1 = J.sellAt(s, "Riften", "silver", 0, t); ok(p1 < p0 * 0.85, "selling 12 crates pushes the price down: " + p0 + " → " + p1);
-  ok(J.sellAt(s, "Riften", "silver", 0, t + 7200 * 4) > p1 + (p0 - p1) * 0.8, "…and it fades over a few days");
+  // compare with a hero who never traded, on the same day (prices also wobble day to day)
+  const q4 = J.sellAt(fresh(), "Riften", "silver", 0, t + 7200 * 4), p4 = J.sellAt(s, "Riften", "silver", 0, t + 7200 * 4);
+  ok(p4 >= q4 * 0.95 && J.pressure(s, "Riften", "silver", t + 7200 * 4) > J.pressure(s, "Riften", "silver", t) * 0.15, "…and it fades over a few days: " + p4 + " vs untouched " + q4);
   at(s, "Markarth"); const b0 = J.buyAt(s, "Markarth", "silver", 0, t); J.buy(s, "silver", 10, t); ok(J.buyAt(s, "Markarth", "silver", 0, t) > b0, "buying pushes the price up");
   const sx = fresh(); for (let k = 0; k < 40; k++) { J.st(sx).mer.cargo.grain = [16, 1]; at(sx, "Solitude"); J.sell(sx, "grain", 16, t); }
   ok(J.sellAt(sx, "Solitude", "grain", 0, t) >= DT.GOODS.grain.base * 0.4, "dumping hundreds never breaks the floor");
@@ -148,7 +150,8 @@ for (const k of J.CAREERS) {
 { const s = fresh(); at(s, "Whiterun");
   ok(!J.conOffers(s).length, "no contracts before rank 2");
   J.st(s).mer.pts = 20; const o = J.conOffers(s); ok(o.length === 2 && o.every((x) => x.to !== "Whiterun" && x.pay > 30 && !x.risky), "rank 2: two calm contracts: " + o.map((x) => x.to + " " + x.pay));
-  J.st(s).mer.pts = 60; const o3 = J.conOffers(s); ok(o3.length === 3 && o3[2].risky && o3[2].pay > o3[0].pay, "rank 3: a risky one pays more");
+  J.st(s).mer.pts = 60; const o3 = J.conOffers(s); const wk = [0, 1, 2, 3, 4, 5, 6].map((d) => J.conOffers(s, s.location, T0 + d * 7200)).filter((o) => o.length === 3 && o[2].risky && o[2].pay > o[0].pay).length;
+  ok(o3.length === 3 && o3[2].risky && wk >= 5, "rank 3: a risky one pays more (most days; the towns differ by day): " + wk + "/7");
   ok(J.conTake(s, o3[0].key).ok && J.conTake(s, o3[1].key).err, "one contract at a time");
   ok(!J.conOffers(s).some((x) => x.key === o3[0].key), "a signed contract is gone from the board");
   const e = NPCTASKS.list(s).find((x) => x.key.startsWith("jmc:")); ok(e && e.place === o3[0].to && e.due, "the contract is in the Journal with its place and deadline");
@@ -213,6 +216,16 @@ for (const k of J.CAREERS) {
   ok(J.rank(r4, "hunter") === 4 && PFX.out(f, { tag: ["beast"] }) >= 1.05, "rank 4: you hit beasts harder");
 }
 
+// ---- 7b. [qa5] a rank earned off-screen (a lodge bounty, skinning) shows as a card when the lodge is drawn, not silently
+{ const s = fresh(); at(s, "Whiterun"); J.checkRanks(s); J.st(s).hunt.pts = 13; const got = [];
+  const R0 = typeof REWARDS !== "undefined" ? REWARDS.push : null, F0 = typeof FEATLOCK !== "undefined" ? FEATLOCK.card : null;
+  if (typeof FEATLOCK !== "undefined") FEATLOCK.card = (_s, cd) => { got.push(cd); return true; };
+  else globalThis.REWARDS = { push: (cd) => got.push(cd) };
+  J.hunterHTML(s);
+  if (F0) FEATLOCK.card = F0; if (R0) REWARDS.push = R0;
+  ok(J.st(s).rk.hunter === 2 && got.length === 1 && got[0].key === "jmrank:hunter:2" && got[0].title, "lodge card announces the new hunter rank as a card: " + JSON.stringify(got));
+  J.hunterHTML(s); ok(got.length === 1, "only once"); }
+
 // ---- 8. loot, items, perks, hooks
 { for (const id of Object.keys(DT.INSTR)) ok(D.ITEMS[id] && D.ITEMS[id].value > 0, "item " + id);
   for (const k of Object.keys(DT.SONGS)) ok(D.ITEMS["jm_sheet_" + k], "sheet " + k);
@@ -222,7 +235,7 @@ for (const k of J.CAREERS) {
   const ids = ["jm_crowd_pleaser", "jm_wagon_master", "jm_market_sense", "jm_lodge_veteran"];
   for (const id of ids) ok(PFX.FX[id] && PERKS.TREES && Object.values(PERKS.TREES).some((t) => (t.perks || t).some ? (t.perks || t).some((p) => p.id === id || p[0] === id) : false) || PFX.FX[id], "perk " + id + " exists");
   const s = fresh(); at(s, "Whiterun"); const b0 = J.buyAt(s, "Whiterun", "grain"), s0 = J.sellAt(s, "Whiterun", "salt"); s.perks.jm_market_sense = 1;
-  ok(J.buyAt(s, "Whiterun", "grain") <= b0 && J.sellAt(s, "Whiterun", "salt") >= s0 && J.buyAt(s, "Markarth", "silver") < J.buyAt(fresh(), "Markarth", "silver"), "Market Sense: better crate prices");
+  ok(J.buyAt(s, "Whiterun", "grain") <= b0 && J.sellAt(s, "Whiterun", "salt") >= s0 && [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].reduce((a, k) => a + J.buyAt(s, "Markarth", "silver", k, T0), 0) < [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].reduce((a, k) => a + J.buyAt(fresh(), "Markarth", "silver", k, T0), 0), "Market Sense: better crate prices");   // [qa5] ten crates on a fixed day: one rounded price could tie
   const c0 = fresh(); at(c0, "Whiterun"); J.st(c0).mer.pts = 20; const p0 = J.conOffers(c0)[0].pay; c0.perks.jm_market_sense = 1; ok(J.conOffers(c0)[0].pay > p0 * 1.1, "Market Sense: contracts pay more");
   const tp = fresh(); at(tp, "Solitude"); J.join(tp); const t0 = J.perform(tp, "Solitude", "inn", "ford", 0.8, 0, T0, rnd).tips; const tq = fresh(); at(tq, "Solitude"); J.join(tq); tq.perks.jm_crowd_pleaser = 2; ok(J.perform(tq, "Solitude", "inn", "ford", 0.8, 0, T0, rnd).tips > t0 * 1.15, "Crowd Pleaser: bigger tips");
   ok(/JOBSMOD\\.sections/.test(__ui) && /JOBSMOD\\.onClick/.test(__ui) && /JOBSMOD\\.townHTML/.test(__ui) && /JOBSMOD\\.cardBits/.test(__ui), "ui.js shows the Bard's stage and Trading post");
@@ -256,9 +269,9 @@ for (const k of J.CAREERS) {
 { const LVL = 20, REF = 600 + 20 * LVL, MC = {};
   const mins = (s, a, b) => { const k = a + ">" + b; if (MC[k] == null) { [s.x, s.y] = WORLD.places[a]; MC[k] = G.minutesTo(s, WORLD.places[b]); } return MC[k]; };
   // merchant: a sharp trader who always picks the best run (perfect knowledge, walking)
-  const merch = (cartLv, pts, hours = 4) => {
+  const merch = (cartLv, pts, hours = 4, startDay = 0) => {
     const s = fresh(LVL); s.gold = 1e6; J.st(s).mer.cart = cartLv; J.st(s).mer.pts = pts;
-    let town = "Whiterun", t = T0, end = t + hours * 3600; const g0 = s.gold; at(s, town);
+    let town = "Whiterun", t = T0 + (startDay || 0) * 7200, end = t + hours * 3600; const g0 = s.gold; at(s, town);
     const pool = ["Whiterun", "Solitude", "Riften", "Markarth", "Windhelm", "Falkreath", "Morthal", "Dawnstar", "Riverwood", "Rorikstead"];
     while (t < end) {
       for (const g of Object.keys(J.st(s).mer.cargo)) J.sell(s, g, 99, t);
@@ -273,7 +286,9 @@ for (const k of J.CAREERS) {
     for (const g of Object.keys(J.st(s).mer.cargo)) J.sell(s, g, 99, t);
     return Math.round((s.gold - g0) / hours);
   };
-  const m1 = merch(0, 0), m5 = merch(4, 260), m5p = (() => { const x = merch(4, 260); return x; })();
+  // averaged over a week of start days, so daily price wobble doesn't make the check flaky
+  const avg = (f) => Math.round([0, 1, 2, 3, 4, 5, 6].reduce((a, d) => a + f(d), 0) / 7);
+  const m1 = avg((d) => merch(0, 0, 4, d)), m5 = avg((d) => merch(4, 260, 4, d));
   console.log("  merchant, level " + LVL + ": backpack " + m1 + " gold/h, merchant's wagon " + m5 + " gold/h vs adventuring " + REF);
   ok(m1 > 40 && m1 < REF * 0.5, "a new peddler earns a little: " + m1);
   ok(m5 > REF * 0.3 && m5 < REF * 0.9, "a merchant prince pays like a job, less than dungeons: " + m5 + " vs " + REF);

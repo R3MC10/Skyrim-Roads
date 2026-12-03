@@ -1,5 +1,6 @@
-"""Skill-up toasts (skillup.js) in the browser: win a fight that raises two skills and your level, capture the toast
-mid-animation (ink on a phone, pixel on PC), check the fight result no longer lists skill-ups and the follower line stays.
+"""Skill-up notices in the browser: win a fight that raises two skills and your level; the "X increased to N" notice
+with its bar shows (levelup.js; skillup.js steps aside while levelup.js is up), on a phone and a PC; the fight result
+no longer lists skill-ups and the follower line stays.
    node serve.js 8765 &
    python3 skillup_ui.py 8765            (screenshots go to out_skillup/)"""
 import asyncio, sys, os
@@ -23,10 +24,10 @@ FIGHT = """(style) => { ART.setStyle && ART.setStyle(style); document.querySelec
   window.__dbg.fightResult({ text: 'You defeat the Bandit.', fight: f, gold: 3, loot: [], skills });
   return { won: f.won, skills }; }"""
 
-STATE = """() => { const el = document.getElementById('skillup'), f = el && el.querySelector('.su-fill');
-  const r = el ? el.getBoundingClientRect() : null;
-  return { on: !!el && el.classList.contains('on'), text: el ? el.innerText : '', m: f ? getComputedStyle(f).transform : '', r: r && [r.left, r.top, r.right, r.bottom],
-    modal: document.querySelector('#modal') ? document.querySelector('#modal').innerText : '', q: SKILLUP.queue.map(x => x.kind + ':' + x.name), vw: innerWidth }; }"""
+# skillup.js steps aside while levelup.js is up (LEVELUP.live): levelup.js shows "X increased to N" (#lvln .lvn-skill)
+STATE = """() => { const el = document.querySelector('#lvln .lvn'), r = el ? el.getBoundingClientRect() : null;
+  return { text: el ? el.innerText : '', bar: !!(el && el.querySelector('.lvn-sb, .lvn-xb')), r: r && [r.left, r.top, r.right, r.bottom],
+    modal: document.querySelector('#modal') ? document.querySelector('#modal').innerText : '', su: !!document.querySelector('#skillup.on'), live: LEVELUP.live, vw: innerWidth }; }"""
 
 async def main():
     async with async_playwright() as p:
@@ -42,24 +43,19 @@ async def main():
             await pg.set_viewport_size({"width": w, "height": h})
             r = await pg.evaluate(FIGHT, style)
             ok(r["won"], f"{style}: fight won")
-            await pg.wait_for_timeout(300)
-            st = await pg.evaluate(STATE)
-            ok(st["on"] and any(w in st["text"].lower() for w in ("increased to", "wzrasta do")), f"{style}: toast showing '{st['text'].strip()}'")
-            ok("matrix" in st["m"], f"{style}: bar mid-fill ({st['m']})")
-            ok(st["r"] and abs((st["r"][0] + st["r"][2]) / 2 - st["vw"] / 2) < st["vw"] * 0.25, f"{style}: toast roughly centred {st['r']}")
-            ok(any(x.startswith("level") for x in st["q"]), f"{style}: level-up banner waits in the queue {st['q']}")
+            st = None
+            for _ in range(40):   # the notice waits its turn in the message lane
+                st = await pg.evaluate(STATE)
+                if "increased to" in st["text"] or "wzrasta do" in st["text"]: break
+                await pg.wait_for_timeout(200)
+            ok(any(w in st["text"].lower() for w in ("increased to", "wzrasta do")), f"{style}: skill-up notice showing '{st['text'].strip()[:60]}'")
+            ok(st["bar"], f"{style}: the notice has its bar")
+            ok(st["r"] and abs((st["r"][0] + st["r"][2]) / 2 - st["vw"] / 2) < st["vw"] * 0.25, f"{style}: notice roughly centred {st['r']}")
+            ok(st["live"] and not st["su"], f"{style}: one notice, not two (skillup.js steps aside for levelup.js)")
             ok("increased to" not in st["modal"] and "wzrasta do" not in st["modal"] and "Jenassa" in st["modal"], f"{style}: result keeps the follower line, no skill-up text")
             await pg.screenshot(path=OUT + f"toast_{style}_{w}.png")
-            # tap to skip until the level-up banner shows
-            for _ in range(8):
-                if await pg.evaluate("!!(SKILLUP.current && SKILLUP.current.kind === 'level')"): break
-                await pg.evaluate("document.getElementById('skillup').click()"); await pg.wait_for_timeout(300)
-            await pg.wait_for_timeout(900)
-            lv = await pg.evaluate("(() => { const el = document.getElementById('skillup'); return el && el.classList.contains('su-level') ? el.innerText : ''; })()")
-            ok(any(w in lv.lower() for w in ("level", "poziom")), f"{style}: Level up banner '{lv.strip()[:60]}'")
-            await pg.screenshot(path=OUT + f"level_{style}_{w}.png")
-            for _ in range(20):
-                if await pg.evaluate("!SKILLUP.current && !SKILLUP.queue.length"): break
+            for _ in range(30):   # let the queue run out before the next size
+                if not await pg.evaluate("!!document.querySelector('#lvln .lvn')"): break
                 await pg.wait_for_timeout(500)
             await pg.evaluate("document.querySelectorAll('#modal').forEach(m=>m.remove())")
         ok(not errs, f"no page errors {errs[:3]}")

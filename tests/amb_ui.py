@@ -16,7 +16,9 @@ async def main():
         await pg.goto(f"http://localhost:{PORT}/index.html?net=bc&notut&p=amb"); await pg.wait_for_timeout(1500)
         await pg.click(".press"); await pg.wait_for_timeout(800)
         st = json.loads(await pg.evaluate("JSON.stringify(SOUND.state)"))
-        check("title has wind bed", any(k.startswith("wind") for k in st["beds"]), st)
+        # the title's wind is the title video's own recording now (sound.js titleWind, title-wind.mp3, phones with the video),
+        # not a drawn wind bed; the title just has to be on its own ambience
+        check("title ambience", st["amb"] == "title", st)
         await pg.click(".mi[data-t=new]"); await pg.fill("#nm", "Ambra"); await pg.click("#begin"); await pg.wait_for_timeout(1200)
         async def closeModals():
             for _ in range(10):
@@ -31,12 +33,13 @@ async def main():
         await pg.evaluate("document.querySelectorAll('#modal').forEach(m=>m.remove())"); await pg.click("[data-tab=town]"); await pg.wait_for_timeout(300)
         st = await state(); check("town scene", st["amb"] == "town" and any(k.startswith("crowd") for k in st["beds"]), st)
         print("sections:", await pg.evaluate("[...document.querySelectorAll('[data-act=shop]')].map(e=>e.dataset.id)"))
-        await pg.evaluate("document.querySelectorAll('#modal').forEach(m=>m.remove()); document.querySelector('.chip[data-act=shop][data-id=inn]').click()")
+        await pg.evaluate("document.querySelectorAll('#modal').forEach(m=>m.remove()); document.querySelector('[data-act=shop][data-id=inn]').click()")
         st = await state(); check("inn scene", st["amb"] == "inn" and any(k.startswith("hearth") for k in st["beds"]), st)
-        forge = await pg.query_selector(".chip[data-act=shop][data-id=forge], .chip[data-act=shop][data-id=blacksmith]")
+        forge = await pg.query_selector("[data-act=shop][data-id=forge], [data-act=shop][data-id=blacksmith]")
         if forge:
             await forge.evaluate("e=>e.click()"); st = await state(); check("forge scene", st["amb"] == "forge", st)
-        # weather override
+        # weather override (outdoors: rain doesn't fall inside the inn or the forge)
+        await pg.evaluate("document.querySelectorAll('#modal').forEach(m=>m.remove()); __ui.go('map')"); await pg.wait_for_timeout(300)
         await pg.evaluate("()=>{ window.__wx=WEVENTS.weather; WEVENTS.weather=()=>({id:'storm'}); }")
         st = await state(); check("storm adds rain bed", any(k.startswith("rain") for k in st["beds"]), st)
         await pg.evaluate("()=>{ WEVENTS.weather=()=>({id:'blizzard'}); }")
@@ -47,7 +50,8 @@ async def main():
         st = await state(300); check("thrash bounded", len(st["beds"]) <= 12 and st["ambVoices"] <= 16, st)
         # trip with footsteps, then riding
         await pg.evaluate("document.querySelectorAll('#modal').forEach(m=>m.remove())"); await pg.click("[data-tab=world]"); await pg.wait_for_timeout(300)
-        await pg.click("[data-act=go] >> nth=0"); await pg.wait_for_timeout(800)
+        await pg.evaluate("document.querySelectorAll('#modal').forEach(m=>m.remove())")   # quest notices (Before the Storm done…)
+        await pg.evaluate("document.querySelector('[data-act=go][data-place]')?.click()"); await pg.wait_for_timeout(800)
         await closeModals()
         st = await state(2500)
         moving = await pg.evaluate("window.__dbg.save().trip?.status")

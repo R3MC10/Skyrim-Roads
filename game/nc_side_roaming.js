@@ -75,7 +75,7 @@
           a: { say: { en: "Small thief. Very small. Went out the gate at a gallop. Toward the next town over.", pl: "Mały złodziej. Bardzo mały. Wyjechał przez bramę galopem. W stronę następnego miasta." },
             opts: [{ text: { en: "I'll catch up.", pl: "Dogonię." }, adv: true }] },
         } },
-      { title: { en: "On the Road", pl: "W drodze" }, text: { en: "Catch the thief on the road.", pl: "Dogoń złodzieja na drodze." }, wait: 120 },
+      { title: { en: "On the Road", pl: "W drodze" }, text: { en: "Go after the thief on foot. A small rider can't keep a big horse at a gallop for long: give it a couple of minutes.", pl: "Ruszaj pieszo za złodziejem. Mały jeździec nie utrzyma dużego konia w galopie długo: daj temu parę minut." }, wait: 120 },
       { title: { en: "Caught", pl: "Złapana" }, text: { en: "You've caught up with the thief.", pl: "Dogoniłeś złodzieja." },
         talk: "girl", who: { name: { en: "Sigga, a girl", pl: "Sigga, dziewczynka" } }, nodes: {
           a: { say: { en: "Don't hang me! My mam's sick in the next hold and the carriage costs more than we have. I'll bring it back. I swear.", pl: "Nie wieszaj mnie! Mama choruje w sąsiednim władztwie, a dyliżans kosztuje więcej, niż mamy. Oddam go. Przysięgam." },

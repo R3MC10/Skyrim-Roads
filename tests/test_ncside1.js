@@ -20,6 +20,25 @@ const hero = (lvl = 40) => { const s = G.newSave("sq", "Tester", "nord"); s.id =
 const clone = (o) => JSON.parse(JSON.stringify(o));
 const towns = Object.keys(WORLD.places).filter((p) => ["city", "town"].includes(WORLD.places[p][2]));
 
+// 0a. [story polish] quest clarity for EVERY hand-written side quest (all batches): each step has a title and an objective in
+// EN+PL, one way to move on (a talk that can advance or end it, being somewhere, clearing a dungeon, or a wait), real places,
+// and a wait step tells you in the Journal that it moves on by itself and how long it takes
+{
+  const plOf = (x) => x && (x._pl ?? x.pl);
+  for (const id of NCSIDE.ORDER) {
+    const q = Q[id];
+    q.stages.forEach((g, i) => {
+      const key = id + "#" + i;
+      OK(g.title && g.title.en && plOf(g.title), key + " title EN+PL");
+      OK(g.text && g.text.en && plOf(g.text), key + " objective EN+PL");
+      const kinds = [g.talk, g.go, g.clear, g.wait].filter(Boolean).length;
+      OK(kinds === 1, key + " has exactly one way to move on (" + kinds + ")");
+      if (g.talk) { const opts = Object.values(g.nodes || {}).flatMap((nd) => nd.opts || []); OK(opts.some((o) => o.adv || o.okAdv || o.failAdv || o.to != null || o.okTo != null || o.failTo != null || o.fin || o.okFin || o.failFin), key + " talk can move the quest on"); }
+      if (g.wait) { const h = NCSIDE.waitHint(g, { t0: G.now() }); OK(/moves on by itself in about [0-9]+ min/.test(h), key + " wait says so: " + h); }
+    });
+  }
+}
+
 // 0. data
 const B1 = new Set(["reach", "haafingar", "hjaalmarch", "pale", "winterhold", "eastmarch", "rift", "roaming"]);   // batch 2 (new regions, arcs) has test_ncside2.js
 const ids = NCSIDE.ORDER.filter((id) => B1.has(id.split(":")[1]) && !Q[id].batch);   // batch 3 (nc_side_b3_*.js) has its own test

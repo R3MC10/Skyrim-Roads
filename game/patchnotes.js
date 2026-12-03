@@ -10,6 +10,33 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
+    { id: "b476-qa5", build: 476, date: "4 Dec 2026", title: "Playtest fixes: dungeons, cabins, careers and Polish", items: [
+      "Dungeons: once you opened the shortcut gate, a dark layer covered the whole screen and nothing could be tapped. Fixed.",
+      "Dungeons: coming back through your shortcut no longer says the place has changed (it's the same map you left).",
+      "Cabins: help your party sends while the cabin is still being built now shows on the building site, where you can take it in.",
+      "Cabins: the roof card no longer shows the logs you just chopped as if building gave them to you.",
+      "Hunter, bard and merchant ranks earned from bounties, skinning or legendary beasts now get their own New rank card. The Market Sense perk no longer makes cheap crates sell for a coin less.",
+      "Polish: foe names in fight logs and on the knocked-down screen, the lever and rune puzzles, lesson names, the Thane greeting, dungeon bosses and finds, forts in every case form, shop weights and soul gem charge.",
+    ] },
+    { id: "b475-story", build: 475, date: "4 Dec 2026", title: "The new story: clearer steps", items: [
+      "Every step of the new story's quests now says what to do and where, and points at a place on the map (Go to, Show on map, Show the way).",
+      "Steps you can do anywhere show how far along you are in the Journal, like \"3 of 5 remembered\".",
+      "Side quests that move on by themselves after a while now say so, with the minutes left, so you can go and do something else.",
+      "Two new story moments: help the refugees settle in by doing a job in one of the town's districts, and one last night in a bed of your own before the end.",
+      "People in the story now remember what you chose earlier and bring it up when you see them again.",
+    ] },
+    { id: "b474-scrfix", build: 474, date: "4 Dec 2026", title: "Small fixes: search and the Back button", items: [
+      "Search: picking a setting (like Text size) opens Settings at that row again, instead of the menu.",
+      "The Back button closes the search window first when you opened it from the menu, instead of closing the menu hidden behind it.",
+      "The Tab menu's Settings button opens Settings straight away.",
+    ] },
+    { id: "b473-perfpass", build: 473, date: "4 Dec 2026", title: "Smoother on slow phones", items: [
+      "Menus, the map and the compass no longer make the phone redo the look of the whole screen every time something small changes. Long lists like Items and Magic feel lighter.",
+      "Pictures you've already seen stay ready when new ones finish loading, so the town picture isn't painted again and again.",
+      "A faster start in English: the game no longer prepares the Polish names when you play in English.",
+      "When the app is in the background, the screen's helpers rest, so it uses less battery.",
+      "Nothing looks different: same pictures, same effects, same sharpness.",
+    ] },
     { id: "b472-menus", build: 472, date: "4 Dec 2026", title: "Menus easier to read and find things in", items: [
       "On phones, small labels and status lines are bigger and brighter, and every button, tab and fold is at least a thumb tall.",
       "Area tab: a \"Popular here\" row on top with the places you open most, and a one-tap Sell junk when a shop here would buy it.",
@@ -3004,11 +3031,12 @@ const PATCHNOTES = (() => {
   ];
   // Coming next: refresh this list whenever you add a patch note that ships one of its lines (or every few builds).
   // NEXT_AT is the build it was last written for; tests/test_comingnext.js fails once it is 4+ builds behind the newest note.
-  const NEXT_AT = 436;
+  const NEXT_AT = 475;
   const NEXT = [
     "Our own campaign: a long new story with new regions, companions and enemies. It's a surprise, so no details yet",
-    "Hand-painted pictures replacing the simple placeholder ones",
-    "More bug fixes and polish for the new campaign, from your reports and our own playthroughs",
+    "More hand-painted pictures: gates, regions and icons",
+    "Menus that are easier to read and find things in on a phone",
+    "Fairer numbers for the new careers, homes and dungeons, and more fixes from playing them",
   ];
   /* release: hidden new-campaign entries show (at the top) only once the campaign is on; "Coming next" drops the surprise line */
   try {

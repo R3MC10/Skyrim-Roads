@@ -108,8 +108,14 @@ async def main():
                     await search(q); await pick(q.split(" ")[-1], "Quests"); await shot("to_quest", check=False)
                     if not await pg.evaluate("!!document.querySelector('.qcard.srch-flash, .qcard[id]')"): fails.append(f"{tag} quest not shown in the Journal")
                 # a setting -> the settings row
-                await search("text size"); await pick("Text size", "Settings"); await pg.wait_for_timeout(300); await shot("to_setting")
-                if not await pg.evaluate("!!document.querySelector('#modal .srch-flash')"): fails.append(f"{tag} setting row not highlighted")
+                await search("text size"); await pick("Text size", "Settings")
+                lit = False   # the row glows for 2.2 s: look before the (slow, on a busy machine) screenshot
+                for _ in range(10):
+                    lit = await pg.evaluate("!!document.querySelector('#modal .srch-flash')")
+                    if lit: break
+                    await pg.wait_for_timeout(150)
+                await shot("to_setting")
+                if not lit: fails.append(f"{tag} setting row not highlighted")
                 await pg.evaluate(CLEAR)
                 # SEARCH.open API and the back button
                 await pg.evaluate("SEARCH.open('lydia')"); await pg.wait_for_timeout(300); await shot("api_open")
