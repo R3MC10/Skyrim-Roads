@@ -6788,6 +6788,44 @@ html[lang=pl] .au-tile b{-webkit-line-clamp:3}
 #nfhbtn::before{inset:-2px}
 #hudlane.nc-hb{padding-left:52px}
 .bugbtn{width:44px;height:44px}
+
+/* [warbeat] the Warbeat: beat bars (warbeat_ui.js) */
+#tbf.wb .tbtop .tbord{display:none}
+#tbf.wb .tbdock .tbap{display:none}
+.wbboard{display:flex;flex-wrap:wrap;gap:3px 6px;align-items:center;flex:1 1 auto;min-width:0;max-height:46px;overflow:hidden;pointer-events:none}
+.wbrow{display:flex;flex-direction:column;min-width:56px;max-width:92px;flex:0 1 80px}
+.wbrow small{font-size:10px;line-height:12px;color:#e9dcc0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 2px #000}
+.wbbar{position:relative;height:6px;border-radius:3px;background:rgba(20,14,8,.75);border:1px solid rgba(232,195,106,.35);overflow:hidden}
+.wbbar .wbfill{position:absolute;inset:0;transform-origin:left center;transform:scaleX(0);background:linear-gradient(90deg,#8a6a2c,#e8c36a)}
+.wbrow.foe .wbfill{background:linear-gradient(90deg,#7a2a1e,#e0644a)}
+.wbrow.held .wbfill{background:repeating-linear-gradient(135deg,#9fb8c8 0 4px,#6d8796 4px 8px)}
+.wbrow.frz .wbbar{border-color:#bfe3f5;box-shadow:0 0 6px #9fd6f0}
+.wbrow.knock .wbbar{animation:wbknock .35s ease-out}
+@keyframes wbknock{0%{transform:translateX(0)}30%{transform:translateX(-4px)}100%{transform:translateX(0)}}
+.wbsep{width:1px;align-self:stretch;background:rgba(232,195,106,.35);margin:0 2px}
+.wbme{display:flex;align-items:stretch;gap:6px;padding:4px 6px 2px;pointer-events:auto}
+.wbsegs{position:relative;display:flex;gap:4px;flex:1 1 auto;min-width:0}
+.wbseg{position:relative;flex:1 1 0;height:34px;border-radius:8px 3px 8px 3px;background:rgba(18,12,6,.82);border:1.5px solid rgba(232,195,106,.45);overflow:hidden;display:block;font-style:normal}
+.wbseg>.wbfill{position:absolute;inset:0;transform-origin:left center;transform:scaleX(0);background:linear-gradient(90deg,rgba(138,106,44,.65),rgba(232,195,106,.85));pointer-events:none}
+.wbseg.on{border-color:#f3d68a;box-shadow:0 0 8px rgba(243,214,138,.55) inset}
+.wbseg.q{border-style:solid}
+.wbq{position:absolute;inset:2px;display:flex;align-items:center;justify-content:center;gap:4px;background:rgba(40,28,14,.72);border:1px dashed #f3d68a;border-radius:6px;color:#fbecc8;font-size:12px;z-index:1;cursor:pointer;padding:0 4px;min-width:0}
+.wbq .ic{font-family:var(--icons,inherit);font-size:16px}
+.wbq small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px}
+.wbq.w2{right:calc(-100% - 2px)}
+.wbq.w3{right:calc(-200% - 4px)}
+.wbq.short{border-color:#e0644a;color:#f4b0a0;opacity:.8}
+.wbq.g-perfect{border-style:solid;box-shadow:0 0 6px #f3d68a}
+.wbme.full .wbseg{animation:wbpulse 1.1s ease-in-out infinite}
+@keyframes wbpulse{50%{box-shadow:0 0 12px rgba(243,214,138,.8) inset}}
+.wbme.held .wbseg>.wbfill{background:repeating-linear-gradient(135deg,#9fb8c8 0 5px,#6d8796 5px 10px)}
+.wbme.auto .wbseg{border-style:dashed}
+.wbautoq{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12px;color:#fbecc8;font-style:normal;text-shadow:0 1px 2px #000;pointer-events:none;z-index:1}
+.wbbtn{flex:0 0 auto;min-width:56px;min-height:34px;border-radius:8px;border:1.5px solid rgba(232,195,106,.6);background:rgba(30,20,10,.85);color:#f3e3bd;font-size:13px}
+.wbbtn.on{background:#6b4f1d;border-color:#f3d68a}
+#tbf.wb .tbact.wbgo{border-color:#f3d68a}
+@media (prefers-reduced-motion:reduce){.wbme.full .wbseg,.wbrow.knock .wbbar{animation:none}}
+.a11y-still .wbme.full .wbseg,.a11y-still .wbrow.knock .wbbar{animation:none}
 </style>
 <script src="gameicons.js"></script>
 <script src="vrand.js"></script>
@@ -6895,6 +6933,8 @@ html[lang=pl] .au-tile b{-webkit-line-clamp:3}
 <script src="tbradial.js"></script>
 <script src="initiative.js"></script>
 <script src="tbfight.js"></script>
+<script src="warbeat.js"></script>
+<script src="warbeat_ui.js"></script>
 <script src="sharedfight.js"></script>
 <script src="noautoplay.js"></script>
 <script src="defeat.js"></script>
@@ -7171,6 +7211,7 @@ html[lang=pl] .au-tile b{-webkit-line-clamp:3}
 <script src="i18n_sweep.js"></script>
 <script src="i18n_balfear.js"></script>
 <script src="i18n_combat2.js"></script>
+<script src="i18n_warbeat.js"></script>
 <script src="i18n_fightdeclutter.js"></script>
 <script src="i18n_foepanel.js"></script>
 <script src="i18n_phonefight.js"></script>

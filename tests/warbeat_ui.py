@@ -1,0 +1,112 @@
+"""The Warbeat on the fight screen (warbeat.js + warbeat_ui.js), behind ?atb. Phone 360x640 and 412x915, PC 1280x800,
+in English and Polish. A real road fight: your beat bar sits over the moves, every foe and follower has a slim bar,
+moves line up in the beats and fire when the bar is full, a lined-up move taps out, Unleash fires early, Auto plays
+your bar, the fight ends on its result card. Nothing scrolls sideways. Screenshots go to tests/out_warbeat/.
+  node serve.js 8900 &   then   python3 warbeat_ui.py 8900"""
+import asyncio, sys, os
+from playwright.async_api import async_playwright
+PORT = sys.argv[1] if len(sys.argv) > 1 else "8900"
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out_warbeat")
+os.makedirs(OUT, exist_ok=True)
+SIZES = [(360, 640), (412, 915), (1280, 800)]
+LANGS = os.environ.get("LANGS", "en,pl").split(",")
+fails = 0
+def ok(c, msg):
+    global fails
+    if not c: fails += 1
+    print(("ok   " if c else "FAIL ") + msg)
+
+START = """()=>{ document.querySelectorAll('#modal').forEach(m=>m.remove());
+  const S=window.__dbg.save(); S.level=20; for (const k of ['One-Handed','Destruction','Restoration']) S.skills[k].lvl=45;
+  S.mpBonus=60; for (const id of ['flames','oakflesh','healing']) if (D.SPELLS[id] && !S.spells.includes(id)) S.spells.push(id);
+  S.follower={id:'lydia',hp:TOWNS.followerMax(S,'lydia'),ts:G.now()}; G.give(S,'potion_health',2); S.dungeon=null; S.trip=null;
+  S.location='Whiterun'; [S.x,S.y]=WORLD.places.Whiterun; S.location=null; G.startTrip(S,'Riverwood',WORLD.places.Riverwood.slice(0,2));
+  const d=ENC.byId.banditToll; S.trip.status='event'; S.trip.event={id:d.id,title:d.title,enc:true,...d.make(S,ENC.ctx(S))}; window.__dbg.openEvent(); }"""
+CLEAN = "document.querySelector('[data-obt=off]')?.click(); document.querySelectorAll('#obtip').forEach(e=>e.remove()); document.querySelectorAll('#tip').forEach(e=>{e.style.transition='none'; e.classList.remove('on');})"
+WIDE = "document.scrollingElement.scrollWidth <= innerWidth + 1 && (()=>{const t=document.querySelector('#tbf'); return !t || t.scrollWidth <= t.clientWidth + 1})()"
+INBOX = """(sel)=>{ const e=document.querySelector(sel); if(!e) return false; const r=e.getBoundingClientRect(); return r.width>0 && r.left>=-1 && r.right<=innerWidth+1 && r.top>=-1 && r.bottom<=innerHeight+1; }"""
+
+async def main():
+    async with async_playwright() as p:
+        b = await p.chromium.launch()
+        for lang in LANGS:
+            for (w, h) in SIZES:
+                tag = f"{lang}_{w}x{h}"
+                ctx = await b.new_context(viewport={"width": w, "height": h}, device_scale_factor=1, has_touch=w < 900)
+                await ctx.add_init_script("try{const k='rotn_prefs';localStorage.setItem(k,JSON.stringify({...JSON.parse(localStorage.getItem(k)||'{}'),lang:'%s',tips:false,tbGames:false}))}catch(e){}" % lang)
+                pg = await ctx.new_page(); pg.set_default_timeout(int(os.environ.get("PWTIMEOUT", "30000")))
+                errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
+                async def shot(n): await pg.screenshot(path=os.path.join(OUT, f"{tag}_{n}.png"))
+                async def tap(sel):   # a real tap; on a busy machine the screen may redraw under it: then a script click
+                    await pg.evaluate(CLEAN)
+                    try: await pg.click(sel, timeout=4000)
+                    except Exception: await pg.evaluate("(s)=>document.querySelector(s)?.click()", sel)
+                for _ in range(3):
+                    await pg.goto(f"http://localhost:{PORT}/index.html?released&nosamples&atb&tb&net=bc&notut&p=wb{lang}{w}"); await pg.wait_for_timeout(1500)
+                    if await pg.evaluate("typeof ENC!=='undefined' && typeof WBUI!=='undefined' && typeof WARBEAT!=='undefined'"): break
+                await pg.wait_for_selector(".press"); await pg.click(".press"); await pg.wait_for_timeout(300); await pg.click(".mi[data-t=new]"); await pg.wait_for_selector("#nm"); await pg.fill("#nm", "Tester"); await pg.click("#begin"); await pg.wait_for_timeout(1200)
+                await pg.evaluate(START); await pg.wait_for_timeout(300)
+                await pg.click("#modal [data-act=ev][data-c=fight]"); await pg.wait_for_timeout(800); await pg.evaluate(CLEAN)
+                ok(await pg.evaluate("!!document.querySelector('#tbf.wb') && !!TB.session?.wb"), f"{tag}: the fight runs on the Warbeat")
+                ok(await pg.evaluate("document.querySelectorAll('#tbf .wbme .wbseg').length===3"), f"{tag}: your bar has 3 beats")
+                ok(await pg.evaluate(INBOX, "#tbf .wbme"), f"{tag}: your bar is on screen")
+                rows = await pg.evaluate("[...document.querySelectorAll('#tbf .wbboard .wbrow')].map(r=>r.className)")
+                ok(any("foe" in r for r in rows) and any("hero" in r for r in rows), f"{tag}: foes and your follower have bars {rows}")
+                lab = await pg.evaluate("document.querySelector('#tbf [data-tba=end] b')?.textContent||''")
+                ok(lab == ("Uwolnij" if lang == "pl" else "Unleash"), f"{tag}: End turn is Unleash ({lab})")
+                # the bars fill as fight time runs (unless your full bar is waiting for you: Calm)
+                g0 = await pg.evaluate("TB.session.wb.t"); await pg.wait_for_timeout(700); g1 = await pg.evaluate("TB.session.wb.t")
+                ok(g1 > g0 or await pg.evaluate("TB.session.wb.waiting || TB.busy"), f"{tag}: fight time runs ({g0} → {g1})")
+                await shot("1_start")
+                # line up three blows, take one out, put it back
+                for _ in range(3): await tap("#tbf [data-tba=attack]"); await pg.wait_for_timeout(120)
+                n = await pg.evaluate("TB.session.wb.me.q.length")
+                ok(n == 3 or await pg.evaluate("TB.session.wb.log.some(x=>x.id==='me')"), f"{tag}: three blows line up ({n})")
+                await shot("2_lineup")
+                if await pg.evaluate("!!document.querySelector('#tbf .wbq')"):
+                    await tap("#tbf .wbq"); await pg.wait_for_timeout(150)
+                    ok(await pg.evaluate("TB.session.wb.me.q.length") < n, f"{tag}: a lined-up blow taps out")
+                    await tap("#tbf [data-tba=attack]")
+                # wait for the bar to fire them
+                fired = False
+                for _ in range(80):
+                    await pg.evaluate(CLEAN)
+                    if await pg.evaluate("TB.session.wb.log.some(x=>x.id==='me') || TB.session.done"): fired = True; break
+                    await pg.wait_for_timeout(200)
+                ok(fired, f"{tag}: the full bar fires the line-up")
+                ok(await pg.evaluate("TB.session.ev.some(e=>e.who==='me' && e.kind==='me')") or await pg.evaluate("TB.session.done"), f"{tag}: your blows land")
+                await pg.wait_for_timeout(600); await shot("3_fired")
+                # Unleash early: wait for 1 beat, line up 1 blow, fire
+                if not await pg.evaluate("TB.session.done"):
+                    for _ in range(60):
+                        if await pg.evaluate("TB.session.wb.me.g>=1 || TB.session.done"): break
+                        await pg.wait_for_timeout(150)
+                    k0 = await pg.evaluate("TB.session.wb.log.filter(x=>x.id==='me').length")
+                    await tap("#tbf [data-tba=attack]"); await pg.wait_for_timeout(100)
+                    await tap("#tbf [data-tba=end]"); await pg.wait_for_timeout(200)
+                    ok(await pg.evaluate(f"TB.session.wb.log.filter(x=>x.id==='me').length > {k0} || TB.session.done"), f"{tag}: Unleash fires early")
+                ok(await pg.evaluate(WIDE), f"{tag}: nothing scrolls sideways")
+                # Auto plays the rest; the foe drops to 1 health
+                if not await pg.evaluate("TB.session.done"):
+                    await pg.evaluate(CLEAN)
+                    await tap("#tbf [data-wbx=auto]"); await pg.wait_for_timeout(150)
+                    if not await pg.evaluate("TB.session.wb.me.autoQ===true"): await tap("#tbf [data-wbx=auto]"); await pg.wait_for_timeout(150)   # a slow tap may have toggled it twice
+                    ok(await pg.evaluate("TB.session.wb.me.autoQ===true && !!document.querySelector('#tbf .wbme.auto')"), f"{tag}: Auto takes your next bar")
+                    await shot("4_auto")
+                for _ in range(120):
+                    if await pg.evaluate("!!TB.session?.done"): break
+                    await pg.evaluate("(()=>{const s=TB.session; if(!s) return; s.f.ehp=Math.min(s.f.ehp,1); if(s.wb && s.wb.me && !s.wb.me.q.length) s.wb.me.autoQ=true; if (s.field) s.field.foes.forEach(x=>{x.hp=Math.min(x.hp,1)});})()")
+                    await pg.evaluate(CLEAN); await pg.wait_for_timeout(250)
+                ok(await pg.evaluate("!!TB.session?.done"), f"{tag}: the fight ends")
+                card = False
+                for _ in range(40):
+                    if await pg.evaluate("!!document.querySelector('#tbf .c2res.on, #tbf .tbdone')"): card = True; break
+                    await pg.wait_for_timeout(250)
+                ok(card, f"{tag}: the way out shows")
+                await shot("5_end")
+                ok(not errs, f"{tag}: no page errors {errs[:3]}")
+                await ctx.close()
+        await b.close()
+    print("ALL OK" if not fails else f"{fails} FAILED")
+    sys.exit(1 if fails else 0)
+asyncio.run(main())
