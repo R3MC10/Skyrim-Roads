@@ -190,5 +190,8 @@ try {
   const r = c.NCEND.afterAct(S, { p: "vaskareth", tier: 0, mods: [] }, { cleared: true, text: "" });
   ok(/Awatar rozpada się/.test(r.text) && !/breaks apart|gold/.test(r.text), "realm cleared in Polish: " + r.text);
 } catch (e) { ok(false, "realm cleared in Polish: " + e.message); }
+// [endgame QA] nc_endgame_data.js loads after i18n.js: its avatar, dragon and artifact names still reach the translator
+ok(pl("The avatar of the quiet that eats falls. In the chest behind it: 321 gold, Elven Sword.").startsWith("Awatar Ciszy, Która Pożera pada."), "realm avatar name in a dungeon boss line in Polish: " + pl("The avatar of the quiet that eats falls. In the chest behind it: 321 gold, Elven Sword."));
+ok(pl("Skorvahl the Unburied") === "Skorvahl Niepogrzebany", "ancient dragon name in Polish: " + pl("Skorvahl the Unburied"));
 console.log(fails ? `FAILED ${fails} of ${n}` : `qatext ok (${n} checks)`);
 process.exit(fails ? 1 : 0);

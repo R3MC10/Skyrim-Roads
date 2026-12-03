@@ -13,7 +13,7 @@ const PATCHNOTES = (() => {
     { id: "b477-endgame", build: 477, date: "4 Dec 2026", title: "The end of the story: fixes", items: [
       "If you were already past the refugees' step in Act I or the start of Act VI when the last update came, the story put you one step back (a fight or talk again, rewards twice). You now stay where you were.",
       "Polish: the quest step card no longer mixes English into the next step's text, and the line about the story sharpening your skills is in Polish.",
-      "After the story: realm runs, dragon hunts and seasonal hunts tell you what you won in your own language.",
+      "After the story: realm runs, dragon hunts and seasonal hunts tell you what you won in your own language, and the realm avatars, ancient dragons and their trophies have their Polish names.",
       "Legend levels: the bonus to pick now also shows in the Journal, where the epilogue tells you to look (it's still in World news too).",
       "The Avatar of the Quiet That Eats was much harder than the other realm avatars at its top tier. Now it's in line with them.",
     ] },

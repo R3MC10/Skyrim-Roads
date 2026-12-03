@@ -185,6 +185,8 @@ const NCENDDATA = (() => {
     walk(REALMS); walk(TIERS); walk(MODS); walk(ARTIFACTS); walk(DRAGONS); walk(SEASONS);
     for (const d of Object.values(DRAGONS)) add(d.n, d.pl);
     for (const d of Object.values(SEASONS)) add(d.n, d.pl);
+    /* [endgame QA] this file loads after i18n.js, which reads I18N_EXTRA only once: hand the new words over (older lines win) */
+    try { if (typeof I18N !== "undefined" && I18N.add && I18N.PL) { const fresh = {}; for (const [k, v] of Object.entries(X.words)) if (!(k in I18N.PL)) fresh[k] = v; I18N.add(null, fresh); } } catch (e) { /* English only */ }
   }
   return { REALMS, TIERS, MODS, POOL, ARTIFACTS, DRAGONS, SEASONS, WORDS };
 })();
