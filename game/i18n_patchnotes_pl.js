@@ -7,6 +7,10 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b482-leaderout": ["Przywódca prowadzi do wyjścia",
+      "Lochy drużyny: gdy przywódca drużyny opuszcza loch, cała drużyna wychodzi teraz razem z nim. Głosowanie o łupy odbywa się dla wszystkich jak zwykle (złoto po równo), a potem wszyscy jesteście razem na zewnątrz.",
+      "Każdy widzi, kto go wyprowadził, i nikt nie zostaje na starym ekranie komnaty. Przycisk Wyjdź u przywódcy mówi teraz Wyprowadź drużynę.",
+      "Jeśli wyjdzie ktoś inny, nadal wychodzi sam, a reszta idzie dalej z przywódcą."],
     "b481-endgame": ["Koniec opowieści: poprawki",
       "Jeśli przy poprzedniej aktualizacji byłeś już za krokiem z uchodźcami w akcie I albo za początkiem aktu VI, opowieść cofała cię o jeden krok (walka albo rozmowa jeszcze raz, nagrody podwójnie). Teraz zostajesz tam, gdzie byłeś.",
       "Po polsku: karta kroku zadania nie wtrąca już angielskiego w opis następnego kroku, a zdanie o tym, że opowieść wyostrza twoje umiejętności, jest po polsku.",

@@ -10,6 +10,11 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
+    { id: "b482-leaderout", build: 482, date: "4 Dec 2026", title: "The leader leads the way out", items: [
+      "Party dungeons: when the party leader leaves a dungeon, the whole party now leaves with them. The loot vote runs for everyone as usual (gold split evenly), then you're all outside together.",
+      "Everyone sees who led them out, and nobody is left on an old room screen. The leader's Leave button now says Lead the party out.",
+      "If someone else leaves, they still go alone and the rest of you carry on with the leader.",
+    ] },
     { id: "b481-endgame", build: 481, date: "4 Dec 2026", title: "The end of the story: fixes", items: [
       "If you were already past the refugees' step in Act I or the start of Act VI when the last update came, the story put you one step back (a fight or talk again, rewards twice). You now stay where you were.",
       "Polish: the quest step card no longer mixes English into the next step's text, and the line about the story sharpening your skills is in Polish.",
