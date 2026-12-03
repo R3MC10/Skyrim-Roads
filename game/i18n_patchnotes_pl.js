@@ -7,6 +7,9 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b486-oldnames": ["Koniec starych nazw na pierwszych ekranach",
+      "Ekran tytułowy, opowieść na początek, tworzenie postaci, pomoc i podpowiedzi używają teraz wszędzie nowych nazw krainy, po polsku i po angielsku: starych już tam nie ma.",
+      "Zdania, które porównywały grę do innej gry, są napisane od nowa, a powiadomienia w telefonie też używają nowych nazw."],
     "b485-rigfix": ["Twój malowany bohater złożony jak należy",
       "Głowa siedzi teraz na szyi, a szyja chowa się w kołnierzu, dla każdej rasy i każdej zbroi. Wcześniej wyglądała jak przyklejona na kołnierzu.",
       "Dłoń z mieczem jest w jednej linii z przedramieniem. Pięść nie zgina się już dziwnie od ręki, a broń obraca się razem z nią.",
