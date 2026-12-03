@@ -41,7 +41,9 @@ const MENUTOP = (() => {
     const key = listKey(sky), same = el.dataset.mtKey === key;
     const y = same ? el.querySelector(".sky-list")?.scrollTop || 0 : 0;
     el.dataset.mtKey = key;
-    return () => { const l = el.querySelector(".sky-list"); if (l) l.scrollTop = y; };
+    /* [firstuse] a fresh list already starts at 0: setting it anyway made the browser lay the whole menu out right
+       there (~0.8 s with 171 spells on a slow phone) */
+    return () => { const l = el.querySelector(".sky-list"); if (l && y) l.scrollTop = y; };
   }
   /* a new window: focus its first control without scrolling the window down to it */
   function focusFirst(root, sel = "button") {

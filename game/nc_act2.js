@@ -231,6 +231,7 @@
   const BR = [BRENNA, 9], OD = [ODALYS, 8], AS = [ASLAUG, 6];
   NCQ.add("nc_act2", {
     main: true, story: "claw",
+    added: [{ at: 7, flag: "nc2_lodge" }, { at: 8, flag: "nc2_trail_done" }],   // the lodge contract + the troll trail came in build 482 (NCQ.relayout moves older heroes on)
     name: t("The Hungry Holds", "Głodne władztwa"), giver: t("The map in the mask", "Mapa z maski"),
     rec: [12, 12, 13, 13, 14, 14, 15, 15, 15, 15, 15, 16, 16, 17, 17, 18, 19],
     stages: [

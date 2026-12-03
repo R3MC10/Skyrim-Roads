@@ -280,8 +280,16 @@ const TB = (() => {
     estimate(f) {
       const s = f.s, st = this.st, R = T.rounds[this.kind] || T.rounds.normal;
       let w = 0, m = 0;
+      /* [bal2] size from a steady round, not the opening blow: "first strike of a fight" perks (Great Critical Charge,
+         Critical Charge, Marksman, Leap Attack...) land once, but swing() read at the start of the fight counted them in
+         every round, so a two-hander with them met a foe sized for ~1.5x what it really dealt (test_combos: a level-25
+         two-hander beat a Bandit chief 8% of the time). The opener's extra is spread over the fight instead. */
+      const fh = f.firstHit; let open1 = 0;
       try {
-        const ai = typeof COMBATAI !== "undefined" && COMBATAI.swing, sw = ai ? COMBATAI.swing(f, false) : f.weaponDamage();
+        const ai = typeof COMBATAI !== "undefined" && COMBATAI.swing;
+        if (ai && fh) { const a1 = COMBATAI.swing(f, !!(f.paCost && f.paCost <= f.sp)); f.firstHit = false; open1 = Math.max(0, a1 - COMBATAI.swing(f, !!(f.paCost && f.paCost <= f.sp))); }
+        f.firstHit = false;
+        const sw = ai ? COMBATAI.swing(f, false) : f.weaponDamage();
         if (f.regenSp > 0 && G.maxStamina) {
           /* [post-combat2 balance] a turn holds up to 3 AP of moves paid in stamina, so what you deal a round follows your
              stamina: what comes back each round plus your pool spread over the fight, a power attack first when you can
@@ -291,10 +299,22 @@ const TB = (() => {
           if (ai && pa > 0 && B >= pa) { w = COMBATAI.swing(f, true); B -= pa; n = 1; }
           w = (w + sw * clamp(B / atk, n ? 0 : 1, MAX_ACTS - 2 * n)) * T.est.k;   // [threeap] a power attack takes 2 of the 3 AP
         } else w = sw * (SWINGS[f.wt] || 2) * 0.8;
-      } catch (e) { w = 0; }
+        w += open1 * T.est.k / R;   // the opening blow's extra, once a fight
+      } catch (e) { w = 0; } finally { f.firstHit = fh; }
+      const mpB = f.regenMp * MP_REGEN + T.est.pool * f.mp / R;   // magicka a round: what comes back plus the pool spread over the fight
       for (const id of s.spells || []) {
         const sp = D.SPELLS[id]; if (!sp || sp.kind !== "damage") continue;
-        try { const d = G.spellDamage(s, sp), c = Math.max(1, G.spellCost(s, sp)), casts = clamp((f.regenMp * MP_REGEN + T.est.pool * f.mp / R) / c, 1, BIG.has(tierOf(id, sp)) ? 1 : MAX_ACTS - 1); m = Math.max(m, d * casts * T.est.mk); } catch (e) { /* skip */ }   // casts a round your magicka pays for (like stamina above)
+        try {
+          /* [bal2] dual casting (2 AP: 2.2x the damage for 2.8x the magicka) is what a mage with the Dual Casting perks
+             really throws; leaving it out sized foes for about half of a level-20 mage's damage (stack sim: elites over in
+             2.5 rounds, dungeon masters in 3.8) */
+          const d = G.spellDamage(s, sp), c = Math.max(1, G.spellCost(s, sp)), casts = clamp(mpB / c, 1, BIG.has(tierOf(id, sp)) ? 1 : MAX_ACTS - 1);
+          m = Math.max(m, d * casts * T.est.mk);   // casts a round your magicka pays for (like stamina above)
+          if (typeof MAGIC !== "undefined" && MAGIC.dualable && MAGIC.dualable(sp) && G.dualCost) {
+            const dc = Math.max(1, G.dualCost(s, sp, f)), dd = d * MAGIC.DUAL_POWER;
+            m = Math.max(m, dd * clamp(mpB / dc, 0, 1) * T.est.mk);   // one dual cast a round (2 of the 3 AP), as often as the magicka allows
+          }
+        } catch (e) { /* skip */ }
       }
       let sm = 0;   // a summon you can afford fights beside you
       for (const id of s.spells || []) { const sp = D.SPELLS[id]; if (!sp || sp.kind !== "summon" || !G.spellSummon) continue; try { if (G.spellCost(s, sp) <= f.mp) sm = Math.max(sm, G.spellSummon(s, sp, f).dmg || 0); } catch (e) { /* skip */ } }

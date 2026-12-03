@@ -220,6 +220,25 @@ for (const [dlg, flag, base] of [["nc6_council", "nc6_council"], ["nc6_council",
   OK(M.nc2f["nc_act6:0"], "member gets the stage flag");
 }
 
+// 6b. [endgame QA] heroes who were already past a step added later (Act I "Room for Them", Act VI "The Night Before")
+// keep their place: the old numbering moves up by one, once; heroes on the new numbering are left alone
+{
+  const s = hero("lay1"); s.nc2f = { nc_act5_done: 1, "nc_act6:0": 1, "nc_act6:1": 1, "nc_act6:2": 1, "nc_act6:3": 1, "nc_act6:4": 1, nc6_council: 1, nc6_banners: 1, nc6_town: 1 };
+  (s.quests = s.quests || {}).nc_act6 = { stage: 5, t: G.now() };   // old numbering: stage 5 was The Unmaking (now stage 6)
+  NCQ.relayout(s);
+  OK(s.quests.nc_act6.stage === 6 && NCQ.DEFS.nc_act6.stages[6].title.en === "The Unmaking", "an old Act VI save stays on The Unmaking");
+  OK(s.nc2f["nc_act6:5"] && s.nc2f["nc_act6:1"] && !s.nc2f["nc_act6:6"], "stage flags move with it");
+  NCQ.relayout(s); OK(s.quests.nc_act6.stage === 6, "moved only once");
+  const nw = hero("lay2"); nw.nc2f = { nc_act5_done: 1 }; NCQ.start(nw, "nc_act6"); nw.quests.nc_act6.stage = 5; NCQ.relayout(nw);
+  OK(nw.quests.nc_act6.stage === 5, "a hero who started on the new numbering is left alone");
+  const mid = hero("lay3"); mid.nc2f = { nc6_night: 1 }; (mid.quests = mid.quests || {}).nc_act6 = { stage: 5, t: G.now() }; NCQ.relayout(mid);
+  OK(mid.quests.nc_act6.stage === 5, "a hero who already slept the Night Before is left alone");
+  const a1 = hero("lay4"); (a1.quests = a1.quests || {}).nc_act1 = { stage: 11, t: G.now() }; NCQ.relayout(a1);
+  OK(a1.quests.nc_act1.stage === 12 && NCQ.DEFS.nc_act1.stages[12].title.en === "The Guest List", "an old Act I save on The Guest List stays there");
+  const a2 = hero("lay5"); (a2.quests = a2.quests || {}).nc_act1 = { stage: 9, t: G.now() }; NCQ.relayout(a2);
+  OK(a2.quests.nc_act1.stage === 9, "an old Act I save right at the new step just does it");
+}
+
 // 7. Polish
 OK(I18N.PL["The Unwritten"] === "Niezapisane" || (I18N.tr && I18N.tr("The Unwritten") === "Niezapisane"), "act name in Polish");
 OK(I18N.PL["Morrowane's Tallymen"] === "Rachmistrze Morrowane", "Tallymen in Polish");

@@ -83,7 +83,7 @@ const ACCESS = (() => {
   const realMM = DOM && typeof window.matchMedia === "function" ? window.matchMedia.bind(window) : null;
   const sysReduce = () => { try { return !!(realMM && realMM("(prefers-reduced-motion: reduce)").matches); } catch { return false; } };
   const reduceMotion = () => (cur.a11yMotion === "on" ? true : cur.a11yMotion === "off" ? false : sysReduce());
-  const mqListeners = new Set();
+  const mqListeners = new Set(), hooked = new Set();
   function fakeMQL(q, real) {
     const fire = () => { const ev = { matches: reduceMotion(), media: q }; for (const fn of [...mqListeners]) if (fn.q === m) try { fn.f.call(m, ev); } catch (e) { console.warn("reduce-motion listener", e); } if (typeof m.onchange === "function") try { m.onchange(ev); } catch { /* ignore */ } };
     const m = {
@@ -95,7 +95,9 @@ const ACCESS = (() => {
       removeListener(f) { this.removeEventListener("change", f); },
       dispatchEvent() { fire(); return true; },
     };
-    try { real.addEventListener("change", () => { if (cur.a11yMotion === "auto") { apply(); fire(); } }); } catch { /* old browsers */ }
+    /* [firstuse] one listener on the real query for each query text, not one per call: motion.js asks matchMedia every
+       time it checks, and every call left a listener (and this object) alive for good: ~270 more per minute of play */
+    if (!hooked.has(q)) { hooked.add(q); try { real.addEventListener("change", () => { if (cur.a11yMotion === "auto") { apply(); notifyMotion(); } }); } catch { /* old browsers */ } }
     m._fire = fire;
     return m;
   }
@@ -108,7 +110,11 @@ const ACCESS = (() => {
       return f;
     };
   }
-  const notifyMotion = () => { for (const f of fakes) f._fire(); };
+  /* every query someone listens to (addEventListener / onchange) and the newest ones handed out hear the change, once each */
+  function notifyMotion() {
+    const all = new Set(fakes); for (const x of mqListeners) all.add(x.q);
+    for (const f of all) f._fire();
+  }
 
   // ---- colour helpers (also usable directly: ACCESS.col("hp", "#c4413a"))
   const pal = () => PAL[cur.a11yColour] || null;

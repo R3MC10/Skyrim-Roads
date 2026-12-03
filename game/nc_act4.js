@@ -253,6 +253,7 @@
   const embr = (S, id) => { try { if (typeof NCEMBER !== "undefined" && NCEMBER.unlock) NCEMBER.unlock(S, id); } catch (e) { /* wakes on its own at the score */ } };
   NCQ.add("nc_act4", {
     main: true, story: "claw",
+    added: [{ at: 8, flag: "nc4_rorik_back" }],   // Held Until Payment (Orotheim) came in build 482 (NCQ.relayout)
     name: t("The Remembering", "Pamiętanie"), giver: ODALYS,
     rec: [26, 26, 27, 27, 27, 28, 28, 29, 29, 29, 30, 31, 31, 32, 32, 33, 33],
     stages: [

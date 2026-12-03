@@ -25,7 +25,7 @@ let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 21474836
 const J = JOBSMOD, DT = JOBSDATA, R = JMRHYTHM;
 const fresh = (lvl = 15, perks = {}) => { const s = G.newSave("j" + Math.random(), "Tester", "nord"); s._test = true; s.inv = []; s.gold = 100000; s.level = lvl; s.perks = { ...perks }; s.trip = null; s.dungeon = null; return s; };
 const at = (s, town) => { s.location = town; [s.x, s.y] = WORLD.places[town]; s.trip = null; return s; };
-const T0 = G.now();
+const T0 = process.env.JM_T0 ? +process.env.JM_T0 : 1800000000;   // [bal2] a fixed moment: prices wobble by the day, so a real clock made two checks fail on some days
 
 // ---- 1. ladders
 for (const k of J.CAREERS) {
@@ -257,6 +257,7 @@ for (const k of J.CAREERS) {
   J.buy(s, "wine", 1); J.sell(s, "wine", 1); J.conDrop(s); J.learnSheet(s, "lantern");
   for (const [en, p] of J.PAIRS) ok(p && p.trim() && (p !== en || /^(Bard)$/.test(en)), "Polish for: " + en);
   ok(J.PAIRS.length > 80, "pairs collected: " + J.PAIRS.length);
+  { const far = at(fresh(), "Whiterun"), e = J.join(far); ok(e && /w Samotni\\./.test(e.err || ""), "PL: the Hall's town comes from NAMES in its case: " + (e && e.err)); }
   for (const n2 of ["Crowd Pleaser", "Wagon Master", "Market Sense", "Lodge Veteran", "Wagon robbers"]) ok(I18N.tr(n2) && I18N.tr(n2) !== n2, "PL: " + n2);
   ok(I18N.tr("Song Sheet: Seven Winters at the Ford") === "Karta z pieśnią: Siedem zim przy brodzie" || /Karta z pieśnią/.test(I18N.name ? I18N.name("item", "jm_sheet_ford", "Song Sheet: Seven Winters at the Ford") : ""), "PL: song sheet names");
   I18N.lang = () => "en";

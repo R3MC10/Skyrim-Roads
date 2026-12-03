@@ -116,12 +116,14 @@ const NCQ = (() => {
      most-trained skills by part of a level, so a player who follows the story stays at the recommended level for Acts V–VI.
      STORY_XP[act] = fraction of a skill level per stage, for each of the three skills. */
   const STORY_XP = { 4: 0.6, 5: 0.9, 6: 1.1 };
+  /* [endgame QA] known before the switch hands NCQ.PL to I18N (pair() inside storyXp ran too late: the line stayed English) */
+  const XP_HEAD = { en: "What you've lived through sharpens your skills.", pl: "To, co przeżyłeś, wyostrza twoje umiejętności." }; pair(XP_HEAD);
   function storyXp(S, id) {
     const act = +((/^nc_act(\d)$/.exec(id) || [])[1] || 0), frac = STORY_XP[act];
     if (!frac || !S || !S.skills || typeof G === "undefined" || !G.useSkill || typeof F === "undefined" || !F.skillXpNeeded) return "";
     const top = Object.entries(S.skills).filter(([k, v]) => k !== "Athletics" && v && v.lvl < 100).sort((a, b) => b[1].lvl - a[1].lvl).slice(0, 3);
     const ups = []; try { for (const [k, v] of top) { v.xp = (+v.xp || 0) + frac * F.skillXpNeeded(k, v.lvl); ups.push(...G.useSkill(S, k, 0)); } } catch (e) { return ""; }
-    const head = pair({ en: "What you've lived through sharpens your skills.", pl: "To, co przeżyłeś, wyostrza twoje umiejętności." });
+    const head = pair(XP_HEAD);
     return ups.length ? head + " " + ups.join(". ") + "." : head;
   }
   function add(id, d) {
@@ -174,16 +176,41 @@ const NCQ = (() => {
     const q = (S.quests = S.quests || {});
     if (q[id]) return "";
     q[id] = { stage: 0, t: typeof G !== "undefined" ? G.now() : Date.now() / 1000, base: { ...(S.stats || {}) } };
+    if (d.added && d.added.length) q[id].lay = d.added.length;
     if (d.stages[0].scene) NCSTORY.queueScene(S, d.stages[0].scene);
     const pl = typeof I18N !== "undefined" && I18N.lang && I18N.lang() === "pl";
     const msg = pl ? `Nowe zadanie: ${d.name.pl}.` : `New quest: ${d.name.en}.`;
     try { if (typeof G !== "undefined" && G.note) G.note(S, " " + msg); } catch (e) { /* noted later */ }
     return msg;
   }
+  /* [endgame QA] a step added to a line after players already started it (def.added: [{ at: index in today's list, flag:
+     a flag only that step's reward sets }], oldest first). A hero who was already past that point when the update came
+     still has the old numbering: their step index (and the "<quest>:<n>" flags) would point one step back, so they'd
+     replay a fight or a talk they already did. Here they move up by one, once per added step (q.lay stamps it). A hero
+     past the point who has the step's flag played it already (new numbering) and is left alone. */
+  function relayout(S) {
+    if (!S || !S.quests) return 0;
+    let moved = 0;
+    for (const [id, d] of Object.entries(DEFS)) {
+      const q = S.quests[id], add = d.added;
+      if (!q || !add || !add.length || (+q.lay || 0) >= add.length) continue;
+      for (let k = +q.lay || 0; k < add.length; k++) {
+        const a = add[k];
+        if (q.done || !((+q.stage || 0) > a.at) || flag(S, a.flag)) continue;
+        q.stage = (+q.stage || 0) + 1;
+        const f = (S.nc2f = S.nc2f || {});
+        for (let j = d.stages.length - 1; j > a.at; j--) { if (f[`${id}:${j - 1}`]) f[`${id}:${j}`] = 1; else delete f[`${id}:${j}`]; }
+        f[`${id}:${a.at}`] = 1;
+        moved++;
+      }
+      q.lay = add.length;
+    }
+    return moved;
+  }
   const started = (S, id) => !!(S && S.quests && S.quests[id]);
   const doneQ = (S, id) => !!(S && S.quests && S.quests[id] && S.quests[id].done);
   const stage = (S, id) => (S && S.quests && S.quests[id] ? (S.quests[id].done ? DEFS[id].stages.length : S.quests[id].stage) : -1);
-  return { add, start, started, done: doneQ, stage, register, foe, flag, setFlag, pair, t, DEFS, PL, storyXp, STORY_XP, get registered() { return registered; } };
+  return { add, start, started, done: doneQ, stage, register, relayout, foe, flag, setFlag, pair, t, DEFS, PL, storyXp, STORY_XP, get registered() { return registered; } };
 })();
 
 const NCSTORY = (() => {
@@ -249,6 +276,7 @@ const NCSTORY = (() => {
     if (!S || !on(S)) return "";
     curS = S;
     NCQ.register();
+    try { NCQ.relayout(S); } catch (e) { /* the old numbering stays */ }
     clock(S);
     if (!introDone(S)) return "";
     giveLetter(S);

@@ -8,6 +8,8 @@
    they already reached (featlock.js migrate). Every card comes in English and Polish, one at a time.
    Loads after featlock.js and the mods (survival, spells, perks2x, hunting, combat, QoL, gear/museum), before ui.js. */
 const PACING = (() => {
+  /* the Hall of Finds' town, through NAMES (a reskin shows its own name; Polish lines carry their own case) */
+  const museumTown = () => { try { return typeof NAMES !== "undefined" ? NAMES.place("Whiterun") : "Whiterun"; } catch (e) { return "Whiterun"; } };
   const FL = typeof FEATLOCK !== "undefined" ? FEATLOCK : null;
   const lv = (s) => Math.max(1, Math.floor(+(s && s.level) || 1));
   const act1 = (s) => (FL ? FL.act1(s) : -1);
@@ -81,7 +83,7 @@ const PACING = (() => {
       pl: { name: "Tropienie", line: "Na dziczy pojawiają się teraz świeże tropy i widać je na mapie. Idź za nimi z zakładki Okolica." },
       when: (s) => !!hm(s).lv || +(hm(s).skins || 0) >= 2 || lv(s) >= 6, used: (s) => has(hm(s).kills) || !!hm(s).trail },
     // ---- museum.js (gear mod): after your first one-of-a-kind find
-    { id: "museum", name: "Hall of Finds", line: "You found something one of a kind. In Whiterun's Hall of Finds (Area tab) you can put it on display: full wings pay a reward.",
+    { id: "museum", name: "Hall of Finds", line: `You found something one of a kind. In ${museumTown()}'s Hall of Finds (Area tab) you can put it on display: full wings pay a reward.`,
       pl: { name: "Sala Znalezisk", line: "Masz coś jedynego w swoim rodzaju. W Sali Znalezisk w Białej Grani (zakładka Okolica) możesz to wystawić: pełne skrzydła dają nagrodę." },
       sections: ["museum"],
       when: (s) => { if (typeof MUSEUM === "undefined") return false; const all = slots || (slots = new Set(MUSEUM.allSlots())); return all.size > 0 && owned(s, (id) => all.has(id)); },

@@ -105,6 +105,30 @@ OK(["nc_brenna", "nc_torvar"].every((c) => NCSTORY2.VAULT_LINES[c]) && NCSTORY2.
   NCSTORY2.openLodge(s); OK(FEATLOCK.isOpen(s, "hm_lodge") && FEATLOCK.isOpen(s, "hm_tracks"), "the contract opens the lodge and tracking (was locked: " + lockedBefore + ")"); }
 { const s = hero("away"); at(s, "Markarth"); s.quests = { nc_act2: { stage: 8, t: G.now() } }; s.nc2f = {}; OK(!HUNTMOD.storyFor(s), "no troll trail far from the Pale"); }
 
+// story round 2: heroes already past the two added steps (old numbering) keep their place, once; new-numbering heroes are left alone
+{
+  const T = (i) => NCQ.DEFS.nc_act2.stages[i].title.en;
+  OK(T(7) === "The Lodge's Contract" && T(8) === "The Troll Trail" && T(9) === "The Jar-Keepers", "Act II's added steps sit at 7 and 8");
+  const old = hero("lay1"); (old.quests = old.quests || {}).nc_act2 = { stage: 9, t: G.now() };   // old numbering: 9 was The Vigil's Fire
+  old.nc2f = { nc_act1_done: 1 }; for (let j = 0; j < 9; j++) old.nc2f["nc_act2:" + j] = 1;
+  NCQ.relayout(old);
+  OK(old.quests.nc_act2.stage === 11 && T(11) === "The Vigil's Fire", "an old save on The Vigil's Fire stays there");
+  OK(old.nc2f["nc_act2:10"] && old.nc2f["nc_act2:7"] && old.nc2f["nc_act2:8"] && !old.nc2f["nc_act2:11"], "stage flags move with it");
+  NCQ.relayout(old); OK(old.quests.nc_act2.stage === 11, "moved only once");
+  const kas = hero("lay2"); (kas.quests = kas.quests || {}).nc_act2 = { stage: 8, t: G.now() }; NCQ.relayout(kas);   // old 8: the troll talk (Jar-Keepers already beaten)
+  OK(kas.quests.nc_act2.stage === 10 && T(10) === "Not Eat. Keep.", "an old save on the troll talk doesn't refight the Jar-Keepers");
+  const jar = hero("lay3"); (jar.quests = jar.quests || {}).nc_act2 = { stage: 7, t: G.now() }; NCQ.relayout(jar);
+  OK(jar.quests.nc_act2.stage === 7, "an old save right before the troll cave just takes the new contract first");
+  const nw = hero("lay4"); nw.nc2f = { nc_act1_done: 1 }; NCQ.start(nw, "nc_act2"); nw.quests.nc_act2.stage = 11; NCQ.relayout(nw);
+  OK(nw.quests.nc_act2.stage === 11, "a hero who started on the new numbering is left alone");
+  const mid = hero("lay5"); mid.nc2f = { nc2_lodge: 1 }; (mid.quests = mid.quests || {}).nc_act2 = { stage: 8, t: G.now() }; NCQ.relayout(mid);
+  OK(mid.quests.nc_act2.stage === 8, "a hero on the trail (contract taken) is left alone");
+  const tr = hero("lay6"); tr.nc2f = { nc2_lodge: 1, nc2_trail_done: 1 }; (tr.quests = tr.quests || {}).nc_act2 = { stage: 9, t: G.now() }; NCQ.relayout(tr);
+  OK(tr.quests.nc_act2.stage === 9, "a hero who walked the trail is left alone");
+  const dn = hero("lay7"); (dn.quests = dn.quests || {}).nc_act2 = { stage: 15, done: true, t: G.now() }; NCQ.relayout(dn);
+  OK(dn.quests.nc_act2.done && dn.quests.nc_act2.stage === 15, "a finished Act II is left alone");
+}
+
 // 1. switch off: nothing
 {
   CAMPAIGN2.set(false); const s = hero("off"); s.level = 20; s.nc2f = { nc_act1_done: 1 }; at(s, "Whiterun"); QUESTS.check(s);

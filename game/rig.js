@@ -77,7 +77,29 @@ const PAINTRIG = (() => {
     const imgs = {}; let ok = true;
     for (const p of D.PARTS) { const im = ASSETS.img(D.file(set, p)); if (im) imgs[p] = im; else ok = false; }
     if (!ok) return null;
-    const r = { set, imgs, G: geo(set), cache: new Map() }; REC.set(set, r); return r;
+    const r = { set, imgs, G: geo(set), cache: new Map() };
+    if (!premip(set, r, (x) => REC.set(set, x))) return null;   // [firstuse] the smaller copies are being made off the page's thread
+    REC.set(set, r); return r;
+  }
+  /* [firstuse] RIGMIP (rigmip.js) makes every level level() would make (same halvings, same sizes) in a worker; until
+     they are back the ink figure stays (false), then the record goes in with its levels already made. No RIGMIP, a
+     picture that isn't a file, a failure or a minute without an answer: true, and level() makes them here as before. */
+  const MIP = new Map();   // key -> "busy" | "done"
+  const MIP_N = 4;
+  function premip(key, r, put) {
+    const M = typeof RIGMIP !== "undefined" && RIGMIP.on() ? RIGMIP : null;
+    const st = MIP.get(key); if (st === "done" || !M) return true;
+    if (st === "busy") return false;
+    const parts = Object.keys(r.imgs), files = parts.map((p) => r.imgs[p] && r.imgs[p].src);
+    if (files.some((f) => !f || /^data:/.test(f))) return true;
+    MIP.set(key, "busy");
+    let settled = false;
+    const finish = () => { if (settled) return; settled = true; MIP.set(key, "done"); put(r); };
+    const tm = setTimeout(finish, 60000);
+    M.make(key, files, MIP_N, Object.fromEntries(parts.map((p, i) => [files[i], r.imgs[p]]))).then((out) => {
+      parts.forEach((p, i) => { const lv = out[files[i]]; if (!lv) return; lv.forEach((b, j) => { const k = p + "|n|" + (j + 1); if (!r.cache.has(k)) r.cache.set(k, b); }); });
+    }).catch(() => { /* level() makes them here */ }).finally(() => { clearTimeout(tm); finish(); });
+    return false;
   }
   /* another race's painted head (dunmer, khajiit, argonian; m/f), or null: the Nord head with a skin tint then */
   const HREC = new Map();
@@ -86,7 +108,9 @@ const PAINTRIG = (() => {
     const key = sp.r + (fem ? "f" : "m"), q = D.HEADS[key]; if (!q) return null;
     let h = HREC.get(key); if (h) return h;
     const im = ASSETS.img(D.headFile(key)); if (!im) return null;
-    h = { key, set: key, Q: { head: q }, imgs: { head: im }, cache: new Map() }; HREC.set(key, h); return h;
+    h = { key, set: key, Q: { head: q }, imgs: { head: im }, cache: new Map() };
+    if (!premip("head:" + key, h, (x) => HREC.set(key, x))) return null;   // [firstuse] its smaller copies first (the Nord head until then)
+    HREC.set(key, h); return h;
   }
   const mk = (w, h) => { const c = document.createElement("canvas"); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c; };
   /* level 0 is the file; each level below is half the size (drawn smoothly), so a small figure never shimmers */
@@ -562,6 +586,18 @@ const PAINTRIG = (() => {
       return true;
     } catch (e) { broken = true; if (typeof console !== "undefined") console.warn("paintrig", e); return false; }
   }
+  /* [firstuse] your own figure's smaller copies are made before anyone else's (maphero.js asks for "me") */
+  let prefK = "", prefL = null;
+  function prefer(look) {
+    if (look === prefL || typeof RIGMIP === "undefined" || !paintable(look)) return;   // the same look as last frame: nothing new
+    prefL = look;
+    try {
+      const sp = specFor(look); if (!sp) return;
+      const set = setOf(sp, look), hk = sp.r && sp.r !== "nord" ? "head:" + sp.r + (sp.fem ? "f" : "m") : "", k = set + "|" + hk;
+      if (k === prefK) return; prefK = k;
+      RIGMIP.prefer(set); if (hk) RIGMIP.prefer(hk);
+    } catch { /* nothing to prefer */ }
+  }
   /* one clip frame (the viewer and tests): o.clip, o.u (0..1) or o.t (seconds), o.wt, o.shield */
   function draw(g, look, o = {}) {
     const sp = specFor(look); if (!sp) return false;
@@ -577,6 +613,6 @@ const PAINTRIG = (() => {
      canvas's pixels at draw time; n counts draws, so a caller can tell a fresh one (null: no blade) */
   const tip = (who) => TIPS.get(who || "me") || null;
   const last = (who) => LAST.get(who || "me") || null;
-  return { setOf, geo, raceHead, tip, last, can, fight, draw, plan, sample, warp, controls, solve, ready, wristBend, WRIST: { flex: WRIST_FLEX, ext: WRIST_EXT }, get broken() { return broken; }, reset: () => { broken = false; REC.clear(); HREC.clear(); } };
+  return { setOf, geo, raceHead, tip, last, can, fight, draw, plan, prefer, sample, warp, controls, solve, ready, wristBend, WRIST: { flex: WRIST_FLEX, ext: WRIST_EXT }, get broken() { return broken; }, reset: () => { broken = false; REC.clear(); HREC.clear(); MIP.clear(); } };
 })();
 if (typeof module !== "undefined") module.exports = PAINTRIG;

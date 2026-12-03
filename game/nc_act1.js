@@ -184,6 +184,7 @@
   const tdDone = (S) => { const n = (S && S.tdist && S.tdist.n) || {}; return Object.values(n).reduce((a, v) => a + (+v || 0), 0); };
   NCQ.add("nc_act1", {
     main: true, story: "claw",
+    added: [{ at: 9, flag: "nc1_room" }],   // Room for Them came in build 475 (NCQ.relayout moves older heroes on)
     name: t("Ash on the Wind", "Popiół na wietrze"), giver: t("A letter with no sender", "List bez nadawcy"),
     rec: [3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 10, 12, 12],
     stages: [

@@ -38,6 +38,9 @@ const JOBSMOD = (() => {
   const FIN = (s) => { try { return typeof I18N !== "undefined" && I18N.fin ? I18N.fin(s) : s; } catch (e) { return s; } };   // [qatext4] woman-hero forms ({g:…|…}, -łeś → -łaś)
   const L = (p) => (p == null ? "" : typeof p === "string" ? p : PL() ? FIN(p.pl || p.en) : p.en);
   const fill = (s, v) => String(s).replace(/\{(\w+)\}/g, (m, k) => (v && v[k] != null ? v[k] : m));
+  /* the Hall's town by NAMES (reskins, Polish case): "{hall}" in a W() pair → "Solitude" / "w Samotni" (locative) */
+  const hallName = () => { const id = (DT && DT.HALL_TOWN) || ""; try { return typeof NAMES !== "undefined" ? NAMES.get(id, { type: "town", lang: PL() ? "pl" : "en", case: PL() ? "loc" : undefined }) : id; } catch (e) { return id; } };
+  const WH = (en, pl) => W(en, pl).replace(/\{hall\}/g, hallName);
   const esc0 = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const now = () => (typeof G !== "undefined" ? G.now() : Date.now() / 1000);
   const DAY = 7200;   // an in-game day in real seconds
@@ -131,7 +134,7 @@ const JOBSMOD = (() => {
   function join(s) {
     const b = st(s).bard;
     if (b.joined) return { err: W("You're already one of the Hall's bards.", "Już jesteś bardem Sali.") };
-    if (s.location !== DT.HALL_TOWN || !inTown(s)) return { err: W("Bards join the Hall of Voices in Solitude.", "Bardowie wstępują do Sali Głosów w Solitude.") };
+    if (s.location !== DT.HALL_TOWN || !inTown(s)) return { err: WH("Bards join the Hall of Voices in {hall}.", "Bardowie wstępują do Sali Głosów w {hall}.") };
     if ((s.gold || 0) < DT.JOIN_FEE) return { err: W(`Joining costs ${DT.JOIN_FEE} gold.`, `Wpisowe kosztuje ${DT.JOIN_FEE} złota.`) };
     s.gold -= DT.JOIN_FEE; b.joined = now();
     if (!b.songs.includes(DT.STARTER)) b.songs.push(DT.STARTER);
@@ -157,7 +160,7 @@ const JOBSMOD = (() => {
   }
   const sheetPrice = (song) => 40 * DT.SONGS[song].tier;
   function hallBuy(s, what, id) {
-    if (s.location !== DT.HALL_TOWN || !inTown(s)) return { err: W("The Hall of Voices is in Solitude.", "Sala Głosów jest w Solitude.") };
+    if (s.location !== DT.HALL_TOWN || !inTown(s)) return { err: WH("The Hall of Voices is in {hall}.", "Sala Głosów jest w {hall}.") };
     if (!st(s).bard.joined) return { err: W("The Hall only sells to its bards.", "Sala sprzedaje tylko swoim bardom.") };
     const stock = hallStock(s);
     if (what === "instr") {
@@ -173,7 +176,7 @@ const JOBSMOD = (() => {
   /* can you play this song on this stage now? -> null | error text */
   function cantPlay(s, town, venue, song, t = now()) {
     const b = st(s).bard, sg = DT.SONGS[song], v = venues(town).find((x) => x.id === venue);
-    if (!b.joined) return W("Join the Hall of Voices in Solitude first.", "Najpierw wstąp do Sali Głosów w Solitude.");
+    if (!b.joined) return WH("Join the Hall of Voices in {hall} first.", "Najpierw wstąp do Sali Głosów w {hall}.");
     if (!v) return W("There's no stage like that here.", "Nie ma tu takiej sceny.");
     if (!inTown(s) || s.location !== town) return W("You need to be in town.", "Musisz być w mieście.");
     if (!sg || !knows(s, song)) return W("You don't know that song.", "Nie znasz tej pieśni.");
@@ -576,7 +579,7 @@ const JOBSMOD = (() => {
     const o = S.jmod && S.jmod.open; return !!(o && o[c]);
   }
   const NEW = {
-    bard: [["Bard's stage", "Scena barda"], ["Play at inns for tips and fame. Join the Hall of Voices in Solitude first.", "Graj w karczmach za napiwki i dla sławy. Najpierw wstąp do Sali Głosów w Solitude."]],
+    bard: [["Bard's stage", "Scena barda"], ["Play at inns for tips and fame. Join the Hall of Voices in {hall} first.", "Graj w karczmach za napiwki i dla sławy. Najpierw wstąp do Sali Głosów w {hall}."]],
     merchant: [["Trading post", "Faktoria"], ["Buy crates where they're made, sell them where they're wanted. Area tab → Trading post, in trading towns.", "Kupuj skrzynie tam, gdzie się je robi, sprzedawaj tam, gdzie ich chcą. Zakładka Okolica → Faktoria, w miastach handlowych."]],
     hunter: [["Hunter ranks", "Rangi myśliwego"], ["The hunters' lodge now keeps your renown: ranks with real bonuses, and lodge jobs.", "Chata myśliwych liczy teraz twoją renomę: rangi z prawdziwymi bonusami i roboty dla chaty."]],
   };
@@ -586,7 +589,7 @@ const JOBSMOD = (() => {
     const j = st(S), o = (j.open = j.open || {}), out = [];
     for (const c of CAREERS) if (!o[c] && met(S, c, t)) {
       o[c] = Math.round(t); out.push(c);
-      try { const [n, l] = NEW[c], cd = { kind: "unlock", key: "jm:" + c, kicker: W("New", "Nowe"), title: W(...n), line: W(...l), text: W(...l) };   // [qa4] waits in the pacing queue
+      try { const [n, l] = NEW[c], cd = { kind: "unlock", key: "jm:" + c, kicker: W("New", "Nowe"), title: W(...n), line: WH(...l), text: WH(...l) };   // [qa4] waits in the pacing queue
         if (typeof FEATLOCK !== "undefined" && FEATLOCK.card) FEATLOCK.card(S, cd); else if (typeof REWARDS !== "undefined" && REWARDS.push) REWARDS.push(cd); } catch (e) { /* cards are optional */ }
     }
     return out;
@@ -618,7 +621,7 @@ const JOBSMOD = (() => {
       "Graj za napiwki i dla sławy. Lepsze pieśni i większe sceny płacą więcej; sława otwiera karczmy w wielkich miastach, scenę Sali i festiwal.");
     if (!b.joined) {
       body += town === DT.HALL_TOWN ? `<div class="item"><div class="t">${esc(W("Join the Hall of Voices", "Wstąp do Sali Głosów"))}<span>${esc(W("A hand drum, your first song and a place on the Hall's book.", "Bębenek, pierwsza pieśń i miejsce w księdze Sali."))}</span></div><button class="btn sm pri" data-act="jobsmod" data-op="join">${DT.JOIN_FEE} ${esc(W("gold", "złota"))}</button></div>`
-        : `<p class="sub">${esc(W("To play here, join the Hall of Voices in Solitude first. Bards get tips, fame, and a few friends in every town.", "Żeby tu grać, najpierw wstąp do Sali Głosów w Solitude. Bardowie dostają napiwki, sławę i paru przyjaciół w każdym mieście."))}</p>`;
+        : `<p class="sub">${esc(WH("To play here, join the Hall of Voices in {hall} first. Bards get tips, fame, and a few friends in every town.", "Żeby tu grać, najpierw wstąp do Sali Głosów w {hall}. Bardowie dostają napiwki, sławę i paru przyjaciół w każdym mieście."))}</p>`;
       return { note, body };
     }
     checkRanks(s, true);

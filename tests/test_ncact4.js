@@ -123,6 +123,26 @@ OK(asy.boss && asy.bossProf === "ncb_assayer" && BOSSFIGHT.PROF.ncb_assayer && B
   OK(win && hp / win < 0.8, "not a walkover: " + (hp / Math.max(1, win)).toFixed(2) + " health left");
 }
 
+// story round 2: heroes already past Held Until Payment (old numbering) keep their place, once
+{
+  const T = (i) => NCQ.DEFS.nc_act4.stages[i].title.en;
+  OK(T(8) === "Held Until Payment" && T(9) === "The Long Truce", "Act IV's added step sits at 8");
+  const old = hero("lay1"); (old.quests = old.quests || {}).nc_act4 = { stage: 10, t: G.now() };   // old numbering: 10 was The Gilded Kiln
+  old.nc2f = {}; for (let j = 0; j < 10; j++) old.nc2f["nc_act4:" + j] = 1;
+  NCQ.relayout(old);
+  OK(old.quests.nc_act4.stage === 11 && T(11) === "The Gilded Kiln", "an old save on the Gilded Kiln doesn't refight earlier steps");
+  OK(old.nc2f["nc_act4:10"] && old.nc2f["nc_act4:8"] && !old.nc2f["nc_act4:11"], "stage flags move with it");
+  NCQ.relayout(old); OK(old.quests.nc_act4.stage === 11, "moved only once");
+  const tr = hero("lay2"); (tr.quests = tr.quests || {}).nc_act4 = { stage: 8, t: G.now() }; NCQ.relayout(tr);   // old 8: the Long Truce
+  OK(tr.quests.nc_act4.stage === 8, "an old save on the Long Truce (not done yet) does the new Orotheim step first, then the Truce");
+  const bl = hero("lay3"); (bl.quests = bl.quests || {}).nc_act4 = { stage: 7, t: G.now() }; NCQ.relayout(bl);
+  OK(bl.quests.nc_act4.stage === 7, "an old save on the Bailiffs is before the new step: unchanged");
+  const nw = hero("lay4"); nw.nc2f = { nc_act3_done: 1, midpoint: 1 }; NCQ.start(nw, "nc_act4"); nw.quests.nc_act4.stage = 10; NCQ.relayout(nw);
+  OK(nw.quests.nc_act4.stage === 10, "a hero who started on the new numbering is left alone");
+  const fr = hero("lay5"); fr.nc2f = { nc4_rorik_back: 1 }; (fr.quests = fr.quests || {}).nc_act4 = { stage: 10, t: G.now() }; NCQ.relayout(fr);
+  OK(fr.quests.nc_act4.stage === 10, "a hero who freed Rorikstead is left alone");
+}
+
 // 1. switch off: nothing
 {
   CAMPAIGN2.set(false); const s = hero("off"); s.level = 30; s.nc2f = { nc_act3_done: 1, midpoint: 1, nc4_open: 1 }; at(s, "Riften"); QUESTS.check(s);
