@@ -192,4 +192,24 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
   N("Your stewards work without a wage, and the rents they collect are {n}% higher.", "Twoi zarządcy pracują bez zapłaty, a czynsze, które zbierają, są o {n}% wyższe.");
   N("Your trade cart holds {n} more crates, and robbers find your caravan contracts {n2}% less often.", "Twój wóz handlowy mieści o {n~skrzynię|skrzynie|skrzyń} więcej, a rabusie o {n2}% rzadziej trafiają na twoje kontrakty karawan.");
   N("Your trophy wall holds {n} more trophies, and each trophy's bonus is half again as strong.", "Twoja ściana trofeów mieści o {n~trofeum|trofea|trofeów} więcej, a premia każdego trofeum jest o połowę silniejsza.");
+  // ---------------------------------------------------------------- "New for you" cards (pacing.js unlocks) and an achievement
+  Object.assign(W, {
+    "Carry 10,000 gold": "Noś przy sobie 10 000 sztuk złota",
+    Thirst: "Pragnienie", Camping: "Obozowanie", "Spell combos": "Kombinacje zaklęć", "Perk styles": "Style atutów", "Every perk": "Każdy atut",
+    Tracking: "Tropienie", "Belt pouches": "Sakiewki przy pasie",
+    "Drink joins your meters. Carry a waterskin and fill it at a river, a lake or any town well.": "Picie dołącza do twoich wskaźników. Noś bukłak i napełniaj go w rzece, jeziorze albo w miejskiej studni.",
+    "Rest joins your meters. Sleep now and then at an inn, at home or at a camp.": "Odpoczynek dołącza do twoich wskaźników. Śpij od czasu do czasu w gospodzie, w domu albo w obozie.",
+    "Out in the wilds you can light a fire, pitch a tent, cook and sleep. Look for the Camp card in the Area tab.": "W dziczy możesz rozpalić ognisko, rozbić namiot, gotować i spać. Szukaj karty Obóz w zakładce Okolica.",
+    "In a fight, tap Dodge (») when a big blow is coming: it may miss you completely. Heavy armour makes it harder.": "W walce stuknij Unik (»), gdy nadchodzi potężny cios: może cię zupełnie ominąć. Ciężki pancerz to utrudnia.",
+    "Big hits can leave an injury (cracked ribs, a deep cut…). Each gives a small minus until it's treated: a night in a bed, a potion or a healer fixes it.": "Mocne ciosy mogą zostawić ranę (pęknięte żebra, głębokie cięcie…). Każda daje mały minus, dopóki jej nie wyleczysz: pomaga noc w łóżku, mikstura albo uzdrowiciel.",
+    "Cast two fitting spells at the same foe one after the other (fire then frost, frost then shock…) and a combo goes off for extra damage.": "Rzuć na tego samego wroga dwa pasujące zaklęcia jedno po drugim (ogień, potem mróz; mróz, potem porażenie…), a wybuchnie kombinacja z dodatkowymi obrażeniami.",
+    "A ritual is a big, slow spell: it needs a reagent or the right place, works once a fight and takes two turns of chanting.": "Obrzęd to wielkie, powolne zaklęcie: wymaga odczynnika albo właściwego miejsca, działa raz na walkę i trwa dwie tury zaklinania.",
+    "At the College (Spell crafting) the scholars research spells of your own design: pick a school, an effect and a shape.": "W Kolegium (Tworzenie zaklęć) uczeni badają zaklęcia twojego pomysłu: wybierz szkołę, efekt i kształt.",
+    "Some perks are a Style (a diamond on the star): pick one style per tree. More perks show up in a tree as that skill grows.": "Niektóre atuty to Style (romb na gwieździe): wybierz jeden styl w każdym drzewku. Kolejne atuty pojawiają się w drzewku, gdy umiejętność rośnie.",
+    "Every town has a hunters' lodge (Area tab): bounties, a fair price for pelts and a wall for your trophies.": "W każdym mieście jest chata myśliwych (zakładka Okolica): zlecenia, uczciwa cena za skóry i ściana na twoje trofea.",
+    "Out in the wilds, fresh tracks now turn up near you and show on your map. Follow them from the Area tab.": "W dziczy pojawiają się teraz wokół ciebie świeże tropy, widoczne też na mapie. Idź za nimi z zakładki Okolica.",
+    "You found something one of a kind. In Whiterun's Hall of Finds (Area tab) you can put it on display: full wings pay a reward.": "Znalazłeś coś jedynego w swoim rodzaju. W Sali Znalezisk w Białej Grani (zakładka Okolica) możesz to wystawić: pełne skrzydła dają nagrodę.",
+    "The round key button on the map lists every marker, hides the kinds you don't need and shows the way to your quest.": "Okrągły przycisk legendy na mapie wypisuje każdy znacznik, ukrywa rodzaje, których nie potrzebujesz, i pokazuje drogę do zadania.",
+    "Need more room? General stores and smiths now sell belt pouches and bandoliers: carry one and your pack holds more.": "Potrzebujesz więcej miejsca? Sklepy wielobranżowe i kowale sprzedają teraz sakiewki przy pasie i bandoliery: noś jedną, a twój plecak pomieści więcej.",
+  });
 })();

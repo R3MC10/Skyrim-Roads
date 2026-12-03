@@ -64,18 +64,21 @@ function detector(c, more) {
   const tok = (s) => String(s).match(/\p{L}[\p{L}']*\p{L}|\p{L}/gu) || [];
   const EN = new Set(), PLW = new Set();
   for (const [k, v] of Object.entries(I.PL)) { if (typeof v !== "string") continue; for (const w of tok(k)) EN.add(w.toLowerCase()); for (const w of tok(v)) PLW.add(w.toLowerCase()); }
-  for (const en of more || []) if (!/[ąćęłńóśźżĄĆĘŁŃÓŚŹŻ]/.test(en)) for (const w of tok(en)) EN.add(w.toLowerCase());   // every English word the sweep read
+  // every English word the sweep read (a source line that is plainly English: it has an English small word, or the screen changed it)
+  for (const [en, pl] of more || []) if (!/[ąćęłńóśźżĄĆĘŁŃÓŚŹŻ]/.test(en) && (en !== pl || /\b(the|of|and|to|your|you|with|for|in|on|at|is|it|a|an)\b/i.test(en))) for (const w of tok(en)) EN.add(w.toLowerCase());
   // proper names: NAMES2.md (old and new, both languages), worldnames, the names table
   const ALLOW = new Set();
   try { for (const line of fs.readFileSync(path.join(W, "../NAMES2.md"), "utf8").split("\n")) if (line.startsWith("|")) for (const w of tok(line)) ALLOW.add(w.toLowerCase()); } catch (e) { /* fine */ }
-  try { for (const e of c.WORLDNAMES_DATA || []) for (const w of tok(JSON.stringify(e))) ALLOW.add(w.toLowerCase()); } catch (e) { /* fine */ }
+  try { for (const e of c.WORLDNAMES_DATA || []) for (const w of tok(e.slice(1, 5).join(" "))) ALLOW.add(w.toLowerCase()); } catch (e) { /* fine */ }   // the name columns, not the notes
   // words that are Polish too, and Polish words the English list happens to share
   for (const w of "a i o u w z na do to po od za ze we no on ona ono oni nie tak lub ale jak co czy mi mu go jej ich ja ty my wy pan".split(" ")) PLW.add(w);
-  for (const w of "ok hp xp npc ai si pc aldmeris".split(" ")) ALLOW.add(w);   // a few lore names kept as they are
+  for (const w of "ok hp xp npc ai si pc aldmeris gro shub orsinium hist".split(" ")) ALLOW.add(w);   // a few lore names kept as they are
   const SURE = new Set("the of and with your you from into their this that when for are its has have will can".split(" "));
-  const english = (s) => {
+  for (const w of "baron lady lord".split(" ")) PLW.add(w);
+  const english = (s, person) => {
     const bad = [];
-    for (const w of tok(s)) {
+    for (const [i, w] of tok(s).entries()) {
+      if (person && i === 0) continue;   // a person's given name
       const l = w.toLowerCase();
       if (SURE.has(l)) { bad.push(w); continue; }
       if (l.length < 3 || ALLOW.has(l) || PLW.has(l)) continue;
@@ -110,7 +113,7 @@ function collect(c) {
   const S = shower(c), out = [];
   const D = c.D, G = c.G;
   const push = (area, key, en, shown) => { for (const x of [].concat(shown)) if (x) out.push(Array.isArray(x) ? { area, key, en: x[0].slice(0, 400), pl: x[1] } : { area, key, en: String(en).slice(0, 400), pl: x }); };
-  const txt = (area, key, en) => { if (en == null || typeof en !== "string" || !/[A-Za-z]{2}/.test(en)) return; push(area, key, en, /<[a-z/][^>]*>/i.test(en) ? S.html(en) : S.one(en)); };
+  let txt = (area, key, en) => { if (en == null || typeof en !== "string" || !/[A-Za-z]{2}/.test(en)) return; push(area, key, en, /<[a-z/][^>]*>/i.test(en) ? S.html(en) : S.one(en)); };
   let s = null;
   try { s = G.newSave("Alfa", "Tester", "nord"); s.level = 40; } catch (e) { /* fine */ }
   const TT = c.TIP, tip = (area, key) => { if (!TT) return; let h = null; try { h = TT.html(key, s); } catch (e) { /* fine */ } if (h) push(area, key, h, S.html(h)); };
@@ -153,19 +156,58 @@ function collect(c) {
   if (c.TRINKETS) for (const [id, d] of Object.entries(c.TRINKETS.DEFS || {})) { txt("trinkets", "trinket:" + id, d.name); txt("trinkets", "trinket:" + id, d.desc); try { for (const l of c.TRINKETS.detailLines(id) || []) txt("trinkets", "trinket:" + id, l); } catch (e) { /* fine */ } }
   if (c.POUCHES) for (const id of Object.keys(c.POUCHES.LIST || {})) { try { txt("pouches", "pouch:" + id, c.POUCHES.descOf(id)); } catch (e) { /* fine */ } }
   if (c.POTIONFX) for (const [id, k] of Object.entries(c.POTIONFX.KINDS || {})) { if (k && typeof k === "object") { txt("potion effects", "pfx:" + id, k.name); txt("potion effects", "pfx:" + id, k.desc); } }
+  // every other table with names and descriptions players read: strings anywhere inside them that look like words
+  // ([en, pl] pairs and {en, pl} objects: the Polish one is what shows)
+  const PLCH = /[ąćęłńóśźżĄĆĘŁŃÓŚŹŻ]/;
+  const looks = (x) => /[A-Za-z]{2}/.test(x) && !/^[a-z0-9_:|.\/-]+$/.test(x) && !/^[A-Z0-9_]+$/.test(x) && !/[{}<>=;]|=>|\.(js|png|webp|mp3)\b|^#|^https?:/.test(x) && (/\s/.test(x) || /^[A-Z][a-z']+$/.test(x));
+  const seen = new WeakSet();
+  const walk = (area, key, v, d) => {
+    if (v == null || d > 6) return;
+    if (typeof v === "string") { if (looks(v)) txt(area, key, v); return; }
+    if (typeof v !== "object" || seen.has(v)) return; seen.add(v);
+    if (Array.isArray(v)) {
+      if (v.length === 2 && typeof v[0] === "string" && typeof v[1] === "string" && (PLCH.test(v[1]) || /^[A-ZĄĆĘŁŃÓŚŹŻ]/.test(v[1]) && /^[A-Z]/.test(v[0]) && v[0] !== v[1])) { if (looks(v[1])) push(area, key, v[0], S.one(v[1])); return; }
+      v.slice(0, 3000).forEach((x) => walk(area, key, x, d + 1)); return;
+    }
+    if (typeof v.en === "string" && typeof v.pl === "string") { push(area, key, v.en, S.one(v.pl)); return; }
+    for (const [k, x] of Object.entries(v).slice(0, 3000)) { if (/^(pl|code|id|ids|key|keys|icon|ic|img|art|css|cls|sfx|snd|tag|tags|flag|flags|kind|type|slot|skill|item|items|mat|mats|req|needs|look|col|color|anim|fx|pfx|on|where|biome|src|file|pal|act|acts|hide|subs|sections)$/i.test(k)) continue; walk(area, key + "." + k, x, d + 1); }
+  };
+  const TABLES = { achievements: [c.ACH && c.ACH.LIST], "stones+powers+shouts": [c.POWERS && c.POWERS.STONES, c.POWERS && c.POWERS.RACE, c.POWERS && c.POWERS.SHOUTS, c.POWERS && c.POWERS.ROAD_SHOUTS, c.SHOUTS2 && c.SHOUTS2.NEW],
+    "races": [c.RACEFX && c.RACEFX.LIST, c.RACEFX && c.RACEFX.LORE, c.CHARGEN_ORIGINS, c.ORIGINS], "food+cooking": [c.COOK && c.COOK.FOOD, c.COOK && c.COOK.RECIPES, c.COOK && c.COOK.FISH],
+    "ingredients": [c.GATHER && c.GATHER.NEW_ING], "hunting": [c.HUNT && c.HUNT.PREY, c.HUNTMOD && c.HUNTMOD.CARCASS, c.HUNTMOD && c.HUNTMOD.TROPHY, c.HUNTMOD && c.HUNTMOD.FUR],
+    "careers": [c.JOBSMOD && c.JOBSMOD.CAREERS], "homes+decor": [c.HOMESMOD && c.HOMESMOD.ROOMS, c.HOMESMOD && c.HOMESMOD.DECOR, c.HSROOMS && c.HSROOMS.ROOMS, c.HOMESTEAD && c.HOMESTEAD.WINGS],
+    "status icons": [c.FXICONS && c.FXICONS.TYPES], "unlocks": [c.UNLOCKS && c.UNLOCKS.TABLE, c.FEATLOCK && c.FEATLOCK.FEATS], "perks2x": [c.PERKS2X && c.PERKS2X.LIST],
+    "factions": [c.SIDES && c.SIDES.LIST], "rarity": [c.RARITY && c.RARITY.NAME], "treasure": [c.TREASURE && c.TREASURE.RELICS, c.TREASURE && c.TREASURE.COLLECTORS],
+    "museum": [c.MUSEUM && c.MUSEUM.TOWN], "districts": [c.TDIST && c.TDIST.KINDS, c.TDIST && c.TDIST.LIST], "names table": [c.NAMES && c.NAMES.TABLES],
+    "foes": [D.ENCOUNTERS], "foe perks": [c.FOEPERKS && c.FOEPERKS.ARCH], "skill info": [c.SKILLINFO && c.SKILLINFO.INFO], "conditions": [D.CONDITIONS, D.BASIC_ACTIONS, D.PRESETS] };
+  const CG = c.I18N_CHARGEN || {};
+  const txt0 = txt;
+  for (const [area, list] of Object.entries(TABLES)) for (const t of list) if (t) {
+    if (area === "races") { txt = (a, k, en) => { if (typeof en === "string" && CG[en]) push(a, k, en, S.one(CG[en])); else txt0(a, k, en); }; walk(area, area, t, 0); txt = txt0; }
+    else walk(area, area, t, 0);
+  }
+  // career ranks (bard, merchant, hunter)
+  const JM = c.JOBSMOD; if (JM && JM.rankName) for (const cr of JM.CAREERS || []) for (let r = 1; r <= 8; r++) { let n = null; try { n = JM.rankName(cr, r); } catch (e) { break; } if (!n) break; txt("careers", "rank:" + cr + r, n); }
+  // researched spells: every school × effect × shape gets a generated Polish name ("Ogień: wybuch (adept)")
+  const SR = c.SPELLRESEARCH;
+  if (s && SR && SR.design) for (const [eff, e] of Object.entries(SR.EFFECTS || {})) for (const shape of e[6] || []) { let d = null; try { d = SR.design(s, { school: e[1], effect: eff, shape }); } catch (x) { /* fine */ } if (d && d.pl) push("spell research", "research:" + eff + ":" + shape, d.name, S.one(d.pl)); }
+  // the spell info card (Magic menu, spellbook, shops) and the foe card's perk line
+  if (s && c.MAGIC && c.MAGIC.infoHTML) for (const id of Object.keys(D.SPELLS || {})) { let h = null; try { h = c.MAGIC.infoHTML(s, id); } catch (e) { /* fine */ } if (h) push("spell info card", "spellinfo:" + id, h, S.html(h)); }
+  if (c.FOEPERKS && c.FOEPERKS.html) for (const e of D.ENCOUNTERS || []) { let h = null; try { h = c.FOEPERKS.html(e); } catch (e2) { /* fine */ } if (h) push("foe cards", "foeperks:" + e.name, h, S.html(h)); }
+  for (const id of ids) { const it = inner[id]; if (it && Array.isArray(it.effects)) for (const ef of it.effects) if (typeof ef === "string") txt("ingredients", "ingeff:" + id, ef); }
   if (s && TT) for (const k of ["health", "magicka", "stamina", "armor", "damage", "gold", "carry", "level"]) { tip("stats (tooltip)", "stat:" + k); tip("stats (tooltip)", "cur:" + k); }
   return out;
 }
 
 // ---------------------------------------------------------------- check
 function check(c) {
-  const list = collect(c), det = detector(c, list.map((e) => e.en)), probs = [], byArea = {};
+  const list = collect(c), det = detector(c, list.map((e) => [e.en, e.pl])), probs = [], byArea = {};
   const seen = new Set();
   for (const e of list) {
     const k = e.area + "\u0001" + e.pl; if (seen.has(k)) continue; seen.add(k);
     const A = (byArea[e.area] ||= { n: 0, bad: 0 }); A.n++;
     const why = [];
-    const en = det.english(e.pl); if (en.length) why.push("english: " + [...new Set(en)].slice(0, 6).join(" "));
+    const en = det.english(e.pl, /npc\.name$/.test(e.key)); if (en.length) why.push("english: " + [...new Set(en)].slice(0, 6).join(" "));
     if (/\{\w+(:\w+)?\}|\bNaN\b|\bundefined\b|\bnull\b|\[object /.test(e.pl)) why.push("broken value");
     if (/^(item|item\+3|ench\|)/.test(e.key) || e.area === "enchanted gear" || e.area === "gear families") { const a = agree(e.pl); if (a) why.push("agreement: " + a); }
     if (why.length) { A.bad++; probs.push({ ...e, why: why.join("; ") }); }
