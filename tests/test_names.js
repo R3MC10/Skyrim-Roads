@@ -93,11 +93,14 @@ for (const [f, calls] of Object.entries(routed)) {
 }
 
 // baseline scan: string literals in UI code that mention a town or hold by name in a sentence (not a bare id)
-const BASELINE = 305;    // 263 when names.js landed; 305 on 2 Dec 2026 after the intro, chargen origins and traveller texts (all shown in Polish: the
-                         // final Polish crawl finds no English). Route new text through {town:…} / NAMES instead of raising this again.
+const BASELINE = 306;    // 263 when names.js landed; 305 on 2 Dec 2026 after the intro, chargen origins and traveller texts (all shown in Polish: the
+                         // final Polish crawl finds no English). 306 on 3 Dec 2026: intro.js "Next: warn the Jarl of Whiterun…" was always there but
+                         // hidden inside a `…${T("…")}…` template the scan skips; it is now one named constant (an i18n key that nc_opening.js and
+                         // the new-campaign swap overwrite). Route new text through {town:…} / NAMES instead of raising this again.
 // nc_* / ncjobs* / compdata: the new campaign is written as English + native Polish pairs side by side ({ en, pl } / t(en, pl)),
 // so its place names are already in both languages (tests/test_nc_pl.js checks every pair)
-const EXEMPT = /^(i18n.*|names|world|solworld|data|patchnotes|terrain|samever|nc_.*|ncjobs.*|compdata)\.js$/;
+// worldnames*.js ARE the rename tables (old name → our name); testsamples.js is test-only, never loaded by index.html
+const EXEMPT = /^(i18n.*|names|world|solworld|data|patchnotes|terrain|samever|nc_.*|ncjobs.*|compdata|worldnames.*|testsamples)\.js$/;
 const words = [...new Set([...Object.keys(N.TABLES.TOWN), ...Object.keys(N.TABLES.HOLD)])].sort((a, b) => b.length - a.length);
 const nameRe = new RegExp("\\b(?:" + words.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")\\b");
 let hits = 0; const per = {};

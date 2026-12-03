@@ -29,15 +29,19 @@ const INTRO = (() => {
   const esc = (x) => String(x ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   /* [editor4] in the new campaign there are no dragons before the endgame: what broke Helgen was a gate tearing open
      (the Hollow), and the story starts with the letter, not the Jarl. Same beats, other words (EN here, PL in i18n_intro.js). */
+  /* classic lines, written once (the new-campaign swaps below are keyed on them) */
+  const SAY_EXIT = "Fresh air. Skyrim. Listen: the Jarl of Whiterun has to hear about that dragon. Go north. I'll find you on the road.";
+  const NEXT_Q = "Next: warn the Jarl of Whiterun about the dragon.";
   const NCX = {
     "Easy, easy. The roof came down on you when the dragon hit the keep. I'm Torvar. The guards ran and the bandits are picking the place clean. We're getting out. Together.":
       "Easy, easy. The roof came down on you when the sky tore open over the keep. I'm Torvar. The guards ran and the bandits are picking the place clean. We're getting out. Together.",
-    "Fresh air. Skyrim. Listen: the Jarl of Whiterun has to hear about that dragon. Go north. I'll find you on the road.":
-      "Fresh air. Skyrim. Listen: whatever tore Helgen open, it wasn't weather. Keep your head down, find your feet. I'll find you on the road.",
-    "Next: warn the Jarl of Whiterun about the dragon.": "Next: the road is yours. Find your feet, and keep an eye on your pack.",
+    [SAY_EXIT]:
+      "Fresh air. Skyrim. Listen: whatever tore that keep open, it wasn't weather. Keep your head down, find your feet. I'll find you on the road.",
+    [NEXT_Q]: "Next: the road is yours. Find your feet, and keep an eye on your pack.",
   };
   const ncOn = () => { try { return typeof CAMPAIGN2 !== "undefined" && CAMPAIGN2.on(); } catch { return false; } };
   const T = (s0, o) => { const s = ncOn() && NCX[s0] ? NCX[s0] : s0; if (typeof I18N !== "undefined" && I18N.t) try { return I18N.t(s, o); } catch { /* fall through */ } return o ? String(s).replace(/\{(\w+)\}/g, (m, k) => (o[k] ?? m)) : s; };
+  const RNL = (x) => { try { return typeof WORLDNAMES !== "undefined" && WORLDNAMES.on && WORLDNAMES.on() ? WORLDNAMES.rn(String(x)) : x; } catch (e) { return x; } };
   const sfx = (n, d) => { try { if (typeof SOUND !== "undefined") SOUND.fx(n, d); } catch { /* sound is optional */ } };
   const now = () => (typeof G !== "undefined" && G.now ? G.now() : Math.floor(Date.now() / 1000));
   const reduce = () => DOM && matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -87,7 +91,7 @@ const INTRO = (() => {
       say: "Here. A journal. I keep one; you should too. Everything you're working on goes in there. Open it and Track \"Unbound\", so you always know what's next.",
       goal: "Open the Journal and Track the quest \"Unbound\"." },
     { id: "exit", scene: "intro-exit", title: "Daylight", kind: "exit",
-      say: "Fresh air. Skyrim. Listen: the Jarl of Whiterun has to hear about that dragon. Go north. I'll find you on the road.",
+      say: SAY_EXIT,
       goal: "Step outside." },
   ];
 
@@ -415,7 +419,7 @@ const INTRO = (() => {
     if (!mu) mu = "map-world.webp";   // the painted world map ships with the game
     const hp = (typeof WORLD !== "undefined" && WORLD.norm && WORLD.norm.Helgen) || [0.532, 0.7952];
     o.innerHTML = `${mu ? `<div class="ixr-map" style="--hx:${(hp[0] * 100).toFixed(1)}%;--hy:${(hp[1] * 100).toFixed(1)}%"><img src="${esc(mu)}" alt="" draggable="false"><i class="ixr-pin"></i></div>` : ""}<div class="ixr-card"><h1>${esc(T("Skyrim"))}</h1><p>${esc(T("The world is open. Your road starts here, at Helgen."))}</p>
-      <p class="ixr-q">${esc(T("Next: warn the Jarl of Whiterun about the dragon."))}</p>${rest.length ? `<p class="ixr-got">${esc(T("Torvar found a satchel with the rest of your things:"))} ${rest.map(esc).join(", ")}</p>` : ""}
+      <p class="ixr-q">${esc(T(NEXT_Q))}</p>${rest.length ? `<p class="ixr-got">${esc(T("Torvar found a satchel with the rest of your things:"))} ${rest.map(esc).join(", ")}</p>` : ""}
       <button class="btn pri" data-ixr="go">${esc(T("Begin"))}</button></div>`;
     document.body.appendChild(o);
     const mw = document.getElementById("mapwrap"); if (mw && !reduce()) { mw.classList.remove("ix-zoom"); void mw.offsetWidth; mw.classList.add("ix-zoom"); setTimeout(() => mw.classList.remove("ix-zoom"), 4200); }
@@ -455,7 +459,7 @@ const INTRO = (() => {
       if (typeof INTROART !== "undefined") INTROART.paint(c);
       sfx(snd, 0.2);
       const cap = c.querySelector(".ixc-cap");
-      const words = lines.map((l) => T(l)).join(" ¶ ").split(" ");
+      const words = lines.map((l) => RNL(T(l))).join(" ¶ ").split(" ");   // our own names on the whole line: the caption shows a word at a time
       let at = 400;
       for (const w of words) { timers.push(setTimeout(() => { if (w === "¶") cap.insertAdjacentHTML("beforeend", "<br>"); else cap.insertAdjacentText("beforeend", (cap.textContent && !cap.innerHTML.endsWith("<br>") ? " " : "") + w); }, at)); at += w === "¶" ? 500 : 140 + w.length * 22; }
       timers.push(setTimeout(() => { i++; show(); }, at + 1800));

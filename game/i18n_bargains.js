@@ -9,7 +9,7 @@ var I18N_BARG = (() => {
     "Princes make offers at black shrines along the roads. Finish a contract and its artifact is yours. Bind one artifact at a time: it wakes as you do the deeds its prince likes.":
       "Książęta daedr składają oferty przy czarnych kapliczkach przy drogach. Wypełnij kontrakt, a jego artefakt będzie twój. Wiązać możesz jeden artefakt naraz: budzi się, gdy robisz to, co lubi jego książę.",
     "You swore the Vow of Cleansing: no prince will deal with you, and your artifact has stopped growing.": "Złożyłeś Ślub Oczyszczenia: żaden książę nie będzie z tobą rozmawiał, a twój artefakt przestał rosnąć.",
-    "You carry the Daedric Mark: shrines call twice as often and your deeds count a quarter more.": "Nosisz Znamię daedry: kapliczki wołają dwa razy częściej, a twoje czyny liczą się o jedną czwartą bardziej.",
+    "You carry the Daedric Mark: shrines call twice as often and your deeds count a quarter more.": "Nosisz Znamię daedr: kapliczki wołają dwa razy częściej, a twoje czyny liczą się o jedną czwartą bardziej.",
     "No contract yet. Keep an eye out for a black shrine on your travels.": "Nie masz jeszcze kontraktu. Wypatruj czarnej kapliczki w podróży.",
     "Contract with {prince}": "Kontrakt: książę daedr {prince}", "Reward: {art}. {desc}": "Nagroda: {art}. {desc}", "Break the contract": "Zerwij kontrakt",
     "Ascendant. Its curse is on you.": "Wyniesiony. Ciąży na tobie jego klątwa.",
@@ -36,8 +36,8 @@ var I18N_BARG = (() => {
     "You don't have that artifact.": "Nie masz tego artefaktu.",
     "You bind the {art} to you. Its powers are yours now, and only its prince's deeds will wake it.": "Wiążesz ze sobą: {art}. Jego moce są teraz twoje i obudzą go tylko czyny miłe jego księciu.",
     "The {art} isn't ready yet.": "{art}: artefakt nie jest jeszcze gotowy.",
-    "The Daedric Mark on your skin burns darker.": "Znamię daedry na twojej skórze ciemnieje i pali.",
-    "A black sigil burns into your skin: you carry the Daedric Mark now.": "Czarny znak wypala się na twojej skórze: nosisz teraz Znamię daedry.",
+    "The Daedric Mark on your skin burns darker.": "Znamię daedr na twojej skórze ciemnieje i pali.",
+    "A black sigil burns into your skin: you carry the Daedric Mark now.": "Czarny znak wypala się na twojej skórze: nosisz teraz Znamię daedr.",
     "You accept the curse. The {art} is Ascendant: {power}": "Przyjmujesz klątwę. {art} jest wyniesiony: {power}",
     "Curse: {name}. {what}": "Klątwa: {name}. {what}",
     "You refuse the curse. The {art} stays Awakened. You can change your mind later.": "Odrzucasz klątwę. {art} zostaje przebudzony. Możesz później zmienić zdanie.",
@@ -103,7 +103,7 @@ var I18N_BARG = (() => {
     "Bring down 2 dangerous foes (a boss, an elite, a dragon or anything high-danger).": "Pokonaj 2 groźnych wrogów (bossa, elitę, smoka albo coś bardzo groźnego).",
     "Clear a dungeon to its boss.": "Oczyść loch aż do bossa.",
     "Win 3 fights at night.": "Wygraj 3 walki nocą.", "Win a fight at night against a dangerous foe.": "Wygraj nocą walkę z groźnym wrogiem.",
-    "Slay 2 of the restless dead or daedra.": "Zabij 2 niespokojnych zmarłych albo daedry.",
+    "Slay 2 of the restless dead or daedra.": "Zabij dwóch niespokojnych zmarłych albo dwie daedry.",
     "Pick 4 pockets without being caught.": "Okradnij 4 kieszenie tak, by cię nie złapano.", "Pick 3 locks.": "Otwórz wytrychem 3 zamki.",
     "Win a fight you opened from hiding.": "Wygraj walkę, którą zacząłeś z ukrycia.",
     "Slay 5 beasts.": "Zabij 5 zwierząt.", "Bring down a great beast (a troll, a bear, a sabre cat, a mammoth...).": "Powal wielką bestię (trolla, niedźwiedzia, tygrysa szablozębnego, mamuta...).",
@@ -132,7 +132,7 @@ var I18N_BARG = (() => {
     "Ascendant comes with a curse, and you choose: accept it, or refuse and stay Awakened. You can let it sleep again later.":
       "Wyniesienie przychodzi z klątwą i to ty wybierasz: przyjmij ją albo odrzuć i zostań przy przebudzonym. Później możesz go znów uśpić.",
     "The Daedric Mark matters here: carrying it, shrines call twice as often and your deeds count more. Accepting a curse brands you with the Mark, and the Vow of Cleansing makes the princes turn away.":
-      "Znamię daedry ma tu znaczenie: z nim kapliczki wołają dwa razy częściej, a twoje czyny liczą się bardziej. Przyjęcie klątwy wypala na tobie Znamię, a Ślub Oczyszczenia sprawia, że książęta się odwracają.",
+      "Znamię daedr ma tu znaczenie: z nim kapliczki wołają dwa razy częściej, a twoje czyny liczą się bardziej. Przyjęcie klątwy wypala na tobie Znamię, a Ślub Oczyszczenia sprawia, że książęta się odwracają.",
     "Artifacts help, but never more than going from good gear to the best you can forge.":
       "Artefakty pomagają, ale nigdy bardziej niż przejście z dobrego ekwipunku na najlepszy, jaki możesz wykuć.",
     "Find it all on the Character screen under Daedric bargains.": "Wszystko znajdziesz na ekranie postaci w Daedrycznych układach.",

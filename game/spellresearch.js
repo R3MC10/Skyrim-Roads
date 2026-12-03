@@ -76,7 +76,7 @@ const SPELLRESEARCH = (() => {
   const where = () => (typeof SPELLCRAFT !== "undefined" ? SPELLCRAFT.TOWN : "Winterhold");
   /* start researching. Pays gold and reagents now; the spell is ready after the hours pass */
   function start(s, c, name, t = G.now()) {
-    if (s.location !== where()) return { err: "Spells are researched at the College of Winterhold." };
+    if (s.location !== where()) return { err: "Spells are researched only at the mages' College." };
     if (s.research) return { err: "The scholars are already working on one of your spells." };
     if (mine(s).length >= MAX) return { err: `You can keep ${MAX} researched spells. Forget one first.` };
     const d = design(s, c); if (d.err) return d;

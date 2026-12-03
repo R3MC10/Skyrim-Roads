@@ -62,10 +62,13 @@ const SCENES = (() => {
   /* ------------------------------------------------------------ pure timing (same on every phone) */
   const pick = (x, lg) => (x == null ? "" : typeof x === "string" ? x : lg === "pl" ? FINPL(x.pl || x.en || "") : x[lg] || x.en || "");   // [nc-pl] heroine forms
   const FINPL = ((s) => { try { return typeof I18N !== "undefined" && I18N.fin ? I18N.fin(s) : s; } catch (e) { return s; } });
+  /* our own names on the whole line first: the captions appear a word at a time, and the screen's renamer can't see
+     a two-word name ("Rzeczną Puszczą") split over two steps */
+  const RN = (s, lg) => { try { return typeof WORLDNAMES !== "undefined" && WORLDNAMES.on && WORLDNAMES.on() ? WORLDNAMES.rn(String(s), lg) : s; } catch (e) { return s; } };
   /* captions: words with the time each one appears (ms from the shot start), "¶" = a new line */
   function words(lines, lg = "en") {
     const out = []; let at = 400;
-    const L = (lines || []).map((l) => (typeof l === "string" ? (lg === "en" ? l : T(l)) : pick(l, lg)));
+    const L = (lines || []).map((l) => RN(typeof l === "string" ? (lg === "en" ? l : T(l)) : pick(l, lg), lg));
     L.forEach((line, li) => {
       if (li) { out.push({ w: "¶", at }); at += 500; }
       for (const w of String(line).split(/\s+/).filter(Boolean)) { out.push({ w, at }); at += 140 + w.length * 22; }

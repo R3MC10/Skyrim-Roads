@@ -10,6 +10,12 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
+    { id: "b454-qatext2", build: 454, date: "3 Dec 2026", title: "Polish and phone screens, second pass", items: [
+      "On narrow phones, world news, event strips, the \"Quest added\" card and townsfolk's lines wrap onto a second line instead of being cut off with \"…\". Rows of tabs that ran off the edge of the screen now break onto two rows.",
+      "Nicknames that still gave away where they came from got our own: Polish ones that were translated word for word too.",
+      "The story's word-by-word captions now show our own place names (the first letter named an old town).",
+      "More Polish fixes: the mages' academy has one name everywhere, enchantment names in a perk are in Polish, and a few typos are gone.",
+    ] },
     { id: "b453-gearmod", build: 453, date: "4 Dec 2026", title: "Gear of the North: 230 new weapons and armour, 36 new enchantments and the Hall of Finds", items: [
       "24 new families of armour and weapons, one for every hold, the far regions and the big orders: Wheatguard, Copperclad, Saltwake, Barrowborn, Gloamshell, Tuskbone, Hollowbound, Starwrought and more. Over 200 pieces, from the first roads to the very top, every slot.",
       "Wear three pieces of one family for its set bonus (the Barrowborn shrug off the dead, Saltwake keeps the frost out, Rimeweave brings magicka back faster...).",

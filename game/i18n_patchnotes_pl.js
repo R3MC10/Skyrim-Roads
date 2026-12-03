@@ -7,6 +7,11 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b454-qatext2": ["Polski i ekrany telefonu, druga runda",
+      "Na wąskich telefonach wieści ze świata, paski wydarzeń, karta „Nowe zadanie” i kwestie mieszkańców przechodzą do drugiej linijki, zamiast urywać się na „…”. Rzędy zakładek, które wychodziły poza ekran, łamią się teraz na dwa rzędy.",
+      "Przydomki, które wciąż zdradzały, skąd pochodzą, dostały nasze własne, także polskie, przetłumaczone dawniej słowo w słowo.",
+      "Napisy w scenach fabularnych, pojawiające się słowo po słowie, pokazują teraz nasze nazwy miejsc (pierwszy list wymieniał stare miasto).",
+      "Więcej poprawek polskiego: akademia magów ma wszędzie jedną nazwę, nazwy zaklęć przedmiotów w atucie są po polsku, zniknęło kilka literówek."],
     "b453-gearmod": ["Sprzęt Północy: 230 nowych broni i zbroi, 36 nowych zaklęć i Sala Znalezisk",
       "24 nowe rodziny zbroi i broni, po jednej dla każdej twierdzy, dalekich krain i wielkich zakonów: Straż Łanów, Miedziane Zbroje, Słony Szlak, Kurhanowi Wojowie, Mroczna Skorupa, Kościane Kły, Spętani Pustką, Kuci w Gwiazdach i inne. Ponad 200 rzeczy, od pierwszych dróg po sam szczyt, na każde miejsce.",
       "Załóż trzy części jednej rodziny, a dostaniesz premię za komplet (Kurhanowi Wojowie lepiej znoszą umarłych, Słony Szlak chroni przed mrozem, Szronowy Splot szybciej oddaje magię...).",
@@ -30,11 +35,11 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     "b449-blackmap": ["Mapa wróciła",
       "Naprawione: zakładka Świat mogła się otworzyć z pustą czarną mapą, bez obrazka bohatera, imienia i złota na górze i bez widoku drogi w podróży. Wystarczył jeden drobny błąd gdzieś w grze, żeby to wszystko stanęło. Teraz mapa, górny pasek i widok drogi zawsze się pokazują, a błąd trafia do dziennika zgłoszeń błędów."],
     "b447-spellsmod": ["Dużo większa księga zaklęć: kombinacje, obrzędy i badania nad zaklęciami",
-      "40 nowych zaklęć we wszystkich sześciu szkołach, od nowicjusza do mistrza: łącznie ponad 170. Znajdziesz je u nadwornych czarodziejów, w Kolegium i w łupach.",
+      "40 nowych zaklęć we wszystkich sześciu szkołach, od nowicjusza do mistrza: łącznie ponad 170. Znajdziesz je u nadwornych czarodziejów, w Akademii i w łupach.",
       "Nowe rodzaje magii: klątwy, po których wróg bije słabiej, zaklęcia kruszące jego obronę, pieśni wojenne, po których ty i przyjaciele bijecie mocniej, i wysysanie, które leczy, gdy rani.",
       "Kombinacje szkół: rzuć na tego samego wroga dwa pasujące zaklęcia (ogień, potem mróz, mróz, potem porażenie, przyzwanie i leczenie...), a wybuchnie kombo z własnym banerem.",
       "Sześć obrzędów: wielkie, powolne zaklęcia, które wymagają składnika albo odpowiedniego miejsca, dwóch rund zaklinania i działają raz na walkę. Warto.",
-      "Badania nad zaklęciami w Kolegium: wybierz szkołę, efekt i kształt, zapłać złotem i składnikami, a po chwili masz własne zaklęcie.",
+      "Badania nad zaklęciami w Akademii: wybierz szkołę, efekt i kształt, zapłać złotem i składnikami, a po chwili masz własne zaklęcie.",
       "Siedem nowych atutów magii do kombinacji, obrzędów, klątw, wysysania i badań.",
       "Menu Magii ma Ulubione (oznacz dowolne zaklęcie gwiazdką), Obrzędy i wyszukiwanie po szkole albo żywiole (wpisz „mróz”). Każde zaklęcie pokazuje, w których kombinacjach bierze udział."],
     "b446-perks": ["Przebudowa atutów: 175 nowych atutów i style walki",
