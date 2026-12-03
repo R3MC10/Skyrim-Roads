@@ -178,7 +178,8 @@ const HOMESTEAD = (() => {
     G.setHealth(s, G.maxHealth(s), t); if (typeof WFX !== "undefined") WFX.warmUp(s, 100, t);
     const r = XR() ? XR().restOf(h) : { bonus: 0.1, mult: 1 };   // [OURS] the main hall's hearth: +15%; a kitchen breakfast: 1.5x as long
     s.rested = t + RESTED * r.mult; s.restBonus = r.bonus;   // [Skyrim] your own bed: Well Rested +10%
-    return { text: `You sleep in your own bed${h.hall ? " by the hearth" : ""}. Fully healed and Well Rested: skills improve ${Math.round(r.bonus * 100)}% faster for ${Math.round(RESTED * r.mult / 60)} minutes.${r.mult > 1 ? " Breakfast from the kitchen sees you off." : ""}`, fx: "click" };
+    const more = typeof HOMESMOD !== "undefined" ? HOMESMOD.afterSleep(s, "p:" + pid, t) : "";   // bedroom, stable, comfort (homesmod.js)
+    return { text: `You sleep in your own bed${h.hall ? " by the hearth" : ""}. Fully healed and Well Rested: skills improve ${Math.round(r.bonus * 100)}% faster for ${Math.round(RESTED * r.mult / 60)} minutes.${r.mult > 1 ? " Breakfast from the kitchen sees you off." : ""}${more ? " " + more : ""}`, fx: "click" };
   }
   /* what one wing makes in one day: { items: [[id, n]], gold, study } */
   function produce(s, w) {

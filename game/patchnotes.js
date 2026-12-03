@@ -10,6 +10,13 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
+    { id: "b459-homesmod", build: 459, date: "4 Dec 2026", title: "Homes mod: build and make your home your own", items: [
+      "Build a cabin in the wilds: walk out to open land away from towns, claim it, then build it step by step (Foundation, Walls, Roof). Chop wood and haul stone right there; buy Iron Ingots and Leather in town. Building uses the materials up. It's a pin on your map, and the next step shows in your Journal.",
+      "Rooms with a real use for your town house and your cabin: a Bedroom (heals all injuries, longer and stronger Well Rested), Kitchen (pantry, breakfast, a hearth to cook at), Smithy, Alchemy lab and Enchanting room (work at home, potions and enchantments 10% stronger), Library (a book shelf, a small skill bonus), Trophy room (2 more trophies on your wall), Armoury (two mannequins for full armour sets), Garden, Stable (your horse heals at home, free grooming), Cellar and Guest room (a follower lives there). Homesteads get a Bedroom and a Stable too.",
+      "Decorate: three spots in every room for rugs, banners, lamps, shelves, tapestries and more. Your home's Comfort goes from Bare to Homely, Cosy and Snug, and a cosier home makes Well Rested a bit stronger and longer.",
+      "Hire a steward for your town house or cabin: they bring in the garden and small rents while you're away. Share your cabin or homestead with your party: friends there can sleep over and chip in materials or gold, and everyone's help is listed.",
+      "Four new perks: Joiner (Smithing), Homemaker (Speechcraft), Landlord (Mercantile) and Barn Raiser (Athletics).",
+    ] },
     { id: "b458-qatext3", build: 458, date: "3 Dec 2026", title: "The new story, read line by line in Polish", items: [
       "Places in the new story's Polish text that still went by their old names (inns, forts, caves, tunnels, bridges and more) now use our own names everywhere, in the right form.",
       "Lines said to someone else no longer turn feminine when you play a woman, and \"so that you…\" lines now speak to a woman hero properly.",

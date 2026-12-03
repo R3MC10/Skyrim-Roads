@@ -269,6 +269,11 @@ const PFX = (() => {
     [ "Smithing", "hearth_forge", "Hearth Forge", 1, [40], ["carpenter"], "At your homestead's armory, improving gear adds 1 more, and the armory makes 6 more arrows a day. [OURS]", [["hsforge", 1, {}]]],
     [ "Speechcraft", "gracious_host", "Gracious Host", 1, [30], [], "Your display cases earn twice as much from visitors, and party members who stay over at your homestead always wake Well Rested. [OURS]", [["hshost", 1, {}]]],
     [ "Speechcraft", "call_to_arms", "Call to Arms", 1, [45], ["bribery"], "When raiders come for your homestead, talking them down works 25% more often, and your steward and the followers living there hit 25% harder and hold the house better while you're away. [OURS]", [["hsparley", 0.25, {}], ["hsdefend", 0.25, {}]]],
+    // ---------------------------------------------------------------- the homes mod (homesmod.js)
+    [ "Smithing", "hmo_joiner", "Joiner", 1, [25], ["steel_smithing"], "Your cabin, rooms, decor and land grants cost 20% less gold and materials. [OURS]", [["hmocost", 0.2, {}]]],
+    [ "Speechcraft", "hmo_homemaker", "Homemaker", 1, [25], [], "Your homes feel 25% cosier: every point of Comfort counts a quarter more. [OURS]", [["hmocomfort", 0.25, {}]]],
+    [ "Mercantile", "hmo_landlord", "Landlord", 1, [40], ["haggling"], "Your stewards work without a wage, and the rents they collect are 25% higher. [OURS]", [["hmorent", 1, {}]]],
+    [ "Athletics", "hmo_barn_raiser", "Barn Raiser", 1, [25], ["long_strider"], "Materials and gold you chip in for a friend's home count a quarter more. [OURS]", [["hmoraise", 0.25, {}]]],
     // ---------------------------------------------------------------- turn-by-turn fights (tbfight.js): move costs and speed (initiative.js: every 3 tbinit points is +1 speed, at most +2)
     [ "Athletics", "battle_rhythm", "Battle Rhythm", 2, [30, 70], ["long_strider"], "In turn-by-turn fights your weapon blows, power attacks and guards cost 10/20% less stamina. [OURS]", [["tbap", 1, {}]]],
     [ "Acrobatics", "quick_start", "Quick Start", 2, [25, 60], ["sure_footed"], "In turn-by-turn fights you act sooner: +1/+2 speed. [OURS]", [["tbinit", 3, {}]]],
@@ -497,6 +502,8 @@ const PFX = (() => {
     if (typeof CMOD !== "undefined" && s.cmInj && s.cmInj.length) for (const [k, v, c] of CMOD.pfx(s)) if (k === key && ok(s, c, f, x)) fn(v, "injury");
     // the hunting mod (huntmod.js): your trophy wall and the race touches (Wood Elf skinning, Khajiit night tracking, Nords in furs)
     if (typeof HUNTMOD !== "undefined" && HUNTMOD.pfx) for (const [k, v, c] of HUNTMOD.pfx(s)) if (k === key && ok(s, c, f, x)) fn(v, "trophy");
+    // the homes mod (homesmod.js): a trophy room at home makes the trophy wall bigger
+    if (typeof HOMESMOD !== "undefined" && HOMESMOD.pfx && s.hmo) for (const [k, v, c] of HOMESMOD.pfx(s)) if (k === key && ok(s, c, f, x)) fn(v, "home");
     // the company longhouse (longhouse.js): forge, library, trophy hall and battle plan lines
     if (typeof LONGHOUSE !== "undefined" && LONGHOUSE.pfx && s.lhId) for (const [k, v, c] of LONGHOUSE.pfx(s, f)) if (k === key && ok(s, c, f, x)) fn(v, "lh");
   }

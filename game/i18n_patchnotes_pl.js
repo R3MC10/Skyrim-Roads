@@ -7,6 +7,12 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b459-homesmod": ["Mod domów: zbuduj i urządź dom po swojemu",
+      "Zbuduj chatę w dziczy: wyjdź na otwarty teren z dala od miast, zajmij go i buduj krok po kroku (fundament, ściany, dach). Drewno rąbiesz, a kamienie nosisz na miejscu; sztabki żelaza i skóry kupisz w mieście. Budowa zużywa materiały. Chata to pinezka na mapie, a następny etap widać w Dzienniku.",
+      "Pokoje, które naprawdę się przydają, w domu w mieście i w chacie: Sypialnia (leczy wszystkie rany, dłuższe i mocniejsze Wypoczęcie), Kuchnia (spiżarnia, śniadanie, palenisko do gotowania), Kuźnia, Pracownia alchemiczna i Komnata zaklinania (praca w domu, mikstury i zaklęcia o 10% silniejsze), Biblioteka (półka na księgi, mały bonus do umiejętności), Sala trofeów (2 trofea więcej na ścianie), Zbrojownia (dwa manekiny na pełne komplety zbroi), Ogród, Stajnia (koń leczy się w domu, darmowe oporządzanie), Piwnica i Pokój gościnny (może tam zamieszkać towarzysz). Zagrody też dostają Sypialnię i Stajnię.",
+      "Urządzaj wnętrza: w każdym pokoju trzy miejsca na dywaniki, chorągwie, lampy, półki, gobeliny i więcej. Wygoda domu rośnie od Goło przez Swojsko i Przytulnie do Jak u siebie, a przytulniejszy dom daje trochę mocniejsze i dłuższe Wypoczęcie.",
+      "Zatrudnij rządcę w domu w mieście albo w chacie: pod twoją nieobecność zbiera plony z ogrodu i drobne czynsze. Udostępnij chatę albo zagrodę drużynie: przyjaciele na miejscu mogą u ciebie przenocować i dorzucić materiały albo złoto, a pomoc każdego jest zapisana.",
+      "Cztery nowe atuty: Cieśla domowy (Kowalstwo), Gospodarz (Mowa), Właściciel czynszowy (Handel) i Budowniczy stodół (Atletyka)."],
     "b458-qatext3": ["Nowa opowieść przeczytana po polsku linijka po linijce",
       "Miejsca, które w polskim tekście nowej opowieści wciąż nosiły stare nazwy (karczmy, forty, jaskinie, tunele, mosty i inne), mają teraz wszędzie nasze nazwy, w dobrej formie.",
       "Kwestie mówione do kogoś innego nie zmieniają się już na żeńskie, gdy grasz kobietą, a zdania typu „żebyś…” zwracają się do bohaterki jak należy.",
