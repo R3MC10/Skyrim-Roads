@@ -10,6 +10,10 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
+    { id: "b445-mapsharp", build: 445, date: "4 Dec 2026", title: "Sharper map when zoomed in", items: [
+      "Sharper map when zoomed in: close up, fine hand-inked detail is drawn over the painted map at your screen's full sharpness (slopes, grass, reeds, stones, shores and coasts), so it no longer looks smeared.",
+      "The phone app keeps the map painting at full size.",
+    ] },
     { id: "b440-sounds", build: 440, date: "4 Dec 2026", title: "New sounds: ambience and effects", items: [
       "The world sounds alive: wind, blizzards, rain and thunder, rivers, the sea, waterfalls, birds by day and crickets and owls at night, frogs in the marsh.",
       "Towns murmur, inns clink with mugs by the fire, the forge rings, caves drip, the ice up north creaks, ash hisses in the Ashfold and demon gates hum.",

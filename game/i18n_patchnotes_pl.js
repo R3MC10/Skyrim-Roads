@@ -7,6 +7,9 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b445-mapsharp": ["Ostrzejsza mapa po przybliżeniu",
+      "Ostrzejsza mapa po przybliżeniu: z bliska na malowaną mapę nakładane są drobne, ręcznie kreślone szczegóły w pełnej ostrości ekranu (zbocza, trawa, trzciny, kamienie, brzegi i wybrzeża), więc nie wygląda już na rozmazaną.",
+      "Aplikacja na telefon zachowuje obraz mapy w pełnym rozmiarze."],
     "b440-sounds": ["Nowe dźwięki: tło i efekty",
       "Świat brzmi żywo: wiatr, zamiecie, deszcz i grzmoty, rzeki, morze, wodospady, ptaki za dnia, a nocą świerszcze i sowy, żaby na mokradłach.",
       "Miasta gwarzą, w karczmach przy ogniu stukają kufle, kuźnia dzwoni, w jaskiniach kapie, lód na północy trzeszczy, w Popielisku syczy popiół, a demoniczne bramy buczą.",
