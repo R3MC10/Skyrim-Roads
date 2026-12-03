@@ -9,7 +9,7 @@ c.Math.random = Math.random;
 c.localStorage = { getItem: () => null, setItem() {}, removeItem() {} };
 c.NC2_FORCE = true;   // the new campaign on while scripts load (adds the perk)
 vm.createContext(c);
-for (const f of fs.readFileSync(W + "index.html", "utf8").match(/<script src="[^"]+"/g).map((m) => m.slice(13, -1)))
+for (const f of fs.readFileSync(W + "index.html", "utf8").match(/<script src="[^"]+"/g).map((m) => m.slice(13, -1)).flatMap((f) => (f === "compdata.js" ? [f, "testsamples.js"] : [f])))   // + the test-only samples
   if (fs.existsSync(W + f) && !/^(store|ui)\.js$/.test(f)) { try { vm.runInContext(fs.readFileSync(W + f, "utf8").replace(/^const (\w+) =/m, "var $1 ="), c, { filename: f }); } catch (e) { /* page-only module */ } }
 const TBT = fs.readFileSync(path.join(__dirname, "test_tbfight.js"), "utf8");
 vm.runInContext(TBT.slice(TBT.indexOf("const LEVELS"), TBT.indexOf("{ const TUNE")) + "; this.make = make;", c);

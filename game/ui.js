@@ -1152,6 +1152,8 @@
       raid: !!(raid && (S.location === raid.town || (WORLD.places[raid.town] && G.pxDist(pos, WORLD.places[raid.town]) < 120))),
       moving: S.trip?.status === "travel", speed: T ? Math.round(T.speedAt(pos) * 10) / 10 : 1,
       riding: typeof HORSES !== "undefined" && HORSES.riding(S), cart: typeof CARAVANS !== "undefined" && CARAVANS.hasCart(S),
+      camp: typeof COOK !== "undefined" && !!COOK.campLit?.(S), realm: !!S.dungeon?.gate,   // [sfxgen] campfire loop, a demon realm's drone
+      gate: typeof document !== "undefined" && !!document.body?.classList.contains("nc2-corrupt"),   // the gate's hum inside its corruption
     };
   }
   function soundTick() {

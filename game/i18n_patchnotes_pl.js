@@ -7,7 +7,7 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
-    "b439-spellsmod": ["Dużo większa księga zaklęć: kombinacje, obrzędy i badania nad zaklęciami",
+    "b441-spellsmod": ["Dużo większa księga zaklęć: kombinacje, obrzędy i badania nad zaklęciami",
       "40 nowych zaklęć we wszystkich sześciu szkołach, od nowicjusza do mistrza: łącznie ponad 170. Znajdziesz je u nadwornych czarodziejów, w Kolegium i w łupach.",
       "Nowe rodzaje magii: klątwy, po których wróg bije słabiej, zaklęcia kruszące jego obronę, pieśni wojenne, po których ty i przyjaciele bijecie mocniej, i wysysanie, które leczy, gdy rani.",
       "Kombinacje szkół: rzuć na tego samego wroga dwa pasujące zaklęcia (ogień, potem mróz, mróz, potem porażenie, przyzwanie i leczenie...), a wybuchnie kombo z własnym banerem.",
@@ -15,6 +15,15 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
       "Badania nad zaklęciami w Kolegium: wybierz szkołę, efekt i kształt, zapłać złotem i składnikami, a po chwili masz własne zaklęcie.",
       "Siedem nowych atutów magii do kombinacji, obrzędów, klątw, wysysania i badań.",
       "Menu Magii ma Ulubione (oznacz dowolne zaklęcie gwiazdką), Obrzędy i wyszukiwanie po szkole albo żywiole (wpisz „mróz”). Każde zaklęcie pokazuje, w których kombinacjach bierze udział."],
+    "b440-sounds": ["Nowe dźwięki: tło i efekty",
+      "Świat brzmi żywo: wiatr, zamiecie, deszcz i grzmoty, rzeki, morze, wodospady, ptaki za dnia, a nocą świerszcze i sowy, żaby na mokradłach.",
+      "Miasta gwarzą, w karczmach przy ogniu stukają kufle, kuźnia dzwoni, w jaskiniach kapie, lód na północy trzeszczy, w Popielisku syczy popiół, a demoniczne bramy buczą.",
+      "Trzaskające ognisko, gdy rozbijasz obóz, i kroki, które chrzęszczą w śniegu, chlupią na mokradłach i stukają kopytami, gdy jedziesz konno.",
+      "Nowe efekty: czary ognia, mrozu i błyskawic, trafienia krytyczne, bloki, strzały, monety, podnoszenie rzeczy, ekwipunek, wytrychy, skrzynie, drzwi, mapa, zadania i nowe poziomy.",
+      "Suwaki Głośność otoczenia i Głośność efektów sterują tym wszystkim. Z Oszczędzaniem baterii grają tylko główne dźwięki tła."],
+    "b439-testleak": ["Usunięto testowe rozmowy, które pojawiły się przez pomyłkę",
+      "Usunięto testowe rozmowy, które pojawiły się przez pomyłkę: przycisk „Porozmawiaj: Próbka…”, który wisiał nad mapą, i próbni towarzysze za nim zniknęli.",
+      "Jeśli któryś z nich z tobą podróżował, odszedł."],
     "b437-newplayer": ["Poprawki polskiej wersji dla nowych bohaterów",
       "Po polsku cel na mapie i twój poziom na stronie bohatera znów są w całości po polsku.",
       "Po polsku przebieg walki oznacza ruchy Sprytnej SI jako [SI], tak jak jego legenda."],
