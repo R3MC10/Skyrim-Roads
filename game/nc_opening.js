@@ -24,11 +24,16 @@
     "On to Whiterun": ["Torvar's parting words: the Jarl of Whiterun must hear what tore the sky over Helgen. Walk to Whiterun.",
       "Pożegnalne słowa Torvara: jarl Białej Grani musi usłyszeć, co rozdarło niebo nad Helgen. Idź do Białej Grani."],
     "The Jarl's Ear": ["Tell Jarl Balgruuf what came out of the sky over Helgen.", "Powiedz jarlowi Balgruufowi, co wyszło z nieba nad Helgen."],
+    /* [qa] the farm's new name has no old Polish form to swap, so the Polish line kept "farmy Chillfurrow" (or the
+       renamed English line found no Polish at all: "Jarl wants the bandit chief: Farma Zimnej Bruzdy gone") */
+    "The Bandit Chief": ["The Jarl wants the bandit chief at Chillfurrow Farm gone. He winds up huge blows: guard when he does.",
+      "Jarl chce się pozbyć herszta bandytów z Farmy Zimnej Bruzdy. Bierze potężne zamachy: kiedy to robi, zasłoń się.",
+      "The Jarl wants the bandit chief at Coldfurrow Farm gone. He winds up huge blows: guard when he does."],
   };
   try {
     const L = typeof QUESTS !== "undefined" && QUESTS.L && QUESTS.L.opening;
     if (L && Array.isArray(L.stages)) {
-      for (const st of L.stages) if (STEPS[st.title]) { st.text = STEPS[st.title][0]; PL[STEPS[st.title][0]] = STEPS[st.title][1]; }
+      for (const st of L.stages) if (STEPS[st.title]) { st.text = STEPS[st.title][0]; PL[STEPS[st.title][0]] = STEPS[st.title][1]; if (STEPS[st.title][2]) PL[STEPS[st.title][2]] = STEPS[st.title][1]; }
       /* when the line ends, the old main quest (Bleak Falls) doesn't come next any more: the letter does */
       const then0 = L.then;
       if (typeof then0 === "function") L.then = (s, msgs) => {

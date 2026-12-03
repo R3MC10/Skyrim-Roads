@@ -306,6 +306,7 @@ const NCJOBS = (() => {
       try { const b = DT.BEASTS.find((x) => x.trophy.id === item); if (b && s && on(s)) onKill(s, b); } catch (e) { /* the gift still lands */ }
       return r;
     };
+    Object.assign(G.give, give0);   // keep the other wrappers' marks (rewardtips.js _rt, rewards.js _rw)
     G.__ncj = true;
   }
   function onKill(S, b) {

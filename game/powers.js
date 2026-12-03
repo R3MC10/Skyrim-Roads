@@ -129,7 +129,7 @@ const POWERS = (() => {
       f.usedPower = true; if (!s._test) s.powerAt = t;
       const name = RACE[s.race][0];
       switch (s.race) {
-        case "nord": f.calmTurns = 8; return `${name}: the ${f.e.name} flees in terror`;
+        case "nord": f.calmTurns = 8; return `${name}: ${typeof G !== "undefined" && G.theFoe ? G.theFoe(f.e) : "the " + f.e.name} flees in terror`;
         case "imperial": if (!tags.has("humanoid")) return `${name}: no effect on that`; f.calmTurns = 8; return `${name}: they lower their weapons`;
         case "breton": p.skin = 10; return `${name}: your skin hardens against magic`;
         case "redguard": p.adren = 10; return `${name}: adrenaline floods you`;
