@@ -7,6 +7,11 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b489-spellnames": ["Magia dostaje własne nazwy",
+      "Każde stare zaklęcie ma teraz naszą własną nazwę, po angielsku i po polsku: Strumień żaru, Szronowy odłamek, Płonąca kula, Skacząca burza, Kojąca dłoń, Brzozowa skóra, Widmowy miecz, Wezwanie widmowego wilka, Sidła duszy, Stalowe serce i jeszcze około dziewięćdziesięciu. Te same zaklęcia, te same efekty, nic do nauki od nowa.",
+      "Szkoły magii też mają nowe nazwy: Magia żywiołów (ogień, mróz, błyskawice), Uzdrawianie (leczenie i osłony), Kształtowanie, Przyzywanie, Mamienie i Sztuka dusz.",
+      "Księgi zaklęć to teraz Grymuary, atuty magii skopiowane ze starej gry mają własne nazwy (Gorętszy żar, Bliźniacze żywioły, Znawca grobów, Pan umysłów…), a stare okrzyki i ich słowa też są nasze.",
+      "Twoje zaklęcia, pasek szybkiego dostępu i atuty zostają dokładnie takie, jakie były: zmieniły się tylko nazwy."],
     "b488-qatop": ["Poprawki na szczycie gry",
       "Kariery: Mistrz skaldów, który zna już każdą pieśń, nie dostaje już roboty „naucz się nowej pieśni”, a Książę kupców, który handlował już wszędzie, nie dostaje robót „sprzedaj w nowych miastach”. Obu nie dało się skończyć.",
       "Karty przedmiotów: noszony pierścień znów to mówi (pisało „Nic tam jeszcze nie nosisz”, gdy drugi palec był wolny), rzecz jedyna w swoim rodzaju opowiada swoją historię raz, nie dwa razy, a pełny komplet pokazuje 3/3 zamiast 6/3.",

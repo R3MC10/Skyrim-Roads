@@ -10,6 +10,12 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
+    { id: "b489-spellnames", build: 489, date: "4 Dec 2026", title: "Magic gets names of its own", items: [
+      "Every old spell now has a name of our own, in English and Polish: Emberstream, Rime Shard, Blazing Orb, Leaping Storm, Mending Hand, Birch Hide, Wraith Sword, Call Spirit Wolf, Soul Snare, Steel Heart and about ninety more. Same spells, same effects, nothing to relearn.",
+      "The schools of magic have new names too: Elementalism (fire, frost, lightning), Mending (healing and wards), Shaping, Summoning, Glamour and Soulcraft.",
+      "Spell books are now Grimoires, the magic perks copied from the old game have names of their own (Hotter Embers, Twinned Elements, Gravewise, Mindlord…), and the old shouts and their words are ours too.",
+      "Your spells, hotbar and perks stay exactly as they were: only the names changed.",
+    ] },
     { id: "b488-qatop", build: 488, date: "4 Dec 2026", title: "Fixes for the top of the game", items: [
       "Careers: a Master Skald who knows every song is no longer offered a job to learn a new one, and a Merchant Prince who has traded everywhere no longer gets 'sell in new towns' jobs. Both could never be finished.",
       "Item cards: a ring you wear says so again (it said 'Nothing worn there yet' while your other finger was free), a one-of-a-kind item tells its story once, not twice, and a full set reads 3/3 instead of 6/3.",
