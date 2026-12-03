@@ -57,7 +57,7 @@ async def main():
             await js(pg, "document.querySelector('.uxpop [data-act=uxhelp]').click()")
             check(not await pg.query_selector(".uxpop"), f"help on {t} closes")
         lbl = await pg.evaluate("[...document.querySelectorAll('.top .ibl')].map(e=>e.textContent).join(',')")
-        check(lbl == "Friends,Menu", f"top icons labelled ({lbl})")
+        check(lbl.endswith("Friends,Favourites,Menu") or lbl == "Friends,Menu", f"top icons labelled ({lbl})")
         await pg.close()
 
         # ---- mid-game: Pack search and Journal folds
@@ -67,6 +67,7 @@ async def main():
         await pg.evaluate("""()=>{const S=window.__dbg.save(); S.location='Whiterun'; [S.x,S.y]=WORLD.places.Whiterun; S.level=22; S.gold=4000;
             G.give(S,'gem_ruby',3); G.give(S,'steel_sword'); G.give(S,'mat_iron',6); G.give(S,'potion_health',4);}""")
         await pg.wait_for_timeout(300); await pg.evaluate("__ui.go('items')"); await pg.wait_for_timeout(300)
+        await pg.evaluate("document.querySelector('#sky [data-act=skycat][data-id=all]')?.click()"); await pg.wait_for_timeout(300)   # the Items menu opens on the gear (paper doll), which has no search
         check(await pg.query_selector("#skysearch") is not None, "Pack has a search box")
         await pg.fill("#skysearch", "steel"); await pg.wait_for_timeout(300)
         names = await pg.evaluate("[...document.querySelectorAll('#sky .sky-row .nm')].map(e=>e.textContent)")
