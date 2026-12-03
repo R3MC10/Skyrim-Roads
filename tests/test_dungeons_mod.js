@@ -9,7 +9,9 @@ const W = process.env.W || path.join(__dirname, "../game/");
 const scripts = fs.readFileSync(W + "index.html", "utf8").match(/<script src="[^"]+"/g).map((m) => m.slice(13, -1));
 /* seeded dice (DM_SEED, default 1): the layouts, fights and the balance sim roll the same every run, so CI is stable */
 const SM = Object.create(Math); { let sd = (+(process.env.DM_SEED || 1) * 2654435761) >>> 0 || 1; SM.random = () => { sd ^= sd << 13; sd >>>= 0; sd ^= sd >>> 17; sd ^= sd << 5; sd >>>= 0; return sd / 4294967296; }; }
-const c = { console, Math: SM, Date, JSON, Float64Array, Float32Array, Uint8Array, Int32Array, Uint16Array, Int16Array, Object, Array, Set, Map, WeakMap, Proxy, Number, String, RegExp, process, structuredClone };
+const T_FIX = +(process.env.DM_T0 || 1800000000) * 1000;   // and a fixed clock (repopulation timers, night): same run every time
+class FixedDate extends Date { constructor(...a) { super(...(a.length ? a : [T_FIX])); } static now() { return T_FIX; } }
+const c = { console, Math: SM, Date: FixedDate, JSON, Float64Array, Float32Array, Uint8Array, Int32Array, Uint16Array, Int16Array, Object, Array, Set, Map, WeakMap, Proxy, Number, String, RegExp, process, structuredClone };
 c.localStorage = { getItem: () => null, setItem() {}, removeItem() {} };
 vm.createContext(c);
 for (const f of scripts) if (fs.existsSync(W + f) && !/^(store|ui)\.js$/.test(f)) { try { vm.runInContext(fs.readFileSync(W + f, "utf8").replace(/^const (\w+) =/m, "var $1 ="), c, { filename: f }); } catch (e) { /* page-only module */ } }
@@ -270,7 +272,7 @@ const PLACES = ["Embershard Mine", "Wolfskull Cave", "Bleakcoast Cave", "Valthei
 }
 
 // ---- 11. balance sim: changing dungeons next to the plain ones (gold, rooms, health left at the boss, how often you win)
-{ function sim(dyn, lv, N = +(process.env.SIM_N || 60)) {
+{ function sim(dyn, lv, N = +(process.env.SIM_N || 100)) {
     const out = { gold: 0, rooms: 0, cleared: 0, hp: 0, bossN: 0, fights: 0, turns: 0 };
     for (let k = 0; k < N; k++) {
       const place = PLACES[k % PLACES.length], s = hero(lv, place); s.dyndun = {}; s.cleared = {}; s.gold = 0;
