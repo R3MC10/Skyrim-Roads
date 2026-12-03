@@ -7,7 +7,7 @@ from playwright.async_api import async_playwright
 PORT = sys.argv[1] if len(sys.argv) > 1 else "8765"
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out_combat2")
 os.makedirs(OUT, exist_ok=True)
-SIZES = [(360, 780), (412, 915), (2000, 837), (1366, 768), (3440, 1440)]
+SIZES = [tuple(map(int, s.split("x"))) for s in os.environ["SIZES"].split(",")] if os.environ.get("SIZES") else [(360, 780), (412, 915), (2000, 837), (1366, 768), (3440, 1440)]
 ASSETS = "&assets" if os.environ.get("ASSETS") else ""   # ASSETS=1: load the painted pictures (backdrops, foes, the painted fighters) like the real game
 SHOTS = os.environ.get("SHOTS")   # a folder: also save each screenshot there as rig_<size>_<name>.png
 fails = 0
@@ -23,7 +23,10 @@ START = """()=>{ document.querySelectorAll('#modal').forEach(m=>m.remove());
   S.location='Whiterun'; [S.x,S.y]=WORLD.places.Whiterun; S.location=null; G.startTrip(S,'Riverwood',WORLD.places.Riverwood.slice(0,2));
   const d=ENC.byId.banditToll; S.trip.status='event'; S.trip.event={id:d.id,title:d.title,enc:true,...d.make(S,ENC.ctx(S))}; window.__dbg.openEvent(); }"""
 NOSCROLL = """(()=>{ const t=document.querySelector('#tbf'), r=t.getBoundingClientRect();
-  return { tbf: t.scrollHeight <= t.clientHeight + 1, inner: [...t.querySelectorAll('*')].filter(e=>/auto|scroll/.test(getComputedStyle(e).overflowY) && e.scrollHeight>e.clientHeight+1 && e.getBoundingClientRect().height>0).map(e=>e.className).join(' | ') || true,
+  // the fight log (foepanel.js) is the one box meant to scroll back through the fight: it may overflow, but must show the newest line
+  const lg=t.querySelector('.c2ov .tblog.fpl-log'), held=lg && lg.classList.contains('fpl-held');
+  return { tbf: t.scrollHeight <= t.clientHeight + 1, inner: [...t.querySelectorAll('*')].filter(e=>e!==lg && /auto|scroll/.test(getComputedStyle(e).overflowY) && e.scrollHeight>e.clientHeight+1 && e.getBoundingClientRect().height>0).map(e=>e.className).join(' | ') || true,
+    log: !lg || held || lg.scrollTop + lg.clientHeight >= lg.scrollHeight - 2 || 'not at the newest line ' + Math.round(lg.scrollTop) + '+' + lg.clientHeight + '/' + lg.scrollHeight,
     covers: r.top <= 0.5 && r.bottom >= innerHeight - 0.5 && r.left <= 0.5 && r.right >= innerWidth - 0.5,
     wide: document.scrollingElement.scrollWidth <= innerWidth + 1 }; })()"""
 MYTURN = "(()=>{const b=document.querySelector('#tbf [data-tba=end]'); return !!b && !b.disabled && !(typeof FIGHTART!=='undefined' && FIGHTART.playing && FIGHTART.playing()) && !TB.session?.done})()"
@@ -35,7 +38,7 @@ async def main():
         for (w, h) in SIZES:
             tag = f"{w}x{h}"
             ctx = await b.new_context(viewport={"width": w, "height": h}, device_scale_factor=1, has_touch=w < 900)
-            pg = await ctx.new_page(); errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
+            pg = await ctx.new_page(); pg.set_default_timeout(int(os.environ.get("PWTIMEOUT", "30000"))); errs = []   # PWTIMEOUT=90000 on a busy machine; pg.on("pageerror", lambda e: errs.append(str(e)))
             async def shot(n):
                 await pg.screenshot(path=os.path.join(OUT, f"{tag}_{n}.png"))
                 if SHOTS: await pg.screenshot(path=os.path.join(SHOTS, f"rig_{tag}_{n}.png"))

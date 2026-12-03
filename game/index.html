@@ -6442,6 +6442,12 @@ body:has(.ncside) #side::after{content:"";display:block;height:calc(130px + env(
 .cgpre{position:relative}
 .cgpre .cgpf{float:left;width:40px;height:40px;margin:0 8px 0 0;border-radius:50%;overflow:hidden;border:1px solid rgba(214,190,130,.45);background:#1a140e}
 .cgpre .cgpf .bustslot,.cgpre .cgpf img,.cgpre .cgpf svg,.cgpre .cgpf canvas{width:40px;height:40px;display:block;object-fit:cover}
+/* [fightui] an empty fight log is hidden: the scroll-back log's display:block (foepanel) left it as a thin strip under the foe's card on small phones */
+#tbf .tblog[hidden],#tbf.c2 .c2ov .tblog[hidden]{display:none!important}
+/* [fightui] the weapon charge meter beside your health orb: one thin line, under your name and statuses */
+#tbf.c2 .tbu.me>.tbbar.ch.c2ch{display:block;height:11px;margin:0 0 6px;border-radius:6px;background:rgba(8,10,14,.6);box-shadow:inset 0 0 0 1px rgba(180,156,255,.35)}
+#tbf.c2 .tbu.me>.tbbar.ch.c2ch .num{font-size:9px}
+#tbf.c2 .tbu.me>.tbbar.ch.c2ch.cb-empty{box-shadow:inset 0 0 0 1px rgba(212,72,58,.6)}
 
 /* survival.js: the warmth / food / drink / rest strip (SkyUI-style thin meters) and its sheet */
 .svhud{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;width:100%;margin:0 0 10px;padding:5px 9px;border:1px solid rgba(200,190,160,.28);border-radius:6px;background:rgba(10,12,16,.72);color:#e4dccb;font:inherit;font-size:.72rem;text-align:left;cursor:pointer}

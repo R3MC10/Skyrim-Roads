@@ -10,6 +10,11 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
+    { id: "b442-fightui", build: 442, date: "4 Dec 2026", title: "Fight screen fixes", items: [
+      "In a party, a teammate's channelled spell or crit now shows the same result on every phone (it could show as a fail on the other phones).",
+      "Small phones: the foe's card no longer sits on top of an empty strip of the fight log.",
+      "Your enchanted weapon's charge is back on the fight screen: a thin bar next to your health orb.",
+    ] },
     { id: "b441-plfinal", build: 441, date: "3 Dec 2026", title: "Polish: everything translated", items: [
       "In Polish, the title screen now reads Drogi Północy.",
       "Perks are called atuty everywhere in Polish, like in Skyrim.",

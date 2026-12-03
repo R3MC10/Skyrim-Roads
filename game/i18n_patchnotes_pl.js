@@ -7,6 +7,10 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b442-fightui": ["Poprawki ekranu walki",
+      "W drużynie wynik skupianego czaru lub trafienia krytycznego kolegi pokazuje się teraz tak samo na każdym telefonie (na innych telefonach mógł wyglądać na porażkę).",
+      "Małe telefony: karta wroga nie leży już na pustym pasku dziennika walki.",
+      "Ładunek zaklętej broni znów widać na ekranie walki: cienki pasek obok kuli zdrowia."],
     "b441-plfinal": ["Polski: wszystko przetłumaczone",
       "Po polsku ekran tytułowy brzmi teraz Drogi Północy.",
       "Perki po polsku nazywają się wszędzie atutami, tak jak w Skyrimie.",

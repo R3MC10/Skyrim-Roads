@@ -23,7 +23,7 @@
    Pure parts (hub) are checked in tests/test_channel.js; tests/channel_ui.py checks two phones in a party fight. */
 const CHANNEL = (() => {
   const DOM = typeof document !== "undefined";
-  const DEADLINE = 12000, LINGER = 1400, GAP = 250, CAP_EST = 0.9, CAP_REAL = 0.95, TOMB = 60000;
+  const DEADLINE = 12000, LINGER = 1400, STALE = 10000, GAP = 250, CAP_EST = 0.9, CAP_REAL = 0.95, TOMB = 60000;
   const RES = new Set(["hit", "crit", "miss", "fail", "cancel"]);
   /* the look of each kind of move: colour, pose (how the figure stands while it prepares), motes */
   const LOOK = {
@@ -120,13 +120,14 @@ const CHANNEL = (() => {
         x.res = m.res; x.why = m.why || null; x.te = m.te != null ? m.te : t;
         if (src === "host" || src === "local") x.ord = m.ord || x.ord || (o.role === "host" ? ++ord : 0);
         if (m.ord) ord = Math.max(ord, m.ord);
-        if (t - x.te > LINGER) { M.delete(x.id); tomb.set(x.id, t); return true; }   // a result from long ago (a reconnect): nothing to show
+        if (t - x.te > STALE) { M.delete(x.id); tomb.set(x.id, t); return true; }   // a result from long ago (a reconnect): nothing to show
+        x.shownAt = null;   // [fightui] a result that came in late (slow network, a busy phone) still gets its full LINGER on screen
       }
       M.set(x.id, x);
       return true;
     }
     function end0(x, res, why) {
-      x.seq++; x.st = "end"; x.res = res; x.why = why || null; x.te = clock();
+      x.seq++; x.st = "end"; x.res = res; x.why = why || null; x.te = clock(); x.shownAt = null;
       if (o.role === "host" || x.mine) x.ord = x.ord || (o.role === "host" ? ++ord : 0);
     }
     /* this phone starts a move: {actor, name, ab, tg, look, ic, est, cost} */
@@ -153,7 +154,7 @@ const CHANNEL = (() => {
       const t = clock(), out = [];
       for (const c of [...M.values()]) {
         if (c.st === "live" && t - c.t0 > DEADLINE) { end0(c, "cancel", "timeout"); out.push(c); }
-        else if (c.st === "end" && t - c.te > LINGER) { M.delete(c.id); tomb.set(c.id, t); }
+        else if (c.st === "end" && (c.shownAt != null ? t - c.shownAt > LINGER : t - c.te > STALE)) { M.delete(c.id); tomb.set(c.id, t); }
       }
       for (const [id, at] of tomb) if (t - at > TOMB) tomb.delete(id);
       return out;
@@ -163,7 +164,8 @@ const CHANNEL = (() => {
       const t = clock();
       if (!c) return null;
       if (c.st === "end") {
-        const k = Math.max(0, Math.min(1, (t - c.te) / LINGER));
+        if (c.shownAt == null) c.shownAt = t;   // [fightui] the linger counts from when THIS phone first shows the result
+        const k = Math.max(0, Math.min(1, (t - c.shownAt) / LINGER));
         const frac = c.res === "hit" || c.res === "crit" ? 1 : c.last ?? 0;
         return { frac, pulse: false, st: "end", res: c.res, fade: c.res === "cancel" ? k : Math.max(0, (k - 0.6) / 0.4), k };
       }
