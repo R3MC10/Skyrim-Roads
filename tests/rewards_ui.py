@@ -98,7 +98,7 @@ async def run(p, name, vp, mobile):
     await pg.evaluate("()=>{ const S=__dbg.save(); S.horse={ name:'Frost', id:'frost' }; }")
     await pg.wait_for_timeout(2500)
     ok(not await pg.evaluate("!!document.querySelector('#modal.rw-scene')"), f"{name}: your first horse waits while you fight")
-    ok(await pg.evaluate("REWARDS.queued>0 && __dbg.save().rw.seen['h:1']!==1"), f"{name}: it is queued")
+    ok(await pg.evaluate("REWARDS.queued>0 && __dbg.save().rwd.seen['h:1']!==1"), f"{name}: it is queued")
     await pg.screenshot(path=f"{OUT}{PRE}{name}_3_heldinfight.png")
     await pg.evaluate("TB.close(); document.querySelectorAll('#tbf').forEach(e=>e.remove()); document.querySelectorAll('#modal:not(.rw-scene)').forEach(m=>m.remove()); __dbg.save().trip=null; window.__ui.refresh()")
     for _ in range(20):
