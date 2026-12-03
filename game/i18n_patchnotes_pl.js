@@ -7,13 +7,20 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
-    "b475-qa5": ["Poprawki z rozgrywki: lochy, chaty, kariery i polski",
+    "b476-qa5": ["Poprawki z rozgrywki: lochy, chaty, kariery i polski",
       "Lochy: po otwarciu kraty na skrót cały ekran przykrywała ciemna warstwa i nic nie dało się stuknąć. Naprawione.",
       "Lochy: powrót skrótem nie mówi już, że miejsce się zmieniło (to ta sama mapa, którą zostawiłeś).",
       "Chaty: pomoc od drużyny przy chacie, która jest jeszcze w budowie, widać teraz na placu budowy i można ją przyjąć.",
       "Chaty: karta dachu nie pokazuje już świeżo narąbanego drewna, jakby dała je budowa.",
       "Rangi myśliwego, barda i kupca zdobyte za zlecenia, skórowanie czy legendarne bestie mają teraz własną kartę Nowa ranga. Atut Wyczucie rynku nie obniża już ceny sprzedaży tanich skrzyń.",
       "Po polsku: nazwy wrogów w przebiegu walki i na ekranie powalenia, zagadki z dźwigniami i runami, nazwy lekcji, powitanie tana, bossowie i łupy w lochach, forty w każdym przypadku, waga w sklepach i ładunek kamieni dusz."],
+    "b475-story": ["Nowa opowieść: jaśniejsze kroki",
+      "Każdy krok zadań nowej opowieści mówi teraz, co zrobić i gdzie, i wskazuje miejsce na mapie (Idź do, Pokaż na mapie, Pokaż drogę).",
+      "Kroki, które można zrobić gdziekolwiek, pokazują w Dzienniku, ile już masz, na przykład „przypomniano 3 z 5”.",
+      "Zadania poboczne, które po chwili same ruszają dalej, teraz to mówią i podają, ile minut zostało, więc możesz w tym czasie zająć się czymś innym.",
+      "Dwie nowe chwile w opowieści: pomóż uchodźcom się zadomowić, wykonując zlecenie w jednej z dzielnic miasta, i ostatnia noc we własnym łóżku przed końcem.",
+      "Ludzie w opowieści pamiętają teraz, co wybrałeś wcześniej, i wracają do tego, gdy znów ich spotkasz.",
+    ],
     "b474-scrfix": ["Drobne poprawki: wyszukiwarka i przycisk Wstecz",
       "Wyszukiwarka: wybranie ustawienia (np. Rozmiar tekstu) znowu otwiera Ustawienia przy tym wierszu, a nie menu.",
       "Przycisk Wstecz najpierw zamyka okno wyszukiwania otwarte z menu, zamiast zamykać menu schowane pod nim.",

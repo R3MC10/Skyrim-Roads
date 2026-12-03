@@ -125,7 +125,7 @@
       { title: t("Mister Dues", "Pan Należność"), text: t("The man who posts the bounties waits at the Bee and Barb. Bring Hessa.", "Człowiek, który wywiesza listy gończe, czeka w Ulu i Haczyku. Weź Hessę."),
         obj: { talk: "Riften", label: t("Find Mister Dues", "Znajdź pana Należność"), fight: F(t("Mister Dues, Tallyman", "Pan Należność, rachmistrz"), 280, 19, ["demon", "humanoid", "elite"], { hollow: "tallyman" }), allies: [[t("Hessa", "Hessa"), 10]],
           win: t("Mister Dues comes apart like a wet ledger. On the table: an abacus with a hundred beads, each warm, each a hunter's name.", "Pan Należność rozpada się jak zamoczona księga. Na stole: liczydło ze stoma koralikami, każdy ciepły, każdy to imię łowcy.") }, reward: { gold: 600 } },
-      { title: t("Under 'Maybe'", "Pod »może«"), text: t("Hessa is staring at one bead on the abacus.", "Hessa wpatruje się w jeden koralik na liczydle."),
+      { title: t("Under 'Maybe'", "Pod »może«"), text: t("Hessa is staring at one bead on the abacus. Ask her what it means.", "Hessa wpatruje się w jeden koralik na liczydle. Zapytaj, co on znaczy."),
         obj: { talk: "Riften", label: t("Talk to Hessa", "Porozmawiaj z Hessą"), dlg: "nc_sqb_2", done: "nc_sqb_end" }, reward: { gold: 60, items: ["tk_nc_name_bead"] } },
     ],
   });

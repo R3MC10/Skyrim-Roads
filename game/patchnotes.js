@@ -10,13 +10,20 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
-    { id: "b475-qa5", build: 475, date: "4 Dec 2026", title: "Playtest fixes: dungeons, cabins, careers and Polish", items: [
+    { id: "b476-qa5", build: 476, date: "4 Dec 2026", title: "Playtest fixes: dungeons, cabins, careers and Polish", items: [
       "Dungeons: once you opened the shortcut gate, a dark layer covered the whole screen and nothing could be tapped. Fixed.",
       "Dungeons: coming back through your shortcut no longer says the place has changed (it's the same map you left).",
       "Cabins: help your party sends while the cabin is still being built now shows on the building site, where you can take it in.",
       "Cabins: the roof card no longer shows the logs you just chopped as if building gave them to you.",
       "Hunter, bard and merchant ranks earned from bounties, skinning or legendary beasts now get their own New rank card. The Market Sense perk no longer makes cheap crates sell for a coin less.",
       "Polish: foe names in fight logs and on the knocked-down screen, the lever and rune puzzles, lesson names, the Thane greeting, dungeon bosses and finds, forts in every case form, shop weights and soul gem charge.",
+    ] },
+    { id: "b475-story", build: 475, date: "4 Dec 2026", title: "The new story: clearer steps", items: [
+      "Every step of the new story's quests now says what to do and where, and points at a place on the map (Go to, Show on map, Show the way).",
+      "Steps you can do anywhere show how far along you are in the Journal, like \"3 of 5 remembered\".",
+      "Side quests that move on by themselves after a while now say so, with the minutes left, so you can go and do something else.",
+      "Two new story moments: help the refugees settle in by doing a job in one of the town's districts, and one last night in a bed of your own before the end.",
+      "People in the story now remember what you chose earlier and bring it up when you see them again.",
     ] },
     { id: "b474-scrfix", build: 474, date: "4 Dec 2026", title: "Small fixes: search and the Back button", items: [
       "Search: picking a setting (like Text size) opens Settings at that row again, instead of the menu.",

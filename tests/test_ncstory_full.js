@@ -36,7 +36,23 @@ function talkThrough(s, dlg, flag) {
   }
   return false;
 }
+// [story polish] the two stages that use other systems: a district job (Act I "Room for Them") and a night in a bed (Act VI "The Night Before")
+function extraStage(s, id) {
+  const v = s.quests[id], d = NCQ.DEFS[id].stages[v.stage]; if (!d || !d.title) return false;
+  if (d.title.en === "Room for Them") {
+    at(s, "Whiterun"); s.level = Math.max(s.level, 8);
+    const tid = "d_whiterun_temple", o = TDIST.offer(s, tid); OK(o, "the temple healer has a job");
+    if (o.type === "bring") G.give(s, o.item, o.n); const tk = TDIST.take(s, tid); OK(tk.ok, "district job taken: " + (tk.err || ""));
+    if (o.type === "visit") { at(s, o.to); TDIST.sync(s); at(s, "Whiterun"); }
+    const h = TDIST.handIn(s, tid); OK(h.ok, "district job handed in: " + (h.err || "")); QUESTS.check(s); return true;
+  }
+  if (d.title.en === "The Night Before") {
+    at(s, "Whiterun"); s.gold += 50; const b = v.stage, r = TOWNS.rentRoom(s); QUESTS.check(s); OK(s.quests[id].done || s.quests[id].stage > b, "a night at the inn moves on: " + r); return true;
+  }
+  return false;
+}
 function doStage(s, id) {
+  if (extraStage(s, id)) return;
   const v = s.quests[id], st = QUESTS.L[id].stages[v.stage], o = st.obj, d = NCQ.DEFS[id].stages[v.stage].obj;
   const where = o.talk || o.go; if (where) at(s, where);
   night(!!NCQ.DEFS[id].stages[v.stage].night);
@@ -88,7 +104,7 @@ while (!(s.quests.nc_epilogue && s.quests.nc_epilogue.done) && guard++ < 200) {
     const d = NCQ.DEFS[id].stages[v.stage].obj; at(s, o.talk); night(!!NCQ.DEFS[id].stages[v.stage].night);
     OK(talkThrough(s, o.dlg, d.done), id + "#" + before + " talk reaches " + d.done); night(false);
   } else if (o.talk || o.go) doStage(s, id);
-  else testStage(id);
+  else if (!extraStage(s, id)) testStage(id);
   QUESTS.check(s);
   OK(s.quests[id].done || s.quests[id].stage > before, id + " moves on from stage " + before);
 }
