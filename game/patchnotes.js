@@ -10,6 +10,14 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
+    { id: "b462-pacing", build: 462, date: "4 Dec 2026", title: "New things arrive as you play", items: [
+      "A new hero no longer gets every system at once. You start with warmth and food, your first spells and the plain perk trees, and the rest opens as you go.",
+      "Drink joins your meters around level 3 and Rest around level 4. Camping shows the first time you stop out in the wilds.",
+      "The dodge roll comes after your first fights, injuries with your first really big hit, spell combos the first time you cast two different spells in a row, and spell research once you join the College.",
+      "The perk overhaul's styles and deeper perks show up as your skills grow. The hunters' lodge, tracks, the Hall of Finds, the map key and pouches open when you first need them.",
+      "Each one gets a short New card, one at a time, never in the middle of a fight.",
+      "Your existing heroes keep everything they already have. Want it all now? Settings → Show all features.",
+    ] },
     { id: "b461-qaplay3", build: 461, date: "4 Dec 2026", title: "Story, side quests and fights: fixes from a long playthrough", items: [
       "A story scene in the fourth act no longer throws an error on every frame, and the glows, patches and tints on the story maps show in their real colours (they were black or missing).",
       "Side quests: when several people in a town want a word, the button says \"+5 more\" and a tap lists them all to pick from. Before it showed only one of them (Kornhald had 17), and a quest offered in every town could hide the local ones for good.",

@@ -7,6 +7,14 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b462-pacing": ["Nowe rzeczy przychodzą w miarę gry",
+      "Nowa postać nie dostaje już wszystkiego naraz. Zaczynasz z ciepłem i jedzeniem, pierwszymi zaklęciami i zwykłymi drzewkami atutów, a reszta otwiera się po drodze.",
+      "Picie dochodzi do wskaźników mniej więcej na 3. poziomie, a sen na 4. Obozowanie pojawia się, gdy pierwszy raz zatrzymasz się na dziczy.",
+      "Przewrót przychodzi po pierwszych walkach, rany z pierwszym naprawdę mocnym ciosem, kombinacje zaklęć, gdy pierwszy raz rzucisz dwa różne zaklęcia jedno po drugim, a badania nad zaklęciami, gdy wstąpisz do Akademii.",
+      "Style i głębsze atuty z nowych drzewek pojawiają się w miarę wzrostu umiejętności. Chata myśliwych, tropy, Sala Znalezisk, legenda mapy i sakiewki otwierają się, gdy pierwszy raz ich potrzebujesz.",
+      "Każda nowość dostaje krótką kartę, po jednej naraz i nigdy w środku walki.",
+      "Twoje obecne postacie zachowują wszystko, co już mają. Chcesz wszystko od razu? Ustawienia → Pokaż wszystkie funkcje.",
+    ],
     "b461-qaplay3": ["Fabuła, zadania poboczne i walki: poprawki po długim graniu",
       "Scena fabularna w czwartym akcie nie wyrzuca już błędu w każdej klatce, a poświaty, plamy i zabarwienia na mapach fabularnych mają swoje prawdziwe kolory (były czarne albo ich nie było).",
       "Zadania poboczne: gdy w mieście kilka osób chce zamienić słowo, przycisk mówi „+5 innych”, a stuknięcie pokazuje listę do wyboru. Wcześniej był widoczny tylko jeden z nich (w Kornhaldzie było ich 17), a zadanie dostępne w każdym mieście mogło na dobre schować miejscowych.",
