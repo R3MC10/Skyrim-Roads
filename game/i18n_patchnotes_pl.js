@@ -7,6 +7,14 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b447-spellsmod": ["Dużo większa księga zaklęć: kombinacje, obrzędy i badania nad zaklęciami",
+      "40 nowych zaklęć we wszystkich sześciu szkołach, od nowicjusza do mistrza: łącznie ponad 170. Znajdziesz je u nadwornych czarodziejów, w Kolegium i w łupach.",
+      "Nowe rodzaje magii: klątwy, po których wróg bije słabiej, zaklęcia kruszące jego obronę, pieśni wojenne, po których ty i przyjaciele bijecie mocniej, i wysysanie, które leczy, gdy rani.",
+      "Kombinacje szkół: rzuć na tego samego wroga dwa pasujące zaklęcia (ogień, potem mróz, mróz, potem porażenie, przyzwanie i leczenie...), a wybuchnie kombo z własnym banerem.",
+      "Sześć obrzędów: wielkie, powolne zaklęcia, które wymagają składnika albo odpowiedniego miejsca, dwóch rund zaklinania i działają raz na walkę. Warto.",
+      "Badania nad zaklęciami w Kolegium: wybierz szkołę, efekt i kształt, zapłać złotem i składnikami, a po chwili masz własne zaklęcie.",
+      "Siedem nowych atutów magii do kombinacji, obrzędów, klątw, wysysania i badań.",
+      "Menu Magii ma Ulubione (oznacz dowolne zaklęcie gwiazdką), Obrzędy i wyszukiwanie po szkole albo żywiole (wpisz „mróz”). Każde zaklęcie pokazuje, w których kombinacjach bierze udział."],
     "b446-perks": ["Przebudowa atutów: 175 nowych atutów i style walki",
       "Każde drzewko urosło: 175 nowych atutów, ponad 600 w sumie. Zmieniają to, jak walczysz, a nie tylko jak mocno.",
       "W większości drzewek wybierasz styl: parowanie, szał albo miecz i czar przy broni jednoręcznej; szybki strzał albo snajper z łukiem; piromanta, kriomanta albo przywoływacz burz w Zniszczeniu; niosący światło, nekromantyczne leczenie albo strażnik światła w Przywracaniu i wiele więcej. Jeden styl na drzewko.",

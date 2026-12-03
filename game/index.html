@@ -6473,6 +6473,8 @@ body:has(.ncside) #side::after{content:"";display:block;height:calc(130px + env(
 .svsheet .svwarm{margin:12px 0 0;display:flex;justify-content:space-between}
 .svsheet .svfx{margin:10px 0;color:#f0c070;font-size:.85rem}
 .svsheet .svacts{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+/* spellsmod: research chips wrap on a phone instead of squeezing; combos line in spell details */
+.sr-row{flex-wrap:wrap!important;overflow:visible!important;row-gap:6px}.sr-row .sb-tier{flex:0 0 auto!important;min-width:0!important;padding:7px 10px}.sm-combos{color:var(--gold,#d8b45a);margin-top:4px}
 /* [plfinal] Polish title: room above the gold letters so the accent of Ó is not cut off */
 .tlogo.tl-pl .tl-g{padding-top:.22em;margin-top:-.22em}
 </style>
@@ -6754,6 +6756,8 @@ body:has(.ncside) #side::after{content:"";display:block;height:calc(130px + env(
 <script src="smithgame.js"></script>
 <script src="runecraft.js"></script>
 <script src="partyspells.js"></script>
+<script src="spellsmod.js"></script>
+<script src="spellresearch.js"></script>
 <script src="minegame.js"></script>
 <script src="dungeongames.js"></script>
 <script src="lockgame.js"></script>
@@ -6828,6 +6832,7 @@ body:has(.ncside) #side::after{content:"";display:block;height:calc(130px + env(
 <script src="i18n_lockgame.js"></script>
 <script src="i18n_accounts.js"></script>
 <script src="i18n_spells.js"></script>
+<script src="i18n_spellsmod.js"></script>
 <script src="i18n_potionfx.js"></script>
 <script src="i18n_itemgames.js"></script>
 <script src="i18n_backdrops2.js"></script>

@@ -113,6 +113,11 @@ const UIART = (() => {
     if (k === "invisibility") return G_.dashed;
     if (k === "bound") return (g) => G_.blade(g);
     if (k === "soultrap") return (g) => G_.gem(g);
+    if (k === "hex") return (g) => G_.ghost(g, "#b89ad8");   // spellsmod.js kinds
+    if (k === "expose") return G_.dispel;
+    if (k === "empower") return G_.fist;
+    if (k === "drain") return G_.absorb;
+    if (k === "ritual") return (g) => { glow(g, 20, 20, 16, SCHOOL[sp.school]?.[1] || "#f4dc96", 0.8); G_.mark(g); };
     return (g) => star(g, 20, 20, 10, 6, SCHOOL[sp.school]?.[1] || "#f4dc96");
   }
   function drawSpell(id) {
