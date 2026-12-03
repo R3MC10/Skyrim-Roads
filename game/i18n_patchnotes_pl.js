@@ -7,6 +7,11 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b484-cinesubs": ["Sceny fabularne wyglądają jak film",
+      "Wstęp i wszystkie sceny fabularne grają teraz jak film: wsuwają się czarne pasy, słowa pojawiają się po kolei na miękkim, ciemnym pasie u dołu obrazu, chwilę zostają, a potem łagodnie znikają.",
+      "Gdy ktoś mówi, nad kwestią pojawia się jego imię małymi złotymi literami. Karty aktów mają złoty tytuł i cienką, rysowaną linię pod spodem.",
+      "Po polsku: krótkie słowa jak w, z, i czy a nie wiszą już samotnie na końcu linijki.",
+      "Dotknięcie dalej przechodzi do następnego obrazu, a przytrzymanie dalej pomija scenę. Przy ograniczonym ruchu słowa po prostu się pojawiają, a Oszczędzanie baterii używa lżejszego wyglądu."],
     "b483-leaderout": ["Przywódca prowadzi do wyjścia",
       "Lochy drużyny: gdy przywódca drużyny opuszcza loch, cała drużyna wychodzi teraz razem z nim. Głosowanie o łupy odbywa się dla wszystkich jak zwykle (złoto po równo), a potem wszyscy jesteście razem na zewnątrz.",
       "Każdy widzi, kto go wyprowadził, i nikt nie zostaje na starym ekranie komnaty. Przycisk Wyjdź u przywódcy mówi teraz Wyprowadź drużynę.",
