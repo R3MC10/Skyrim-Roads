@@ -307,7 +307,7 @@ var FIGHTLOG_PL = (() => {
       if (r != null) return lead + head + `${moveName(m[1])}: ${r}`;
     }
     const r = any(s);
-    if (r == null) {   // [qa_top] a whole piece another file's patterns know ("Rite of Unmaking: you begin the rite (1× Void Salts used)…", "Unmaking: the … comes apart at the seams…")
+    if (r == null && (/^[A-Z][A-Za-z' -]*: \S/.test(s) || /^Combo! /.test(s))) {   // [qa_top] only "Name: text" pieces; a whole piece another file's patterns know ("Rite of Unmaking: you begin the rite (1× Void Salts used)…", "Unmaking: the … comes apart at the seams…")
       let w = null; try { w = typeof I18N !== "undefined" && I18N.tr ? I18N.tr(s) : null; } catch (e) { w = null; }
       if (w && w !== s && !left(w)) return lead + head + w;
     }
