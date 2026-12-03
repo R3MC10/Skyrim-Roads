@@ -21,6 +21,7 @@ async def main():
         print("progress:", txt)
         el = await pg.query_selector(".prog-panel")
         if el: await el.screenshot(path="legend_progress.png")
+        await pg.evaluate("document.querySelectorAll('#side details[data-m2f]').forEach(d=>d.open=true)")   # Skills fold away on the Hero screen (menus2.js)
         await pg.click(".skill[data-id=Smithing]"); await pg.wait_for_timeout(400)
         await pg.click("[data-act=legend][data-id=Smithing]"); await pg.wait_for_timeout(300)
         armed = await pg.evaluate("document.querySelector('[data-act=legend][data-id=Smithing]')?.innerText")

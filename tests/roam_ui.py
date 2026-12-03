@@ -33,8 +33,8 @@ async def main():
         print("toast:", await pg.evaluate("document.querySelector('#toast')?.textContent"))
         # tapping a town still works: select Whiterun via the map list? use the Where-to list Go button for a named place
         await pg.evaluate("document.querySelectorAll('#modal').forEach(m=>m.remove())")
-        go = await pg.query_selector("[data-act=go][data-place]:not([data-place='__spot'])")
-        name = await go.get_attribute("data-place"); await go.click(); await pg.wait_for_timeout(400)
+        # a Go button for a named place (the Where-to list may be folded away: press it from code)
+        name = await pg.evaluate("(() => { const g = document.querySelector(\"[data-act=go][data-place]:not([data-place='__spot'])\"); if (!g) return null; g.click(); return g.dataset.place; })()"); await pg.wait_for_timeout(400)
         print("town trip:", name, await pg.evaluate("window.__dbg.save().trip?.destName"), await pg.evaluate("!!window.__dbg.save().trip?.roam"))
         # water: tap the sea at the very top of the map
         await pg.click("[data-act=stop]") if await pg.query_selector("[data-act=stop]") else None
