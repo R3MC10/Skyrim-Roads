@@ -977,10 +977,10 @@
     });
     if (TOWNS.guardCheck(S) && !TOWNS.wanted(S)) setTimeout(openGuard, 400);
     document.addEventListener("visibilitychange", () => { if (document.hidden) Store.save(S); else tick(); });
-    tick();
+    requestAnimationFrame(frame);   // [blackmap] the map's drawing loop starts first: nothing in the first update can keep it from starting
     setInterval(tick, 1000);
-    festAnnounce();
-    requestAnimationFrame(frame);
+    guard("first", tick);
+    guard("fest", festAnnounce);
     if (typeof TABMENU !== "undefined") TABMENU.mount();   // the Tab compass is the home screen
     if (typeof FAVWHEEL !== "undefined") FAVWHEEL.mount({ save: () => S, persist: () => persist(true), toast: (t) => toast(t), sound: (k) => SOUND.fx(k), refresh: () => { bump(); renderPanel(true); if ($("#sky")) renderMenu(); } });   // the favourites wheel
     if (S.trip?.status === "encounter") openEncounter();
@@ -1078,60 +1078,70 @@
   function locIntroCtx() {
     return { persist: () => persist(), players: (l) => others.filter((o) => o && o.id !== S.id && o.loc === l && !o.hiding && !o.moving).map((o) => ({ name: o.name, party: !!party?.members?.some((m) => m.id === o.id), friend: typeof SOCIAL !== "undefined" && SOCIAL.isFriend(S, o.id) })) };
   }
+  /* [blackmap] one broken part of the once-a-second update must never stop the rest: before, a single error (from any
+     system, on one hero's save) ended tick() early on every call, so the hero bar, the trip band and the first-person road
+     view were never drawn, and on start-up the map's drawing loop never began (an empty black map). Each error is logged
+     once (console.error → the bug report's error log) and the rest carries on. */
+  const tickFailed = {};
+  function guard(tag, fn) {
+    try { return fn(); } catch (e) { if (!tickFailed[tag]) { tickFailed[tag] = 1; console.error(`[tick] ${tag} failed:`, e); } }
+  }
   function tick() {
-    kitCheck();   // [chargenstart]
+    guard("kit", () => { kitCheck(); });   // [chargenstart]
     if (!S) return;
     if (typeof TB !== "undefined" && TB.open) return;   // the world waits while you play out a turn-by-turn fight
     const t = G.now();
-    { const cm = CARAVANS.tick(S, t); if (cm) { persist(true); toast(cm); if (S.caravanJob === null) Store.change("guards", `${lastJobId}-${S.id}`, (d) => (d && d.status === "signed" ? { ...d, status: "left" } : d)); bump(); } lastJobId = S.caravanJob?.id || lastJobId; }
-    if (typeof NPCTASKS !== "undefined" && Math.floor(t) % 2 === 0) NPCTASKS.tick({ S, persist: () => persist(true), render: () => { if (tab === "log") renderPanel(true); bump(); }, toast, badge: () => { renderTabs(); }, openJournal: () => { closeMenu?.(); if (!toScreen("log")) { tab = "log"; jTab = "active"; renderTabs(); renderPanel(true); bump(); } } });   // npctasks.js: "Quest added" + finished tasks
-    if (typeof TREASUREX !== "undefined") TREASUREX.tick(S, { open: (h) => { if (!$("#modal") && !(typeof MAPSHEET !== "undefined" && MAPSHEET.isOpen("place"))) { openModal(h); return true; } return false; } });   // [treasure-x] arriving at the X asks you to dig
-    tickTimers(t); hallTick(t); discoveryToast(); if (lvUI && Math.floor(t) % 3 === 0) lvUI.tick(); if (pvUI) pvUI.tick(); if (Math.floor(t) % 5 === 0) courierCheck();
-    if (S.remake) remakeCheck();   // [remake] once per old hero
-    if (typeof LIVING !== "undefined") { const lm = LIVING.tick(S, t); if (lm) { toast(lm); bump(); } }   // deeds remembered, whispers come true, the party leader's world (livingworld.js)
-    if (typeof IMM !== "undefined") { IMM.tick(S); if (S.lastSeen && t - S.lastSeen > 3600 && !S.trip?.status) IMM.loading("Welcome back to Skyrim"); S.lastSeen = t; }
-    if (typeof SURV !== "undefined") { const sm = SURV.tick(S, t); if (sm) { toast(sm); persist(); } }   // warmth, food, drink, rest (survival.js)
-    if (typeof FIGHTWARM !== "undefined") FIGHTWARM.tick(S);   // [fightwarm] get the next fight's pictures and figures ready in idle time
-    if (S.trip?.status === "travel") {
-      const wasFollow = !!S.trip.follow && party?.leader !== S.id;   // following the party leader (arrivearea.js)
-      const out = G.advance(S, t, reachableBags());
-      if (out.taken.length || out.bag || out.died || out.encounter || out.arrived) {
-        out.taken.forEach((id) => Store.takeBag(id));
-        if (out.bag) Store.addBag(out.bag);
-        persist(true);
-        if (out.died) { SOUND.fx("death"); showMessage("Knocked down", out.died, true); }
-        else if (out.encounter) { cueThenOpen("encounter", openEncounter); ppUI?.leaderHalt("encounter", out.encounter.name, out.encounter.text); }
-        else if (out.arrived) {
-          SOUND.fx("arrive"); tally("arrivals"); festCount("arrive"); if (typeof EXPEDITION !== "undefined") EXPEDITION.hook("arrive", { place: out.arrived });
-          if (typeof IMM !== "undefined") IMM.bark(S, out.arrived);
-          if (typeof NCRLIFE !== "undefined" && NCRLIFE.ON) { const nr = NCRLIFE.arrive(S, out.arrived); if (nr) { persist(true); if (nr.msg) setTimeout(() => toast(nr.msg), 1800); } }   // [nc-regpol] viewpoints and finds in the new regions
-          if (typeof NCGEAR !== "undefined" && NCGEAR.on(S)) { const ng = NCGEAR.arrive(S, out.arrived); if (ng) { persist(true); setTimeout(() => toast(ng.msg), 2600); } }   // [nc-gear] hidden uniques and recipe pages
-          if (!WORLD.places[out.arrived]) {   // free roam or a pin: say what's around
-            const near = ROAM.around(S), msg = `You stop in ${ROAM.isRoam(out.arrived) ? out.arrived : `the spot you marked (${out.arrived})`}. ${Terrain.NAMES[Terrain.typeAtPos([S.x, S.y])]} all around.${near.length ? ` Nearby: ${near.join(", ")}.` : " Nothing you know of nearby."}`;
-            G.note(S, " " + msg); toast(msg);
-          } else
-          toast(`Arrived at ${out.arrived}.` + (G.shopTypes(out.arrived).length ? " Shops are in the Area tab." : DUNGEONS.enterable(out.arrived) ? " You can go inside." : ""));
-          selected = null; renderPanel(true);
-          caravanPay();
-          const jm = TOWNS.checkJobs(S); if (jm.length) { tally("jobs", jm.length); persist(); setTimeout(() => toast(jm.join(" ")), 1500); }
-          if (TOWNS.guardCheck(S)) openGuard();
-          const qa = QUESTS.active(S).find((a) => a.st.obj.talk === out.arrived);
-          if (qa) setTimeout(() => toast(typeof I18N !== "undefined" && I18N.lang() === "pl"   // [plfinal] Polish built whole: a story pattern on the title ("Trouble at …") used to eat the line
-            ? ` ${I18N.tr(qa.st.title) ?? qa.st.title}: „${I18N.tr(qa.st.obj.label) ?? qa.st.obj.label}” czeka w Dzienniku.` : ` ${qa.st.title}: "${qa.st.obj.label}" is waiting in the Journal.`), 2500);
-          if (out.solIntro) { persist(true); setTimeout(() => showMessage("Quest", out.solIntro), 700); }
-          if (typeof ARRIVEAREA !== "undefined") ARRIVEAREA.arrive({ s: S, place: out.arrived, known: !!WORLD.places[out.arrived], follower: wasFollow, tab, menu: !!$("#sky"), go: goArea });   // the Area tab opens (once the screen is clear)
-        }
-      } else { Store.save(S); maybeRoadEvent(); maybeCaravan(); }
-    }
-    caravanEscortPay();
-    if (typeof LOCINTRO !== "undefined") LOCINTRO.tick(S, locIntroCtx());   // locintro.js: every arrival fills the screen with the place for a moment
-    followParty(); ppUI?.tick(); checkAmbush(); renderRaid(); soundTick();
-    if (Math.floor(t) % 5 === 0) { checkAch(); bloodTick(); }
-    if (Math.floor(t) % 3 === 0 && !$("#modal")) { const qm = QUESTS.check(S); if (qm.length) { persist(true); showMessage("Quest", qm.join(" ")); } }   // a quest popup waits for an open window (a road encounter's choices) to close instead of replacing it
-    if (Math.floor(t) % 30 === 0) { publishCard(false); publishHome(); publishClan(); }
-    if (Math.floor(t) % 60 === 0) BACKUP.autoSave(S);
-    renderTop(); renderVitals(); renderTrip(); renderGatherNear(); renderTabs(); hudCompass();
-    if (version !== rendered || Date.now() - lastPanelRender > 20000) renderPanel(false);
+    guard("caravans", () => { { const cm = CARAVANS.tick(S, t); if (cm) { persist(true); toast(cm); if (S.caravanJob === null) Store.change("guards", `${lastJobId}-${S.id}`, (d) => (d && d.status === "signed" ? { ...d, status: "left" } : d)); bump(); } lastJobId = S.caravanJob?.id || lastJobId; } });
+    guard("npctasks", () => { if (typeof NPCTASKS !== "undefined" && Math.floor(t) % 2 === 0) NPCTASKS.tick({ S, persist: () => persist(true), render: () => { if (tab === "log") renderPanel(true); bump(); }, toast, badge: () => { renderTabs(); }, openJournal: () => { closeMenu?.(); if (!toScreen("log")) { tab = "log"; jTab = "active"; renderTabs(); renderPanel(true); bump(); } } }); });   // npctasks.js: "Quest added" + finished tasks
+    guard("treasurex", () => { if (typeof TREASUREX !== "undefined") TREASUREX.tick(S, { open: (h) => { if (!$("#modal") && !(typeof MAPSHEET !== "undefined" && MAPSHEET.isOpen("place"))) { openModal(h); return true; } return false; } }); });   // [treasure-x] arriving at the X asks you to dig
+    guard("timers", () => { tickTimers(t); hallTick(t); discoveryToast(); if (lvUI && Math.floor(t) % 3 === 0) lvUI.tick(); if (pvUI) pvUI.tick(); if (Math.floor(t) % 5 === 0) courierCheck(); });
+    guard("remake", () => { if (S.remake) remakeCheck(); });   // [remake] once per old hero
+    guard("living", () => { if (typeof LIVING !== "undefined") { const lm = LIVING.tick(S, t); if (lm) { toast(lm); bump(); } } });   // deeds remembered, whispers come true, the party leader's world (livingworld.js)
+    guard("immerse", () => { if (typeof IMM !== "undefined") { IMM.tick(S); if (S.lastSeen && t - S.lastSeen > 3600 && !S.trip?.status) IMM.loading("Welcome back to Skyrim"); S.lastSeen = t; } });
+    guard("survival", () => { if (typeof SURV !== "undefined") { const sm = SURV.tick(S, t); if (sm) { toast(sm); persist(); } } });   // warmth, food, drink, rest (survival.js)
+    guard("fightwarm", () => { if (typeof FIGHTWARM !== "undefined") FIGHTWARM.tick(S); });   // [fightwarm] get the next fight's pictures and figures ready in idle time
+    guard("travel", () => {
+      if (S.trip?.status === "travel") {
+        const wasFollow = !!S.trip.follow && party?.leader !== S.id;   // following the party leader (arrivearea.js)
+        const out = G.advance(S, t, reachableBags());
+        if (out.taken.length || out.bag || out.died || out.encounter || out.arrived) {
+          out.taken.forEach((id) => Store.takeBag(id));
+          if (out.bag) Store.addBag(out.bag);
+          persist(true);
+          if (out.died) { SOUND.fx("death"); showMessage("Knocked down", out.died, true); }
+          else if (out.encounter) { cueThenOpen("encounter", openEncounter); ppUI?.leaderHalt("encounter", out.encounter.name, out.encounter.text); }
+          else if (out.arrived) {
+            SOUND.fx("arrive"); tally("arrivals"); festCount("arrive"); if (typeof EXPEDITION !== "undefined") EXPEDITION.hook("arrive", { place: out.arrived });
+            if (typeof IMM !== "undefined") IMM.bark(S, out.arrived);
+            if (typeof NCRLIFE !== "undefined" && NCRLIFE.ON) { const nr = NCRLIFE.arrive(S, out.arrived); if (nr) { persist(true); if (nr.msg) setTimeout(() => toast(nr.msg), 1800); } }   // [nc-regpol] viewpoints and finds in the new regions
+            if (typeof NCGEAR !== "undefined" && NCGEAR.on(S)) { const ng = NCGEAR.arrive(S, out.arrived); if (ng) { persist(true); setTimeout(() => toast(ng.msg), 2600); } }   // [nc-gear] hidden uniques and recipe pages
+            if (!WORLD.places[out.arrived]) {   // free roam or a pin: say what's around
+              const near = ROAM.around(S), msg = `You stop in ${ROAM.isRoam(out.arrived) ? out.arrived : `the spot you marked (${out.arrived})`}. ${Terrain.NAMES[Terrain.typeAtPos([S.x, S.y])]} all around.${near.length ? ` Nearby: ${near.join(", ")}.` : " Nothing you know of nearby."}`;
+              G.note(S, " " + msg); toast(msg);
+            } else
+            toast(`Arrived at ${out.arrived}.` + (G.shopTypes(out.arrived).length ? " Shops are in the Area tab." : DUNGEONS.enterable(out.arrived) ? " You can go inside." : ""));
+            selected = null; renderPanel(true);
+            caravanPay();
+            const jm = TOWNS.checkJobs(S); if (jm.length) { tally("jobs", jm.length); persist(); setTimeout(() => toast(jm.join(" ")), 1500); }
+            if (TOWNS.guardCheck(S)) openGuard();
+            const qa = QUESTS.active(S).find((a) => a.st.obj.talk === out.arrived);
+            if (qa) setTimeout(() => toast(typeof I18N !== "undefined" && I18N.lang() === "pl"   // [plfinal] Polish built whole: a story pattern on the title ("Trouble at …") used to eat the line
+              ? ` ${I18N.tr(qa.st.title) ?? qa.st.title}: „${I18N.tr(qa.st.obj.label) ?? qa.st.obj.label}” czeka w Dzienniku.` : ` ${qa.st.title}: "${qa.st.obj.label}" is waiting in the Journal.`), 2500);
+            if (out.solIntro) { persist(true); setTimeout(() => showMessage("Quest", out.solIntro), 700); }
+            if (typeof ARRIVEAREA !== "undefined") ARRIVEAREA.arrive({ s: S, place: out.arrived, known: !!WORLD.places[out.arrived], follower: wasFollow, tab, menu: !!$("#sky"), go: goArea });   // the Area tab opens (once the screen is clear)
+          }
+        } else { Store.save(S); maybeRoadEvent(); maybeCaravan(); }
+      }
+    });
+    guard("escortpay", () => { caravanEscortPay(); });
+    guard("locintro", () => { if (typeof LOCINTRO !== "undefined") LOCINTRO.tick(S, locIntroCtx()); });   // locintro.js: every arrival fills the screen with the place for a moment
+    guard("party+sound", () => { followParty(); ppUI?.tick(); checkAmbush(); renderRaid(); soundTick(); });
+    guard("achievements", () => { if (Math.floor(t) % 5 === 0) { checkAch(); bloodTick(); } });
+    guard("quests", () => { if (Math.floor(t) % 3 === 0 && !$("#modal")) { const qm = QUESTS.check(S); if (qm.length) { persist(true); showMessage("Quest", qm.join(" ")); } } });   // a quest popup waits for an open window (a road encounter's choices) to close instead of replacing it
+    guard("publish", () => { if (Math.floor(t) % 30 === 0) { publishCard(false); publishHome(); publishClan(); } });
+    guard("backup", () => { if (Math.floor(t) % 60 === 0) BACKUP.autoSave(S); });
+    guard("top", renderTop); guard("vitals", renderVitals); guard("trip", renderTrip); guard("gather", renderGatherNear); guard("tabs", renderTabs); guard("compass", hudCompass);   // [blackmap] each part of the screen on its own
+    guard("panel", () => { if (version !== rendered || Date.now() - lastPanelRender > 20000) renderPanel(false); });
   }
 
   /* music follows what you're doing; little sounds for gold (level-ups: levelup.js and rewards.js) */
