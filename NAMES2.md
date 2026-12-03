@@ -1045,7 +1045,7 @@ From `game/worldnames_magic.js`; `game/spellnames.js` puts them into the data. I
 | Dead Thrall | Grave Servant | Sługa z grobu | Martwy sługa | a corpse that serves you for good |
 | Banish Daedra | Abyss Banishing | Wygnanie bezdeńca | Wypędzenie daedry | sends a being of the Abyss back |
 | Command Daedra | Abyss Leash | Smycz Bezdeni | Kontrola nad daedrą | a being of the Abyss fights for you |
-| Soul Trap | Soul Snare | Sidła duszy | Pułapka duszy | a foe's soul goes into a soul gem when it dies |
+| Soul Trap | Soul Snare | Sidła duszy | Pułapka duszy,Pułapka dusz,Pułapkę dusz,Pułapkę duszy | a foe's soul goes into a soul gem when it dies |
 | Detect Life | Heartsense | Wyczucie serc | Wykrycie życia | feel the living near you |
 | Detect Dead | Gravesense | Wyczucie grobów | Wykrycie śmierci | feel the dead near you |
 | Dispel | Unweave | Rozsupłanie | Rozproszenie | takes magic off you (data only) |

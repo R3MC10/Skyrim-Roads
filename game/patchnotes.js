@@ -10,6 +10,12 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
+    { id: "b486-spellnames", build: 486, date: "4 Dec 2026", title: "Magic gets names of its own", items: [
+      "Every old spell now has a name of our own, in English and Polish: Emberstream, Rime Shard, Blazing Orb, Leaping Storm, Mending Hand, Birch Hide, Wraith Sword, Call Spirit Wolf, Soul Snare, Steel Heart and about ninety more. Same spells, same effects, nothing to relearn.",
+      "The schools of magic have new names too: Elementalism (fire, frost, lightning), Mending (healing and wards), Shaping, Summoning, Glamour and Soulcraft.",
+      "Spell books are now Grimoires, the magic perks copied from the old game have names of their own (Hotter Embers, Twinned Elements, Gravewise, Mindlord…), and the old shouts and their words are ours too.",
+      "Your spells, hotbar and perks stay exactly as they were: only the names changed.",
+    ] },
     { id: "b483-leaderout", build: 483, date: "4 Dec 2026", title: "The leader leads the way out", items: [
       "Party dungeons: when the party leader leaves a dungeon, the whole party now leaves with them. The loot vote runs for everyone as usual (gold split evenly), then you're all outside together.",
       "Everyone sees who led them out, and nobody is left on an old room screen. The leader's Leave button now says Lead the party out.",
