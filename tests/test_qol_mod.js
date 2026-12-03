@@ -134,6 +134,7 @@ const setLang = (l) => { I18N.lang = () => l; };
   let strokes = 0, arcs = 0; const g = new Proxy({}, { get: (o, k) => k === "stroke" ? () => strokes++ : k === "arc" ? () => arcs++ : k in o ? o[k] : () => {}, set: (o, k, v) => { o[k] = v; return true; } });
   M.drawRoute(g, rq, (p) => [p[0] * 1000, p[1] * 700], 1, 0, false); ok(strokes >= 4 && arcs === 1, "the gold way: glow, edge, dashed line, ring (" + strokes + " strokes)");
   let lab = null; M.routeLabel(rq, (p) => [p[0] * 1000, p[1] * 700], 1, (t) => { lab = t; }); ok(lab && /Your quest · \\d/.test(lab), "its label: " + lab);
+  M.routeLabel(rp, (p) => [p[0] * 1000, p[1] * 700], 1, (t) => { lab = t; }); ok(lab && /^\\d+ (min|h)/.test(lab), "a place's way just says how long: " + lab);
   strokes = 0; M.drawGhosts(g, [{ n: "Whiterun", pos: WORLD.places.Whiterun, kind: "city" }], (p) => [p[0] * 1000, p[1] * 700], 1, 1, () => {}); ok(strokes === 1, "a ghost town: one dashed ring");
   ok(/act\\(b\\)/.test(UI) && /a\\.startsWith\\("mq"\\)/.test(UI), "ui.js passes mq buttons to the map key");
 }

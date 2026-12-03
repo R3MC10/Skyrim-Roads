@@ -896,7 +896,7 @@ const WorldMap = (() => {
        their words find a free spot like everyone else's and are left out when there's none */
     if (v.qol && typeof MAPQOL !== "undefined") {
       const ql = (text, x, y, size, color, must) => smartLabel(text, x, y, size, color, must);
-      const gh = v.qol.ghosts.filter((q) => !hit(P(q.pos)[0] - 7 * s, P(q.pos)[1] - 7 * s, 14 * s, 14 * s));
+      const gh = v.qol.ghosts.filter((q) => (q.kind === "city" || v.zoom >= 1.3) && !hit(P(q.pos)[0] - 7 * s, P(q.pos)[1] - 7 * s, 14 * s, 14 * s));   // zoomed far out only the cities, so the map stays clean
       MAPQOL.drawGhosts(g, gh, P, s, v.zoom, ql); stats.qolGhosts = gh.length;
       for (const q of gh) { const [x, y] = P(q.pos); boxes.push([x - 9 * s, y - 9 * s, 18 * s, 18 * s]); }
       if (v.qol.route) MAPQOL.routeLabel(v.qol.route, P, s, ql);

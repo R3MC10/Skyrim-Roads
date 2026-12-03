@@ -77,7 +77,7 @@ const MAPQOL = (() => {
       cache = { key, to: t.pos.slice(), path, idx: 0, at: now, mins };
     }
     const pts = [pos, ...cache.path.slice(cache.idx + 1)];
-    return { pts, label: t.label, to: t.pos, mins: cache.mins * Math.max(0.05, 1 - cache.idx / Math.max(1, cache.path.length)) };
+    return { pts, label: t.label, kind: r.k, to: t.pos, mins: cache.mins * Math.max(0.05, 1 - cache.idx / Math.max(1, cache.path.length)) };
   }
   const fmtMins = (m) => { m = Math.max(1, Math.round(m)); return m >= 60 ? `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ""}` : `${m} min`; };
 
@@ -100,6 +100,7 @@ const MAPQOL = (() => {
   /* trims the view's markers by the toggles and adds view.qol = { off, keep, route, ghosts } */
   function decorate(view, S, ctx = {}) {
     const m = st(S), off = m.off;
+    if (DOM && document.documentElement.classList.contains("mq-on") && !document.getElementById("mqKey")) document.documentElement.classList.remove("mq-on");   // the map was rebuilt under an open key
     if (off.gather) { view.herbs = []; view.gnodes = []; view.herbRange = null; }
     if (off.quests) { view.rumours = []; view.tmaps = []; view.mask = null; if (!(m.route && m.route.k === "quest")) view.quest = null; }
     let route = null;
@@ -133,7 +134,9 @@ const MAPQOL = (() => {
   function routeLabel(R, P, s, label) {
     if (!R || !R.pts || R.pts.length < 2 || !label) return;
     const [ex, ey] = P(R.pts[R.pts.length - 1]);
-    label(R.mins ? `${R.label} · ${fmtMins(R.mins)}` : R.label, ex, ey + 2 * s, 12, "#ffe2a0", true);
+    // the pin or the place already has its name on the map: the way adds how long; the quest's diamond has no name, so say it
+    const t = R.mins ? fmtMins(R.mins) : "";
+    label(R.kind === "quest" ? (t ? `${R.label} · ${t}` : R.label) : t || R.label, ex, ey + 2 * s, 12, "#ffe2a0", true);
   }
   /* cities and towns you know of but haven't been to: a faint dashed ring with a "?", the name when zoomed in a bit */
   function drawGhosts(g, list, P, s, zoom, label) {
@@ -169,7 +172,7 @@ const MAPQOL = (() => {
     if (picCache[kind] !== undefined) return picCache[kind];
     let u = "";
     try {
-      if (typeof MAPART !== "undefined" && MAPART.marker) { const m = MAPART.marker("", kind); u = m && m.c && m.c.toDataURL ? m.c.toDataURL() : ""; }
+      if (typeof MAPART !== "undefined" && MAPART.marker) { const m = MAPART.marker("__mapkey_" + kind, kind); u = m && m.c && m.c.toDataURL ? m.c.toDataURL() : ""; }
       if (!u && typeof WorldMap !== "undefined" && WorldMap.kindIcon) u = WorldMap.kindIcon(kind);
     } catch (e) { u = ""; }
     return (picCache[kind] = u);
@@ -214,8 +217,9 @@ const MAPQOL = (() => {
     if (!el) { el = document.createElement("div"); el.id = "mqKey"; el.className = "mq-key"; el.setAttribute("role", "dialog"); wrap.appendChild(el); }
     el.innerHTML = keyHTML(S, CTX);
     const b = document.getElementById("mqBtn"); if (b) b.classList.add("on");
+    document.documentElement.classList.add("mq-on");   // floating prompts step aside while the key is open (index.html)
   }
-  function closeKey() { const el = DOM && document.getElementById("mqKey"); if (el) el.remove(); const b = DOM && document.getElementById("mqBtn"); if (b) b.classList.remove("on"); return !!el; }
+  function closeKey() { if (!DOM) return false; const el = document.getElementById("mqKey"); if (el) el.remove(); const b = document.getElementById("mqBtn"); if (b) b.classList.remove("on"); document.documentElement.classList.remove("mq-on"); return !!el; }
   function act(b) {
     if (!CTX) return;
     const S = CTX.S(); if (!S) return;
