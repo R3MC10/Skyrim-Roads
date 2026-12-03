@@ -6492,6 +6492,36 @@ body:has(.ncside) #side::after{content:"";display:block;height:calc(130px + env(
 .mus-done{color:var(--gold,#d6b25e)}
 /* [qa-text] narrow phones: Area tiles in two columns cut longer Polish lines ("Na sprzedaż · 12000 złota", "Posiłki ze wzmocnieniem"): wrap to two lines instead */
 @media (max-width:400px){.au-tiles.au-two .au-tile b,.au-tiles.au-two .au-tile small{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}}
+/* world mod: day-night light over the place scenes (daylight.js) and the town districts (towndistricts.js) */
+.dl{position:absolute;inset:0;pointer-events:none}
+.dl>*{position:absolute;inset:0;width:100%;height:100%;display:block}
+.dl-grade{background:var(--dl-mul,#fff);mix-blend-mode:multiply;transition:background-color 4s ease}
+.dl-glow,.dl-fire{mix-blend-mode:screen;transition:opacity 4s ease}
+.dl-glow{opacity:var(--dl-lights,0)}
+.dl-fire{opacity:var(--dl-fire,.45);animation:dlflick 2.6s ease-in-out infinite alternate}
+.dl.still .dl-fire{animation:none}
+@keyframes dlflick{0%{filter:brightness(1)}35%{filter:brightness(.82)}55%{filter:brightness(1.08)}80%{filter:brightness(.9)}100%{filter:brightness(1)}}
+#locs.dl-on .ls .ls-tint::after{background:none}
+#locs.dl-on .wx-blizzard .ls-tint::after{background:rgba(220,230,240,.2)}
+#locs.dl-on .indoor .ls-tint::after{background:radial-gradient(ellipse at 50% 70%,rgba(255,170,90,.18),rgba(20,10,4,.35) 75%);mix-blend-mode:normal}
+@media (prefers-reduced-motion:reduce){.dl-fire{animation:none!important}.dl-grade,.dl-glow,.dl-fire{transition:none}}
+.td-card{display:flex;flex-direction:column;gap:8px;min-width:0}
+.td-pic{position:relative;height:132px;border-radius:6px;background-size:cover;background-repeat:no-repeat;overflow:hidden;border:1px solid rgba(200,190,160,.25)}
+.td-pic::before{content:"";position:absolute;inset:0;transition:background-color 4s ease;mix-blend-mode:multiply}
+.td-pic.tod-night::before{background:rgb(84,104,162)}.td-pic.tod-dusk::before{background:rgb(255,208,164)}.td-pic.tod-dawn::before{background:rgb(255,220,206)}
+.td-glow{position:absolute;inset:0;background:radial-gradient(circle at 30% 60%,rgba(255,190,110,.35),transparent 30%),radial-gradient(circle at 70% 55%,rgba(255,180,100,.3),transparent 26%);mix-blend-mode:screen;opacity:0;transition:opacity 4s ease}
+.td-pic.tod-night .td-glow{opacity:1}.td-pic.tod-dusk .td-glow{opacity:.55}
+.td-cap{position:absolute;left:0;right:0;bottom:0;padding:18px 10px 6px;background:linear-gradient(180deg,transparent,rgba(4,5,7,.85));display:flex;flex-direction:column}
+.td-cap b{font-size:1.1em;letter-spacing:.04em}.td-cap small{opacity:.85}
+.td-line{margin:0;font-style:italic;opacity:.9}
+.td-h{font-variant:small-caps;letter-spacing:.08em;opacity:.75;border-bottom:1px solid rgba(200,190,160,.2);margin-top:4px}
+.td-who{display:flex;gap:10px;align-items:center;min-width:0}.td-who .t{display:flex;flex-direction:column;min-width:0}.td-who small{opacity:.75}.td-away{opacity:.8}
+.td-task,.td-ev,.td-ru{display:flex;flex-direction:column;gap:4px;padding:8px;border-radius:6px;background:rgba(255,255,255,.04);border:1px solid rgba(200,190,160,.15);min-width:0;overflow-wrap:anywhere}
+.td-task .btn,.td-ev .btn,.td-ru .btn{align-self:flex-start;margin-top:2px}.td-task small,.td-ev span{opacity:.85}.td-ev.done{opacity:.65}
+.td-ru q{font-style:italic}.td-ru p{margin:0}
+.td-links{display:flex;flex-direction:column;gap:4px}
+.td-link{display:flex;gap:10px;align-items:center;text-align:left;padding:7px 9px;border-radius:6px;background:rgba(255,255,255,.04);border:1px solid rgba(200,190,160,.15);color:inherit;min-width:0}
+.td-link.dim{opacity:.6}.td-li{font-family:var(--icf,inherit);width:1.4em;text-align:center}.td-lt{display:flex;flex-direction:column;min-width:0}.td-lt small{opacity:.75}
 </style>
 <script src="gameicons.js"></script>
 <script src="vrand.js"></script>
@@ -6710,6 +6740,7 @@ body:has(.ncside) #side::after{content:"";display:block;height:calc(130px + env(
 <script src="riding.js"></script>
 <script src="placeart.js"></script>
 <script src="lightfx.js"></script>
+<script src="daylight.js"></script>
 <script src="paintedmap.js"></script>
 <script src="mapsheet.js"></script>
 <script src="placepanel.js"></script>
@@ -6837,6 +6868,7 @@ body:has(.ncside) #side::after{content:"";display:block;height:calc(130px + env(
 <script src="i18n_dwemer.js"></script>
 <script src="i18n_leghunt.js"></script>
 <script src="i18n_areaui.js"></script>
+<script src="i18n_worldmod.js"></script>
 <script src="i18n_menus2.js"></script>
 <script src="i18n_followertab.js"></script>
 <script src="i18n_folbuild.js"></script>
@@ -7173,6 +7205,7 @@ body:has(.ncside) #side::after{content:"";display:block;height:calc(130px + env(
 <script src="gearmod_ench.js"></script>
 <script src="gearmod.js"></script>
 <script src="museum.js"></script>
+<script src="towndistricts.js"></script>
 <script src="nc_endgame_data.js"></script>
 <script src="nc_endgame.js"></script>
 <script src="sfxhooks.js"></script>
