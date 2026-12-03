@@ -137,7 +137,7 @@ const FOEPERKS = (() => {
   const ELCLS = { fire: "el-fire", frost: "el-frost", shock: "el-shock", sun: "el-heal" };
   const html = (e, esc = (x) => x) => {
     const fp = build(e); if (!fp || !fp.list.length) return "";
-    return `<p class="foeperks ${ELCLS[fp.el] || ""}"><b>${esc(tr(fp.archName))}</b> · ${notable(fp).map((p) => `<span>${esc(p)}</span>`).join(", ")}${fp.list.length > 3 ? ` <small>+${fp.list.length - 3} ${isPl() ? "atuty" : "perks"}</small>` : ""}</p>`;
+    return `<p class="foeperks ${ELCLS[fp.el] || ""}"><b>${esc(tr(fp.archName))}</b> · ${notable(fp).map((p) => `<span>${esc(p)}</span>`).join(", ")}${fp.list.length > 3 ? ` <small>+${fp.list.length - 3} ${isPl() ? ((k) => (k === 1 ? "atut" : k % 10 >= 2 && k % 10 <= 4 && (k % 100 < 10 || k % 100 >= 20) ? "atuty" : "atutów"))(fp.list.length - 3) : fp.list.length - 3 === 1 ? "perk" : "perks"}</small>` : ""}</p>`;
   };
 
   /* expected damage multiplier of a foe's blows from its perks (Smart AI) */

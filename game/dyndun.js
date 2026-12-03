@@ -418,13 +418,13 @@ const DYNDUN = (() => {
     const d = s?.dungeon;
     if (!d?.dyn) return "";
     const o = OCC[d.dyn.occ], tw = TW[d.dyn.tw], a = AFF[d.dyn.aff];
-    const chips = [`<span class="ddchip occ">${esc(o.name())}</span>`];
+    const chips = [`<span class="ddchip ddocc">${esc(o.name())}</span>`];
     if (tw) chips.push(`<span class="ddchip ddtw ddtw-${esc(d.dyn.tw)}"><b aria-hidden="true">${tw.icon}</b> ${esc(tw.name())}${d.dyn.tw === "cursed" && d.dyn.lifted ? " · " + esc(W("lifted", "zdjęta")) : ""}</span>`);
     if (d.dyn.tw === "dark") chips.push(`<span class="ddchip lt ${d.dyn.lit ? "on" : "off"}">${esc(d.dyn.lit ? W("Lit", "Oświetlone") : W("No light", "Brak światła"))}</span>`);
-    if (d.dyn.short) chips.push(`<span class="ddchip sc">${esc(W("Shortcut open", "Skrót otwarty"))}</span>`);
-    if (a) chips.push(`<span class="ddchip af">${esc(W("Master", "Pan"))}: ${esc(a.name())}</span>`);
+    if (d.dyn.short) chips.push(`<span class="ddchip ddsc">${esc(W("Shortcut open", "Skrót otwarty"))}</span>`);
+    if (a) chips.push(`<span class="ddchip ddaf">${esc(W("Master", "Pan"))}: ${esc(a.name())}</span>`);
     const lines = [];
-    if (d.dyn.n > 1 && d.dyn.repop) lines.push(W(`Visit ${d.dyn.n}: it has changed since you were last here.`, `Wizyta nr ${d.dyn.n}: sporo się tu zmieniło od ostatniego razu.`));
+    if (d.dyn.n > 1 && d.dyn.repop && !d.dyn.resumed) lines.push(W(`Visit ${d.dyn.n}: it has changed since you were last here.`, `Wizyta nr ${d.dyn.n}: sporo się tu zmieniło od ostatniego razu.`));
     if (o.line && d.row < 1) lines.push(o.line());
     if (tw && d.row < 1) lines.push(tw.line()); else if (tw) lines.push(tw.short());
     if (d.dyn.note) lines.push(d.dyn.note);
@@ -534,7 +534,7 @@ const DYNDUN = (() => {
     const m = mem(s, d.place);
     if (m.keep && (s.cleared?.[d.place] || 0) > (m.keep.at || 0)) delete m.keep;   // cleared since: the old map is gone
     if (m.keep && m.keep.until > t && m.keep.rows) {
-      d.rows = m.keep.rows; d.dyn = { ...m.keep.dyn, note: "" };
+      d.rows = m.keep.rows; d.dyn = { ...m.keep.dyn, note: "", resumed: 1 };   // [qa5] the same map: no "it has changed since last time"
       if (m.keep.short) {
         const [r, c] = m.keep.short;
         if (d.rows[r]?.[c]) { d.row = r; d.col = c; d.dyn.short = [r, c]; d.dyn.note = W("You take the shortcut you opened last time and start where you left off.", "Idziesz skrótem, który ostatnio otworzyłeś, i zaczynasz tam, gdzie skończyłeś."); }

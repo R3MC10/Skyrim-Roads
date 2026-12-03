@@ -173,5 +173,6 @@ ok(R.rn("W Forcie Kastav trzymają jeńców. Idziesz do Fortu Kastav.", "pl") ==
 ok(pl("You wander too close to a giant's camp. The giant raises its club.") === "Podchodzisz za blisko obozu olbrzyma. Olbrzym unosi maczugę.", "giants are olbrzymy");
 { const fpsrc = src4("foeperks.js"); ok(/notable = [^\n]*\.map\(tr\)/.test(fpsrc) && /tr\(fp\.archName\)/.test(fpsrc), "foe perk line ('Warrior · Armsman, Shield Wall') translated piece by piece");
   const FP = c.FOEPERKS; if (FP && FP.label) { const lab = FP.label({ name: "Bandit chief", level: 20, tags: ["humanoid", "elite"], dmg: 20, health: 200 }); ok(!lab || !/Armsman|Shield Wall|Warrior/.test(lab), "foe perk line in Polish: " + lab); } }
+ok(pl("The necromancer master falls. In the chest behind it: 246 gold, Bone Meal.") === "Mistrz nekromancji pada. W skrzyni za nim: 246 złota, Mączka kostna.", "dungeon boss (lower-case name) in Polish: " + pl("The necromancer master falls. In the chest behind it: 246 gold, Bone Meal."));
 console.log(fails ? `FAILED ${fails} of ${n}` : `qatext ok (${n} checks)`);
 process.exit(fails ? 1 : 0);
