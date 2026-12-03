@@ -379,7 +379,7 @@
         } },
     ],
     reward: { gold: 200, xp: ["Sneak", 40] }, ways: { truth: { items: ["nc_fac_smiler_mask"], xp: ["Illusion", 40] }, fight: { gold: 100 } },
-    items: { nc_fac_smiler_mask: { name: t("A Smiler's Empty Face", "Pusta twarz Uśmiechniętego"), slot: "misc", weight: 0.5, value: 400,
+    items: { nc_fac_smiler_mask: { name: t("A Smiler's Empty Face", "Pusta twarz Uśmiechacza"), slot: "misc", weight: 0.5, value: 400,
       desc: t("A smooth grey oval that still smiles. It's warm, like someone just took it off.", "Gładki szary owal, który wciąż się uśmiecha. Ciepły, jakby ktoś dopiero go zdjął.") } },
   });
 
@@ -418,7 +418,7 @@
     stages: [
       { title: t("A Whisper That Laughs", "Szept, który się śmieje"), text: t("Velka has heard the Night Mother laugh. The Mother never laughs.", "Velka usłyszała śmiech Nocnej Matki. Matka nigdy się nie śmieje."),
         talk: "start", nodes: {
-          a: { say: t("Every contract lately is a Smiler. And last night, between two names, the Mother laughed. She doesn't laugh. I've listened for thirty years.", "Każde ostatnie zlecenie to Uśmiechnięty. A zeszłej nocy, między dwoma imionami, Matka się zaśmiała. Ona się nie śmieje. Słucham jej od trzydziestu lat."),
+          a: { say: t("Every contract lately is a Smiler. And last night, between two names, the Mother laughed. She doesn't laugh. I've listened for thirty years.", "Każde ostatnie zlecenie to Uśmiechacz. A zeszłej nocy, między dwoma imionami, Matka się zaśmiała. Ona się nie śmieje. Słucham jej od trzydziestu lat."),
             opts: [o("Where do the whispers come from?", "Skąd przychodzą szepty?", { go: "where" })] },
           where: { say: t("Somewhere cold, under a vampire's hall. Haemar's Shame. Go and listen to the walls.", "Z jakiegoś zimnego miejsca pod siedzibą wampirów. Hańba Haemara. Idź i posłuchaj ścian."),
             opts: [o("I'll listen.", "Posłucham.", { adv: true })] },
@@ -558,7 +558,7 @@
     stages: [
       { title: t("It Woke", "Obudziło się"), text: t("Whatever the choir lulled has woken anyway. Aldis says it's in Folgunthur.", "To, co kołysał chór, i tak się obudziło. Aldis mówi, że jest w Folgunthur."),
         talk: "start", nodes: {
-          a: { say: t("The students sang for a month. Last night every one of them forgot the tune at once. It's in Folgunthur, unsinging the world.", "Uczniowie śpiewali przez miesiąc. Zeszłej nocy każde z nich naraz zapomniało melodię. Jest w Folgunthur i odśpiewuje świat."),
+          a: { say: t("The students sang for a month. Last night every one of them forgot the tune at once. It's in Folgunthur, unsinging the world.", "Uczniowie śpiewali przez miesiąc. Zeszłej nocy każde z nich naraz zapomniało melodię. Jest w Folgunthur i wyśpiewuje świat z istnienia."),
             opts: [o("Then I'll sing louder.", "To zaśpiewam głośniej.", { adv: true })] },
         } },
       { title: t("Folgunthur", "Folgunthur"), text: t("Silence the Unsinger in Folgunthur.", "Ucisz Odśpiewującego w Folgunthur."), clear: "Folgunthur", boss: "ncfb_unsinger" },

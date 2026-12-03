@@ -96,7 +96,7 @@ const NCREM = (() => {
         T("He only ever sat by the well and hummed.", "A on tylko siadał przy studni i nucił."),
         T("A deaf boy walked up to him, because he couldn't hear how scary it was.", "Głuchy chłopiec podszedł do niego, bo nie słyszał, jak to straszne."),
         T("The giant gave him a mammoth's tooth and went home.", "Olbrzym dał mu kieł mamuta i wrócił do siebie.")],
-      end: T("The boy grew up to be the best whittler in the hold. The tooth was his first piece.", "Chłopiec wyrósł na najlepszego snycerza w całym holdzie. Ten kieł był jego pierwszą rzeźbą."),
+      end: T("The boy grew up to be the best whittler in the hold. The tooth was his first piece.", "Chłopiec wyrósł na najlepszego snycerza w całym władztwie. Ten kieł był jego pierwszą rzeźbą."),
       verse: T("…the hum! I can hear it now: the giants hum to someone sitting by the fire. They always leave her a place.", "…to nucenie! Teraz je słyszę: olbrzymy nucą komuś, kto siedzi przy ogniu. Zawsze zostawiają jej miejsce.") },
     { id: "drowned_bell", title: T("The Bell Under the Lake", "Dzwon pod jeziorem"),
       lines: [T("There's a temple at the bottom of the lake. Nobody knows who built it.", "Na dnie jeziora stoi świątynia. Nikt nie wie, kto ją zbudował."),

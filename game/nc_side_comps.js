@@ -51,7 +51,7 @@
     name: t("Gunnhild's Village", "Wioska Gunnhild"),
     surprise: "the village remembers everything Gunnhild ever did (her scarves, recipes, a fixed roof), just not her: they call her 'the scarf ghost' and leave milk out for her",
     stages: [
-      { title: t("A Rude Old Woman", "Niegrzeczna staruszka"), text: t("An old woman with a cane wants you to tell her village she exists.", "Staruszka z laską chce, żeby powiedzieć jej wiosce, że istnieje."),
+      { title: t("A Rude Old Woman", "Niegrzeczna staruszka"), text: t("An old woman with a cane wants you to tell her village she exists.", "Staruszka z laską chce, żebyś powiedział jej wiosce, że ona istnieje."),
         talk: "start", nodes: {
           a: { say: t("You. Yes, you, with the face. Walk to Anga's Mill and tell those idiots Gunnhild is alive. They walk past me in the market like I'm a fence post. I've known them since they were in nappies!", "Ty. Tak, ty, z tą twarzą. Idź do Tartaku Asy i powiedz tym idiotom, że Gunnhild żyje. Mijają mnie na targu, jakbym była słupkiem od płotu. Znam ich, odkąd nosili pieluchy!"),
             opts: [
@@ -120,7 +120,7 @@
     stages: [
       { title: t("A Glove to the Face", "Rękawiczką w twarz"), text: t("A masked noble at the Bard College has challenged you. You're not sure why.", "Zamaskowana szlachcianka w Sali Głosów wyzwała cię na pojedynek. Nie wiesz czemu."),
         talk: "start", nodes: {
-          a: { say: t("You've been asking about Smilers. How gauche. I challenge you, darling. First touch wins. Do try to make it interesting.", "Wypytujesz o Uśmiechniętych. Jakie to prostackie. Wyzywam cię, kochanie. Wygrywa pierwsze trafienie. Postaraj się, żeby było ciekawie."),
+          a: { say: t("You've been asking about Smilers. How gauche. I challenge you, darling. First touch wins. Do try to make it interesting.", "Wypytujesz o Uśmiechaczy. Jakie to prostackie. Wyzywam cię, kochanie. Wygrywa pierwsze trafienie. Postaraj się, żeby było ciekawie."),
             opts: [
               { text: t("[One-Handed] Accept, and go for the first touch.", "[Jednoręczna] Przyjmij i walcz o pierwsze trafienie."), check: { skill: "One-Handed", dc: 45 }, ok: "won", fail: "lost" },
               { text: t("[Persuade] Why are you so afraid of the question?", "[Przekonaj] Czemu tak boisz się tego pytania?"), check: { skill: "Speech", dc: 55, kind: "persuade" }, ok: "seen", fail: "lost" },
@@ -135,7 +135,7 @@
       { title: t("A Night to Think", "Noc do namysłu"), text: t("Elspeth asked you to come back tomorrow.", "Elspeth poprosiła, żeby wrócić jutro."), wait: 1800 },
       { title: t("Under the Mask", "Pod maską"), text: t("Meet Elspeth at the Bard College.", "Spotkaj się z Elspeth w Sali Głosów."),
         talk: "end", at: "Solitude", nodes: {
-          a: { say: t("\"I was made by a Smiler. A copy of a woman who lives near Dragon Bridge. My maker wanted a spy at court. I wanted... dancing. And tea. And to be someone. So I stayed, and I stopped smiling for him.\" She waits. \"Will you tell the Wardens?\"", "„Zrobił mnie Uśmiechnięty. Kopię kobiety, która mieszka koło Starego Łuku. Mój stwórca chciał mieć szpiega na dworze. Ja chciałam... tańczyć. I herbaty. I być kimś. Więc zostałam i przestałam się dla niego uśmiechać.” Czeka. „Powiesz Strażnikom?”"),
+          a: { say: t("\"I was made by a Smiler. A copy of a woman who lives near Dragon Bridge. My maker wanted a spy at court. I wanted... dancing. And tea. And to be someone. So I stayed, and I stopped smiling for him.\" She waits. \"Will you tell the Wardens?\"", "„Zrobił mnie Uśmiechacz. Kopię kobiety, która mieszka koło Starego Łuku. Mój stwórca chciał mieć szpiega na dworze. Ja chciałam... tańczyć. I herbaty. I być kimś. Więc zostałam i przestałam się dla niego uśmiechać.” Czeka. „Powiesz Strażnikom?”"),
             opts: [
               { text: t("Your secret's safe with me.", "Twój sekret jest u mnie bezpieczny."), fin: "talk" },
               { text: t("I'll tell them you're the best ally they never knew they had.", "Powiem im, że jesteś najlepszą sojuszniczką, o jakiej nie wiedzieli."), fin: "honest" } ] },
