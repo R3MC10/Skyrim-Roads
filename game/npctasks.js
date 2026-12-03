@@ -254,6 +254,6 @@ const NPCTASKS = (() => {
     else if (r.ended.length) ctx.persist();
   }
 
-  return { register, list, find, track, trackedTask, asQuest, abandon, poll, sig, isNew, markSeen, card, shelf, doneShelf, count, onClick, announce, tick, fmtLeft, TK };
+  return { register, list, find, track, trackedTask, asQuest, abandon, poll, sig, isNew, markSeen, card, shelf, doneShelf, count, onClick, announce, tick, fmtLeft, TK, get confirmKey() { return confirmKey; } };
 })();
 if (typeof module !== "undefined") module.exports = NPCTASKS;
