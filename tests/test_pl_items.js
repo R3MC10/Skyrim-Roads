@@ -186,6 +186,10 @@ function collect(c) {
     if (area === "races") { txt = (a, k, en) => { if (typeof en === "string" && CG[en]) push(a, k, en, S.one(CG[en])); else txt0(a, k, en); }; walk(area, area, t, 0); txt = txt0; }
     else walk(area, area, t, 0);
   }
+  // shop rows: the short line under every item's name, and why a price is up or down ("+15%: magic goods are scarce here")
+  for (const id of ids) { let st = null; try { st = G.itemStats(id); } catch (e) { /* fine */ } if (st) txt("shop rows", "stats:" + id, st + " · 2 wt"); }
+  const EC = c.ECON;
+  if (EC) for (const cat of Object.keys(EC.LABEL || {})) for (const why of [`local ${EC.LABEL[cat]}`, `${EC.LABEL[cat]} are scarce here`]) for (const extra of ["", ", short supply today", ", a glut today", ", a caravan brought some", ", players are buying it up", ", players have been selling it"]) txt("shop rows", "econ:" + cat, `+15%: ${why}${extra}`);
   // career ranks (bard, merchant, hunter)
   const JM = c.JOBSMOD; if (JM && JM.rankName) for (const cr of JM.CAREERS || []) for (let r = 1; r <= 8; r++) { let n = null; try { n = JM.rankName(cr, r); } catch (e) { break; } if (!n) break; txt("careers", "rank:" + cr + r, n); }
   // researched spells: every school × effect × shape gets a generated Polish name ("Ogień: wybuch (adept)")

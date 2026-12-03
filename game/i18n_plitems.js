@@ -212,4 +212,22 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     "The round key button on the map lists every marker, hides the kinds you don't need and shows the way to your quest.": "Okrągły przycisk legendy na mapie wypisuje każdy znacznik, ukrywa rodzaje, których nie potrzebujesz, i pokazuje drogę do zadania.",
     "Need more room? General stores and smiths now sell belt pouches and bandoliers: carry one and your pack holds more.": "Potrzebujesz więcej miejsca? Sklepy wielobranżowe i kowale sprzedają teraz sakiewki przy pasie i bandoliery: noś jedną, a twój plecak pomieści więcej.",
   });
+  // ---------------------------------------------------------------- shop rows (engine.js itemStats, economy.js price reasons, court wizards)
+  N("{n} armor", "{n} pancerza"); N("{n} dmg", "{n} obr.");
+  Object.assign(W, { medium: "średni", cloth: "tkanina", "Eskil the Slayer": "Eskil Pogromca",
+    "short supply today": "dziś mało towaru", "a glut today": "dziś zalew towaru", "players are buying it up": "gracze to wykupują", "players have been selling it": "gracze to wyprzedają" });
+  N("local {x}", "{x} z tych stron");
+  N("{x} are scarce here", "tu brakuje: {x}");
+  I18N_EXTRA.pat.unshift([/^([+-−]?\d+%): (.+)$/, (m) => { const p = m[2].split(", ").map((x) => tr(x)); return p.some((x, i) => x !== m[2].split(", ")[i]) ? `${m[1]}: ${p.join(", ")}` : null; }]);   // "+49%: ore are scarce here, short supply today"
+  N("sells {n} spell tomes (up to {x}).", "sprzedaje {n~księgę|księgi|ksiąg} zaklęć (do poziomu {x}).");
+  Object.assign(W, { "sells well": "dobrze się sprzedaje", arrow: "strzała", "crossbow bolt": "bełt" });
+  // an enchantment with more after it: "Fortify Health 30 +2 more", "Poison cloak +1 more"
+  I18N_EXTRA.pat.unshift([/^(.+?)(?: (\d+))? \+(\d+) more$/, (m) => { const a = m[2] ? `${m[1]} ${m[2]}` : m[1], v = tr(a); return v !== a ? `${v} +${m[3]} więcej` : null; }]);
+  // a weapon's enchantment in short: "+18 wildfire", "+14 rime bite", "+8 absorb"
+  const SHORT = { absorb: "wysysanie" };
+  I18N_EXTRA.pat.push([/^\+(\d+) ([a-z][a-z' -]{2,30})$/, (m) => {
+    const w = m[2]; if (SHORT[w]) return `+${m[1]} ${SHORT[w]}`;
+    for (const k of [w[0].toUpperCase() + w.slice(1), w.replace(/\b[a-z]/g, (x) => x.toUpperCase())]) { const v = tr(k); if (v !== k) return `+${m[1]} ${v.toLocaleLowerCase("pl")}`; }
+    return null;
+  }]);
 })();

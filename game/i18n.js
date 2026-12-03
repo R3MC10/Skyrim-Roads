@@ -384,7 +384,7 @@ const I18N = (() => {
       out = a != null && b != null ? (enLeft(b) < enLeft(a) ? b : a) : a ?? b;
     }
     if (out == null && t.includes(" · ") && /[a-z]{2} [a-z\d]/i.test(t)) out = sentence(t);   // [plfinal] a pattern for the whole "a · b · c" line wins over piece by piece
-    if (out == null && t.includes(" · ")) { const parts = t.split(" · "), tp = parts.map((p) => tr0(p) ?? p); if (tp.some((p, i) => p !== parts[i])) out = tp.join(" · "); }
+    if (t.includes(" · ") && (out == null || enLeft(out) > 0)) { const parts = t.split(" · "), tp = parts.map((p) => tr0(p) ?? p); if (tp.some((p, i) => p !== parts[i])) { const pw = tp.join(" · "); if (out == null || enLeft(pw) < enLeft(out)) out = pw; } }   // [plitems] piece by piece, when a pattern for the whole line left more English ("<a quest item's story> · 2 wt")
     if (out == null && /[a-z]{2} [a-z\d]/i.test(t)) out = story(t);
     if ((out == null || out === t) && t.length < 120 && !BUSY.has(t)) { BUSY.add(t); try { out = around(t) ?? out; } finally { BUSY.delete(t); } }
     if (cache.size > 20000) cache.clear(); cache.set(t, out);

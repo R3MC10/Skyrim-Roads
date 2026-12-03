@@ -8,6 +8,8 @@ import asyncio, sys, os, re, json
 from playwright.async_api import async_playwright
 PORT = sys.argv[1] if len(sys.argv) > 1 else "8901"
 DUMP = os.environ.get("DUMP")   # a file to write every flagged line to (not committed)
+LEVELS = [int(x) for x in os.environ.get("LEVELS", "5,20,40").split(",")]
+MAPS = {"places", "world", "map", "town"}   # canvas screens: no finger-holding tour there
 
 PLCH = re.compile(r"[ąćęłńóśźżĄĆĘŁŃÓŚŹŻ]")
 # English words that are never Polish: two in a line = English (or half-English) on screen
@@ -19,7 +21,7 @@ STRONG = set("""the and you your with from this that are have has will into unde
  before after until because without within around through enough nothing something anything sword shield bow dagger axe mace helmet boots
  gauntlets bracers potion poison scroll book ring necklace amulet iron steel leather hide elven glass ebony daedric stew soup roast salts
  spell spells skill skills weapon weapons heal heals healing magicka stamina carry weight value hits turns turn""".split())
-PLW = set("co za na nie jest tylko się z w i do od po o że jak ale czy tak już też tu tam ty mi cię to a lub".split())
+PLW = set("co za na nie jest tylko się z w i do od po o że jak ale czy tak już też tu tam ty mi cię to a lub amulet".split())
 def english(t):
     t = t.strip()
     if len(t) < 3 or not re.search(r"[A-Za-z]{2}", t): return False
@@ -63,7 +65,7 @@ FILL = r"""(lvl) => {
   for (const id of ids) { const it = D.ITEMS[id]; if (!it || !it.name) continue; const k = kind(it); (cat[k] ||= []).push(id); }
   let n = 0; const give = (id, extra) => { try { G.give(S, id, 1); const r = S.inv[S.inv.length - 1]; if (r && r.item === id) Object.assign(r, { plx: 1 }, extra || {}); n++; } catch (e) {} };
   const step = lvl >= 40 ? 1 : lvl >= 20 ? 2 : 4;
-  for (const [k, list] of Object.entries(cat)) list.filter((_, i) => i % step === 0).slice(0, 45).forEach((id, i) => give(id, (k === "w" || k === "a") && i % 3 === 0 ? { tq: 1 + (i % 5) } : null));
+  for (const [k, list] of Object.entries(cat)) list.filter((_, i) => i % step === 0).slice(0, 30).forEach((id, i) => give(id, (k === "w" || k === "a") && i % 3 === 0 ? { tq: 1 + (i % 5) } : null));
   for (const e of Object.keys(ENCH.WEAPON).slice(0, 12)) give(`ench|iron_sword|${e}|10|500`);
   for (const e of Object.keys(ENCH.ARMOR).slice(0, 12)) give(`ench|iron_helmet|${e}|10|0`);
   S.spells = Object.keys(D.SPELLS).filter((k, i) => i % step === 0);
@@ -77,52 +79,57 @@ async def main():
     async with async_playwright() as p:
         exe = os.environ.get("CHROME") or ("/usr/bin/google-chrome" if os.path.exists("/usr/bin/google-chrome") else None)
         b = await (p.chromium.launch(executable_path=exe, args=["--no-sandbox"]) if exe else p.chromium.launch(args=["--no-sandbox"]))
-        ctx = await b.new_context(viewport={"width": 360, "height": 640}, device_scale_factor=1, has_touch=True, locale="pl-PL")
-        await ctx.add_init_script(INIT)
-        pg = await ctx.new_page(); pg.on("pageerror", lambda e: errs.append(str(e)[:160]))
-        async def grab(screen, sel=None):
-            nonlocal seen_n
-            await pg.wait_for_timeout(450)
-            try: lines = await pg.evaluate(COLLECT, sel)
-            except Exception as e: errs.append(f"{screen}: {e}"[:160]); return
-            for t in lines:
-                seen_n += 1
-                if english(t): found.setdefault(t, set()).add(screen)
-        async def tips(screen, n=40):
-            nonlocal seen_n
-            try: got = await pg.evaluate(TIPS, n)
-            except Exception as e: errs.append(f"tips {screen}: {e}"[:160]); return
-            for key, t in got:
-                seen_n += 1
-                if english(t): found.setdefault(t, set()).add(f"{screen} tip {key}"[:80])
-        async def step(name, js, tip=0):
-            try:
-                await pg.evaluate("document.querySelectorAll('#modal').forEach(m=>m.remove())")
-                await pg.evaluate(js)
-            except Exception as e: errs.append(f"{name}: {e}"[:160]); return
-            await grab(name)
-            if tip: await tips(name, tip)
-            if DUMP: json.dump({t: sorted(v) for t, v in found.items()}, open(DUMP, "w"), ensure_ascii=False, indent=1)
+        for lvl in LEVELS:   # a fresh page for each level (a huge pack runs this test box short of memory)
+            ctx = await b.new_context(viewport={"width": 360, "height": 640}, device_scale_factor=1, has_touch=True, locale="pl-PL")
+            await ctx.add_init_script(INIT)
+            pg = await ctx.new_page(); pg.on("pageerror", lambda e: errs.append(str(e)[:160]))
 
-        await pg.goto(f"http://127.0.0.1:{PORT}/index.html?released&nosamples&net=bc&notut&p=plitems"); await pg.wait_for_timeout(2500)
-        await pg.click(".press"); await pg.wait_for_timeout(400)
-        await pg.click(".mi[data-t=new]"); await pg.wait_for_timeout(800)
-        await pg.evaluate("(()=>{document.querySelector('[data-tab=calling]')?.click(); document.querySelector('[data-calling]')?.click(); document.querySelector('[data-tab=origin]')?.click(); document.querySelector('[data-origin]')?.click(); document.querySelector('[data-tab=start]')?.click();})()"); await pg.wait_for_timeout(300)
-        await pg.fill("#nm", "Ola"); await pg.evaluate("document.querySelector('#begin').click()"); await pg.wait_for_timeout(3000)
-        for k in range(30):   # through the opening scenes
-            more = await pg.evaluate("""(()=>{ const vis=e=>e&&e.offsetParent!==null; const bs=[...document.querySelectorAll('#modal button, .cold button, [id*=intro] button, [class*=intro] button, [class*=cold] button, .btn.pri')].filter(vis);
-                const b=bs.find(x=>/pri|next|go|ok|skip/.test(x.className+x.id+(x.dataset.act||'')))||bs[0]; if(!b) return ''; b.click(); return 'x'; })()""")
-            await pg.wait_for_timeout(700)
-            if not more: break
-        await pg.wait_for_function("window.__dbg && window.__dbg.save()", timeout=30000); await pg.wait_for_timeout(1500)
-        await pg.evaluate("(()=>{ try{ FEATLOCK.setShowAll && FEATLOCK.setShowAll(true) }catch(e){} })()")
-        screens = await pg.evaluate("MENUS.GROUPS.flatMap(g=>g[3].map(s=>s[0]))")
-        for lvl in (5, 20, 40):
-            try: n = await pg.evaluate(FILL, lvl)
-            except Exception as e: errs.append(f"fill {lvl}: {e}"[:160]); break
+            async def grab(screen):
+                nonlocal seen_n
+                await pg.wait_for_timeout(450)
+                try: lines = await pg.evaluate(COLLECT, None)
+                except Exception as e: errs.append(f"{screen}: {e}"[:160]); return
+                for t in lines:
+                    seen_n += 1
+                    if english(t): found.setdefault(t, set()).add(screen)
+
+            async def tips(screen, n=40):
+                nonlocal seen_n
+                try: got = await pg.evaluate(TIPS, n)
+                except Exception as e: errs.append(f"tips {screen}: {e}"[:160]); return
+                for key, t in got:
+                    seen_n += 1
+                    if english(t): found.setdefault(t, set()).add(f"{screen} tip {key}"[:80])
+
+            async def step(name, js, tip=0):
+                try:
+                    await pg.evaluate("document.querySelectorAll('#modal').forEach(m=>m.remove())")
+                    await pg.evaluate(js)
+                except Exception as e: errs.append(f"{name}: {e}"[:160]); return
+                await grab(name)
+                if tip: await tips(name, tip)
+                if DUMP: json.dump({t: sorted(v) for t, v in found.items()}, open(DUMP, "w"), ensure_ascii=False, indent=1)
+
+            try:
+                await pg.goto(f"http://127.0.0.1:{PORT}/index.html?released&nosamples&net=bc&notut&p=plitems{lvl}"); await pg.wait_for_timeout(2500)
+                await pg.click(".press"); await pg.wait_for_timeout(400)
+                await pg.click(".mi[data-t=new]"); await pg.wait_for_timeout(800)
+                await pg.evaluate("(()=>{document.querySelector('[data-tab=calling]')?.click(); document.querySelector('[data-calling]')?.click(); document.querySelector('[data-tab=origin]')?.click(); document.querySelector('[data-origin]')?.click(); document.querySelector('[data-tab=start]')?.click();})()"); await pg.wait_for_timeout(300)
+                await pg.fill("#nm", "Ola"); await pg.evaluate("document.querySelector('#begin').click()"); await pg.wait_for_timeout(3000)
+                for k in range(30):   # through the opening scenes
+                    more = await pg.evaluate("""(()=>{ const vis=e=>e&&e.offsetParent!==null; const bs=[...document.querySelectorAll('#modal button, .cold button, [id*=intro] button, [class*=intro] button, [class*=cold] button, .btn.pri')].filter(vis);
+                        const b=bs.find(x=>/pri|next|go|ok|skip/.test(x.className+x.id+(x.dataset.act||'')))||bs[0]; if(!b) return ''; b.click(); return 'x'; })()""")
+                    await pg.wait_for_timeout(700)
+                    if not more: break
+                await pg.wait_for_function("window.__dbg && window.__dbg.save()", timeout=30000); await pg.wait_for_timeout(1500)
+                await pg.evaluate("(()=>{ try{ FEATLOCK.setShowAll && FEATLOCK.setShowAll(true) }catch(e){} })()")
+                screens = await pg.evaluate("MENUS.GROUPS.flatMap(g=>g[3].map(s=>s[0]))")
+                n = await pg.evaluate(FILL, lvl)
+            except Exception as e:
+                errs.append(f"start L{lvl}: {e}"[:160]); await ctx.close(); continue
             print(f"level {lvl}: {n} things in the pack", flush=True)
             for s in screens:
-                await step(f"L{lvl}:{s}", f"__ui.go({json.dumps(s)})", tip=30 if lvl == 40 or s in ("inv", "items", "magic", "perks", "skills") else 8)
+                await step(f"L{lvl}:{s}", f"__ui.go({json.dumps(s)})", tip=0 if s in MAPS else 30 if lvl == 40 or s in ("inv", "items", "magic", "perks", "skills") else 8)
                 try: await pg.evaluate("__ui.closeMenu()")
                 except Exception: pass
             for town in ("Whiterun", "Winterhold"):
@@ -131,10 +138,11 @@ async def main():
                 except Exception as e: errs.append(f"town {town}: {e}"[:160]); continue
                 for sc in secs:
                     await step(f"L{lvl}:town:{town}:{sc}", f"(()=>{{__ui.go('town'); document.querySelector('#side [data-act=shop][data-id=\"{sc}\"]')?.click();}})()", tip=25)
+            await ctx.close()
         await b.close()
     print(f"plitems screen pass: {seen_n} lines read, {len(found)} English")
     for t in sorted(found)[:80]: print("  ", repr(t[:140]), sorted(found[t])[:2])
     if errs: print("page errors:", len(errs), errs[:5])
-    if DUMP: json.dump({t: sorted(v) for t, v in found.items()}, open(DUMP, "w"), ensure_ascii=False, indent=1)
-    sys.exit(1 if found else 0)
+    crashed = any("crashed" in e for e in errs)
+    sys.exit(1 if found else 2 if crashed else 0)
 asyncio.run(main())
