@@ -326,10 +326,17 @@ const PAINTRIG = (() => {
   }
   /* a head in pieces: the hair and braids hanging behind the neck swing with k; layer "back" is only what hangs below
      the collar cut (drawn behind the torso, so long braids are never cut off at the collar), "front" the rest */
+  /* [rigfix] the neck goes INTO the collar: the neck itself (the column NECK_X of the neck width either side of the pivot,
+     from the jaw line down, with the painted stump's flat bottom) is drawn behind the torso with the hair hanging below
+     the cut, so the collar overlaps the neck the way a real collar does. It used to be drawn over the collar, the stump's
+     flat bottom sitting on the fur like a bust on a plinth ("the head looks pasted on"). The face, the skull, the beard and
+     any braid in front of the throat stay in front of the torso. */
+  const NECK_X = [0.62, 0.52];   // the neck column: this much of nw behind the pivot (the nape) and in front (the throat)
+  function neckCol(q) { const nw = q.nw || q.w * 0.35; return [q.p[0] - nw * NECK_X[0], q.p[0] + nw * NECK_X[1]]; }
   function headR(q, k, layer) {
-    const cut = q.cut || q.h, nb = q.p[0] - (q.nw || q.w * 0.35) * 0.5, ky = q.p[1] - (q.nw || 100) * 0.25;
-    if (layer === "back") return cut < q.h ? [[0, cut, nb, q.h, k, ky]] : [];
-    return [[0, 0, q.w, Math.min(ky, cut) + 1], [0, ky, nb, cut, k, ky], [nb - 1, ky, q.w, cut]];
+    const cut = q.cut || q.h, nb = q.p[0] - (q.nw || q.w * 0.35) * 0.5, ky = q.p[1] - (q.nw || 100) * 0.25, [x0, x1] = neckCol(q);
+    if (layer === "back") return [[x0, ky, x1, cut]].concat(cut < q.h ? [[0, cut, nb, q.h, k, ky]] : []);
+    return [[0, 0, q.w, Math.min(ky, cut) + 1], [0, ky, x0, cut, k, ky], [x1, ky, q.w, cut]];
   }
   function uprightAt(g, ctx, part, v, at, a, cut) {
     const q = ctx.Q[part], img = pic(ctx.r, part, v, q.w * ctx.G.u * ctx.dev);
