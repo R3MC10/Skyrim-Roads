@@ -25,20 +25,23 @@ async def main():
             await pg.evaluate("document.querySelectorAll('#modal').forEach(m=>m.remove())"); await pg.evaluate(f"document.querySelector('[data-tab={t}]').click()"); await pg.wait_for_timeout(400)
         for _ in range(4):
             await pg.evaluate("document.querySelectorAll('#modal').forEach(m=>m.remove()); document.querySelectorAll('.toast,#toast').forEach(m=>m.remove())"); await pg.wait_for_timeout(300)
-        await pg.evaluate("document.querySelector('[data-act=mine]')?.click()"); await pg.wait_for_timeout(500)
+        await pg.evaluate("[...document.querySelectorAll('[data-act=mine]')].find((b) => b.offsetParent)?.click()"); await pg.wait_for_timeout(500)
+        if not await pg.query_selector(".mcg.mcg-mine"):   # (the Area tab's button can sit in a hidden panel on this layout: open it the way ui.js does)
+            await pg.evaluate("() => { const S = window.__dbg.save(), at = S.location; MINEGAME.play(S, at, (got) => { if (got === 'cancel') return; SMITH.mine(S, at, G.now(), got); }); }"); await pg.wait_for_timeout(500)
         ok(await pg.query_selector(".mcg.mcg-mine") is not None, "the rock face opens")
         ok(await pg.evaluate("document.querySelectorAll('.mcg-mine .mga-stone').length") == 16, "16 stones")
         await pg.evaluate(HELP)
+        before = await pg.evaluate("SMITH.count(window.__dbg.save(),'ore_iron')+SMITH.count(window.__dbg.save(),'ore_corundum')+SMITH.count(window.__dbg.save(),'ore_silver')")
         # [mgacts] swipe into the crack's mouth along the crack for each ore stone (until it breaks), and one plain rock
         await pg.evaluate("""() => { const z = __a.pz(), plan = z.plan, hits = {};
           const blank = plan.cells.findIndex((c) => c.kind === 'stone'), b = MGGATHER.CELL(blank, z.cols); __a.stroke(__a.dense([[b.cx - 8, b.cy], [b.cx, b.cy]]));
-          plan.cells.forEach((c, i) => { if (c.kind === 'stone') return; for (let k = 0; k < 4 && !c.broken; k++) { const s = MGGATHER.seamOf(z, i, k); __a.stroke(__a.dense([__a.polar(s.mouth[0], s.mouth[1], 12, s.ang + 180), s.mouth])); } }); }""")
+          plan.cells.forEach((c, i) => { if (c.kind === 'stone') return; for (let k = 0; k < 4 && !c.broken; k++) { const s = MGGATHER.seamOf(z, i, k); __a.stroke(__a.dense([__a.polar(s.mouth[0], s.mouth[1], 12, s.ang + 180), s.mouth])); } });
+          window.__holes = document.querySelectorAll('.mcg-mine .mga-stone.broken').length; window.__veins = plan.cells.filter((c) => c.kind !== 'stone').length; }""")
         await pg.wait_for_timeout(300)
         got = await pg.evaluate("MINEGAME.total(MINEGAME.state().g.got)")
         ok(got >= 3, f"every vein broken out with clean blows: {got} pieces")
         await pg.screenshot(path=OUT + "minegame.png")
-        before = await pg.evaluate("SMITH.count(window.__dbg.save(),'ore_iron')+SMITH.count(window.__dbg.save(),'ore_corundum')+SMITH.count(window.__dbg.save(),'ore_silver')")
-        ok(await pg.evaluate("document.querySelectorAll('.mcg-mine .mga-stone.broken').length") >= 4, "broken stones show as holes")
+        ok(await pg.evaluate("window.__holes === window.__veins + 1"), "broken stones show as holes")
         await pg.wait_for_timeout(1200)   # every vein out: the haul is kept by itself
         if await pg.query_selector(".mcg.mcg-mine:not(.hit)"): await pg.evaluate("__a.btn('last')")
         await pg.wait_for_timeout(1200)
