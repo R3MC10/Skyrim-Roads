@@ -6866,6 +6866,7 @@ html.pcmap .pcsurv .wxcold{margin:0}
 .ss-name b{font-family:"Barlow Condensed",system-ui,sans-serif;font-size:20px;letter-spacing:.18em;text-transform:uppercase;color:#fff3cf;text-shadow:0 0 14px rgba(255,220,140,.4)}
 .ss-name .num{font-size:14px;color:var(--gold)}
 .ss-signw{flex:1;min-height:0;display:flex;flex-direction:column;gap:6px}
+@media (max-width:899px){.ss-signw{position:relative}.ss-bigw{min-height:300px}.ss-det{position:absolute;left:0;right:0;bottom:0;z-index:2;max-height:56%;box-shadow:0 -8px 20px rgba(0,0,0,.55)}.ss-det:has(>.ss-hint:only-child){background:rgba(6,9,16,.6)}}
 .ss-bigw{flex:1;min-height:220px;position:relative}
 .ss .ss-big.skc{position:absolute;inset:0;overflow:auto;background:none!important;border:0;margin:0;touch-action:pan-x pan-y;overscroll-behavior:contain}
 .ss .ss-big.drag{cursor:grabbing}
@@ -6966,7 +6967,7 @@ html.pcmap .pcsurv .wxcold{margin:0}
 .hh-badge{position:absolute;top:6px;right:6px;min-width:22px;height:22px;border-radius:11px;background:var(--gold);color:#1a1408;font-style:normal;font-size:13px;font-weight:700;display:grid;place-items:center;padding:0 6px;box-shadow:0 0 10px rgba(226,187,100,.6)}
 @media (min-width:900px){.hh-top{grid-template-columns:300px minmax(0,1fr);min-height:320px}.hh-scene{min-height:320px}.hh-fig img,.hh-fig canvas{max-height:290px}.hh-big{grid-template-columns:repeat(4,1fr)}.hh-small{grid-template-columns:repeat(4,1fr)}.panel .hh-name{font-size:24px}}
 @media (prefers-reduced-motion:reduce){.hh-em{display:none}}
-.hh-extra{padding:0 10px 10px}.hh-extra .hh-next{padding:0 2px 6px}
+.hh-extra{padding:0 10px 10px}.hh-extra small,.hh-extra .sub{font-size:13px}.hh-extra .hh-next{padding:0 2px 6px}
 </style>
 <script src="gameicons.js"></script>
 <script src="vrand.js"></script>
