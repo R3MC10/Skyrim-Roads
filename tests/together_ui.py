@@ -174,6 +174,38 @@ async def main():
                 await pg.evaluate("() => { document.querySelectorAll('#modal,.modal').forEach(m => m.remove()); TOGETHER.api.render(); document.querySelector('#tg-root [data-tg=spclaim]')?.click(); }"); await pg.wait_for_timeout(600)
             gsum1 = sum([await pg.evaluate("window.__dbg.save().gold") for pg in P])
             check("prizes come only from the fees", gsum1 - gsum0 == 50 * N, f"{gsum0} -> {gsum1}")
+        # stage 3: a dice table at the inn for everyone (taps, and keys on the host's phone)
+        for pg in P: await pg.evaluate("() => { const S = window.__dbg.save(); S.gold = 300; document.querySelectorAll('#modal,.modal,#dft,#dfbar').forEach(m => m.remove()); TOGETHER._tab('tavern'); TOGETHER.api.openSocial('together'); }")
+        await P[0].wait_for_timeout(500)
+        await P[0].evaluate("() => { document.querySelector('#tg-root [data-tg=tvpick][data-id=dice]')?.click(); }"); await P[0].wait_for_timeout(300)
+        await P[0].evaluate("() => { const f = document.querySelector('[data-tvsel=stake]'); if (f) { f.value = '25'; f.dispatchEvent(new Event('change', { bubbles: true })); } document.querySelector('#tg-root [data-tg=tvlay]').click(); }")
+        for pg in P[1:]:
+            await wait_for(pg, "() => { TOGETHER.api.render(); return !!document.querySelector('#tg-root [data-tg=tvsit]'); }")
+            await pg.evaluate("() => document.querySelector('#tg-root [data-tg=tvsit]')?.click()"); await pg.wait_for_timeout(300)
+        seated = await wait_for(P[0], f"() => {{ TOGETHER.api.render(); const d = TOGETHER.all('table')[0]; return d && TAVGAMES.seatIds(d).length === {N}; }}")
+        check(f"all {N} sit at the dice table", seated)
+        await P[0].evaluate("() => document.querySelector('#tg-root [data-tg=tvstart]')?.click()")
+        for i, pg in enumerate(P):
+            await wait_for(pg, "() => { TOGETHER.api.render(); return !!document.querySelector('#tg-root [data-tg=tvroll]'); }")
+            if i == 0:
+                await pg.keyboard.press("r"); await pg.wait_for_timeout(400); await pg.keyboard.press("1"); await pg.wait_for_timeout(300); await pg.keyboard.press("r"); await pg.wait_for_timeout(300); await pg.keyboard.press("k")
+            else:
+                await pg.evaluate("() => document.querySelector('#tg-root [data-tg=tvroll]').click()"); await pg.wait_for_timeout(400)
+                await pg.evaluate("() => document.querySelector('#tg-root [data-tg=tvhold][data-i=\"2\"]')?.click()"); await pg.wait_for_timeout(300)
+                await pg.evaluate("() => document.querySelector('#tg-root [data-tg=tvkeep]')?.click()")
+            await pg.wait_for_timeout(300)
+        keys = await P[0].evaluate("() => { const d = TOGETHER.all('table')[0], m = d.moves[window.__dbg.save().id]; return m && m.done && m.n === 2 && m.held[0] === 1; }")
+        check("PC keys play the dice (R throw, 1 keep, K keep the hand)", keys)
+        wins = []
+        for pg in P:
+            await wait_for(pg, "() => { TOGETHER.api.render(); return !!document.querySelector('#tg-root .sp-champ'); }")
+            wins.append(await pg.evaluate("() => document.querySelector('#tg-root .sp-champ')?.textContent || ''"))
+        check("every phone shows the same winner", wins[0] and all(w == wins[0] for w in wins), wins[0])
+        await P[0].screenshot(path=os.path.join(OUT, f"dice_{N}.png"))
+        g0 = sum([await pg.evaluate("window.__dbg.save().gold") for pg in P])
+        for pg in P: await pg.evaluate("() => document.querySelector('#tg-root [data-tg=tvclaim]')?.click()"); await pg.wait_for_timeout(500)
+        g1 = sum([await pg.evaluate("window.__dbg.save().gold") for pg in P])
+        check("the pot is only the stakes", g1 - g0 == 25 * N, f"{g0} -> {g1}")
         # Polish
         await P[1].evaluate("() => { const pr = JSON.parse(localStorage.getItem('rotn_prefs') || '{}'); pr.lang = 'pl'; localStorage.setItem('rotn_prefs', JSON.stringify(pr)); }")
         check("no page errors", not errs, "; ".join(errs[:3]))

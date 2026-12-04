@@ -43,11 +43,12 @@ const TOGETHER = (() => {
     if (ok !== false) docs[id] = { ...doc, id };
     return ok !== false;
   }
-  /* read-modify-write: fn(doc) returns the new doc, a string (an error: nothing written) or null (no change) */
+  /* the stored copy has no id field (store.js drops it): fn gets it back.
+     read-modify-write: fn(doc) returns the new doc, a string (an error: nothing written) or null (no change) */
   async function change(id, fn) {
     if (!hasStore()) return T("Nobody answered. Try again.");
     let err = null;
-    const r = await Store.change(COL, id, (cur) => { const nx = fn(cur); if (typeof nx === "string") { err = nx; return cur; } return nx || cur; });
+    const r = await Store.change(COL, id, (cur) => { const nx = fn(cur ? { ...cur, id } : cur); if (typeof nx === "string") { err = nx; return cur; } return nx || cur; });
     if (err) return err;
     if (!r) return T("Nobody answered. Try again.");
     if (r.after) docs[id] = { ...r.after, id };
