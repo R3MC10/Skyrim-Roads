@@ -535,7 +535,7 @@ const MGCORE = (() => {
       if (typeof FIGHTHOLD !== "undefined" && o.hold !== false) try { FIGHTHOLD.hold(el); } catch (e) { /* ignore */ }
       const svg = el.querySelector("svg"), stage = el.querySelector(".mcg-stage"), offs = [], frames = [];
       const FX = fxLayer(stage, svg, vb, still);
-      const gate = { ready: false };
+      const gate = { ready: false }; el._mg.gate = gate;   // [mgacts] tests wait for gate.ready (the opening flourish) before keys + clicks
       let fin = false, raf = 0, last = now(), t0 = now(), dropGhost = () => {};
       const loop = () => {
         if (fin) return;

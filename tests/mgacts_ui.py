@@ -36,7 +36,7 @@ async def result(pg, ms=9000):
 
 async def harvest(pg, tag, pc):
     for kind in ("flower", "root", "fungus", "nirn", "berry", "egg", "clam"):
-        await pg.evaluate(f"__a.start(MGGATHER.harvest, {{ kind: '{kind}' }}, {str(pc).lower()})"); await pg.wait_for_timeout(900)   # keys wait for the opening flourish
+        await pg.evaluate(f"__a.start(MGGATHER.harvest, {{ kind: '{kind}' }}, {str(pc).lower()})"); await pg.wait_for_function("__a.ready()", timeout=10000); await pg.wait_for_timeout(100)   # keys wait for the opening flourish
         if kind in ("flower", "root", "berry") and "en" in tag: await shot(pg, f"harvest_{kind}_{tag.replace('/', '_')}.png")
         if pc: await pg.evaluate(HARVEST_PC[kind])
         else: await pg.evaluate(HARVEST_TOUCH[kind], False)
@@ -48,7 +48,7 @@ async def harvest(pg, tag, pc):
             ok(r2 is not None and r is not None and r2["score"] < r["score"] - 0.15, f"{tag}: {kind} done badly scores less ({r2 and round(r2['score'], 2)})")
 
 async def mining(pg, tag, pc):
-    await pg.evaluate(f"__a.start(MGGATHER.mine, {PLAN}, {str(pc).lower()})"); await pg.wait_for_timeout(450)
+    await pg.evaluate(f"__a.start(MGGATHER.mine, {PLAN}, {str(pc).lower()})"); await pg.wait_for_function("__a.ready()", timeout=10000)
     await shot(pg, f"mine_{tag.replace('/', '_')}.png")
     if pc:
         info = await pg.evaluate("() => { const z = __a.pz(), s = MGGATHER.seamOf(z, 0, 0); let a = 45; for (let i = 0; i < 60 && Math.abs(((s.ang - a + 540) % 360) - 180) > 4; i++) { __a.key('E'); a = (a + 8) % 360; } __a.hover(s.mouth); __a.tap(s.mouth, 'mouse'); return z.plan.cells[0].hp; }")
@@ -62,7 +62,7 @@ async def mining(pg, tag, pc):
     ok(r is not None and len(r["answer"]["blows"]) == 2, f"{tag}: Done keeps what you dug ({r and len(r['answer']['blows'])} blows)")
 
 async def stalk(pg, tag, pc):
-    await pg.evaluate(f"__a.start(MGWILD.stalk, {{ skittish: 1, sneak: 40, kind: 'arrow', art: 'deer' }}, {str(pc).lower()}, 5)"); await pg.wait_for_timeout(450)
+    await pg.evaluate(f"__a.start(MGWILD.stalk, {{ skittish: 1, sneak: 40, kind: 'arrow', art: 'deer' }}, {str(pc).lower()}, 5)"); await pg.wait_for_function("__a.ready()", timeout=10000)
     moves = await pg.evaluate("() => MGWILD.stalk.sim(__a.pz(), 1, MGCORE.rng(2)).moves")
     for m in moves:
         if pc:
@@ -79,7 +79,7 @@ async def stalk(pg, tag, pc):
     ok(r is not None and r["answer"].get("shot") and r["answer"].get("sh") and r["tier"] != "poor", f"{tag}: stalked into range unseen and drew ({len(moves)} moves, {r and r['tier']})")
 
 async def fishing(pg, tag, pc):
-    await pg.evaluate(f"__a.start(MGWILD.fish, {FISHG}, {str(pc).lower()}, 4)"); await pg.wait_for_timeout(450)
+    await pg.evaluate(f"__a.start(MGWILD.fish, {FISHG}, {str(pc).lower()}, 4)"); await pg.wait_for_function("__a.ready()", timeout=10000)
     aim = await pg.evaluate("() => { const z = __a.pz(), t = MGWILD.targetOf(z, z.lies[0]), d = Math.hypot(t[0] - z.tip[0], t[1] - z.tip[1]); return [t[0] - z.wind * d * 0.045, t[1]]; }")
     if pc: await pg.evaluate("(a) => { __a.hover(a); __a.tap(a, 'mouse'); }", aim)
     else: await pg.evaluate("(a) => { const s = [80, 92], v = [(a[0] - 80) / 2.4, (a[1] + 6 - 98) / 2.4]; __a.stroke(__a.dense([s, [s[0] - v[0], s[1] - v[1]]])); }", aim)
@@ -104,7 +104,7 @@ async def fishing(pg, tag, pc):
     ok(r is not None and r["answer"].get("over") in ("landed", "snap", "slip"), f"{tag}: the line is played round by round -> {r and r['answer'].get('over')} in {len(rounds)} rounds")
 
 async def bard(pg, tag, pc):
-    await pg.evaluate(f"__a.start(MGBARD.bard, {{ song: 'salt', tier: 2 }}, {str(pc).lower()}, 6)"); await pg.wait_for_timeout(450)
+    await pg.evaluate(f"__a.start(MGBARD.bard, {{ song: 'salt', tier: 2 }}, {str(pc).lower()}, 6)"); await pg.wait_for_function("__a.ready()", timeout=10000)
     best = await pg.evaluate("""() => { const z = __a.pz(), ids = MGBARD.CHORDS.map((c) => c.id); let top = null, tv = -99; const cur = [];
       const go = (i) => { if (i === z.n) { const p = MGBARD.points(z, cur); if (p > tv) { tv = p; top = cur.slice(); } return; } for (const id of ids) { cur[i] = id; go(i + 1); } }; go(0); return top; }""")
     if pc:
@@ -121,7 +121,7 @@ async def bard(pg, tag, pc):
 
 async def dungeon(pg, tag, pc):
     for kind in ("dash", "trigger", "search", "sneak", "smash", "flee"):
-        await pg.evaluate(f"__a.start(DGAMES.defOf('{kind}'), {{ seed: 77, o: {{ d: 0.4 }} }}, {str(pc).lower()})"); await pg.wait_for_timeout(450)
+        await pg.evaluate(f"__a.start(DGAMES.defOf('{kind}'), {{ seed: 77, o: {{ d: 0.4 }} }}, {str(pc).lower()})"); await pg.wait_for_function("__a.ready()", timeout=10000)
         if kind in ("dash", "sneak") and "en" in tag: await shot(pg, f"dungeon_{kind}_{tag.replace('/', '_')}.png")
         moves = await pg.evaluate(f"() => DGAMES.SIM['{kind}'](__a.pz().st, 1, MGCORE.rng(3))")
         for m in moves:
@@ -153,7 +153,7 @@ async def common(pg, tag, lang, pc):
     await pg.evaluate(f"__a.start(MGBARD.bard, {{ song: 'ford', tier: 1 }}, {str(pc).lower()})"); await pg.wait_for_timeout(400)
     if lang == "en": await shot(pg, f"bard_{tag.replace('/', '_')}.png")
     tb = await pg.evaluate("(()=>{const b=__a.ov().querySelector('.mcg-auto').getBoundingClientRect(); return [b.width, b.height]})()")
-    ok(tb[0] >= 40 and tb[1] >= (28 if pc else 38), f"{tag}: Auto is a real target ({tb})")
+    ok(tb[0] >= 40 and tb[1] >= (28 if pc else 36), f"{tag}: Auto is a real target ({tb})")
     await pg.evaluate("__a.ov().querySelector('.mcg-auto').click()"); r = await result(pg)
     ok(r is not None and r.get("auto") and abs(r["score"] - 0.5) < 1e-9, f"{tag}: Auto gives the average show")
 

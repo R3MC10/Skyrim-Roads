@@ -14,6 +14,7 @@ HELP = """() => {
     dense: (pts, step = 1.5) => { const out = [pts[0]]; for (let i = 1; i < pts.length; i++) { const a = pts[i - 1], b = pts[i], n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / step)); for (let k = 1; k <= n; k++) out.push([a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n]); } return out; },
     polar: (cx, cy, r, a) => [cx + Math.cos(a * Math.PI / 180) * r, cy + Math.sin(a * Math.PI / 180) * r],
     btn: (txt) => { const b = [...document.querySelectorAll('.mcg:not(.hit) .mga-acts .mcg-btn')].find((x) => x.textContent.trim() === txt) || (() => { const all = [...document.querySelectorAll('.mcg:not(.hit) .mga-acts .mcg-btn')]; return txt === 'last' ? all[all.length - 1] : all[0]; })(); if (b) b.click(); return !!b; },
+    ready: () => { const o = document.querySelector('.mcg:not(.hit)'); return !!(o && o._mg && o._mg.gate && o._mg.gate.ready); },
     start: (def, g, pc, seed = 3) => { window.__r = null; MGCORE.play(def, document.body, g, { label: 'test', w: 1, pc, hold: false, leave: true, rnd: MGCORE.rng(seed) }).then((r) => { window.__r = r; }); },
   };
 }"""
