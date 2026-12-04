@@ -119,7 +119,7 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     "Searching rooms: two more digs in the rubble.": "Przeszukiwanie pomieszczeń: dwa kopnięcia w gruzie więcej.",
   });
   I18N_EXTRA.pat.push(
-    [/^Beats (\d+)\/(\d+)$/, (m) => `Takty ${m[1]}/${m[2]}`], [/^Hits (\d+)$/, (m) => `Trafienia ${m[1]}`],
+    [/^Beats (\d+)\/(\d+)$/, (m) => `Takty ${m[1]}/${m[2]}`],
     [/^Wrong probes left: (\d+)$/, (m) => `Zostało błędnych prób: ${m[1]}`], [/^Blows left (\d+)$/, (m) => `Zostało ciosów: ${m[1]}`],
     [/^Noticed (\d+)\/(\d+)$/, (m) => `Zauważony ${m[1]}/${m[2]}`], [/^Digs left (\d+)$/, (m) => `Zostało kopnięć: ${m[1]}`],
     [/^Found (\d+)\/(\d+)$/, (m) => `Znaleziono ${m[1]}/${m[2]}`], [/^Found (\d+) of (\d+)\.$/, (m) => `Znaleziono ${m[1]} z ${m[2]}.`],

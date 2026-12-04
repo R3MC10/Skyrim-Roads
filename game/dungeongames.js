@@ -408,7 +408,7 @@ const DGAMES = (() => {
       for (let i = 0; i < 24; i++) {
         const x = 14 + (i % 6) * 22, y = 6 + Math.floor(i / 6) * 20, dug = st.dug.includes(i), it = st.items.find((t) => t.i === i), inf = st.info[i];
         h += `<g class="dgv-rub${dug ? " dug" : ""}" data-i="${i}"><rect x="${x}" y="${y}" width="20" height="18" rx="2"/>`
-          + (dug ? (it ? `<text class="dgv-find" x="${x + 10}" y="${y + 12.5}">${it.kind === "flask" ? "⚱" : "◉"}</text>` : i === st.nest ? `<text class="dgv-nest" x="${x + 10}" y="${y + 12.5}">✶</text>` : `<text x="${x + 10}" y="${y + 12}">${inf ? inf.n : ""}</text>${inf && inf.rustle ? `<path class="dgv-rustle" d="M${x + 3} ${y + 15}q2 -3 4 0t4 0"/>` : ""}`) : `<path class="pile" d="M${x + 3} ${y + 15}q7 -10 14 0"/>`) + `</g>`;
+          + (dug ? (it ? (it.kind === "flask" ? `<path class="dgv-find" d="M${x + 8} ${y + 4}h4v3l3 6q0 3 -3 3h-4q-3 0 -3 -3l3 -6z"/>` : `<circle class="dgv-find" cx="${x + 10}" cy="${y + 9}" r="4"/><circle class="dgv-find in" cx="${x + 10}" cy="${y + 9}" r="2"/>`) : i === st.nest ? `<path class="dgv-nest" d="M${x + 10} ${y + 3}l1.6 4 4.4 .4 -3.4 2.8 1.2 4.3 -3.8 -2.4 -3.8 2.4 1.2 -4.3 -3.4 -2.8 4.4 -.4z"/>` : `<text x="${x + 10}" y="${y + 12}">${inf ? inf.n : ""}</text>${inf && inf.rustle ? `<path class="dgv-rustle" d="M${x + 3} ${y + 15}q2 -3 4 0t4 0"/>` : ""}`) : `<path class="pile" d="M${x + 3} ${y + 15}q7 -10 14 0"/>`) + `</g>`;
       }
       return h + `<text class="dgv-info" x="14" y="97">${esc(LX(`Digs left ${st.digs}`))} · ${esc(LX(`Found ${st.items.filter((i) => i.found).length}/3`))}</text>`;
     },
