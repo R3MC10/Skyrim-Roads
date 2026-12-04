@@ -244,8 +244,8 @@ const STARSKY = (() => {
       body = `<div class="ss-head tw-noswipe" data-ss-swipe="1"><button class="ss-nav" data-ssa="go" data-id="${esc(prev)}" aria-label="${esc(skName(prev))}">‹</button>
           <button class="ss-name" data-ssa="out" title="${L("Back to the sky (Esc)", "Wróć do nieba (Esc)")}"><small>${L("‹ The sky", "‹ Niebo")}</small><b>${esc(skName(k))}</b><span class="num">${S.skills[k].lvl}</span></button>
           <button class="ss-nav" data-ssa="go" data-id="${esc(next)}" aria-label="${esc(skName(next))}">›</button></div>
-        <div class="ss-signw"><div class="ss-bigw"><div class="skc ss-big${planning ? " planning" : ""}">${typeof SKYUI !== "undefined" ? SKYUI.svg(k, S, { sel: sel >= 0 ? sel : null, plan, goals: gl }) : ""}</div></div>
-        <div class="ss-det">${detHTML(S, k, st)}</div></div>`;
+        <div class="ss-signw"><div class="ss-bigw"><div class="skc ss-big${planning ? " planning" : ""}${pick ? " pkd" : ""}">${typeof SKYUI !== "undefined" ? SKYUI.svg(k, S, { sel: sel >= 0 ? sel : null, plan, goals: gl }) : ""}</div></div>
+        <div class="ss-det${pick && st[pick] ? " pk" : ""}">${detHTML(S, k, st)}</div></div>`;
     } else {
       const cards = list.map((x) => `<button class="ss-card ${x.skill === k ? "on" : ""}" data-ssa="card" data-id="${esc(x.skill)}" aria-pressed="${x.skill === k}" aria-label="${esc(skName(x.skill))} ${x.lvl}">${signSVG(S, x.skill, x.tree ? states(S, x.skill) : null)}<b>${esc(skName(x.skill))}</b><span class="num">${x.lvl}${x.lit ? ` · ★${x.lit}` : ""}</span></button>`).join("");
       body = `<div class="ss-car tw-noswipe" role="list">${cards}${extraCards}</div><div class="ss-info" aria-live="polite">${infoHTML(S, k)}</div>`;
@@ -271,7 +271,7 @@ const STARSKY = (() => {
       if (on) { car.scrollLeft = on.offsetLeft - (car.clientWidth - on.offsetWidth) / 2; carKey = on.dataset.id; }
       wireCar(car);
     }
-    const big = el.querySelector(".ss-big"); if (big) { wireBig(big); readable(big); if (keyFocus) { keyFocus = false; const g = big.querySelector("g.st.sel circle.core"); if (g) { const r = g.getBoundingClientRect(), b = big.getBoundingClientRect(); if (r.left < b.left + 30 || r.right > b.right - 30 || r.top < b.top + 30 || r.bottom > b.bottom - 30) { big.scrollLeft += r.left - (b.left + b.width / 2); big.scrollTop += r.top - (b.top + b.height / 2); } } } }
+    const big = el.querySelector(".ss-big"); if (big) { wireBig(big); readable(big); clearOfCard(el, big); if (keyFocus) { keyFocus = false; const g = big.querySelector("g.st.sel circle.core"); if (g) { const r = g.getBoundingClientRect(), b = big.getBoundingClientRect(); if (r.left < b.left + 30 || r.right > b.right - 30 || r.top < b.top + 30 || r.bottom > b.bottom - 30) { big.scrollLeft += r.left - (b.left + b.width / 2); big.scrollTop += r.top - (b.top + b.height / 2); } } } }
     if (fly) { const t = el.querySelector(fly === "in" ? ".ss-bigw" : ".ss-car"); if (t && !reduce()) { t.classList.add(fly === "in" ? "ss-flyin" : "ss-flyout"); setTimeout(() => t.classList.remove("ss-flyin", "ss-flyout"), 700); } fly = ""; }
     if (took) {
       const S = save(), t0 = took; took = null;
@@ -296,6 +296,13 @@ const STARSKY = (() => {
       SKYUI.setZoom(big, want, fx, fy);
     };
     if (sv.dataset.fit) go(); else setTimeout(go, 160);
+  }
+  /* a phone's perk card covers the lower sky: slide the sky so the picked star sits above it */
+  function clearOfCard(el, big) {
+    const det = el.querySelector(".ss-det.pk"), g = big.querySelector("g.st.sel circle.core"); if (!det || !g) return;
+    if (getComputedStyle(det).position !== "absolute") return;
+    const go = () => { const top = det.getBoundingClientRect().top, r = g.getBoundingClientRect(), b = big.getBoundingClientRect(); if (r.bottom > top - 24) big.scrollTop += r.bottom - (top - 24) + Math.min(40, (top - b.top) / 4); else if (r.top < b.top + 8) big.scrollTop -= b.top + 40 - r.top; };
+    go(); setTimeout(go, 200);   // again once the sky's zoom and scroll are settled (skyui.js fit)
   }
   function fitHeight(el) {
     try {

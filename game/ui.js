@@ -3609,8 +3609,8 @@
     const start = `<details class="panel m2-wipe"><summary class="sub">Start over</summary><p class="sub">Deletes this character for good.</p><button class="btn danger" data-act="wipe">Delete ${esc(S.name)}</button></details>`;
     return `${charNav("hero")}${lvl}${HH ? hhCard : card}${typeof CMOD !== "undefined" ? CMOD.heroHTML(S) : ""}${amN && !amN.best ? `<div class="panel" style="border-color:var(--ember)">${ammoNote()}</div>` : ""}${typeof LEGEND !== "undefined" ? fold("progress", "Progress", progressPanel(true)) : ""}${effects ? fold("effects", "Active effects", effects) : ""}${fol}`
       + fold("powers", ulOpen("shouts") ? "Powers & shouts" : "Powers", powersHtml, S.souls && ulOpen("shouts") ? `<span>Dragon souls</span> <b class="num">${S.souls}</b>` : "")
-      + (HH ? "" : fold("skills", "Skills", `${groups}<p class="sub" style="margin-top:14px">Skills rise as you use them, with Skyrim's own rates.</p>`))   // [herotab] the Skills tile / star sky has them
-      + (ulOpen("perks") && !HH ? fold("perks", `Perks${pts > 0 ? ` <span class="gold">· ${pts} to spend</span>` : ""}`, perks) : "")
+      + fold("skills", "Skills", `${groups}<p class="sub" style="margin-top:14px">Skills rise as you use them, with Skyrim's own rates.</p>`)
+      + (ulOpen("perks") ? fold("perks", `Perks${pts > 0 ? ` <span class="gold">· ${pts} to spend</span>` : ""}`, perks) : "")
       + `${typeof PERKRESET !== "undefined" ? PERKRESET.hint(S) : ""}${typeof AFFL !== "undefined" ? AFFL.panel(S) : ""}${typeof BARGAIN !== "undefined" ? BARGAIN.panel(S) : ""}${bloodPanel()}${typeof MENUS !== "undefined" ? "" : achPanel()}${start}`;
   }
 

@@ -68,7 +68,7 @@ const HEROHUB = (() => {
   /* the whole card: ctx.figure (the hero's picture html), ctx.extra (anything ui.js adds under it: next level line, fight row...) */
   function card(S, ctx = {}) {
     const race = ctx.race || {};
-    return `<div class="panel hh-card"><div class="hh-top">${scene(S, ctx.figure || "")}<div class="hh-side">
+    return `<div class="panel hh-card m2-hero"><div class="hh-top">${scene(S, ctx.figure || "")}<div class="hh-side">
       <h2 class="hh-name">${esc(S.name)}</h2>${(S.titles || []).length ? `<p class="sub hh-titles">${S.titles.map(esc).join(" · ")}</p>` : ""}
       <p class="sub hh-race"><bdi>${esc(race.name || "")}</bdi>${ctx.fp ? ` · ${L("Places", "Miejsca")} <b>${ctx.fp.got}</b>/${ctx.fp.all}` : ""}${S.horse ? ` · ${esc(S.horse.name)}` : ""}</p>
       ${stats(S, ctx)}</div></div>${tilesHTML(S)}${ctx.extra ? `<div class="hh-extra">${ctx.extra}</div>` : ""}</div>`;
