@@ -99,6 +99,28 @@ const PACING = (() => {
       sel: ['[data-act="fgroup"][data-id="pouches"]'],
       when: (s) => { if (lv(s) >= 6) return true; try { return G.carried(s) >= 0.85 * G.capacity(s); } catch { return false; } },
       used: (s) => owned(s, (id) => /^qol_(pouch|band)_/.test(id)) },
+    // [coop2] more to do with friends (together.js): each activity opens on its own as the hero grows
+    { id: "co_bounty", name: "Party bounties", line: "Hard bounties for a party of 2 or more: Social → Together → Bounties & raids. Split the roles and charge together.",
+      pl: { name: "Drużynowe zlecenia", line: "Trudne zlecenia dla drużyny od 2 osób: Społeczność → Razem → Zlecenia i rajdy. Podzielcie się rolami i ruszajcie razem." },
+      when: (s) => lv(s) >= 8, used: (s) => !!(s.wb && s.wb.got && Object.keys(s.wb.got).length) },
+    { id: "co_tavern", name: "Tavern games", line: "Lay out a table at an inn for your friends: dice, cards, arm-wrestling, a drinking contest or a feast. Social → Together.",
+      pl: { name: "Gry w gospodzie", line: "Rozłóż stół w gospodzie dla znajomych: kości, karty, siłowanie na rękę, zawody w piciu albo uczta. Społeczność → Razem." },
+      when: (s) => lv(s) >= 3, used: (s) => !!(s.stats && s.stats.tavgames) },
+    { id: "co_spar", name: "Friendly duels", line: "Spar with friends anywhere: Social → Together → Duels & tournaments. Nobody gets hurt, and you learn from every bout.",
+      pl: { name: "Przyjacielskie pojedynki", line: "Sparuj ze znajomymi gdziekolwiek: Społeczność → Razem → Pojedynki i turnieje. Nikt nie zostaje ranny, a z każdej walki się uczysz." },
+      when: (s) => lv(s) >= 4, used: (s) => !!(s.stats && s.stats.spars) },
+    { id: "co_tourney", name: "Tournaments", line: "Call a tournament in any town for 4 or 8 friends: a bracket, a pot from the entry fees and a title for the winner.",
+      pl: { name: "Turnieje", line: "Zwołaj turniej w dowolnym mieście dla 4 albo 8 znajomych: drabinka, pula z wpisowego i tytuł dla zwycięzcy." },
+      when: (s) => lv(s) >= 8, used: (s) => !!(s.stats && s.stats.tourneys) },
+    { id: "co_convoy", name: "Trade runs", line: "Haul goods with your party from town to town: Driver, Scout, Guard and Trader each have a job. Social → Together.",
+      pl: { name: "Wyprawy kupieckie", line: "Woźcie towary z drużyną od miasta do miasta: Woźnica, Zwiadowca, Strażnik i Kupiec mają swoje zadania. Społeczność → Razem." },
+      when: (s) => lv(s) >= 7, used: (s) => !!(s.stats && s.stats.convoys) },
+    { id: "co_rally", name: "Rally the town", line: "When a great event hits a town, everyone there can help: crew a ballista, carry the wounded, raise the stalls. One shared bar, rewards for all.",
+      pl: { name: "Pomoc dla miasta", line: "Gdy wielkie wydarzenie spada na miasto, każdy, kto tam jest, może pomóc: obsłużyć balistę, nosić rannych, stawiać kramy. Jeden wspólny pasek, nagrody dla wszystkich." },
+      when: (s) => lv(s) >= 11, used: (s) => !!(s.rally && Object.keys(s.rally).length) },
+    { id: "co_raids", name: "Raids", line: "Raids: three fights in a row and a unique boss, for your party. Build a War table in your company's longhouse to open them.",
+      pl: { name: "Rajdy", line: "Rajdy: trzy walki z rzędu i wyjątkowy boss dla twojej drużyny. Zbuduj Stół wojenny w długim domu kompanii, żeby je otworzyć." },
+      when: (s) => lv(s) >= 14, used: (s) => !!(s.stats && s.stats.raids) },
   ];
   if (FL) for (const g of GATES) FL.add(g);
 

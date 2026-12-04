@@ -103,11 +103,11 @@ const LEVELUP = (() => {
     try { api.publishCard && api.publishCard(); } catch { /* sync on the next tick */ }
     pump();
   }
-  const blocked = () => !!document.querySelector("#tbf, #lockpick, #pickgame");   // a turn-based fight or a mini-game: wait
+  const blocked = () => !!document.querySelector("#tbf, #lockpick, #pickgame") || (typeof SCENES !== "undefined" && !!SCENES.playing);   // a turn-based fight, a mini-game or a story scene: wait
   function pump() {
     if (busy || !queue.length) return;
     if (blocked()) { clearTimeout(timer); timer = setTimeout(pump, 800); return; }
-    { const nx = queue[0], life = nx.kind === "level" ? 3400 : queue.length > 4 ? 1300 : 2300;   // [notify] one banner at a time across the game
+    { const nx = queue[0], life = nx.kind === "level" ? (typeof FEELFX !== "undefined" ? 4600 : 3400) : queue.length > 4 ? 1300 : 2300;   // [notify] one banner at a time across the game
       if (typeof NOTIFY !== "undefined" && !NOTIFY.lease(nx.kind, nx.kind === "level" ? `Level ${nx.level}` : `${nx.skill} ${nx.lvl}`, life + 400, nx.skill, nx.sfrom, nx.lvl)) { clearTimeout(timer); timer = setTimeout(pump, 250); return; } }
     const it = queue.shift(), S = api.S();
     if (!S || (it.kind === "level" && S.level < it.level)) { pump(); return; }   // undone (sold back an item…): nothing to celebrate
@@ -121,11 +121,13 @@ const LEVELUP = (() => {
       node.innerHTML = `<p class="lvn-t">${skIc}<span>${it.sfrom < it.lvl - 1 ? `${esc(it.skill)} ${it.sfrom} → ${it.lvl}` : `${esc(it.skill)} increased to ${it.lvl}`}</span></p><i class="lvn-sb"><i style="width:0%" data-to="${it.skPct}"></i></i>${lvBar(it.from.level, it.from.pct, it.up ? 100 : it.to.pct)}`;
       life = queue.length > 3 ? 1300 : 2300;
     } else {
-      node.className = "lvn lvn-level";
+      const FF = typeof FEELFX !== "undefined";   // [feelfx] the centre flourish: rays and diamonds, a choir swell, then the choice
+      node.className = "lvn lvn-level" + (FF ? " lvn-flourish" : "");
       const nx = typeof REWARDS !== "undefined" ? REWARDS.nextText(S) : "";   // [rewards] what the next level brings
-      node.innerHTML = `<p class="lvn-big">Level up</p><p class="lvn-n num">${it.level}</p>${lvBar(it.level - 1, 100, 100)}${nx ? `<p class="lvn-next">${esc(nx)}</p>` : ""}`;
-      life = 3400;
-      try { SOUND.fx("levelup"); } catch { /* sound never breaks the game */ }
+      node.innerHTML = `${FF ? FEELFX.flourishHTML(it.level, pending(S) > 0) : ""}<p class="lvn-big">Level up</p><p class="lvn-n num">${it.level}</p>${lvBar(it.level - 1, 100, 100)}${nx ? `<p class="lvn-next">${esc(nx)}</p>` : ""}`;
+      life = FF ? 4600 : 3400;
+      if (FF) el.classList.add("lvn-mid");
+      try { SOUND.fx(FF ? "levelup-swell" : "levelup"); } catch { /* sound never breaks the game */ }
       try { if (typeof POLISH !== "undefined" && POLISH.burst) POLISH.burst(); } catch { /* decoration */ }
     }
     el.appendChild(node);
@@ -138,7 +140,7 @@ const LEVELUP = (() => {
         if (reduce) fill(); else requestAnimationFrame(() => requestAnimationFrame(fill));
       }, reduce ? 300 : 1500);
     }
-    setTimeout(() => { node.classList.add("out"); setTimeout(() => { node.remove(); busy = false; pump(); }, reduce ? 0 : 380); }, life);
+    setTimeout(() => { node.classList.add("out"); setTimeout(() => { node.remove(); el.classList.remove("lvn-mid"); busy = false; pump(); }, reduce ? 0 : 380); }, life);
   }
 
   // ---- the pillars

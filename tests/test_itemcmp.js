@@ -65,7 +65,8 @@ ok(d2.rows.find((r) => r[0] === "Weight")[1] === +(D.ITEMS.iron_sword.weight + D
 const helm = G.give(s, "iron_helmet"); ok(/Nothing worn there yet/.test(ITEMCMP.html(s, rowOf(helm))), "an empty head slot");
 const ringIds = Object.keys(D.ITEMS).filter((k) => D.ITEMS[k].slot === "ring").slice(0, 3);
 const r1 = G.give(s, ringIds[0]); ok(/Nothing worn there yet/.test(ITEMCMP.html(s, rowOf(r1))), "a free finger counts as nothing worn");
-G.equip(s, r1); const r2 = G.give(s, ringIds[1]); G.equip(s, r2); const r3 = G.give(s, ringIds[2]);
+G.equip(s, r1); ok(/wearing this/.test(ITEMCMP.html(s, rowOf(r1))) && !/Nothing worn/.test(ITEMCMP.html(s, rowOf(r1))), "[qa_top] a worn ring with the other finger free says you wear it");
+const r2 = G.give(s, ringIds[1]); G.equip(s, r2); const r3 = G.give(s, ringIds[2]);
 ok(/Against what you wear/.test(ITEMCMP.html(s, rowOf(r3))), "a third ring compares against a worn ring");
 ok(ITEMCMP.data(s, rowOf(G.give(s, "potion_health"))) === null, "potions don't compare");
 // every wearable item: clean html

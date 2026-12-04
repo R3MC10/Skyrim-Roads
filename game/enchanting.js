@@ -239,6 +239,17 @@ const ENCH = (() => {
     if (kind === "calm") { if (!(f.tags.has("humanoid") || f.tags.has("beast"))) return { dmg: 0, label: "" }; f.calmTurns = Math.max(f.calmTurns || 0, 2); f._enchCd = f.turn + 4; return { dmg: 0, label: ", it stops fighting" }; }
     return { dmg: 0, label: "" };
   }
+  /* [bal3] what onHit adds to a hit on average, without rolling or changing anything (COMBATAI.swing: the Smart AI and
+     turn-based foe health sizing). It counted every rune's magnitude as flat damage: paralyze/fear/calm/soul runes
+     (and the north runes' armour piercing, healing, gold...) made a blade look up to twice as strong as it is. */
+  function hitExpect(f, en, em) {
+    const kind = (WEAPON[en.effect] || [])[3] || "dmg";
+    if (kind === "dmg") return em;
+    if (kind === "sp" || kind === "mp") return em / 3;
+    if (kind === "bleed") return em;   // ticks over 3 turns; once is a fair share when blows stack it
+    if (kind === "undead") return f.tags && (f.tags.has("undead") || f.tags.has("vampire")) ? em : 0;
+    return 0;
+  }
   const isElement = (eff) => ["fire", "frost", "shock"].includes(eff);
-  return { WEAPON, ARMOR, PFXMAP, CAP, FOUND, known, hasEnchanter, atEnchanter, disenchant, preview, enchant, canTake, canBase, worn, wornList, pfxWorn, isEnchanted, effectOf, strength, perkBoost, describe, lines, nameOf, onHit, isElement, classOf, JEWEL_SLOTS: J };
+  return { WEAPON, ARMOR, PFXMAP, CAP, FOUND, known, hasEnchanter, atEnchanter, disenchant, preview, enchant, canTake, canBase, worn, wornList, pfxWorn, isEnchanted, effectOf, strength, perkBoost, describe, lines, nameOf, onHit, hitExpect, isElement, classOf, JEWEL_SLOTS: J };
 })();

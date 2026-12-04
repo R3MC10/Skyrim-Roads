@@ -2,9 +2,9 @@
    Owner: turns that change with speed and crowd control, done smart. Checks:
    - the roll: 1d4 + speed, once a fight; speed 5, light +1, heavy -1, perks +0..+2, kept within 1-10
    - haste +2 / slow -2 re-sort only what's still to come; nobody acts twice, nobody jumps the group acting now
-   - stunned / frozen skip the next slot (frozen thaws), staggered moves back 2 places (at most 2 a round),
+   - stunned / frozen skip their next N slots (stun.js), staggered moves back 2 places (at most 2 a round),
      knocked down spends a move getting up, knocked out loses its slots
-   - no stun-lock: after losing a slot the foe shrugs off stuns and freezes through the next round; a boss loses one slot
+   - no stun-lock: after a stun ends the foe is braced until it has had a turn; a boss is held 1 turn (one slot) at most
    - fast foes: two slots, the 2nd at initiative -4; speed never gives more moves
    - shared turns: heroes side by side form one group; no timer in a party fight (it waits), the leader can skip a player
      who's been quiet for 30 s, a dropped phone guards by itself
@@ -85,7 +85,7 @@ const foesIn = (ord) => ord.filter((o) => o.side === "foe");
   ok(new Set(s2.order.map((o) => o.uid)).size === s2.order.length && s2.order.length === before.length, "nothing doubled, nothing lost in a re-sort");
 }
 // ---------------------------------------------------------------- 3. crowd control
-{ // stunned: the next slot is lost; then no stun-lock
+{ // stunned: the next slot is lost; a boss holds 1 turn at most; then no stun-lock (braced until it has had a turn)
   const { f } = fight(25, BOSS); const ss = new TB.Session(f, { trySneak: false }); ss.begin();
   const slots = () => [...new Set(foesIn(ss.order).map((o) => o.u))];
   ok(slots().length === 2, "a boss has two slots (①②)");
@@ -94,29 +94,38 @@ const foesIn = (ord) => ord.filter((o) => o.side === "foe");
   ss.order = INIT.build(ss, 2); ss.idx = 0; ss.gr = null;   // a fresh round: both slots still to come (no shared turn left open by begin())
   const pending = () => foesIn(ss.order).filter((o) => !o.done && !o.skip);
   const pend0 = pending().length;
-  f.tbStunLeft = 1; ss.tidy();
+  f.stunImm = 0; c.STUN.foe(f, 3, { f, sure: true });   // a sure stun (Shield Charge): no shaking it off, but a boss holds 1 turn at most
+  ok(f.tbStunLeft === 1, "a boss is held 1 turn at most: " + f.tbStunLeft);
+  ss.tidy();
   const sk = foesIn(ss.order).filter((o) => o.skip === "stun");
   ok(sk.length > 0 && new Set(sk.map((o) => o.u)).size === 1, "stunned: exactly one slot is lost (a boss never loses the whole round)");
   ok(pending().length < pend0 && pending().length > 0, "the boss still has its other slot");
   // spend it
   const o = sk[0]; const t = INIT.spend(ss, o); for (const x of sk.slice(1)) INIT.spend(ss, x);
-  ok(/stunned and loses this turn/.test(t) && !(f.tbStunLeft > 0), "the stun is spent when the slot is lost: " + t);
-  // stunned again in the same and the next round: shrugged off
+  ok(/stunned — skips this turn/.test(t) && !(f.tbStunLeft > 0), "the stun is spent when the slot is lost: " + t);
+  // stunned again before it has had a turn: braced, shrugged off
   f.tbStunLeft = 1; const lines = INIT.refresh(ss);
-  ok(lines.some((l) => /shrugs it off/.test(l)) && foesIn(ss.order).filter((o) => o.skip).length === sk.length, "no stun-lock: a second stun this round is shrugged off");
-  ss.round++; f.tbStunLeft = 1; ss.idx = 0; ss.order = INIT.build(ss, 2); const l2 = INIT.refresh(ss);
-  ok(l2.some((l) => /shrugs it off/.test(l)), "and through the next round");
-  ss.round++; f.tbStunLeft = 1; ss.order = INIT.build(ss, 2); INIT.refresh(ss);
+  ok(lines.some((l) => /shrugs it off/.test(l)) && foesIn(ss.order).filter((o) => o.skip).length === sk.length, "no stun-lock: a second stun before it acts again is shrugged off");
+  ok(c.STUN.foe(f, 1, { f }).why === "braced", "a shield bash on a braced foe: no stun");
+  // it plays a real turn: the brace wears off, a stun works again
+  const real = pending()[0]; let k = 0; while (f.stunImm > 0 && k < 9) { INIT.acted(ss, real); k++; } real.done = true;
+  ok(!(f.stunImm > 0) && k === c.STUN.CFG.imm + c.STUN.CFG.immBoss, "a boss stays braced for " + k + " of its turns, then it's no longer braced");
+  ss.round++; ss.idx = 0; ss.order = INIT.build(ss, 2); f.tbStunLeft = 1; f.stunSure = true; INIT.refresh(ss);
   ok(foesIn(ss.order).some((o) => o.skip === "stun"), "after that a stun works again");
 }
-{ // frozen: skips its next slot, then thaws
+{ // a plain foe: a 3-turn paralysis costs 3 turns in a row, then it thaws and is braced
   const { f } = fight(); f.e.noGroup = true; const ss = new TB.Session(f, { trySneak: false }); ss.begin();
-  ss.order = INIT.build(ss, 2); ss.idx = 0; ss.gr = null;   // a fresh round: its slots still to come (the dice may have let it act first)
-  f.eParalyzed = 3; ss.tidy();
-  const sk = foesIn(ss.order).filter((o) => o.skip === "freeze" && !o.done);
-  ok(sk.length > 0, "frozen: the next slot is lost");
-  let t = ""; for (const o of sk) t = INIT.spend(ss, o) || t;
-  ok(/frozen solid.*thaws/.test(t) && !(f.eParalyzed > 0), "then it thaws: " + t);
+  let lost = 0, line = "";
+  f.eParalyzed = 3;
+  for (let r = 0; r < 5; r++) {
+    ss.round++; ss.order = INIT.build(ss, 1); ss.idx = 0; ss.gr = null; ss.tidy();
+    for (const o of foesIn(ss.order)) { if (o.skip === "freeze") { lost++; line = INIT.spend(ss, o) || line; } else if (!o.done) { INIT.acted(ss, o); o.done = true; } }
+  }
+  ok(lost === 3, "frozen 3 turns: exactly 3 turns lost (" + lost + ")");
+  ok(/frozen solid — skips this turn/.test(line) && !(f.eParalyzed > 0), "then it thaws: " + line);
+  // capped: a long paralysis holds 3 turns at most
+  f.stunImm = 0; f.eParalyzed = 8; ss.round++; ss.order = INIT.build(ss, 1); ss.idx = 0; ss.tidy();
+  ok(f.eParalyzed === c.STUN.CFG.max, "a long paralysis holds " + c.STUN.CFG.max + " turns at most (" + f.eParalyzed + ")");
 }
 { // staggered: back 2 places, at most 2 a round
   const { f } = fight(); f.allies.push(follower("Lydia"), follower("Faendal"), follower("Jenassa"), follower("Marcurio"));
@@ -216,8 +225,8 @@ const foesIn = (ord) => ord.filter((o) => o.side === "foe");
   ok(/data-tbx="roster"/.test(INITUI.more(ss, false)), "+N opens the whole order");
   const sh = INITUI.sheet(ss);
   ok(/data-tbx="rosterx"/.test(sh) && (sh.match(/class="inirow/g) || []).length >= ss.order.length - 1, "the sheet lists everyone");
-  ss.order = INIT.build(ss, 2); ss.idx = 0; ss.gr = null; INIT.state(ss).imm = 0;   // a fresh round: its slots still to come (the dice may have played them already)
-  f.tbStunLeft = 1; ss.tidy();
+  ss.order = INIT.build(ss, 2); ss.idx = 0; ss.gr = null; f.stunImm = 0;   // a fresh round: its slots still to come (the dice may have played them already)
+  f.tbStunLeft = 1; f.stunSure = true; ss.tidy();
   ok(/ini2[^"]* skip/.test(INITUI.strip(ss, {})) && /inicross/.test(INITUI.strip(ss, {})), "a lost turn gets a cross");
   // 16 fighters fit (8 players + followers + the foe's slots)
   const { f: f2 } = fight(); for (let i = 0; i < 7; i++) f2.allies.push(player("q" + i, "P" + i)); for (let i = 0; i < 6; i++) f2.allies.push(follower("F" + i));
@@ -226,7 +235,7 @@ const foesIn = (ord) => ord.filter((o) => o.side === "foe");
 }
 // ---------------------------------------------------------------- 7. Polish
 { const strs = ["Beta is skipped and keeps their guard up.", "Beta lost the connection and keeps their guard up.", "Whole turn order", "Shared turn", "Next round, if nothing changes", "Turn order", "Skip Beta", "Beta, Ceta are choosing…",
-    "Bandit is stunned and loses this turn", "Bandit is frozen solid and loses this turn, then thaws", "You get back on your feet (1 AP)", "Staggered: moved back 2 places", "A smarter turn order"];
+    "Bandit is stunned — skips this turn", "Bandit is frozen solid — skips this turn", "You're stunned — you skip this turn", "You get back on your feet (1 AP)", "Staggered: moved back 2 places", "A smarter turn order"];
   const pl = (t) => { c.__lang = "pl"; try { return c.I18N && c.I18N.tr ? c.I18N.tr(t) : null; } finally { c.__lang = "en"; } };
   const miss = strs.filter((t) => !pl(t) || pl(t) === t);
   ok(miss.length === 0, "Polish for the new words: missing " + miss.join(" | "));

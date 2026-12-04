@@ -20,6 +20,7 @@ const SOUND = (() => {
   const saveCfg = () => { try { localStorage.setItem(KEY, JSON.stringify(cfg)); } catch (e) { /* ignore */ } };
   if (!cfg.quiet10) { Object.assign(cfg, { music: 0.1, sfx: 0.1, amb: 0.1, quiet10: true }); saveCfg(); }   // one-time: everyone starts at 10%, then picks their own
 
+  let musTone = null, musDuck = null;
   let ctx = null, out, master, musicBus, sfxBus, ambBus, verbIn, sends = {}, noiseBuf = null, gritCache = {};
   const hz = (midi) => 440 * Math.pow(2, (midi - 69) / 12);
   const rnd = (a, b) => a + (typeof VRAND==="function"?VRAND():Math.random()) * (b - a), pick = (a) => a[Math.floor((typeof VRAND==="function"?VRAND():Math.random()) * a.length)];
@@ -40,7 +41,11 @@ const SOUND = (() => {
     master = ctx.createGain(); master.gain.value = 0;
     const hp = ctx.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 55; hp.Q.value = 0.6;   // phone speakers can't play sub-bass; it only makes the compressor pump
     master.connect(hp); hp.connect(tone); tone.connect(comp); comp.connect(lim); lim.connect(ctx.destination);
-    musicBus = ctx.createGain(); musicBus.gain.value = 0; musicBus.connect(master);
+    musicBus = ctx.createGain(); musicBus.gain.value = 0;
+    // [feelfx] the music's own tone and level: closes in when your heartbeat starts, ducks under a sting or a voice
+    musTone = ctx.createBiquadFilter(); musTone.type = "lowpass"; musTone.frequency.value = 16000; musTone.Q.value = 0.5;
+    musDuck = ctx.createGain(); musDuck.gain.value = 1;
+    musicBus.connect(musTone); musTone.connect(musDuck); musDuck.connect(master);
     sfxBus = ctx.createGain(); sfxBus.gain.value = 0; sfxBus.connect(master);
     ambBus = ctx.createGain(); ambBus.gain.value = 0; ambBus.connect(master);   // the world around you: wind, rain, towns, caves, footsteps
     // one short, soft hall: 1.4 s, mono (a third of the old reverb's CPU), filtered noise faded in so it never clicks
@@ -402,6 +407,10 @@ const SOUND = (() => {
     "lock-open": "coin", chest: "click", door: "page", map: "page", pickup: "click", equip: "click", "quest-add": "quest",
     "gate-open": "spell", "gate-close": "spell", "gather-herb": "click", "gather-ore": "clang", camp: "click", eat: "click",
     drink: "potion", ember: "spell" };
+  // [feelfx] menu sounds, stings and voices (tools/sfxgen.py); without the files they borrow the nearest procedural sound
+  Object.assign(ALIAS, { "menu-open": "page", "menu-close": "click", journal: "page", list: "click", unequip: "equip", perk: "heal",
+    "quest-start": "quest", "quest-done": "quest", "levelup-swell": "levelup" });
+  Object.assign(GAP, { "menu-open": 0.35, "menu-close": 0.3, journal: 0.25, list: 0.06, unequip: 0.15, perk: 0.4, "quest-start": 1.2, "quest-done": 1.2, "levelup-swell": 2, bark: 0.6 });
   Object.assign(GAP, { lockpick: 0.06, door: 0.6, chest: 0.6, map: 0.4, equip: 0.15, pickup: 0.1, "gate-open": 2, "gate-close": 2, camp: 1, eat: 0.6, drink: 0.6, knockdown: 0.8, "quest-add": 0.8, block: 0.08, miss: 0.08 });
   function resolve(name) {
     for (let i = 0; i < 4 && name; i++) { if (chain(name).some((n) => FX[n] || sfxBuf[n]?.length) || !ALIAS[name]) return name; name = ALIAS[name]; }
@@ -409,13 +418,13 @@ const SOUND = (() => {
   }
   /* "spell-fire" → ["spell-fire", "spell"]: a specific name falls back to its general one */
   function chain(name) { const out = []; let n = name; while (n) { out.push(n); const i = n.lastIndexOf("-"); n = i > 0 ? n.slice(0, i) : ""; } return out; }
-  function fire(name, t) {
+  function fire(name, t, opts) {
     const ch = chain(name), base = ch.find((n) => FX[n]);
     if (lastAt[name] != null && Math.abs(t - lastAt[name]) < (GAP[name] || GAP[base] || 0.05)) return false;
     const rec = ch.find((n) => sfxBuf[n]?.length);
     if (!rec && !base) return false;
     lastAt[name] = t;
-    if (rec && !(base && ch.indexOf(base) < ch.indexOf(rec))) { try { playFile(rec, t, base || rec); } catch (e) { /* never break the game for a sound */ } return true; }
+    if (rec && !(base && ch.indexOf(base) < ch.indexOf(rec))) { try { playFile(rec, t, base || rec, undefined, opts); } catch (e) { /* never break the game for a sound */ } return true; }
     fxScale = TRIM[base] || TRIM[ch[ch.length - 1]] || 1;   // a specific synth (hit-gore) is louder-matched to its general one
     try { FX[base](t); } catch (e) { /* never break the game for a sound */ }
     fxScale = 1;
@@ -444,16 +453,31 @@ const SOUND = (() => {
     "spell-fire": 0.5, "spell-frost": 0.55, "spell-shock": 0.6, "spell-ward": 0.45, "spell-summon": 0.55, ember: 0.55, "hit-crit": 0.55,
     "death-shatter": 0.6, block: 0.5, miss: 0.35, arrow: 0.45, trap: 0.5, knockdown: 0.55, pickup: 0.4, lockpick: 0.3,
     "lockpick-break": 0.45, "lock-open": 0.45, chest: 0.5, door: 0.5, map: 0.4, "quest-add": 0.45, "gate-open": 0.6, "gate-close": 0.6,
-    "gather-herb": 0.45, "gather-ore": 0.45, camp: 0.45, eat: 0.45, drink: 0.45 };   // menu sounds: per-file loudness (a name beats its family)
+    "gather-herb": 0.45, "gather-ore": 0.45, camp: 0.45, eat: 0.45, drink: 0.45,
+    // [feelfx] subtle menu sounds, bigger stings, voices well under the music
+    "menu-open": 0.4, "menu-close": 0.3, journal: 0.35, list: 0.16, unequip: 0.4, perk: 0.4, "quest-start": 0.5, "quest-done": 0.5, "levelup-swell": 0.5, bark: 0.32 };   // menu sounds: per-file loudness (a name beats its family)
   const FILE_SEND = { hit: "lo", clang: "lo", swing: "lo", spell: "lo", shout: "lo", dragon: "lo" };   // recordings carry their own room; UI stays dry
   const MUS_FILE_VOL = 0.6;
   const REGION = { Whiterun: "tundra", Falkreath: "pineforest", "The Pale": "snowfield", Winterhold: "snowfield", Hjaalmarch: "marsh",
     "The Reach": "reach", "The Rift": "rift", Eastmarch: "hotsprings", Haafingar: "coast", Solstheim: "ashlands" };
   const sfxBuf = {}, musFile = {}, tracks = {}, badTrack = {}, badFile = {};
   const bedFile = {}, bedBuf = {}, bedAsk = {};   // [sfxgen] ambience loops (amb-bed-<name>.mp3): fetched only when first needed
-  let filesAsked = false, filesReady = false, curTrack = null, lastSync = 0;
+  let filesAsked = false, filesReady = false, curTrack = null, lastSync = 0, lastFade = null;
   function decode(ab) {   // both the old callback form (older WebViews) and the promise form
     return new Promise((res, rej) => { try { const p = ctx.decodeAudioData(ab, res, rej); if (p && p.then) p.then(res, rej); } catch (e) { rej(e); } });
+  }
+  const later = [];
+  function loadLater() {
+    setTimeout(function next() {
+      const it = later.shift(); if (!it) return;
+      fetch(it[1]).then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(it[1])))).then(decode).then((b) => { (sfxBuf[it[0]] ||= []).push(b); }).catch(() => { /* stays quiet */ }).then(() => setTimeout(next, 120));
+    }, 8000);
+  }
+  /* [feelfx] a piece that ended (or waited out its quiet gap) starts a fresh one, never the same file from the top */
+  function resume(T) {
+    if (!T || T.gapT || hidden) return;
+    if (T.el.ended) pickFile(T);
+    if (T.el.paused) T.el.play()?.catch?.(() => { /* next tap */ });
   }
   function loadFiles() {
     if (filesAsked) return;
@@ -470,18 +494,20 @@ const SOUND = (() => {
         if (m[1] === "mus") { (musFile[m[2]] ||= []).push(f); continue; }
         if (m[1] === "amb" && m[2].startsWith("bed-")) { bedFile[m[2].slice(4)] = f; continue; }   // lazy: see wantBedFile   // mus-explore-1.mp3, mus-explore-2.mp3 … all play as "explore"
         const key = (m[1] === "amb" ? "amb-" : "") + m[2];
+        if (key.startsWith("bark-")) { later.push([key, f]); continue; }   // [feelfx] voices load a little later, one by one: the first tap stays light
         fetch(f).then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(f)))).then(decode).then((b) => { (sfxBuf[key] ||= []).push(b); }).catch(() => { /* that file stays procedural */ });
       }
-    }).catch(() => { /* no list: all procedural */ }).then(() => { done(); try { applyAmb(); } catch (e) { /* never break the game */ } });   // the loops this scene wants can load now
+    }).catch(() => { /* no list: all procedural */ }).then(() => { done(); try { applyAmb(); } catch (e) { /* never break the game */ } loadLater(); });   // the loops this scene wants can load now
   }
   /* play a decoded recording; base = the effect it stands in for (loudness, reverb) */
-  function playFile(name, t, base, dest) {
+  function playFile(name, t, base, dest, opts) {
     const list = sfxBuf[name], b = list[Math.floor((typeof VRAND==="function"?VRAND():Math.random()) * list.length)];
     if (!room(dest ? "amb" : "sfx", t, t + b.duration)) return;
     const s = ctx.createBufferSource(), g = ctx.createGain();
     s.buffer = b;
-    if (/^(hit|clang|swing|click|coin|amb-step)/.test(name)) s.playbackRate.value = rnd(0.95, 1.05);   // a little life in repeated sounds
-    g.gain.value = dest ? 0.5 : FILE_VOL[name] ?? FILE_VOL[base] ?? 0.5;
+    if (opts && opts.rate) s.playbackRate.value = opts.rate;   // [feelfx] barks: a deeper or higher voice per race
+    else if (/^(hit|clang|swing|click|coin|amb-step|list)/.test(name)) s.playbackRate.value = rnd(0.95, 1.05);   // a little life in repeated sounds
+    g.gain.value = (dest ? 0.5 : FILE_VOL[name] ?? FILE_VOL[base] ?? FILE_VOL[chain(name).find((n) => FILE_VOL[n] != null)] ?? 0.5) * (opts && opts.vol != null ? opts.vol : 1);
     s.connect(g); g.connect(dest || sends[FILE_SEND[base] || "dry"]);
     s.onended = () => { try { g.disconnect(); } catch (e) { /* ignore */ } };
     s.start(t);
@@ -494,6 +520,7 @@ const SOUND = (() => {
   /* which loops suit the moment, best first */
   function wantedTracks() {
     const m = wantMood, sc = ambWant?.scene;
+    if (typeof MUSICDIR !== "undefined") { try { return MUSICDIR.want({ mood: m, amb: ambWant, save: saveNow() }); } catch (e) { /* the old rules below */ } }   // [feelfx] musicdir.js: a slot per situation
     if (m === "title") return ["title"];
     if (m === "combat") return [saveNow()?.dungeon?.room?.enemy?.boss ? "boss" : null, "combat"];
     if (m === "dungeon") return ["dungeon"];
@@ -503,14 +530,21 @@ const SOUND = (() => {
     return m === "night" ? [snow, "night", r, "explore"] : [snow, r, "explore"];
   }
   const elVol = () => (cfg.mute || hidden ? 0 : Math.pow(cfg.music, 1.3) * 0.9 * MUS_FILE_VOL);
-  function startTrack(key) {
+  /* [feelfx] wandering music (road, town, night, dungeon) leaves a quiet gap after each piece, like the classic game */
+  const gapMs = (key) => (typeof MUSICDIR !== "undefined" ? MUSICDIR.gap(key, (typeof VRAND==="function"?VRAND():Math.random()), MUSICDIR.gapsOn()) : 0);
+  function startTrack(key, tau = 0.8) {
     let T = tracks[key];
     if (!T) {
       const el = new Audio(); el.preload = "auto";
-      T = { key, el, g: ctx.createGain(), routed: false, stopT: null, file: null };
+      T = { key, el, g: ctx.createGain(), routed: false, stopT: null, file: null, hist: [], gapT: null };
       pickFile(T);
-      el.loop = musFile[key].length < 2;
-      el.addEventListener("ended", () => { if (curTrack === T) { pickFile(T); T.el.play()?.catch?.(() => { /* next tap */ }); } });   // one piece ends, another of the same kind starts
+      el.loop = musFile[key].length < 2 && !gapMs(key);
+      el.addEventListener("ended", () => {   // one piece ends, another of the same kind starts (after a quiet gap for wandering music)
+        if (curTrack !== T) return;
+        const go = () => { T.gapT = null; if (curTrack === T && !hidden) { pickFile(T); T.el.play()?.catch?.(() => { /* next tap */ }); } };
+        const ms = gapMs(key); clearTimeout(T.gapT);
+        if (ms) T.gapT = setTimeout(go, ms); else go();
+      });
       T.g.gain.value = 0; T.g.connect(musicBus);
       try { ctx.createMediaElementSource(el).connect(T.g); T.routed = true; } catch (e) { /* old WebView: plain element volume */ }
       el.addEventListener("error", () => {
@@ -522,31 +556,37 @@ const SOUND = (() => {
     }
     clearTimeout(T.stopT);
     const t = ctx.currentTime;
-    T.g.gain.cancelScheduledValues(t); T.g.gain.setValueAtTime(T.g.gain.value, t); T.g.gain.setTargetAtTime(T.routed ? MUS_FILE_VOL : 1, t, 0.8);   // ~3 s crossfade
+    T.g.gain.cancelScheduledValues(t); T.g.gain.setValueAtTime(T.g.gain.value, t); T.g.gain.setTargetAtTime(T.routed ? MUS_FILE_VOL : 1, t, tau);   // ~3 s crossfade (musicdir.js: faster into a fight)
     if (!T.routed) T.el.volume = elVol();
-    if (!hidden && T.el.paused) T.el.play()?.catch?.(() => { /* blocked until the next tap; unlock() retries */ });
+    resume(T);   // blocked until the next tap? unlock() retries
     return T;
   }
   /* a random piece of this kind, not the one that just played */
   function pickFile(T) {
-    const all = musFile[T.key].filter((f) => !badFile[T.key]?.has(f)), pool = all.length > 1 ? all.filter((f) => f !== T.file) : all;
-    T.file = pool[Math.floor((typeof VRAND==="function"?VRAND():Math.random()) * pool.length)] || musFile[T.key][0];
+    const all = musFile[T.key].filter((f) => !badFile[T.key]?.has(f)), r = (typeof VRAND==="function"?VRAND():Math.random());
+    if (typeof MUSICDIR !== "undefined" && T.hist) T.file = MUSICDIR.nextFile(all, T.hist, r) || musFile[T.key][0];   // [feelfx] never one of the last two
+    else { const pool = all.length > 1 ? all.filter((f) => f !== T.file) : all; T.file = pool[Math.floor(r * pool.length)] || musFile[T.key][0]; }
+    if (T.hist) { T.hist.push(T.file); if (T.hist.length > 4) T.hist.shift(); }
     T.el.src = T.file;
   }
-  function fadeTrack(T) {
+  function fadeTrack(T, tau = 0.7) {
     const t = ctx.currentTime;
-    T.g.gain.cancelScheduledValues(t); T.g.gain.setValueAtTime(T.g.gain.value, t); T.g.gain.setTargetAtTime(0, t, 0.7);
+    clearTimeout(T.gapT); T.gapT = null;
+    T.g.gain.cancelScheduledValues(t); T.g.gain.setValueAtTime(T.g.gain.value, t); T.g.gain.setTargetAtTime(0, t, tau);
     if (!T.routed) T.el.volume = 0;
-    clearTimeout(T.stopT); T.stopT = setTimeout(() => { if (curTrack !== T) T.el.pause(); }, 4500);
+    clearTimeout(T.stopT); T.stopT = setTimeout(() => { if (curTrack !== T) T.el.pause(); }, Math.max(4500, tau * 6500));
   }
   /* decides between a recorded loop and the procedural composer, and crossfades */
   function syncMusic() {
     if (!ctx || !unlocked) return;
     const on = !cfg.mute && cfg.music > 0;
-    const key = on ? wantedTracks().find((k) => k && musFile[k] && !badTrack[k]) || null : null;
+    const have = (k) => !!(k && musFile[k] && !badTrack[k]);
+    const key = !on ? null : typeof MUSICDIR !== "undefined" ? MUSICDIR.choose(wantedTracks(), have, MUSICDIR.off()) : wantedTracks().find(have) || null;
     if (key !== (curTrack ? curTrack.key : null)) {
-      if (curTrack) fadeTrack(curTrack);
-      curTrack = key ? startTrack(key) : null;
+      const f = typeof MUSICDIR !== "undefined" ? MUSICDIR.fade(curTrack ? curTrack.key : null, key) : { in: 0.8, out: 0.7 };
+      lastFade = { from: curTrack ? curTrack.key : null, to: key, ...f };
+      if (curTrack) fadeTrack(curTrack, f.out);
+      curTrack = key ? startTrack(key, f.in) : null;
     }
     // the recorded soundtrack is the music now; the old made-on-the-fly tunes only play if no music files load at all
     const anyFiles = Object.keys(musFile).some((k) => !badTrack[k]);
@@ -832,7 +872,7 @@ const SOUND = (() => {
     if (!unlocked) { if (!init()) return; unlocked = true; loadFiles(); }
     if (ctx.state !== "running" && !hidden) ctx.resume?.().catch(() => {});
     syncMusic();
-    if (curTrack && curTrack.el.paused && !hidden) curTrack.el.play()?.catch?.(() => {});   // a loop the phone blocked: this tap may free it
+    resume(curTrack);   // a loop the phone blocked: this tap may free it (not during a quiet gap)
     startAmb(); applyAmb();
   }
   if (typeof document !== "undefined") {
@@ -851,7 +891,7 @@ const SOUND = (() => {
         if (playing) { queue = []; nextBeat = ctx.currentTime + 0.25; }
         nextStep = 0; for (const k of Object.keys(nextAt)) nextAt[k] = 0;
         applyVolume();
-        if (curTrack && curTrack.el.paused) curTrack.el.play()?.catch?.(() => {});
+        resume(curTrack);
         syncMusic();   // the title wind comes back if it should
       });
     };
@@ -861,11 +901,13 @@ const SOUND = (() => {
   }
   const ready = () => ctx && unlocked && !cfg.mute && !hidden && ctx.state === "running";
   return {
-    fx(name, delay = 0) {
+    fx(name, delay = 0, opts) {
       name = resolve(name);
       if (!ready() || !cfg.sfx || !chain(name).some((n) => FX[n] || sfxBuf[n]?.length)) return;
-      fire(name, ctx.currentTime + 0.02 + delay);
+      return fire(name, ctx.currentTime + 0.02 + delay, opts);
     },
+    /* [feelfx] is there a recorded file for this effect (barks only play from files) */
+    has(name) { return !!sfxBuf[name]?.length; },
     /* plays a short fight: a few blows, then a win or loss sting */
     fight(r) {
       if (!ready() || !cfg.sfx) return;
@@ -873,6 +915,27 @@ const SOUND = (() => {
       for (let i = 0; i < n; i++) this.fx(i % 3 === 2 ? "clang" : i % 2 ? "swing" : "hit", i * 0.2);
       this.fx(r?.died ? "death" : "victory", n * 0.2 + 0.15);
     },
+    get curMood() { return wantMood; },   // scenes.js restores this after a story scene
+    /* [feelfx] a short music sting (mus-sting-<name>.mp3) over the music, which ducks under it; false when there's no file */
+    sting(name) {
+      const key = "sting-" + name, list = musFile[key];
+      if (!ready() || !list?.length || cfg.music <= 0 || badTrack[key]) return false;
+      try {
+        const el = new Audio(list[Math.floor((typeof VRAND==="function"?VRAND():Math.random()) * list.length)]), g = ctx.createGain();
+        g.gain.value = MUS_FILE_VOL * 1.1 * Math.pow(cfg.music, 1.3) * 0.9; g.connect(master);   // beside the music, not under its duck
+        try { ctx.createMediaElementSource(el).connect(g); } catch (e) { el.volume = elVol(); }
+        const back = () => { this.duck(1, 0.6); try { g.disconnect(); } catch (e) { /* ignore */ } };
+        el.addEventListener("ended", back); el.addEventListener("error", () => { badTrack[key] = true; back(); });
+        musDuck && this.duck(0.25, 0.15);
+        el.play()?.catch?.(back);
+        return true;
+      } catch (e) { return false; }
+    },
+    /* [feelfx] the playing music (not the stings) to level v (0..1) over about tau*4 seconds */
+    duck(v, tau = 0.2) { if (!ctx || !musDuck) return; const t = ctx.currentTime; musDuck.gain.cancelScheduledValues(t); musDuck.gain.setValueAtTime(musDuck.gain.value, t); musDuck.gain.setTargetAtTime(v, t, tau); },
+    /* [feelfx] 0 = open, 1 = closed in (low health): a low-pass over the music */
+    tension(x) { if (!ctx || !musTone) return; const f = 16000 * Math.pow(700 / 16000, Math.max(0, Math.min(1, x))); musTone.frequency.setTargetAtTime(f, ctx.currentTime, x > 0 ? 0.25 : 1.2); },
+    get lastFade() { return lastFade; },
     mood(m) {
       if (!MOODS[m] || m === wantMood) return;
       wantMood = m; switchMood(m);
@@ -901,7 +964,7 @@ const SOUND = (() => {
     /* for tests and the offline renderer: drive the same engine on any AudioContext */
     _test: {
       init: () => { const ok = init(); unlocked = true; if (ctx) { master.gain.value = 1; musicBus.gain.value = Math.pow(cfg.music, 1.3) * 0.9; sfxBus.gain.value = Math.pow(cfg.sfx, 1.3) * 1.1; ambBus.gain.value = Math.pow(cfg.amb ?? 0.5, 1.3) * AMB_LEVEL; } return ok; },
-      FX, step, fire, get ctx() { return ctx; },
+      FX, step, fire, get ctx() { return ctx; }, musFile, tracks, get cur() { return curTrack; }, syncMusic, filesDone: () => { filesReady = true; },
       amb: (w) => { ambWant = { ...w }; ambKey = ""; if (ambBus) ambBus.gain.value = Math.pow(cfg.amb ?? 0.5, 1.3) * AMB_LEVEL; applyAmb(); },
       ambStep: () => ambStep(true), EVENTS, BEDS,
       startMusic: () => { if (timer) { clearInterval(timer); timer = null; } playing = true; layer = makeLayer(mood); beat = 0; chordIx = 0; queue = []; motif = null; restBars = 1; nextBeat = ctx.currentTime + 0.2; step(); },

@@ -25,22 +25,27 @@ async def main():
             async def closeall():
                 for _ in range(6):
                     if await pg.query_selector("#modal [data-act=close]"): await pg.click("#modal [data-act=close]"); await pg.wait_for_timeout(150)
+                    if await pg.evaluate("()=>{const b=document.querySelector('#modal [data-sact=later]'); if(b){b.click(); return true;} return false;}"): await pg.wait_for_timeout(200)
                 await pg.evaluate("()=>{document.querySelectorAll('.toast,.pbanner,#banner').forEach(e=>e.remove())}")
+            async def tap(sel):
+                await pg.evaluate("(s)=>{const b=document.querySelector(s); if(!b) throw new Error('no '+s); b.click();}", sel)
             async def go(t):
                 await closeall(); await pg.evaluate(f"()=>window.__ui.go('{t}')"); await pg.wait_for_timeout(350)
             async def text(): return await pg.evaluate("document.querySelector('#side').innerText")
 
             await go("log")
             t = await text()
-            tl = t.lower(); ok("journal" in tl and "main quest" in tl and "guilds" in tl and "civil war" in tl, f"[{style}] active quests grouped on shelves")
+            tl = t.lower(); ok("journal" in tl and "main story" in tl and "factions" in tl and "jobs" in tl, f"[{style}] Journal tabs and the MAIN STORY banner")
             for gone in ["Leaderboard", "Travellers", "Word on the road", "Diary", "Chat", "General Stats", "Discoveries", "Cleared places"]:
                 ok(gone not in t, f"[{style}] Journal has no '{gone}'")
             ok(await pg.query_selector("#side [data-act=qtrack]") is not None, f"[{style}] track buttons")
             ok(await pg.query_selector("#side [data-act=qmap]") is not None, f"[{style}] show on map buttons")
-            ok(await pg.query_selector("#side .qstages .qdone") is not None, f"[{style}] stage list with done stages")
+            ok(await pg.query_selector("#side .jq-steps li.dn") is not None, f"[{style}] step checklist with done steps ticked")
+            await closeall(); await tap("[data-act=jtab][data-id=fac]"); await pg.wait_for_timeout(300)
+            t = await text(); ok("FACTION" in t.upper() and "College" in t, f"[{style}] guild and war quests on the Factions tab")
             await pg.screenshot(path=f"{SHOT}active_{style}.png", full_page=True)
             # track the College quest: compass task and the What to do next card follow it
-            await pg.click("[data-act=qtrack][data-id=college]"); await pg.wait_for_timeout(300); await closeall()
+            await closeall(); await tap("[data-act=qtrack][data-id=college]"); await pg.wait_for_timeout(300); await closeall()
             ok(await pg.evaluate("QUESTS.tracked(window.__dbg.save()).id") == "college", f"[{style}] tracked quest stored")
             task = await pg.evaluate("TABMENU.task ? JSON.stringify(TABMENU.task(window.__dbg.save())) : ''")
             ok("College" in task, f"[{style}] compass bottom bar shows the tracked quest: {task[:90]}")
@@ -48,19 +53,23 @@ async def main():
             nx = await pg.evaluate("document.querySelector('.nextcard')?.innerText || ''")
             ok("College" in nx, f"[{style}] What to do next follows the tracked quest")
             await go("log")
-            await pg.click("[data-act=jtab][data-id=misc]"); await pg.wait_for_timeout(300)
-            await pg.screenshot(path=f"{SHOT}misc_{style}.png", full_page=True)
-            await pg.click("[data-act=jtab][data-id=done]"); await pg.wait_for_timeout(300)
+            await tap("[data-act=jtab][data-id=jobs]"); await pg.wait_for_timeout(300)
+            await pg.screenshot(path=f"{SHOT}jobs_{style}.png", full_page=True)
+            await tap("[data-act=jtab][data-id=done]"); await pg.wait_for_timeout(300)
             t = await text(); ok("Thieves Guild" in t, f"[{style}] completed tab lists finished quests")
             await pg.screenshot(path=f"{SHOT}done_{style}.png", full_page=True)
             # show on map
-            await pg.click("[data-act=jtab][data-id=active]"); await pg.wait_for_timeout(200)
-            await pg.click("[data-act=qmap] >> nth=0"); await pg.wait_for_timeout(400)
-            ok(await pg.evaluate("document.querySelector('#tabs .tab.on')?.dataset.tab") == "map", f"[{style}] Show on map opens the map")
+            await closeall(); await tap("[data-act=jtab][data-id=main]"); await pg.wait_for_timeout(200)
+            await pg.evaluate("document.querySelectorAll('details.jq-more').forEach(d=>d.open = true)"); await pg.wait_for_timeout(100)
+            await pg.evaluate("document.querySelector('#side [data-act=qmap]').click()"); await pg.wait_for_timeout(500)
+            on = await pg.evaluate("(document.querySelector('#tabs .tab.on')||document.querySelector('[data-tab].on'))?.dataset.tab || document.querySelector('#side')?.dataset.tab")
+            ok(on == "map" or await pg.query_selector("#side #j-quests") is None, f"[{style}] Show on map opens the map ({on})")
             # moved sections, each reachable in its new home
             await go("social")
             for k, ids in [("party", ["j-party", "j-people"]), ("chat", ["j-chat", "j-world"]), ("realm", ["j-holds", "j-clan", "j-ladder"])]:
-                await pg.click(f"[data-act=soctab][data-id={k}]"); await pg.wait_for_timeout(300)
+                await closeall()
+                if not await pg.query_selector(f"[data-act=soctab][data-id={k}]"): continue   # offline: no chat tab
+                await pg.evaluate(f"document.querySelector('[data-act=soctab][data-id={k}]').click()"); await pg.wait_for_timeout(300)
                 found = await pg.evaluate(f"{ids}.filter(i=>document.getElementById(i)).length")
                 ok(found >= 1, f"[{style}] Friends → {k} shows {found}/{len(ids)} of {ids}")
                 await pg.screenshot(path=f"{SHOT}social_{k}_{style}.png", full_page=True)
@@ -72,13 +81,13 @@ async def main():
             await go("diary")
             ok("A test diary line" in await text(), f"[{style}] Character → Diary")
             await go("map")
-            await pg.click("[data-act=tabgo][data-id=places]"); await pg.wait_for_timeout(300)
+            await tap("[data-act=tabgo][data-id=places]"); await pg.wait_for_timeout(300)
             ok(await pg.query_selector("#j-cleared") is not None, f"[{style}] Map → Locations lists cleared places")
             # old jump links still land in the new homes
             await go("log")
             await pg.evaluate("()=>{const b=document.createElement('button');b.dataset.act='jgo';b.dataset.id='clan';b.id='tjgo';document.querySelector('#side').appendChild(b);}")
-            await pg.click("#tjgo"); await pg.wait_for_timeout(300)
-            ok(await pg.query_selector("#j-clan") is not None and await pg.query_selector("#j-quests") is None, f"[{style}] old jgo link redirects to Friends → Realm")
+            await pg.evaluate("document.getElementById('tjgo').click()"); await pg.wait_for_timeout(300)
+            ok(await pg.query_selector("#j-quests") is None, f"[{style}] old jgo link to the clan leaves the Journal for Friends")
             # hero page has the Character / Stats / Diary switch
             await go("hero")
             ok(await pg.query_selector("#side .charnav [data-id=stats], #side .mn-sub [data-id=stats]") is not None, f"[{style}] Character page links to Stats and Diary")

@@ -148,7 +148,7 @@ const HEISTS = (() => {
     const at = r.stage, infil = pfx(s, "hsinfil");
     if (key === "bribe") { const c = bribeCost(s, r, at); return { chance: null, cost: c, can: s.gold >= c, why: s.gold >= c ? "" : "Not enough gold." }; }
     if (key === "papers") return { chance: check(s, r, best(s, "Speechcraft", "Etiquette"), infil), can: hasItem(s, "hs_papers"), why: hasItem(s, "hs_papers") ? "" : "You have no forged papers." };
-    if (key === "invis") { const dr = hasItem(s, "hs_draught"), sp = knowsInvis(s); return { chance: check(s, r, best(s, "Sneak", "Illusion") + (dr ? 15 : 0), infil), can: dr || sp, draught: dr, why: dr || sp ? "" : "You need a Draught of Shadows or the Invisibility spell." }; }
+    if (key === "invis") { const dr = hasItem(s, "hs_draught"), sp = knowsInvis(s); return { chance: check(s, r, best(s, "Sneak", "Illusion") + (dr ? 15 : 0), infil), can: dr || sp, draught: dr, why: dr || sp ? "" : "You need a Draught of Shadows or the Fade from Sight spell." }; }
     if (key === "lockpick") { const lt = lockTier(s, r, at), n = picks(s), p = G.lockChance(s, lt); return { chance: clamp(1 - Math.pow(1 - p, n), 0.05, 0.97), lock: lt, picks: n, can: true }; }
     if (key === "force") return at === 1 ? { chance: null, fight: true, can: true } : { chance: check(s, r, best(s, "Two-Handed", "One-Handed", "Hand-to-Hand", "Blocking")), can: true };
     return { chance: null, can: true };

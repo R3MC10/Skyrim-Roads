@@ -125,7 +125,7 @@ const foesIn = (ord) => ord.filter((o) => o.side === "foe");
   ok(foesIn(ss.order).some((o) => o.fi === b.i && !o.skip), "the others still act");
   ok(/rfs stun/.test(FF.plates(ss)), "the stunned foe's plate shows it");
   const t = INIT.spend(ss, sk[0]);
-  ok(/is stunned and loses this turn/.test(t) && !(fd.foes[a.i].st.tbStunLeft > 0), "its slot comes up: lost, and the stun is spent on that foe: " + t);
+  ok(/is stunned — skips this turn/.test(t) && !(fd.foes[a.i].st.tbStunLeft > 0), "its slot comes up: lost, and the stun is spent on that foe: " + t);
 }
 
 // ---------------------------------------------------------------- 4. aiming and reach

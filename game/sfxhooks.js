@@ -37,7 +37,7 @@ const SFXHOOKS = (() => {
     return true;
   }
   const G0 = typeof G !== "undefined" ? G : null;
-  if (G0) { hook(G0, "equip", "equip"); hook(G0, "unequip", "equip", () => true); }
+  if (G0) { hook(G0, "equip", "equip"); hook(G0, "unequip", "unequip", () => true); }   // [feelfx] taking off has its own sound
   if (typeof COOK !== "undefined") { hook(COOK, "makeCamp", "camp"); hook(COOK, "eatFood", "eat"); }
   if (typeof TOWNS !== "undefined") { hook(TOWNS, "eat", "eat"); hook(TOWNS, "drink", "drink"); }
   if (typeof GATES !== "undefined") { hook(GATES, "enter", "gate-open", (s, r) => r == null && !!s?.dungeon); hook(GATES, "close", "gate-close", (s, r) => r === true); }
@@ -46,7 +46,7 @@ const SFXHOOKS = (() => {
 
   /* button taps */
   const ACT = { grab: "pickup", gpick: "gather-herb", gquick: "gather-herb", gforage: "gather-herb", gpickall: "gather-herb",
-    harvest: "gather-herb", mine: "gather-ore", qmap: "map", qmapx: "map", enter: "door", jtab: "page", read: "page", xread: "page" };
+    harvest: "gather-herb", mine: "gather-ore", qmap: "map", qmapx: "map", enter: "door", jtab: "journal", read: "page", xread: "page" };   // [feelfx] Journal pages: a heavier vellum turn
   if (DOM) {
     const tap = () => { tapAt = now(); };
     document.addEventListener("pointerdown", tap, { capture: true, passive: true });

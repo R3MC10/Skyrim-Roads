@@ -576,6 +576,44 @@ const WorldMap = (() => {
   function blit(g, c) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.imageSmoothingEnabled = false; g.drawImage(c, 0, 0); g.restore(); }
   /* the kept ground, shifted by whole pixels, onto a cleared canvas */
   function slide(g, c, x, y, w, h) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, w, h); g.imageSmoothingEnabled = false; g.drawImage(c, x, y); g.restore(); }
+  /* [mapcheck] one sharp layer of the ground (the tile pyramid, the inked detail): an error leaves the painting showing */
+  const layerFails = { tiles: 0, detail: 0 };
+  function layer(name, gx, k, ox, oy, f) {
+    gx.save();
+    try { f(); } catch (e) {
+      if (typeof DIAG !== "undefined") DIAG.fail("map " + name, e);
+      if (++layerFails[name] === 1) console.error(`[map] ${name} layer failed, the painting shows without it:`, e);
+      if (layerFails[name] >= 3) { if (name === "tiles" && typeof MAPTILES !== "undefined") MAPTILES.enable(false); if (name === "detail") DETAIL_OFF = true; }
+    }
+    gx.restore(); gx.setTransform(k, 0, 0, k, ox, oy);
+  }
+  /* [mapcheck] if a whole frame fails, the map is still a map: the painting (or the drawn one) fitted the usual way, never
+     a black frame. Logged once in Diagnostics ("map draw"); the next frame tries the full map again. */
+  let drawFails = 0;
+  function plain(canvas, v) {
+    const dpr = Math.min(3, window.devicePixelRatio || 1), cw = canvas.clientWidth, ch = canvas.clientHeight;
+    if (canvas.width !== Math.round(cw * dpr) || canvas.height !== Math.round(ch * dpr)) { canvas.width = Math.round(cw * dpr); canvas.height = Math.round(ch * dpr); }
+    const g = canvas.getContext("2d"); if (!g) return;
+    const k = Math.max(canvas.width / W, canvas.height / H) * (v.zoom || 1), c = v.center || [0.5, 0.5];
+    let ox = canvas.width / 2 - c[0] * W * k, oy = canvas.height / 2 - c[1] * H * k;
+    ox = W * k <= canvas.width ? (canvas.width - W * k) / 2 : Math.min(0, Math.max(canvas.width - W * k, ox));
+    oy = H * k <= canvas.height ? (canvas.height - H * k) / 2 : Math.min(0, Math.max(canvas.height - H * k, oy));
+    v.transform = { k: k / dpr, ox: ox / dpr, oy: oy / dpr };
+    g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = "#1d3440"; g.fillRect(0, 0, canvas.width, canvas.height);
+    g.setTransform(k, 0, 0, k, ox, oy); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = "high";
+    const img = (typeof PAINTEDMAP !== "undefined" && PAINTEDMAP.image(1)) || (base = base || drawBase());
+    g.drawImage(img, 0, 0, W, H);
+    const me = Array.isArray(v.player) ? v.player : null;   // where you are: a plain gold dot
+    if (me && me[0] != null) { g.fillStyle = "#e2bb64"; g.strokeStyle = "#000"; g.lineWidth = 2 / k * dpr; g.beginPath(); g.arc(me[0] * W, me[1] * H, 5 / k * dpr, 0, 7); g.fill(); g.stroke(); }
+  }
+  function safeDraw(canvas, v) {
+    try { const r = draw(canvas, v); drawFails = 0; return r; } catch (e) {
+      if (typeof DIAG !== "undefined") DIAG.fail("map draw", e);
+      if (!drawFails++) console.error("[map] drawing the map failed, a plain map is shown:", e);
+      try { plain(canvas, v); } catch (e2) { if (typeof DIAG !== "undefined") DIAG.fail("map plain", e2); }
+      if (typeof GLMAP !== "undefined") try { GLMAP.hide(); } catch (e3) { /* nothing over it */ }
+    }
+  }
   function draw(canvas, v) {
     // Solstheim has its own painted map (solart.js); its places sit SOL_OY map-heights below Skyrim's
     // [nc-regions] the new campaign's map layers (the Deepvault, the Far-North) paint the same way (nc_regionart.js)
@@ -631,8 +669,10 @@ const WorldMap = (() => {
       gx.imageSmoothingEnabled = true; gx.imageSmoothingQuality = "high";
       if (IK && pa < 1) { gx.save(); gx.setTransform(1, 0, 0, 1, 0, 0); IK.draw(gx, painted, k, ox2, oy2, cw2, ch2, dpr, 1); gx.restore(); }
       if (bimg && pa > 0) { gx.globalAlpha = pa; gx.drawImage(bimg, 0, 0, W, H); gx.globalAlpha = 1; }   // the painting is stretched over the world bounds: world (x, y) -> (x*W, y*H)
-      if (MT) { const over = MT.draw(gx, k, ox2, oy2, cw2, ch2); const ts = MT.stats(); stats.tiles = ts.tiles; stats.tileLevel = ts.level; stats.grain = ts.grain; stats.tileOver = +over.toFixed(2); }   // sharp tiles over the base painting (same world -> screen mapping)
-      if (DK && da > 0) { gx.save(); gx.setTransform(1, 0, 0, 1, 0, 0); DK.drawDetail(gx, painted, k, ox2, oy2, cw2, ch2, dpr, da); gx.restore(); gx.setTransform(k, 0, 0, k, ox2, oy2); }
+      // [mapcheck] the sharp layers can never blank the map: a layer that throws is skipped (the painting under it stays),
+      // logged in Diagnostics, and after 3 failures switched off for this session
+      if (MT) layer("tiles", gx, k, ox2, oy2, () => { const over = MT.draw(gx, k, ox2, oy2, cw2, ch2); const ts = MT.stats(); stats.tiles = ts.tiles; stats.tileLevel = ts.level; stats.grain = ts.grain; stats.tileOver = +over.toFixed(2); });   // sharp tiles over the base painting (same world -> screen mapping)
+      if (DK && da > 0) layer("detail", gx, k, ox2, oy2, () => { gx.save(); gx.setTransform(1, 0, 0, 1, 0, 0); DK.drawDetail(gx, painted, k, ox2, oy2, cw2, ch2, dpr, da); gx.restore(); });
       else if (!bimg) { gx.fillStyle = "#26404c"; gx.fillRect(0, 0, W, H); }
       if (painted) { if (roadsOn) paintRoads(gx, s / UI); paintChrome(gx, s / UI); }   // roads (Settings -> Graphics), compass, frame (the names come after the places)
       const sl = seasonLayer(season); if (sl) gx.drawImage(sl, 0, 0, W, H);   // winter snow, autumn colours, spring green
@@ -1188,5 +1228,5 @@ const WorldMap = (() => {
     for (const k of Object.keys(seasonCache)) delete seasonCache[k];
     try { if (typeof INKMAP !== "undefined") INKMAP.reset(); if (typeof MAPTILES !== "undefined") MAPTILES.reset(); } catch (e) { /* redrawn anyway */ }
   }
-  return { draw, lost, placeAt, kindIcon, ready, clusterMovers, exploredHolds, CLUSTER_ZOOM, LABEL_HALO, EXPLORED_CLEAR, W, H, base: () => (base = base || drawBase()), paintBase: drawBase, paintRoads, paintTop, stats: () => ({ ...stats }), detail: (on) => { DETAIL_OFF = !on; }, PAINT_MAX, ROAD_STYLE };
+  return { draw: safeDraw, lost, placeAt, kindIcon, ready, clusterMovers, exploredHolds, CLUSTER_ZOOM, LABEL_HALO, EXPLORED_CLEAR, W, H, base: () => (base = base || drawBase()), paintBase: drawBase, paintRoads, paintTop, stats: () => ({ ...stats }), detail: (on) => { DETAIL_OFF = !on; }, PAINT_MAX, ROAD_STYLE };
 })();

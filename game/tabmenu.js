@@ -86,6 +86,7 @@ const TABMENU = (() => {
     const sk = starSkill, s = S.skills[sk], need = F.skillXpNeeded(sk, s.lvl), tree = PERKS.TREES[sk] || [];
     const b = bar(S), pts = PERKS.pointsLeft(S);
     const lvl = S.pendingLevels > 0 && typeof LEVELUP !== "undefined" ? LEVELUP.promptHTML(S) : S.pendingLevels > 0 ? `<div class="tw-lvlup"><b>Level up!</b> Choose what grows by 10:<div class="tw-lvbtns"><button class="btn" data-act="lvl" data-a="health">Health</button><button class="btn" data-act="lvl" data-a="magicka">Magicka</button><button class="btn" data-act="lvl" data-a="stamina">Stamina</button></div></div>` : "";
+    if (typeof STARSKY !== "undefined") return STARSKY.html(S, lvl, beastT.map((k) => BEASTART.card(S, k, false)).join(""));   // [herotab] the skill sky of star signs (starsky.js)
     const cards = list.map((k) => { const v = S.skills[k], n = F.skillXpNeeded(k, v.lvl), taken = (PERKS.TREES[k] || []).filter(([id]) => PERKS.rank(S, id)).length;
       return `<button class="tw-card ${k === sk ? "on" : ""}" data-twa="skill" data-id="${esc(k)}" aria-pressed="${k === sk}">${mini(k, S)}<b>${esc(k)}</b><span class="num">${v.lvl}${taken ? ` · ★${taken}` : ""}</span><i class="tw-cbar"><i style="width:${Math.round(Math.min(1, v.xp / n) * 100)}%"></i></i></button>`; }).join("");
     let detail = "";
@@ -313,7 +314,9 @@ const TABMENU = (() => {
   function markChar(t) { document.querySelectorAll("#twbar .twbar-t").forEach((b) => { const on = b.dataset.twb === t; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); }); }
   function exitChar() { charMode = false; document.body.classList.remove("tw-char"); $("#twbar")?.remove(); }
   /* ui.js tells us after every panel draw, so we leave full-screen mode when something else changes the tab */
+  let lastTab = "";
   function afterPanel(tab) {
+    if (typeof STARSKY !== "undefined" && live) { if (tab !== "stars" && lastTab === "stars") STARSKY.reset(); lastTab = tab; if (tab === "stars") try { STARSKY.after(document.getElementById("side")); } catch (e) { /* never break the panel */ } }   // [herotab]
     if (!charMode) return;
     if (!charTabs().some(([id]) => id === tab)) exitChar(); else markChar(tab);
   }

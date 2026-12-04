@@ -225,7 +225,7 @@ async def run(b, w, h, fails):
     # the perk tree
     await pg.evaluate("()=>{const S=window.__dbg.save(); S.perkPts=(S.perkPts||0)+3;}")
     await pg.evaluate("(typeof TABMENU!=='undefined' && TABMENU.closeHub && TABMENU.closeHub()); __ui.go('stars')"); await pg.wait_for_timeout(700); await clr()
-    await pg.evaluate("document.querySelector('#side .tw-card[data-id=\"One-Handed\"]')?.click()"); await pg.wait_for_timeout(900); await clr()
+    await pg.evaluate("(TABMENU.starSkill=\"One-Handed\", STARSKY.view=\"sign\", __ui.refresh())"); await pg.wait_for_timeout(900); await clr()
     await check("perks"); await to_end("perks")
     await pg.evaluate("__ui.back && __ui.back()"); await pg.wait_for_timeout(300)
     await pg.evaluate("typeof TABMENU!=='undefined' && TABMENU.closeHub?.()"); await pg.evaluate("document.body.classList.remove('tw-char')"); await pg.wait_for_timeout(300)

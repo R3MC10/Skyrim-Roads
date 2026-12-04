@@ -41,7 +41,7 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     "Out of fights: shows the way to your quest": "Poza walką: pokazuje drogę do twojego zadania",
     "Out of fights: cures diseases and removes harmful effects": "Poza walką: leczy choroby i usuwa szkodliwe efekty",
     "Out of fights: remember this spot": "Poza walką: zapamiętuje to miejsce",
-    "Out of fights: return to your Mark from anywhere (every 6 in-game hours)": "Poza walką: wracasz do swojego Znaku z dowolnego miejsca (co 6 godzin w grze)",
+    "Out of fights: return to your Waystone from anywhere (every 6 in-game hours)": "Poza walką: wracasz do swojego Kamienia drogi z dowolnego miejsca (co 6 godzin w grze)",
     "Out of fights: a bright orb, much better odds against dungeon traps for 6 in-game hours": "Poza walką: jasna kula, dużo większa szansa na uniknięcie pułapek w lochach przez 6 godzin w grze",
     "Out of fights: breathe underwater; cold water won't chill you (+warmth for 3 in-game hours)": "Poza walką: oddychasz pod wodą; zimna woda cię nie wychłodzi (+ciepło przez 3 godziny w grze)",
     "Out of fights: sense the undead around you: +10% to stay hidden and better odds against traps for 3 in-game hours": "Poza walką: wyczuwasz nieumarłych wokół: +10% do pozostania w ukryciu i większa szansa na uniknięcie pułapek przez 3 godziny w grze",

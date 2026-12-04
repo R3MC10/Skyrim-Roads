@@ -9,14 +9,14 @@
    2. Live changes: the roll is kept all fight. When a speed changes (haste, slow, chill), the turns still to come are
       re-sorted. Nobody who already acted acts again, and nothing jumps ahead of the group acting now.
    3. Crowd control, on the statuses that already exist:
-        stunned (shield bash, f.tbStunLeft)  skips its next slot
-        frozen  (paralysis, f.eParalyzed)    skips its next slot, then thaws
+        stunned (stun.js: f.tbStunLeft; you f.meStun, allies al.stun)  skips its next N slots, one per turn of stun
+        frozen  (paralysis, f.eParalyzed)    skips its next N slots, then thaws
         staggered (f.stagger)                its next slot moves back 2 places (it still acts)
         slowed (f.slowed, Chill, Numbing Cold) -2 speed;   hasted (Haste stacks) +2 speed
         knocked down (thrown from the saddle, f.kitApLoss)  1 of the turn's 3 AP goes into standing up
         knocked out / dead                   its slots are taken out
-   4. No stun-lock: after losing a slot to a stun or a freeze, the fighter shrugs off stuns and freezes through the next
-      round. Bosses always have two slots, so they lose one, never the whole round. A slot moves back at most 2 places
+   4. No stun-lock (stun.js): when a stun or a freeze ends, the fighter is braced until it has had a real turn. Bosses
+      are held 1 turn at most and always have two slots, so they lose one, never the whole round. A slot moves back at most 2 places
       a round. Speed decides WHEN you act, never how many AP you get (3 a turn, followers 2).
    5. Shared turns: heroes next to each other in the order (players, followers, pets, summons) form one group and act at
       the same time. Followers act on their orders automatically; every player picks their own moves, each move
@@ -205,7 +205,7 @@ const INIT = (() => {
   function groups(ord) {
     let g = 0, open = false;
     for (const o of ord) {
-      if (o.out || (o.skip && !hero(o))) { o.grp = open ? g : 0; continue; }
+      if (o.out || o.skip) { o.grp = open ? g : 0; continue; }   // [stun] a stunned hero's lost slot doesn't join a shared turn
       if (hero(o)) { if (!open) { g++; open = true; } o.grp = g; } else { open = false; o.grp = 0; }
     }
     return ord;
@@ -217,7 +217,7 @@ const INIT = (() => {
     for (; j < ord.length; j++) {
       const o = ord[j];
       if (o.out || o.done) continue;
-      if (o.skip && !hero(o)) { skips.push(o); continue; }
+      if (o.skip) { skips.push(o); continue; }
       if (!hero(o)) break;
       members.push(o);
     }
@@ -287,23 +287,13 @@ const INIT = (() => {
     }
     if (fieldOn(sess)) {   // [foes-at-once] every foe on the field has its own turn: its own stun, freeze and stagger
       if (fieldHolds(sess, ord, from, st, lines)) changed = true;
+      if (heroHolds(sess, lines)) changed = true;
       if (resort(sess, from)) changed = true;
       if (changed) groups(sess.order);
       return lines;
     }
-    // stunned or frozen: the next slot is skipped (or shrugged off while still recovering from the last one)
-    const hard = f.ehp > 0 && !f.endWon ? (f.tbStunLeft > 0 ? "stun" : f.eParalyzed > 0 ? "freeze" : null) : null;
-    if (hard) {
-      const next = unitsFrom(ord, from).find((u) => u[0].side === "foe" && !u[0].out && !u[0].done);
-      if (next && next[0].skip) { /* already losing that one */ }
-      else if (st.imm >= (sess.round || 0)) {
-        f.tbStunLeft = 0; f.tbStunRound = null; f.eParalyzed = 0;
-        lines.push(`The ${String(f.e.name).toLowerCase()} is still bracing from the last one and shrugs it off`);
-      } else if (next) {
-        for (const o of next) { o.skip = hard; o.why = hard; }
-        st.flash[next[0].u] = hard; st.imm = (sess.round || 0) + CFG.immune; changed = true;
-      }
-    }
+    // stunned or frozen: its next slots are skipped, one per turn of the stun (stun.js; shrugged off while still braced)
+    if (f.ehp > 0 && !f.endWon && holdFoe(sess, f, f, (o) => o.side === "foe" && o.fi == null, ord, from, lines)) changed = true;
     // staggered: its next slot moves back (it still acts; the stagger is spent when it does)
     if (f.stagger && !f._stagUsed && f.ehp > 0) {
       const o2 = pushFoe(sess, ord, from, "stagger");
@@ -311,6 +301,7 @@ const INIT = (() => {
       if (o2) { sess.order = ord = o2; changed = true; } else f._stagCarry = true;
     }
     if (!f.stagger) f._stagUsed = false;
+    if (heroHolds(sess, lines)) changed = true;   // [stun] you, followers and the other players lose turns too
     // speed changes (haste, slow, chill): only what's still to come is re-sorted
     if (resort(sess, from)) changed = true;
     if (changed) groups(sess.order);
@@ -324,18 +315,7 @@ const INIT = (() => {
     st.immF = st.immF || {};
     for (const x of FOEFIELD.alive(sess)) {
       const me = x.i === fd.cur, s0 = me ? f : x.st || {};
-      const hard = s0.tbStunLeft > 0 ? "stun" : s0.eParalyzed > 0 ? "freeze" : null;
-      if (hard && !f.endWon) {
-        const next = unitsFrom(ord, from).find((u) => u[0].fi === x.i && !u[0].out && !u[0].done);
-        if (next && next[0].skip) { /* already losing that one */ }
-        else if ((st.immF[x.i] || 0) >= (sess.round || 0)) {
-          s0.tbStunLeft = 0; s0.tbStunRound = null; s0.eParalyzed = 0;
-          lines.push(`The ${String(FOEFIELD.label(x)).toLowerCase()} is still bracing from the last one and shrugs it off`);
-        } else if (next) {
-          for (const o of next) { o.skip = hard; o.why = hard; }
-          st.flash[next[0].u] = hard; st.immF[x.i] = (sess.round || 0) + CFG.immune; changed = true;
-        }
-      }
+      if (!f.endWon && holdFoe(sess, s0, me ? f : { ...f, e: { ...(f.e || {}), name: FOEFIELD.label(x) }, tags: f.tags }, (o) => o.fi === x.i, ord, from, lines)) changed = true;
       if (s0.stagger && !s0._stagUsed) {
         const o2 = pushFoe(sess, sess.order, from, "stagger", x.i);
         s0._stagUsed = true;
@@ -345,26 +325,78 @@ const INIT = (() => {
     }
     return changed;
   }
-  /* a skipped slot comes up: the status is spent ("then thaws") */
+  /* [stun] a foe's hold (stun.js): the first time it's seen it may be shaken off (braced, a boss); then its next slot
+     is lost. Each lost turn spends one turn of the hold (spend), so a 3-turn paralysis costs 3 slots in a row. */
+  const STN = () => (typeof STUN !== "undefined" ? STUN : null);
+  const holdLeft = (s0) => Math.max(s0 && s0.tbStunLeft > 0 ? s0.tbStunLeft : 0, s0 && s0.eParalyzed > 0 ? s0.eParalyzed : 0);
+  function holdFoe(sess, s0, fx, pick, ord, from, lines) {
+    if (!(holdLeft(s0) > 0)) return false;
+    const next = unitsFrom(sess.order, from).find((u) => pick(u[0]) && !u[0].out && u.some((o) => !o.done));   // a slot with 2 moves half lost is still that slot
+    if (next && next.some((o) => o.skip)) return false;   // already losing that one
+    for (let i = sess.idx || 0; i < sess.order.length; i++) { const o = sess.order[i]; if (pick(o) && o.skip && !o.done) return false; }   // a lost slot half played (2 moves): that's the turn being lost now
+    if (!s0.stunTook && STN()) {
+      const r = STN().take(s0, fx, sess);
+      if (!r.ok) { if (r.line) lines.push(r.line); return false; }
+    } else if (!STN() && (s0.stunImm || 0) > 0) { s0.tbStunLeft = 0; s0.eParalyzed = 0; return false; }
+    if (!next) return false;
+    const hard = s0.tbStunLeft > 0 ? "stun" : "freeze";
+    for (const o of next) { o.skip = hard; o.why = hard; o.sn = holdLeft(s0); }
+    state(sess).flash[next[0].u] = hard;
+    return true;
+  }
+  /* [stun] heroes: a stunned hero's next slot is lost too (you: f.meStun, an ally: al.stun) */
+  function heroHolds(sess, lines) {
+    const f = sess.f, from = lockFrom(sess);
+    let changed = false;
+    for (const u of unitsFrom(sess.order, from)) {
+      const o = u[0];
+      if (!hero(o) || o.out || o.done || o.skip || o.id === "sum") continue;
+      const who = o.id === "me" ? null : o.al;
+      if (o.id !== "me" && !who) continue;
+      const n = who ? who.stun || 0 : f.meStun || 0;
+      if (!(n > 0)) continue;
+      if (unitsFrom(sess.order, from).some((v) => v[0] !== o && v[0].skip === "stun" && !v[0].done && (who ? v[0].al === who : v[0].id === "me"))) continue;   // one lost slot at a time
+      o.skip = "stun"; o.why = "stun"; o.sn = n; state(sess).flash[o.u] = "stun"; changed = true;
+    }
+    return changed;
+  }
+  /* the state a foe slot belongs to: the loaded foe (sess.f) or, on the field, that foe's own */
+  function foeState(sess, o) {
+    const fd = sess.field;
+    if (o && o.fi != null && fd && !fd.view && o.fi !== fd.cur && fd.foes[o.fi]) return fd.foes[o.fi].st || (fd.foes[o.fi].st = {});
+    return sess.f;
+  }
+  /* a skipped slot comes up: one turn of the stun (or the freeze) is spent. Returns the log line. */
   function spend(sess, o) {
     const fd = sess.field, x = o && o.fi != null && fd && !fd.view ? fd.foes[o.fi] : null;
-    if (x && o.fi !== fd.cur) {   // [foes-at-once] a foe that isn't the loaded one: its own slot thaws
-      const first = !o.mv || o.mv === 1; o.done = true; o.skipAt = Date.now();
-      if (o.mv >= (o.moves || 1)) { if (o.skip === "stun") { x.st.tbStunLeft = 0; x.st.tbStunRound = null; } if (o.skip === "freeze") x.st.eParalyzed = 0; }
-      if (!first) return "";
-      const nm = FOEFIELD.label(x);
-      return o.skip === "freeze" ? `${nm} is frozen solid and loses this turn, then thaws` : `${nm} is stunned and loses this turn`;
-    }
-    const f = sess.f, nm = String(x ? FOEFIELD.label(x) : f.e?.name || "foe");
     const first = !o.mv || o.mv === 1;
     o.done = true; o.skipAt = Date.now();
-    if (o.mv >= (o.moves || 1)) {
-      if (o.skip === "stun") { f.tbStunLeft = 0; f.tbStunRound = null; }
-      if (o.skip === "freeze") f.eParalyzed = 0;
+    const S = STN();
+    if (hero(o)) {   // [stun] a stunned hero
+      const who = o.id === "me" ? null : o.al, f = sess.f;
+      if (S) S.spendHero(f, who); else if (who) who.stun = Math.max(0, (who.stun || 0) - 1); else f.meStun = Math.max(0, (f.meStun || 0) - 1);
+      const nm = o.id === "me" ? "You" : String(o.name || (who && who.name) || "Ally");
+      return S ? S.skipLine(nm, o.id === "me", "stun") : `${nm} is stunned — skips this turn`;
     }
+    const s0 = foeState(sess, o), kind = o.skip;
+    if (o.mv >= (o.moves || 1)) { if (S) S.spendFoe(s0); else { if (s0.tbStunLeft > 0) s0.tbStunLeft--; if (s0.eParalyzed > 0) s0.eParalyzed--; if (!holdLeft(s0)) s0.stunImm = 1; } }
     if (!first) return "";
-    return o.skip === "freeze" ? `${nm} is frozen solid and loses this turn, then thaws` : `${nm} is stunned and loses this turn`;
+    const nm = String(x ? FOEFIELD.label(x) : sess.f.e?.name || "foe");
+    return S ? S.skipLine(nm, false, kind) : kind === "freeze" ? `${nm} is frozen solid — skips this turn` : `${nm} is stunned — skips this turn`;
   }
+  /* [stun] a fighter played a real turn: the brace after a stun wears off */
+  function acted(sess, o) {
+    const S = STN(); if (!S || !o || o.skip || o.out) return;
+    if (hero(o)) { if (o.id === "me") S.actedHero(sess.f, null); else if (o.al) S.actedHero(sess.f, o.al); return; }
+    if (!o.mv || o.mv === 1) S.actedFoe(foeState(sess, o));
+  }
+  /* turns of stun left on whoever this slot is (the roster's number) */
+  function stunOf(sess, o) {
+    if (sess.mirror) return o.sn || 0;
+    if (hero(o)) return o.id === "me" ? sess.f.meStun || 0 : o.al ? o.al.stun || 0 : 0;
+    return holdLeft(foeState(sess, o));
+  }
+  const bracedOf = (sess, o) => (hero(o) ? (o.id === "me" ? sess.f.meStunImm : o.al && o.al.stunImm) > 0 : (foeState(sess, o).stunImm || 0) > 0 && !holdLeft(foeState(sess, o)));
   /* knocked down: AP that go into getting up this turn */
   const standUp = (f) => (f && f.kitApLoss > 0 ? CFG.standUp : 0);
 
@@ -374,15 +406,19 @@ const INIT = (() => {
     const f = sess.f, out = [], st = sess.ini || {};
     const ic = (k) => (typeof FXICONS !== "undefined" && FXICONS.TYPES[k] ? FXICONS.TYPES[k][0] : "•");
     if (o.side === "foe" || String(o.id).startsWith("foe")) {
-      if (o.skip === "stun") out.push({ k: "stunned", ic: ic("stunned"), nm: "Stunned: skips this turn" });
-      if (o.skip === "freeze") out.push({ k: "paralyzed", ic: ic("paralyzed"), nm: "Frozen: skips this turn, then thaws" });
+      const sn = stunOf(sess, o);
+      if (o.skip === "stun") out.push({ k: "stunned", ic: ic("stunned"), n: sn, nm: sn > 1 ? `Stunned: skips this turn and ${sn - 1} more` : "Stunned: skips this turn" });
+      if (o.skip === "freeze") out.push({ k: "paralyzed", ic: ic("paralyzed"), n: sn, nm: sn > 1 ? `Frozen: skips this turn and ${sn - 1} more` : "Frozen: skips this turn, then thaws" });
       if (o.push > 0) out.push({ k: "staggered", ic: ic("staggered"), nm: `Staggered: moved back ${o.push} place${o.push === 1 ? "" : "s"}` });
       if (foeSlowed(foeOf(sess, o))) out.push({ k: "slowed", ic: ic("slowed"), nm: `Slowed: speed ${CFG.slow}` });
-      if ((o.fi != null && st.immF ? (st.immF[o.fi] || 0) : st.imm) >= (sess.round || 0) && !o.skip) out.push({ k: "resolve", ic: ic("resolve"), nm: "Bracing: shrugs off stuns and freezes until the next round ends" });
+      if (!o.skip && !sess.mirror && bracedOf(sess, o)) out.push({ k: "resolve", ic: ic("resolve"), nm: "Braced: shrugs off the next stun until it has had a turn" });
     } else if (o.id === "me") {
+      if (o.skip === "stun" || (f.meStun || 0) > 0) { const sn = stunOf(sess, o); out.push({ k: "stunned", ic: ic("stunned"), n: sn, nm: sn > 1 ? `Stunned: you skip your next ${sn} turns` : "Stunned: you skip your next turn" }); }
       if (meHasted(f)) out.push({ k: "haste", ic: ic("haste"), nm: `Hasted: speed +${CFG.haste}` });
       if (standUp(f)) out.push({ k: "down", ic: ic("down"), nm: "Knocked down: 1 AP goes into getting up" });
-    } else if (o.al) {
+    } else if (o.al || o.skip === "stun") {
+      if (o.skip === "stun" || (o.al && o.al.stun > 0)) { const sn = stunOf(sess, o); out.push({ k: "stunned", ic: ic("stunned"), n: sn, nm: sn > 1 ? `Stunned: skips the next ${sn} turns` : "Stunned: skips the next turn" }); }
+      if (!o.al) return out;
       if ((o.al.stk && o.al.stk.haste) > 0) out.push({ k: "haste", ic: ic("haste"), nm: `Hasted: speed +${CFG.haste}` });
       if (o.out) out.push({ k: "down", ic: ic("down"), nm: "Knocked down" });
     }
@@ -423,6 +459,6 @@ const INIT = (() => {
   function gauss(rng) { let u = 0, v = 0; while (!u) u = rng(); while (!v) v = rng(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
 
   return { CFG, armourOf, heroSpeed, foeSpeed, allySpeed, speedOf, liveMods, foeSlowed, meHasted, rollOf, fast, foeSlots, cmp, units, build, predict, groups, groupAt, hero,
-    refresh, spend, standUp, marks, WHY, pushFoe, foeOf, fieldUnits, ARCH_SPD, resort, lockFrom, state, keyOf, simRound };
+    refresh, spend, acted, stunOf, foeState, standUp, marks, WHY, pushFoe, foeOf, fieldUnits, ARCH_SPD, resort, lockFrom, state, keyOf, simRound };
 })();
 if (typeof module !== "undefined") module.exports = INIT;

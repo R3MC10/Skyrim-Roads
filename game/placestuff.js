@@ -246,12 +246,12 @@ const PLACESTUFF = (() => {
       const near = Object.keys(WORLD.places).filter((d) => DUNGEONS.enterable(d) && !["camp", "lair"].includes(kindOf(d)) && WORLD.same(pos, WORLD.places[d]) && G.pxDist(pos, WORLD.places[d]) < 260);
       if (!near.length) return null;
       const d = pk(near), tier = DUNGEONS.info(d).tier;
-      return { id, type: "clear", town: n, target: d, reward: Math.round((70 + 90 * tier) * pay), text: `${giver} asks you to clear out ${d}. "It's too close for comfort. I can't pay what the Jarl pays, but I'll pay."` };
+      return { id, type: "clear", town: n, giver, target: d, reward: Math.round((70 + 90 * tier) * pay), text: `${giver} asks you to clear out ${d}. "It's too close for comfort. I can't pay what the Jarl pays, but I'll pay."` };
     }
     const towns = Object.keys(WORLD.places).filter((d) => TOWNS.isTown(d) && WORLD.same(pos, WORLD.places[d]) && G.pxDist(pos, WORLD.places[d]) > 80 && G.pxDist(pos, WORLD.places[d]) < 500);
     if (!towns.length) return null;
     const d = pk(towns);
-    return { id, type: "deliver", town: n, target: d, reward: Math.round((25 + G.pxDist(pos, WORLD.places[d]) / 7) * pay), text: `${giver} needs a parcel taken to ${d}. "Mind the bandits on the way."` };
+    return { id, type: "deliver", town: n, giver, target: d, reward: Math.round((25 + G.pxDist(pos, WORLD.places[d]) / 7) * pay), text: `${giver} needs a parcel taken to ${d}. "Mind the bandits on the way."` };
   }
   function takeJob(s, n = s.location, t = now()) {
     if (!here(s, n)) return { err: "You need to be there." };
@@ -259,10 +259,9 @@ const PLACESTUFF = (() => {
     if (!j) return { err: "No work today. Try tomorrow." };
     if (typeof TOWNS !== "undefined" && TOWNS.wanted(s)) return { err: "Nobody will hire a wanted criminal." };
     s.jobs = s.jobs || [];
-    if (s.jobs.length >= 3) return { err: "You already have three jobs. Finish one first." };
     s.jobs.push({ ...j, t });
     if (!s.discovered.includes(j.target)) s.discovered.push(j.target);
-    return { text: `Job taken: ${j.type === "clear" ? `clear ${j.target}` : `take the parcel to ${j.target}`}. ${j.reward} gold when it's done.` };
+    return { text: `Job taken: ${j.type === "clear" ? `clear ${j.target}` : `take the parcel to ${j.target}`}. Come back here for your ${j.reward} gold when it's done.` };
   }
 
   // ------------------------------------------------------------------ the card under a place's picture
@@ -284,7 +283,8 @@ const PLACESTUFF = (() => {
       if (type === "job") {
         const mine = (s.jobs || []).find((j) => j.town === n);
         const j = jobOffer(s, n, t);
-        if (mine) row("", `Job: ${mine.type === "clear" ? `clear ${esc(mine.target)}` : `parcel to ${esc(mine.target)}`}`, `${mine.reward} gold when it's done. It's in your jobs list.`, "");
+        const ready = mine && typeof TOWNS !== "undefined" && TOWNS.jobReady && TOWNS.jobReady(s, mine);   // [journal] the giver pays: hand it in here
+        if (mine) row("", `Job: ${mine.type === "clear" ? `clear ${esc(mine.target)}` : `parcel to ${esc(mine.target)}`}`, ready ? `Done! ${mine.reward} gold waiting for you.` : `${mine.reward} gold when it's done and you're back here. It's in your Journal.`, ready ? btn("jobhand", "Hand it in", 0, true, ` data-job="${esc(mine.id)}"`) : "");
         else if (j) row("", "Someone needs help", `${esc(j.text)} · ${j.reward} gold`, btn("job", "Take the job", 0, false));
         else row("", "No work today", "Come back tomorrow, there's usually something.", "");
       }
@@ -316,6 +316,7 @@ const PLACESTUFF = (() => {
     if (id === "grove") return done(grove(s, n), ` ${n}`);
     if (id === "buy") return done(buy(s, b.dataset.item, n), n);
     if (id === "job") return done(takeJob(s, n), ` ${n}`);
+    if (id === "jobhand") { const jid = b.dataset.job, m = TOWNS.handIn(s, jid); if ((s.jobs || []).some((j) => j.id === jid)) return ui.toast(m); if (typeof SOUND !== "undefined") SOUND.fx("coin"); ui.persist(true); ui.renderPanel(true); return ui.toast(m); }
     if (id === "stash") {
       if (left(s, n, "stash")) return ui.toast("The strongbox is empty for now.");
       if (typeof IMM !== "undefined" && IMM.wantsGame && IMM.wantsGame() && IMM.open) {

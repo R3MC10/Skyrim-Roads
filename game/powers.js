@@ -16,7 +16,7 @@ const POWERS = (() => {
     lover: ["The Lover Stone", "Every skill improves 15% faster."], atronach: ["The Atronach Stone", "+50 magicka, but magicka regenerates 50% slower."],
     apprentice: ["The Apprentice Stone", "Magicka regenerates twice as fast, but you take double damage from magic."],
     ritual: ["The Ritual Stone", "Once a day: the dead rise and fight beside you for the rest of a fight."],
-    serpent: ["The Serpent Stone", "Once a day: paralyze your foe for 5 turns and poison it for 25 damage."],
+    serpent: ["The Serpent Stone", "Once a day: paralyze your foe for 3 turns and poison it for 25 damage."],
     shadow: ["The Shadow Stone", "Once a day: turn invisible: your next hit is a sneak attack and the foe misses for 2 turns."],
     tower: ["The Tower Stone", "Once a day: open any lock up to Expert without picking it."],
   };
@@ -53,10 +53,10 @@ const POWERS = (() => {
 
   // ---- dragon shouts ([Skyrim] words and cooldowns per number of words)
   const SHOUTS = {
-    unrelenting_force: ["Unrelenting Force", ["FUS", "RO", "DAH"], [15, 20, 45], "Staggers the foe for 1/2/3 turns and hits for 10/20/35."],
+    unrelenting_force: ["Unrelenting Force", ["FUS", "RO", "DAH"], [15, 20, 45], "Stuns the foe (it skips 1/2/3 turns) and hits for 10/20/35."],
     fire_breath: ["Fire Breath", ["YOL", "TOOR", "SHUL"], [30, 50, 100], "Fire for 50/70/90 damage."],
     frost_breath: ["Frost Breath", ["FO", "KRAH", "DIIN"], [30, 50, 100], "Frost for 50/70/90 damage, and the foe is slowed."],
-    ice_form: ["Ice Form", ["IIZ", "SLEN", "NUS"], [60, 90, 120], "Freezes the foe solid for 3/5/8 turns."],
+    ice_form: ["Ice Form", ["IIZ", "SLEN", "NUS"], [60, 90, 120], "Freezes the foe solid: it skips 1/2/3 turns."],
     become_ethereal: ["Become Ethereal", ["FEIM", "ZII", "GRON"], [30, 40, 50], "Nothing can hurt you for 3/5/8 turns."],
     disarm: ["Disarm", ["ZUN", "HAAL", "VIIK"], [30, 35, 40], "The foe's blows land 30/45/60% softer for the rest of the fight."],
     kynes_peace: ["Kyne's Peace", ["KAAN", "DREM", "OV"], [40, 50, 60], "A beast stops fighting for 5/8/12 turns."],
@@ -144,7 +144,7 @@ const POWERS = (() => {
     }
     if (kind === "power") {
       f.usedStone = true; if (!s._test) s.stonePowerAt = t;
-      if (stone(s) === "serpent") { f.eParalyzed = Math.max(f.eParalyzed, 5); f.ehp -= 25; return "Serpent: paralyzed and poisoned for 25"; }
+      if (stone(s) === "serpent") { f.eParalyzed = Math.max(f.eParalyzed, 3); f.ehp -= 25; return "Serpent: paralyzed and poisoned for 25"; }
       if (stone(s) === "ritual") { f.allies.push({ name: "Risen dead", dmg: 8, kind: "zombie" }); return "Ritual: the dead rise to fight for you"; }
       if (stone(s) === "shadow") { f.sneakNext = true; p.ether = Math.max(p.ether, 2); return "Shadow: you turn invisible"; }
     }
@@ -158,7 +158,8 @@ const POWERS = (() => {
         case "unrelenting_force": f.eParalyzed = Math.max(f.eParalyzed, lv); f.ehp -= [10, 20, 35][lv - 1]; return `${cry} ${name} knocks it flat (${[10, 20, 35][lv - 1]})`;
         case "fire_breath": f.ehp -= [50, 70, 90][lv - 1]; return `${cry} Fire Breath: ${[50, 70, 90][lv - 1]}` + (typeof PFX !== "undefined" ? PFX.hitFoe(f, "fire", [50, 70, 90][lv - 1], "shout") : "");
         case "frost_breath": f.ehp -= [50, 70, 90][lv - 1]; f.slowed = 3; return `${cry} Frost Breath: ${[50, 70, 90][lv - 1]}, slowed` + (typeof PFX !== "undefined" ? PFX.hitFoe(f, "frost", [50, 70, 90][lv - 1], "shout") : "");
-        case "ice_form": f.eParalyzed = Math.max(f.eParalyzed, [3, 5, 8][lv - 1]); return `${cry} Ice Form: frozen solid`;
+        case "ice_form": f.eParalyzed = Math.max(f.eParalyzed, [1, 2, 3][lv - 1]);   // [stun] it really skips these turns now (was 3/5/8, held 1)
+        return `${cry} Ice Form: frozen solid`;
         case "become_ethereal": p.ether = [3, 5, 8][lv - 1]; return `${cry} you turn ethereal`;
         case "disarm": p.disarm = [0.3, 0.45, 0.6][lv - 1]; return `${cry} its weapon flies away`;
         case "kynes_peace": if (!tags.has("beast")) return `${cry} Kyne's Peace: no beast here`; f.calmTurns = [5, 8, 12][lv - 1]; return `${cry} the beast calms`;
