@@ -1624,6 +1624,144 @@ FX.update({
 })
 
 
+# ---------------------------------------------------------------- [mgcraft] crafting mini-game sounds (mg_craft.js / mg_craftview.js)
+def fx_mg_bellows(sr):
+    """a push of the bellows: a leathery wheeze of air into the coals and a soft roar of the fire"""
+    d = 0.8
+    n = int(d * sr)
+    air = filt(pink(n), "bandpass", [300, 2400], sr) * env_adsr(n, sr, 0.12, 0.25, 0.4)
+    roar = filt(brown(n), "lowpass", 260, sr) * env_adsr(n, sr, 0.2, 0.3, 0.3) * 1.4
+    creak = reson(white(n) * env_exp(n, sr, 0.002, 0.03), rng.uniform(380, 460), 14, sr) * 0.25
+    return reverb(air * 0.8 + roar + creak, sr, wet=0.18, dur=0.8, decay=0.25)
+
+
+def fx_mg_anvil(sr):
+    """a hammer on hot metal over the anvil: a bright ring with a dull thump"""
+    d = 0.9
+    n = int(d * sr)
+    f = rng.uniform(1150, 1350)
+    ring = modal([f, f * 2.76, f * 5.4, f * 8.9], [1, 0.55, 0.3, 0.12], [0.5, 0.3, 0.15, 0.08], d, sr)
+    thump = tone(rng.uniform(85, 105), d, sr, glide=0.6) * env_exp(n, sr, 0.001, 0.06)
+    hiss = filt(white(n), "highpass", 4000, sr) * env_exp(n, sr, 0.0005, 0.02) * 0.4
+    return reverb(soft(ring * 0.55 + thump + hiss, 1.4), sr, wet=0.22, dur=1.0, decay=0.3)
+
+
+def fx_mg_fold(sr):
+    """the bar folded over and hammered flat: a heavy dull clank"""
+    d = 0.6
+    n = int(d * sr)
+    ring = modal([620, 1490, 2380], [1, 0.4, 0.2], [0.18, 0.1, 0.05], d, sr)
+    thud = tone(70, d, sr, glide=0.5) * env_exp(n, sr, 0.001, 0.09) * 1.4
+    return reverb(soft(ring * 0.5 + thud, 1.6), sr, wet=0.2, dur=0.7, decay=0.25)
+
+
+def fx_mg_hiss(sr):
+    """hot steel into water: a burst of steam and a long fizz"""
+    d = 1.4
+    n = int(d * sr)
+    burst = filt(white(n), "bandpass", [1800, 9000], sr) * env_adsr(n, sr, 0.01, 0.15, 1.1)
+    bub = np.zeros(n)
+    for _ in range(26):
+        place(bub, modal([rng.uniform(500, 1600)], [1], [0.02], 0.05, sr), int(rng.uniform(0.02, 0.9) * n), rng.uniform(0.1, 0.35))
+    return reverb(burst * 0.7 + bub, sr, wet=0.25, dur=1.2, decay=0.35)
+
+
+def fx_mg_skim(sr):
+    """the skimmer dragged through molten metal: a thick slosh"""
+    d = 0.5
+    n = int(d * sr)
+    x = filt(brown(n), "bandpass", [120, 900], sr) * env_adsr(n, sr, 0.05, 0.15, 0.25) * 1.6
+    x += reson(white(n) * env_exp(n, sr, 0.003, 0.05), rng.uniform(600, 800), 6, sr) * 0.2
+    return reverb(x, sr, wet=0.15, dur=0.5, decay=0.2)
+
+
+def fx_mg_drip(sr):
+    """a single drop into a flask: a small glassy plink"""
+    d = 0.35
+    f = rng.uniform(1100, 1700)
+    n = int(d * sr)
+    t = np.arange(n) / sr
+    x = np.sin(2 * np.pi * (f + 900 * np.exp(-t / 0.012)) * t) * np.exp(-t / 0.05)
+    return reverb(x * 0.7, sr, wet=0.35, dur=0.6, decay=0.3, bright=8000)
+
+
+def fx_mg_cut(sr):
+    """a knife through leather: a short, dry rasp"""
+    d = 0.18
+    n = int(d * sr)
+    return filt(white(n), "bandpass", [rng.uniform(1500, 2200), 6500], sr) * env_adsr(n, sr, 0.01, 0.05, 0.1) * 0.9
+
+
+def fx_mg_chisel(sr):
+    """a chisel biting stone (or a gem's facet): a hard tick and a scatter of chips"""
+    d = 0.4
+    n = int(d * sr)
+    x = modal([rng.uniform(2200, 2800), 4300], [1, 0.4], [0.03, 0.015], d, sr)
+    for _ in range(7):
+        place(x, filt(white(int(0.004 * sr)), "highpass", 3000, sr) * 0.3, int(rng.uniform(0.02, 0.25) * sr))
+    return reverb(x, sr, wet=0.2, dur=0.5, decay=0.2)
+
+
+def fx_mg_pour(sr):
+    """powder tipped into a flask of water: a soft pour and swirl"""
+    d = 0.9
+    n = int(d * sr)
+    x = filt(pink(n), "bandpass", [500, 3500], sr) * env_adsr(n, sr, 0.08, 0.4, 0.4)
+    return reverb(x * 0.7, sr, wet=0.25, dur=0.8, decay=0.3)
+
+
+def fx_mg_grind(sr):
+    """the pestle round the mortar: stone on stone with grit"""
+    d = 0.6
+    n = int(d * sr)
+    x = filt(white(n), "bandpass", [600, 3000], sr) * (0.6 + 0.4 * np.sin(np.arange(n) / sr * 2 * np.pi * 9)) * env_adsr(n, sr, 0.06, 0.3, 0.2)
+    return reverb(x * 0.6, sr, wet=0.12, dur=0.4, decay=0.15)
+
+
+def fx_mg_chime(sr):
+    """the last lump gone: a small clear chime"""
+    return chord_sting(sr, [hz(79), hz(86)], 0.6, brassy=False, rev=0.4)
+
+
+def fx_mg_bubble(sr):
+    """an ingredient that settles: a soft bloop and rising bubbles"""
+    d = 0.8
+    n = int(d * sr)
+    x = np.zeros(n)
+    for i in range(6):
+        f = rng.uniform(300, 700) * (1 + i * 0.15)
+        m = int(0.12 * sr)
+        t = np.arange(m) / sr
+        place(x, np.sin(2 * np.pi * f * (1 + 2.5 * t) * t) * np.exp(-t / 0.04), int((0.02 + i * 0.09) * sr), 0.5)
+    return reverb(x, sr, wet=0.3, dur=0.8, decay=0.3)
+
+
+def fx_mg_hum(sr):
+    """soul light poured into a glyph: a warm rising hum"""
+    d = 0.7
+    n = int(d * sr)
+    t = np.arange(n) / sr
+    f = rng.uniform(210, 250)
+    x = sum(a * np.sin(2 * np.pi * f * k * (1 + 0.12 * t) * t) for k, a in ((1, 0.6), (2, 0.3), (3, 0.15))) * env_adsr(n, sr, 0.06, 0.25, 0.35)
+    return reverb(x * 0.6, sr, wet=0.4, dur=1.2, decay=0.4, bright=6000)
+
+
+def fx_mg_whet(sr):
+    """a whetstone pass along an edge: a bright metallic shhhing"""
+    d = 0.5
+    n = int(d * sr)
+    x = filt(white(n), "bandpass", [3000, 9000], sr) * env_adsr(n, sr, 0.04, 0.25, 0.2)
+    x += modal([rng.uniform(3200, 3800)], [1], [0.2], d, sr) * 0.12
+    return reverb(x * 0.7, sr, wet=0.15, dur=0.5, decay=0.2)
+
+
+FX.update({
+    "mg-bellows": (fx_mg_bellows, 2), "mg-anvil": (fx_mg_anvil, 3), "mg-fold": fx_mg_fold, "mg-hiss": fx_mg_hiss, "mg-skim": (fx_mg_skim, 2),
+    "mg-drip": (fx_mg_drip, 3), "mg-cut": (fx_mg_cut, 2), "mg-chisel": (fx_mg_chisel, 3), "mg-pour": fx_mg_pour, "mg-grind": (fx_mg_grind, 2),
+    "mg-chime": fx_mg_chime, "mg-bubble": fx_mg_bubble, "mg-hum": (fx_mg_hum, 2), "mg-whet": (fx_mg_whet, 2),
+})
+
+
 STEPS = {"snow": step_snow, "grass": step_grass, "stone": step_stone, "marsh": step_marsh, "hoof": step_hoof}
 EVENTS = {"thunder": (thunder, 3), "owl": (lambda sr: fade(reverb(owl_hoot(sr), sr, 0.45, 2.0, 0.6, 2500), sr, 0.002, 0.2), 1)}
 

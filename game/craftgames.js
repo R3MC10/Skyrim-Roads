@@ -1,23 +1,16 @@
-/* Crafting mini-games [OURS]: short touch games at the forge, smelter, tanning rack, alchemy lab and arcane enchanter.
-   - Smithing (make):   hammer timing. Tap when the swinging marker is in the glowing zone, three strikes.
-   - Smelting:          bellows. Hold to pump, keep the heat inside the band until the ingot is poured.
-   - Tanning/jewellery: precision. Tap when the closing ring meets the mark, three times.
-   - Alchemy:           mixing. Hold to stir; let go when the colour matches the swatch, twice.
-   - Enchanting:        rune tracing. Watch the points light up, then tap them in the same order.
+/* Crafting grades and the crafting mini-games [OURS]. The games themselves are mg_craft.js (+ mg_craftview.js) on the
+   shared core mgcore.js [mgcraft]: forge (heat by colour, fold, hammer the outline, quench), smelt (skim the slag), cut,
+   facet, brew (grind, drops, order), enchant (glyphs, link, soul charge), whet (improving) and carve (the Rune table).
    Fairness: "Quick craft" (no game) always gives the plain, average result (grade Good = exactly what crafting gave before).
    Better play gives a small bonus on top (a point or two of temper, a few % strength). Skill still matters most: it sets the
    item itself, and it also makes the games easier (wider zones). Bonuses never add XP, and they fade after the first few
    bonus crafts of each kind in an in-game day. Only very bad play (Botched) can fail, and it gives part of the materials back. */
 const CG = (() => {
-  const LX = (x) => (typeof I18N_SWEEP !== "undefined" ? I18N_SWEEP.c(x) : x);   // words drawn on canvas, in the player's language
   const DOM = typeof document !== "undefined";
   const params = () => (DOM ? new URLSearchParams(location.search) : new URLSearchParams(""));
   const automated = () => DOM && (navigator.webdriver || params().has("notut"));
-  const reduce = () => DOM && matchMedia("(prefers-reduced-motion: reduce)").matches;
   const PREFS = "rotn_prefs";
   const pref = (k, d) => { try { const v = JSON.parse(localStorage.getItem(PREFS) || "{}")[k]; return v === undefined ? d : v; } catch { return d; } };
-  const setPref = (k, v) => { try { const p = JSON.parse(localStorage.getItem(PREFS) || "{}"); p[k] = v; localStorage.setItem(PREFS, JSON.stringify(p)); } catch { /* ignore */ } };
-  const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const sfx = (n) => { try { if (typeof SOUND !== "undefined") SOUND.fx(n); } catch { /* no audio */ } };
 
@@ -108,202 +101,77 @@ const CG = (() => {
     return /^The soul pours/.test(m) ? m + note(g) : m;
   }
 
-  // ====================================================================== the games (DOM)
+  // ====================================================================== the games (mg_craft.js on mgcore.js) [mgcraft]
+  /* The old timing games (a swinging marker, a closing ring that failed you by itself if you didn't press, a stir bar, a
+     watch-and-tap rune) are gone. Every crafting job now plays a mechanical mini-game with no clock (mg_craft.js):
+       hammer → FORGE (metal) or CUT (leather, hide, wooden bows) · bellows → SMELT (skim the slag) · precise → FACET
+       (jewellery) or CUT (tanning, contests) · mix → BREW · rune → ENCHANT · temper → WHET · carve → CARVE.
+     The overlay is #craftgame (the back button presses its Auto). Auto = Quick craft = Good. */
   const wantsGame = () => DOM && (params().has("craftgame") || (!automated() && pref("craftGame", true)));
-  const TITLE = { hammer: "At the anvil", bellows: "At the smelter", precise: "At the workbench", mix: "At the alchemy lab", rune: "At the arcane enchanter" };
-  const HINT = {
-    hammer: "Tap <b>Strike</b> (or the anvil) when the marker is in the glow. Three strikes.",
-    bellows: "Hold <b>Pump</b> to fan the fire. Keep the heat inside the gold band until the ingot pours.",
-    precise: "Tap when the closing ring meets the gold mark. Three cuts.",
-    mix: "Hold <b>Stir</b>. Let go when the mix matches the colour on the right. Twice.",
-    rune: "Watch the points light up, then tap them in the same order.",
-  };
-  const ACT = { hammer: "Strike", bellows: "Hold to pump", precise: "Cut", mix: "Hold to stir", rune: "" };
-  let st = null;
-  /* run(game, {skill, what}, done(grade)). Games: hammer, bellows, precise, mix, rune. done gets QUICK when skipped. */
+  const TITLE = { hammer: "At the anvil", forge: "At the forge", bellows: "At the smelter", smelt: "At the smelter", precise: "At the workbench", tan: "At the tanning rack", facet: "At the jeweller's bench",
+    mix: "At the alchemy lab", brew: "At the alchemy lab", rune: "At the arcane enchanter", enchant: "At the arcane enchanter", temper: "At the grindstone", whet: "At the grindstone", carve: "At the Rune table" };
+  const ICON = { forge: "⚒", smelt: "♨", tan: "✂", facet: "◆", brew: "⚗", enchant: "✦", carve: "ᛟ", whet: "⚔" };
+  /* the mini-game for a job (old names stay: tourney.js, ui.js and tests pass them) */
+  function pick(game, o = {}) {
+    const rc = typeof SMITH !== "undefined" && o.id ? SMITH.RECIPES[o.id] : null, m0 = rc && rc.mats && rc.mats[0] ? rc.mats[0][0] : "";
+    if (game === "hammer") return rc && (rc.group === "leather" || m0 === "mat_leather" || m0 === "mat_firewood" || /^(hide|leather)/.test(o.id)) ? "tan" : "forge";
+    if (game === "bellows") return "smelt";
+    if (game === "precise") return rc && rc.group === "jewel" ? "facet" : "tan";
+    if (game === "mix") return "brew";
+    if (game === "rune") return "enchant";
+    if (game === "temper") return "whet";
+    if (typeof MGCRAFT !== "undefined" && MGCRAFT.GAMES && MGCRAFT.GAMES[game]) return game;
+    return "forge";
+  }
+  /* how forgiving: skill (×0.75 at 0 … ×1.25 at 100) and the perks for that craft (perkfx.js, real effects) */
+  const pfx = (s, k) => { try { return s && typeof PFX !== "undefined" ? +PFX.num(s, k) || 0 : 0; } catch { return 0; } };
+  const PERK_W = { forge: "forgeheat", smelt: "forgeheat", whet: "forgeheat", facet: "forgeheat", tan: "forgeheat", brew: "brewtol", enchant: "enchtol", carve: "carvetol" };
+  function widen(s, id, skill) { return (0.75 + 0.5 * clamp(skill, 0, 100) / 100) * (1 + Math.min(0.6, pfx(s, PERK_W[id]))); }
+  const STAMP = { botched: "Botched!", rough: "Rough work", good: "Good work", great: "Great work", masterful: "Masterful!", perfect: "Perfect!" };
+  let cur = null;
+  /* run(game, {skill, skillName, what, id, s, ...}, done(grade)). done gets QUICK when skipped or on Auto. */
   function run(game, o, done) {
-    if (!wantsGame()) return done(QUICK);
+    o = o || {};
+    if (!wantsGame() || typeof MGCRAFT === "undefined" || !MGCRAFT.GAMES || typeof MGCORE === "undefined") return done(QUICK);
     close();
-    const sk = clamp(o.skill || 15, 0, 100), ease = 0.7 + 0.6 * sk / 100;     // skill widens every target
-    st = { game, o, done, ease, t: 0, scores: [], over: false, holding: false, fx: [], msg: "" };
-    init(st);
-    const el = document.createElement("div");
-    el.id = "craftgame"; el.className = "craftgame";
-    el.innerHTML = `<div class="cgcard" role="dialog" aria-label="Crafting mini-game">
-      <h3>${esc(TITLE[game])}</h3><p class="cgsub">${esc(o.what || "")}${o.skillName ? ` · ${esc(o.skillName)} ${sk}` : ""}</p>
-      <canvas id="cgc" width="300" height="220" aria-hidden="true"></canvas>
-      <p class="cghint">${HINT[game]}</p>
-      <div class="cgrow"><span id="cgprog"></span>${ACT[game] ? `<button class="btn pri" id="cgact">${ACT[game]}</button>` : ""}</div>
-      <div class="cgrow"><button class="btn" id="cgquick">Quick craft</button></div>
-      <label class="lppref cgpref"><input type="checkbox" id="cgpref" ${pref("craftGame", true) ? "checked" : ""}> Always play crafting mini-games</label></div>`;
-    document.body.appendChild(el);
-    const cv = el.querySelector("#cgc"), act = el.querySelector("#cgact");
-    const down = (e) => { e.preventDefault(); press(true, e); }, up = (e) => { e.preventDefault(); press(false, e); };
-    if (act) { act.addEventListener("pointerdown", down); act.addEventListener("pointerup", up); act.addEventListener("pointerleave", up); act.addEventListener("pointercancel", up); }
-    cv.addEventListener("pointerdown", (e) => { e.preventDefault(); if (game === "rune") tapRune(e, cv); else press(true, e); });
-    cv.addEventListener("pointerup", (e) => { e.preventDefault(); if (game !== "rune") press(false, e); });
-    el.querySelector("#cgquick").onclick = () => finish(QUICK, true);
-    el.querySelector("#cgpref").onchange = (e) => setPref("craftGame", e.target.checked);
-    let last = performance.now();
-    const loop = (now) => { if (!st || st.over) return; const dt = Math.min(0.05, (now - last) / 1000); last = now; try { step(dt); if (st && !st.over) { draw(cv); prog(); } } catch (err) { console.error(err); } if (st && !st.over) st.raf = requestAnimationFrame(loop); };
-    st.raf = requestAnimationFrame(loop);
-    draw(cv); prog();
+    const id = pick(game, o), def = MGCRAFT.GAMES[id];
+    const s = o.s || (typeof window !== "undefined" && window.__dbg?.save?.()) || null, sk = clamp(o.skill ?? 15, 0, 100);
+    const g = Object.assign({}, o, { s, skill: sk, kind: o.kind || (id === "enchant" ? o.kind : undefined) });
+    const lbl = TITLE[id] || TITLE[game] || "", sub = `${o.what || ""}${o.skillName ? ` · ${o.skillName} ${Math.round(sk)}` : ""}`;
+    const run0 = MGCORE.play(def, document.body, g, { label: lbl, icon: ICON[id] || "", hint: sub, w: widen(s, id, sk), id: "craftgame", cls: "mcg-ov mcg-craft", hold: false,
+      labelOf: (r) => (r.auto ? "" : STAMP[MGCRAFT.gradeOf(r.score)]) });
+    cur = { run: run0, game: id, o };
+    run0.then((r) => {
+      if (cur && cur.run === run0) cur = null;
+      if (!r || r.cancelled) return;
+      const gr = r.auto ? QUICK : MGCRAFT.gradeOf(r.score);
+      if (!r.auto && (gr === "perfect" || gr === "masterful")) sfx("coin");
+      if (id === "forge" && o.id && typeof SMITHGAME !== "undefined" && SMITHGAME._pend) SMITHGAME._pend(r.auto ? null : { id: o.id, grade: gr, q: r.score });
+      done(gr);
+    });
   }
-  function init(S) {
-    const r = Math.random;
-    if (S.game === "hammer") Object.assign(S, { pos: 0, dir: 1, speed: 0.85, zone: 0.13 * S.ease, center: 0.35 + r() * 0.3, strikes: 3, hit: 0 });
-    if (S.game === "bellows") Object.assign(S, { heat: 0.2, vel: 0, lo: 0.58 - 0.05 * S.ease, hi: 0.72 + 0.05 * S.ease, dur: 5, inBand: 0, warm: 1.2 });
-    if (S.game === "precise") Object.assign(S, { R: 46, rr: 120, rspeed: 70, tol: 9 * S.ease, cuts: 3 });
-    if (S.game === "mix") Object.assign(S, { mixv: 0, target: 0.4 + r() * 0.45, tol: 0.12 * S.ease, rounds: 2, wait: 0 });
-    if (S.game === "rune") {
-      const n = 5, pts = [], cx = 150, cy = 112, rad = 76, off = r() * Math.PI * 2;
-      const order = [...Array(n).keys()].sort(() => r() - 0.5);
-      for (let i = 0; i < n; i++) { const a = off + i * Math.PI * 2 / n; pts.push([cx + Math.cos(a) * rad, cy + Math.sin(a) * rad * 0.9]); }
-      Object.assign(S, { pts, order, show: 0, showT: 0, phase: "watch", taps: [], tapT: 0, limit: 3.5 + 1.5 * S.ease, wrong: 0 });
-    }
-  }
-  function press(v, e) {
-    const S = st; if (!S || S.over) return;
-    if (S.game === "hammer" && v) {
-      const d = Math.abs(S.pos - S.center), q = d <= S.zone / 2 ? 1 - 0.15 * (d / (S.zone / 2)) : Math.max(0, 1 - (d - S.zone / 2) / (S.zone * 1.2)) * 0.8;
-      S.scores.push(q); S.hit = 0.25; S.speed *= 1.18; sfx("clang");
-      for (let i = 0; i < 10 + Math.round(q * 14); i++) S.fx.push(spark(150, 132, q));
-      S.msg = q > 0.9 ? "Clean strike!" : q > 0.6 ? "Good strike" : q > 0.2 ? "Off the mark" : "Missed!";
-      S.center = 0.25 + Math.random() * 0.5;
-      if (S.scores.length >= S.strikes) setTimeout(() => finish(grade(avg(S.scores))), 350);
-    }
-    if (S.game === "bellows") S.holding = v;
-    if (S.game === "precise" && v && S.rr > 0) {
-      const d = Math.abs(S.rr - S.R), q = Math.max(0, 1 - Math.max(0, d - S.tol * 0.35) / (S.tol * 1.6));
-      S.scores.push(q); S.msg = q > 0.9 ? "A clean cut!" : q > 0.55 ? "Good cut" : "Ragged cut"; sfx("click");
-      S.rr = 120 + Math.random() * 20; S.rspeed *= 1.15; S.R = 38 + Math.random() * 22;
-      if (S.scores.length >= S.cuts) setTimeout(() => finish(grade(avg(S.scores))), 300);
-    }
-    if (S.game === "mix") {
-      if (v && S.wait <= 0) S.holding = true;
-      else if (!v && S.holding) {
-        S.holding = false;
-        const d = Math.abs(S.mixv - S.target), q = Math.max(0, 1 - Math.max(0, d - S.tol * 0.25) / (S.tol * 1.5));
-        S.scores.push(q); S.msg = q > 0.9 ? "Just right!" : q > 0.55 ? "Close" : "Off colour"; sfx("potion");
-        if (S.scores.length >= S.rounds) setTimeout(() => finish(grade(avg(S.scores))), 400);
-        else { S.mixv = 0; S.target = 0.4 + Math.random() * 0.45; S.wait = 0.4; }
-      }
-    }
-  }
-  function tapRune(e, cv) {
-    const S = st; if (!S || S.over || S.phase !== "trace") return;
-    const b = cv.getBoundingClientRect(), x = (e.clientX - b.left) * 300 / b.width, y = (e.clientY - b.top) * 220 / b.height;
-    let best = -1, bd = 1e9; S.pts.forEach(([px, py], i) => { const d = Math.hypot(px - x, py - y); if (d < bd) { bd = d; best = i; } });
-    if (bd > 34 || S.taps.includes(best)) return;
-    const want = S.order[S.taps.length];
-    if (best === want) { S.taps.push(best); sfx("spell"); for (let i = 0; i < 8; i++) S.fx.push(spark(S.pts[best][0], S.pts[best][1], 1, "#9fd3ff")); }
-    else { S.wrong++; S.taps.push(want); sfx("click"); S.msg = "Wrong point"; }
-    if (S.taps.length >= S.order.length) setTimeout(() => finish(grade(runeScore(S))), 350);
-  }
-  const runeScore = (S) => { const good = (S.order.length - S.wrong) / S.order.length, slow = S.tapT > S.limit ? Math.max(0.6, 1 - (S.tapT - S.limit) * 0.08) : 1; return good * slow; };
-  const avg = (a) => a.reduce((x, y) => x + y, 0) / Math.max(1, a.length);
-  const spark = (x, y, q, c) => ({ x, y, vx: (Math.random() - 0.5) * 160, vy: -40 - Math.random() * 140 * (0.4 + q), life: 0.5 + Math.random() * 0.4, c: c || (Math.random() < 0.5 ? "#ffd27a" : "#ff9a3c") });
-  function step(dt) {
-    const S = st; S.t += dt;
-    S.fx = S.fx.filter((p) => (p.life -= dt) > 0); for (const p of S.fx) { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 320 * dt; }
-    if (S.game === "hammer") { S.pos += S.dir * S.speed * dt; if (S.pos > 1) { S.pos = 1; S.dir = -1; } if (S.pos < 0) { S.pos = 0; S.dir = 1; } S.hit = Math.max(0, S.hit - dt); }
-    if (S.game === "bellows") {
-      S.vel += ((S.holding ? 1.1 : 0) - 0.55) * dt * 1.6; S.vel = clamp(S.vel, -0.5, 0.6); S.vel *= 1 - 0.9 * dt;
-      S.heat = clamp(S.heat + S.vel * dt * 1.4 + (Math.sin(S.t * 2.3) * 0.02 * dt), 0, 1);
-      if (S.warm > 0) S.warm -= dt;
-      else { S.dur -= dt; const inb = S.heat >= S.lo && S.heat <= S.hi, near = Math.min(Math.abs(S.heat - S.lo), Math.abs(S.heat - S.hi)); S.inBand += inb ? dt : near < 0.06 ? dt * 0.4 : 0; S.scores = [S.inBand / 5]; }
-      if (S.holding && Math.random() < 0.5) S.fx.push(spark(150 + (Math.random() - 0.5) * 50, 150, 0.4));
-      if (S.dur <= 0) finish(grade(S.inBand / 5));
-    }
-    if (S.game === "precise" && S.scores.length < S.cuts) { S.rr -= S.rspeed * dt; if (S.rr <= 4) { S.scores.push(0); S.msg = "Too late!"; S.rr = 120; S.R = 38 + Math.random() * 22; if (S.scores.length >= S.cuts) finish(grade(avg(S.scores))); } }
-    if (S.game === "mix") { if (S.wait > 0) S.wait -= dt; if (S.holding) { S.mixv = Math.min(1.05, S.mixv + dt * 0.42); if (S.mixv >= 1.05) press(false); } if (S.holding && Math.random() < 0.3) S.fx.push(spark(150 + (Math.random() - 0.5) * 60, 140, 0.3, mixColour(S.mixv))); }
-    if (S.game === "rune") {
-      if (S.phase === "watch") { S.showT += dt; const per = 0.55; S.show = Math.floor(S.showT / per); if (S.show === Math.floor((S.showT - dt) / per) + 1 && S.show <= S.order.length) sfx("click"); if (S.showT > per * (S.order.length + 0.6)) { S.phase = "trace"; S.msg = "Now trace it!"; } }
-      else S.tapT += dt;
-    }
-  }
-  // blue → teal → green → gold → red: the mix colour as you stir
-  const MIXC = [[70, 110, 200], [60, 170, 170], [90, 180, 80], [220, 180, 60], [200, 60, 50]];
-  function mixColour(v) { const x = clamp(v, 0, 1) * (MIXC.length - 1), i = Math.min(MIXC.length - 2, Math.floor(x)), f = x - i; const c = MIXC[i].map((a, k) => Math.round(a + (MIXC[i + 1][k] - a) * f)); return `rgb(${c.join(",")})`; }
-  function prog() {
-    const S = st, el = DOM && document.querySelector("#cgprog"); if (!el || !S) return;
-    const g = S.game, k = S.scores.length + 1;
-    const n = g === "hammer" ? `Strike ${Math.min(k, 3)} of 3` : g === "precise" ? `Cut ${Math.min(k, 3)} of 3` : g === "mix" ? `Stir ${Math.min(k, 2)} of 2`
-      : g === "bellows" ? (S.warm > 0 ? "Get the fire going…" : `Pouring… ${Math.max(0, Math.ceil(S.dur))} s`) : S.phase === "watch" ? "Watch…" : `Point ${Math.min(S.taps.length + 1, 5)} of 5`;
-    el.textContent = S.msg ? `${n} · ${S.msg}` : n;
-  }
-
-  // ---- drawing: ink with soft light
-  function draw(cv) {
-    const S = st; if (!S) return;
-    const W = 300, H = 220, c = (typeof FITCANVAS !== "undefined" ? FITCANVAS.fixed(cv, W, H) : cv.getContext("2d"));   // sharp at any screen density (fitcanvas.js)
-    const rect = (x, y, w, h, col) => { c.fillStyle = col; c.fillRect(x, y, Math.max(1, w), Math.max(1, h)); };
-    const disc = (x, y, r, col, glow) => { c.save(); if (glow) { c.shadowColor = col; c.shadowBlur = glow; } c.fillStyle = col; c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill(); c.restore(); };
-    const ring = (x, y, r, col, w = 3) => { c.save(); c.strokeStyle = col; c.lineWidth = w; c.shadowColor = col; c.shadowBlur = 8; c.beginPath(); c.arc(x, y, Math.max(1, r), 0, Math.PI * 2); c.stroke(); c.restore(); };
-    // backdrop: a dark workshop lit by the fire / lamp / arcane glow
-    const tint = { hammer: "#ff8a3a", bellows: "#ff6a20", precise: "#d8b070", mix: "#7ac0a0", rune: "#7aa8ff" }[S.game];
-    { const gr = c.createRadialGradient(150, 150, 10, 150, 120, 220); gr.addColorStop(0, tint + "55"); gr.addColorStop(0.5, "#1a1410"); gr.addColorStop(1, "#070605"); c.fillStyle = gr; c.fillRect(0, 0, W, H); }
-    if (S.game === "hammer") {
-      // anvil with the glowing work on it, a bar above with the swinging marker
-      rect(90, 150, 120, 16, "#3c3d44"); rect(110, 166, 80, 24, "#2c2d33"); rect(70, 146, 40, 10, "#4a4a50");
-      const heat = 0.5 + 0.5 * Math.sin(S.t * 3); rect(118, 140, 70, 8, `rgb(255,${Math.round(120 + 80 * heat)},60)`);
-      c.save(); c.shadowColor = "#ff9a3c"; c.shadowBlur = 18; rect(118, 140, 70, 8, "rgba(255,180,90,.9)"); c.restore();
-      const bx = 24, bw = 252, by = 34;
-      rect(bx, by, bw, 18, "#2a2420"); rect(bx + (S.center - S.zone / 2) * bw, by, S.zone * bw, 18, "rgba(255,170,60,.85)");
-      rect(bx + (S.center - S.zone / 4) * bw, by + 4, S.zone / 2 * bw, 10, "#ffe2a0");
-      rect(bx + S.pos * bw - 3, by - 8, 6, 34, "#f4ecd8");
-      // the hammer: raised, then down when you strike
-      const down = S.hit > 0, hx = 150, hy = down ? 112 : 70, ang = down ? 0.1 : -0.7;
-      c.save(); c.translate(hx + 34, hy + 30); c.rotate(ang); rect(-4, -48, 8, 52, "#6b4a2a"); rect(-18, -60, 36, 18, "#8a8c94"); c.restore();
-    }
-    if (S.game === "bellows") {
-      // furnace mouth, a heat gauge with the gold band
-      rect(80, 100, 140, 90, "#2e231b"); const h = S.heat;
-      disc(150, 150, 22 + 20 * h, `rgb(255,${Math.round(90 + 140 * h)},${Math.round(30 + 60 * h)})`, 30);
-      const gx = 246, gy = 30, gh = 160; rect(gx, gy, 22, gh, "#231d18");
-      rect(gx, gy + (1 - S.hi) * gh, 22, (S.hi - S.lo) * gh, "rgba(214,178,94,.8)");
-      rect(gx - 6, gy + (1 - h) * gh - 3, 34, 6, h >= S.lo && h <= S.hi ? "#ffe9a8" : "#ff6a4a");
-      // the bellows themselves squeeze while you pump
-      const sq = S.holding ? 0.6 + 0.2 * Math.sin(S.t * 18) : 1;
-      rect(24, 120, 44, 40 * sq, "#6b4a2a"); rect(60, 134, 26, 10, "#4a4a50");
-      // pour progress
-      rect(24, 30, 200, 10, "#231d18"); rect(24, 30, 200 * clamp(S.inBand / 5, 0, 1), 10, "#d6b25e");
-    }
-    if (S.game === "precise") {
-      // a hide on the rack / a gem on the bench, the mark and the closing ring
-      c.save(); c.fillStyle = "#6e4c30"; c.beginPath(); c.ellipse(150, 115, 86, 66, 0.1, 0, Math.PI * 2); c.fill(); c.restore();
-      ring(150, 115, S.R, "#ffd27a", 4); ring(150, 115, S.rr, "#f4ecd8", 2);
-    }
-    if (S.game === "mix") {
-      // mortar/flask with the mix colour; the target swatch on the right
-      const col = mixColour(S.mixv);
-      rect(70, 70, 120, 110, "#2a2622"); rect(78, 90 + (1 - Math.min(1, S.mixv * 0.6 + 0.4)) * 60, 104, 86 - (1 - Math.min(1, S.mixv * 0.6 + 0.4)) * 60, col);
-      c.save(); c.globalAlpha = 0.35; disc(130, 120, 50, col, 30); c.restore();
-      rect(214, 70, 60, 60, "#231d18"); rect(220, 76, 48, 48, mixColour(S.target));
-      c.fillStyle = "#cfc6b0"; c.font = "12px sans-serif"; c.textAlign = "center"; c.fillText(LX("Aim"), 244, 146);
-      rect(24, 200, 252, 8, "#231d18"); for (let i = 0; i < 25; i++) rect(24 + i * 10.08, 200, 10.1, 8, mixColour(i / 24));
-      rect(24 + clamp(S.mixv, 0, 1) * 252 - 2, 194, 4, 20, "#f4ecd8");
-    }
-    if (S.game === "rune") {
-      ring(150, 112, 92, "rgba(122,168,255,.35)", 2);
-      c.save(); c.strokeStyle = "rgba(160,200,255,.9)"; c.lineWidth = 3; c.shadowColor = "#9fd3ff"; c.shadowBlur = 12; c.beginPath(); S.taps.forEach((i, k) => { const [x, y] = S.pts[i]; k ? c.lineTo(x, y) : c.moveTo(x, y); }); c.stroke(); c.restore();
-      S.pts.forEach(([x, y], i) => {
-        const lit = S.phase === "watch" && S.order[S.show] === i, done = S.taps.includes(i);
-        disc(x, y, lit ? 15 : 11, lit ? "#e8f4ff" : done ? "#9fd3ff" : "#3a4a70", lit ? 26 : done ? 12 : 0);
-      });
-    }
-    for (const p of S.fx) rect(p.x, p.y, 3, 3, p.c);
-  }
-  function finish(g, quick) {
-    if (!st || st.over) return;
-    const S = st; S.over = true; cancelAnimationFrame(S.raf);
-    const el = DOM && document.querySelector("#craftgame");
-    if (el && !quick) { const c = el.querySelector(".cgcard"); const b = document.createElement("div"); b.className = `cgresult g-${g}`; b.textContent = label(g); c.appendChild(b); if (g === "perfect" || g === "masterful") sfx("coin"); }
-    setTimeout(() => { close(); S.done(g); }, quick || reduce() ? 0 : 700);
-  }
-  function close() { if (st?.raf) cancelAnimationFrame(st.raf); if (DOM) document.querySelector("#craftgame")?.remove(); st = null; }
+  function close() { if (cur) { const c = cur; cur = null; try { c.run.cancel("close"); } catch (e) { /* gone */ } } if (DOM) document.querySelector("#craftgame")?.remove(); }
 
   // which game goes with which job
-  const gameFor = (kind, id) => kind === "smith" ? (SMITH.RECIPES[id]?.group === "jewel" ? "precise" : "hammer") : kind === "refine" ? (SMITH.REFINE[id]?.[3] === "smelt" ? "bellows" : "precise") : kind === "alch" ? "mix" : "rune";
-  return { GRADES, QUICK, grade, label, bonus, factor, used, count, smithMake, refine, brew, enchant, run, close, gameFor, wantsGame, mixColour, state: () => st, _finish: finish, _press: press, runeScore };
+  const gameFor = (kind, id) => kind === "smith" ? (SMITH.RECIPES[id]?.group === "jewel" ? "precise" : "hammer") : kind === "refine" ? (SMITH.REFINE[id]?.[3] === "smelt" ? "bellows" : "precise") : kind === "alch" ? "mix" : kind === "temper" ? "temper" : kind === "carve" ? "carve" : "rune";
+  /* improving gear at the forge with a grade [mgcraft]: Great and better add the forging bonus on top of the usual step
+     (the same small, capped, fading temper bonus as making it); Botched: the ingot is used up and nothing changes */
+  function temper(s, rowId, g = QUICK) {
+    const r = G.invRow(s, rowId);
+    if (!r || g === QUICK || g === "good" || g === "rough") return TOWNS.temper(s, rowId);
+    const info = TOWNS.temperInfo ? TOWNS.temperInfo(s, r) : null;
+    if (g === "botched") {
+      const forge = s.location && (G.shopTypes(s.location).includes("blacksmith") || (typeof HSROOMS !== "undefined" && HSROOMS.station(s, "forge")));
+      if (!forge || !info || info.block || info.mw) return TOWNS.temper(s, rowId);
+      const ing = s.inv.find((x) => x.item === info.ingot); if (!ing) return TOWNS.temper(s, rowId);
+      G.take(s, ing.id);
+      return `The stone skips and the edge rolls: the ${D.ITEMS[info.ingot].name} is spent and ${D.ITEMS[r.item].name} is no better.`;
+    }
+    const m = TOWNS.temper(s, rowId);
+    if (!/^You hammer/.test(m)) return m;
+    const sub = smithSub(r.item), b = bonus(s, "smith", g, sub);
+    if (b > 0) { r.temper = (r.temper || 0) + b; count(s, "smith"); }
+    return m + note(g, b > 0 ? `+${b} ${sub === "weapon" ? "damage" : "armor"}.` : "");
+  }
+  return { GRADES, QUICK, grade, label, bonus, factor, used, count, smithMake, refine, brew, enchant, temper, run, close, gameFor, pick, widen, wantsGame, state: () => cur && { game: cur.game, o: cur.o, el: DOM ? document.querySelector("#craftgame") : null } };
 })();

@@ -415,6 +415,10 @@ const SOUND = (() => {
   // [mgcore] mini-game sounds (tools/sfxgen.py sfx-mg-*): without the files they fall back to the nearest synth
   Object.assign(ALIAS, { "mg-ink": "click", "mg-rune": "spell", "mg-spark": "clang", "mg-parry": "block", "mg-creak": "click", "mg-loose": "arrow", "mg-slash": "swing", "mg-perfect": "levelup", "mg-tick": "click" });
   Object.assign(GAP, { "mg-ink": 0.045, "mg-tick": 0.03, "mg-spark": 0.06, "mg-creak": 0.5 });
+  // [mgcraft] crafting mini-game sounds (tools/sfxgen.py sfx-mg-*)
+  Object.assign(ALIAS, { "mg-bellows": "swing", "mg-anvil": "clang", "mg-fold": "clang", "mg-hiss": "potion", "mg-skim": "potion", "mg-drip": "click", "mg-cut": "swing", "mg-chisel": "click",
+    "mg-pour": "potion", "mg-grind": "ui-grind", "mg-chime": "heal", "mg-bubble": "potion", "mg-hum": "spell", "mg-whet": "swing" });
+  Object.assign(GAP, { "mg-anvil": 0.07, "mg-drip": 0.05, "mg-cut": 0.05, "mg-chisel": 0.05, "mg-grind": 0.2, "mg-whet": 0.15, "mg-bellows": 0.15, "mg-hum": 0.08, "mg-skim": 0.2 });
   function resolve(name) {
     for (let i = 0; i < 4 && name; i++) { if (chain(name).some((n) => FX[n] || sfxBuf[n]?.length) || !ALIAS[name]) return name; name = ALIAS[name]; }
     return name;
@@ -448,7 +452,7 @@ const SOUND = (() => {
      Effects are decoded once into memory (they're short); music streams from an <audio> element routed into the
      music bus, so the volume sliders, mute and the background fade all still apply. Under browser automation nothing
      is fetched unless the URL has ?audio (keeps screen tests quiet). */
-  const FILE_VOL = { "mg-ink": 0.28, "mg-rune": 0.5, "mg-spark": 0.35, "mg-parry": 0.55, "mg-creak": 0.4, "mg-loose": 0.5, "mg-slash": 0.4, "mg-perfect": 0.45, "mg-tick": 0.3, click: 0.3, page: 0.35, chat: 0.35, coin: 0.4, potion: 0.45, swing: 0.45, hit: 0.55, clang: 0.5, equip: 0.45,
+  const FILE_VOL = { "mg-bellows": 0.45, "mg-anvil": 0.5, "mg-fold": 0.5, "mg-hiss": 0.45, "mg-skim": 0.4, "mg-drip": 0.35, "mg-cut": 0.35, "mg-chisel": 0.4, "mg-pour": 0.35, "mg-grind": 0.3, "mg-chime": 0.4, "mg-bubble": 0.4, "mg-hum": 0.35, "mg-whet": 0.35, "mg-ink": 0.28, "mg-rune": 0.5, "mg-spark": 0.35, "mg-parry": 0.55, "mg-creak": 0.4, "mg-loose": 0.5, "mg-slash": 0.4, "mg-perfect": 0.45, "mg-tick": 0.3, click: 0.3, page: 0.35, chat: 0.35, coin: 0.4, potion: 0.45, swing: 0.45, hit: 0.55, clang: 0.5, equip: 0.45,
     spell: 0.5, levelup: 0.5, quest: 0.5, arrive: 0.5, victory: 0.55, death: 0.55, shout: 0.65, dragon: 0.65,
     "turn-me": 0.45, "turn-foe": 0.5, round: 0.4, windup: 0.5, dot: 0.4, heal: 0.4, heartbeat: 0.55,
     ui: 0.45, "ui-confirm": 0.5, "ui-tick": 0.3, "ui-grind": 0.32, "ui-hover": 0.4, "ui-deny": 0.45,

@@ -64,6 +64,10 @@
      poor|impact|clang|draw) (Settings → Fights → Vibration in mini-games); api.frame(fn(t, dt)) for animation (frozen
      during hit-stop); api.pointer({down, move, up, hover, wheel}) multi-touch strokes in picture units (coalesced
      events: exact lines); api.keys(fn, take); api.progress(p); api.setHint(html); api.cap(key) a key cap.
+     [mgcraft] api.buttons([{ id, label, primary, warn, disabled, on() }]) a row of big action buttons under the picture
+     ("Take it out", "Reheat", "To the water": steps the player decides on; 44 px on touch; call again to change them,
+     [] hides the row); api.button(id) → that button. o.id gives the overlay an element id (crafting: "craftgame", so
+     the phone's back button and the screens that wait for a game find it).
    - Accessibility: reduced() (Settings → Accessibility → Reduce motion: no shake, no flying particles, still sway),
      Easy timing (ACCESS.zoneEase) widens every tolerance, PAL (Okabe-Ito colours) and every cue also has a shape
      (solid vs dashed, ring vs plate, hatched danger), never colour alone; the Auto button is always there.
@@ -524,8 +528,10 @@ const MGCORE = (() => {
         + `<div class="mcg-lesson" role="note"></div>`
         + `<small class="mcg-hint mg-hint">${esc(tr(o.hint || ""))}</small>`
         + `<div class="mcg-tip${showTip ? " on" : ""}" role="note">${esc(tr(tipTxt))}</div>`
+        + `<div class="mcg-acts" hidden></div>`
         + `<div class="mcg-btns"><button type="button" class="mcg-btn mcg-help" aria-label="${esc(tr("How to play"))}" title="${esc(tr("How to play"))}">?</button><button type="button" class="mcg-btn mcg-auto" title="${esc(tr("Auto: an average result"))}">${esc(tr("Auto"))}</button></div>`
         + `</div>`;
+      if (o.id) el.id = o.id;
       host.appendChild(el);
       el._mg = { def, puzzle: pz, ctx };   // screen tests and the bug reporter read the puzzle from here
       // while a game is up, hover tooltips stay hidden (a cursor left over a button must not cover the picture)
@@ -598,6 +604,18 @@ const MGCORE = (() => {
           haptic(k.haptic || "impact");
         },
         ghost: (demo) => { dropGhost(); dropGhost = ghost(api, demo); },
+        /* [mgcraft] the action row: big buttons for the steps the player decides on (never a clock) */
+        buttons: (list) => {
+          const row = el.querySelector(".mcg-acts"); if (!row) return;
+          row.innerHTML = (list || []).map((b) => `<button type="button" class="mcg-btn mcg-act${b.primary ? " pri" : ""}${b.warn ? " warn" : ""}" data-a="${esc(b.id)}"${b.disabled ? " disabled" : ""}>${b.icon ? `<i aria-hidden="true">${b.icon}</i>` : ""}${esc(tr(b.label))}${b.key && pc ? cap(b.key, "sm") : ""}</button>`).join("");
+          row.hidden = !(list && list.length);
+          for (const b of row.querySelectorAll("button")) {
+            const d = (list || []).find((x) => x.id === b.dataset.a);
+            b.addEventListener("pointerdown", (ev) => ev.stopPropagation());
+            b.addEventListener("click", (ev) => { ev.preventDefault(); ev.stopPropagation(); if (fin || b.disabled) return; dropGhost(); sfx("mg-tick"); haptic("tap"); try { d && d.on && d.on(); } catch (e) { console.error("mgcore button", def.id, e); } });
+          }
+        },
+        button: (id) => el.querySelector(`.mcg-acts [data-a="${id}"]`),
         done: (answer) => {
           if (fin) return;
           let r; try { r = def.score(pz, answer, ctx); } catch (e) { console.error("mgcore score", def.id, e); r = { score: 0.5, parts: {} }; }

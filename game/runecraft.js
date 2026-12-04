@@ -235,12 +235,21 @@ const RUNECRAFT = (() => {
     }
     return s;
   }
-  function craft(s, spec, name, t = (typeof G !== "undefined" && G.now ? G.now() : Date.now() / 1000)) {
+  /* [mgcraft] the carving at the Rune table (mg_craft.js "carve"): clean carving wastes less chalk, silver and soul
+     dust, so the work costs less; botched carving costs a little more. The spell itself is the same either way (it
+     never beats the bought spells of its tier). The saving fades with the day's carvings like other craft bonuses. */
+  const CARVE_FEE = { botched: 1.15, rough: 1.05, good: 1, great: 0.94, masterful: 0.88, perfect: 0.82 };
+  function feeFor(s, d, g) {
+    const k = CARVE_FEE[g] ?? 1, f = k < 1 && typeof CG !== "undefined" && CG.factor ? CG.factor(s, "carve") : 1;
+    return Math.max(1, R(fee(d) * (1 + (k - 1) * f)));
+  }
+  function craft(s, spec, name, t = (typeof G !== "undefined" && G.now ? G.now() : Date.now() / 1000), g = "good") {
     if (!canCraftHere(s)) return { err: "You need the Rune table: at the College of Winterhold or an arcane enchanter." };
     if ((s.runeSpells || []).length >= MAX) return { err: `You can keep ${MAX} rune spells. Forget one first.` };
     const d = design(s, spec); if (d.err) return d;
-    const price = fee(d);
-    if ((s.gold || 0) < price) return { err: `The work takes ${price} gold. You have ${s.gold || 0}.` };
+    if ((s.gold || 0) < fee(d)) return { err: `The work takes ${fee(d)} gold. You have ${s.gold || 0}.` };
+    const price = Math.min(s.gold || 0, feeFor(s, d, g));
+    if ((CARVE_FEE[g] ?? 1) < 1 && typeof CG !== "undefined" && CG.count) CG.count(s, "carve");
     s.rcNext = (s.rcNext || 0) + 1;
     const id = `rc_${String(s.id || "me").replace(/[^\w]/g, "_")}_${s.rcNext}`;
     const auto = names(d, s.rcNext * 7 + (s.runeSpells || []).length * 13 + d.cost);
@@ -254,7 +263,8 @@ const RUNECRAFT = (() => {
     register(s);
     const sk = G.useSkill ? G.useSkill(s, d.school, 15 + d.cost / 5) : [];
     if (G.useSkill && G.skill(s, "Enchanting") != null && s.skills?.Enchanting) G.useSkill(s, "Enchanting", 8);
-    return { id, rec, text: `You trace the runes and bind them: "${nm}" (${price} gold). Cast it from the Magic menu.` + (sk && sk.length ? " " + sk.join(". ") : "") };
+    const carved = price < fee(d) ? ` Clean carving: it cost ${fee(d) - price} gold less.` : price > fee(d) ? ` The chisel slipped: ${price - fee(d)} gold more in wasted silver.` : "";
+    return { id, rec, text: `You trace the runes and bind them: "${nm}" (${price} gold). Cast it from the Magic menu.` + carved + (sk && sk.length ? " " + sk.join(". ") : "") };
   }
   function forget(s, id) {
     const c = (s.runeSpells || []).find((x) => x.id === id); if (!c) return "You don't have that spell.";
@@ -565,14 +575,26 @@ const RUNECRAFT = (() => {
     const a = b.dataset.rx;
     if (a === "close") { close(); ui.cb.refresh && ui.cb.refresh(); return; }
     if (a === "craft") {
-      const r = craft(s, ui.spec, ui.name);
-      if (r.err) { ui.msg = r.err; render(); return; }
-      if (typeof SOUND !== "undefined" && SOUND.fx) SOUND.fx("spell");
-      ui.msg = r.text; ui.name = ""; ui.tab = "mine";
-      ui.cb.save && ui.cb.save(); ui.cb.say && ui.cb.say(r.text);
-      render(); return;
+      // [mgcraft] carve the runes first (the Rune table's mini-game), then bind them
+      const d0 = design(s, ui.spec);
+      if (!d0.err && (s.gold || 0) >= fee(d0) && (s.runeSpells || []).length < MAX && typeof CG !== "undefined" && CG.run && !document.querySelector("#craftgame")) {
+        const E = ELEMENTS[d0.el];
+        CG.run("carve", { skill: G.skill(s, E.school), skillName: E.school, what: `${T(E.name)} · ${T(DELIVERIES[d0.dl].name)}`, el: d0.el, dl: d0.dl, mods: d0.mods, s, col: (E.col.match(/\w\w/g) || []).map((h) => parseInt(h, 16)) }, (g) => finishCraft(g));
+        return;
+      }
+      finishCraft("good"); return;
     }
     if (a === "forget") { ui.msg = forget(s, b.dataset.id); ui.cb.save && ui.cb.save(); render(); }
+  }
+  function finishCraft(g) {
+    if (!ui) return;
+    const s = ui.s;
+    const r = craft(s, ui.spec, ui.name, undefined, g);
+    if (r.err) { ui.msg = r.err; render(); return; }
+    if (typeof SOUND !== "undefined" && SOUND.fx) SOUND.fx("spell");
+    ui.msg = r.text; ui.name = ""; ui.tab = "mine";
+    ui.cb.save && ui.cb.save(); ui.cb.say && ui.cb.say(r.text);
+    render();
   }
   function onInput(e) {
     if (!ui) return;

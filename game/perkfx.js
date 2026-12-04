@@ -211,8 +211,11 @@ const PFX = (() => {
     [ "Smithing", "glass_smithing", "Glass Smithing", 1, [70], ["advanced_armors", "elven_smithing"], "Improving adds another 1. [Skyrim]", [["temper", 1, {}]]],
     [ "Smithing", "dragon_armor", "Dragon Armor", 1, [100], ["daedric_smithing", "glass_smithing"], "Weapons you wear hit 5% harder and armor you wear protects 5% more. [Skyrim]", [["out", 0.05, { weapon: 1 }], ["armorpct", 0.05, {}]]],
     [ "Smithing", "whetstone", "Whetstone Master", 1, [40], ["steel_smithing"], "Improved weapons hit 5% harder. [OURS]", [["out", 0.05, { tempered: 1 }]]],
-    [ "Smithing", "forge_sense", "Forge Sense", 2, [15, 45], [], "Forging mini-game: the gold heat and quench bands are 25% wider per rank, the metal cools 20% slower per rank (the rings close slower too), and great work saves material a little more often. [OURS]", [["forgeheat", 0.25, {}], ["forgecool", 0.2, {}], ["forgesave", 0.03, {}]]],
+    [ "Smithing", "forge_sense", "Forge Sense", 2, [15, 45], [], "The forge's mini-games (forging, smelting, cutting, jewels and the whetstone) are 25% more forgiving per rank, hot metal cools 20% slower per hammer blow, and great work saves material a little more often. [OURS]", [["forgeheat", 0.25, {}], ["forgecool", 0.2, {}], ["forgesave", 0.03, {}]]],
+    // [mgcraft] the crafting mini-games (mg_craft.js): perks with real effects on the alchemy and enchanting games
+    [ "Alchemy", "steady_pestle", "Steady Pestle", 1, [20], ["alchemist"], "The alchemy lab's mini-game is 30% more forgiving, and the ingredient that goes in next glows faintly in your hand. [OURS]", [["brewtol", 0.3, {}], ["brewread", 1, {}]]],
     // ---------------------------------------------------------------- Enchanting (3 → 14)
+    [ "Enchanting", "glyph_binder", "Glyph Binder", 1, [25], ["enchanter"], "The arcane enchanter's mini-game is 30% more forgiving, and a glyph never takes more of the soul's light than it wants. [OURS]", [["enchtol", 0.3, {}], ["enchsnap", 1, {}]]],
     [ "Enchanting", "fire_enchanter", "Fire Enchanter", 1, [30], ["soul_squeezer"], "Fire enchantments are 25% stronger. [Skyrim]", [["ench", 0.25, { el: "fire" }]]],
     [ "Enchanting", "frost_enchanter", "Frost Enchanter", 1, [40], ["fire_enchanter"], "Frost enchantments are 25% stronger. [Skyrim]", [["ench", 0.25, { el: "frost" }]]],
     [ "Enchanting", "storm_enchanter", "Storm Enchanter", 1, [50], ["frost_enchanter"], "Shock enchantments are 25% stronger. [Skyrim]", [["ench", 0.25, { el: "shock" }]]],
@@ -388,7 +391,7 @@ const PFX = (() => {
     [ "Illusion", "aff_embrace", "Embrace the Curse", 1, [25], ["novice_illusion"], "You stop fighting what's in your blood: every affliction's upsides are 50% stronger. [OURS]", [["affup", 0.5, {}]]],
     [ "Restoration", "aff_warding", "Warding Rites", 1, [30], ["novice_restoration"], "Old prayers and salt lines keep the worst at bay: every affliction's downsides are 40% weaker. [OURS]", [["affdown", 0.4, {}]]],
     // rune spell crafting (runecraft.js reads rcbudget / rcmods / rcturns)
-    [ "Destruction", "rune_scholar", "Rune Scholar", 2, [30, 60], ["novice_destruction"], "Spells you craft at the Rune table get a 5/10% bigger power budget. [OURS]", [["rcbudget", [0.05, 0.1], {}]]],
+    [ "Destruction", "rune_scholar", "Rune Scholar", 2, [30, 60], ["novice_destruction"], "Spells you craft at the Rune table get a 5/10% bigger power budget, and carving their runes is 15/30% more forgiving. [OURS]", [["rcbudget", [0.05, 0.1], {}], ["carvetol", [0.15, 0.3], {}]]],
     [ "Mysticism", "spellwright", "Spellwright", 1, [40], ["spell_absorption"], "Spells you craft at the Rune table can carry two modifiers. [OURS]", [["rcmods", 1, {}]]],
     [ "Destruction", "runic_echo", "Runic Echo", 1, [50], ["rune_master"], "Your crafted cloaks, walls and healing circles last a round longer, and a crafted rune trap re-arms once at half strength. [OURS]", [["rcturns", 1, {}]]],
     // Daedric bargains (bargains.js reads dbdeed / dbcurse / dbpow)
