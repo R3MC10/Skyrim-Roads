@@ -7,12 +7,15 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b503-mainfix": ["Jedno słowo na rupiecie",
+      "Polski: rzeczy do sprzedania hurtem wszędzie nazywają się teraz tak samo, rupiecie (zamiast raz „złom”, raz „graty”, raz „śmieci”): w zakładce Bohater, w plecaku, w sklepie, w mieście i u towarzysza.",
+      "Lista Już wkrótce pokazuje to, nad czym naprawdę teraz pracujemy: nowe minigry, nowy sposób walki (beta) i nową zakładkę Świat."],
     "b502-towntab": ["Miasto, Społeczność i Menu po prostu",
       "Gdy wchodzisz do miasta, widzisz samo miasto: jego obraz ze świecącymi miejscami na budynkach (karczma, kuźnia, targ, świątynia, dzielnice, twój dom, loża, stajnie...). Dotknij jednego, żeby wejść; przycisk wstecz wyprowadza cię z powrotem.",
       "Nocą zapalają się okna, a miejsca świecą razem z nimi. Zamknięte miejsca robią się szare.",
       "Ludzie, którzy mają dla ciebie robotę, są zaznaczeni na obrazie: „!” to zadanie albo zlecenie tutaj, „?” to coś do oddania. Złoty to główna historia, srebrny zadanie poboczne, brązowy zlecenie, czerwony frakcja.",
-      "Pod obrazem jest krótka lista: co dzieje się teraz, twoje zwykłe przystanki i sprzedaż gratów, a potem to, co jest teraz otwarte: Sklepy, Usługi, Praca i Twoje miejsca. Długie grupy i zamknięte miejsca się zwijają.",
-      "Karczma, Sprzedaj graty, Dziennik i Wyjdź zawsze są na dole ekranu. Farmy, obozy i inne miejsca w dziczy działają tak samo.",
+      "Pod obrazem jest krótka lista: co dzieje się teraz, twoje zwykłe przystanki i sprzedaż rupieci, a potem to, co jest teraz otwarte: Sklepy, Usługi, Praca i Twoje miejsca. Długie grupy i zamknięte miejsca się zwijają.",
+      "Karczma, Sprzedaj rupiecie, Dziennik i Wyjdź zawsze są na dole ekranu. Farmy, obozy i inne miejsca w dziczy działają tak samo.",
       "Społeczność ma trzy duże zakładki: Ludzie (na górze twoja drużyna z rolą i gotowością każdego, Zaproś i Opuść, niżej znajomi), Razem i Czat. Kompania, Wymiany, Frakcja i Królestwo są pod Więcej.",
       "Razem otwiera się na dużych kafelkach, po jednym na każde wspólne zajęcie. Prywatne wiadomości są teraz w Czacie.",
       "Menu to kilka dużych kafelków: Ustawienia, Pomoc, Nowości, Zgłoś problem, Diagnostyka oraz Konto i zapis. Cała reszta jest w zakładkach na dole (i pod Wszystkie ekrany).",
@@ -1470,6 +1473,9 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     "More hand-painted pictures: gates, regions and icons": "Więcej ręcznie malowanych obrazów: bramy, krainy i ikony",
     "Menus that are easier to read and find things in on a phone": "Menu, które na telefonie łatwiej czytać i łatwiej w nich coś znaleźć",
     "Fairer numbers for the new careers, homes and dungeons, and more fixes from playing them": "Uczciwsze liczby dla nowych zawodów, domów i lochów oraz kolejne poprawki z grania w nie",
+    "New mini-games: fights, picking locks and pockets, crafting, gathering, mining, hunting, fishing, bard songs and tavern games": "Nowe minigry: walka, otwieranie zamków i kradzież kieszonkowa, rzemiosło, zbieractwo, górnictwo, polowanie, wędkowanie, pieśni barda i gry w karczmie",
+    "A new way to fight, as a beta you can switch on: everyone acts when their own bar fills, with roles and banners for your party": "Nowy sposób walki jako beta, którą możesz włączyć: każdy działa, gdy napełni się jego pasek, a drużyna dostaje role i sztandary",
+    "A new World tab: the map fills the screen and comes alive, with one slim bar for what to do next": "Nowa zakładka Świat: mapa wypełnia ekran i ożywa, a jeden wąski pasek podpowiada, co dalej",
   };
   const W = I18N_EXTRA.words;
   const put = (en, pl) => { if (en && pl && !(en in W)) W[en] = pl; };

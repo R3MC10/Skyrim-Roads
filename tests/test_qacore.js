@@ -101,11 +101,14 @@ ok(/from the Hero tab/.test(src("dawnguard.js")) && !/the Character tab/.test(sr
     "You have no ingredients. Gather them on the road, in dungeons, or buy them at the general store and court wizard.", "12% there"])
     ok(P(en) && !/\b(gold|the|you|lock|there)\b/i.test(P(en)), "road / pack line in Polish: " + en + " → " + P(en));
   let rolled = 0;
+  // road tales (roadtales_data.js) are written in both languages: on a Polish screen the title already IS the Polish half
+  // of its T("English", "Polski") pair, and some of those have no Polish letters ("Moneta na drodze", "Starcie na rozstajach")
+  const OWNPL = new Set([...src("roadtales_data.js").matchAll(/\b(?:T|WALK)\("(?:[^"\\]|\\.)*",\s*"((?:[^"\\]|\\.)*)"/g)].map((m) => m[1]));
   vm.runInContext(`var __seen = []; for (let i = 0; i < 1500; i++) { const s = G.newSave("q" + i, "Q", "nord"); s.level = 1 + i % 30; const e = ROAD_EVENTS.roll(s); if (!e) continue;
     for (const [key, label] of (ROAD_EVENTS.choices(e, s) || [])) { const s2 = JSON.parse(JSON.stringify(s)); const r = ROAD_EVENTS.choose(s2, e, key); __seen.push([e.id, e.title || "", label, r && r.text || ""]); } }`, g);
   for (const [id, title, label, text] of vm.runInContext("__seen", g)) {
     rolled++;
-    const pl = (x) => P(x) != null || P(x.trim()) != null || /[ąćęłńóśźż„]/i.test(x);
+    const pl = (x) => P(x) != null || P(x.trim()) != null || /[ąćęłńóśźż„]/i.test(x) || OWNPL.has(x) || OWNPL.has(x.replace(/ \([^()]*\)$/, ""));   // a skill check adds "(Atletyka · 40%)"
     if (/^(dbg|aff)_/.test(id)) continue;   // bargains.js / afflictions.js write their events in Polish directly
     if (title && id !== "book") ok(pl(title), `Polish for event title ${id}: ${title}`);   // book events are titled with the book's name
     ok(pl(label), `Polish for choice ${id}: ${label}`);

@@ -10,6 +10,10 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
+    { id: "b503-mainfix", build: 503, date: "4 Dec 2026", title: "One word for junk", items: [
+      "Polish: things you sell in bulk are now called the same everywhere, rupiecie (instead of sometimes \"złom\", \"graty\" or \"śmieci\"): on the Hero tab, in your pack, at shops, in town and with your follower.",
+      "Coming next now shows what we're really working on: new mini-games, a new way to fight (beta) and a new World tab.",
+    ] },
     { id: "b502-towntab", build: 502, date: "4 Dec 2026", title: "Town, Social and Menu made simple", items: [
       "Arriving in a town shows the town itself: its painting with glowing places standing on the buildings (inn, smithy, market, temple, districts, your house, the lodge, stables...). Tap one to walk in; its back button brings you out again.",
       "At night the windows light up and the places glow with them. Closed places go grey.",
@@ -3212,12 +3216,12 @@ const PATCHNOTES = (() => {
   ];
   // Coming next: refresh this list whenever you add a patch note that ships one of its lines (or every few builds).
   // NEXT_AT is the build it was last written for; tests/test_comingnext.js fails once it is 4+ builds behind the newest note.
-  const NEXT_AT = 475;
+  const NEXT_AT = 503;
   const NEXT = [
     "Our own campaign: a long new story with new regions, companions and enemies. It's a surprise, so no details yet",
-    "More hand-painted pictures: gates, regions and icons",
-    "Menus that are easier to read and find things in on a phone",
-    "Fairer numbers for the new careers, homes and dungeons, and more fixes from playing them",
+    "New mini-games: fights, picking locks and pockets, crafting, gathering, mining, hunting, fishing, bard songs and tavern games",
+    "A new way to fight, as a beta you can switch on: everyone acts when their own bar fills, with roles and banners for your party",
+    "A new World tab: the map fills the screen and comes alive, with one slim bar for what to do next",
   ];
   /* release: hidden new-campaign entries show (at the top) only once the campaign is on; "Coming next" drops the surprise line */
   try {
