@@ -138,6 +138,16 @@ const famOf = { damage: "dmg", rune: "dmg", cloak: "dmg", dot: "dmg", heal: "hea
   }
   console.log("closest to the best bought spell:", JSON.stringify(worst));
 }
+// ---- 5b. [mgcraft] the carving mini-game: clean carving costs a little less gold, a botch a little more; the spell is the same
+{
+  const spec = { el: "fire", dl: "bolt" }, mk = () => { const s = mage(60); s.gold = 5000; return s; };
+  const a = mk(), b = mk(), q = mk(), d0 = R.design(a, spec), fee = R.fee(d0);
+  const ra = R.craft(a, spec, "", undefined, "perfect"), rb = R.craft(b, spec, "", undefined, "botched"), rq = R.craft(q, spec, "", undefined, "good");
+  ok(5000 - q.gold === fee && 5000 - a.gold < fee && 5000 - b.gold > fee, `carving: good pays the fee (${fee}), perfect less (${5000 - a.gold}), botched more (${5000 - b.gold})`);
+  ok(5000 - a.gold >= Math.round(fee * 0.8) && 5000 - b.gold <= Math.round(fee * 1.16), "the carving changes the fee by a fifth at most");
+  ok(D.SPELLS[ra.id].amount === D.SPELLS[rq.id].amount && D.SPELLS[rb.id].cost === D.SPELLS[rq.id].cost, "the spell itself is the same whatever the carving");
+  ok(/Clean carving/.test(ra.text) && /chisel slipped/.test(rb.text) && !/carving|chisel/.test(rq.text), "the result says what the carving did");
+}
 // ---- 6. both fight systems; the modifiers do what they say; combos
 {
   const s = mage(60);

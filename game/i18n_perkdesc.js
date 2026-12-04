@@ -1,7 +1,7 @@
 /* i18n_perkdesc.js: Polish for perk descriptions (Character → Perks, the perk tree pop-up, the Perks menu). perks.js looks each
    description up here before it picks the rank's numbers out of "10/15/20%" ladders, so the Polish keeps the same ladders and
    says "na rangę" where English says "per rank". Keys are the descriptions without their trailing [Skyrim]/[OURS] note. */
-var PERKDESC_PL = {"One-handed weapons do 20% more damage per rank.":"Broń jednoręczna zadaje o 20% więcej obrażeń na rangę.",
+var PERKDESC_PL = {"The alchemy lab's mini-game is 30% more forgiving, and the ingredient that goes in next glows faintly in your hand.":"Minigra w pracowni alchemicznej wybacza o 30% więcej, a składnik, który ma wejść jako następny, lekko świeci ci w dłoni.","The arcane enchanter's mini-game is 30% more forgiving, and a glyph never takes more of the soul's light than it wants.":"Minigra przy stole zaklinacza wybacza o 30% więcej, a glif nigdy nie weźmie więcej światła duszy, niż chce.","One-handed weapons do 20% more damage per rank.":"Broń jednoręczna zadaje o 20% więcej obrażeń na rangę.",
   "Power attacks with one-handed weapons cost 25% less stamina.":"Potężne ataki bronią jednoręczną kosztują o 25% mniej Wytrzymałości.",
   "Swords: 10/15/20% chance of a critical hit doing 25/50/75% extra critical damage.":"Miecze: 10/15/20% szansy na trafienie krytyczne zadające 25/50/75% dodatkowych obrażeń krytycznych.",
   "Maces ignore 25/50/75% of armor.":"Buzdygany ignorują 25/50/75% pancerza.",
@@ -122,7 +122,7 @@ var PERKDESC_PL = {"One-handed weapons do 20% more damage per rank.":"Broń jedn
   "Shock spells destroy a foe below 15% health, and every shock you land adds 1 more stack. [Skyrim] Your fight mini-games are 30% more forgiving.":"Czary błyskawic niszczą wroga poniżej 15% Zdrowia, a każde twoje porażenie dokłada 1 ładunek więcej. [Skyrim] Twoje minigry walki wybaczają o 30% więcej.",
   "Runes do 50% more damage.":"Runy zadają o 50% więcej obrażeń.",
   "Dual-cast destruction spells cost 15% less.":"Podwójnie rzucane czary zniszczenia kosztują o 15% mniej.",
-  "Spells you craft at the Rune table get a 5/10% bigger power budget.":"Czary tworzone przy stole run dostają o 5/10% większy budżet mocy.",
+  "Spells you craft at the Rune table get a 5/10% bigger power budget, and carving their runes is 15/30% more forgiving.":"Zaklęcia tworzone przy Stole run dostają o 5/10% większy budżet mocy, a wykuwanie ich run wybacza o 15/30% więcej.",
   "Your crafted cloaks, walls and healing circles last a round longer, and a crafted rune trap re-arms once at half strength.":"Twoje stworzone płaszcze, ściany i kręgi leczenia trwają turę dłużej, a stworzona pułapka runiczna uzbraja się ponownie raz z połową mocy.",
   "Dual casting from the saddle costs no extra magicka, and your dual-cast spells do 10% more while you ride.":"Podwójne rzucanie z siodła nie kosztuje dodatkowej Magii, a twoje podwójne czary działają o 10% mocniej, gdy jedziesz konno.",
   "Ramparts, Whiteout and Searing Brand burn 25% harder every turn.":"Wały, Biała zawierucha i Palące piętno palą o 25% mocniej co turę.",
@@ -326,7 +326,7 @@ var PERKDESC_PL = {"One-handed weapons do 20% more damage per rank.":"Broń jedn
   "Improving adds another 1.":"Ulepszanie dodaje kolejne 1.",
   "Weapons you wear hit 5% harder and armor you wear protects 5% more.":"Noszona broń bije o 5% mocniej, a noszony pancerz chroni o 5% lepiej.",
   "Improved weapons hit 5% harder.":"Ulepszona broń bije o 5% mocniej.",
-  "Forging mini-game: the gold heat and quench bands are 25% wider per rank, the metal cools 20% slower per rank (the rings close slower too), and great work saves material a little more often.":"Minigra kucia: złote pasy żaru i hartowania są o 25% szersze na rangę, metal stygnie o 20% wolniej na rangę (pierścienie też zamykają się wolniej), a świetna robota nieco częściej oszczędza materiał.",
+  "The forge's mini-games (forging, smelting, cutting, jewels and the whetstone) are 25% more forgiving per rank, hot metal cools 20% slower per hammer blow, and great work saves material a little more often.":"Minigry przy kuźni (kucie, wytapianie, cięcie, klejnoty i osełka) wybaczają o 25% więcej na rangę, gorący metal stygnie o 20% wolniej przy każdym ciosie młota, a świetna robota trochę częściej oszczędza materiał.",
   "Building at your homestead takes 25% fewer materials.":"Budowanie w domostwie zużywa o 25% mniej materiałów.",
   "Your weapons use 10% less charge per rank.":"Twoja broń zużywa o 10% mniej ładunku na rangę.",
   "Soul gems recharge 50% more.":"Kamienie dusz ładują o 50% więcej.",

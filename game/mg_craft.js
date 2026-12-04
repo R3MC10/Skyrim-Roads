@@ -230,7 +230,7 @@ const MGCRAFT = (() => {
     },
     demo(pz, pc) {
       const k = pz.tgt.reduce((b, t, i) => (dist(pz.bar[i], t) > dist(pz.bar[b], pz.tgt[b]) ? i : b), 0), t = pz.tgt[k];
-      return { strokes: pc ? [] : [[[20, 74], [20, 92]]], taps: [t], keys: pc ? ["Wheel", "LMB"] : null, line: pc ? "Wheel to pump, then click ON the gold outline" : "Pull the bellows down, then strike ON the gold outline" };
+      return { strokes: pc ? [] : [[[36, 66], [36, 86]]], taps: [t], keys: pc ? ["Wheel", "LMB"] : null, line: pc ? "Wheel to pump, then click ON the gold outline" : "Pull the bellows down, then strike ON the gold outline" };
     },
   });
 

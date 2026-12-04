@@ -105,7 +105,7 @@ const MGCRAFTVIEW = (() => {
       return backdrop(api, "forge")
         + `<ellipse class="mgc-coals" cx="80" cy="80" rx="56" ry="11"/><ellipse class="mgc-coals-hot" cx="80" cy="78" rx="${R1(40 + 12 * h)}" ry="7" opacity="${R2(0.35 + 0.6 * h)}"/>`
         + `<g transform="translate(0 16)">${metalSvg(P, h)}</g>`
-        + `<g class="mgc-bellows"><path class="mgc-bel-body" d="M6 ${R1(70 + s.pull * 10)} L30 ${R1(66 + s.pull * 12)} L30 92 L6 96 Z"/><path class="mgc-bel-nozzle" d="M30 84 L44 82 L44 86 L30 88 Z"/>`
+        + `<g class="mgc-bellows" transform="translate(18 0)"><path class="mgc-bel-body" d="M6 ${R1(70 + s.pull * 10)} L30 ${R1(66 + s.pull * 12)} L30 92 L6 96 Z"/><path class="mgc-bel-nozzle" d="M30 84 L44 82 L44 86 L30 88 Z"/>`
         + `<circle class="mgc-bel-handle" cx="18" cy="${R1(64 + s.pull * 16)}" r="4.5"/><text class="mgc-lbl" x="18" y="58">${T(pc ? "Wheel" : "Pull")}</text></g>`
         + swatch() + (st.burnt ? `<text class="mgc-warn" x="80" y="14">${T("Burnt! It will be brittle")}</text>` : "");
     };
@@ -221,7 +221,9 @@ const MGCRAFTVIEW = (() => {
     // ---- quench
     const angNow = (t) => s.ang + (api.reduced ? 0 : C.swayAt(t, s.sway.amp, 6)[0]);
     let qt = 0;
-    const hang = () => { const g = api.svg.querySelector(".mgc-hang"); if (g) g.setAttribute("transform", `translate(80 ${R1(36 + (s.dip || 0))}) rotate(${R1(angNow(qt) - 90 + (pz.plate ? 0 : 0))})`); };
+    /* the piece hangs from the tongs: its own long axis is drawn left → right (tang → tip), so turning it by the angle
+       puts the tip down at 90° */
+    const hang = () => { const g = api.svg.querySelector(".mgc-hang"); if (g) g.setAttribute("transform", `translate(80 ${R1(40 + (s.dip || 0))}) rotate(${R1(angNow(qt))}) scale(${pz.plate ? 0.7 : 0.42})`); };
     const plunge = () => {
       if (s.done) return; s.done = true;
       const err = angNow(qt) - 90; api.buttons([]);
@@ -247,7 +249,12 @@ const MGCRAFTVIEW = (() => {
         if (!down) return;
         if (down.kind === "bellows") { s.pull = clamp((p[1] - down.p[1]) / 22); const h = api.svg.querySelector(".mgc-bel-handle"); if (h) h.setAttribute("cy", R1(64 + s.pull * 16)); }
         else if (down.kind === "fold") down.ink.move(p, stroke);
-        else if (down.kind === "aim") { const wt = clamp(dist(p, down.p) / 22); down.wt = wt; aimAt(down.p, reach(wt)); }
+        else if (down.kind === "aim") {
+          const wt = clamp(dist(p, down.p) / 22); down.wt = wt; aimAt(down.p, reach(wt));
+          const hm = api.svg.querySelector(".mgc-hammer");   // the hammer rises as you pull back
+          if (hm) { hm.style.display = ""; hm.setAttribute("transform", `translate(${R1(down.p[0] - 4)} ${R1(down.p[1] - 14 - 18 * wt)}) rotate(${R1(-30 - 20 * wt)} 4 8)`); }
+          if (Math.abs(wt - (down.lastWt || 0)) > 0.25) { down.lastWt = wt; api.haptic("tick"); }
+        }
         else if (down.kind === "tilt") { const a = clamp(down.a0 + (p[0] - down.p[0]) * 1.6, 20, 160); s.moved += Math.abs(a - s.ang); s.ang = a; }
       },
       up(stroke) {

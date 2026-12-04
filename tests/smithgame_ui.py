@@ -31,7 +31,7 @@ async def main():
             await pg.evaluate("()=>{const S=window.__dbg.save(); S.location='Whiterun'; [S.x,S.y]=WORLD.places.Whiterun; G.give(S,'mat_iron',20); G.give(S,'mat_strips',10); G.give(S,'mat_steel',10); S.skills.Smithing.lvl=Math.max(S.skills.Smithing.lvl||0,30);}")
             await pg.evaluate(T.HELP)
             shot = lambda ph: pg.screenshot(path=os.path.join(OUT, f"mgsmith_{ph}_{name}.png"))
-            pc = not touch
+            pc = await pg.evaluate("MGCORE.pcOn()")   # what this screen really plays (Settings → mini-game controls: Auto)
             await pg.evaluate(f"window.__r=null; window.__g=null; CG.run('hammer',{{skill:30,skillName:'Smithing',what:'Steel Sword',id:'steel_sword',s:window.__dbg.save()}},(g)=>window.__g=g)")
             await pg.wait_for_selector("#craftgame.mcg-forge", timeout=20000)
             await pg.wait_for_function("ASSETS.state('mg-smithing-bg')!=='loading'", timeout=15000)
