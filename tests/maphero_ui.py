@@ -29,7 +29,7 @@ async def main():
             errs = []
             async def player(pid, name, town):
                 pg = await ctx.new_page(); pg.on("pageerror", lambda e: errs.append(pid + " " + str(e)))
-                await pg.goto(f"http://localhost:{PORT}/index.html?assets&net=bc&notut&p={pid}{tag}"); await pg.wait_for_timeout(1500)
+                await pg.goto(f"http://localhost:{PORT}/index.html?assets&net=bc&notut&classicmap&p={pid}{tag}"); await pg.wait_for_timeout(1500)
                 await pg.click(".press"); await pg.click(".mi[data-t=new]"); await pg.fill("#nm", name); await pg.click("#begin"); await pg.wait_for_timeout(1500)
                 await pg.evaluate(CLEAR); await pg.evaluate(PLACE, town); await pg.evaluate(CLEAR)
                 return pg

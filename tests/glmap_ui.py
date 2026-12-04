@@ -28,7 +28,7 @@ async def start(p, mode, extra=""):
     async def run(ms):
         await pg.clock.run_for(ms)
     pg.run = run
-    await pg.goto(f"http://localhost:{PORT}/index.html?net=bc&notut&p=glm{mode}{extra}")
+    await pg.goto(f"http://localhost:{PORT}/index.html?net=bc&notut&classicmap&p=glm{mode}{extra}")
     await pg.wait_for_selector(".press")
     await pg.click(".press"); await pg.click(".mi[data-t=new]"); await pg.fill("#nm", "Glmap"); await pg.click("#begin"); await run(1500)
     await pg.evaluate("document.querySelectorAll('#modal').forEach(m=>m.remove())")

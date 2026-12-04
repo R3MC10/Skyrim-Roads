@@ -7,6 +7,16 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b503-worldtab": ["Mapa świata w całej okazałości",
+      "Na telefonach zakładka Świat to teraz jedna wielka mapa: wypełnia ekran od górnego paska po zakładki, jak mapa w starych grach.",
+      "Jeden cienki pasek na dole pokazuje następny krok (śledzone zadanie albo podpowiedź Dziennika, co robić teraz) z przyciskiem Idź. Dotknij go, a wysunie się wszystko, co było na ekranie Świata: poradnik, Miejsca, Wieści ze świata, przetrwanie, wszystkie cele, miejsce, w którym jesteś, i Dokąd?",
+      "Ciepło, jedzenie, picie i sen to teraz małe ikonki po lewej. Siedzą cicho, gdy wszystko gra, a świecą na pomarańczowo, potem na czerwono, gdy czegoś brakuje. Dotknij, by zobaczyć szczegóły.",
+      "Jeden okrągły przycisk w rogu otwiera krąg akcji mapy: przybliżanie, powrót do ciebie, legenda, pinezka, skradanie, polowanie, jazda konna, widok drogi, Miejsca i twój dziennik. Na PC wciśnij R.",
+      "Mapa żyje: z kominów odkrytych miejsc unosi się dym, nad lasami krążą ptaki, śnieg, deszcz i mgła suną nad okolicznymi krainami, a drogami idą wędrowcy i jadą wozy (nocą z latarniami).",
+      "Twoi znajomi niosą na mapie chorągwie, a ich trasy widać jako wędrujące kropki.",
+      "Dziennik podróży: w drodze na mapie pojawiają się krótkie odręczne notatki („Śnieg na przełęczy, dzień 3.”). Każda podróż zostaje w Dzienniku → Pamiętnik.",
+      "Widok drogi w czasie podróży jest trochę większy.",
+      "Wolisz stary ekran? Ustawienia → Mapa na cały ekran: Wył. Ograniczenie ruchu i Oszczędzanie baterii zatrzymują ruch na mapie."],
     "b502-towntab": ["Miasto, Społeczność i Menu po prostu",
       "Gdy wchodzisz do miasta, widzisz samo miasto: jego obraz ze świecącymi miejscami na budynkach (karczma, kuźnia, targ, świątynia, dzielnice, twój dom, loża, stajnie...). Dotknij jednego, żeby wejść; przycisk wstecz wyprowadza cię z powrotem.",
       "Nocą zapalają się okna, a miejsca świecą razem z nimi. Zamknięte miejsca robią się szare.",

@@ -55,7 +55,7 @@ async def main():
         ctx = await b.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2)
         errs = []
         pg = await ctx.new_page(); pg.on("pageerror", lambda e: errs.append(str(e)))
-        await pg.goto(f"http://localhost:{PORT}/index.html?net=bc&notut&p=paintedmap"); await pg.wait_for_timeout(1500)
+        await pg.goto(f"http://localhost:{PORT}/index.html?net=bc&notut&classicmap&p=paintedmap"); await pg.wait_for_timeout(1500)
         await pg.click(".press"); await pg.click(".mi[data-t=new]"); await pg.fill("#nm", "Pictor"); await pg.click("#begin"); await pg.wait_for_timeout(1200)
         await pg.evaluate("""()=>{ const S=window.__dbg.save(); S.location=null; [S.x,S.y]=WORLD.places['Fort Greymoor'];
           window.__disc=Object.keys(WORLD.places); S.discovered=[...window.__disc];

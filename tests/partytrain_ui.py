@@ -37,7 +37,7 @@ async def main():
             ctx = await b.new_context(viewport={"width": vw, "height": vh}, device_scale_factor=dsf)
             errs = []
             pg = await ctx.new_page(); pg.on("pageerror", lambda e: errs.append(str(e)))
-            await pg.goto(f"http://localhost:{PORT}/index.html?assets&net=local&notut&p=pt{tag}"); await pg.wait_for_timeout(1500)
+            await pg.goto(f"http://localhost:{PORT}/index.html?assets&net=local&notut&classicmap&p=pt{tag}"); await pg.wait_for_timeout(1500)
             await pg.click(".press"); await pg.click(".mi[data-t=new]"); await pg.fill("#nm", "R3MC10"); await pg.click("#begin"); await pg.wait_for_timeout(1500)
             await pg.evaluate(CLEAR); await pg.evaluate(PLACE, "Whiterun"); await pg.evaluate(CLEAR)
 

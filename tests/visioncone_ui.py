@@ -16,7 +16,7 @@ async def main():
             await ctx.add_init_script(f"localStorage.setItem('rotn_prefs', JSON.stringify({{artStyle:'{style}'}}))")
             async def phone(tag, name):
                 pg = await ctx.new_page(); pg.on("pageerror", lambda e: errs.append(style + " " + tag + " " + str(e)))
-                await pg.goto(f"http://localhost:{PORT}/index.html?net=bc&notut&assets&p=vc{style}{tag}"); await pg.wait_for_timeout(1800)
+                await pg.goto(f"http://localhost:{PORT}/index.html?net=bc&notut&classicmap&assets&p=vc{style}{tag}"); await pg.wait_for_timeout(1800)
                 await pg.wait_for_selector(".press", timeout=90000); await pg.wait_for_timeout(600); await pg.click(".press"); await pg.wait_for_timeout(400)
                 await pg.click(".mi[data-t=new]"); await pg.wait_for_selector("#nm"); await pg.fill("#nm", name); await pg.click("#begin"); await pg.wait_for_timeout(1200)
                 await pg.add_style_tag(content="#toast,.toast,#hudlog,.pban{display:none!important}")   # keep popups off the screenshots

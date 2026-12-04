@@ -12,7 +12,7 @@ async def main():
                 else: break
         async def phone(tag, name):
             pg = await ctx.new_page(); pg.on("pageerror", lambda e: errs.append(tag + " " + str(e)))
-            await pg.goto(f"http://localhost:8765/index.html?net=bc&notut&p={tag}"); await pg.wait_for_timeout(1800)
+            await pg.goto(f"http://localhost:8765/index.html?net=bc&notut&classicmap&p={tag}"); await pg.wait_for_timeout(1800)
             await pg.click(".press"); await pg.click(".mi[data-t=new]"); await pg.fill("#nm", name); await pg.click("#begin"); await pg.wait_for_timeout(4000)
             await clear(pg); return pg
         async def log(pg):
