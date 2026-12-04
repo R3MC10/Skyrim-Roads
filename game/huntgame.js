@@ -276,7 +276,7 @@ const HUNTGAME = (() => {
     const S = st = { s, g, opts, done, phase: "stalk", res: null, w };
     const L0 = (t) => L(t);
     const run1 = S.run = MGCORE.play(MGWILD.stalk, document.body, { skittish: g.a.skittish, sneak: g.sneak, stalk: g.stalk, windK: g.windK, windStr: g.wind.str, kind: g.kind, art: (typeof HUNTART !== "undefined" && HUNTART.MAP && HUNTART.MAP[id]) || "", ahead: 3 }, {
-      rnd: rng(seed + "|ground"), label: `${L0(g.a.name)} · ${L0(w.name)}`, hold: false, cls: "mcg-ov mga-ov mgw-ov",
+      rnd: rng(seed + "|ground"), label: `${L0(g.a.name)} · ${L0(w.name)}`, hold: false, leave: true, cls: "mcg-ov mga-ov mgw-ov",
       labelOf: (r) => (r.auto ? "" : r.parts && r.parts.bolted ? "It bolts!" : "In range"),
     });
     run1.then((r1) => {
@@ -287,7 +287,7 @@ const HUNTGAME = (() => {
       g.moved = sh.walked || 30; g.dist = sh.dist || g.dist;
       S.phase = "aim";
       const run2 = S.run = MGCORE.play(MGFIGHT.bow, document.body, { id: g.kind === "bolt" ? "crossbow" : "bow", d: sh.d, wind: sh.wind, sil: sil(id, sh.faceL), steady: g.sway > 0, spFrac: 1 }, {
-        rnd: rng(seed + "|shot"), w: huntW(g), hold: false, label: L0("Loose!"), cls: "mcg-ov mga-ov mgw-ov",
+        rnd: rng(seed + "|shot"), w: huntW(g), hold: false, leave: true, label: L0("Loose!"), cls: "mcg-ov mga-ov mgw-ov",
         labelOf: (r) => (r.auto ? "" : r.tier === "perfect" ? "Heart shot!" : r.tier === "good" ? "A hit" : "Wide!"),
       });
       run2.then((r2) => {

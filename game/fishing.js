@@ -233,7 +233,7 @@ const FISHGAME = (() => {
     };
     const wxName = typeof WEVENTS !== "undefined" ? (() => { try { return WEVENTS.weather(S.pos).name; } catch { return ""; } })() : "";
     S.run = MGCORE.play(MGWILD.fish, document.body, { water: S.ctx.water, windStr, roll: roll1, bite: perk(S.s, "fishbite") }, {
-      rnd: rng(seed + "|water"), hold: false, cls: "mcg-ov mga-ov mgw-ov mgw-fishov", label: [L(WATER[S.ctx.water] || "Water"), S.ctx.hold, wxName].filter(Boolean).join(" · "),
+      rnd: rng(seed + "|water"), hold: false, leave: true, cls: "mcg-ov mga-ov mgw-ov mgw-fishov", label: [L(WATER[S.ctx.water] || "Water"), S.ctx.hold, wxName].filter(Boolean).join(" · "),
       labelOf: (r) => (r.auto ? "" : r.answer && r.answer.over === "landed" ? "Landed!" : r.answer && r.answer.over === "snap" ? "Snap!" : "Gone"),
     });
     S.run.then((r) => {

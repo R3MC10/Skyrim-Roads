@@ -18,11 +18,14 @@ const back = ui.slice(ui.indexOf("window.__ui = {"), ui.indexOf("save() { if (S)
 ok(/CHARGEN\.close\(false\)/.test(back), "back closes the barber / mirror");
 ok(back.indexOf("backOutOfGame()") > 0 && back.indexOf("backOutOfGame()") < back.indexOf("TABMENU.back"), "back leaves a mini-game before the compass");
 ok(back.indexOf('$("#side .au-back")') > 0 && back.indexOf('$("#side .au-back")') < back.indexOf("TABMENU.back"), "back steps from a shop to the town board before the compass");
-for (const id of ["fishgame", "huntgame", "minegame", "lockpick", "pickgame", "smithgame", "craftgame", "xgame"]) ok(ui.includes(`"#${id} `), "a way out of #" + id);
+for (const id of ["fishgame", "huntgame", "lockpick", "pickgame", "smithgame", "craftgame", "xgame"]) ok(ui.includes(`"#${id} `), "a way out of #" + id);
 // each exit button really exists in its mini-game
 const src = (f) => fs.readFileSync(W + f, "utf8");
-for (const [f, id] of [["fishing.js", "fhdone"], ["huntgame.js", "hgdone"], ["minegame.js", "mgdone"], ["immerse.js", "lpleave"], ["pickgame.js", "ppleave"], ["smithgame.js", "sgquick"], ["craftgames.js", "cgquick"]])
+for (const [f, id] of [["fishing.js", "fhdone"], ["huntgame.js", "hgfin"], ["immerse.js", "lpleave"], ["pickgame.js", "ppleave"], ["smithgame.js", "sgquick"], ["craftgames.js", "cgquick"]])
   ok(src(f).includes(`id="${id}"`), `${f} still has #${id}`);
+// [mgacts] the mini-games on the shared core have a ✕ (o.leave) and the back button presses it
+ok(/"\.mcg \.mcg-leave"/.test(ui) && /mcg-leave/.test(src("mgcore.js")), "a way out of the core mini-games");
+for (const f of ["harvestgame.js", "minegame.js", "huntgame.js", "fishing.js", "jobsmod_game.js", "dungeongames.js", "mg_tavern.js"]) ok(/leave: true/.test(src(f)), f + " offers the way out");
 
 // 2 + 3. Polish
 const c = { console, Math, Date, JSON, Object, Array, Set, Map, Number, String, RegExp, navigator: { languages: ["pl-PL"], language: "pl-PL" },

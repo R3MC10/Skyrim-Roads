@@ -669,7 +669,7 @@
   /* [qa-core] full-screen mini-games sit over everything, so the phone's back button used to reach the screens under them
      (and at last minimised the app) while the game stayed open. Press the game's own way out instead, as a player would */
   const GAME_EXITS = ["#fishgame #fhdone", "#huntgame #hglow", "#huntgame #hgfin", "#huntgame #hgdone", "#minegame #mgok", "#minegame #mgdone",
-    "#lockpick #lpleave", "#pickgame #ppleave", "#smithgame #sgquick", "#craftgame #cgquick", "#xgame [data-act=close]"];
+    "#lockpick #lpleave", "#pickgame #ppleave", "#smithgame #sgquick", "#craftgame #cgquick", "#xgame [data-act=close]", ".mcg .mcg-leave"];
   function backOutOfGame() {
     for (const sel of GAME_EXITS) { const b = document.querySelector(sel); if (b && !b.disabled && b.offsetParent !== null) { b.click(); return true; } }
     const rc = $("#rct"); if (rc) { rc.click(); return true; }   // runecraft.js closes when its backdrop is tapped

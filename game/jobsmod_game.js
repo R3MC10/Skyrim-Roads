@@ -59,7 +59,7 @@ const JMRHYTHM = (() => {
     if (typeof MGCORE === "undefined" || typeof MGBARD === "undefined" || !MGBARD.bard) { done(0.45); return true; }
     const S = st = { opts, done };
     S.run = MGCORE.play(MGBARD.bard, document.body, { song: opts.song, tier: opts.tier || 1 }, {
-      w: opts.w || 1, pc: opts.pc, hold: false, label: opts.title || "Song", cls: "mcg-ov mga-ov mgd-ov",
+      w: opts.w || 1, pc: opts.pc, hold: false, leave: true, label: opts.title || "Song", cls: "mcg-ov mga-ov mgd-ov",
       labelOf: (r) => (r.auto ? "" : { great: "The room roars!", good: "Heads nod", shaky: "Polite claps", flop: "A cabbage flies" }[label(r.score)]),
     });
     S.run.then((r) => { if (st !== S) return; st = null; if (!r || r.cancelled) return; done(r.score); });

@@ -585,7 +585,7 @@ const DGAMES = (() => {
     if (opt.party) out = null; else streamStart({ kind: c, seed, o, title: INFO[c].title });
     const L = live = { run, c, over: false, party: !!opt.party, st: null };
     const sub0 = sub(s, c, o) + (out ? " · \uE14B " + LX("your party is watching") : "") + (opt.party ? ` · \uE123 ${LX("the whole party plays this trap")}` : "");
-    L.mg = MGCORE.play(def, document.body, { seed, o }, { label: LX(INFO[c].title), hint: sub0, hold: false, cls: "mcg-ov mga-ov dgv-ov", lesson: false,
+    L.mg = MGCORE.play(def, document.body, { seed, o }, { label: LX(INFO[c].title), hint: sub0, hold: false, leave: true, cls: "mcg-ov mga-ov dgv-ov", lesson: false,
       labelOf: (r) => (r.auto ? "" : r.score >= 0.5 ? (r.score >= 0.9 ? "Clean!" : "Made it") : "Failed") });
     // the puzzle's state lives in the core's view; reach it for streaming and the live cursor
     const el = document.querySelector(".mcg.mcg-dg-" + c + ":last-of-type") || [...document.querySelectorAll(".mcg")].pop();
@@ -594,7 +594,11 @@ const DGAMES = (() => {
       if (live !== L || L.over) return;
       L.over = true; L.cur?.();
       let st = L.st;
-      if (!r || r.cancelled) { live = null; if (out) { out.doc.done = true; push(true); } return; }
+      if (!r || r.cancelled) {   // left with the ✕ (or the back button): the old dice roll decides, as before the puzzles
+        live = null; if (out) { out.doc.done = true; push(true); }
+        if (r && r.why === "leave") run(c);
+        return;
+      }
       if (r.auto || !st || !st.over) { st = make(c, seed, o); end(st, r.auto ? 0.5 : r.score || 0); }
       finishWith(L, st);
     });

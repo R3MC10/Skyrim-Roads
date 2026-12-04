@@ -23,6 +23,8 @@
         }
    2. Play it:   const run = MGCORE.play(def, host, g, o)  → a Promise of the result, plus run.cancel(why)
         o = { label, icon, hint, cls (extra classes on the overlay), w (tolerance), pc (force mouse+keys / touch),
+              leave (true: a ✕ button that cancels with why "leave"; the phone's back button presses it, ui.js),
+              lesson (true: show the ghost-hand lesson even if this game was seen: callers with several kinds per def),
               quick, rnd, onProgress(p 0..1) (how far the player got: for teammates' bars), labelOf(result) (the word
               stamped at the end), hold (false: don't freeze the scene underneath via FIGHTHOLD),
               signal (an AbortSignal: aborting cancels), limit (ms, OPT-IN, see 4), limitScore }
@@ -524,7 +526,7 @@ const MGCORE = (() => {
         + `<div class="mcg-lesson" role="note"></div>`
         + `<small class="mcg-hint mg-hint">${esc(tr(o.hint || ""))}</small>`
         + `<div class="mcg-tip${showTip ? " on" : ""}" role="note">${esc(tr(tipTxt))}</div>`
-        + `<div class="mcg-btns"><button type="button" class="mcg-btn mcg-help" aria-label="${esc(tr("How to play"))}" title="${esc(tr("How to play"))}">?</button><button type="button" class="mcg-btn mcg-auto" title="${esc(tr("Auto: an average result"))}">${esc(tr("Auto"))}</button></div>`
+        + `<div class="mcg-btns">${o.leave ? `<button type="button" class="mcg-btn mcg-leave" aria-label="${esc(tr("Leave"))}" title="${esc(tr("Leave"))}">✕</button>` : ""}<button type="button" class="mcg-btn mcg-help" aria-label="${esc(tr("How to play"))}" title="${esc(tr("How to play"))}">?</button><button type="button" class="mcg-btn mcg-auto" title="${esc(tr("Auto: an average result"))}">${esc(tr("Auto"))}</button></div>`
         + `</div>`;
       host.appendChild(el);
       el._mg = { def, puzzle: pz, ctx };   // screen tests and the bug reporter read the puzzle from here
@@ -609,6 +611,7 @@ const MGCORE = (() => {
         },
       };
       el.querySelector(".mcg-auto").addEventListener("click", (ev) => { ev.preventDefault(); ev.stopPropagation(); close(auto(def)); });
+      if (o.leave) el.querySelector(".mcg-leave").addEventListener("click", (ev) => { ev.preventDefault(); ev.stopPropagation(); if (cancelFn) cancelFn("leave"); });   // [mgacts] o.leave: a way out (activities; the phone's back button presses it)
       el.querySelector(".mcg-help").addEventListener("click", (ev) => { ev.preventDefault(); ev.stopPropagation(); el.querySelector(".mcg-tip").classList.toggle("on"); if (def.demo) api.ghost(def.demo(pz, pc)); });
       for (const b of el.querySelectorAll(".mcg-btn")) b.addEventListener("pointerdown", (ev) => ev.stopPropagation());
       el.addEventListener("click", (ev) => { if (!(ev.target && ev.target.closest && ev.target.closest(".mcg-btn"))) { ev.preventDefault(); ev.stopPropagation(); } });

@@ -122,7 +122,7 @@ const MGTAVERN = (() => {
     if (typeof document === "undefined" || !document.body || (typeof navigator !== "undefined" && navigator.webdriver && !/[?&]mgtav\b/.test(location.search))) return { act, arg };
     const def = { tvroll: dice, tvcard: card, tvarm: grip, tvdrink: horn, tvdish: dish }[a]; if (!def) return { act, arg };
     const label = { tvroll: "Hearthbones", tvcard: "Ravens' Bid", tvarm: "Iron Grip", tvdrink: "Horn and Hearth", tvdish: "The Feast" }[a];
-    const r = await C.play(def, document.body, Object.assign({ c: arg }, extra), { label, hold: false, cls: "mcg-ov mga-ov mgt-ov", lesson: first(def.id), labelOf: () => "" });
+    const r = await C.play(def, document.body, Object.assign({ c: arg }, extra), { label, hold: false, leave: true, cls: "mcg-ov mga-ov mgt-ov", lesson: first(def.id), labelOf: () => "" });
     if (!r || r.cancelled || (r.answer && r.answer.back)) return null;
     if (r.auto) return { act, arg };
     if (a === "tvarm" && r.answer && r.answer.m) return { act: r.answer.m, arg };

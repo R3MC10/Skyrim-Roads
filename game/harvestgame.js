@@ -41,7 +41,7 @@ const HARVESTGAME = (() => {
     const g = cur = { ...o, over: false, el: null, tol: o.tol || 1 };
     const L = (t) => (typeof I18N !== "undefined" && I18N.tr ? I18N.tr(t) ?? t : t);
     g.run = MGCORE.play(MGGATHER.harvest, document.body, { kind: o.kind, ing: o.ing }, {
-      label: `${L(VERB[o.kind] || "Gather")} · ${o.name}`, hint: MGGATHER.tipOf(o.kind, pc), w: g.tol, hold: false, cls: "mcg-ov mga-ov",
+      label: `${L(VERB[o.kind] || "Gather")} · ${o.name}`, hint: MGGATHER.tipOf(o.kind, pc), w: g.tol, hold: false, leave: true, cls: "mcg-ov mga-ov",
       lesson: firstTime("harvest-" + o.kind + (pc ? ":pc" : "")),
       labelOf: (r) => ({ perfect: "Perfect harvest", good: "Good harvest", poor: "Rough harvest" }[r.tier]),
     });

@@ -90,7 +90,7 @@ const MINEGAME = (() => {
     const g = plan(s, place), skill = G.skill(s, "Smithing"), mine = SMITH.MINES[place];
     const S = st = { g, done, skill, run: null };
     S.run = MGCORE.play(MGGATHER.mine, document.body, { plan: g, spot: perk(s, "prospect") > 0 }, {
-      label: mine ? mine[0] : place, w: skillW(skill), hold: false, cls: "mcg-ov mga-ov mga-mineov",
+      label: mine ? mine[0] : place, w: skillW(skill), hold: false, leave: true, cls: "mcg-ov mga-ov mga-mineov",
       labelOf: (r) => (r.auto ? "" : !total(g.got) ? "Nothing but rubble" : total(g.got) >= 6 ? "A rich haul" : "A good haul"),
     });
     S.run.then((res) => {

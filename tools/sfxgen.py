@@ -30,7 +30,7 @@ BED_KBPS = 48
 FX_KBPS = 64
 BED_RMS_DB = -21.0   # every loop sits at the same loudness; the game sets how loud each one plays
 FX_PEAK_DB = -1.5    # effects peak here; the game's FILE_VOL table trims each one
-FX_PEAK = {"spell-shock": -5.0, "spell-frost": -3.0, "death-shatter": -3.0, "lockpick-break": -3.0}   # very bright ones overshoot after MP3
+FX_PEAK = {"mg-pluck": -4.5, "spell-shock": -5.0, "spell-frost": -3.0, "death-shatter": -3.0, "lockpick-break": -3.0}   # very bright ones overshoot after MP3
 
 rng = np.random.default_rng(1)
 
