@@ -6,7 +6,7 @@ while a second finger works the pick, then lifted: the wrench stays), pins / waf
 and let go; the warded lock steered through its ward gaps and the bolt lifted; rune rings turned with a circular drag
 and pressed on the Press stone. Bad technique (full tension, forcing) snaps every pick. The pocket is a slow drag
 through the mouth and back to the sleeve (waiting when the mark looks round); a fast grab gets you caught.
-PC (1280x800, mouse + keys, ?mgpc=1): tension with E, the pin chosen by hovering the mouse, lifted with W (Shift+W fine)
+PC (1280x800, mouse + keys: Settings → mini-game controls → PC): tension with E, the pin chosen by hovering the mouse, lifted with W (Shift+W fine)
 and let go with Space; rune rings with Q/E/A/D (+Shift) and Space; the warded lock with a mouse drag; the pocket with a
 Shift (careful hand) mouse drag; Escape walks away. Auto, Leave it, no clock (an untouched game waits), the dungeon
 chest path (IMM.pick → the room's roll), the back button's #lpleave / #ppleave, Polish words. Screenshots go to $SHOTS
@@ -76,13 +76,15 @@ HELP = """() => {
     steal: async (pt = 'touch', extra = {}) => {
       const st = __mgt.st(), pk = st.pk, k = extra.shiftKey ? 0.4 : 1;
       const route = [st.hand.slice(), pk.via, [pk.mouth[0], pk.mouth[1] - 6], [pk.mouth[0], pk.mouth[1] + 1.5], pk.purse.slice(), [pk.mouth[0], pk.mouth[1] + 1.5], [pk.mouth[0], pk.mouth[1] - 6], pk.via, st.sleeve.slice()];
-      let fp = [50, 50]; const id = 90; __mgt.ev('pointerdown', fp, id, pt, extra); let waited = 0; const log = [];
+      let fp = [50, 50], h = st.hand.slice(); const id = 90; __mgt.ev('pointerdown', fp, id, pt, extra); let waited = 0; const log = [];
       for (let i = 1; i < route.length && !st.over; i++) {
         for (;;) {
           if (st.over) break;
-          const a = st.hand, b = route[i], L = Math.hypot(b[0] - a[0], b[1] - a[1]); if (L < 0.08) break;
-          if (st.A - st.sus > 0.12 || T.inCone(st, a)) { await __mgt.sleep(400); waited++; if (waited > 200) break; continue; }
-          const s = Math.min(0.42, L); fp = [fp[0] + (b[0] - a[0]) * s / L / k, fp[1] + (b[1] - a[1]) * s / L / k];
+          // a busy machine draws frames late: never get ahead of the hand on screen (a person watches it)
+          if (Math.hypot(h[0] - st.hand[0], h[1] - st.hand[1]) > 1.2) { await __mgt.sleep(30); continue; }
+          const a = h, b = route[i], L = Math.hypot(b[0] - a[0], b[1] - a[1]); if (L < 0.08) break;
+          if (st.A - st.sus > 0.12 || T.inCone(st, st.hand)) { await __mgt.sleep(400); waited++; if (waited > 200) break; continue; }
+          const s = Math.min(0.42, L); fp = [fp[0] + (b[0] - a[0]) * s / L / k, fp[1] + (b[1] - a[1]) * s / L / k]; h = [h[0] + (b[0] - a[0]) * s / L, h[1] + (b[1] - a[1]) * s / L];
           __mgt.ev('pointermove', fp, id, pt, extra); await __mgt.sleep(17); if (log.length < 400) log.push([+st.hand[0].toFixed(1), +st.hand[1].toFixed(1), +st.A.toFixed(2), st.noise ? +st.noise.toFixed(3) : 0]);
         }
       }
@@ -111,10 +113,11 @@ async def gone(pg, sel):
 async def page(b, lang, pc):
     if pc: ctx = await b.new_context(viewport={"width": 1280, "height": 800})
     else: ctx = await b.new_context(viewport={"width": 412, "height": 915}, has_touch=True, is_mobile=True, device_scale_factor=2)
-    await ctx.add_init_script(f"localStorage.setItem('rotn_prefs', JSON.stringify({{ lang: '{lang}' }}))")
+    ctl = ", tbGamesCtl: 'pc'" if pc else ""   # Settings → Fights → Mini-game controls: Mouse + keys
+    await ctx.add_init_script(f"localStorage.setItem('rotn_prefs', JSON.stringify({{ lang: '{lang}'{ctl} }}))")
     pg = await ctx.new_page(); errs = []
     pg.on("pageerror", lambda e: errs.append(str(e)))
-    await pg.goto(f"http://localhost:{PORT}/index.html?released&nosamples&notut&mgwait&lockgame&pickgame{'&mgpc=1' if pc else ''}", timeout=120000)
+    await pg.goto(f"http://localhost:{PORT}/index.html?released&nosamples&notut&mgwait&lockgame&pickgame", timeout=120000)
     await pg.wait_for_timeout(2500); await pg.evaluate(HELP)
     return ctx, pg, errs
 
@@ -228,9 +231,10 @@ async def pc(b, lang):
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path=CHROME, args=["--no-sandbox"])
+        part = os.environ.get("PART", "")   # PART=pc or PART=phone runs just one (the full run takes a while on a busy machine)
         for lang in ("en", "pl"):
-            await phone(b, lang)
-            await pc(b, lang)
+            if part != "pc": await phone(b, lang)
+            if part != "phone": await pc(b, lang)
         await b.close()
     print("RESULT", "OK" if not fails else f"FAILED {len(fails)}: " + " | ".join(fails[:6]))
     if fails: sys.exit(1)

@@ -384,7 +384,7 @@ const MGTHIEF = (() => {
     const v = (len / Math.max(8, +ms || 16)) * 1000, mid = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], pk = st.pk, box = pk.box;
     let n = Math.max(0, v - V_SAFE) / V_SAFE * len * 0.011, why = "fast";
     const wasIn = inBox(a, box), isIn = inBox(b, box);
-    if (inPoly(mid, BODY) && !inBox(mid, box)) { n += len * 0.006; why = n > len * 0.006 + 1e-9 ? why : "rustle"; if (why === "fast") why = "rustle"; }
+    if (inPoly(mid, BODY) && !inBox(mid, box)) { n += len * 0.006 * clamp(v / V_SAFE, 0.3, 1.5); why = "rustle"; }   // over their coat: slower = quieter
     if (wasIn !== isIn) {   // through the pocket's edge: the mouth is quiet, the leather isn't
       const t = (box[1] - a[1]) / ((b[1] - a[1]) || 1e-6), xc = a[0] + (b[0] - a[0]) * t;
       const viaMouth = t >= -0.01 && t <= 1.01 && Math.abs(xc - pk.mouth[0]) <= st.slot && Math.abs(b[1] - a[1]) > 1e-6;
