@@ -306,7 +306,21 @@ const BARGAIN = (() => {
     };
     G.useSkill.__dbg = true;
   }
+  /* what tick() deals the foe every round (the Cinder's smoulder, Meridia's light): turn-based foes are sized from the damage
+     you deal a round (tbfight.js estimate), and leaving this out let Meridia's Radiance end fights early (test_bargains) */
+  function tickDmg(f) {
+    const s = f && f.s, p = s && bound(s); if (!p) return 0;
+    const sg = stage(s, p), n = nums(s, p, sg);
+    if (p === "dagon" && sg >= 2) return n.burn || 0;
+    if (p === "meridia" && sg >= 2) return (n.light || 0) * (isUndead(f) ? 2 : 1);
+    return 0;
+  }
   function install() {
+    if (typeof TB !== "undefined" && TB.Session && !TB.Session.prototype.__dbg) {
+      const est0 = TB.Session.prototype.estimate;
+      TB.Session.prototype.estimate = function (f) { const d = est0.call(this, f); let x = 0; try { x = tickDmg(f); } catch (e) { x = 0; } return d + x; };
+      TB.Session.prototype.__dbg = true;
+    }
     if (typeof CURSE !== "undefined" && !CURSE.__dbg) {
       const dm = CURSE.dmgMult, di = CURSE.dmgInMult, tk = CURSE.tick, af = CURSE.after, fx0 = CURSE.fx;
       CURSE.dmgMult = (f) => dm(f) * outMult(f);

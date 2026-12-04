@@ -8,7 +8,10 @@ const W = process.env.W || path.join(__dirname, "../game/");
 const RUNS = +(process.env.RUNS || process.argv[2] || 10);
 const scripts = fs.readFileSync(W + "index.html", "utf8").match(/<script src="[^"]+"/g).map((m) => m.slice(13, -1));
 const rand = { v: null };
-const M = Object.create(Math); M.random = () => (rand.v == null ? Math.random() : rand.v);
+// seeded (GEAR_SEED): the balance sims below run few fights, so unseeded dice made them flaky (a giant at the 25%/round line)
+let seed = +(process.env.GEAR_SEED || 20261204) | 0;
+const prng = () => { seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+const M = Object.create(Math); M.random = () => (rand.v == null ? prng() : rand.v);
 const c = { console, Math: M, Date, JSON, Float64Array, Float32Array, Uint8Array, Int32Array, Uint16Array, Int16Array, Object, Array, Set, Map, WeakMap, Proxy, Number, String, RegExp, process, structuredClone, rand, RUNS };
 c.localStorage = { getItem: () => null, setItem() {}, removeItem() {} };
 c.NC2_FORCE = true;

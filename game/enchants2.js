@@ -183,6 +183,26 @@ const ENCH2 = (() => {
     }
     return { dmg: 0, label: "" };
   }
+  /* hit()'s extra damage on average over a fight, no dice, no side effects: COMBATAI.swing reads it through ENCH.hitExpect, and
+     turn-based foes are sized from it (tbfight.js). Without it these runes counted as 0, so their foes got too little health
+     (test_enchants2: chain lightning, wildfire or reaping ended a level-20 deathlord in ~3 rounds). d = the blow before the rune */
+  function expect(f, en, em, d) {
+    const kind = WEAPON[en.effect][3];
+    if (kind === "chain") return em * (1.25 + 0.3 * 0.25);
+    if (kind === "thirst") return 0.1 * (f.weapon?.damage || 0) * 0.5;
+    if (kind === "numb") return em;
+    if (kind === "wild") return em * 1.33;   // the burn it lights grows while it keeps going
+    if (kind === "bane") return em * (f.tags?.has("dragon") ? 1 : giantish(f) ? 0.5 : 0);
+    if (kind === "banish") return isDaedra(f) ? em : 0;
+    if (kind === "reap") return em * 1.5;   // three times over the last quarter of the foe's health
+    if (kind === "sunder") return em * 1.6;   // the cracks build up to x2
+    if (kind === "silence") return isCaster(f) ? em : 0;
+    if (kind === "echo") return Math.min(0.25, em / 100) * 0.5 * (d || 0);
+    if (kind === "venom") return living(f) ? em * 2 : 0;   // up to 3 poisons ticking 3 turns each
+    return 0;   // stagger: no damage
+  }
+  const baseExp = ENCH.hitExpect;
+  ENCH.hitExpect = function (f, en, em, d) { return WEAPON[en && en.effect] ? expect(f, en, em, d) : baseExp ? baseExp.apply(this, arguments) : em; };
   const baseHit = ENCH.onHit;
   ENCH.onHit = function (f, en, em, ctx) {
     let surge = "";

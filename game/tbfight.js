@@ -53,7 +53,7 @@ const TB = (() => {
        Fresh heroes keep the floor: their estimate reads low (test_first30: the Bandit chief would fall in ~3 rounds).
        So do the endgame realms' foes (e.nc) and dragons: their extra health is the challenge (test_ncendgame: T5 avatars
        and ancient dragons at level 40 would be won 90-100% in ~8 rounds instead of 15-85% in 15-30). */
-    floorCap: 1, floorLvl: 20,
+    floorCap: 1.15, floorLvl: 20,
     /* [partyboss] party fights (build 354): every teammate plays a full 3 AP turn on their own phone, so the foe is sized
        for what each of them really deals a round (COOP.profile publishes it: dprOf), not one plain blow each. On top of
        that a party foe gets a little more health (a party also heals, shields and covers each other: hp) and 0.6 more

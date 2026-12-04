@@ -150,7 +150,7 @@ const GMENCH = (() => {
      d = the blow before the rune, as hit() gets it in ctx.dmg */
   function expect(f, en, em, d) {
     const kind = WEAPON[en.effect][3];
-    if (kind === "mg_ember") return em * (f.foeSt?.burn || f._wild ? 1.5 : 1);
+    if (kind === "mg_ember") return em * (f.foeSt?.burn || f._wild ? 1.5 : 1.4);   // its own fire sets them burning, so most hits after the first flare
     if (kind === "mg_rime") return em;
     if (kind === "mg_storm") return em * (isCaster(f) ? 1.5 : 1);
     if (kind === "mg_hbane") return isHollow(f) ? em : 0;
