@@ -248,125 +248,79 @@ const HUNTGAME = (() => {
     return { text: lines.join(" "), got, kill: quality === "clean" || quality === "rough", skills };
   }
 
-  // ====================================================================== the screen
+  // ====================================================================== the screen (mg_wild.js + the bow from mg_fight.js)
+  /* [mgacts] Two mechanical games, nothing timed: the STALK (a sketch map: cover, wind, the animal's next looks; one step
+     at a time) and then the SHOT (the part-1 bow game with the painted animal and clearing: the closer you got, the less
+     the arrow drops; the board's wind is the shot's wind). Perfect = a clean heart shot, Good = wounded (tracked down or
+     lost, outcome()), a miss = it runs. Auto on either = an average result. Seeded as before: the hunt's seed sets the
+     animal, the ground and the result rolls, so party mates on the same grounds get the same ground. */
   let st = null;
+  const huntW = (g) => (1.45 + Math.min(0.3, g.archery / 400)) * (1 + g.vitalK);   // the heart shot's tolerance: Archery, Clean Kill
+  const sil = (id, faceL) => {
+    const k = typeof HUNTART !== "undefined" && HUNTART.MAP ? HUNTART.MAP[id] : null, u = k && typeof ASSETS !== "undefined" && ASSETS.url ? ASSETS.url("animal-" + k) : "";
+    const a = ANIMALS[id] || ANIMALS.deer, sz = 0.55 + 0.45 * a.size, bg = typeof ASSETS !== "undefined" && ASSETS.url ? ASSETS.url("mg-hunting-bg") : "";
+    if (u) return { img: u, x: faceL ? 13 * sz - 26 * sz : -13 * sz, y: -11 * sz, w: 26 * sz, h: 20 * sz, flip: !!faceL, filter: id === "snowfox" ? "saturate(0) brightness(1.6)" : "", bg };
+    const path = typeof MGFIGHT !== "undefined" && MGFIGHT.SIL ? MGFIGHT.SIL.beast : "M0 0h10v6h-10z";
+    return { d: path, tf: `translate(${-13 * sz} ${-11 * sz}) scale(${(0.26 * sz).toFixed(3)})`, cls: "mgh-beast", bg };
+  };
   /* play(s, {id?, road?, pos}, done(result|null)): done(null) = left before anything happened */
   function play(s, opts, done) {
     if (!DOM) return;
     const no = block(s, !!opts.road); if (no) return no;
     close();
+    if (typeof MGCORE === "undefined" || typeof MGWILD === "undefined" || !MGWILD.stalk) return "The hunting game isn't ready. Try again.";
     const seed = seedFor(s, opts), rnd = rng(seed);
     const id = opts.id || pickAnimal(s, opts.pos || [s.x, s.y], rnd);
     const g = plan(s, id, opts, rnd), w = weapon(s);
     g.seed = seed;
-    st = { s, g, opts, done, phase: "stalk", moving: false, aim: [box(g).bx - 40, box(g).by - 10], drawT: 0, last: performance.now(), raf: 0, keys: {}, arrow: null, res: null };
-    const el = document.createElement("div");
-    el.id = "huntgame"; el.className = "craftgame fhgame";
-    el.innerHTML = `<div class="cgcard fhcard" role="dialog" aria-label="Hunting">
-      <h3>\uE10C ${esc(g.a.name)}</h3><p class="cgsub">${esc(w.name)} · ${w.n} ${w.kind === "bolt" ? "bolts" : "arrows"} · Archery ${g.archery} · Sneak ${g.sneak}</p>
-      <canvas id="hgcv" width="${W}" height="${H}" aria-hidden="true"></canvas>
-      <div class="hgbars"><span class="hglab">\uE14B</span><div class="hgalert" id="hgalert"><i></i></div><span class="hgdist" id="hgdist"></span></div>
-      <p class="fhmsg" id="hgmsg" aria-live="polite"></p>
-      <div class="hgloot" id="hgloot"></div>
-      <div class="cgrow" id="hgrow"></div>
-      <p class="cghint" id="hghint"></p></div>`;
-    document.body.appendChild(el);
-    const cv = el.querySelector("#hgcv");
-    let drag = null;
-    cv.addEventListener("pointerdown", (e) => { e.preventDefault(); if (st?.phase === "aim") { drag = [e.clientX, e.clientY]; cv.setPointerCapture?.(e.pointerId); } });
-    cv.addEventListener("pointermove", (e) => {
-      if (!drag || !st || st.phase !== "aim") return;
-      const r = cv.getBoundingClientRect(), k = W / (r.width || W);
-      st.aim[0] = Math.max(0, Math.min(W, st.aim[0] + (e.clientX - drag[0]) * k)); st.aim[1] = Math.max(0, Math.min(H, st.aim[1] + (e.clientY - drag[1]) * k)); drag = [e.clientX, e.clientY];
+    const S = st = { s, g, opts, done, phase: "stalk", res: null, w };
+    const L0 = (t) => L(t);
+    const run1 = S.run = MGCORE.play(MGWILD.stalk, document.body, { skittish: g.a.skittish, sneak: g.sneak, stalk: g.stalk, windK: g.windK, windStr: g.wind.str, kind: g.kind, art: (typeof HUNTART !== "undefined" && HUNTART.MAP && HUNTART.MAP[id]) || "", ahead: 3 }, {
+      rnd: rng(seed + "|ground"), label: `${L0(g.a.name)} · ${L0(w.name)}`, hold: false, cls: "mcg-ov mga-ov mgw-ov",
+      labelOf: (r) => (r.auto ? "" : r.parts && r.parts.bolted ? "It bolts!" : "In range"),
     });
-    const stop = () => { drag = null; };
-    cv.addEventListener("pointerup", stop); cv.addEventListener("pointercancel", stop);
-    st.key = (e) => {
-      if (!st) return;
-      const on = e.type === "keydown";
-      if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "KeyW", "KeyA", "KeyS", "KeyD"].includes(e.code)) { st.keys[e.code] = on; e.preventDefault(); return; }
-      if (e.code === "Space" || e.code === "Enter") {
-        e.preventDefault();
-        if (st.phase === "stalk") st.moving = on;
-        else if (on && !e.repeat && st.phase === "aim") loose();
-        else if (on && !e.repeat && st.phase === "done") again();
-      } else if (on && e.code === "KeyF" && st.phase === "stalk") toAim();
-      else if (on && e.code === "Escape") finish();
-    };
-    addEventListener("keydown", st.key); addEventListener("keyup", st.key);
-    setPhase("stalk");
-    const loop = (ts) => { if (!st) return; tick(Math.min(0.05, (ts - st.last) / 1000)); st.last = ts; draw(ts); st.raf = requestAnimationFrame(loop); };
-    st.raf = requestAnimationFrame(loop);
+    run1.then((r1) => {
+      if (st !== S) return;
+      if (!r1 || r1.cancelled) { close(); return done?.(null); }
+      if (!r1.auto && r1.parts && (r1.parts.bolted || !r1.answer?.shot)) { g.moved = r1.parts.walked || 0; return end(null, null); }
+      const sh = (!r1.auto && r1.answer && r1.answer.sh) || { d: 0.55, wind: g.wind.dir * Math.min(1, g.wind.str), walked: 30, faceL: 0 };   // Auto: an average approach
+      g.moved = sh.walked || 30; g.dist = sh.dist || g.dist;
+      S.phase = "aim";
+      const run2 = S.run = MGCORE.play(MGFIGHT.bow, document.body, { id: g.kind === "bolt" ? "crossbow" : "bow", d: sh.d, wind: sh.wind, sil: sil(id, sh.faceL), steady: g.sway > 0, spFrac: 1 }, {
+        rnd: rng(seed + "|shot"), w: huntW(g), hold: false, label: L0("Loose!"), cls: "mcg-ov mga-ov mgw-ov",
+        labelOf: (r) => (r.auto ? "" : r.tier === "perfect" ? "Heart shot!" : r.tier === "good" ? "A hit" : "Wide!"),
+      });
+      run2.then((r2) => {
+        if (st !== S) return;
+        if (!r2 || r2.cancelled) { close(); return done?.(null); }
+        const hit = r2.tier === "perfect" ? "vital" : r2.tier === "good" ? "body" : "miss";
+        S.resRnd = rng(g.seed + "|res");
+        end(hit, outcome(g, hit, S.resRnd));
+      });
+    });
     return "";
   }
-  function setPhase(p, msg) {
-    st.phase = p;
-    const el = document.querySelector("#huntgame"); if (!el) return;
-    const row = el.querySelector("#hgrow"), hint = el.querySelector("#hghint");
-    if (p === "stalk") {
-      row.innerHTML = `<button class="btn fhbig" id="hgmove">Creep closer (hold)</button><button class="btn pri" id="hgdraw">Draw</button><button class="btn" id="hgdone">Leave</button>`;
-      const mv = row.querySelector("#hgmove");
-      mv.addEventListener("pointerdown", (e) => { e.preventDefault(); st.moving = true; });
-      for (const ev of ["pointerup", "pointercancel", "pointerleave"]) mv.addEventListener(ev, () => { if (st) st.moving = false; });
-      row.querySelector("#hgdraw").onclick = toAim;
-      row.querySelector("#hgdone").onclick = () => finish();
-      hint.textContent = "Creep closer while its head is down; freeze when it looks up. Watch the wind: scent carries downwind.";
-    } else if (p === "aim") {
-      row.innerHTML = `<button class="btn pri fhbig" id="hgshoot">Loose</button><button class="btn" id="hglow">Lower</button>`;
-      row.querySelector("#hgshoot").onclick = loose;
-      row.querySelector("#hglow").onclick = () => { st.moving = false; setPhase("stalk"); };
-      hint.textContent = "Drag (or use the arrow keys) to aim. Aim into the wind. The heart sits just behind the front leg.";
-    } else if (p === "flight") { row.innerHTML = ""; hint.textContent = ""; }
-    else if (p === "done") {
-      const more = !st.opts.road && groundLeft(st.s) > 0 && !block(st.s);
-      row.innerHTML = `${more ? `<button class="btn pri" id="hgagain">Hunt again</button>` : ""}<button class="btn ${more ? "" : "pri"}" id="hgfin">Done</button>`;
-      row.querySelector("#hgagain")?.addEventListener("click", again);
-      row.querySelector("#hgfin").onclick = () => finish();
-      hint.textContent = st.opts.road ? "" : `${groundLeft(st.s)} more animals around here today.`;
-    }
-    if (msg != null) el.querySelector("#hgmsg").textContent = msg;
-  }
-  function toAim() { if (!st || st.phase !== "stalk") return; st.moving = false; st.drawT = 0; sfx("click"); setPhase("aim", "You draw and hold your breath."); }
-  function loose() {
-    if (!st || st.phase !== "aim") return;
-    const g = st.g, sw = swayAt(g, st.drawT * 1.7, st.drawT), r = shoot(g, st.aim[0], st.aim[1], sw);
-    st.shot = r; st.arrow = { t: 0, from: [40, H - 20], to: [r.x, r.y] };
-    sfx("hit"); buzz(15);
-    setPhase("flight", "");
-  }
-  function tick(dt) {
-    const g = st.g;
-    if (st.phase === "stalk" || st.phase === "aim") {
-      stalkStep(g, st.phase === "stalk" && st.moving, dt);
-      if (st.phase === "aim") {
-        st.drawT += dt;
-        const k = 160 * dt, K = st.keys;
-        if (K.ArrowLeft || K.KeyA) st.aim[0] -= k; if (K.ArrowRight || K.KeyD) st.aim[0] += k; if (K.ArrowUp || K.KeyW) st.aim[1] -= k; if (K.ArrowDown || K.KeyS) st.aim[1] += k;
-      }
-      if (g.over === "bolted") return end(null, null);
-      const el = document.querySelector("#huntgame");
-      if (el) {
-        el.querySelector("#hgalert i").style.width = (Math.min(1, g.alert) * 100).toFixed(1) + "%";
-        el.querySelector("#hgalert").classList.toggle("hot", g.alert > 0.66);
-        el.querySelector("#hgdist").textContent = `${Math.round(g.dist)} m`;
-      }
-    } else if (st.phase === "flight") {
-      st.arrow.t += dt / FLY;
-      if (st.arrow.t >= 1) { st.resRnd = rng(g.seed + "|res"); const q = outcome(g, st.shot.hit, st.resRnd); end(st.shot.hit, q); }
-    }
-  }
+  /* the result card: what happened, what came off the animal, Hunt again / Done */
   function end(shot, quality) {
-    const S = st;
-    S.g.over = S.g.over || "done";
+    const S = st; if (!S) return;
+    S.g.over = S.g.over || "done"; S.phase = "done";
     if (!S.opts.road) useGround(S.s);
     const r = settle(S.s, S.g, shot, quality || "fled", S.resRnd || rng(S.g.seed + "|res"));
     S.res = { ...r, shot, quality, id: S.g.id };
     sfx(r.kill ? "coin" : "miss"); if (r.kill) buzz([20, 30, 60]);
-    S.fleeT = 0;
-    setPhase("done", r.text + (r.skills?.length ? " " + r.skills.join(". ") + "." : ""));
-    // what came off the animal, as chips that pop in while the hide goes on the frame (huntart.js draws the skinning)
-    const lootEl = DOM && document.querySelector("#hgloot");
-    if (lootEl && r.kill) lootEl.innerHTML = Object.entries(r.got || {}).map(([i, n], k) => `<span class="hgchip"${typeof RTIP !== "undefined" ? RTIP.attr(i, n) : ""} style="animation-delay:${(quality === "clean" ? 2.3 : 2) + k * 0.25}s">${n > 1 ? n + "× " : ""}${esc(D.ITEMS[i]?.name || i)}</span>`).join("");
+    const el = document.createElement("div");
+    el.id = "huntgame"; el.className = "craftgame fhgame";
+    const more = !S.opts.road && groundLeft(S.s) > 0 && !block(S.s);
+    const loot = r.kill ? Object.entries(r.got || {}).map(([i, n], k) => `<span class="hgchip"${typeof RTIP !== "undefined" ? RTIP.attr(i, n) : ""} style="animation-delay:${0.2 + k * 0.2}s">${n > 1 ? n + "× " : ""}${esc(L(D.ITEMS[i]?.name || i))}</span>`).join("") : "";
+    el.innerHTML = `<div class="cgcard fhcard" role="dialog" aria-label="${esc(L("Hunting"))}"><h3>\uE10C ${esc(L(S.g.a.name))}</h3>
+      <p class="fhmsg" id="hgmsg" aria-live="polite">${esc(r.text + (r.skills?.length ? " " + r.skills.join(". ") + "." : ""))}</p><div class="hgloot" id="hgloot">${loot}</div>
+      <div class="cgrow" id="hgrow">${more ? `<button class="btn pri" id="hgagain">${esc(L("Hunt again"))}</button>` : ""}<button class="btn ${more ? "" : "pri"}" id="hgfin">${esc(L("Done"))}</button></div>
+      <p class="cghint" id="hghint">${S.opts.road ? "" : esc(L(`${groundLeft(S.s)} more animals around here today.`))}</p></div>`;
+    document.body.appendChild(el); S.el = el;
+    el.querySelector("#hgagain")?.addEventListener("click", again);
+    el.querySelector("#hgfin").onclick = () => finish();
+    S.key = (e) => { if (e.code === "Escape" || e.code === "Enter") { e.preventDefault(); finish(); } };
+    addEventListener("keydown", S.key);
     S.opts.onResult?.(S.res);
   }
   function again() {
@@ -377,67 +331,8 @@ const HUNTGAME = (() => {
     play(s, opts, done);
   }
 
-  // ---- ink drawing
+  // ---- ink animal (kept for other screens that draw a hunt animal)
   const INK = "#231d17";
-  function draw(ts) {
-    const cv = document.querySelector("#hgcv"); if (!cv) return;
-    const g = typeof FITCANVAS !== "undefined" ? FITCANVAS.fixed(cv, W, H) : cv.getContext("2d");
-    // the painted scene (huntart.js); this ink picture stays for when the paintings aren't there
-    if (typeof HUNTART !== "undefined" && HUNTART.draw(g, st, ts, ART_API)) return;
-    const T = ts / 1000, G2 = st.g;
-    let night = false; try { night = G.isNight(); } catch { /* fine */ }
-    const sky = g.createLinearGradient(0, 0, 0, HORIZON);
-    sky.addColorStop(0, night ? "#1f2633" : "#d6cdb6"); sky.addColorStop(1, night ? "#3b4352" : "#ece4cf");
-    g.fillStyle = sky; g.fillRect(0, 0, W, HORIZON);
-    // far mountains, ink wash
-    g.fillStyle = night ? "#2d3542" : "#b9b39e"; g.strokeStyle = INK; g.lineWidth = 1.2;
-    g.beginPath(); g.moveTo(0, HORIZON); for (let x = 0; x <= W; x += 28) g.lineTo(x, HORIZON - 40 - 30 * Math.abs(Math.sin(x / 90 + 0.6)) - 12 * Math.sin(x / 31)); g.lineTo(W, HORIZON); g.closePath(); g.fill(); g.stroke();
-    // tree line: little ink pines
-    g.fillStyle = night ? "#1c232a" : "#56604c";
-    for (let x = 6; x < W; x += 17) { const h = 18 + ((x * 37) % 13); g.beginPath(); g.moveTo(x, HORIZON - h); g.lineTo(x - 7, HORIZON + 2); g.lineTo(x + 7, HORIZON + 2); g.closePath(); g.fill(); g.stroke(); }
-    // the meadow
-    const gr = g.createLinearGradient(0, HORIZON, 0, H);
-    gr.addColorStop(0, night ? "#2a3028" : "#a9a77f"); gr.addColorStop(1, night ? "#161a15" : "#6f6c4c");
-    g.fillStyle = gr; g.fillRect(0, HORIZON, W, H - HORIZON);
-    const wd = G2.wind.dir * G2.wind.str;
-    g.strokeStyle = "rgba(35,29,23,.35)"; g.lineWidth = 1;
-    for (let k = 0; k < 70; k++) { const x = (k * 83) % W, y = HORIZON + 8 + ((k * 47) % (H - HORIZON - 10)), sw = Math.sin(T * 2 + k) * (1 + Math.abs(wd)) + wd * 1.5, h = 4 + (y - HORIZON) / 18; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + sw * 0.5, y - h * 0.6, x + sw, y - h); g.stroke(); }
-    // the animal
-    const b = box(G2), fleeing = st.phase === "done" && (!st.res || !st.res.kill);
-    if (fleeing) st.fleeT = (st.fleeT || 0) + 1 / 60;
-    if (!(fleeing && st.fleeT > 1.2)) {
-      const ox = fleeing ? G2.facing * st.fleeT * 320 * -1 : 0, down = st.phase === "done" && st.res?.kill;
-      drawAnimal(g, G2.id, b.bx + ox, b.by, b.rx, b.ry, G2.head === "up" && !down, fleeing ? -G2.facing : G2.facing, T, down, fleeing);
-      if (!down && !fleeing && G2.alert > 0.66 && Math.sin(T * 10) > 0) { g.fillStyle = "#8a1e12"; g.font = "700 18px serif"; g.textAlign = "center"; g.fillText("!", b.hx, b.hy - b.hr - 6); }
-    }
-    // foreground bushes you hide behind
-    g.fillStyle = night ? "#11150f" : "#4d5236"; g.strokeStyle = INK; g.lineWidth = 1.6;
-    for (const [x, r] of [[30, 46], [95, 34], [520, 40]]) { g.beginPath(); g.arc(x, H + 8, r, Math.PI, 0); g.fill(); g.stroke(); for (let k = 0; k < 6; k++) { g.beginPath(); const a = Math.PI + (k + 0.5) * Math.PI / 6; g.moveTo(x + Math.cos(a) * r * 0.6, H + 8 + Math.sin(a) * r * 0.6); g.lineTo(x + Math.cos(a) * r * 1.05, H + 8 + Math.sin(a) * r * 1.05); g.stroke(); } }
-    // wind pennant
-    g.save(); g.translate(28, 26); g.strokeStyle = INK; g.lineWidth = 2; g.beginPath(); g.moveTo(0, 0); g.lineTo(0, 34); g.stroke();
-    const len = 8 + G2.wind.str * 9, wav = Math.sin(T * (3 + G2.wind.str)) * (1 + G2.wind.str);
-    g.fillStyle = "#b6372a"; g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(G2.wind.dir * len / 2, wav, G2.wind.dir * len, 4 + (G2.wind.str ? 0 : 10)); g.lineTo(0, 10); g.closePath(); g.fill(); g.stroke(); g.restore();
-    g.fillStyle = night ? "#e8e2d0" : INK; g.font = "600 14px 'Barlow Condensed', serif"; g.textAlign = "left";
-    g.fillText(G2.wind.str ? `${L("Wind")} ${G2.wind.dir > 0 ? "→" : "←"} ${G2.wind.str}` : L("No wind"), 44, 34);
-    // aim
-    if (st.phase === "aim") {
-      const sw = swayAt(G2, st.drawT * 1.7, st.drawT), x = st.aim[0] + sw[0], y = st.aim[1] + sw[1];
-      g.strokeStyle = "rgba(20,14,10,.9)"; g.lineWidth = 1.5; g.beginPath(); g.arc(x, y, 11, 0, 7); g.stroke();
-      g.beginPath(); g.moveTo(x - 18, y); g.lineTo(x - 5, y); g.moveTo(x + 5, y); g.lineTo(x + 18, y); g.moveTo(x, y - 18); g.lineTo(x, y - 5); g.moveTo(x, y + 5); g.lineTo(x, y + 18); g.stroke();
-      g.fillStyle = "#b6372a"; g.beginPath(); g.arc(x, y, 1.6, 0, 7); g.fill();
-      // the bow at the bottom left
-      g.strokeStyle = "#3b2a1a"; g.lineWidth = 4; g.beginPath(); g.arc(-10, H + 30, 90, -1.25, -0.2); g.stroke();
-    }
-    if (st.phase === "flight" && st.arrow) {
-      const a = st.arrow, k = Math.min(1, a.t), x = a.from[0] + (a.to[0] - a.from[0]) * k, y = a.from[1] + (a.to[1] - a.from[1]) * k - Math.sin(k * Math.PI) * 20;
-      const ang = Math.atan2(a.to[1] - a.from[1], a.to[0] - a.from[0]);
-      g.strokeStyle = INK; g.lineWidth = 2; g.beginPath(); g.moveTo(x - Math.cos(ang) * 16, y - Math.sin(ang) * 16); g.lineTo(x, y); g.stroke();
-    }
-    if (st.phase === "done" && st.shot) { g.strokeStyle = st.shot.hit === "vital" ? "#b6372a" : "rgba(35,29,23,.8)"; g.lineWidth = 1.4; g.beginPath(); g.moveTo(st.shot.x - 5, st.shot.y - 5); g.lineTo(st.shot.x + 5, st.shot.y + 5); g.moveTo(st.shot.x + 5, st.shot.y - 5); g.lineTo(st.shot.x - 5, st.shot.y + 5); g.stroke(); }
-    if (night) { g.fillStyle = "rgba(10,14,24,.25)"; g.fillRect(0, 0, W, H); }
-  }
-  const ART_API = { W, H, HORIZON, L, get box() { return box; }, get swayAt() { return swayAt; }, get drawAnimal() { return drawAnimal; }, ANIMALS };
-  /* an ink animal; f = facing (1 right, -1 left) */
   function drawAnimal(g, id, x, y, rx, ry, headUp, f, T, down, running) {
     const a = ANIMALS[id] || ANIMALS.deer;
     g.save(); g.translate(x, y);
@@ -485,10 +380,10 @@ const HUNTGAME = (() => {
     S.done?.(S.res);
   }
   function close() {
-    if (st?.raf) cancelAnimationFrame(st.raf);
-    if (st?.key && DOM) { removeEventListener("keydown", st.key); removeEventListener("keyup", st.key); }
+    const S = st; st = null;
+    if (S?.run && S.phase !== "done") try { S.run.cancel("close"); } catch (e) { /* gone */ }
+    if (S?.key && DOM) removeEventListener("keydown", S.key);
     if (DOM) document.querySelector("#huntgame")?.remove();
-    st = null;
   }
   /* a hunt that started from a road encounter: the encounter is over either way */
   /* one line the rest of the party hears when the leader finishes a road hunt (same text on every phone) */
@@ -501,7 +396,7 @@ const HUNTGAME = (() => {
     s.trip.status = "travel"; s.trip.encounter = null; s.trip.lastTick = G.now();
   }
   return { hash, rng, seedFor, ANIMALS, HABITAT, TOWNS_HG, PER_DAY, W, H, knifeTier, habitat, pickAnimal, fromEncounter, sections, groundKey, groundLeft, useGround, weapon, block,
-    plan, scent, alertRate, stalkStep, box, swayAt, drift, shoot, outcome, skin, settle, play, close, told, endRoad, state: () => st, _toAim: toAim, _loose: loose,
+    plan, scent, alertRate, stalkStep, box, swayAt, drift, shoot, outcome, skin, settle, play, close, told, endRoad, state: () => st, huntW, sil,
     HORIZON, drawAnimal };
 })();
 if (typeof module !== "undefined") module.exports = HUNTGAME;

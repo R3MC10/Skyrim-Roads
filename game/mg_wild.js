@@ -196,7 +196,7 @@ const MGWILD = (() => {
       place();
       if (alarm >= 1) { over = true; animal.classList.add("bolt"); api.sfx("miss"); setTimeout(() => api.done({ moves: moves.slice(), shot: false }), api.reduced ? 80 : 650); }
     };
-    const draw = () => { if (over || !canShoot(pz, at)) { api.el.querySelector(".mcg-hint")?.classList.add("nudge"); setTimeout(() => api.el.querySelector(".mcg-hint")?.classList.remove("nudge"), 450); return; } over = true; api.sfx("mg-creak"); api.haptic("draw"); api.done({ moves: moves.slice(), shot: true }); };
+    const draw = () => { if (over || !canShoot(pz, at)) { api.el.querySelector(".mcg-hint")?.classList.add("nudge"); setTimeout(() => api.el.querySelector(".mcg-hint")?.classList.remove("nudge"), 450); return; } over = true; api.sfx("mg-creak"); api.haptic("draw"); const ans = { moves: moves.slice(), shot: true }; ans.sh = shotOf(pz, ans); api.done(ans); };
     let drag = null;
     api.pointer({
       down(p) { drag = dist(p, at) < 7 || pc ? p : null; },
@@ -208,11 +208,11 @@ const MGWILD = (() => {
     addBtn(api, tr("Draw"), draw, "mgw-draw pri");
   }
   /* the shot after a stalk: what the bow game is given */
-  function shotOf(pz, ans, g) {
+  function shotOf(pz, ans) {
     const r = replay(pz, ans), d = dist(r.at, pz.A);
     const shotAng = angOf(pz.A[0] - r.at[0], pz.A[1] - r.at[1]);
     const lateral = Math.sin(((pz.wind.ang - shotAng) * Math.PI) / 180) * pz.wind.str * pz.windK;   // the wind across the shot
-    return { d: clamp(0.25 + 0.65 * (d / pz.range), 0.25, 0.95), wind: Math.round(lateral), dist: d, walked: r.walked, alarm: r.alarm, faceL: pz.A[0] > r.at[0] ? 0 : 1 };
+    return { d: clamp(0.2 + 0.5 * (d / pz.range), 0.2, 0.75), wind: Math.round(lateral), dist: d, walked: r.walked, alarm: r.alarm, faceL: pz.A[0] > r.at[0] ? 0 : 1 };
   }
 
   // ================================================================== FISH

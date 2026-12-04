@@ -198,8 +198,13 @@ const FISHGAME = (() => {
   }
   const isRare = (id) => !!FISH[id]?.rare;
 
-  // ====================================================================== the screen
-  const W = 640, H = 360, WL = 132;   // drawing units (16:9, fishart.js draws the scene); the ink backdrop's waterline (560×300 units, scaled ×1.2)
+  // ====================================================================== the screen (mg_wild.js on the shared core)
+  /* [mgacts] Nothing is timed: read the water and cast with aim (land the lure where the fish lies: upstream of it in a
+     river, just beyond it on a lake, on the swell at sea; the wind pushes long casts), then play the line round by round
+     against the fish's runs (rod angle against the run, crank turns, Pull). The fish that bites is rolled from the same
+     table as before (table / roll), with the lie you hit standing in for the old cast power: a deep pool brings rare fish.
+     The fish's fight numbers come from hook() (rod, Angler, Easy timing). The result card offers Cast again / Done. */
+  const W = 640, H = 360;
   let st = null;
   const WATER = { river: "A river", lake: "A lake", sea: "The Sea of Ghosts" };
   /* open the game. done() runs when the player closes it */
@@ -208,189 +213,60 @@ const FISHGAME = (() => {
     const c = canFish(s, pos);
     if (c.err) return c.err;
     close();
+    if (typeof MGCORE === "undefined" || typeof MGWILD === "undefined" || !MGWILD.fish) return "The fishing game isn't ready. Try again.";
     const ctx = context(s, pos), rod = rodOf(s);
-    st = { s, pos, ctx, rod, phase: "aim", t0: performance.now(), last: performance.now(), held: false, raf: 0, opts, caught: 0, msg: "", g: null, ripple: [], drops: [], result: null };
-    const el = document.createElement("div");
-    el.id = "fishgame"; el.className = "craftgame fhgame";
-    const wxName = typeof WEVENTS !== "undefined" ? (() => { try { return WEVENTS.weather(pos).name; } catch { return ""; } })() : "";
-    el.innerHTML = `<div class="cgcard fhcard" role="dialog" aria-label="Fishing">
-      <h3>\uE146 Fishing</h3><p class="cgsub">${esc(WATER[ctx.water] || "Water")}${ctx.hold ? " · " + esc(ctx.hold) : ""}${wxName ? " · " + esc(wxName) : ""}${ctx.night ? " · night" : ""} · ${esc(rod.name)}</p>
-      <canvas id="fhcv" width="${W}" height="${H}" aria-hidden="true"></canvas>
-      <div class="fhmeter" id="fhmeter" aria-hidden="true"><i class="fhband"></i><i class="fhdanger"></i><b class="fhneedle"></b></div>
-      <div class="fhdist" id="fhdist" aria-hidden="true"><i></i></div>
-      <p class="fhmsg" id="fhmsg" aria-live="polite"></p>
-      <div class="cgrow"><button class="btn pri fhbig" id="fhbtn">Cast</button><button class="btn" id="fhdone">Done</button></div>
-      <p class="cghint" id="fhhint">Tap (or press Space) when the power bar is high for a long cast.</p></div>`;
-    document.body.appendChild(el);
-    const btn = el.querySelector("#fhbtn"), cv = el.querySelector("#fhcv");
-    for (const t of [btn, cv]) {
-      t.addEventListener("pointerdown", (e) => { e.preventDefault(); down(); });
-      t.addEventListener("pointerup", up); t.addEventListener("pointercancel", up); t.addEventListener("pointerleave", up);
-    }
-    el.querySelector("#fhdone").onclick = () => finish();
-    st.key = (e) => { if (e.code === "Space" || e.code === "Enter") { e.preventDefault(); if (e.type === "keydown") { if (!e.repeat) down(); } else up(); } else if (e.code === "Escape" && e.type === "keydown") finish(); };
-    addEventListener("keydown", st.key); addEventListener("keyup", st.key);
-    if (typeof FISHART !== "undefined") FISHART.warm();
-    setPhase("aim");
-    const loop = (ts) => { if (!st) return; tick(Math.min(0.05, (ts - st.last) / 1000)); st.last = ts; draw(ts); st.raf = requestAnimationFrame(loop); };
-    st.raf = requestAnimationFrame(loop);
+    st = { s, pos, ctx, rod, phase: "cast", opts, caught: 0, casts: 0, result: null, g: null };
+    one();
     return "";
   }
-  function setPhase(p, msg) {
-    st.phase = p; st.pt = 0;
-    if (p === "aim") { st.bit = false; st.result = null; st.wait = null; st.g = null; st.ripple = []; }
-    const el = document.querySelector("#fishgame"); if (!el) return;
-    const btn = el.querySelector("#fhbtn"), hint = el.querySelector("#fhhint");
-    const lab = { aim: "Cast", fly: "…", wait: "Hook!", reel: "Reel (hold)", done: "Cast again" }[p];
-    btn.textContent = lab; btn.disabled = p === "fly";
-    hint.textContent = { aim: "Tap (or press Space) when the power bar is high for a long cast.", fly: "", wait: "Wait for the float to go right under, then tap. Twitches are only nibbles.",
-      reel: "Hold to reel, let go to ease off. Keep the needle in the pale band: too tight snaps the line, too slack lets it go.", done: "" }[p];
-    el.querySelector("#fhmeter").classList.toggle("on", p === "reel" || p === "aim");
-    el.querySelector("#fhdist").classList.toggle("on", p === "reel");
-    if (msg != null) el.querySelector("#fhmsg").textContent = msg;
-    if (p === "aim") placeBand([0.62, 0.94], true);
-    if (p === "reel") placeBand(st.g.band, false);
-  }
-  function placeBand([a, b], aim) {
-    const el = document.querySelector("#fishgame"); if (!el) return;
-    Object.assign(el.querySelector(".fhband").style, { left: (a * 100).toFixed(1) + "%", width: ((b - a) * 100).toFixed(1) + "%" });
-    el.querySelector(".fhdanger").style.display = aim ? "none" : "";
-    el.querySelector("#fhmeter").classList.toggle("aim", !!aim);
-  }
-  const power = () => { const p = (st.pt * 0.85) % 2; return p < 1 ? p : 2 - p; };
-  function down() {
-    if (!st) return;
-    st.held = true;
-    const p = st.phase;
-    if (p === "aim") {
-      st.ctx.cast = 0.15 + power() * 0.85; st.held = false;
-      st.seed = castSeed(st.ctx, st.casts = (st.casts || 0) + 1);
-      st.wait = waitFor(st.ctx, rng(st.seed + "|wait")); st.fish = roll(st.s, st.ctx, rng(st.seed + "|fish"));
-      if (typeof FISHART !== "undefined") FISHART.warm(st.fish);
-      sfx("click"); setPhase("fly", st.ctx.cast > 0.8 ? "A long cast, out over the deep water." : st.ctx.cast < 0.4 ? "A short cast, close to the bank." : "You cast your line.");
-    } else if (p === "wait") {
-      st.held = false;
-      const tw = st.pt - st.wait.at;
-      if (tw >= 0 && tw <= biteWindow(st.s)) {
-        st.g = hook(st.s, st.fish, rng(st.seed + "|hook")); sfx("hit"); buzz([30, 40, 30]);
-        setPhase("reel", isRare(st.fish) ? "It's heavy! Something rare is on the line." : "Hooked! Reel it in.");
-      } else { sfx("miss"); end("Too soon. The splash scares it off."); }
-    } else if (p === "done") { st.held = false; setPhase("aim", ""); }
-  }
-  function up() { if (st) st.held = false; }
-  function end(text, ok) {
-    st.result = ok || null; st.msg = text; setPhase("done", text);
-    if (ok?.item && typeof RTIP !== "undefined") {   // [rewardtips] the catch as icons with their item cards
-      const m = document.querySelector("#fishgame #fhmsg");
-      if (m) m.insertAdjacentHTML("beforeend", RTIP.strip(0, [[ok.item, 1], ...(ok.extra || []).map((i) => [i, 1])], { size: 30, cls: "fh-got" }));
-    }
-  }
-  function tick(dt) {
-    st.pt += dt;
-    const p = st.phase;
-    if (p === "fly" && st.pt > 0.7) { setPhase("wait"); st.ripple.push({ x: bobX(), t: 0 }); }
-    else if (p === "wait") {
-      if (st.wait.nib.length && st.pt >= st.wait.nib[0]) { st.wait.nib.shift(); st.ripple.push({ x: bobX(), t: 0, small: 1 }); buzz(8); }
-      if (!st.bit && st.pt >= st.wait.at) { st.bit = true; st.ripple.push({ x: bobX(), t: 0 }); sfx("click"); buzz(60); }
-      if (st.pt > st.wait.at + biteWindow(st.s)) { st.bit = false; end("Too slow. It stole your bait."); }
-    } else if (p === "reel") {
-      const g = step(st.g, st.held, dt);
-      const el = document.querySelector("#fishgame");
-      if (el) {
-        el.querySelector(".fhneedle").style.left = (Math.min(1, g.tension) * 100).toFixed(1) + "%";
-        el.querySelector("#fhdist i").style.width = (Math.max(0, 1 - g.dist) * 100).toFixed(1) + "%";
-        el.querySelector("#fhmeter").classList.toggle("hot", g.tension > g.band[1]);
-        el.querySelector("#fhmeter").classList.toggle("slack", g.tension < g.band[0]);
-      }
-      if (g.run > 0 && !st.wasRun) buzz(20);
-      st.wasRun = g.run > 0;
-      if (g.over === "landed") {
-        const r = land(st.s, st.fish, rng(st.seed + "|land")); st.caught++; st.landed = r.item;
+  function one() {
+    const S = st; if (!S) return;
+    if (S.key) { removeEventListener("keydown", S.key); S.key = null; }
+    S.phase = "cast"; S.result = null;
+    const seed = S.seed = castSeed(S.ctx, S.casts = (S.casts || 0) + 1);
+    let windStr = 0; try { windStr = /storm|blizzard/.test(S.ctx.wx) ? 3 : /rain|snow/.test(S.ctx.wx) ? 2 : 1; } catch (e) { windStr = 1; }
+    const roll1 = (castQ, lie) => {
+      const c2 = { ...S.ctx, cast: castQ }, id = roll(S.s, c2, rng(seed + "|fish|" + lie)), h = hook(S.s, id, rng(seed + "|hook"));
+      S.fish = id; S.g = h;
+      if (typeof FISHART !== "undefined") try { FISHART.warm(id); } catch (e) { /* fine */ }
+      return { id, str: h.str, line: h.line, band: h.band, tire: h.tire, slackR: 1 + (perk(S.s, "fishslack") > 0 ? 1 : 0) };
+    };
+    const wxName = typeof WEVENTS !== "undefined" ? (() => { try { return WEVENTS.weather(S.pos).name; } catch { return ""; } })() : "";
+    S.run = MGCORE.play(MGWILD.fish, document.body, { water: S.ctx.water, windStr, roll: roll1, bite: perk(S.s, "fishbite") }, {
+      rnd: rng(seed + "|water"), hold: false, cls: "mcg-ov mga-ov mgw-ov mgw-fishov", label: [L(WATER[S.ctx.water] || "Water"), S.ctx.hold, wxName].filter(Boolean).join(" · "),
+      labelOf: (r) => (r.auto ? "" : r.answer && r.answer.over === "landed" ? "Landed!" : r.answer && r.answer.over === "snap" ? "Snap!" : "Gone"),
+    });
+    S.run.then((r) => {
+      if (st !== S) return;
+      if (!r || r.cancelled) return finish();
+      let over = r.answer && r.answer.over;
+      if (r.auto) { if (!S.fish) roll1(0.5, "auto"); over = rng(seed + "|auto")() < 0.8 ? "landed" : "slip"; }   // Auto: an average angler lands four in five
+      if (over === "landed") {
+        const res = land(S.s, S.fish, rng(seed + "|land")); S.caught++; S.landed = res.item;
         sfx("coin"); buzz([20, 30, 60]);
-        if (typeof GUIDE !== "undefined") try { GUIDE.mark(st.s, "fish"); } catch { /* fine */ }
-        st.opts.onCatch?.(r);
-        end(r.text, r);
-      } else if (g.over === "snap") { sfx("miss"); buzz(120); end(["Snap! The line breaks.", "Too tight: the line parts with a crack."][hash(st.seed) % 2]); }
-      else if (g.over === "slip") { sfx("miss"); end(["The line goes slack. It threw the hook.", "A flick of the tail and it's gone."][hash(st.seed) % 2]); }
-    } else if (p === "aim") {
-      const el = document.querySelector("#fishgame"); if (el) el.querySelector(".fhneedle").style.left = (power() * 100).toFixed(1) + "%";
-    }
-    if (p !== "done") st.bit = p === "wait" ? st.bit : false;
-    st.ripple = st.ripple.filter((r) => (r.t += dt) < 1.4);
+        if (typeof GUIDE !== "undefined") try { GUIDE.mark(S.s, "fish"); } catch { /* fine */ }
+        S.opts.onCatch?.(res);
+        end(res.text, res);
+      } else if (over === "snap") { sfx("miss"); end(["Snap! The line breaks.", "Too tight: the line parts with a crack."][hash(seed) % 2]); }
+      else end(["The line goes slack. It threw the hook.", "A flick of the tail and it's gone."][hash(seed) % 2]);
+    });
   }
-  const bobX = () => 210 + (st.ctx.cast || 0.5) * 290;
-
-  // ---- ink drawing
-  const INK = "#231d17";
-  const FISHCOL = { fish_salmon: "#c9785a", fish_betty: "#8f9a6a", fish_perch: "#b9c1c4", fish_histcarp: "#8c7a4e", fish_spadetail: "#6a8fb0", fish_longfin: "#5d7fa3", fish_slaughterfish: "#6c6a5a",
-    fish_mudcrab: "#8a5a3a", fish_char: "#c06a4e", fish_grayling: "#8a93a8", fish_brookbass: "#6f8a4f", fish_carp: "#a98a4a", fish_sunfish: "#d0a040", fish_glasscat: "#cfe3ea",
-    fish_vampire: "#7a3a52", fish_pearlfish: "#e6e0d2", fish_glassfish: "#a8d8e8", fish_lyretail: "#e07a8a", fish_pogfish: "#9a8a6a", fish_goldfish: "#f0b030" };
-  function draw(ts) {
-    const cv = document.querySelector("#fhcv"); if (!cv) return;
-    const g = typeof FITCANVAS !== "undefined" ? FITCANVAS.fixed(cv, W, H) : cv.getContext("2d");
-    if (typeof FISHART === "undefined") { inkBack(g, ts / 1000); return; }
-    FISHART.draw(g, st, ts, { inkBack, inkFish: drawFish, isRare, name: (id) => L(D.ITEMS[id]?.name || id) });
-  }
-  /* the ink backdrop (when the painted lake isn't there): drawn in the old 560×300 units, scaled to fill 640×360 */
-  function inkBack(g, T) {
-    const night = st.ctx.night, wx = st.ctx.wx;
-    g.save(); g.translate(-16, 0); g.scale(1.2, 1.2);
-    const W = 560, H = 300;
-    // sky and far hills: an ink wash
-    const sky = g.createLinearGradient(0, 0, 0, WL);
-    sky.addColorStop(0, night ? "#1d2430" : wx === "rain" || wx === "storm" ? "#8d9396" : wx === "snow" || wx === "blizzard" ? "#c9ccce" : "#d8cfb8");
-    sky.addColorStop(1, night ? "#3a4250" : "#e9e1cc");
-    g.fillStyle = sky; g.fillRect(0, 0, W, WL);
-    if (night) { g.fillStyle = "#e9e3cf"; g.beginPath(); g.arc(470, 34, 13, 0, 7); g.fill(); g.fillStyle = "#1d2430"; g.beginPath(); g.arc(476, 30, 12, 0, 7); g.fill(); }
-    g.fillStyle = night ? "#2b3340" : "#a7a58f"; g.strokeStyle = INK; g.lineWidth = 1.4;
-    g.beginPath(); g.moveTo(0, WL); for (let x = 0; x <= W; x += 20) g.lineTo(x, WL - 22 - 16 * Math.sin(x / 70) - 10 * Math.sin(x / 23 + 1)); g.lineTo(W, WL); g.closePath(); g.fill(); g.stroke();
-    if (st.ctx.water === "sea") { g.fillStyle = night ? "#39424e" : "#cfd3cc"; g.fillRect(0, WL - 6, W, 6); }
-    // water
-    const wa = g.createLinearGradient(0, WL, 0, H);
-    wa.addColorStop(0, night ? "#2c3946" : "#9fb2ad"); wa.addColorStop(1, night ? "#151c24" : "#5d7470");
-    g.fillStyle = wa; g.fillRect(0, WL, W, H - WL);
-    g.strokeStyle = night ? "rgba(220,230,240,.25)" : "rgba(35,29,23,.35)"; g.lineWidth = 1;
-    for (let k = 0; k < 14; k++) {
-      const y = WL + 8 + k * 12 + (k % 2) * 3, off = (T * (12 + k * 2) + k * 53) % 80;
-      g.beginPath();
-      for (let x = -80 + off; x < W; x += 80) { g.moveTo(x, y); g.quadraticCurveTo(x + 14, y - 3, x + 28 + k, y); }
-      g.stroke();
-    }
-    // weather strokes
-    if (wx === "rain" || wx === "storm") { g.strokeStyle = "rgba(35,29,23,.35)"; g.lineWidth = 1; g.beginPath(); for (let k = 0; k < 60; k++) { const x = (k * 97 + T * 260) % (W + 40) - 20, y = (k * 53 + T * 420) % H; g.moveTo(x, y); g.lineTo(x - 5, y + 12); } g.stroke(); }
-    if (wx === "snow" || wx === "blizzard") { g.fillStyle = "rgba(250,250,250,.85)"; for (let k = 0; k < 50; k++) { const x = (k * 89 + T * 30 + 20 * Math.sin(T + k)) % W, y = (k * 41 + T * 40) % H; g.fillRect(x, y, 2, 2); } }
-    if (wx === "fog") { g.fillStyle = "rgba(230,228,220,.35)"; g.fillRect(0, WL - 40, W, 80); }
-    // bank and reeds
-    g.fillStyle = night ? "#20262c" : "#6a6048"; g.strokeStyle = INK; g.lineWidth = 2;
-    g.beginPath(); g.moveTo(0, H); g.lineTo(0, 210); g.quadraticCurveTo(60, 200, 110, 230); g.quadraticCurveTo(150, 262, 170, H); g.closePath(); g.fill(); g.stroke();
-    g.lineWidth = 1.3;
-    for (let k = 0; k < 9; k++) { const x = 8 + k * 15, sw = Math.sin(T * 1.3 + k) * 3; g.beginPath(); g.moveTo(x, 222 + (k % 3) * 6); g.quadraticCurveTo(x + sw, 190, x + 4 + sw * 1.6, 168 + (k % 4) * 7); g.stroke(); }
-    g.restore();
-  }
-  /* an ink fish for the catch card (and the leap, for fish without a painted picture) */
-  function drawFish(g, id, x, y, k, T, noName, noPlate) {
-    const col = FISHCOL[id] || "#8a8a7a", crab = id === "fish_mudcrab";
-    g.save(); g.translate(x, y); g.scale(k, k); g.rotate(Math.sin(T * 2) * 0.05);
-    g.fillStyle = "rgba(240,232,210,.85)"; g.strokeStyle = INK; g.lineWidth = 1.2;
-    if (!noPlate) { g.beginPath(); g.ellipse(0, 0, 70, 38, 0, 0, 7); g.fill(); }
-    g.fillStyle = col; g.lineWidth = 1.6;
-    if (crab) {
-      g.beginPath(); g.ellipse(0, 4, 26, 16, 0, 0, 7); g.fill(); g.stroke();
-      for (const sx of [-1, 1]) { g.beginPath(); g.moveTo(sx * 22, -2); g.quadraticCurveTo(sx * 40, -22, sx * 34, -26); g.stroke(); g.beginPath(); g.ellipse(sx * 34, -26, 7, 5, sx * 0.6, 0, 7); g.fill(); g.stroke(); for (let l = 0; l < 3; l++) { g.beginPath(); g.moveTo(sx * 18, 10 + l * 3); g.lineTo(sx * (32 + l * 3), 18 + l * 5); g.stroke(); } }
-    } else {
-      g.beginPath(); g.moveTo(-44, 0); g.bezierCurveTo(-30, -22, 24, -24, 40, 0); g.bezierCurveTo(24, 22, -30, 22, -44, 0); g.fill(); g.stroke();
-      g.beginPath(); g.moveTo(38, 0); g.lineTo(58, -16); g.quadraticCurveTo(52, 0, 58, 16); g.closePath(); g.fill(); g.stroke();
-      g.beginPath(); g.moveTo(-6, -17); g.quadraticCurveTo(6, -30, 18, -16); g.stroke();
-      g.lineWidth = 0.8; for (let k2 = -20; k2 < 30; k2 += 7) { g.beginPath(); g.moveTo(k2, -10); g.quadraticCurveTo(k2 + 4, 0, k2, 10); g.stroke(); }
-      g.fillStyle = INK; g.beginPath(); g.arc(-32, -4, 2.4, 0, 7); g.fill();
-      if (id === "fish_slaughterfish" || id === "fish_vampire") { g.strokeStyle = "#efe6cf"; g.lineWidth = 1; g.beginPath(); for (let t2 = 0; t2 < 4; t2++) { g.moveTo(-42 + t2 * 3, 2); g.lineTo(-41 + t2 * 3, 6); } g.stroke(); }
-      if (id === "fish_glasscat" || id === "fish_glassfish") { g.strokeStyle = "rgba(255,255,255,.8)"; g.lineWidth = 1; g.beginPath(); g.moveTo(-20, -6); g.lineTo(26, -4); g.stroke(); }
-      if (isRare(id)) { g.strokeStyle = "rgba(226,187,100,.9)"; g.lineWidth = 1.4; for (let k2 = 0; k2 < 6; k2++) { const a = k2 + T; g.beginPath(); g.moveTo(Math.cos(a) * 62, Math.sin(a) * 32); g.lineTo(Math.cos(a) * 70, Math.sin(a) * 36); g.stroke(); } }
-    }
-    g.restore();
-    if (noName) return;
-    g.fillStyle = INK; g.font = "600 15px 'Barlow Condensed', serif"; g.textAlign = "center";
-    g.fillText(L(D.ITEMS[id]?.name || id), x, y + 38 * k + 14);
+  function end(text, ok) {
+    const S = st; if (!S) return;
+    S.result = ok || null; S.msg = text; S.phase = "done";
+    document.querySelector("#fishgame")?.remove();
+    const el = document.createElement("div");
+    el.id = "fishgame"; el.className = "craftgame fhgame";
+    const pic = ok?.item && typeof FISHART !== "undefined" && FISHART.SPR && FISHART.SPR[ok.item] && typeof ASSETS !== "undefined" ? ASSETS.url("fish-" + FISHART.SPR[ok.item][0]) : "";
+    el.innerHTML = `<div class="cgcard fhcard" role="dialog" aria-label="${esc(L("Fishing"))}"><h3>\uE146 ${esc(L("Fishing"))}</h3>
+      ${pic ? `<img class="fhpic" src="${pic}" alt="" style="filter:${FISHART.SPR[ok.item][1] || "none"}">` : ""}<p class="fhmsg" id="fhmsg" aria-live="polite">${esc(L(text))}</p>
+      <div class="cgrow"><button class="btn pri fhbig" id="fhbtn">${esc(L("Cast again"))}</button><button class="btn" id="fhdone">${esc(L("Done"))}</button></div></div>`;
+    document.body.appendChild(el);
+    if (ok?.item && typeof RTIP !== "undefined") { const m = el.querySelector("#fhmsg"); if (m) m.insertAdjacentHTML("beforeend", RTIP.strip(0, [[ok.item, 1], ...(ok.extra || []).map((i) => [i, 1])], { size: 30, cls: "fh-got" })); }
+    el.querySelector("#fhbtn").onclick = () => { el.remove(); one(); };
+    el.querySelector("#fhdone").onclick = () => finish();
+    S.key = (e) => { if (e.code === "Escape") { e.preventDefault(); finish(); } else if (e.code === "Enter" || e.code === "Space") { e.preventDefault(); removeEventListener("keydown", S.key); el.remove(); one(); } };
+    addEventListener("keydown", S.key);
   }
   function finish() {
     if (!st) return;
@@ -398,11 +274,11 @@ const FISHGAME = (() => {
     S.opts.onClose?.({ caught: S.caught });
   }
   function close() {
-    if (st?.raf) cancelAnimationFrame(st.raf);
-    if (st?.key && DOM) { removeEventListener("keydown", st.key); removeEventListener("keyup", st.key); }
+    const S = st; st = null;
+    if (S?.run && S.phase !== "done") try { S.run.cancel("close"); } catch (e) { /* gone */ }
+    if (S?.key && DOM) removeEventListener("keydown", S.key);
     if (DOM) document.querySelector("#fishgame")?.remove();
-    st = null;
   }
-  return { hash, rng, castSeed, RODS, FISH, COLD, WARM, BITE, rodOf, context, canFish, table, roll, waitFor, biteWindow, hook, step, gut, land, isRare, play, close, state: () => st, _down: down, _up: up };
+  return { hash, rng, castSeed, RODS, FISH, COLD, WARM, BITE, rodOf, context, canFish, table, roll, waitFor, biteWindow, hook, step, gut, land, isRare, play, close, state: () => st };
 })();
 if (typeof module !== "undefined") module.exports = FISHGAME;
