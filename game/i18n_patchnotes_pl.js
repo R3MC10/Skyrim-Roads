@@ -7,7 +7,7 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
-    "b494-coop2": ["Więcej do roboty ze znajomymi: zlecenia, rajdy i większa sala",
+    "b494-coop2": ["Więcej do roboty ze znajomymi: rajdy, większa sala, pojedynki i turnieje",
       "Nowa zakładka: Społeczność → Razem. Wszystko, co możesz robić z drużyną, jest tutaj, a z czasem otwiera się więcej.",
       "Drużynowe zlecenia (od 8. poziomu): co dzień twoja drużyna dostaje trzy trudne zlecenia na jednego imiennego wroga: watażkę banitów, pajęczą matkę, wiedźmę grobów, olbrzyma ze wzgórz... Tylko dla drużyny od 2 do 8 osób. Wróg rośnie z każdym walczącym bohaterem.",
       "Rajdy (od 14. poziomu): trzy walki z rzędu i wyjątkowy boss: Utopiony Król pod kurhanem, Kolos z Żużlu, Królowa Veyra od Pustej Korony, Skaldrith, Burzowy Smok. Otwiera je nowy Stół wojenny twojej kompanii.",
@@ -15,7 +15,10 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
       "Przegrana walka w rajdzie to nie śmierć: drużyna zostaje odparta i po minucie może spróbować znowu (trzy próby).",
       "Nagrody: każdy, kto walczył, bierze swój udział w złocie, klejnotach i miksturach; rajdy dają też trofeum do sali kompanii i tytuł. Trzy nagrody za zlecenia dziennie i każdy rajd raz w tygodniu (kolejne podejścia dają udział pomocnika).",
       "Długi dom kompanii rośnie: Stół wojenny i Skarbiec (wspólny schowek z dziennikiem, kto co włożył i wziął), poziom sali rosnący z każdą zbudowaną komnatą (od Długiego domu do Sali legend) i zakładka Sala, która pokazuje, kto co wniósł.",
-      "Nowe atuty: Kapitan rajdu (Etykieta: twoja rola liczy się o 25% bardziej) i Kwatermistrz (Handel: większy skarbiec i więcej rzeczy do wzięcia dziennie)."],
+      "Nowe atuty: Kapitan rajdu (Etykieta: twoja rola liczy się o 25% bardziej) i Kwatermistrz (Handel: większy skarbiec i więcej rzeczy do wzięcia dziennie).",
+      "Przyjacielskie pojedynki (od 4. poziomu): sparuj z każdym, kto stoi w tym samym miejscu, przez Społeczność → Razem. Nic nie tracisz: walczy kopia ciebie z twoim prawdziwym sprzętem i taktyką, a przegrany tylko ląduje na ziemi. Oboje możecie obejrzeć walkę i czegoś się z niej nauczyć (liczy się 5 sparingów dziennie).",
+      "Turnieje (od 8. poziomu): zwołaj turniej w dowolnym mieście dla 4 albo 8 znajomych, z wpisowym albo za darmo. Drabinka jest taka sama na każdym telefonie, wolne losy wypełniają puste miejsca, gospodarz ogłasza kolejne rundy, a wszyscy oglądają. Pula to tylko wpisowe (70% dla zwycięzcy, 30% dla drugiego miejsca), zwycięzca dostaje tytuł Zwycięzca turnieju; jeśli turniej się nie zacznie, wszyscy odzyskują wpisowe.",
+      "Kompania może zbudować Plac ćwiczeń: sparingi uczą więcej i więcej z nich liczy się każdego dnia. Nowy atut: Partner sparingowy (Blokowanie: dwa razy więcej treningu ze sparingów)."],
     "b492-balance3": ["Poprawki balansu 3: uczciwe walki dla ostrzy i łuków",
       "Niektóre runy na broni liczyły się jako dodatkowe obrażenia, gdy gra dobierała siłę twardego wroga, nawet te, które obrażeń nie dodają (Rozdzieranie, Zguba Pustki, Wysysanie...). Wrogowie dostawali dużo więcej zdrowia, niż twoje ostrze mogło im zabrać. Teraz liczą się tylko runy, które naprawdę ranią.",
       "Skrytobójcy w okolicach 10. poziomu znowu wygrywają większość walk z silnymi wrogami (mniej więcej 8 na 10, było mniej więcej pół na pół).",

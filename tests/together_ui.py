@@ -134,6 +134,46 @@ async def main():
         vault = await P[0].evaluate("() => document.querySelector('#lng-root')?.textContent || ''")
         check("the Vault tab lists the stash and its log", "Ruby" in vault and "Vault log" in vault, vault[:80].replace("\n", " "))
         await P[0].screenshot(path=os.path.join(OUT, f"vault_{N}.png"))
+        # stage 2: a friendly spar between two phones, then a tournament for everyone
+        for pg in P: await pg.evaluate(here, "Whiterun")
+        for pg in P: await pg.evaluate("() => { document.querySelectorAll('#modal,.modal,#dft,#dfbar').forEach(m => m.remove()); TOGETHER._tab('spar'); TOGETHER.api.openSocial('together'); }")
+        await P[1].wait_for_timeout(800)
+        sb = await wait_for(P[1], f"() => !!document.querySelector('#tg-root [data-tg=spask][data-id=\"{ids[0]}\"]')")
+        check("the Duels tab lists the friend standing here", sb)
+        await P[1].evaluate(f"() => document.querySelector('#tg-root [data-tg=spask][data-id=\"{ids[0]}\"]').click()")
+        inc = await wait_for(P[0], "() => { TOGETHER.api.render(); return !!document.querySelector('#tg-root [data-tg=spyes]'); }")
+        check("the other phone gets the challenge", inc)
+        await P[0].evaluate("() => document.querySelector('#tg-root [data-tg=spyes]').click()")
+        w0 = await wait_for(P[0], "() => !!document.querySelector('#tg-root .sp-bout')")
+        w1 = await wait_for(P[1], "() => { TOGETHER.api.render(); return !!document.querySelector('#tg-root .sp-bout'); }")
+        same = await P[0].evaluate("() => document.querySelector('#tg-root .sp-bout .sub')?.textContent") == await P[1].evaluate("() => document.querySelector('#tg-root .sp-bout .sub')?.textContent")
+        check("both phones watch the same bout", w0 and w1 and same)
+        await P[0].screenshot(path=os.path.join(OUT, f"spar_{N}.png"))
+        if N >= 4:
+            await P[0].evaluate("() => { window.__dbg.save().gold = 500; document.querySelector('#tg-root [data-tg=spclose]')?.click(); }")
+            await P[0].wait_for_timeout(300)
+            await P[0].evaluate("() => { const f = document.querySelector('[data-spsel=fee]'); if (f) { f.value = '50'; f.dispatchEvent(new Event('change', { bubbles: true })); } document.querySelector('#tg-root [data-tg=sphost]').click(); }")
+            for pg in P[1:]:
+                await pg.evaluate("() => { window.__dbg.save().gold = 500; TOGETHER.api.render(); }")
+                await wait_for(pg, "() => { TOGETHER.api.render(); return !!document.querySelector('#tg-root [data-tg=spjoin]'); }")
+                await pg.evaluate("() => document.querySelector('#tg-root [data-tg=spjoin]')?.click()"); await pg.wait_for_timeout(300)
+            full = await wait_for(P[0], f"() => {{ TOGETHER.api.render(); const d = TOGETHER.all('tourney')[0]; return d && SPAR.entrants(d).length === {N}; }}")
+            check(f"all {N} join the tournament", full)
+            await P[0].evaluate("() => document.querySelector('#tg-root [data-tg=spstart]')?.click()")
+            for k in range(4):
+                await wait_for(P[0], "() => { TOGETHER.api.render(); return !!document.querySelector('#tg-root [data-tg=spnext]') || TOGETHER.all('tourney')[0]?.state === 'done'; }")
+                await P[0].evaluate("() => document.querySelector('#tg-root [data-tg=spnext]')?.click()"); await P[0].wait_for_timeout(300)
+            champs = []
+            for pg in P:
+                await wait_for(pg, "() => { TOGETHER.api.render(); return TOGETHER.all('tourney')[0]?.state === 'done'; }")
+                champs.append(await pg.evaluate("() => document.querySelector('#tg-root .sp-champ')?.textContent || ''"))
+            check("every phone shows the same champion", champs[0] and all(c == champs[0] for c in champs), champs[0])
+            await P[1].screenshot(path=os.path.join(OUT, f"bracket_{N}.png"))
+            gsum0 = sum([await pg.evaluate("window.__dbg.save().gold") for pg in P])
+            for pg in P:
+                await pg.evaluate("() => { document.querySelectorAll('#modal,.modal').forEach(m => m.remove()); TOGETHER.api.render(); document.querySelector('#tg-root [data-tg=spclaim]')?.click(); }"); await pg.wait_for_timeout(600)
+            gsum1 = sum([await pg.evaluate("window.__dbg.save().gold") for pg in P])
+            check("prizes come only from the fees", gsum1 - gsum0 == 50 * N, f"{gsum0} -> {gsum1}")
         # Polish
         await P[1].evaluate("() => { const pr = JSON.parse(localStorage.getItem('rotn_prefs') || '{}'); pr.lang = 'pl'; localStorage.setItem('rotn_prefs', JSON.stringify(pr)); }")
         check("no page errors", not errs, "; ".join(errs[:3]))

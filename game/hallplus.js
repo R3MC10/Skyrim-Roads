@@ -28,6 +28,8 @@ const HALLPLUS = (() => {
       fx: ["Opens the company's raids (Social → Together → Raids).", "Opens the harder raids. The raid council reads the boss better: every role counts 10% more.", "Opens the hardest raids. Every role counts 20% more at the raid council."] },
     vault: { name: "Vault", icon: "", lv: [[1000, { mat_iron: 8, mat_firewood: 8 }], [2500, { mat_iron: 12, mat_steel: 6 }], [6000, { mat_steel: 14, mat_dwarven: 4 }]],
       fx: ["A shared stash with 12 places for gear and goods. Every item in and out is logged.", "The stash holds 24 things.", "The stash holds 40 things."] },
+    yard: { name: "Sparring yard", icon: "", lv: [[800, { mat_firewood: 12, mat_leather: 4 }], [2000, { mat_iron: 10, mat_leather: 6 }], [4500, { mat_steel: 10, mat_leather: 8 }]],
+      fx: ["Friendly spars teach 25% more, and 2 more spars a day count.", "Spars teach 50% more, and 4 more a day count.", "Spars teach 75% more, and 6 more a day count."] },
   };
   function addRooms() {
     const LH = L(); if (!LH || !LH.ROOMS) return false;

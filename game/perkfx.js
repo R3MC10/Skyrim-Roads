@@ -405,6 +405,7 @@ const PFX = (() => {
     // the company's Commissions board (commissions.js reads cmgold / cmcraft)
     // [coop2] more to do with friends: raids (warband.js reads wbrole), the company vault (hallplus.js reads hpvault)
     [ "Etiquette", "raid_captain", "Raid Captain", 1, [40], ["courtly_manners"], "At a raid's war council you read the foe for everyone: whatever role you take counts 25% more. [OURS]", [["wbrole", 0.25, {}]]],
+    [ "Blocking", "sparring_partner", "Sparring Partner", 1, [30], ["shield_wall"], "Every friendly spar teaches you twice as much, and 5 more spars a day count. [OURS]", [["sparx", 1, {}]]],
     [ "Mercantile", "quartermaster", "Quartermaster", 1, [30], ["haggling"], "You keep the company's books: the vault holds 6 more things and you may take 4 more a day. [OURS]", [["hpvault", 1, {}]]],
     [ "Speechcraft", "cm_broker", "Commission Broker", 2, [25, 50], ["persuasion"], "You talk the towns up: your share of commission gold is 15/30% bigger. [OURS]", [["cmgold", [0.15, 0.3], {}]]],
     // 3 AP a turn (tbfight.js reads tbpa1 / tbsp1 / tbguard)
