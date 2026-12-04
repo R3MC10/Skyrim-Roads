@@ -41,3 +41,12 @@ HARVEST_PC = {
   "clam": "() => { const z = __a.pz(); let a = 90; while (Math.abs(((z.ang - a + 540) % 360) - 180) > 3) { __a.key('E'); a = (a + 6) % 360; } __a.hover(z.at); __a.tap(z.at, 'mouse'); }",
 }
 
+
+# one dungeon-puzzle move through the real controls: ([kind, move, pc]) where move is DGAMES.SIM's [key, a, b, ...]
+DG_MOVE = """([kind, m, pc]) => { const k = m[0], kind2 = pc ? 'mouse' : 'touch';
+  if (kind === 'dash') { if (pc) __a.key(k === 's' ? 'D' : 'Space'); else __a.btn(k === 's' ? 'last' : 'first'); }
+  else if (kind === 'sneak') { if (pc) __a.key({ r: 'D', u: 'W', d: 'S', w: 'Space' }[k]); else { const c = [80, 50]; if (k === 'w') __a.tap(c); else __a.stroke(__a.dense([c, k === 'r' ? [96, 50] : k === 'u' ? [80, 36] : [80, 64]])); } }
+  else if (kind === 'trigger') __a.tap([20 + (m[1] % 5) * 24 + 11, 8 + Math.floor(m[1] / 5) * 20 + 9], kind2);
+  else if (kind === 'search') __a.tap([14 + m[1] * 22 + 10, 6 + m[2] * 20 + 9], kind2);
+  else if (kind === 'smash') { const p = [m[1] / 10, m[2] / 10]; __a.stroke(__a.dense([__a.polar(p[0], p[1], 12, m[3] + 180), p]), kind2); }
+  else if (kind === 'flee') { const pts = []; for (let i = 1; i + 1 < m.length; i += 2) pts.push([m[i] / 10, m[i + 1] / 10]); __a.stroke(__a.dense(pts, 2), kind2); } }"""

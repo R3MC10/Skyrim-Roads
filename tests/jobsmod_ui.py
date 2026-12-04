@@ -1,11 +1,13 @@
 """The jobs mod (jobsmod.js) on a 360x640 phone, game as released (?released), in English and Polish:
-the Bard's stage (join the Hall of Voices in Solitude, the real bard painting, songs, a Quick show pays, the rhythm game
-opens with 3 lanes on a phone and a tap scores, a bard job goes to the Journal), the Trading post (buy, travel, sell at a
+the Bard's stage (join the Hall of Voices in Solitude, the real bard painting, songs, a Quick show pays, the bard's show
+(compose chords, draw the loudness) plays with taps on a phone and scores, a bard job goes to the Journal), the Trading post (buy, travel, sell at a
 profit, the ledger, a caravan contract in the Journal) and the hunters' lodge rank card. Nothing wider than 360 px.
 Run from the repo root:  python3 tests/jobsmod_ui.py [PORT]   (needs tests/serve.js; port 8910-8914; screenshots go to
 $OUT or /tmp/out_jobsmod, never into the repo)"""
 import asyncio, os, socket, subprocess, sys, time
 from playwright.async_api import async_playwright
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from mga_js import HELP
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.environ.get("OUT") or "/tmp/out_jobsmod"; os.makedirs(OUT, exist_ok=True)
@@ -89,20 +91,21 @@ async def run(b, lang):
     await click("[data-act=jobsmod][data-op=quick][data-id=inn]")
     g1 = await pg.evaluate("window.__dbg.save().gold")
     check(g1 > g0, f"{lang}: a quick show pays tips ({g0} -> {g1})")
-    # the rhythm game: rest over, open it, tap a lane, stop
+    # the bard's show (mg_bard.js on the shared core): rest over, open it, compose a chord per bar, draw the loudness, play
     await pg.evaluate("() => { const b = JOBSMOD.st(window.__dbg.save()).bard; b.rest = 0; b.last = {}; }")
     await open_sec("jmstage")
-    await pg.evaluate("document.querySelector('[data-act=jobsmod][data-op=perf][data-id=inn]').click()"); await pg.wait_for_timeout(600)
-    check(await pg.evaluate("!!document.querySelector('#jmrhythm canvas')"), f"{lang}: Perform opens the rhythm game")
-    check(await pg.evaluate("JMRHYTHM.isOpen() && !JMRHYTHM.pcOn()"), f"{lang}: phone layout (3 lanes)")
-    box = await pg.evaluate("(() => { const r = document.querySelector('#jmcv').getBoundingClientRect(); return [r.left, r.top, r.width, r.height]; })()")
-    check(box[0] >= 0 and box[0] + box[2] <= 360, f"{lang}: the game fits the phone ({box})")
-    await pg.wait_for_timeout(1800); await shot("rhythm")
-    # tap each lane through the song (some will land)
-    for k in range(18):
-        lane = k % 3
-        await pg.touchscreen.tap(box[0] + box[2] * (lane + 0.5) / 3, box[1] + box[3] * 0.8); await pg.wait_for_timeout(250)
-    await pg.evaluate("document.querySelector('#jmstop')?.click()"); await pg.wait_for_timeout(700); await pg.evaluate(CLEAN)
+    await pg.evaluate("document.querySelector('[data-act=jobsmod][data-op=perf][data-id=inn]').click()"); await pg.wait_for_timeout(700)
+    check(await pg.evaluate("!!document.querySelector('.mcg.mcg-bard')"), f"{lang}: Perform opens the bard's show")
+    check(await pg.evaluate("JMRHYTHM.isOpen() && !MGCORE.pcOn()"), f"{lang}: phone controls (tap bars and chords)")
+    box = await pg.evaluate("(() => { const r = document.querySelector('.mcg.mcg-bard .mcg-stage').getBoundingClientRect(); return [r.left, r.top, r.width, r.height]; })()")
+    check(box[0] >= 0 and box[0] + box[2] <= 360, f"{lang}: the show fits the phone ({box})")
+    await shot("bard")
+    await pg.evaluate(HELP)
+    # a chord that holds each bar's note, then a line through the marked loudness (real taps and a drawn line)
+    await pg.evaluate("""() => { const z = __a.pz(); for (let i = 0; i < z.n; i++) { __a.tap([MGBARD.barX(z, i), 64]); const t = MGBARD.CHORDS.findIndex((c) => c.n.includes(z.notes[i]) && (i < z.n - 1 || c.id === 'hearth')); __a.tap([17 + Math.max(0, t) * 25.2, 87]); } }""")
+    await pg.evaluate("__a.btn('last')"); await pg.wait_for_timeout(300)
+    await pg.evaluate("() => { const z = __a.pz(); const pts = [[12, MGBARD.levelY(z.dyn[0])]]; for (let i = 0; i < z.n; i++) pts.push([MGBARD.barX(z, i), MGBARD.levelY(z.dyn[i])]); pts.push([150, MGBARD.levelY(z.dyn[z.n - 1])]); __a.stroke(__a.dense(pts)); }")
+    await pg.wait_for_timeout(4000); await pg.evaluate(CLEAN)
     check(await pg.evaluate("!JMRHYTHM.isOpen() && JOBSMOD.st(window.__dbg.save()).bard.gigs === 2"), f"{lang}: the show ends and counts")
     # a bard job into the Journal
     await open_sec("jmstage")

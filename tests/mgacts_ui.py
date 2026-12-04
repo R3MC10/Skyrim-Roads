@@ -21,7 +21,7 @@ def ok(c, m):
     print(("ok   " if c else "FAIL ") + m, flush=True)
     if not c: fails.append(m)
 
-from mga_js import HELP, PLAN, FISHG, HARVEST_TOUCH, HARVEST_PC
+from mga_js import HELP, PLAN, FISHG, HARVEST_TOUCH, HARVEST_PC, DG_MOVE
 
 async def shot(pg, name):
     try: await pg.screenshot(path=os.path.join(OUT, name), timeout=60000)
@@ -36,7 +36,7 @@ async def result(pg, ms=9000):
 
 async def harvest(pg, tag, pc):
     for kind in ("flower", "root", "fungus", "nirn", "berry", "egg", "clam"):
-        await pg.evaluate(f"__a.start(MGGATHER.harvest, {{ kind: '{kind}' }}, {str(pc).lower()})"); await pg.wait_for_timeout(450)
+        await pg.evaluate(f"__a.start(MGGATHER.harvest, {{ kind: '{kind}' }}, {str(pc).lower()})"); await pg.wait_for_timeout(900)   # keys wait for the opening flourish
         if kind in ("flower", "root", "berry") and "en" in tag: await shot(pg, f"harvest_{kind}_{tag.replace('/', '_')}.png")
         if pc: await pg.evaluate(HARVEST_PC[kind])
         else: await pg.evaluate(HARVEST_TOUCH[kind], False)
@@ -125,15 +125,7 @@ async def dungeon(pg, tag, pc):
         if kind in ("dash", "sneak") and "en" in tag: await shot(pg, f"dungeon_{kind}_{tag.replace('/', '_')}.png")
         moves = await pg.evaluate(f"() => DGAMES.SIM['{kind}'](__a.pz().st, 1, MGCORE.rng(3))")
         for m in moves:
-            k = m[0]
-            if kind == "dash": await pg.evaluate("(k) => pc ? __a.key(k === 's' ? 'D' : 'Space') : __a.btn(k === 's' ? 'last' : 'first')".replace("pc", str(pc).lower()), k)
-            elif kind == "sneak":
-                if pc: await pg.evaluate("(k) => __a.key({ r: 'D', u: 'W', d: 'S', w: 'Space' }[k])", k)
-                else: await pg.evaluate("(k) => { const c = [80, 50]; if (k === 'w') __a.tap(c); else __a.stroke(__a.dense([c, k === 'r' ? [96, 50] : k === 'u' ? [80, 36] : [80, 64]])); }", k)
-            elif kind == "trigger": await pg.evaluate("(i) => __a.tap([20 + (i % 5) * 24 + 11, 8 + Math.floor(i / 5) * 20 + 9], '" + ("mouse" if pc else "touch") + "')", m[1])
-            elif kind == "search": await pg.evaluate("([x, y]) => __a.tap([14 + x * 22 + 10, 6 + y * 20 + 9], '" + ("mouse" if pc else "touch") + "')", [m[1], m[2]])
-            elif kind == "smash": await pg.evaluate("([x, y, a]) => { const p = [x / 10, y / 10]; __a.stroke(__a.dense([__a.polar(p[0], p[1], 12, a + 180), p])); }", [m[1], m[2], m[3]])
-            elif kind == "flee": await pg.evaluate("(m) => { const pts = []; for (let i = 1; i + 1 < m.length; i += 2) pts.push([m[i] / 10, m[i + 1] / 10]); __a.stroke(__a.dense(pts, 2)); }", m)
+            await pg.evaluate(DG_MOVE, [kind, m, pc])
             await pg.wait_for_timeout(25)
         r = await result(pg)
         ok(r is not None and r["score"] >= 0.5, f"{tag}: dungeon {kind}: solved through its controls -> {r and round(r['score'], 2)} ({len(moves)} moves)")
@@ -161,7 +153,7 @@ async def common(pg, tag, lang, pc):
     await pg.evaluate(f"__a.start(MGBARD.bard, {{ song: 'ford', tier: 1 }}, {str(pc).lower()})"); await pg.wait_for_timeout(400)
     if lang == "en": await shot(pg, f"bard_{tag.replace('/', '_')}.png")
     tb = await pg.evaluate("(()=>{const b=__a.ov().querySelector('.mcg-auto').getBoundingClientRect(); return [b.width, b.height]})()")
-    ok(tb[0] >= 40 and tb[1] >= 32, f"{tag}: Auto is a real target ({tb})")
+    ok(tb[0] >= 40 and tb[1] >= (28 if pc else 38), f"{tag}: Auto is a real target ({tb})")
     await pg.evaluate("__a.ov().querySelector('.mcg-auto').click()"); r = await result(pg)
     ok(r is not None and r.get("auto") and abs(r["score"] - 0.5) < 1e-9, f"{tag}: Auto gives the average show")
 

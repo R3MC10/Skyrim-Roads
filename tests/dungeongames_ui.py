@@ -1,11 +1,14 @@
-"""Dungeon mini-games on two phones (BroadcastChannel test net): the party leader plays each room's game
-(dash, smash, trigger, sneak, flee, search) and the member in the same dungeon watches it live, then reads the result.
-Both art styles. Screenshots go to tests/out_dungeongames/. Usage: python3 dungeongames_ui.py PORT"""
+"""Dungeon puzzles on two phones (BroadcastChannel test net): the party leader solves each room's puzzle through its real
+controls (blades, seam, probes, lantern lanes, escape line, rubble) and the member in the same dungeon watches it move by
+move, then reads the result.
+Screenshots go to a temp folder (rotn_dungeongames), never the repo. Usage: python3 dungeongames_ui.py PORT"""
 import asyncio, sys, os, time
 RUN = str(int(time.time()) % 100000)
 from playwright.async_api import async_playwright
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from mga_js import HELP, DG_MOVE
 PORT = sys.argv[1] if len(sys.argv) > 1 else "8873"
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out_dungeongames") + os.sep
+OUT = os.path.join(__import__("tempfile").gettempdir(), "rotn_dungeongames") + os.sep
 fails = []
 def ok(c, m):
     print(("ok   " if c else "FAIL ") + m)
@@ -52,44 +55,35 @@ async def main():
                 ok(rt == rtype and btn is not None, f"[{style}] {kind}: room {rt} has the button")
                 if not btn: continue
                 await btn.click(); await A.wait_for_timeout(250)
-                ok(await A.query_selector("#dgame canvas") is not None, f"[{style}] {kind}: the game opens")
-                # play a little like a person would
-                if kind in ("dash", "sneak"):
-                    k = await A.query_selector("#dgame .dgk"); bb = await k.bounding_box()
-                    await A.mouse.move(bb["x"] + bb["width"] / 2, bb["y"] + bb["height"] / 2); await A.mouse.down(); await A.wait_for_timeout(1300); await A.mouse.up()
-                elif kind == "smash":
-                    for _ in range(2): await A.click("#dgame .dgk"); await A.wait_for_timeout(450)
-                elif kind == "flee":
-                    for j in range(12): await A.click(f"#dgame .dgk[data-k={'L' if j % 2 else 'R'}]"); await A.wait_for_timeout(60)
-                elif kind == "search":
-                    cv = await A.query_selector("#dgc"); bb = await cv.bounding_box()
-                    await A.mouse.move(bb["x"] + 20, bb["y"] + 30); await A.mouse.down()
-                    for j in range(14): await A.mouse.move(bb["x"] + 20 + j * (bb["width"] - 40) / 14, bb["y"] + 30 + (j % 2) * 40); await A.wait_for_timeout(40)
-                    await A.mouse.up()
-                else:
-                    await A.wait_for_timeout(1200)
+                ok(await A.query_selector(f".mcg.mcg-dg-{kind}") is not None, f"[{style}] {kind}: the puzzle opens")
+                await A.evaluate(HELP); await A.wait_for_timeout(300)
+                pc = await A.evaluate("MGCORE.pcOn()")
+                # [mgacts] play it like a careful person would (the model player's moves, through the real controls): half now ...
+                if kind == "trigger": moves = await A.evaluate("() => { const p = __a.pz().st.plate; return [['tap', (p + 7) % 20], ['tap', p]]; }")   # one probe, then the plate
+                else: moves = await A.evaluate(f"() => DGAMES.SIM['{kind}'](__a.pz().st, 1, MGCORE.rng(3))")
+                half = max(1, len(moves) // 2) if kind not in ("flee", "smash") else (1 if kind == "smash" else 0)
+                for m in moves[:half]: await A.evaluate(DG_MOVE, [kind, m, pc]); await A.wait_for_timeout(40)
                 await A.wait_for_timeout(200)
                 if i < 2 or style == "ink": await A.screenshot(path=f"{OUT}{style}_{kind}_leader.png")
-                evs = await A.evaluate("() => DGAMES.live?.st.ev.length || 0")
-                ok(evs > 0 or kind == "trigger", f"[{style}] {kind}: taps recorded ({evs})")
-                # the member watches the same game
+                evs = await A.evaluate(f"() => document.querySelector('.mcg.mcg-dg-{kind}')?._mg?.puzzle.st.ev.length ?? -1")
+                ok(evs >= half, f"[{style}] {kind}: moves recorded ({evs})")
+                # the member watches the same puzzle, move by move
                 w = None
                 for _ in range(12):
                     await B.wait_for_timeout(300)
-                    w = await B.evaluate("() => { const W = DGAMES.watching; return W ? { kind: W.doc.kind, tick: W.st?.tick || 0, seed: W.doc.seed } : null; }")
-                    if w and w["tick"] > 10: break
-                lseed = await A.evaluate("() => DGAMES.live?.st.seed")
-                ok(w is not None and w["kind"] == kind and w["seed"] == lseed, f"[{style}] {kind}: Beta watches the same game {w}")
+                    w = await B.evaluate("() => { const W = DGAMES.watching; return W ? { kind: W.doc.kind, moves: W.st?.ev.length || 0, seed: W.doc.seed } : null; }")
+                    if w and w["moves"] >= half: break
+                lseed = await A.evaluate(f"() => document.querySelector('.mcg.mcg-dg-{kind}')?._mg?.puzzle.seed")
+                ok(w is not None and w["kind"] == kind and w["seed"] == lseed and w["moves"] >= half, f"[{style}] {kind}: Beta watches the same puzzle {w}")
                 if w and (i < 2 or style == "ink"): await B.screenshot(path=f"{OUT}{style}_{kind}_member_watch.png")
-                # finish: trigger taps the right stone; the rest run out of time
-                if kind == "trigger":
-                    await A.evaluate("() => { const st = DGAMES.live.st, cv = document.querySelector('#dgc'), r = cv.getBoundingClientRect(); const i = st.plate, x = 20 + (i % 5) * 54 + 26, y = 22 + Math.floor(i / 5) * 42 + 20; cv.dispatchEvent(new PointerEvent('pointerdown', { clientX: r.left + x * r.width / 300, clientY: r.top + y * r.height / 200, bubbles: true, pointerId: 1 })); }")
-                else:
-                    await A.evaluate("() => { const st = DGAMES.live?.st; if (st) st.tick = DGAMES.LIMIT[st.kind] * DGAMES.HZ - 2; }")
+                # ... and the rest
+                for m in moves[half:]:
+                    if not await A.query_selector(f".mcg.mcg-dg-{kind}:not(.hit)"): break
+                    await A.evaluate(DG_MOVE, [kind, m, pc]); await A.wait_for_timeout(40)
                 done = False
                 for _ in range(20):
                     await A.wait_for_timeout(250)
-                    done = await A.evaluate("() => !document.querySelector('#dgame') && !window.__dbg.save().dungeon?.room")
+                    done = await A.evaluate("() => !document.querySelector('.mcg') && !window.__dbg.save().dungeon?.room")
                     if done: break
                 ok(done, f"[{style}] {kind}: the game ends and the room resolves")
                 txt = await A.evaluate("() => document.querySelector('#dun .res p')?.textContent || ''")
