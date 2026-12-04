@@ -235,6 +235,8 @@ const TOWNVIEW = (() => {
     if (!live || !root) return;
     const st = root.querySelector(".tv-stage"); if (!st) return;
     const w = st.clientWidth, h = st.clientHeight; if (!w || !h) return;
+    if (st.dataset.placed === w + "x" + h) return;   // same picture, same size: the places are already standing
+    st.dataset.placed = w + "x" + h;
     const a = ASPECT(st.dataset.key), bw = w * 1.06, bh = h * 1.06, s = Math.max(bw / a, bh), dw = s * a, dh = s, ox = (w - dw) * 0.5, oy = (h - dh) * 0.55;   // .ls-bg is 6% bigger than the stage
     const pc = w >= 640, pins = [...st.querySelectorAll(".tv-pin")].sort((p, q) => +p.dataset.r - +q.dataset.r);
     const pw = pc ? 124 : 76, ph = pc ? 84 : 62, top = pc ? 120 : 6, taken = [];

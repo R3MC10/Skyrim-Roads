@@ -87,8 +87,10 @@ async def run(b, w, h, lang):
     if pc:
         await pg.mouse.move(5, h // 2); await pg.evaluate("document.activeElement && document.activeElement.blur()")
         await pg.keyboard.press("ArrowRight"); await pg.keyboard.press("ArrowRight")
-        f = await pg.evaluate("document.activeElement?.dataset?.id||''")
+        f = await pg.evaluate("(()=>{const a=document.activeElement; return a&&a.closest('#locs')&&a.tagName==='BUTTON' ? (a.dataset.id||a.dataset.tvq||a.className) : ''})()")
         ok(bool(f), f"{tag}: arrows walk between places ({f})")
+        await pg.keyboard.press("Enter"); await pg.wait_for_timeout(500)
+        ok(await pg.evaluate("window.__ui.tab") != "town" or not await pg.evaluate("!!document.querySelector('#locs:not([hidden]) .ls.tv')") or await pg.evaluate("!!document.querySelector('#locs .ls-sheet:not([hidden])')"), f"{tag}: Enter opens the focused place")
     # wilds
     await go(pg, "Halted Stream Camp")
     ok(await pg.evaluate("!!document.querySelector('#locs .tv-act[data-act=locsheet][data-id=main]')"), f"{tag}: a camp's own card is pinned in the bar")
