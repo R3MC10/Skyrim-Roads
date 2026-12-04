@@ -93,18 +93,30 @@ const TOGETHER = (() => {
   }
   function badge(S) { if (!S) return 0; let n = 0; for (const s of shown(S)) { try { n += s.badge ? +s.badge(S) || 0 : 0; } catch { /* fine */ } } return n; }
   const ctx = () => ({ api, party: party(), T, esc, now: nowS() });
+  /* [towntab] a line under each activity's tile */
+  const LINES = { warband: "Hunt big bounties and raid as a party", spar: "Friendly duels and tournaments", tavern: "Feasts, drinking, arm-wrestling, dice", convoy: "Guard trade runs together", rally: "Events every player joins" };
+  const EXTRA_TILES = [{ name: "Company hall", line: "Your company, its longhouse and vault", icon: "\uE119", attrs: 'data-act="soctab" data-id="company"', ok: () => typeof LONGHOUSE !== "undefined" }];
+  const safeN = (f) => { try { return f(); } catch { return 0; } };
   function panel() {
     const S = api && api.S ? api.S() : null; if (!S) return "";
     const list = shown(S);
     if (!list.length) return `<div class="panel tg" id="tg-root"><p class="sub">${T("Play together with your party: more opens as you grow.")}</p>${teaser(S)}</div>`;
-    if (!list.some((s) => s.id === tab)) tab = list[0].id;
-    const cur = list.find((s) => s.id === tab);
     const p = party(), n = members(p).length;
     const head = n >= 2 ? T("Your party: {n} of 8 heroes. Followers don't count.", { n }) : T("You're on your own. Most of this needs a party: invite friends in Social → Party.");
+    /* [towntab] the tab opens on big tiles, one per activity (owner: "Together activities as big tiles"); a tile opens it,
+       "‹ All activities" comes back. Extra tiles (the company hall) come from ctx-free EXTRA_TILES. */
+    if (!tab || !list.some((s) => s.id === tab)) {
+      tab = null;
+      const tiles = list.map((s) => { const b = s.badge ? +safeN(() => s.badge(S)) || 0 : 0;
+        return `<button class="tg-tile" data-tg="tab" data-id="${esc(s.id)}">${s.icon ? `<span class="tg-tic" aria-hidden="true">${s.icon}</span>` : ""}<span class="tg-tt"><b>${esc(T(s.name))}</b><small>${esc(T(LINES[s.id] || ""))}</small></span>${b ? `<i class="tg-tb">${b}</i>` : ""}</button>`; }).join("")
+        + EXTRA_TILES.filter((x) => safeN(() => x.ok(S))).map((x) => `<button class="tg-tile" ${x.attrs}><span class="tg-tic" aria-hidden="true">${x.icon}</span><span class="tg-tt"><b>${esc(T(x.name))}</b><small>${esc(T(x.line))}</small></span></button>`).join("");
+      return `<div class="panel tg" id="tg-root"><p class="sub tg-head">${esc(head)}</p><div class="tg-tiles">${tiles}</div>${teaser(S)}</div>`;
+    }
+    const cur = list.find((s) => s.id === tab);
     let body = "";
     try { body = cur.html(S, ctx()); } catch (e) { body = `<p class="sub">${T("This didn't load. Try again.")}</p>`; if (typeof console !== "undefined") console.warn("together", cur.id, e); }
     const tabs = list.map((s) => { const b = s.badge ? +s.badge(S) || 0 : 0; return `<button class="${s.id === tab ? "on" : ""}" data-tg="tab" data-id="${esc(s.id)}" aria-pressed="${s.id === tab}">${s.icon ? `<span class="tg-ic">${s.icon}</span>` : ""}${esc(T(s.name))}${b ? ` <b class="tg-n">${b}</b>` : ""}</button>`; }).join("");
-    return `<div class="panel tg" id="tg-root"><p class="sub tg-head">${esc(head)}</p><div class="seg tg-seg" role="group" aria-label="${esc(T("Together"))}">${tabs}</div><div class="tg-body" data-sec="${esc(cur.id)}">${body}</div>${teaser(S)}</div>`;
+    return `<div class="panel tg" id="tg-root"><div class="tg-back"><button class="btn sm" data-tg="tab" data-id="">‹ ${esc(T("All activities"))}</button><p class="sub tg-head">${esc(head)}</p></div><div class="seg tg-seg" role="group" aria-label="${esc(T("Together"))}">${tabs}</div><div class="tg-body" data-sec="${esc(cur.id)}">${body}</div>${teaser(S)}</div>`;
   }
   function soon() {
     if (!DOM || !api || renderT) return;
@@ -120,7 +132,7 @@ const TOGETHER = (() => {
     const b = ev.target && ev.target.closest ? ev.target.closest("[data-tg]") : null; if (!b || b.disabled) return;
     const S = api && api.S ? api.S() : null; if (!S) return;
     const a = b.dataset.tg;
-    if (a === "tab") { tab = b.dataset.id; api.render && api.render(); return; }
+    if (a === "tab") { tab = b.dataset.id || null; api.render && api.render(); return; }
     const sec = SECTIONS.find((s) => s.id === (b.dataset.sec || (b.closest("[data-sec]") || {}).dataset?.sec)) || SECTIONS.find((s) => s.owns && s.owns(a));
     if (!sec || !sec.click) return;
     if (busy) return;

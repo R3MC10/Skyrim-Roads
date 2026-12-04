@@ -3100,8 +3100,14 @@
     const moreN = nDm + inc.length + nChat + (typeof SIDEUI !== "undefined" && SIDEUI.badge() ? 1 : 0), inMore = more.some(([k]) => k === socTab);
     const chips = `<div class="seg socseg" role="group" aria-label="Social">${prim.map(tabBtn).join("")}</div><details class="socmore-d"${inMore || socMoreOpen ? " open" : ""}><summary><span class="socmore-l">More</span><span class="socmore-s">Messages, trades, chat</span>${moreN ? `<b class="socmore-n">${moreN}</b>` : ""}</summary><div class="socmore" role="group" aria-label="More">${more.map(tabBtn).join("")}</div></details>`;
     const off = Store.online ? "" : `<p class="sub">You're playing offline. Go online (World tab) to see friends and messages.</p>`;
+    /* [towntab] socialhub.js: People (party card on top, friends below) · Together · Chat (+ Private) · More */
+    const SH = typeof SOCIALHUB !== "undefined" ? SOCIALHUB : null;
+    const shChips = SH ? SH.tabs({ cur: socTab, moreOpen: socMoreOpen, badges: { party: nParty + nAdd, together: typeof TOGETHER !== "undefined" ? TOGETHER.badge(S) : 0, chat: nDm + nChat, trades: inc.length, faction: typeof SIDEUI !== "undefined" && SIDEUI.badge() ? 1 : 0, company: typeof LONGHOUSE !== "undefined" && LONGHOUSE.badge(S) ? 1 : 0 },
+      has: { together: typeof TOGETHER !== "undefined", company: typeof LONGHOUSE !== "undefined", faction: typeof SIDEUI !== "undefined" } }) : "";
+    const chipsOr = (c) => SH ? shChips : c;
+    const chatSw = SH ? SH.chatSwitch(socTab, { chat: nChat, dm: nDm }) : "";
     let body = "";
-    if (socTab === "friends") {
+    if (socTab === "friends" || (SH && socTab === "party")) {
       if (typeof AVATAR !== "undefined") for (const id of Object.keys(SOCIAL.friends(S))) AVATAR.remember(S, id, cardOf(id));   // [avatars] their portrait, kept for when they're offline
       const fr = Object.entries(SOCIAL.friends(S)).map(([id, f]) => ({ id, name: f.name, pic: f.pic, card: cardOf(id) })).map((f) => ({ ...f, st: SOCIAL.status(f.card) })).sort((a, b) => b.st.online - a.st.online || a.name.localeCompare(b.name));
       const q = socSearch.trim().toLowerCase();
@@ -3115,6 +3121,12 @@
         <h3 style="margin-top:12px">Add a friend</h3>
         <input id="socsearch" placeholder="Type a name" value="${esc(socSearch)}" autocomplete="off" aria-label="Search players by name">
         ${q.length >= 2 ? (found.length ? found.map((o) => `<div class="item"><div class="t">${esc(o.name)}<span>${esc(SOCIAL.status(o).text)}</span></div><button class="btn sm pri" data-act="fadd" data-id="${esc(o.id)}">＋ Add</button></div>`).join("") : `<p class="sub">Nobody by that name has been seen in this world.</p>`) : ""}`;
+      if (SH) {
+        const addF = `<input id="socsearch" placeholder="Type a name" value="${esc(socSearch)}" autocomplete="off" aria-label="Search players by name">${q.length >= 2 ? (found.length ? found.map((o) => `<div class="item"><div class="t">${esc(o.name)}<span>${esc(SOCIAL.status(o).text)}</span></div><button class="btn sm pri" data-act="fadd" data-id="${esc(o.id)}">+ Add</button></div>`).join("") : `<p class="sub">Nobody by that name has been seen in this world.</p>`) : ""}`;
+        const frl = body.split('<h3 style="margin-top:12px">Add a friend</h3>')[0];
+        const x = socialBits();
+        return `<div class="panel soh-top"><h2> Friends & messages</h2>${shChips}${off}</div>${coopUI ? idPanel("coop", coopUI.invitesHTML() || "") : ""}${x.partyCard}<section class="panel soh-friends" id="soh-friends"><h2>Friends</h2>${frl}</section>${SH.fold("soh-add", "Add a friend", addF, q.length >= 2)}${SH.fold("soh-near", "Travellers nearby", x.people.replace(/^<div class="panel"><h2>Travellers<\/h2>/, "").replace(/<\/div>$/, ""), false)}`;
+      }
     } else if (socTab === "msgs") {
       if (socWith) {
         const f = friendCard(socWith) || { name: SOCIAL.conversations(S, dmDocs).find((c) => c.id === socWith)?.name || "Traveller" };
@@ -3130,11 +3142,11 @@
           + (more.length ? `<h3 style="margin-top:10px">Write to a friend</h3>${more.map(([id, f]) => `<div class="item"><div class="t">${esc(f.name)}</div><button class="btn sm" data-act="fmsg" data-id="${esc(id)}"> Write</button></div>`).join("")}` : "");
       }
     } else if (socTab === "company" && typeof LONGHOUSE !== "undefined") {
-      return `<div class="panel soc-co"><h2> Friends & messages</h2>${chips}${LONGHOUSE.panel({ inner: true })}${off}</div>`;   // longhouse.js: the adventuring company, its hall right under the tab row
+      return `<div class="panel soc-co"><h2> Friends & messages</h2>${chipsOr(chips)}${LONGHOUSE.panel({ inner: true })}${off}</div>`;   // longhouse.js: the adventuring company, its hall right under the tab row
     } else if (socTab === "together" && typeof TOGETHER !== "undefined") {
-      return `<div class="panel soc-co"><h2> Friends & messages</h2>${chips}${off}</div>${TOGETHER.panel()}`;   // [coop2] together.js
+      return `<div class="panel soc-co"><h2> Friends & messages</h2>${chipsOr(chips)}${off}</div>${TOGETHER.panel()}`;   // [coop2] together.js
     } else if (socTab === "faction" && typeof SIDEUI !== "undefined") {
-      return `<div class="panel"><h2> Friends & messages</h2>${chips}${off}</div>${idPanel("faction", SIDEUI.panel())}`;   // sides.js: your side, rank, cloaks, the war
+      return `<div class="panel"><h2> Friends & messages</h2>${chipsOr(chips)}${off}</div>${idPanel("faction", SIDEUI.panel())}`;   // sides.js: your side, rank, cloaks, the war
     } else if (socTab === "party" || socTab === "chat" || socTab === "realm") {
       // [journal] the people side that used to live in the Journal
       const x = socialBits();
@@ -3143,7 +3155,7 @@
         : [["holds", holdsPanel()], ["ladder", x.ladder]];   // clans are gone: your side lives in the Faction tab (sides.js)
       const shown = blocks.filter(([, h]) => h && h.trim()).map(([id, h]) => idPanel(id, h));
       const intro = { party: "Your party, co-op invites and everyone travelling near you.", chat: "Talk to everyone online, and what's happening in the world.", realm: "Who rules the holds for which side, and the leaderboard." }[socTab];
-      return `<div class="panel"><h2> Friends & messages</h2>${chips}${off}<p class="sub">${intro}</p></div>${shown.join("") || `<div class="panel"><p class="sub">Nothing here yet.</p></div>`}`;
+      return `<div class="panel"><h2> Friends & messages</h2>${chipsOr(chips)}${socTab === "chat" ? chatSw : ""}${off}<p class="sub">${intro}</p></div>${shown.join("") || `<div class="panel"><p class="sub">Nothing here yet.</p></div>`}`;
     } else {
       const outC = trades.filter((d) => d.from === S.id && d.status === "open"), onWay = trades.filter((d) => d.to === S.id && d.status === "open" && !SOCIAL.arrived(d));
       body = `${inc.length ? inc.map((d) => `<div class="item on" style="flex-wrap:wrap"><div class="t">${d.courier ? " " : ""}${esc(d.fromName)} offers ${esc(MP.describe(d))}${(d.items || []).length ? `<span class="icorow">${d.items.slice(0, 4).map((x) => ICONART.item(x.item, 26, x)).join("")}</span>` : ""}<span>${d.ask ? `for ${d.ask} gold (you have ${S.gold})` : "as a gift"}</span></div><div class="fbtns"><button class="btn sm pri" data-act="tradeyes" data-id="${esc(d.id)}" ${S.gold >= d.ask ? "" : "disabled"}>Accept</button><button class="btn sm" data-act="tradeno" data-id="${esc(d.id)}">Decline</button></div></div>`).join("") : `<p class="sub">No offers waiting for you.</p>`}
@@ -3151,7 +3163,7 @@
         ${outC.length ? `<h3 style="margin-top:10px">Your offers</h3>${outC.map((d) => `<div class="item"><div class="t">${d.courier ? " " : ""}To ${esc(d.toName)}: ${esc(MP.describe(d))}<span>${d.ask ? `asking ${d.ask} gold` : "gift"} · ${d.courier && !SOCIAL.arrived(d) ? `courier arrives in ${cdSpan(d.arrive)}` : "waiting for an answer"}</span></div><button class="btn sm" data-act="tradecancel" data-id="${esc(d.id)}">Withdraw</button></div>`).join("")}` : ""}
         <p class="sub" style="margin-top:10px">To send an offer, tap  Trade next to a friend. If you're in the same place, a trade window opens for you both; if not, a courier carries your offer (about an hour of game time). What you offer leaves your pack at once and comes back if they say no.</p>`;
     }
-    return `<div class="panel"><h2> Friends & messages</h2>${chips}${off}${body}</div>`;
+    return `<div class="panel"><h2> Friends & messages</h2>${chipsOr(chips)}${socTab === "msgs" ? chatSw : ""}${off}${body}</div>`;
   }
   const dmLine = (d) => `<div class="cm ${d.from === S.id ? "me" : ""}"><time>${new Date(d.t * 1000).toLocaleString([], { weekday: "short", hour: "2-digit", minute: "2-digit" })}</time><span class="cx">${esc(d.text)}</span></div>`;
   function refreshThread() {   // update the open conversation even while you're typing (the panel won't redraw then)
@@ -4027,6 +4039,21 @@
       ${invites.map((p) => `<div class="item on" style="margin-top:8px"><div class="t">${esc(p.leaderName)} invites you to their party<span>${p.members.length}/${typeof PARTYPLAY !== "undefined" ? PARTYPLAY.MAX_PARTY : 8} heroes</span></div><button class="btn sm pri" data-act="accept" data-id="${esc(p.id)}">Accept</button><button class="btn sm" data-act="decline" data-id="${esc(p.id)}">Decline</button></div>`).join("")}
       ${chests.map((c) => { const sh = MP.shareOf(c, S.id); return `<div class="item on" style="margin-top:8px;flex-wrap:wrap"><div class="t">\uE112 Party chest from ${esc(c.place)}<span>${c.goldLeft} gold${c.itemsLeft.length ? ", " + c.itemsLeft.map((i) => esc(D.ITEMS[i].name)).join(", ") : ""} · your fair share: ${sh.gold} gold${sh.items.length ? " + " + sh.items.length + " item" + (sh.items.length > 1 ? "s" : "") : ""}</span></div>
         <div style="display:flex;gap:6px;width:100%;flex-wrap:wrap">${c.taken.includes(S.id) ? '<span class="sub">You took your share.</span>' : `<button class="btn sm pri" data-act="share" data-id="${esc(c.id)}">Take my share</button>`}<button class="btn sm danger" data-act="grab" data-id="${esc(c.id)}">Take everything</button></div></div>`; }).join("")}</div>`;
+    /* [towntab] socialhub.js: the compact party card (members, roles, ready state, invite / leave) */
+    let partyCard = partyHtml;
+    if (typeof SOCIALHUB !== "undefined") {
+      try {
+        const wb = typeof WARBAND !== "undefined" ? WARBAND.mine(S) : null, roles = {};
+        if (wb && wb.roles) for (const [id, r] of Object.entries(wb.roles)) { const R = WARBAND.ROLES[r]; if (R) roles[id] = R.name; }
+        const info = (id) => { const c = cardOf(id); if (!c) return { line: "Offline", online: false }; const near = G.pxDist(otherPos(c), me) <= MP.NEAR_PX; return { line: near ? "With you" : `Away · ${NM.hold(G.holdAt(otherPos(c)))}`, near, online: true }; };
+        const mem = SOCIALHUB.members({ party, me: S.id, roles, info });
+        const face = (id) => { const c = id === S.id ? S : cardOf(id); try { return typeof AVATAR !== "undefined" ? AVATAR.face(c, null, 40) : HEROART.portrait(c || { race: "nord", id }, 36); } catch { return ""; } };
+        const chestsH = chests.map((c) => { const sh = MP.shareOf(c, S.id); return `<div class="item on" style="margin-top:8px;flex-wrap:wrap"><div class="t">\uE112 Party chest from ${esc(c.place)}<span>${c.goldLeft} gold · your fair share: ${sh.gold} gold${sh.items.length ? " + " + sh.items.length + " item" + (sh.items.length > 1 ? "s" : "") : ""}</span></div><div style="display:flex;gap:6px;width:100%;flex-wrap:wrap">${c.taken.includes(S.id) ? '<span class="sub">You took your share.</span>' : `<button class="btn sm pri" data-act="share" data-id="${esc(c.id)}">Take my share</button>`}<button class="btn sm danger" data-act="grab" data-id="${esc(c.id)}">Take everything</button></div></div>`; }).join("");
+        partyCard = SOCIALHUB.card({ S, party, me: S.id, max: typeof PARTYPLAY !== "undefined" ? PARTYPLAY.MAX_PARTY : 8, mem, face, shared, online: APP ? onlineBtn() : "",
+          invites: invites.map((p) => ({ id: p.id, leaderName: p.leaderName, n: p.members.length })), chests: chestsH, diff: party && typeof DIFF !== "undefined" ? DIFF.partyLine(S, party) : "",
+          trade: (id) => typeof TRADEWIN !== "undefined" && !!cardOf(id) && !MP.canTarget(S, cardOf(id), me, otherPos(cardOf(id))) });
+      } catch (e) { console.warn("socialhub", e); partyCard = partyHtml; }
+    }
     const canAmbush = shared && !S.trip && !S.location && !S.dungeon;
     const travellers = `<div class="panel"><h2>Travellers</h2>${shared
       ? (ppl.length ? `<div class="list">${ppl.map((o) => { const near = !MP.canTarget(S, o, me, o.pos), war = typeof SIDES !== "undefined" && !inParty(o.id) && SIDES.canAttack(S, o, { party, myPos: me, theirPos: o.pos }).mode === "war", os = typeof SIDES !== "undefined" ? SIDES.of(o.id) : null;
@@ -4054,7 +4081,7 @@
     const ladderHtml = shared ? `<div class="panel"><h2>Leaderboard</h2><div class="chips">${cats.map(([k, l]) => `<button class="chip ${k === ladderCat ? "on" : ""}" data-act="ladder" data-id="${k}">${l}</button>`).join("")}</div>
       <div class="list">${board.slice(0, 10).map((d, i) => `<div class="item ${d.id === S.id ? "on" : ""}"><span class="num" style="width:1.6em;color:var(--gold)">${i + 1}</span><div class="t">${esc(d.name)}${d.id === S.id ? " (you)" : ""}<span>Level ${d.level} ${esc(D.RACES[d.race]?.name || "")}</span></div><b class="num">${d[ladderCat] || 0}</b></div>`).join("")}</div>
       ${myRank > 10 ? `<p class="sub" style="margin-top:6px">You're number ${myRank}.</p>` : ""}</div>` : "";
-    return { party: partyHtml, people: travellers, crimes: bounty, news: word, world: worldHtml, ladder: ladderHtml };
+    return { party: partyHtml, partyCard, people: travellers, crimes: bounty, news: word, world: worldHtml, ladder: ladderHtml };
   }
 
   // ------------------------------------------------------------ the Journal: quests only, like Skyrim's quest book

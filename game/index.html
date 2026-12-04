@@ -7318,6 +7318,49 @@ body.nf-p0 #qbanner{visibility:hidden}
   .tv-flav{display:block;position:absolute;left:18px;right:18px;bottom:12px;z-index:0;margin:0;text-align:center;font-size:17px;pointer-events:none}
   .tv .ls-sheet{right:auto;left:16px;top:130px;bottom:16px}
 }
+/* [towntab] Social made simple (socialhub.js): People (party card on top, friends below), Together tiles, Chat + Private */
+.soh-tabs{display:flex}
+.soh-tabs>button{flex:1 1 0;min-height:46px;font-size:15px}
+.soh-n{display:inline-grid;place-items:center;min-width:20px;height:20px;margin-left:6px;padding:0 5px;border-radius:10px;background:#e9c46a;color:#1a1206;font:700 13px/20px "Barlow Semi Condensed",sans-serif}
+.soh-chat{display:flex;margin-top:8px}.soh-chat>button{flex:1 1 0;min-height:44px}
+.soh-card{border-color:rgba(226,187,100,.55);background:linear-gradient(180deg,rgba(40,32,18,.55),rgba(16,16,18,.95) 60%)}
+.soh-card h2{display:flex;align-items:center;gap:8px}
+.soh-cnt{margin-left:auto;font:600 14px "Barlow Semi Condensed",sans-serif;color:#d9c48f;letter-spacing:.04em}
+.soh-how,.soh-check{margin:4px 0 8px;font-size:14px}
+.soh-check{color:#ffdf9a;font-weight:600}
+.soh-list{display:flex;flex-direction:column;gap:6px}
+.soh-m{display:flex;align-items:center;gap:10px;min-height:52px;padding:5px 8px;background:rgba(12,12,14,.75);border:1px solid rgba(226,187,100,.22);border-radius:6px}
+.soh-m.you{border-color:rgba(226,187,100,.5)}
+.soh-f{flex:none;width:40px;height:40px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:#1b1c1f}
+.soh-f>*{max-width:40px;max-height:40px}
+.soh-m .t{flex:1;min-width:0;display:flex;flex-direction:column}
+.soh-m .t b{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.soh-m .t small{font-size:13px;color:#c3b89e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.soh-lead{color:#e9c46a}.soh-you{font-size:13px;color:#a99f88;font-weight:400}
+.soh-role{color:#f1dfae;font-weight:600}
+.soh-rd{flex:none;padding:3px 9px;border-radius:12px;font:600 13px/1.2 "Barlow Semi Condensed",sans-serif;border:1px solid}
+.soh-rd.ok{color:#b8f0b0;border-color:#6fbf68;background:rgba(80,160,70,.18)}
+.soh-rd.wait{color:#ffe1a0;border-color:#c9a24f;background:rgba(200,160,70,.14)}
+.soh-rd.no{color:#ffb4a8;border-color:#c0584a;background:rgba(190,80,70,.16)}
+.soh-acts{display:flex;gap:8px;margin-top:10px}.soh-acts>.btn{flex:1 1 0;min-height:46px}
+.soh-inv{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 8px;padding:8px;border:1px solid #e9c46a;border-radius:6px;background:rgba(233,196,106,.1)}
+.soh-inv .t{flex:1 1 160px;display:flex;flex-direction:column}.soh-inv small{font-size:13px;color:#c3b89e}
+.soh-fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;min-height:44px}
+.soh-fold>summary::-webkit-details-marker{display:none}
+.soh-fold>summary h2{margin:0;flex:1}
+.soh-fold>summary::after{content:"▾";color:#e2bb64;font-size:16px;transition:transform .2s}
+.soh-fold[open]>summary::after{transform:rotate(180deg)}
+.soh-friends .item{min-height:52px}
+/* Together: big tiles (together.js) */
+.tg-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:6px}
+.tg-tile{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:108px;padding:12px;text-align:left;color:inherit;font:inherit;cursor:pointer;background:linear-gradient(160deg,rgba(48,38,20,.85),rgba(14,14,16,.95));border:1px solid rgba(226,187,100,.45);border-radius:6px}
+.tg-tile:hover,.tg-tile:focus-visible{border-color:#ffdc8f;box-shadow:0 0 16px rgba(255,205,110,.35);outline:none}
+.tg-tic{font-size:28px;line-height:1;color:#e9c46a}.tg-tic svg{width:30px;height:30px}
+.tg-tt{display:flex;flex-direction:column;gap:2px}
+.tg-tt b{font:600 16px/1.2 "Barlow Semi Condensed",sans-serif;color:#f3ead2}
+.tg-tt small{font-size:13px;line-height:1.25;color:#c3b89e}
+.tg-tb{position:absolute;top:8px;right:8px;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:#e9c46a;color:#1a1206;font:700 13px/22px "Barlow Semi Condensed",sans-serif;font-style:normal;text-align:center}
+.tg-back{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}.tg-back .btn{min-height:44px}.tg-back .tg-head{margin:0;flex:1 1 180px}
 </style>
 <script src="gameicons.js"></script>
 <script src="vrand.js"></script>
@@ -7950,6 +7993,7 @@ body.nf-p0 #qbanner{visibility:hidden}
 <script src="longhouse.js"></script>
 <script src="commissions.js"></script>
 <script src="together.js"></script>
+<script src="socialhub.js"></script>
 <script src="hallplus.js"></script>
 <script src="warband.js"></script>
 <script src="spar.js"></script>
