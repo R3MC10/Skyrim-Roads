@@ -18,6 +18,7 @@ const PATCHNOTES = (() => {
       "Guard and shield bash: turn your shield to face the blow's line (watch out for feints). The dodge roll: swipe or press a key toward safe ground. Shouts: trace each Word.",
       "New sounds, sparks and ink effects, a short first-time lesson for each game, an Auto button in every game (an average result), and Settings → Fights → Vibration in mini-games. Easy timing (Accessibility) makes every target bigger; Reduce motion stills the effects.",
       "Perks: the old \"timing\" perks now make the mini-games more forgiving; Fighting Stance and Champion's Stance show bigger weak spots, Eagle Eye steadies your bow, Quick Reflexes shows the exact blow line, and Dual Casting perks mirror your second rune. An average player does as well as before.",
+    ] },
     { id: "b500-feelfx", build: 500, date: "4 Dec 2026", title: "The north sounds and feels right", items: [
       "Music now follows where you are: the title, towns, each region of the wilds, night, inns, dungeons, fights and bosses all have their own place in the soundtrack. It fades smoothly from one to the next: quickly into a fight, slowly back out.",
       "Like in the old days, wandering music takes a breather: after a song on the road, in town or in a dungeon there's a quiet moment with only the wind and the world before the next one, and the same song never plays twice in a row.",
