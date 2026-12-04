@@ -52,7 +52,8 @@ let fails = 0, n = 0; const ok = (cnd, m) => { n++; if (!cnd) { fails++; console
     "aiset.js": "tactics preview sim on a copy of your save", "ui.js": "tactics test fight on a copy of your save", "arena.js": "Arena duel between two saved builds (both players agreed to it)", "holdrule.js": "hold claim / raid (holdui.js TB.call)", "blackreach.js": "Blackreach map (ui.js tbCall, passed in as ctx.tb)",
     "sides.js": "PvP attack on another side (ui.js tbCall)", "tourney.js": "festival duels and the Grand Arena (tourneyui.js api.tbCall / TB.call)",
     "intro.js": "the escape intro fights (api.ui().tbCall)", "crises.js": "crisis contracts and the ringleader fight (NOAUTO.call)", "heists.js": "guards caught you on a heist (NOAUTO.call in the heist screen)",
-    "fakeplay.js": "fights with travellers: attack, take back, duel, help with their trouble (NOAUTO.call)", "nc_endgame.js": "ancient dragon hunts (NOAUTO.call; hidden new campaign)" };
+    "fakeplay.js": "fights with travellers: attack, take back, duel, help with their trouble (NOAUTO.call)", "nc_endgame.js": "ancient dragon hunts (NOAUTO.call; hidden new campaign)",
+    "convoy.js": "wagon raiders at the end of a trade run (api.tbCall)", "warband.js": "war band raid fights, the leader's fight (api.tbCall)" };
   const files = __fs.readdirSync(__W).filter((f) => f.endsWith(".js"));
   const runs = files.filter((f) => /\\bf[ab]?\\.run\\(\\s*\\{|new G\\.Fight\\([^)]*\\)\\s*;\\s*f\\.run\\(|\\bf\\.run\\(\\)/.test(__fs.readFileSync(__W + f, "utf8")));
   for (const f of runs) ok(REVIEWED[f], f + " runs a fight that nobody checked opens on the turn-by-turn screen (add it to REVIEWED once it does)");
@@ -78,6 +79,8 @@ const click = (attr, data) => { const btn = { dataset: data, disabled: false }; 
 function onMyTurn(label) {
   ok(TB.open, label + ": the turn-by-turn fight screen opened");
   const sess = TB.session; if (!sess) return null;
+  // with initiative a party member may go first: the screen waits for HER phone, then comes to you (nothing of yours is played)
+  for (let g = 0; g < 20 && sess.cur && sess.cur.id !== "me" && !sess.done; g++) { if (sess.waiting) { ok(sess.cur.party || /^al/.test(sess.cur.id), label + ": only a party member's turn comes before yours"); sess.waiting.skip = true; } sess.advance(); }
   ok(sess.cur && sess.cur.id === "me" && !sess.done, label + ": it's waiting for you to pick a move (now: " + (sess.cur && sess.cur.id) + ")");
   ok(!sess.ev.some((e) => e.who === "me"), label + ": your character hasn't acted on its own");
   ok(!sess.opts.auto && !sess.autoRest, label + ": no Auto switched on for you");

@@ -3,7 +3,7 @@
 var I18N_TOGETHER = (() => {
   const PL = {
     // ---- the Together tab
-    "Together": "Razem", "Nobody answered. Try again.": "Nikt nie odpowiedział. Spróbuj jeszcze raz.",
+    "Together": "Razem", "All activities": "Wszystkie zajęcia", "Nobody answered. Try again.": "Nikt nie odpowiedział. Spróbuj jeszcze raz.",
     "More to do together opens as you grow:": "Więcej wspólnych zajęć otwiera się, gdy rośniesz w siłę:", "level {n}": "poziom {n}",
     "Play together with your party: more opens as you grow.": "Grajcie razem jako drużyna: więcej otwiera się z czasem.",
     "Your party: {n} of 8 heroes. Followers don't count.": "Twoja drużyna: {n} z 8 bohaterów. Towarzysze się nie liczą.",
