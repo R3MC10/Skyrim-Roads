@@ -127,7 +127,7 @@ var PERKDESC_PL = {"One-handed weapons do 20% more damage per rank.":"Broń jedn
   "Dual casting from the saddle costs no extra magicka, and your dual-cast spells do 10% more while you ride.":"Podwójne rzucanie z siodła nie kosztuje dodatkowej Magii, a twoje podwójne czary działają o 10% mocniej, gdy jedziesz konno.",
   "Ramparts, Whiteout and Searing Brand burn 25% harder every turn.":"Wały, Biała zawierucha i Palące piętno palą o 25% mocniej co turę.",
   "Flame, Frost and Spark Blade on an ally do 50% more.":"Flame, Frost i Spark Blade rzucone na sojusznika działają o 50% mocniej.",
-  "Ward of Sparks hurts attackers 50% more and lasts 2 turns longer.":"Ward of Sparks rani atakujących o 50% mocniej i trwa 2 tury dłużej.",
+  "Ward of Sparks hurts attackers 50% more and lasts 2 turns longer.":"Osłona iskier rani atakujących o 50% mocniej i trwa 2 tury dłużej.",
   "Novice restoration spells cost half.":"Czary przywracania poziomu nowicjusza kosztują połowę.",
   "Apprentice restoration spells cost half.":"Czary przywracania poziomu ucznia kosztują połowę.",
   "Adept restoration spells cost half.":"Czary przywracania poziomu adepta kosztują połowę.",

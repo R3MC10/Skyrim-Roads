@@ -2,10 +2,10 @@
 
 Remigiusz, 2 Dec 2026: same map, same places and creatures, only new **original** names. They show only with the new campaign on (CAMPAIGN2), from `game/worldnames.js`; ids, saves and quest keys keep the old names.
 
-Generated from `game/worldnames_data.js` by `node tests/make_names2.js` — edit the data file, not this one. 1150 names on screen.
+Generated from `game/worldnames_data.js` by `node tests/make_names2.js` — edit the data file, not this one. 1245 names on screen.
 Polish column: the nominative; the data file has every case.
 
-## The land and the lands around it (17)
+## The land and the lands around it (18)
 
 | Old (Skyrim) | Ours (EN) | Ours (PL) | Note |
 |---|---|---|---|
@@ -26,6 +26,7 @@ Polish column: the nominative; the data file has every case.
 | Sovngarde | Valgard | Valgard | the hall of the honoured dead |
 | Oblivion | the Abyss | Bezdeń | the outer planes of the old princes |
 | Aetherius | the Upper Light | Wyższe Światło | the realm above the sky |
+| Summerset Isles | Gilded Isles | Złote Wyspy | (the elves' islands, the full old name) |
 
 ## Holds (9)
 
@@ -75,7 +76,7 @@ Polish column: the nominative; the data file has every case.
 | Mor Khazgur | Khazhar Tor | Khazhar Tor | a stronghold of the Gruls |
 | Largashbur | Ulgrash | Ulgrash | a stronghold of the Gruls |
 
-## Races (36)
+## Races (45)
 
 | Old (Skyrim) | Ours (EN) | Ours (PL) | Note |
 |---|---|---|---|
@@ -115,8 +116,17 @@ Polish column: the nominative; the data file has every case.
 | (Polish only) | Cindran (adj.) | cindrański | (Polish adjective of the Cindran) |
 | (Polish only) | Gilded Eye agent | agent Złotego Oka | (Polish: a Gilded Eye agent) |
 | (Polish only) | Aureans (Polish) | Aureańscy | (Polish: the people of the heartland, capitalised) |
+| High Elf/High Elves | Aurelin/Aurelin | Aurelin | (the old game's other name for the Aurelin) |
+| High elf/High elves | Aurelin/Aurelin | Aurelin | (the same, in a sentence) |
+| Wood Elf/Wood Elves | Sylvar/Sylvar | Sylwar | (the old game's other name for the Sylvar) |
+| Wood elf/Wood elves | Sylvar/Sylvar | Sylwar | (the same, in a sentence) |
+| Dark Elf/Dark Elves | Cindran/Cindran | Cindran | (the old game's other name for the Cindran) |
+| Dark elf/Dark elves | Cindran/Cindran | Cindran | (the same, in a sentence) |
+| (Polish only) | Aurelin woman (Polish) | Aurelinka | (Polish) |
+| (Polish only) | Sylvar woman (Polish) | Sylwarka | (Polish) |
+| (Polish only) | Cindran woman (Polish) | Cindranka | (Polish) |
 
-## Gods and princes (31)
+## Gods and princes (39)
 
 | Old (Skyrim) | Ours (EN) | Ours (PL) | Note |
 |---|---|---|---|
@@ -151,8 +161,16 @@ Polish column: the nominative; the data file has every case.
 | Daedric | Abyssal | bezdenny | of the Abyss (gear, shrines, artifacts) |
 | Daedra | Abyssals | Bezdeńcy | beings of the Abyss |
 | daedra | abyssals | bezdeniec | the same, in lower case ("kill three daedra"); Polish "daedry" is read as the plural |
+| Night Mother | Hollow Mother | Pusta Matka | the dead mother of the Night Pact |
+| Sithis | Nhal | Nhal | the dread void the Night Pact prays to |
+| Hist | Rootmind | Korzeniomyśl | the great thinking trees of the Drowned Fens |
+| (Polish only) | Rootmind trees (Polish) | drzewa Korzeniomyśli | (Polish: the trees, with the genitive) |
+| Hist-Blood | Rootblood | Krew Korzeni | the Marshlings' gift |
+| Histskin | Rootskin | Skóra Korzeni | the Marshlings' healing power |
+| Masser | Karrow | Karrow | the elder moon, slow and red |
+| Secunda | Lysse | Lysse | the younger moon, quick and pale |
 
-## Factions and orders (24)
+## Factions and orders (25)
 
 | Old (Skyrim) | Ours (EN) | Ours (PL) | Note |
 |---|---|---|---|
@@ -180,8 +198,27 @@ Polish column: the nominative; the data file has every case.
 | (Polish only) | Frostmantle (adj.) | szronopłaszczny | Polish adjective forms of the Frostmantles |
 | (Polish only) | Oathless (adj.) | bezprzysiężny | Polish adjective forms of the Oathless |
 | (Polish only) | Stillbeard | Milczący Starzec | one of the Stillbeards |
+| Nightingale/Nightingales | Nightjar/Nightjars | Lelek | the three thieves sworn to the night-lady (and their armour) |
 
-## Creatures (17)
+## Titles and ranks (13)
+
+| Old (Skyrim) | Ours (EN) | Ours (PL) | Note |
+|---|---|---|---|
+| Jarl/Jarls | Earl/Earls | namiestnik | the ruler of a hold |
+| (Polish only) | Earl (a woman, Polish) | namiestniczka | (Polish: a woman who rules a hold) |
+| Thane/Thanes | Oathfriend/Oathfriends | Powiernik | an honoured friend of a hold, named by its earl (Polish 'tanie' = cheap is left alone) |
+| Housecarl/Housecarls | Hearthguard/Hearthguards | przyboczny | a sworn bodyguard given by an earl |
+| (Polish only) | Hearthguard (a woman, Polish) | przyboczna | (Polish: a woman bodyguard) |
+| Court Wizard/Court Wizards | Court Sage/Court Sages | nadworny mędrzec | the earl's adviser in magic |
+| Court wizard/Court wizards | Court sage/Court sages | nadworny mędrzec | (the same, in a sentence) |
+| (Polish only) | Court sage (a woman, Polish) | nadworna mędrczyni | (Polish: a woman court sage) |
+| Arch-Mage/Arch-Mages | High Magister/High Magisters | wielki magister | the head of the mages' college |
+| Archmage | High Magister | wielki magister | (the same, one word) |
+| Harbinger | Shield-Father | Ojciec Tarczy | the head of the Shieldkin |
+| Listener | Whisperer | Szeptacz | the one who hears the Hollow Mother (Night Pact) |
+| Moth Priest/Moth Priests | Lamp Monk/Lamp Monks | Mnich Lampy | a monk who can read the Deep Scrolls |
+
+## Creatures (25)
 
 | Old (Skyrim) | Ours (EN) | Ours (PL) | Note |
 |---|---|---|---|
@@ -202,8 +239,16 @@ Polish column: the nominative; the data file has every case.
 | Mudcrab/Mudcrabs | Mudclaw/Mudclaws | błotoszczyp | big shore crabs |
 | Slaughterfish | Fangfish | kłoryba | biting fish in cold water |
 | Ash Hopper/Ash Hoppers | Ash Leaper/Ash Leapers | popielny susak | jumping insects of the ash island |
+| Ice Wraith/Ice Wraiths | Rime Wraith/Rime Wraiths | Szronowy upiór | a serpent of living frost |
+| Ice wraith/Ice wraiths | Rime wraith/Rime wraiths | Szronowy upiór | (the same, in a sentence) |
+| Ash Spawn/Ash spawn | Ashwight/Ashwight | Popiołak | grey dead that crawl out of the ash |
+| Lurker/Lurkers | Tidemaw/Tidemaws | Czyhacz | a tentacled giant of the Endless Archive (Polish was already our own) |
+| lurker/lurkers | tidemaw/tidemaws | czyhacz | (the same, in a sentence) |
+| Seeker/Seekers | Inkwraith/Inkwraiths | Poszukiwacz | a floating spirit of the Endless Archive (Polish was already plain) |
+| Scamp/Scamps | Cinderimp/Cinderimps | Iskrzak | a small grinning imp of the Abyss |
+| (Polish only) | Cinderimp (Polish, lower case) | iskrzak | (Polish) |
 
-## Words, things and artifacts (33)
+## Words, things and artifacts (85)
 
 | Old (Skyrim) | Ours (EN) | Ours (PL) | Note |
 |---|---|---|---|
@@ -240,6 +285,58 @@ Polish column: the nominative; the data file has every case.
 | Glenmoril | Gloamwood | Mroczny Gaj | the witch coven |
 | Valerica | Valeska | Valeska | an old vampire queen |
 | Mzark | Vorzak | Vorzak | a deepwrought tower |
+| Magicka | Mana | Magia | the blue bar: the power behind spells (Polish was already plain: magia) |
+| magicka | mana | magia | (the same, in a sentence) |
+| septim/septims | crown/crowns | crown/crowns | (the coin, lower case) |
+| Soul Gem/Soul Gems | Spirit Gem/Spirit Gems | Klejnot ducha | a gem that holds a trapped spirit, for enchanting |
+| Soul gem/Soul gems | Spirit gem/Spirit gems | klejnot ducha | (the same, in a sentence) |
+| Dragonstone/Dragonstones | Wyrmstone/Wyrmstones | Smoczy Kamień | the old stone map of the wyrm barrows (Polish was already plain) |
+| Nordic | Varn | varnijski | (English adjective of the Varn: Varn barrow, Varn Carved) |
+| Sweetroll/Sweetrolls | Honeybun/Honeybuns | słodka bułka | the iced bun every baker sells |
+| DovahDave | WyrmDave | WyrmDave | (a made-up player name in the fake chat) |
+| Wuuthrad | Wolfcleaver | Wilkorąb | Ingvarr's broken axe (artifact) |
+| Jagged Crown | Riven Crown | Rozdarta Korona | the old crown of the north's high kings (artifact) |
+| Savior's Hide | Mercy's Pelt | Skóra Litości | the hunt prince's gift (artifact) |
+| Black Star | Dimmed Star | Przygasła Gwiazda | a soul gem that never breaks (artifact) |
+| Eye of Magnus | Starseer's Eye | Oko Gwiazdowidza | the great orb under the college (artifact) |
+| Gauldur | Galdrun | Galdrun | an old arch-mage whose amulet was broken in three |
+| Dragonbane | Wyrmbane | Zguba smoków | a sword that bites wyrms (artifact; Polish was already plain) |
+| Wolf Queen | Wolf Empress | Wilcza Cesarzowa | a mad old empress (books) |
+| Sigil Stone | Gate Stone | Kamień pieczęci | the stone that holds an Abyss gate open (Polish was already plain) |
+| Void Salts | Abyss Salts | Sole Bezdni | black salt from the Abyss |
+| Bonemold | Bonecast | Kościana forma | the Cindran bone-and-resin armour (Polish was already plain) |
+| Dragonplate | Wyrmplate | Smocza płyta | armour of wyrm bone |
+| Dragonbone | Wyrmbone | Smocza kość | wyrm bone (gear) |
+| Dragonscale | Wyrmscale | Smocze łuski | wyrm scales (gear) |
+| (Polish only) | Gloomsteel (adj., Polish) | Mrokostalowy | (Polish adjective of Gloomsteel) |
+| (Polish only) | Gloomsteel (adj., Polish, other spelling) | Mrokostalowy | (Polish adjective of Gloomsteel) |
+| Ebony | Gloomsteel | Mrokostal | a black metal from deep veins (gear) |
+| Glass Smithing | Greenglass Smithing | Kowalstwo szklane | (perk; the gear made of green volcanic glass) |
+| Glass Arrow/Glass Arrows | Greenglass Arrow/Greenglass Arrows | Greenglass Arrow/Greenglass Arrows | (gear) |
+| Glass Dagger | Greenglass Dagger | Greenglass Dagger | (gear) |
+| Glass War Axe | Greenglass War Axe | Greenglass War Axe | (gear) |
+| Glass Claw | Greenglass Claw | Szklany szpon | (a claw key) |
+| Glass Sword | Greenglass Sword | Greenglass Sword | (gear) |
+| Glass Bow | Greenglass Bow | Greenglass Bow | (gear) |
+| Glass Armor | Greenglass Armor | Greenglass Armor | (gear) |
+| Glass Helmet | Greenglass Helmet | Greenglass Helmet | (gear) |
+| Glass Boots | Greenglass Boots | Greenglass Boots | (gear) |
+| Glass Gauntlets | Greenglass Gauntlets | Greenglass Gauntlets | (gear) |
+| Glass Shield | Greenglass Shield | Greenglass Shield | (gear) |
+| Glass Greatsword | Greenglass Greatsword | Greenglass Greatsword | (gear) |
+| Glass Mace | Greenglass Mace | Greenglass Mace | (gear) |
+| Glass Battleaxe | Greenglass Battleaxe | Greenglass Battleaxe | (gear) |
+| Glass Warhammer | Greenglass Warhammer | Greenglass Warhammer | (gear) |
+| Deathbell | Gravebell | Dzwonecznik Kostuchy | a purple flower of graveyards (Polish was already our own) |
+| Elves Ear | Elfleaf | Elfi liść | a pointed orange leaf |
+| Canis Root | Houndroot | Wilczy korzeń | a dog-shaped root (Polish was already plain) |
+| Mora Tapinella | Gloomcap | Mrokówka | a shelf mushroom on dead trees |
+| Frost Mirriam | Rimemint | Szronowa mięta | a cold mint |
+| Scathecraw | Scaldweed | Rozdrapnik | an ash-land weed (Polish was already our own) |
+| Spawn Ash | Wightash | Upiorny popiół | ash left by an ashwight |
+| Trama Root | Thornroot | Cierniokorzeń | a thorny root |
+| Felsaad Tern | Snowtern | śnieżnej rybitwy | a sea bird of the ash island |
+| Felsaad | Snowtern | Snowtern | (the bird's old name alone) |
 
 ## Places on the map (295)
 
@@ -541,7 +638,7 @@ Polish column: the nominative; the data file has every case.
 | Retching Netch | Sour Skyjelly | Sour Skyjelly | Askholm's inn |
 | Retching Skyjelly | Sour Skyjelly | Sour Skyjelly | Askholm's inn |
 
-## People (379)
+## People (382)
 
 | Old (Skyrim) | Ours (EN) | Ours (PL) | Note |
 |---|---|---|---|
@@ -924,6 +1021,9 @@ Polish column: the nominative; the data file has every case.
 | (Polish only) | Thornmoor mead (Polish) | Thornmoor | (Polish: the family's mead) |
 | (Polish only) | Long-Winter (Polish) | Długozimy | (Polish: Bergulf's family name) |
 | (Polish only) | Emberbeard (Polish) | Falke Żarobrody | (Polish: the steward of Arnhavn) |
+| Shadowmere | Gloamhoof | Mrokokopyt | the Night Pact's black horse |
+| Ri'saad | Rhazir | Rhazir | a Mharra caravan master |
+| Ma'dran | Mhadrun | Mhadrun | a Mharra caravan master |
 
 ## Calendar (20)
 

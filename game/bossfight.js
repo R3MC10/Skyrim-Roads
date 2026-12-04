@@ -139,6 +139,11 @@ const BOSSFIGHT = (() => {
     const f = sess.f, b = f.bf, d = phaseDef(b)[n] || {};
     const base = Math.max(1, f.e.damage || 5), mx = Math.max(1, sess.ehpMax || f.ehp0 || 1);
     const bits = [];
+    if (typeof STUN !== "undefined" && STUN.foeLeft(f) > 0) {   // [stun] a new phase breaks the stun: its lost turns come back
+      STUN.clear(f); f.stunImm = STUN.CFG.imm;
+      for (const o of sess.order || []) if (o.skip && !o.done && (o.side === "foe" || String(o.id).startsWith("foe"))) { o.skip = null; o.why = null; o.sn = 0; }
+      bits.push(T("it breaks free of the stun"));
+    }
     for (const fx of d.fx || []) {
       if (fx === "enrage") { b.rage = ENRAGE[Math.min(2, n)] || 1.3; bits.push(fmt("it hits {0}% harder", Math.round((b.rage - 1) * 100))); }
       if (fx === "add") { const hp = Math.round(mx * 0.12); b.add = { name: d.add || "Helper", hp, max: hp, dmg: base * 0.3 }; bits.push(fmt("{0} joins in", T(b.add.name))); }

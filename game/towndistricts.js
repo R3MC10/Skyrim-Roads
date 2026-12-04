@@ -162,7 +162,9 @@ const TDIST = (() => {
     "Old Hrefna": "Stara Hrefna", "Thane Ivar Coldhand": "Tan Ivar Coldhand", "Mother Sanna": "Matka Sanna", "Priestess Aldra": "Kapłanka Aldra",
     "Lord Casrin Aubry": "Lord Casrin Aubry", "Old Gisli": "Stary Gisli", "Brother Ennick": "Brat Ennick", "Gravekeeper Orm": "Grabarz Orm",
     "Steward Arnlief": "Zarządczyni Arnlief", "Old Sefa": "Stara Sefa", "Housecarl Svarta": "Przyboczna Svarta", "Master Ilvaine": "Mistrzyni Ilvaine",
-    "Rolf the Scavenger": "Rolf Szperacz", "Steward Gerdir": "Zarządca Gerdir" };
+    "Rolf the Scavenger": "Rolf Szperacz", "Steward Gerdir": "Zarządca Gerdir",
+    "Edda Quill": "Edda Pióro", "Asta Whalebone": "Asta Fiszbin", "Dagny Frostfinger": "Dagny Mroźna Dłoń" };   // [plitems] nicknames in Polish too
+  if (typeof I18N !== "undefined" && I18N.add) try { I18N.add(null, Object.fromEntries(Object.entries(NPL).filter(([a, b]) => a !== b))); } catch (e) { /* fine */ }   // [plitems] the same names wherever they're written
   const NN = (d) => (PL() && NPL[d.npc.name]) || d.npc.name;
   const TOWNS_D = {
     Whiterun: [
