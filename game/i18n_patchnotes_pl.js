@@ -7,6 +7,11 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b496-esnames": ["Ostatnie stare nazwy znikają",
+      "Z nową historią włączoną ostatnie słowa pożyczone ze starej gry też mają nasze własne nazwy. Każdą twierdzą rządzi namiestnik, a jego zaufany przyjaciel to powiernik, u którego boku stoi przyboczny.",
+      "Nowe tytuły i słowa: nadworni mędrcy, wielki magister magów, klejnoty ducha do zaklinania i korony w sakiewce.",
+      "Nowy sprzęt i towary: sprzęt z mrokostali i zielonego szkła, słodkie bułki u piekarza, Dzwonecznik Kostuchy i Elfi liść u alchemika.",
+      "Stwory, księżyce, artefakty i stare legendy też dostały nowe nazwy: szronowe upiory, popiołaki, iskrzaki, księżyce Karrow i Lysse, Rozdarta Korona, Wilkorąb i więcej. Twój bohater, przedmioty i zapisy zostają dokładnie takie, jakie były: zmieniły się tylko nazwy."],
     "b495-slidetabs": ["Zakładki, które się przesuwa",
       "Rzędy zakładek w menu (Bohater, kategorie Przedmiotów i Magii, poziomy zaklęć, sklepy, filtry mapy, tworzenie postaci, Dziennik, Społeczność, drzewka atutów, kuźnia i inne) mieszczą się teraz w jednej linii i przesuwają się w bok, jak w SkyUI. Koniec ze ściśniętymi zakładkami i rzędami w dwóch linijkach.",
       "Na telefonie po prostu przesuń rząd palcem. Delikatne wygaszenie i mała strzałka pokazują, że z tej strony są jeszcze inne zakładki: stuknij strzałkę, żeby przesunąć. Wybrana zakładka zawsze sama wjeżdża na widok.",

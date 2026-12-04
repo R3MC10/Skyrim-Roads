@@ -10,6 +10,12 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
+    { id: "b496-esnames", build: 496, date: "4 Dec 2026", title: "The last old names are gone", items: [
+      "With the new story on, the last words borrowed from the old game have names of our own too. The blue bar is Mana now, each hold is ruled by an Earl, and the Earl's honoured friend is an Oathfriend with a Hearthguard at their side.",
+      "New titles and words: Court Sages, the High Magister of the mages, Spirit Gems for enchanting, and crowns in your purse.",
+      "New gear and goods: Gloomsteel, Greenglass, Wyrmbone and Wyrmscale gear, Honeybuns at the baker, Gravebell and Elfleaf at the alchemist.",
+      "Creatures, moons, artifacts and old legends got new names as well: Rime Wraiths, Ashwights, Cinderimps, the moons Karrow and Lysse, the Riven Crown, Wolfcleaver and more. Your hero, items and saves stay exactly as they were: only the names changed.",
+    ] },
     { id: "b495-slidetabs", build: 495, date: "4 Dec 2026", title: "Tabs you can slide", items: [
       "Tab rows in the menus (Hero, Items and Magic categories, spell tiers, shops, map filters, character creation, Journal, Social, perk trees, the forge and more) now stay on one line and slide sideways, like in SkyUI. No more tabs squeezed together or stacked in two rows.",
       "On a phone just swipe the row. A soft fade and a small arrow show when more tabs are hidden at that end: tap the arrow to slide. The tab you picked always slides into view.",

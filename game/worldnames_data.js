@@ -945,6 +945,136 @@ var WORLDNAMES_DATA = (() => {
     ["Shroud Hearth", "Pallhearth", "", "", "a barrow"], ["Halted Stream", "Stillbrook", "", "", "a camp"], ["Wolfskull", "Fangskull", "", "", "a cave"],
     ["Darkwater River", "Blackford River", "", "Rzeka Czarnego Brodu", "a river"], ["Retching Netch", "Sour Skyjelly", "", "", "Askholm's inn"], ["Retching Skyjelly", "Sour Skyjelly", "", "", "Askholm's inn"],
   ]);
+  // ------------------------------------------------------------------ 3rd pass (Remigiusz, 4 Dec 2026: "Rename everything Skyrim and Elder Scrolls related"):
+  // the stat words, titles, lore words, creatures, artifacts, ingredients and gear materials that were still the old game's.
+  // Kept as plain words (not the old game's own): Health, Stamina, Steward, Legate, Guildmaster, Centurion, Troll, Giant,
+  // Sabre cat, Vampire Lord, Werewolf, standing stone(s), shout, mead, Elven, Iron/Steel/Leather/Fur/Hide, and the real minerals
+  // (Moonstone, Corundum, Malachite, Quicksilver, Orichalcum). Polish that is already our own plain word keeps it (Magia, Czyhacz…).
+  add("word", [
+    ["Magicka", "Mana", "-", "Magia|Magii|Magii|Magię|Magią|Magii", "the blue bar: the power behind spells (Polish was already plain: magia)", "cs"],
+    ["magicka", "mana", "-", "magia|magii|magii|magię|magią|magii", "(the same, in a sentence)", "cs"],
+    ["septim/septims", "crown/crowns", "", "", "(the coin, lower case)", "cs"],
+    ["Soul Gem/Soul Gems", "Spirit Gem/Spirit Gems", "Kamień dusz|Kamienia dusz|Kamieniowi dusz|Kamień dusz|Kamieniem dusz|Kamieniu dusz|Kamienie dusz|Kamieni dusz|Kamieniom dusz|Kamienie dusz|Kamieniami dusz|Kamieniach dusz",
+      "Klejnot ducha|Klejnotu ducha|Klejnotowi ducha|Klejnot ducha|Klejnotem ducha|Klejnocie ducha|Klejnoty ducha|Klejnotów ducha|Klejnotom ducha|Klejnoty ducha|Klejnotami ducha|Klejnotach ducha", "a gem that holds a trapped spirit, for enchanting"],
+    ["Soul gem/Soul gems", "Spirit gem/Spirit gems", "kamień dusz|kamienia dusz|kamieniowi dusz|kamień dusz|kamieniem dusz|kamieniu dusz|kamienie dusz|kamieni dusz|kamieniom dusz|kamienie dusz|kamieniami dusz|kamieniach dusz",
+      "klejnot ducha|klejnotu ducha|klejnotowi ducha|klejnot ducha|klejnotem ducha|klejnocie ducha|klejnoty ducha|klejnotów ducha|klejnotom ducha|klejnoty ducha|klejnotami ducha|klejnotach ducha", "(the same, in a sentence)"],
+    ["Dragonstone/Dragonstones", "Wyrmstone/Wyrmstones", "-", "Smoczy Kamień|Smoczego Kamienia|Smoczemu Kamieniowi|Smoczy Kamień|Smoczym Kamieniem|Smoczym Kamieniu", "the old stone map of the wyrm barrows (Polish was already plain)"],
+    ["Nordic", "Varn", "-", "varnijski", "(English adjective of the Varn: Varn barrow, Varn Carved)", "cs"],
+    ["Sweetroll/Sweetrolls", "Honeybun/Honeybuns", "-", "słodka bułka|słodkiej bułki|słodkiej bułce|słodką bułkę|słodką bułką|słodkiej bułce|słodkie bułki", "the iced bun every baker sells"],
+    ["DovahDave", "WyrmDave", "", "", "(a made-up player name in the fake chat)"],
+  ]);
+  add("title", [
+    ["Jarl/Jarls", "Earl/Earls", "jarl|jarla|jarlowi|jarla|jarlem|jarlu|jarlowie|jarlów|jarlom|jarlów|jarlami|jarlach",
+      "namiestnik|namiestnika|namiestnikowi|namiestnika|namiestnikiem|namiestniku|namiestnicy|namiestników|namiestnikom|namiestników|namiestnikami|namiestnikach", "the ruler of a hold"],
+    ["#pl:jarlina", "Earl (a woman, Polish)", "jarlina|jarliny,jarlini|jarlinie,jarlini|jarlinę,jarlinię|jarliną,jarlinią|jarlinie,jarlini|jarliny|jarlin|jarlinom|jarliny|jarlinami|jarlinach",
+      "namiestniczka|namiestniczki|namiestniczce|namiestniczkę|namiestniczką|namiestniczce|namiestniczki|namiestniczek|namiestniczkom|namiestniczki|namiestniczkami|namiestniczkach", "(Polish: a woman who rules a hold)"],
+    ["Thane/Thanes", "Oathfriend/Oathfriends", "Tan,tan|Tana,tana|Tanowi,tanowi|Tana,tana|Tanem,tanem||Tanowie,tanowie|Tanów,tanów|Tanom|Tanów,tanów|Tanami|Tanach",
+      "Powiernik|Powiernika|Powiernikowi|Powiernika|Powiernikiem|Powierniku|Powiernicy|Powierników|Powiernikom|Powierników|Powiernikami|Powiernikach", "an honoured friend of a hold, named by its earl (Polish 'tanie' = cheap is left alone)"],
+    ["Housecarl/Housecarls", "Hearthguard/Hearthguards", "huskarl|huskarla|huskarlowi|huskarla|huskarlem|huskarlu|huskarle,huskarlowie|huskarli,huskarlów|huskarlom|huskarli,huskarlów|huskarlami|huskarlach",
+      "przyboczny|przybocznego|przybocznemu|przybocznego|przybocznym|przybocznym|przyboczni|przybocznych|przybocznym|przybocznych|przybocznymi|przybocznych", "a sworn bodyguard given by an earl"],
+    ["#pl:huskarlka", "Hearthguard (a woman, Polish)", "|||huskarlę|huskarlą|", "przyboczna|przybocznej|przybocznej|przyboczną|przyboczną|przybocznej", "(Polish: a woman bodyguard)"],
+    ["Court Wizard/Court Wizards", "Court Sage/Court Sages", "nadworny mag,nadworny czarodziej|nadwornego maga,nadwornego czarodzieja|nadwornemu magowi,nadwornemu czarodziejowi|nadwornego maga,nadwornego czarodzieja|nadwornym magiem,nadwornym czarodziejem|nadwornym magu,nadwornym czarodzieju|nadworni magowie,nadworni czarodzieje|nadwornych magów,nadwornych czarodziejów|nadwornym magom,nadwornym czarodziejom|nadwornych magów,nadwornych czarodziejów|nadwornymi magami,nadwornymi czarodziejami|nadwornych magach,nadwornych czarodziejach",
+      "nadworny mędrzec|nadwornego mędrca|nadwornemu mędrcowi|nadwornego mędrca|nadwornym mędrcem|nadwornym mędrcu|nadworni mędrcy|nadwornych mędrców|nadwornym mędrcom|nadwornych mędrców|nadwornymi mędrcami|nadwornych mędrcach", "the earl's adviser in magic"],
+    ["Court wizard/Court wizards", "Court sage/Court sages", "-", "nadworny mędrzec|nadwornego mędrca|nadwornemu mędrcowi|nadwornego mędrca|nadwornym mędrcem|nadwornym mędrcu|nadworni mędrcy|nadwornych mędrców|nadwornym mędrcom|nadwornych mędrców|nadwornymi mędrcami|nadwornych mędrcach", "(the same, in a sentence)"],
+    ["#pl:nadworna-czarodziejka", "Court sage (a woman, Polish)", "nadworna czarodziejka|nadwornej czarodziejki|nadwornej czarodziejce|nadworną czarodziejkę|nadworną czarodziejką|nadwornej czarodziejce",
+      "nadworna mędrczyni|nadwornej mędrczyni|nadwornej mędrczyni|nadworną mędrczynię|nadworną mędrczynią|nadwornej mędrczyni", "(Polish: a woman court sage)"],
+    ["Arch-Mage/Arch-Mages", "High Magister/High Magisters", "arcymag|arcymaga|arcymagowi|arcymaga|arcymagiem|arcymagu|arcymagowie|arcymagów|arcymagom|arcymagów|arcymagami|arcymagach",
+      "wielki magister|wielkiego magistra|wielkiemu magistrowi|wielkiego magistra|wielkim magistrem|wielkim magistrze|wielcy magistrowie|wielkich magistrów|wielkim magistrom|wielkich magistrów|wielkimi magistrami|wielkich magistrach", "the head of the mages' college"],
+    ["Archmage", "High Magister", "-", "wielki magister|wielkiego magistra|wielkiemu magistrowi|wielkiego magistra|wielkim magistrem|wielkim magistrze", "(the same, one word)"],
+    ["Harbinger", "Shield-Father", "Zwiastun|Zwiastuna|Zwiastunowi|Zwiastuna|Zwiastunem|Zwiastunie|Zwiastuni|Zwiastunów|Zwiastunom|Zwiastunów|Zwiastunami|Zwiastunach",
+      "Ojciec Tarczy|Ojca Tarczy|Ojcu Tarczy|Ojca Tarczy|Ojcem Tarczy|Ojcu Tarczy|Ojcowie Tarczy|Ojców Tarczy|Ojcom Tarczy|Ojców Tarczy|Ojcami Tarczy|Ojcach Tarczy", "the head of the Shieldkin", "cs"],
+    ["Listener", "Whisperer", "Słuchacz|Słuchacza|Słuchaczowi|Słuchacza|Słuchaczem|Słuchaczu", "Szeptacz|Szeptacza|Szeptaczowi|Szeptacza|Szeptaczem|Szeptaczu", "the one who hears the Hollow Mother (Night Pact)", "cs"],
+    ["Moth Priest/Moth Priests", "Lamp Monk/Lamp Monks", "Kapłan Ćmy|Kapłana Ćmy|Kapłanowi Ćmy|Kapłana Ćmy|Kapłanem Ćmy|Kapłanie Ćmy|Kapłani Ćmy|Kapłanów Ćmy|Kapłanom Ćmy|Kapłanów Ćmy|Kapłanami Ćmy|Kapłanach Ćmy",
+      "Mnich Lampy|Mnicha Lampy|Mnichowi Lampy|Mnicha Lampy|Mnichem Lampy|Mnichu Lampy|Mnisi Lampy|Mnichów Lampy|Mnichom Lampy|Mnichów Lampy|Mnichami Lampy|Mnichach Lampy", "a monk who can read the Deep Scrolls"],
+  ]);
+  add("god", [
+    ["Night Mother", "Hollow Mother", "Nocna Matka|Nocnej Matki|Nocnej Matce|Nocną Matkę|Nocną Matką|Nocnej Matce", "Pusta Matka|Pustej Matki|Pustej Matce|Pustą Matkę|Pustą Matką|Pustej Matce", "the dead mother of the Night Pact"],
+    ["Sithis", "Nhal", "Sithis|Sithisa|Sithisowi|Sithisa|Sithisem|Sithisie", "Nhal|Nhala|Nhalowi|Nhala|Nhalem|Nhalu", "the dread void the Night Pact prays to"],
+    ["Hist", "Rootmind", "Hist|Hista|Histowi|Hist|Histem|Hiście", "Korzeniomyśl|Korzeniomyśli|Korzeniomyśli|Korzeniomyśl|Korzeniomyślą|Korzeniomyśli", "the great thinking trees of the Drowned Fens", "cs"],
+    ["#pl:drzewa-hist", "Rootmind trees (Polish)", "drzewa Hist|drzew Hist|drzewom Hist|drzewa Hist|drzewami Hist|drzewach Hist", "drzewa Korzeniomyśli|drzew Korzeniomyśli|drzewom Korzeniomyśli|drzewa Korzeniomyśli|drzewami Korzeniomyśli|drzewach Korzeniomyśli", "(Polish: the trees, with the genitive)"],
+    ["Hist-Blood", "Rootblood", "Krew Hist|Krwi Hist|Krwi Hist|Krew Hist|Krwią Hist|Krwi Hist", "Krew Korzeni|Krwi Korzeni|Krwi Korzeni|Krew Korzeni|Krwią Korzeni|Krwi Korzeni", "the Marshlings' gift"],
+    ["Histskin", "Rootskin", "", "Skóra Korzeni|Skóry Korzeni|Skórze Korzeni|Skórę Korzeni|Skórą Korzeni|Skórze Korzeni", "the Marshlings' healing power"],
+    ["Masser", "Karrow", "Masser|Massera|Masserowi|Massera|Masserem|Masserze", "Karrow|Karrowa|Karrowowi|Karrowa|Karrowem|Karrowie", "the elder moon, slow and red"],
+    ["Secunda", "Lysse", "Secunda|Secundy|Secundzie|Secundę|Secundą|Secundzie", I("Lysse"), "the younger moon, quick and pale"],
+  ]);
+  add("race", [
+    ["High Elf/High Elves", "Aurelin/Aurelin", "Wysoki elf|Wysokiego elfa|Wysokiemu elfowi|Wysokiego elfa|Wysokim elfem|Wysokim elfie|Wysokie elfy,Wysokie Elfy|Wysokich elfów,Wysokich Elfów|Wysokim elfom|Wysokie elfy,Wysokie Elfy|Wysokimi elfami|Wysokich elfach",
+      "Aurelin|Aurelina|Aurelinowi|Aurelina|Aurelinem|Aurelinie|Aurelinowie|Aurelinów|Aurelinom|Aurelinów|Aurelinami|Aurelinach", "(the old game's other name for the Aurelin)"],
+    ["High elf/High elves", "Aurelin/Aurelin", "-", "Aurelin|Aurelina|Aurelinowi|Aurelina|Aurelinem|Aurelinie|Aurelinowie|Aurelinów|Aurelinom|Aurelinów|Aurelinami|Aurelinach", "(the same, in a sentence)"],
+    ["Wood Elf/Wood Elves", "Sylvar/Sylvar", "Leśny elf|Leśnego elfa|Leśnemu elfowi|Leśnego elfa|Leśnym elfem|Leśnym elfie|Leśne elfy,Leśne Elfy|Leśnych elfów|Leśnym elfom|Leśne elfy,Leśne Elfy|Leśnymi elfami|Leśnych elfach",
+      "Sylwar|Sylwara|Sylwarowi|Sylwara|Sylwarem|Sylwarze|Sylwarowie|Sylwarów|Sylwarom|Sylwarów|Sylwarami|Sylwarach", "(the old game's other name for the Sylvar)"],
+    ["Wood elf/Wood elves", "Sylvar/Sylvar", "-", "Sylwar|Sylwara|Sylwarowi|Sylwara|Sylwarem|Sylwarze|Sylwarowie|Sylwarów|Sylwarom|Sylwarów|Sylwarami|Sylwarach", "(the same, in a sentence)"],
+    ["Dark Elf/Dark Elves", "Cindran/Cindran", "Mroczny elf|Mrocznego elfa|Mrocznemu elfowi|Mrocznego elfa|Mrocznym elfem|Mrocznym elfie|Mroczne elfy,Mroczne Elfy|Mrocznych elfów|Mrocznym elfom|Mroczne elfy,Mroczne Elfy|Mrocznymi elfami|Mrocznych elfach",
+      "Cindran|Cindrana|Cindranowi|Cindrana|Cindranem|Cindranie|Cindranowie|Cindranów|Cindranom|Cindranów|Cindranami|Cindranach", "(the old game's other name for the Cindran)"],
+    ["Dark elf/Dark elves", "Cindran/Cindran", "-", "Cindran|Cindrana|Cindranowi|Cindrana|Cindranem|Cindranie|Cindranowie|Cindranów|Cindranom|Cindranów|Cindranami|Cindranach", "(the same, in a sentence)"],
+    ["#pl:wysoka-elfka", "Aurelin woman (Polish)", "Wysoka elfka|Wysokiej elfki|Wysokiej elfce|Wysoką elfkę|Wysoką elfką|Wysokiej elfce", "Aurelinka|Aurelinki|Aurelince|Aurelinkę|Aurelinką|Aurelince", "(Polish)"],
+    ["#pl:lesna-elfka", "Sylvar woman (Polish)", "Leśna elfka|Leśnej elfki|Leśnej elfce|Leśną elfkę|Leśną elfką|Leśnej elfce", "Sylwarka|Sylwarki|Sylwarce|Sylwarkę|Sylwarką|Sylwarce", "(Polish)"],
+    ["#pl:mroczna-elfka", "Cindran woman (Polish)", "Mroczna elfka|Mrocznej elfki|Mrocznej elfce|Mroczną elfkę|Mroczną elfką|Mrocznej elfce", "Cindranka|Cindranki|Cindrance|Cindrankę|Cindranką|Cindrance", "(Polish)"],
+  ]);
+  add("land", [
+    ["Summerset Isles", "Gilded Isles", "Wyspy Summerset,Wyspy Letniego Brzegu|Wysp Summerset,Wysp Letniego Brzegu|Wyspom Summerset|Wyspy Summerset|Wyspami Summerset|Wyspach Summerset,Wyspach Letniego Brzegu",
+      "Złote Wyspy|Złotych Wysp|Złotym Wyspom|Złote Wyspy|Złotymi Wyspami|Złotych Wyspach", "(the elves' islands, the full old name)"],
+  ]);
+  add("creature", [
+    ["Ice Wraith/Ice Wraiths", "Rime Wraith/Rime Wraiths", "Lodowy upiór|Lodowego upiora|Lodowemu upiorowi|Lodowego upiora|Lodowym upiorem|Lodowym upiorze|Lodowe upiory|Lodowych upiorów|Lodowym upiorom|Lodowe upiory|Lodowymi upiorami|Lodowych upiorach",
+      "Szronowy upiór|Szronowego upiora|Szronowemu upiorowi|Szronowego upiora|Szronowym upiorem|Szronowym upiorze|Szronowe upiory|Szronowych upiorów|Szronowym upiorom|Szronowe upiory|Szronowymi upiorami|Szronowych upiorach", "a serpent of living frost"],
+    ["Ice wraith/Ice wraiths", "Rime wraith/Rime wraiths", "-", "Szronowy upiór|Szronowego upiora|Szronowemu upiorowi|Szronowego upiora|Szronowym upiorem|Szronowym upiorze|Szronowe upiory|Szronowych upiorów|Szronowym upiorom|Szronowe upiory|Szronowymi upiorami|Szronowych upiorach", "(the same, in a sentence)"],
+    ["Ash Spawn/Ash spawn", "Ashwight/Ashwight", "Popielny pomiot|Popielnego pomiotu|Popielnemu pomiotowi|Popielny pomiot|Popielnym pomiotem|Popielnym pomiocie|Popielne pomioty|Popielnych pomiotów|Popielnym pomiotom|Popielne pomioty|Popielnymi pomiotami|Popielnych pomiotach",
+      "Popiołak|Popiołaka|Popiołakowi|Popiołaka|Popiołakiem|Popiołaku|Popiołaki|Popiołaków|Popiołakom|Popiołaki|Popiołakami|Popiołakach", "grey dead that crawl out of the ash"],
+    ["Lurker/Lurkers", "Tidemaw/Tidemaws", "Czyhacz", "Czyhacz|Czyhacza|Czyhaczowi|Czyhacza|Czyhaczem|Czyhaczu|Czyhacze|Czyhaczy|Czyhaczom|Czyhaczy|Czyhaczami|Czyhaczach", "a tentacled giant of the Endless Archive (Polish was already our own)", "cs"],
+    ["lurker/lurkers", "tidemaw/tidemaws", "-", "czyhacz|czyhacza|czyhaczowi|czyhacza|czyhaczem|czyhaczu|czyhacze", "(the same, in a sentence)", "cs"],
+    ["Seeker/Seekers", "Inkwraith/Inkwraiths", "-", "Poszukiwacz|Poszukiwacza|Poszukiwaczowi|Poszukiwacza|Poszukiwaczem|Poszukiwaczu|Poszukiwacze|Poszukiwaczy|Poszukiwaczom|Poszukiwaczy|Poszukiwaczami|Poszukiwaczach", "a floating spirit of the Endless Archive (Polish was already plain)", "cs"],
+    ["Scamp/Scamps", "Cinderimp/Cinderimps", "Skamp|Skampa|Skampowi|Skampa|Skampem|Skampie|Skampy|Skampów|Skampom|Skampy|Skampami|Skampach",
+      "Iskrzak|Iskrzaka|Iskrzakowi|Iskrzaka|Iskrzakiem|Iskrzaku|Iskrzaki|Iskrzaków|Iskrzakom|Iskrzaki|Iskrzakami|Iskrzakach", "a small grinning imp of the Abyss", "cs"],
+    ["#pl:skamp", "Cinderimp (Polish, lower case)", "skamp|skampa|skampowi|skampa|skampem|skampie|skampy|skampów|skampom|skampy|skampami|skampach",
+      "iskrzak|iskrzaka|iskrzakowi|iskrzaka|iskrzakiem|iskrzaku|iskrzaki|iskrzaków|iskrzakom|iskrzaki|iskrzakami|iskrzakach", "(Polish)"],
+  ]);
+  add("faction", [
+    ["Nightingale/Nightingales", "Nightjar/Nightjars", "Słowik|Słowika|Słowikowi|Słowika|Słowikiem|Słowiku|Słowicy,Słowiki|Słowików|Słowikom|Słowików|Słowikami|Słowikach",
+      "Lelek|Lelka|Lelkowi|Lelka|Lelkiem|Lelku|Lelki|Lelków|Lelkom|Lelków|Lelkami|Lelkach", "the three thieves sworn to the night-lady (and their armour)", "cs"],
+  ]);
+  add("people", [
+    ["Shadowmere", "Gloamhoof", "Cień Mroku|Cienia Mroku|Cieniowi Mroku|Cień Mroku|Cieniem Mroku|Cieniu Mroku", "Mrokokopyt|Mrokokopyta|Mrokokopytowi|Mrokokopyta|Mrokokopytem|Mrokokopycie", "the Night Pact's black horse"],
+    ["Ri'saad", "Rhazir", M("Ri'saad", "Ri'saadzie"), M("Rhazir", "Rhazirze"), "a Mharra caravan master"],
+    ["Ma'dran", "Mhadrun", M("Ma'dran", "Ma'dranie"), M("Mhadrun", "Mhadrunie"), "a Mharra caravan master"],
+  ]);
+  add("word", [
+    ["Wuuthrad", "Wolfcleaver", "Wuuthrad|Wuuthrada|Wuuthradowi|Wuuthrad|Wuuthradem|Wuuthradzie", "Wilkorąb|Wilkorębu|Wilkorębowi|Wilkorąb|Wilkorębem|Wilkorębie", "Ingvarr's broken axe (artifact)"],
+    ["Jagged Crown", "Riven Crown", "Wyszczerbiona Korona|Wyszczerbionej Korony|Wyszczerbionej Koronie|Wyszczerbioną Koronę|Wyszczerbioną Koroną|Wyszczerbionej Koronie",
+      "Rozdarta Korona|Rozdartej Korony|Rozdartej Koronie|Rozdartą Koronę|Rozdartą Koroną|Rozdartej Koronie", "the old crown of the north's high kings (artifact)"],
+    ["Savior's Hide", "Mercy's Pelt", "Skóra Zbawiciela|Skóry Zbawiciela|Skórze Zbawiciela|Skórę Zbawiciela|Skórą Zbawiciela|Skórze Zbawiciela", "Skóra Litości|Skóry Litości|Skórze Litości|Skórę Litości|Skórą Litości|Skórze Litości", "the hunt prince's gift (artifact)"],
+    ["Black Star", "Dimmed Star", "Czarna Gwiazda|Czarnej Gwiazdy|Czarnej Gwieździe|Czarną Gwiazdę|Czarną Gwiazdą|Czarnej Gwieździe", "Przygasła Gwiazda|Przygasłej Gwiazdy|Przygasłej Gwieździe|Przygasłą Gwiazdę|Przygasłą Gwiazdą|Przygasłej Gwieździe", "a soul gem that never breaks (artifact)"],
+    ["Eye of Magnus", "Starseer's Eye", "Oko Magnusa|Oka Magnusa|Oku Magnusa|Oko Magnusa|Okiem Magnusa|Oku Magnusa", "Oko Gwiazdowidza|Oka Gwiazdowidza|Oku Gwiazdowidza|Oko Gwiazdowidza|Okiem Gwiazdowidza|Oku Gwiazdowidza", "the great orb under the college (artifact)"],
+    ["Gauldur", "Galdrun", "Gauldur|Gauldura|Gauldurowi|Gauldura|Gauldurem|Gauldurze", "Galdrun|Galdruna|Galdrunowi|Galdruna|Galdrunem|Galdrunie", "an old arch-mage whose amulet was broken in three"],
+    ["Dragonbane", "Wyrmbane", "-", "Zguba smoków", "a sword that bites wyrms (artifact; Polish was already plain)", "cs"],
+    ["Wolf Queen", "Wolf Empress", "Wilcza Królowa|Wilczej Królowej|Wilczej Królowej|Wilczą Królową|Wilczą Królową|Wilczej Królowej", "Wilcza Cesarzowa|Wilczej Cesarzowej|Wilczej Cesarzowej|Wilczą Cesarzową|Wilczą Cesarzową|Wilczej Cesarzowej", "a mad old empress (books)"],
+    ["Sigil Stone", "Gate Stone", "-", "Kamień pieczęci", "the stone that holds an Abyss gate open (Polish was already plain)", "cs"],
+    ["Void Salts", "Abyss Salts", "Sole pustki|Soli pustki|Solom pustki|Sole pustki|Solami pustki|Solach pustki", "Sole Bezdni|Soli Bezdni|Solom Bezdni|Sole Bezdni|Solami Bezdni|Solach Bezdni", "black salt from the Abyss"],
+    ["Bonemold", "Bonecast", "-", "Kościana forma", "the Cindran bone-and-resin armour (Polish was already plain)", "cs"],
+    ["Dragonplate", "Wyrmplate", "-", "Smocza płyta", "armour of wyrm bone", "cs"],
+    ["Dragonbone", "Wyrmbone", "-", "Smocza kość", "wyrm bone (gear)", "cs"],
+    ["Dragonscale", "Wyrmscale", "-", "Smocze łuski", "wyrm scales (gear)", "cs"],
+    ["#pl:ebonowy", "Gloomsteel (adj., Polish)", A("Ebonow"), A("Mrokostalow"), "(Polish adjective of Gloomsteel)"],
+    ["#pl:hebanowy", "Gloomsteel (adj., Polish, other spelling)", A("Hebanow"), A("Mrokostalow"), "(Polish adjective of Gloomsteel)"],
+    ["Ebony", "Gloomsteel", "Ebon|Ebonu|Ebonowi|Ebon|Ebonem|Ebonie", "Mrokostal|Mrokostali|Mrokostali|Mrokostal|Mrokostalą|Mrokostali", "a black metal from deep veins (gear)"],
+    ["Glass Smithing", "Greenglass Smithing", "-", "Kowalstwo szklane", "(perk; the gear made of green volcanic glass)", "cs"],
+    ["Glass Arrow/Glass Arrows", "Greenglass Arrow/Greenglass Arrows", "-", "", "(gear)", "cs"], ["Glass Dagger", "Greenglass Dagger", "-", "", "(gear)", "cs"],
+    ["Glass War Axe", "Greenglass War Axe", "-", "", "(gear)", "cs"], ["Glass Claw", "Greenglass Claw", "-", "Szklany szpon", "(a claw key)", "cs"],
+    ["Glass Sword", "Greenglass Sword", "-", "", "(gear)", "cs"], ["Glass Bow", "Greenglass Bow", "-", "", "(gear)", "cs"], ["Glass Armor", "Greenglass Armor", "-", "", "(gear)", "cs"],
+    ["Glass Helmet", "Greenglass Helmet", "-", "", "(gear)", "cs"], ["Glass Boots", "Greenglass Boots", "-", "", "(gear)", "cs"], ["Glass Gauntlets", "Greenglass Gauntlets", "-", "", "(gear)", "cs"],
+    ["Glass Shield", "Greenglass Shield", "-", "", "(gear)", "cs"], ["Glass Greatsword", "Greenglass Greatsword", "-", "", "(gear)", "cs"], ["Glass Mace", "Greenglass Mace", "-", "", "(gear)", "cs"],
+    ["Glass Battleaxe", "Greenglass Battleaxe", "-", "", "(gear)", "cs"], ["Glass Warhammer", "Greenglass Warhammer", "-", "", "(gear)", "cs"],
+    ["Deathbell", "Gravebell", "-", "Dzwonecznik Kostuchy", "a purple flower of graveyards (Polish was already our own)", "cs"],
+    ["Elves Ear", "Elfleaf", "Elfie ucho|Elfiego ucha|Elfiemu uchu|Elfie ucho|Elfim uchem|Elfim uchu", "Elfi liść|Elfiego liścia|Elfiemu liściowi|Elfi liść|Elfim liściem|Elfim liściu", "a pointed orange leaf"],
+    ["Canis Root", "Houndroot", "-", "Wilczy korzeń", "a dog-shaped root (Polish was already plain)", "cs"],
+    ["Mora Tapinella", "Gloomcap", "Mora Tapinella", "Mrokówka|Mrokówki|Mrokówce|Mrokówkę|Mrokówką|Mrokówce", "a shelf mushroom on dead trees"],
+    ["Frost Mirriam", "Rimemint", "Mroźna Mirriam", I("Szronowa mięta"), "a cold mint"],
+    ["Scathecraw", "Scaldweed", "-", "Rozdrapnik", "an ash-land weed (Polish was already our own)", "cs"],
+    ["Spawn Ash", "Wightash", "Popiół pomiotu", I("Upiorny popiół"), "ash left by an ashwight"],
+    ["Trama Root", "Thornroot", "Korzeń tramy", I("Cierniokorzeń"), "a thorny root"],
+    ["Felsaad Tern", "Snowtern", "rybitwy z Felsaad", I("śnieżnej rybitwy"), "a sea bird of the ash island", "cs"],
+    ["Felsaad", "Snowtern", "Felsaad", "Snowtern", "(the bird's old name alone)", "cs"],
+  ]);
   return R;
 })();
 if (typeof globalThis !== "undefined") globalThis.WORLDNAMES_DATA = WORLDNAMES_DATA;
