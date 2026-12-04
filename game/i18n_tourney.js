@@ -60,7 +60,7 @@
     "A new run": "Nowe podejście", "Enter the Pit": "Wejdź na arenę", "This week's board": "Tablica tego tygodnia",
     "Your health carries over; the healers patch you up a little between rounds.": "Zdrowie przechodzi dalej; między rundami uzdrowiciele trochę cię łatają.",
     "Nobody dies in the Pit and nothing you wear is lost.": "Na arenie nikt nie ginie i nic nie tracisz.",
-    "You fight alone.": "Walczysz sam.", "Bring a party for bigger monsters and a team score.": "Przyprowadź drużynę: większe potwory i wynik drużynowy.",
+    "You fight alone.": "Walczysz {g:sam|sama}.", "Bring a party for bigger monsters and a team score.": "Przyprowadź drużynę: większe potwory i wynik drużynowy.",
     "The monsters grow to match.": "Potwory rosną w siłę razem z wami.",
     "Monster rounds for a weekly board.": "Rundy z potworami do tygodniowej tablicy.", "Alone or with your party; in a party only the leader starts the rounds.": "Samemu albo z drużyną; w drużynie rundy zaczyna tylko przywódca.",
     "Your party leader starts the Grand Arena rounds for everyone.": "Rundy Wielkiej Areny zaczyna dla wszystkich przywódca drużyny.",
@@ -78,7 +78,7 @@
     "No festival is on right now.": "Teraz nie trwa żaden festyn.", "That isn't part of this festival.": "To nie jest częścią tego festynu.", "You've had your three tries.": "Wykorzystałeś już trzy próby.",
     "You need your own horse, on its feet.": "Potrzebujesz własnego konia, na nogach.", "You're not in a clan.": "Nie jesteś w klanie.", "Pick a hold.": "Wybierz twierdzę.",
     "You compete for yourself.": "Startujesz dla siebie.", "Nothing to collect.": "Nie ma nic do odebrania.", "Prizes are handed out when it's over.": "Nagrody rozdaje się po zakończeniu.",
-    "You're not in a run.": "Nie jesteś w trakcie podejścia.", "They aren't at this festival.": "Nie ma ich na tym festynie.", "You can't duel yourself.": "Nie możesz walczyć sam ze sobą.",
+    "You're not in a run.": "Nie jesteś w trakcie podejścia.", "They aren't at this festival.": "Nie ma ich na tym festynie.", "You can't duel yourself.": "Nie możesz walczyć {g:sam|sama} ze sobą.",
     "A festival prize. Worth more on your shelf than at the trader's.": "Nagroda z festynu. Więcej warta na półce niż u kupca.",
     // ---- perks
     "Arena Champion": "Mistrz Areny", "Sportsman": "Sportowiec", "Crowd Favourite": "Ulubieniec Tłumu",

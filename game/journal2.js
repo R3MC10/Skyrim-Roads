@@ -23,6 +23,7 @@ const JOURNAL2 = (() => {
   const PN = (n) => { try { return typeof NAMES !== "undefined" && NAMES.place ? NAMES.place(n) : typeof NM !== "undefined" ? NM.place(n) : n; } catch (e) { return n; } };
   const placeOf = (n) => (n && typeof WORLD !== "undefined" ? WORLD.places[n] || null : null);
   const safe = (f, d) => { try { return f(); } catch (e) { return d; } };
+  const trn = (t) => (lang() === "pl" ? safe(() => I18N.tr(t), null) || t : t);   // old guild names in Polish (glossary)
 
   // ------------------------------------------------------------ types
   /* label, banner, icon (game icon font), colour */
@@ -41,7 +42,7 @@ const JOURNAL2 = (() => {
     war: ["#8c2b22", "#e8b0a0"], dawnguard: ["#5e3a7a", "#cdb2e6"],
   };
   const facName = (id) => safe(() => (typeof NCFAC !== "undefined" && NCFAC.F[id] ? (lang() === "pl" ? NCFAC.F[id].name.pl : NCFAC.F[id].name.en) : null), null)
-    || ({ companions: "The Companions", college: "The College", thieves: "The Thieves Guild", brotherhood: "The Dark Brotherhood", bards: "The Bards", war: W("The war", "Wojna"), dawnguard: "Dawnguard" }[id] || id);
+    || ({ companions: trn("The Companions"), college: W("The College", "Akademia"), thieves: trn("The Thieves Guild"), brotherhood: trn("The Dark Brotherhood"), bards: W("The Bards", "Kolegium Bardów"), war: W("The war", "Wojna"), dawnguard: trn("Dawnguard") }[id] || id);
   /* old (non-campaign) quest lines */
   const OLD_FAC = (id) => (/^cw_/.test(id) ? "war" : /^dg_/.test(id) ? "dawnguard" : ["companions", "thieves", "brotherhood", "college", "bards"].includes(id) ? id : null);
   function questKind(id, def) {
