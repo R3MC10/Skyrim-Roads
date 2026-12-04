@@ -19,6 +19,7 @@
     "productName": "Roads of the North",
     "files": [
       "main.js",
+      "dot-pilot.cjs",
       "preload.js",
       "gameupdate.js",
       "www/**/*",

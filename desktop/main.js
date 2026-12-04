@@ -5,7 +5,7 @@
    switches to them at a quiet moment (pcupdate.js asks through preload.js); only a release that needs a newer app
    (a higher "rotnShell" in latest.json than this app's) downloads the whole installer (electron-updater). */
 const { app, BrowserWindow, protocol, net, shell, ipcMain, session } = require("electron");
-const path = require("path"), { pathToFileURL } = require("url");
+const os = require("node:os"), path = require("path"), { pathToFileURL } = require("url");
 const { createGameUpdater } = require("./gameupdate");
 protocol.registerSchemesAsPrivileged([{ scheme: "app", privileges: { standard: true, secure: true, supportFetchAPI: true, corsEnabled: true, stream: true } }]);
 const BUNDLED = path.join(__dirname, "www");
@@ -30,7 +30,15 @@ function make() {
     title: "Roads of the North", icon: path.join(__dirname, "icon.png"),
     webPreferences: { contextIsolation: true, sandbox: true, preload: path.join(__dirname, "preload.js") } });
   w.setMenu(null);
-  w.webContents.setWindowOpenHandler(({ url }) => { if (/^https?:/.test(url)) shell.openExternal(url); return { action: "deny" }; });
+  let pilot = null;
+  if (process.platform === "win32" && process.argv.includes("--dot-pilot")) {
+    try {
+      const directory = path.join(os.homedir(), "AppData", "Local", "RoadsDotPilot");
+      if (require("node:fs").existsSync(path.join(directory, "owner-key.dpapi"))) pilot = require("./dot-pilot.cjs").installDotPilot(w, { directory });
+      pilot?.ready.catch(() => pilot.close());
+    } catch (e) { console.error("Dot pilot unavailable:", e.message); }
+  }
+  w.webContents.setWindowOpenHandler(({ url }) => { if (!pilot?.isActive() && /^https?:/.test(url)) shell.openExternal(url); return { action: "deny" }; });
   w.webContents.on("before-input-event", (e, inp) => { if (inp.type === "keyDown" && inp.key === "F11") { w.setFullScreen(!w.isFullScreen()); e.preventDefault(); } });
   // a new build that crashes or never reaches the title screen goes back to the one before
   w.webContents.on("render-process-gone", () => failed("the game stopped"));
