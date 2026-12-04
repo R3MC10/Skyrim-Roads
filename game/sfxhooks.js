@@ -8,7 +8,7 @@
    Sounds from code (wraps) only play within 1.5 s of a real tap, so loading a save or a sync never makes noise.
    Volume sliders, mute, battery saver and "no sound before the first tap" are all handled by sound.js. */
 const SFXHOOKS = (() => {
-  const DOM = typeof document !== "undefined";
+  const DOM = typeof document !== "undefined" && typeof document.addEventListener === "function";   // node tests give a bare document
   let tapAt = -1e9;
   const now = () => (typeof performance !== "undefined" ? performance.now() : Date.now());
   const recent = () => now() - tapAt < 1500;

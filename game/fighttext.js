@@ -5,7 +5,7 @@
    breaks ("Wy-trzy-ma-łość"): the browser only shows one where the line actually breaks. Labels that fit are left alone.
    Only the move buttons' names (#tbf .fc .tbact b), only on screens under 700 px, after each redraw. */
 const FIGHTTEXT = (() => {
-  const DOM = typeof document !== "undefined";
+  const DOM = typeof document !== "undefined" && typeof document.addEventListener === "function";   // node tests give a bare document
   const SHY = "­";
   const V = "aeiouyąęóAEIOUYĄĘÓéÉ";
   const DI = ["rz", "cz", "sz", "ch", "dz", "dż", "dź"];
