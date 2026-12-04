@@ -74,7 +74,7 @@ async def main():
             opened = {}
             for _ in range(16):
                 await A.wait_for_timeout(300)
-                opened = {t: await pg.evaluate("() => { const o = document.querySelector('.mcg.mcg-dg-trigger'); return !!o && /party/i.test(o.querySelector('.mcg-hint')?.textContent || ''); }") for t, pg in (("a", A), ("b", B), ("c", C))}
+                opened = {t: await pg.evaluate("() => !!document.querySelector('.mcg.mcg-dg-trigger.dgv-party')") for t, pg in (("a", A), ("b", B), ("c", C))}
                 if all(opened.values()): break
             ok(all(opened.values()), f"[{style}] all three play the trap {opened}")
             seeds = [await pg.evaluate("() => document.querySelector('.mcg.mcg-dg-trigger')?._mg?.puzzle.seed ?? null") for pg in (A, B, C)]

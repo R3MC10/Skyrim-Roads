@@ -86,7 +86,7 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     "Swipe into the seam's mouth, along it": "Przeciągnij w ujście szwu, wzdłuż niego", "Move out of the lantern's next lane": "Zejdź z następnego pasa latarni",
     "Draw your way round the furniture to the door": "Narysuj drogę wokół mebli do drzwi", "Dig: the numbers count the caches next door": "Kop: liczby mówią, ile skrytek jest obok",
     "Wait": "Czekaj", "Step": "Krok", "Clean!": "Czysto!", "Made it": "Udało się", "Failed": "Porażka", "your party is watching": "drużyna patrzy",
-    "the whole party plays this trap": "cała drużyna rozbraja tę pułapkę", "watching": "oglądasz", "far": "daleko", "CRACK!": "TRZASK!", "thud": "łup", "clang": "brzdęk",
+    "the whole party plays this trap": "cała drużyna rozbraja tę pułapkę", "the whole party": "cała drużyna", "watching": "oglądasz", "far": "daleko", "CRACK!": "TRZASK!", "thud": "łup", "clang": "brzdęk",
     "Through, with a scratch.": "Przeszedłeś, z draśnięciem.", "Clean through!": "Czysto przeszedłeś!", "Through, but cut up.": "Przeszedłeś, ale pocięty.", "The blades cut you up.": "Ostrza cię pocięły.",
     "Too slow: the trap resets on you.": "Za wolno: pułapka się zresetowała.", "There it is!": "Jest!", "Wrong stones. Click.": "Złe kamienie. Klik.", "Clean blows!": "Czyste ciosy!", "It gives way.": "Puszcza.",
     "Not enough cracks.": "Za mało pęknięć.", "Past it, unseen.": "Minąłeś go niezauważony.", "Spotted!": "Zauważony!", "Too slow: it notices you.": "Za wolno: zauważa cię.", "You got away!": "Uciekłeś!",

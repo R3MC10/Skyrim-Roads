@@ -585,7 +585,7 @@ const DGAMES = (() => {
     if (opt.party) out = null; else streamStart({ kind: c, seed, o, title: INFO[c].title });
     const L = live = { run, c, over: false, party: !!opt.party, st: null };
     const sub0 = sub(s, c, o) + (out ? " · \uE14B " + LX("your party is watching") : "") + (opt.party ? ` · \uE123 ${LX("the whole party plays this trap")}` : "");
-    L.mg = MGCORE.play(def, document.body, { seed, o }, { label: LX(INFO[c].title), hint: sub0, hold: false, leave: true, cls: "mcg-ov mga-ov dgv-ov", lesson: false,
+    L.mg = MGCORE.play(def, document.body, { seed, o }, { label: LX(INFO[c].title) + (opt.party ? " · \uE123 " + LX("the whole party") : out ? " · \uE14B" : ""), hint: sub0, hold: false, leave: true, cls: "mcg-ov mga-ov dgv-ov" + (opt.party ? " dgv-party" : "") + (out ? " dgv-live" : ""), lesson: false,
       labelOf: (r) => (r.auto ? "" : r.score >= 0.5 ? (r.score >= 0.9 ? "Clean!" : "Made it") : "Failed") });
     // the puzzle's state lives in the core's view; reach it for streaming and the live cursor
     const el = document.querySelector(".mcg.mcg-dg-" + c + ":last-of-type") || [...document.querySelectorAll(".mcg")].pop();
