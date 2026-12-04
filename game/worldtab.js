@@ -211,7 +211,7 @@ const WTAB = (() => {
   function isPhoneFull(S, tab) {
     if (!enabled() || !S || S.dungeon) return false;
     if (typeof PCMAP !== "undefined" && safe(() => PCMAP.on(), false)) return false;
-    return tab === "map";
+    return tab === "map" && innerWidth < 900;   // phones and small tablets; a wide window keeps the map and the panel side by side
   }
   function ensure(wrap, id, cls, tag = "div") {
     let el = document.getElementById(id);
