@@ -27,6 +27,11 @@ var I18N_TOWNTAB = (() => {
     "All activities": "Wszystkie zajęcia", "Hunt big bounties and raid as a party": "Duże nagrody i rajdy całą drużyną", "Friendly duels and tournaments": "Przyjacielskie pojedynki i turnieje",
     "Feasts, drinking, arm-wrestling, dice": "Uczty, picie, siłowanie na rękę, kości", "Guard trade runs together": "Razem strzeżcie karawan", "Events every player joins": "Wydarzenia dla wszystkich graczy",
     "Company hall": "Sala kompanii", "Your company, its longhouse and vault": "Twoja kompania, długi dom i skarbiec",
+    // ---- Menu (menuhub.js) and Settings (settabs.js)
+    "All screens": "Wszystkie ekrany", "Everything is also on the tabs at the bottom": "Wszystko jest też w zakładkach na dole", "Help": "Pomoc",
+    "Account & save": "Konto i zapis", "Your name, backups, updates and the main menu": "Twoje imię, kopie zapasowe, aktualizacje i menu główne",
+    "How to play, step by step": "Jak grać, krok po kroku",
+    "Settings, help, patch notes and your account. Your hero, items, map, quests and friends are on the tabs at the bottom.": "Ustawienia, pomoc, nowości i twoje konto. Bohater, przedmioty, mapa, zadania i znajomi są w zakładkach na dole.", "Game": "Gra", "Sound": "Dźwięk", "Display": "Ekran", "Controls": "Sterowanie", "Account": "Konto", "Settings": "Ustawienia",
   };
   if (typeof I18N !== "undefined" && I18N.add) I18N.add(PL, PL);
   return { PL, add: (more) => { Object.assign(PL, more); if (typeof I18N !== "undefined" && I18N.add) I18N.add(more, more); } };

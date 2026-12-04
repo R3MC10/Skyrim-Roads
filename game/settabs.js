@@ -21,7 +21,7 @@ const SETTABS = (() => {
     "your character": "account", "twoja postać": "account", "postać": "account", account: "account", konto: "account",
     language: "game", "język": "game", "help & tips": "game", "pomoc i wskazówki": "game", help: "game", pomoc: "game", phone: "game", telefon: "game", difficulty: "game", "trudność": "game", "poziom trudności": "game",
     look: "display", "wygląd": "display", graphics: "display", grafika: "display", performance: "display", "wydajność": "display", accessibility: "display", "dostępność": "display",
-    fights: "controls", walki: "controls", walka: "controls", crafting: "controls", rzemiosło: "controls", "wytwarzanie": "controls", gathering: "controls", zbieractwo: "controls", map: "controls", mapa: "controls",
+    fights: "controls", walki: "controls", walka: "controls", crafting: "controls", rzemiosło: "controls", "wytwarzanie": "controls", gathering: "controls", zbieractwo: "controls", zbieranie: "controls", map: "controls", mapa: "controls",
   };
   const groupOf = (key) => OF[String(key || "").trim().toLowerCase()] || "game";
   let cur = "game";
