@@ -146,6 +146,24 @@ const GMENCH = (() => {
     if (kind === "mg_star") { const k = dark(f) ? 2 : 1; return { dmg: em * k, label: k > 1 ? " ✧ starfall" : " +starlight" }; }
     return { dmg: 0, label: "" };
   }
+  /* [bal3] hit()'s extra damage on average, with no dice and no side effects (COMBATAI.swing reads it through ENCH.hitExpect).
+     d = the blow before the rune, as hit() gets it in ctx.dmg */
+  function expect(f, en, em, d) {
+    const kind = WEAPON[en.effect][3];
+    if (kind === "mg_ember") return em * (f.foeSt?.burn || f._wild ? 1.5 : 1);
+    if (kind === "mg_rime") return em;
+    if (kind === "mg_storm") return em * (isCaster(f) ? 1.5 : 1);
+    if (kind === "mg_hbane") return isHollow(f) ? em : 0;
+    if (kind === "mg_bbane") return isBeast(f) ? em : 0;
+    if (kind === "mg_rend") { const red = Math.max(0, Math.min(0.8, f.e?.red || 0)); return red && d > 0 ? d / (1 - red) * red * Math.min(1, em / 100) : 0; }
+    if (kind === "mg_mom") return (d || 0) * em / 100 * Math.min(5, f._mgMom || 0.7);   // stacks build between the foe's blows (about 0.7 on average)
+    if (kind === "mg_desp") return f.hp < myMax(f) / 2 ? em : 0;
+    if (kind === "mg_first") return f._mgFirst ? em / 3 : em;   // three times once, a third after: about one more over a fight
+    if (kind === "mg_star") return em * (dark(f) ? 2 : 1);
+    return 0;   // leech, plunder, harvest, hex: no damage
+  }
+  const baseExp = ENCH.hitExpect;
+  ENCH.hitExpect = function (f, en, em, d) { return WEAPON[en && en.effect] ? expect(f, en, em, d) : baseExp ? baseExp.apply(this, arguments) : em; };
   const baseHit = ENCH.onHit;
   ENCH.onHit = function (f, en, em, ctx) { return WEAPON[en && en.effect] ? hit(f, en, em, ctx) : baseHit.apply(this, arguments); };
 

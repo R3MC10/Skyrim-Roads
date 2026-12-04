@@ -18,8 +18,8 @@ const CC = (() => {
   function element(x) {
     const sp = spellOf(x); if (!sp) return "";
     if (sp.element) return String(sp.element).toLowerCase();
-    if (/heal|restore|ward/.test(sp.kind || "") || /heal/i.test(sp.name || "")) return "heal";
-    if (/poison/i.test(sp.name || "")) return "poison";
+    if (/heal|restore|ward/.test(sp.kind || "") || /heal/i.test(sp.en0 || sp.name || "")) return "heal";
+    if (/poison/i.test(sp.en0 || sp.name || "")) return "poison";
     return "";
   }
   function skillCat(skill) {

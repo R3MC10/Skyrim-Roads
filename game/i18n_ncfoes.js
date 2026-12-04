@@ -41,7 +41,7 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     "Hushed: you can't cast spells, read scrolls or use staves for {0} more turns.": "Uciszony: przez jeszcze {0} tur(y) nie rzucisz czarów, nie przeczytasz zwoju ani nie użyjesz kostura.",
     "Erased: {0} is gone from your bar for {1} more turns.": "Wymazane: {0} znika z twojego paska na jeszcze {1} tur(y).",
     "Veiled: its next moves show as blank shapes for {0} more rounds.": "Zasłonięte: jego następne ruchy widać jako puste kształty przez jeszcze {0} rund(y).",
-    "erases {0}": "wymazuje {0}", "erases {0} from your bar for {1} turns": "wymazuje z twojego paska: {0}, na {1} tury",
+    "erases {0}": "wymazuje {0}", "erases {0} from your bar for {1} turns": "wymazuje z twojego paska {0} na {1} tury",   // [qa_top] no colon: the fight line splits at it
     "your ward": "twoją osłonę", "your weapon's glow": "blask twojej broni", "your cloak": "twój płaszcz", "your reflecting ward": "twoją odbijającą osłonę",
     "Power Attack": "Potężny atak", "Shield Bash": "Uderzenie tarczą", "Block": "Blok",
     // ---- boss phases (bossfight.js fmt templates)
@@ -116,7 +116,7 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     [/^(.+?) bites with frozen teeth: (.+) \(−(\d+) stamina\)$/, (m) => `${tr(m[1])} gryzie zamarzniętymi zębami: ${tr(m[2])} (−${m[3]} wytrzymałości)`],
     [/^(.+?) takes back the moment you hit it \(\+(\d+)\)$/, (m) => `${tr(m[1])} odbiera chwilę, w której go trafiłeś (+${m[2]})`],
     [/^(.+?) howls without a sound: (.+) \(you're Hushed: no spells for 2 turns\)$/, (m) => `${tr(m[1])} wyje bez dźwięku: ${tr(m[2])} (jesteś Uciszony: bez czarów przez 2 tury)`],
-    [/^(.+?) reaches into you and (.+?): (.+)$/, (m) => `${tr(m[1])} sięga w głąb ciebie i ${tr(m[2])}: ${tr(m[3])}`],
+    [/^(.+?) reaches into you and (.+): (.+)$/, (m) => `${tr(m[1])} sięga w głąb ciebie i ${tr(m[2])}: ${/^hits \d+$/.test(m[3]) ? "trafia za " + m[3].slice(5) : /^misses$/.test(m[3]) ? "pudłuje" : tr(m[3])}`],   // [qa_top] the blow comes without its subject ("hits 38")
     [/^(.+?) goes quiet\. You can't read its moves any more$/, (m) => `${tr(m[1])} cichnie. Nie widzisz już jego ruchów`],
     [/^Herald of (.+)$/, (m) => `Herold: ${tr(m[1])}`],
   ];

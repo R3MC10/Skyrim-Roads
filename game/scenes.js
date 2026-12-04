@@ -177,6 +177,57 @@ const SCENES = (() => {
   const panOf = (sh, i) => (typeof sh.pan === "object" && sh.pan ? sh.pan : PANS[sh.pan] || PANS[i % 2 ? "out" : "in"]);
   const panCSS = ([x, y, z]) => `translate(${((0.5 - x) * 100).toFixed(2)}%,${((0.5 - y) * 100).toFixed(2)}%) scale(${z})`;
 
+  /* ------------------------------------------------------------ cinematic subtitles [subs]
+     Remigiusz (3 Dec 2026, "make subtitles cinematic"): the captions are laid out whole from the start (no jumping
+     lines), each word fades and rises in at its reading-speed time (words() above), the lines hold, then dissolve before
+     the next shot. A soft dark band (not a box) sits under them in the lower third; speaker names in small caps above
+     spoken lines; act cards get a gold-ink title and a thin hand-drawn rule. Polish line breaks: a one-letter word
+     (w, z, i, a, o, u…) or a dash never ends a line, it stays glued to the next word. Reduce motion: the words are just
+     there; Battery saver: plain fades, no blur or glow. */
+  const GLUE = /^(?:[\p{L}]|[—–-])$/u;   // one-letter words and dashes stay with the word after them
+  /* text for cards and names: non-breaking space after one-letter words and dashes */
+  const nbsp = (t) => String(t ?? "").replace(/(?<=^|[\s„"“( ])([\p{L}—–]) +(?=\S)/gu, "$1 ");
+  const QUOTED = /^\s*[„"“«].*[”"»]\s*[.!?…]?\s*$/u;
+  /* who speaks a line: { who } on the line, sh.speaker for the shot's quoted lines, or the one named stranger in a
+     rig shot when the whole line is in quotes; "" for narration */
+  function whoOf(sh, li, text, lg) {
+    const l = (sh.lines || [])[li];
+    if (l && typeof l === "object" && l.who) return pick(l.who, lg);
+    if (!QUOTED.test(text)) return "";
+    if (sh.speaker) return pick(sh.speaker, lg);
+    if (sh.kind === "rig") { const n = (sh.actors || []).filter((a) => a.who === "npc" && a.name); if (n.length === 1) return pick(n[0].name, lg); }
+    return "";
+  }
+  /* the caption markup for a shot: lines of word spans, each with its own start time (--d) */
+  function capHTML(sh, tl, lg, o = {}) {
+    const L = [[]];
+    for (const w of tl.words) { if (w.w === "¶") L.push([]); else L[L.length - 1].push(w); }
+    let prevWho = "", first = -1;
+    const out = L.map((ws, li) => {
+      if (!ws.length) return "";
+      if (first < 0) first = ws[0].at;
+      const who = o.noWho ? "" : whoOf(sh, li, ws.map((w) => w.w).join(" "), lg);
+      const head = who && who !== prevWho ? `<span class="sc-who" data-d="${Math.max(0, ws[0].at - 250)}">${esc(who)}</span>` : "";
+      prevWho = who;
+      const parts = []; let glue = [];
+      for (const w of ws) {
+        const span = `<span class="sc-w" data-d="${w.at}">${esc(w.w)}</span>`;
+        if (GLUE.test(w.w)) { glue.push(span); continue; }
+        if (glue.length) { parts.push(`<span class="sc-nb">${glue.join(" ")} ${span}</span>`); glue = []; } else parts.push(span);
+      }
+      if (glue.length) parts.push(glue.join(" "));
+      return `${head}<span class="sc-ln${who ? " said" : ""}" data-d="${ws[0].at}">${parts.join(" ")}</span>`;
+    }).join("");
+    return { html: out, first: Math.max(0, first) };
+  }
+  /* act cards: "Act II: The Hungry Holds" / "Koniec aktu I: Popiół na wietrze" → a small gold eyebrow over the title */
+  const ACT = /^((?:end of )?act [ivx]+|(?:koniec )?akt(?:u)? [ivx]+)\s*[:—–-]\s*(.+)$/i;
+  const ORN = `<svg class="sc-orn" viewBox="0 0 360 20" aria-hidden="true"><path pathLength="1" d="M10 10.4 Q60 9.2 108 10 T162 9.6"/><path pathLength="1" d="M350 10.4 Q300 9.2 252 10 T198 9.6"/><path pathLength="1" class="f" d="M180 2.5 L184.2 10 L180 17.5 L175.8 10 Z"/><circle cx="168" cy="10" r="1.7"/><circle cx="192" cy="10" r="1.7"/><path pathLength="1" d="M10 10.4 q-5 -4.6 -8 -.6 q2.6 3.6 6 .4"/><path pathLength="1" d="M350 10.4 q5 -4.6 8 -.6 q-2.6 3.6 -6 .4"/></svg>`;
+  function cardHTML(sh, lg) {
+    const t = pick(sh.title, lg), m = ACT.exec(t), act = sh.act ? pick(sh.act, lg) : m ? m[1] : "", head = m && !sh.act ? m[2] : t;
+    return `<div class="sc-card">${act ? `<span class="sc-act">${esc(nbsp(act))}</span>` : ""}<h1>${esc(nbsp(head))}</h1>${ORN}${sh.text ? `<p>${esc(nbsp(pick(sh.text, lg)))}</p>` : ""}</div>`;
+  }
+
   /* ------------------------------------------------------------ hooks + mount */
   const hooks = { talk: null };   // dialogue2.js: SCENES.hooks.talk = (shot, ctx, done) => { open the close-up; call done() when the talk ends }
   /* the default close-up handoff: a talk shot with talk: "dialogueId" opens DIALOGUE2 over the scene; the scene goes on when it closes */
@@ -222,12 +273,13 @@ const SCENES = (() => {
     const lg = lang(), TL = timeline(def, lg), s = o.S || S0(), p = party();
     const watch = !!o.watch, lead = !watch && isLeader(s, p) && !!get(def.id);
     const el = document.createElement("div");
-    el.id = o.id || "scene"; el.className = "sc" + (reduce() ? " sc-still" : "");
+    el.id = o.id || "scene"; el.className = "sc sc-cine" + (reduce() ? " sc-still" : "") + (saver() ? " sc-lite" : "");
     el.setAttribute("role", "dialog"); el.setAttribute("aria-label", pick(def.title, lg) || T("Story. Tap to go on."));
     const me = cur = { def, TL, lg, el, i: -1, timers: [], raf: 0, over: false, onDone: o.onDone, lead, watch, hold: 0, waiting: false };
     if (def.mood) { try { me.mood0 = SOUND.curMood || null; SOUND.mood(def.mood); } catch { /* fine */ } }
-    el.addEventListener("pointerdown", (e) => { if (e.target.closest("[data-sc]")) return; me.hold = setTimeout(() => { me.hold = -1; finish(me, true); }, 600); });
-    el.addEventListener("pointerup", () => { if (me.hold > 0) clearTimeout(me.hold); });
+    el.addEventListener("pointerdown", (e) => { if (e.target.closest("[data-sc]")) return; me.downAt = e.timeStamp; me.hold = setTimeout(() => { me.hold = -1; finish(me, true); }, 600); });
+    /* [subs] a busy slow phone can run the 0.6 s timer after the finger is up: the press length decides, not the timer */
+    el.addEventListener("pointerup", (e) => { if (me.hold > 0) { clearTimeout(me.hold); if (me.downAt && e.timeStamp - me.downAt >= 600) { me.hold = -1; finish(me, true); } else me.hold = 0; } });
     el.addEventListener("click", (e) => {
       const b = e.target.closest("[data-sc]");
       if (b) { if (b.dataset.sc === "skip") finish(me, true); return; }
@@ -248,21 +300,24 @@ const SCENES = (() => {
     const sh = me.def.shots[i], tl = me.TL[i], kind = tl.kind, n = me.def.shots.length;
     if (me.lead) broadcast({ id: me.def.id, i });
     const s = S0(); if (me.def.resume && s && !me.watch) { s.scn = { id: me.def.id, i }; try { ctx && ctx.persist && ctx.persist(); } catch { /* fine */ } }
-    const bars = kind === "card" || kind === "talk" ? "" : `<div class="sc-bar t"></div><div class="sc-bar b"></div>`;
+    const lb = kind !== "card" && kind !== "talk", slide = lb && !me.bars ? " in" : "";   // letterbox bars slide in when a story moment starts
+    const bars = lb ? `<div class="sc-bar t${slide}"></div><div class="sc-bar b${slide}"></div>` : "";
+    me.bars = lb;
     let body = "";
     if (kind === "still") body = `<div class="sc-pic">${artHTML(sh, "sc-img")}</div>`;
     else if (kind === "rig") body = `<div class="sc-pic">${artHTML(sh, "sc-img")}</div><canvas class="sc-rig" aria-hidden="true"></canvas>`;
     else if (kind === "map") body = `<div class="sc-map"><div class="sc-world"><img class="sc-mapimg" src="${esc(mapURL())}" alt="" draggable="false"><canvas class="sc-fx" aria-hidden="true"></canvas></div><div class="sc-tint"></div></div>`;
-    else if (kind === "card") body = `<div class="sc-card"><h1>${esc(pick(sh.title, me.lg))}</h1>${sh.text ? `<p>${esc(pick(sh.text, me.lg))}</p>` : ""}</div>`;
-    else if (kind === "talk") { const w = sh.who || {}; body = `<div class="sc-talk"><canvas class="sc-face" width="320" height="320" aria-hidden="true"></canvas><div class="sc-say"><b>${esc(pick(w.name, me.lg))}</b><p class="sc-cap sc-sayline" aria-live="polite"></p></div></div>`; }
-    me.el.innerHTML = `${body}${bars}${kind === "talk" ? "" : `<p class="sc-cap" aria-live="polite"></p>`}
+    else if (kind === "card") body = cardHTML(sh, me.lg);
+    else if (kind === "talk") { const w = sh.who || {}; body = `<div class="sc-talk"><canvas class="sc-face" width="320" height="320" aria-hidden="true"></canvas><div class="sc-say"><b class="sc-who">${esc(pick(w.name, me.lg))}</b><p class="sc-cap sc-sayline" aria-live="polite"></p></div></div>`; }
+    const cp = kind === "talk" || kind === "card" ? null : capHTML(sh, tl, me.lg);
+    me.el.innerHTML = `${body}${bars}${kind === "talk" ? "" : `<p class="sc-cap"${cp ? ` style="--d0:${Math.max(0, cp.first - 200)}ms"` : ""} aria-live="polite">${cp ? cp.html : ""}</p>`}
       <button class="sc-skip" data-sc="skip">${esc(T(me.watch ? "Leave scene" : "Skip"))}</button><span class="sc-n">${i + 1}/${n}</span>${me.watch ? `<span class="sc-watch">${esc(T("Your party leader is watching this"))}</span>` : ""}`;
     me.el.dataset.kind = kind; me.el.dataset.shot = String(i);
     for (const cv of me.el.querySelectorAll("canvas[data-scart]")) paintBackdrop(cv, cv.dataset.scart, cv.dataset.scpaint);
     if (!paintBackdrop.hooked && typeof ASSETS !== "undefined" && ASSETS.on) { paintBackdrop.hooked = 1; ASSETS.on(() => { try { for (const cv of document.querySelectorAll("canvas[data-scart]:not([data-screal])")) if (realPic(cv.dataset.scart, cv.dataset.scpaint)) paintBackdrop(cv, cv.dataset.scart, cv.dataset.scpaint); } catch (e) { /* fine */ } }); }
     if (sh.sfx) me.timers.push(setTimeout(() => sfx(sh.sfx), sh.sfxAt || 200));
     const cap = kind === "talk" ? null : me.el.querySelector(".sc-cap");
-    if (cap) for (const w of tl.words) me.timers.push(setTimeout(() => { if (w.w === "¶") cap.insertAdjacentHTML("beforeend", "<br>"); else cap.insertAdjacentText("beforeend", (cap.textContent && !cap.innerHTML.endsWith("<br>") ? " " : "") + w.w); }, reduce() ? 0 : w.at));
+    if (cap && tl.words.length) { reveal(me, cap); dissolve(me, cap, tl); }
     const still = reduce();
     if (kind === "still" || kind === "rig") {
       const img = me.el.querySelector(".sc-img"), pn = panOf(sh, i);
@@ -275,6 +330,17 @@ const SCENES = (() => {
     if (kind === "rig" || kind === "map") loop(me, sh, tl);
     if (kind !== "talk") me.timers.push(setTimeout(() => { if (!me.watch) show(me, i + 1); }, tl.dur));
   }
+  /* each word (and name, and line for Battery saver) starts its short fade when its time comes: only a few
+     animations run at once (a page full of waiting CSS animations cost a slow phone style work every frame) */
+  function reveal(me, root) {
+    const now = reduce();
+    for (const e of root.querySelectorAll("[data-d]")) { const d = +e.dataset.d || 0; if (now || d <= 0) e.classList.add("on"); else me.timers.push(setTimeout(() => e.classList.add("on"), d)); }
+  }
+  /* the lines hold after the last word, then dissolve just before the next shot comes in */
+  function dissolve(me, cap, tl) {
+    const last = tl.words.length ? tl.words[tl.words.length - 1].at : 0, at = tl.dur - 700;
+    if (at > last + 900) me.timers.push(setTimeout(() => cap.classList.add("out"), at));
+  }
   function talk(me, sh, tl) {
     const face = me.el.querySelector(".sc-face");
     try { if (face && typeof FIGART !== "undefined") { const g = face.getContext("2d"); g.save(); g.translate(160, 0); g.scale(2.6, 2.6); FIGART.draw(g, sh.who && sh.who.look ? { look: sh.who.look } : S0() || {}, 0, 118, { h: 110, pose: "idle", t: 0 }); g.restore(); } } catch { /* a blank face is fine */ }
@@ -282,7 +348,8 @@ const SCENES = (() => {
     const h = hooks.talk || (sh.talk && typeof DIALOGUE2 !== "undefined" && DIALOGUE2.get(sh.talk) ? talkD2 : null);
     if (h && me.watch) { line.textContent = T("Your leader is talking"); return; }   // dialogue2.js shows the leader's lines read-only; the leader's next shot moves us on
     if (h) { me.waiting = true; try { h(sh, { S: S0(), lang: me.lg }, () => { me.waiting = false; show(me, me.i + 1); }); return; } catch (e) { console.warn("scenes talk", e); me.waiting = false; } }
-    for (const w of tl.words) me.timers.push(setTimeout(() => { if (w.w === "¶") line.insertAdjacentHTML("beforeend", "<br>"); else line.insertAdjacentText("beforeend", (line.textContent && !line.innerHTML.endsWith("<br>") ? " " : "") + w.w); }, reduce() ? 0 : w.at));
+    line.innerHTML = capHTML(sh, tl, me.lg, { noWho: true }).html;   // the name is already above the line
+    reveal(me, line);
     me.timers.push(setTimeout(() => { if (!me.watch) show(me, me.i + 1); }, tl.dur));
   }
   function mapURL() { let u = ""; try { u = typeof ASSETS !== "undefined" && ASSETS.url ? ASSETS.url("map-world") : ""; } catch { /* below */ } return u || "map-world.webp"; }
@@ -337,7 +404,12 @@ const SCENES = (() => {
         FIGART.draw(g, a.src, 0, 0, { h: 64, pose: st.pose, t: t / 1000, flip: st.flip, steps: 24 });
         g.restore();
       } catch (e) { g.restore(); }
-      if (a.name && st.pose !== "walk") { g.font = `${Math.round(h * 0.03)}px Georgia`; g.fillStyle = "rgba(239,227,195,.85)"; g.textAlign = "center"; g.fillText(pick(a.name, lang()), st.x * w, gy - hh - h * 0.02); }
+      if (a.name && st.pose !== "walk") {   // [subs] the speaker style: small gold capitals, a soft shadow
+        const fs = Math.max(12 * (devicePixelRatio || 1), Math.round(h * 0.022));
+        g.save(); g.font = `600 ${fs}px Cinzel, Georgia, serif`; try { g.letterSpacing = Math.round(fs * 0.2) + "px"; } catch (e) { /* older browsers */ }
+        g.textAlign = "center"; g.shadowColor = "rgba(0,0,0,.85)"; g.shadowBlur = fs * 0.5; g.fillStyle = "#e2c07a";
+        g.fillText(String(pick(a.name, lang())).toUpperCase(), st.x * w, gy - hh - h * 0.02); g.restore();
+      }
     }
   }
   function drawMap(world, fxc, tint, sh, t, dur) {
@@ -408,6 +480,6 @@ const SCENES = (() => {
 
   /* ui.js mounts it with the page's S, party, others, Store, persist and the live map's setView (scenes.js loads before them) */
 
-  return { define, get, play, stop, demo, resume, mount, hooks, timeline, words, camAt, fxAt, actorAt, follow, PANS, _send: (o) => broadcast(o), _leaderScn: (s, p) => leaderScn(s, p), get playing() { return cur ? { id: cur.def.id, i: cur.i, watch: cur.watch } : null; } };
+  return { define, get, play, stop, demo, resume, mount, hooks, timeline, words, capHTML, nbsp, camAt, fxAt, actorAt, follow, PANS, _send: (o) => broadcast(o), _leaderScn: (s, p) => leaderScn(s, p), get playing() { return cur ? { id: cur.def.id, i: cur.i, watch: cur.watch } : null; } };
 })();
 if (typeof module !== "undefined") module.exports = SCENES;

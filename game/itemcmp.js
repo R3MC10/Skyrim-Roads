@@ -74,7 +74,9 @@ const ITEMCMP = (() => {
   /* { wearing, names, rows: [[label, now, with, higherIsBetter]], notes: [line] } or null */
   function data(s, row) {
     const D_ = mod("D"); const w = worn(s, row); if (!w) return null;
-    if (w.some((x) => x.id === row.id)) return { wearing: true, names: [], rows: [], notes: [] };
+    /* [qa_top] a worn ring/trinket with the other finger free: worn() gives [] (nothing to give up), but it IS worn */
+    const on = (() => { try { return Object.values(mod("G").equipment(s)).some((x) => x && x.id === row.id); } catch { return false; } })();
+    if (on || w.some((x) => x.id === row.id)) return { wearing: true, names: [], rows: [], notes: [] };
     const it = D_.ITEMS[row.item], items = w.map((x) => [x, D_.ITEMS[x.item]]).filter(([, x]) => x);
     const rows = [];
     if (it.slot === "weapon") {

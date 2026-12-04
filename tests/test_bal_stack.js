@@ -145,8 +145,15 @@ for (const row of table) {
     // round) and with a mage's dual casts, so level-20 mages no longer end a master in ~4 rounds and level-30 archers
     // beat masters most of the time. A mage's master fight lasts 6+ rounds.
     if (foe === "master" && row.L >= 10) ok(x.rounds >= (row.kit === "mage" ? 6 : 5), tag + ": a dungeon master lasts (" + x.rounds.toFixed(1) + " rounds)");
-    // archers are glass cannons (aim ~65-75%; 24 fights still swing ±10%), so their floor is 50%; everyone else 60%
-    if (foe === "master" && row.L >= 10) ok(x.win >= (row.kit === "archer" ? 0.5 : 0.6), tag + ": a geared hero beats the master most of the time (" + Math.round(x.win * 100) + "%)");
+    // [bal3] archers aim at 65-75% too now that their foes are sized for what a bow really looses (24 fights swing
+    // ±10-15%, so the floor is 55%; it was 50%); everyone else 60%
+    if (foe === "master" && row.L >= 10) ok(x.win >= (row.kit === "archer" ? 0.55 : 0.6), tag + ": a geared hero beats the master most of the time (" + Math.round(x.win * 100) + "%)");
+    // [bal3] low-level rogues (aim 65-75%; were ~50%: runes like Rending counted as flat damage sized their elites for
+    // ~1.6x what they deal) and everyone from level 10 win elites more often than not
+    if (foe === "elite" && row.L >= 10 && row.kit !== "party") ok(x.win >= (row.kit === "rogue" ? 0.6 : 0.55), tag + ": a geared hero wins most elite fights (" + Math.round(x.win * 100) + "%)");
+    // [bal3] foe health is sized for what the hero really deals: e (sized for / dealt) stays near 1 for blades and bows
+    // from level 20 (was 1.6-2.0 for level 30-40 warriors vs masters: 12-15 rounds)
+    if ((foe === "master" || foe === "elite") && row.L >= 20 && /^(warrior|rogue|archer)$/.test(row.kit)) ok(x.est <= 1.5, tag + ": foe health sized near what the hero deals (e " + x.est.toFixed(2) + ")");
     if (foe === "elite" && row.L >= 10) ok(x.rounds >= 3, tag + ": an elite is not over in a blink (" + x.rounds.toFixed(1) + " rounds)");
     if (foe === "regular" && row.L >= 10) ok(x.win >= 0.85, tag + ": regular foes are beaten (" + Math.round(x.win * 100) + "%)");
   }

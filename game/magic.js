@@ -268,7 +268,7 @@ const MAGIC = (() => {
       text = "Detect Life: you sense everything that breathes around you. +15% to stay hidden for 3 in-game hours.";
     } else if (sp.use === "muffle") {
       s.fx = [...(s.fx || []).filter((x) => x.name !== "Muffle"), { key: "hide", mag: 10, until: t + 6 * hour, name: "Muffle" }];
-      text = "Muffle: your steps go quiet. +10% to stay hidden for 6 in-game hours.";
+      text = "Soft Step: your steps go quiet. +10% to stay hidden for 6 in-game hours.";
     } else if (sp.use === "transmute") {
       const from = s.inv.find((r) => r.item === "ore_silver") ? "ore_silver" : s.inv.find((r) => r.item === "ore_iron") ? "ore_iron" : null;
       if (!from) return "Transmute needs iron or silver ore in your pack.";
@@ -280,20 +280,20 @@ const MAGIC = (() => {
     } else if (sp.use === "dispel") {
       const cured = typeof CURSE !== "undefined" ? CURSE.cureDisease(s) : null;
       const bad = (s.fx || []).filter((x) => x.mag < 0); s.fx = (s.fx || []).filter((x) => !(x.mag < 0));
-      if (!cured && !bad.length) return "Dispel: there's nothing on you to dispel.";
-      text = `Dispel: the magic unravels.${cured ? " " + cured : ""}${bad.length ? ` Gone: ${bad.map((x) => x.name).join(", ")}.` : ""}`;
+      if (!cured && !bad.length) return "Unweave: there's nothing on you to unweave.";
+      text = `Unweave: the magic unravels.${cured ? " " + cured : ""}${bad.length ? ` Gone: ${bad.map((x) => x.name).join(", ")}.` : ""}`;
     } else if (sp.use === "mark") {
-      if (s.dungeon) return "Mark needs open sky. Step outside first.";
-      if (s.trip?.status === "travel") return "Stand still to set a Mark.";
+      if (s.dungeon) return "Waystone needs open sky. Step outside first.";
+      if (s.trip?.status === "travel") return "Stand still to set a Waystone.";
       s.mark = { x: s.x, y: s.y, place: s.location || null, label: s.location || (typeof ROAM !== "undefined" ? ROAM.nameFor(s, [s.x, s.y]) : "this spot") };
-      text = `Mark: you fix ${s.mark.label} in your mind. Cast Recall to return here from anywhere.`;
+      text = `Waystone: you fix ${s.mark.label} in your mind. Cast Waystone Return to come back here from anywhere.`;
     } else if (sp.use === "recall") {
-      if (!s.mark) return "Recall needs a Mark. Cast Mark somewhere first.";
+      if (!s.mark) return "Waystone Return needs a Waystone. Cast Waystone somewhere first.";
       if (s.dungeon) return "Leave the dungeon first.";
       if (s.trip?.status === "encounter") return "Not now: you're in a fight.";
       s.trip = null; s.x = s.mark.x; s.y = s.mark.y; s.location = s.mark.place;
       if (s.mark.place && !s.discovered.includes(s.mark.place)) s.discovered.push(s.mark.place);
-      text = `Recall: the world folds, and you stand in ${s.mark.label} again.`;
+      text = `Waystone Return: the world folds, and you stand in ${s.mark.label} again.`;
     } else if (sp.use === "clairvoyance") {
       const q = typeof QUESTS !== "undefined" ? QUESTS.tracked(s) : null, n = q && QUESTS.target(q.st), p = n && WORLD.places[n];
       if (!p) text = "Clairvoyance: a faint trail flickers and fades. You have no quest target right now.";
@@ -330,7 +330,7 @@ const MAGIC = (() => {
       bound: () => `A ${sp.wt === "bow" ? "bow (no arrows needed)" : sp.wt} of light: ${sp.amount} base damage, using ${sp.skill}`,
       soultrap: () => "If the foe dies, its soul fills an empty soul gem",
       reanimate: () => `A slain foe up to level ${sp.amount} rises to fight beside you for ${sp.fights} fights`,
-      utility: () => ({ candlelight: "Out of fights: better odds against dungeon traps for 6 in-game hours", detect_life: "Out of fights: +15% to stay hidden for 3 in-game hours", muffle: "Out of fights: +10% to stay hidden for 6 in-game hours", transmute: "Out of fights: up to 3 iron ore → silver, or silver ore → gold", clairvoyance: "Out of fights: shows the way to your quest", dispel: "Out of fights: cures diseases and removes harmful effects", mark: "Out of fights: remember this spot", recall: "Out of fights: return to your Mark from anywhere (every 6 in-game hours)" }[sp.use]),
+      utility: () => ({ candlelight: "Out of fights: better odds against dungeon traps for 6 in-game hours", detect_life: "Out of fights: +15% to stay hidden for 3 in-game hours", muffle: "Out of fights: +10% to stay hidden for 6 in-game hours", transmute: "Out of fights: up to 3 iron ore → silver, or silver ore → gold", clairvoyance: "Out of fights: shows the way to your quest", dispel: "Out of fights: cures diseases and removes harmful effects", mark: "Out of fights: remember this spot", recall: "Out of fights: return to your Waystone from anywhere (every 6 in-game hours)" }[sp.use]),
     }[sp.kind] || (() => ""))();
   }
 
