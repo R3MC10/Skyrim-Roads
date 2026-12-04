@@ -32,7 +32,7 @@ async def main():
         errs = []
         pg = await ctx.new_page(); pg.on("pageerror", lambda e: errs.append(str(e)))
         for attempt in range(5):   # a busy local server sometimes drops a script; load again
-            await pg.goto(f"http://127.0.0.1:{PORT}/index.html?net=bc&notut&assets&p=cvr")
+            await pg.goto(f"http://127.0.0.1:{PORT}/index.html?net=bc&notut&classicmap&assets&p=cvr")
             try: await pg.wait_for_selector(".press", timeout=20000); break
             except Exception: print("reloading, load errors:", errs[:3]); errs.clear()
         errs.clear()

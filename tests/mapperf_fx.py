@@ -7,7 +7,7 @@ async def main():
         ctx = await b.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2)
         errs = []
         pg = await ctx.new_page(); pg.on("pageerror", lambda e: errs.append(str(e)))
-        await pg.goto(f"http://localhost:{PORT}/index.html?net=bc&notut&p=perf"+ (("&off="+sys.argv[2]) if len(sys.argv)>2 else "")); await pg.wait_for_timeout(1500)
+        await pg.goto(f"http://localhost:{PORT}/index.html?net=bc&notut&classicmap&p=perf"+ (("&off="+sys.argv[2]) if len(sys.argv)>2 else "")); await pg.wait_for_timeout(1500)
         await pg.click(".press"); await pg.click(".mi[data-t=new]"); await pg.fill("#nm", "Perf"); await pg.click("#begin"); await pg.wait_for_timeout(1200)
         await pg.evaluate("document.querySelectorAll('#modal').forEach(m=>m.remove())")
         await pg.evaluate("""()=>{ const S=window.__dbg.save(); for(const n of Object.keys(WORLD.places)) if(!S.discovered.includes(n)) S.discovered.push(n);

@@ -6,7 +6,7 @@ async def main():
         ctx = await b.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2)
         errs = []
         pg = await ctx.new_page(); pg.on("pageerror", lambda e: errs.append(str(e)))
-        await pg.goto("http://localhost:8765/index.html?net=bc&notut&p=lc"); await pg.wait_for_timeout(1800)
+        await pg.goto("http://localhost:8765/index.html?net=bc&notut&classicmap&p=lc"); await pg.wait_for_timeout(1800)
         await pg.click(".press"); await pg.click(".mi[data-t=new]"); await pg.fill("#nm", "Scout"); await pg.click("#begin"); await pg.wait_for_timeout(1200)
         await pg.evaluate("document.querySelectorAll('#modal').forEach(m=>m.remove())")
         await pg.click("[data-tab=world]"); await pg.wait_for_timeout(300)

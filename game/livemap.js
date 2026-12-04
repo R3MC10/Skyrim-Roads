@@ -13,7 +13,7 @@
    moves (party banners still stand, redrawn twice a second).
      LIVEMAP.mount(ctx)   ctx: { view(), S(), on() -> map on screen?, reduce() }
      LIVEMAP.stats()      what the last picture drew (tests)
-     LIVEMAP.frame(t)     draw one picture now (tests) */
+     LIVEMAP.frame(t, view?) draw one picture now (tests; a made-up view: a party on the map) */
 const LIVEMAP = (() => {
   const live = typeof document !== "undefined" && typeof document.createElement === "function";
   const W = 1000, H = 700, TAU = Math.PI * 2;
@@ -89,10 +89,10 @@ const LIVEMAP = (() => {
     return cv;
   }
   let lastSig = "", wxCache = { t: 0, key: "", cells: [] }, birdCache = { key: "", spots: [] }, visCache = { t: 0, key: "", set: null };
-  function frame(tms) {
+  function frame(tms, vo) {
     if (!live || !ctx) return false;
     const t0 = performance.now();
-    const v = ctx.view && ctx.view(), T = v && v.transform, c = canvas();
+    const v = vo || (ctx.view && ctx.view()), T = v && v.transform, c = canvas();
     if (!c || !T) return false;
     const map = document.getElementById("map"), cw = map.clientWidth, ch = map.clientHeight;
     if (!cw || !ch) return false;

@@ -86,7 +86,7 @@ const WTAB = (() => {
     const fb = $("#fpt [data-act=fpttoggle]"); if (fb) out.push({ id: "road", icon: "road", label: L("Road view", "Widok drogi"), btn: "#fpt [data-act=fpttoggle]", on: !$("#fpt.shut") });
     out.push({ id: "places", icon: "places", label: L("Places", "Miejsca"), act: "places" });
     const diaryOpen = typeof MENUS === "undefined" || !MENUS.opened || safe(() => MENUS.opened(S, "diary"), true);
-    if (diaryOpen) out.push({ id: "diary", icon: "diary", label: L("Diary", "Dziennik"), act: "diary" });
+    if (diaryOpen) out.push({ id: "diary", icon: "diary", label: L("Diary", "Pamiętnik"), act: "diary" });
     return out;
   }
   function run(it) {
@@ -175,7 +175,7 @@ const WTAB = (() => {
     let ring = $("#wtRing");
     if (!dial) { ring?.remove(); $("#wtDial")?.setAttribute("aria-expanded", "false"); return; }
     const wrap = $("#mapwrap"); if (!wrap) { dial = false; return; }
-    const list = items(), n = list.length, R = Math.min(122, Math.max(96, n * 12));
+    const list = items(), n = list.length, R = n <= 6 ? 100 : n <= 8 ? 112 : 130;
     ring?.remove(); ring = document.createElement("div"); ring.id = "wtRing"; ring.className = "wt-ring"; ring.setAttribute("role", "menu");
     ring.innerHTML = `<div class="wtr-disc" style="--r:${R}px">${list.map((it, i) => {
       const a = -Math.PI / 2 + (i / n) * Math.PI * 2, x = Math.cos(a) * R, y = Math.sin(a) * R;

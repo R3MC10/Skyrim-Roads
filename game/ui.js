@@ -697,9 +697,9 @@
       if ($("#sky") && !$("#modal") && escKey && sky.page === "items" && sky.sel != null && typeof ITEMCMP !== "undefined" && ITEMCMP.side($("#sky"))) { sky.sel = null; renderMenu(); return true; }   // [itemdetail] Esc lets go of the pinned item first
       if ($("#sky") && !$("#modal")) { closeMenu(); if (typeof TABMENU !== "undefined") TABMENU.menuClosed(); return true; }
       if ($("#modal")) { if (!$("#modal [data-act=enc], #modal [data-act=ev], #modal [data-act=guard]")) closeModal(); return true; }
+      if (typeof WTAB !== "undefined" && WTAB.back()) return true;   // [worldtab] the map actions dial, then the World sheet
       if (typeof MAPQOL !== "undefined" && MAPQOL.closeKey()) return true;   // [qolmod] the map key card
       if (typeof MAPSHEET !== "undefined" && MAPSHEET.isOpen()) { MAPSHEET.close(); selected = null; return true; }   // [map-panels] a caravan's, place's or hero's panel: back closes it
-      if (typeof WTAB !== "undefined" && WTAB.back()) return true;   // [worldtab] the map actions dial, then the World sheet
       if (typeof LOCSCREEN !== "undefined" && LOCSCREEN.closeSheet()) return true;   // a card open on the place's scene
       if (typeof DWEMER !== "undefined" && DWEMER.closeOv()) return true;   // a lexicon / valve puzzle (dwemer.js)
       if (typeof BLACKREACH !== "undefined" && BLACKREACH.close()) return true;   // the Blackreach map (blackreach.js)
@@ -3499,6 +3499,7 @@
     if (typeof TABMENU !== "undefined") TABMENU.afterPanel(tab);
     if (typeof MENUS !== "undefined") MENUS.afterPanel(tab);
     if (typeof MENUHINTS !== "undefined") MENUHINTS.screen(tab);
+    if (typeof WTAB !== "undefined") { try { WTAB.update(); } catch (e) { /* the World tab layout catches up on its own */ } }   // [worldtab] full-screen map on/off at once
     if (tab === "settings" && typeof MENUHUB !== "undefined") MENUHUB.foldSettings(side.querySelector(".mn-set"));   // [menus] a pointer the first time you open a screen
     if (typeof MENUS2 !== "undefined") MENUS2.afterPanel(tab, side);   // menus2.js: Find a quest
     if (tab === "town" && typeof AREAUI !== "undefined") AREAUI.fitSoon(side);   // areaui.js: one or two columns of places

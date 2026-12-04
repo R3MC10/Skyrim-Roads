@@ -10,7 +10,7 @@ async def main():
         ctx = await b.new_context(viewport={"width": 412, "height": 915}, device_scale_factor=2)
         errs = []
         pg = await ctx.new_page(); pg.on("pageerror", lambda e: errs.append(str(e)))
-        await pg.goto(f"http://localhost:{PORT}/index.html?net=bc&notut&p=m11"); await pg.wait_for_timeout(2000)
+        await pg.goto(f"http://localhost:{PORT}/index.html?net=bc&notut&classicmap&p=m11"); await pg.wait_for_timeout(2000)
         await pg.click(".press"); await pg.click(".mi[data-t=new]"); await pg.fill("#nm", "Cartographer"); await pg.click("#begin"); await pg.wait_for_timeout(1500)
         # the whole painted map, full size
         data = await pg.evaluate("()=>WorldMap.base().toDataURL('image/png')")
