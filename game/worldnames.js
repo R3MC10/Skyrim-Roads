@@ -157,7 +157,8 @@ const WORLDNAMES = (() => {
          when the row only gave English ones: otherwise a translated Skyrim name slips past (not for "cs" rows: common words) */
       if (!e.flags.includes("cs") && !oldEn.startsWith("#")) {
         const tp = trPl(oldEn.split("/")[0]);
-        if (tp && /^\p{Lu}/u.test(tp) && !op.some((x) => x.split(",").map((y) => y.trim()).includes(tp))) op[0] = op[0] ? op[0] + "," + tp : tp;
+        const lc = (x) => x.toLocaleLowerCase("pl");   // [plitems] "Krasnoludzkie" is already there as the plural form "krasnoludzkie": not a new nominative
+        if (tp && /^\p{Lu}/u.test(tp) && !op.some((x) => x.split(",").map((y) => lc(y.trim())).includes(lc(tp)))) op[0] = op[0] ? op[0] + "," + tp : tp;
       }
       const npNom = np[0] || ne[0], npPlNom = np[6] || np[0] || ne[1] || ne[0];
       const nf = []; for (let i = 0; i < Math.max(SLOTS, op.length); i++) nf[i] = np[i] || (i < 6 || i >= SLOTS ? npNom : npPlNom);
@@ -334,6 +335,34 @@ const WORLDNAMES = (() => {
     if (!keep.length) return fn(text);
     return fn(t).replace(/\u0002(\d+)\u0003/g, (m, i) => keep[+i]);
   }
+  /* [renamefix] lines that COMPARE the game to the real one ("like in Skyrim", "jak w Skyrim", "SkyUI-style", "with Skyrim's
+     own rates"): with our own names they would read "like in Skarnvald", so they are reworded without the comparison
+     (Remigiusz, 3 Dec 2026: nothing from Skyrim on screen). Runs before the name swap; EN and PL rules both, specific first. */
+  const META = [
+    // English
+    [/The world map was re-measured from Skyrim itself: (.*?) exactly where it is in the game\./g, "The world map was re-measured: $1 exactly where it belongs."],
+    [/redrawn to match Skyrim's real layout/g, "redrawn to its true layout"], [/follows Skyrim's real layout/g, "follows the land's true layout"],
+    [/The real Skyrim map/g, "The true map"], [/Polish: real Skyrim names/g, "Polish: proper place names"],
+    [/Looks and feels like Skyrim with SkyUI/g, "A new look for every menu"], [/Levelling up feels like Skyrim/g, "Levelling up, done properly"],
+    [/Skill-ups like in Skyrim/g, "Skills grow as you use them"], [/,? with Skyrim's own rates/g, ""],
+    [/works like Skyrim's race menu/g, "works like a proper race menu"], [/works like Skyrim's:/g, "works like this:"],
+    [/, like in Skyrim's inventory,/g, ""], [/like a Skyrim chest/g, "like a proper chest"], [/Skyrim's own like/g, "Classics like"],
+    [/SkyUI item lists/g, "neat item lists"], [/town options as Skyrim dialogue/g, "town options as conversations"], [/Skyrim sounds/g, "Northern sounds"],
+    [/work like SkyUI:/g, "work like this:"], [/Hand-drawn SkyUI-style/g, "Hand-drawn"],
+    [/(^|[.!?]\s+)(?:Skyrim|SkyUI)[- ]style (\p{L})/gu, (m, a, c) => a + c.toUpperCase()], [/\b(?:Skyrim|SkyUI)[- ]style /g, ""],
+    [/,? (?:just |much )?like (?:in )?(?:Skyrim|SkyUI)(?=\s*[.,:;)!?]|$)/g, ""],
+    // Polish
+    [/jak menu ras w Skyrim/g, "jak porządne menu ras"], [/, jak w ekwipunku Skyrima,/g, ""], [/zgodnie z prawdziwym Skyrim/g, "zgodnie z prawdziwym układem krainy"],
+    [/, w tempie jak w Skyrim/g, ""], [/Awans jak w Skyrim/g, "Awans po nowemu"], [/Wzrost umiejętności jak w Skyrim/g, "Umiejętności rosną w trakcie gry"],
+    [/Polski: prawdziwe nazwy ze Skyrim/g, "Polski: porządne nazwy miejsc"], [/oficjalne polskie nazwy ze Skyrim:/g, "polskie nazwy:"],
+    [/, oficjalne tam, gdzie Skyrim je ma/g, ""], [/jak skrzynia w Skyrim/g, "jak porządna skrzynia"], [/działają jak (?:w )?SkyUI:/g, "działają tak:"],
+    [/te ze Skyrim, jak/g, "klasyczne, jak"], [/Prawdziwa mapa Skyrim/g, "Prawdziwa mapa"], [/prawdziwego układu Skyrim/g, "prawdziwego układu krainy"],
+    [/kompas ze Skyrim/g, "nowy kompas"], [/Menu kompasu ze Skyrim/g, "Menu kompasu"], [/Kompas ze Skyrim/g, "Kompas"],
+    [/Wygląda i działa jak Skyrim ze SkyUI/g, "Nowy wygląd wszystkich menu"], [/jako dialogi ze Skyrim/g, "jako rozmowy"], [/dźwięki Skyrim/g, "dźwięki północy"],
+    [/Ceny jak w Skyrim:/g, "Stałe ceny:"], [/ w stylu (?:SkyUI|Skyrim[a]?)(?![\p{L}])/gu, ""],
+    [/,? (?:tak )?jak (?:w )?(?:Skyrim(?:ie)?|SkyUI)(?=\s*[.,:;)!?]|$)/g, ""],
+  ];
+  function meta(t) { if (t.indexOf("Sky") < 0) return t; for (const [r, v] of META) t = t.replace(r, v); return t; }
   const cache = new Map();
   function rn(text, lang) {
     if (typeof text !== "string" || text.length < 2) return text;
@@ -347,7 +376,7 @@ const WORLDNAMES = (() => {
     if (!ready) { if (L === "pl") init(); else initEn(); }
     const key = L + "\u0001" + text;
     const hit = cache.get(key); if (hit !== undefined) return hit;
-    let out = text;
+    let out = meta(text);
     const META = [];
     /* every new Polish name is wrapped in markers while renaming, so the words around it can be fixed afterwards */
     const mark = (v, meta) => { if (L !== "pl" || !v || v === "") return v; META.push(meta || {}); return "\u0004" + (META.length - 1) + "\u0006" + v + "\u0005"; };
@@ -461,7 +490,7 @@ const WORLDNAMES = (() => {
 
   // ---------------------------------------------------------------- the page: DOM text + canvas
   const SKIP = "script,style,textarea,input,[data-norename],[contenteditable=true]";
-  const ATTRS = ["placeholder", "aria-label", "title"];
+  const ATTRS = ["placeholder", "aria-label", "title", "alt"];   // alt: read aloud by screen readers, shown when a picture fails
   const done = new WeakMap();
   function textNode(n) {
     const v = n.nodeValue; if (!v || v.length < 2 || done.get(n) === v) return;
@@ -524,7 +553,7 @@ const WORLDNAMES = (() => {
   start();
   const list = () => { init(); return ENTRIES.slice(); };
   const maps = () => { init(); return { EN, PL, PLEN, RX_EN, RX_PL }; };
-  return { rn, on, list, maps, init, PLF, protect, autoCases, genderOf, _lang: (l) => { LANG = l; cache.clear(); } };
+  return { rn, on, list, maps, init, PLF, protect, autoCases, genderOf, meta, _lang: (l) => { LANG = l; cache.clear(); } };
 })();
 if (typeof globalThis !== "undefined") globalThis.WORLDNAMES = WORLDNAMES;
 if (typeof module !== "undefined") module.exports = WORLDNAMES;

@@ -156,7 +156,7 @@ const LONGHOUSE = (() => {
     if (ents.length <= KEEP) return d;
     const tx = { ...d.tx };
     for (const [id, e] of ents) {
-      if (e.k === "build" || e.k === "trophy" || e.k === "sum" || !(t - (e.t || 0) > OLD)) continue;
+      if (e.k === "build" || e.k === "trophy" || e.k === "sum" || e.k === "sin" || e.k === "sout" || e.k === "raid" || !(t - (e.t || 0) > OLD)) continue;   // [coop2] the vault (hallplus.js) and raids keep their own lines
       const wk = `wk-${Math.floor((e.t || 0) / (7 * DAY))}`, w = tx[wk] ? { ...tx[wk], m: { ...(tx[wk].m || {}) } } : { k: "sum", t: Math.floor((e.t || 0) / (7 * DAY)) * 7 * DAY, g: 0, m: {} };
       w.g = (w.g || 0) + (e.g || 0);
       if (e.r) w.r = (w.r || 0) + e.r;   // renown (expeditions, commissions) still counts toward the company level (commissions.js)
@@ -410,6 +410,7 @@ const LONGHOUSE = (() => {
     if (e.k === "role") return e.role === "out" ? T("{who} sent {whom} away", { who, whom: esc(e.whom) }) : T("{who} made {whom} {role}", { who, whom: esc(e.whom), role: T(ROLE[e.role] || e.role).toLowerCase() });
     if (e.k === "exp" && typeof EXPEDITION !== "undefined") return EXPEDITION.logLine(e);   // expedition.js
     if ((e.k === "cmd" || e.k === "cmc") && typeof COMMISSIONS !== "undefined") return COMMISSIONS.logLine(e);   // commissions.js
+    if (typeof HALLPLUS !== "undefined" && HALLPLUS.logLine) { const l = HALLPLUS.logLine(e, who); if (l) return l; }   // [coop2] the vault, raids (hallplus.js)
     if (e.k === "sum") return T("Older gold and materials, added up ({n} gold)", { n: e.g || 0 });
     return "";
   }
@@ -482,14 +483,14 @@ const LONGHOUSE = (() => {
     if (pl >= 3) g += `<path d="M846 186v-34l28 9-28 9" fill="#8e2a22" stroke="#d6b25e" stroke-width="1.5"/>`;
     return `<div class="lng-view"><img src="${u}" alt="${T("Your longhouse")}" loading="lazy"><svg viewBox="0 0 1024 576" preserveAspectRatio="xMidYMid slice">
       <defs><radialGradient id="lngW"><stop offset="0" stop-color="#ffcf7a" stop-opacity=".95"/><stop offset="1" stop-color="#ff9a3c" stop-opacity="0"/></radialGradient>
-      <radialGradient id="lngF"><stop offset="0" stop-color="#ffb04a" stop-opacity="1"/><stop offset=".6" stop-color="#ff6a1f" stop-opacity=".35"/><stop offset="1" stop-color="#ff5a10" stop-opacity="0"/></radialGradient></defs>${lay.h}${g}${ROOM_IDS.map((r) => { const [bx, by, bw, bh] = GROW[r]; return `<rect class="lng-tap" data-lng="room" data-id="${r}" x="${bx}" y="${by}" width="${bw}" height="${bh}"><title>${T(ROOMS[r].name)}</title></rect>`; }).join("")}</svg>
+      <radialGradient id="lngF"><stop offset="0" stop-color="#ffb04a" stop-opacity="1"/><stop offset=".6" stop-color="#ff6a1f" stop-opacity=".35"/><stop offset="1" stop-color="#ff5a10" stop-opacity="0"/></radialGradient></defs>${lay.h}${g}${ROOM_IDS.filter((r) => GROW[r]).map((r) => { const [bx, by, bw, bh] = GROW[r]; return `<rect class="lng-tap" data-lng="room" data-id="${r}" x="${bx}" y="${by}" width="${bw}" height="${bh}"><title>${T(ROOMS[r].name)}</title></rect>`; }).join("")}</svg>
       <p class="lng-vcap">${T("Every room you build shows on the hall. Tap one to find it.")}</p></div>`;
   }
   /* [stations] strip = the growing-hall painting shows below, so the banner is just a name strip (no second longhouse picture) */
   function banner(d, x, strip = false) {
     return `<div class="lng-banner${strip ? " lng-strip" : ""}">${strip ? "" : bannerImg()}<div class="lng-bt"><div class="lng-name">${esc(d.name)}</div>
       <div class="lng-sub">${T("Longhouse in {place}", { place: esc(d.site || "?") })} · ${T("{n} of {m} players", { n: x.n, m: MAXM })}</div>
-      <div class="lng-purse"> ${x.gold} ${T("gold in the treasury")}</div></div></div>`;
+      <div class="lng-purse"> ${x.gold} ${T("gold in the treasury")}</div>${typeof HALLPLUS !== "undefined" ? HALLPLUS.bannerLine(d, x) : ""}</div></div>`;
   }
   function roomsHTML(S, d, x) {
     return `${hallView(x, d.id)}<div class="lng-rooms">${ROOM_IDS.map((r) => {
@@ -576,9 +577,10 @@ const LONGHOUSE = (() => {
     const x = derive(d);
     /* [smallpolish] four main tabs on one row; Plan, Trophies and Log sit in a small "More" row under them (like Social) */
     const tabs = [["rooms", T("Rooms")], ...(expOk ? [["exp", T("Expeditions")]] : []), ...(typeof COMMISSIONS !== "undefined" ? [["cms", T("Commissions")]] : []), ["gold", T("Treasury")], ["members", T("Members")]];
-    const more = [["plan", T("Plan")], ["trophy", T("Trophies")], ["log", T("Log")]];
+    const more = [["plan", T("Plan")], ["trophy", T("Trophies")], ...(typeof HALLPLUS !== "undefined" ? HALLPLUS.tabs(S, d) : []), ["log", T("Log")]];   // [coop2] Hall, Vault (hallplus.js)
     const tbtn = ([k, l]) => `<button class="${tab === k ? "on" : ""}" data-lng="tab" data-id="${k}" aria-pressed="${tab === k}">${l}</button>`;
-    const body = tab === "exp" && expOk ? EXPEDITION.panelHTML(S, d) : tab === "cms" && typeof COMMISSIONS !== "undefined" ? COMMISSIONS.panelHTML(S, d) : tab === "plan" ? planHTML(S, d, x) : tab === "trophy" ? trophyHTML(S, x) : tab === "gold" ? treasuryHTML(S, d, x) : tab === "members" ? membersHTML(S, d) : tab === "log" ? logHTML(x) : roomsHTML(S, d, x);
+    const hp = typeof HALLPLUS !== "undefined" ? HALLPLUS.body(tab, S, d, x) : null;
+    const body = hp != null ? hp : tab === "exp" && expOk ? EXPEDITION.panelHTML(S, d) : tab === "cms" && typeof COMMISSIONS !== "undefined" ? COMMISSIONS.panelHTML(S, d) : tab === "plan" ? planHTML(S, d, x) : tab === "trophy" ? trophyHTML(S, x) : tab === "gold" ? treasuryHTML(S, d, x) : tab === "members" ? membersHTML(S, d) : tab === "log" ? logHTML(x) : roomsHTML(S, d, x);
     return wrap(`${banner(d, x, body.includes('class="lng-view"'))}${off}
       <div class="seg lng-seg" role="group" aria-label="${T("Company")}">${tabs.map(tbtn).join("")}</div><div class="socmore lng-more" role="group" aria-label="${T("More")}"><span class="socmore-l">${T("More")}</span>${more.map(tbtn).join("")}</div>${body}`);
   }
@@ -640,7 +642,7 @@ const LONGHOUSE = (() => {
   if (typeof I18N !== "undefined" && I18N.add && typeof I18N_LONGHOUSE !== "undefined") I18N.add(I18N_LONGHOUSE.tpl, I18N_LONGHOUSE.words);
 
   return { COL, MAXM, FOUND, ROOMS, ROOM_IDS, PLANS, FAMS, LEG, SLOTS, MATS, sizeMult, costOf, foundCost, famOf, trophyInfo, trophyHits,
-    setDocs, mine, derive, can, capOf, takenToday, fold, found, deposit, withdraw, giveMat, build, setPlan, invite, invitesFor, join, decline, leave,
+    setDocs, mine, derive, companyOf: (uid) => Object.values(docs).find((d) => live(d.members?.[uid])) || null, edit, addTx, rid, roleOf, membersOf, itemName, can, capOf, takenToday, fold, found, deposit, withdraw, giveMat, build, setPlan, invite, invitesFor, join, decline, leave,
     setRole, setPerm, rename, badge: (s) => (s ? invitesFor(s).length : 0), addTrophy, onFight, pollTrophies, pfx, xpMult, horseMult, horseCarry, onBook, runeOpen, hook, panel, mount,
     hallView, GROW, growKey, _api: (a) => { api = a; }, _tab: (t) => { tab = t; } };
 })();

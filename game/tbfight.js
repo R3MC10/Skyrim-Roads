@@ -47,6 +47,13 @@ const TB = (() => {
     rounds: { normal: 4, tough: 6, boss: 7 },   // how long a fight should roughly last (build 350, 3 AP: sims give medians of about 4-5 / 6 / 10-11 rounds)
     est: { k: 0.7, pool: 1, mk: 0.85, mix: 0.25, sum: 0.8 },   // [post-combat2] share of the damage your stamina / magicka pays for in a round that foe health is sized for
     min: { normal: 1, tough: 1.2, boss: 1.3 }, max: { normal: 7, tough: 9, boss: 10 },   // bounds on the health boost
+    /* [bal3] from level floorLvl the floor above never stretches a fight past floorCap times its aimed length: at level
+       30-40 a dungeon master's own health is already more than 7 rounds of a warrior's (or rogue's, or archer's) blows,
+       and the 1.3x floor on top sized it for ~1.9x what they really deal (12-15 rounds, the stack sim's e column).
+       Fresh heroes keep the floor: their estimate reads low (test_first30: the Bandit chief would fall in ~3 rounds).
+       So do the endgame realms' foes (e.nc) and dragons: their extra health is the challenge (test_ncendgame: T5 avatars
+       and ancient dragons at level 40 would be won 90-100% in ~8 rounds instead of 15-85% in 15-30). */
+    floorCap: 1, floorLvl: 20,
     /* [partyboss] party fights (build 354): every teammate plays a full 3 AP turn on their own phone, so the foe is sized
        for what each of them really deals a round (COOP.profile publishes it: dprOf), not one plain blow each. On top of
        that a party foe gets a little more health (a party also heals, shields and covers each other: hp) and 0.6 more
@@ -201,9 +208,9 @@ const TB = (() => {
   const costHTML = (c) => (c && (c.sp > 0 || c.mp > 0 || c.hp > 0) ? [["sp", c.sp], ["mp", c.mp], ["hp", c.hp]].filter(([, v]) => v > 0).map(([k, v]) => `<em class="rc ${k}">${v}</em>`).join("") : `<em class="rc free">✓</em>`);
   const isSpell = (a) => /^(spell|dual|scroll):/.test(a);
   /* [OURS] shared party fights: the foe's state handed over to a player's phone for their turn and back (sharedfight.js) */
-  const FOE_KEYS = ["foeSt", "eParalyzed", "tbStunLeft", "tbStunCd", "tbStunRound", "stagger", "calmTurns", "bleed", "kit", "kitDot", "kitLast", "stk", "dStance", "fearTurns", "disarmed", "soulTrap", "eMagic", "fpAvoided", "ehp0", "foeTgts", "fcap"];
+  const FOE_KEYS = ["foeSt", "eParalyzed", "tbStunLeft", "tbStunCd", "tbStunRound", "stunImm", "stunTook", "stunSure", "stunRolled", "stunT", "stagger", "calmTurns", "bleed", "kit", "kitDot", "kitLast", "stk", "dStance", "fearTurns", "disarmed", "soulTrap", "eMagic", "fpAvoided", "ehp0", "foeTgts", "fcap"];
   /* what a teammate's spell can leave on someone (spellbook.js): handed back with the turn */
-  const BUFF_KEYS = ["ward", "reflect", "armorRed", "armorT", "imbue", "thorns", "heroT", "unseen", "dmg", "_baseDmg"];
+  const BUFF_KEYS = ["stun", "stunImm", "ward", "reflect", "armorRed", "armorT", "imbue", "thorns", "heroT", "unseen", "dmg", "_baseDmg"];
   /* "You hit the bandit" from one phone reads "Beta hits the bandit" on the others */
   const IRREG = { are: "is", were: "was", have: "has", do: "does", go: "goes", can: "can", "can't": "can't", will: "will", "don't": "doesn't", may: "may", must: "must", could: "could" };
   const conj = (w) => IRREG[w.toLowerCase()] || (/ed$/.test(w) ? w : /(s|sh|ch|x|z|o)$/.test(w) ? w + "es" : /[^aeiou]y$/.test(w) ? w.slice(0, -1) + "ies" : w + "s");
@@ -233,6 +240,20 @@ const TB = (() => {
     try { return AISET.pickTarget(G.loadout(f.s), foes); } catch (e) { return foes; }
   }
   // ------------------------------------------------------------------ one fight, played round by round
+  /* [party3] a party fight picked up by a new leader (the old one dropped out, sharedfight.js handOver): the foes keep the
+     share of their health they had left (the whole foe side together, so a group with one already down stays as hurt) */
+  let carryNext = null;
+  function carry(c) { carryNext = c && c.frac > 0 ? { ...c, at: Date.now() } : null; }
+  function carryIn(sess, c) {
+    const f = sess.f, k = Math.max(0.05, Math.min(1, +c.frac || 1));
+    const fd = sess.field;
+    if (fd && Array.isArray(fd.foes) && fd.foes.length) {
+      for (const x of fd.foes) x.hp = Math.max(1, Math.round((x.max || x.hp || 1) * k));
+      const cur = fd.foes[fd.cur != null ? fd.cur : 0];
+      if (cur) f.ehp = cur.hp;
+    } else f.ehp = Math.max(1, Math.round((sess.ehpMax || f.ehp) * k));
+    sess.carried = { frac: k, from: c.from || null };
+  }
   class Session {
     constructor(f, opts = {}) {
       this.f = f; this.s = f.s; this.opts = opts; this.round = 0; this.order = []; this.idx = 0;
@@ -253,7 +274,7 @@ const TB = (() => {
       // the foe gets enough health for a fight of about T.rounds rounds against what you (and friends) deal a round,
       // within bounds, so fights don't end in two rounds at one level and drag on at another
       const dpr = this.estimate(f);   // you, your followers and summons, and every teammate's own turn
-      const base = Math.max(1, f.ehp), kk = dpr > 0 ? clamp(dpr * T.rounds[this.kind] / base, T.min[this.kind], T.max[this.kind] * (1 + this.players)) : T.hp[this.kind];
+      const base = Math.max(1, f.ehp), raw = dpr * T.rounds[this.kind] / base, kk = dpr > 0 ? clamp(raw, (f.s.level || 1) >= T.floorLvl && !f.e.nc && !f.tags.has("dragon") ? Math.min(T.min[this.kind], raw * T.floorCap) : T.min[this.kind], T.max[this.kind] * (1 + this.players)) : T.hp[this.kind];
       // a party faces more foes, not one sponge: the same total toughness, split over the foes. [rows] they stand on the
       // field together (foefield.js): a party of 2 meets 2-3, of 8 meets 6
       this.waves = this.players > 0 && !f.e.boss && !f.e.pool ? (typeof FOEFIELD !== "undefined" ? FOEFIELD.count(this.players + 1) : Math.min(MAX_FOES, 1 + this.players)) : grp.n; this.wave = 1;
@@ -275,6 +296,7 @@ const TB = (() => {
       if (typeof BOSSFIGHT !== "undefined") BOSSFIGHT.setup(f, this);   // bosses: phases, big attacks you see coming (bossfight.js)
       if (typeof FOEFIELD !== "undefined") FOEFIELD.setup(this);   // [rows] a group stands together in a front and a back row
       if (typeof CMOD !== "undefined") CMOD.setup(this);   // combatmod.js: dodge rolls, foes that may run, injuries
+      if (carryNext) { const c = carryNext; carryNext = null; if (Date.now() - (c.at || 0) < 60000 && (!c.foe || c.foe === f.e.name)) carryIn(this, c); }   // [party3] the old leader's fight, picked up where it was
     }
     /* rough damage a round from you and your allies (a typical turn of weapon swings, or your best damage spell) */
     estimate(f) {
@@ -284,7 +306,7 @@ const TB = (() => {
          Critical Charge, Marksman, Leap Attack...) land once, but swing() read at the start of the fight counted them in
          every round, so a two-hander with them met a foe sized for ~1.5x what it really dealt (test_combos: a level-25
          two-hander beat a Bandit chief 8% of the time). The opener's extra is spread over the fight instead. */
-      const fh = f.firstHit; let open1 = 0;
+      const fh = f.firstHit; let open1 = 0, paN = 0;
       try {
         const ai = typeof COMBATAI !== "undefined" && COMBATAI.swing;
         if (ai && fh) { const a1 = COMBATAI.swing(f, !!(f.paCost && f.paCost <= f.sp)); f.firstHit = false; open1 = Math.max(0, a1 - COMBATAI.swing(f, !!(f.paCost && f.paCost <= f.sp))); }
@@ -296,10 +318,25 @@ const TB = (() => {
              afford it. (A flat "two swings a turn" guess let strong heroes end fights in 3-5 rounds.) */
           const cut = 1 - (st.spCut || 0), atk = Math.max(1, (ATK_SP[f.wt] || 9) * cut), pa = (f.wt === "bow" || f.wt === "crossbow" ? Math.max(f.paCost || 0, AIM_SP * (ATK_SP[f.wt] || 9)) : f.paCost || 0) * cut;   // the same aimed-shot price cost() charges
           let B = f.regenSp * SP_REGEN + T.est.pool * G.maxStamina(s) / R, n = 0;
-          if (ai && pa > 0 && B >= pa) { w = COMBATAI.swing(f, true); B -= pa; n = 1; }
-          w = (w + sw * clamp(B / atk, n ? 0 : 1, MAX_ACTS - 2 * n)) * T.est.k;   // [threeap] a power attack takes 2 of the 3 AP
+          if (ai && pa > 0 && B >= pa) { w = COMBATAI.swing(f, true); B -= pa; n = 1; paN = 1; }
+          /* [bal3] the same move again in a turn costs more (REPEAT: 1x, 1.5x, 2x) and Auto stops at two of a kind, so B
+             buys fewer plain blows than B / atk: k blows take atk * (k + REPEAT/2 * k(k-1)). An archer (36 a shot) was sized
+             for ~2.2 arrows a round and really looses ~1.8 (stack sim: level-30 archers' foes e 1.3-1.45) */
+          const u = B / atk, q = REPEAT / 2, kb = q > 0 ? (-(1 - q) + Math.sqrt((1 - q) * (1 - q) + 4 * q * Math.max(0, u))) / (2 * q) : u;
+          w = (w + sw * clamp(kb, n ? 0 : 1, Math.min(2, MAX_ACTS - 2 * n))) * T.est.k;   // [threeap] a power attack takes 2 of the 3 AP
         } else w = sw * (SWINGS[f.wt] || 2) * 0.8;
         w += open1 * T.est.k / R;   // the opening blow's extra, once a fight
+        /* [bal3] two things the steady round left out, which made level 30-40 rogues end elites in ~3.5 rounds and masters
+           in under 5 (stack sim: e 0.5-0.65): a frost rune chills on every hit, so every power attack is a Shatter
+           (reactions.js: +50% of the blow, capped by a share of the foe's health); and a hero who may open hidden lands
+           a sneak attack in round one (as likely as G.hiddenChance; SNEAK2 caps it, and so does the 40% blow cap) */
+        const pa1 = paN ? COMBATAI.swing(f, true) : 0;
+        if (pa1 && typeof REACT !== "undefined" && REACT.shatterExpect) w += REACT.shatterExpect(f, pa1, w * R) * T.est.k;
+        const o = this.opts, ph = !o ? 0 : o.hidden != null && !o.enemyFirst ? (o.hidden ? 1 : 0) : o.trySneak !== false && !o.enemyFirst && G.hiddenChance ? clamp(G.hiddenChance(s, f.e, o.t || G.now()), 0, 1) : 0;
+        if (ai && ph > 0 && !f.mount?.up) {
+          const t0 = f.turn, h0 = f.hidden; f.turn = 1; f.hidden = true;
+          try { const sn = COMBATAI.swing(f, !!pa1); w += ph * clamp(sn - (pa1 || sw), 0, HIT_CAP * w * R) / R; } finally { f.turn = t0; f.hidden = h0; }
+        }
       } catch (e) { w = 0; } finally { f.firstHit = fh; }
       const mpB = f.regenMp * MP_REGEN + T.est.pool * f.mp / R;   // magicka a round: what comes back plus the pool spread over the fight
       for (const id of s.spells || []) {
@@ -339,7 +376,7 @@ const TB = (() => {
       const f = this.f; this.wave++;
       const a = this.grp?.n > 1 && typeof FOEGROUPS !== "undefined" ? FOEGROUPS.next(f, this.wave - 1) : null;
       if (a) this.ehpMax = Math.round(this.ehpBase * (this.grp.hpMul[this.wave - 1] || 1));
-      f.ehp = this.ehpMax; f.fpAvoided = false; f.tbStunLeft = 0; f.tbStunCd = 0;
+      f.ehp = this.ehpMax; f.fpAvoided = false; f.tbStunLeft = 0; f.tbStunCd = 0; f.eParalyzed = 0; f.stunImm = 0; f.stunTook = false;
       if (typeof FOEKIT !== "undefined") { const dt = f.kitDot; FOEKIT.setup(f); f.kitDot = dt; }   // the next one has its own kit
       if (typeof FIGHTREAD !== "undefined") FIGHTREAD.plan(this);
       if (typeof FOEINTENT !== "undefined") FOEINTENT.plan(this);   // and who each move goes for
@@ -404,9 +441,10 @@ const TB = (() => {
         const o = this.order[this.idx];
         if (!o) continue;
         if (o.done || o.out) { this.idx++; continue; }
-        if (o.skip && !INIT.hero(o)) { this.skipSlot(o); this.idx++; continue; }   // stunned or frozen: this slot is lost
+        if (o.skip) { this.skipSlot(o); this.idx++; continue; }   // stunned or frozen (a foe or a hero): this slot is lost
         if (INIT.hero(o)) { this.openGroup(); continue; }
         this.cur = o; this.autoActor(o); o.done = true; this.idx++;
+        INIT.acted(this, o);   // [stun] a real turn: the brace after a stun wears off
       }
       return this.finish();
     }
@@ -415,10 +453,11 @@ const TB = (() => {
       if (typeof INIT === "undefined" || this.mirror) return;
       for (const t of INIT.refresh(this)) { this.lines.them.push(t); this.emit("foe", t, "tick"); }
     }
-    /* a stunned or frozen foe's slot comes up: it loses it */
+    /* a stunned or frozen fighter's slot comes up: it loses it ("Stunned — skips this turn"; stun.js) */
     skipSlot(o) {
       const t = INIT.spend(this, o);
-      if (t) { this.lines.them.push(t); this.emit("foe", t, "foe", { dmg: 0, skipped: o.moves || 1 }); }
+      if (t && INIT.hero(o)) { this.lines.me.push(t); this.emit(o.id === "me" ? "me" : "ally", t, "tick", { dmg: 0, skipped: 1, stun: 1, name: o.id === "me" ? undefined : o.name }); return; }
+      if (t) { this.lines.them.push(t); this.emit("foe", t, "foe", { dmg: 0, skipped: o.moves || 1, stun: 1 }); }
       if (this.field && typeof FOEFIELD !== "undefined") FOEFIELD.skip(this, o);   // [rows] the stunned foe's move is the one lost
     }
     /* a real player in a party fight whose own phone picks (an older or offline phone: the AI never plays them) */
@@ -469,7 +508,7 @@ const TB = (() => {
         this.cur = left[0].o;
         return { turn: "wait", who: left.map((w) => w.name).join(", "), n: left.length, until: 0, quiet: this.quiet(now).map((w) => ({ pid: w.pid, name: w.name })) };
       }
-      for (const o of gr.members) o.done = true;   // everyone in it is done: on to what comes after
+      for (const o of gr.members) { o.done = true; INIT.acted(this, o); }   // everyone in it is done: on to what comes after ([stun] braces wear off)
       this.idx = gr.end; this.gr = null;
       this.tidy();
       return null;
@@ -639,6 +678,13 @@ const TB = (() => {
         const sp = D.SPELLS[id]; if (!sp || sp.kind !== "damage" || !this.canAfford("spell:" + id)) continue;
         let d = 0; try { d = G.spellDamage(f.s, sp); } catch (e) { d = sp.amount || 0; }
         if (d > bd) { bd = d; best = "spell:" + id; }
+      }
+      /* [bal3] no plain blow left (out of stamina): a spell that does next to nothing (an archer's Flames, 7 against a
+         master's 1900) only throws away the AP's guard. Worth it at a quarter of a blow or more (a mage's fists are weak,
+         so a mage still casts). Stack sim: level-30 archers spent 0.7 AP a round on Flames for ~3% of their damage. */
+      if (best && best !== "attack" && typeof COMBATAI !== "undefined" && COMBATAI.swing && f.weapon) {
+        let sw = 0; try { sw = COMBATAI.swing(f, false); } catch (e) { sw = 0; }
+        if (bd < 0.25 * sw) return null;
       }
       return best;
     }
@@ -1521,7 +1567,7 @@ const TB = (() => {
     const fs = {}; for (const k of FOE_KEYS) if (f[k] !== undefined) fs[k] = f[k];
     const e = {}; for (const [k, v] of Object.entries(f.e || {})) if (!["loot", "drops", "group"].includes(k) && typeof v !== "function") e[k] = v;
     const look = typeof HEROART !== "undefined" && HEROART.lookOf ? (() => { try { return HEROART.lookOf(f.s); } catch (x) { return null; } })() : null;
-    const roster = [{ k: "host", host: true, player: true, row: typeof FOEFIELD !== "undefined" ? FOEFIELD.myRow(f) : null, name: f.s.name || "Leader", hp: liveHp(f.hp), hpMax: G.maxHealth(f.s), down: f.hp <= 0, look, ward: Math.round(f.ward || 0), form: typeof BEASTPATH !== "undefined" ? BEASTPATH.form(f) : null, ...(f.potOT ? { potOT: f.potOT } : {}) },
+    const roster = [{ k: "host", host: true, player: true, row: typeof FOEFIELD !== "undefined" ? FOEFIELD.myRow(f) : null, name: f.s.name || "Leader", ...(f.meStun > 0 ? { stun: f.meStun } : {}), ...(f.meStunImm > 0 ? { stunImm: f.meStunImm } : {}), hp: liveHp(f.hp), hpMax: G.maxHealth(f.s), down: f.hp <= 0, look, ward: Math.round(f.ward || 0), form: typeof BEASTPATH !== "undefined" ? BEASTPATH.form(f) : null, ...(f.potOT ? { potOT: f.potOT } : {}) },
       ...all.map((a) => { a.tbk = a.tbk || (a.pid ? "p:" + a.pid : "a" + ++kseq);
         const o = { k: a.tbk, pid: a.pid || null, name: a.name, hp: liveHp(a.hp || 0), hpMax: Math.round(a.maxHp || a.hpMax || a._max || a.hp0 || Math.max(1, a.hp || 1)), down: !!a.down || !f.allies.includes(a),
           player: !!a.player, follower: !!(a.follower || a.kind === "follower"), role: a.role || null, row: typeof FOEFIELD !== "undefined" ? FOEFIELD.allyRow(a) : null, look: a.look || null, kind: a.kind || null, fid: a.fid || null };
@@ -1541,7 +1587,8 @@ const TB = (() => {
     const fp = fingerprint({ ehp: liveHp(f.ehp), round: sess.round, wave: sess.wave, endWon: f.endWon, roster });   // [fightsync] what every screen should show now (sharedfight.js checks it)
     return { v: 2, fp, foeE: e, fs, kind: sess.kind, hitters: sess.hitters || 0, roster,
       order: sess.order.map((o) => { const x = { id: o.id, name: o.name, init: o.init, pid: o.al?.pid || null, fid: o.al?.fid || null };
-        for (const k of ["side", "u", "uid", "grp", "slot", "moves", "mv", "d", "spd", "gap", "push", "why", "skip", "out", "done"]) if (o[k] != null && o[k] !== false && o[k] !== 0) x[k] = o[k];
+        for (const k of ["side", "u", "uid", "grp", "slot", "moves", "mv", "d", "spd", "gap", "push", "why", "skip", "out", "done", "sn"]) if (o[k] != null && o[k] !== false && o[k] !== 0) x[k] = o[k];
+        if (typeof INIT !== "undefined" && INIT.stunOf) { const sn = INIT.stunOf(sess, o); if (sn > 0) x.sn = sn; else delete x.sn; }   // [stun] turns of stun left, for every phone's roster
         return x; }), idx: sess.idx, gnow: sess.gr ? sess.order[sess.gr.start]?.grp || 0 : 0,
       next: typeof INIT !== "undefined" && sess.ini ? INIT.predict(sess).map((o) => ({ id: o.id, name: o.name, init: o.init, side: o.side, slot: o.slot, pid: o.al?.pid || null, fid: o.al?.fid || null, uid: o.uid })) : [],
       cur: sess.cur ? { id: sess.cur.id, name: sess.cur.name, pid: sess.cur.al?.pid || null } : null, evs,
@@ -1655,5 +1702,5 @@ const TB = (() => {
 
   /* sharedfight.js: open a teammate's view of a fight, and redraw it when the leader's phone sends news */
   function redraw(sess, state) { if (ui && ui.sess === sess && open) render(state || sess.advance()); }
-  return { fingerprint, liveHp, T, sceneLines, stats, dprOf, cost, preview, aiPick, targetOrder, Session, simulate, call, enabled, init, remoteFor, watchTurns, safeSave, zoneOf, play, redraw, fightState, voice, FOE_KEYS, BUFF_KEYS, costTxt, costHTML, base, close: () => { if (open) close(); }, abort, get open() { return open; }, get session() { return open && ui ? ui.sess : null; }, ATK_SP, AP, GUARD_AP, GUARD_MAX, apOf, guardFor, MAX_ACTS, MAX_POTS, REPEAT, HIT_CAP, FOE_HP, PARTY_HP, TURN_SECONDS, syncInPlace, _origRun: origRun };
+  return { carry, get carrying() { return carryNext; }, fingerprint, liveHp, T, sceneLines, stats, dprOf, cost, preview, aiPick, targetOrder, Session, simulate, call, enabled, init, remoteFor, watchTurns, safeSave, zoneOf, play, redraw, fightState, voice, FOE_KEYS, BUFF_KEYS, costTxt, costHTML, base, close: () => { if (open) close(); }, abort, get open() { return open; }, get session() { return open && ui ? ui.sess : null; }, ATK_SP, AP, GUARD_AP, GUARD_MAX, apOf, guardFor, MAX_ACTS, MAX_POTS, REPEAT, HIT_CAP, FOE_HP, PARTY_HP, TURN_SECONDS, syncInPlace, _origRun: origRun };
 })();

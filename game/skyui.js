@@ -163,12 +163,13 @@ const SKYUI = (() => {
     let lines = "";
     for (const p of tree) for (const n of p[4] || []) if (pos[n] && n !== p[0] && !hid(p[0]) && !hid(n)) {
       const on = state[p[0]].rk > 0 && state[n].rk > 0, [x1, y1] = pos[n], [x2, y2] = pos[p[0]];
-      if (Math.abs((L.row[p[0]] ?? 0) - (L.row[n] ?? 0)) < 2) { lines += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${on ? "on" : ""}"/>`; continue; }
+      const pn = !on && !!(opt.plan && opt.plan[p[0]] && (state[n].rk > 0 || opt.plan[n]));   // [herotab] a planned link: dashed, bright
+      if (Math.abs((L.row[p[0]] ?? 0) - (L.row[n] ?? 0)) < 2) { lines += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${on ? "on" : pn ? "pl" : ""}"/>`; continue; }
       // bow it outward (away from the middle of the sky), so it clears the stars it skips
       const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, len = Math.hypot(x2 - x1, y2 - y1) || 1, bend = Math.min(60, len * 0.18);
       let px = -(y2 - y1) / len, py = (x2 - x1) / len; if (px * (mx - W / 2 || 1) < 0) { px = -px; py = -py; }
       const cx = Math.round(mx + px * bend), cy = Math.round(my + py * bend);
-      const lit = on ? "on" : selId && (selId === n || selId === p[0]) ? "pick" : "";
+      const lit = on ? "on" : pn ? "pl" : selId && (selId === n || selId === p[0]) ? "pick" : "";
       lines += `<path class="lk ${lit}" d="M${x1} ${y1} Q${cx} ${cy} ${x2} ${y2}"/>`;
     }
     // where the box opens: the lowest perk you can take now, else the roots
@@ -186,10 +187,11 @@ const SKYUI = (() => {
       const ty0 = lb.y + GAP + L.fs * 0.95;
       const tsp = text.map((t, k) => `<tspan x="${Math.round(tx)}" y="${Math.round(ty0 + k * L.lh)}">${esc(t)}</tspan>`).join("");
       const tip = phone ? "" : ` data-tip-k="perk:${esc(p[0])}"`;   // no floating tooltip over the stars on a phone: the panel below says it
-      const cls = ["st", rk ? "on" : "", can ? "can" : "", st.low ? "low" : "", st.lock ? "lock" : "", st.sty ? "sty" : "", st.shut ? "shut" : "", opt.sel === i ? "sel" : ""].filter(Boolean).join(" ");
-      stars += `<g class="${cls}" data-sk-perk="${i}"${tip} role="button" tabindex="0" aria-label="${esc(p[1])}${rk ? " (taken)" : can ? " (can take)" : st.lock ? " (needs another perk first)" : st.low ? " (skill too low)" : ""}">
+      const pln = !!(opt.plan && opt.plan[p[0]] > rk), goal = !!(opt.goals && opt.goals.has && opt.goals.has(p[0]));   // [herotab] planned (ghost star) / next goal (glows brighter)
+      const cls = ["st", rk ? "on" : "", can ? "can" : "", st.low ? "low" : "", st.lock ? "lock" : "", st.sty ? "sty" : "", st.shut ? "shut" : "", opt.sel === i ? "sel" : "", pln ? "plan" : "", goal ? "goal" : ""].filter(Boolean).join(" ");
+      stars += `<g class="${cls}" data-sk-perk="${i}"${tip} role="button" tabindex="0" aria-label="${esc(p[1])}${rk ? " (taken)" : can ? " (can take)" : st.lock ? " (needs another perk first)" : st.low ? " (skill too low)" : ""}${pln ? " (planned)" : ""}">
         <circle class="glow" cx="${x}" cy="${y}" r="14"/><circle class="hit" data-sk-perk="${i}" cx="${x}" cy="${y}" r="${hitR}" fill="transparent"/>
-        <circle class="core" cx="${x}" cy="${y}" r="${rk ? 4.2 : 3.2}"/>${st.sty ? `<path class="dia" d="M${x} ${y - 7}L${x + 7} ${y}L${x} ${y + 7}L${x - 7} ${y}Z"/>` : ""}${can ? `<circle class="ring" cx="${x}" cy="${y}" r="7.5"/>` : ""}${opt.sel === i ? `<circle class="pk" cx="${x}" cy="${y}" r="10"/>` : ""}
+        <circle class="core" cx="${x}" cy="${y}" r="${rk ? 4.2 : 3.2}"/>${st.sty ? `<path class="dia" d="M${x} ${y - 7}L${x + 7} ${y}L${x} ${y + 7}L${x - 7} ${y}Z"/>` : ""}${can ? `<circle class="ring" cx="${x}" cy="${y}" r="7.5"/>` : ""}${pln ? `<circle class="gh" cx="${x}" cy="${y}" r="9.5"/>` : ""}${opt.sel === i ? `<circle class="pk" cx="${x}" cy="${y}" r="10"/>` : ""}
         <text class="lbl" text-anchor="${anchor}">${tsp}</text></g>`;
     });
     return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" data-w="${W}" data-h="${H}" data-sky="${esc(skill)}" data-mode="${L.mode}" data-fx="${pos[focus][0]}" data-fy="${pos[focus][1]}" style="--skfs:${L.fs}px" aria-label="${esc(skill)} perk stars"><defs><radialGradient id="skglow"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".4" stop-color="#bcd6ff" stop-opacity=".35"/><stop offset="1" stop-color="#bcd6ff" stop-opacity="0"/></radialGradient><radialGradient id="skglowg"><stop offset="0" stop-color="#fff6d8" stop-opacity=".95"/><stop offset=".4" stop-color="#f0c860" stop-opacity=".4"/><stop offset="1" stop-color="#f0c860" stop-opacity="0"/></radialGradient></defs>${bg}${lines}${stars}</svg>`;

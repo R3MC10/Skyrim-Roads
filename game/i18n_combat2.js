@@ -47,7 +47,7 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
       "Atuty: Drugi oddech sprawia, że Oddech daje o 50% więcej; Dziki cios i Niszczycielski cios sprawiają, że silne ciosy w odsłonięcie bolą jeszcze bardziej. Auto też z tego korzysta.",
     // buff and debuff icons (fxicons.js)
     "Armour spell": "Czar pancerza", "Ward": "Osłona", "Healing": "Leczenie", "Cloak": "Płaszcz", "Rune": "Runa", "Bound weapon": "Przywołana broń",
-    "Invisible": "Niewidzialny", "Sneak attack": "Atak z ukrycia", "Courage": "Odwaga", "Summon": "Przywołaniec", "Reanimate": "Ożywienie", "Guard": "Garda",
+    "Invisible": "Niewidzialny", "Sneak attack": "Atak z ukrycia", "Courage": "Odwaga", "Steel Heart": "Stalowe serce", "Summon": "Przywołaniec", "Reanimate": "Ożywienie", "Guard": "Garda",
     "Berserker Rage": "Szał berserkera", "Adrenaline Rush": "Przypływ adrenaliny", "Highborn": "Wysoko urodzony", "Ancestor's Wrath": "Gniew przodków",
     "Histskin": "Skóra Hista", "Dragonskin": "Smocza skóra", "Ethereal": "Eteryczność", "Dragon Aspect": "Aspekt smoka", "Elemental Fury": "Furia żywiołów",
     "Storm Call": "Wezwanie burzy", "Beast Form": "Postać bestii", "Vampire Lord": "Wampirzy lord", "Poisoned weapon": "Zatruta broń",

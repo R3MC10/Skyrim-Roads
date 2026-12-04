@@ -25,7 +25,7 @@ const NCJOBS = (() => {
   const DAY = 2 * 3600;                 // an in-game day in real seconds (towns.js)
   const MEMDAYS = 30, MEMN = 60, TWIST_GAP = 10, GIVER_WEEK = 2;
   const LODGE = "Kynesgrove";
-  const MAXJOBS = 3;
+  const MAXJOBS = Infinity;   // [journal] no cap on jobs any more (owner: "jobs shouldn't be limited to 3")
   const on = (S) => { try { return typeof CAMPAIGN2 !== "undefined" && CAMPAIGN2.on(S); } catch (e) { return false; } };
   const lang = () => { try { return typeof I18N !== "undefined" && I18N.lang && I18N.lang() === "pl" ? "pl" : "en"; } catch (e) { return "en"; } };
   const L = (x) => (x == null ? "" : typeof x === "string" ? x : lang() === "pl" ? FINPL(x.pl ?? x.en ?? "") : x.en ?? "");   // [nc-pl] heroine forms
@@ -146,11 +146,9 @@ const NCJOBS = (() => {
     if (!on(S)) return { err: W("Not available.", "Niedostępne.") };
     if (!S.location || !isTown(S.location)) return { err: W("Jobs are given out in towns.", "Roboty rozdaje się w miastach.") };
     if (typeof TOWNS !== "undefined" && TOWNS.wanted && TOWNS.wanted(S)) return { err: W("Nobody here will hire a wanted criminal.", "Nikt tu nie zatrudni ściganego przestępcy.") };
-    if (myJobs(S).length >= MAXJOBS) return { err: W("You already have three of these jobs. Finish one first.", "Masz już trzy takie roboty. Najpierw skończ jedną.") };
     const j = offers(S, S.location, t).find((x) => x.id === id);
     if (!j) return { err: W("That job is gone.", "Tej roboty już nie ma.") };
-    const job = { ...j, t };
-    if (j.nc.due) job.nc = { ...j.nc, due: t + DAY };
+    const job = { ...j, t, nc: { ...j.nc, due: 0 } };   // [journal] no time limit on a taken job
     S.jobs = S.jobs || []; S.jobs.push(job);
     st(S).taken.push(j.id); while (st(S).taken.length > 80) st(S).taken.shift();
     if (j.nc.tw) remember(S, job, t);
@@ -194,9 +192,7 @@ const NCJOBS = (() => {
       out.push(fill(ru.done, j), ...rankUp(S, j.nc.line, j.nc.rankup));
     } else {
       const tw = DT.TWISTS.find((x) => x.id === j.nc.tw);
-      const late = j.nc.due && t > j.nc.due;
-      if (late) out.push(W("You got there late. They pay, but nothing more.", "Dotarłeś za późno. Płacą, ale nic ponad to."));
-      else if (tw) out.push(W("A twist: ", "Niespodzianka: ") + fill(tw, j), ...twistReward(S, j, tw));
+      if (tw) out.push(W("A twist: ", "Niespodzianka: ") + fill(tw, j), ...twistReward(S, j, tw));
       const need = DT.NEED[ln.rank];
       if (ln.rank < 5 && ln.done === need) out.push(W(`You've earned a shot at rank ${ln.rank + 1}. A special job waits on the board.`, `Zasłużyłeś na szansę awansu na rangę ${ln.rank + 1}. Na tablicy czeka specjalna robota.`));
     }
@@ -204,18 +200,10 @@ const NCJOBS = (() => {
     for (const m of out) try { G.note(S, " " + m); } catch (e) { /* fine */ }
     return out;
   }
-  /* towns.js finishes clear/deliver jobs (and pays their base gold); we add the rest for ours */
+  /* towns.js marks clear/deliver jobs ready and pays their base gold when you hand them in to the giver; we add the rest for ours */
   function hookTowns() {
-    if (typeof TOWNS === "undefined" || TOWNS.__ncj) return;
-    const base = TOWNS.checkJobs;
-    TOWNS.checkJobs = function (s, ...a) {
-      const before = (s && s.jobs || []).filter((j) => j.nc);
-      const msgs = base.call(this, s, ...a) || [];
-      if (!before.length) return msgs;
-      const left = new Set((s.jobs || []).map((j) => j.id));
-      for (const j of before) if (!left.has(j.id)) msgs.push(...finish(s, j).map((m) => " " + m));
-      return msgs;
-    };
+    if (typeof TOWNS === "undefined" || TOWNS.__ncj || !TOWNS.onPaid) return;
+    TOWNS.onPaid((s, j) => (j && j.nc ? finish(s, j) : []));
     TOWNS.__ncj = true;
   }
   /* call in a favour: something small but useful, the same answer on every phone */
@@ -421,12 +409,12 @@ const NCJOBS = (() => {
       return `<div class="ncj-rank"><b>${d.icon} ${esc(L(d.name))}</b><span>${W("Rank", "Ranga")} ${ln.rank}/5 · ${esc(L(d.ranks[ln.rank - 1]))}</span>${ln.rank < 5 ? `${bar(ln.done, need)}<small>${ln.done}/${need} ${W("jobs", "robót")}</small>` : `<small>${esc(L(DT.TITLES[l]))}</small>`}</div>`; }).join("")}</div>`;
   }
   function jobRow(S, j, esc, mine) {
-    const d = lineOf(j.nc.line), due = j.nc.due && mine ? Math.max(0, j.nc.due - now()) : 0;
+    const d = lineOf(j.nc.line), ready = mine && typeof TOWNS !== "undefined" && TOWNS.jobReady && TOWNS.jobReady(S, j), atG = ready && TOWNS.atGiver(S, j);
     const what = j.type === "clear" ? W(`Clear ${j.target}`, `Oczyść: ${placeName(j.target)}`) : W(`Reach ${j.target}`, `Dotrzyj do: ${placeName(j.target)}`);
     const head = j.title ? `<b class="ncj-ru"> ${esc(j.title)}</b>` : `<b>${d.icon} ${esc(L(d.name))}</b>`;
-    const btn = mine ? `<button class="btn sm" data-act="ncjact" data-id="drop" data-c="${esc(j.id)}">${W("Drop", "Porzuć")}</button>`
-      : `<button class="btn sm pri" data-act="ncjact" data-id="take" data-c="${esc(j.id)}" ${myJobs(S).length >= MAXJOBS ? "disabled" : ""}>${W("Take", "Weź")}</button>`;
-    return `<div class="item ncj-job${j.title ? " rankup" : ""}"><div class="t">${head}<span>${esc(j.text)}</span><span>${esc(what)} · <b class="gold">${j.reward}</b> ${W("gold", "złota")}${due ? ` · \uE150 ${Math.ceil(due / 60)} min` : ""}</span></div>${btn}</div>`;
+    const btn = mine ? (atG ? `<button class="btn sm pri" data-act="ncjact" data-id="handin" data-c="${esc(j.id)}">${W("Hand it in", "Oddaj")}</button>` : `<button class="btn sm" data-act="ncjact" data-id="drop" data-c="${esc(j.id)}">${W("Drop", "Porzuć")}</button>`)
+      : `<button class="btn sm pri" data-act="ncjact" data-id="take" data-c="${esc(j.id)}">${W("Take", "Weź")}</button>`;
+    return `<div class="item ncj-job${j.title ? " rankup" : ""}"><div class="t">${head}<span>${esc(j.text)}</span><span>${esc(what)} · <b class="gold">${j.reward}</b> ${W("gold", "złota")}${ready ? ` · <b class="jr-ready">${atG ? W("Ready to hand in", "Gotowe do oddania") : W(`Ready: go back to ${j.town}`, `Gotowe: wróć do ${placeName(j.town)}`)}</b>` : ""}</span></div>${btn}</div>`;
   }
   function workHTML(S, esc) {
     const mine = myJobs(S), avail = offers(S, S.location);
@@ -434,7 +422,7 @@ const NCJOBS = (() => {
       "Robota z całej twierdzy: listy gończe, przesyłki, warty, karawany i Loża Łowców Potworów. Każda robota kryje niespodziankę. Zrób ich dość w jednej linii, a pojawi się zadanie awansowe: wyższe rangi przynoszą nowe rodzaje pracy, a ranga 5 tytuł.");
     const fav = st(S).favours ? `<div class="item"><div class="t"><b>${W("Favours owed", "Przysługi do odebrania")}: ${st(S).favours}</b><span>${W("People you helped will help you back.", "Ludzie, którym pomogłeś, odwdzięczą się.")}</span></div><button class="btn sm" data-act="ncjact" data-id="favour">${W("Call one in", "Odbierz jedną")}</button></div>` : "";
     const body = `${linesHTML(S, esc)}
-      <h3>${W("Your work", "Twoja robota")} (${mine.length}/${MAXJOBS})</h3>${mine.length ? mine.map((j) => jobRow(S, j, esc, true)).join("") : `<p class="sub">${W("None yet.", "Na razie nic.")}</p>`}
+      <h3>${W("Your work", "Twoja robota")} (${mine.length})</h3>${mine.length ? mine.map((j) => jobRow(S, j, esc, true)).join("") : `<p class="sub">${W("None yet.", "Na razie nic.")}</p>`}
       <h3 style="margin-top:12px">${W("On the board today", "Dziś na tablicy")}</h3>${avail.length ? avail.map((j) => jobRow(S, j, esc, false)).join("") : `<p class="sub">${W("Nothing new today.", "Dziś nic nowego.")}</p>`}${fav}`;
     return { note, body };
   }
@@ -470,6 +458,7 @@ const NCJOBS = (() => {
     if (!on(S)) return { err: W("Not available.", "Niedostępne.") };
     if (id === "take") return take(S, arg);
     if (id === "drop") return drop(S, arg);
+    if (id === "handin") { const m = TOWNS.handIn(S, arg); return (S.jobs || []).some((j) => j.id === arg) ? { err: m } : { text: m }; }
     if (id === "favour") return callFavour(S);
     if (id === "buyoil") return buyOil(S, arg);
     if (id === "oil") return applyOil(S, arg);

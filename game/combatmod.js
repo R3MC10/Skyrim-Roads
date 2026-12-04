@@ -180,6 +180,10 @@ const CMOD = (() => {
     let w, wf = 0.5;
     for (const c of cands) { const v = fracOf(f, c); if (v < wf) { w = c; wf = v; } }
     if (w !== undefined && rnd() < (last ? 0.5 : 0.25)) { f._cmWhy = last ? "hunt" : "focus"; return w; }
+    if (typeof STUN !== "undefined") {   // [stun] someone stunned can't guard or answer back: smarter foes pile on
+      const dz = cands.filter((c) => STUN.helpless(f, c));
+      if (dz.length && rnd() < 0.35) { f._cmWhy = "dazed"; return dz[0]; }
+    }
     const sly = f.e && (f.e.arch === "rogue" || f.e.arch === "archer" || /assassin|thief|archer|hunter|vampire/i.test(f.e.name || ""));
     if (sly) {
       const soft = liveT(f).filter((a) => a.role === "healer" || a.role === "mage" || a.heals > 0 || a.caster);
@@ -198,6 +202,7 @@ const CMOD = (() => {
   const WHY = {
     focus: (d) => fmt("It goes for the most hurt: {0}", d.n),
     hunt: (d) => fmt("In its last stand it hunts the weakest: {0}", d.n),
+    dazed: (d) => fmt("It goes for the stunned one: {0}", d.n),
     soft: (d) => fmt("It goes for the least armoured: {0}", d.n),
     pack: (d) => fmt("The pack piles on {0}", d.n),
   };

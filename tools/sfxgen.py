@@ -1264,6 +1264,249 @@ def fx_drink(sr):
     return fade(x, sr)
 
 
+# ---------------------------------------------------------------- [feelfx] menu sounds in the classic style (our own)
+def fx_menu_open(sr):
+    """a deep, soft "thum": a big menu opening (a heavy book or a wooden lid set down, felt more than heard)"""
+    d = 0.9
+    n = int(d * sr)
+    x = tone(82, d, sr, glide=0.72) * env_exp(n, sr, 0.004, 0.11)
+    x += 0.5 * tone(164, d, sr, glide=0.8) * env_exp(n, sr, 0.003, 0.06)
+    x += 0.35 * filt(white(n), "lowpass", 260, sr) * env_exp(n, sr, 0.002, 0.03)
+    x += 0.12 * modal([310, 480, 720], [1, 0.6, 0.3], [0.09, 0.06, 0.04], d, sr)   # the wooden body
+    x += 0.05 * filt(white(n), "bandpass", [1500, 5000], sr) * env_adsr(n, sr, 0.06, 0.05, 0.08)   # a breath of air as it opens
+    return reverb(soft(x, 1.2), sr, wet=0.3, dur=1.0, decay=0.25, bright=2500)
+
+
+def fx_menu_close(sr):
+    """the same lid, lighter, closing"""
+    d = 0.5
+    n = int(d * sr)
+    x = 0.05 * filt(white(n), "bandpass", [1200, 4000], sr) * env_adsr(n, sr, 0.04, 0.02, 0.03)
+    body = tone(104, d, sr, glide=0.75) * env_exp(n, sr, 0.003, 0.07) + 0.25 * filt(white(n), "lowpass", 320, sr) * env_exp(n, sr, 0.002, 0.02)
+    place(x, body[: n - int(0.06 * sr)], int(0.06 * sr), 0.8)
+    return reverb(x, sr, wet=0.25, dur=0.8, decay=0.18, bright=2500)
+
+
+def fx_journal(sr):
+    """a heavy vellum page turning: a soft lift, the leaf sweeping over, a papery settle"""
+    d = 0.6
+    x = paper(sr, d, 35, 700, 5500) * 0.8
+    n = len(x)
+    x += whoosh(sr, d, 500, 2200, True, 1.2) * 0.5
+    x += filt(white(n), "lowpass", 400, sr) * env_exp(n, sr, 0.004, 0.03) * np.clip((np.arange(n) / sr - 0.42) * 50, 0, 1) * 0.3
+    return fade(reverb(x, sr, wet=0.12, dur=0.5, decay=0.12), sr)
+
+
+def fx_list(sr):
+    """a gentle tick moving through a list: a small wooden tap, barely there"""
+    d = 0.09
+    n = int(d * sr)
+    f = rng.uniform(1700, 2100)
+    return modal([f, f * 1.62, f * 2.3], [1, 0.4, 0.2], [0.012, 0.008, 0.005], d, sr, strike=0.0005) + filt(white(n), "lowpass", 900, sr) * env_exp(n, sr, 0.0005, 0.004) * 0.4
+
+
+def fx_unequip(sr):
+    """taking something off: a short strap slide and a lower, duller clink set down"""
+    d = 0.55
+    n = int(d * sr)
+    f = rng.uniform(700, 1000)
+    x = np.zeros(n)
+    place(x, modal([f, f * 1.5], [1, 0.4], [0.05, 0.03], 0.2, sr) * 0.4, 0)
+    lt = leather(sr, 0.22, 0.55)
+    place(x, lt[::-1].copy(), int(0.05 * sr))
+    place(x, filt(white(int(0.15 * sr)), "lowpass", 380, sr) * env_exp(int(0.15 * sr), sr, 0.002, 0.025), int(0.3 * sr), 0.5)
+    return reverb(x, sr, wet=0.12, dur=0.4, decay=0.1)
+
+
+def fx_perk(sr):
+    """a perk lighting up: a soft rising shimmer that lands on a clear, star-like chime"""
+    d = 1.8
+    n = int(d * sr)
+    x = np.zeros(n)
+    sw = filt(white(int(0.5 * sr)), "highpass", 5000, sr) * np.linspace(0, 1, int(0.5 * sr)) ** 2 * 0.15
+    place(x, sw, 0)
+    for i, m in enumerate((81, 88, 93)):   # A, E, A an octave up: open and bright
+        place(x, bell(sr, hz(m), 1.3, 0.5 - i * 0.08), int((0.34 + i * 0.07) * sr))
+    place(x, tone(hz(69), 1.2, sr, "tri") * env_exp(int(1.2 * sr), sr, 0.08, 0.35) * 0.12, int(0.4 * sr))
+    return trim_tail(reverb(x, sr, wet=0.45, dur=2.0, decay=0.6, bright=7000), sr)
+
+
+def gong(sr, f, d, vol=1.0):
+    """a struck gong: inharmonic partials that bloom a little after the hit, a felt mallet thump"""
+    n = int(d * sr)
+    t = np.arange(n) / sr
+    out = np.zeros(n)
+    for k, (r, a, dec) in enumerate(((1, 1, 2.4), (1.48, 0.55, 1.8), (2.05, 0.4, 1.3), (2.61, 0.3, 1.0), (3.2, 0.22, 0.8), (4.3, 0.12, 0.5), (5.6, 0.06, 0.35))):
+        bloom = 1 - 0.6 * np.exp(-t / (0.08 + 0.05 * k))   # the higher ones swell in
+        wob = 1 + 0.0025 * np.sin(2 * np.pi * (0.7 + 0.3 * k) * t)
+        out += a * np.sin(2 * np.pi * f * r * np.cumsum(wob) / sr + rng.random() * 6.28) * np.exp(-t / dec) * bloom
+    out += filt(white(n), "lowpass", 180, sr) * env_exp(n, sr, 0.003, 0.03) * 1.2
+    return out * vol
+
+
+def fx_quest_start(sr):
+    """a new quest: a low gong with a far horn call over it"""
+    d = 3.4
+    n = int(d * sr)
+    x = gong(sr, 98, d, 0.8)
+    place(x, brass(sr, hz(50), 1.1, 0.25), int(0.25 * sr))
+    place(x, brass(sr, hz(57), 1.3, 0.22), int(0.8 * sr))
+    return trim_tail(reverb(x, sr, wet=0.4, dur=2.6, decay=0.8, bright=3500), sr)
+
+
+def fx_quest_done(sr):
+    """a quest completed: a short brass fanfare (rise, answer, held open chord) with a drum under it"""
+    d = 3.0
+    n = int(d * sr)
+    x = np.zeros(n)
+    for at, m, ln, v in ((0.0, 50, 0.22, 0.35), (0.18, 57, 0.22, 0.35), (0.36, 62, 0.9, 0.4), (0.36, 57, 1.6, 0.25), (0.62, 66, 1.5, 0.3), (0.62, 50, 1.8, 0.28)):
+        place(x, brass(sr, hz(m), ln, v), int(at * sr))
+    for i, at in enumerate((0.0, 0.18, 0.36)):   # a drum on each step
+        m = int(0.4 * sr)
+        place(x, (tone(70, 0.4, sr, glide=0.6) * env_exp(m, sr, 0.002, 0.08) + filt(white(m), "lowpass", 400, sr) * env_exp(m, sr, 0.001, 0.02) * 0.4) * (0.5 + 0.25 * i), int(at * sr))
+    place(x, bell(sr, hz(86), 1.4, 0.18), int(0.62 * sr))
+    return trim_tail(reverb(x, sr, wet=0.38, dur=2.4, decay=0.7, bright=4500), sr)
+
+
+def choir_note(sr, f, d, vowel=(700, 1150, 2600), vol=1.0, a=0.6):
+    """a soft, wordless choir voice ("ah"): two detuned glottal buzzes through vowel bands"""
+    n = int(d * sr)
+    x = np.zeros(n)
+    for det in (-0.004, 0.0035):
+        x += glottal(np.full(n, f * (1 + det)), sr, jitter=0.003)
+    v = formants(x, vowel, sr)
+    return v * env_adsr(n, sr, a, d * 0.35, d * 0.25) * vol
+
+
+def fx_levelup_swell(sr):
+    """level up: a choir and strings swell from nothing into a wide chord, a ring of bells at the top"""
+    d = 3.6
+    n = int(d * sr)
+    x = np.zeros(n)
+    for m, v in ((50, 0.5), (57, 0.45), (62, 0.4), (66, 0.3), (69, 0.3)):
+        place(x, choir_note(sr, hz(m), 2.6, vol=v, a=1.1), 0)
+    swell = np.clip(np.arange(n) / sr / 1.2, 0, 1) ** 2
+    x *= swell
+    for i, m in enumerate((74, 78, 81, 86)):
+        place(x, bell(sr, hz(m), 1.6, 0.22), int((1.15 + i * 0.06) * sr))
+    place(x, gong(sr, 73, 2.2, 0.35), int(1.12 * sr))
+    return trim_tail(reverb(x, sr, wet=0.5, dur=2.8, decay=0.9, bright=5000), sr)
+
+
+# ---------------------------------------------------------------- [feelfx] voice-like barks: hums, grunts, breaths (no words)
+VOWELS = {   # formant centres (Hz), adult male; women's are scaled up
+    "m": (260, 1000, 2300), "a": (720, 1180, 2500), "u": (320, 820, 2250), "o": (540, 860, 2400),
+    "e": (520, 1800, 2500), "uh": (620, 1180, 2400), "i": (290, 2200, 2950), "h": (650, 1300, 2600),
+}
+
+
+def glottal(f0, sr, jitter=0.012, tilt=1400):
+    """a voice's buzz: a pulse train at f0 with a little wobble, its brightness tamed like a real throat"""
+    n = len(f0)
+    j = 1 + jitter * smooth_rand(n, sr, 30, -1, 1)
+    ph = np.cumsum(f0 * j) / sr
+    saw = 2 * (ph % 1.0) - 1
+    x = -saw + 0.6 * np.sin(2 * np.pi * ph)
+    return filt(x, "lowpass", tilt, sr, 1)
+
+
+def formants(x, f, sr, scale=1.0, nasal=False):
+    f1, f2, f3 = (v * scale for v in f)
+    y = bp(x, f1 * 0.8, f1 * 1.25, sr) * 1.0 + bp(x, f2 * 0.88, f2 * 1.12, sr) * 0.45 + bp(x, f3 * 0.92, f3 * 1.08, sr) * 0.2
+    if nasal:
+        y = filt(x, "lowpass", 420 * scale, sr, 2) * 1.2 + y * 0.2
+    return y
+
+
+def syl(sr, d, f0a, f0b, vowel, sex, amp=1.0, breath=0.0, a=0.04, r=0.08, curve=1.0):
+    """one wordless syllable: pitch glides f0a→f0b, a vowel (or a closed-mouth "m"), some breath"""
+    n = int(d * sr)
+    k = 1.75 if sex == "f" else 1.0
+    fs = 1.17 if sex == "f" else 1.0
+    t = np.linspace(0, 1, n) ** curve
+    f0 = (f0a + (f0b - f0a) * t) * k
+    src = glottal(f0, sr)
+    v = formants(src, VOWELS[vowel], sr, fs, nasal=(vowel == "m"))
+    if breath:
+        v += breath * formants(white(n), VOWELS["h" if vowel == "m" else vowel], sr, fs) * 0.6
+    e = env_adsr(n, sr, a, max(0.0, d - a - r * 2), r)
+    return v * e * amp
+
+
+def vox(sr, parts, gap=0.0, room=0.12):
+    """string syllables together: parts = [(at_seconds, sound)]"""
+    end = max(at + len(s) / sr for at, s in parts) + 0.3
+    x = np.zeros(int(end * sr))
+    for at, s in parts:
+        place(x, s, int(at * sr))
+    return trim_tail(reverb(x, sr, wet=room, dur=0.5, decay=0.12, bright=4000), sr)
+
+
+def bark_greet(sex):
+    def f(sr):   # a friendly "mm-hm!" — two hums, the second rising
+        p = rng.uniform(0.92, 1.1)
+        a = syl(sr, 0.16, 120 * p, 128 * p, "m", sex, 0.8)
+        b = syl(sr, 0.26, 118 * p, 150 * p, rng.choice(["m", "uh"]), sex, 1.0, breath=0.05)
+        return vox(sr, [(0, a), (0.2 + rng.uniform(0, 0.05), b)])
+    return f
+
+
+def bark_hm(sex):
+    def f(sr):   # a merchant's or a guard's "hm?" — one hum that lifts at the end
+        p = rng.uniform(0.92, 1.08)
+        return vox(sr, [(0, syl(sr, 0.32, 112 * p, 150 * p, "m", sex, 1.0, curve=2.2))])
+    return f
+
+
+def bark_grumble(sex):
+    def f(sr):   # an unfriendly "hmph" — a low hum that drops, a short nose breath
+        p = rng.uniform(0.9, 1.05)
+        a = syl(sr, 0.24, 108 * p, 86 * p, "m", sex, 1.0, breath=0.08, curve=0.6)
+        n = int(0.12 * sr)
+        h = filt(white(n), "bandpass", [900, 3000], sr) * env_exp(n, sr, 0.005, 0.03) * 0.25
+        return vox(sr, [(0, a), (0.22, h)])
+    return f
+
+
+def bark_laugh(sex):
+    def f(sr):   # a warm innkeeper's laugh: "ha-ha-ha" falling, breathy
+        p = rng.uniform(0.92, 1.08)
+        k = int(rng.integers(3, 5))
+        parts = []
+        for i in range(k):
+            s = syl(sr, 0.13, (150 - i * 9) * p, (138 - i * 9) * p, "a", sex, 1.0 - i * 0.12, breath=0.35, a=0.012, r=0.03)
+            hn = int(0.04 * sr)
+            parts += [(i * 0.17, filt(white(hn), "bandpass", [700, 2600], sr) * np.hanning(hn) * 0.2), (i * 0.17 + 0.03, s)]
+        return vox(sr, parts, room=0.2)
+    return f
+
+
+def bark_effort(sex):
+    def f(sr):   # a fight effort: a short, pushed "hup!"/"hah!"
+        p = rng.uniform(0.92, 1.12)
+        v = rng.choice(["uh", "a", "e"])
+        return vox(sr, [(0, syl(sr, 0.17, 165 * p, 135 * p, v, sex, 1.0, breath=0.45, a=0.01, r=0.035, curve=0.5))], room=0.06)
+    return f
+
+
+def bark_hurt(sex):
+    def f(sr):   # hurt: a tight "ugh" with the breath knocked out
+        p = rng.uniform(0.92, 1.1)
+        a = syl(sr, 0.22, 175 * p, 120 * p, rng.choice(["uh", "u"]), sex, 1.0, breath=0.5, a=0.008, r=0.05, curve=0.4)
+        return vox(sr, [(0, a)], room=0.06)
+    return f
+
+
+def bark_knock(sex):
+    def f(sr):   # knocked down (never dead): a groan falling away and a tired breath out
+        p = rng.uniform(0.92, 1.06)
+        a = syl(sr, 0.5, 140 * p, 92 * p, "o", sex, 1.0, breath=0.4, a=0.03, r=0.12, curve=0.7)
+        n = int(0.45 * sr)
+        br = formants(white(n), VOWELS["h"], sr) * env_adsr(n, sr, 0.08, 0.15, 0.08) * 0.35
+        return vox(sr, [(0, a), (0.55, br)], room=0.1)
+    return f
+
+
 FX = {
     "spell-fire": fx_spell_fire, "spell-frost": fx_spell_frost, "spell-shock": fx_spell_shock,
     "spell-ward": fx_spell_ward, "spell-summon": fx_spell_summon, "ember": fx_ember,
@@ -1276,6 +1519,12 @@ FX = {
     "gate-open": fx_gate_open, "gate-close": fx_gate_close,
     "gather-herb": (fx_gather_herb, 2), "gather-ore": (fx_gather_ore, 2), "camp": fx_camp,
     "eat": fx_eat, "drink": fx_drink,
+    # [feelfx] menu sounds and stings
+    "menu-open": fx_menu_open, "menu-close": fx_menu_close, "journal": (fx_journal, 2), "list": (fx_list, 3), "unequip": (fx_unequip, 2),
+    "perk": fx_perk, "quest-start": fx_quest_start, "quest-done": fx_quest_done, "levelup-swell": fx_levelup_swell,
+    # [feelfx] barks (no words): -m / -f voices, the game shifts pitch a little per race
+    **{f"bark-{k}-{sx}": (mk(sx), nvar) for k, mk, nvar in (("greet", bark_greet, 3), ("hm", bark_hm, 2), ("grumble", bark_grumble, 2),
+       ("laugh", bark_laugh, 2), ("effort", bark_effort, 3), ("hurt", bark_hurt, 2), ("knock", bark_knock, 2)) for sx in ("m", "f")},
 }
 # ---------------------------------------------------------------- [mgcore] mini-game sounds (mgcore.js / mg_fight.js)
 def fx_mg_ink(sr):

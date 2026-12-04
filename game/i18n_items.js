@@ -114,6 +114,7 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     // ------------------------------------------------------------- favourites wheel (favwheel.js)
     "That can't go on the favourites wheel.": "Tego nie da się dodać do koła ulubionych.", "Removed from favourites.": "Usunięto z ulubionych.",
     "★ Added to favourites. Long-press the map or the compass to open the wheel.": "★ Dodano do ulubionych. Przytrzymaj mapę albo kompas, żeby otworzyć koło.",
+    "★ Added to favourites. Press F (or ★ on the bar) to open the wheel.": "★ Dodano do ulubionych. Naciśnij F (albo ★ na pasku), żeby otworzyć koło.",
     "Empty slot.": "Puste miejsce.", "No favourites yet.": "Nie masz jeszcze ulubionych.", "Open Items or Magic, pick something and tap": "Otwórz Przedmioty albo Magię, wybierz coś i stuknij",
     "Close favourites": "Zamknij ulubione", Favourites: "Ulubione", Favourite: "Ulubione", "★ Favourite": "★ Ulubione",
 

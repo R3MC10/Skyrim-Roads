@@ -4,8 +4,8 @@
    - Passive block: with a shield on your arm, any blow has a chance to be caught on it (blocked like a raised guard).
      12% base, +1% per 5 Blocking (up to +20%), +2% per Shield Wall rank, plus the block perks; at most 45%.
    - Shield bash (turn-based fights, replaces Shield up): 40% of your max stamina (at least 35). Small damage;
-     the foe loses its next turn. Tough foes shake it off 15% of the time, bosses and dragons 40%. Once stunned, a foe
-     can't be stunned again for 2 rounds (no stun-locking).
+     the foe is stunned and skips its next turn (stun.js). Tough foes shake it off 15% of the time, bosses and dragons
+     35%. After a stun ends the foe is braced until it has had a turn (no stun-locking).
    Perks: Power Bash (+15% to stun tough foes and bosses), Deadly Bash (bash damage grows with Blocking),
    Disarming Bash (stunned foes hit softer after), Shield Charge (your first bash always stuns). */
 const SHIELDFX = (() => {
@@ -35,10 +35,21 @@ const SHIELDFX = (() => {
     f.ehp -= d;
     if (typeof f.addXp === "function") f.addXp("Blocking", 12);
     const first = !f.tbBashed && typeof PFX !== "undefined" && PFX.has(s, "firstbash", f, {}); f.tbBashed = true;   // Shield Charge
+    let t = `Shield bash: ${Math.round(d)}`;
+    // [stun] stun.js: the foe skips its next turn. Bosses and dragons shake it off 35% of the time, elites and tough
+    // foes 15% (Power Bash takes 15% off that); a braced foe (it just came out of a stun) can't be stunned again yet
+    if (typeof STUN !== "undefined") {
+      const tier = STUN.tier(f), base = tier ? STUN.CFG.res[tier] : 0;
+      const r = STUN.foe(f, STUN.CFG.src.bash, { f, sure: first, shake: Math.max(0, base - (rk(s, "power_bash") ? 0.15 : 0)) });
+      if (r.why === "held") return t + ` (${n} is already stunned)`;
+      if (r.why === "braced") return t + ` (${n} is still braced, no stun)`;
+      if (!r.ok) return t + ` (${n} shakes it off)`;
+      const dis = pfx(s, "disarm", f); if (dis) f.disarmed = Math.max(f.disarmed || 0, dis);   // Disarming Bash
+      return t + `, ${n} is stunned and skips ${r.n === 1 ? "its next turn" : `${r.n} turns`}${dis ? ", their weapon knocked aside" : ""}!`;
+    }
     const tags = f.tags || new Set();
     const resist = tags.has("boss") || tags.has("dragon") ? 0.4 : tags.has("tough") ? 0.15 : 0;
     const shake = Math.max(0, resist - (rk(s, "power_bash") ? 0.15 : 0));
-    let t = `Shield bash: ${Math.round(d)}`;
     if (!first && (f.tbStunCd || 0) > 0) return t + ` (${n} is still braced, no stun)`;
     if (!first && Math.random() < shake) { f.tbStunCd = 1; return t + ` (${n} shakes it off)`; }
     f.tbStunLeft = 1; f.tbStunCd = 3;   // counts down at the end of each round: this one, then 2 more

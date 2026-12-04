@@ -246,12 +246,12 @@ const GEARMOD = (() => {
     if (META[id]) {
       const m = META[id], F = DATA.FAMILIES[m.fam], n = S ? (setCounts(S)[m.fam] || 0) : 0;
       out.push(T("Gear of the North: {f} (tier {t}).", { f: PL() ? F[1] : F[0], t: m.tier }));
-      out.push(T("Set ({n}/{m} worn): {b}", { n, m: S ? need(S) : 3, b: L(F[7]) }));
+      out.push(T("Set ({n}/{m} worn): {b}", { n: Math.min(n, S ? need(S) : 3), m: S ? need(S) : 3, b: L(F[7]) }));   // [qa_top] 6 pieces worn read 6/3
       if (F[5].town && F[2] <= 2) out.push(T("Sold in {t}.", { t: T(F[5].town) }));
     }
     if (UNIQ[id]) {
       const u = UNIQ[id];
-      out.push(L(u.story));
+      if (!(D.ITEMS[id] && D.ITEMS[id].desc === u.story.en)) out.push(L(u.story));   // [qa_top] the card already prints the item's desc (= its story): once is enough
       const src = u.src, where = src.reward ? "a reward from the Hall of Finds" : src.craft ? "forged at a forge" : "on tough foes and bosses";
       out.push(T("Where: {w}.", { w: T(where) }));
     }

@@ -46,6 +46,29 @@ jobs:
           name: www
           path: www
           retention-days: 3
+      - name: Full-size game files for the PC app's quick updates (before the phone shrink below)
+        # the PC app updates its game from these: full pictures and music, like the PC install itself
+        run: (cd www && zip -qr9 ../game-pc.zip .)
+      - name: Small full-size patches for the PC app from the last few builds
+        continue-on-error: true   # without them the PC app downloads game-pc.zip whole
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TO: ${{ github.run_number }}
+        run: |
+          FULL=$(stat -c %s game-pc.zip)
+          for tag in $(gh release list --limit 6 --json tagName -q '.[].tagName'); do
+            FROM=${tag#build-}
+            case "$FROM" in ''|*[!0-9]*) continue;; esac
+            [ "$FROM" -lt "$TO" ] || continue
+            gh release download "$tag" -p game-pc.zip -D "prevpc/$FROM" || continue
+            unzip -q "prevpc/$FROM/game-pc.zip" -d "prevpc/$FROM/game" || continue
+            node scripts/delta.mjs "prevpc/$FROM/game" www "$FROM" "$TO" "pcdelta/$FROM" || continue
+            (cd "pcdelta/$FROM" && zip -qr9 "../../game-pc-from${FROM}.zip" .)
+            SIZE=$(stat -c %s "game-pc-from${FROM}.zip")
+            if [ $((SIZE * 10)) -ge $((FULL * 8)) ]; then rm "game-pc-from${FROM}.zip"; fi
+          done
+          rm -rf prevpc pcdelta
+          ls -la game-pc*.zip
       - name: Phone-sized pictures and music (the PC build above keeps the full ones)
         run: node scripts/phoneimg.mjs www
       - name: Put the game inside the app
@@ -98,6 +121,7 @@ jobs:
           files: |
             RoadsOfTheNorth.apk
             game-shell*.zip
+            game-pc*.zip
             latest.json
           body: |
             ${{ env.CHANGES }}
