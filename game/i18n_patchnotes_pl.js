@@ -7,6 +7,11 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b494-stun": ["Ogłuszenie naprawdę ogłusza",
+      "Ogłuszony wojownik naprawdę traci teraz tury: uderzenie tarczą kosztuje 1 turę, paraliż 2 do 3, Nieustępliwa siła i Lodowa postać 1 do 3. Działa na wszystkich: wrogów, bossów, ciebie, twoich towarzyszy i przyjaciół w drużynie.",
+      "Wrogowie też mogą cię ogłuszyć: uderzenie tarczą albo potężny, zamachnięty cios czasem cię oszałamia i tracisz następną turę. Sprytniejsi wrogowie biją w tego, kto jest ogłuszony.",
+      "Bez zamykania w ogłuszeniu: gdy ogłuszenie mija, wojownik jest czujny, dopóki nie wykona tury. Bossowie są ogłuszeni najwyżej 1 turę i często się otrząsają, elitarni 2 tury; boss w nowej fazie się wyrywa.",
+      "Widać to wszędzie: znak ogłuszenia z liczbą tur na portrecie, „Ogłuszony” zamiast następnego ruchu wroga, wpis w dzienniku walki i napis nad wojownikiem. Każdy telefon w drużynie widzi to samo."],
     "b493-plitems": ["Polski na każdej karcie przedmiotu, zaklęcia i atutu",
       "Po polsku sprzęt ulepszony przy kamieniu szlifierskim (\"+2\", \"+3\") pokazuje teraz polską nazwę zamiast angielskiej, tak samo sprzęt wymieniony obok siebie na karcie przedmiotu.",
       "Karty ksiąg zaklęć, obrzędów, zwojów, jedzenia i zaklęć na sprzęcie są teraz w całości po polsku, tak samo opisy na kartach atutów, linijka \"jak podnieść\" przy umiejętnościach walki bronią i karty \"nowe dla ciebie\".",

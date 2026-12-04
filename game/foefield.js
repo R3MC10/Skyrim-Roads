@@ -590,7 +590,7 @@ const FOEFIELD = (() => {
      staggered, covering) */
   function stsOf(sess, x) {
     const fd = sess.field, s0 = x.i === fd.cur ? sess.f : x.st || {}, out = [];
-    if (s0.tbStunLeft > 0) out.push(["stun", 0]);
+    if (s0.tbStunLeft > 0) out.push(["stun", s0.tbStunLeft]);   // [stun] turns left
     if (s0.eParalyzed > 0) out.push(["para", s0.eParalyzed]);
     if (s0.fearTurns > 0) out.push(["fear", s0.fearTurns]);
     if (s0.calmTurns > 0) out.push([s0.calmFrenzy ? "frenzy" : "calm", s0.calmTurns]);
@@ -600,7 +600,7 @@ const FOEFIELD = (() => {
     if (fd.cover && fd.cover.by === x.i) out.push(["cover", 0]);
     return out.slice(0, 4);
   }
-  const STS = { stun: ["\u2738", "Stunned: loses its next turn"], para: ["\u2744", "Frozen: loses its next turn"], fear: ["!", "Afraid: cowers instead of attacking"], calm: ["\u262E", "Calmed: isn't fighting"], frenzy: ["\u2620", "Frenzied: hurts itself"], burn: ["\u2668", "Burning"], bleed: ["\u2665", "Bleeding"], stag: ["\u219D", "Staggered: acts later"], cover: ["\u26E8", "Covering an ally"] };
+  const STS = { stun: ["\u2738", "Stunned: skips its next turns"], para: ["\u2744", "Frozen: skips its next turns"], fear: ["!", "Afraid: cowers instead of attacking"], calm: ["\u262E", "Calmed: isn't fighting"], frenzy: ["\u2620", "Frenzied: hurts itself"], burn: ["\u2668", "Burning"], bleed: ["\u2665", "Bleeding"], stag: ["\u219D", "Staggered: acts later"], cover: ["\u26E8", "Covering an ally"] };
   const stsHTML = (x) => (x.sts && x.sts.length ? `<span class="rfst">${x.sts.map(([k, n]) => `<i class="rfs ${k}" title="${esc(tr(STS[k][1]))}">${STS[k][0]}${n ? `<small>${n}</small>` : ""}</i>`).join("")}</span>` : "");
   /* a teammate's phone: the field as the leader's phone has it (no numbers to swap, just the plates) */
   function mirror(sess, v) {
