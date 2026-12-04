@@ -85,12 +85,23 @@ const MGBARD = (() => {
     if (r === "dark") return chords.filter((c) => chordOf(c)?.dark).length >= 2;
     return true;   // loud / soft are asked of the dynamics
   }
-  /* the best the song allows (brute force over 6^n, n <= 7: fine; memo by the song) */
+  /* the best the song allows: a small DP over (bar, last chord, has a Storm, dark chords so far) */
   function best(pz) {
-    let top = -99; const ids = CHORDS.map((c) => c.id), cur = new Array(pz.n);
-    const go = (i) => { if (i === pz.n) { top = Math.max(top, points(pz, cur)); return; } for (const id of ids) { cur[i] = id; go(i + 1); } };
-    if (pz.n <= 7) go(0);
-    return Math.max(1, top);
+    const like = MOOD[pz.mood].like, n = pz.n, memo = new Map();
+    const go = (i, prev, storm, dark, first) => {
+      if (i === n) { const r = pz.req.id; return (r === "storm" ? storm : r === "dark" ? dark >= 2 : r === "home" ? first === "hearth" : true) ? 2 : 0; }   // the request granted
+      const key = i + "|" + prev + "|" + storm + "|" + dark + "|" + (first === "hearth" ? 1 : 0);
+      if (memo.has(key)) return memo.get(key);
+      let top = -99;
+      for (const c of CHORDS) {
+        let p = (c.n.includes(pz.notes[i]) ? 2 : 0) + (like.includes(c.id) ? 1 : 0) - (prev === c.id ? 1 : 0);
+        if (i === n - 1 && c.id === "hearth") p += 2 + (prev === "storm" ? 1 : 0);
+        p += go(i + 1, c.id, storm || c.id === "storm", Math.min(2, dark + (c.dark ? 1 : 0)), i === 0 ? c.id : first);
+        if (p > top) top = p;
+      }
+      memo.set(key, top); return top;
+    };
+    return Math.max(1, go(0, "", false, 0, ""));
   }
   /* the line's level (1..5) over each bar, from the drawn curve (bar centres) */
   const barX = (pz, i) => 14 + ((i + 0.5) * 140) / pz.n;
