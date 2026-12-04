@@ -10,6 +10,17 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
+    { id: "b999-combat2", build: 999, date: "4 Dec 2026", title: "New combat (beta): the Warbeat", items: [
+      "Try the new fights: Settings → Fights → New combat (beta). Every fighter has a bar that fills over time. Line up to three moves in your bar and they all go off when it's full; Unleash fires them early. The old fights stay as they are until you switch.",
+      "Fight pace: in Calm the clock waits while you choose; in Brisk it never stops.",
+      "Roles (from level 4): Hewer, Emberhand, Bonesetter, Shieldwall, Hexweaver and Skald. Each gives a bonus and Auto plays it. Your followers take roles too.",
+      "Banners (from level 6): Wolf, Bear and Raven. Raise one mid-fight with one tap and everyone swaps roles; ✎ edits them.",
+      "Strain (from level 8): keep hitting a foe and the gold line under its health fills. When it's full the foe cracks: it reels, its big attack is broken, it takes a lot more damage, and a power attack or a shield bash knocks it down. Bosses are harder to crack.",
+      "Party fights run in real time: the leader's phone runs the clock, you line up your moves on your own phone and they go when your bar fills. Nothing lined up? After 3 seconds Auto plays for you, or you just guard (Settings → Fights). Pick your own role within the leader's banner.",
+      "Big moments look big: ink slashes and spells, a short pause on heavy blows, the camera leaning in, gold numbers on a cracked foe. Reduce motion and Battery saver keep it calm.",
+      "At the end you get a plain tally of how it went (fight time, damage, the biggest hit, cracks) above what you got.",
+      "Your first fight on the bar shows a few quick tips. New role perks wait in seven skill trees (only with the new combat on).",
+    ] },
     { id: "b502-towntab", build: 502, date: "4 Dec 2026", title: "Town, Social and Menu made simple", items: [
       "Arriving in a town shows the town itself: its painting with glowing places standing on the buildings (inn, smithy, market, temple, districts, your house, the lodge, stables...). Tap one to walk in; its back button brings you out again.",
       "At night the windows light up and the places glow with them. Closed places go grey.",

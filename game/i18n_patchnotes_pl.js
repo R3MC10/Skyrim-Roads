@@ -7,6 +7,16 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b999-combat2": ["Nowa walka (beta): Rytm bitwy",
+      "Wypróbuj nowe walki: Ustawienia → Walki → Nowa walka (beta). Każdy walczący ma pasek, który napełnia się z czasem. Ustaw w szyku do trzech ruchów, a ruszą wszystkie naraz, gdy pasek się zapełni; Uwolnij odpala je wcześniej. Stare walki zostają, dopóki nie przełączysz.",
+      "Tempo walki: przy Spokojnym zegar czeka, aż wybierzesz; przy Żwawym nigdy nie staje.",
+      "Role (od 4. poziomu): Rębacz, Rozpalacz, Znachor, Ściana Tarcz, Urocznik i Skald. Każda daje premię, a Auto ją gra. Twoi towarzysze też biorą role.",
+      "Chorągwie (od 6. poziomu): Wilka, Niedźwiedzia i Kruka. Podnieś jedną w walce jednym dotknięciem, a wszyscy zmienią role; ✎ je edytuje.",
+      "Napór (od 8. poziomu): bij wroga dalej, a złota linia pod jego zdrowiem się napełnia. Gdy się zapełni, wróg pęka: zatacza się, jego wielki atak przepada, dostaje dużo więcej obrażeń, a potężny cios albo uderzenie tarczą go powala. Bossów trudniej złamać.",
+      "Walki w drużynie toczą się na żywo: telefon przywódcy prowadzi zegar, ty ustawiasz ruchy w szyku na swoim telefonie, a ruszają, gdy twój pasek się zapełni. Nic nie ustawiłeś? Po 3 sekundach gra za ciebie Auto albo tylko się osłaniasz (Ustawienia → Walki). Wybierz własną rolę pod chorągwią przywódcy.",
+      "Wielkie chwile wyglądają wielko: cięcia i czary tuszem, krótka pauza przy ciężkich ciosach, kamera, która się nachyla, złote liczby na pękniętym wrogu. Ograniczony ruch i Oszczędzanie baterii trzymają to w spokoju.",
+      "Na koniec dostajesz zwykłe podsumowanie, jak poszło (czas walki, obrażenia, najmocniejszy cios, pęknięcia), nad tym, co zdobyłeś.",
+      "Pierwsza walka na pasku pokazuje kilka szybkich wskazówek. Nowe atuty ról czekają w siedmiu drzewkach umiejętności (tylko z nową walką)."],
     "b502-towntab": ["Miasto, Społeczność i Menu po prostu",
       "Gdy wchodzisz do miasta, widzisz samo miasto: jego obraz ze świecącymi miejscami na budynkach (karczma, kuźnia, targ, świątynia, dzielnice, twój dom, loża, stajnie...). Dotknij jednego, żeby wejść; przycisk wstecz wyprowadza cię z powrotem.",
       "Nocą zapalają się okna, a miejsca świecą razem z nimi. Zamknięte miejsca robią się szare.",

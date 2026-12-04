@@ -252,7 +252,7 @@ const TB = (() => {
       const cur = fd.foes[fd.cur != null ? fd.cur : 0];
       if (cur) f.ehp = cur.hp;
     } else f.ehp = Math.max(1, Math.round((sess.ehpMax || f.ehp) * k));
-    sess.carried = { frac: k, from: c.from || null };
+    sess.carried = { frac: k, from: c.from || null, ...(c.wb ? { wb: c.wb } : {}) };   // [warbeat] the old leader's clock (warbeat_party.js restore)
   }
   class Session {
     constructor(f, opts = {}) {
@@ -1088,7 +1088,7 @@ const TB = (() => {
     if (!el) { el = document.createElement("div"); el.id = "tbf"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", "Turn-based fight"); document.body.appendChild(el); }
     el.className = "tbf ink";
     el.addEventListener("click", onClick);
-    const r = sess.begin();
+    const r = (typeof WBUI !== "undefined" && WBUI.start(sess)) || sess.begin();   // [warbeat] the Warbeat runs the fight on time bars (warbeat.js, behind a switch)
     render(r);
     if (sess.done && !ui.paceT) render({ turn: "done" });
     tickWait();
@@ -1322,6 +1322,7 @@ const TB = (() => {
     if (typeof FOEFIELD !== "undefined") { try { FOEFIELD.decorate(el, sess); } catch (e) { console.warn("rows", e); } }
     if (typeof INTENTPREV !== "undefined") { try { INTENTPREV.decorate(el, sess); } catch (e) { console.warn("intents", e); } }   // [intents-sts] intents on every foe plate, incoming damage on every hero's bar   // [rows] both sides' front and back rows, tap a foe to aim   // the slim foe plate, the scrollable log (foepanel.js)
     if (typeof PHONEFIGHT !== "undefined") { try { PHONEFIGHT.decorate(el, sess); } catch (e) { console.warn("phonefight", e); } }   // phones: the log folds, the foe's health in numbers (phonefight.js)
+    if (sess.wb && typeof WBUI !== "undefined") { try { WBUI.decorate(el, sess); } catch (e) { console.warn("warbeat", e); } }   // [warbeat] the beat bars
     if (typeof FIGHTPRES !== "undefined") { try { FIGHTPRES.after(el); } catch (e) { console.warn("fightpres", e); } }   // one big banner at a time (fightpres.js)
   }
   /* floating numbers for what just happened: damage coloured by element, heals, crits, and what you spent */
@@ -1445,6 +1446,7 @@ const TB = (() => {
     if (b.dataset.tbx === "rosterx") { ui.rosterOpen = false; return step(null, true); }
     if (b.dataset.tbx === "skipp") { if (sess.skipPlayer && sess.skipPlayer(b.dataset.pid)) return step(sess.advance()); return step(); }   // the leader skips a quiet player: they guard
     if (typeof HOTBAR !== "undefined" && HOTBAR.click(b, sess)) { ui.menu = null; return step(); }   // hotbar.js: Edit hotbar, slots and the picker
+    if (sess.wb && typeof WBUI !== "undefined" && WBUI.click(b, ui)) return;   // [warbeat] moves line up in your beat bar
     if (b.dataset.tba) {
       ui.menu = null;
       const root = document.getElementById("tbf"), tgt = root?.dataset.tbt; if (root) delete root.dataset.tbt;
@@ -1515,6 +1517,7 @@ const TB = (() => {
     if (el) { el.removeEventListener("click", onClick); el.remove(); }
     clearInterval(waitT);
     if (ui) clearTimeout(ui.paceT);
+    if (typeof WBUI !== "undefined") WBUI.stop();
     if (typeof FIGHTREAD !== "undefined") FIGHTREAD.stop();
     if (typeof HOTBAR !== "undefined") HOTBAR.reset0();
     const cb = ui?.onDone;
@@ -1593,7 +1596,8 @@ const TB = (() => {
       next: typeof INIT !== "undefined" && sess.ini ? INIT.predict(sess).map((o) => ({ id: o.id, name: o.name, init: o.init, side: o.side, slot: o.slot, pid: o.al?.pid || null, fid: o.al?.fid || null, uid: o.uid })) : [],
       cur: sess.cur ? { id: sess.cur.id, name: sess.cur.name, pid: sess.cur.al?.pid || null } : null, evs,
       escaped: sess.done ? !!f.escaped : null, ...(typeof PARTYSPELLS !== "undefined" ? PARTYSPELLS.forRecord(sess) : {}),
-      ...(typeof CHANNEL !== "undefined" ? CHANNEL.forRecord(sess) : {}), ...(sess.field && typeof FOEFIELD !== "undefined" ? { field: FOEFIELD.view(sess) } : {}) };   // [channel] the moves being prepared right now (also restores them after a reconnect)   // crafted spells cast in this fight (partyspells.js)
+      ...(typeof CHANNEL !== "undefined" ? CHANNEL.forRecord(sess) : {}), ...(sess.field && typeof FOEFIELD !== "undefined" ? { field: FOEFIELD.view(sess) } : {}),
+      ...(sess.wb && typeof WBPARTY !== "undefined" ? WBPARTY.forRecord(sess) : {}) };   // [warbeat] everyone's bars, for every phone (warbeat_party.js)   // [channel] the moves being prepared right now (also restores them after a reconnect)   // crafted spells cast in this fight (partyspells.js)
   }
   /* [fightsync] a short fingerprint of what a fight screen shows: the foe's health, the round, the wave, a foe that
      turned or fled, and everyone's health. The leader's phone puts it in the record; a teammate's phone works out the
@@ -1702,5 +1706,5 @@ const TB = (() => {
 
   /* sharedfight.js: open a teammate's view of a fight, and redraw it when the leader's phone sends news */
   function redraw(sess, state) { if (ui && ui.sess === sess && open) render(state || sess.advance()); }
-  return { carry, get carrying() { return carryNext; }, fingerprint, liveHp, T, sceneLines, stats, dprOf, cost, preview, aiPick, targetOrder, Session, simulate, call, enabled, init, remoteFor, watchTurns, safeSave, zoneOf, play, redraw, fightState, voice, FOE_KEYS, BUFF_KEYS, costTxt, costHTML, base, close: () => { if (open) close(); }, abort, get open() { return open; }, get session() { return open && ui ? ui.sess : null; }, ATK_SP, AP, GUARD_AP, GUARD_MAX, apOf, guardFor, MAX_ACTS, MAX_POTS, REPEAT, HIT_CAP, FOE_HP, PARTY_HP, TURN_SECONDS, syncInPlace, _origRun: origRun };
+  return { carry, get carrying() { return carryNext; }, fingerprint, liveHp, T, sceneLines, stats, dprOf, cost, preview, aiPick, targetOrder, Session, simulate, call, enabled, init, remoteFor, watchTurns, safeSave, zoneOf, play, redraw, fightState, voice, FOE_KEYS, BUFF_KEYS, costTxt, costHTML, base, close: () => { if (open) close(); }, abort, get open() { return open; }, get ui() { return ui; }, get busy() { return !!(ui && (ui.paceT || ui.timing)); }, toast: (t) => { if (hooks.toast) hooks.toast(t); }, iconOf, get session() { return open && ui ? ui.sess : null; }, ATK_SP, AP, GUARD_AP, GUARD_MAX, apOf, guardFor, MAX_ACTS, MAX_POTS, REPEAT, HIT_CAP, FOE_HP, PARTY_HP, TURN_SECONDS, syncInPlace, _origRun: origRun };
 })();

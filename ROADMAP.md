@@ -72,6 +72,7 @@ our own marked [OURS]; plain-language UI; phone first.
 - Smart AI combat (default; custom tactics optional), crafting mini-games, motion design (63)
 
 ## In progress
+- Remi's Claude — **combat rework: the Warbeat** (claude/atb, behind Settings → Fights → New combat (beta) / `?atb`): time bars with a line-up of moves (solo Calm/Brisk, party real-time), role banners swapped mid-fight, a strain gauge that cracks foes, cinematic FX and a plain end-of-fight tally (no ratings). Design + EN/PL terms: COMBAT2.md. Files: warbeat*.js, i18n_warbeat.js, hooks in tbfight.js.
 - Remi's Claude — **Hero tab redesign** (claude/herotab): skill sky of constellations (swipe between signs, zoom in, next goals, build planner with ghost stars), SkyUI-style inventory (junk/favourite marks, sell junk in one tap, compare arrows, big item preview), Hero hub (painted hero scene, compact stats, big tiles).
 - Remi's Claude — **story round 2** (claude/story2, b479): Act II hunters' lodge contract on the troll trail (huntmod story trails), Act IV Orotheim changing vault with a fixed vault room + Escrow-Keeper (dyndun), Act V Collector scene + sail-home moment + travel fixes; companion lines at each beat (nc_story2.js).
 - Remi's Claude — **fight readability** (claude/fightread): fight screen (text 12 px+, taps 44 px+, Polish labels hyphenated, party of 8) and the World map's round buttons (44 px, wrap into two columns on the road) readable on phones; tests/fighttext_ui.py.

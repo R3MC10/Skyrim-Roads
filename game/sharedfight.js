@@ -77,6 +77,7 @@ const SHAREDFIGHT = (() => {
       const f = this.f, me = this.me;
       if (!d || this.done) return;
       if (typeof PARTYSPELLS !== "undefined") PARTYSPELLS.learn(d.spells, f.s);   // the crafted spells cast in this fight (partyspells.js)
+      if (typeof WBPARTY !== "undefined") WBPARTY.fromHost(this, d);   // [warbeat] the leader's bars (warbeat_party.js)
       if (typeof CHANNEL !== "undefined") CHANNEL.fromHost(this, d);   // [channel] teammates preparing a move: their bars and poses, results from the leader's phone
       if (d.t !== this.lastT) { this.lastT = d.t; this.heard = Date.now(); }
       this.host = d.owner; this.hostName = d.ownerName || "Your leader";
@@ -301,7 +302,7 @@ const SHAREDFIGHT = (() => {
       if (!d) { sess.end("broke"); TB.redraw(sess); return; }
       // [fightsync] the leader's phone sends its record again while it waits (a lost one used to hang a turn): an
       // unchanged repeat only refreshes "we heard from the leader" and the repeats; it doesn't redraw the screen under your thumb
-      const { t, _v, _by, ...body } = d, key = JSON.stringify(body);
+      const { t, _v, _by, wb, ...body } = d, key = JSON.stringify(body);   // [warbeat] the bars move every record: the bar view follows them by itself
       const same = key === mir.key; mir.key = key;
       sess.sync(d); if (!same || sess.done) TB.redraw(sess); showSync(sess);
       return;
@@ -336,6 +337,7 @@ const SHAREDFIGHT = (() => {
       frac = hp / mx;
     } else frac = (+f.ehp || 0) / Math.max(1, sess.ehpMax || f.ehp0 || f.ehp || 1);
     const carry = { foe: f.e?.name || null, frac: Math.max(0.05, Math.min(1, Number.isFinite(frac) ? frac : 1)), round: sess.round || 0, from: hostId || sess.host || null };
+    if (sess.wb && sess.wb.member && sess.wb.carryOut) { try { carry.wb = sess.wb.carryOut(); } catch (e) { /* the bars start fresh */ } }   // [warbeat] the clock goes on
     closed[sess.fid] = true; sess.done = true; sess.how = "handed"; if (mir && mir.sess === sess) mir = null;
     const S = hooks.S ? hooks.S() : f.s;
     if (S && f.s === S && typeof G !== "undefined" && G.setHealth && G.maxHealth) {
