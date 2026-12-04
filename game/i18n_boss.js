@@ -32,6 +32,7 @@
     "{0} gets angry and hits harder": "{0} wpada w gniew i bije mocniej",
     "{0} calls for help": "{0} woła o pomoc",
     "{0} changes": "{0} się zmienia",
+    "it breaks free of the stun": "otrząsa się z ogłuszenia",   // [stun] a new phase breaks it
     "Phase {0}: {1}": "Faza {0}: {1}", "Phase {0}/{1}": "Faza {0}/{1}", "Phase {0}": "Faza {0}",
     "it hits {0}% harder": "bije o {0}% mocniej", "{0} joins in": "{0} dołącza", "its magic turns to {0}": "jego magia zmienia się w {0}",
     "{0}: you take damage every round": "{0}: co rundę tracisz zdrowie",

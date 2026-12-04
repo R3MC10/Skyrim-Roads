@@ -341,7 +341,7 @@ const JOBSMOD = (() => {
     const m = st(s).mer;
     if (m.con) return { err: W("Finish the contract you have first.", "Najpierw skończ kontrakt, który masz.") };
     const o = conOffers(s, s.location, t).find((x) => x.key === key); if (!o) return { err: W("That contract is gone.", "Tego kontraktu już nie ma.") };
-    m.con = { ...o, t, due: t + CON_DUE, amb: 0, lost: 0 };
+    m.con = { ...o, t, amb: 0, lost: 0 };
     st(s).mem.push({ k: key, t }); st(s).mem = st(s).mem.filter((x) => t - x.t < MEM_DAYS * DAY).slice(-MEM_N);
     return { ok: 1, text: `${W("Contract signed: take the wagon to", "Kontrakt podpisany: zaprowadź wóz do")} ${PN(o.to)}. ${W("It's in your Journal.", "Masz go w Dzienniku.")}` };
   }
@@ -357,10 +357,10 @@ const JOBSMOD = (() => {
     return { ok: 1, text: `${W("The wagon rolls in. The factor counts the crates and pays you", "Wóz wtacza się do miasta. Faktor liczy skrzynie i płaci ci")} ${pay} ${W("gold", "złota")}.${c.lost ? " " + W("(Some crates were stolen on the way.)", "(Część skrzyń skradziono po drodze.)") : ""}` };
   }
   function conDrop(s) { const m = st(s).mer; if (!m.con) return { err: W("You have no contract.", "Nie masz kontraktu.") }; m.con = null; return { ok: 1, text: W("You hand the wagon to someone else. The guild won't be pleased.", "Oddajesz wóz komuś innemu. Cech nie będzie zadowolony.") }; }
-  function conExpire(s, t = now()) { const m = st(s).mer; if (m.con && m.con.due < t) { ledger(s, { k: "late", g: m.con.g, n: m.con.n, gold: 0, town: m.con.to }); m.con = null; return true; } return false; }
+  function conExpire() { return false; }   // [journal] a signed contract never runs out (owner: no expiry on taken jobs)
   /* engine.js rollEncounter: bandits after the contract's wagon -> an encounter or null */
   function roadFoe(s, t = now(), rnd = Math.random) {
-    const c = s.jmod && s.jmod.mer && s.jmod.mer.con; if (!c || !s.trip || c.due < t) return null;
+    const c = s.jmod && s.jmod.mer && s.jmod.mer.con; if (!c || !s.trip) return null;
     const max = c.risky ? 2 : 1; if (c.amb >= max) return null;
     if (rnd() > (c.risky ? 0.6 : 0.35) * (1 - Math.min(0.8, pf(s, "jmrisk")))) return null;
     c.amb++;
@@ -396,7 +396,7 @@ const JOBSMOD = (() => {
   }
 
   // ====================================================================== career jobs
-  const MAX_JOBS = 2, MEM_DAYS = 20, MEM_N = 160;
+  const MAX_JOBS = Infinity, MEM_DAYS = 20, MEM_N = 160;   // [journal] no cap on career jobs (owner: jobs unlimited)
   function counter(s, c, k) {
     const j = st(s);
     if (c === "bard") return j.bard[k] || 0;
@@ -473,7 +473,6 @@ const JOBSMOD = (() => {
   function takeJob(s, c, key, t = now()) {
     const j = st(s);
     if (!inTown(s)) return { err: W("Jobs are taken in town.", "Roboty bierze się w mieście.") };
-    if (j.jobs.filter((x) => x.c === c).length >= MAX_JOBS) return { err: W("You have two of these jobs already. Finish one first.", "Masz już dwie takie roboty. Najpierw skończ jedną.") };
     const o = offers(s, c, s.location, t).find((x) => x.key === key); if (!o) return { err: W("That job is gone.", "Tej roboty już nie ma.") };
     const task = taskOf(c, o.task);
     const job = { ...o, id: `${c}-${Math.floor(t)}-${hash(key) % 997}`, t, base: absolute(task) ? 0 : measure(s, c, task, o.p) };
@@ -483,7 +482,7 @@ const JOBSMOD = (() => {
   function handIn(s, id) {
     const j = st(s), job = j.jobs.find((x) => x.id === id);
     if (!job) return { err: W("That job is over.", "Ta robota już się skończyła.") };
-    if (!inTown(s)) return { err: W("Hand it in at any town.", "Oddaj ją w dowolnym mieście.") };
+    if (!atGiver(s, job)) return { err: `${W("Hand it in to", "Oddaj ją:")} ${giverOf(job)} (${PN(job.from)}).` };   // [journal] the one who gave you the job pays
     const p = progress(s, job); if (p.have < p.need) return { err: `${W("Not yet:", "Jeszcze nie:")} ${p.have}/${p.need}.` };
     const task = taskOf(job.c, job.task), tw = DT.JOBS[job.c].twists[job.ti];
     if (task.kind === "hand:white") takeN(s, "pelt_white", job.n);
@@ -498,6 +497,7 @@ const JOBSMOD = (() => {
   }
   function dropJob(s, id) { const j = st(s), n = j.jobs.length; j.jobs = j.jobs.filter((x) => x.id !== id); return j.jobs.length < n ? { ok: 1, text: W("You let that job go.", "Odpuszczasz tę robotę.") } : { err: W("That job is over.", "Ta robota już się skończyła.") }; }
   const giverOf = (job) => L(DT.JOBS[job.c].givers[job.gi]);
+  const atGiver = (s, job) => inTown(s) && (!job.from || s.location === job.from);
   const twistOf = (job) => L(DT.JOBS[job.c].twists[job.ti].text);
   const CAREER_NAME = { bard: ["Bard", "Bard"], merchant: ["Merchant", "Kupiec"], hunter: ["Hunter", "Myśliwy"] };
 
@@ -549,12 +549,12 @@ const JOBSMOD = (() => {
           objective: jobText(job.c, job), text: twistOf(job), prog: { have: p.have, need: p.need }, reward: `${job.pay} ${W("gold", "złota")}`,
           place: job.p.t && task && /town/.test(task.kind) ? job.p.t : null, tab: "active", cat: W("Jobs", "Roboty"),
           abandon: (s) => { const r = dropJob(s, job.id); return r.err ? { err: r.err } : r.text; },
-          act: here && p.have >= p.need ? { label: W("Hand it in", "Oddaj"), run: (s) => { const r = handIn(s, job.id); return r.err ? { err: r.err } : r.text; } } : null });
+          ready: p.have >= p.need, giverAt: job.from, act: atGiver(S, job) && p.have >= p.need ? { label: W("Hand it in", "Oddaj"), run: (s) => { const r = handIn(s, job.id); return r.err ? { err: r.err } : r.text; } } : null });
       }
       const c = j.mer.con;
       if (c) out.push({ key: `jmc:${c.key}`, title: `${W("Caravan contract", "Kontrakt karawanowy")}: ${PN(c.from)} → ${PN(c.to)}`, giver: L(DT.CON_GIVERS[c.gi]), giverPic: () => "", from: c.from,
         objective: `${W("Take the wagon to", "Zaprowadź wóz do")} ${PN(c.to)} (${c.n} × ${L(DT.GOODS[c.g].name).toLowerCase()}).${c.risky ? " " + W("Risky road.", "Ryzykowna droga.") : ""}`,
-        text: c.lost ? W("Robbers took some crates. You'll be paid less.", "Rabusie zabrali część skrzyń. Dostaniesz mniej.") : "", prog: null, due: c.due, reward: `${conPay(c)} ${W("gold", "złota")}`,
+        text: c.lost ? W("Robbers took some crates. You'll be paid less.", "Rabusie zabrali część skrzyń. Dostaniesz mniej.") : "", prog: null, due: null, reward: `${conPay(c)} ${W("gold", "złota")}`,
         place: c.to, tab: "active", cat: W("Contracts", "Kontrakty"), abandon: (s) => conDrop(s).text,
         act: S.location === c.to && here ? { label: W("Deliver", "Dostarcz"), run: (s) => { const r = conDeliver(s); return r.err ? { err: r.err } : r.text; } } : null });
       return out;
@@ -614,7 +614,7 @@ const JOBSMOD = (() => {
     const j = st(s), mine = j.jobs.filter((x) => x.c === c), offer = offers(s, c);
     const row = (job, own) => { const p = own ? progress(s, job) : null;
       return `<div class="item jm-job"><div class="t">${esc(jobText(c, job))}<span>${esc(giverOf(job))} · ${esc(twistOf(job))}</span>${own ? `<span>${p.have}/${p.need}</span>${bar(p.have, p.need)}` : ""}</div>
-        ${own ? (p.have >= p.need ? `<button class="btn sm pri" data-act="jobsmod" data-op="jhand" data-id="${esc(job.id)}">${esc(W("Hand in", "Oddaj"))} +${job.pay}</button>` : `<button class="btn sm" data-act="jobsmod" data-op="jdrop" data-id="${esc(job.id)}">${esc(W("Drop", "Porzuć"))}</button>`)
+        ${own ? (p.have >= p.need && atGiver(s, job) ? `<button class="btn sm pri" data-act="jobsmod" data-op="jhand" data-id="${esc(job.id)}">${esc(W("Hand in", "Oddaj"))} +${job.pay}</button>` : p.have >= p.need ? `<span class="jr-ready">${esc(W("Ready: go back to", "Gotowe: wróć do"))} ${esc(PN(job.from))}</span>` : `<button class="btn sm" data-act="jobsmod" data-op="jdrop" data-id="${esc(job.id)}">${esc(W("Drop", "Porzuć"))}</button>`)
           : `<button class="btn sm" data-act="jobsmod" data-op="jtake" data-c="${c}" data-id="${esc(job.key)}">${esc(W("Take", "Weź"))} · ${job.pay}</button>`}</div>`; };
     return `<h3>${esc(W("Jobs", "Roboty"))}</h3>${mine.map((x) => row(x, true)).join("")}${offer.map((x) => row(x, false)).join("") || (mine.length ? "" : `<p class="sub">${esc(W("Nothing new today.", "Dziś nic nowego."))}</p>`)}`;
   }

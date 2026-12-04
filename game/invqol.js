@@ -24,7 +24,16 @@ const INVQOL = (() => {
   function toggleKeep(s, id) {
     const r = G.invRow(s, id); if (!r) return "You don't have that.";
     if (r.keep) { delete r.keep; return `${nameOf(r)} is no longer marked Keep.`; }
-    r.keep = 1; return ` ${nameOf(r)} marked Keep. Bulk selling will leave it alone.`;
+    delete r.junk; r.keep = 1; return ` ${nameOf(r)} marked Keep. Bulk selling will leave it alone.`;
+  }
+  /* [herotab] Junk: your own mark. Junk is sold by "Sell all junk" (and the one-tap button in the Items menu) even
+     if it's worth a lot; Keep and Junk rule each other out. Worn and quest things are never junk. */
+  const isJunk = (r) => !!r?.junk;
+  function toggleJunk(s, id) {
+    const r = G.invRow(s, id); if (!r) return "You don't have that.";
+    if (r.junk) { delete r.junk; return `${nameOf(r)} is no longer marked Junk.`; }
+    if (isQuest(r)) return `${nameOf(r)} is needed for a quest: it can't be junk.`;
+    delete r.keep; r.junk = 1; return `${nameOf(r)} marked Junk. Sell all your junk in one tap at any shop.`;
   }
   const isFav = (s, r) => typeof FAVWHEEL !== "undefined" && !!s && FAVWHEEL.has(s, FAVWHEEL.entryFor(s, r.id));
   const isUnique = (r) => { const it = item(r); return !!it && !!(it.unique || it.dae || (it.noTrade && (it.value || 0) >= 1000)); };
@@ -75,11 +84,14 @@ const INVQOL = (() => {
     return c > 0 ? `<i class="iq-up" title="${up}: ${esc(t)}" aria-label="${upA}">▲</i>` : `<i class="iq-dn" title="${dn}: ${esc(t)}" aria-label="${dnA}">▼</i>`;
   }
   /* the little marks after an item's name in lists */
-  const badge = (s, itemId, r = null) => (r && (isKeep(r) || isFav(s, r)) ? `<i class="iq-keep" title="${isKeep(r) ? "Keep" : "Favourite"}" aria-label="${isKeep(r) ? "Kept" : "Favourite"}">${isKeep(r) ? "" : "★"}</i>` : "") + arrow(s, itemId, r);
+  const JK = typeof GI !== "undefined" && GI.ch ? GI.ch("coin") : "";
+  const badge = (s, itemId, r = null) => (r && isJunk(r) ? `<i class="iq-jk" title="Junk" aria-label="Marked junk">${JK}</i>` : "") + (r && (isKeep(r) || isFav(s, r)) ? `<i class="iq-keep" title="${isKeep(r) ? "Keep" : "Favourite"}" aria-label="${isKeep(r) ? "Kept" : "Favourite"}">${isKeep(r) ? "" : "★"}</i>` : "") + arrow(s, itemId, r);
 
   // ---------------------------------------------------------------- junk
   function junkWhy(s, r, worn, fence) {
-    const it = item(r); if (!it || worn.has(r.id) || isProtected(s, r) || isEnchanted(r)) return "";
+    const it = item(r); if (!it || worn.has(r.id)) return "";
+    if (isJunk(r) && !isQuest(r) && (!r.stolen || fence)) return "you marked it junk";   // [herotab] your own mark wins
+    if (isProtected(s, r) || isEnchanted(r)) return "";
     if (r.stolen && !fence) return "";
     if (r.nm || r.cv != null) return "";   // things you made or named stay
     if ((it.slot === "valuable" && !r.item.startsWith("gem_") || ((it.slot === "ring" || it.slot === "amulet") && !it.unique)) && (it.value || 0) < VALUABLE) return "trinket";   // plain rings and amulets (enchanted ones never count)
@@ -200,6 +212,7 @@ const INVQOL = (() => {
   function acts(s, r, worn, small = true) {
     if (!r || !item(r)) return [];
     const c = small ? "btn sm" : "btn", out = [`<button class="${c} iq-k ${isKeep(r) ? "on" : ""}" data-act="iqkeep" data-id="${r.id}" aria-pressed="${isKeep(r)}">${isKeep(r) ? " Kept" : " Keep"}</button>`];
+    if (!worn && !isQuest(r)) out.push(`<button class="${c} iq-j ${isJunk(r) ? "on" : ""}" data-act="iqjunkmark" data-id="${r.id}" aria-pressed="${isJunk(r)}">${isJunk(r) ? "Junk ✓" : "Junk"}</button>`);   // [herotab] your own junk mark
     if (!worn && !isQuest(r)) {
       out.push(`<button class="${c}" data-act="iqdrop" data-id="${r.id}" data-n="1">Drop</button>`);
       if (r.qty > 1) out.push(`<button class="${c}" data-act="iqdrop" data-id="${r.id}" data-n="${r.qty}">Drop all</button>`);
@@ -235,6 +248,7 @@ const INVQOL = (() => {
       case "iqsellmode": pending = null; ctx.closeModal(); ctx.sellMode?.(); return true;
       case "iqheavy": pending = null; ctx.closeModal(); ctx.heavyPack?.(); return true;
       case "iqkeep": ctx.say(toggleKeep(s, id)); return true;
+      case "iqjunkmark": ctx.say(toggleJunk(s, id)); return true;   // [herotab]
       case "iqsort": if (b.dataset.id === "type") delete s.invSort; else s.invSort = b.dataset.id; ctx.render(); return true;
       case "iqdrop": {
         const r = G.invRow(s, id); if (!r) return true;
@@ -273,7 +287,7 @@ const INVQOL = (() => {
   // install the sale wrapper once (G.sell is called through the G object everywhere)
   if (typeof G !== "undefined" && G.sell && !G.sell.iq) { const w = wrapSell(G.sell); w.iq = true; G.sell = w; }
 
-  return { VALUABLE, UNDO_GAME_SECONDS, SORTS, isKeep, toggleKeep, isFav, isUnique, isQuest, isEnchanted, isProtected, confirmWhy, compare, arrow, badge, junk, sorted, sortHTML,
+  return { VALUABLE, UNDO_GAME_SECONDS, SORTS, statOf, isKeep, toggleKeep, isJunk, toggleJunk, isFav, isUnique, isQuest, isEnchanted, isProtected, confirmWhy, compare, arrow, badge, junk, sorted, sortHTML,
     overAfter, lastSale, forget, sellJunk, undo, drop, shopHTML, acts, junkModal, onClick };
 })();
 if (typeof module !== "undefined") module.exports = INVQOL;

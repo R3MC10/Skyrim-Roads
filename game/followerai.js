@@ -191,7 +191,7 @@ const FAI = (() => {
       case "ward": case "allyward": { const caster = typeof MAGIC !== "undefined" && MAGIC.isCaster(fight); if (caster && !(fight.ward > 0)) return u * (healer ? 2 : 1.3); return al.ward > 0 || ctx.me > 0.7 ? 0 : u * 0.9; }
       case "summon": case "reanimate": return mySummon(fight, al) || fight.ehp < 0.3 * (fight.ehp0 || fight.ehp) ? 0 : u * 2.2 * (archOf(f).main.includes("Conjuration") ? 1.3 : 1);
       case "calm": case "fear": case "paralyze": case "turn": {
-        if (al.ccUsed || ctx.boss || fight.eParalyzed > 0 || fight.calmTurns > 0) return 0;
+        if (al.ccUsed || ctx.boss || fight.eParalyzed > 0 || fight.calmTurns > 0 || (typeof STUN !== "undefined" && !STUN.foeOpen(fight))) return 0;   // [stun] no paralysis on a held or braced foe
         if (sp.kind === "turn" && !fight.tags.has("undead")) return 0;
         if ((sp.kind === "calm" || sp.kind === "fear") && (fight.tags.has("undead") || fight.tags.has("construct"))) return 0;
         if (sp.kind !== "paralyze" && foeLvl(fight) > (sp.max_level || 10) + skill(f, sp.school) / 4) return 0;

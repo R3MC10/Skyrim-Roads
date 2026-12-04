@@ -50,7 +50,7 @@ const SPELLSMOD = (() => {
     ["crack_the_shell", "Crack the Shell", "Alteration", "Adept", 130, "expose", 4, {}],
     ["quickening", "Quickening", "Alteration", "Adept", 130, "empower", 3, {}],
     ["mirrorskin", "Mirrorskin", "Alteration", "Expert", 190, "ward", 100, {}],
-    ["amber_prison", "Amber Prison", "Alteration", "Master", 400, "paralyze", 4, {}],
+    ["amber_prison", "Amber Prison", "Alteration", "Master", 400, "paralyze", 3, {}],   // [stun] 3 turns at most (stun.js)
     // ---- Conjuration
     ["bone_hound", "Bone Hound", "Conjuration", "Novice", 60, "summon", 7, { turns: 30 }],
     ["ash_wisp", "Ash Wisp", "Conjuration", "Apprentice", 95, "summon", 12, { turns: 30 }],

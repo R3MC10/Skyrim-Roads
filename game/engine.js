@@ -1073,7 +1073,7 @@ const G = (() => {
       if (fp && dmg > 0) {
         if (fp.bleed) { dmg += fp.bleed; extra += ` · you bleed ${fp.bleed}`; }
         if (fp.stagger && Math.random() < fp.stagger) { this.sp = Math.max(0, this.sp - 15); this.blocking = false; extra += " · staggers you"; }
-        if (fp.paralyze && Math.random() < fp.paralyze) { this.sp = Math.max(0, this.sp - 30); extra += " · knocks the wind out of you"; }
+        if (fp.paralyze && Math.random() < fp.paralyze) { this.sp = Math.max(0, this.sp - 30); const st = typeof STUN !== "undefined" && typeof TB !== "undefined" && Math.random() < STUN.CFG.foe.perk ? STUN.hero(this, null, 1, "foe_perk") : ""; extra += st || " · knocks the wind out of you"; }   // [stun] a paralysing foe: you skip your next turn
       }
       if (this.e.hitCap && dmg > this.e.hitCap * maxHealth(s)) dmg = this.e.hitCap * maxHealth(s);   // [OURS] story foes that opt in can't take more than this share of your health in one blow (dawnguard.js)
       this.hp -= dmg;

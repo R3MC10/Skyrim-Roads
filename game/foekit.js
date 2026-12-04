@@ -36,6 +36,15 @@ const FOEKIT = (() => {
     if (loss > 0) { f.hp = hpB - loss * mul * rage; loss = hpB - f.hp; }
     return { t, loss };
   }
+  /* [stun] a blow that can stun whoever it lands on (you, a follower, a teammate): stun.js. chance: how often */
+  function stunHit(f, et, mul, chance, src) {
+    const hb = new Map((f.allies || []).map((a) => [a, a.hp]));
+    const r = hit(f, et, mul), tg = f.tgtHit || null;
+    const landed = tg ? (hb.has(tg) && tg.hp < hb.get(tg)) : r.loss > 0;
+    r.landed = landed; r.stun = "";
+    if (landed && typeof STUN !== "undefined" && Math.random() < chance) r.stun = STUN.hero(f, tg, STUN.CFG.src[src] || 1, src);
+    return r;
+  }
   /* poison, burning, bleeding on you: stacks (stacks.js), a fresh one adds to what's there */
   const dot = (f, name, dmg, turns, magic) => {
     if (typeof STACKS !== "undefined") STACKS.add(f, "me", name === "bleeding" ? "bleed" : "poison", turns, { per: STACKS.perFor(Math.max(1, dmg), turns), name, magic });
@@ -48,7 +57,11 @@ const FOEKIT = (() => {
   const thru = (f, r, mul) => Math.max(0.25, Math.min(1, r.loss / (base(f) * mul)));
   const MOVES = {
     // warriors: shield on the arm
-    shield_bash: { label: "Shield bash", cd: 3, w: 3, run(f, et, n) { const r = hit(f, et, 0.7); if (r.loss > 0) { const b = f.sp; f.sp = Math.max(0, f.sp - G.maxStamina(f.s) * 0.1); wind(f, 1); return `${n} slams you with a shield: ${r.t} (−${Math.round(b - f.sp)} stamina, winded)`; } return `${n} swings a shield at you: ${r.t}`; } },
+    shield_bash: { label: "Shield bash", cd: 3, w: 3, run(f, et, n) {   // [stun] it can stun whoever it hits (stun.js CFG.foe.bash), else it winds you
+      const ch = typeof STUN !== "undefined" ? STUN.CFG.foe.bash : 0, r = stunHit(f, et, 0.7, ch, "foe_bash");
+      if (r.stun) return `${n} slams a shield into ${f.tgtHit ? f.tgtHit.name : "you"}: ${r.t}${r.stun}`;
+      if (r.loss > 0) { const b = f.sp; f.sp = Math.max(0, f.sp - G.maxStamina(f.s) * 0.1); wind(f, 1); return `${n} slams you with a shield: ${r.t} (−${Math.round(b - f.sp)} stamina, winded)`; }
+      return `${n} swings a shield at you: ${r.t}`; } },
     raise_shield: { label: "Raise shield", cd: 4, w: 2, buff: true, run(f, et, n) { f.kit.guard = 0.5; return `${n} raises a shield and braces (your next melee blow does half)`; } },
     // brutes: big two-handers
     wind_up: { label: "Wind up", cd: 4, w: 3, tele: true, run(f, et, n) { f.kit.windup = "smash"; f.kit.windTurn = f.kit.myTurns || 0; return `${n} lifts the weapon high, winding up a huge blow. Guard or hit them hard!`; } },
@@ -160,10 +173,10 @@ const FOEKIT = (() => {
     // [first30] a teaching foe keeps the blow raised until you've had a turn to answer it (first30.js)
     if (k.windup && f.e.teach && k.windTurn === (k.myTurns || 0)) { const r = hit(f, enemyTurn, 1, { keepName: true }); return pre + r.t; }
     if (k.windup) {
-      const w = WIND[k.windup]; k.windup = null;
+      const k0 = k.windup, w = WIND[k.windup]; k.windup = null;
       if (w.run) return pre + w.run(f, enemyTurn, n);   // [rows] a channelled spell lands on a whole row (foeroles.js)
-      const r = hit(f, enemyTurn, w.mul);
-      return pre + w.text(n, r.t);
+      const r = k0 === "smash" && typeof STUN !== "undefined" ? stunHit(f, enemyTurn, w.mul, STUN.CFG.foe.smash, "foe_smash") : hit(f, enemyTurn, w.mul);   // [stun] the huge blow can stun
+      return pre + w.text(n, r.t) + (r.stun || "");
     }
     if (pl && (pl.id === "blow" || pl.id === "land")) { const r = hit(f, enemyTurn, 1, { keepName: true }); return pre + r.t; }
     if (!pl && (!k.ids.length || rnd() >= useOf(f))) { const r = hit(f, enemyTurn, 1, { keepName: true }); return pre + r.t; }
