@@ -271,7 +271,7 @@ const STARSKY = (() => {
       if (on) { car.scrollLeft = on.offsetLeft - (car.clientWidth - on.offsetWidth) / 2; carKey = on.dataset.id; }
       wireCar(car);
     }
-    const big = el.querySelector(".ss-big"); if (big) { wireBig(big); readable(big); }
+    const big = el.querySelector(".ss-big"); if (big) { wireBig(big); readable(big); if (keyFocus) { keyFocus = false; const g = big.querySelector("g.st.sel circle.core"); if (g) { const r = g.getBoundingClientRect(), b = big.getBoundingClientRect(); if (r.left < b.left + 30 || r.right > b.right - 30 || r.top < b.top + 30 || r.bottom > b.bottom - 30) { big.scrollLeft += r.left - (b.left + b.width / 2); big.scrollTop += r.top - (b.top + b.height / 2); } } } }
     if (fly) { const t = el.querySelector(fly === "in" ? ".ss-bigw" : ".ss-car"); if (t && !reduce()) { t.classList.add(fly === "in" ? "ss-flyin" : "ss-flyout"); setTimeout(() => t.classList.remove("ss-flyin", "ss-flyout"), 700); } fly = ""; }
     if (took) {
       const S = save(), t0 = took; took = null;
@@ -358,6 +358,32 @@ const STARSKY = (() => {
     if (view === "sign") { if (!(PERKS.TREES[k] || []).length) { setCur(k); pick = null; view = "sky"; refresh(); return; } setCur(k); pick = null; fly = "in"; sound("page"); refresh(); }
     else choose(k);
   }
+  /* the nearest star in a direction from the picked one (or the sky's focus star); straight lines win ties */
+  function moveStar(el, [dx, dy]) {
+    const S = save(), k = cur(), tree = PERKS.TREES[k] || []; if (!S || !tree.length) return;
+    const gs = [...el.querySelectorAll(".ss-big g.st[data-sk-perk]")].map((g) => { const c = g.querySelector("circle.core"); return { i: +g.dataset.skPerk, x: +c.getAttribute("cx"), y: +c.getAttribute("cy") }; });
+    if (!gs.length) return;
+    const sv = el.querySelector(".ss-big svg[data-w]"), from = pick ? gs.find((g) => tree[g.i]?.[0] === pick) : null;
+    const o = from || { x: +(sv?.dataset.fx || 0), y: +(sv?.dataset.fy || 0), i: -1 };
+    let best = null, bs = Infinity;
+    for (const g of gs) {
+      if (g.i === o.i) continue;
+      const vx = g.x - o.x, vy = g.y - o.y, along = vx * dx + vy * dy; if (along <= 2) continue;
+      const side = Math.abs(vx * dy - vy * dx), sc = along + side * 2.2;
+      if (sc < bs) { bs = sc; best = g; }
+    }
+    if (!best && !from) best = gs.reduce((a, g) => (Math.hypot(g.x - o.x, g.y - o.y) < Math.hypot(a.x - o.x, a.y - o.y) ? g : a), gs[0]);
+    if (!best) return;
+    pick = tree[best.i][0]; keyFocus = true; sound("click"); refresh();
+  }
+  /* Enter on a picked star: plan it while planning, else take it if you can */
+  function lightPick(el) {
+    const S = save(); if (!S || !pick) return;
+    if (planning) { say(planTap(S, pick)); keep(); refresh(); return; }
+    const b = el.querySelector(".ss-perk [data-act=perk]:not([disabled])");
+    if (b) b.click(); else sound("ui");
+  }
+  let keyFocus = false;
   function zoomIn(k) { const S = save(); if (k && S?.skills[k]) setCur(k); if (!(PERKS.TREES[cur()] || []).length) return; view = "sign"; pick = null; fly = "in"; opened.clear(); if (typeof SKYUI !== "undefined") SKYUI.refocus?.(); sound("page"); refresh(); }
   function zoomOut() { view = "sky"; pick = null; fly = "out"; sound("page"); refresh(); }
   if (live) {
@@ -393,8 +419,10 @@ const STARSKY = (() => {
       if (!sw) return; const t = e.changedTouches[0], dx = t.clientX - sw.x, dy = t.clientY - sw.y, ms = Date.now() - sw.t; sw = null;
       if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5 && ms < 900) step(dx < 0 ? 1 : -1);
     }, { passive: true });
-    // PC keys while the sky is on screen: ← → signs, Enter in, Esc / Backspace out, + − zoom, P plan
-    document.addEventListener("keydown", (e) => {
+    // PC keys while the sky is on screen. The sky: ← → signs, Enter in. A sign: arrows / W A S D walk the stars, Enter / E /
+    // Space light (or plan) the picked one, [ ] or PageUp / PageDown the next sign, Esc / Backspace out, + − zoom. P plan.
+    // On the window, capturing: before the map's W A S D (pcmap.js) and the tab letters (desktop.js), like perkkeys.js
+    addEventListener("keydown", (e) => {
       const el = document.querySelector(".ss"); if (!el || !el.isConnected || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
       if (document.getElementById("modal") || document.querySelector("#sky,#tw.on,.lu-over")) return;
       const t = e.target, tag = (t && t.tagName) || "";
@@ -402,6 +430,10 @@ const STARSKY = (() => {
       if (t && t.closest?.(".mn-sub,.twbar-tabs,[role=tablist]")) return;   // a focused tab row keeps its own arrows (slidetabs)
       const k = e.key;
       const stop = () => { e.preventDefault(); e.stopPropagation(); };
+      const dir = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1], a: [-1, 0], d: [1, 0], w: [0, -1], s: [0, 1], A: [-1, 0], D: [1, 0], W: [0, -1], S: [0, 1] }[k];
+      if (view === "sign" && dir) { stop(); moveStar(el, dir); return; }   // inside a sign: walk the stars, like Skyrim
+      if (view === "sign" && (k === "Enter" || k === " " || k === "e" || k === "E") && pick && !(t && t.closest?.("button"))) { stop(); lightPick(el); return; }
+      if (view === "sign" && (k === "PageDown" || k === "PageUp" || k === "]" || k === "[")) { stop(); step(k === "PageDown" || k === "]" ? 1 : -1); return; }
       if (k === "ArrowLeft" || k === "ArrowRight") { stop(); step(k === "ArrowRight" ? 1 : -1); return; }
       if (k === "Enter" && view === "sky" && !(t && t.closest?.("button") && !t.closest(".ss-card"))) { stop(); zoomIn(cur()); return; }
       if ((k === "Escape" || k === "Backspace") && view === "sign") { stop(); if (pick) { pick = null; refresh(); } else zoomOut(); return; }
