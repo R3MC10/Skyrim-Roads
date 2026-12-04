@@ -91,8 +91,8 @@ OK(/leader/.test(T.pitWhy(Object.assign(mk("M", "M"), { location: T.PIT_TOWN }),
 const P1 = mk("P1", "Ulfric", 25, 55); at(P1, T.PIT_TOWN);
 const ally = { name: "Lydia", dmg: 14, player: true, party: true };
 OK(T.pitFoe(P1, 3, 3).health > T.pitFoe(P1, 3, 1).health && T.pitFoe(P1, 6, 1).health > T.pitFoe(P1, 2, 1).health, "Pit foes grow with the round and the party");
-let rounds = 0, guard = 0, hpCarried = true;
-while (guard++ < 10) { const r = T.pitRound(P1, { role: "leader", allies: [ally] }, dt); OK(!r.err, "a Pit round runs: " + r.err); if (r.won && !r.done) { rounds++; const h = T.pitSt(P1, dt).run.hp; if (!(h > 0 && h <= 1)) hpCarried = false; } if (r.done) break; }
+let rounds = 0, pitGuard = 0, hpCarried = true;
+while (pitGuard++ < 10) { const r = T.pitRound(P1, { role: "leader", allies: [ally] }, dt); OK(!r.err, "a Pit round runs: " + r.err); if (r.won && !r.done) { rounds++; const h = T.pitSt(P1, dt).run.hp; if (!(h > 0 && h <= 1)) hpCarried = false; } if (r.done) break; }
 const pe = T.entry(P1, T.pitKey(dt));
 OK(hpCarried && pe.sc.pit > 0 && pe.team.includes("Lydia"), "a Pit run with a party is on the board (" + rounds + " rounds, " + pe.sc.pit + " points)");
 
