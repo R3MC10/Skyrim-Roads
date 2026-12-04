@@ -144,7 +144,7 @@ const NOTICES = (() => {
   const rectOf = (el) => { const rs = [...el.children].filter(vis).map((c) => c.getBoundingClientRect()); if (!rs.length) return null;   // a full-width host: its notices
     return { left: Math.min(...rs.map((r) => r.left)), top: Math.min(...rs.map((r) => r.top)), right: Math.max(...rs.map((r) => r.right)), bottom: Math.max(...rs.map((r) => r.bottom)) }; };
   /* [element or host, measure children?, dir, pin] in order of who keeps their spot */
-  const MAP_ITEMS = [["#hudlane", false, "down", true], ["#invbar", false, "down", true], ["#pcupd", false, "down", true], ["#obtip", false, "down"], ["#greetask", false, "down"], ["#skillup.on", false, "down"], ["#lvln", true, "down"], ["#pbanners", true, "down"]];
+  const MAP_ITEMS = [["#hudlane", false, "down", true], ["#invbar", false, "down", true], ["#pcupd", false, "down", true], ["#qbanner", true, "down"], ["#obtip", false, "down"], ["#greetask", false, "down"], ["#skillup.on", false, "down"], ["#lvln", true, "down"], ["#pbanners", true, "down"]];
   const MAP_KEYS = "#app .top button, #tabs, #dun .dstrip, #pcclose, .mn-bar";
   const FIGHT_ITEMS = [["#fhints .fhint:not([hidden])", false, "up", true], [".bfov.bfphase .bfpc", false, "up"], [".rxban", false, "up"]];   // tooltips are the player's own (a held finger): they stay by their button
   const FIGHT_KEYS = "#tbf .tbdock";
@@ -194,7 +194,7 @@ const NOTICES = (() => {
     const soon = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; try { layout(); } catch (e) { console.warn("notices", e); } }); };
     const mo = typeof MutationObserver !== "undefined" ? new MutationObserver(soon) : null;
     const watched = new WeakSet();
-    const watch = () => { if (!mo) return; for (const q of ["#pbanners", "#lvln", "#hudlane .hl-log", "#fhints"]) { const el = document.querySelector(q); if (el && !watched.has(el)) { watched.add(el); mo.observe(el, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "hidden"] }); } } };
+    const watch = () => { if (!mo) return; for (const q of ["#pbanners", "#lvln", "#qbanner", "#hudlane .hl-log", "#fhints"]) { const el = document.querySelector(q); if (el && !watched.has(el)) { watched.add(el); mo.observe(el, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "hidden"] }); } } };
     const start = () => { if (mo) mo.observe(document.body, { childList: true }); setInterval(() => { if (document.hidden) return; watch(); pump(); }, 150); watch(); pump(); };   // [perfpass] the 150 ms check rests while the app is in the background
     if (document.body) start(); else addEventListener("DOMContentLoaded", start);
   }

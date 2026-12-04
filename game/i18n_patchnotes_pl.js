@@ -7,6 +7,17 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b500-feelfx": ["Północ brzmi i czuje się jak trzeba",
+      "Muzyka podąża teraz za tobą: ekran tytułowy, miasta, każdy region dziczy, noc, karczmy, podziemia, walki i bossowie mają w ścieżce dźwiękowej swoje miejsce. Przechodzi płynnie z jednej w drugą: szybko w walkę, powoli z niej.",
+      "Jak za dawnych lat, muzyka w drodze robi sobie przerwy: po utworze w drodze, w mieście czy w podziemiach przychodzi cicha chwila, tylko wiatr i świat, zanim zagra następny, a ten sam utwór nigdy nie gra dwa razy z rzędu.",
+      "Gdy przy małym zdrowiu zaczyna walić ci serce, muzyka zamyka się wokół ciebie.",
+      "Nowe dźwięki menu: głębokie, miękkie stuknięcie przy otwieraniu menu, delikatne tyknięcie przy przewijaniu list, ciężkie przewracanie kartki w Dzienniku, dzwoneczek, gdy zapala się atut, a zdejmowanie ekwipunku brzmi inaczej niż zakładanie.",
+      "Ludzie mruczą, stękają i się śmieją (bez słów): kupcy witają cię „hm?”, karczmarz czasem się roześmieje, a nieprzyjaźni burczą. W walce słyszysz własny wysiłek, a jęk, gdy ktoś zostaje powalony. Zdarza się to rzadko, a każda rasa i każda osoba brzmi trochę inaczej.",
+      "Nowe zadania wsuwają się w lewym górnym rogu z niskim gongiem, nazwa zadania pojawia się eleganckim pismem, a pod nią rysuje się złota linia; dołącza do niej pierwszy cel. Ukończone zadania dostają krótką fanfarę.",
+      "Awans to teraz prawdziwa chwila: nowy poziom świeci na środku ekranu w złotym kręgu, wzbiera chór, a ty od razu możesz wybrać, co ma rosnąć.",
+      "Banery i awans czekają, aż skończy się walka albo scena fabularna, i nigdy się nie piętrzą.",
+      "Polskie litery (ą, ę, ł, ś, ż…) używają teraz wszędzie liter z gry zamiast innej, zastępczej czcionki.",
+      "Ustawienia → Dźwięk: włącz lub wyłącz muzykę w walkach, w miastach, w drodze i w podziemiach, wyłącz ciche przerwy, a jeśli chcesz, wyłącz też głosy."],
     "b499-coop2": ["Więcej do roboty ze znajomymi: rajdy, większa sala, pojedynki, gry w gospodzie, wyprawy kupieckie i wydarzenia świata",
       "Nowa zakładka: Społeczność → Razem. Wszystko, co możesz robić z drużyną, jest tutaj, a z czasem otwiera się więcej.",
       "Drużynowe zlecenia (od 8. poziomu): co dzień twoja drużyna dostaje trzy trudne zlecenia na jednego imiennego wroga: watażkę banitów, pajęczą matkę, wiedźmę grobów, olbrzyma ze wzgórz... Tylko dla drużyny od 2 do 8 osób. Wróg rośnie z każdym walczącym bohaterem.",

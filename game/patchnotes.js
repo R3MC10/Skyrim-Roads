@@ -10,6 +10,18 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
+    { id: "b500-feelfx", build: 500, date: "4 Dec 2026", title: "The north sounds and feels right", items: [
+      "Music now follows where you are: the title, towns, each region of the wilds, night, inns, dungeons, fights and bosses all have their own place in the soundtrack. It fades smoothly from one to the next: quickly into a fight, slowly back out.",
+      "Like in the old days, wandering music takes a breather: after a song on the road, in town or in a dungeon there's a quiet moment with only the wind and the world before the next one, and the same song never plays twice in a row.",
+      "When your heart starts pounding at low health, the music closes in around you.",
+      "New menu sounds: a deep soft thud when the menu opens, a gentle tick as you move through lists, a heavy page turn in the Journal, a chime when a perk lights up, and taking gear off sounds different from putting it on.",
+      "People hum, grunt and laugh (no words): shopkeepers greet you with a \"hm?\", the innkeeper laughs now and then, the unfriendly ones grumble. In fights you hear your own efforts, and a groan when someone is knocked down. They stay rare, and every race and person sounds a little different.",
+      "New quests slide in at the top left with a low gong, the quest's name in an elegant script and a gold line drawn under it; the first objective joins it. Finished quests get a short fanfare.",
+      "Levelling up is a moment now: the new level shines in the middle of the screen in a ring of gold, a choir swells, and you can choose what grows right there.",
+      "Banners and the level-up wait for fights and story scenes to end, and never pile up.",
+      "Polish letters (ą, ę, ł, ś, ż…) now use the game's own lettering everywhere instead of a different-looking fallback.",
+      "Settings → Sound: turn music on or off for fights, towns, the road and dungeons, turn the quiet gaps off, and switch the voices off if you like.",
+    ] },
     { id: "b499-coop2", build: 499, date: "4 Dec 2026", title: "More to do with friends: raids, a bigger hall, duels, tavern games, trade runs and world events", items: [
       "New tab: Social → Together. Everything you can do with your party lives here, and more opens as you grow.",
       "Party bounties (from level 8): every day your party gets three hard bounties on one named foe each: an outlaw warlord, a broodmother spider, a grave-witch, a hill giant... Only for a party of 2 to 8. The foe grows with every hero who fights.",
