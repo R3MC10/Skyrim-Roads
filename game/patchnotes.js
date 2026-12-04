@@ -10,6 +10,14 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
+    { id: "b498-herotab", build: 498, date: "4 Dec 2026", title: "The Hero tab: a sky of star signs and a better pack", items: [
+      "Skills are now star signs in one night sky, with a slow aurora. Swipe (or drag, or use the arrow keys) to move between them; the sign in the middle tells your level, how many stars are lit and your next goal.",
+      "Tap a sign to fly into it. Perks you have shine gold, ones you can take now have a bright ring, and your next goals glow brighter and say what they still need. Lighting a star flashes and chimes.",
+      "Plan your build: switch on Plan and tap stars. Planned stars are ghost stars, with any star on the way planned too. The bar at the bottom says what the plan costs, and Take next spends a point on the next one you can take.",
+      "Your hero now stands in a picture of where you are, with health, magicka and stamina, armour, damage, gold and load right beside. Big tiles below open Skills, Items, Magic, Perks, Stats and your follower.",
+      "Items: mark things as Junk. Junk (with gear worse than what you wear) has its own tab, and at any shop one button sells all of it in one tap. Changed your mind? Buy it back in the shop.",
+      "Items: the damage or armour number is green or red against what you wear, and a picked item shows a big picture with its stats. On a phone the details slide up from the bottom with the buttons always in reach.",
+    ] },
     { id: "b497-journal", build: 497, date: "4 Dec 2026", title: "A Journal that's easy to follow", items: [
       "The Journal has tabs now: Main, Side, Jobs, Factions and Done. Companion quests are under Side.",
       "You can tell at a glance what each quest is: the main story sits in a gold frame, side quests on parchment, jobs are pinned notes, and faction quests wear their faction's colours. Each has a big label on top.",

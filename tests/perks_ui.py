@@ -27,14 +27,14 @@ async def main():
         for style in ["ink"]:
             for sk in ["One-Handed", "Destruction", "Sneak", "Unarmored"]:
                 await pg.evaluate("TABMENU.closeHub && TABMENU.closeHub(); __ui.go('stars')"); await pg.wait_for_timeout(500); await pg.evaluate(clear)
-                await pg.evaluate(f"document.querySelector('#side .tw-card[data-id=\"{sk}\"]')?.click()"); await pg.wait_for_timeout(500); await pg.evaluate(clear)
-                n = await pg.evaluate("document.querySelectorAll('#side .tw-big [data-sk-perk]').length")
+                await pg.evaluate(f"(TABMENU.starSkill=\"{sk}\", STARSKY.view=\"sign\", __ui.refresh())"); await pg.wait_for_timeout(500); await pg.evaluate(clear)
+                n = await pg.evaluate("document.querySelectorAll('#side .ss-big [data-sk-perk]').length")
                 ok(n >= 9, f"{style} {sk}: {n} stars drawn")
                 # labels must not overlap each other
-                over = await pg.evaluate("""()=>{const L=[...document.querySelectorAll('#side .tw-big text.lbl')].map(t=>t.getBoundingClientRect()); let o=0;
+                over = await pg.evaluate("""()=>{const L=[...document.querySelectorAll('#side .ss-big text.lbl')].map(t=>t.getBoundingClientRect()); let o=0;
                   for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){const a=L[i],b=L[j]; if(a.left<b.right-2&&b.left<a.right-2&&a.top<b.bottom-2&&b.top<a.bottom-2)o++;} return o;}""")
                 ok(over == 0, f"{style} {sk}: no overlapping labels ({over})")
-                el = await pg.query_selector("#side .tw-big")
+                el = await pg.query_selector("#side .ss-big")
                 if el: await snap(el, OUT + f"tree_{style}_{sk.replace(' ', '_')}.png")
             # old perk list screen too (Hero → Perks)
             await pg.evaluate("__ui.go('hero')"); await pg.wait_for_timeout(400); await pg.evaluate(clear)
@@ -74,11 +74,11 @@ async def main():
             bad, dots, seen, onscreen = [], [], 0, 0
             for sk in trees:
                 await q.evaluate("TABMENU.closeHub && TABMENU.closeHub(); __ui.go('stars')"); await q.wait_for_timeout(250); await q.evaluate(clear)
-                has = await q.evaluate(f"""(()=>{{const c=document.querySelector('#side .tw-card[data-id="{sk}"]'); if(c) c.click(); return !!c;}})()""")
+                has = await q.evaluate(f"""(()=>{{TABMENU.starSkill="{sk}"; STARSKY.view="sign"; __ui.refresh(); return !!document.querySelector('#side .ss-big');}})()""")
                 await q.wait_for_timeout(300); await q.evaluate(clear)
                 # a skill with no card here (a follower's tree...) is drawn the same way in a test box
                 res = await q.evaluate("""(sk)=>{
-                  let box=document.querySelector('#side .tw-big'), tmp=null;
+                  let box=document.querySelector('#side .ss-big'), tmp=null;
                   if(!box||box.querySelector('svg')?.dataset.sky!==sk){ tmp=document.createElement('div'); tmp.className='skc'; tmp.style.cssText='position:fixed;left:0;top:0;width:'+innerWidth+'px;z-index:99999';
                     tmp.innerHTML=SKYUI.svg(sk, __dbg.save()); document.body.appendChild(tmp); SKYUI.fit(document.body); box=tmp; }
                   const T=[...box.querySelectorAll('text.lbl')], L=T.map(t=>t.getBoundingClientRect()); const pairs=[];
@@ -90,7 +90,7 @@ async def main():
                 if res["dots"]: dots.append(f"{sk}: {res['dots'][:3]}")
                 if res["lines"] > 2: bad.append(f"{sk}: a label on {res['lines']} lines")
                 if w == 390 and sk == "One-Handed":
-                    await q.evaluate("document.querySelector('#side .tw-big')?.scrollIntoView({block:'start'})"); await q.wait_for_timeout(200)
+                    await q.evaluate("document.querySelector('#side .ss-big')?.scrollIntoView({block:'start'})"); await q.wait_for_timeout(200)
                     await snap(q, OUT + "layout_phone_One-Handed.png")
                 if w == 1920 and sk == "One-Handed": await snap(q, OUT + "layout_pc_One-Handed.png")
             ok(seen == len(trees) and seen > 20, f"{w}px: measured all {seen} trees ({onscreen} on the Skills screen)")
@@ -99,37 +99,34 @@ async def main():
             # phone: zoomed far out only the perks you can take keep their names; a tap shows the perk in the panel, no floating tip
             if w == 390:
                 await q.evaluate("TABMENU.closeHub && TABMENU.closeHub(); __ui.go('stars')"); await q.wait_for_timeout(250); await q.evaluate(clear)
-                await q.evaluate("""document.querySelector('#side .tw-card[data-id="One-Handed"]')?.click()"""); await q.wait_for_timeout(300)
-                await q.wait_for_selector("#side .tw-big svg[data-sky='One-Handed']", timeout=5000)
+                await q.evaluate("""(TABMENU.starSkill="One-Handed", STARSKY.view="sign", __ui.refresh())"""); await q.wait_for_timeout(300)
+                await q.wait_for_selector("#side .ss-big svg[data-sky='One-Handed']", timeout=5000)
                 await q.wait_for_timeout(300)
                 # perksky: it opens on a perk you can take, the hint sits under the sky, every star is easy to hit
-                sky = await q.evaluate("""(()=>{const box=document.querySelector('#side .tw-big'), r=box.getBoundingClientRect();
+                sky = await q.evaluate("""(()=>{const box=document.querySelector('#side .ss-big'), r=box.getBoundingClientRect();
                   const vis={l:Math.max(r.left,0),t:Math.max(r.top,0),r:Math.min(r.right,innerWidth),b:Math.min(r.bottom,innerHeight)};
                   const can=[...box.querySelectorAll('.st.can circle.core')].map(c=>c.getBoundingClientRect()).filter(c=>c.left>=vis.l&&c.right<=vis.r&&c.top>=vis.t&&c.bottom<=vis.b).length;
-                  const h=document.querySelector('.tw-hint2')?.getBoundingClientRect(); const over=h?!(h.bottom<=r.top||h.top>=r.bottom||h.right<=r.left||h.left>=r.right):true;
+                  const h=document.querySelector('.ss-hint')?.getBoundingClientRect(); const over=h?!(h.bottom<=r.top||h.top>=r.bottom||h.right<=r.left||h.left>=r.right):true;
                   const hs=[...box.querySelectorAll('circle.hit[data-sk-perk]')].map(c=>c.getBoundingClientRect()), small=hs.filter(b=>b.width<44||b.height<44).length;
                   return {can, ncan:box.querySelectorAll('.st.can').length, over, n:hs.length, small, stars:box.querySelectorAll('g.st').length};})()""")
                 ok(sky["ncan"] > 0 and sky["can"] > 0, f"phone: a perk you can take is in view when One-Handed opens ({sky['can']}/{sky['ncan']})")
                 ok(not sky["over"], "phone: the 'Tap a star' hint sits under the sky, not over it")
                 ok(sky["n"] == sky["stars"] and sky["small"] == 0, f"phone: every star has a 44px hit target ({sky['n']} stars, {sky['small']} too small)")
                 await snap(q, OUT + "layout_phone_open.png")
-                tips = await q.evaluate("document.querySelectorAll('#side .tw-big [data-tip-k]').length")
+                tips = await q.evaluate("document.querySelectorAll('#side .ss-big [data-tip-k]').length")
                 ok(tips == 0, f"phone: no floating tooltips on the stars ({tips})")
-                await q.evaluate("SKYUI.setZoom(document.querySelector('#side .tw-big'), 0.6)")
-                shown = await q.evaluate("[...document.querySelectorAll('#side .tw-big .st')].filter(g=>getComputedStyle(g.querySelector('text')).display!=='none').every(g=>g.classList.contains('can')||g.classList.contains('sel'))")
+                await q.evaluate("SKYUI.setZoom(document.querySelector('#side .ss-big'), 0.6)")
+                shown = await q.evaluate("[...document.querySelectorAll('#side .ss-big .st')].filter(g=>getComputedStyle(g.querySelector('text')).display!=='none').every(g=>g.classList.contains('can')||g.classList.contains('sel'))")
                 ok(shown, "phone at 0.6x: only perks you can take keep their names")
-                await q.evaluate("(()=>{const b=document.querySelector('#side .tw-big'); SKYUI.setZoom(b, 1); b.scrollTop=b.scrollHeight; b.scrollLeft=(b.scrollWidth-b.clientWidth)/2;})()")
-                await q.evaluate("document.querySelector('#side .tw-big [data-sk-perk]')?.dispatchEvent(new MouseEvent('click',{bubbles:true}))"); await q.wait_for_timeout(400)
-                ph = await q.evaluate("(()=>{const d=document.querySelector('.tw-sdet'); if(!d) return 0; return d.getBoundingClientRect().height;})()")
-                ok(ph >= 140 and ph <= 190, f"phone: perk details panel at the bottom ({ph:.0f}px)")
-                # the whole sky sits above the details panel once you scroll down to it
-                gap = await q.evaluate("""(()=>{const box=document.querySelector('#side .tw-big'), pan=document.querySelector('.tw-sdet');
-                  let s=box.parentElement; while(s && !(s.scrollHeight>s.clientHeight+2 && /auto|scroll/.test(getComputedStyle(s).overflowY))) s=s.parentElement;
-                  (s||document.scrollingElement).scrollBy(0, box.getBoundingClientRect().bottom - pan.getBoundingClientRect().top + 4);
-                  return pan.getBoundingClientRect().top - box.getBoundingClientRect().bottom;})()""")
-                await q.wait_for_timeout(200)
-                top = await q.evaluate("document.querySelector('#side .tw-big').getBoundingClientRect().top")
-                ok(gap >= -6 and top >= 0, f"phone: the sky fits above the details panel (gap {gap:.0f}, top {top:.0f})")
+                await q.evaluate("(()=>{const b=document.querySelector('#side .ss-big'); SKYUI.setZoom(b, 1); b.scrollTop=b.scrollHeight; b.scrollLeft=(b.scrollWidth-b.clientWidth)/2;})()")
+                await q.evaluate("document.querySelector('#side .ss-big [data-sk-perk]')?.dispatchEvent(new MouseEvent('click',{bubbles:true}))"); await q.wait_for_timeout(400)
+                await q.wait_for_timeout(300)
+                ph = await q.evaluate("(()=>{const d=document.querySelector('.ss-det.pk'); if(!d) return 0; return d.getBoundingClientRect().height;})()")
+                ok(ph >= 100 and ph <= 915 * 0.6, f"phone: perk details card over the bottom of the sky ({ph:.0f}px)")
+                # [herotab] the picked star is slid clear of the card (not hidden under it)
+                clear_ = await q.evaluate("""(()=>{const g=document.querySelector('#side .ss-big g.st.sel circle.core'), d=document.querySelector('.ss-det.pk'); if(!g||!d) return null;
+                  return d.getBoundingClientRect().top - g.getBoundingClientRect().bottom;})()""")
+                ok(clear_ is not None and clear_ >= 0, f"phone: the picked star sits above the details card ({clear_})")
                 await snap(q, OUT + "layout_phone_picked.png")
             ok(not e2, f"{w}px: no page errors {e2[:3]}")
             await c2.close()

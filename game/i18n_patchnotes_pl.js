@@ -7,6 +7,14 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b498-herotab": ["Zakładka Bohater: niebo gwiezdnych znaków i wygodniejszy plecak",
+      "Umiejętności to teraz gwiezdne znaki na jednym nocnym niebie z powolną zorzą. Przesuń palcem (albo przeciągnij, albo użyj strzałek), by przejść między nimi; znak pośrodku pokazuje twój poziom, ile gwiazd świeci i następny cel.",
+      "Dotknij znaku, by w niego wlecieć. Twoje atuty świecą złotem, te do wzięcia teraz mają jasny krąg, a następne cele świecą mocniej i mówią, czego jeszcze brakuje. Zapalenie gwiazdy błyska i dzwoni.",
+      "Zaplanuj postać: włącz Plan i dotykaj gwiazd. Zaplanowane gwiazdy są widmowe, a gwiazdy po drodze trafiają do planu same. Pasek na dole mówi, ile plan kosztuje, a Weź następny wydaje punkt na kolejny atut, który możesz wziąć.",
+      "Twój bohater stoi teraz na obrazie miejsca, w którym jesteś, a obok ma zdrowie, magię i wytrzymałość, pancerz, obrażenia, złoto i ciężar. Duże kafelki pod spodem otwierają Umiejętności, Przedmioty, Magię, Atuty, Statystyki i towarzysza.",
+      "Przedmioty: oznaczaj rzeczy jako złom. Złom (razem ze sprzętem gorszym od noszonego) ma własną zakładkę, a w każdym sklepie jeden przycisk sprzedaje go całego jednym dotknięciem. Zmiana zdania? Odkup to w sklepie.",
+      "Przedmioty: liczba obrażeń albo pancerza jest zielona lub czerwona względem tego, co nosisz, a wybrana rzecz pokazuje duży obrazek ze statystykami. Na telefonie szczegóły wysuwają się od dołu, a przyciski są zawsze pod ręką.",
+    ],
     "b497-journal": ["Dziennik, w którym łatwo się połapać",
       "Dziennik ma teraz zakładki: Główne, Poboczne, Zlecenia, Frakcje i Ukończone. Zadania towarzyszy są w Pobocznych.",
       "Od razu widać, czym jest każde zadanie: główna historia ma złotą ramę, zadania poboczne są na pergaminie, zlecenia to przypięte kartki, a zadania frakcji noszą jej barwy. Każde ma na górze duży napis.",
