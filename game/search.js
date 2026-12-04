@@ -95,8 +95,7 @@ const SEARCH = (() => {
     ["One-hand mode", "Accessibility", "k:a11yHand", "thumb left right hand"],
     ["Crafting mini-games or quick craft", "Crafting", "k:craftGame", "minigame forge smith"],
     ["Map opens close up or all Skyrim", "Map", "k:zoomFar", "zoom"], ["Phone notifications", "Phone", "k:notify", "notification alert"],
-    ["Guide for new players", "Help", "a:guide", "help tutorial how"],
-    ["Patch notes", "Help", "a:notes", "changes news version"], ["Main menu", "Help", "a:totitle", "title quit exit"],
+    ["Main menu", "Account", "a:totitle", "title quit exit"],   // [towntab] Guide and Patch notes are Menu tiles now (search finds them as screens)
   ];
   let IDX = null, IDXKEY = "";
   /* [menus] in Polish the Polish name of a thing is a keyword too ("kowal", "miecz"), so you can search either language */
@@ -387,6 +386,7 @@ const SEARCH = (() => {
       if (find.startsWith("#")) el = m.querySelector(find)?.closest("label, .setrow");
       else if (find.startsWith("k:")) el = m.querySelector(`[data-k="${find.slice(2)}"]`)?.closest(".setrow");
       else if (find.startsWith("a:")) el = m.querySelector(`[data-act="${find.slice(2)}"]`);
+      if (el && typeof SETTABS !== "undefined") SETTABS.reveal(el);   // [towntab] the group (tab) that holds it
       const fd = el && el.closest("details"); if (fd) fd.open = true;   // [menus] settings sections fold away
       flash(el || m.querySelector("h2"));
     }, 1);

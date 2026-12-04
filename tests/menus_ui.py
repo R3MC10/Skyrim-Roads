@@ -41,18 +41,20 @@ async def run(b, W, H, lang, tag):
     for i in range(4):
         if await pg.evaluate("!!document.querySelector('#mhub [data-mhint=ok]')"): await pg.evaluate("document.querySelector('#mhub [data-mhint=ok]').click()"); await pg.wait_for_timeout(120)
     ok(not await pg.evaluate("!!document.querySelector('#mhub .mh-hint')"), f"[{tag}] hub hints done after Got it")
-    here = await pg.evaluate("document.querySelectorAll('#mhub .mh-here > .mh-grid .mh-t').length")
-    ok(0 < here <= 8, f"[{tag}] 'Here in Whiterun' shows the main places ({here}), the rest fold away")
+    here = await pg.evaluate("document.querySelectorAll('#mhub .mh-here').length")
+    ok(here == 0, f"[{tag}] [towntab] the town's places left the hub (Area tab has them)")
+    big = await pg.evaluate("document.querySelectorAll('#mhub .mh-t[data-big]').length")
+    ok(5 <= big <= 7, f"[{tag}] [towntab] a few big tiles ({big})")
     await pg.evaluate("__ui.back()"); await pg.wait_for_timeout(200); ok(not (await st())["hub"], f"[{tag}] back closes the hub")
     await tap("#sndBtn"); ok(not await pg.evaluate("!!document.querySelector('#mhub .mh-hint')"), f"[{tag}] hub hints don't come back")
     # ---- every tile, reached with 2 taps: Menu + tile
-    tiles = await pg.evaluate("[...document.querySelectorAll('#mhub .mh-t[data-mh]')].map(b=>b.dataset.mh)")
+    tiles = await pg.evaluate("[...document.querySelectorAll('#mhub .mh-t[data-mh], #mhub .mh-c[data-mh]')].map(b=>b.dataset.mh)")   # [towntab] big tiles + All screens
     ok(len(tiles) >= 25, f"[{tag}] tiles {len(tiles)}")
     expect = {"hero": ("tab", "hero"), "stats": ("tab", "stats"), "follower": ("tab", "follower"), "items": ("sky", "items"), "pack": ("tab", "pack"), "magic": ("sky", "magic"),
               "stars": ("tab", "stars"), "perks": ("tab", "perks"), "area": ("tab", "town"), "map": ("tab", "map"), "places": ("tab", "places"), "quests": ("tab", "log"), "tasks": ("tab", "log"),
               "news": ("tab", "world"), "library": ("tab", "library"), "ach": ("tab", "ach"), "diary": ("tab", "diary"), "party": ("tab", "social"), "friends": ("tab", "social"), "msgs": ("tab", "social"),
               "chat": ("tab", "social"), "trades": ("tab", "social"), "faction": ("tab", "social"), "company": ("tab", "social"), "realm": ("tab", "social"), "settings": ("modal", None),
-              "guide": ("modal", None), "notes": ("any", None), "bug": ("any", None), "hints": ("hub", None)}
+              "guide": ("modal", None), "account": ("modal", None), "notes": ("any", None), "bug": ("any", None), "hints": ("hub", None)}
     for t in tiles:
         if t == "title": continue
         await pg.evaluate(CLEAR); await pg.evaluate("window.__ui.closeMenu && __ui.closeMenu(); MENUHUB.open()"); await pg.wait_for_timeout(150)

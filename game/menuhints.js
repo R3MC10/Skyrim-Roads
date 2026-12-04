@@ -26,8 +26,7 @@ const MENUHINTS = (() => {
   /* the hub's steps: [target selector, text] in order; the first one not seen yet shows */
   const HUB = [
     ["hub1", ".mh-search", "Type anything here: an item, a place, a quest, or a screen like \"sell\" or \"forge\"."],
-    ["hub2", ".mh-here", "Every place in the town you're in. Tap one to go straight there."],
-    ["hub3", ".mh-g[data-g=gear]", "Everything is grouped by what you want to do. Each tile opens its screen in one tap."],
+    ["hub3", ".mh-bigg", "Settings, help, patch notes and your account. Your hero, items, map, quests and friends are on the tabs at the bottom."],   // [towntab] the hub is a few big tiles now
     ["hub4", ".mh-where", "Stuck? Quick answers to the usual questions, with a Show me button."],
   ];
   /* per screen: [screen id, text] (shown under the screen's header or sub-tab strip) */
