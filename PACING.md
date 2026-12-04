@@ -39,6 +39,8 @@ Rough clock (median, from `tests/sim_unlocktimes.js`): level 2 ≈ 20 min, 3 ≈
 | `co_tavern` | Tavern games with friends: dice, cards, arm-wrestling, drinking contest, feast | Level 3 | Lay out a table at an inn for your friends. |
 | `co_spar` | Friendly duels anywhere (Social → Together → Duels & tournaments) | Level 4 | Spar with friends anywhere. Nobody gets hurt, and you learn from every bout. |
 | `co_tourney` | Tournaments for 4 or 8 friends, pot from entry fees, a title | Level 8 | Call a tournament in any town: a bracket, a pot and a title. |
+| `co_convoy` | Trade runs together: Driver, Scout, Guard, Trader | Level 7 | Haul goods with your party from town to town. |
+| `co_rally` | Rally the town during great world events: one shared bar for everyone there | Level 11 | When a great event hits a town, everyone there can help. |
 | `co_raids` | Raids (three fights and a unique boss), opened by the company's War table | Level 14 | Raids: three fights in a row and a unique boss. Build a War table to open them. |
 
 Not gated: the sound pack, the gear mod's items (they already scale by level and region), smarter foes, the 40 new spells

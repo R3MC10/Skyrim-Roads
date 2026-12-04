@@ -10,7 +10,7 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
-    { id: "b494-coop2", build: 494, date: "4 Dec 2026", title: "More to do with friends: raids, a bigger hall, duels, tournaments and tavern games", items: [
+    { id: "b494-coop2", build: 494, date: "4 Dec 2026", title: "More to do with friends: raids, a bigger hall, duels, tavern games, trade runs and world events", items: [
       "New tab: Social → Together. Everything you can do with your party lives here, and more opens as you grow.",
       "Party bounties (from level 8): every day your party gets three hard bounties on one named foe each: an outlaw warlord, a broodmother spider, a grave-witch, a hill giant... Only for a party of 2 to 8. The foe grows with every hero who fights.",
       "Raids (from level 14): three fights in a row and a unique boss: the Drowned King under the barrow, the Cinder Colossus, Queen Veyra of the Hollow Crown, Skaldrith the Storm-Wyrm. Your company's new War table opens them.",
@@ -24,6 +24,8 @@ const PATCHNOTES = (() => {
       "The company can build a Sparring yard: spars teach more and more of them count each day. New perk: Sparring Partner (Blocking: twice the practice from spars).",
       "Tavern games (from level 3): lay out a table at an inn and your friends there sit down. Hearthbones (five dice, three throws, keep what you like), Ravens' Bid (bid your cards in secret for seven crowns), Iron Grip (arm-wrestling: Push, Brace or Twist), Horn and Hearth (a drinking contest) and The Feast (everyone brings a dish and everyone is well fed for an hour).",
       "Nothing is timed: tap at your own pace (on PC there are keys too). Small stakes up to 50 gold, the pot goes to the winner and a tie splits it. New perk: Tavern Regular (Streetwise: one more throw, a harder head, one more breath).",
+      "Trade runs (from level 7): the party leader picks one of today's three routes, everyone takes a job on the wagons (Driver, Scout, Guard or Trader) and loads crates with their own gold. Drivers and scouts keep raiders away, guards make them weaker, a good trader sells everything dearer. Travel together, fight off whoever still comes, and sell at the other end. Longer routes pay more; lose a fight and part of the cargo is gone. New perk: Caravan Master (Mercantile).",
+      "Rally the town (from level 11): when a dragon attacks a town, a rift opens, a capital is besieged or a fair comes, everyone standing there can help, fighter or not: crew a ballista, put out fires, carry the wounded, shore up the gate, raise the stalls, cook for the crowd. One shared bar for everyone; at 25, 50, 75 and 100% every helper takes a reward, and at 100% the town's blessing and the title Heart of the Town.",
     ] },
     { id: "b492-balance3", build: 492, date: "4 Dec 2026", title: "Balance fixes 3: fair fights for blades and bows", items: [
       "Some weapon runes were counted as extra damage when the game sized a tough foe for you, even ones that don't add damage (Rending, Hollowbane, Leeching...). Foes got far more health than your blade could take off. Now only runes that really hurt count.",

@@ -206,6 +206,54 @@ async def main():
         for pg in P: await pg.evaluate("() => document.querySelector('#tg-root [data-tg=tvclaim]')?.click()"); await pg.wait_for_timeout(500)
         g1 = sum([await pg.evaluate("window.__dbg.save().gold") for pg in P])
         check("the pot is only the stakes", g1 - g0 == 25 * N, f"{g0} -> {g1}")
+        # stage 4a: a trade run together
+        for pg in P: await pg.evaluate(here, "Whiterun")
+        for pg in P: await pg.evaluate("() => { const S = window.__dbg.save(); S.gold = 3000; document.querySelectorAll('#modal,.modal,#dft,#dfbar').forEach(m => m.remove()); TOGETHER._tab('convoy'); TOGETHER.api.openSocial('together'); }")
+        await P[0].wait_for_timeout(400)
+        await P[0].evaluate("() => document.querySelector('#tg-root [data-tg=cvstart]')?.click()")
+        cv_all = True
+        for i, pg in enumerate(P):
+            cv_all = cv_all and await wait_for(pg, "() => { TOGETHER.api.render(); return !!document.querySelector('#tg-root [data-tg=cvrole]'); }")
+        check("every phone gets the wagons", cv_all)
+        roles4 = ["guard", "driver", "scout", "trader"]
+        await asyncio.gather(*[pg.evaluate(f"() => document.querySelector('#tg-root [data-tg=cvrole][data-id={roles4[i % 4]}]').click()") for i, pg in enumerate(P)])
+        for pg in P:
+            await pg.wait_for_timeout(300); await pg.evaluate("() => TOGETHER.api.render()")
+            await pg.evaluate("() => [...document.querySelectorAll('#tg-root [data-tg=cvload]')].pop()?.click()"); await pg.wait_for_timeout(300)
+        loaded = await wait_for(P[0], f"() => {{ TOGETHER.api.render(); const d = CONVOY.mine(window.__dbg.save()); return d && Object.keys(d.by || {{}}).length === {N} && Object.keys(d.roles || {{}}).length === {N}; }}")
+        check("everyone takes a job and loads crates", loaded)
+        await P[0].screenshot(path=os.path.join(OUT, f"convoy_{N}.png"))
+        await P[0].evaluate("() => document.querySelector('#tg-root [data-tg=cvroll]')?.click()")
+        rolled = True
+        for pg in P: rolled = rolled and await wait_for(pg, "() => CONVOY.mine(window.__dbg.save())?.state === 'rolling'")
+        check("the wagons roll out on every phone", rolled)
+        to = await P[0].evaluate("() => CONVOY.mine(window.__dbg.save()).to")
+        for pg in P: await pg.evaluate(here, to)
+        await P[0].evaluate("() => { TOGETHER.api.render(); document.querySelector('#tg-root [data-tg=cvsell]')?.click(); }")
+        for _ in range(6):
+            if await P[0].evaluate("() => CONVOY.mine(window.__dbg.save())?.state === 'sold'"): break
+            await P[0].evaluate("() => document.querySelector('#dft [data-dft=retreat]')?.click()"); await P[0].wait_for_timeout(700)
+        sold = await wait_for(P[0], "() => CONVOY.mine(window.__dbg.save())?.state === 'sold'")
+        check("the leader unloads in " + to, sold)
+        sells = []
+        for pg in P:
+            await pg.evaluate("() => { document.querySelectorAll('#modal,.modal,#dft,#dfbar').forEach(m => m.remove()); TOGETHER.api.render(); }")
+            await wait_for(pg, "() => { TOGETHER.api.render(); return !!document.querySelector('#tg-root [data-tg=cvclaim]'); }")
+            g0 = await pg.evaluate("window.__dbg.save().gold")
+            await pg.evaluate("() => document.querySelector('#tg-root [data-tg=cvclaim]')?.click()"); await pg.wait_for_timeout(500)
+            sells.append(await pg.evaluate("window.__dbg.save().gold") - g0)
+        check("everyone sells their own crates", all(x > 0 for x in sells), str(sells))
+        # stage 4b: a great event in town, everyone rallies, one shared bar
+        for pg in P:
+            await pg.evaluate("""() => { const S = window.__dbg.save(); const t = G.now(); const ev = { ...GREATEV.eventIn(Math.floor(t / GREATEV.BLOCK)), kind: 'siege', place: 'Whiterun', warn: t - 60, start: t, end: t + 3600, id: 'gev-test' };
+                GREATEV.current = () => ev; RALLY._ev = ev; S.location = 'Whiterun'; [S.x, S.y] = WORLD.places.Whiterun.slice(0, 2); S.trip = null; window.__dbg.publish();
+                document.querySelectorAll('#modal,.modal,#dft,#dfbar').forEach(m => m.remove()); TOGETHER._tab('rally'); TOGETHER.api.openSocial('together'); }""")
+        await P[0].wait_for_timeout(500)
+        await asyncio.gather(*[pg.evaluate("() => document.querySelector('#tg-root [data-tg=rlwork]')?.click()") for pg in P])
+        same_bar = await wait_for(P[0], f"() => {{ TOGETHER.api.render(); return RALLY.bar(GREATEV.current()).n === {N}; }}")
+        bars = [await pg.evaluate("() => RALLY.bar(GREATEV.current()).total") for pg in P]
+        check("every helper fills one shared bar, the same on every phone", same_bar and len(set(bars)) == 1, str(bars))
+        await P[0].screenshot(path=os.path.join(OUT, f"rally_{N}.png"))
         # Polish
         await P[1].evaluate("() => { const pr = JSON.parse(localStorage.getItem('rotn_prefs') || '{}'); pr.lang = 'pl'; localStorage.setItem('rotn_prefs', JSON.stringify(pr)); }")
         check("no page errors", not errs, "; ".join(errs[:3]))
