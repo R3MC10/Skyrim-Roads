@@ -63,14 +63,14 @@ const WBROLES = (() => {
 
   // ------------------------------------------------------------------ perks (only with the new combat on)
   const PERK = [
-    ["One-Handed", "wb_hewer_1h", "Hewer's Edge", 1, [35], ["armsman"], "New combat (beta): as a Hewer your one-handed blows do 10% more on top of the role's bonus. [OURS]", "hewer"],
-    ["Two-Handed", "wb_hewer_2h", "Hewer's Weight", 1, [35], ["barbarian"], "New combat (beta): as a Hewer your two-handed blows do 10% more on top of the role's bonus. [OURS]", "hewer"],
-    ["Archery", "wb_hewer_bow", "Hewer's Draw", 1, [35], ["overdraw"], "New combat (beta): as a Hewer your arrows do 10% more on top of the role's bonus. [OURS]", "hewer"],
-    ["Destruction", "wb_emberhand", "Emberhand's Spark", 1, [30], ["apprentice_destruction"], "New combat (beta): as an Emberhand your damage spells do 10% more on top of the role's bonus. [OURS]", "emberhand"],
+    ["One-Handed", "wb_hewer_1h", "Hewer's Edge", 1, [35], ["armsman"], "New combat (beta): as a Hewer your one-handed blows do 10% more on top of the role's bonus, and a foe you hit keeps its strain 2 s longer. [OURS]", "hewer"],
+    ["Two-Handed", "wb_hewer_2h", "Hewer's Weight", 1, [35], ["barbarian"], "New combat (beta): as a Hewer your two-handed blows do 10% more on top of the role's bonus, and a foe you hit keeps its strain 2 s longer. [OURS]", "hewer"],
+    ["Archery", "wb_hewer_bow", "Hewer's Draw", 1, [35], ["overdraw"], "New combat (beta): as a Hewer your arrows do 10% more on top of the role's bonus, and a foe you hit keeps its strain 2 s longer. [OURS]", "hewer"],
+    ["Destruction", "wb_emberhand", "Emberhand's Spark", 1, [30], ["apprentice_destruction"], "New combat (beta): as an Emberhand your damage spells do 10% more on top of the role's bonus and build strain 25% faster. [OURS]", "emberhand"],
     ["Restoration", "wb_bonesetter", "Bonesetter's Touch", 1, [30], ["apprentice_restoration"], "New combat (beta): as a Bonesetter your heals restore 10% more and your bar fills 10% faster. [OURS]", "bonesetter"],
-    ["Blocking", "wb_shieldwall", "Shieldwall Stance", 1, [30], ["shield_wall"], "New combat (beta): as a Shieldwall you take a further 10% less damage. [OURS]", "shieldwall"],
-    ["Illusion", "wb_hexweaver", "Hexweaver's Knot", 1, [30], ["apprentice_illusion"], "New combat (beta): as a Hexweaver your moves knock a foe's bar back twice as far. [OURS]", "hexweaver"],
-    ["Alteration", "wb_skald", "Skald's Verse", 1, [30], ["apprentice_alteration"], "New combat (beta): as a Skald your side's bars fill a further 5% faster. [OURS]", "skald"],
+    ["Blocking", "wb_shieldwall", "Shieldwall Stance", 1, [30], ["shield_wall"], "New combat (beta): as a Shieldwall you take a further 10% less damage, and your shield bash knocks a cracked foe down for 2 turns. [OURS]", "shieldwall"],
+    ["Illusion", "wb_hexweaver", "Hexweaver's Knot", 1, [30], ["apprentice_illusion"], "New combat (beta): as a Hexweaver your moves knock a foe's bar back twice as far, and a cracked foe you hit stays cracked 1 s longer. [OURS]", "hexweaver"],
+    ["Alteration", "wb_skald", "Skald's Verse", 1, [30], ["apprentice_alteration"], "New combat (beta): as a Skald your side's bars fill a further 5% faster, and every crack pushes your side's bars 10% on. [OURS]", "skald"],
   ];
   const SKILL_OF = { wb_hewer_1h: "One-Handed", wb_hewer_2h: "Two-Handed", wb_hewer_bow: "Archery" };
   let perksIn = false;

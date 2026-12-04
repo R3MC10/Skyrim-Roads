@@ -6901,6 +6901,30 @@ html[lang=pl] .au-tile b{-webkit-line-clamp:3}
 @keyframes wbfade{0%{opacity:0}20%{opacity:1}80%{opacity:1}100%{opacity:0}}
 .wbrow small .wbsig{color:#f3d68a}
 
+/* [warbeat] strain and cracking (warbeat_strain.js, warbeat_fx.js) */
+.wbstr{position:relative;display:block;height:5px;margin-top:3px;border-radius:2px;background:rgba(20,14,8,.8);border:1px solid rgba(210,170,90,.35);overflow:hidden}
+.wbstr.slim{height:3px;margin-top:2px;border-width:0}
+.wbstr>b{position:absolute;inset:0;transform-origin:left center;transform:scaleX(0);background:linear-gradient(90deg,#6b5326,#d9a640 70%,#ffe3a0)}
+.wbstr.hot>b{background:linear-gradient(90deg,#8a5a1e,#f0b545 60%,#fff0c0);box-shadow:0 0 6px #f0c060}
+.wbstr.hot{animation:wbhot .9s ease-in-out infinite}
+@keyframes wbhot{50%{border-color:#ffe3a0}}
+.wbstr.cracked{border-color:#fff0c0;box-shadow:0 0 8px #ffd77a}
+.wbstr.cracked>b{background:repeating-linear-gradient(115deg,#ffe8a8 0 6px,#d9a640 6px 9px)}
+.wbstr .wbcrk{position:absolute;inset:0;display:none;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.75) 32%,transparent 34%,transparent 62%,rgba(255,255,255,.7) 64%,transparent 66%)}
+.wbstr.cracked .wbcrk{display:block}
+.wbrow.cracked .wbbar{border-color:#ffe3a0;box-shadow:0 0 6px #ffd77a}
+#wbfx{position:fixed;inset:0;z-index:76;pointer-events:none;overflow:hidden;contain:strict}
+.wbfxp{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.wbcrackin{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 46px;color:#fff3d4;background:linear-gradient(90deg,transparent,rgba(26,16,4,.9) 18%,rgba(26,16,4,.9) 82%,transparent);border-top:2px solid #f3d68a;border-bottom:2px solid #f3d68a;animation:wbcrk 1s ease-out forwards;will-change:transform,opacity}
+.wbcrackin b{font-size:30px;letter-spacing:2px;color:#ffe3a0;text-shadow:0 0 10px #c88a20,0 2px 4px #000;text-transform:uppercase}
+.wbcrackin small{font-size:13px;color:#e9dcc0}
+.wbcrks{width:220px;height:40px;fill:none;stroke:#ffe8b0;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 4px #f0b040)}
+@keyframes wbcrk{0%{transform:scale(1.35) rotate(-3deg);opacity:0}14%{transform:scale(1) rotate(-1deg);opacity:1}75%{opacity:1}100%{transform:scale(.98);opacity:0}}
+.wbdownin b{font-size:24px;letter-spacing:1px;color:#ffd9a0;text-shadow:0 0 8px #b0501a,0 2px 3px #000;padding:4px 18px;border:2px solid #e8a060;border-radius:4px;transform:rotate(-6deg);display:inline-block;background:rgba(30,12,4,.75);animation:wbstamp .9s ease-out forwards}
+@keyframes wbstamp{0%{transform:scale(1.8) rotate(-6deg);opacity:0}15%{transform:scale(1) rotate(-6deg);opacity:1}80%{opacity:1}100%{opacity:0}}
+.wbcrackin.still,.wbdownin.still b{animation:wbfade .7s ease-out forwards}
+@media (prefers-reduced-motion:reduce){.wbstr.hot{animation:none}}
+
 @media (max-height:700px){.wbseg{height:28px}.wbbtn{min-height:28px}.wbban{min-height:26px;padding:0 6px}.wbban small{display:none}.wbme{padding-top:3px}.wbrole{padding-bottom:2px}.wbq small{display:none}}
 /* [journal] the new-player Journal (journal2.js): tabs, type banners, frames by type, next step, map preview */
 #side .jq-j .jq-tabs{display:flex;flex-wrap:nowrap;gap:2px;margin:4px 0 10px;overflow-x:auto;scrollbar-width:none}
@@ -7382,7 +7406,9 @@ body.nf-p0 #qbanner{visibility:hidden}
 <script src="tbfight.js"></script>
 <script src="warbeat.js"></script>
 <script src="warbeat_roles.js"></script>
+<script src="warbeat_strain.js"></script>
 <script src="warbeat_ui.js"></script>
+<script src="warbeat_fx.js"></script>
 <script src="sharedfight.js"></script>
 <script src="noautoplay.js"></script>
 <script src="defeat.js"></script>

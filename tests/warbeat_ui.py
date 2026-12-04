@@ -1,12 +1,12 @@
 """The Warbeat on the fight screen (warbeat.js + warbeat_ui.js), behind ?atb. Phone 360x640 and 412x915, PC 1280x800,
 in English and Polish. A real road fight: your beat bar sits over the moves, every foe and follower has a slim bar,
 moves line up in the beats and fire when the bar is full, a lined-up move taps out, Unleash fires early, Auto plays
-your bar, the fight ends on its result card. Nothing scrolls sideways. Screenshots go to tests/out_warbeat/.
+your bar, the fight ends on its result card. Nothing scrolls sideways. Screenshots go to $OUT (default /tmp/wbui_out).
   node serve.js 8900 &   then   python3 warbeat_ui.py 8900"""
 import asyncio, sys, os
 from playwright.async_api import async_playwright
 PORT = sys.argv[1] if len(sys.argv) > 1 else "8900"
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out_warbeat")
+OUT = os.environ.get("OUT", "/tmp/wbui_out")   # screenshots stay out of the repo
 os.makedirs(OUT, exist_ok=True)
 SIZES = [tuple(map(int, s.split("x"))) for s in os.environ["SIZES"].split(",")] if os.environ.get("SIZES") else [(360, 640), (412, 915), (1280, 800)]
 LANGS = os.environ.get("LANGS", "en,pl").split(",")
@@ -87,6 +87,18 @@ async def main():
                     await tap("#tbf [data-tba=attack]"); await pg.wait_for_timeout(100)
                     await tap("#tbf [data-tba=end]"); await pg.wait_for_timeout(200)
                     ok(await pg.evaluate(f"TB.session.wb.log.filter(x=>x.id==='me').length > {k0} || TB.session.done"), f"{tag}: Unleash fires early")
+                # strain: a gauge under the foe's health; a full gauge cracks it (cut-in, the gauge flashes, its bar stops)
+                if not await pg.evaluate("TB.session.done"):
+                    ok(await pg.evaluate("TB.session.wb.strain===true && document.querySelectorAll('#tbf .wbstr').length>=1"), f"{tag}: foes have a strain gauge")
+                    ok(await pg.evaluate("!!document.querySelector('#tbf .tbu.foe .wbstr, #tbf .rfp .wbstr')"), f"{tag}: the gauge sits under the foe's health")
+                    await pg.evaluate("(()=>{const d=TB.session.wb, x=WBSTRAIN.cur(d); if (x.crack>0) WBSTRAIN.mend(d,x); x.str=0.98; WBSTRAIN.hit(d,x,d.sess.ehpMax*0.05,'emberhand','spell:flames');})()")
+                    await pg.wait_for_timeout(120)
+                    ok(await pg.evaluate("!!document.querySelector('#wbfx .wbcrackin')"), f"{tag}: a crack shows its cut-in")
+                    lbl = await pg.evaluate("document.querySelector('#wbfx .wbcrackin b')?.textContent||''")
+                    ok(lbl == ("Pęknięty!" if lang == "pl" else "Cracked!"), f"{tag}: it says so ({lbl})")
+                    ok(await pg.evaluate("!!document.querySelector('#tbf .wbstr.cracked')"), f"{tag}: the gauge flashes cracked")
+                    await shot("3a_crack")
+                    await pg.wait_for_timeout(1100)
                 # banners: raise the Bear banner (cut-in, roles change), open the sheet and change a role
                 if not await pg.evaluate("TB.session.done"):
                     ok(await pg.evaluate("document.querySelectorAll('#tbf .wbban[data-wbx=ban]').length===3"), f"{tag}: three banners beside your bar")

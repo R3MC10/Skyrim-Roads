@@ -49,7 +49,7 @@ const WARBEAT = (() => {
      teammate's view of the leader's fight */
   function fits(sess) {
     if (!sess || sess.mirror || !sess.f) return false;
-    if (sess.players > 0) return false;
+    if (sess.players > 0) return typeof WBPARTY !== "undefined" && WBPARTY.fits(sess);   // party fights: real time from the leader's phone (warbeat_party.js)
     return true;
   }
   const wants = (sess) => on() && fits(sess);
@@ -77,6 +77,9 @@ const WARBEAT = (() => {
       this.seq = 0;            // goes up every time something happened (the screen redraws on it)
       this.log = [];           // [{t, id, kind}] who acted when (tests, the victory screen)
       this.hooks = [];         // fn(kind, info) after every action: roles, the strain gauge, the screen
+      this.ticks = [];         // fn(dt) every tick of fight time (the strain gauge drains, a party's turns come in)
+      this.gates = [];         // fn(x) → true: this bar neither fills nor acts now (a cracked foe reels: warbeat_strain.js)
+      this.actors = [];        // fn(x) → true: it took this fighter's turn itself (a party member's phone: warbeat_party.js)
       sess.wb = this;
       // the old turn loop must never run under the bar: anything that asks the Session to go on asks us
       sess.advance = () => this.state();
@@ -121,7 +124,11 @@ const WARBEAT = (() => {
         return x;
       };
       add("me", "hero", "me", { cap: CFG.beats, name: (f.s && f.s.name) || "You" }, "me", { id: "me", side: "hero" });
-      f.allies.forEach((al, i) => { if (!al.down && !al.gone && al.hp !== 0) add(this.keyAl(al, i), "hero", "ally", { al, name: al.name }, null, { id: "al" + i, al, side: "hero" }); });
+      f.allies.forEach((al, i) => {
+        if (al.down || al.gone || al.hp === 0) return;
+        const pl = !!(al.player && al.pid && !al.follower && al.kind !== "follower");   // a real player: a whole bar of 3 beats, like yours
+        add(this.keyAl(al, i), "hero", pl ? "pl" : "ally", pl ? { al, name: al.name, pid: al.pid, cap: CFG.beats } : { al, name: al.name }, null, { id: "al" + i, al, side: "hero" });
+      });
       if (f.summonTurns > 0) add("sum", "hero", "sum", { name: f.summonName || "Summon" }, "sum", { id: "sum", side: "hero" });
       if (this.field()) {
         for (const x of FOEFIELD.alive(s)) add("foe:f" + x.i, "foe", "foe", { fi: x.i, name: FOEFIELD.label(x) }, "foe:f" + x.i, { side: "foe", fi: x.i });
@@ -140,6 +147,7 @@ const WARBEAT = (() => {
       };
       for (const x of this.F.values()) {
         if (x.kind === "me") x.ms = heroBeatMs(this.speed({ id: "me", side: "hero" }));
+        else if (x.kind === "pl") x.ms = heroBeatMs(this.speed({ id: "al", al: x.al, side: "hero" }));
         else if (x.kind === "ally") x.ms = CFG.round / spdF(this.speed({ id: "al", al: x.al, side: "hero" }));
         else if (x.kind === "sum") x.ms = CFG.round / spdF(this.speed({ id: "sum", side: "hero" }));
         else {
@@ -233,6 +241,7 @@ const WARBEAT = (() => {
       } finally { s.st.acts = acts0; }
       this.cycle += ap; this.carry = { used: { ...s.used }, pots: s.pots };
       me.g = Math.max(0, me.g - ap); me.acts++;
+      if (typeof STUN !== "undefined" && STUN.acted) STUN.acted(f, { me: true, f });   // a real turn: the brace after a stun wears off
       this.log.push({ t: this.t, id: "me", n: s.ev.length - n0 });
       if (f.hp > 0) this.plan();
       this.after("me");
@@ -250,18 +259,20 @@ const WARBEAT = (() => {
     }
     act(x) {
       const s = this.sess;
+      for (const fn of this.actors) if (fn(x)) { x.acts++; this.log.push({ t: this.t, id: x.id }); this.after(x.id); return; }
       if (x.kind === "foe") {
         const o = this.claim((o) => (o.side === "foe" || String(o.id).startsWith("foe")) && (x.fi == null || o.fi === x.fi)) || { id: "foe", side: "foe", fi: x.fi, name: x.name, moves: 1, mv: 1 };
         s.cur = o; s.autoActor(o);
-        if (typeof STUN !== "undefined" && STUN.actedFoe) STUN.actedFoe(this.foeState(x));
+        if (typeof STUN !== "undefined" && STUN.acted) STUN.acted(this.foeState(x));   // a real turn: its brace wears off
       } else if (x.kind === "sum") {
         const o = this.claim((o) => o.id === "sum") || { id: "sum", side: "hero", name: x.name };
         s.cur = o; s.autoActor(o);
       } else {
         const o = this.claim((o) => o.al === x.al) || { id: "al", al: x.al, side: "hero", name: x.name };
         s.cur = o; s.autoActor(o);
+        if (typeof STUN !== "undefined" && STUN.acted && x.al) STUN.acted(x.al, { hero: true, f: s.f });
       }
-      x.g = Math.max(0, x.g - 1); x.acts++;
+      x.g = Math.max(0, x.g - x.cap); x.acts++;
       this.log.push({ t: this.t, id: x.id });
       this.after(x.id);
     }
@@ -283,7 +294,13 @@ const WARBEAT = (() => {
       if (x.fi == null || !this.field() || s.field.cur === x.fi) return f;
       const fx = s.field.foes[x.fi]; return fx ? (fx.st = fx.st || {}) : null;
     }
-    heroState(x) { return x.kind === "me" ? { left: this.sess.f.meStun || 0, k: "stun" } : x.al ? { left: x.al.stun || 0, k: "stun" } : { left: 0 }; }
+    /* a hero's stun (stun.js: you on the fight, a follower / pet / player on its ally object) */
+    heroCtx(x) { const f = this.sess.f; return x.kind === "me" ? [f, { me: true, f }] : x.al ? [x.al, { hero: true, f }] : [null, null]; }
+    heroState(x) {
+      const [t, ctx] = this.heroCtx(x); if (!t) return { left: 0 };
+      if (typeof STUN !== "undefined" && STUN.left) return { left: STUN.left(t, ctx), k: "stun" };
+      return { left: x.kind === "me" ? this.sess.f.meStun || 0 : x.al.stun || 0, k: "stun" };
+    }
     holds() {
       const s = this.sess, f = s.f;
       for (const x of this.F.values()) {
@@ -291,10 +308,10 @@ const WARBEAT = (() => {
           const s0 = this.foeState(x); if (!s0) continue;
           // a stagger knocks the bar back (spent when it next acts: foeAct clears it)
           if (s0.stagger && !s0._stagUsed) { s0._stagUsed = true; x.g = Math.max(0, x.g - CFG.stagger); x.knock = this.t; }
-          const left = Math.max(s0.tbStunLeft > 0 ? s0.tbStunLeft : 0, s0.eParalyzed > 0 ? s0.eParalyzed : 0);
+          const left = typeof STUN !== "undefined" && STUN.left ? STUN.left(s0) : Math.max(s0.tbStunLeft > 0 ? s0.tbStunLeft : 0, s0.eParalyzed > 0 ? s0.eParalyzed : 0);
           if (left > 0 && !x.hold) {
             let n = left;
-            if (typeof STUN !== "undefined" && STUN.take) { const r = STUN.take(s0, x.fi == null ? f : { e: f.e, tags: f.tags }, s); if (!r.ok) { if (r.line) s.emit("foe", r.line, "tick"); continue; } n = r.n; }
+            if (typeof STUN !== "undefined" && STUN.take) { const r = STUN.take(s0, x.fi == null ? f : { e: f.e, tags: f.tags }, s); if (!r.ok) { if (r.line) s.emit("foe", r.line, "tick"); continue; } n = r.n; }   // first seen: braced / a boss shakes it off (stun.js)
             else if (x.imm > this.t) { s0.tbStunLeft = 0; s0.tbStunRound = null; s0.eParalyzed = 0; s.emit("foe", `The ${String(x.name).toLowerCase()} is still bracing from the last one and shrugs it off`, "tick"); continue; }
             this.freeze(x, n, s0.eParalyzed > 0 && !(s0.tbStunLeft > 0) ? "freeze" : "stun");
           }
@@ -306,8 +323,8 @@ const WARBEAT = (() => {
     }
     /* the bar stops for n of its turns and loses part of what it had */
     freeze(x, n, k) {
-      const turn = x.ms * x.cap;
-      x.hold = n * turn; x.holdN = n; x.holdAcc = 0; x.holdK = k; x.holdMs = turn;
+      const turn = x.ms * x.cap;   // one of ITS turns: a hero's whole bar, one move of a foe
+      x.hold = typeof STUN !== "undefined" && STUN.seconds ? STUN.seconds(n, turn / 1000) * 1000 : n * turn; x.holdN = n; x.holdAcc = 0; x.holdK = k; x.holdMs = turn;
       x.g = x.g * (1 - CFG.stunDrain);
       const nm = x.kind === "me" ? "Your" : `${x.name}'s`;
       this.sess.emit(x.side === "foe" ? "foe" : "me", `${nm} bar ${k === "freeze" ? "freezes" : "stops"} (${n} turn${n === 1 ? "" : "s"})`, "tick", { wbHold: x.id, n });
@@ -320,10 +337,10 @@ const WARBEAT = (() => {
       if (x.kind === "foe") {
         const s0 = this.foeState(x);
         if (s0) {
-          if (typeof STUN !== "undefined" && STUN.spendFoe) STUN.spendFoe(s0);
+          if (typeof STUN !== "undefined" && STUN.tick) STUN.tick(s0);
           else { if (s0.tbStunLeft > 0) s0.tbStunLeft--; if (s0.eParalyzed > 0) s0.eParalyzed--; if (!(s0.tbStunLeft > 0)) s0.tbStunRound = null; }
         }
-      } else if (typeof STUN !== "undefined" && STUN.spendHero) STUN.spendHero(f, x.kind === "me" ? null : x.al);
+      } else if (typeof STUN !== "undefined" && STUN.tick) { const [t, ctx] = this.heroCtx(x); if (t) STUN.tick(t, ctx); }
       else if (x.kind === "me") f.meStun = Math.max(0, (f.meStun || 0) - 1);
       else if (x.al) x.al.stun = Math.max(0, (x.al.stun || 0) - 1);
       if (x.holdN <= 0) { x.hold = 0; x.holdK = null; x.imm = this.t + x.ms * x.cap; }
@@ -337,7 +354,10 @@ const WARBEAT = (() => {
       if (this.done) return;
       const dt = CFG.tick;
       this.t += dt;
+      for (const fn of this.ticks) fn(dt);
+      if (this.done) return;
       for (const x of this.F.values()) {
+        if (this.gated(x)) continue;
         if (x.hold > 0) {
           x.hold -= dt; x.holdAcc += dt;
           while (x.holdAcc >= x.holdMs && x.holdN > 0) { x.holdAcc -= x.holdMs; this.thaw(x); }
@@ -349,10 +369,10 @@ const WARBEAT = (() => {
       // whoever is ready acts, the one that's been full longest first (a tie: heroes, then by id: the same on every phone)
       const ready = [];
       for (const x of this.F.values()) {
-        if (x.hold > 0) continue;
+        if (x.hold > 0 || this.gated(x)) continue;
         if (x.kind === "me") {
           if (x.g >= x.cap - 1e-9 && (x.q.length || x.autoQ || this.auto)) ready.push(x);
-        } else if (x.g >= 1 - 1e-9) ready.push(x);
+        } else if (x.g >= x.cap - 1e-9) ready.push(x);
       }
       ready.sort((a, b) => b.g - a.g || (a.side === b.side ? 0 : a.side === "hero" ? -1 : 1) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
       for (const x of ready) {
@@ -367,6 +387,7 @@ const WARBEAT = (() => {
       }
       if (!this.done && this.t >= this.next) this.pulse();
     }
+    gated(x) { for (const fn of this.gates) if (fn(x)) return true; return false; }
     /* a round's worth of fight time went by: the old end of round (regen, bleeding, statuses) and a new one */
     pulse() {
       const s = this.sess;
@@ -390,7 +411,7 @@ const WARBEAT = (() => {
       const out = [];
       for (const x of this.F.values()) {
         const eta = x.hold > 0 ? x.hold + (x.cap - x.g) * x.ms : Math.max(0, (x.cap - x.g) * x.ms);
-        out.push({ id: x.id, side: x.side, kind: x.kind, name: x.name, g: x.g, cap: x.cap, ms: x.ms, hold: x.hold, holdK: x.holdK, fi: x.fi, q: x.kind === "me" ? x.q.map((y) => ({ a: y.a, c: y.c, k: y.k, grade: y.grade ? y.grade.cls : null, short: !!y.short })) : null, auto: !!x.autoQ, eta, knock: x.knock && this.t - x.knock < 600 });
+        out.push({ id: x.id, side: x.side, kind: x.kind, name: x.name, g: x.g, cap: x.cap, ms: x.ms, hold: x.hold, holdK: x.holdK, fi: x.fi, pid: x.pid || null, al: x.al || null, str: x.str || 0, crack: x.crack || 0, crackMax: x.crackMax || 0, q: x.kind === "me" ? x.q.map((y) => ({ a: y.a, c: y.c, k: y.k, grade: y.grade ? y.grade.cls : null, short: !!y.short })) : null, auto: !!x.autoQ, eta, knock: x.knock && this.t - x.knock < 600 });
       }
       return out;
     }

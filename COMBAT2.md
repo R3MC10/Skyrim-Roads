@@ -73,15 +73,25 @@ heal, potion, guard or answer to a big attack (survival first).
   as a Bonesetter; Shieldwall Stance (Blocking): a further 10% less damage; Hexweaver's Knot (Illusion): twice the bar
   knock-back; Skald's Verse (Alteration): a further 5% faster bars.
 
-## 3. Strain and cracking (stage 3)
-- Every foe has a **strain** gauge (on its nameplate, under its health). Hits raise it; it slowly drains when no one
-  hits it. Emberhands raise it fast (spells, mixed elements most), Hewers raise it a little but keep it from falling.
-- When it's full the foe **cracks** for a few seconds: its bar stops, it takes much more damage (it starts at +50%
-  and climbs as the chain of hits goes on, up to +150%), a power attack or shield bash knocks it down, and a
-  channelled spell or a big attack it was winding up is broken. Then the gauge resets.
-- Bosses have harder gauges (fill slower, crack shorter) and phase changes reset strain. The 40% hit cap stays: no
-  one-shots, even on a cracked foe.
-- Clear to read: the gauge glows as it fills, flashes when it cracks, and a crack lands with an ink-flash cut-in.
+## 3. Strain and cracking (stage 3, done)
+- Every foe has a **strain** gauge (on its card or field plate, under its health; a slim one under its bar on the
+  board). Every hit that lands raises it (a bit per hit plus the share of its health the hit took, at most 35% a hit);
+  it drains (4% a second) when no one has hit it for 2 s.
+- By role: an **Emberhand** fills it 1.9× as fast (another element than the last hit: 1.3× more); a **Hewer** fills it
+  at the plain rate, but a Hewer's blow keeps it from draining for 4 s; a **shield bash** adds a chunk; Hexweaver 1×,
+  Shieldwall 0.9×, Skald 0.8×, Bonesetter 0.7×. Followers, pets, summons and party members count with their role.
+- When it's full the foe **cracks**: its bar stops, its wind-up / channelled spell / a boss's big attack coming is
+  broken, it takes +50% damage climbing +10% a hit up to +150%, and a power attack or a shield bash **knocks it down**
+  (once a crack: 1 turn of stun through stun.js, so bosses can shake it off). Then the gauge empties.
+- Regular foes crack for 5 s; elites fill at 0.9× and crack 4 s; bosses fill at 0.8× and crack 3 s, and a boss
+  changing phase shakes off half its strain (a crack ends). The 40% hit cap stays: no one-shots, even cracked.
+- Foes in fights with strain have +8% health on top of the roles' +10% (sims, stage 6).
+- Role perks got strain effects: Hewer's Edge / Weight / Draw (a foe you hit keeps its strain 2 s longer),
+  Emberhand's Spark (spells build strain 25% faster), Shieldwall Stance (a bash knocks a cracked foe down 2 turns),
+  Hexweaver's Knot (a cracked foe you hit stays cracked 1 s longer, once a crack), Skald's Verse (every crack pushes
+  your side's bars 10% on).
+- On screen: the gauge glows when nearly full, flashes when cracked (and shows the time left), and a crack lands with an
+  ink cut-in ("Cracked!" + the foe's name, a heavy sound); a knock-down gets a stamp. Reduce motion: a plain fade.
 
 ## 4. Party fights in real time (stage 4)
 - Host-authoritative: the leader's phone runs the clock (the Session and the bars), as it already owns the fight.

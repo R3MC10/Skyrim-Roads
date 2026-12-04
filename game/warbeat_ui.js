@@ -34,12 +34,13 @@ const WBUI = (() => {
     const d = WARBEAT.attach(sess);
     if (!d) return null;
     st = { d, sess, last: 0, seq: -1, drawn: 0, big: 0 };
+    if (typeof WBFX !== "undefined") { try { WBFX.attach(d); } catch (e) { console.warn("warbeat fx", e); } }   // cut-ins, numbers, camera, the tally (warbeat_fx.js)
     const r = d.start();
     st.seq = d.seq; st.big = d.big || 0;
     if (DOM && typeof requestAnimationFrame === "function") st.raf = requestAnimationFrame(frame);
     return r;
   }
-  function stop() { if (st && st.raf && typeof cancelAnimationFrame === "function") cancelAnimationFrame(st.raf); st = null; }
+  function stop() { if (st && st.raf && typeof cancelAnimationFrame === "function") cancelAnimationFrame(st.raf); if (typeof WBFX !== "undefined") { try { WBFX.detach(); } catch (e) { /* no fx */ } } st = null; }
   const tbui = () => (typeof TB !== "undefined" && TB.ui) || null;
 
   /* how fast fight time runs right now (1 = real time) */
@@ -128,8 +129,24 @@ const WBUI = (() => {
     const v = d.view().filter((x) => x.kind !== "me");
     const nm = (x) => { let n = x.name || ""; if (x.side === "foe") { try { if (typeof NAMES !== "undefined" && NAMES.foe) n = NAMES.foe(n); } catch (e) { /* the old name */ } n = T(n); } return n; };
     const W = R(), roleOf = (x) => (W && d.roles && x.side === "hero" ? (x.kind === "me" ? d.roles.me : x.al ? d.roles.by.get(x.al) : null) : null);
-    const row = (x) => { const r = roleOf(x); return `<span class="wbrow ${x.side}" data-wbid="${esc(x.id)}"><small>${r ? sig(r, "sm") : ""}${esc(String(nm(x)).split(" ").slice(0, 2).join(" "))}</small><span class="wbbar"><b class="wbfill"></b></span></span>`; };
+    const row = (x) => { const r = roleOf(x); return `<span class="wbrow ${x.side}" data-wbid="${esc(x.id)}"><small>${r ? sig(r, "sm") : ""}${esc(String(nm(x)).split(" ").slice(0, 2).join(" "))}</small><span class="wbbar"><b class="wbfill"></b></span>${x.side === "foe" && d.strain ? strainHTML(x.id, true) : ""}</span>`; };
     return `<div class="wbboard" aria-hidden="true">${v.filter((x) => x.side === "hero").map(row).join("")}<span class="wbsep"></span>${v.filter((x) => x.side === "foe").map(row).join("")}</div>`;
+  }
+  /* a foe's strain gauge (warbeat_strain.js): under its health on its card / plate, and under its bar on the board */
+  const strainHTML = (id, slim) => `<span class="wbstr${slim ? " slim" : ""}" data-wbid="${esc(id)}" role="meter" aria-label="${esc(T("Strain"))}" aria-valuemin="0" aria-valuemax="100"><b></b><i class="wbcrk" aria-hidden="true"></i></span>`;
+  function strainGauges(el, d) {
+    if (!d.strain) return;
+    const foes = d.view().filter((x) => x.side === "foe");
+    const card = el.querySelector(".tbu.foe .tbbar.big");
+    if (card && !card.parentNode.querySelector(":scope > .wbstr")) {   // the foe card: the one being aimed at
+      const x = foes.find((y) => y.fi == null || (d.sess.field && y.fi === d.sess.field.cur)) || foes[0];
+      if (x) card.insertAdjacentHTML("afterend", strainHTML(x.id));
+    }
+    for (const p of el.querySelectorAll(".rfp[data-rf]")) {   // every plate on the field
+      if (p.querySelector(".wbstr")) continue;
+      const x = foes.find((y) => String(y.fi) === p.dataset.rf); if (!x) continue;
+      const hb = p.querySelector(".rfb"); if (hb) hb.insertAdjacentHTML("afterend", strainHTML(x.id, true));
+    }
   }
   /* after every redraw of the fight screen */
   function decorate(el, sess) {
@@ -151,6 +168,7 @@ const WBUI = (() => {
         if (sm) sm.textContent = d.me && d.me.q.length ? T("Fire now") : T("Hold & guard");
       }
     }
+    if (!sess.done) strainGauges(el, d);
     if (st.sheet && !el.querySelector(".wbsheet")) sheet();
     if (st.cut && st.cutHTML && !el.querySelector(".wbcut")) el.insertAdjacentHTML("beforeend", st.cutHTML.replace('class="wbcut', 'class="wbcut keep'));   // a redraw mid cut-in: put it back, without starting over
     bars();
@@ -170,10 +188,17 @@ const WBUI = (() => {
         segs.forEach((s, i) => { const v = Math.max(0, Math.min(1, x.g - i)); s.style.transform = `scaleX(${v.toFixed(3)})`; s.parentNode.classList.toggle("on", v >= 1); });
         continue;
       }
-      const r = el.querySelector(`.wbrow[data-wbid="${CSS && CSS.escape ? CSS.escape(x.id) : x.id}"]`); if (!r) continue;
+      const sel = typeof CSS !== "undefined" && CSS.escape ? CSS.escape(x.id) : x.id;
+      if (x.side === "foe" && d.strain) for (const g of el.querySelectorAll(`.wbstr[data-wbid="${sel}"]`)) {
+        const v = x.crack > 0 ? Math.max(0, x.crack / Math.max(1, x.crackMax)) : x.str;
+        const b = g.firstChild; if (b) b.style.transform = `scaleX(${Math.max(0, Math.min(1, v)).toFixed(3)})`;
+        g.classList.toggle("hot", !(x.crack > 0) && x.str >= 0.75); g.classList.toggle("cracked", x.crack > 0);
+        const pc = String(Math.round(100 * Math.min(1, x.str))); if (g.getAttribute("aria-valuenow") !== pc) g.setAttribute("aria-valuenow", pc);
+      }
+      const r = el.querySelector(`.wbrow[data-wbid="${sel}"]`); if (!r) continue;
       const fill = r.querySelector(".wbfill");
       if (fill) fill.style.transform = `scaleX(${Math.max(0, Math.min(1, x.g / x.cap)).toFixed(3)})`;
-      r.classList.toggle("held", x.hold > 0); r.classList.toggle("frz", x.holdK === "freeze"); r.classList.toggle("knock", !!x.knock);
+      r.classList.toggle("held", x.hold > 0); r.classList.toggle("frz", x.holdK === "freeze"); r.classList.toggle("knock", !!x.knock); r.classList.toggle("cracked", x.crack > 0);
     }
   }
 
