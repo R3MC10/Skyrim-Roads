@@ -6826,6 +6826,42 @@ html[lang=pl] .au-tile b{-webkit-line-clamp:3}
 #tbf.wb .tbact.wbgo{border-color:#f3d68a}
 @media (prefers-reduced-motion:reduce){.wbme.full .wbseg,.wbrow.knock .wbbar{animation:none}}
 .a11y-still .wbme.full .wbseg,.a11y-still .wbrow.knock .wbbar{animation:none}
+
+/* [warbeat] roles and banners (warbeat_roles.js) */
+.wbsig{width:18px;height:18px;flex:0 0 auto;color:#f3d68a}
+.wbsig.sm{width:12px;height:12px;vertical-align:-2px;margin-right:2px}
+.wbrole{display:flex;justify-content:flex-start;padding:0 6px 3px;pointer-events:auto}
+.wbbans{display:flex;gap:4px;flex-wrap:nowrap;min-width:0}
+.wbban{display:flex;align-items:center;gap:4px;min-height:30px;min-width:44px;padding:0 8px;border-radius:15px;border:1.5px solid rgba(232,195,106,.4);background:rgba(24,16,8,.85);color:#e9dcc0;font-size:12px;position:relative}
+.wbban small{font-size:11px;white-space:nowrap}
+.wbban.on{border-color:#f3d68a;background:#5a4218;color:#fff3d4;box-shadow:0 0 8px rgba(243,214,138,.45)}
+.wbban.cool{opacity:.55}
+.wbban.ed{min-width:36px;justify-content:center;font-size:15px}
+.wbsheet{position:absolute;inset:0;z-index:950;background:rgba(8,6,3,.72);display:flex;align-items:center;justify-content:center;padding:10px}
+.wbsheetin{max-width:620px;width:100%;max-height:100%;overflow:auto;background:#1c140b;border:1.5px solid rgba(232,195,106,.6);border-radius:12px;padding:12px;color:#efe2c4}
+.wbsheetin h3{margin:0 0 4px;font-size:18px;color:#f3d68a}
+.wbtab{width:100%;border-collapse:separate;border-spacing:4px;margin:6px 0}
+.wbtab th{font-size:12px;text-align:left;color:#d9c9a5;font-weight:600}
+.wbtab thead th{text-align:center}.wbtab thead th span{display:block;font-size:11px}
+.wbtab thead th.on{color:#fff3d4}
+.wbcell{width:100%;min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:8px;border:1px solid rgba(232,195,106,.4);background:rgba(40,28,14,.8);color:#efe2c4}
+.wbcell small{font-size:11px}
+.wbkey{list-style:none;padding:0;margin:6px 0 10px;display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;font-size:12px}
+.wbkey li{display:flex;align-items:center;gap:6px}.wbkey li span{color:#bfae8a}
+@media (max-width:480px){.wbkey{grid-template-columns:1fr}}
+.wbcut{position:absolute;inset:0;z-index:900;pointer-events:none;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.wbcutin{display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 40px;background:linear-gradient(90deg,transparent,rgba(20,13,5,.92) 15%,rgba(20,13,5,.92) 85%,transparent);border-top:2px solid #e8c36a;border-bottom:2px solid #e8c36a;color:#fff3d4;width:120%;animation:wbcut 1.1s ease-out forwards}
+.wbcutin b{font-size:24px;letter-spacing:1px;color:#f3d68a;text-shadow:0 2px 6px #000}
+.wbcutsig .wbsig{width:40px;height:40px}
+.wbcutroles{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:center;font-size:13px}
+.wbcutroles em{font-style:normal}
+@keyframes wbcut{0%{transform:translateX(-30%) skewX(-12deg);opacity:0}18%{transform:translateX(0) skewX(-4deg);opacity:1}80%{transform:translateX(0);opacity:1}100%{transform:translateX(20%);opacity:0}}
+.wbcut.still .wbcutin{animation:wbfade .5s ease-out forwards}
+.wbcut.keep .wbcutin{animation:none}
+@keyframes wbfade{0%{opacity:0}20%{opacity:1}80%{opacity:1}100%{opacity:0}}
+.wbrow small .wbsig{color:#f3d68a}
+
+@media (max-height:700px){.wbseg{height:28px}.wbbtn{min-height:28px}.wbban{min-height:26px;padding:0 6px}.wbban small{display:none}.wbme{padding-top:3px}.wbrole{padding-bottom:2px}.wbq small{display:none}}
 </style>
 <script src="gameicons.js"></script>
 <script src="vrand.js"></script>
@@ -6934,6 +6970,7 @@ html[lang=pl] .au-tile b{-webkit-line-clamp:3}
 <script src="initiative.js"></script>
 <script src="tbfight.js"></script>
 <script src="warbeat.js"></script>
+<script src="warbeat_roles.js"></script>
 <script src="warbeat_ui.js"></script>
 <script src="sharedfight.js"></script>
 <script src="noautoplay.js"></script>

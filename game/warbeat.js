@@ -81,6 +81,7 @@ const WARBEAT = (() => {
       // the old turn loop must never run under the bar: anything that asks the Session to go on asks us
       sess.advance = () => this.state();
       sess.tidy = () => {};    // the old roster's stun / stagger bookkeeping: the bar does it (holds, knock-backs)
+      if (!o.bare) for (const fn of plugins) { try { fn(this); } catch (e) { if (typeof console !== "undefined") console.warn("warbeat plugin", e); } }   // roles, strain...
     }
     state() { const s = this.sess; return s.done ? { turn: "done", won: s.f.won } : { turn: "me", wb: true }; }
     on(fn) { this.hooks.push(fn); return this; }
@@ -217,7 +218,7 @@ const WARBEAT = (() => {
       try {
         if (fresh) { s.apSet = false; s.beginTurn(); }
         else { s.apSet = true; s.myActs = 0; s.used = { ...this.carry.used }; s.pots = this.carry.pots; s.held = null; }
-        if (me.autoQ) s.autoTurn();
+        if (me.autoQ) { if (this.autoFn) this.autoFn(); else s.autoTurn(); }
         else {
           for (const x of items) {
             if (s.over || !s.apSet) break;
@@ -408,7 +409,7 @@ const WARBEAT = (() => {
   /* play a whole fight on the bar with the AI on every side (sims, tests) */
   function simulate(f, opts = {}) {
     const ss = new TB.Session(f, { ...opts, auto: true });
-    const d = new Drive(ss, { auto: true });
+    const d = new Drive(ss, { auto: true, bare: !!opts.bare });
     if (opts.setup) opts.setup(d);
     d.start();
     let k = 0;
@@ -419,9 +420,7 @@ const WARBEAT = (() => {
   /* start the bar on a Session the fight screen is about to show (tbfight.js play) */
   function attach(sess, o = {}) {
     if (!wants(sess) && !o.force) return null;
-    const d = new Drive(sess, o);
-    for (const fn of plugins) { try { fn(d); } catch (e) { if (typeof console !== "undefined") console.warn("warbeat plugin", e); } }
-    return d;
+    return new Drive(sess, o);
   }
   /* other parts (roles, the strain gauge, the screen) add themselves to every new bar fight */
   const plugins = [];

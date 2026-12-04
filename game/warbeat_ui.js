@@ -12,7 +12,7 @@
    reduce motion keep it, at 30 updates a second. */
 const WBUI = (() => {
   const DOM = typeof document !== "undefined";
-  const T = (t) => (typeof I18N !== "undefined" && I18N.t ? I18N.t(t) : t);
+  const T = (t) => { if (typeof I18N === "undefined" || !I18N.tr || !I18N.lang || I18N.lang() !== "pl") return t; const r = I18N.tr(t); return r == null ? t : r; };
   const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const prefs = () => { try { return JSON.parse(localStorage.getItem("rotn_prefs") || "{}"); } catch (e) { return {}; } };
   const brisk = () => prefs().wbBrisk === true;
@@ -48,7 +48,7 @@ const WBUI = (() => {
     if (typeof document !== "undefined" && document.hidden) return 0;
     if (d.done) return 0;
     const party = st.sess.players > 0;
-    const menu = !!(ui && (ui.menu || ui.timing || ui.logOpen || ui.rosterOpen));
+    const menu = !!((ui && (ui.menu || ui.timing || ui.logOpen || ui.rosterOpen)) || st.sheet || st.cut);
     const playing = !!(typeof TB !== "undefined" && TB.busy);
     if (party) return 1;
     if (brisk()) return menu ? 1 / 3 : 1;
@@ -72,12 +72,14 @@ const WBUI = (() => {
   function mine() {
     const el = DOM && document.getElementById("tbf"), box = el && el.querySelector(".tbdock .wbme");
     if (!box) return redraw();
+    el.querySelector(".tbdock .wbrole")?.remove();
     box.outerHTML = meHTML(st.d);
     const end = el.querySelector('.tbdock [data-tba="end"] small'); if (end) end.textContent = st.d.me && st.d.me.q.length ? T("Fire now") : T("Hold & guard");
     bars();
   }
   function redraw() {
     if (!st || typeof TB === "undefined") return;
+    if (TB.ui) TB.ui.bannerFor = st.sess.round;   // no "Your turn" round banner: on the bar it's always your time
     try { TB.redraw(st.sess, st.d.state()); } catch (e) { console.warn("warbeat redraw", e); }
   }
 
@@ -86,6 +88,26 @@ const WBUI = (() => {
   function iconOf(a) {
     try { if (typeof TB !== "undefined" && TB.iconOf) return TB.iconOf(st.sess.f, a); } catch (e) { /* fall back */ }
     return ICON[a] || "✦";
+  }
+  /* hand-drawn role sigils (gold ink strokes) */
+  const SIG = {
+    hewer: '<path d="M4 20 L17 7 M17 7 l2-3 1 1-3 2 M7 13 l4 4 M20 20 L7 7 M7 7 l-2-3-1 1 3 2 M17 13 l-4 4"/>',
+    emberhand: '<path d="M12 21c-4 0-6-3-6-6 0-4 4-6 4-10 2 2 3 4 3 6 1-1 2-2 2-4 2 2 3 5 3 8 0 3-2 6-6 6z M12 21c-2 0-3-1.5-3-3 0-2 2-3 2-5 1 1 3 3 3 5 0 1.5-1 3-2 3z"/>',
+    bonesetter: '<path d="M12 4v16 M4 12h16 M8 4c0 3 2 4 4 4s4-1 4-4"/>',
+    shieldwall: '<path d="M12 3l7 3v6c0 5-3 8-7 9-4-1-7-4-7-9V6z M12 7v10"/>',
+    hexweaver: '<path d="M3 12c3-5 15-5 18 0-3 5-15 5-18 0z M12 9.5a2.5 2.5 0 1 1 0 5a2.5 2.5 0 1 1 0-5 M12 3v3 M12 18v3"/>',
+    skald: '<path d="M4 15c4 0 9-6 15-10l1 2c-3 3-5 8-5 11l-2 1c0-3-4-4-9-2z M6 17l-2 3"/>',
+  };
+  const sig = (r, cls = "") => `<svg class="wbsig ${cls}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${SIG[r] || ""}</svg>`;
+  const R = () => (typeof WBROLES !== "undefined" ? WBROLES : null);
+  const BANSIG = { wolf: "hewer", bear: "shieldwall", raven: "bonesetter" };
+  function bannersHTML(d) {
+    const W = R(); if (!W || !d.roles) return "";
+    const B = W.banners(d.sess.f.s, d.sess.f), cool = W.coolLeft(d);
+    return `<span class="wbbans" role="group" aria-label="${esc(T("Banners"))}">${B.list.map((b, i) => {
+      const on = i === d.roles.bi, r = b.roles.me;
+      return `<button class="wbban${on ? " on" : ""}${cool && !on ? " cool" : ""}" data-wbx="ban" data-i="${i}" aria-pressed="${on}" aria-label="${esc(T(W.nameOf(b)) + ": " + T(W.ROLES[r].name))}" data-tip="${esc(T(W.nameOf(b)) + " · " + T("you") + ": " + T(W.ROLES[r].name))}">${sig(BANSIG[b.id] || r)}<small>${esc(T(W.ROLES[r].name))}</small></button>`;
+    }).join("")}<button class="wbban ed" data-wbx="sheet" aria-label="${esc(T("Edit banners"))}">\u270E</button></span>`;
   }
   function meHTML(d) {
     const me = d.me; if (!me) return "";
@@ -99,11 +121,14 @@ const WBUI = (() => {
     }
     const auto = me.autoQ ? `<em class="wbautoq">${esc(T("Auto plays your next bar"))}</em>` : "";
     return `<div class="wbme${me.autoQ ? " auto" : ""}" data-wbid="me"><div class="wbsegs" role="group" aria-label="${esc(T("Your beat bar"))}">${segs}${auto}<span class="wbhold" aria-hidden="true"></span></div>`
-      + `<button class="wbbtn wbauto${me.autoQ ? " on" : ""}" data-wbx="auto" aria-pressed="${me.autoQ ? "true" : "false"}">${esc(T("Auto"))}</button></div>`;
+      + `<button class="wbbtn wbauto${me.autoQ ? " on" : ""}" data-wbx="auto" aria-pressed="${me.autoQ ? "true" : "false"}">${esc(T("Auto"))}</button></div>`
+      + `<div class="wbrole">${bannersHTML(d)}</div>`;
   }
   function boardHTML(d) {
     const v = d.view().filter((x) => x.kind !== "me");
-    const row = (x) => `<span class="wbrow ${x.side}" data-wbid="${esc(x.id)}"><small>${esc(String(x.name || "").split(" ").slice(0, 2).join(" "))}</small><span class="wbbar"><b class="wbfill"></b></span></span>`;
+    const nm = (x) => { let n = x.name || ""; if (x.side === "foe") { try { if (typeof NAMES !== "undefined" && NAMES.foe) n = NAMES.foe(n); } catch (e) { /* the old name */ } n = T(n); } return n; };
+    const W = R(), roleOf = (x) => (W && d.roles && x.side === "hero" ? (x.kind === "me" ? d.roles.me : x.al ? d.roles.by.get(x.al) : null) : null);
+    const row = (x) => { const r = roleOf(x); return `<span class="wbrow ${x.side}" data-wbid="${esc(x.id)}"><small>${r ? sig(r, "sm") : ""}${esc(String(nm(x)).split(" ").slice(0, 2).join(" "))}</small><span class="wbbar"><b class="wbfill"></b></span></span>`; };
     return `<div class="wbboard" aria-hidden="true">${v.filter((x) => x.side === "hero").map(row).join("")}<span class="wbsep"></span>${v.filter((x) => x.side === "foe").map(row).join("")}</div>`;
   }
   /* after every redraw of the fight screen */
@@ -116,7 +141,7 @@ const WBUI = (() => {
     if (top && !sess.done) { top.querySelector(".wbboard")?.remove(); top.insertAdjacentHTML("beforeend", boardHTML(d)); }
     const dock = el.querySelector(".tbdock");
     if (dock && !sess.done) {
-      dock.querySelector(".wbme")?.remove();
+      dock.querySelector(".wbme")?.remove(); dock.querySelector(".wbrole")?.remove();
       dock.insertAdjacentHTML("afterbegin", meHTML(d));
       const end = dock.querySelector('[data-tba="end"]');
       if (end) {
@@ -126,6 +151,8 @@ const WBUI = (() => {
         if (sm) sm.textContent = d.me && d.me.q.length ? T("Fire now") : T("Hold & guard");
       }
     }
+    if (st.sheet && !el.querySelector(".wbsheet")) sheet();
+    if (st.cut && st.cutHTML && !el.querySelector(".wbcut")) el.insertAdjacentHTML("beforeend", st.cutHTML.replace('class="wbcut', 'class="wbcut keep'));   // a redraw mid cut-in: put it back, without starting over
     bars();
   }
   /* move every bar to where it is now (every frame) */
@@ -150,6 +177,33 @@ const WBUI = (() => {
     }
   }
 
+  // ------------------------------------------------------------------ banners: the sheet and the cut-in
+  /* the banner sheet: a row for you and each follower, a column for each banner; tap a role to change it */
+  function sheet() {
+    const el = DOM && document.getElementById("tbf"), W = R(); if (!el || !W || !st) return;
+    const d = st.d, f = d.sess.f, s = f.s, B = W.banners(s, f);
+    const who = [["me", T("You"), "me"], ...f.allies.filter((al) => !al.summon).map((al) => [W.alKey(al), al.name, al])];
+    const head = B.list.map((b, i) => `<th${i === d.roles.bi ? ' class="on"' : ""}>${sig(BANSIG[b.id] || "hewer")}<span>${esc(T(W.nameOf(b)))}</span></th>`).join("");
+    const rows = who.map(([key, nm]) => `<tr><th>${esc(nm)}</th>${B.list.map((b, i) => { const r = b.roles[key] || "hewer"; return `<td><button class="wbcell" data-wbx="cyc" data-i="${i}" data-key="${esc(key)}" aria-label="${esc(nm + ", " + T(W.nameOf(b)) + ": " + T(W.ROLES[r].name))}">${sig(r)}<small>${esc(T(W.ROLES[r].name))}</small></button></td>`; }).join("")}</tr>`).join("");
+    const key = W.ORDER.map((r) => `<li>${sig(r)}<b>${esc(T(W.ROLES[r].name))}</b> <span>${esc(T(W.ROLES[r].what))}</span></li>`).join("");
+    el.querySelector(".wbsheet")?.remove();
+    el.insertAdjacentHTML("beforeend", `<div class="wbsheet" role="dialog" aria-label="${esc(T("Banners"))}"><div class="wbsheetin"><h3>${esc(T("Banners"))}</h3><p class="mute">${esc(T("Tap a role to change it. Raise a banner in the fight with one tap."))}</p><table class="wbtab"><thead><tr><th></th>${head}</tr></thead><tbody>${rows}</tbody></table><ul class="wbkey">${key}</ul><button class="btn pri" data-wbx="sheetx">${esc(T("Done"))}</button></div></div>`);
+  }
+  /* a banner goes up: a short ink cut-in with the new roles (reduce motion: a quick fade) */
+  function cutIn(d) {
+    const el = DOM && document.getElementById("tbf"), W = R(); if (!el || !W || !d.roles) return;
+    redraw();   // the new roles on the bars first (a redraw would wipe the cut-in)
+    const b = W.banners(d.sess.f.s, d.sess.f).list[d.roles.bi], f = d.sess.f;
+    const parts = [[T("You"), d.roles.me], ...f.allies.filter((al) => d.roles.by.has(al) && !al.summon).slice(0, 5).map((al) => [al.name, d.roles.by.get(al)])];
+    el.querySelector(".wbcut")?.remove();
+    const still = typeof MOTION !== "undefined" && MOTION.reduced ? MOTION.reduced() : (typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches);
+    st.cutHTML = `<div class="wbcut${still ? " still" : ""}" aria-live="polite"><div class="wbcutin"><span class="wbcutsig">${sig(BANSIG[b.id] || d.roles.me)}</span><b>${esc(T(W.nameOf(b)))}</b><span class="wbcutroles">${parts.map(([n, r]) => `<em>${sig(r, "sm")}${esc(n)}: ${esc(T(W.ROLES[r].name))}</em>`).join("")}</span></div></div>`;
+    el.insertAdjacentHTML("beforeend", st.cutHTML);
+    if (typeof SOUND !== "undefined" && SOUND.fx) { try { SOUND.fx("banner"); } catch (e) { /* no sound */ } }
+    st.cut = true;
+    setTimeout(() => { if (st) st.cut = false; document.querySelector("#tbf .wbcut")?.remove(); }, still ? 500 : 1100);
+  }
+
   // ------------------------------------------------------------------ taps
   const toast = (t) => { try { if (typeof TB !== "undefined" && TB.toast) TB.toast(t); } catch (e) { /* no toast */ } };
   /* a tap on the fight screen (TB onClick passes every button first); true = handled */
@@ -160,6 +214,10 @@ const WBUI = (() => {
     const x = b.dataset.wbx;
     if (x === "drop") { d.drop(+b.dataset.k); return true; }
     if (x === "auto") { d.autoNext(!(d.me && d.me.autoQ)); return true; }
+    if (x === "ban" && R()) { const w = R().raise(d, +b.dataset.i); if (w) toast(T(w)); else cutIn(d); return true; }
+    if (x === "sheet" && R()) { st.sheet = true; sheet(); return true; }
+    if (x === "sheetx") { st.sheet = false; document.querySelector("#tbf .wbsheet")?.remove(); redraw(); return true; }
+    if (x === "cyc" && R()) { R().cycle(sess.f.s, sess.f, +b.dataset.i, b.dataset.key); if (+b.dataset.i === (d.roles && d.roles.bi)) { R().apply(d, d.roles.bi, true); d.plan(); } sheet(); return true; }
     const a = b.dataset.tba; if (!a) return false;
     const hadMenu = !!ui.menu; ui.menu = null;
     if (a === "end") {   // Unleash: what's lined up goes now; nothing lined up on a full bar = hold back and guard
@@ -188,5 +246,5 @@ const WBUI = (() => {
     return true;
   }
 
-  return { start, stop, decorate, click, settingsHTML, rate: () => (st ? rate() : 0), get drive() { return st ? st.d : null; }, bars };
+  return { start, stop, decorate, click, settingsHTML, sheet, cutIn, rate: () => (st ? rate() : 0), get drive() { return st ? st.d : null; }, bars };
 })();

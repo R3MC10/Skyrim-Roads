@@ -42,35 +42,40 @@ heavy numbers, and the fight ends on a plain **tally** of what happened and what
   look when stopped). Each foe, follower and summon has a slim bar under its name; the old turn-order ribbon gives
   its place to them.
 
-## 2. Roles and banners (stage 2)
-Six roles. Each changes what Auto / the AI does for that fighter and gives a small bonus while it holds the role.
+## 2. Roles and banners (stage 2, done)
+Six roles. A role steers what Auto / the AI does for that fighter and gives a bonus while it's held. Auto under a
+role is the Smart AI's turn, steered: the role only ever swaps an attack for its own kind of move, never the AI's
+heal, potion, guard or answer to a big attack (survival first).
 
-| Role | Does | Bonus while held |
+| Role | Auto / AI leans to | Bonus while held (real effects) |
 |---|---|---|
-| **Reaver** (striker) | weapon blows and power attacks at the foe in front | +10% weapon damage; strain falls slower on foes it hits |
-| **Kindler** (elemental caster) | fire, frost, shock spells, mixing elements | +10% spell damage; raises strain much faster |
-| **Mender** (healer) | heals, wards, potions on whoever is lowest | +15% healing; heals cost 10% less |
-| **Shieldwall** (protector) | guard, cover allies, shield bash, draws blows | -15% damage taken; foes aim at it more |
-| **Hexweaver** (weakener) | slows, weakens, poisons, fear, paralysis | its hexes last a turn longer |
-| **Skald** (war-chanter) | buffs: armour spells, haste, courage, shouts | its buffs last a turn longer; +5% bar speed for the group |
+| **Hewer** (striker) | blows and power attacks | +10% damage with its blows |
+| **Emberhand** (elemental caster) | fire, frost and shock spells | +10% damage with its damage spells (strain: stage 3) |
+| **Bonesetter** (healer) | heals below 75% health, wards, potions | +15% to its healing |
+| **Shieldwall** (protector) | a shield bash, then keeps the rest of the bar as guard | -15% damage taken (a follower: steps in front, takes 15% less) |
+| **Hexweaver** (weakener) | fear, calm, paralysis first | every move it lands knocks the foe's bar back 15% of a move |
+| **Skald** (war-chanter) | armour spells, wards, summons, shouts first | everyone's bars on your side fill 8% faster |
 
-- Your hero can take a role if its kit can do it (a role with nothing to do is greyed: no Mender without a heal).
-  Followers and pets take roles from their kit. Every fighter has a default role.
-- A **banner** is a set of roles for the whole group: you, each follower, your pet ("War banner": Reaver /
-  Shieldwall / Reaver; "Mending banner": Mender / Shieldwall / Kindler...). You keep up to **3 banners** (Fights tab,
-  or in a fight: long-press the banner). Three starter banners are made for you from your kit.
-- **Raise a banner** mid-fight: one tap on the banner chip. A short cut-in shows the new roles (ink brush strokes and
-  role sigils, about 1 s; skipped with reduce motion). Raising a banner costs nothing but has a 2-turn cooldown
-  (12 s of fight time), and your lined-up moves are cleared (the new role plans afresh).
-- Party (stage 4): the leader's banner sets a role for each member; a member can pick their own role within it
-  (or take the suggestion). Followers always follow the banner.
-- **Role perks** (perkfx.js, real effects, old perk ids kept): each tree gets a role perk that strengthens its role,
-  e.g. One-Handed / Two-Handed: Reaver's edge; Destruction: Kindler's spark; Restoration: Mender's touch; Block /
-  Heavy Armor: Shieldwall stance; Illusion / Alchemy: Hexweaver's knot; Speech / Alteration: Skald's verse.
+- Your hero can take a role its kit can do (no Bonesetter without a heal or a potion). Followers take roles from their
+  spells and style and play them through their tactics (Aggressive / Ranged / Healer / Defensive); their own tactic
+  comes back after the fight. Pets and summons keep fighting their way and get the role's bonus.
+- A **banner** is a set of roles for the whole group. You keep **3**, made from your kit the first time:
+  **Wolf** (attack: Hewer or Emberhand), **Bear** (hold: you Shieldwall, the first follower Shieldwall, others Bonesetter),
+  **Raven** (mend and hinder: Bonesetter / Hexweaver / Skald). In a fight the three banners sit under your bar (the role
+  you hold in each is on it); ✎ opens the banner sheet: a row for you and each follower, a column per banner, tap a
+  role to cycle it.
+- **Raise a banner** mid-fight: one tap. A short ink cut-in names the banner and everyone's new role (a plain fade
+  with reduce motion). Free, but 12 s of fight time before the next one, and your line-up is cleared.
+- Party (stage 4): the leader's banner sets a role for each member; a member can pick their own role within it.
+- **Role perks** (new ids, old ones untouched; in the trees only with the new combat on): Hewer's Edge (One-Handed),
+  Hewer's Weight (Two-Handed), Hewer's Draw (Archery): +10% more as a Hewer with that weapon; Emberhand's Spark
+  (Destruction): +10% more spell damage as an Emberhand; Bonesetter's Touch (Restoration): +10% healing and a 10% faster bar
+  as a Bonesetter; Shieldwall Stance (Blocking): a further 10% less damage; Hexweaver's Knot (Illusion): twice the bar
+  knock-back; Skald's Verse (Alteration): a further 5% faster bars.
 
 ## 3. Strain and cracking (stage 3)
 - Every foe has a **strain** gauge (on its nameplate, under its health). Hits raise it; it slowly drains when no one
-  hits it. Kindlers raise it fast (spells, mixed elements most), Reavers raise it a little but keep it from falling.
+  hits it. Emberhands raise it fast (spells, mixed elements most), Hewers raise it a little but keep it from falling.
 - When it's full the foe **cracks** for a few seconds: its bar stops, it takes much more damage (it starts at +50%
   and climbs as the chain of hits goes on, up to +150%), a power attack or shield bash knocks it down, and a
   channelled spell or a big attack it was winding up is broken. Then the gauge resets.
@@ -115,6 +120,8 @@ Six roles. Each changes what Auto / the AI does for that fighter and gives a sma
 - A short tutorial fight on the first bar fight.
 
 ## Terms (EN / PL)
+Chosen so they don't clash with words the game already uses (the foe roles Mender and Shieldwarden, whose Polish is
+"Tarczownik"; the Reaver perk style and foe; the Kindler faction rank).
 
 | What | English | Polski |
 |---|---|---|
@@ -126,10 +133,10 @@ Six roles. Each changes what Auto / the AI does for that fighter and gives a sma
 | clock waits / slows while you choose | Focus | Skupienie |
 | pace settings | Calm / Brisk | Spokojne / Żwawe |
 | roles | role | rola |
-| striker | Reaver | Rębacz |
-| elemental caster | Kindler | Rozpalacz |
-| healer | Mender | Znachor |
-| protector | Shieldwall | Tarczownik |
+| striker | Hewer | Rębacz |
+| elemental caster | Emberhand | Rozpalacz |
+| healer | Bonesetter | Znachor |
+| protector | Shieldwall | Ściana Tarcz |
 | weakener | Hexweaver | Urocznik |
 | war-chanter (buffer) | Skald | Skald |
 | a set of roles for the group | banner | chorągiew |

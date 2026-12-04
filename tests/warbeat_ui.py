@@ -8,7 +8,7 @@ from playwright.async_api import async_playwright
 PORT = sys.argv[1] if len(sys.argv) > 1 else "8900"
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out_warbeat")
 os.makedirs(OUT, exist_ok=True)
-SIZES = [(360, 640), (412, 915), (1280, 800)]
+SIZES = [tuple(map(int, s.split("x"))) for s in os.environ["SIZES"].split(",")] if os.environ.get("SIZES") else [(360, 640), (412, 915), (1280, 800)]
 LANGS = os.environ.get("LANGS", "en,pl").split(",")
 fails = 0
 def ok(c, msg):
@@ -36,7 +36,9 @@ async def main():
                 await ctx.add_init_script("try{const k='rotn_prefs';localStorage.setItem(k,JSON.stringify({...JSON.parse(localStorage.getItem(k)||'{}'),lang:'%s',tips:false,tbGames:false}))}catch(e){}" % lang)
                 pg = await ctx.new_page(); pg.set_default_timeout(int(os.environ.get("PWTIMEOUT", "30000")))
                 errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
-                async def shot(n): await pg.screenshot(path=os.path.join(OUT, f"{tag}_{n}.png"))
+                async def shot(n):   # a screenshot that takes too long on a busy machine is skipped, not a failure
+                    try: await pg.screenshot(path=os.path.join(OUT, f"{tag}_{n}.png"), timeout=20000)
+                    except Exception as e: print("   (no screenshot", n, str(e)[:60] + ")")
                 async def tap(sel):   # a real tap; on a busy machine the screen may redraw under it: then a script click
                     await pg.evaluate(CLEAN)
                     try: await pg.click(sel, timeout=4000)
@@ -85,13 +87,34 @@ async def main():
                     await tap("#tbf [data-tba=attack]"); await pg.wait_for_timeout(100)
                     await tap("#tbf [data-tba=end]"); await pg.wait_for_timeout(200)
                     ok(await pg.evaluate(f"TB.session.wb.log.filter(x=>x.id==='me').length > {k0} || TB.session.done"), f"{tag}: Unleash fires early")
+                # banners: raise the Bear banner (cut-in, roles change), open the sheet and change a role
+                if not await pg.evaluate("TB.session.done"):
+                    ok(await pg.evaluate("document.querySelectorAll('#tbf .wbban[data-wbx=ban]').length===3"), f"{tag}: three banners beside your bar")
+                    await pg.evaluate("window.__wbcut=false; new MutationObserver((m,o)=>{ if(document.querySelector('#tbf .wbcut')){ window.__wbcut=true; o.disconnect(); } }).observe(document.body,{childList:true,subtree:true})")
+                    await tap("#tbf .wbban[data-i='1']"); await pg.wait_for_timeout(250)
+                    ok(await pg.evaluate("TB.session.done || (TB.session.wb.roles.bi===1 && TB.session.wb.roles.me==='shieldwall')"), f"{tag}: the Bear banner goes up (you: Shieldwall)")
+                    cut = await pg.evaluate("window.__wbcut===true")
+                    ok(cut or await pg.evaluate("TB.session.done"), f"{tag}: a cut-in shows the new roles")
+                    if await pg.evaluate("!!document.querySelector('#tbf .wbcut')"): await shot("3b_banner")
+                    await pg.wait_for_timeout(1200)
+                    if not await pg.evaluate("TB.session.done"):
+                        await tap("#tbf [data-wbx=sheet]"); await pg.wait_for_timeout(250)
+                        ok(await pg.evaluate("!!document.querySelector('#tbf .wbsheet .wbtab')"), f"{tag}: the banner sheet opens")
+                        ok(await pg.evaluate(INBOX, "#tbf .wbsheet .wbsheetin"), f"{tag}: the sheet fits the screen")
+                        r0 = await pg.evaluate("TB.session.f.s.wbBan.list[2].roles.me")
+                        await tap("#tbf .wbsheet [data-wbx=cyc][data-i='2'][data-key='me']"); await pg.wait_for_timeout(200)
+                        r1 = await pg.evaluate("TB.session.f.s.wbBan.list[2].roles.me")
+                        ok(r1 != r0, f"{tag}: tapping a role changes it ({r0} → {r1})")
+                        await shot("3c_sheet")
+                        await tap("#tbf [data-wbx=sheetx]"); await pg.wait_for_timeout(200)
+                        ok(not await pg.evaluate("!!document.querySelector('#tbf .wbsheet')"), f"{tag}: the sheet closes")
                 ok(await pg.evaluate(WIDE), f"{tag}: nothing scrolls sideways")
                 # Auto plays the rest; the foe drops to 1 health
                 if not await pg.evaluate("TB.session.done"):
                     await pg.evaluate(CLEAN)
-                    await tap("#tbf [data-wbx=auto]"); await pg.wait_for_timeout(150)
-                    if not await pg.evaluate("TB.session.wb.me.autoQ===true"): await tap("#tbf [data-wbx=auto]"); await pg.wait_for_timeout(150)   # a slow tap may have toggled it twice
-                    ok(await pg.evaluate("TB.session.wb.me.autoQ===true && !!document.querySelector('#tbf .wbme.auto')"), f"{tag}: Auto takes your next bar")
+                    await pg.evaluate(CLEAN); await pg.evaluate("document.querySelector('#tbf [data-wbx=auto]')?.click()"); await pg.wait_for_timeout(150)   # one script click: a toggle can't take a late real tap plus a fallback
+                    au = await pg.evaluate("[TB.session.wb.me.autoQ, !!document.querySelector('#tbf .wbme.auto'), TB.session.done]")
+                    ok(au[2] or (au[0] is True and au[1]), f"{tag}: Auto takes your next bar {au}")
                     await shot("4_auto")
                 for _ in range(120):
                     if await pg.evaluate("!!TB.session?.done"): break
