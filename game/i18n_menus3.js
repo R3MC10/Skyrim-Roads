@@ -6,7 +6,7 @@
   const PL = {
     // Area groups (areaui.js)
     "Shops": "Sklepy", "Services": "Usługi", "Jobs & work": "Praca i zlecenia", "Your places": "Twoje miejsca", "Fun & events": "Rozrywka i wydarzenia",
-    "Districts": "Dzielnice", "Popular here": "Popularne tutaj", "Sell junk": "Sprzedaj graty",
+    "Districts": "Dzielnice", "Popular here": "Popularne tutaj", "Sell junk": "Sprzedaj rupiecie",
     "Careers and ranks": "Kariery i rangi", "Play for tips and fame": "Graj za napiwki i sławę", "Buy cheap, sell dear": "Kupuj tanio, sprzedawaj drogo",
     "Pelts, bounties, trophies": "Skóry, nagrody, trofea", "Monster contracts": "Kontrakty na potwory", "Show what you found": "Pokaż, co znalazłeś",
     "Legendary hunts": "Legendarne łowy", "Heist": "Skok", "Jarl's beast contracts": "Kontrakty jarla na bestie", "Rob a rich house": "Okradnij bogaty dom", "Reset your perks": "Zresetuj atuty",

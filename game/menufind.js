@@ -38,7 +38,7 @@ const MENUFIND = (() => {
       "survival needs hunger hungry food eat meal drink thirst water warmth cold freezing rest tired sleep camp fire tent wet", "przetrwanie potrzeby glod jedzenie jedz posilek picie pij pragnienie woda cieplo zimno sen zmeczenie oboz ognisko namiot",
       { ok: () => typeof SURV !== "undefined", fn: () => fire("survinfo") }],
     ["selljunk", "gear", "Sell junk", "Sell cheap trinkets and worse gear in one go", "coin",
-      "sell junk trash clear pack money gold vendor cheap loot", "sprzedaj graty smieci oproznij plecak pieniadze zloto",
+      "sell junk trash clear pack money gold vendor cheap loot", "sprzedaj rupiecie rupieci graty smieci zlom oproznij plecak pieniadze zloto",
       { ok: () => typeof INVQOL !== "undefined", hub: false, fn: (u) => {
         const shop = ["general", "blacksmith", "fence"].find((id) => hasHere(u, id));
         if (shop && safe(() => G.shopsOpen(), true)) { u.go?.("town"); later(() => fire("iqjunk", { f: shop === "fence" ? "1" : "0" })); return; }

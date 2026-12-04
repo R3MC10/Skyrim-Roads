@@ -78,7 +78,7 @@ const MENUHUB = (() => {
     ["stats", "you", "Stats", "Lifetime numbers, crimes and bounties", "stats", "stats statistics numbers bounty crime kills", "statystyki liczby nagroda przestepstwa", { go: "stats" }],
     ["follower", "you", "Follower", "Your companion, their gear and orders", "follower", "follower companion housecarl lydia dog pet orders", "towarzysz kompan pies", { go: "follower", gate: "follower" }],
     ["items", "gear", "Items", "Weapons, armour, potions and everything in your pack", "items", "items inventory pack bag equip wear drop use potion weapon armour armor apparel", "przedmioty ekwipunek plecak torba bron zbroja mikstury", { menu: "items" }],
-    ["pack", "gear", "Item list", "Your pack as a plain list: sort, keep, sell junk", "sword", "list pack junk keep drop sort weight", "lista plecak smieci", { go: "pack" }],
+    ["pack", "gear", "Item list", "Your pack as a plain list: sort, keep, sell junk", "sword", "list pack junk keep drop sort weight", "lista plecak rupiecie smieci graty", { go: "pack" }],
     ["magic", "magic", "Magic", "Spells, powers and shouts", "magic", "magic spells powers shouts cast school destruction restoration", "magia czary zaklecia moce krzyki", { menu: "magic" }],
     ["stars", "magic", "Skills", "Your skills and how to raise them", "skills", "skills skill level train raise one-handed archery sneak", "umiejetnosci umiejetnosc trening", { go: "stars" }],
     ["perks", "magic", "Perks", "Spend perk points for real bonuses", "perks", "perks perk points tree constellation level up", "perki atuty punkty drzewko", { go: "perks", gate: "perks" }],

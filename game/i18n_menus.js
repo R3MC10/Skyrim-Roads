@@ -23,7 +23,7 @@
     "Stats": "Statystyki", "Lifetime numbers, crimes and bounties": "Liczby z całej gry, przestępstwa i nagrody za głowę",
     "Follower": "Towarzysz", "Your companion, their gear and orders": "Twój towarzysz, jego ekwipunek i rozkazy",
     "Items": "Przedmioty", "Weapons, armour, potions and everything in your pack": "Broń, pancerze, mikstury i wszystko w plecaku",
-    "Item list": "Lista przedmiotów", "Your pack as a plain list: sort, keep, sell junk": "Plecak jako zwykła lista: sortuj, zachowaj, sprzedaj śmieci",
+    "Item list": "Lista przedmiotów", "Your pack as a plain list: sort, keep, sell junk": "Plecak jako zwykła lista: sortuj, zachowaj, sprzedaj rupiecie",
     "Magic": "Magia", "Spells, powers and shouts": "Czary, moce i krzyki",
     "Skills": "Umiejętności", "Your skills and how to raise them": "Twoje umiejętności i jak je podnieść",
     "Perks": "Atuty", "Spend perk points for real bonuses": "Wydaj punkty atutów na prawdziwe premie",
@@ -85,7 +85,7 @@
     "Every place you know. Tap one, then Travel.": "Każde znane ci miejsce. Stuknij jedno, potem Podróżuj.",
     "Pick a skill tree, then tap a glowing perk to take it.": "Wybierz drzewko umiejętności, potem stuknij świecący atut, by go wziąć.",
     "Tap a skill to see what it does and how to raise it.": "Stuknij umiejętność, by zobaczyć, co daje i jak ją podnieść.",
-    "Your pack as a list: Keep marks favourites, Sell junk empties the rest at a shop.": "Plecak jako lista: Zachowaj oznacza ulubione, Sprzedaj śmieci opróżnia resztę w sklepie.",
+    "Your pack as a list: Keep marks favourites, Sell junk empties the rest at a shop.": "Plecak jako lista: Zachowaj oznacza ulubione, Sprzedaj rupiecie opróżnia resztę w sklepie.",
     "Your companion: give them gear and tell them how to fight.": "Twój towarzysz: daj mu ekwipunek i powiedz, jak ma walczyć.",
   };
   /* templates for menuhub/menuhints (they translate at the source); exact on-screen swaps only for long phrases, so short

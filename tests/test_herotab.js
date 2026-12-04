@@ -161,7 +161,7 @@ P.TABMENU.starSkill = "One-Handed"; P.STARSKY.view = "sky";
 const ph = P.STARSKY.html(pS, "");
 ok(/Wejdź między gwiazdy/.test(ph) && /punkty atutów/.test(ph) && !/Enter the stars|perk point/.test(ph), "the sky in Polish");
 ok(/Umiejętności/.test(P.HEROHUB.tilesHTML(pS)) && !/>Skills</.test(P.HEROHUB.tilesHTML(pS)), "hub tiles in Polish");
-ok(P.I18N.tr("Junk") === "Złom" && P.I18N.tr("Marked junk") === "Oznaczone jako złom", "junk words in Polish");
+ok(P.I18N.tr("Junk") === "Rupiecie" && P.I18N.tr("Marked junk") === "Oznaczone jako rupieć", "junk words in Polish");
 
 console.log(fails ? `herotab FAILED ${fails}/${n}` : `herotab ok (${n} checks)`);
 if (fails) process.exit(1);

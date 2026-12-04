@@ -7,7 +7,7 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
   const pl = (x) => (typeof I18N !== "undefined" && I18N.name ? I18N.name("place", x, x) : x);
   const it = (x) => (typeof I18N !== "undefined" && I18N.name ? I18N.name("item", x, x) : x);
   const WORDS = {
-    Backpack: "Plecak", Errands: "Sprawunki", "Your pack": "Twój plecak", "Put junk in": "Włóż graty", "Take all": "Wyjmij wszystko",
+    Backpack: "Plecak", Errands: "Sprawunki", "Your pack": "Twój plecak", "Put junk in": "Włóż rupiecie", "Take all": "Wyjmij wszystko",
     Clear: "Wyczyść", Sell: "Sprzedaj", Buy: "Kup", Store: "Do skrzyni", Job: "Robota", Recall: "Odwołaj", OK: "OK", away: "w drodze",
     "Last errands": "Ostatnie sprawunki", "Send on a job": "Wyślij do roboty", "Send to your house": "Wyślij do twojego domu",
     Potions: "Mikstury", Arrows: "Strzały", Food: "Jedzenie", Ingredients: "Składniki", Materials: "Materiały", Scrolls: "Zwoje", "Soul gems": "Klejnoty dusz",
@@ -16,7 +16,7 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     "Nothing in your pack can go in the backpack.": "Nic z twojego plecaka nie może trafić do plecaka towarzysza.",
     "The backpack is empty. Switch to Your pack to fill it.": "Plecak jest pusty. Przełącz na Twój plecak, żeby go zapełnić.",
     "The backpack is empty. Fill it first.": "Plecak jest pusty. Najpierw go zapełnij.",
-    "No junk in your pack.": "W twoim plecaku nie ma gratów.", "Nothing moved.": "Nic nie przeniesiono.",
+    "No junk in your pack.": "W twoim plecaku nie ma rupieci.", "Nothing moved.": "Nic nie przeniesiono.",
     "No one is following you.": "Nikt za tobą nie idzie.", "No one is away.": "Nikogo nie ma w drodze.",
     "Pick an errand.": "Wybierz sprawunek.", "Not in the middle of a fight.": "Nie w środku walki.",
     "Not while you're in a dungeon.": "Nie, kiedy jesteś w lochu.", "Not now: there's trouble on the road.": "Nie teraz: na drodze są kłopoty.",
@@ -36,7 +36,7 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     // patch note
     "Followers' backpacks and errands": "Plecaki i sprawunki towarzyszy",
     "Your follower now has a backpack: an extra bag next to the gear they use. Put single things, whole stacks, a selection or all your junk in it, and take it back out any time. It holds more as they level up.":
-      "Twój towarzysz ma teraz plecak: dodatkową torbę obok sprzętu, którego używa. Włóż do niego pojedyncze rzeczy, całe stosy, zaznaczone albo wszystkie graty i wyjmuj je, kiedy chcesz. Mieści więcej, gdy towarzysz awansuje.",
+      "Twój towarzysz ma teraz plecak: dodatkową torbę obok sprzętu, którego używa. Włóż do niego pojedyncze rzeczy, całe stosy, zaznaczone albo wszystkie rupiecie i wyjmuj je, kiedy chcesz. Mieści więcej, gdy towarzysz awansuje.",
     "New Errands tab: send your follower back to the last town you were in to sell the backpack, buy a shopping list (potions, arrows, food, ingredients, materials), drop things in your house chest there, or look for a job that pays gold.":
       "Nowa zakładka Sprawunki: wyślij towarzysza do ostatniego miasta, w którym byłeś, żeby sprzedał plecak, kupił rzeczy z listy (mikstury, strzały, jedzenie, składniki, materiały), zostawił rzeczy w skrzyni w twoim domu albo poszukał płatnej roboty.",
     "Errands take real time (3 to 25 minutes, quicker if you have a horse). Meanwhile your follower isn't with you and doesn't fight. Recall them early if you need them. You get a note when they're back, even if the game was closed.":

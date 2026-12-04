@@ -29,6 +29,7 @@ const INVQOL = (() => {
   /* [herotab] Junk: your own mark. Junk is sold by "Sell all junk" (and the one-tap button in the Items menu) even
      if it's worth a lot; Keep and Junk rule each other out. Worn and quest things are never junk. */
   const isJunk = (r) => !!r?.junk;
+  const jl = (en, p) => { try { return typeof I18N !== "undefined" && I18N.lang && I18N.lang() === "pl" ? p : en; } catch { return en; } };
   function toggleJunk(s, id) {
     const r = G.invRow(s, id); if (!r) return "You don't have that.";
     if (r.junk) { delete r.junk; return `${nameOf(r)} is no longer marked Junk.`; }
@@ -212,7 +213,7 @@ const INVQOL = (() => {
   function acts(s, r, worn, small = true) {
     if (!r || !item(r)) return [];
     const c = small ? "btn sm" : "btn", out = [`<button class="${c} iq-k ${isKeep(r) ? "on" : ""}" data-act="iqkeep" data-id="${r.id}" aria-pressed="${isKeep(r)}">${isKeep(r) ? " Kept" : " Keep"}</button>`];
-    if (!worn && !isQuest(r)) out.push(`<button class="${c} iq-j ${isJunk(r) ? "on" : ""}" data-act="iqjunkmark" data-id="${r.id}" aria-pressed="${isJunk(r)}">${isJunk(r) ? "Junk ✓" : "Junk"}</button>`);   // [herotab] your own junk mark
+    if (!worn && !isQuest(r)) out.push(`<button class="${c} iq-j ${isJunk(r) ? "on" : ""}" data-act="iqjunkmark" data-id="${r.id}" aria-pressed="${isJunk(r)}">${isJunk(r) ? jl("Junk ✓", "Rupieć ✓") : jl("Junk", "Rupieć")}</button>`);   // [herotab] your own junk mark (one item: "Rupieć"; the list is "Rupiecie")
     if (!worn && !isQuest(r)) {
       out.push(`<button class="${c}" data-act="iqdrop" data-id="${r.id}" data-n="1">Drop</button>`);
       if (r.qty > 1) out.push(`<button class="${c}" data-act="iqdrop" data-id="${r.id}" data-n="${r.qty}">Drop all</button>`);

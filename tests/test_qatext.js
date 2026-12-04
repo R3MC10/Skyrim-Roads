@@ -202,5 +202,15 @@ ok(pl("Skorvahl the Unburied") === "Skorvahl Niepogrzebany", "ancient dragon nam
       seen.add(m[0]); const p = pl(m[0]); if (p.includes(m[0].split(" ")[1])) left.push(m[0] + " → " + p); }
   ok(!left.length, "English family names in Polish: " + left.slice(0, 8).join(", "));
   ok(pl("Grimolf Secret-Fire") === "Grimolf Tajemny Ogień" && pl("Skulvar Sable-Hilt") === "Hallgeir Popielna Rękojeść", "court wizard and stablemaster in Polish: " + pl("Farengar Secret-Fire") + ", " + pl("Skulvar Sable-Hilt")); }
+// [mainfix] one Polish word for junk on every screen: "rupieć / rupiecie" (not "złom", "graty" or "śmieci"; "złom" stays only for Dwemer scrap metal)
+{ const OLDJUNK = /(?<![\p{L}])(złom\p{Ll}*|Złom\p{Ll}*|grat(?:y|ów|ami)|Graty|śmieci\p{Ll}*|Śmieci)(?![\p{L}])/u, bad = [];
+  for (const f of fs.readdirSync(W)) if (/^i18n.*\.js$/.test(f) && !/patchnotes/.test(f))
+    for (const m of fs.readFileSync(W + f, "utf8").matchAll(/"((?:[^"\\]|\\.)*\bjunk\b(?:[^"\\]|\\.)*)"\s*:\s*"((?:[^"\\]|\\.)*)"/gi)) if (OLDJUNK.test(m[2]) || !/rupie/i.test(m[2])) bad.push(f + ": " + m[1] + " → " + m[2]);
+  ok(!bad.length, "junk not called rupieć/rupiecie in Polish: " + bad.slice(0, 6).join(" | "));
+  for (const en of ["Junk", "Sell junk", "Sell all junk?", "No junk to sell.", "Put junk in", "No junk in your pack.", "Marked junk", "Sold 3 things of junk for 40 gold.", " Sell all junk · 3 · 40g",
+    "Iron Sword marked Junk. Sell all your junk in one tap at any shop.", "Iron Sword is no longer marked Junk."]) { const got = I.tr(en) ?? en; ok(/rupie/i.test(got) && !OLDJUNK.test(got), `junk word in Polish: ${en} → ${got}`); }
+  for (const f of ["invmarks.js", "invqol.js", "townview.js", "herohub.js", "fakechat.js"]) { const src = fs.existsSync(W + f) ? fs.readFileSync(W + f, "utf8") : "";
+    const left = [...src.matchAll(/[`"]([^`"\n]*)[`"]/g)].map((m) => m[1]).filter((t) => OLDJUNK.test(t)); ok(!left.length, `${f}: old junk word in Polish text: ${left.slice(0, 3).join(" | ")}`); }
+}
 console.log(fails ? `FAILED ${fails} of ${n}` : `qatext ok (${n} checks)`);
 process.exit(fails ? 1 : 0);

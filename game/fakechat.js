@@ -35,7 +35,7 @@ var FAKECHAT = (() => {
     pl: {
       any: ["ktoś koło {place}?", "znowu ten wóz na początku xd", "{place} w nocy wygląda super", "kto jest online", "zw jem", "jestem", "ta gra wciąga serio",
         "mój koń wbiegł do rzeki", "gdzie się sprzedaje skóry?", "gg wszystkim", "laguje czy tylko mi?", "potrzebuję strzał", "ktoś chce słodką bułkę? :D", "jeszcze jeden loch i spać"],
-      helper: ["nowi: sprzedawajcie graty w sklepie, uzbiera się", "na niskim poziomie trzymajcie się dróg", "tip: śledź zadanie w Dzienniku, kompas pokaże drogę",
+      helper: ["nowi: sprzedawajcie rupiecie w sklepie, uzbiera się", "na niskim poziomie trzymajcie się dróg", "tip: śledź zadanie w Dzienniku, kompas pokaże drogę",
         "ktoś potrzebuje pomocy? jestem koło {place}", "mam darmowe sztabki żelaza w {place}, pisać", "na trolle tylko z ogniem xd", "Sala Północy daje darmowy odpoczynek btw"],
       braggart: ["już {lvl} poziom ez", "przeszedłem {dun} solo bez mikstur", "ktoś na pojedynek? arena, {arena}, czekam", "mój build jest nie do pobicia", "{dun} za pierwszym razem xd", "ktoś ma więcej niż {lvl}? tak myślałem"],
       trader: ["sprzedam sztabki żelaza tanio", "kupię skóry, jakiekolwiek", "sprzedaję mikstury leczenia, piszcie", "kupię bezbłędny granat", "na moim straganie w {place} są dobre rzeczy", "zamienię skórę na rudę", "ceny w {place} dziś kosmos"],
@@ -69,7 +69,7 @@ var FAKECHAT = (() => {
       any: ["znowu uciekłem z tej celi na alcie xd", "kto zostawia otwarte bramy koło {place}", "mój towarzysz nie przestaje gadać o pogodzie", "ktoś jeszcze dostał list bez nadawcy?",
         "ta mapa po ucieczce... wow", "zw jem", "jestem", "laguje czy tylko mi?", "potrzebuję strzał", "jeszcze jedna brama i spać", "gg wszystkim"],
       helper: ["nowi: śledźcie zadanie w Dzienniku, kompas zrobi resztę", "zamknijcie bramę od razu, twierdza potem to masakra", "gadajcie z ludźmi z dymkiem !, mają robotę",
-        "ktoś potrzebuje pomocy? jestem koło {place}", "sprzedawajcie graty w sklepie, uzbiera się", "na niskim poziomie trzymajcie się dróg"],
+        "ktoś potrzebuje pomocy? jestem koło {place}", "sprzedawajcie rupiecie w sklepie, uzbiera się", "na niskim poziomie trzymajcie się dróg"],
       roleplayer: ["*grzeje dłonie przy palenisku w {place}*", "paleniska co noc grzeją słabiej", "*kłania się* witajcie, wędrowcy", "bard śpiewał dziś o moich czynach. małych. ale jednak.", "noc zimna, ale palenisko ciepłe"],
       dragon: "ktoś widział otwartą bramę? potrzebuję odłamków",
     },

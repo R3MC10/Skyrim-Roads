@@ -3,7 +3,7 @@
 var I18N_TOWNTAB = (() => {
   const PL = {
     // ---- Okolica (townview.js)
-    "Right now": "Teraz", "Popular here": "Popularne tutaj", "Sell junk": "Sprzedaj graty", "Open now": "Otwarte teraz", "Closed now": "Teraz zamknięte",
+    "Right now": "Teraz", "Popular here": "Popularne tutaj", "Sell junk": "Sprzedaj rupiecie", "Open now": "Otwarte teraz", "Closed now": "Teraz zamknięte",
     "Shops": "Sklepy", "Services": "Usługi", "Work": "Praca", "Your places": "Twoje miejsca", "More places": "Więcej miejsc", "Around town": "W mieście", "Here": "Tutaj",
     "+{n} more": "+{n} więcej", "{n} more in the Journal": "Jeszcze {n} w dzienniku", "People here": "Ludzie tutaj", "Places on the picture": "Miejsca na obrazie",
     "Main actions": "Główne akcje", "Main story": "Główna historia", "Side quest": "Zadanie poboczne", "Job": "Zlecenie", "Faction": "Frakcja",
