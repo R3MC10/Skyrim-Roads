@@ -1,7 +1,7 @@
 /* i18n_perkdesc.js: Polish for perk descriptions (Character → Perks, the perk tree pop-up, the Perks menu). perks.js looks each
    description up here before it picks the rank's numbers out of "10/15/20%" ladders, so the Polish keeps the same ladders and
    says "na rangę" where English says "per rank". Keys are the descriptions without their trailing [Skyrim]/[OURS] note. */
-var PERKDESC_PL = {"One-handed weapons do 20% more damage per rank.":"Broń jednoręczna zadaje o 20% więcej obrażeń na rangę.",
+var PERKDESC_PL = {"The alchemy lab's mini-game is 30% more forgiving, and the ingredient that goes in next glows faintly in your hand.":"Minigra w pracowni alchemicznej wybacza o 30% więcej, a składnik, który ma wejść jako następny, lekko świeci ci w dłoni.","The arcane enchanter's mini-game is 30% more forgiving, and a glyph never takes more of the soul's light than it wants.":"Minigra przy stole zaklinacza wybacza o 30% więcej, a glif nigdy nie weźmie więcej światła duszy, niż chce.","One-handed weapons do 20% more damage per rank.":"Broń jednoręczna zadaje o 20% więcej obrażeń na rangę.",
   "Power attacks with one-handed weapons cost 25% less stamina.":"Potężne ataki bronią jednoręczną kosztują o 25% mniej Wytrzymałości.",
   "Swords: 10/15/20% chance of a critical hit doing 25/50/75% extra critical damage.":"Miecze: 10/15/20% szansy na trafienie krytyczne zadające 25/50/75% dodatkowych obrażeń krytycznych.",
   "Maces ignore 25/50/75% of armor.":"Buzdygany ignorują 25/50/75% pancerza.",
@@ -12,7 +12,7 @@ var PERKDESC_PL = {"One-handed weapons do 20% more damage per rank.":"Broń jedn
   "With no shield, one-handed attacks have a 10/20% chance of a quick second strike for half damage.":"Bez tarczy ataki bronią jednoręczną mają 10/20% szansy na szybki drugi cios za połowę obrażeń.",
   "With a weapon in each hand, your left-hand follow-ups do 30% more and dual power attacks cost 25% less stamina.":"Z bronią w każdej ręce twoje dobitki lewą ręką zadają o 30% więcej, a podwójne potężne ataki kosztują o 25% mniej Wytrzymałości.",
   "With no shield, one-handed power attacks do 25% more damage.":"Bez tarczy potężne ataki bronią jednoręczną zadają o 25% więcej obrażeń.",
-  "One-handed hits do 15% more damage to people, and you parry: 10% less damage from their blows. [OURS] Your timing ring's bright zone is 30% wider.":"Ciosy bronią jednoręczną zadają ludziom o 15% więcej obrażeń, a ty parujesz: o 10% mniej obrażeń od ich ciosów. [OURS] Jasna strefa twojego pierścienia wyczucia jest o 30% szersza.",
+  "One-handed hits do 15% more damage to people, and you parry: 10% less damage from their blows. [OURS] Your fight mini-games are 30% more forgiving.":"Ciosy bronią jednoręczną zadają ludziom o 15% więcej obrażeń, a ty parujesz: o 10% mniej obrażeń od ich ciosów. [OURS] Twoje minigry walki wybaczają o 30% więcej.",
   "A charge from the saddle hits 30% harder and always knocks the foe back (it loses its next move).":"Szarża z siodła uderza o 30% mocniej i zawsze odrzuca wroga (traci swój następny ruch).",
   "Two-handed weapons do 20% more damage per rank.":"Broń dwuręczna zadaje o 20% więcej obrażeń na rangę.",
   "Power attacks with two-handed weapons cost 25% less stamina.":"Potężne ataki bronią dwuręczną kosztują o 25% mniej Wytrzymałości.",
@@ -21,7 +21,7 @@ var PERKDESC_PL = {"One-handed weapons do 20% more damage per rank.":"Broń jedn
   "Battle axes make wounds bleed for 3/4/5 extra damage a turn for 3 turns.":"Topory dwuręczne zadają krwawienie: 3/4/5 dodatkowych obrażeń co turę przez 3 tury.",
   "Your first two-handed strike in a fight does 50% more damage, and you leap at a flying dragon: your blows lose only 20% instead of 40%.":"Twój pierwszy cios bronią dwuręczną w walce zadaje o 50% więcej obrażeń, a na latającego smoka skaczesz: twoje ciosy tracą tylko 20% zamiast 40%.",
   "Two-handed power attacks swing wide: +15% damage and a 20% chance to stagger.":"Potężne ataki bronią dwuręczną idą szerokim łukiem: +15% obrażeń i 20% szansy, by zachwiać wroga.",
-  "Two-handed hits ignore 25% of armor and do 10% more to tough foes, bosses and dragons. [OURS] Your timing ring's bright zone is 30% wider.":"Ciosy bronią dwuręczną ignorują 25% pancerza i zadają o 10% więcej twardym wrogom, bossom i smokom. [OURS] Jasna strefa twojego pierścienia wyczucia jest o 30% szersza.",
+  "Two-handed hits ignore 25% of armor and do 10% more to tough foes, bosses and dragons. [OURS] Your fight mini-games are 30% more forgiving.":"Ciosy bronią dwuręczną ignorują 25% pancerza i zadają o 10% więcej twardym wrogom, bossom i smokom. [OURS] Twoje minigry walki wybaczają o 30% więcej.",
   "Two-handed blows do 15% more damage to a foe below a quarter of its health (30% at rank 2): finish them, and maybe take their head.":"Ciosy bronią dwuręczną zadają o 15% więcej obrażeń wrogowi poniżej ćwierci Zdrowia (30% na randze 2): dobij go, a może i zetnij mu głowę.",
   "With a two-hander, you take 15% less damage while above half health.":"Z bronią dwuręczną otrzymujesz o 15% mniej obrażeń, dopóki masz ponad połowę Zdrowia.",
   "Smashing chests open: the bright zone on the swing is a third wider.":"Rozbijanie skrzyń: jasna strefa przy zamachu jest o jedną trzecią szersza.",
@@ -31,7 +31,7 @@ var PERKDESC_PL = {"One-handed weapons do 20% more damage per rank.":"Broń jedn
   "30% chance to loose a second arrow in the same turn.":"30% szansy na wypuszczenie drugiej strzały w tej samej turze.",
   "15% chance an arrow paralyzes for 2 turns.":"15% szansy, że strzała sparaliżuje na 2 tury.",
   "Arrows hit 8% more often, and a flying dragon can't weave away from your arrows (full damage).":"Strzały trafiają o 8% częściej, a latający smok nie umknie twoim strzałom (pełne obrażenia).",
-  "Bows do 5/10% more damage, and fog, storms and blizzards spoil your aim only half as much. [Skyrim: zoom slows time] Your timing ring's bright zone is 30% wider.":"Łuki zadają o 5/10% więcej obrażeń, a mgła, burze i zamiecie psują ci celowanie tylko w połowie tak mocno. [Skyrim: zoom slows time] Jasna strefa twojego pierścienia wyczucia jest o 30% szersza.",
+  "Bows do 5/10% more damage, and fog, storms and blizzards spoil your aim only half as much. [Skyrim: zoom slows time] Your fight mini-games are 30% more forgiving.":"Łuki zadają o 5/10% więcej obrażeń, a mgła, burze i zamiecie psują ci celowanie tylko w połowie tak mocno. [Skyrim: zoom slows time] Twoje minigry walki wybaczają o 30% więcej.",
   "You find twice as many of your arrows and bolts after a fight.":"Po walce odzyskujesz dwa razy więcej swoich strzał i bełtów.",
   "Shooting power shots costs half the stamina, and bows do 15% more from the saddle.":"Mocne strzały kosztują połowę Wytrzymałości, a łuki zadają o 15% więcej z siodła.",
   "Your first arrow of a fight is a sure hit that does 50% more.":"Twoja pierwsza strzała w walce zawsze trafia i zadaje o 50% więcej.",
@@ -119,10 +119,10 @@ var PERKDESC_PL = {"One-handed weapons do 20% more damage per rank.":"Broń jedn
   "Master destruction spells cost half.":"Czary zniszczenia poziomu mistrza kosztują połowę.",
   "Fire spells set foes burning one turn longer, and burns hurt 50% more. Every burn you start adds 1 more stack.":"Czary ognia podpalają wrogów na turę dłużej, a podpalenie rani o 50% mocniej. Każde twoje podpalenie dokłada 1 ładunek więcej.",
   "Frost spells freeze the foe solid 20% of the time (paralyzed 1 turn), and every chill you put on adds 1 more stack.":"Czary mrozu w 20% przypadków zamrażają wroga na kość (sparaliżowany na 1 turę), a każde twoje wychłodzenie dokłada 1 ładunek więcej.",
-  "Shock spells destroy a foe below 15% health, and every shock you land adds 1 more stack. [Skyrim] Your timing sweet spot is 30% wider.":"Czary błyskawic niszczą wroga poniżej 15% Zdrowia, a każde twoje porażenie dokłada 1 ładunek więcej. [Skyrim] Twoje idealne okno czasowe jest o 30% szersze.",
+  "Shock spells destroy a foe below 15% health, and every shock you land adds 1 more stack. [Skyrim] Your fight mini-games are 30% more forgiving.":"Czary błyskawic niszczą wroga poniżej 15% Zdrowia, a każde twoje porażenie dokłada 1 ładunek więcej. [Skyrim] Twoje minigry walki wybaczają o 30% więcej.",
   "Runes do 50% more damage.":"Runy zadają o 50% więcej obrażeń.",
   "Dual-cast destruction spells cost 15% less.":"Podwójnie rzucane czary zniszczenia kosztują o 15% mniej.",
-  "Spells you craft at the Rune table get a 5/10% bigger power budget.":"Czary tworzone przy stole run dostają o 5/10% większy budżet mocy.",
+  "Spells you craft at the Rune table get a 5/10% bigger power budget, and carving their runes is 15/30% more forgiving.":"Zaklęcia tworzone przy Stole run dostają o 5/10% większy budżet mocy, a wykuwanie ich run wybacza o 15/30% więcej.",
   "Your crafted cloaks, walls and healing circles last a round longer, and a crafted rune trap re-arms once at half strength.":"Twoje stworzone płaszcze, ściany i kręgi leczenia trwają turę dłużej, a stworzona pułapka runiczna uzbraja się ponownie raz z połową mocy.",
   "Dual casting from the saddle costs no extra magicka, and your dual-cast spells do 10% more while you ride.":"Podwójne rzucanie z siodła nie kosztuje dodatkowej Magii, a twoje podwójne czary działają o 10% mocniej, gdy jedziesz konno.",
   "Ramparts, Whiteout and Searing Brand burn 25% harder every turn.":"Wały, Biała zawierucha i Palące piętno palą o 25% mocniej co turę.",
@@ -326,7 +326,7 @@ var PERKDESC_PL = {"One-handed weapons do 20% more damage per rank.":"Broń jedn
   "Improving adds another 1.":"Ulepszanie dodaje kolejne 1.",
   "Weapons you wear hit 5% harder and armor you wear protects 5% more.":"Noszona broń bije o 5% mocniej, a noszony pancerz chroni o 5% lepiej.",
   "Improved weapons hit 5% harder.":"Ulepszona broń bije o 5% mocniej.",
-  "Forging mini-game: the gold heat and quench bands are 25% wider per rank, the metal cools 20% slower per rank (the rings close slower too), and great work saves material a little more often.":"Minigra kucia: złote pasy żaru i hartowania są o 25% szersze na rangę, metal stygnie o 20% wolniej na rangę (pierścienie też zamykają się wolniej), a świetna robota nieco częściej oszczędza materiał.",
+  "The forge's mini-games (forging, smelting, cutting, jewels and the whetstone) are 25% more forgiving per rank, hot metal cools 20% slower per hammer blow, and great work saves material a little more often.":"Minigry przy kuźni (kucie, wytapianie, cięcie, klejnoty i osełka) wybaczają o 25% więcej na rangę, gorący metal stygnie o 20% wolniej przy każdym ciosie młota, a świetna robota trochę częściej oszczędza materiał.",
   "Building at your homestead takes 25% fewer materials.":"Budowanie w domostwie zużywa o 25% mniej materiałów.",
   "Your weapons use 10% less charge per rank.":"Twoja broń zużywa o 10% mniej ładunku na rangę.",
   "Soul gems recharge 50% more.":"Kamienie dusz ładują o 50% więcej.",
@@ -359,13 +359,13 @@ var PERKDESC_PL = {"One-handed weapons do 20% more damage per rank.":"Broń jedn
   "You spot plant patches from twice as far away, and foraging turns up one more ingredient.":"Kępy roślin widzisz z dwa razy większej odległości, a zbieranie daje jeden składnik więcej.",
   "Picked patches grow back twice as fast, and rare finds (Nirnroot, pearls, glowing fungi) turn up when you forage.":"Zebrane kępy odrastają dwa razy szybciej, a przy zbieraniu trafiają się rzadkie znaleziska (Nirnroot, perły, świecące grzyby).",
   "Everything you brew is another 10% stronger.":"Wszystko, co uwarzysz, jest o kolejne 10% silniejsze.",
-  "One-handed hits do 15% more damage to people, and you parry: 10% less damage from their blows. Your timing ring's bright zone is 30% wider.":
-    "Ciosy bronią jednoręczną zadają ludziom o 15% więcej obrażeń, a ty parujesz: ich ciosy zadają ci o 10% mniej. Jasna strefa pierścienia wyczucia jest o 30% szersza.",
-  "Two-handed hits ignore 25% of armor and do 10% more to tough foes, bosses and dragons. Your timing ring's bright zone is 30% wider.":
-    "Ciosy bronią dwuręczną ignorują 25% pancerza i zadają o 10% więcej twardym wrogom, bossom i smokom. Jasna strefa pierścienia wyczucia jest o 30% szersza.",
-  "Bows do 5/10% more damage, and fog, storms and blizzards spoil your aim only half as much. Your timing ring's bright zone is 30% wider.":
-    "Łuki zadają o 5/10% więcej obrażeń, a mgła, burze i zamiecie psują ci celowanie tylko o połowę mniej. Jasna strefa pierścienia wyczucia jest o 30% szersza.",
-  "Shock spells destroy a foe below 15% health, and every shock you land adds 1 more stack. Your timing sweet spot is 30% wider.":
+  "One-handed hits do 15% more damage to people, and you parry: 10% less damage from their blows. Your fight mini-games are 30% more forgiving.":
+    "Ciosy bronią jednoręczną zadają ludziom o 15% więcej obrażeń, a ty parujesz: ich ciosy zadają ci o 10% mniej. Twoje minigry walki wybaczają o 30% więcej.",
+  "Two-handed hits ignore 25% of armor and do 10% more to tough foes, bosses and dragons. Your fight mini-games are 30% more forgiving.":
+    "Ciosy bronią dwuręczną ignorują 25% pancerza i zadają o 10% więcej twardym wrogom, bossom i smokom. Twoje minigry walki wybaczają o 30% więcej.",
+  "Bows do 5/10% more damage, and fog, storms and blizzards spoil your aim only half as much. Your fight mini-games are 30% more forgiving.":
+    "Łuki zadają o 5/10% więcej obrażeń, a mgła, burze i zamiecie psują ci celowanie tylko o połowę mniej. Twoje minigry walki wybaczają o 30% więcej.",
+  "Shock spells destroy a foe below 15% health, and every shock you land adds 1 more stack. Your fight mini-games are 30% more forgiving.":
     "Czary porażenia niszczą wroga, który ma mniej niż 15% zdrowia, a każde trafienie porażeniem dokłada 1 ładunek więcej. Twój idealny moment jest o 30% szerszy.",
   "Intimidation is twice as successful (toll guards, bounty hunters).":
     "Zastraszanie udaje się dwa razy częściej (poborcy myta, łowcy nagród).",

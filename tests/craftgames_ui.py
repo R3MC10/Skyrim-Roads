@@ -1,134 +1,81 @@
-import asyncio, sys
+# The crafting stations through their real buttons, played by hand (mg_craft.js through CG.run, [mgcraft]): forge a
+# sword well (a temper bonus), botch an axe, facet a ring, smelt ore by skimming the slag, tan a pelt, brew at the lab.
+# Materials are used up as before; the games leave nothing behind on screen; no page errors.
+#   python3 craftgames_ui.py 8908      (prints RESULT OK)
+import asyncio, os, sys
 from playwright.async_api import async_playwright
-PORT = sys.argv[1] if len(sys.argv) > 1 else "8765"
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import mgcraft_ui as T
+PORT = sys.argv[1] if len(sys.argv) > 1 else "8908"
+T.PORT = PORT
+ok = T.ok
+CHROME = os.environ.get("CHROME") or ("/usr/bin/google-chrome" if os.path.exists("/usr/bin/google-chrome") else None)
+
 async def main():
     async with async_playwright() as p:
-        b = await p.chromium.launch(executable_path=(__import__("os").environ.get("CHROME") or ("/usr/bin/google-chrome" if __import__("os").path.exists("/usr/bin/google-chrome") else None)), args=["--no-sandbox"])
-        ctx = await b.new_context(viewport={"width": 412, "height": 915}, device_scale_factor=2, has_touch=False)
+        b = await p.chromium.launch(executable_path=CHROME, args=["--no-sandbox"])
+        ctx = await b.new_context(viewport={"width": 412, "height": 915}, device_scale_factor=2, has_touch=True, is_mobile=True)
         errs = []
-        async def clean(pg):
-            await pg.evaluate("document.querySelectorAll('#modal').forEach(m=>m.remove())")
-        async def click(pg, sel):
+        pg = await ctx.new_page(); pg.on("pageerror", lambda e: errs.append(str(e)))
+        async def clean(): await pg.evaluate("document.querySelectorAll('#modal').forEach(m=>m.remove())")
+        async def click(sel):
             for _ in range(8):
-                await clean(pg)
+                await clean()
                 try: await pg.click(sel, timeout=2500); return
                 except Exception: await pg.wait_for_timeout(300)
             await pg.click(sel, timeout=3000)
-        pg = await ctx.new_page(); pg.on("pageerror", lambda e: errs.append(str(e)))
-        await pg.goto(f"http://localhost:{PORT}/index.html?net=bc&notut&craftgame&p=cg"); await pg.wait_for_timeout(1800)
+        async def game(cls):
+            await pg.wait_for_selector(f"#craftgame.{cls}", timeout=8000); await pg.wait_for_timeout(300)
+        async def gone(): await pg.wait_for_selector("#craftgame", state="detached", timeout=15000); await pg.wait_for_timeout(250)
+        cnt = lambda i: pg.evaluate(f"SMITH.count(window.__dbg.save(),'{i}')")
+        await pg.goto(f"http://localhost:{PORT}/index.html?net=bc&notut&craftgame&mgwait&p=cg"); await pg.wait_for_timeout(1800)
         await pg.click(".press"); await pg.click(".mi[data-t=new]"); await pg.fill("#nm", "Hammer"); await pg.click("#begin"); await pg.wait_for_timeout(1500)
+        await pg.evaluate("()=>{ const S=window.__dbg.save(); if (typeof UNLOCKS!=='undefined') { S.unlocks=S.unlocks||{}; for (const f of UNLOCKS.TABLE) S.unlocks[f.id]=1; } }")
         await pg.evaluate("()=>{const S=window.__dbg.save(); S.location='Whiterun'; [S.x,S.y]=WORLD.places.Whiterun; S.inv=S.inv.filter(r=>!/^mat_|^ore_|^ing_/.test(r.item)); G.give(S,'mat_iron',20); G.give(S,'mat_strips',10); G.give(S,'ore_iron',8); G.give(S,'pelt_wolf',2); G.give(S,'mat_gold',2); G.give(S,'gem_ruby',2); G.give(S,'ing_blue_flower',2); G.give(S,'ing_wheat',2);}")
-        for _ in range(5):
-            await clean(pg); await pg.wait_for_timeout(300)
-        res = {}
-        async def tap(kind):
-            await pg.evaluate("(k)=>{const b=document.querySelector('#cgact'); if(b) b.dispatchEvent(new PointerEvent(k,{bubbles:true}))}", kind)
-        async def wait_game(name):
-            await pg.wait_for_selector("#craftgame", timeout=5000)
-            return await pg.evaluate("CG.state()?.game")
-        async def wait_forge():
-            await pg.wait_for_selector("#smithgame", timeout=5000)
-            return "hammer" if await pg.evaluate("!!SMITHGAME.state()") else None
-        async def play_hammer(good=True, shot=None):
-            # weapons and armor now go through the forging game (smithgame.js): its bot plays it, well or not at all
-            await pg.evaluate("(g)=>{clearInterval(window.__sgbot); window.__sgbot=setInterval(()=>{const S=SMITHGAME.state(); if(S) SMITHGAME.botStep(S, g?1:0)},16)}", good)
-            if shot:
-                await pg.wait_for_function("SMITHGAME.state()?.phase==='hammer' && SMITHGAME.state().spot", timeout=15000)
-                await (await pg.query_selector("#smithgame")).screenshot(path=shot)
-            await pg.wait_for_selector("#smithgame", state="detached", timeout=60000)
-            await pg.evaluate("clearInterval(window.__sgbot)")
-        # ---- smithing: hammer, played well → masterful/perfect and a temper bonus
-        await click(pg, "[data-tab=world]"); await click(pg, "[data-tab=town]"); await pg.wait_for_timeout(300); await click(pg, "[data-id=forge]"); await pg.wait_for_timeout(300)
-        await click(pg, "[data-act=smake][data-id=iron_sword]")
-        res["hammer"] = await wait_forge()
-        await play_hammer(True, "cg_hammer_ink.png")
-        res["sword_msg"] = await pg.evaluate("[...document.querySelectorAll('.toast,#toast,.msg')].map(e=>e.innerText).join('|').slice(0,200)")
-        res["sword"] = await pg.evaluate("(()=>{const r=window.__dbg.save().inv.filter(r=>r.item==='iron_sword').pop(); return [r?.mw, r?.temper]})()")
-        # quick craft button: plain result
-        await clean(pg); await click(pg, "[data-act=smake][data-id=iron_dagger]"); await wait_forge(); await pg.click("#sgquick"); await pg.wait_for_selector("#smithgame", state="detached", timeout=3000)
-        res["dagger_quick"] = await pg.evaluate("(()=>{const r=window.__dbg.save().inv.filter(r=>r.item==='iron_dagger').pop(); return [r?.mw||null, r?.temper||0]})()")
-        # a second, badly played hammer
-        await clean(pg)
-        await click(pg, "[data-act=smake][data-id=iron_war_axe]"); await wait_forge(); await play_hammer(False, "cg_hammer_bad.png")
-        res["axe_bad"] = await pg.evaluate("(()=>{const r=window.__dbg.save().inv.filter(r=>r.item==='iron_war_axe').pop(); return [r?.mw||null, r?.temper||0, SMITH.count(window.__dbg.save(),'iron_war_axe')]})()")
-        # ---- jewellery: precision ring
-        await clean(pg); await click(pg, "[data-act=fgroup][data-id=jewel]"); await pg.wait_for_timeout(200)
-        await click(pg, "[data-act=smake][data-id=gold_ruby_ring]"); res["ring_game"] = await wait_game("precise")
-        for i in range(3):
-            for _ in range(500):
-                d = await pg.evaluate("(()=>{const s=CG.state(); return s? s.rr-s.R : -99})()")
-                if d <= 2: break
-                await pg.wait_for_timeout(6)
-            if not await pg.evaluate("!!CG.state() && !CG.state().over"): break
-            if i == 1: await (await pg.query_selector(".cgcard")).screenshot(path="cg_precise_ink.png")
-            await tap("pointerdown"); await pg.wait_for_timeout(40)
-        await pg.wait_for_selector("#craftgame", state="detached", timeout=20000)
-        res["ring"] = await pg.evaluate("SMITH.count(window.__dbg.save(),'gold_ruby_ring')")
-        # ---- smelting: bellows, try to keep inside the band
-        await clean(pg); await click(pg, "[data-act=ftab][data-id=refine]"); await pg.wait_for_timeout(200)
-        await click(pg, "[data-act=srefine][data-id='0']"); res["smelt_game"] = await wait_game("bellows")
-        shot = False
-        for _ in range(6000):
-            s = await pg.evaluate("(()=>{const s=CG.state(); return s? [s.heat, (s.lo+s.hi)/2, s.dur, s.holding] : null})()")
-            if not s: break
-            want = s[0] < s[1]
-            if want != s[3]: await tap("pointerdown" if want else "pointerup")
-            if not shot and s[2] < 3:
-                await (await pg.query_selector(".cgcard")).screenshot(path="cg_bellows_ink.png"); shot = True
-            await pg.wait_for_timeout(15)
-        await pg.wait_for_selector("#craftgame", state="detached", timeout=20000)
-        res["smelt"] = await pg.evaluate("[SMITH.count(window.__dbg.save(),'ore_iron'), SMITH.count(window.__dbg.save(),'mat_iron')]")
-        # ---- alchemy: mix colour
-        await clean(pg); await click(pg, "[data-tab=town]"); await pg.wait_for_timeout(300)
-        has_lab = await pg.query_selector("[data-id=alchemy]")
-        if has_lab:
-            await click(pg, "[data-id=alchemy]"); await pg.wait_for_timeout(300)
-            await pg.evaluate("(()=>{})()")
+        await pg.evaluate(T.HELP)
+        for _ in range(5): await clean(); await pg.wait_for_timeout(200)
+        # ---- forging well: a temper bonus
+        await click("[data-tab=world]"); await click("[data-tab=town]"); await pg.wait_for_timeout(300); await click("[data-id=forge]"); await pg.wait_for_timeout(300)
+        iron0 = await cnt("mat_iron")
+        await click("[data-act=smake][data-id=iron_sword]"); await game("mcg-forge")
+        await T.forge(pg, False, True); await gone()
+        sw = await pg.evaluate("(()=>{const r=window.__dbg.save().inv.filter(r=>r.item==='iron_sword').pop(); return [r?.mw||null, r?.temper||0]})()")
+        ok(sw[0] in ("great", "masterful", "perfect") and sw[1] >= 1, f"a sword forged well carries its grade and a temper bonus {sw}")
+        ok(await cnt("mat_iron") in (iron0 - 3, iron0 - 2) or await cnt("mat_iron") < iron0, "the forge used the iron")
+        # ---- a careless axe: Rough or a botch (half back)
+        await click("[data-act=smake][data-id=iron_war_axe]"); await game("mcg-forge")
+        await T.forge(pg, False, False); await gone()
+        ax = await pg.evaluate("(()=>{const r=window.__dbg.save().inv.filter(r=>r.item==='iron_war_axe').pop(); return [!!r, r?.mw||null, r?.temper||0]})()")
+        ok(not ax[0] or (ax[1] is None and ax[2] == 0), f"a careless axe is plain or botched {ax}")
+        # ---- a ring at the jeweller's bench: facets
+        await click("[data-act=fgroup][data-id=jewel]"); await pg.wait_for_timeout(200)
+        await click("[data-act=smake][data-id=gold_ruby_ring]"); await game("mcg-facet")
+        await T.facet(pg, False, True); await gone()
+        ok(await cnt("gold_ruby_ring") == 1, "a ruby ring is made through the facet game")
+        # ---- smelting: skim the slag
+        await click("[data-act=ftab][data-id=refine]"); await pg.wait_for_timeout(200)
+        ore0, ing0 = await cnt("ore_iron"), await cnt("mat_iron")
+        await click("[data-act=srefine][data-id='0']"); await game("mcg-smelt")
+        await T.smelt(pg, False, True); await gone()
+        ok(await cnt("ore_iron") == ore0 - 2 and await cnt("mat_iron") >= ing0 + 1, "smelting uses the ore and pours an ingot")
+        # ---- tanning: cut the pelt
+        k = await pg.evaluate("SMITH.REFINE.findIndex(r=>r[3]==='tan' && r[2][0][0]==='pelt_wolf')")
+        await click(f"[data-act=srefine][data-id='{k}']"); await game("mcg-tan")
+        await T.tan(pg, False, True); await gone()
+        ok(await cnt("pelt_wolf") == 1 and await cnt("mat_leather") >= 1, "tanning uses a pelt and gives leather")
+        # ---- alchemy: grind, drops, brew
+        await click("[data-tab=town]"); await pg.wait_for_timeout(300)
+        if await pg.query_selector("[data-id=alchemy]"):
+            await click("[data-id=alchemy]"); await pg.wait_for_timeout(300)
             ids = await pg.evaluate("[...document.querySelectorAll('[data-act=alch]')].map(e=>e.dataset.id).slice(0,2)")
-            for i in ids: await click(pg, f"[data-act=alch][data-id='{i}']"); await pg.wait_for_timeout(150)
-            await click(pg, "[data-act=brew]"); res["mix_game"] = await wait_game("mix")
-            for i in range(2):
-                await pg.wait_for_timeout(450)
-                await tap("pointerdown")
-                for _ in range(600):
-                    d = await pg.evaluate("(()=>{const s=CG.state(); return s? s.target-s.mixv : -9})()")
-                    if d <= 0.005: break
-                    await pg.wait_for_timeout(6)
-                if i == 0: await (await pg.query_selector(".cgcard")).screenshot(path="cg_mix.png")
-                await tap("pointerup")
-            await pg.wait_for_selector("#craftgame", state="detached", timeout=20000)
-            res["potion"] = await pg.evaluate("window.__dbg.save().inv.filter(r=>String(r.item).startsWith('brew|')).map(r=>r.item)")
-        else:
-            res["mix_game"] = "no lab button"
-        # ---- enchanting: rune trace, with a direct run of the game (Whiterun has no court wizard in town tab)
-        await clean(pg)
-        await pg.evaluate("window.__rg=null; CG.run('rune',{skill:30,skillName:'Enchanting',what:'Fortify Health on Iron Helmet'},(g)=>window.__rg=g)")
-        await pg.wait_for_function("CG.state()?.phase==='trace'", timeout=8000)
-        await (await pg.query_selector(".cgcard")).screenshot(path="cg_rune_ink.png")
-        box = await (await pg.query_selector("#cgc")).bounding_box()
-        pts = await pg.evaluate("CG.state().order.map(i=>CG.state().pts[i])")
-        for (x, y) in pts:
-            await pg.mouse.click(box["x"] + x * box["width"] / 300, box["y"] + y * box["height"] / 220); await pg.wait_for_timeout(80)
-        await pg.wait_for_function("window.__rg", timeout=4000); res["rune"] = await pg.evaluate("window.__rg")
-        # a second rune, part-traced
-        await pg.evaluate("window.__rg=null; CG.run('rune',{skill:30,skillName:'Enchanting',what:'Fire on Iron Sword'},(g)=>window.__rg=g)")
-        await pg.wait_for_function("CG.state()?.phase==='trace'", timeout=8000)
-        pts = await pg.evaluate("CG.state().order.map(i=>CG.state().pts[i])")
-        box = await (await pg.query_selector("#cgc")).bounding_box()
-        for (x, y) in pts[:3]:
-            await pg.mouse.click(box["x"] + x * box["width"] / 300, box["y"] + y * box["height"] / 220); await pg.wait_for_timeout(60)
-        await (await pg.query_selector(".cgcard")).screenshot(path="cg_rune_part.png")
-        await pg.click("#cgquick"); await pg.wait_for_function("window.__rg", timeout=4000); res["rune_quick"] = await pg.evaluate("window.__rg")
-        # ---- "always play" checkbox is remembered in settings
-        await pg.evaluate("window.__rg=null; CG.run('hammer',{skill:20},(g)=>window.__rg=g)")
-        await pg.click("#sgpref"); await pg.click("#sgquick"); await pg.wait_for_function("window.__rg", timeout=5000)
-        res["pref_off"] = [await pg.evaluate("window.__rg"), await pg.evaluate("JSON.parse(localStorage.getItem('rotn_prefs')||'{}').craftGame")]
-        await pg.screenshot(path="cg_page.png")
-        print("results:", res)
-        print("errors:", errs)
-        ok = (res["hammer"] == "hammer" and res["sword"][0] in ("great", "masterful", "perfect") and res["sword"][1] >= 1 and res["dagger_quick"] == [None, 0]
-              and res["axe_bad"][2] in (0, 1) and res["ring"] == 1 and res["smelt"][1] >= 4 and res["rune"] in ("perfect", "masterful") and res["rune_quick"] == "good"
-              and res["pref_off"] == ["good", False] and not errs)
-        print("RESULT", "OK" if ok else "FAIL")
+            for i in ids: await click(f"[data-act=alch][data-id='{i}']"); await pg.wait_for_timeout(150)
+            await click("[data-act=brew]"); await game("mcg-brew")
+            await T.brew(pg, False, True); await gone()
+            ok(len(await pg.evaluate("window.__dbg.save().inv.filter(r=>String(r.item).startsWith('brew|'))")) >= 1, "a potion is brewed through the lab game")
+        else: ok(False, "no alchemy lab button")
+        ok(not await pg.evaluate("!!document.querySelector('.mcg')"), "nothing left on screen")
+        ok(not errs, f"no page errors {errs[:3]}")
         await b.close()
+    print("RESULT", "OK" if not T.fails else f"{len(T.fails)} FAILED")
+    sys.exit(1 if T.fails else 0)
 asyncio.run(main())

@@ -669,7 +669,7 @@
   /* [qa-core] full-screen mini-games sit over everything, so the phone's back button used to reach the screens under them
      (and at last minimised the app) while the game stayed open. Press the game's own way out instead, as a player would */
   const GAME_EXITS = ["#fishgame #fhdone", "#huntgame #hglow", "#huntgame #hgfin", "#huntgame #hgdone", "#minegame #mgok", "#minegame #mgdone",
-    "#lockpick #lpleave", "#pickgame #ppleave", "#smithgame #sgquick", "#craftgame #cgquick", "#xgame [data-act=close]"];
+    "#lockpick #lpleave", "#pickgame #ppleave", "#craftgame .mcg-auto", "#xgame [data-act=close]"];
   function backOutOfGame() {
     for (const sel of GAME_EXITS) { const b = document.querySelector(sel); if (b && !b.disabled && b.offsetParent !== null) { b.click(); return true; } }
     const rc = $("#rct"); if (rc) { rc.click(); return true; }   // runecraft.js closes when its backdrop is tapped
@@ -4348,7 +4348,8 @@
       case "ncgear": { const m = NCGEAR.act(S, b.dataset.op, b.dataset.id); persist(true); renderPanel(true); showMessage("Arcane enchanter", m); publishCard(); break; }   // [nc-gear] combine / upgrade / re-roll
       case "enchant": { const d = { ...enchDraft }, ok = (ENCH.atEnchanter ? ENCH.atEnchanter(S) : ENCH.hasEnchanter(S.location)) && ENCH.preview(S, d.item, d.eff, d.gem);
         const go = (g) => { const m = CG.enchant(S, d.item, d.eff, d.gem, g); persist(true); renderPanel(true); showMessage("Arcane enchanter", m); publishCard(); };
-        if (ok) CG.run("rune", { skill: G.skill(S, "Enchanting"), skillName: "Enchanting", what: `${ENCH.ARMOR[d.eff]?.[0] || ENCH.WEAPON[d.eff]?.[0] || ""} on ${D.ITEMS[G.invRow(S, d.item).item].name}` }, go); else go(CG.QUICK); break; }
+        if (ok) { const it = D.ITEMS[G.invRow(S, d.item).item], gem = String(G.invRow(S, d.gem)?.item || ""), soul = /grand|black/.test(gem) ? 5 : /greater/.test(gem) ? 4 : /common/.test(gem) ? 3 : /lesser/.test(gem) ? 2 : 1;   // [mgcraft] the enchanting game reads the item, the effect and the soul
+          CG.run("rune", { skill: G.skill(S, "Enchanting"), skillName: "Enchanting", what: `${ENCH.ARMOR[d.eff]?.[0] || ENCH.WEAPON[d.eff]?.[0] || ""} on ${it.name}`, s: S, eff: d.eff, soul, kind: it.slot === "weapon" ? "weapon" : (ENCH.JEWEL_SLOTS || ["ring", "amulet"]).includes(it.slot) || it.slot === "valuable" ? "jewel" : "armor" }, go); } else go(CG.QUICK); break; }
       case "stone": say(POWERS.takeStone(S, b.dataset.id)); publishCard(); break;
       case "sail": { const err = SOL.sail(S); if (err) return toast(err); if (typeof IMM !== "undefined") IMM.loading(`${S.trip.ship[0].toUpperCase() + S.trip.ship.slice(1)} casts off for ${S.trip.destName}…`); SOUND.fx("coin"); persist(true); toast(` You set sail for ${S.trip.destName}. About ${fmtMin(S.trip.total)} at sea.`); tab = "map"; renderTabs(); renderPanel(true); break; }
       case "ncjact": {   // new campaign jobs, ranks and the Lodge (ncjobs.js)
@@ -4608,8 +4609,10 @@
       case "alch": { const id = +b.dataset.id; alchSel = alchSel.includes(id) ? alchSel.filter((x) => x !== id) : [...alchSel, id].slice(-3); renderPanel(true); break; }
       case "brew": { const sel = [...alchSel], ids = sel.map((id) => G.invRow(S, id)?.item).filter(Boolean), canMix = S.location && TOWNS.isTown(S.location) && ids.length >= 2 && TOWNS.brewPreview(S, ids).length;
         const go = (g) => { alchSel = sel; const before = S.inv.filter((x) => String(x.item).startsWith("brew|")).reduce((a, x) => a + x.qty, 0); const r = CG.brew(S, alchSel, g); const made = S.inv.filter((x) => String(x.item).startsWith("brew|")).reduce((a, x) => a + x.qty, 0) - before; if (made > 0) tally("potions", made); alchSel = []; persist(); renderPanel(true); showMessage("Alchemy", r.text + ((r.skills || []).length ? "  " + r.skills.join(" · ") : "")); };
-        if (canMix) CG.run("mix", { skill: G.skill(S, "Alchemy"), skillName: "Alchemy", what: ids.map((x) => D.ITEMS[x].name).join(" + ") }, go); else go(CG.QUICK); break; }
-      case "temper": GUIDE.mark(S, "smith"); say(TOWNS.temper(S, +b.dataset.id)); publishCard(); break;
+        if (canMix) CG.run("mix", { skill: G.skill(S, "Alchemy"), skillName: "Alchemy", what: ids.map((x) => D.ITEMS[x].name).join(" + "), ids, s: S }, go); else go(CG.QUICK); break; }
+      case "temper": { const rid = +b.dataset.id, r = G.invRow(S, rid), inf = r && TOWNS.temperInfo(S, r);   // [mgcraft] improving plays the whetstone game
+        const go = (g) => { GUIDE.mark(S, "smith"); const m = CG.temper(S, rid, g); if (/^You hammer|^The stone/.test(m)) persist(true); say(m); publishCard(); };
+        if (inf && !inf.block && !inf.mw && SMITH.atForge(S)) CG.run("temper", { skill: G.skill(S, "Smithing"), skillName: "Smithing", what: D.ITEMS[r.item].name, s: S, sub: D.ITEMS[r.item].slot === "weapon" ? "weapon" : "armor" }, go); else go(CG.QUICK); break; }
       case "soctab": socTab = b.dataset.id; socWith = null; renderPanel(true); break;
       case "fadd": case "faddrec": { const c = cardOf(b.dataset.id) || (() => { const d = friendDocs.find((x) => x.id === b.dataset.id); return d ? { id: d.id, name: d.name } : null; })(); if (!c) return toast("They're not around."); const m = SOCIAL.add(S, c); persist(true); publishFriends(); toast(m); renderPanel(true); renderTabs(); break; }
       case "fdelask": fRemoveAsk = b.dataset.id; renderPanel(true); break;
@@ -4631,10 +4634,10 @@
       case "fgroup": forgeGroup = b.dataset.id; renderPanel(true); break;
       case "smake": { const id = b.dataset.id, inf = SMITH.atForge(S) && SMITH.info(S, id);
         const go = (g) => { const m = CG.smithMake(S, id, g); if (/^You make/.test(m)) { GUIDE.mark(S, "smith"); SOUND.fx("clang"); tally("crafted"); publishCard(); } if (/^(You make|Botched)/.test(m)) persist(true); say(m); };
-        if (inf && !inf.block) CG.run(CG.gameFor("smith", id), { skill: G.skill(S, "Smithing"), skillName: "Smithing", what: D.ITEMS[id].name, id, s: S }, go); else go(CG.QUICK); break; }
+        if (inf && !inf.block) CG.run(CG.gameFor("smith", id), { skill: G.skill(S, "Smithing"), skillName: "Smithing", what: D.ITEMS[id].name, id, s: S, value: D.ITEMS[id].value }, go); else go(CG.QUICK); break; }
       case "srefine": case "srefineall": { const k = +b.dataset.id, all = a === "srefineall", inf = SMITH.atForge(S) && SMITH.refineInfo(S, k);
         const go = (g) => { const m = CG.refine(S, k, all, g); if (/^(You (smelt|tan)|You work|The heat|Your knife)/.test(m)) persist(true); say(m); };
-        if (inf && inf.times) CG.run(CG.gameFor("refine", k), { skill: G.skill(S, "Smithing"), skillName: "Smithing", what: `${inf.n * (all ? inf.times : 1)} ${D.ITEMS[inf.out].name}` }, go); else go(CG.QUICK); break; }
+        if (inf && inf.times) CG.run(CG.gameFor("refine", k), { skill: G.skill(S, "Smithing"), skillName: "Smithing", what: `${inf.n * (all ? inf.times : 1)} ${D.ITEMS[inf.out].name}`, s: S, value: D.ITEMS[inf.out].value, pattern: /strips/.test(inf.out) ? "strip" : "hide" }, go); else go(CG.QUICK); break; }
       case "takejob": say(TOWNS.takeJob(S, b.dataset.id)); break;
       case "dropjob": say(TOWNS.dropJob(S, b.dataset.id)); break;
       case "handin": say(TOWNS.handIn(S, b.dataset.id)); break;
