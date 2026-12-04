@@ -212,6 +212,17 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     "You found something one of a kind. In Whiterun's Hall of Finds (Area tab) you can put it on display: full wings pay a reward.": "Znalazłeś coś jedynego w swoim rodzaju. W Sali Znalezisk w Białej Grani (zakładka Okolica) możesz to wystawić: pełne skrzydła dają nagrodę.",
     "The round key button on the map lists every marker, hides the kinds you don't need and shows the way to your quest.": "Okrągły przycisk legendy na mapie wypisuje każdy znacznik, ukrywa rodzaje, których nie potrzebujesz, i pokazuje drogę do zadania.",
     "Need more room? General stores and smiths now sell belt pouches and bandoliers: carry one and your pack holds more.": "Potrzebujesz więcej miejsca? Sklepy wielobranżowe i kowale sprzedają teraz sakiewki przy pasie i bandoliery: noś jedną, a twój plecak pomieści więcej.",
+    // [coop2] the "New" cards for doing things together (pacing.js)
+    "Party bounties": "Drużynowe zlecenia",
+    "Hard bounties for a party of 2 or more: Social → Together → Bounties & raids. Split the roles and charge together.": "Trudne zlecenia dla drużyny od 2 osób: Społeczność → Razem → Zlecenia i rajdy. Podzielcie się rolami i ruszajcie razem.",
+    "Lay out a table at an inn for your friends: dice, cards, arm-wrestling, a drinking contest or a feast. Social → Together.": "Rozłóż stół w gospodzie dla znajomych: kości, karty, siłowanie na rękę, zawody w piciu albo uczta. Społeczność → Razem.",
+    "Spar with friends anywhere: Social → Together → Duels & tournaments. Nobody gets hurt, and you learn from every bout.": "Ćwicz walkę ze znajomymi, gdziekolwiek jesteście: Społeczność → Razem → Pojedynki i turnieje. Nikt nie zostaje ranny, a z każdej walki czegoś się uczysz.",
+    "Tournaments": "Turnieje",
+    "Call a tournament in any town for 4 or 8 friends: a bracket, a pot from the entry fees and a title for the winner.": "Zwołaj turniej w dowolnym mieście dla 4 albo 8 znajomych: drabinka, pula z wpisowego i tytuł dla zwycięzcy.",
+    "Haul goods with your party from town to town: Driver, Scout, Guard and Trader each have a job. Social → Together.": "Woźcie towary z drużyną od miasta do miasta: Woźnica, Zwiadowca, Strażnik i Kupiec mają swoje zadania. Społeczność → Razem.",
+    "Rally the town": "Pomoc dla miasta",
+    "When a great event hits a town, everyone there can help: crew a ballista, carry the wounded, raise the stalls. One shared bar, rewards for all.": "Gdy w mieście dzieje się coś wielkiego, każdy, kto tam jest, może pomóc: obsadzić balistę, nosić rannych, stawiać kramy. Jeden wspólny pasek, nagrody dla wszystkich.",
+    "Raids: three fights in a row and a unique boss, for your party. Build a War table in your company's longhouse to open them.": "Rajdy: trzy walki z rzędu i wyjątkowy boss dla twojej drużyny. Zbuduj Stół wojenny w długim domu kompanii, żeby je otworzyć.",
   });
   // ---------------------------------------------------------------- shop rows (engine.js itemStats, economy.js price reasons, court wizards)
   N("{n} armor", "{n} pancerza"); N("{n} dmg", "{n} obr.");
