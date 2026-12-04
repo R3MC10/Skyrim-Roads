@@ -677,7 +677,7 @@ const DGAMES = (() => {
   /* ctx: { S(), party(), Store } */
   function mount(c) { ctx = c; if (c?.Store?.watch) c.Store.watch("dgame", onDocs); }
 
-  return { HZ, TICK, KINDS, PERK, LIMIT, INFO, R, SIM, simPlay, rng, make, input, step, advance, replay, choiceOf, say, optsFor, handles, wants, play, close, mirror, result, mount, onDocs, closeWatch, draw, drawMirror,
+  return { HZ, TICK, KINDS, PERK, LIMIT, INFO, R, SIM, simPlay, defOf, svgOf, rng, make, input, step, advance, replay, choiceOf, say, optsFor, handles, wants, play, close, mirror, result, mount, onDocs, closeWatch, draw, drawMirror,
     get live() { return live; }, get watching() { return watch; } };
 })();
 if (typeof module !== "undefined") module.exports = DGAMES;

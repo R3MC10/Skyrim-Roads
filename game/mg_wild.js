@@ -318,7 +318,7 @@ const MGWILD = (() => {
       + (pz.cur != null ? `<g class="mgw-cur">${[20, 44].map((y) => `<path d="M${pz.cur === 0 ? 8 : 152} ${y}h${pz.cur === 0 ? 14 : -14}" marker-end="url(#mgwArr)"/>`).join("")}</g>` : "")
       + `<defs><marker id="mgwArr" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#cfe6f0"/></marker></defs>`
       + pz.lies.map((l) => LIE_ART[l.t](l)).join("")
-      + `<g class="mgw-pennant" transform="translate(150 80)"><path class="pole" d="M0 0V-12"/>${pz.wind ? `<path class="flag" d="M0 -12 L${pz.wind * 4 + Math.sign(pz.wind) * 3} -10 L0 -8Z"/>` : ""}</g>`
+      + `<g class="mgw-pennant" transform="translate(140 80)"><path class="pole" d="M0 0V-12"/>${pz.wind ? `<path class="flag" d="M0 -12 L${pz.wind * 4 + Math.sign(pz.wind) * 3} -10 L0 -8Z"/>` : ""}</g>`
       + `<path class="mgw-aim" d=""/><circle class="mgw-ret" r="2.2" style="display:none"/><path class="mgw-line" d=""/><g class="mgw-float" style="display:none"><circle r="1.6"/><path d="M0 -1.6v-2.2"/></g>`
       + `<g class="mgw-rod"><path class="rod" d="M80 104L80 82"/></g>`
       + `<g class="mgw-fight" style="display:none">`

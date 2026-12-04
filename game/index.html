@@ -7317,7 +7317,8 @@ body.nf-p0 #qbanner{visibility:hidden}
 .mcg .mga-stone.struck .body{animation:mgfStruck .3s ease-out}.mcg .mga-stone.broken{opacity:.18}.mcg .mga-stone.broken .seam{display:none}
 .mcg .mga-pick path{fill:#c7ccd2;stroke:#222;stroke-width:.3}.mcg .mga-pick .haft{stroke:#7a5530;stroke-width:1.4}
 .mcg .mga-haul text{font:3px var(--sk-ui,sans-serif);fill:#fff3c4}
-.mcg .mcg-btn.mga-x{min-width:52px}.mcg .mcg-btn.pri{background:rgba(96,72,28,.95);color:#fff3c4;border-color:#ffd36a}
+.mcg .mcg-btns.mga-acts{position:static;justify-content:center;gap:10px;flex-wrap:wrap}.mcg .mga-acts .mcg-btn{min-width:84px;height:38px;border-radius:19px;font-size:14px}
+@media (pointer:coarse){.mcg .mga-acts .mcg-btn{min-width:96px;height:44px;border-radius:22px}}.mcg .mcg-btn.pri{background:rgba(96,72,28,.95);color:#fff3c4;border-color:#ffd36a}
 /* hunting: the sketch map */
 .mcg .mgw-map{fill:#2a2419;stroke:rgba(201,163,91,.55);stroke-width:.5}
 .mcg .mgw-wind circle{fill:rgba(12,10,8,.6);stroke:rgba(201,163,91,.6);stroke-width:.4}.mcg .mgw-wind path{fill:none;stroke:#cfe6f0;stroke-width:1;stroke-linecap:round}.mcg .mgw-wind text{font:4px sans-serif;fill:#cfe6f0;text-anchor:middle}
@@ -7358,16 +7359,16 @@ body.nf-p0 #qbanner{visibility:hidden}
 .fhcard .fhpic{display:block;width:min(60vw,220px);margin:4px auto;filter:drop-shadow(0 4px 8px rgba(0,0,0,.6))}
 /* the bard */
 .mcg .mgd-bg{fill:#1c1711}.mcg .mgd-staff path{stroke:rgba(233,220,192,.35);stroke-width:.3}
-.mcg .mgd-mood,.mcg .mgd-req text,.mcg .mgd-bar .mark,.mcg .mgd-lane text{font:3.4px var(--sk-ui,sans-serif);fill:#e9dcc0}
-.mcg .mgd-req rect{fill:rgba(12,10,8,.75);stroke:#c9a35b;stroke-width:.4}.mcg .mgd-req text{text-anchor:middle;font-size:2.8px}.mcg .mgd-req.done rect{stroke:#009E73;stroke-width:.8}
+.mcg .mgd-mood,.mcg .mgd-req text,.mcg .mgd-bar .mark,.mcg .mgd-lane text{font:4px var(--sk-ui,sans-serif);fill:#e9dcc0}
+.mcg .mgd-req rect{fill:rgba(12,10,8,.75);stroke:#c9a35b;stroke-width:.4}.mcg .mgd-req text{text-anchor:middle;font-size:3.6px}.mcg .mgd-req.done rect{stroke:#009E73;stroke-width:.8}
 .mcg .mgd-crowd circle,.mcg .mgd-crowd>path{fill:#3a2f22;stroke:#c9a35b;stroke-width:.3}
 .mcg .mgd-bar .hit{fill:transparent}.mcg .mgd-bar .bl{stroke:rgba(233,220,192,.35);stroke-width:.3}.mcg .mgd-bar .note{fill:#fff3c4}
-.mcg .mgd-bar .slot rect{fill:rgba(0,0,0,.4);stroke:rgba(201,163,91,.5);stroke-width:.35;stroke-dasharray:1 .8}.mcg .mgd-bar .slot text{font:3px var(--sk-ui,sans-serif);fill:#fff3c4;text-anchor:middle}
+.mcg .mgd-bar .slot rect{fill:rgba(0,0,0,.4);stroke:rgba(201,163,91,.5);stroke-width:.35;stroke-dasharray:1 .8}.mcg .mgd-bar .slot text{font:3.8px var(--sk-ui,sans-serif);fill:#fff3c4;text-anchor:middle}.mcg .mgd-bar .nn{font:bold 3.2px var(--sk-ui,sans-serif);fill:#1c1711;text-anchor:middle}
 .mcg .mgd-bar.sel .slot rect{stroke:#ffd36a;stroke-width:.7;stroke-dasharray:none}.mcg .mgd-bar.fits .slot rect{fill:rgba(0,158,115,.25);stroke-dasharray:none}.mcg .mgd-bar.clash .slot rect{fill:rgba(213,94,0,.25);stroke:#D55E00}
 .mcg .mgd-bar.dark .slot rect{fill:url(#mgaHatch)}.mcg .mgd-bar .mark{text-anchor:middle;font-style:italic}
 .mcg .mgd-tile rect{fill:rgba(60,48,28,.9);stroke:#c9a35b;stroke-width:.4}.mcg .mgd-tile.dark rect:first-child{fill:rgba(30,30,44,.95)}.mcg .mgd-tile .hatch{fill:url(#mgHatch);stroke:none}
-.mcg .mgd-tile text{font:3.2px var(--sk-ui,sans-serif);fill:#fff3c4;text-anchor:middle}.mcg .mgd-tile .gl{fill:none;stroke:#ffd36a;stroke-width:.5}
-.mcg .mgd-tile .dots circle{fill:#e9dcc0}.mcg .mgd-tile .dn{font-size:1.6px;fill:#1c1711}.mcg .mgd-tile .key{font-size:2.4px;fill:rgba(233,220,192,.6)}
+.mcg .mgd-tile text{font:3.7px var(--sk-ui,sans-serif);fill:#fff3c4;text-anchor:middle}.mcg .mgd-tile .gl{fill:none;stroke:#ffd36a;stroke-width:.5}
+.mcg .mgd-tile .dn{font-size:4px;font-weight:700;fill:#ffe9a8;letter-spacing:.3px}.mcg .mgd-tile .key{font-size:2.8px;fill:rgba(233,220,192,.6)}
 .mcg .mgd-lane path{stroke:rgba(233,220,192,.15);stroke-width:.3}.mcg .mgd-curve{fill:none;stroke:#ffd36a;stroke-width:.9;stroke-linecap:round;stroke-linejoin:round}
 .mcg .mgd-pts circle{fill:#ffd36a}.mcg .mgd-pts circle.sel{stroke:#fff;stroke-width:.6}.mcg .mgd-cursor{stroke:#fff3c4;stroke-width:.4;opacity:.7}
 .mcg.mgd-perf .mgd-bar .slot{opacity:.6}

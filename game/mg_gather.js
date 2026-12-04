@@ -439,13 +439,15 @@ const MGGATHER = (() => {
       api.pointer({ move(p, id, s) { if (s.length > 1) { at = p; ang = C.swipe(s).ang; place(); } }, up(sk) { if (C.dist(sk[0], sk[sk.length - 1]) < 5) return; const sw = C.swipe(sk); at = sw.to; ang = sw.ang; place(); api.sfx("mg-spark"); finish({ p: sw.to, ang: sw.ang }, sw.to); } });
     }
   };
-  /* an extra button in the core's corner row (same class, so the core's pointer handling leaves it alone) */
+  /* an action button (Done, Draw, Play, Step...) in a row under the hint (it carries the core's button classes, so the
+     core's pointer handling leaves it alone); big touch targets on phones, keys on PC as each game says */
   function addBtn(api, label, fn, cls = "") {
-    const row = api.html(".mcg-btns"); if (!row) return null;
+    let row = api.html(".mga-acts");
+    if (!row) { const inn = api.html(".mcg-in"); if (!inn) return null; row = document.createElement("div"); row.className = "mcg-btns mga-acts"; inn.appendChild(row); }
     const b = document.createElement("button"); b.type = "button"; b.className = "mcg-btn mga-x " + cls; b.textContent = label;
     b.addEventListener("pointerdown", (ev) => ev.stopPropagation());
     b.addEventListener("click", (ev) => { ev.preventDefault(); ev.stopPropagation(); fn(); });
-    row.insertBefore(b, row.firstChild); return b;
+    row.appendChild(b); return b;
   }
 
   // ================================================================== MINING: read the cracks, strike the seams

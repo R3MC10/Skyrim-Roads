@@ -105,8 +105,8 @@ const MGBARD = (() => {
   }
   /* the line's level (1..5) over each bar, from the drawn curve (bar centres) */
   const barX = (pz, i) => 14 + ((i + 0.5) * 140) / pz.n;
-  const levelY = (lv) => 58 - (lv - 1) * 9;   // lane 22..58
-  const yLevel = (y) => clamp(1 + (58 - y) / 9, 0.5, 5.5);
+  const levelY = (lv) => 56 - (lv - 1) * 8.5;   // lane 22..56
+  const yLevel = (y) => clamp(1 + (56 - y) / 8.5, 0.5, 5.5);
   function levels(pz, curve) {
     if (!curve || curve.length < 2) return null;
     return Array.from({ length: pz.n }, (_, i) => {
@@ -147,11 +147,11 @@ const MGBARD = (() => {
       const lv = pz.dyn.map((v) => clamp(v + gauss(rnd) * 0.85 * k, 0.5, 5.5));
       return { chords, lv };
     },
-    demo(pz, pc) { const fit = CHORDS.findIndex((c) => c.n.includes(pz.notes[0])); return pc ? { taps: [[barX(pz, 0), 46]], keys: [String(fit + 1), "Right", "Enter"], line: "Pick a chord that holds the bar's note (keys 1-6)" } : { taps: [[barX(pz, 0), 46], [tileX(fit), 86]], line: "Tap a bar, then a chord that holds its note" }; },
+    demo(pz, pc) { const fit = CHORDS.findIndex((c) => c.n.includes(pz.notes[0])); return pc ? { taps: [[barX(pz, 0), 64]], keys: [String(fit + 1), "Right", "Enter"], line: "Pick a chord that holds the bar's note (keys 1-6)" } : { taps: [[barX(pz, 0), 64], [tileX(fit), 87]], line: "Tap a bar, then a chord that holds its note" }; },
     view: (api, pz) => bardView(api, pz, false),
     viewPC: (api, pz) => bardView(api, pz, true),
   });
-  const tileX = (i) => 18 + i * 25;
+  const tileX = (i) => 17 + i * 25.2;
 
   /* the lute: one plucked string (sfx-mg-pluck, tools/sfxgen.py) played at the chord's three pitches */
   const SEMI = [0, 0, 2, 4, 5, 7, 9, 11];
@@ -162,14 +162,14 @@ const MGBARD = (() => {
   function bardView(api, pz, pc) {
     const chords = new Array(pz.n).fill(null);
     let sel = 0, phase = "compose", curve = null, lv = pz.dyn.map(() => 3);
-    const noteY = (d) => 56 - (d - 1) * 3.2;
+    const noteY = (d) => 52 - (d - 1) * 3.3;
     api.draw(`<rect class="mgd-bg" x="0" y="0" width="160" height="100"/>`
-      + `<g class="mgd-crowd"><circle cx="146" cy="10" r="4"/><path d="M140 18q6 -5 12 0"/><g class="mgd-req" transform="translate(98 4)"><rect width="40" height="11" rx="3"/><text x="20" y="7.6">${esc(tr(pz.req.say))}</text></g></g>`
-      + `<text class="mgd-mood" x="6" y="9">${esc(tr("Mood"))}: ${esc(tr(MOOD[pz.mood].word))}</text>`
-      + `<g class="mgd-staff">${[0, 1, 2, 3, 4].map((i) => `<path d="M10 ${R1(44 + i * 3.2)}H150"/>`).join("")}</g>`
-      + Array.from({ length: pz.n }, (_, i) => { const x0 = 14 + (i * 140) / pz.n, w = 140 / pz.n; return `<g class="mgd-bar" data-i="${i}"><rect class="hit" x="${R1(x0)}" y="38" width="${R1(w)}" height="38"/><path class="bl" d="M${R1(x0 + w)} 42V60"/><circle class="note" cx="${R1(x0 + w / 2)}" cy="${R1(noteY(pz.notes[i]))}" r="1.9"/><g class="slot" transform="translate(${R1(x0 + w / 2)} 68)"><rect x="-${R1(w / 2 - 1.5)}" y="-5.5" width="${R1(w - 3)}" height="11" rx="2"/><text y="2.2"></text></g><text class="mark" x="${R1(x0 + w / 2)}" y="18">${pz.marks[i] ? DYN[pz.marks[i]] : "·"}</text></g>`; }).join("")
+      + `<g class="mgd-crowd"><circle cx="146" cy="10" r="4"/><path d="M140 18q6 -5 12 0"/><g class="mgd-req" transform="translate(82 2)"><rect width="56" height="10" rx="3"/><text x="28" y="6.8">${esc(tr(pz.req.say))}</text></g></g>`
+      + `<text class="mgd-mood" x="4" y="8">${esc(tr("Mood"))}: ${esc(tr(MOOD[pz.mood].word))}</text>`
+      + `<g class="mgd-staff">${[0, 1, 2, 3, 4].map((i) => `<path d="M10 ${R1(32 + i * 5)}H150"/>`).join("")}</g>`
+      + Array.from({ length: pz.n }, (_, i) => { const x0 = 14 + (i * 140) / pz.n, w = 140 / pz.n; return `<g class="mgd-bar" data-i="${i}"><rect class="hit" x="${R1(x0)}" y="24" width="${R1(w)}" height="50"/><path class="bl" d="M${R1(x0 + w)} 32V52"/><circle class="note" cx="${R1(x0 + w / 2)}" cy="${R1(noteY(pz.notes[i]))}" r="2.7"/><text class="nn" x="${R1(x0 + w / 2)}" y="${R1(noteY(pz.notes[i]) + 1.2)}">${pz.notes[i]}</text><g class="slot" transform="translate(${R1(x0 + w / 2)} 64)"><rect x="-${R1(w / 2 - 1.5)}" y="-6" width="${R1(w - 3)}" height="12" rx="2"/><text y="1.4"></text></g><text class="mark" x="${R1(x0 + w / 2)}" y="21">${pz.marks[i] ? DYN[pz.marks[i]] : "·"}</text></g>`; }).join("")
       + `<g class="mgd-lane" style="display:none">${[1, 2, 3, 4, 5].map((l) => `<path d="M12 ${levelY(l)}H152"/><text x="2" y="${levelY(l) + 1.2}">${DYN[l]}</text>`).join("")}<path class="mgd-curve" d=""/><g class="mgd-pts"></g><path class="mgd-cursor" d=""/></g>`
-      + `<g class="mgd-tiles">${CHORDS.map((c, i) => `<g class="mgd-tile${c.dark ? " dark" : ""}" data-c="${c.id}" transform="translate(${tileX(i)} 88)"><rect x="-11.5" y="-8" width="23" height="16" rx="3"/>${c.dark ? `<rect class="hatch" x="-11.5" y="-8" width="23" height="16" rx="3"/>` : ""}<path class="gl" d="${c.glyph}" transform="translate(-7 -2)"/><text x="3" y="-1.5">${esc(tr(c.name))}</text><g class="dots">${c.n.map((d, k) => `<circle cx="${-2 + k * 4.2}" cy="4.2" r="1.2"/><text class="dn" x="${-2 + k * 4.2}" y="5.4">${d}</text>`).join("")}</g><text class="key" x="-9" y="6.5">${i + 1}</text></g>`).join("")}</g>`);
+      + `<g class="mgd-tiles">${CHORDS.map((c, i) => `<g class="mgd-tile${c.dark ? " dark" : ""}" data-c="${c.id}" transform="translate(${tileX(i)} 87)"><rect x="-12" y="-10" width="24" height="20" rx="3"/>${c.dark ? `<rect class="hatch" x="-12" y="-10" width="24" height="20" rx="3"/>` : ""}<path class="gl" d="${c.glyph}" transform="translate(-8 -5.5) scale(.8)"/><text class="nm" x="2.5" y="-4">${esc(tr(c.name))}</text><text class="dn" y="6">${c.n.slice().sort((a, b) => a - b).join(" ")}</text><text class="key" x="-9.5" y="8.5">${i + 1}</text></g>`).join("")}</g>`);
     const $ = (s) => api.svg.querySelector(s), $$ = (s) => [...api.svg.querySelectorAll(s)];
     const paint = () => {
       $$(".mgd-bar").forEach((b, i) => {
@@ -187,8 +187,8 @@ const MGBARD = (() => {
       if (phase !== "compose" || i < 0 || i >= pz.n) return;
       chords[i] = id; const c = chordOf(id);
       strum(api, c, 0.6); api.haptic(c.n.includes(pz.notes[i]) ? "good" : "tick");
-      const x = barX(pz, i); api.fx.bloom(x, 68, { r: 8, c: c.n.includes(pz.notes[i]) ? C.INK.gold : [200, 130, 110], a: 0.5, ring: false });
-      if (c.n.includes(pz.notes[i])) api.fx.burst(x, 68, { n: 6, kind: "mote", speed: 30 });
+      const x = barX(pz, i); api.fx.bloom(x, 64, { r: 8, c: c.n.includes(pz.notes[i]) ? C.INK.gold : [200, 130, 110], a: 0.5, ring: false });
+      if (c.n.includes(pz.notes[i])) api.fx.burst(x, 64, { n: 6, kind: "mote", speed: 30 });
       sel = Math.min(pz.n - 1, i + 1); paint();
     };
     const toPerform = () => {
@@ -218,8 +218,8 @@ const MGBARD = (() => {
     api.pointer({
       down(p) {
         if (phase === "compose") {
-          const t = CHORDS.findIndex((c, i) => Math.abs(p[0] - tileX(i)) < 12 && Math.abs(p[1] - 88) < 9); if (t >= 0) { api._drag = CHORDS[t].id; return; }
-          const b = Math.floor((p[0] - 14) / (140 / pz.n)); if (p[1] > 36 && p[1] < 78 && b >= 0 && b < pz.n) { sel = b; api.sfx("mg-tick"); paint(); }
+          const t = CHORDS.findIndex((c, i) => Math.abs(p[0] - tileX(i)) < 12.5 && Math.abs(p[1] - 87) < 11); if (t >= 0) { api._drag = CHORDS[t].id; return; }
+          const b = Math.floor((p[0] - 14) / (140 / pz.n)); if (p[1] > 22 && p[1] < 74 && b >= 0 && b < pz.n) { sel = b; api.sfx("mg-tick"); paint(); }
         } else if (phase === "perform") { curve = [p]; }
       },
       move(p) { if (phase === "perform" && curve) { curve.push(p); $(".mgd-curve").setAttribute("d", "M" + curve.map((q) => R1(q[0]) + " " + R1(q[1])).join(" L")); const lvl = yLevel(p[1]); if (Math.abs(lvl - (api._lvl || 0)) >= 1) { api._lvl = Math.round(lvl); api.sfx("mg-ink"); } } },
@@ -228,7 +228,7 @@ const MGBARD = (() => {
         if (phase === "compose") {
           const id = api._drag; api._drag = null; if (!id) return;
           const b = Math.floor((p[0] - 14) / (140 / pz.n));
-          if (p[1] < 80 && b >= 0 && b < pz.n && C.dist(sk[0], p) > 6) place(b, id); else place(sel, id);
+          if (p[1] < 76 && b >= 0 && b < pz.n && C.dist(sk[0], p) > 6) place(b, id); else place(sel, id);
         } else if (phase === "perform" && curve) {
           const xs = curve.map((q) => q[0]), span = Math.max(...xs) - Math.min(...xs);
           if (span < 100) { curve = null; $(".mgd-curve").setAttribute("d", ""); api.el.querySelector(".mcg-hint")?.classList.add("nudge"); setTimeout(() => api.el.querySelector(".mcg-hint")?.classList.remove("nudge"), 450); return; }
