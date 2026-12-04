@@ -1214,6 +1214,7 @@
     const m = $("#modal");
     m.addEventListener("input", onSettingsInput); m.addEventListener("change", onSettingsInput);
     if (typeof MENUHUB !== "undefined") MENUHUB.foldSettings(m.querySelector(".sheet"));   // [menus] sections fold away
+    if (typeof SETTABS !== "undefined") SETTABS.apply(m.querySelector(".sheet"));   // [towntab] settabs.js: Game / Sound / Display / Controls / Account
   }
   function renderTop() {
     $("#nm").textContent = S.name;

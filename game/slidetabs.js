@@ -20,7 +20,8 @@ const SLIDETABS = (() => {
     [".sky-pages", "slide"],                     // Items · Magic · Skills in the menu header
     [".sb-tiers", "auto"],                       // spell tiers (Novice … Master)
     [".au-sibs", "auto"], [".mp-f", "auto"],     // shops next door, map place filters
-    [".seg.jseg", "auto"], [".seg.socseg", "auto"], [".seg.fol2tabs", "auto"], [".seg.ft-side", "auto"], [".seg.hs-side", "auto"],
+    [".seg.jseg", "auto"], [".seg.socseg", "auto"], [".seg.settabs", "slide"],   // [towntab] Settings groups (settabs.js)
+    [".seg.fol2tabs", "auto"], [".seg.ft-side", "auto"], [".seg.hs-side", "auto"],
     [".seg.fe-side", "auto"], [".seg.exp-seg", "auto"], [".seg.mkb-seg", "auto"], [".seg.charnav", "auto"],
     [".rct-tabs", "auto"], [".nf-f", "auto"],    // rituals (runecraft), notification filters
     [".chips.hstabs", "auto"], [".chips.hmo-tabs", "auto"], [".chips.hallnav", "auto"], [".chips.mus-wings", "auto"],

@@ -7361,6 +7361,25 @@ body.nf-p0 #qbanner{visibility:hidden}
 .tg-tt small{font-size:13px;line-height:1.25;color:#c3b89e}
 .tg-tb{position:absolute;top:8px;right:8px;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:#e9c46a;color:#1a1206;font:700 13px/22px "Barlow Semi Condensed",sans-serif;font-style:normal;text-align:center}
 .tg-back{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}.tg-back .btn{min-height:44px}.tg-back .tg-head{margin:0;flex:1 1 180px}
+/* [towntab] Menu = a few big tiles (menuhub.js); Settings in groups on tabs (settabs.js) */
+.mh-big{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mh-t[data-big]{min-height:96px;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:8px;padding:12px}
+.mh-t[data-big] .mh-ic{width:30px;height:30px}
+.mh-t[data-big] .mh-tt b{font-size:16px}
+.mh-t[data-big] .mh-tt small{font-size:13px}
+@media (min-width:700px){.mh-big{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.mh-all>summary,.mh-where>summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;justify-content:center;min-height:52px;position:relative;padding-right:28px}
+.mh-all>summary::-webkit-details-marker,.mh-where>summary::-webkit-details-marker{display:none}
+.mh-all>summary::after,.mh-where>summary::after{content:"▾";position:absolute;right:6px;top:50%;translate:0 -50%;color:#e2bb64;font-size:16px;transition:rotate .2s}
+.mh-all[open]>summary::after,.mh-where[open]>summary::after{rotate:180deg}
+.mh-all>summary h3,.mh-where>summary h3{margin:0}
+.mh-allg h4{margin:10px 0 6px;font:600 13px/1.2 Cinzel,serif;letter-spacing:.12em;text-transform:uppercase;color:#d9c48f}
+.mh-chips{display:flex;flex-wrap:wrap;gap:6px}
+.mh-c{min-height:44px;font-size:14px;text-transform:none;letter-spacing:.02em;position:relative}
+.mh-c .mh-b{position:static;margin-left:4px}
+.settabs{position:sticky;top:-1px;z-index:3;display:flex;margin:4px 0 8px;background:var(--sk-bg,#0e0f11);box-shadow:0 6px 10px rgba(0,0,0,.45)}
+.settabs>button{flex:1 0 auto;min-height:46px;font-size:14px}
+.sheet[data-sg] [data-sg][hidden]{display:none!important}
 </style>
 <script src="gameicons.js"></script>
 <script src="vrand.js"></script>
@@ -7953,6 +7972,7 @@ body.nf-p0 #qbanner{visibility:hidden}
 <script src="campaign.js"></script>
 <script src="search.js"></script>
 <script src="menuhub.js"></script>
+<script src="settabs.js"></script>
 <script src="menufind.js"></script>
 <script src="menuhints.js"></script>
 <script src="i18n_menus.js"></script>

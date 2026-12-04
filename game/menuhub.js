@@ -105,6 +105,7 @@ const MENUHUB = (() => {
     ["bug", "game", "Report a problem", "Tell us what went wrong", "bug", "bug report problem error broken", "blad zglos problem", { call: "bug" }],
     ["diag", "game", "Diagnostics", "Build, phone and errors, for a screenshot", "bug", "diagnostics debug info device phone errors black map", "diagnostyka bledy telefon informacje", { call: "diag" }],   // [blackmap2] diag.js
     ["hints", "game", "Show menu hints again", "The short pointers on each menu", "hint", "hints tips pointers help again", "wskazowki podpowiedzi", { call: "hints" }],
+    ["account", "game", "Account & save", "Your name, backups, updates and the main menu", "door", "account save backup restore export import name rename update main menu", "konto zapisz kopia zapasowa przywroc imie aktualizacja menu glowne", { call: "account" }],   // [towntab] Settings → Account
     ["title", "game", "Save & main menu", "Saves, then goes to the title screen", "door", "save quit main menu title exit", "zapisz wyjdz menu glowne", { call: "title" }],
   ];
   const FEATURES = F.map(([id, group, label, line, icon, kw, kwpl, how]) => ({ id, group, label, line, icon, kw, kwpl, ...how }));
@@ -192,6 +193,7 @@ const MENUHUB = (() => {
     if (f.go) { u.go?.(f.go); ensureTips(); scrollToPanel(); return true; }
     switch (f.call) {
       case "settings": u.settings?.(); return true;
+      case "account": u.settings?.(); if (typeof SETTABS !== "undefined") SETTABS.show("account"); return true;
       case "guide": u.guide?.(); return true;
       case "notes": u.notes?.(); return true;
       case "bug": if (typeof BUGREPORT !== "undefined") BUGREPORT.open(); return true;
@@ -214,18 +216,26 @@ const MENUHUB = (() => {
   function tile(t, extra = "") {
     return `<button class="mh-t" data-mh="${esc(t.id)}"${extra}>${svg(t.icon)}<span class="mh-tt"><b>${esc(T(t.label))}</b>${t.line ? `<small>${esc(T(t.line))}</small>` : ""}</span>${t.badge ? `<i class="mh-b">${esc(t.badge)}</i>` : ""}</button>`;
   }
+  /* [towntab] the hub is a few big tiles now (owner: "Menu = few big tiles; remove duplicate entries"). Everything the
+     bottom tabs already hold (Hero, Items, Map, Journal, Social...) and the town's places (the Area tab) left the hub;
+     search still finds every screen, and "All screens" (folded) keeps a one-tap way to each of them. */
+  const BIG = ["settings", "guide", "notes", "bug", "diag", "account"];
+  const BIG_LINE = { guide: "How to play, step by step" };
   function html(S) {
-    const L = list(S, { town: safe(() => ui().townHere?.(), null) });
+    const L = list(S, {});
     const head = S ? `<div class="mh-who">${esc(S.name || "")} · ${esc(T("Level {n}", { n: S.level }))} · <span class="gold">${esc(T("{n} gold", { n: S.gold }))}</span></div>` : "";
+    const big = BIG.filter((id) => available(S, id)).map((id) => { const f = BY[id]; return tile({ id, label: id === "guide" ? "Help" : f.label, line: BIG_LINE[id] || f.line, icon: f.icon, badge: "" }, ' data-big="1"'); }).join("");
+    const rest = L.groups.map((g) => ({ ...g, tiles: g.tiles.filter((t) => !BIG.includes(t.id)) })).filter((g) => g.tiles.length);
+    const all = rest.map((g) => `<div class="mh-allg"><h4>${esc(T(g.label))}</h4><div class="mh-chips">${g.tiles.map((t) => `<button class="chip mh-c" data-mh="${esc(t.id)}">${esc(T(t.label))}${t.badge ? ` <b class="mh-b">${esc(t.badge)}</b>` : ""}</button>`).join("")}</div></div>`).join("");
     return `<div class="mh-top"><h2>${esc(T("Menu"))}</h2>${head}<button class="mh-x" data-mh="close" aria-label="${esc(T("Close menu"))}">${svg("close")}</button></div>
       <div class="mh-scroll">
         <button class="mh-search" data-mh="search">${svg("search")}<span>${esc(T("Search everything: items, places, quests, screens…"))}</span></button>
         <div class="mh-try">${["sell", "forge", "perks", "inn", "language"].map((w) => `<button class="chip" data-mh="q" data-q="${esc(T(w))}">${esc(T(w))}</button>`).join("")}</div>
-        ${L.here ? `<section class="mh-g mh-here" data-g="here"><h3>${esc(T("Here in {place}", { place: L.here.place }))}</h3><p class="mh-gl">${esc(T("Every place in town, one tap each"))}</p><div class="mh-grid">${L.here.tiles.slice(0, HERE_SHOWN).map((t) => tile(t)).join("")}</div>${L.here.tiles.length > HERE_SHOWN ? `<details class="mh-more"><summary>${esc(T("All {n} places here", { n: L.here.tiles.length }))}</summary><div class="mh-grid">${L.here.tiles.slice(HERE_SHOWN).map((t) => tile(t)).join("")}</div></details>` : ""}</section>` : ""}
-        ${L.groups.map((g) => `<section class="mh-g" data-g="${g.id}"><h3>${esc(T(g.label))}</h3><p class="mh-gl">${esc(T(g.line))}</p><div class="mh-grid">${g.tiles.map((t) => tile(t)).join("")}</div></section>`).join("")}
-        <section class="mh-g mh-where" data-g="where"><h3>${esc(T("Where is…?"))}</h3><p class="mh-gl">${esc(T("Quick answers to the usual questions"))}</p>
-          ${L.where.map((w, i) => `<details class="mh-w"${i === 0 ? "" : ""}><summary>${esc(T(w.q))}</summary><p>${esc(T(w.a))}</p>${w.go ? `<button class="btn sm" data-mh="${esc(w.go)}">${esc(T("Show me"))}</button>` : ""}</details>`).join("")}
-        </section>
+        <section class="mh-g mh-bigg" data-g="game"><div class="mh-grid mh-big">${big}</div></section>
+        <details class="mh-g mh-all" data-g="all"><summary><h3>${esc(T("All screens"))}</h3><span class="mh-gl">${esc(T("Everything is also on the tabs at the bottom"))}</span></summary>${all}</details>
+        <details class="mh-g mh-where" data-g="where"><summary><h3>${esc(T("Where is…?"))}</h3><span class="mh-gl">${esc(T("Quick answers to the usual questions"))}</span></summary>
+          ${L.where.map((w) => `<details class="mh-w"><summary>${esc(T(w.q))}</summary><p>${esc(T(w.a))}</p>${w.go ? `<button class="btn sm" data-mh="${esc(w.go)}">${esc(T("Show me"))}</button>` : ""}</details>`).join("")}
+        </details>
       </div>`;
   }
   function open() {
@@ -315,5 +325,5 @@ const MENUHUB = (() => {
     }, true);
     document.addEventListener("keydown", (e) => { if (isOpen() && e.key === "Escape") { e.preventDefault(); e.stopImmediatePropagation(); close(); } }, true);
   }
-  return { LOCK, lockOpen, foldSettings, HERE_SHOWN, FEATURES, GROUPS, WHERE, BY, SHOP_KW, SHOP_IC, available, badge, list, go, open, close, toggle, crumbs, head, navBtns, get isOpen() { return isOpen(); }, svg };
+  return { BIG, LOCK, lockOpen, foldSettings, HERE_SHOWN, FEATURES, GROUPS, WHERE, BY, SHOP_KW, SHOP_IC, available, badge, list, go, open, close, toggle, crumbs, head, navBtns, get isOpen() { return isOpen(); }, svg };
 })();
