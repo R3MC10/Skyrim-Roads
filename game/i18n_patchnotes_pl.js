@@ -7,6 +7,11 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b493-plitems": ["Polski na każdej karcie przedmiotu, zaklęcia i atutu",
+      "Po polsku sprzęt ulepszony przy kamieniu szlifierskim (\"+2\", \"+3\") pokazuje teraz polską nazwę zamiast angielskiej, tak samo sprzęt wymieniony obok siebie na karcie przedmiotu.",
+      "Karty ksiąg zaklęć, obrzędów, zwojów, jedzenia i zaklęć na sprzęcie są teraz w całości po polsku, tak samo opisy na kartach atutów, linijka \"jak podnieść\" przy umiejętnościach walki bronią i karty \"nowe dla ciebie\".",
+      "Poprawione polskie nazwy, które się nie zgadzały (\"Głębokute buty\"), i kilka linijek, w których błędna reguła przecinała zdanie w pół.",
+      "Sklepy po polsku: linijka pod każdym przedmiotem (pancerz, obrażenia, zaklęcia, strzały), dlaczego cena poszła w górę lub w dół i co sprzedaje nadworny mag są teraz też po polsku."],
     "b492-balance3": ["Poprawki balansu 3: uczciwe walki dla ostrzy i łuków",
       "Niektóre runy na broni liczyły się jako dodatkowe obrażenia, gdy gra dobierała siłę twardego wroga, nawet te, które obrażeń nie dodają (Rozdzieranie, Zguba Pustki, Wysysanie...). Wrogowie dostawali dużo więcej zdrowia, niż twoje ostrze mogło im zabrać. Teraz liczą się tylko runy, które naprawdę ranią.",
       "Skrytobójcy w okolicach 10. poziomu znowu wygrywają większość walk z silnymi wrogami (mniej więcej 8 na 10, było mniej więcej pół na pół).",

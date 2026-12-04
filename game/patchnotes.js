@@ -10,6 +10,12 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
+    { id: "b493-plitems", build: 493, date: "4 Dec 2026", title: "Polish for every item, spell and perk card", items: [
+      "In Polish, gear you've improved at the grindstone (\"+2\", \"+3\") now shows its Polish name instead of the English one, and so does gear named side by side on an item card.",
+      "Spell tome, ritual, scroll, food and enchantment cards now read fully in Polish, and so do the perk texts on a perk's card, the weapon skills' \"how to raise it\" line and the \"new for you\" cards.",
+      "Fixed a few Polish names that didn't agree (\"Głębokute buty\") and some lines where a word was cut in half by a wrong rule.",
+      "Shops in Polish: the line under each item (armour, damage, enchantments, arrows), why a price is up or down, and what a court wizard sells are now Polish too.",
+    ] },
     { id: "b492-balance3", build: 492, date: "4 Dec 2026", title: "Balance fixes 3: fair fights for blades and bows", items: [
       "Some weapon runes were counted as extra damage when the game sized a tough foe for you, even ones that don't add damage (Rending, Hollowbane, Leeching...). Foes got far more health than your blade could take off. Now only runes that really hurt count.",
       "Rogues around level 10 win most of their fights with strong foes again (about 8 in 10, was about half).",
