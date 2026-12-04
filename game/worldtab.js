@@ -130,7 +130,7 @@ const WTAB = (() => {
   let jCache = { t: 0, v: null };
   function journalNext(S) {
     if (typeof JOURNAL2 === "undefined" || !S || S.dungeon) return null;
-    if (Date.now() - jCache.t < 1500) return jCache.v;
+    if (Date.now() - jCache.t < 2500) return jCache.v;
     const v = safe(() => {
       const list = JOURNAL2.entries(S, {});
       let e = S.trackQ ? list.find((x) => x.key === S.trackQ || x.tkey === S.trackQ) : null;
@@ -218,7 +218,9 @@ const WTAB = (() => {
     if (!el || el.parentNode !== wrap) { el?.remove(); el = document.createElement(tag); el.id = id; el.className = cls; wrap.appendChild(el); if (id === "wtNext") lastNextSig = ""; if (id === "wtSurv") lastSurvSig = ""; }
     return el;
   }
-  let lastTick = 0;
+  let lastTick = 0, layoutKey = "", layoutAt = 0;
+  /* a full-screen menu, a fight or the compass covers the map: nothing to keep up to date */
+  const covered = () => !!(document.getElementById("sky") || document.getElementById("tbf") || document.body.classList.contains("tw-on") || document.body.classList.contains("tw-char"));
   function update() {
     if (!live || !ctx) return;
     const S = ctx.S && ctx.S(), tab = ctx.tab && ctx.tab(), wrap = $("#mapwrap");
@@ -233,12 +235,14 @@ const WTAB = (() => {
     h.classList.toggle("wt-sheet", full && sheet);
     if (!full && !pcOn) { if (dial) openDial(false); for (const id of ["wtNext", "wtSurv", "wtDial"]) document.getElementById(id)?.remove(); lastNextSig = lastSurvSig = ""; return; }
     // the room between the top bar and the tabs
-    if (full) {
+    if (full && (layoutKey !== `${innerWidth}x${innerHeight}` || Date.now() - layoutAt > 3000)) {   // [perf] measuring forces a page layout: only on a resize, else every 3 s
+      layoutKey = `${innerWidth}x${innerHeight}`; layoutAt = Date.now();
       const top = $(".app > .top") || $(".top"), tabs = $("#tabs");
       const tb = top ? Math.max(0, top.getBoundingClientRect().bottom) : 56, bb = tabs && !tabs.classList.contains("hide") ? Math.max(0, innerHeight - tabs.getBoundingClientRect().top) : 0;
       h.style.setProperty("--wt-top", `${Math.round(tb)}px`); h.style.setProperty("--wt-bot", `${Math.round(bb)}px`);
-      paintNext(ensure(wrap, "wtNext", "wt-next"));
-    } else document.getElementById("wtNext")?.remove();
+    }
+    if (full) paintNext(ensure(wrap, "wtNext", "wt-next"));
+    else document.getElementById("wtNext")?.remove();
     paintSurv(ensure(wrap, "wtSurv", "wt-surv"), S);
     const d = ensure(wrap, "wtDial", "wt-dial iconbtn", "button");
     if (!d.dataset.ready) { d.dataset.ready = "1"; d.innerHTML = svg("dial"); d.setAttribute("aria-haspopup", "menu"); d.setAttribute("aria-expanded", "false"); d.dataset.wt = "dial"; }
@@ -267,8 +271,8 @@ const WTAB = (() => {
   }
   function loop() {
     timer = 0;
-    try { if (!document.hidden) update(); } catch (e) { if (!loop.failed) { loop.failed = 1; console.warn("[worldtab]", e); } }
-    timer = setTimeout(loop, document.hidden ? 1500 : 400);
+    try { if (!document.hidden && !covered()) update(); } catch (e) { if (!loop.failed) { loop.failed = 1; console.warn("[worldtab]", e); } }
+    timer = setTimeout(loop, document.hidden || covered() ? 1200 : 400);
   }
   function mount(c) {
     ctx = c;
