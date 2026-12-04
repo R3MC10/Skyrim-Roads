@@ -462,8 +462,10 @@ const TDIST = (() => {
     if (!t.reached) return fill(L({ en: "Go to {p}, have a look around, then come back to {who} in {town}.", pl: "Idź tam: {p}. Rozejrzyj się i wróć z wieściami. Czeka: {who} ({town})." }), { p: PN(t.to), who: NN(d), town: PN(d.town) });
     return fill(L({ en: "You've been to {p}. Tell {who} in {town} what you saw.", pl: "Byłeś tam: {p}. Wróć i opowiedz, co widziałeś. Czeka: {who} ({town})." }), { p: PN(t.to), who: NN(d), town: PN(d.town) });
   }
-  const MAX_TASKS = 3;
-  const maxTasks = (S) => MAX_TASKS + Math.round(pfx(S, "tdslots"));   // Town Regular (Speechcraft): +2
+  const MAX_TASKS = Infinity;   // [journal] no cap: take a task from every district person you like (owner: jobs unlimited)
+  const maxTasks = () => MAX_TASKS;
+  /* Town Regular (Speechcraft): district folk know your face, so the next task from the same person is ready at once (no half-day wait) */
+  const nextWait = (S) => (pfx(S, "tdsoon") > 0 ? 0 : DAY / 2);
   function take(S, id) {
     const d = BY_ID[id]; if (!d) return { err: "?" };
     if (!S.location || S.location !== d.town || S.trip) return { err: tx("notHere") };
@@ -472,7 +474,6 @@ const TDIST = (() => {
     if (!openAt(d.hours, hourNow())) return { err: tx("away", { n: NN(d), h: hh(d.hours[0]) }) };
     const m = st(S);
     if (m.t[id]) return { err: tx("taken") };
-    if (Object.keys(m.t).length >= maxTasks(S)) return { err: tx("full", { n: maxTasks(S) }) };
     const o = offer(S, id); if (!o) return { err: tx("noTask") };
     m.t[id] = { type: o.type, item: o.item, n: o.n, to: o.to, gold: o.gold, k: o.k, at: now(), reached: false };   // Town Regular: +25%
     return { ok: true, msg: tx("tookTask", { t: L(o.t) }) };
@@ -489,7 +490,7 @@ const TDIST = (() => {
       for (const row of [...S.inv]) if (row.item === t.item && !row.stolen && left > 0) { const k = Math.min(left, row.qty); G.take(S, row.id, k); left -= k; }
     }
     S.gold += t.gold;
-    delete m.t[id]; m.n[id] = (m.n[id] || 0) + 1; m.cd[id] = now() + DAY / 2;   // the next one after half a day
+    delete m.t[id]; m.n[id] = (m.n[id] || 0) + 1; m.cd[id] = now() + nextWait(S);   // the next one after half a day (at once with Town Regular)
     (S.taskLog = S.taskLog || []).unshift({ key: "td:" + id, title: L(KINDS[d.kind].tasks[t.k % KINDS[d.kind].tasks.length].t), giver: NN(d), at: now(), how: "done" });
     if (S.taskLog.length > 40) S.taskLog.length = 40;
     safe(() => G.note(S, ` ${tx("thanks", { n: NN(d), g: t.gold })}`), null);
@@ -512,7 +513,7 @@ const TDIST = (() => {
       return {
         key: "td:" + id, title: L(spec.t), giver: tx("giverAt", { n: NN(d), d: L(d.name) }), giverPic: (sz) => portrait(d, sz), from: d.town,
         objective: objective(d, t, S), text: L(d.day), cat: tx("dtask"),
-        prog: t.type === "bring" ? { have: r.have, need: r.need } : null,
+        prog: t.type === "bring" ? { have: r.have, need: r.need } : null, ready: !!r.ready, giverAt: d.town,
         reward: tx("reward", { g: t.gold }), place: t.type === "visit" && !t.reached ? t.to : d.town, tab: "active",
         abandon: (s) => abandon(s, id),
         act: atGiver && r.ready ? { label: tx("handIn"), run: (s) => { const x = handIn(s, id); return x.err || x.msg; } } : null,

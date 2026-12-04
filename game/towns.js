@@ -414,8 +414,7 @@ const TOWNS = (() => {
   }
   function takeJob(s, id, t = G.now()) {
     if (wanted(s)) return "Nobody here will hire a wanted criminal.";
-    s.jobs = s.jobs || [];
-    if (s.jobs.length >= 3) return "You already have three jobs. Finish one first.";
+    s.jobs = s.jobs || [];   // [journal] no cap: take as many jobs as you like (owner: "jobs shouldn't be limited to 3")
     const j = jobsAt(s, s.location, t).find((x) => x.id === id);
     if (!j) return "That job is gone.";
     s.jobs.push({ ...j, t });
@@ -425,28 +424,45 @@ const TOWNS = (() => {
   }
   function dropJob(s, id) { s.jobs = (s.jobs || []).filter((j) => j.id !== id); return "Job abandoned."; }
   const countItem = (s, item) => s.inv.filter((r) => r.item === item).reduce((a, r) => a + r.qty, 0);
-  /* check every job: returns messages for the ones finished just now */
+  /* [journal] every job is paid by the one who gave it: finishing the work only makes it "Ready to hand in".
+     j.town is where the giver is (a town's notice board, or the farm / camp / cabin for placestuff.js jobs). */
+  const jobGiver = (j) => j.giver || (j.type === "gather" ? "The alchemist" : isTown(j.town) ? (kind(j.town) === "city" ? "The Jarl's steward" : "A worried local") : `The owner of ${j.town}`);
+  const lcGiver = (g) => (/^(The|A|An) /.test(g) ? g.charAt(0).toLowerCase() + g.slice(1) : g);   // "go back to the Jarl's steward"
+  function jobReady(s, j) {
+    if (!j) return false;
+    if (j.type === "gather") return countItem(s, j.item) >= j.n;
+    return !!j.ready || (j.type === "clear" && (s.cleared || {})[j.target] >= j.t) || (j.type === "deliver" && s.location === j.target);
+  }
+  const atGiver = (s, j) => !!j && s.location === j.town && !(s.trip && s.trip.status) && !s.dungeon;
+  const paidHooks = [];   // ncjobs.js: rank, twist and extra reward when one of its jobs is paid
+  const onPaid = (fn) => { if (typeof fn === "function" && !paidHooks.includes(fn)) paidHooks.push(fn); };
+  /* check every job: the work is done -> "Ready to hand in" (once), with a line telling you where to go back to */
   function checkJobs(s) {
-    const done = [], msgs = [];
+    const msgs = [];
     for (const j of s.jobs || []) {
+      if (j.ready || j.type === "gather") continue;
       let ok = false;
       if (j.type === "clear") ok = (s.cleared || {})[j.target] >= j.t;
       if (j.type === "deliver") ok = s.location === j.target;
-      if (ok) { done.push(j.id); s.gold += j.reward; msgs.push(` Job done: ${j.type === "clear" ? `${j.target} is cleared` : `the bag reached ${j.target}`}. +${j.reward} gold.`, ...G.useSkill(s, "Etiquette", 20)); }   // [OURS] Etiquette: serving the hold
+      if (ok) { j.ready = 1; msgs.push(` Job done: ${j.type === "clear" ? `${j.target} is cleared` : `the bag reached ${j.target}`}. Go back to ${lcGiver(jobGiver(j))} in ${j.town} for your ${j.reward} gold.`); }
     }
-    if (done.length) { s.jobs = s.jobs.filter((j) => !done.includes(j.id)); s.jobsDone = [...(s.jobsDone || []), ...done].slice(-40); msgs.forEach((m) => G.note(s, m)); }
+    msgs.forEach((m) => G.note(s, m));
     return msgs;
   }
+  /* hand a job in to its giver (any job type): pays it and ends it */
   function handIn(s, id) {
     const j = (s.jobs || []).find((x) => x.id === id);
-    if (!j || j.type !== "gather") return "Nothing to hand in.";
-    if (!s.location || !isTown(s.location)) return "Hand it in at any town's notice board.";
-    if (countItem(s, j.item) < j.n) return `You have ${countItem(s, j.item)} of ${j.n} ${D.ITEMS[j.item].name}.`;
-    let left = j.n;
-    for (const r of [...s.inv]) if (r.item === j.item && left > 0) { const k = Math.min(left, r.qty); G.take(s, r.id, k); left -= k; }
+    if (!j) return "Nothing to hand in.";
+    if (!atGiver(s, j)) return `Hand it in to ${lcGiver(jobGiver(j))} in ${j.town}.`;
+    if (j.type === "gather" && countItem(s, j.item) < j.n) return `You have ${countItem(s, j.item)} of ${j.n} ${D.ITEMS[j.item].name}.`;
+    if (j.type !== "gather" && !jobReady(s, j)) return `Not done yet: ${j.type === "clear" ? `clear ${j.target}` : `take the parcel to ${j.target}`} first.`;
+    if (j.type === "gather") { let left = j.n; for (const r of [...s.inv]) if (r.item === j.item && left > 0) { const k = Math.min(left, r.qty); G.take(s, r.id, k); left -= k; } }
     s.gold += j.reward; s.jobs = s.jobs.filter((x) => x.id !== id); s.jobsDone = [...(s.jobsDone || []), id].slice(-40);
-    G.note(s, ` Job done: ${j.n} ${D.ITEMS[j.item].name} delivered. +${j.reward} gold.`);
-    return `The alchemist counts them twice and pays ${j.reward} gold.`;
+    const out = [j.type === "gather" ? `The alchemist counts them twice and pays ${j.reward} gold.` : `${jobGiver(j)} pays you ${j.reward} gold. "Good work."`];
+    try { out.push(...G.useSkill(s, "Etiquette", 20)); } catch (e) { /* no skill gain in old saves */ }   // [OURS] Etiquette: serving the hold
+    for (const fn of paidHooks) { try { out.push(...(fn(s, j) || [])); } catch (e) { /* the pay still lands */ } }
+    G.note(s, ` Job done: ${j.type === "gather" ? `${j.n} ${D.ITEMS[j.item].name} delivered` : j.type === "clear" ? `${j.target} cleared` : `parcel delivered to ${j.target}`}. +${j.reward} gold.`);
+    return out.filter(Boolean).join(" ");
   }
 
   // ---- carriages ([Skyrim] drivers wait at the stables of the five big cities: 20 gold to a big city, 50 to a small hold capital)
@@ -582,6 +598,6 @@ const TOWNS = (() => {
 
   return { HOMES, home, buyHome, sleepHome, stash, unstash, gardenReady, harvest, BIG, SMALL, carriageFrom, carriageDests, rideCarriage, CARRIAGE_SPEED, FOLLOWERS, followerMax, followerHp, followersHere, hire, dismiss, deliverDragonstone, canDeliverDragonstone,
     EFFECTS, INGREDIENT_FX, INNS, TRAINERS, CAP, QUALITY, known, brewPreview, brew, eat, drink, applyPoison, coat, roomPrice, rentRoom, rumour, trainCost, trainedThisLevel, train,
-    temperInfo, temper, ingotFor, bounty, totalBounty, addBounty, wanted, guardCheck, guardChoice, pickChance, townPickPlan, pickTownsfolk, canFence, jobsAt, takeJob, dropJob, checkJobs, handIn, countItem, isTown, RUMOUR, rumourPrice,
+    temperInfo, temper, ingotFor, bounty, totalBounty, addBounty, wanted, guardCheck, guardChoice, pickChance, townPickPlan, pickTownsfolk, canFence, jobsAt, takeJob, dropJob, checkJobs, handIn, jobReady, jobGiver, lcGiver, atGiver, onPaid, countItem, isTown, RUMOUR, rumourPrice,
     POTION_MINUTES: (d) => Math.round(d * SECONDS_PER_REAL_SECOND_OF_SKYRIM / 60) };
 })();

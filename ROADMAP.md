@@ -452,6 +452,7 @@ our own marked [OURS]; plain-language UI; phone first.
 - Smart AI combat (default; custom tactics optional), crafting mini-games, motion design (63)
 
 ## In progress (write your name before you start)
+- Remigiusz's Claude (`claude/journal`): Journal rework: tabs Main / Side / Jobs / Factions / Done, quest type banners, colours and frames, one next step + Show the way, step checklist, story so far, rewards, distance + map preview, "What should I do now?"; jobs unlimited, no time-outs on taken jobs, every job paid by its giver (hand in where you took it). Town Regular perk: the next district task is ready at once.
 - Remigiusz's Claude (`claude/stun`, PR #539, b488): stun really skips turns — game/stun.js (one STUN API, turns → seconds for the time bars), foes/bosses/heroes/followers/party members skip N turns, braced 1 turn after, bosses resist, phase breaks it, synced across phones.
 - Remigiusz's Claude (`claude/subs`): cinematic subtitles for the escape's cold open and every story scene (scenes.js): letterbox slide-in, lower-third band, word fade/rise, speaker names, act cards with a gold rule, Polish no-orphan line breaks; tests/cinesubs_ui.py.
 - Remigiusz's Claude (`claude/party2`): party: when the leader leaves a dungeon, everyone leaves (loot vote for all, then all outside); a member still leaves alone; a dropped leader stays a drop-out (dundropout.js).

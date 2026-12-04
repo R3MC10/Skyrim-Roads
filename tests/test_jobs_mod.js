@@ -154,7 +154,7 @@ for (const k of J.CAREERS) {
   ok(o3.length === 3 && o3[2].risky && wk >= 5, "rank 3: a risky one pays more (most days; the towns differ by day): " + wk + "/7");
   ok(J.conTake(s, o3[0].key).ok && J.conTake(s, o3[1].key).err, "one contract at a time");
   ok(!J.conOffers(s).some((x) => x.key === o3[0].key), "a signed contract is gone from the board");
-  const e = NPCTASKS.list(s).find((x) => x.key.startsWith("jmc:")); ok(e && e.place === o3[0].to && e.due, "the contract is in the Journal with its place and deadline");
+  const e = NPCTASKS.list(s).find((x) => x.key.startsWith("jmc:")); ok(e && e.place === o3[0].to && !e.due, "the contract is in the Journal with its place (no deadline any more)");
   // robbers
   s.trip = { status: "travel" }; let amb = null; for (let k = 0; k < 30 && !amb; k++) amb = J.roadFoe(s, G.now(), rnd);
   ok(amb && amb.jmAmb && amb.tags.includes("humanoid") && amb.health >= 80, "robbers come for the wagon");
@@ -168,7 +168,7 @@ for (const k of J.CAREERS) {
   const ch = (perks) => { let n = 0; for (let k = 0; k < 2000; k++) { const x = fresh(15, perks); J.st(x).mer.con = { risky: 1, amb: 0, lost: 0, due: 1e15, pay: 100 }; x.trip = {}; if (J.roadFoe(x, G.now(), rnd)) n++; } return n; };
   const n0 = ch({}), n1 = ch({ jm_wagon_master: 1 }); ok(n1 < n0 * 0.75, "Wagon Master: fewer ambushes " + n0 + " → " + n1);
   // late contracts drop
-  const lt = fresh(); at(lt, "Whiterun"); J.st(lt).mer.pts = 20; J.conTake(lt, J.conOffers(lt)[0].key); ok(J.conExpire(lt, G.now() + 7200 * 2) && !J.st(lt).mer.con, "a late contract is lost");
+  const lt = fresh(); at(lt, "Whiterun"); J.st(lt).mer.pts = 20; J.conTake(lt, J.conOffers(lt)[0].key); ok(!J.conExpire(lt, G.now() + 7200 * 20) && J.st(lt).mer.con, "a signed contract never runs out");
   // shares
   ok(J.buyShare(s).err, "shares are for Merchant Princes"); J.st(s).mer.pts = 260; const sh = J.buyShare(s); ok(sh.ok && J.buyShare(s).err, "one share per town");
   ok(J.dividends(s) === 0 && J.dividends(s, G.now() + 7200 * 2 + 5) === 2 * DT.SHARE.perDay && J.dividends(s, G.now() + 7200 * 30) === DT.SHARE.keepDays * DT.SHARE.perDay, "dividends: per day, capped at a week");

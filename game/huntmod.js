@@ -210,6 +210,7 @@ const HUNTMOD = (() => {
   const dirOf = (a) => DIRS[((Math.round(a / (Math.PI / 4)) % 8) + 8) % 8];
   const holdOf = (pos) => { try { return G.holdAt(pos) || ""; } catch { return ""; } };
   const inTown = (s) => !!(s.location && typeof TOWNS !== "undefined" && TOWNS.isTown(s.location));
+  const atLodgeOf = (s, b) => inTown(s) && !s.trip && (!b || !b.town || s.location === b.town);   // [journal] hand in where you took it
   const canTrack = (s) => !!s && !s.dungeon && !inTown(s) && (!s.trip || (s.trip.status === "travel" && !!s.hunting && !s.trip.carriage && !s.trip.boat));
   const night = () => { try { return G.isNight(); } catch { return false; } };
   const trackMult = (s) => 1 + num(s, "hmtrack");
@@ -356,7 +357,7 @@ const HUNTMOD = (() => {
     }
     return out;
   }
-  const MAX_B = 3;
+  const MAX_B = Infinity;   // [journal] no cap on lodge bounties (owner: jobs unlimited)
   function bTitle(b) {
     if (b.kind === "cull") return `${W("Cull the wolves", "Przetrzebić wilki")} (${b.n})`;
     if (b.kind === "white") return W("A white pelt", "Biała skóra");
@@ -380,16 +381,15 @@ const HUNTMOD = (() => {
     const h = st(s);
     if (h.bnt.some((b) => b.key === key)) return { err: W("You already have that one.", "Już to masz.") };
     if (h.done[key]) return { err: W("You've already done that one today.", "To już dziś zrobione.") };
-    if (h.bnt.length >= MAX_B) return { err: W("Finish a bounty first (three at a time).", "Najpierw skończ któreś zlecenie (najwyżej trzy naraz).") };
     const o = offers(s, s.location, t).find((x) => x.key === key);
     if (!o) return { err: W("That bounty is gone.", "Tego zlecenia już nie ma.") };
-    h.bnt.push({ ...o, base: o.kind === "cull" ? h.kills.wolf || 0 : 0, t, due: t + 2 * dayLen() });
+    h.bnt.push({ ...o, base: o.kind === "cull" ? h.kills.wolf || 0 : 0, t });   // [journal] no time limit on a taken bounty
     return { text: `${W("Bounty taken:", "Zlecenie przyjęte:")} ${bTitle(o)}. ${W("It's in your Journal.", "Masz je w Dzienniku.")}` };
   }
   function handIn(s, key) {
     const h = st(s), b = h.bnt.find((x) => x.key === key);
     if (!b) return { err: W("That bounty is over.", "To zlecenie już się skończyło.") };
-    if (!inTown(s) || s.trip) return { err: W("Hand it in at any hunters' lodge in a town.", "Oddaj je w dowolnej chacie myśliwych w mieście.") };
+    if (!atLodgeOf(s, b)) return { err: `${W("Hand it in at the hunters' lodge in", "Oddaj je w chacie myśliwych:")} ${b.town}.` };   // [journal] the lodge that posted it pays
     const p = progress(s, b);
     if (p.have < p.need) return { err: `${W("Not yet:", "Jeszcze nie:")} ${p.have}/${p.need}.` };
     if (b.kind !== "cull") { const got = takeN(s, b.item, b.n); const pr = primeOf(b.item); if (got < b.n && pr) takeN(s, pr, b.n - got); }
@@ -402,7 +402,7 @@ const HUNTMOD = (() => {
   function drop(s, key) { const h = st(s), n = h.bnt.length; h.bnt = h.bnt.filter((b) => b.key !== key); return h.bnt.length < n ? W("You tear the bounty off your list.", "Skreślasz zlecenie z listy.") : { err: W("That bounty is over.", "To zlecenie już się skończyło.") }; }
   function expire(s, t = now()) {
     const h = st(s), d = today(t);
-    h.bnt = h.bnt.filter((b) => !(b.due && b.due < t));
+    for (const b of h.bnt) if (b.due) delete b.due;   // [journal] old saves: bounties taken before keep going, no time-out
     for (const k of Object.keys(h.done)) if (h.done[k] < d - 1) delete h.done[k];
   }
 
@@ -520,7 +520,7 @@ const HUNTMOD = (() => {
   }
   function bountyRow(s, b, esc, mine) {
     const p = mine ? progress(s, b) : null, done = p && p.have >= p.need;
-    const btn = mine ? (done ? `<button class="btn sm pri" data-act="hmact" data-id="hand" data-c="${esc(b.key)}">${esc(W("Hand in", "Oddaj"))}</button>` : `<span class="hm-prog">${p.have}/${p.need}</span>`)
+    const btn = mine ? (done && atLodgeOf(s, b) ? `<button class="btn sm pri" data-act="hmact" data-id="hand" data-c="${esc(b.key)}">${esc(W("Hand in", "Oddaj"))}</button>` : done ? `<span class="hm-prog jr-ready">${esc(W("Ready: back to", "Gotowe: wróć do"))} ${esc(b.town)}</span>` : `<span class="hm-prog">${p.have}/${p.need}</span>`)
       : st(s).done[b.key] ? `<span class="hm-prog">✓</span>` : `<button class="btn sm" data-act="hmact" data-id="take" data-c="${esc(b.key)}">${esc(W("Take", "Weź"))}</button>`;
     return `<div class="item hm-bounty"><div class="t"><b>${esc(bTitle(b))}</b><span>${esc(bText(b))}</span><span> <b class="gold">${b.reward}</b> ${esc(W("gold", "złota"))}${mine && b.town !== s.location ? ` · ${esc(W("from", "z"))} ${esc(b.town)}` : ""}</span></div>${btn}</div>`;
   }
@@ -595,11 +595,11 @@ const HUNTMOD = (() => {
   function hookTasks() {
     if (typeof NPCTASKS === "undefined") return;
     NPCTASKS.register("hmbounty", (S) => st(S).bnt.map((b) => {
-      const p = progress(S, b), atLodge = inTown(S) && !S.trip;
+      const p = progress(S, b), atLodge = atLodgeOf(S, b);
       return { key: `hmb:${b.key}`, title: bTitle(b), giver: W("The hunters' lodge", "Chata myśliwych"), giverPic: () => "", from: b.town,
-        objective: b.kind === "cull" ? `${W("Kill wolves:", "Zabij wilki:")} ${p.have}/${p.need}. ${W("Then hand it in at any hunters' lodge.", "Potem oddaj zlecenie w dowolnej chacie myśliwych.")}`
-          : `${W("Bring", "Przynieś")} ${b.n} × ${nameOf(b.item)} ${W("to any hunters' lodge.", "do dowolnej chaty myśliwych.")}`,
-        text: bText(b), prog: p, due: b.due || null, reward: `${b.reward} ${W("gold", "złota")}`, place: null, tab: "active", cat: "Jobs",
+        objective: b.kind === "cull" ? `${W("Kill wolves:", "Zabij wilki:")} ${p.have}/${p.need}. ${W("Then hand it in at the hunters' lodge in", "Potem oddaj zlecenie w chacie myśliwych:")} ${b.town}.`
+          : `${W("Bring", "Przynieś")} ${b.n} × ${nameOf(b.item)} ${W("to the hunters' lodge in", "do chaty myśliwych:")} ${b.town}.`,
+        text: bText(b), prog: p, due: null, ready: p.have >= p.need, giverAt: b.town, reward: `${b.reward} ${W("gold", "złota")}`, place: null, tab: "active", cat: "Jobs",
         abandon: (s2) => drop(s2, b.key),
         act: atLodge && p.have >= p.need ? { label: W("Hand it in", "Oddaj"), run: (s2) => handIn(s2, b.key).text || "" } : null };
     }));

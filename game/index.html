@@ -6816,6 +6816,102 @@ html[lang=pl] .au-tile b{-webkit-line-clamp:3}
 #nfhbtn::before{inset:-2px}
 #hudlane.nc-hb{padding-left:52px}
 .bugbtn{width:44px;height:44px}
+
+/* [journal] the new-player Journal (journal2.js): tabs, type banners, frames by type, next step, map preview */
+#side .jq-j .jq-tabs{display:flex;flex-wrap:nowrap;gap:2px;margin:4px 0 10px;overflow-x:auto;scrollbar-width:none}
+#side .jq-j .jq-tabs::-webkit-scrollbar{display:none}
+#side .jq-j .jq-tab{flex:1 0 auto;min-width:max-content;min-height:44px;font-size:14px;letter-spacing:.03em;display:inline-flex;align-items:center;gap:4px;justify-content:center;padding:0 7px;white-space:nowrap}
+#side .jq-j .jq-tab .jbadge{margin-left:2px;letter-spacing:0}
+#side .jq-j .jq-tab .jq-ti{font-size:17px;line-height:1}
+#side .jq-j .jq-t-main .jq-ti{color:#9a6a10}#side .jq-j .jq-t-side .jq-ti{color:#2f5f8a}#side .jq-j .jq-t-jobs .jq-ti{color:#a0521a}#side .jq-j .jq-t-fac .jq-ti{color:#9a2a22}#side .jq-j .jq-t-done .jq-ti{color:#6b6356}
+#side .jq-j .jq-tab.on{box-shadow:inset 0 -3px 0 currentColor}
+.jbadge.rdy{background:#6fcf6a}
+#side .jq-j .jq-whatb{width:100%;min-height:46px;margin:0 0 10px;font-size:15px;border-color:rgba(226,187,100,.6)!important}
+#side .jq-j .jq-what{border:1px solid rgba(226,187,100,.55);background:rgba(226,187,100,.1);border-radius:6px;padding:10px 12px;margin:-4px 0 12px;font-size:15px;line-height:1.4}
+#side .jq-j .jq-what p{margin:0 0 6px}
+#side .jq-j .jq-hint{border:1px dashed rgba(143,211,255,.5);background:rgba(143,211,255,.07);border-radius:6px;padding:10px 12px;margin:0 0 10px;font-size:14px;line-height:1.4}
+#side .jq-j .jq-hint p{margin:4px 0}
+#side .jq-j .jq-rule{font-size:13px;margin:0 0 8px}
+#side .jq-j .jq-empty{display:flex;gap:10px;align-items:flex-start;padding:14px 12px;border:1px dashed rgba(236,232,222,.25);border-radius:6px;margin:0 0 12px;font-size:14.5px;line-height:1.45}
+#side .jq-j .jq-empty span{font-size:28px;opacity:.75;line-height:1}#side .jq-j .jq-empty p{margin:0}
+#side .jq-j .qcard.jq{position:relative;padding:0;margin:0 0 14px;overflow:hidden;font-size:14px}
+#side .jq-j .jq-ban{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:6px 10px;font-family:Cinzel,var(--sk-ui,serif);font-weight:700;letter-spacing:.12em;font-size:13px;line-height:1.25}
+#side .jq-j .jq-ban .jq-bi{font-size:17px;letter-spacing:0}
+#side .jq-j .jq-rdy{margin-left:auto;background:#3f8f3a;color:#f2fff0;border-radius:3px;padding:2px 7px;letter-spacing:.04em;font-family:var(--sk-ui,sans-serif);font-size:13px}
+#side .jq-j .jq-body{padding:10px 12px 4px;overflow:hidden}
+#side .jq-j .jq-head{display:flex;gap:10px;align-items:center}
+#side .jq-j .jq-head .qico,#side .jq-j .jq-head canvas,#side .jq-j .jq-head img,#side .jq-j .jq-head .npcp{flex:0 0 auto}
+#side .jq-j .jq-t h3{margin:0;font-family:"Cormorant Garamond",serif;font-size:20px;line-height:1.15;font-weight:700}
+#side .jq-j .jq-t small{display:block;font-size:13px;opacity:.8;margin-top:2px}
+#side .jq-j .jq-next{margin:8px 0 4px;font-size:15.5px;line-height:1.4}
+#side .jq-j .jq-meta{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13.5px;margin:2px 0 4px}
+#side .jq-j .jq-meta .jq-low{color:#e36b5e;font-weight:700}#side .jq-j .jq-side .jq-meta .jq-low,#side .jq-jobs .jq-meta .jq-low{color:#a3241a}
+#side .jq-j .jq-meta .tkprog{display:inline-flex;align-items:center;gap:6px}#side .jq-j .jq-meta .tkbar{display:inline-block;width:72px;height:6px;border-radius:3px;background:rgba(127,127,127,.3);overflow:hidden}#side .jq-j .jq-meta .tkbar i{display:block;height:100%;background:linear-gradient(90deg,#b8954a,#e2c47a)}
+#side .jq-j .jq-btns{display:flex;flex-wrap:wrap;gap:6px;padding:4px 12px 10px}
+#side .jq-j .jq-btns .btn{min-height:44px;flex:1 1 auto}
+#side .jq-j .jq-btns .jq-trk{flex:0 0 auto}
+#side .jq-j .jq-more{border-top:1px dashed rgba(127,127,127,.35);padding:0 12px}
+#side .jq-j .jq-more summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-size:14px;font-weight:600;opacity:.9;list-style:none}
+#side .jq-j .jq-more summary::-webkit-details-marker{display:none}
+#side .jq-j .jq-more summary::before{content:"▸";margin-right:6px;transition:transform .15s}#side .jq-j .jq-more[open] summary::before{transform:rotate(90deg)}
+#side .jq-j .jq-more .qbtns{margin:4px 0 10px}#side .jq-j .jq-more .qbtns .btn{min-height:44px}
+#side .jq-j .jq-sofar{margin:0 0 6px;font-size:14px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#side .jq-j .jq-more[open] .jq-sofar:active{-webkit-line-clamp:unset}
+#side .jq-j .jq-steps{list-style:none;margin:0 0 6px;padding:0;font-size:14px}
+#side .jq-j .jq-steps li{padding:3px 0;display:flex;gap:6px}#side .jq-j .jq-steps li.dn{opacity:.6;text-decoration:line-through}#side .jq-j .jq-steps li.cu{font-weight:700}#side .jq-j .jq-steps li.mo{opacity:.6;font-style:italic}
+#side .jq-j .jq-mini{float:right;width:84px;height:59px;margin:0 0 6px 10px;border-radius:4px;background:#2d3a3a url(map-world.webp) no-repeat;background-size:800% 800%;position:relative;box-shadow:0 0 0 1px rgba(0,0,0,.45),0 1px 4px rgba(0,0,0,.4)}
+#side .jq-j .jq-mini i{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%}
+#side .jq-j .jq-mini .jq-pin{background:#ffd75e;box-shadow:0 0 0 2px #3a2400,0 0 8px #ffd75e}
+#side .jq-j .jq-mini .jq-me{width:8px;height:8px;margin:-4px 0 0 -4px;background:#8fd3ff;box-shadow:0 0 0 2px #0d2333}
+:root.has-ui-parchment #side .jq-j .qcard.jq{background-image:none!important}
+:root.has-ui-parchment #side .jq-j .qcard.jq-side{background-image:linear-gradient(rgba(240,226,190,.35),rgba(240,226,190,.35)),var(--asset-parchment)!important;background-size:auto,512px!important}
+#side .jq-j .qcard.jq{border-left-width:2px!important}
+/* MAIN STORY: ornate gold frame */
+#side .jq-j .qcard.jq-main{border:2px solid #c9a04a;border-radius:6px;background:linear-gradient(180deg,rgba(60,44,14,.55),rgba(14,12,8,.9));box-shadow:inset 0 0 0 3px rgba(20,14,4,.9),inset 0 0 0 4px rgba(226,187,100,.55),0 0 18px rgba(226,187,100,.15)}
+#side .jq-j .qcard.jq-main::before,#side .jq-j .qcard.jq-main::after{content:"";position:absolute;width:18px;height:18px;border:2px solid #e8c56a;pointer-events:none}
+#side .jq-j .qcard.jq-main::before{right:4px;bottom:4px;border-left:0;border-top:0}#side .jq-j .qcard.jq-main::after{left:4px;bottom:4px;border-right:0;border-top:0}
+#side .jq-j .jq-main .jq-ban{background:linear-gradient(90deg,#8a6a22,#e2bb64 50%,#8a6a22);color:#1b1306;text-shadow:0 1px 0 rgba(255,240,200,.4);justify-content:center}
+#side .jq-j .jq-main .jq-ban .jq-rdy{margin-left:6px}
+#side .jq-j .qcard.jq-main{color:#f1e6c8}#side .jq-j .jq-main .jq-t h3{color:#f3d58a}#side .jq-j .jq-main .jq-t small,#side .jq-j .jq-main .jq-meta{color:#e0d2b0}
+/* SIDE QUEST: framed parchment */
+#side .jq-j .qcard.jq-side{border:3px double #6b4a26!important;border-radius:4px;background:#e6d5ae linear-gradient(180deg,#efe2c2,#dcc79a);color:#2e2213;box-shadow:inset 0 0 22px rgba(110,70,20,.35),0 2px 6px rgba(0,0,0,.4)}
+#side .jq-j .jq-side .jq-ban{background:#3c5f80;color:#f3ecdc}
+#side .jq-j .jq-side .jq-t h3{color:#3a2410}#side .jq-j .jq-side .jq-t small,#side .jq-j .jq-side .jq-meta{color:#4a3620}
+/* JOB: a plain pinned note */
+#side .jq-j .qcard.jq-jobs{border:0;border-radius:2px;background:#f2ecd9;color:#2c2618;box-shadow:0 3px 8px rgba(0,0,0,.5);margin-top:8px;overflow:visible}
+#side .jq-j .qcard.jq-jobs::before{content:"";position:absolute;top:-6px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff8a7a,#b3221a 60%,#5a0d08);box-shadow:0 2px 3px rgba(0,0,0,.5);z-index:1}
+#side .jq-jobs .jq-ban{background:transparent;color:#9a4f12;border-bottom:1px solid rgba(80,60,30,.25);padding-top:10px}
+#side .jq-jobs .jq-t small,#side .jq-jobs .jq-meta{color:#4a3e28}#side .jq-jobs .jq-t h3{color:#2c2618;font-family:var(--sk-ui,sans-serif);font-size:18px}
+#side .jq-j .qcard.jq-jobs.jq-ready{box-shadow:0 0 0 3px #4fae4a,0 3px 8px rgba(0,0,0,.5)}
+/* FACTION: the faction's colours */
+#side .jq-j .qcard.jq-fac{border:2px solid var(--fc,#7a3a32);border-left:8px solid var(--fc,#7a3a32)!important;border-radius:4px;background:linear-gradient(180deg,color-mix(in srgb,var(--fc,#7a3a32) 30%,#111),#121212)}
+#side .jq-j .jq-fac .jq-ban{background:var(--fc,#7a3a32);color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.6)}
+#side .jq-j .qcard.jq-fac{color:#f0e8dc}#side .jq-j .jq-fac .jq-t h3{color:var(--fl,#e0b0a0)}#side .jq-j .jq-fac .jq-t small,#side .jq-j .jq-fac .jq-meta{color:#e4dccd}
+#side .jq-j .jq-fh{color:var(--fc)!important;border-bottom-color:var(--fc)!important;filter:brightness(1.6)}
+#side .jq-j .jq-rank{margin:0 0 10px}
+/* light cards (parchment, notes): dark ink and solid buttons */
+#side .jq-j .jq-side .btn,#side .jq-jobs .btn{background:#3a2c1c;color:#f6edd8;border-color:#2a1e10;text-shadow:none}
+#side .jq-j .jq-side .btn.pri,#side .jq-jobs .btn.pri{background:#7a4f14;border-color:#4a2f08;color:#fff6e0}
+#side .jq-j .jq-side .btn.on,#side .jq-jobs .btn.on{box-shadow:inset 0 0 0 2px #e2bb64}
+#side .jq-j .jq-side .jq-more,#side .jq-jobs .jq-more{border-top-color:rgba(70,50,20,.35)}
+#side .jq-j .jq-side .tknewtag,#side .jq-jobs .tknewtag{color:#8a1a10}
+#side .jq-j .jq-side .qstar,#side .jq-jobs .qstar{color:#9a6a00}
+/* done: small and quiet */
+#side .jq-j .qcard.jq.jq-done{opacity:.85;margin-bottom:8px}#side .jq-j .jq-done .jq-body,#side .jq-j .jq-done .jq-head{padding:8px 10px}#side .jq-j .jq-done .jq-ban{font-size:13px;padding:4px 10px}
+#side .jq-j .jq-done .jq-t h3{font-size:17px}
+@media (max-width:380px){#side .jq-j .jq-tab{padding:0 8px;font-size:13.5px}#side .jq-j .jq-mini{width:72px;height:50px}#side .jq-j .jq-t h3{font-size:18.5px}}
+@media (pointer:fine){#side .jq-j .jq-more summary:hover{text-decoration:underline}}
+@media (min-width:760px){#side .jq-j .jq-btns .btn{flex:0 0 auto;min-width:180px}}
+#side .jq-j :focus-visible{outline:2px solid #8fd3ff;outline-offset:2px}
+#side .jq-j .jq-tab .jq-ti{display:inline-block;width:auto;font-size:17px}
+#side .jq-j .jq-t h3{background:none;border:0;text-transform:none;letter-spacing:.01em;font-family:"Cormorant Garamond",serif;font-size:20px;padding:0}
+#side .jq-j .jq-main .jq-next,#side .jq-j .jq-main .jq-sofar,#side .jq-j .jq-main .jq-steps,#side .jq-j .jq-main summary{color:#f1e6c8}
+#side .jq-j .jq-fac .jq-next,#side .jq-j .jq-fac .jq-sofar,#side .jq-j .jq-fac .jq-steps,#side .jq-j .jq-fac summary{color:#f0e8dc}
+#side .jq-j .jq-main .btn,#side .jq-j .jq-fac .btn{color:#f3ead6;background:rgba(0,0,0,.35);border-color:rgba(236,220,180,.45)}
+#side .jq-j .jq-main .btn.pri{background:linear-gradient(180deg,#8a6a22,#5a4212);border-color:#e2bb64;color:#fff6dc}
+#side .jq-j .jq-fac .btn.pri{background:var(--fc);border-color:var(--fl);color:#fff}
+#side .jq-j .jq-what p,#side .jq-j .jq-hint p,#side .jq-j .jq-empty p{color:#2e2213}
+.jr-ready{color:#6fcf6a;font-weight:700}
 /* [slidetabs] tab / filter / category rows are one slidable line, like SkyUI (slidetabs.js gives the classes).
    Swipe with momentum on phones (the page doesn't move), wheel / drag / arrows / keys on a PC. A soft fade and an arrow
    show at an edge that hides more tabs; tap it to slide. Labels are never squeezed. Short rows (≤ 3 tabs) may wrap. */
@@ -7016,6 +7112,7 @@ html.pcmap .pcsurv .wxcold{margin:0}
 <script src="sides.js"></script>
 <script src="sidequest.js"></script>
 <script src="npctasks.js"></script>
+<script src="journal2.js"></script>
 <script src="introquests.js"></script>
 <script src="cloaks.js"></script>
 <script src="dwemer.js"></script>
@@ -7291,6 +7388,7 @@ html.pcmap .pcsurv .wxcold{margin:0}
 <script src="i18n_netsync.js"></script>
 <script src="i18n_fightsync.js"></script>
 <script src="i18n_npctasks.js"></script>
+<script src="i18n_journal2.js"></script>
 <script src="i18n_survival.js"></script>
 <script src="i18n_perfload.js"></script>
 <script src="i18n_netfix.js"></script>

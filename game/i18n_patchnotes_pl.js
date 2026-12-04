@@ -7,6 +7,14 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b497-journal": ["Dziennik, w którym łatwo się połapać",
+      "Dziennik ma teraz zakładki: Główne, Poboczne, Zlecenia, Frakcje i Ukończone. Zadania towarzyszy są w Pobocznych.",
+      "Od razu widać, czym jest każde zadanie: główna historia ma złotą ramę, zadania poboczne są na pergaminie, zlecenia to przypięte kartki, a zadania frakcji noszą jej barwy. Każde ma na górze duży napis.",
+      "Każde zadanie pokazuje jeden jasny następny krok, nagrodę, jak daleko to jest i kawałek mapy. Pokaż drogę podświetla trasę na złoto i otwiera mapę. Dotknij Szczegóły, żeby zobaczyć kroki (zrobione są odhaczone) i to, co się dotąd wydarzyło.",
+      "Nowość: „Co mam teraz robić?” podpowiada najlepszy następny ruch: odpocznij albo zjedz, gdy padasz z nóg, oddaj zlecenie w pobliżu, ruszaj z główną historią, gdy pasuje do twojego poziomu, albo weź najbliższe zlecenie.",
+      "Zlecenia: koniec z limitem trzech. Bierz, ile chcesz, i nie przepadają z czasem (tablice dalej co dzień mają nowe oferty).",
+      "Za każde zlecenie płaci teraz ten, kto ci je dał: zrób robotę i wróć do niego. Dziennik pisze „Gotowe do oddania” i stawia takie zlecenia na górze. Zlecenia, które już masz, dalej działają, a nic, co ci zapłacono, nie przepada.",
+      "Atut Bywalec miasta: ludzie z dzielnic mają dla ciebie od razu następne zadanie (wcześniej pozwalał mieć więcej zadań naraz)."],
     "b496-esnames": ["Ostatnie stare nazwy znikają",
       "Z nową historią włączoną ostatnie słowa pożyczone ze starej gry też mają nasze własne nazwy. Każdą twierdzą rządzi namiestnik, a jego zaufany przyjaciel to powiernik, u którego boku stoi przyboczny.",
       "Nowe tytuły i słowa: nadworni mędrcy, wielki magister magów, klejnoty ducha do zaklinania i korony w sakiewce.",

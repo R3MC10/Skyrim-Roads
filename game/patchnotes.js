@@ -10,6 +10,15 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
+    { id: "b497-journal", build: 497, date: "4 Dec 2026", title: "A Journal that's easy to follow", items: [
+      "The Journal has tabs now: Main, Side, Jobs, Factions and Done. Companion quests are under Side.",
+      "You can tell at a glance what each quest is: the main story sits in a gold frame, side quests on parchment, jobs are pinned notes, and faction quests wear their faction's colours. Each has a big label on top.",
+      "Every quest shows one clear next step, the reward, how far it is and a little piece of the map. Show the way lights the road in gold and opens the map. Tap Details for the steps (done ones ticked) and the story so far.",
+      "New: \"What should I do now?\" suggests the best next thing: rest or eat if you're worn out, a job to hand in nearby, the main story when it fits your level, or the closest job.",
+      "Jobs: no more limit of three. Take as many as you like, and they never run out of time (boards still get new offers every day).",
+      "Every job is now paid by whoever gave it to you: finish the work, then go back to them. The Journal says \"Ready to hand in\" and puts those jobs on top. Jobs you already had keep going, and nothing you were paid is taken back.",
+      "Town Regular perk: district folk now have their next task ready for you right away (it used to let you hold more tasks).",
+    ] },
     { id: "b496-esnames", build: 496, date: "4 Dec 2026", title: "The last old names are gone", items: [
       "With the new story on, the last words borrowed from the old game have names of our own too. The blue bar is Mana now, each hold is ruled by an Earl, and the Earl's honoured friend is an Oathfriend with a Hearthguard at their side.",
       "New titles and words: Court Sages, the High Magister of the mages, Spirit Gems for enchanting, and crowns in your purse.",

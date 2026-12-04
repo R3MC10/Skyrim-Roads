@@ -375,7 +375,7 @@ const SEARCH = (() => {
   function toQuest(id) {
     const u = ui(); u.go?.("log");
     let card = document.getElementById("q-" + id);
-    for (const t of qState(save(), id) === "done" ? ["done"] : ["active", "misc"]) { if (card) break; fire("jtab", { id: t }); card = document.getElementById("q-" + id); }
+    for (const t of qState(save(), id) === "done" ? ["done"] : ["main", "side", "fac", "jobs"]) { if (card) break; fire("jtab", { id: t }); card = document.getElementById("q-" + id); }
     later(() => flash(document.getElementById("q-" + id)));
   }
   function toPlace(n) { fire("qmap", { place: n }); later(() => { document.getElementById("mapwrap")?.scrollIntoView({ block: "start" }); flash(document.getElementById("picked")); }); }
