@@ -291,13 +291,15 @@ const MGFIGHT = (() => {
     tipPC: "Aim with the mouse, hold to draw, let go to loose. Shift holds your breath",
     setup(ctx) {
       const { g, w, rnd } = ctx, kind = g.toss ? "toss" : g.id === "crossbow" ? "crossbow" : "bow", hard = pow(g);
-      const d = 0.35 + rnd() * 0.55 + (hard ? 0.1 : 0);
-      const wind = kind === "toss" ? 0 : Math.round((rnd() * 2 - 1) * (ctx.quick ? 1 : hard ? 3 : 2));   // ticks: -3..3 (quick: -1..1)
+      // [mgacts] a caller may set the range (g.d 0.2..1) and the wind (g.wind ticks), e.g. the hunt after a stalk; the rolls still happen
+      const d0 = 0.35 + rnd() * 0.55 + (hard ? 0.1 : 0), d = g.d != null ? clamp(+g.d, 0.2, 1.05) : d0;
+      const w0 = kind === "toss" ? 0 : Math.round((rnd() * 2 - 1) * (ctx.quick ? 1 : hard ? 3 : 2));   // ticks: -3..3 (quick: -1..1)
+      const wind = g.wind != null && kind !== "toss" ? Math.max(-3, Math.min(3, Math.round(g.wind))) : w0;
       const dropK = kind === "toss" ? 30 : kind === "crossbow" ? 24 : 18;
       const tgt = [50 + (rnd() - 0.5) * 24, 44 + (rnd() - 0.5) * 10];
       const sp = clamp(g.spFrac ?? 1);
       const floor = (kind === "toss" ? 0 : kind === "crossbow" ? 0.06 : (0.14 + 0.42 * (1 - sp)) * (g.steady ? 0.5 : 1)) * (ctx.quick ? 0.5 : 1);
-      return { kind, d, wind, dropK, windK: kind === "crossbow" ? 2.6 : 4, tgt, floor, w, hard, sway: kind === "toss" ? 0 : 6.5 };
+      return { kind, d, wind, dropK, windK: kind === "crossbow" ? 2.6 : 4, tgt, floor, w, hard, sway: kind === "toss" ? 0 : 6.5, sil: g.sil || null };   // sil: [mgacts] another target: { d, tf, cls } an ink path, or { img, x, y, w, h, flip, filter } a painting (+ bg: a backdrop painting)
     },
     drop: (pz) => pz.dropK * pz.d * pz.d,
     drift: (pz) => pz.wind * pz.windK * pz.d,
@@ -329,8 +331,8 @@ const MGFIGHT = (() => {
     const paces = Math.round(10 + pz.d * 40);
     const dots = [0.4, 0.6, 0.8, 1.0].map((d, i) => `<circle class="mgb-hold${Math.abs(d - pz.d) < 0.1 ? " near" : ""}" cx="0" cy="${R1(pz.dropK * d * d)}" r="${i === 3 ? 0.9 : 0.75}"/>`).join("");
     const ticks = [-3, -2, -1, 1, 2, 3].map((t) => `<path class="mgb-wtick" d="M${R1(t * pz.windK * pz.d)} -1.2v2.4"/>`).join("");
-    api.draw(`${DEFS_SVG}<rect x="0" y="0" width="100" height="100" class="mgb-sky"/><path class="mgb-hill" d="M0 58C20 52 40 56 60 53S90 55 100 52V100H0Z"/><path class="mgb-field" d="M0 66C30 62 70 64 100 61V100H0Z"/>`
-      + `<g class="mgb-tgt" transform="translate(${R1(pz.tgt[0])} ${R1(pz.tgt[1])}) scale(${R1(sc)})"><ellipse class="mgf-shadow" cx="0" cy="13" rx="8" ry="1.4"/><path class="mgf-sil" d="${SIL.humanoid}" transform="translate(-13 -11) scale(.26)"/><circle class="mgb-bull o" r="${R1(BULL * 2.2 / sc)}"/><circle class="mgb-bull" r="${R1(BULL / sc)}"/><circle class="mgb-bull c" r=".7"/></g>`
+    api.draw(`${DEFS_SVG}<rect x="0" y="0" width="100" height="100" class="mgb-sky"/>${pz.sil && pz.sil.bg ? `<image class="mgb-bgpic" href="${pz.sil.bg}" x="-40" y="0" width="180" height="101" preserveAspectRatio="xMidYMid slice"/>` : `<path class="mgb-hill" d="M0 58C20 52 40 56 60 53S90 55 100 52V100H0Z"/><path class="mgb-field" d="M0 66C30 62 70 64 100 61V100H0Z"/>`}`
+      + `<g class="mgb-tgt" transform="translate(${R1(pz.tgt[0])} ${R1(pz.tgt[1])}) scale(${R1(sc)})"><ellipse class="mgf-shadow" cx="0" cy="13" rx="8" ry="1.4"/>${pz.sil && pz.sil.img ? `<image class="mgb-pic" href="${pz.sil.img}" x="${pz.sil.x}" y="${pz.sil.y}" width="${pz.sil.w}" height="${pz.sil.h}"${pz.sil.flip ? ' transform="scale(-1 1)"' : ""}${pz.sil.filter ? ` style="filter:${pz.sil.filter}"` : ""}/>` : pz.sil ? `<path class="mgf-sil ${pz.sil.cls || ""}" d="${pz.sil.d}" transform="${pz.sil.tf}"/>` : `<path class="mgf-sil" d="${SIL.humanoid}" transform="translate(-13 -11) scale(.26)"/>`}<circle class="mgb-bull o" r="${R1(BULL * 2.2 / sc)}"/><circle class="mgb-bull" r="${R1(BULL / sc)}"/><circle class="mgb-bull c" r=".7"/></g>`
       + `<text class="mgb-range" x="${R1(pz.tgt[0])}" y="${R1(pz.tgt[1] - 16 * sc)}">${paces} ${esc(tr("paces"))}</text>` + flag
       + `<g class="mgb-arc"><path class="mgb-arcp" d=""/></g>`
       + `<g class="mgb-sight" transform="translate(50 50)"><circle class="mgb-ring" r="7"/><path class="mgb-x" d="M-10 0h7M3 0h7M0 -10v7"/>${ticks}${dots}</g>`
@@ -864,6 +866,6 @@ const MGFIGHT = (() => {
     I18N_EXTRA.pat.push([/^Word (\d)\/(\d)$/, (m) => `Słowo ${m[1]}/${m[2]}`], [/^(\d+) paces$/, (m) => `${m[1]} kroków`]);
   }
 
-  return { TOL, RUNE_REF, runeTol, SPOTS, SIDES, RUNES, SIGILS, WORDS, plan, armoured, clever, runeFor, describe, comboReady, strike, bow, rune, parry, dodge, PERK_FX, foePic };
+  return { TOL, RUNE_REF, runeTol, SPOTS, SIDES, SIL, RUNES, SIGILS, WORDS, plan, armoured, clever, runeFor, describe, comboReady, strike, bow, rune, parry, dodge, PERK_FX, foePic };
 })();
 if (typeof module !== "undefined") module.exports = MGFIGHT;
