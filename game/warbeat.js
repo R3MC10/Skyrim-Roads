@@ -28,6 +28,7 @@ const WARBEAT = (() => {
     startMin: 0.05, startMax: 0.7,
     stunDrain: 0.5,      // a stun or freeze takes this share of what the bar had
     stagger: 0.4,        // a staggered foe loses this much of a move's bar
+    answer: 6000,        // a foe winding up a big blow waits (at most this long) until your side has had a turn to answer it
     maxTicks: 40 * 6000 / 50 + 400,
   };
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -84,6 +85,10 @@ const WARBEAT = (() => {
       // the old turn loop must never run under the bar: anything that asks the Session to go on asks us
       sess.advance = () => this.state();
       sess.tidy = () => {};    // the old roster's stun / stagger bookkeeping: the bar does it (holds, knock-backs)
+      // a big blow you see coming (a wind-up, a channelled spell, a boss's big attack) waits for your side's answer:
+      // in the turn order you always got a turn between the warning and the blow; on the bar it keeps that promise
+      // (its bar keeps filling meanwhile, up to a second move's worth, so it loses no time: it only waits its turn)
+      this.waits = [(x) => x.side === "foe" && x.teleAt != null && this.heroActs() <= x.teleAt && this.t - x.teleT < CFG.answer && !(this.me && this.me.hold > 0)];
       if (!o.bare) for (const fn of plugins) { try { fn(this); } catch (e) { if (typeof console !== "undefined") console.warn("warbeat plugin", e); } }   // roles, strain...
     }
     state() { const s = this.sess; return s.done ? { turn: "done", won: s.f.won } : { turn: "me", wb: true }; }
@@ -220,7 +225,8 @@ const WARBEAT = (() => {
       const s = this.sess, me = this.me, f = s.f;
       const fresh = this.cycle <= 0 || this.cycle >= CFG.beats;
       if (fresh) { this.cycle = 0; this.carry = null; }
-      s.cur = this.claim((o) => o.id === "me") || this.meCur;
+      const slot = this.claim((o) => o.id === "me");
+      s.cur = slot || this.meCur;
       const acts0 = s.st.acts; s.st.acts = ap;
       const n0 = s.ev.length;
       try {
@@ -238,7 +244,7 @@ const WARBEAT = (() => {
           }
           if (s.apSet && !s.over) s.endTurn(true);
         }
-      } finally { s.st.acts = acts0; }
+      } finally { s.st.acts = acts0; this.played(slot); }
       this.cycle += ap; this.carry = { used: { ...s.used }, pots: s.pots };
       me.g = Math.max(0, me.g - ap); me.acts++;
       if (typeof STUN !== "undefined" && STUN.acted) STUN.acted(f, { me: true, f });   // a real turn: the brace after a stun wears off
@@ -250,36 +256,48 @@ const WARBEAT = (() => {
     /* the round's turn-order slot this fighter uses (the roster, the foe's intents and the log keep their bookkeeping) */
     claim(pred) {
       const s = this.sess, ord = s.order || [];
-      let got = null;
-      for (let i = 0; i < ord.length; i++) { const o = ord[i]; if (!o.done && !o.out && pred(o)) { got = o; break; } }
-      let i = 0; while (i < ord.length && (ord[i].done || ord[i].out)) i++;
-      if (got) { got.done = true; while (i < ord.length && (ord[i].done || ord[i].out)) i++; }
-      s.idx = i;
-      return got;
+      for (let i = 0; i < ord.length; i++) { const o = ord[i]; if (!o.done && !o.out && pred(o)) { s.idx = i; return o; } }   // while it plays, the order points at its slot (as the old turns did: intents, plans and boss telegraphs read it)
+      this.reidx(); return null;
     }
+    /* its slot is played: mark it and point the order at the next one still open */
+    played(o) { if (o) o.done = true; this.reidx(); }
+    reidx() { const s = this.sess, ord = s.order || []; let i = 0; while (i < ord.length && (ord[i].done || ord[i].out)) i++; s.idx = i; }
     act(x) {
       const s = this.sess;
       for (const fn of this.actors) if (fn(x)) { x.acts++; this.log.push({ t: this.t, id: x.id }); this.after(x.id); return; }
       if (x.kind === "foe") {
-        const o = this.claim((o) => (o.side === "foe" || String(o.id).startsWith("foe")) && (x.fi == null || o.fi === x.fi)) || { id: "foe", side: "foe", fi: x.fi, name: x.name, moves: 1, mv: 1 };
-        s.cur = o; s.autoActor(o);
+        const slot = this.claim((o) => (o.side === "foe" || String(o.id).startsWith("foe")) && (x.fi == null || o.fi === x.fi)), o = slot || { id: "foe", side: "foe", fi: x.fi, name: x.name, moves: 1, mv: 1 };
+        s.cur = o; try { s.autoActor(o); } finally { this.played(slot); }
         if (typeof STUN !== "undefined" && STUN.acted) STUN.acted(this.foeState(x));   // a real turn: its brace wears off
       } else if (x.kind === "sum") {
-        const o = this.claim((o) => o.id === "sum") || { id: "sum", side: "hero", name: x.name };
-        s.cur = o; s.autoActor(o);
+        const slot = this.claim((o) => o.id === "sum"), o = slot || { id: "sum", side: "hero", name: x.name };
+        s.cur = o; try { s.autoActor(o); } finally { this.played(slot); }
       } else {
-        const o = this.claim((o) => o.al === x.al) || { id: "al", al: x.al, side: "hero", name: x.name };
-        s.cur = o; s.autoActor(o);
+        const slot = this.claim((o) => o.al === x.al), o = slot || { id: "al", al: x.al, side: "hero", name: x.name };
+        s.cur = o; try { s.autoActor(o); } finally { this.played(slot); }
         if (typeof STUN !== "undefined" && STUN.acted && x.al) STUN.acted(x.al, { hero: true, f: s.f });
       }
       x.g = Math.max(0, x.g - x.cap); x.acts++;
       this.log.push({ t: this.t, id: x.id });
       this.after(x.id);
     }
+    /* turns your side has played (you and the party's players): a foe's big blow waits for one of them */
+    heroActs() { let n = 0; for (const x of this.F.values()) if (x.kind === "me" || x.kind === "pl") n += x.acts || 0; return n; }
+    /* a foe showed a big blow coming: it lands after your side's next turn (see the gate in the constructor) */
+    teles() {
+      const f = this.sess.f, fd = this.sess.field;
+      for (const x of this.F.values()) {
+        if (x.side !== "foe") continue;
+        const s0 = this.foeState(x), loaded = x.fi == null || !fd || fd.view || fd.cur === x.fi;
+        const on = !!((s0 && s0.kit && s0.kit.windup) || (loaded && f.bf && f.bf.tele));
+        if (on && x.teleAt == null) { x.teleAt = this.heroActs(); x.teleT = this.t; }
+        else if (!on) x.teleAt = null;
+      }
+    }
     /* after anything: new holds (stun, freeze), staggers, who's still standing, the end */
     after(id) {
       const s = this.sess;
-      if (!this.checkOver()) { this.sync(); this.holds(); this.plan(); }
+      if (!this.checkOver()) { this.sync(); this.holds(); this.plan(); this.teles(); }
       this.fire("act", { id });
     }
     checkOver() {
@@ -364,12 +382,12 @@ const WARBEAT = (() => {
           if (x.hold <= 0 && x.holdN > 0) { while (x.holdN > 0) this.thaw(x); }
           continue;
         }
-        x.g = Math.min(x.cap, x.g + dt / x.ms);
+        x.g = Math.min(this.waiting2(x) ? x.cap * 2 : x.cap, x.g + dt / x.ms);
       }
       // whoever is ready acts, the one that's been full longest first (a tie: heroes, then by id: the same on every phone)
       const ready = [];
       for (const x of this.F.values()) {
-        if (x.hold > 0 || this.gated(x)) continue;
+        if (x.hold > 0 || this.gated(x) || this.waiting2(x)) continue;
         if (x.kind === "me") {
           if (x.g >= x.cap - 1e-9 && (x.q.length || x.autoQ || this.auto)) ready.push(x);
         } else if (x.g >= x.cap - 1e-9) ready.push(x);
@@ -388,6 +406,8 @@ const WARBEAT = (() => {
       if (!this.done && this.t >= this.next) this.pulse();
     }
     gated(x) { for (const fn of this.gates) if (fn(x)) return true; return false; }
+    /* it may fill but not act yet (a big blow waiting for your answer) */
+    waiting2(x) { for (const fn of this.waits) if (fn(x)) return true; return false; }
     /* a round's worth of fight time went by: the old end of round (regen, bleeding, statuses) and a new one */
     pulse() {
       const s = this.sess;
@@ -395,7 +415,7 @@ const WARBEAT = (() => {
       s.endRound();
       if (this.checkOver()) return;
       s.startRound();
-      this.sync(); this.holds(); this.plan();
+      this.sync(); this.holds(); this.plan(); this.teles();
       this.checkOver();
       this.fire("round", { round: s.round });
     }

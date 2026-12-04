@@ -80,6 +80,7 @@ const WBUI = (() => {
     // several things at once (a big party, a foe's burst): one redraw for all of them, a few times a second at most;
     // the end and your full bar waiting for you are drawn at once
     if (st.dirty && (now - (st.redrawAt || 0) >= REDRAW_MS || d.done || d.waiting)) { st.dirty = false; st.redrawAt = now; redraw(); }
+    if (now - (st.obAt || 0) > 500) { st.obAt = now; const ob = document.getElementById("obtip"); if (ob) ob.remove(); }   // (the old hints come back on their own timer)
     bars();
   }
   function mine() {
@@ -202,7 +203,7 @@ const WBUI = (() => {
     if (sess.done && typeof WBFX !== "undefined") { try { WBFX.onCard(el, d); } catch (e) { console.warn("warbeat tally", e); } }   // the tally on the result card
     if (st.sheet && !el.querySelector(".wbsheet")) sheet();
     if (typeof WBPACE !== "undefined" && WBPACE.active) { try { WBPACE.show(); } catch (e) { /* tips */ } }
-    if (typeof WBPACE !== "undefined" && WBPACE.active) document.getElementById("obtip")?.remove();   // the old first-fight hints talk about AP: our tips teach the bar
+    document.getElementById("obtip")?.remove();   // the old first-fight hints talk about AP and turns: on the bar our own tips teach it (warbeat_pace.js)
     if (st.cut && st.cutHTML && !el.querySelector(".wbcut")) el.insertAdjacentHTML("beforeend", st.cutHTML.replace('class="wbcut', 'class="wbcut keep'));   // a redraw mid cut-in: put it back, without starting over
     bars();
   }

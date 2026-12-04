@@ -56,7 +56,8 @@ const WBPARTY = (() => {
       if (x.kind !== "pl") return false;
       const al = x.al;
       if (!live(sess, al)) return false;   // a sim plays them as an ally; no network: they guard (tbfight.js autoActor)
-      const o = d.claim((o) => o.al === al) || { id: "al", al, side: "hero", name: al.name };
+      const slot = d.claim((o) => o.al === al), o = slot || { id: "al", al, side: "hero", name: al.name };
+      d.played(slot);   // their slot of the order is played (its moves are on their way)
       const old = x.wait && !x.wait.fin ? x.wait : null;
       if (old) settle(d, x, old, "lost");   // a soft hold: the last one never came
       const t0 = now();

@@ -27,8 +27,9 @@ const WBSTRAIN = (() => {
     crack: { "": 5000, elite: 4000, boss: 3000 },   // how long a crack lasts
     gain: { "": 1, elite: 0.9, boss: 0.8 },           // how fast it fills
     bonus0: 0.5, bonusStep: 0.1, bonusMax: 1.5,       // more damage taken while cracked
+    party: 0.35,           // a party's many blows: each fills it 1 / (1 + this × the other players) as much (4 heroes ≈ twice solo's pace, not four times)
     phase: 0.5,            // a boss changing phase shakes off this share of its strain (a crack ends)
-    foeHp: 1.08,           // foes in a fight with strain are this much tougher (sims: tests/test_bal_sim_warbeat.js)
+    foeHp: 1.12,           // foes in a fight with strain are this much tougher (sims: tests/test_bal_sim_warbeat.js)
     perk: { keep: 2000, ember: 0.25, bashDown: 2, hexLonger: 1000, skaldPush: 0.1 },
   };
   const R = () => ((typeof WBROLES !== "undefined") ? WBROLES : null);
@@ -63,7 +64,7 @@ const WBSTRAIN = (() => {
       if (o.me) g *= 1 + CFG.perk.ember * perk(d, "emberhand");
     }
     if (el) x.lastEl = el;
-    g = Math.min(CFG.maxHit, g) * (CFG.gain[t] != null ? CFG.gain[t] : 1);
+    g = Math.min(CFG.maxHit, g) * (CFG.gain[t] != null ? CFG.gain[t] : 1) / (1 + CFG.party * Math.max(0, d.sess.players || 0));
     if (a === "bash") g += CFG.bash * (CFG.gain[t] || 1);
     x.str = clamp((x.str || 0) + g, 0, 1);
     x.last = d.t;
@@ -150,7 +151,7 @@ const WBSTRAIN = (() => {
     if (!f || !f.s) return;
     if (!on(f.s)) return;
     d.strain = true;
-    if (!f.e.player && !f.e.pool && R()) R().toughen(sess, CFG.foeHp);
+    if (!f.e.player && !f.e.pool && R() && tierOf(sess) !== "boss") R().toughen(sess, CFG.foeHp);   // bosses crack rarely: their health stays (sims)
     d.gates.push((x) => x.side === "foe" && x.crack > 0);   // a cracked foe's bar stops
     d.ticks.push((dt) => tick(d, dt));
     const same = (w0, c0) => sess.wave === w0 && (!sess.field || sess.field.cur === c0);

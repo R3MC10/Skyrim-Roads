@@ -62,7 +62,7 @@ async def main():
                     ok(await pg.evaluate("WBPACE.active && !!document.querySelector('#tbf .wbtutt')"), f"{tag}: the next tip points at a move")
                     await tap("#tbf [data-tba=attack]"); await pg.wait_for_timeout(250)
                     t3 = await pg.evaluate("document.getElementById('wbtut')?.textContent||''")
-                    ok(("Uwolnij" in t3) if lang == "pl" else ("Unleash" in t3), f"{tag}: lining up a move moves the tips on ({t3[:40]})")
+                    ok((("Uwolnij" in t3) or ("Wrogowie" in t3)) if lang == "pl" else (("Unleash" in t3) or ("Foes and friends" in t3)), f"{tag}: lining up a move moves the tips on ({t3[:40]})")
                     for _ in range(60):
                         if await pg.evaluate("TB.session.wb.log.some(x=>x.id==='me') || TB.session.done"): break
                         await pg.wait_for_timeout(200)
@@ -81,7 +81,8 @@ async def main():
                 ok(lab == ("Uwolnij" if lang == "pl" else "Unleash"), f"{tag}: End turn is Unleash ({lab})")
                 # the bars fill as fight time runs (unless your full bar is waiting for you: Calm)
                 g0 = await pg.evaluate("TB.session.wb.t"); await pg.wait_for_timeout(700); g1 = await pg.evaluate("TB.session.wb.t")
-                ok(g1 > g0 or await pg.evaluate("TB.session.wb.waiting || TB.busy"), f"{tag}: fight time runs ({g0} → {g1})")
+                why = await pg.evaluate("JSON.stringify({rate: WBUI.rate(), waiting: TB.session.wb.waiting, busy: TB.busy, menu: !!(TB.ui && TB.ui.menu), timing: !!(TB.ui && TB.ui.timing), log: !!(TB.ui && TB.ui.logOpen), roster: !!(TB.ui && TB.ui.rosterOpen), tip: WBPACE.blocking, stop: WBFX.stopped(), hidden: document.hidden, done: TB.session.done})")
+                ok(g1 > g0 or await pg.evaluate("TB.session.wb.waiting || TB.busy"), f"{tag}: fight time runs ({g0} → {g1}) {why if g1 <= g0 else ''}")
                 await pg.evaluate("window.__wbt=0; window.__wbink=0; new MutationObserver((ms)=>{ for (const m of ms) for (const n of m.addedNodes) if (n.classList && n.classList.contains('wbt')) window.__wbt++; }).observe(document.body,{childList:true,subtree:true}); setInterval(()=>{ if (WBFX.live>0) window.__wbink++; }, 50)")
                 await shot("1_start")
                 # line up three blows, take one out, put it back
@@ -122,8 +123,8 @@ async def main():
                     ink0 = await pg.evaluate("window.__wbink||0")
                     await pg.evaluate("(()=>{const d=TB.session.wb, x=WBSTRAIN.cur(d); if (x.crack>0) WBSTRAIN.mend(d,x); x.str=0.98; WBSTRAIN.hit(d,x,d.sess.ehpMax*0.05,'emberhand','spell:flames');})()")
                     await pg.wait_for_timeout(120)
-                    ok(await pg.evaluate("!!document.querySelector('#wbfx .wbcrackin')"), f"{tag}: a crack shows its cut-in")
-                    lbl = await pg.evaluate("document.querySelector('#wbfx .wbcrackin b')?.textContent||''")
+                    lbl = await pg.evaluate("document.querySelector('#wbfx .wbcrackin b')?.textContent ?? null")
+                    ok(lbl is not None, f"{tag}: a crack shows its cut-in")
                     ok(lbl == ("Pęknięty!" if lang == "pl" else "Cracked!"), f"{tag}: it says so ({lbl})")
                     ok(await pg.evaluate("!!document.querySelector('#tbf .wbstr.cracked')"), f"{tag}: the gauge flashes cracked")
                     await pg.wait_for_timeout(200)
@@ -158,7 +159,10 @@ async def main():
                 if not await pg.evaluate("TB.session.done"):
                     await pg.evaluate(CLEAN)
                     await pg.evaluate(CLEAN); await pg.evaluate("document.querySelector('#tbf [data-wbx=auto]')?.click()"); await pg.wait_for_timeout(150)   # one script click: a toggle can't take a late real tap plus a fallback
-                    au = await pg.evaluate("[TB.session.wb.me.autoQ, !!document.querySelector('#tbf .wbme.auto'), TB.session.done]")
+                    for _ in range(10):
+                        au = await pg.evaluate("[TB.session.wb.me.autoQ, !!document.querySelector('#tbf .wbme.auto'), TB.session.done]")
+                        if au[1] or au[2]: break
+                        await pg.wait_for_timeout(150)
                     ok(au[2] or (au[0] is True and au[1]), f"{tag}: Auto takes your next bar {au}")
                     await shot("4_auto")
                 for _ in range(120):

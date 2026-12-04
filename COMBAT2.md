@@ -83,9 +83,11 @@ heal, potion, guard or answer to a big attack (survival first).
 - When it's full the foe **cracks**: its bar stops, its wind-up / channelled spell / a boss's big attack coming is
   broken, it takes +50% damage climbing +10% a hit up to +150%, and a power attack or a shield bash **knocks it down**
   (once a crack: 1 turn of stun through stun.js, so bosses can shake it off). Then the gauge empties.
+- In a party each blow fills it 1 / (1 + 0.35 × the other players) as much: 4 heroes crack a foe about twice as
+  often as one, not four times (sims).
 - Regular foes crack for 5 s; elites fill at 0.9× and crack 4 s; bosses fill at 0.8× and crack 3 s, and a boss
   changing phase shakes off half its strain (a crack ends). The 40% hit cap stays: no one-shots, even cracked.
-- Foes in fights with strain have +8% health on top of the roles' +10% (sims, stage 6).
+- Foes in fights with strain have +12% health on top of the roles' +10% (bosses, which crack rarely, don't; sims, stage 6).
 - Role perks got strain effects: Hewer's Edge / Weight / Draw (a foe you hit keeps its strain 2 s longer),
   Emberhand's Spark (spells build strain 25% faster), Shieldwall Stance (a bash knocks a cracked foe down 2 turns),
   Hexweaver's Knot (a cracked foe you hit stays cracked 1 s longer, once a crack), Skald's Verse (every crack pushes
