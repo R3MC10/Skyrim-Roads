@@ -344,12 +344,12 @@ const MGTHIEF = (() => {
   const HEAD = [50, 14];
   /* the mark from behind (100×100 picture): the coat's outline (cloth: dragging over it rustles) */
   const BODY = [[36, 22], [64, 22], [73, 32], [71, 58], [74, 100], [26, 100], [29, 58], [27, 32]];
-  /* the pockets: interior box, mouth (the slot on its top edge: centre x, y), the purse inside, and which side your
-     sleeve comes from */
+  /* the pockets: interior box, mouth (the slot on its top edge: centre x, y), the purse inside, which side your sleeve
+     comes from, and a way round the leather (via: the model player's and the lesson's route) */
   const POCKETS = {
-    pouch: { box: [16, 60, 31, 78], mouth: [23.5, 60], purse: [23.5, 73], side: "L", cloth: false, word: "belt pouch" },
-    pocket: { box: [57, 64, 70, 81], mouth: [63.5, 64], purse: [63.5, 76], side: "R", cloth: true, word: "coat pocket" },
-    satchel: { box: [35, 36, 51, 50], mouth: [43, 36], purse: [43, 45], side: "L", cloth: true, word: "shoulder satchel" },
+    pouch: { box: [16, 60, 31, 78], mouth: [23.5, 60], purse: [23.5, 73], side: "L", via: [11, 55], cloth: false, word: "belt pouch" },
+    pocket: { box: [57, 64, 70, 81], mouth: [63.5, 64], purse: [63.5, 76], side: "R", via: [77, 58], cloth: true, word: "coat pocket" },
+    satchel: { box: [35, 36, 51, 50], mouth: [43, 36], purse: [43, 45], side: "L", via: [29, 31], cloth: true, word: "shoulder satchel" },
   };
   const SLEEVE = { L: [9, 92], R: [91, 92] }, SLEEVE_R = 8;
   function inPoly(p, poly) { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const a = poly[i], b = poly[j]; if ((a[1] > p[1]) !== (b[1] > p[1]) && p[0] < ((b[0] - a[0]) * (p[1] - a[1])) / (b[1] - a[1]) + a[0]) c = !c; } return c; }
@@ -424,7 +424,8 @@ const MGTHIEF = (() => {
   function simPocket(st, skill = 0.5, rnd = Math.random) {
     const pk = st.pk, sigM = 1.9 * (1.45 - skill);
     const approach = [pk.mouth[0] + gauss(rnd) * 1.2, pk.mouth[1] - 7];
-    const legs = [approach, [pk.mouth[0] + gauss(rnd) * sigM, pk.mouth[1] - 0.6], [pk.mouth[0], pk.mouth[1] + 1.5], pk.purse.slice(), [pk.mouth[0], pk.mouth[1] + 1.5], [pk.mouth[0] + gauss(rnd) * sigM, pk.mouth[1] - 0.6], approach, st.sleeve.slice()];
+    const via = [pk.via[0] + gauss(rnd) * 2 * (1.45 - skill), pk.via[1] + gauss(rnd) * 2 * (1.45 - skill)];
+    const legs = [via, approach, [pk.mouth[0] + gauss(rnd) * sigM, pk.mouth[1] - 0.6], [pk.mouth[0], pk.mouth[1] + 1.5], pk.purse.slice(), [pk.mouth[0], pk.mouth[1] + 1.5], [pk.mouth[0] + gauss(rnd) * sigM, pk.mouth[1] - 0.6], approach, via, st.sleeve.slice()];
     const pace = () => V_SAFE * Math.exp(gauss(rnd) * 0.35 * (1.45 - skill)) * (0.82 + 0.3 * (1 - skill));
     let guard = 0;
     for (const to of legs) {
@@ -791,8 +792,9 @@ const MGTHIEF = (() => {
       move(p, id) {
         if (id !== held || st.over) return;
         if (Math.hypot(p[0] - RC[0], p[1] - RC[1]) < 3) return;
-        const a = angAt(p), d = ((a - lastA + 540) % 360) - 180; lastA = a; travel += Math.abs(d) + Math.hypot(p[0] - downP[0], p[1] - downP[1]) * 0;
-        if (Math.hypot(p[0] - downP[0], p[1] - downP[1]) > 1.6) turn(d);
+        if (Math.hypot(p[0] - downP[0], p[1] - downP[1]) <= 1.6 && !travel) return;   // a tap on the stone or the pin, not a turn
+        const a = angAt(p), d = ((a - lastA + 540) % 360) - 180; lastA = a; travel += Math.abs(d) + 1e-6;
+        turn(d);
       },
       up(s, id) {
         if (id !== held) return; held = null;
@@ -830,12 +832,14 @@ const MGTHIEF = (() => {
     },
     sim(pz, skill, rnd) { const st = simPocket(pz.st, skill, rnd); return { hit: st.hit, caught: st.caught, peak: st.peak }; },
     demo(pz, pc) {
-      const st = pz.st, pk = st.pk, path = [st.sleeve, [pk.mouth[0], pk.mouth[1] - 7], [pk.mouth[0], pk.mouth[1] + 1], pk.purse, [pk.mouth[0], pk.mouth[1] - 7], st.sleeve];
+      const st = pz.st, pk = st.pk, path = [st.sleeve, pk.via, [pk.mouth[0], pk.mouth[1] - 7], [pk.mouth[0], pk.mouth[1] + 1], pk.purse, [pk.mouth[0], pk.mouth[1] - 7], pk.via, st.sleeve];
       return pc ? { keys: ["LMB", "Shift"], strokes: [path], line: "Hold and move slowly: through the mouth, take the purse, back to your sleeve" } : { strokes: [path], line: "Drag slowly: through the mouth, take the purse, back to your sleeve" };
     },
     view: (api, pz) => pocketView(api, pz, false),
     viewPC: (api, pz) => pocketView(api, pz, true),
   });
+  /* the mark is drawn in ink for now (a figure from behind); the market behind is the real shop-market painting */
+  if (typeof ARTTODO !== "undefined") ARTTODO.add("mg-pickpocket-mark", { size: "1024×1024, transparent", file: "mg-pickpocket-mark.webp", what: "A townsperson seen from behind, three-quarter view, standing: hooded wool coat, a belt with a leather pouch on the left hip, a side coat pocket on the right, a satchel on the back; hand-drawn, warm muted colours (to replace)", where: "The pickpocket mini-game (mg_thief.js pocketView): drawn in ink as a stand-in" });
   const polyD = (pts) => "M" + pts.map((p) => R1(p[0]) + " " + R1(p[1])).join("L") + "Z";
   function pocketView(api, pz, pc) {
     const st = pz.st, pk = st.pk, g = pz.g || {};
@@ -859,7 +863,7 @@ const MGTHIEF = (() => {
       + `<g class="mgq-hand"><path class="mgq-glove" d="M-3 3.6Q-4.4 -1 -2.4 -3.4L-2 -6.2Q-1.4 -7 -0.8 -6.2L-0.5 -3.6L0 -7.2Q0.6 -8 1.2 -7.2L1.3 -3.4L2.2 -6Q2.9 -6.6 3.3 -5.8L3 -2Q4.6 -1.2 3.6 1.4Q2.6 4.2 -3 3.6Z"/><g class="mgq-held"><ellipse cx="0" cy="-1" rx="2.6" ry="2"/></g></g>`
       + (g.face ? "" : ""));
     const sv = api.svg, hand = sv.querySelector(".mgq-hand"), cone = sv.querySelector(".mgq-cone"), coneE = sv.querySelector(".mgq-cone-e"), lid = sv.querySelector(".mgq-lid"), iris = sv.querySelector(".mgq-iris"), sus = sv.querySelector(".mgq-sus"), word = sv.querySelector(".mgq-word"), ear = sv.querySelector(".mgq-ear");
-    let pend = null, held = null, lastP = null, finished = false, seen = false, shownA = 0;
+    let pend = null, held = null, lastP = null, finished = false, seen = false, shownA = 0, lastMoveT = 0;
     const finish = () => {
       if (finished) return; finished = true;
       const ans = { hit: st.hit, caught: st.caught, peak: st.peak };
@@ -918,8 +922,10 @@ const MGTHIEF = (() => {
       if (dir) { ppMove(st, from[0] + dir[0] * f, from[1] + dir[1] * f, 160); pend = null; }
     }, (k) => ["W", "A", "S", "D", "Up", "Down", "Left", "Right"].includes(k));
     api.frame((t, dt) => {
-      if (!st.over && pend) { ppMove(st, pend[0], pend[1], Math.max(8, dt)); pend = null; }
-      if (!st.over) ppRest(st, dt);
+      // speed is measured on the real clock between moves (a slow, busy phone's frames must not make a hand "fast")
+      const nowT = performance.now(), real = Math.min(2000, nowT - (lastMoveT || nowT - dt)); lastMoveT = nowT;
+      if (!st.over && pend) { ppMove(st, pend[0], pend[1], Math.max(8, real)); pend = null; }
+      if (!st.over) ppRest(st, real);
       if (st.fx.length) feel();
       api.progress(st.got ? 0.6 + 0.4 * clamp(1 - Math.hypot(st.hand[0] - st.sleeve[0], st.hand[1] - st.sleeve[1]) / 80) : 0.6 * clamp(1 - Math.hypot(st.hand[0] - pk.purse[0], st.hand[1] - pk.purse[1]) / 90));
       if (st.over) finish();

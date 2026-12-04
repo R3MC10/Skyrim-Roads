@@ -2,8 +2,8 @@
    position puzzle, never timed. You reach into the mark's pocket and back to your sleeve; moving fast, dragging over
    their coat, brushing the leather and clinking coins make noise, noise turns their head, and moving in their glance
    is far louder. Hold still and they settle. Full eye = caught.
-   open(o, done): o = { title, sub, chance (the old roll's odds), weight? (0..1, how heavy the purse is), s? (the save:
-   perks) }; done({ hit }) | done({ auto: true }) (callers roll the old dice) | done({ left: true }) (walked away).
+   open(o, done): o = { title, sub, chance (the old roll's odds), weight? (0..1, how heavy the purse is), pocket? ("pouch" |
+   "pocket" | "satchel": where it is, else random), s? (the save: perks) }; done({ hit }) | done({ auto: true }) (callers roll the old dice) | done({ left: true }) (walked away).
    The noise scale is set from the old odds by a model average player on the real rules (MGTHIEF.calPocket), so an
    average hand lifts as many purses as the old roll did. Always on for players; automated tests skip it unless the
    URL has ?pickgame. */
@@ -19,7 +19,7 @@ const PICKGAME = (() => {
   /* the mark's settings for this purse: calibrated noise scale × perks */
   function cfgFor(o) {
     const t = T(), weight = Math.max(0, Math.min(1, o.weight ?? 0.5));
-    return Object.assign({ w: t.calPocket(o.chance ?? 0.5, weight), weight }, t.pickPerks(save(o)));
+    return Object.assign({ w: t.calPocket(o.chance ?? 0.5, weight), weight, pocket: o.pocket }, t.pickPerks(save(o)));
   }
   /* what the model average player gets at these odds (tests, balance) */
   function avgOdds(chance, n = 300, weight = 0.5) {
