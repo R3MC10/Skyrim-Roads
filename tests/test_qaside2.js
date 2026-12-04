@@ -43,9 +43,12 @@ const want = {
 for (const [en, re] of Object.entries(want)) { const r = tr(en); ok(r && r !== en && re.test(r), "pl: " + en + " => " + r); }
 
 // 2. the lockpicking hint isn't split by <b>, so the whole sentence can be translated
-{ const src = fs.readFileSync(path.join(W, "lockgame.js"), "utf8");
-  const hint = (src.match(/id="lphint">([^\n]*)<\/p>/) || [])[1] || "";
-  ok(hint && !/<b>/.test(hint) && /LX\(/.test(hint), "lock hint is one translated sentence: " + hint); }
+{ // [mgthief] the lock game's hints live in mg_thief.js (HINTS): whole sentences, each translated as one (tr), each with its Polish
+  const src = fs.readFileSync(path.join(W, "mg_thief.js"), "utf8");
+  const block = (src.match(/const HINTS = \{([\s\S]*?)\n  \};/) || [])[1] || "";
+  const lines = [...block.matchAll(/"([^"]{12,})"/g)].map((m) => m[1]);
+  ok(lines.length >= 6 && lines.every((h) => !/<b>/.test(h)) && /esc\(tr\(H\[key\] \|\| H\.go\)\)/.test(src), "lock hints are whole translated sentences: " + lines.length);
+  ok(lines.every((h) => src.includes(`"${h}": "`)), "every lock hint has its Polish"); }
 
 // 2b. a festival held in a hold's own capital doesn't say "Falkreath, Falkreath"
 { const src = fs.readFileSync(path.join(W, "tourneyui.js"), "utf8");

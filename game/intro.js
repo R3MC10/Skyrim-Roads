@@ -373,7 +373,10 @@ const INTRO = (() => {
       busy = true;
       LOCKGAME.open({ tier: 0, picks: 6, chance, unbreakable: false, skill: G.skill(s, "Lockpicking"), title: T("Cell block gate"), plate: "door", s }, (res) => {
         busy = false;
-        if (res && res.opened) opened(); else toast("The picks are blunt. Torvar hands you more: try again.");
+        if (res && res.opened) opened();
+        else if (res && res.auto && (G.lockRoll ? G.lockRoll(s, chance) : Math.random() < chance)) opened();   // [mgthief] Auto: the old roll
+        else if (res && res.left) toast("You leave the gate for now.");
+        else toast("The picks are blunt. Torvar hands you more: try again.");
         render();
       });
       return;

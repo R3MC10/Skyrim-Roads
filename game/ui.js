@@ -3325,7 +3325,7 @@
     };
     if (typeof PICKGAME !== "undefined" && PICKGAME.wants() && MP.pickPlan && !MP.pickWait?.(S, card.id)) {
       const plan = MP.pickPlan(S, card);
-      if (plan.purse) return PICKGAME.open({ title: `${card.name}'s purse`, sub: `Pickpocket ${G.skill(S, "Pickpocket")} · about ${Math.round(plan.chance * 100)}% chance`, chance: plan.chance }, (res) => {
+      if (plan.purse) return PICKGAME.open({ title: `${card.name}'s purse`, sub: `Pickpocket ${G.skill(S, "Pickpocket")} · about ${Math.round(plan.chance * 100)}% chance`, chance: plan.chance, s: S }, (res) => {
         if (res.left) return;
         go(res.auto ? plan : { ...plan, hit: res.hit });
       });
@@ -4614,7 +4614,7 @@
         const streets = (plan) => { const r = TOWNS.pickTownsfolk(S, undefined, plan); persist(true); renderPanel(true); showMessage("The streets", r.text + ((r.skills || []).length ? "  " + r.skills.join(" · ") : "")); };
         if (typeof PICKGAME !== "undefined" && PICKGAME.wants() && TOWNS.townPickPlan && S.location && TOWNS.isTown(S.location)) {
           const plan = TOWNS.townPickPlan(S);
-          PICKGAME.open({ title: `Pick ${plan.target}'s pocket`, sub: `Pickpocket ${G.skill(S, "Pickpocket")} · about ${Math.round(plan.chance * 100)}% chance`, chance: plan.chance }, (res) => { if (!res.left) streets(res.auto ? plan : { ...plan, hit: res.hit }); });
+          PICKGAME.open({ title: `Pick ${plan.target}'s pocket`, sub: `Pickpocket ${G.skill(S, "Pickpocket")} · about ${Math.round(plan.chance * 100)}% chance`, chance: plan.chance, s: S }, (res) => { if (!res.left) streets(res.auto ? plan : { ...plan, hit: res.hit }); });
           break;
         }
         streets(null); break;

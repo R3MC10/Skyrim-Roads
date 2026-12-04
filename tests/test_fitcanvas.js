@@ -50,7 +50,7 @@ for (const rule of css.split("}")) {
 ok(/viewport-fit=cover/.test(html), "viewport covers the whole phone (safe areas come through)");
 ok(/<script src="fitcanvas.js"><\/script>/.test(html), "fitcanvas.js is loaded");
 // the mini-games draw through the helper (sharp on every phone)
-for (const f of ["immerse.js", "pickgame.js", "craftgames.js"]) ok(/FITCANVAS\.fixed\(/.test(fs.readFileSync(W + f, "utf8")), f + " sizes its canvas with FITCANVAS.fixed");
+for (const f of ["immerse.js", "craftgames.js"])   // (pickgame.js is an mgcore game now: SVG + mgcore's own sharp FX canvas) ok(/FITCANVAS\.fixed\(/.test(fs.readFileSync(W + f, "utf8")), f + " sizes its canvas with FITCANVAS.fixed");
 
 if (fails) { console.log(`test_fitcanvas: ${fails} failed`); process.exit(1); }
 console.log("test_fitcanvas: all good");

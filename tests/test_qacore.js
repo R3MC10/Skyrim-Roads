@@ -22,7 +22,7 @@ for (const id of ["fishgame", "huntgame", "minegame", "lockpick", "pickgame", "s
 // each exit button really exists in its mini-game
 const src = (f) => fs.readFileSync(W + f, "utf8");
 for (const [f, id] of [["fishing.js", "fhdone"], ["huntgame.js", "hgdone"], ["minegame.js", "mgdone"], ["immerse.js", "lpleave"], ["pickgame.js", "ppleave"], ["smithgame.js", "sgquick"], ["craftgames.js", "cgquick"]])
-  ok(src(f).includes(`id="${id}"`), `${f} still has #${id}`);
+  ok(src(f).includes(`id="${id}"`) || src(f).includes(`leaveId: "${id}"`), `${f} still has #${id}`);   // [mgthief] mgcore's Leave button carries the id
 
 // 2 + 3. Polish
 const c = { console, Math, Date, JSON, Object, Array, Set, Map, Number, String, RegExp, navigator: { languages: ["pl-PL"], language: "pl-PL" },

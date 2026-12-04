@@ -540,7 +540,7 @@ const HEISTS = (() => {
     if (key === "lockpick" && typeof LOCKGAME !== "undefined" && LOCKGAME.wants()) {
       const h = BY_ID[r.id], lt = info.lock;
       ctx.closeModal?.();
-      return void LOCKGAME.open({ tier: lt, picks: info.picks, chance: G.lockChance(s, lt), unbreakable: G.P(s, "unbreakable"), skill: G.skill(s, "Lockpicking"), title: r.stage === 1 ? cap(h.way[0]) : cap(h.vault[0]), face: LOCKGAME.faceFor({ tier: lt, rich: h.tier >= 3 }), plate: "door", s }, (res) => {
+      return void LOCKGAME.open({ tier: lt, picks: info.picks, chance: G.lockChance(s, lt), unbreakable: G.P(s, "unbreakable"), skill: G.skill(s, "Lockpicking"), title: r.stage === 1 ? cap(h.way[0]) : cap(h.vault[0]), face: LOCKGAME.faceFor({ tier: lt, rich: h.tier >= 3 }), plate: "door", mech: r.stage === 2 ? "rune" : undefined, s }, (res) => {
         const S2 = S();
         if (res.auto) return after(act(S2, "lockpick"), before);
         if (res.opened) return after(act(S2, "lockpick", { lock: true }), before);

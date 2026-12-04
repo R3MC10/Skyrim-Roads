@@ -1624,6 +1624,94 @@ FX.update({
 })
 
 
+# ---------------------------------------------------------------- [mgthief] thief mini-game sounds (mg_thief.js)
+def fx_mg_pin(sr):
+    """a pin or wafer moving in its chamber: a tiny bright metal tick with a spring's buzz"""
+    d = 0.16
+    n = int(d * sr)
+    f = rng.uniform(4200, 5600)
+    x = modal([f, f * 1.47, f * 2.3], [1, 0.45, 0.2], [0.02, 0.012, 0.008], d, sr) * 0.7
+    x += filt(white(n), "bandpass", [3000, 9000], sr) * env_exp(n, sr, 0.0005, 0.006) * 0.4
+    return x
+
+
+def fx_mg_set(sr):
+    """a pin sets at the shear line: a crisp click with a small solid knock under it (the plug gives a hair)"""
+    d = 0.3
+    n = int(d * sr)
+    click = filt(white(n), "bandpass", [2500, 7500], sr) * env_exp(n, sr, 0.0003, 0.004) * 1.2
+    knock = modal([rng.uniform(900, 1100), 2650, 4100], [1, 0.4, 0.2], [0.05, 0.025, 0.012], d, sr) * 0.8
+    return reverb(click + knock, sr, wet=0.12, dur=0.35, decay=0.1, bright=7000)
+
+
+def fx_mg_false(sr):
+    """a false set or an overset pin: a dull, deeper clunk, the plug kicking back"""
+    d = 0.4
+    n = int(d * sr)
+    thud = modal([rng.uniform(320, 380), 760, 1180], [1, 0.5, 0.2], [0.08, 0.04, 0.02], d, sr)
+    rattle = filt(white(n), "bandpass", [1200, 4000], sr) * env_exp(n, sr, 0.001, 0.02) * 0.4
+    return reverb(soft(thud + rattle, 1.3), sr, wet=0.15, dur=0.4, decay=0.12)
+
+
+def fx_mg_scrape(sr):
+    """the pick straining against a seized pin or a ward: a short gritty metal scrape"""
+    d = 0.32
+    n = int(d * sr)
+    grit = filt(white(n), "bandpass", [1800, 6500], sr) * smooth_rand(n, sr, 60, 0.2, 1.0)
+    squeal = reson(white(n) * 0.2, rng.uniform(2600, 3400), 40, sr) * 0.5
+    return (grit * 0.7 + squeal) * env_adsr(n, sr, 0.02, 0.15, 0.12)
+
+
+def fx_mg_ward(sr):
+    """the pick's tip knocking a ward plate: a small iron thunk with a short ring"""
+    d = 0.35
+    return reverb(modal([rng.uniform(600, 700), 1520, 2470, 3600], [1, 0.6, 0.35, 0.15], [0.09, 0.06, 0.035, 0.02], d, sr), sr, wet=0.18, dur=0.4, decay=0.12)
+
+
+def fx_mg_dial(sr):
+    """a rune ring's ratchet: one soft stone-and-brass detent"""
+    d = 0.1
+    n = int(d * sr)
+    return modal([rng.uniform(1700, 2100), 3900], [1, 0.25], [0.012, 0.006], d, sr) * 0.7 + filt(white(n), "highpass", 2500, sr) * env_exp(n, sr, 0.0003, 0.003) * 0.3
+
+
+def fx_mg_rustle(sr):
+    """a hand brushing wool or leather: a soft, short cloth rustle"""
+    d = 0.35
+    n = int(d * sr)
+    x = filt(pink(n), "bandpass", [700, 5000], sr) * smooth_rand(n, sr, 25, 0.1, 1.0)
+    return x * env_adsr(n, sr, 0.04, 0.12, 0.15) * 0.9
+
+
+def fx_mg_clink(sr):
+    """coins shifting in a purse: two or three small clinks"""
+    d = 0.4
+    n = int(d * sr)
+    x = np.zeros(n)
+    for i in range(int(rng.integers(2, 4))):
+        f = rng.uniform(3200, 5200)
+        place(x, modal([f, f * 1.52, f * 2.71], [1, 0.5, 0.25], [0.06, 0.04, 0.02], 0.12, sr) * rng.uniform(0.4, 0.9), int(rng.uniform(0, 0.18) * sr))
+    return reverb(x, sr, wet=0.1, dur=0.3, decay=0.08)
+
+
+def fx_mg_caught(sr):
+    """caught: a sharp intake and a low, sour brass stab"""
+    d = 0.9
+    n = int(d * sr)
+    t = np.arange(n) / sr
+    stab = sum(a * np.sin(2 * np.pi * f * t) for f, a in ((hz(45), 0.6), (hz(51), 0.45), (hz(46), 0.35))) * env_adsr(n, sr, 0.01, 0.2, 0.45)
+    breath = filt(white(n), "bandpass", [900, 3500], sr) * env_adsr(n, sr, 0.06, 0.05, 0.1) * 0.25
+    return reverb(soft(stab * 0.7 + breath, 1.4), sr, wet=0.3, dur=1.0, decay=0.35)
+
+
+FX.update({
+    "mg-pin": (fx_mg_pin, 2), "mg-set": (fx_mg_set, 2), "mg-false": fx_mg_false, "mg-scrape": fx_mg_scrape, "mg-ward": fx_mg_ward,
+    "mg-dial": (fx_mg_dial, 2), "mg-rustle": (fx_mg_rustle, 2), "mg-clink": (fx_mg_clink, 2), "mg-caught": fx_mg_caught,
+})
+
+
+
+
 STEPS = {"snow": step_snow, "grass": step_grass, "stone": step_stone, "marsh": step_marsh, "hoof": step_hoof}
 EVENTS = {"thunder": (thunder, 3), "owl": (lambda sr: fade(reverb(owl_hoot(sr), sr, 0.45, 2.0, 0.6, 2500), sr, 0.002, 0.2), 1)}
 

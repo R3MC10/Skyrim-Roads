@@ -7276,6 +7276,114 @@ body.nf-p0 #qbanner{visibility:hidden}
 @media (min-width:900px){.hh-top{grid-template-columns:300px minmax(0,1fr);min-height:320px}.hh-scene{min-height:320px}.hh-fig img,.hh-fig canvas{max-height:290px}.hh-big{grid-template-columns:repeat(4,1fr)}.hh-small{grid-template-columns:repeat(4,1fr)}.panel .hh-name{font-size:24px}}
 @media (prefers-reduced-motion:reduce){.hh-em{display:none}}
 .hh-extra{padding:0 10px 10px}.hh-extra small,.hh-extra .sub{font-size:13px}.hh-extra .hh-next{padding:0 2px 6px}
+/* [mgthief] the thief mini-games (mg_thief.js): locks (pins, wafers, wards, rune rings) and pockets, on the mgcore stage.
+   Cues pair colour with shape: a set pin is gold with a solid split line, a jammed one hatched red, a false set dashed amber; the binding pin
+   (Quick Hands) wears a dashed gold cap; the glance cone is hatched at its edges and turns solid when your hand is in it. */
+.mcg .mcg-top .mgq-sub{font-size:clamp(12px,.8vw + 8px,14px);color:#cdbf9f;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw}
+.mcg .mcg-btns .mcg-leave{border-color:rgba(233,220,192,.45)}
+.mcg.lockpick .mcg-btns,.mcg.pickgame .mcg-btns{position:static;order:9;justify-content:center;margin-top:2px}
+.mcg.lockpick .mcg-tip,.mcg.pickgame .mcg-tip{order:8}
+html.mgthief-on .bugbtn,html.mgthief-on #bugbtn{visibility:hidden}
+.mcg.lockpick .mcg-top,.mcg.pickgame .mcg-top{flex-wrap:wrap;justify-content:center;row-gap:0}
+.mcg .mgt-body{fill:url(#mgtBrass);stroke:#1b130a;stroke-width:1;filter:drop-shadow(0 1.5px 2px rgba(0,0,0,.6))}
+.mcg .mgt-plug{fill:url(#mgtPlug);stroke:#2a1d0c;stroke-width:.5}
+.mcg .mgt-way{fill:#120d07;stroke:#000;stroke-width:.4}
+.mcg .mgt-ch{fill:#1a130a;stroke:rgba(0,0,0,.7);stroke-width:.4}
+.mcg .mgt-keyp{fill:url(#mgtKey);stroke:#2c2f33;stroke-width:.35}
+.mcg .mgt-drv{fill:url(#mgtDrv);stroke:#3a2c10;stroke-width:.35}
+.mcg .mgt-spring{fill:none;stroke:#9aa0a6;stroke-width:.45;stroke-linejoin:round}
+.mcg .mgt-wafer{fill:url(#mgtKey);stroke:#2c2f33;stroke-width:.35}
+.mcg .mgt-notch{stroke:#0e0b07;stroke-width:1.3}
+.mcg .mgt-split{stroke:rgba(255,243,196,.0);stroke-width:.9;stroke-linecap:round;transition:stroke .12s}
+.mcg .mgt-pin.cur .mgt-ch{stroke:rgba(255,243,196,.55);stroke-width:.6}
+.mcg .mgt-pin.near .mgt-split{stroke:#ffd36a;filter:drop-shadow(0 0 1.4px #ffd36a)}
+.mcg .mgt-pin.set .mgt-split{stroke:#F0E442;stroke-width:1}
+.mcg .mgt-pin.set .mgt-drv{fill:#e2b85c}
+.mcg .mgt-pin.jam .mgt-keyp{fill:url(#mgtHatch);stroke:#D55E00;stroke-width:.6}
+.mcg .mgt-pin.false .mgt-drv{stroke:#E69F00;stroke-width:.7;stroke-dasharray:1 .7}
+.mcg .mgt-mark{stroke:none;stroke-width:.9;stroke-dasharray:1.4 1;fill:none}
+.mcg .mgt-pin.binding .mgt-mark{stroke:#ffd36a}
+.mcg .mgt-shear{stroke:#c9a35b;stroke-width:.5;stroke-dasharray:2 1.4;opacity:.85}
+.mcg .mgt-trk{fill:rgba(12,10,8,.75);stroke:rgba(201,163,91,.6);stroke-width:.5}
+.mcg .mgt-trkfill{stroke:#c9a35b;stroke-width:3.2;stroke-linecap:round;opacity:.55}
+.mcg .mgt-track.stiff .mgt-trkfill{stroke:#D55E00}
+.mcg .mgt-wr{fill:none;stroke:#8d9196;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.mcg .mgt-knob{fill:#2b241a;stroke:#e9dcc0;stroke-width:.7}
+.mcg .mgt-grip{stroke:#c9a35b;stroke-width:.4}
+.mcg .mgt-tl{font:600 3.4px/1 var(--sk-ui,sans-serif);fill:#e9dcc0;text-anchor:middle;paint-order:stroke;stroke:#000;stroke-width:.6}
+.mcg .mgt-pickline{stroke:rgba(232,226,214,.55);stroke-width:.5}
+.mcg .mgt-pick image{filter:drop-shadow(0 .6px .6px rgba(0,0,0,.8))}
+.mcg .mgt-face image{filter:drop-shadow(0 1px 1.5px #000)}
+.mcg.mgt-open .mgt-face{transform-box:fill-box;transform-origin:center;animation:mgtTurn .6s cubic-bezier(.3,1.4,.5,1) forwards}
+.mcg.mgt-open .mgt-plugg,.mcg.mgt-open .mgt-ring.set{transform-box:fill-box;transform-origin:center}
+.mcg.mgt-open .mgt-plugg{animation:mgtPlug .55s ease-in forwards}
+@keyframes mgtTurn{to{transform:rotate(90deg)}}
+@keyframes mgtPlug{to{transform:scaleY(.35) translateY(2px);opacity:.6}}
+.mcg.mgt-snapped .mcg-stage{animation:mgtSnap .35s ease-out}
+@keyframes mgtSnap{0%{box-shadow:0 0 0 2px #D55E00,0 0 30px rgba(213,94,0,.7)}100%{box-shadow:0 0 0 1px rgba(201,163,91,.55),0 0 0 4px rgba(14,12,9,.9)}}
+.mcg .mgt-bar0{fill:rgba(0,0,0,.55);stroke:rgba(233,220,192,.4);stroke-width:.3}
+.mcg .mgt-bend{fill:#c9a35b}
+.mcg .mgt-hud.hot .mgt-bend{fill:#E69F00}
+.mcg .mgt-mini{fill:none;stroke:#d9dde0;stroke-width:.7;stroke-linecap:round}
+.mcg .mgt-pn,.mcg .mgt-inf{font:700 3.6px/1 var(--sk-ui,sans-serif);fill:#e9dcc0;text-anchor:end;paint-order:stroke;stroke:#000;stroke-width:.5}
+.mcg .mgt-wardway{fill:#120d07;stroke:#000;stroke-width:.4}
+.mcg .mgt-ward{fill:#6e5428;stroke:#2a1d0c;stroke-width:.4}
+.mcg .mgt-wardg.passed .mgt-ward{fill:#8a6a33}
+.mcg .mgt-gap{stroke:#c9a35b;stroke-width:.35;stroke-dasharray:.8 .8}
+.mcg .mgt-gapc{fill:#ffd36a}
+.mcg .mgt-lv{stroke:#a7a9ab;stroke-width:2.2;stroke-linecap:round}
+.mcg .mgt-bolt{stroke:#6f7378;stroke-width:3;stroke-linecap:round}
+.mcg .mgt-lever.on .mgt-lv{stroke:#ffd36a}
+.mcg .mgt-dial{fill:rgba(20,15,9,.85);stroke:#c9a35b;stroke-width:.8}
+.mcg .mgt-rband{fill:none;stroke:#4a3820;stroke-width:6.8}
+.mcg .mgt-rin,.mcg .mgt-rout{fill:none;stroke:#1b130a;stroke-width:.45}
+.mcg .mgt-ring.cur .mgt-rband{stroke:#6e5428}
+.mcg .mgt-ring.mark .mgt-rout{stroke:#ffd36a;stroke-dasharray:1.4 1;stroke-width:.6}
+.mcg .mgt-ring.set .mgt-rband{stroke:#8a6a33}
+.mcg .mgt-gl path{fill:none;stroke:#cdb98d;stroke-width:.55;stroke-linecap:round;stroke-linejoin:round}
+.mcg .mgt-ring.set .mgt-gl path{stroke:#F0E442}
+.mcg .mgt-gate{stroke:#F0E442;stroke-width:1.2;opacity:0}
+.mcg .mgt-ring.set .mgt-gate{opacity:1}
+.mcg .mgt-hub{fill:#2b241a;stroke:#c9a35b;stroke-width:.6}
+.mcg .mgt-sty{stroke:#e8e2d6;stroke-width:1.4;stroke-linecap:round}
+.mcg .mgt-styh{stroke:#c9a35b;stroke-width:2;stroke-linecap:round}
+.mcg .mgt-press circle{fill:#2b241a;stroke:#c9a35b;stroke-width:.8}
+.mcg .mgt-press path{fill:none;stroke:#ffd36a;stroke-width:.7}
+.mcg .mgt-press text{font:600 2.8px/1 var(--sk-ui,sans-serif);fill:#e9dcc0;text-anchor:middle}
+.mcg .mgt-h.light,.mcg .mgt-h.stiff{color:#ffd36a}.mcg .mgt-h.jam,.mcg .mgt-h.false{color:#ffb070}
+.mcg .mgq-coat{fill:#2f2a25;stroke:#0d0b09;stroke-width:.8}
+.mcg .mgq-fold{fill:none;stroke:rgba(0,0,0,.45);stroke-width:.6}
+.mcg .mgq-belt{stroke:#4a3420;stroke-width:3}
+.mcg .mgq-arm{fill:none;stroke:#2f2a25;stroke-width:6;stroke-linecap:round}
+.mcg .mgq-head{fill:#3a2c22;stroke:#0d0b09;stroke-width:.7}
+.mcg .mgq-hair{fill:#5a4128}
+.mcg .mgq-ear{fill:none;stroke:#c79a78;stroke-width:1.2;stroke-linecap:round}
+.mcg .mgq-leather{fill:#5b3f24;stroke:#1b1008;stroke-width:.6}
+.mcg .mgq-pk.tgt .mgq-leather{fill:#6b4a2a}
+.mcg .mgq-tie,.mcg .mgq-strap,.mcg .mgq-flap{fill:none;stroke:#2a1a0c;stroke-width:.9}
+.mcg .mgq-mouth{stroke:#ffd36a;stroke-width:1;stroke-dasharray:1.2 .8;stroke-linecap:round}
+.mcg .mgq-purse ellipse{fill:none;stroke:rgba(240,228,66,.55);stroke-width:.5;stroke-dasharray:.8 .6}
+.mcg .mgq-purse path{fill:none;stroke:rgba(240,228,66,.5);stroke-width:.4}
+.mcg.mgq-got .mgq-purse{display:none}
+.mcg .mgq-held{display:none}.mcg.mgq-got .mgq-held{display:inline}
+.mcg .mgq-held ellipse{fill:#8a6234;stroke:#2a1a0c;stroke-width:.4}
+.mcg .mgq-cone{fill:rgba(230,159,0,.1);stroke:none;transition:fill .15s}
+.mcg .mgq-cone.on{fill:rgba(213,94,0,.26)}
+.mcg .mgq-cone-e{fill:none;stroke:#E69F00;stroke-width:.5;stroke-dasharray:2 1.2}
+.mcg .mgq-cone-e.on{stroke:#D55E00;stroke-dasharray:none;stroke-width:.8}
+.mcg .mgq-sleeve circle{fill:rgba(0,158,115,.12);stroke:#009E73;stroke-width:.6;stroke-dasharray:1.4 1}
+.mcg .mgq-sleeve text{font:600 3px/1 var(--sk-ui,sans-serif);fill:#cfe9de;text-anchor:middle}
+.mcg .mgq-glove{fill:#d9c3a0;stroke:#2a1d12;stroke-width:.5}
+.mcg .mgq-hand.in .mgq-glove{fill:#c9b08a}
+.mcg .mgq-eyeo{fill:rgba(12,10,8,.7);stroke:#e9dcc0;stroke-width:.5}
+.mcg .mgq-lid{fill:#e9dcc0;stroke:#2a1d12;stroke-width:.4}
+.mcg .mgq-iris{fill:#2a1d12}.mcg .mgq-iris.hot{fill:#D55E00}
+.mcg .mgq-sus{stroke:#D55E00;stroke-width:.7}
+.mcg .mgq-word{font:700 3.6px/1 var(--sk-ui,sans-serif);fill:#e9dcc0;paint-order:stroke;stroke:#000;stroke-width:.5}
+.mcg .mgq-word.warm{fill:#ffd36a}.mcg .mgq-word.hot{fill:#ff9a6a}
+.mcg .mgq-h.look{color:#ffb070;font-weight:700}
+.mcg.mgq-caught .mcg-stage{box-shadow:0 0 0 2px #D55E00,0 0 30px rgba(213,94,0,.6)}
+@media (prefers-reduced-motion:reduce){.mcg.mgt-open .mgt-face,.mcg.mgt-open .mgt-plugg,.mcg.mgt-snapped .mcg-stage{animation:none}}
 </style>
 <script src="gameicons.js"></script>
 <script src="vrand.js"></script>
@@ -7381,6 +7489,7 @@ body.nf-p0 #qbanner{visibility:hidden}
 <script src="minigame.js"></script>
 <script src="mgcore.js"></script>
 <script src="mg_fight.js"></script>
+<script src="mg_thief.js"></script>
 <script src="tbradial.js"></script>
 <script src="stun.js"></script>
 <script src="initiative.js"></script>

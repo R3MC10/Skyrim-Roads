@@ -410,6 +410,9 @@ const SOUND = (() => {
     // [mgcore] mini-game sounds (tools/sfxgen.py sfx-mg-*): without the files they fall back to the nearest synth
     "mg-ink": "click", "mg-rune": "spell", "mg-spark": "clang", "mg-parry": "block", "mg-creak": "click", "mg-loose": "arrow", "mg-slash": "swing", "mg-perfect": "levelup", "mg-tick": "click" };
   Object.assign(GAP, { "mg-ink": 0.045, "mg-tick": 0.03, "mg-spark": 0.06, "mg-creak": 0.5, lockpick: 0.06, door: 0.6, chest: 0.6, map: 0.4, equip: 0.15, pickup: 0.1, "gate-open": 2, "gate-close": 2, camp: 1, eat: 0.6, drink: 0.6, knockdown: 0.8, "quest-add": 0.8, block: 0.08, miss: 0.08 });
+  // [mgthief] thief mini-game sounds (tools/sfxgen.py sfx-mg-*): without the files they borrow the nearest synth
+  Object.assign(ALIAS, { "mg-pin": "click", "mg-set": "lockpick", "mg-false": "clang", "mg-scrape": "lockpick", "mg-ward": "block", "mg-dial": "click", "mg-rustle": "page", "mg-clink": "coin", "mg-caught": "clang" });
+  Object.assign(GAP, { "mg-pin": 0.03, "mg-set": 0.05, "mg-false": 0.12, "mg-scrape": 0.12, "mg-ward": 0.15, "mg-dial": 0.025, "mg-rustle": 0.09, "mg-clink": 0.08, "mg-caught": 1 });
   // [feelfx] menu sounds, stings and voices (tools/sfxgen.py); without the files they borrow the nearest procedural sound
   Object.assign(ALIAS, { "menu-open": "page", "menu-close": "click", journal: "page", list: "click", unequip: "equip", perk: "heal",
     "quest-start": "quest", "quest-done": "quest", "levelup-swell": "levelup" });
@@ -448,7 +451,7 @@ const SOUND = (() => {
      Effects are decoded once into memory (they're short); music streams from an <audio> element routed into the
      music bus, so the volume sliders, mute and the background fade all still apply. Under browser automation nothing
      is fetched unless the URL has ?audio (keeps screen tests quiet). */
-  const FILE_VOL = { "mg-ink": 0.28, "mg-rune": 0.5, "mg-spark": 0.35, "mg-parry": 0.55, "mg-creak": 0.4, "mg-loose": 0.5, "mg-slash": 0.4, "mg-perfect": 0.45, "mg-tick": 0.3, click: 0.3, page: 0.35, chat: 0.35, coin: 0.4, potion: 0.45, swing: 0.45, hit: 0.55, clang: 0.5, equip: 0.45,
+  const FILE_VOL = { "mg-pin": 0.32, "mg-set": 0.45, "mg-false": 0.45, "mg-scrape": 0.3, "mg-ward": 0.45, "mg-dial": 0.25, "mg-rustle": 0.35, "mg-clink": 0.35, "mg-caught": 0.5, "mg-ink": 0.28, "mg-rune": 0.5, "mg-spark": 0.35, "mg-parry": 0.55, "mg-creak": 0.4, "mg-loose": 0.5, "mg-slash": 0.4, "mg-perfect": 0.45, "mg-tick": 0.3, click: 0.3, page: 0.35, chat: 0.35, coin: 0.4, potion: 0.45, swing: 0.45, hit: 0.55, clang: 0.5, equip: 0.45,
     spell: 0.5, levelup: 0.5, quest: 0.5, arrive: 0.5, victory: 0.55, death: 0.55, shout: 0.65, dragon: 0.65,
     "turn-me": 0.45, "turn-foe": 0.5, round: 0.4, windup: 0.5, dot: 0.4, heal: 0.4, heartbeat: 0.55,
     ui: 0.45, "ui-confirm": 0.5, "ui-tick": 0.3, "ui-grind": 0.32, "ui-hover": 0.4, "ui-deny": 0.45,

@@ -41,6 +41,11 @@
         0.35). Keep the limit generous; the turn-by-turn fight never sets one. Cancel with run.cancel() or o.signal.
    5. Party play: everything is decided on the player's own device; send only the result (score / tier). The puzzle's
         randomness is local and never needs to match.
+   6. [mgthief] Walking away (part 2, thief games; optional, nothing changes without it): o.leave = "Leave it" puts a
+        button with that word next to Auto (o.leaveId gives it an id, e.g. the back button's "#lockpick #lpleave"), and
+        Escape does the same. It resolves { left: true, score: null, tier: null, answer } at once, where answer is what
+        the view's api.leaveAnswer() returns (e.g. how many picks broke before you gave up). o.id sets the overlay's id
+        (old screen code and tests look for #lockpick / #pickgame).
 
    ======================================================================================================== WHAT YOU GET
    - Scoring: fromError(err, tol, goodAt = 2.6): 1..0.75 inside tol (Perfect), 0.75..0.35 out to goodAt × tol (Good),
@@ -511,6 +516,7 @@ const MGCORE = (() => {
     const pr = new Promise((resolve) => {
       const vb = pz.vb || [0, 0, 100, 100];
       const el = document.createElement("div");
+      if (o.id) el.id = o.id;   // [mgthief] old ids (#lockpick, #pickgame) for the back button, the bug reporter and tests
       el.className = `${o.cls || "mcg-ov"} mcg mcg-${def.id}${pc ? " mcg-pc" : " mcg-touch"}${still ? " mcg-still" : ""}${vb[2] / vb[3] > 1.4 ? " mcg-wide" : ""}`;
       el.setAttribute("role", "dialog"); el.setAttribute("aria-label", tr(o.label || def.id)); el.tabIndex = 0;
       const tipKey = def.id + (pc ? ":pc" : "");
@@ -524,7 +530,7 @@ const MGCORE = (() => {
         + `<div class="mcg-lesson" role="note"></div>`
         + `<small class="mcg-hint mg-hint">${esc(tr(o.hint || ""))}</small>`
         + `<div class="mcg-tip${showTip ? " on" : ""}" role="note">${esc(tr(tipTxt))}</div>`
-        + `<div class="mcg-btns"><button type="button" class="mcg-btn mcg-help" aria-label="${esc(tr("How to play"))}" title="${esc(tr("How to play"))}">?</button><button type="button" class="mcg-btn mcg-auto" title="${esc(tr("Auto: an average result"))}">${esc(tr("Auto"))}</button></div>`
+        + `<div class="mcg-btns"><button type="button" class="mcg-btn mcg-help" aria-label="${esc(tr("How to play"))}" title="${esc(tr("How to play"))}">?</button><button type="button" class="mcg-btn mcg-auto" title="${esc(tr("Auto: an average result"))}">${esc(tr("Auto"))}</button>${o.leave ? `<button type="button" class="mcg-btn mcg-leave"${o.leaveId ? ` id="${esc(o.leaveId)}"` : ""}>${esc(tr(o.leave))}</button>` : ""}</div>`
         + `</div>`;
       host.appendChild(el);
       el._mg = { def, puzzle: pz, ctx };   // screen tests and the bug reporter read the puzzle from here
@@ -558,6 +564,12 @@ const MGCORE = (() => {
         if (fin) return; fin = true;
         dropGhost();
         cancelAnimationFrame(raf);
+        if (res.left) {   // [mgthief] walked away: no stamp, no sound, gone at once
+          for (const f of offs) try { f(); } catch (e) { /* ignore */ }
+          el._fin = true;
+          if (typeof FIGHTHOLD !== "undefined" && o.hold !== false) try { FIGHTHOLD.drop(el); } catch (e) { /* ignore */ }
+          el.remove(); off1(); resolve(res); return;
+        }
         for (const f of offs) try { f(); } catch (e) { /* ignore */ }
         el._fin = true;
         const lbl = o.labelOf ? o.labelOf(res) : { perfect: "Perfect!", good: "Good", poor: "Miss" }[res.tier];
@@ -609,6 +621,13 @@ const MGCORE = (() => {
         },
       };
       el.querySelector(".mcg-auto").addEventListener("click", (ev) => { ev.preventDefault(); ev.stopPropagation(); close(auto(def)); });
+      /* [mgthief] o.leave: walk away (the button or Escape) → { left: true, answer: api.leaveAnswer() } */
+      const leave = () => { if (fin) return; let ans = null; try { ans = api.leaveAnswer ? api.leaveAnswer() : null; } catch (e) { ans = null; } close({ left: true, score: null, tier: null, parts: {}, answer: ans, id: def.id }); };
+      if (o.leave) {
+        el.querySelector(".mcg-leave").addEventListener("click", (ev) => { ev.preventDefault(); ev.stopPropagation(); leave(); });
+        const esc1 = (ev) => { if (ev.key === "Escape" || ev.code === "Escape") { ev.preventDefault(); ev.stopPropagation(); leave(); } };
+        addEventListener("keydown", esc1, true); offs.push(() => removeEventListener("keydown", esc1, true));
+      }
       el.querySelector(".mcg-help").addEventListener("click", (ev) => { ev.preventDefault(); ev.stopPropagation(); el.querySelector(".mcg-tip").classList.toggle("on"); if (def.demo) api.ghost(def.demo(pz, pc)); });
       for (const b of el.querySelectorAll(".mcg-btn")) b.addEventListener("pointerdown", (ev) => ev.stopPropagation());
       el.addEventListener("click", (ev) => { if (!(ev.target && ev.target.closest && ev.target.closest(".mcg-btn"))) { ev.preventDefault(); ev.stopPropagation(); } });

@@ -410,13 +410,13 @@ const DGAMES = (() => {
     if (!out) return;
     let gone = 0;
     if (mirrorCur) mirrorCur();
-    const target = DOM ? document.querySelector(kind === "lock" ? "#lpc" : "#xgame") : null;
+    const target = DOM ? document.querySelector(kind === "lock" ? "#lpc, #lockpick .mcg-stage" : "#xgame") : null;
     mirrorCur = LC() && target ? LC().send(target, chan(out.doc.gid)) : null;
     const stopCur = () => { if (mirrorCur) { mirrorCur(); mirrorCur = null; } };
     mirrorT = setInterval(() => {
       if (!out) { stopCur(); return clearInterval(mirrorT); }
       let m = null;
-      if (kind === "lock" && typeof IMM !== "undefined" && IMM.lock) { const L = IMM.lock; m = { angle: Math.round(L.angle), rot: Math.round(L.rot * 100) / 100, strain: Math.round(L.strain * 100) / 100, picks: L.picks, unb: !!L.unbreakable, face: L.face }; }
+      if (kind === "lock" && typeof IMM !== "undefined" && IMM.lock) { const L = IMM.lock; m = L.watch ? L.watch() : { angle: Math.round(L.angle), rot: Math.round(L.rot * 100) / 100, strain: Math.round(L.strain * 100) / 100, picks: L.picks, unb: !!L.unbreakable, face: L.face }; }
       if (kind === "ring" && typeof EXPLORE !== "undefined" && EXPLORE.game) { const x = EXPLORE.game; m = { rings: x.rings, idx: x.idx.slice(), claw: !!x.claw }; }
       if (m) { gone = 0; out.doc.m = m; push(); return; }
       if (++gone >= 2) { out.doc.done = true; push(true); clearInterval(mirrorT); stopCur(); setTimeout(() => { if (out?.doc.mirror) out = null; }, 4000); }
