@@ -97,18 +97,21 @@ ok(T.handIn(S3, "d_whiterun_guild").err, "can't hand in before going there");
 S3.location = vt.to; T.sync(S3); ok(vt.reached, "walking in counts");
 je = NPCTASKS.list(S3).find((e) => e.key === "td:d_whiterun_guild"); ok(je.place === "Whiterun", "then the Journal points back to town");
 S3.location = "Whiterun"; r = T.handIn(S3, "d_whiterun_guild"); ok(r.ok, "and you get paid back in town");
-// three at once at most
+// no cap any more: take every district person's task
 const S4 = G.newSave("wm4", "Remy", "nord"); S4.location = "Whiterun";
 for (const id of ["d_whiterun_market", "d_whiterun_temple", "d_whiterun_guild"]) ok(T.take(S4, id).ok, "take " + id);
-ok(T.take(S4, "d_whiterun_noble").err, "a fourth waits");
-ok(NPCTASKS.list(S4).filter((e) => e.src === "districts").length === 3, "three in the Journal");
+ok(T.take(S4, "d_whiterun_noble").ok, "a fourth can be taken too (no cap)");
+ok(NPCTASKS.list(S4).filter((e) => e.src === "districts").length === 4, "four in the Journal");
 ok(T.abandon(S4, "d_whiterun_market") && !S4.tdist.t.d_whiterun_market, "abandon one");
 // the Town Regular perk (Speechcraft): +25% pay, 5 tasks at once
 ok(PERKS.BY_ID.town_regular && PERKS.BY_ID.town_regular.skill === "Speechcraft", "Town Regular perk exists");
 const S6 = G.newSave("wm6", "Remy", "nord"); S6.location = "Whiterun"; const base = T.offer(S6, "d_whiterun_temple").gold;
 S6.perks = { ...(S6.perks || {}), town_regular: 1 }; ok(T.offer(S6, "d_whiterun_temple").gold === Math.round(base * 1.25), "Town Regular pays 25% more");
 for (const id of ["d_whiterun_market", "d_whiterun_temple", "d_whiterun_guild", "d_whiterun_noble"]) ok(T.take(S6, id).ok, "Town Regular: take " + id);
-ok(T.maxTasks(S6) === 5, "Town Regular holds 5 tasks");
+ok(T.maxTasks(S6) === Infinity, "no cap on district tasks");
+{ const finishOne = (S0, id) => { const t = S0.tdist.t[id]; if (t.type === "bring") G.give(S0, t.item, t.n); else t.reached = true; S0.location = "Whiterun"; return T.handIn(S0, id); };
+  ok(finishOne(S6, "d_whiterun_temple").ok && T.offer(S6, "d_whiterun_temple"), "Town Regular: the same person has the next task ready at once");
+  const S7 = G.newSave("wm7", "Remy", "nord"); S7.location = "Whiterun"; ok(T.take(S7, "d_whiterun_temple").ok && finishOne(S7, "d_whiterun_temple").ok && !T.offer(S7, "d_whiterun_temple"), "without it: half a day's wait"); }
 
 // ---- events and rumours
 const S5 = G.newSave("wm5", "Remy", "nord"); S5.location = "Whiterun"; S5.gold = 100;

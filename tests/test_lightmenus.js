@@ -20,7 +20,7 @@ const UI = fs.readFileSync(W + "ui.js", "utf8");
 const soc = UI.slice(UI.indexOf("function panelSocial()"), UI.indexOf("function panelSocial()") + 2400);
 const prim = soc.match(/const prim = \[(.*)\];/)[1], more = soc.match(/const more = \[(.*)\];/)[1];
 const ids = (s) => [...s.matchAll(/\["(\w+)", `/g)].map((x) => x[1]).concat([...s.matchAll(/\["(\w+)", "/g)].map((x) => x[1]));
-ok(ids(prim).sort().join() === "company,friends,party,realm", "four big Social tabs: " + ids(prim));
+ok(ids(prim).sort().join() === "company,friends,party,realm,together", "five big Social tabs (Together: more to do with friends): " + ids(prim));
 ok(ids(more).sort().join() === "chat,faction,msgs,trades", "More row: " + ids(more));
 ok(UI.includes("No offers waiting for you."), "Trades screen (the last branch) still drawn");
 for (const id of ["friends", "msgs", "party", "chat", "faction", "company", "realm"]) ok(UI.includes(`socTab === "${id}"`), "Social screen still drawn: " + id);

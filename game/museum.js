@@ -16,8 +16,11 @@
 const MUSEUM = (() => {
   const DATA = typeof GEARMOD_DATA !== "undefined" ? GEARMOD_DATA : null;
   const TOWN = "Whiterun";
-  const T = (t, v) => (typeof I18N !== "undefined" && I18N.t ? I18N.t(t, v) : String(t).replace(/\{(\w+)\}/g, (m, k) => (v && v[k] != null ? v[k] : m)));
   const PL = () => { try { return typeof I18N !== "undefined" && I18N.lang && I18N.lang() === "pl"; } catch (e) { return false; } };
+  /* [qa_top] I18N.t only fills templates: a plain line (the hall's note) stayed English, and the screen cuts the note at
+     "MORE" before the page translator sees it whole. Plain lines go through I18N.tr in Polish. */
+  const T = (t, v) => { if (!v && PL()) { try { const r = I18N.tr(t); if (r != null) return r; } catch (e) { /* English */ } }
+    return typeof I18N !== "undefined" && I18N.t ? I18N.t(t, v) : String(t).replace(/\{(\w+)\}/g, (m, k) => (v && v[k] != null ? v[k] : m)); };
   const L = (b) => (b && typeof b === "object" ? (PL() && b.pl ? b.pl : b.en) : b || "");
   const esc0 = (x) => String(x ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const now = () => (typeof G !== "undefined" && G.now ? G.now() : Date.now() / 1000);

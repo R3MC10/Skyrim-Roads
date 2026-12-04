@@ -40,7 +40,7 @@ let s0;
     const e = T.find(s, "job:" + j.id); OK(e, "job in the list: " + j.type); fields(e, "job " + j.type);
     OK(e.from === "Whiterun" && /gold/.test(e.reward), "job: from and reward");
     OK(e.giver && !/^Someone/.test(e.giver), "job: a named giver");
-    if (j.type === "gather") { OK(e.prog && e.prog.need === j.n && e.prog.have === 0, "gather progress 0/n"); OK(!e.place, "gather: hand in anywhere"); }
+    if (j.type === "gather") { OK(e.prog && e.prog.need === j.n && e.prog.have === 0, "gather progress 0/n"); OK(e.place === "Whiterun", "gather: hand it in to the giver in town"); }
     else OK(e.place === j.target, "job target is where to go");
   }
   const g = jobs.find((j) => j.type === "gather");
@@ -54,7 +54,9 @@ let s0;
     OK(/Finished tasks/.test(T.doneShelf(s)), "Completed shows finished tasks");
   }
   const d = jobs.find((j) => j.type === "deliver");
-  if (d) { at(s, d.target); TOWNS.checkJobs(s); T.poll(s); OK(!T.find(s, "job:" + d.id) && s.taskLog.some((x) => x.key === "job:" + d.id && x.how === "done"), "delivering finishes the job"); }
+  if (d) { at(s, d.target); TOWNS.checkJobs(s); T.poll(s); const e = T.find(s, "job:" + d.id); OK(e && e.ready && e.place === d.town && !e.act, "delivering makes it ready: go back to the giver");
+    at(s, d.town); const e2 = T.find(s, "job:" + d.id); OK(e2 && e2.act, "hand-in button at the giver"); e2.act.run(s); T.poll(s);
+    OK(!T.find(s, "job:" + d.id) && s.taskLog.some((x) => x.key === "job:" + d.id && x.how === "done"), "handed in: the job ends"); }
   const cl = jobs.find((j) => j.type === "clear");
   if (cl) {
     // tracking drives QUESTS.tracked: compass bar, map diamond, HUD objective, What to do next

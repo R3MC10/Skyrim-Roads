@@ -1,5 +1,7 @@
-"""Perk stars page on a PC keyboard (perkkeys.js): A/D/W/S move through the skill tiles and the stars follow, E goes into
-the stars, W A S D jump between stars and show their perk, E takes it, Tab/Esc go back to the tiles, Esc again closes.
+"""The Skills page (the sky of star signs, starsky.js) on a PC keyboard, like Skyrim: ← → move between the star signs,
+Enter flies into one, arrows / W A S D walk its stars and show their perk, Enter (or E / Space) lights the picked star,
+P plans instead, [ ] move to the next sign, Esc lets go of the star and then flies back out to the sky.
+(perkkeys.js still drives the old tiles page, which only the werewolf / Vampire Lord trees use now.)
 Usage: python3 perkkeys_ui.py PORT   (screenshots go to $SHOTS/pk/)"""
 import asyncio, sys, os
 from playwright.async_api import async_playwright
@@ -12,102 +14,63 @@ def ok(c, m):
     if not c: fails.append(m)
 async def run(b, w, h):
     ctx = await b.new_context(viewport={"width": w, "height": h})
+    await ctx.add_init_script("try{localStorage.setItem('rotn_mhints',JSON.stringify({off:true,seen:{}}))}catch(e){}")
     errs = []
     pg = await ctx.new_page(); pg.on("pageerror", lambda e: errs.append(str(e)))
-    await pg.goto(f"http://127.0.0.1:{PORT}/index.html?net=bc&notut&hub=0&p=pkk{w}"); await pg.wait_for_timeout(1500)
-    await pg.click(".press"); await pg.click(".mi[data-t=new]"); await pg.fill("#nm", "Sigrid"); await pg.click("#begin"); await pg.wait_for_timeout(1500)
-    await pg.evaluate("setInterval(()=>document.querySelectorAll('#modal').forEach(m=>m.remove()),150)")
+    await pg.goto(f"http://127.0.0.1:{PORT}/index.html?net=bc&notut&hub=0&p=pkk{w}", timeout=180000); await pg.wait_for_selector(".press", timeout=180000)
+    await pg.evaluate("document.querySelector('.press').click()"); await pg.wait_for_timeout(200)
+    await pg.evaluate("document.querySelector('.mi[data-t=new]').click()"); await pg.fill("#nm", "Sigrid"); await pg.evaluate("document.querySelector('#begin').click()"); await pg.wait_for_timeout(2500)
+    await pg.evaluate("if(window.SCENES) SCENES.play=function(id,o){ try{o&&o.onDone&&o.onDone({skipped:true})}catch(e){} return {next(){},skip(){},i:0}}; document.querySelectorAll('.sc-skip').forEach(b=>b.click())")
+    await pg.evaluate("setInterval(()=>{document.querySelectorAll('#modal').forEach(m=>m.remove()); document.querySelectorAll('.sc-skip').forEach(b=>b.click())},150)")
     await pg.evaluate("""()=>{const S=window.__dbg.save(); S.level=20; S.pendingLevels=0; for (const k in S.skills) S.skills[k].lvl=40; S.perks={}; }""")
-    await pg.evaluate("TABMENU.closeHub && TABMENU.closeHub(); __ui.go('stars')"); await pg.wait_for_timeout(700)
+    await pg.evaluate("TABMENU.closeHub && TABMENU.closeHub(); TABMENU.starSkill='One-Handed'; __ui.go('stars')"); await pg.wait_for_timeout(900)
     await pg.evaluate("document.activeElement?.blur?.()")
-    st = lambda: pg.evaluate("""()=>({mode:PERKKEYS.mode, card:document.querySelector('#side .tw-car>button.pkk-f')?.dataset.id||null, on:document.querySelector('#side .tw-card.on')?.dataset.id||null,
-        sky:document.querySelector('#side .tw-big svg[data-sky]')?.dataset.sky||null, star:PERKKEYS.star, ring:!!document.querySelector('#side .tw-big circle.pkk-ring'),
-        perk:document.querySelector('#side .tw-perk h3')?.textContent||null, hint:document.querySelector('#side .pkk-hint')?(getComputedStyle(document.querySelector('#side .pkk-hint')).display+'|'+document.querySelector('#side .pkk-hint').textContent):null,
-        tab:__ui.tab, pts:PERKS.pointsLeft(__dbg.save()), nperks:Object.keys(__dbg.save().perks||{}).length})""")
-    s = await st(); ok(s["card"] == s["on"] and s["card"], f"{w}: the chosen skill has the ring {s['card']}")
-    ok(s["hint"] and s["hint"].startswith("block"), f"{w}: key hint shows on a PC ({s['hint']})")
-    await pg.screenshot(path=SH + f"{w}_0_start.png")
-    first = s["card"]
-    # a mouse resting on the first tile must not pull the ring back when the page redraws after a key
-    bb = await pg.evaluate(f"""(()=>{{const r=document.querySelector('#side .tw-card[data-id="{first}"]').getBoundingClientRect(); return [r.left+r.width/2, r.top+r.height/2];}})()""")
-    await pg.mouse.move(bb[0], bb[1]); await pg.wait_for_timeout(200)
-    async def press(k):   # a stray popup (a level-up toast...) would take the key: clear it first
-        await pg.evaluate("document.querySelectorAll('#modal').forEach(m=>m.remove())"); await pg.keyboard.press(k)
-    await press("d"); await pg.wait_for_timeout(400); s = await st()
-    ok(s["card"] != first and s["on"] == s["card"] and s["sky"] in (s["card"], None), f"{w}: D moves to the next skill and the stars follow ({first} -> {s["card"]}, sky {s["sky"]}) ")
-    await press("ArrowLeft"); await pg.wait_for_timeout(400); s = await st(); ok(s["card"] == first, f"{w}: ArrowLeft goes back ({s['card']})")
-    await press("s"); await pg.wait_for_timeout(400); s2 = await st()
-    ok(s2["card"] != first and s2["on"] == s2["card"], f"{w}: S moves down a row ({first} -> {s2['card']})")
-    await press("w"); await pg.wait_for_timeout(400); s = await st(); ok(s["card"] == first, f"{w}: W moves back up ({s['card']})")
-    ok(s["tab"] == "stars", f"{w}: A/D/W/S never opened another tab or moved the map ({s['tab']})")
-    # pick Heavy Armor (as in the owner's picture), go into the stars
-    await pg.evaluate("""document.querySelector('#side .tw-card[data-id="Heavy Armor"]').click()"""); await pg.wait_for_timeout(400)
-    s = await st(); ok(s["card"] == "Heavy Armor" and s["mode"] == "skill", f"{w}: a mouse click moves the keyboard ring ({s})")
-    await pg.screenshot(path=SH + f"{w}_1_skill.png")
-    await pg.keyboard.press("e"); await pg.wait_for_timeout(500); s = await st()
-    ok(s["mode"] == "star" and s["ring"] and s["perk"], f"{w}: E goes into the stars and shows a perk ({s['perk']})")
-    ok("WASD" in (s["hint"] or ""), f"{w}: hint switches to the stars ({s['hint']})")
-    await pg.screenshot(path=SH + f"{w}_2_stars.png")
-    seen = {s["perk"]}
-    for k in ["w", "d", "w", "a", "s", "d"]:
-        await pg.keyboard.press(k); await pg.wait_for_timeout(300); s = await st()
-        if s["mode"] != "star": break
-        seen.add(s["perk"])
-    ok(len(seen) >= 3, f"{w}: W A S D move between stars ({len(seen)} perks seen: {sorted(x for x in seen if x)[:5]})")
-    # in view: the ringed star sits inside the sky box
-    vis = await pg.evaluate("""()=>{const r=document.querySelector('#side .tw-big circle.pkk-ring'), b=document.querySelector('#side .tw-big'); if(!r||!b) return null;
-        const a=r.getBoundingClientRect(), c=b.getBoundingClientRect(); return a.top>=c.top-2&&a.bottom<=c.bottom+2&&a.left>=c.left-2&&a.right<=c.right+2;}""")
-    ok(vis, f"{w}: the ringed star is in view ({vis})")
-    await pg.screenshot(path=SH + f"{w}_3_moved.png")
-    # back with Tab, then in again, go to a perk you can take and take it with E
-    if s["mode"] == "star":
-        await pg.keyboard.press("Tab"); await pg.wait_for_timeout(400); s = await st()
-    ok(s["mode"] == "skill" and not s["ring"] and s["tab"] == "stars" and not await pg.evaluate("!!document.querySelector('#tw')"), f"{w}: Tab goes back to the tiles, compass stays shut ({s['mode']})")
-    await pg.evaluate("""()=>{ __dbg.save().level=30; }"""); await pg.wait_for_timeout(200)
-    await pg.keyboard.press("Enter"); await pg.wait_for_timeout(500); s = await st()
-    ok(s["mode"] == "star", f"{w}: Enter goes into the stars")
-    can = await pg.evaluate("""()=>{const g=[...document.querySelectorAll('#side .tw-big g.st')]; return g.findIndex(x=>x.classList.contains('can'));}""")
-    pts0, n0 = s["pts"], s["nperks"]
-    ok(can >= 0 and pts0 > 0, f"{w}: a perk can be taken (star {can}, {pts0} points)")
-    if can >= 0:
-        if s["star"] != can:   # the sky opens on the lowest perk you can take; else walk to it with the mouse ring
-            await pg.hover(f"#side .tw-big g.st[data-sk-perk='{can}'] circle.hit"); await pg.wait_for_timeout(250)
-            await pg.keyboard.press("e"); await pg.wait_for_timeout(400)
-        s = await st(); ok(s["star"] == can, f"{w}: the ring is on the star that can be taken ({s['star']} vs {can})")
-        await pg.keyboard.press("e"); await pg.wait_for_timeout(500); s = await st()
-        ok(s["nperks"] == n0 + 1 and s["pts"] == pts0 - 1, f"{w}: E took the perk ({n0}->{s['nperks']} perks, {pts0}->{s['pts']} points)")
-        ok(s["mode"] == "star" and s["ring"], f"{w}: still in the stars after taking it")
-        await pg.screenshot(path=SH + f"{w}_4_taken.png")
-    await pg.keyboard.press("Escape"); await pg.wait_for_timeout(400); s = await st()
-    ok(s["mode"] == "skill" and s["tab"] == "stars", f"{w}: Esc in the stars goes back to the tiles ({s['mode']}, {s['tab']})")
-    await pg.keyboard.press("Backspace"); await pg.wait_for_timeout(200)
-    await pg.keyboard.press("Escape"); await pg.wait_for_timeout(300)   # the mouse-hover tooltip over the star closes first (tooltip.js)
-    await pg.keyboard.press("Escape"); await pg.wait_for_timeout(500); s = await st()
-    left = await pg.evaluate("!!document.querySelector('#pausem') || !document.querySelector('#side .tw-starp') || __ui.tab!=='stars'")
-    ok(left, f"{w}: Esc on the tiles works as before (Esc menu or back to the map; tab {s['tab']})")
-    await pg.screenshot(path=SH + f"{w}_5_esc.png")
-    ok(not errs, f"{w}: no page errors {errs[:3]}")
+    st = lambda: pg.evaluate("""()=>({view:STARSKY.view, sk:TABMENU.starSkill, pick:STARSKY.pick, sel:!!document.querySelector('#side .ss-big g.st.sel'), card:!!document.querySelector('#side .ss-perk'), planning:STARSKY.planning})""")
+    if w >= 900:
+        s0 = await st(); ok(s0["view"] == "sky" and s0["sk"] == "One-Handed", f"opens on the sky {s0}")
+        await pg.keyboard.press("ArrowRight"); await pg.wait_for_timeout(500); s = await st()
+        ok(s["sk"] != "One-Handed", f"→ next sign {s['sk']}")
+        await pg.keyboard.press("ArrowLeft"); await pg.wait_for_timeout(500); s = await st()
+        ok(s["sk"] == "One-Handed", f"← back {s['sk']}")
+        await pg.keyboard.press("Enter"); await pg.wait_for_timeout(900); s = await st()
+        ok(s["view"] == "sign" and await pg.evaluate("!!document.querySelector('#side .ss-big svg[data-sky=\"One-Handed\"]')"), f"Enter flies into the sign {s}")
+        await pg.keyboard.press("ArrowUp"); await pg.wait_for_timeout(500); s = await st()
+        ok(s["pick"] and s["sel"] and s["card"], f"an arrow picks a star and shows its perk {s}")
+        p1 = s["pick"]
+        await pg.keyboard.press("d"); await pg.wait_for_timeout(500); s = await st()
+        await pg.keyboard.press("a"); await pg.wait_for_timeout(500); s2 = await st()
+        ok(s["pick"] and s2["pick"] and (s["pick"] != p1 or s2["pick"] != p1), f"W A S D walk the stars {p1} {s['pick']} {s2['pick']}")
+        await pg.screenshot(path=SH + f"keys_{w}.png")
+        # light Armsman with Enter
+        await pg.evaluate("STARSKY.pick='armsman'; __ui.refresh()"); await pg.wait_for_timeout(400)
+        r0 = await pg.evaluate("PERKS.rank(__dbg.save(),'armsman')")
+        await pg.keyboard.press("Enter"); await pg.wait_for_timeout(700)
+        ok(await pg.evaluate("PERKS.rank(__dbg.save(),'armsman')") == r0 + 1, "Enter lights the picked star (takes the perk)")
+        # P: plan, Enter plans the picked star
+        await pg.keyboard.press("p"); await pg.wait_for_timeout(400); s = await st(); ok(s["planning"], "P switches Plan on")
+        await pg.evaluate("STARSKY.pick='savage_strike'; __ui.refresh()"); await pg.wait_for_timeout(400)
+        await pg.keyboard.press("Enter"); await pg.wait_for_timeout(500)
+        ok("savage_strike" in await pg.evaluate("JSON.stringify(__dbg.save().perkPlan||{})"), "Enter plans the picked star while planning")
+        await pg.keyboard.press("p"); await pg.wait_for_timeout(300)
+        await pg.keyboard.press("]"); await pg.wait_for_timeout(700); s = await st()
+        ok(s["view"] == "sign" and s["sk"] != "One-Handed", f"] moves to the next sign {s['sk']}")
+        await pg.keyboard.press("Escape"); await pg.wait_for_timeout(500); s = await st()
+        if s["pick"]: await pg.keyboard.press("Escape"); await pg.wait_for_timeout(500); s = await st()
+        ok(s["view"] == "sky", f"Esc flies back out to the sky {s}")
+        await pg.keyboard.press("Escape"); await pg.wait_for_timeout(400)
+    else:
+        await pg.evaluate("document.querySelector('#side .ss-enter').click()"); await pg.wait_for_timeout(900)
+        ok(await pg.evaluate("!!document.querySelector('#side .ss-big.skc svg[data-w]')"), "phone: the zoomable sky is there")
+        ok(not await pg.evaluate("!!document.querySelector('.pkk-hint')"), "phone: no key hints")
+    ok(not errs, f"no page errors {errs[:2]}")
     await ctx.close()
-async def touch(b):
-    ctx = await b.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True, device_scale_factor=2)
-    pg = await ctx.new_page(); errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
-    await pg.goto(f"http://127.0.0.1:{PORT}/index.html?net=bc&notut&hub=0&p=pkkm"); await pg.wait_for_timeout(1500)
-    await pg.click(".press"); await pg.click(".mi[data-t=new]"); await pg.fill("#nm", "Sigrid"); await pg.click("#begin"); await pg.wait_for_timeout(1500)
-    await pg.evaluate("setInterval(()=>document.querySelectorAll('#modal').forEach(m=>m.remove()),150)")
-    await pg.evaluate("TABMENU.closeHub && TABMENU.closeHub(); __ui.go('stars')"); await pg.wait_for_timeout(700)
-    d = await pg.evaluate("(()=>{const h=document.querySelector('#side .pkk-hint'); return h?getComputedStyle(h).display:'none';})()")
-    ok(d == "none", f"phone: no key hint ({d})")
-    ok(await pg.evaluate("!!document.querySelector('#side .tw-big .skc, #side .skc.tw-big')"), "phone: the zoomable sky is still there")
-    await pg.screenshot(path=SH + "phone.png")
-    ok(not errs, f"phone: no page errors {errs[:3]}")
-    await ctx.close()
+
 async def main():
     async with async_playwright() as p:
-        exe = os.environ.get("CHROME") or ("/usr/bin/google-chrome" if os.path.exists("/usr/bin/google-chrome") else None)
-        b = await (p.chromium.launch(executable_path=exe, args=["--no-sandbox"]) if exe else p.chromium.launch(args=["--no-sandbox"]))
-        for (w, h) in [(1920, 1080), (1440, 900)]: await run(b, w, h)
-        await touch(b)
+        b = await p.chromium.launch(executable_path=(os.environ.get("CHROME") or ("/usr/bin/google-chrome" if os.path.exists("/usr/bin/google-chrome") else None)), args=["--no-sandbox"])
+        await run(b, 1280, 800)
+        await run(b, 412, 915)
         await b.close()
-    print("RESULT", "OK" if not fails else f"FAIL {len(fails)}")
+    print("perkkeys_ui " + ("FAILED: " + "; ".join(fails) if fails else "ok"))
     sys.exit(1 if fails else 0)
 asyncio.run(main())

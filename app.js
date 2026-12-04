@@ -9,6 +9,8 @@
   const pref = (k, d) => { try { const v = JSON.parse(localStorage.getItem("rotn_prefs") || "{}")[k]; return v === undefined ? d : v; } catch (e) { return d; } };
 
   // ------------------------------------------------------------ notifications
+  /* our own names on phone notifications too (they never pass the screen's renamer): worldnames.js */
+  const RNN = (t) => { try { return typeof WORLDNAMES !== "undefined" && WORLDNAMES.on() && typeof t === "string" ? WORLDNAMES.rn(t) : t; } catch (e) { return t; } };
   async function askOnce() {
     if (!LN) return;
     try {
@@ -26,7 +28,7 @@
     try {
       if ((await LN.checkPermissions()).display !== "granted") return;
       await clearAll();
-      const plain = (t) => String(t || "").replace(/[-]\s?/g, "");   // game icons only exist in the game's font
+      const plain = (t) => RNN(String(t || "")).replace(/[-]\s?/g, "");   // game icons only exist in the game's font
       const list = (window.__ui?.upcoming?.() || []).map((n) => ({ id: n.id, title: plain(n.title), body: plain(n.body), channelId: "road", schedule: { at: new Date(n.at), allowWhileIdle: true } }));
       if (list.length) await LN.schedule({ notifications: list });
     } catch (e) { /* never block going to the background */ }
@@ -39,7 +41,7 @@
   let pendingAnswer = null;
   const IV = () => (typeof INVITES !== "undefined" ? INVITES : null);
   const pl = () => typeof I18N !== "undefined" && I18N.lang() === "pl";
-  const trPl = (t) => (pl() ? I18N.tr(t) ?? t : t);
+  const trPl = (t) => RNN(pl() ? I18N.tr(t) ?? t : t);
   async function setupInvites() {
     if (!LN) return;
     try {
