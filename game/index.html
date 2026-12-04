@@ -6835,6 +6835,12 @@ html[lang=pl] .au-tile b{-webkit-line-clamp:3}
 @media (max-width:700px){.st-row>*,.st-few>*{min-height:44px}}
 @media (prefers-reduced-motion:reduce){.st-row::before,.st-row::after{transition:none}}
 html.a11y-still .st-row::before,html.a11y-still .st-row::after{transition:none}
+
+/* [stun] the turns of stun left on a portrait, a stunned foe's lost move */
+#tbf.c2 .tbini.ini2 .inimk .inin{position:absolute;right:-6px;top:-7px;min-width:11px;height:11px;padding:0 2px;border-radius:6px;background:#e8c060;color:#201808;font:700 9px/11px "Barlow Semi Condensed",sans-serif;font-style:normal}
+#tbf.c2 .tbini.ini2 .inimk[data-k="stunned"]{border-color:#e8c060;color:#ffe6a0}
+#tbf.c2 .tbini.ini2 .iniint.skip{color:#ffe6a0;opacity:.9}
+.tbbub.stun .tbint{border-color:#e8c060}
 /* [parity] PC map home: the survival strip floats under the compass (phones show it on the World screen, hidden under the PC map) */
 .pcsurv{display:none}
 html.pcmap.pc-home .pcsurv.on{display:block;position:fixed;top:50px;left:50%;transform:translateX(-50%);z-index:4;width:min(440px,36vw)}
@@ -6946,6 +6952,7 @@ html.pcmap .pcsurv .wxcold{margin:0}
 <script src="mg_games.js"></script>
 <script src="mg_pc.js"></script>
 <script src="tbradial.js"></script>
+<script src="stun.js"></script>
 <script src="initiative.js"></script>
 <script src="tbfight.js"></script>
 <script src="sharedfight.js"></script>
@@ -7367,6 +7374,7 @@ html.pcmap .pcsurv .wxcold{margin:0}
 <script src="i18n_perkreset.js"></script>
 <script src="i18n_defeat.js"></script>
 <script src="i18n_initiative.js"></script>
+<script src="i18n_stun.js"></script>
 <script src="i18n_names.js"></script>
 <script src="i18n_updfix.js"></script>
 <script src="i18n_threeap.js"></script>
@@ -7394,6 +7402,7 @@ html.pcmap .pcsurv .wxcold{margin:0}
 <script src="i18n_dialogue.js"></script>
 <script src="i18n_fightlog.js"></script>
 <script src="i18n_sweep3.js"></script>
+<script src="i18n_plitems.js"></script>
 <script src="i18n_firsthour.js"></script>
 <script src="i18n_perks2x.js"></script>
 <script src="i18n_combatmod.js"></script>

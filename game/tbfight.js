@@ -208,9 +208,9 @@ const TB = (() => {
   const costHTML = (c) => (c && (c.sp > 0 || c.mp > 0 || c.hp > 0) ? [["sp", c.sp], ["mp", c.mp], ["hp", c.hp]].filter(([, v]) => v > 0).map(([k, v]) => `<em class="rc ${k}">${v}</em>`).join("") : `<em class="rc free">✓</em>`);
   const isSpell = (a) => /^(spell|dual|scroll):/.test(a);
   /* [OURS] shared party fights: the foe's state handed over to a player's phone for their turn and back (sharedfight.js) */
-  const FOE_KEYS = ["foeSt", "eParalyzed", "tbStunLeft", "tbStunCd", "tbStunRound", "stagger", "calmTurns", "bleed", "kit", "kitDot", "kitLast", "stk", "dStance", "fearTurns", "disarmed", "soulTrap", "eMagic", "fpAvoided", "ehp0", "foeTgts", "fcap"];
+  const FOE_KEYS = ["foeSt", "eParalyzed", "tbStunLeft", "tbStunCd", "tbStunRound", "stunImm", "stunTook", "stunSure", "stunRolled", "stunT", "stagger", "calmTurns", "bleed", "kit", "kitDot", "kitLast", "stk", "dStance", "fearTurns", "disarmed", "soulTrap", "eMagic", "fpAvoided", "ehp0", "foeTgts", "fcap"];
   /* what a teammate's spell can leave on someone (spellbook.js): handed back with the turn */
-  const BUFF_KEYS = ["ward", "reflect", "armorRed", "armorT", "imbue", "thorns", "heroT", "unseen", "dmg", "_baseDmg"];
+  const BUFF_KEYS = ["stun", "stunImm", "ward", "reflect", "armorRed", "armorT", "imbue", "thorns", "heroT", "unseen", "dmg", "_baseDmg"];
   /* "You hit the bandit" from one phone reads "Beta hits the bandit" on the others */
   const IRREG = { are: "is", were: "was", have: "has", do: "does", go: "goes", can: "can", "can't": "can't", will: "will", "don't": "doesn't", may: "may", must: "must", could: "could" };
   const conj = (w) => IRREG[w.toLowerCase()] || (/ed$/.test(w) ? w : /(s|sh|ch|x|z|o)$/.test(w) ? w + "es" : /[^aeiou]y$/.test(w) ? w.slice(0, -1) + "ies" : w + "s");
@@ -376,7 +376,7 @@ const TB = (() => {
       const f = this.f; this.wave++;
       const a = this.grp?.n > 1 && typeof FOEGROUPS !== "undefined" ? FOEGROUPS.next(f, this.wave - 1) : null;
       if (a) this.ehpMax = Math.round(this.ehpBase * (this.grp.hpMul[this.wave - 1] || 1));
-      f.ehp = this.ehpMax; f.fpAvoided = false; f.tbStunLeft = 0; f.tbStunCd = 0;
+      f.ehp = this.ehpMax; f.fpAvoided = false; f.tbStunLeft = 0; f.tbStunCd = 0; f.eParalyzed = 0; f.stunImm = 0; f.stunTook = false;
       if (typeof FOEKIT !== "undefined") { const dt = f.kitDot; FOEKIT.setup(f); f.kitDot = dt; }   // the next one has its own kit
       if (typeof FIGHTREAD !== "undefined") FIGHTREAD.plan(this);
       if (typeof FOEINTENT !== "undefined") FOEINTENT.plan(this);   // and who each move goes for
@@ -441,9 +441,10 @@ const TB = (() => {
         const o = this.order[this.idx];
         if (!o) continue;
         if (o.done || o.out) { this.idx++; continue; }
-        if (o.skip && !INIT.hero(o)) { this.skipSlot(o); this.idx++; continue; }   // stunned or frozen: this slot is lost
+        if (o.skip) { this.skipSlot(o); this.idx++; continue; }   // stunned or frozen (a foe or a hero): this slot is lost
         if (INIT.hero(o)) { this.openGroup(); continue; }
         this.cur = o; this.autoActor(o); o.done = true; this.idx++;
+        INIT.acted(this, o);   // [stun] a real turn: the brace after a stun wears off
       }
       return this.finish();
     }
@@ -452,10 +453,11 @@ const TB = (() => {
       if (typeof INIT === "undefined" || this.mirror) return;
       for (const t of INIT.refresh(this)) { this.lines.them.push(t); this.emit("foe", t, "tick"); }
     }
-    /* a stunned or frozen foe's slot comes up: it loses it */
+    /* a stunned or frozen fighter's slot comes up: it loses it ("Stunned — skips this turn"; stun.js) */
     skipSlot(o) {
       const t = INIT.spend(this, o);
-      if (t) { this.lines.them.push(t); this.emit("foe", t, "foe", { dmg: 0, skipped: o.moves || 1 }); }
+      if (t && INIT.hero(o)) { this.lines.me.push(t); this.emit(o.id === "me" ? "me" : "ally", t, "tick", { dmg: 0, skipped: 1, stun: 1, name: o.id === "me" ? undefined : o.name }); return; }
+      if (t) { this.lines.them.push(t); this.emit("foe", t, "foe", { dmg: 0, skipped: o.moves || 1, stun: 1 }); }
       if (this.field && typeof FOEFIELD !== "undefined") FOEFIELD.skip(this, o);   // [rows] the stunned foe's move is the one lost
     }
     /* a real player in a party fight whose own phone picks (an older or offline phone: the AI never plays them) */
@@ -506,7 +508,7 @@ const TB = (() => {
         this.cur = left[0].o;
         return { turn: "wait", who: left.map((w) => w.name).join(", "), n: left.length, until: 0, quiet: this.quiet(now).map((w) => ({ pid: w.pid, name: w.name })) };
       }
-      for (const o of gr.members) o.done = true;   // everyone in it is done: on to what comes after
+      for (const o of gr.members) { o.done = true; INIT.acted(this, o); }   // everyone in it is done: on to what comes after ([stun] braces wear off)
       this.idx = gr.end; this.gr = null;
       this.tidy();
       return null;
@@ -1565,7 +1567,7 @@ const TB = (() => {
     const fs = {}; for (const k of FOE_KEYS) if (f[k] !== undefined) fs[k] = f[k];
     const e = {}; for (const [k, v] of Object.entries(f.e || {})) if (!["loot", "drops", "group"].includes(k) && typeof v !== "function") e[k] = v;
     const look = typeof HEROART !== "undefined" && HEROART.lookOf ? (() => { try { return HEROART.lookOf(f.s); } catch (x) { return null; } })() : null;
-    const roster = [{ k: "host", host: true, player: true, row: typeof FOEFIELD !== "undefined" ? FOEFIELD.myRow(f) : null, name: f.s.name || "Leader", hp: liveHp(f.hp), hpMax: G.maxHealth(f.s), down: f.hp <= 0, look, ward: Math.round(f.ward || 0), form: typeof BEASTPATH !== "undefined" ? BEASTPATH.form(f) : null, ...(f.potOT ? { potOT: f.potOT } : {}) },
+    const roster = [{ k: "host", host: true, player: true, row: typeof FOEFIELD !== "undefined" ? FOEFIELD.myRow(f) : null, name: f.s.name || "Leader", ...(f.meStun > 0 ? { stun: f.meStun } : {}), ...(f.meStunImm > 0 ? { stunImm: f.meStunImm } : {}), hp: liveHp(f.hp), hpMax: G.maxHealth(f.s), down: f.hp <= 0, look, ward: Math.round(f.ward || 0), form: typeof BEASTPATH !== "undefined" ? BEASTPATH.form(f) : null, ...(f.potOT ? { potOT: f.potOT } : {}) },
       ...all.map((a) => { a.tbk = a.tbk || (a.pid ? "p:" + a.pid : "a" + ++kseq);
         const o = { k: a.tbk, pid: a.pid || null, name: a.name, hp: liveHp(a.hp || 0), hpMax: Math.round(a.maxHp || a.hpMax || a._max || a.hp0 || Math.max(1, a.hp || 1)), down: !!a.down || !f.allies.includes(a),
           player: !!a.player, follower: !!(a.follower || a.kind === "follower"), role: a.role || null, row: typeof FOEFIELD !== "undefined" ? FOEFIELD.allyRow(a) : null, look: a.look || null, kind: a.kind || null, fid: a.fid || null };
@@ -1585,7 +1587,8 @@ const TB = (() => {
     const fp = fingerprint({ ehp: liveHp(f.ehp), round: sess.round, wave: sess.wave, endWon: f.endWon, roster });   // [fightsync] what every screen should show now (sharedfight.js checks it)
     return { v: 2, fp, foeE: e, fs, kind: sess.kind, hitters: sess.hitters || 0, roster,
       order: sess.order.map((o) => { const x = { id: o.id, name: o.name, init: o.init, pid: o.al?.pid || null, fid: o.al?.fid || null };
-        for (const k of ["side", "u", "uid", "grp", "slot", "moves", "mv", "d", "spd", "gap", "push", "why", "skip", "out", "done"]) if (o[k] != null && o[k] !== false && o[k] !== 0) x[k] = o[k];
+        for (const k of ["side", "u", "uid", "grp", "slot", "moves", "mv", "d", "spd", "gap", "push", "why", "skip", "out", "done", "sn"]) if (o[k] != null && o[k] !== false && o[k] !== 0) x[k] = o[k];
+        if (typeof INIT !== "undefined" && INIT.stunOf) { const sn = INIT.stunOf(sess, o); if (sn > 0) x.sn = sn; else delete x.sn; }   // [stun] turns of stun left, for every phone's roster
         return x; }), idx: sess.idx, gnow: sess.gr ? sess.order[sess.gr.start]?.grp || 0 : 0,
       next: typeof INIT !== "undefined" && sess.ini ? INIT.predict(sess).map((o) => ({ id: o.id, name: o.name, init: o.init, side: o.side, slot: o.slot, pid: o.al?.pid || null, fid: o.al?.fid || null, uid: o.uid })) : [],
       cur: sess.cur ? { id: sess.cur.id, name: sess.cur.name, pid: sess.cur.al?.pid || null } : null, evs,

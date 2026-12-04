@@ -371,7 +371,7 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     ["Sold at your stall: {n} things", "Sprzedane na twoim straganie: {n} {n:pl:rzecz|rzeczy|rzeczy}"],
     ["Bounty reward: {title}", "Nagroda z tablicy: {title}"],
     ["{n} gold waiting on the board.", "{n} złota czeka na tablicy."],
-    ["{what} at {place}", "{what}: {place}"],
+    // [plitems] "{what} at {place}" matched any sentence with "at" in it ("improve gear further: grindstone"): now a rule in I18N_EXTRA.pat below that needs a capitalised name
     ["Heard in {town}", "Zasłyszane: {town}"],
     ["{n} gold left, wages are {w} a day.", "Zostało {n} złota, pensje to {w} dziennie."],
     ["Unpaid staff leave.", "Nieopłacona służba odchodzi."],
@@ -395,6 +395,7 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     "Show performance": "Pokaż wydajność",
     "Shows frames per second and slow moments in a corner.": "Pokazuje w rogu klatki na sekundę i chwile przycięcia.",
   });
+  I18N_EXTRA.pat.push([/^([^.!?]{2,60}) at ((?:the )?\p{Lu}[\p{L}'’-]*(?: [\p{Lu}][\p{L}'’-]*){0,3})$/u, (m) => { try { const a = I18N.tr(m[1]), b = I18N.tr(m[2].replace(/^the /, "")); return a != null ? `${a}: ${b ?? m[2].replace(/^the /, "")}` : null; } catch (e) { return null; } }]);   // [plitems] "Goods at Whiterun"
   I18N_EXTRA.pat.unshift([/^(\d+) fps · slow (\d+) \((\d+) ms\/10s\)(.*)$/, (m) => `${m[1]} kl./s · przycięcia ${m[2]} (${m[3]} ms/10 s)${m[4].replace(" · saver", " · oszczędzanie")}`]);
 
   /* ---------------------------------------------------------------- pcupdate.js and bugreport.js */

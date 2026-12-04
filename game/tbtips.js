@@ -34,9 +34,9 @@ const TBTIPS = (() => {
       return `A heavy swing: about ${rangeOf(f, a, d)} damage and it can stagger the foe. ${apTxt}`;
     }
     if (a === "block") return f.shield
-      ? `Slam your shield into the foe: small damage and they're stunned and lose their next turn. Costs a lot of stamina. ${apTxt}`
+      ? `Slam your shield into the foe: small damage and they're stunned and skip their next turn (bosses often shake it off). Costs a lot of stamina. ${apTxt}`
       : `Raise your guard: the next blow is partly blocked. ${apTxt}`;
-    if (a === "bash") return `Slam your shield into the foe: small damage and they're stunned and lose their next turn. Costs a lot of stamina. ${apTxt}`;
+    if (a === "bash") return `Slam your shield into the foe: small damage and they're stunned and skip their next turn (bosses often shake it off). Costs a lot of stamina. ${apTxt}`;
     if (a === "flee") return "Try to break away from the fight. Ends your turn; the foe may cut you off.";
     if (a === "end") return "End your turn. AP you didn't spend become guard: 10% less damage each, up to 30%, until your next turn.";
     const [k, arg] = a.split(":");
