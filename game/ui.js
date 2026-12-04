@@ -432,7 +432,7 @@
       ${typeof I18N !== "undefined" ? `<h3>Language</h3>${I18N.settingRow(seg)}` : ""}
       <h3>Look</h3>
       ${typeof LIGHTFX !== "undefined" ? LIGHTFX.settingsHTML(seg) : ""}
-      ${typeof PAINTEDMAP !== "undefined" ? PAINTEDMAP.settingsHTML(seg) : ""}
+      ${typeof PAINTEDMAP !== "undefined" ? PAINTEDMAP.settingsHTML(seg) : ""}${typeof WTAB !== "undefined" ? WTAB.settingsHTML(seg) : ""}
       ${typeof LOCINTRO !== "undefined" ? LOCINTRO.settingsHTML(seg) : ""}
       ${typeof DIORAMA !== "undefined" ? DIORAMA.settingsHTML(seg) : ""}
       ${typeof MOTION !== "undefined" ? `<div class="setrow"><span>Motion</span>${seg("motion", [["full", "Full"], ["lite", "Lite"], ["off", "Off"]], MOTION.pref())}</div>` : ""}
@@ -472,6 +472,7 @@
     if (typeof GATHER2 !== "undefined" && GATHER2.prefTap(k, v, S)) { SOUND.fx("click"); if (S) persist(); return true; }   // Gathering → mini-games, pick as you pass (gather2.js)
     if (typeof PAINTEDMAP !== "undefined" && PAINTEDMAP.pref(k, b.dataset.v)) { SOUND.fx("click"); if (S) { try { renderPanel(true); } catch { /* title screen */ } } return true; }   // Graphics → Roads on the map (paintedmap.js)
     if (typeof LOCINTRO !== "undefined" && LOCINTRO.pref(k, b.dataset.v)) { SOUND.fx("click"); return true; }
+    if (typeof WTAB !== "undefined" && WTAB.pref(k, b.dataset.v)) { SOUND.fx("click"); if (S) { try { renderPanel(true); } catch { /* title screen */ } } return true; }   // Map → Full-screen map (worldtab.js)
     if (typeof DIORAMA !== "undefined" && DIORAMA.pref(k, b.dataset.v)) { SOUND.fx("click"); return true; }   // Look → Road view: Diorama / Classic (diorama.js)   // Look → Location introductions (locintro.js)
     if (typeof PCMAP !== "undefined" && PCMAP.pref(k, b.dataset.v)) { SOUND.fx("click"); return true; }   // Map → Map quality (pcmap.js, mapfx.js)
     if (typeof LIGHTFX !== "undefined" && LIGHTFX.pref(k, b.dataset.v)) { SOUND.fx("click"); if (S) { try { renderPanel(true); } catch { /* title screen */ } } return true; }   // Graphics → Lighting
@@ -698,6 +699,7 @@
       if ($("#modal")) { if (!$("#modal [data-act=enc], #modal [data-act=ev], #modal [data-act=guard]")) closeModal(); return true; }
       if (typeof MAPQOL !== "undefined" && MAPQOL.closeKey()) return true;   // [qolmod] the map key card
       if (typeof MAPSHEET !== "undefined" && MAPSHEET.isOpen()) { MAPSHEET.close(); selected = null; return true; }   // [map-panels] a caravan's, place's or hero's panel: back closes it
+      if (typeof WTAB !== "undefined" && WTAB.back()) return true;   // [worldtab] the map actions dial, then the World sheet
       if (typeof LOCSCREEN !== "undefined" && LOCSCREEN.closeSheet()) return true;   // a card open on the place's scene
       if (typeof DWEMER !== "undefined" && DWEMER.closeOv()) return true;   // a lexicon / valve puzzle (dwemer.js)
       if (typeof BLACKREACH !== "undefined" && BLACKREACH.close()) return true;   // the Blackreach map (blackreach.js)
@@ -833,6 +835,8 @@
     step("sndBtn", () => { $("#sndBtn").onclick = openSound; });
     step("socBtn", () => { $("#socBtn").onclick = () => { SOUND.fx("click"); closeMenu(); tab = "social"; bump(); renderTabs(); renderPanel(true); if (typeof MENUTOP !== "undefined") MENUTOP.top(); else $("#side").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" }); }; });
     step("side", () => { $("#side").addEventListener("click", onPanelClick); });
+    step("WTAB", () => { if (typeof WTAB !== "undefined") WTAB.mount({ S: () => S, tab: () => tab, onPanelClick: (e) => onPanelClick(e), kick: () => kickMap(), pinAt: (x, y) => openPinDialog(x, y), view: () => view, party: () => party, others: () => others }); });   // [worldtab] the World tab: full-screen map, slim HUD, dial (worldtab.js)
+    step("LIVEMAP", () => { if (typeof LIVEMAP !== "undefined") LIVEMAP.mount({ S: () => S, view: () => view, reduce: () => reduceMotion, on: () => !!S && mapOnScreen && !mapCovered() && !!$("#map") && (tab === "map" || (typeof PCMAP !== "undefined" && PCMAP.on())) && !S.dungeon }); });   // [worldtab] smoke, birds, weather, travellers, party banners over the map (livemap.js)
     step("ls", () => { { let ls = $("#locs"); if (!ls) { ls = document.createElement("div"); ls.id = "locs"; ls.hidden = true; document.body.appendChild(ls); } ls.addEventListener("click", onPanelClick); ls.addEventListener("change", onPanelChange); } });   // locscreen.js: the place full screen
     step("side", () => { $("#side").addEventListener("change", onPanelChange); });
     step("side", () => { $("#side").addEventListener("input", onPanelInput); });
@@ -4124,7 +4128,7 @@
     return `${charNav("stats")}${idPanel("stats", typeof IMM !== "undefined" ? IMM.stats(S) : "")}${crimes ? idPanel("crimes", crimes) : ""}${typeof EXPLORE !== "undefined" && typeof MENUS === "undefined" ? idPanel("finds", EXPLORE.panel(S)) : ""}`;
   }
   function panelDiary() {
-    return `${charNav("diary")}<div class="panel" id="j-log"><h2> Diary</h2><p class="sub">Everything that happened to you, newest first.</p><div class="log">${S.journal.map((j) => `<div><time>${new Date(j.t * 1000).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</time>${esc(j.text)}</div>`).join("") || '<p class="sub">Nothing yet.</p>'}</div></div>`;
+    return `${charNav("diary")}${typeof JDIARY !== "undefined" ? JDIARY.panel(S) : ""}<div class="panel" id="j-log"><h2> Diary</h2><p class="sub">Everything that happened to you, newest first.</p><div class="log">${S.journal.map((j) => `<div><time>${new Date(j.t * 1000).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</time>${esc(j.text)}</div>`).join("") || '<p class="sub">Nothing yet.</p>'}</div></div>`;
   }
   /* [journal] World → Places: the place list (search, filters, Go) and cleared places with when they fill up again */
   function panelPlaces() {
