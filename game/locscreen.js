@@ -179,6 +179,10 @@ const LOCSCREEN = (() => {
     const sp = spots(o), pos = layout(l, sp.map((x) => x.id), kind), pics = backdrop(l), sk = sky(l, hold);
     const indoor = INDOOR.test(pics.find((p) => !/^place-/.test(p)) || "") && !/^place-/.test(pics[0]);
     if (sheetOpen && !(o.sheets || {})[sheetOpen]) sheetOpen = "";
+    if (typeof TOWNVIEW !== "undefined") {   // townview.js: the painting with its places on top, a short list of what's open below, main actions pinned
+      const flav0 = FLAVOUR[l] || (typeof NCRLIFE !== "undefined" && NCRLIFE.flavour(l)) || (typeof NCREG !== "undefined" && NCREG.placeLine(S, l)) || KIND_LINE[kind] || "";
+      return TOWNVIEW.html({ S, l, kind, sp, pics, sk, flav: flav0, hold, wanted: o.wanted, people: people(o), sheets: o.sheets, sheetOpen, sections: o.sections || [], names: o.names || {}, KIND_NAME, PN, HN, indoor });
+    }
     const bg = pics.map((p) => (/^data:|\//.test(p) ? `url("${p}")` : `url("${p}.webp")`)).join(",");
     const GRP = { inn: "Inn", districts: "Districts", market: "Market", services: "Services & trainers", work: "Work & jobs", home: "Your home", events: "Events & fun", here: "Here" };
     let lastG = null;
@@ -218,15 +222,16 @@ const LOCSCREEN = (() => {
     const ae = document.activeElement, focusId = r.contains(ae) ? ae.dataset.id : null;
     if (h !== lastHtml) {
       /* a redraw (clock tick, gold changed...) keeps the drifting picture, the list's and the open card's scroll */
-      const oldBg = r.querySelector(".ls-bg"), keep = {}; r.querySelectorAll(".ls-spots, .ls-sheet:not([hidden])").forEach((x) => { keep[x.className + (x.dataset.sheet || "")] = x.scrollTop; });
+      const oldBg = r.querySelector(".ls-bg"), keep = {}; r.querySelectorAll(".ls-spots, .tv-scroll, .tv-list, .ls-sheet:not([hidden])").forEach((x) => { keep[x.className + (x.dataset.sheet || "")] = x.scrollTop; });
       const t = document.createElement("template"); t.innerHTML = h;
       const nb = t.content.querySelector(".ls-bg");
       if (oldBg && nb && oldBg.getAttribute("style") === nb.getAttribute("style") && r.querySelector(".ls")?.dataset.place === t.content.querySelector(".ls")?.dataset.place) nb.replaceWith(oldBg);
       r.replaceChildren(t.content); lastHtml = h;
-      r.querySelectorAll(".ls-spots, .ls-sheet:not([hidden])").forEach((x) => { const v = keep[x.className + (x.dataset.sheet || "")]; if (v) x.scrollTop = v; });
+      r.querySelectorAll(".ls-spots, .tv-scroll, .tv-list, .ls-sheet:not([hidden])").forEach((x) => { const v = keep[x.className + (x.dataset.sheet || "")]; if (v) x.scrollTop = v; });
     }
     r.hidden = false; document.body.classList.add("locs-on");
     fitBottom();
+    if (typeof TOWNVIEW !== "undefined") { try { TOWNVIEW.mount(r); } catch (e) { /* the places stay where the CSS puts them */ } }
     if (typeof DAYLIGHT !== "undefined") { try { DAYLIGHT.scene(r); } catch (e) { /* the light never breaks the scene */ } }   // daylight.js: time of day and weather on the painting
     if (focusId != null) { const b = r.querySelector(`.ls-spot[data-id="${CSS.escape(focusId)}"]`); if (b) b.focus({ preventScroll: true }); }
   }
@@ -279,7 +284,7 @@ const LOCSCREEN = (() => {
       const k = e.key.length === 1 ? e.key.toLowerCase() : e.key, dir = DIRS[k];
       if (e.key === "Escape" && sheetOpen) { e.preventDefault(); e.stopImmediatePropagation(); openSheet(""); return; }
       if (!dir || sheetOpen) return;
-      const btns = [...root.querySelectorAll(".ls-spot, .ls-who[data-act]")].filter((b) => b.offsetParent);
+      const btns = [...root.querySelectorAll(".ls-spot, .ls-who[data-act], .tv-pin:not([hidden]), .tv-act")].filter((b) => b.offsetParent && !b.closest("details:not([open])"));
       if (!btns.length) return;
       e.preventDefault(); e.stopImmediatePropagation();
       const cur = btns.includes(document.activeElement) ? document.activeElement : null;
