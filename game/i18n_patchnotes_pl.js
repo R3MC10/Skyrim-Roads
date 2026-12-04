@@ -7,6 +7,16 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b502-towntab": ["Miasto, Społeczność i Menu po prostu",
+      "Gdy wchodzisz do miasta, widzisz samo miasto: jego obraz ze świecącymi miejscami na budynkach (karczma, kuźnia, targ, świątynia, dzielnice, twój dom, loża, stajnie...). Dotknij jednego, żeby wejść; przycisk wstecz wyprowadza cię z powrotem.",
+      "Nocą zapalają się okna, a miejsca świecą razem z nimi. Zamknięte miejsca robią się szare.",
+      "Ludzie, którzy mają dla ciebie robotę, są zaznaczeni na obrazie: „!” to zadanie albo zlecenie tutaj, „?” to coś do oddania. Złoty to główna historia, srebrny zadanie poboczne, brązowy zlecenie, czerwony frakcja.",
+      "Pod obrazem jest krótka lista: co dzieje się teraz, twoje zwykłe przystanki i sprzedaż gratów, a potem to, co jest teraz otwarte: Sklepy, Usługi, Praca i Twoje miejsca. Długie grupy i zamknięte miejsca się zwijają.",
+      "Karczma, Sprzedaj graty, Dziennik i Wyjdź zawsze są na dole ekranu. Farmy, obozy i inne miejsca w dziczy działają tak samo.",
+      "Społeczność ma trzy duże zakładki: Ludzie (na górze twoja drużyna z rolą i gotowością każdego, Zaproś i Opuść, niżej znajomi), Razem i Czat. Kompania, Wymiany, Frakcja i Królestwo są pod Więcej.",
+      "Razem otwiera się na dużych kafelkach, po jednym na każde wspólne zajęcie. Prywatne wiadomości są teraz w Czacie.",
+      "Menu to kilka dużych kafelków: Ustawienia, Pomoc, Nowości, Zgłoś problem, Diagnostyka oraz Konto i zapis. Cała reszta jest w zakładkach na dole (i pod Wszystkie ekrany).",
+      "Ustawienia są podzielone na zakładki Gra, Dźwięk, Ekran, Sterowanie i Konto. Wyszukiwarka nadal znajduje każde ustawienie i przeskakuje na właściwą zakładkę."],
     "b501-fixpl": ["Poprawki polskiego",
       "Polski: karty „Nowość” do wspólnej gry ze znajomymi, nazwy gildii w Dzienniku i kilka zdań dla bohaterek (ogłuszona, zapisana, sama) brzmią teraz jak trzeba."],
     "b500-feelfx": ["Północ brzmi i czuje się jak trzeba",

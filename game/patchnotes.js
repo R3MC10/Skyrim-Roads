@@ -10,6 +10,17 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
+    { id: "b502-towntab", build: 502, date: "4 Dec 2026", title: "Town, Social and Menu made simple", items: [
+      "Arriving in a town shows the town itself: its painting with glowing places standing on the buildings (inn, smithy, market, temple, districts, your house, the lodge, stables...). Tap one to walk in; its back button brings you out again.",
+      "At night the windows light up and the places glow with them. Closed places go grey.",
+      "People with work for you are marked on the picture: a \"!\" for a quest or job here, a \"?\" when you can hand one in. Gold is the main story, silver a side quest, brown a job, red a faction.",
+      "Under the picture there's a short list: what's happening right now, your usual stops and Sell junk, then what's open now in Shops, Services, Work and Your places. Long groups and closed places fold away.",
+      "Inn, Sell junk, Journal and Leave always sit at the bottom of the screen. Farms, camps and other places in the wilds work the same way.",
+      "Social has three big tabs: People (your party on top with everyone's role and Ready state, Invite and Leave, then your friends), Together and Chat. Company, Trades, Faction and Realm are under More.",
+      "Together opens on big tiles, one for each thing to do with friends. Private messages are inside Chat now.",
+      "The Menu is a few big tiles: Settings, Help, Patch notes, Report a problem, Diagnostics and Account & save. Everything else is on the tabs at the bottom (and under All screens).",
+      "Settings are split into Game, Sound, Display, Controls and Account tabs. Search still finds every setting and jumps to the right tab.",
+    ] },
     { id: "b501-fixpl", build: 501, date: "4 Dec 2026", title: "Polish fixes", items: [
       "Polish: the \"New\" cards for doing things with friends, the Journal's guild names and a few lines for heroines (stunned, signed up, on your own) now read right.",
     ] },
