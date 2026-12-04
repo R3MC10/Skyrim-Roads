@@ -35,6 +35,7 @@ const TOWNVIEW = (() => {
   const LIST = [["shops", "Shops", ["market"]], ["services", "Services", ["inn", "services"]], ["work", "Work", ["work"]], ["mine", "Your places", ["home"]]];
   const FOLDED = [["more", "More places", ["districts", "events"]]];
   const SHOW_N = 4;
+  const MAP_MAX = 16;   // places on the picture at most (phones fit fewer: the rest are in the list)
   /* short names for the picture (the list keeps the full ones) */
   const PIN = { inn: "Inn", general: "Shop", blacksmith: "Smith", market: "Stalls", stables: "Stables", wizard: "Wizard", home: "Home", alchemy: "Alchemy", train: "Trainers", forge: "Forge",
     notice: "Bounty", jobs: "Jobs", hire: "Hirelings", temple: "Temple", enchanter: "Enchanter", carriage: "Carriage", docks: "Docks", hall: "Hall", halls: "Halls", hmlodge: "Lodge", nclodge: "Lodge",
@@ -99,8 +100,9 @@ const TOWNVIEW = (() => {
   }
   /* which places go on the picture, best first */
   function onMap(sp, mk = {}) {
-    return sp.filter((x) => !x.sheet || x.id === "main" || x.id === "hunt").map((x) => x.id)
-      .sort((a, b) => (mk[b] ? 1 : 0) - (mk[a] ? 1 : 0) || rankOf(a) - rankOf(b));
+    /* buildings only (and a wild place's own card), never more than MAP_MAX: the picture stays a picture */
+    return sp.filter((x) => (!x.sheet || x.id === "main" || x.id === "hunt") && (mk[x.id] || x.sheet || rankOf(x.id) < 99)).map((x) => x.id)
+      .sort((a, b) => (mk[b] ? 1 : 0) - (mk[a] ? 1 : 0) || rankOf(a) - rankOf(b)).slice(0, MAP_MAX);
   }
 
   // ------------------------------------------------------------ anchors: where on the painting places can stand (% of the picture)
@@ -239,11 +241,11 @@ const TOWNVIEW = (() => {
     st.classList.toggle("tv-big", pc);
     /* free cells for a place whose own spot is taken: the nearest one to where it wanted to stand */
     const cells = [];
-    for (let cy = top + 22; cy <= h - ph + 18; cy += ph) for (let cx = pw / 2 + 2; cx <= w - pw / 2 - 2; cx += pw) cells.push([cx, cy]);
+    for (let cy = top + ph / 2 + 2; cy <= h - ph / 2 - 2; cy += ph) for (let cx = pw / 2 + 2; cx <= w - pw / 2 - 2; cx += pw) cells.push([cx, cy]);
     const free = (x, y) => !taken.some((t) => Math.abs(t[0] - x) < pw && Math.abs(t[1] - y) < ph);
     for (const p of pins) {
       let x = ox + (+p.dataset.ax / 100) * dw, y = oy + (+p.dataset.ay / 100) * dh;
-      x = Math.max(pw / 2 + 2, Math.min(w - pw / 2 - 2, x)); y = Math.max(top + 22, Math.min(h - ph + 18, y));
+      x = Math.max(pw / 2 + 2, Math.min(w - pw / 2 - 2, x)); y = Math.max(top + ph / 2 + 2, Math.min(h - ph / 2 - 2, y));
       if (!free(x, y)) {
         const c = cells.filter((q) => free(q[0], q[1])).sort((a, b) => Math.hypot(a[0] - x, a[1] - y) - Math.hypot(b[0] - x, b[1] - y))[0];
         if (c) [x, y] = c;
