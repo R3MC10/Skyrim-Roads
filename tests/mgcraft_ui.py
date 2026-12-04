@@ -288,6 +288,25 @@ async def no_clock_and_auto(b):
     await ctx.close()
 CGQ = "good"
 
+async def perf(b):
+    """a slow phone (CPU x4): every game stays smooth while it waits and while you work it (frame gaps p95)"""
+    ctx = await b.new_context(viewport={"width": 412, "height": 915}, has_touch=True, is_mobile=True, device_scale_factor=2.6)
+    pg = await ctx.new_page()
+    await pg.goto(f"http://localhost:{PORT}/index.html?released&nosamples&notut&mgwait", timeout=120000); await pg.wait_for_timeout(2500)
+    await pg.evaluate(HELP)
+    cdp = await ctx.new_cdp_session(pg); await cdp.send("Emulation.setCPUThrottlingRate", {"rate": float(os.environ.get("PERF_RATE", "4"))})
+    for k, (g, _) in GAMES.items():
+        await pg.evaluate(f"() => __ct.start('{k}', {g}, false)"); await pg.wait_for_timeout(600)
+        gaps = await pg.evaluate("""() => new Promise((res) => { const g = []; let last = performance.now(), t0 = last; const z = __ct.pz();
+          // half the time idle, half the time a finger moving over the picture
+          let i = 0; const pts = Array.from({ length: 40 }, (_, j) => [30 + j, 40 + Math.sin(j / 4) * 10]);
+          __ct.ev('pointerdown', [5, 95]);
+          const f = (t) => { g.push(t - last); last = t; if (t - t0 > 700 && i < pts.length) __ct.ev('pointermove', pts[i++]); if (t - t0 < 1600) requestAnimationFrame(f); else { __ct.ev('pointerup', [5, 95]); g.sort((a, b) => a - b); res([g[Math.floor(g.length * 0.95)] || 0, g.length]); } };
+          requestAnimationFrame(f); })""")
+        budget = float(os.environ.get("PERF_SCALE", "1")) * 70
+        ok(gaps[0] < budget, f"slow phone {k}: frame gap p95 {gaps[0]:.0f} ms (under {budget:.0f}) over {gaps[1]} frames")
+    await ctx.close()
+
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path=CHROME if os.path.exists(CHROME) else None, args=["--no-sandbox"])
@@ -295,8 +314,9 @@ async def main():
         for lang, pc in (("en", False), ("en", True), ("pl", False), ("pl", True)):
             if not only or f"{lang}-{'pc' if pc else 'phone'}" in only: await play_all(b, lang, pc)
         if not only or "auto" in only: await no_clock_and_auto(b)
+        if not only or "perf" in only: await perf(b)
         await b.close()
     print("RESULT", "OK" if not fails else f"{len(fails)} FAILED", flush=True)
     sys.exit(1 if fails else 0)
 
-asyncio.run(main())
+if __name__ == "__main__": asyncio.run(main())

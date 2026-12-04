@@ -10,6 +10,16 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
+    { id: "b999-mgcraft", build: 999, date: "4 Dec 2026", title: "Crafting you do with your hands", items: [
+      "Every crafting mini-game is new. No more bars, rings or timers, and nothing ever fails by itself: you look, decide and do it with your hands, at your own pace.",
+      "The forge: pump the bellows until the bar glows the colour on the swatch (it holds its colour while you look), fold steel along the arc as many times as the metal wants, then hammer it into shape: strike ON the gold outline where the metal isn't yet. Pull back further for a heavier blow. Every blow cools it, so reheat when it dulls. Last, tilt it straight and plunge it into the barrel.",
+      "Smelting: skim the grey slag off the molten ore and out over the rim, two crusts at a time. Tanning and leather gear: cut along the chalk line. Jewellery: cut the gem's facets from mark to mark.",
+      "Alchemy: grind round in the mortar until the last lump is gone (not to paste!), squeeze the dropper to fill the flask to the line, then add the ingredients in order: hold one over the flask, a calm swirl means it's next.",
+      "Enchanting: trace each slot's glyph, link the slots in one stroke, then share the soul gem's light between them. The Rune table: carve each rune stroke by stroke. Improving gear: three passes of the whetstone along the edge.",
+      "On a PC it plays differently: the mouse wheel works the bellows and the dropper, 1 2 3 pick the hammer's weight, Q and E tilt the blade, facets are clicked, runes can be typed with the direction keys.",
+      "Good work gives the same small bonus as before, materials are used up exactly as before, and Auto (in every game) or Quick craft gives the plain result. Clean carving at the Rune table now costs a little less gold, and a great whetstone adds the forging bonus when you improve gear.",
+      "Perks: Forge Sense now helps every forge game; Rune Scholar makes carving easier. New: Steady Pestle (Alchemy) and Glyph Binder (Enchanting).",
+    ] },
     { id: "b999-mgfight", build: 999, date: "4 Dec 2026", title: "Fight mini-games you play with your hands", items: [
       "Every fight mini-game is new: no more timing bars or rings, and nothing counts down. You read the foe and do the move with your hands, at your own pace.",
       "Attacks: the foe stands in its guard and its weak spots glow. On a phone, start your swipe on a weak spot and swipe away from the guard (a short jab for daggers and spears, a cut for blades and axes, a long swing for maces and hammers). On a PC, click the spot and press the direction key. Armoured foes only show gaps, and the gaps move with the guard. Power attacks add a follow-through.",

@@ -7,6 +7,15 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b999-mgcraft": ["Rzemiosło, które robisz rękami",
+      "Każda minigra rzemieślnicza jest nowa. Koniec z paskami, pierścieniami i zegarami, i nic nie psuje się samo: patrzysz, decydujesz i robisz to rękami, we własnym tempie.",
+      "Kuźnia: dmuchaj miechem, aż sztaba zaświeci barwą z próbki (trzyma barwę, gdy patrzysz), złóż stal wzdłuż łuku tyle razy, ile chce metal, a potem wykuj kształt: uderzaj NA złotym obrysie tam, gdzie metalu jeszcze nie ma. Odciągnij mocniej, by uderzyć ciężej. Każdy cios ją studzi, więc rozgrzej, gdy ciemnieje. Na koniec ustaw ją prosto i zanurz w beczce.",
+      "Wytapianie: zbieraj szary żużel z roztopionej rudy i wyrzucaj za krawędź, po dwie grudki naraz. Garbowanie i skórzany ekwipunek: tnij wzdłuż linii kredy. Biżuteria: tnij fasety klejnotu od znaku do znaku.",
+      "Alchemia: ucieraj w moździerzu, aż zniknie ostatnia grudka (nie na papkę!), ściśnij pipetę, by nalać do kreski, a potem dodawaj składniki po kolei: przytrzymaj jeden nad kolbą, spokojny wir znaczy, że teraz on.",
+      "Zaklinanie: obrysuj glif każdego gniazda, połącz gniazda jednym ruchem, potem rozdziel między nie światło klejnotu duszy. Stół run: wykuwaj każdą runę kreska po kresce. Ulepszanie ekwipunku: trzy przejścia osełką wzdłuż ostrza.",
+      "Na PC gra się inaczej: kółko myszy porusza miechem i pipetą, 1 2 3 wybierają ciężar młota, Q i E przechylają ostrze, fasety się klika, a runy można wpisać klawiszami kierunku.",
+      "Dobra robota daje ten sam mały bonus co wcześniej, materiały znikają dokładnie jak wcześniej, a Auto (w każdej grze) albo Szybkie wytwarzanie daje zwykły wynik. Czyste wykucie przy Stole run kosztuje teraz trochę mniej złota, a świetna robota osełką dodaje bonus kucia przy ulepszaniu.",
+      "Atuty: Wyczucie kuźni pomaga teraz w każdej grze przy kuźni; Uczony run ułatwia wykuwanie. Nowe: Pewny tłuczek (Alchemia) i Wiązacz glifów (Zaklinanie)."],
     "b999-mgfight": ["Minigry walki, w które grasz rękami",
       "Każda minigra walki jest nowa: koniec z paskami i pierścieniami wyczucia, nic nie odlicza czasu. Czytasz wroga i wykonujesz ruch rękami, we własnym tempie.",
       "Ataki: wróg stoi w gardzie, a jego słabe punkty świecą. Na telefonie zacznij przeciągnięcie na słabym punkcie i przeciągnij z dala od gardy (krótkie pchnięcie sztyletem i włócznią, cięcie ostrzem i toporem, długi zamach buzdyganem i młotem). Na PC kliknij punkt i naciśnij klawisz kierunku. Opancerzeni wrogowie pokazują tylko luki, a luki przesuwają się razem z gardą. Potężne ataki mają dociągnięcie.",

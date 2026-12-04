@@ -126,7 +126,7 @@ async def main():
                 await tap("[data-act=smake][data-id=iron_dagger]")
                 try: await pg.wait_for_selector("#smithgame, #craftgame", timeout=3000); print(tag, "single Make → mini-game opens")   # the forge plays smithgame.js
                 except Exception: fails.append(f"{tag} single Make did not open the mini-game")
-                await pg.evaluate("(document.querySelector('#sgquick') || document.querySelector('#cgquick'))?.click()"); await pg.wait_for_timeout(300)
+                await pg.evaluate("document.querySelector('#craftgame .mcg-auto')?.click()"); await pg.wait_for_timeout(300)
                 await pg.evaluate("history.replaceState(null,'',location.href.replace('&craftgame',''))")
             # ---- smelt & tan
             await pg.evaluate(CLEAR); await tap("[data-act=ftab][data-id=refine]"); await pg.wait_for_timeout(250)

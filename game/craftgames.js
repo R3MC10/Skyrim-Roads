@@ -134,10 +134,14 @@ const CG = (() => {
     o = o || {};
     if (!wantsGame() || typeof MGCRAFT === "undefined" || !MGCRAFT.GAMES || typeof MGCORE === "undefined") return done(QUICK);
     close();
-    const id = pick(game, o), def = MGCRAFT.GAMES[id];
+    /* festival contests with no recipe (tourney.js "precise"): archery and the hunt shoot the bow game, ring-tilting
+       thrusts a lance (the fight's strike game with a spear). Both are mgcore games from mg_fight.js. */
+    const contest = game === "precise" && !o.id && typeof MGFIGHT !== "undefined" && MGFIGHT.bow ? (/Archery/.test(o.skillName || "") ? "bow" : /One-Handed/.test(o.skillName || "") ? "lance" : null) : null;
+    const id = contest || pick(game, o), def = contest === "bow" ? MGFIGHT.bow : contest === "lance" ? MGFIGHT.strike : MGCRAFT.GAMES[id];
+    if (contest) o = Object.assign({}, o, contest === "bow" ? { kind: "aim", id: "bow", spFrac: 1 } : { kind: "strike", id: "spear" });
     const s = o.s || (typeof window !== "undefined" && window.__dbg?.save?.()) || null, sk = clamp(o.skill ?? 15, 0, 100);
-    const g = Object.assign({}, o, { s, skill: sk, kind: o.kind || (id === "enchant" ? o.kind : undefined) });
-    const lbl = TITLE[id] || TITLE[game] || "", sub = `${o.what || ""}${o.skillName ? ` · ${o.skillName} ${Math.round(sk)}` : ""}`;
+    const g = Object.assign({}, o, { s, skill: sk });
+    const lbl = contest === "bow" ? "At the butts" : contest === "lance" ? "At the rings" : TITLE[id] || TITLE[game] || "", sub = `${o.what || ""}${o.skillName ? ` · ${o.skillName} ${Math.round(sk)}` : ""}`;
     const run0 = MGCORE.play(def, document.body, g, { label: lbl, icon: ICON[id] || "", hint: sub, w: widen(s, id, sk), id: "craftgame", cls: "mcg-ov mcg-craft", hold: false,
       labelOf: (r) => (r.auto ? "" : STAMP[MGCRAFT.gradeOf(r.score)]) });
     cur = { run: run0, game: id, o };

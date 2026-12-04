@@ -47,7 +47,7 @@ const TOURNEY = (() => {
   const CONTESTS = {
     duel: { name: "Duelling ring", icon: "\uE101", fight: true, skills: ["One-Handed", "Two-Handed", "Archery", "Destruction"], max: 100,
       what: "A friendly bout with one of the festival's champions. Win with health to spare for more points. Nobody gets hurt for real." },
-    archery: { name: "Archery butts", icon: "\uE10C", game: "precise", skills: ["Archery"], max: 125, what: "Three arrows at the straw target. Loose when the ring meets the mark." },
+    archery: { name: "Archery butts", icon: "\uE10C", game: "precise", skills: ["Archery"], max: 125, what: "Three arrows at the straw target. Mind the drop and the wind." },
     joust: { name: "Ring-tilting", icon: "\uE12D", game: "precise", skills: ["One-Handed"], horse: true, max: 125, what: "Ride at the hanging rings with a lance. Bring your own horse." },
     smith: { name: "Smithing contest", icon: "\uE14E", game: "hammer", skills: ["Smithing"], max: 125, what: "Forge a blade from the fair's own iron: heat it, hammer it, quench it. The judges keep it." },
     fish: { name: "Fishing derby", icon: "\uE146", game: "fish", skills: [], max: 120, what: "Three casts with a borrowed rod. Rare fish score most. You keep what you catch." },

@@ -77,6 +77,8 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     "The forge's mini-games (forging, smelting, cutting, jewels and the whetstone) are 25% more forgiving per rank, hot metal cools 20% slower per hammer blow, and great work saves material a little more often. [OURS]":
       "Minigry przy kuźni (kucie, wytapianie, cięcie, klejnoty i osełka) wybaczają o 25% więcej na stopień, gorący metal stygnie o 20% wolniej przy każdym ciosie, a świetna robota trochę częściej oszczędza materiał.",
     "Spells you craft at the Rune table get a 5/10% bigger power budget, and carving their runes is 15/30% more forgiving. [OURS]": "Zaklęcia tworzone przy Stole run dostają o 5/10% większy budżet mocy, a wykuwanie ich run wybacza o 15/30% więcej.",
+    // festival contests
+    "Mind the drop and the wind.": "Uważaj na opad strzały i wiatr.", "At the butts": "Na strzelnicy", "At the rings": "Przy pierścieniach",
     // results in the log
     "The stone skips and the edge rolls": "Osełka podskakuje i ostrze się zawija",
   });

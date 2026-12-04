@@ -28,11 +28,13 @@ const MGCRAFTVIEW = (() => {
   </defs>`;
   /* the workshop painting behind the game, dimmed, with a vignette. Paintings stream in: the picture appears when it
      arrives (never blocks the game); until then a warm dark wash stands in. */
+  const BGURL = {};
   const BG = { forge: "mg-smithing-bg", whet: "mg-smithing-bg", smelt: "shop-forge", tan: "shop-forge", facet: "shop-forge", brew: "shop-alchemy", enchant: "shop-wizard", carve: "shop-wizard" };
   function backdrop(api, id) {
-    const vb = api.vb, k = BG[id], u = url(k);
-    if (!u && k && typeof ASSETS !== "undefined") {
-      let tries = 0; api.frame((t) => { if (tries > 40 || t < tries * 120) return; tries++; const v = url(k); const im = api.svg.querySelector(".mgc-bg"); if (v && im && !im.getAttribute("href")) { im.setAttribute("href", v); tries = 99; } });
+    const vb = api.vb, k = BG[id], u = url(k) || BGURL[k] || "";
+    if (!u && k && typeof ASSETS !== "undefined" && !api._bgWait) {
+      api._bgWait = true;   // one watcher per game, however often the scene is redrawn
+      let tries = 0; api.frame((t) => { if (tries > 60 || t < tries * 150) return; tries++; const v = url(k); const im = api.svg.querySelector(".mgc-bg"); if (v && im) { if (!im.getAttribute("href")) im.setAttribute("href", v); BGURL[k] = v; tries = 99; } });
     }
     return DEFS + `<rect x="${vb[0]}" y="${vb[1]}" width="${vb[2]}" height="${vb[3]}" fill="#16120d"/>`
       + `<image class="mgc-bg" ${u ? `href="${u}"` : ""} x="${vb[0]}" y="${vb[1]}" width="${vb[2]}" height="${vb[3]}" preserveAspectRatio="xMidYMid slice" opacity=".42"/>`
@@ -280,7 +282,9 @@ const MGCRAFTVIEW = (() => {
       if (s.phase === "heat" && !api.reduced && t - lastT > 120) { lastT = t; const c = api.svg.querySelector(".mgc-coals-hot"); if (c) c.setAttribute("opacity", R2(0.35 + 0.55 * s.shown + Math.sin(t / 170) * 0.05)); }
     });
     // heat redraws only the bar's colour and glow
-    const refreshHeat = () => { const p = api.svg.querySelector(".mgc-piece"), h = api.svg.querySelector(".mgc-halo"); if (p) p.setAttribute("fill", metalFill(s.shown)); if (h) { const hot = clamp((s.shown - 0.25) / 0.6); h.setAttribute("opacity", R2(0.15 + 0.55 * hot)); h.style.color = metalFill(s.shown); } };
+    /* Accessibility → Easy timing: the swatch also rings when the glow matches (for anyone who can't tell the colours apart) */
+    const easy = (() => { try { return typeof ACCESS !== "undefined" && ACCESS.zoneEase && ACCESS.zoneEase() > 1; } catch (e) { return false; } })();
+    const refreshHeat = () => { const p = api.svg.querySelector(".mgc-piece"), h = api.svg.querySelector(".mgc-halo"), ch = api.svg.querySelector(".mgc-chip"); if (ch) ch.classList.toggle("match", easy && Math.abs(s.shown - pz.target) < 0.035); if (p) p.setAttribute("fill", metalFill(s.shown)); if (h) { const hot = clamp((s.shown - 0.25) / 0.6); h.setAttribute("opacity", R2(0.15 + 0.55 * hot)); h.style.color = metalFill(s.shown); } };
     back = pz.folds ? "fold0" : "hammer";
     api.el._view = () => ({ phase: s.phase, h: s.h, ang: s.ang, sway: s.sway.amp, blows: st.blows, err: st.err, cur: st.cur, folds: s.foldN, fold: s.gd ? s.gd.strokes[0] : null });   // screen tests read the live state
     render(true);
@@ -625,6 +629,14 @@ const MGCRAFTVIEW = (() => {
     draw();
   }
 
+  /* missing art: the props are drawn in code for now, tagged "to replace" (the workshop paintings behind them are real) */
+  if (typeof ARTTODO !== "undefined") {
+    ARTTODO.add("mg-craft-crucible", { size: "1024×1024, transparent", file: "mg-craft-crucible.webp", what: "Top-down: an iron crucible of glowing molten ore, a few grey slag crusts floating, a long-handled skimmer beside it (hand-painted, warm forge light)", where: "mg_craftview.js (the crafting mini-games, over the workshop painting)" });
+    ARTTODO.add("mg-craft-mortar", { size: "1024×1024, transparent", file: "mg-craft-mortar.webp", what: "Top-down: a stone mortar and pestle with half-ground herbs, and a glass flask with a rubber-bulb dropper (hand-painted, alchemy lab light)", where: "mg_craftview.js (the crafting mini-games, over the workshop painting)" });
+    ARTTODO.add("mg-craft-hide", { size: "1024×1024, transparent", file: "mg-craft-hide.webp", what: "A wolf hide stretched flat on a tanning frame, seen from the front, room for a chalk line (hand-painted)", where: "mg_craftview.js (the crafting mini-games, over the workshop painting)" });
+    ARTTODO.add("mg-craft-runestone", { size: "1024×1024, transparent", file: "mg-craft-runestone.webp", what: "A smooth grey rune slab on the Rune table, front view, a chisel and mallet beside it (hand-painted)", where: "mg_craftview.js (the crafting mini-games, over the workshop painting)" });
+    ARTTODO.add("mg-craft-whetstone", { size: "1536×512, transparent", file: "mg-craft-whetstone.webp", what: "A steel blade lying across a long whetstone, edge up, side view (hand-painted)", where: "mg_craftview.js (the crafting mini-games, over the workshop painting)" });
+  }
   const VIEWS = { forge: forgeView, smelt: smeltView, tan: tanView, facet: facetView, brew: brewView, enchant: enchantView, carve: carveView, whet: whetView };
   for (const [k, f] of Object.entries(VIEWS)) { M.GAMES[k].view = (api, pz) => f(api, pz, false); M.GAMES[k].viewPC = (api, pz) => f(api, pz, true); }
   return { VIEWS, backdrop, guide };
