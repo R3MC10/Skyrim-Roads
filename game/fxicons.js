@@ -21,7 +21,7 @@ const FXICONS = (() => {
     bound: ["", "Bound weapon", true, (v) => `${v.name || "Bound weapon"}: a weapon of light doing ${r0(v.amt)} damage a blow, until the fight ends.`],
     invisible: ["", "Invisible", true, (v) => `Unseen: blows aimed at ${v.who || "you"} miss for ${v.n} more turn${v.n === 1 ? "" : "s"}.`],
     sneak: ["", "Sneak attack", true, () => "Your next blow is a sneak attack and does extra damage."],
-    courage: ["", "Courage", true, (v) => `Courage: your allies hit ${r0(v.amt)}% harder this fight.`],
+    courage: ["", "Steel Heart", true, (v) => `Steel Heart: your allies hit ${r0(v.amt)}% harder this fight.`],
     summon: ["✦", "Summon", true, (v) => `${v.name || "Your summon"} fights beside you for ${v.n} more turn${v.n === 1 ? "" : "s"}, ${r0(v.amt)} damage a blow.`],
     reanimate: ["", "Reanimate", true, (v) => `${v.name || "Reanimate"}: if the foe falls (level ${r0(v.amt)} or lower), it rises to fight for you for ${v.n} fights.`],
     guard: ["", "Guard", true, (v) => `Guard up: the next blows do ${r0(v.amt)}% less.`],
@@ -68,8 +68,8 @@ const FXICONS = (() => {
     vampire: ["", "Vampirism", false, (v) => `Vampire (hunger ${v.n}/4): fire hurts you ${r0(25 * v.n)}% more, frost ${r0(Math.min(75, 25 * v.n))}% less, poison half.`],
     sanguinare: ["", "Sanguinare Vampiris", false, () => "You caught vampirism. Cure it at a shrine or with a Cure Disease potion before it takes hold."],
     // --- on the foe
-    paralyzed: ["", "Paralyzed", false, () => "Paralyzed: loses its next turn, then thaws."],
-    stunned: ["", "Stunned", false, () => "Stunned by your shield: loses its next turn."],
+    paralyzed: ["", "Paralyzed", false, (v) => `Paralyzed: skips its next ${v.n > 1 ? v.n + " turns" : "turn"}, then thaws.`],
+    stunned: ["", "Stunned", false, (v) => (v.me ? `Stunned: you skip your next ${v.n > 1 ? v.n + " turns" : "turn"}.` : v.who ? `Stunned: ${v.who} skips the next ${v.n > 1 ? v.n + " turns" : "turn"}.` : `Stunned: skips its next ${v.n > 1 ? v.n + " turns" : "turn"}, then is braced against stuns for a turn.`)],
     staggered: ["", "Staggered", false, () => "Staggered: its next turn moves back 2 places."],
     slowed: ["", "Slowed", false, (v) => `Slowed: its blows do half damage and it acts later, ${v.n} more turn${v.n === 1 ? "" : "s"}.`],
     calm: ["", "Won't fight", false, (v) => `Out of the fight: calmed or running scared, it does nothing for ${v.n} more turn${v.n === 1 ? "" : "s"}.`],
@@ -149,6 +149,7 @@ const FXICONS = (() => {
     const s = f.s || {}, p = f.pw || {};
     const k = f.kitDot;
     if (k && k.turns > 0) push(out, item(k.name === "burning" ? "burning" : k.name === "bleeding" ? "bleeding" : "poisoned", { n: k.turns, amt: k.dmg }, { id: "kit:" + k.name, stk: k.name === "bleeding" ? "bleed" : "poison" }));
+    if (f.meStun > 0) push(out, item("stunned", { n: f.meStun, me: true }, { id: "me:stun" }));   // [stun] you skip your next turn(s)
     const ms = f.meSt || {};
     if (ms.burn?.turns > 0) push(out, item("burning", { n: ms.burn.turns, amt: ms.burn.dmg }, { stk: "burn" }));
     if (ms.chill?.turns > 0) push(out, item("chilled", { n: ms.chill.turns }, { stk: "chill" }));
@@ -208,7 +209,7 @@ const FXICONS = (() => {
     const gf = (f.stk && f.stk.foe) || {};
     for (const [g, ty] of [["vuln", "vuln"], ["sunder", "sunder"], ["weak", "weakened"], ["resolve", "resolve"]]) if (gf[g] > 0) push(out, item(ty, { n: gf[g] }, { id: "f:" + g, stk: g }));
     if (f.eParalyzed > 0) push(out, item("paralyzed", { n: f.eParalyzed }));
-    if (f.tbStunLeft > 0) push(out, item("stunned"));
+    if (f.tbStunLeft > 0) push(out, item("stunned", { n: f.tbStunLeft }));
     if (f.stagger) push(out, item("staggered"));
     if (f.slowed > 0) push(out, item("slowed", { n: f.slowed }));
     if (f.calmTurns > 0) push(out, item("calm", { n: f.calmTurns }));
@@ -237,6 +238,7 @@ const FXICONS = (() => {
     if (a.thorns?.turns > 0) push(out, item("thorns", { n: a.thorns.turns, amt: a.thorns.dmg, who }));
     if (a.heroT > 0) push(out, item("heroism", { n: a.heroT, amt: a._baseDmg ? (a.dmg / a._baseDmg - 1) * 100 : 0 }));
     if (a.unseen > 0) push(out, item("invisible", { n: a.unseen, who }));
+    if (a.stun > 0) push(out, item("stunned", { n: a.stun, who }, { id: "al:stun" }));   // [stun]
     if (a.guard || a.tbGuard > 0) push(out, item("guard", { amt: (a.tbGuard || 0.3) * 100 }));
     return out;
   }

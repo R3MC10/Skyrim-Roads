@@ -5,6 +5,7 @@
      ui-tab      switching tabs                            ui-toggle   settings switches
      ui-deny     pressing a greyed-out button              ui-hover    mouse over a button (PC only)
      ui-tick / ui-grind  the volume sliders (uinordic.js)
+     list        a row in a list (items, quests, messages): a soft wooden tick (feelfx, sfx-list-N.mp3)
    Without the files the "ui" family falls back to the old click (sound.js). Clicks with no recent press behind them
    (mini-games, timers, the lockpick) are left alone. Close buttons that used to be silent get their sound too. */
 const UISFX = (() => {
@@ -28,6 +29,7 @@ const UISFX = (() => {
     if (closeish(b)) return "ui-close";
     if (b.dataset.act === "pref" || b.getAttribute("role") === "switch" || b.matches("input[type=checkbox]")) return "ui-toggle";
     if (b.matches("[data-tab],[role=tab],.mn-sub button,.tabs button,.seg button")) return "ui-tab";
+    if (b.matches(".sky-row,.list .item,.nf-l li,.qrow,.jr-row")) return "list";   // [feelfx] a gentle tick moving through list rows
     if (b.matches(".btn.pri:not(.sm),.fhbig") || OK_TXT.test((b.textContent || "").trim())) return "ui-confirm";
     return "ui-tap";
   }

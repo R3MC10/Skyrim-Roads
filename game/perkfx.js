@@ -108,9 +108,9 @@ const PFX = (() => {
     [ "Illusion", "adept_illusion", "Adept Illusion", 1, [50], ["apprentice_illusion"], "Adept illusion spells cost half. [Skyrim]", [["tier", 1, {}]]],
     [ "Illusion", "expert_illusion", "Expert Illusion", 1, [75], ["adept_illusion"], "Expert illusion spells cost half. [Skyrim]", [["tier", 1, {}]]],
     [ "Illusion", "master_illusion", "Master Illusion", 1, [100], ["expert_illusion"], "Master illusion spells cost half. [Skyrim]", [["tier", 1, {}]]],
-    [ "Illusion", "hypnotic_gaze", "Hypnotic Gaze", 1, [30], ["animage"], "Calm spells hold the foe one turn longer and work on foes 4 levels higher. [Skyrim]", [["calm", 4, {}], ["calmturns", 1, {}]]],
-    [ "Illusion", "aspect_of_terror", "Aspect of Terror", 1, [50], ["novice_illusion"], "Fear spells work on foes 6 levels higher and last a turn longer. Bosses and elite foes stay afraid of any fear or Battle Cry a turn longer too. [Skyrim]", [["fear", 6, {}]]],
-    [ "Illusion", "rage", "Rage", 1, [70], ["aspect_of_terror"], "Frenzy and fear spells work on foes 8 levels higher. [Skyrim]", [["fear", 8, {}]]],
+    [ "Illusion", "hypnotic_gaze", "Hypnotic Gaze", 1, [30], ["animage"], "Hush spells hold the foe one turn longer and work on foes 4 levels higher. [Skyrim]", [["calm", 4, {}], ["calmturns", 1, {}]]],
+    [ "Illusion", "aspect_of_terror", "Aspect of Terror", 1, [50], ["novice_illusion"], "Fright spells work on foes 6 levels higher and last a turn longer. Bosses and elite foes stay afraid of any fear or Battle Cry a turn longer too. [Skyrim]", [["fear", 6, {}]]],
+    [ "Illusion", "rage", "Rage", 1, [70], ["aspect_of_terror"], "Blood Madness and fear spells work on foes 8 levels higher. [Skyrim]", [["fear", 8, {}]]],
     // ---------------------------------------------------------------- Mysticism (3 → 9)
     [ "Mysticism", "telekinetic_ward", "Telekinetic Ward", 1, [20], ["spell_absorption"], "Arrows aimed at you are 15% weaker. [OURS, from Telekinesis]", [["in", -0.15, { archerFoe: 1 }]]],
     [ "Mysticism", "spell_reflection", "Spell Reflection", 2, [40, 70], ["spell_absorption"], "5/10% chance to throw a mage's or dragon's blow back at them. [OURS, from Morrowind's Reflect]", [["reflect", [0.05, 0.1], { magic: 1 }]]],
@@ -297,7 +297,7 @@ const PFX = (() => {
     [ "Lockpicking", "wayfarers_nose", "Wayfarer's Nose", 1, [35], ["apprentice_locks"], "Hidden strongboxes at cabins, shacks and lodges hold 30% more gold and fill up again a day sooner. [OURS]", [["stash", 0.3, {}]]],
     [ "Restoration", "pilgrim", "Pilgrim", 1, [30], ["novice_restoration"], "Blessings from shrines and stones last two days instead of one. [OURS]", [["bless", 1, {}]]],
     // ---------------------------------------------------------------- town districts (towndistricts.js, world mod)
-    [ "Speechcraft", "town_regular", "Town Regular", 1, [30], ["silver_tongue"], "District folk know your face: their tasks pay 25% more, and you can hold 5 district tasks at once instead of 3. [OURS]", [["tdgold", 0.25, {}], ["tdslots", 2, {}]]],
+    [ "Speechcraft", "town_regular", "Town Regular", 1, [30], ["silver_tongue"], "District folk know your face: their tasks pay 25% more, and when you hand one in, the same person has the next task ready right away (no half-day wait). [OURS]", [["tdgold", 0.25, {}], ["tdsoon", 1, {}]]],
     // ---------------------------------------------------------------- dungeon mini-games (dungeongames.js): each game reads its key as "ease"
     [ "Acrobatics", "blade_dancer", "Blade Dancer", 1, [45], ["tumbler"], "Dashing past traps: the blades swing slower and block the way for less of each swing. [OURS]", [["dgdash", 0.3, {}]]],
     [ "Sneak", "trap_sense", "Trap Sense", 1, [35], ["stealth"], "Finding the trigger: the pressure plate glints more often, sits lower, and you get one more wrong guess. In changing dungeons, hazards and traps hurt 25% less, you get past hazards more often and notice secret doors more easily. [OURS]", [["dgspot", 0.3, {}], ["dyntrap", 0.25, {}]]],
@@ -403,6 +403,12 @@ const PFX = (() => {
     [ "Etiquette", "exp_leader", "Expedition Leader", 2, [30, 60], ["courtly_manners"], "The company listens when you plan: once a day (twice at rank 2) you can ask the Expedition Table for three fresh offers, for the whole company. [OURS]", [["exreroll", [1, 2], {}]]],
     [ "Sneak", "exp_scout", "Seasoned Scout", 1, [30], ["stealth"], "You read the road: an expedition's road event shows you how each choice will turn out, and its choices go 10% better for you. [OURS]", [["exscout", 1, {}]]],
     // the company's Commissions board (commissions.js reads cmgold / cmcraft)
+    // [coop2] more to do with friends: raids (warband.js reads wbrole), the company vault (hallplus.js reads hpvault)
+    [ "Etiquette", "raid_captain", "Raid Captain", 1, [40], ["courtly_manners"], "At a raid's war council you read the foe for everyone: whatever role you take counts 25% more. [OURS]", [["wbrole", 0.25, {}]]],
+    [ "Blocking", "sparring_partner", "Sparring Partner", 1, [30], ["shield_wall"], "Every friendly spar teaches you twice as much, and 5 more spars a day count. [OURS]", [["sparx", 1, {}]]],
+    [ "Streetwise", "tavern_regular", "Tavern Regular", 1, [25], [], "You know every inn table: one more throw at Hearthbones, a harder head for drink, and one more breath at Iron Grip. [OURS]", [["tavx", 1, {}]]],
+    [ "Mercantile", "caravan_master", "Caravan Master", 1, [40], ["haggling"], "On a trade run your crates sell 10% dearer and you load 4 more. [OURS]", [["cvx", 1, {}]]],
+    [ "Mercantile", "quartermaster", "Quartermaster", 1, [30], ["haggling"], "You keep the company's books: the vault holds 6 more things and you may take 4 more a day. [OURS]", [["hpvault", 1, {}]]],
     [ "Speechcraft", "cm_broker", "Commission Broker", 2, [25, 50], ["persuasion"], "You talk the towns up: your share of commission gold is 15/30% bigger. [OURS]", [["cmgold", [0.15, 0.3], {}]]],
     // 3 AP a turn (tbfight.js reads tbpa1 / tbsp1 / tbguard)
     [ "Two-Handed", "heavy_momentum", "Heavy Momentum", 1, [30], ["barbarian"], "Once a fight, a power attack costs only 1 AP instead of 2. [OURS]", [["tbpa1", 1, {}]]],
@@ -651,5 +657,5 @@ const PFX = (() => {
   }
   const foeBurning = (f) => !!f.foeSt?.burn;
 
-  return { ADD, FX, num, sum, has, out, inMult, onHit, ok, worn, hitFoe, hitMe, tick, foeElement, statusValue, foeBurning, ICON, KEY };
+  return { ADD, FX, num, sum, has, out, inMult, onHit, ok, worn, hitFoe, hitMe, tick, foeElement, foeImmune, statusValue, foeBurning, ICON, KEY };
 })();

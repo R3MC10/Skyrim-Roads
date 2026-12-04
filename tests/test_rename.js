@@ -3,7 +3,8 @@
 //   node tests/test_rename.js   -> "rename ok (N checks)" / list of leftovers
 // How: every string literal in game/*.js is run through WORLDNAMES.rn (as the screen layer does) and searched for old
 // names: every old English name of the table, every old Polish case form, and EXTRA below (Skyrim words the table must
-// cover). Generic words that also exist outside Skyrim (Jarl, Thane, Glass, Ebony, Elven, Centurion…) are not checked.
+// cover). Plain words that also exist outside the old game (Steward, Legate, Glass, Elven, Centurion, Troll, Moonstone…) are not checked;
+// its titles and materials (Jarl, Thane, Housecarl, Ebony, Dragonbone…) are, since 4 Dec 2026.
 const fs = require("fs"), vm = require("vm"), path = require("path");
 const W = process.env.W || path.join(__dirname, "../game/");
 let n = 0, fails = 0; const bad = [];
@@ -23,6 +24,20 @@ const EXTRA = ("Skyrim|Tamriel|Whiterun|Solitude|Windhelm|Riften|Markarth|Falkre
   "Molag Bal|Namira|Nocturnal|Peryite|Sanguine|Sheogorath|Vaermina|Mehrunes|Dagon|Hermaeus Mora|Clavicus Vile|Thalmor|Stormcloak|Dawnguard|Volkihar|" +
   "Greybeards|Forsworn|Companions|Thieves Guild|Dark Brotherhood|Jorrvaskr|Dragonsreach|High Hrothgar|Blackreach|Septim|Dovahkiin|Dragonborn|Thu'um|" +
   "Ulfric|Balgruuf|Lydia|Alduin|Miraak|Paarthurnax|Serana|Harkon|Wabbajack|Oghma Infinium|Volendrung|Mzark|Glenmoril|Nirnroot|Skooma|" +
+  // magic (worldnames_magic.js): spells, schools, shouts, magic perks and tomes (plain words like Fear or Calm are renamed in the data only)
+  "Fireball|Firebolt|Ice Spike|Lightning Bolt|Chain Lightning|Ice Storm|Icy Spear|Incinerate|Thunderbolt|Fire Rune|Frost Rune|Lightning Rune|Flame Cloak|" +
+  "Wall of Flames|Fire Storm|Lightning Storm|Fast Healing|Close Wounds|Grand Healing|Healing Hands|Heal Other|Lesser Ward|Steadfast Ward|Greater Ward|" +
+  "Turn Undead|Repel Undead|Guardian Circle|Circle of Protection|Bane of the Undead|Vampire's Bane|Oakflesh|Stoneflesh|Ironflesh|Ebonyflesh|Dragonhide|" +
+  "Candlelight|Magelight|Telekinesis|Mass Paralysis|Conjure Familiar|Conjure Flame Atronach|Conjure Dremora Lord|Bound Sword|Bound Bow|Raise Zombie|" +
+  "Reanimate Corpse|Dead Thrall|Soul Trap|Detect Life|Clairvoyance|Call to Arms|Mayhem|Pacify|Hysteria|Spell Absorption|Divine Intervention|" +
+  "Destruction|Restoration|Alteration|Conjuration|Illusion|Mysticism|Spell Tome|Unrelenting Force|Whirlwind Sprint|Fus Ro Dah|Dragonrend|" +
+  "Augmented Flames|Necromage|Twin Souls|Atromancy|Avoid Death|Quiet Casting|Master of the Mind|Destruction Dual Casting|Dark Souls|" +
+  // 3rd pass (4 Dec 2026): titles, stat words, lore words, creatures, artifacts, ingredients and gear materials
+  "Magicka|Jarl|Jarls|Thane|Housecarl|Court Wizard|Court wizard|Arch-Mage|Archmage|Harbinger|Listener|Night Mother|Sithis|Moth Priest|Soul Gem|Soul gem|" +
+  "Ice Wraith|Ice wraith|Ash spawn|Lurker|Seeker|Scamp|Shadowmere|Nightingale|High Elf|Wood Elf|Dark Elf|Dark elf|Wood elf|Summerset Isles|Hist|Hist-Blood|Histskin|" +
+  "Masser|Secunda|Ebony|Dragonbone|Dragonscale|Dragonplate|Bonemold|Dragonstone|Nordic|Glass Smithing|Glass Claw|Wuuthrad|Jagged Crown|Savior's Hide|" +
+  "Black Star|Eye of Magnus|Gauldur|Dragonbane|Wolf Queen|Sigil Stone|Void Salts|Sweetroll|Deathbell|Elves Ear|Canis Root|Mora Tapinella|Frost Mirriam|" +
+  "Scathecraw|Spawn Ash|Trama Root|Felsaad|Ri'saad|Ma'dran|DovahDave|" +
   "Morning Star|Sun's Dawn|First Seed|Rain's Hand|Second Seed|Midyear|Sun's Height|Last Seed|Hearthfire|Frostfall|Sun's Dusk|Evening Star").split("|");
 const ALLOW = new Set([]);   // add an old name here only with a reason
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -115,6 +130,13 @@ const S = [
   ["pl", "Dunmerka z Wichrowego Tronu.", "Cindranka z Burzowej Korony."],
   ["pl", "Zabijaka z Bannered Mare", "Zabijaka z Gospody pod Malowaną Klaczą"],
   ["pl", "twoi towarzysze", "twoi towarzysze"],
+  // 3rd pass: titles, stats, gear words
+  ["en", "The Jarl names you Thane. Restore Magicka.", "The Earl names you Oathfriend. Restore Mana."],
+  ["en", "High Elves of the Summerset Isles", "Aurelin of the Gilded Isles"],
+  ["en", "Ebony Mail and a filled soul gem", "Gloomsteel Mail and a filled spirit gem"],
+  ["pl", "Ostrzeż jarla! Jarl mianuje cię tanem.", "Ostrzeż namiestnika! Namiestnik mianuje cię powiernikiem."],
+  ["pl", "To tanie wino.", "To tanie wino."],
+  ["pl", "Czarny kamień dusz i Sztaba ebonu", "Czarny klejnot ducha i Sztaba mrokostali"],
 ];
 for (const [l, a, b] of S) { const r = (l === "pl" ? pl : en).WORLDNAMES.rn(a, l); OK(r === b, `sample ${l}: "${a}" → "${r}", wanted "${b}"`); }
 // no leftover feminine glue like "Varnijka", "Wellańczykijki" in Polish text

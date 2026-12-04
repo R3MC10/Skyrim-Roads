@@ -14,8 +14,16 @@
    Solo dungeons have no run and are never touched. Clocks: only this phone's own clock is used for "how long since".
    [party2] Owner: "Leader leaves = all leave." When the run's leader walks out (or calls the run off), `leaderLeft` ends the
    run the same way, with `ended.out` = the leader: everyone is taken out, the loot vote runs for all, and the notice says
-   "<leader> led the party out of <dungeon>". A member who walks out still leaves alone (coop.js removeMember). A leader
-   whose phone drops is a drop like any other: after the grace period the run ends for everyone (the rule above). */
+   "<leader> led the party out of <dungeon>". A member who walks out still leaves alone (coop.js removeMember).
+   [party3] Owner: "Dropped leader hands over." When the run's LEADER is the one who dropped (bye, or not heard for the grace
+   period) and nobody else did, the run does NOT end: `handOver` makes the next member (in the order they joined) the run
+   leader, and the party leader too when the dropped one led the party; the run goes on for everyone still there.
+   Everyone sees "Alfa dropped out — Beta leads the party now". An open room vote moves to the new leader (the tie-break
+   is theirs, the dropped vote no longer counts), the loot vote is sealed by the new leader, a fight that was on the old
+   leader's phone is picked up by the new leader's phone with the foes' health as it was (sharedfight.js handOver,
+   tbfight.js carry). A NON-leader who drops still ends the run for everyone, as above (owner did not change that).
+   The old leader, when back, is taken out to the entrance as a member ("Beta leads the party now") and can rejoin the run
+   (coop.js addMember; it's refused only for runs that ended). Their share of the loot waits for them (lootvote.js). */
 const DUNDROP = (() => {
   const BEAT_MS = 7000;          // an "I'm here" every 7 s
   const GRACE_MS = 25000;        // not heard for 25 s = dropped (owner: 20-30 s, so a blip or an app switch doesn't end the run)
@@ -91,6 +99,30 @@ const DUNDROP = (() => {
     if (!run || run.ended || !who?.id || run.leader !== who.id || act(run).length < 2) return run;
     return endRun(run, [], who.id, t, LV, { id: who.id, name: who.name || run.leaderName || "The leader" });
   }
+  /* [party3] the run's leader dropped (and only them): the next member leads, the run goes on. from: {id, name}.
+     Unchanged when it doesn't apply (over, not the leader, nobody left to lead). Writing it twice is harmless. */
+  function nextLeader(run, fromId) {
+    const ms = run.members || [], i = Math.max(0, ms.findIndex((m) => m.id === fromId));
+    for (let k = 1; k <= ms.length; k++) { const m = ms[(i + k) % ms.length]; if (m && !m.left && m.id !== fromId) return m; }
+    return null;
+  }
+  function handOver(run, from, t) {
+    if (!run || run.ended || !from?.id || run.leader !== from.id) return run;
+    const to = nextLeader(run, from.id);
+    if (!to) return run;
+    const fromName = from.name || run.members.find((m) => m.id === from.id)?.name || run.leaderName || "The leader";
+    const out = { ...run, leader: to.id, leaderName: to.name,
+      members: run.members.map((m) => (m.id === from.id ? { ...m, left: true, dropped: t } : m)),
+      handed: { n: (run.handed?.n || 0) + 1, from: { id: from.id, name: fromName }, to: { id: to.id, name: to.name }, t } };
+    if (out.at) { const at = { ...out.at }; delete at[from.id]; out.at = at; }
+    const pv = run.pv;
+    if (pv) {   // the room vote: the new leader settles it and breaks ties; the dropped leader's vote no longer counts
+      const votes = { ...(pv.votes || {}) }; if (!pv.res) delete votes[from.id];
+      out.pv = { ...pv, leader: to.id, who: pv.res ? pv.who : (pv.who || []).filter((id) => id !== from.id), votes };
+    }
+    if (run.vote && !run.vote.sealed) out.vote = { ...run.vote, leader: to.id };   // the loot vote: the new leader seals it (the dropped one keeps their share)
+    return out;
+  }
   /* what this player is told */
   function noticeFor(run, me) {
     const e = run?.ended;
@@ -104,6 +136,15 @@ const DUNDROP = (() => {
     const ids = Object.keys(drops).filter((id) => id !== me);
     const names = ids.map((id) => drops[id]);
     return { kind: "left", place, ids, names, who: names.length > 2 ? `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}` : names.join(" and ") || "Someone" };
+  }
+  /* [party3] the notice about a hand-over: "Alfa dropped out — Beta leads the party now" (kind "handed"), or, for the one
+     who dropped, "you dropped out, Beta leads now" (kind "handedme") */
+  function handNotice(run, me) {
+    const h = run?.handed;
+    if (!h) return null;
+    const place = run.place || "the dungeon";
+    if (h.from.id === me) return { kind: "handedme", place, from: h.from.name, to: h.to.name, ids: [h.to.id], names: [h.to.name], who: h.to.name, n: h.n };
+    return { kind: "handed", place, from: h.from.name, to: h.to.id === me ? "You" : h.to.name, me: h.to.id === me, ids: [h.from.id], names: [h.from.name], who: h.from.name, n: h.n };
   }
   /* take a player out of the run's dungeon without losing anything. Returns true when they were inside it. */
   function leaveSafely(s, runId) {
@@ -122,7 +163,7 @@ const DUNDROP = (() => {
 
   // ---------------------------------------------------------------- the screens
   /* ctx: { S(), Store, toast, esc, cardOf(id), online(id), persist(pub), closeDungeon(), renderPanel(), coopJoin(id),
-            nowMs?(), timers?, onNotice?(n, html) } */
+            nowMs?(), timers?, onNotice?(n, html), party?(), takeOver?(run, carry) } */
   function mount(ctx) {
     const { S, Store, toast } = ctx;
     const esc = ctx.esc || ((x) => String(x ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])));
@@ -172,9 +213,15 @@ const DUNDROP = (() => {
       if (!run && beatRun) { beatRun = null; }
       if (run && !ending && !offline() && Store.online) {
         const ds = dropped(tr, run, s.id, t, online);
-        if (ds.length) {
+        const lead = ds.length === 1 && ds[0].id === run.leader ? ds[0] : null;   // [party3] only the leader dropped: hand over
+        if (lead) {
           ending = true;
-          Promise.resolve(Store.change("runs", run.id, (x) => (x ? endRun(x, ds.map((m) => ({ id: m.id, name: m.name })), s.id, gnow(), LV()) : x)))
+          const from = { id: lead.id, name: lead.name };
+          Promise.resolve(Store.change("runs", run.id, (x) => (x && isActive(x, s.id) ? handOver(x, from, gnow()) : x)))   // (I dropped myself meanwhile: not mine to write)
+            .catch(() => {}).finally(() => { ending = false; });
+        } else if (ds.length) {
+          ending = true;
+          Promise.resolve(Store.change("runs", run.id, (x) => (x && isActive(x, s.id) ? endRun(x, ds.map((m) => ({ id: m.id, name: m.name })), s.id, gnow(), LV()) : x)))
             .catch(() => {}).finally(() => { ending = false; });
         }
       }
@@ -190,6 +237,7 @@ const DUNDROP = (() => {
       if (d?.run) {
         const r = runs.find((x) => x.id === d.run);
         if (r?.ended) return kick(r, noticeFor(r, s.id));
+        if (r?.handed && ((s.ddHand || {})[r.id] || 0) < r.handed.n) return handed(r);
         if (!r && Store.online) {
           missing[d.run] = missing[d.run] || t;
           if (t - missing[d.run] > GONE_MS) { const id = d.run, place = d.place; delete missing[id]; return kick({ id, place, members: [], ended: { place, drops: {} } }, { kind: "away", place }); }
@@ -202,6 +250,34 @@ const DUNDROP = (() => {
         seen(s, r.id);
         show(r, noticeFor(r, s.id));
       }
+    }
+    /* [party3] the leader dropped and the lead passed: tell everyone once. The one who dropped (back again, still in their
+       old copy of the dungeon) is taken out to the entrance and can rejoin. The new leader's phone takes over the leader's
+       jobs: the party's lead, the room vote, a fight that was going on (ctx.takeOver). */
+    function handed(r) {
+      const s = S(), h = r.handed, me = s.id;
+      s.ddHand = { ...(s.ddHand || {}), [r.id]: h.n };
+      for (const k of Object.keys(s.ddHand)) if (!runs.some((x) => x.id === k)) delete s.ddHand[k];
+      const mine = (r.members || []).find((m) => m.id === me);
+      const n = handNotice(r, me);
+      if (h.from.id === me) {
+        if (mine && !mine.left) { ctx.persist?.(true); return; }   // already back in (rejoined): nothing to do
+        if (typeof TB !== "undefined" && TB.open && TB.abort) TB.abort();   // my old fight was picked up by the new leader
+        if (!leaveSafely(s, r.id)) return;
+        if (beatRun === r.id) { beatRun = null; Store.remove?.(COL, beatId(me)); }
+        ctx.closeDungeon?.(); ctx.persist?.(true); ctx.renderPanel?.(true);
+        lastNotice = { run: r, n }; show(r, n);
+        return;
+      }
+      const carry = typeof SHAREDFIGHT !== "undefined" && SHAREDFIGHT && SHAREDFIGHT.handOver ? SHAREDFIGHT.handOver(h.from.id) : null;   // the old leader's fight on my screen: closed, its state kept
+      ctx.persist?.(true);
+      if (h.to.id === me) {
+        const p = ctx.party?.();
+        if (p && p.leader === h.from.id && (p.members || []).some((m) => m.id === me))   // they led the party too: now I do (they come back as a member)
+          Promise.resolve(Store.change("parties", p.id, (x) => (x && x.leader === h.from.id ? { ...x, leader: me, leaderName: s.name } : x))).catch(() => {});
+        ctx.takeOver?.(r, carry);
+      }
+      show(r, n);
     }
     function seen(s, id) {
       s.ddSeen = { ...(s.ddSeen || {}), [id]: gnow() };
@@ -222,6 +298,14 @@ const DUNDROP = (() => {
     // -- the notice
     function noticeHTML(run, n) {
       if (!n) return "";
+      if (n.kind === "handed") return `<div class="ddrop handed"><h2> ${esc(n.from)} dropped out</h2>
+        <p class="ddrop-line">${esc(n.from)} dropped out — ${n.me ? "you lead the party now" : `${esc(n.to)} leads the party now`}.</p>
+        <p class="sub">${n.me ? "You pick the way and break ties in votes. " : ""}The run in ${esc(n.place)} goes on. ${esc(n.from)} can join again when they're back.</p>
+        <div class="ddrop-acts"><button class="btn pri" data-dd="ok">OK</button></div></div>`;
+      if (n.kind === "handedme") return `<div class="ddrop away"><h2> You dropped out</h2>
+        <p class="ddrop-line">You dropped out of ${esc(n.place)} — ${esc(n.to)} leads the party now.</p>
+        <p class="sub">You're back at the entrance with everything you had. The others carried on; you can join them again.</p>
+        <div class="ddrop-acts"><button class="btn pri" data-dd="rejoin">Rejoin the run</button><button class="btn" data-dd="ok">Not now</button></div></div>`;
       if (n.kind === "leader") return `<div class="ddrop leader"><h2> Your party left the dungeon</h2>
         <p class="ddrop-line">${esc(n.who)} (the party leader) left ${esc(n.place)}, so the whole party left with them.</p>
         <p class="sub">Everyone is back outside at the entrance. You keep everything you found, and the party's loot is voted on as usual, gold split evenly.</p>
@@ -246,7 +330,7 @@ const DUNDROP = (() => {
       document.getElementById("ddnote")?.remove();
       const m = document.createElement("div");
       m.className = "modal ddnote"; m.id = "ddnote";
-      m.innerHTML = `<div class="sheet ddrop-sheet" role="dialog" aria-modal="true" aria-label="The run is over">${html}</div>`;
+      m.innerHTML = `<div class="sheet ddrop-sheet" role="dialog" aria-modal="true" aria-label="${n.kind === "handed" ? "The lead passed" : "The run is over"}">${html}</div>`;
       m.addEventListener("click", (e) => { const b = e.target.closest?.("[data-dd]"); if (b) { e.stopPropagation(); doAct(b.dataset.dd); } });
       document.body.appendChild(m);
       m.querySelector("button")?.focus();
@@ -259,6 +343,7 @@ const DUNDROP = (() => {
       if (!ln) return;
       if (a === "ok") closeNote();
       else if (a === "again") { closeNote(); await again(ln.run); }
+      else if (a === "rejoin") { closeNote(); if (ctx.coopJoin) await ctx.coopJoin(ln.run.id); }
       else if (a === "wait") { closeNote(); startWait(ln.run, ln.n); }
     }
 
@@ -325,6 +410,6 @@ const DUNDROP = (() => {
   }
 
   let mounted = null;   // the screens of this game (tests and the browser console)
-  return { BEAT_MS, GRACE_MS, UNKNOWN_MS, GONE_MS, COL, beatId, tracker, hear, wake, dropped, endRun, leaderLeft, noticeFor, leaveSafely, againDoc, mount, get ui() { return mounted; } };
+  return { BEAT_MS, GRACE_MS, UNKNOWN_MS, GONE_MS, COL, beatId, tracker, hear, wake, dropped, endRun, leaderLeft, handOver, nextLeader, handNotice, noticeFor, leaveSafely, againDoc, mount, get ui() { return mounted; } };
 })();
 if (typeof module !== "undefined") module.exports = DUNDROP;

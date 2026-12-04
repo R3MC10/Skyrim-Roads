@@ -17,6 +17,7 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     "You're there.": "Jesteś na miejscu.",
     "No quest followed. Open the Journal (J) to pick one.": "Nie śledzisz żadnego zadania. Otwórz Dziennik (J) i wybierz jedno.",
     "Back to the map": "Wróć do mapy",
+    "Favourites": "Ulubione",
     "Level": "Poziom",
     "Experience": "Doświadczenie",
     "Perk points to spend": "Punkty atutów do wydania",

@@ -32,6 +32,10 @@ for (const n of Object.values(HOOKS.ACT)) ok(names.has(n), "button sound has no 
 for (const n of ["equip", "camp", "eat", "drink", "gate-open", "gate-close", "knockdown", "ember", "quest-add", "lockpick", "lockpick-break", "lock-open", "arrow",
   "spell-fire", "spell-frost", "spell-shock", "hit-crit", "death-shatter", "block", "miss", "trap", "coin", "page", "map", "levelup", "quest"]) ok(names.has(n), "effect has no file: " + n);
 for (const g of ["snow", "grass", "stone", "marsh", "hoof"]) ok(names.has("amb-step-" + g), "footsteps missing: " + g);
+// [feelfx] menu sounds, stings and voices: every one has a file, quiet ones stay short, barks come in both voices
+for (const n of ["menu-open", "menu-close", "journal", "list", "unequip", "perk", "quest-start", "quest-done", "levelup-swell"]) ok(names.has(n), "feel-pass sound has no file: " + n);
+for (const k of ["greet", "hm", "grumble", "laugh", "effort", "hurt", "knock"]) for (const sx of ["m", "f"]) ok(names.has(`bark-${k}-${sx}`), `bark missing: ${k}-${sx}`);
+for (const f of pack.filter((x) => /^sfx-(list|menu-close|bark-effort|bark-hurt)/.test(x))) ok(fs.statSync(path.join(W, f)).size < 12 * 1024, "short sound too long: " + f);
 // every alias (a name some screen uses) ends at a file or a procedural sound
 const alias = Object.fromEntries([...src.match(/const ALIAS = \{([\s\S]*?)\};/)[1].matchAll(/"?([a-z-]+)"?:\s*"([a-z-]+)"/g)].map((m) => [m[1], m[2]]));
 const fxNames = new Set([...src.match(/const FX = \{([\s\S]*?)\n  \};/)[1].matchAll(/^\s{4}"?([a-z-]+)"?\(t/gm)].map((m) => m[1]));

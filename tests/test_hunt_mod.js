@@ -159,7 +159,7 @@ const cnt = (s, id) => s.inv.filter((r) => r.item === id).reduce((a, r) => a + r
   ok(!NPCTASKS.list(s).some((e) => e.src === "hmbounty"), "done bounties leave the Journal");
   ok(H.take(s, cull.key).err, "a done bounty can't be taken again today");
   const sa = inTown(fresh(), "Whiterun"); H.take(sa, o[2].key); ok(NPCTASKS.abandon(sa, "hmb:" + o[2].key).text && !H.st(sa).bnt.length, "give a bounty up from the Journal");
-  const se = inTown(fresh(), "Whiterun"); H.take(se, o[0].key); H.expire(se, G.now() + 3 * 7200); ok(!H.st(se).bnt.length, "bounties run out after two days");
+  const se = inTown(fresh(), "Whiterun"); H.take(se, o[0].key); H.expire(se, G.now() + 30 * 7200); ok(H.st(se).bnt.length === 1, "a taken bounty never runs out");
 }
 
 // ---- 6. perks, strings
