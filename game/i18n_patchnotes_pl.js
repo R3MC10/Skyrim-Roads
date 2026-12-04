@@ -7,6 +7,10 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b495-slidetabs": ["Zakładki, które się przesuwa",
+      "Rzędy zakładek w menu (Bohater, kategorie Przedmiotów i Magii, poziomy zaklęć, sklepy, filtry mapy, tworzenie postaci, Dziennik, Społeczność, drzewka atutów, kuźnia i inne) mieszczą się teraz w jednej linii i przesuwają się w bok, jak w SkyUI. Koniec ze ściśniętymi zakładkami i rzędami w dwóch linijkach.",
+      "Na telefonie po prostu przesuń rząd palcem. Delikatne wygaszenie i mała strzałka pokazują, że z tej strony są jeszcze inne zakładki: stuknij strzałkę, żeby przesunąć. Wybrana zakładka zawsze sama wjeżdża na widok.",
+      "Na PC: kółko myszy, przeciąganie myszą, strzałki albo klawiatura (← → przechodzą między zakładkami, Q i E wybierają poprzednią lub następną; Q i E przełączają też kategorie Przedmiotów i Magii)."],
     "b494-stun": ["Ogłuszenie naprawdę ogłusza",
       "Ogłuszony wojownik naprawdę traci teraz tury: uderzenie tarczą kosztuje 1 turę, paraliż 2 do 3, Nieustępliwa siła i Lodowa postać 1 do 3. Działa na wszystkich: wrogów, bossów, ciebie, twoich towarzyszy i przyjaciół w drużynie.",
       "Wrogowie też mogą cię ogłuszyć: uderzenie tarczą albo potężny, zamachnięty cios czasem cię oszałamia i tracisz następną turę. Sprytniejsi wrogowie biją w tego, kto jest ogłuszony.",

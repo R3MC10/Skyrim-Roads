@@ -10,6 +10,11 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
+    { id: "b495-slidetabs", build: 495, date: "4 Dec 2026", title: "Tabs you can slide", items: [
+      "Tab rows in the menus (Hero, Items and Magic categories, spell tiers, shops, map filters, character creation, Journal, Social, perk trees, the forge and more) now stay on one line and slide sideways, like in SkyUI. No more tabs squeezed together or stacked in two rows.",
+      "On a phone just swipe the row. A soft fade and a small arrow show when more tabs are hidden at that end: tap the arrow to slide. The tab you picked always slides into view.",
+      "On a PC: the mouse wheel, dragging with the mouse, the arrows, or the keyboard (← → to move between tabs, Q and E to pick the previous or next tab; Q and E also flip the Items and Magic categories).",
+    ] },
     { id: "b494-stun", build: 494, date: "4 Dec 2026", title: "Stun really stuns", items: [
       "A stunned fighter now really skips turns: a shield bash costs 1 turn, paralysis 2 to 3, Unrelenting Force and Ice Form 1 to 3. It works on everyone: foes, bosses, you, your followers and your friends in a party.",
       "Foes can stun you too: a shield bash or a huge wound-up blow sometimes knocks you senseless and you skip your next turn. Smarter foes go for whoever is stunned.",
