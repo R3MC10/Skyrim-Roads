@@ -10,11 +10,28 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
-    { id: "b493-esnames", build: 493, date: "4 Dec 2026", title: "The last old names are gone", items: [
+    { id: "b496-esnames", build: 496, date: "4 Dec 2026", title: "The last old names are gone", items: [
       "With the new story on, the last words borrowed from the old game have names of our own too. The blue bar is Mana now, each hold is ruled by an Earl, and the Earl's honoured friend is an Oathfriend with a Hearthguard at their side.",
       "New titles and words: Court Sages, the High Magister of the mages, Spirit Gems for enchanting, and crowns in your purse.",
       "New gear and goods: Gloomsteel, Greenglass, Wyrmbone and Wyrmscale gear, Honeybuns at the baker, Gravebell and Elfleaf at the alchemist.",
       "Creatures, moons, artifacts and old legends got new names as well: Rime Wraiths, Ashwights, Cinderimps, the moons Karrow and Lysse, the Riven Crown, Wolfcleaver and more. Your hero, items and saves stay exactly as they were: only the names changed.",
+    ] },
+    { id: "b495-slidetabs", build: 495, date: "4 Dec 2026", title: "Tabs you can slide", items: [
+      "Tab rows in the menus (Hero, Items and Magic categories, spell tiers, shops, map filters, character creation, Journal, Social, perk trees, the forge and more) now stay on one line and slide sideways, like in SkyUI. No more tabs squeezed together or stacked in two rows.",
+      "On a phone just swipe the row. A soft fade and a small arrow show when more tabs are hidden at that end: tap the arrow to slide. The tab you picked always slides into view.",
+      "On a PC: the mouse wheel, dragging with the mouse, the arrows, or the keyboard (← → to move between tabs, Q and E to pick the previous or next tab; Q and E also flip the Items and Magic categories).",
+    ] },
+    { id: "b494-stun", build: 494, date: "4 Dec 2026", title: "Stun really stuns", items: [
+      "A stunned fighter now really skips turns: a shield bash costs 1 turn, paralysis 2 to 3, Unrelenting Force and Ice Form 1 to 3. It works on everyone: foes, bosses, you, your followers and your friends in a party.",
+      "Foes can stun you too: a shield bash or a huge wound-up blow sometimes knocks you senseless and you skip your next turn. Smarter foes go for whoever is stunned.",
+      "No stun-locking: when a stun ends, the fighter is braced until they've had a turn. Bosses hold a stun 1 turn at most and often shake it off, elites 2 turns; a boss changing phase breaks free.",
+      "You see it everywhere: a stun mark with the turns left on the portrait, \"Stunned\" instead of the foe's next move, a line in the fight log and a pop-up over the fighter. Every phone in a party sees the same.",
+    ] },
+    { id: "b493-plitems", build: 493, date: "4 Dec 2026", title: "Polish for every item, spell and perk card", items: [
+      "In Polish, gear you've improved at the grindstone (\"+2\", \"+3\") now shows its Polish name instead of the English one, and so does gear named side by side on an item card.",
+      "Spell tome, ritual, scroll, food and enchantment cards now read fully in Polish, and so do the perk texts on a perk's card, the weapon skills' \"how to raise it\" line and the \"new for you\" cards.",
+      "Fixed a few Polish names that didn't agree (\"Głębokute buty\") and some lines where a word was cut in half by a wrong rule.",
+      "Shops in Polish: the line under each item (armour, damage, enchantments, arrows), why a price is up or down, and what a court wizard sells are now Polish too.",
     ] },
     { id: "b492-balance3", build: 492, date: "4 Dec 2026", title: "Balance fixes 3: fair fights for blades and bows", items: [
       "Some weapon runes were counted as extra damage when the game sized a tough foe for you, even ones that don't add damage (Rending, Hollowbane, Leeching...). Foes got far more health than your blade could take off. Now only runes that really hurt count.",

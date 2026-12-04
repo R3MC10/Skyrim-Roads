@@ -6816,6 +6816,31 @@ html[lang=pl] .au-tile b{-webkit-line-clamp:3}
 #nfhbtn::before{inset:-2px}
 #hudlane.nc-hb{padding-left:52px}
 .bugbtn{width:44px;height:44px}
+/* [slidetabs] tab / filter / category rows are one slidable line, like SkyUI (slidetabs.js gives the classes).
+   Swipe with momentum on phones (the page doesn't move), wheel / drag / arrows / keys on a PC. A soft fade and an arrow
+   show at an edge that hides more tabs; tap it to slide. Labels are never squeezed. Short rows (≤ 3 tabs) may wrap. */
+.st-row{--st-w:30px;--st-bg:rgba(12,11,10,.94);flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding-inline:var(--st-w);-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;scrollbar-width:none;-webkit-mask-image:none!important;mask-image:none!important;min-width:0;max-width:100%;min-height:min-content}
+.st-row::-webkit-scrollbar{display:none}
+.st-row.st-ov{justify-content:flex-start!important}
+.st-row>*,.st-few>*{flex-shrink:0!important;flex-basis:auto!important;white-space:nowrap!important;overflow-wrap:normal!important;word-break:normal!important;text-overflow:clip!important}
+.st-row>*{scroll-snap-align:start}
+.st-row>* *{text-overflow:clip}
+.st-few{flex-wrap:wrap!important;overflow-x:visible!important}
+.st-row::before,.st-row::after{content:""!important;display:block!important;position:sticky;z-index:3;flex:0 0 var(--st-w)!important;width:var(--st-w);min-height:100%;align-self:stretch;opacity:0;pointer-events:none;transition:opacity .18s ease;background-repeat:no-repeat;border:0;padding:0}
+.st-row::before{left:0;margin:0 calc(-1 * (var(--st-w) + var(--st-g,0px))) 0 0!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 18'%3E%3Cpath d='M9 2 3 9l6 7' fill='none' stroke='%23e2bb64' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"),linear-gradient(90deg,var(--st-bg) 35%,rgba(12,11,10,0));background-position:5px 50%,0 0;background-size:11px 17px,100% 100%}
+.st-row::after{right:0;margin:0 0 0 calc(-1 * (var(--st-w) + var(--st-g,0px)))!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 18'%3E%3Cpath d='M3 2 9 9l-6 7' fill='none' stroke='%23e2bb64' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"),linear-gradient(270deg,var(--st-bg) 35%,rgba(12,11,10,0));background-position:calc(100% - 5px) 50%,0 0;background-size:11px 17px,100% 100%}
+.st-row.st-l::before,.st-row.st-r::after{opacity:1;pointer-events:auto;cursor:pointer}
+.st-row.st-drag{scroll-snap-type:none!important;cursor:grabbing!important;user-select:none}
+@media (hover:hover) and (pointer:fine){.st-row.st-ov{cursor:grab}.st-row.st-ov>*{cursor:pointer}}
+@media (max-width:700px){.st-row>*,.st-few>*{min-height:44px}}
+@media (prefers-reduced-motion:reduce){.st-row::before,.st-row::after{transition:none}}
+html.a11y-still .st-row::before,html.a11y-still .st-row::after{transition:none}
+
+/* [stun] the turns of stun left on a portrait, a stunned foe's lost move */
+#tbf.c2 .tbini.ini2 .inimk .inin{position:absolute;right:-6px;top:-7px;min-width:11px;height:11px;padding:0 2px;border-radius:6px;background:#e8c060;color:#201808;font:700 9px/11px "Barlow Semi Condensed",sans-serif;font-style:normal}
+#tbf.c2 .tbini.ini2 .inimk[data-k="stunned"]{border-color:#e8c060;color:#ffe6a0}
+#tbf.c2 .tbini.ini2 .iniint.skip{color:#ffe6a0;opacity:.9}
+.tbbub.stun .tbint{border-color:#e8c060}
 /* [parity] PC map home: the survival strip floats under the compass (phones show it on the World screen, hidden under the PC map) */
 .pcsurv{display:none}
 html.pcmap.pc-home .pcsurv.on{display:block;position:fixed;top:50px;left:50%;transform:translateX(-50%);z-index:4;width:min(440px,36vw)}
@@ -6927,6 +6952,7 @@ html.pcmap .pcsurv .wxcold{margin:0}
 <script src="mg_games.js"></script>
 <script src="mg_pc.js"></script>
 <script src="tbradial.js"></script>
+<script src="stun.js"></script>
 <script src="initiative.js"></script>
 <script src="tbfight.js"></script>
 <script src="sharedfight.js"></script>
@@ -7147,6 +7173,7 @@ html.pcmap .pcsurv .wxcold{margin:0}
 <script src="menus2.js"></script>
 <script src="tabmenu.js"></script>
 <script src="menutop.js"></script>
+<script src="slidetabs.js"></script>
 <script src="perkkeys.js"></script>
 <script src="fabdodge.js"></script>
 <script src="nickname.js"></script>
@@ -7347,6 +7374,7 @@ html.pcmap .pcsurv .wxcold{margin:0}
 <script src="i18n_perkreset.js"></script>
 <script src="i18n_defeat.js"></script>
 <script src="i18n_initiative.js"></script>
+<script src="i18n_stun.js"></script>
 <script src="i18n_names.js"></script>
 <script src="i18n_updfix.js"></script>
 <script src="i18n_threeap.js"></script>
@@ -7374,6 +7402,7 @@ html.pcmap .pcsurv .wxcold{margin:0}
 <script src="i18n_dialogue.js"></script>
 <script src="i18n_fightlog.js"></script>
 <script src="i18n_sweep3.js"></script>
+<script src="i18n_plitems.js"></script>
 <script src="i18n_firsthour.js"></script>
 <script src="i18n_perks2x.js"></script>
 <script src="i18n_combatmod.js"></script>
