@@ -52,7 +52,7 @@ const HEROHUB = (() => {
     let bg = "";
     try { if (S.location && typeof PLACEART !== "undefined" && !S.trip) bg = PLACEART.scene(S.location, { indoor: !!S.dungeon }); } catch { bg = ""; }
     let em = ""; for (let i = 0; i < 9; i++) em += `<i style="left:${(8 + i * 10.5).toFixed(1)}%;animation-delay:${(i * 0.9 % 6).toFixed(1)}s;animation-duration:${(6 + (i * 7) % 5).toFixed(1)}s"></i>`;
-    return `<div class="hh-scene${bg ? "" : " nobg"}"><div class="hh-bg" aria-hidden="true">${bg}</div><div class="hh-fog" aria-hidden="true"></div><div class="hh-em" aria-hidden="true">${em}</div><div class="hh-fig">${figure}</div></div>`;
+    return `<div class="hh-scene${bg ? "" : " nobg"}"><div class="hh-bg" aria-hidden="true">${bg}</div><div class="hh-fog" aria-hidden="true"></div><div class="hh-em" aria-hidden="true">${em}</div><div class="hh-fig herobox">${figure}</div></div>`;
   }
   /* the compact stats card. ctx: { fp: {got, all}, race: {name, desc}, titles, armor, damage } */
   function stats(S, ctx = {}) {

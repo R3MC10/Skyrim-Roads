@@ -69,7 +69,7 @@ async def main():
         n = await pg.evaluate("document.querySelectorAll('#side .ss-card').length"); ok(n >= 18, f"star signs {n}")
         await pg.evaluate("document.querySelector('#side .ss-card[data-id=\"One-Handed\"]').click()"); await pg.wait_for_timeout(300)
         ok(await pg.evaluate("TABMENU.starSkill") == "One-Handed", "a star sign selects its skill")
-        await pg.evaluate("document.querySelector('#side .ss-enter').click()"); await pg.wait_for_timeout(600)
+        await pg.evaluate("document.querySelector('#side .ss-enter')?.click()"); await pg.wait_for_timeout(600)   # tapping the chosen sign already flies in
         await pg.evaluate("document.querySelector('#side .ss-big [data-sk-perk=\"0\"]').dispatchEvent(new MouseEvent('click',{bubbles:true}))"); await pg.wait_for_timeout(400)
         txt = await pg.evaluate("document.querySelector('.ss-perk')?.innerText||''"); ok("armsman" in txt.lower(), "star opens perk card")
         before = await pg.evaluate("PERKS.rank(__dbg.save(),'armsman')")
