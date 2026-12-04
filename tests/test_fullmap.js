@@ -109,7 +109,9 @@ function put(s,n){ s.location=n; s.trip=null; s.dungeon=null; const p=WORLD.plac
   const r=PLACESTUFF.takeJob(s,"Loreius Farm",t);
   ok(r.text && s.jobs.length===1 && !PLACESTUFF.jobOffer(s,"Loreius Farm",t), "job taken, no second one today");
   s.cleared=s.cleared||{}; s.cleared[j.target]=t+100; const g0=s.gold;
-  TOWNS.checkJobs(s); ok(s.gold===g0+j.reward && !s.jobs.length, "clearing it pays through the usual job check");
+  // jobs are paid only when handed in to the giver (towns.js, 3 Dec 2026): clearing marks it done, the farmer pays
+  TOWNS.checkJobs(s); ok(s.gold===g0 && s.jobs.length===1 && s.jobs[0].ready, "clearing it marks the job done through the usual job check");
+  const hr=TOWNS.handIn(s,s.jobs[0].id); ok(s.gold===g0+j.reward && !s.jobs.length, "handing it in to the farmer pays it: "+hr);
   ok(!PLACESTUFF.jobOffer(s,"Loreius Farm",t), "done jobs don't come back the same day");
   put(s,"Night Gate Inn"); const d=PLACESTUFF.jobOffer(s,"Night Gate Inn",t); ok(d && d.type==="deliver" && TOWNS.isTown(d.target), "the inn sends a parcel to "+(d&&d.target));
 }
