@@ -252,7 +252,7 @@ const TB = (() => {
       const cur = fd.foes[fd.cur != null ? fd.cur : 0];
       if (cur) f.ehp = cur.hp;
     } else f.ehp = Math.max(1, Math.round((sess.ehpMax || f.ehp) * k));
-    sess.carried = { frac: k, from: c.from || null };
+    sess.carried = { frac: k, from: c.from || null, ...(c.wb ? { wb: c.wb } : {}) };   // [warbeat] the old leader's clock (warbeat_party.js restore)
   }
   class Session {
     constructor(f, opts = {}) {
@@ -1596,7 +1596,8 @@ const TB = (() => {
       next: typeof INIT !== "undefined" && sess.ini ? INIT.predict(sess).map((o) => ({ id: o.id, name: o.name, init: o.init, side: o.side, slot: o.slot, pid: o.al?.pid || null, fid: o.al?.fid || null, uid: o.uid })) : [],
       cur: sess.cur ? { id: sess.cur.id, name: sess.cur.name, pid: sess.cur.al?.pid || null } : null, evs,
       escaped: sess.done ? !!f.escaped : null, ...(typeof PARTYSPELLS !== "undefined" ? PARTYSPELLS.forRecord(sess) : {}),
-      ...(typeof CHANNEL !== "undefined" ? CHANNEL.forRecord(sess) : {}), ...(sess.field && typeof FOEFIELD !== "undefined" ? { field: FOEFIELD.view(sess) } : {}) };   // [channel] the moves being prepared right now (also restores them after a reconnect)   // crafted spells cast in this fight (partyspells.js)
+      ...(typeof CHANNEL !== "undefined" ? CHANNEL.forRecord(sess) : {}), ...(sess.field && typeof FOEFIELD !== "undefined" ? { field: FOEFIELD.view(sess) } : {}),
+      ...(sess.wb && typeof WBPARTY !== "undefined" ? WBPARTY.forRecord(sess) : {}) };   // [warbeat] everyone's bars, for every phone (warbeat_party.js)   // [channel] the moves being prepared right now (also restores them after a reconnect)   // crafted spells cast in this fight (partyspells.js)
   }
   /* [fightsync] a short fingerprint of what a fight screen shows: the foe's health, the round, the wave, a foe that
      turned or fled, and everyone's health. The leader's phone puts it in the record; a teammate's phone works out the

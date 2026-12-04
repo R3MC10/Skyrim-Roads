@@ -53,6 +53,11 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     "New combat (beta): as a Hexweaver your moves knock a foe's bar back twice as far, and a cracked foe you hit stays cracked 1 s longer. [OURS]": "Nowa walka (beta): jako Urocznik cofasz pasek rytmu wroga dwa razy dalej, a trafiony pęknięty wróg zostaje pęknięty 1 s dłużej.",
     "New combat (beta): as a Skald your side's bars fill a further 5% faster, and every crack pushes your side's bars 10% on. [OURS]": "Nowa walka (beta): jako Skald paski rytmu twojej strony napełniają się jeszcze 5% szybciej, a każde pęknięcie popycha je o 10% naprzód.",
 
+    // party fights in real time (warbeat_party.js)
+    "Your moves go when your bar fills": "Twoje ruchy pójdą, gdy pasek się napełni",
+    "In a party, when I'm idle": "W drużynie, gdy nic nie robię",
+    "Auto plays": "Gra Auto", "Just guard": "Tylko garda",
+    "That role isn't in this banner": "Tej roli nie ma pod tą chorągwią",
     // strain and cracking (warbeat_strain.js, warbeat_fx.js)
     "Strain": "Napór", "Cracked!": "Pęknięty!", "Knocked down!": "Powalony!",
     "Not enough stamina or magicka for this one yet": "Na ten ruch brakuje jeszcze wytrzymałości albo magii",

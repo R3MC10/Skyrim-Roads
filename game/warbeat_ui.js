@@ -23,19 +23,23 @@ const WBUI = (() => {
     if (typeof seg !== "function") return "";
     const p = prefs();
     return `<div class="setrow"><span>${T("New combat (beta)")}</span>${seg("wbOn", [[true, T("On")], [false, T("Off")]], p.wbOn === true)}</div>`
-      + `<div class="setrow"><span>${T("Fight pace")}</span>${seg("wbBrisk", [[false, T("Calm")], [true, T("Brisk")]], p.wbBrisk === true)}</div>`;
+      + `<div class="setrow"><span>${T("Fight pace")}</span>${seg("wbBrisk", [[false, T("Calm")], [true, T("Brisk")]], p.wbBrisk === true)}</div>`
+      + `<div class="setrow"><span>${T("In a party, when I'm idle")}</span>${seg("wbIdleGuard", [[false, T("Auto plays")], [true, T("Just guard")]], p.wbIdleGuard === true)}</div>`;
   }
 
   // ------------------------------------------------------------------ start / stop
   /* called by TB.play: returns the first screen state, or null to play the old way */
   function start(sess) {
-    if (typeof WARBEAT === "undefined" || !WARBEAT.wants(sess)) return null;
+    if (typeof WARBEAT === "undefined") return null;
+    // a teammate's phone in a party fight on the bar: the leader's clock, shown here (warbeat_party.js MDrive)
+    const member = !!(sess && sess.mirror && typeof WBPARTY !== "undefined" && WBPARTY.mirrorWants(sess));
+    if (!member && !WARBEAT.wants(sess)) return null;
     stop();
-    const d = WARBEAT.attach(sess);
+    const d = member ? WBPARTY.mirror(sess) : WARBEAT.attach(sess);
     if (!d) return null;
-    st = { d, sess, last: 0, seq: -1, drawn: 0, big: 0 };
+    st = { d, sess, last: 0, seq: -1, drawn: 0, big: 0, member };
     if (typeof WBFX !== "undefined") { try { WBFX.attach(d); } catch (e) { console.warn("warbeat fx", e); } }   // cut-ins, numbers, camera, the tally (warbeat_fx.js)
-    const r = d.start();
+    const r = member ? d.state() : d.start();
     st.seq = d.seq; st.big = d.big || 0;
     if (DOM && typeof requestAnimationFrame === "function") st.raf = requestAnimationFrame(frame);
     return r;
@@ -48,7 +52,7 @@ const WBUI = (() => {
     const d = st.d, ui = tbui();
     if (typeof document !== "undefined" && document.hidden) return 0;
     if (d.done) return 0;
-    const party = st.sess.players > 0;
+    const party = st.sess.players > 0 || st.member;
     const menu = !!((ui && (ui.menu || ui.timing || ui.logOpen || ui.rosterOpen)) || st.sheet || st.cut);
     const playing = !!(typeof TB !== "undefined" && TB.busy);
     if (party) return 1;
@@ -104,6 +108,10 @@ const WBUI = (() => {
   const BANSIG = { wolf: "hewer", bear: "shieldwall", raven: "bonesetter" };
   function bannersHTML(d) {
     const W = R(); if (!W || !d.roles) return "";
+    if (d.member) {   // a teammate: your role within the leader's banner (tap to pick)
+      const ban = d.ban, ch = d.choices(ban), bn = ban ? T(W.nameOf(ban)) : T("Banner");
+      return `<span class="wbbans member" role="group" aria-label="${esc(bn)}"><em class="wbbanlb">${sig(BANSIG[ban && ban.id] || d.roles.me, "sm")}${esc(bn)}</em>${ch.map((r) => `<button class="wbban${r === d.roles.me ? " on" : ""}" data-wbx="pick" data-r="${r}" aria-pressed="${r === d.roles.me}" aria-label="${esc(T(W.ROLES[r].name))}" data-tip="${esc(T(W.ROLES[r].what))}">${sig(r)}<small>${esc(T(W.ROLES[r].name))}</small></button>`).join("")}</span>`;
+    }
     const B = W.banners(d.sess.f.s, d.sess.f), cool = W.coolLeft(d);
     return `<span class="wbbans" role="group" aria-label="${esc(T("Banners"))}">${B.list.map((b, i) => {
       const on = i === d.roles.bi, r = b.roles.me;
@@ -128,7 +136,7 @@ const WBUI = (() => {
   function boardHTML(d) {
     const v = d.view().filter((x) => x.kind !== "me");
     const nm = (x) => { let n = x.name || ""; if (x.side === "foe") { try { if (typeof NAMES !== "undefined" && NAMES.foe) n = NAMES.foe(n); } catch (e) { /* the old name */ } n = T(n); } return n; };
-    const W = R(), roleOf = (x) => (W && d.roles && x.side === "hero" ? (x.kind === "me" ? d.roles.me : x.al ? d.roles.by.get(x.al) : null) : null);
+    const W = R(), roleOf = (x) => (W && d.roles && x.side === "hero" ? (x.role || (x.kind === "me" ? d.roles.me : x.al ? d.roles.by.get(x.al) : x.kind === "pl" && d.roleOfPid ? d.roleOfPid(x.pid) : null)) : null);
     const row = (x) => { const r = roleOf(x); return `<span class="wbrow ${x.side}" data-wbid="${esc(x.id)}"><small>${r ? sig(r, "sm") : ""}${esc(String(nm(x)).split(" ").slice(0, 2).join(" "))}</small><span class="wbbar"><b class="wbfill"></b></span>${x.side === "foe" && d.strain ? strainHTML(x.id, true) : ""}</span>`; };
     return `<div class="wbboard" aria-hidden="true">${v.filter((x) => x.side === "hero").map(row).join("")}<span class="wbsep"></span>${v.filter((x) => x.side === "foe").map(row).join("")}</div>`;
   }
@@ -239,6 +247,7 @@ const WBUI = (() => {
     const x = b.dataset.wbx;
     if (x === "drop") { d.drop(+b.dataset.k); return true; }
     if (x === "auto") { d.autoNext(!(d.me && d.me.autoQ)); return true; }
+    if (x === "pick" && d.member) { const w = d.choose(b.dataset.r); if (w) toast(T(w)); else redraw(); return true; }
     if (x === "ban" && R()) { const w = R().raise(d, +b.dataset.i); if (w) toast(T(w)); else cutIn(d); return true; }
     if (x === "sheet" && R()) { st.sheet = true; sheet(); return true; }
     if (x === "sheetx") { st.sheet = false; document.querySelector("#tbf .wbsheet")?.remove(); redraw(); return true; }
@@ -246,6 +255,7 @@ const WBUI = (() => {
     const a = b.dataset.tba; if (!a) return false;
     const hadMenu = !!ui.menu; ui.menu = null;
     if (a === "end") {   // Unleash: what's lined up goes now; nothing lined up on a full bar = hold back and guard
+      if (d.member) { if (!d.unleash()) toast(T("Your moves go when your bar fills")); redraw(); return true; }   // a teammate: the leader's clock says when
       if (!d.unleash()) {
         const me = d.me;
         if (me && me.g >= me.cap - 1e-6 && !me.q.length) { d.fireMe(me.cap, []); }
@@ -261,10 +271,17 @@ const WBUI = (() => {
       d.plan();
       if (!sess.canAfford(a) && !/AP/.test(sess.why(a))) { toast(T(sess.why(a) || "You can't do that now")); return true; }
       ui.timing = true; ui.timingAt = Date.now();
+      // a party fight never waits: the game is quick and gets the time left in your bar; if the bar fills first, the
+      // move goes as a normal (Good) one (warbeat_party.js mgOpts; mgcore.js reads quick / limit / signal)
+      const live = st.member || sess.players > 0;
+      const mo = live && typeof WBPARTY !== "undefined" ? WBPARTY.mgOpts(d) : null;
       let game = null;
-      try { game = MINIGAME.play(root, f, a, { icon: iconOf(a), label: T(WARBEAT.label(a)) }); } catch (e) { game = null; }
+      try { game = MINIGAME.play(root, f, a, Object.assign({ icon: iconOf(a), label: T(WARBEAT.label(a)) }, mo ? { quick: true, limit: mo.limit, signal: mo.signal } : {})); } catch (e) { game = null; }
       if (!game || typeof game.then !== "function") { ui.timing = false; add(null); return true; }
-      game.then((g) => { if (ui) ui.timing = false; add(g); }, () => { if (ui) ui.timing = false; add(null); });
+      let done = false;
+      const fin = (g) => { if (done) return; done = true; if (ui) ui.timing = false; add(g); };
+      if (mo) setTimeout(() => { if (done) return; try { mo.ac && mo.ac.abort(); } catch (e) { /* no signal */ } document.querySelectorAll("#tbf > .tbtime").forEach((n) => n.remove()); fin(null); }, mo.limit);
+      game.then((g) => fin(g), () => fin(null));
       return true;
     }
     add(null);

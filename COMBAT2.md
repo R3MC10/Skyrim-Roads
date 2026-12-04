@@ -93,16 +93,32 @@ heal, potion, guard or answer to a big attack (survival first).
 - On screen: the gauge glows when nearly full, flashes when cracked (and shows the time left), and a crack lands with an
   ink cut-in ("Cracked!" + the foe's name, a heavy sound); a knock-down gets a stamp. Reduce motion: a plain fade.
 
-## 4. Party fights in real time (stage 4)
-- Host-authoritative: the leader's phone runs the clock (the Session and the bars), as it already owns the fight.
-  Members' phones line up moves on their own bar view and send them; the leader fires them when that member's bar
-  is full. Members see the leader's bars through the fight record (sharedfight.js), smoothed between records.
-- Latency: a member's moves are sent as soon as they're lined up, not at the moment the bar fills; the leader keeps
-  them. A member who sent nothing when their bar is full: their role's Auto plays it after 3 s (Settings: Auto when
-  idle / Just guard).
-- Drops: an offline member's bar keeps filling and guards (the 90 s guard rule); the dropped-leader handover from
-  PR #529 carries the clock state over (bar fills, line-ups, strain) to the next leader.
-- Determinism tests: 2 and 8 simulated phones, the same fight from the same dice.
+## 4. Party fights in real time (stage 4, done)
+- Host-authoritative: the leader's phone runs the one clock (its Drive). Every real player has a whole bar (3 beats)
+  on it, filled from their speed. When a player's bar is full, their turn opens in the fight record (`turns`, as the
+  shared turns did) and the bar is spent at once: the rest of the fight goes on while their answer travels. Their
+  phone plays the turn with their own kit and sends it back (sharedfight.js reply → Session.applyRemote).
+- Members line up moves on their own phone while their bar fills. When the leader's record says their bar is full,
+  the phone plays the line-up at once. Nothing lined up: after 3 s their role's Auto plays it (Settings → Fights →
+  In a party, when I'm idle: Auto plays / Just guard). Unleash on a member's phone fires an open turn at once.
+- Every record carries every bar (`wb`: fill, speed, holds, strain, cracks, roles) a few times a second; member
+  phones move the bars on smoothly between records (small differences eased in, big ones snap).
+- Latency: the clock never waits. Only that player's next bar holds when it's full and their last turn hasn't come
+  back yet (picked up: it waits, up to the old 90 s offline rule; never picked up: offline now or 12 s → they guard
+  that one and their bar goes on). After 2 lost turns in a row their bar stops holding at all (just guards).
+- Roles: the leader's banner gives each member a role; a member picks their own within the banner's kind (Wolf:
+  Hewer / Emberhand; Bear: Shieldwall / Bonesetter / Hewer; Raven: Bonesetter / Hexweaver / Skald). The pick rides with
+  their turns, so the leader's phone applies Shieldwall, Skald and strain for it; the damage / healing bonus is applied
+  on their own phone (their own moves).
+- Mini-games in party fights are quick: they get the time left in your bar (1.2-6 s) and a signal; if the bar fills
+  first, the move goes as a normal (Good) one (mgcore.js's quick / limit / signal when it lands).
+- Dropped leader (#529): the member who takes over carries the clock on: their own bar and line-up, everyone's bars by
+  player, the foes' strain and cracks, the banner (sharedfight.js handOver → carry.wb → the new leader's Drive).
+- Old phones without the Warbeat still see the turns in the record and answer them the old way (no timer: the leader's
+  clock only holds that player's bar).
+- Tests: tests/test_warbeat_party.js (2 and 8 simulated phones, good / slow / lossy networks, an idle player, a phone
+  offline 2 minutes, the leader's phone dying; same dice + network = the exact same fight), tests/warbeat_party_ui.py
+  (two real browser phones, EN and PL).
 
 ## 5. Cinematic look (stage 5)
 - Camera: pans and zooms on the painted fight scene for big moves (fightcam.js modes: Cinematic / Calm / Off).
