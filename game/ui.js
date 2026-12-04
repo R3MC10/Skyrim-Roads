@@ -762,7 +762,7 @@
         $("#mapwrap")?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" }); return true;
       }
       if (toScreen(o.tab || "map")) return true;   // Items / Magic open their own menu
-      if (o.shop) { townShop = o.shop; townShopAt = S && S.location; } if (o.jtab) jTab = o.jtab; if (o.soc) socTab = o.soc;
+      if (o.shop) { townShop = o.shop; townShopAt = S && S.location; } if (o.jtab) jTab = typeof JOURNAL2 !== "undefined" ? JOURNAL2.norm(o.jtab, o.anchor) : o.jtab; if (o.soc) socTab = o.soc;
       bump(); renderTabs(); renderPanel(true);
       const el = (o.anchor && document.getElementById(o.anchor)) || $("#side");
       el?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
@@ -826,6 +826,7 @@
       view: () => ({ zoom, center, transform: view.transform }), setView: (z, cn) => { zoom = z; center = cn; follow = false; mapTouchedAt = performance.now(); kickMap(); const zb = $("#zoomBtn"); if (zb) zb.textContent = zoom > 1.01 ? "－" : "＋"; },
       recentre: () => { follow = true; mapTouchedAt = performance.now(); kickMap(); }, kick: () => { mapResized = true; kickMap(); },
       go: (t) => window.__ui.go(t), openMenu: (p) => openMenu(p), closeMenu: () => closeMenu(), jump: (o) => window.__ui.jump(o), toast }); });
+    step("JOURNAL2", () => { if (typeof JOURNAL2 !== "undefined") JOURNAL2.keys((t) => { if (tab !== "log") return; jTab = t; renderPanel(true); }); });   // [journal] keys 1–5 switch the Journal's tabs on PC
     step("MAPQOL", () => { if (typeof MAPQOL !== "undefined") MAPQOL.mount({ S: () => S, toast, persist: () => persist(), refresh: () => renderPicked(), openModal, closeModal, questPos: () => (S ? questPos() : null), kick: () => kickMap() }); });   // [qolmod] the map key, the way, pin notes (mapqol.js)
     step("HUD", () => { if (typeof HUD !== "undefined") HUD.mount($("#mapwrap"), (name) => { if (WORLD.places[name]) { SOUND.fx("click"); selected = name; roamSpot = null; renderPicked(); } }); });
     step("sndBtn", () => { $("#sndBtn").onclick = openSound; });
@@ -3847,10 +3848,10 @@
       }
     } else if (townShop === "jobs") {
       const avail = TOWNS.jobsAt(S, l), mine = S.jobs || [];
-      note = "New jobs every in-game day (2 real hours). You can hold three at once. Clearing and delivery jobs pay out by themselves when done.";
-      body = `<h3>Your jobs</h3>${mine.length ? mine.map((j) => `<div class="item" style="flex-wrap:wrap">${j.type === "gather" ? ICONART.item(j.item, 30) : ""}<div class="t">${esc(j.type === "clear" ? `Clear ${j.target}` : j.type === "deliver" ? `Deliver to ${j.target}` : `Bring ${j.n} ${D.ITEMS[j.item].name}`)}<span>${j.type === "gather" ? `You have ${TOWNS.countItem(S, j.item)}/${j.n} · ` : ""}from ${esc(j.town)} · ${j.reward} gold</span></div>
-          ${j.type === "gather" ? `<button class="btn sm pri" data-act="handin" data-id="${esc(j.id)}" ${TOWNS.countItem(S, j.item) >= j.n ? "" : "disabled"}>Hand in</button>` : ""}<button class="btn sm" data-act="dropjob" data-id="${esc(j.id)}">Drop</button></div>`).join("") : '<p class="sub">None yet.</p>'}
-        <h3 style="margin-top:12px">Notice board</h3>${avail.length ? avail.map((j) => `<div class="item"><div class="t">${esc(j.text)}<span>${j.reward} gold</span></div><button class="btn sm pri" data-act="takejob" data-id="${esc(j.id)}" ${mine.length >= 3 || wanted ? "disabled" : ""}>Take</button></div>`).join("") : '<p class="sub">Nothing new today.</p>'}`;
+      note = "New jobs every in-game day (2 real hours). Take as many as you like. When the work is done, come back to whoever gave you the job: they pay you.";
+      body = `<h3>Your jobs</h3>${mine.length ? mine.map((j) => `<div class="item" style="flex-wrap:wrap">${j.type === "gather" ? ICONART.item(j.item, 30) : ""}<div class="t">${esc(j.type === "clear" ? `Clear ${j.target}` : j.type === "deliver" ? `Deliver to ${j.target}` : `Bring ${j.n} ${D.ITEMS[j.item].name}`)}<span>${j.type === "gather" ? `You have ${TOWNS.countItem(S, j.item)}/${j.n} · ` : ""}from ${esc(j.town)} · ${j.reward} gold${TOWNS.jobReady(S, j) ? ` · <b class="jr-ready">${j.town === l ? "Ready to hand in" : `Ready: go back to ${esc(j.town)}`}</b>` : ""}</span></div>
+          ${j.town === l ? `<button class="btn sm pri" data-act="handin" data-id="${esc(j.id)}" ${TOWNS.jobReady(S, j) ? "" : "disabled"}>Hand in</button>` : ""}<button class="btn sm" data-act="dropjob" data-id="${esc(j.id)}">Drop</button></div>`).join("") : '<p class="sub">None yet.</p>'}
+        <h3 style="margin-top:12px">Notice board</h3>${avail.length ? avail.map((j) => `<div class="item"><div class="t">${esc(j.text)}<span>${j.reward} gold</span></div><button class="btn sm pri" data-act="takejob" data-id="${esc(j.id)}" ${wanted ? "disabled" : ""}>Take</button></div>`).join("") : '<p class="sub">Nothing new today.</p>'}`;
     } else if (townShop === "arena") {
       note = "Friendly duels between players, with an optional bet. Both of you must be in Windhelm. Seasons last a month; ratings start at 1000.";
       body = arenaHTML();
@@ -4123,6 +4124,7 @@
   function panelPlaces() {
     return `${typeof MENUS !== "undefined" ? panelTravel() : `<div class="panel"><button class="btn sm" data-act="tabgo" data-id="map">‹ Back to the map</button></div>`}${idPanel("cleared", clearedPanel() || '<div class="panel"><h2>Cleared locations</h2><p class="sub">You haven\'t cleared any place yet. Cleared dungeons show here with the time until they fill up again.</p></div>')}${typeof MENUS !== "undefined" && !MENUS.opened(S, "world") && typeof RUMOURS !== "undefined" ? idPanel("rumours", RUMOURS.panel(S)) : ""}`;   // [tabs5] until World news opens, the rumours you've heard live here
   }
+  const W2 = (en, pl) => { try { return typeof I18N !== "undefined" && I18N.lang && I18N.lang() === "pl" ? pl : en; } catch (e) { return en; } };
   function panelLog() {
     QUESTS.ensure(S);
     if (S.jSeen === undefined || tab === "log") S.jSeen = jSig();
@@ -4146,6 +4148,24 @@
       return `<div class="item">${UIART.quest(id, 32)}${NPCART.giver(id, 32)}<div class="t">${esc(d.name)}<span>${QUESTS.canJoin(S, id) ? "They're here. Ask to join." : `Find them at ${esc(d.giver)}.`}</span></div>${QUESTS.canJoin(S, id) ? `<button class="btn sm pri" data-act="qjoin" data-id="${id}">Join</button>` : ""}</div>`;
     }).join("");
     const coopRun = coopUI && coopUI.card ? coopUI.card() : null;
+    if (typeof JOURNAL2 !== "undefined") {   // [journal] the new-player Journal: Main / Side / Jobs / Factions / Done (journal2.js)
+      jTab = JOURNAL2.norm(jTab);
+      const extraPanels = (ids) => ids.map(([id, h]) => [id, (() => { try { return h(); } catch (e) { return ""; } })()]).filter(([, h]) => h && h.trim()).map(([id, h]) => idPanel(id, h)).join("");
+      let legend = ""; try { if (typeof NCLEGEND !== "undefined" && NCLEGEND.on(S) && S.nc2 && S.nc2.legend) legend = NCLEGEND.journal(S); } catch (e) { /* [endgame QA] the legend track also lives in World news */ }
+      const coop = coopRun && S.dungeon ? miscCard("", `Co-op run: ${esc(S.dungeon.place)}`, `You're clearing ${esc(S.dungeon.place)} with your party, room by room. Open the Travel tab to carry on.`, `<button class="btn sm pri" data-act="tabgo" data-id="map">Carry on</button>`) : "";
+      const sideX = (avail ? `<h3 class="qcat">${W2("People with a quest for you", "Ludzie z zadaniem dla ciebie")}</h3><div class="list">${avail}</div>` : "") + maps
+        + (typeof MENUS !== "undefined" ? "" : extraPanels([["rumours", () => typeof RUMOURS !== "undefined" ? RUMOURS.panel(S) : ""], ["wev", () => typeof WORLDEV !== "undefined" ? WORLDEV.journal() : ""], ["ncg", () => typeof GATES !== "undefined" ? GATES.journal() : ""], ["nce", () => typeof NCEND !== "undefined" ? NCEND.journal() : ""], ["ncr", () => typeof NCREM !== "undefined" ? NCREM.journal() : ""], ["event", () => festPanel()]]))
+        + extraPanels([["guide", () => guideCard()]]);
+      const jobsX = extraPanels([["bounty", () => bountyPanel()], ["caravan", () => caravanJobPanel()]]);
+      const facX = work ? `<h3 class="qcat">${W2("Guild work", "Praca dla gildii")}</h3><div class="list">${work}</div>` : "";
+      const tKind = (src) => JOURNAL2.taskKind({ src, key: "" });
+      const doneQuests = doneIds.map((id) => JOURNAL2.doneCard(S, QUESTS.L[id].name, QUESTS.L[id].giver || "", JOURNAL2.questKind(id), UIART.quest(id, 40), null, id)).join("")
+        + (S.taskLog || []).filter((x) => x.how === "done").map((x) => JOURNAL2.doneCard(S, x.title, `${x.giver || ""}${x.from ? ` · ${x.from}` : ""}`, tKind(x.src), "", null)).join("");
+      if (TK && tab === "log" && jTab !== "done") setTimeout(() => TK.markSeen(S), 0);   // the "New" tag shows once
+      const introJ = typeof INTRO !== "undefined" && INTRO.active && INTRO.active(S) && INTRO.beatOf(S)?.kind === "journal";
+      return JOURNAL2.panel(S, jTab, { pos: livePos(), isTracked: (id) => QUESTS.tracked(S)?.id === id && !(S.trackQ !== id && introJ), confirm: TK ? TK.confirmKey : null,
+        extras: { main: legend + coop, side: sideX, jobs: jobsX, fac: facX }, doneQuests });
+    }
     const sections = [
       ["Active", "active", story.length + (TK ? TK.count(S, "active") : 0)],
       ["Misc", "misc", miscQ.length + (work ? 1 : 0) + (maps ? 1 : 0) + (TK ? TK.count(S, "misc") : 0)],
@@ -4444,13 +4464,22 @@
       case "bpick": if (typeof BEASTART !== "undefined") BEASTART.pick = BEASTART.pick === b.dataset.id ? null : b.dataset.id; renderPanel(true); break;
       case "bperk": { const [tr, id] = b.dataset.id.split(":"); const m = CURSE.takePerk(S, tr, id); persist(true); SOUND.fx(/: /.test(m) ? "levelup" : "click"); toast(m); renderPanel(true); break; }
       case "vfeed": say(CURSE.feed(S)); break;
-      case "jtab": jTab = b.dataset.id; renderPanel(true); if (typeof MENUTOP !== "undefined") MENUTOP.top(); else scrollTo(0, 0); break;
+      case "jwhat": if (typeof JOURNAL2 !== "undefined") { JOURNAL2.showWhat = b.dataset.id === "1"; renderPanel(true); } break;   // [journal] "What should I do now?"
+      case "jhint": S.ux = S.ux || {}; S.ux.jhint = 1; persist(true); renderPanel(true); break;
+      case "jway": {   // [journal] Show the way: track it, light the road in gold and open the map there
+        const n = b.dataset.place, p = WORLD.places[n]; if (!p) break;
+        if (b.dataset.k) S.trackQ = b.dataset.k;
+        if (typeof MAPQOL !== "undefined" && !MAPQOL.routeOn(S, "place", n)) MAPQOL.setRoute(S, "place", n);
+        persist(true); closeMenu?.(); tab = "map"; selected = n; follow = false; center = [p[0], p[1]]; if (zoom < 2) zoom = 2.4; renderTabs(); renderPanel(true); renderPicked(); bump(); scrollTo(0, 0);
+        toast(W2(`The way to ${NM.place(n)} is lit in gold on your map.`, `Droga do: ${NM.place(n)} świeci na mapie na złoto.`)); break;
+      }
+      case "jtab": jTab = typeof JOURNAL2 !== "undefined" ? JOURNAL2.norm(b.dataset.id) : b.dataset.id; renderPanel(true); if (typeof MENUTOP !== "undefined") MENUTOP.top(); else scrollTo(0, 0); break;
       case "tasktrack": case "taskdrop": case "taskact": if (typeof NPCTASKS !== "undefined") NPCTASKS.onClick(a, b.dataset.id, { S, persist: () => persist(true), render: () => { renderPanel(true); bump(); }, toast }); break;   // npctasks.js
       case "qtrack": { const id = b.dataset.id; S.trackQ = QUESTS.tracked(S)?.id === id && S.trackQ === id ? null : id; persist(); renderPanel(true); bump(); toast(S.trackQ ? `★ Tracking ${QUESTS.L[id]?.name || "the quest"}.` : "No quest tracked: the first active quest shows."); break; }
       case "qmap": { const n = b.dataset.place, p = WORLD.places[n]; if (!p) break; closeMenu?.(); tab = "map"; selected = n; follow = false; center = [p[0], p[1]]; if (zoom < 2) zoom = 2.4; renderTabs(); renderPanel(true); renderPicked(); bump(); scrollTo(0, 0); break; }
       case "rowpick": if (typeof FOEFIELD !== "undefined" && FOEFIELD.setChoice(S, b.dataset.id)) { persist(true); renderPanel(true); toast(FOEFIELD.rowSaid(S)); } break;   // [rows] Front / Back / Auto, saved with this loadout
       case "tabgo": if (toScreen(b.dataset.id)) break; renderTabs(); renderPanel(true); bump(); if (typeof MENUTOP !== "undefined") MENUTOP.top(); else if (b.closest(".mn-sub")) $("#side").scrollIntoView({ block: "start" }); else scrollTo(0, 0); break;
-      case "jgo": { const id = b.dataset.id, to = MOVED[id] || ["log", "active"]; closeMenu?.(); tab = to[0]; if (to[0] === "social") { socTab = to[1]; socWith = null; } if (to[0] === "log") jTab = to[1]; renderTabs(); renderPanel(true); bump(); requestAnimationFrame(() => { const el = $("#j-" + id); if (el) { const y = el.getBoundingClientRect().top + scrollY - 64; scrollTo({ top: y, behavior: "auto" }); } else scrollTo(0, 0); }); break; }
+      case "jgo": { const id = b.dataset.id, to = MOVED[id] || ["log", "active"]; closeMenu?.(); tab = to[0]; if (to[0] === "social") { socTab = to[1]; socWith = null; } if (to[0] === "log") jTab = typeof JOURNAL2 !== "undefined" ? JOURNAL2.norm(to[1], "j-" + id) : to[1]; renderTabs(); renderPanel(true); bump(); requestAnimationFrame(() => { const el = $("#j-" + id); if (el) { const y = el.getBoundingClientRect().top + scrollY - 64; scrollTo({ top: y, behavior: "auto" }); } else scrollTo(0, 0); }); break; }
       case "festclaim": { const m = FEST.claim(S); if (!m) break; SOUND.fx("levelup"); say(m); publishCard(); break; }
       case "festgift": { const m = FEST.innGift(S); if (m) { SOUND.fx("coin"); say(m); } break; }
       case "clancol": clanDraft = { ...clanDraft, name: $("#clanname")?.value, tag: $("#clantag")?.value }; clanDraft.colors[+b.dataset.i] = b.dataset.id; renderPanel(true); break;

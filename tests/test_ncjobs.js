@@ -87,15 +87,19 @@ OK(ARTTODO.has("foe-nc_hunger") && ARTTODO.has("ncj-lodge"), "placeholder art li
   OK(dl, "a delivery job on the board");
   OK(!J.take(s, dl.id, t).err && s.jobs.some((j) => j.id === dl.id), "taken into s.jobs");
   OK(J.take(s, dl.id, t).err, "can't take it twice");
-  const g0 = s.gold; at(s, dl.target); const msgs = TOWNS.checkJobs(s);
-  OK(!s.jobs.some((j) => j.id === dl.id), "towns.js finishes it on arrival");
-  OK(s.gold > g0 && msgs.some((m) => /twist|Niespodzianka|late|późno/i.test(m)), "paid, and the twist is told: " + msgs.slice(-2).join(" | "));
+  const g0 = s.gold; at(s, dl.target); const m0 = TOWNS.checkJobs(s);
+  OK(s.jobs.some((j) => j.id === dl.id && j.ready) && s.gold === g0 && m0.some((m) => /Go back to/.test(m)), "arrival makes it ready to hand in (no pay yet): " + m0.join(" | "));
+  OK(/Hand it in/.test(TOWNS.handIn(s, dl.id)) && s.jobs.some((j) => j.id === dl.id), "can't hand it in away from the giver");
+  at(s, dl.town); const msgs = [TOWNS.handIn(s, dl.id)];
+  OK(!s.jobs.some((j) => j.id === dl.id), "handed in to the giver: the job ends");
+  OK(s.gold > g0 && msgs.some((m) => /twist|Niespodzianka/i.test(m)), "paid, and the twist is told: " + msgs.slice(-2).join(" | "));
   OK(J.st(s).lines[dl.nc.line].done === 1, "counts toward its line");
   // three at once
   at(s, "Solitude"); const o2 = J.offers(s, "Solitude", t + 1).filter((j) => !j.nc.rankup);
   for (const o of o2.slice(0, 3)) J.take(s, o.id, t + 1);
   const o3 = J.offers(s, "Solitude", t + 1).find((j) => !s.jobs.some((x) => x.id === j.id));
-  OK(!o3 || J.take(s, o3.id, t + 1).err, "no more than three new-campaign jobs at once");
+  OK(!o3 || !J.take(s, o3.id, t + 1).err, "no cap: a fourth new-campaign job can be taken too");
+  OK(s.jobs.filter((j) => j.nc).every((j) => !j.nc.due), "taken jobs have no time limit");
   OK(!J.drop(s, s.jobs.find((j) => j.nc).id).err, "jobs can be dropped");
   // ranks: enough jobs → a rank-up job → rank 2 … 5 and a title
   const r = hero(40); at(r, "Whiterun");
