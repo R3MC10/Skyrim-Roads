@@ -184,6 +184,7 @@ const WBROLES = (() => {
   /* raise another banner mid-fight. Returns "" or why not. */
   function raise(d, bi) {
     if (d.done) return "The fight is over";
+    if (d.bannersOpen === false) return "Banners come a little later";
     const B = banners(d.sess.f.s, d.sess.f);
     if (bi === (d.roles && d.roles.bi)) return "That banner is already up";
     if (d.banAt != null && d.t - d.banAt < CFG.cool) return "Not yet: the last banner went up a moment ago";
@@ -272,9 +273,13 @@ const WBROLES = (() => {
     f.ehp = Math.round(f.ehp * k); f.ehp0 = sess.ehpMax; if (f.e) f.e.tbHp = sess.ehpMax;
     if (sess.field && sess.field.foes) for (const x of sess.field.foes) { x.max = Math.round(x.max * k); x.hp = Math.round(x.hp * k); }
   }
+  /* roles / banners open for this hero yet? (pacing: warbeat_pace.js, from level 4 / 6) */
+  const opened = (s, k) => typeof WBPACE === "undefined" || WBPACE.open(s, k);
   function plug(d) {
     const sess = d.sess, f = sess.f, s = f.s;
     if (!s) return;
+    if (!opened(s, "roles")) return;   // a new hero meets the bar first: no roles yet
+    d.bannersOpen = opened(s, "banners");
     if (!f.e.player && !f.e.pool) toughen(sess, CFG.foeHp);   // another player or a raid dragon's shared health stay as they are
     apply(d, banners(s, f).cur, true);
     const mods0 = d.mods;

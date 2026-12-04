@@ -10,6 +10,17 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
+    { id: "b999-combat2", build: 999, date: "4 Dec 2026", title: "New combat (beta): the Warbeat", items: [
+      "Try the new fights: Settings → Fights → New combat (beta). Every fighter has a bar that fills over time. Line up to three moves in your bar and they all go off when it's full; Unleash fires them early. The old fights stay as they are until you switch.",
+      "Fight pace: in Calm the clock waits while you choose; in Brisk it never stops.",
+      "Roles (from level 4): Hewer, Emberhand, Bonesetter, Shieldwall, Hexweaver and Skald. Each gives a bonus and Auto plays it. Your followers take roles too.",
+      "Banners (from level 6): Wolf, Bear and Raven. Raise one mid-fight with one tap and everyone swaps roles; ✎ edits them.",
+      "Strain (from level 8): keep hitting a foe and the gold line under its health fills. When it's full the foe cracks: it reels, its big attack is broken, it takes a lot more damage, and a power attack or a shield bash knocks it down. Bosses are harder to crack.",
+      "Party fights run in real time: the leader's phone runs the clock, you line up your moves on your own phone and they go when your bar fills. Nothing lined up? After 3 seconds Auto plays for you, or you just guard (Settings → Fights). Pick your own role within the leader's banner.",
+      "Big moments look big: ink slashes and spells, a short pause on heavy blows, the camera leaning in, gold numbers on a cracked foe. Reduce motion and Battery saver keep it calm.",
+      "At the end you get a plain tally of how it went (fight time, damage, the biggest hit, cracks) above what you got.",
+      "Your first fight on the bar shows a few quick tips. New role perks wait in seven skill trees (only with the new combat on).",
+    ] },
     { id: "b500-feelfx", build: 500, date: "4 Dec 2026", title: "The north sounds and feels right", items: [
       "Music now follows where you are: the title, towns, each region of the wilds, night, inns, dungeons, fights and bosses all have their own place in the soundtrack. It fades smoothly from one to the next: quickly into a fight, slowly back out.",
       "Like in the old days, wandering music takes a breather: after a song on the road, in town or in a dungeon there's a quiet moment with only the wind and the world before the next one, and the same song never plays twice in a row.",

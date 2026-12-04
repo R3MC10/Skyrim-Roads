@@ -312,7 +312,7 @@ const WBUI = (() => {
       const live = st.member || sess.players > 0;
       const mo = live && typeof WBPARTY !== "undefined" ? WBPARTY.mgOpts(d) : null;
       let game = null;
-      try { game = MINIGAME.play(root, f, a, Object.assign({ icon: iconOf(a), label: T(WARBEAT.label(a)) }, mo ? { quick: true, limit: mo.limit, signal: mo.signal } : {})); } catch (e) { game = null; }
+      try { game = MINIGAME.play(root, f, a, Object.assign({ icon: iconOf(a), label: T(WARBEAT.label(a)) }, mo ? { quick: true, limit: mo.limit, limitScore: 0.5, signal: mo.signal } : {})); } catch (e) { game = null; }
       if (!game || typeof game.then !== "function") { ui.timing = false; add(null); return true; }
       let done = false;
       const fin = (g) => { if (done) return; done = true; if (ui) ui.timing = false; add(g); };
