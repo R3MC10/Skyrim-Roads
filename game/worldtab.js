@@ -294,8 +294,18 @@ const WTAB = (() => {
     if (sheet && html().classList.contains("wt-full")) { setSheet(false); return true; }
     return false;
   }
+  /* the closest zoom on the full-screen map: the map is taller than the old phone box, so the same zoom shows it bigger;
+     cap it where the sharpest map tiles (maptiles.js, 8000 px across) would be stretched past 1.5 device px per tile
+     px (the old box reached exactly that at zoom 6). Elsewhere: 6, as before. */
+  function maxZoom(c) {
+    if (!live || !c || !html().classList.contains("wt-full")) return 6;
+    const cw = c.clientWidth, ch = c.clientHeight; if (!cw || !ch) return 6;
+    const dpr = Math.min(typeof PERFMODE !== "undefined" ? safe(() => PERFMODE.dprCap(3), 3) : 3, window.devicePixelRatio || 1);
+    const top = typeof MAPTILES !== "undefined" && MAPTILES.LEVELS ? MAPTILES.LEVELS[MAPTILES.TOP][0] : 8000;
+    return Math.max(2.4, Math.min(6, (1.5 * top) / (1000 * Math.max(cw / 1000, ch / 700) * dpr)));
+  }
   const state = () => ({ full: live && html().classList.contains("wt-full"), pc: live && html().classList.contains("wt-pc"), sheet, dial, items: items().map((i) => i.id), surv: live ? [...document.querySelectorAll("#wtSurv .wts-i")].map((b) => b.className) : [], next: lastNextSig });
 
-  return { mount, back, state, update, items, survList, need, settingsHTML, pref, enabled, openDial, setSheet, showNote, nextFromSide };
+  return { mount, back, state, update, maxZoom, items, survList, need, settingsHTML, pref, enabled, openDial, setSheet, showNote, nextFromSide };
 })();
 if (typeof module !== "undefined") module.exports = WTAB;

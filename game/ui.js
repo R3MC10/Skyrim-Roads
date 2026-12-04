@@ -1461,6 +1461,7 @@
       mapSig = sig;
     } else mapSig = "";
     lastFrame = ts; mapResized = false;
+    if (typeof WTAB !== "undefined" && WTAB.maxZoom) { const mz = WTAB.maxZoom(m); if (zoom > mz) zoom = mz; }   // [worldtab] the taller full-screen map: never closer than the painting's sharp tiles allow
     const pos = livePos();
     if (follow) center = pos;
     const cones = visionCones(pos);
