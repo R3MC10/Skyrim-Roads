@@ -19,7 +19,7 @@ ok(FW._t.upcoming({}) === null, "in town: nothing");
 
 // ---- rig.js plan mode: the part cache is checked, nothing is made, one job per missing part
 const rig = fs.readFileSync(W + "rig.js", "utf8");
-ok(/function plan\(fn\)/.test(rig) && /\bplan, sample\b/.test(rig), "PAINTRIG.plan exported");
+ok(/function plan\(fn\)/.test(rig) && /return \{[^\n]*\bplan,[^\n]*\bsample\b/.test(rig), "PAINTRIG.plan exported");   // (rig.js now also exports prefer between them)
 ok(/if \(!c && DRY\)/.test(rig), "pic() lists instead of baking in plan mode");
 global.RIGDATA = require(W + "rigdata.js");
 const R = require(W + "rig.js");
