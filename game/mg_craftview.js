@@ -582,7 +582,7 @@ const MGCRAFTVIEW = (() => {
       gd.bind();
       api.setHint(esc(tr(pc ? "Carve each stroke with the mouse, or type it: a direction key, Space between strokes, Enter" : "Carve stroke 1, then 2… each in its arrow's direction")));
     };
-    const next = () => { s.i++; api.progress(s.i / pz.tpls.length); if (s.i >= pz.tpls.length) { setTimeout(() => api.done(s.typed.some((x) => x.length) ? { typed: s.typed } : { runes: s.runes }), api.reduced ? 80 : 320); return; } setTimeout(() => { api.fx.clearTrails(); draw(); }, api.reduced ? 0 : 260); };
+    const next = () => { s.i++; api.progress(s.i / pz.tpls.length); if (s.i >= pz.tpls.length) { setTimeout(() => api.done(s.typed.some((x) => x.length) ? { typed: s.typed } : { runes: s.runes }), api.reduced ? 80 : 320); return; } setTimeout(() => { if (s.i < pz.tpls.length) { api.fx.clearTrails(); draw(); } }, api.reduced ? 0 : 260); };
     const chips = (p) => api.fx.burst(p[0], p[1], { n: 3, kind: "fleck", c: [150, 145, 135], speed: 22, life: 380 });
     const ink = inkStroke(api, { follow: (p) => gd.follow(p), html: "" }, (stk) => {
       if (s.i >= pz.tpls.length || s.runes[s.i].length >= pz.tpls[s.i].strokes.length) return false;

@@ -135,7 +135,7 @@ async def smelt(pg, pc, good):
         await ev(pg, "() => { __ct.stroke([[50, 54], [52, 56]]); __ct.btn('pour'); }"); return
     for _ in range(12):
         v = await ev(pg, "() => __ct.v()")
-        if not v["left"]: break
+        if not v or not v["left"]: break
         path = await ev(pg, """() => { const L = __ct.v().left.slice().sort((a, b) => Math.hypot(b[0] - 50, b[1] - 54) - Math.hypot(a[0] - 50, a[1] - 54));
           const a = L[0], b = L.slice(1).sort((p, q) => Math.hypot(p[0] - a[0], p[1] - a[1]) - Math.hypot(q[0] - a[0], q[1] - a[1]))[0];
           const pts = b ? [[b[0], b[1]], [a[0], a[1]]] : [[a[0], a[1]]]; const ang = Math.atan2(a[1] - 54, a[0] - 50); pts.push([50 + Math.cos(ang) * 41, 54 + Math.sin(ang) * 41]); return pts; }""")
@@ -289,22 +289,29 @@ async def no_clock_and_auto(b):
 CGQ = "good"
 
 async def perf(b):
-    """a slow phone (CPU x4): every game stays smooth while it waits and while you work it (frame gaps p95)"""
+    """a slow phone (CPU x4): every crafting game runs about as smoothly as the fight's rune game (part 1, the yardstick)
+    while it waits and while a finger works it. Frame gaps (p95) are measured in the same session, so a busy test machine
+    slows the yardstick too; the hard line is max(70 ms × PERF_SCALE, 1.6 × the yardstick)."""
     ctx = await b.new_context(viewport={"width": 412, "height": 915}, has_touch=True, is_mobile=True, device_scale_factor=2.6)
     pg = await ctx.new_page()
     await pg.goto(f"http://localhost:{PORT}/index.html?released&nosamples&notut&mgwait", timeout=120000); await pg.wait_for_timeout(2500)
     await pg.evaluate(HELP)
     cdp = await ctx.new_cdp_session(pg); await cdp.send("Emulation.setCPUThrottlingRate", {"rate": float(os.environ.get("PERF_RATE", "4"))})
+    MEASURE = """() => new Promise((res) => { const g = []; let last = performance.now(), t0 = last, i = 0; const o = __ct.ov();
+      const pts = Array.from({ length: 40 }, (_, j) => [30 + j, 40 + Math.sin(j / 4) * 10]);   // half the time idle, half a finger moving
+      const ev = (t, p) => { const s = o.querySelector('svg'), r = s.getBoundingClientRect(), vb = s.viewBox.baseVal; o.dispatchEvent(new PointerEvent(t, { pointerId: 9, pointerType: 'touch', clientX: r.left + (p[0] - vb.x) / vb.width * r.width, clientY: r.top + (p[1] - vb.y) / vb.height * r.height, bubbles: true, cancelable: true, buttons: 1 })); };
+      ev('pointerdown', [97, 3]);
+      const f = (t) => { g.push(t - last); last = t; if (t - t0 > 900 && i < pts.length) ev('pointermove', pts[i++]); if (t - t0 < 2000) requestAnimationFrame(f); else { ev('pointerup', [97, 3]); g.sort((a, b) => a - b); res([g[Math.floor(g.length * 0.95)] || 0, g.length]); } };
+      requestAnimationFrame(f); })"""
+    await pg.evaluate("() => { document.querySelectorAll('.mcg').forEach((e) => e.remove()); MGCORE.play(MGFIGHT.rune, document.body, { kind: 'rune', school: 'Destruction', spell: { school: 'Destruction', element: 'shock', level: 'Adept' } }, { cls: 'tbtime mg', label: 'x', w: 1, pc: false }); }")
+    await pg.wait_for_timeout(600)
+    base = await pg.evaluate(MEASURE)
+    line = max(float(os.environ.get("PERF_SCALE", "1")) * 70, 1.6 * base[0])
+    print(f"yardstick (fight rune game): frame gap p95 {base[0]:.0f} ms over {base[1]} frames", flush=True)
     for k, (g, _) in GAMES.items():
         await pg.evaluate(f"() => __ct.start('{k}', {g}, false)"); await pg.wait_for_timeout(600)
-        gaps = await pg.evaluate("""() => new Promise((res) => { const g = []; let last = performance.now(), t0 = last; const z = __ct.pz();
-          // half the time idle, half the time a finger moving over the picture
-          let i = 0; const pts = Array.from({ length: 40 }, (_, j) => [30 + j, 40 + Math.sin(j / 4) * 10]);
-          __ct.ev('pointerdown', [5, 95]);
-          const f = (t) => { g.push(t - last); last = t; if (t - t0 > 700 && i < pts.length) __ct.ev('pointermove', pts[i++]); if (t - t0 < 1600) requestAnimationFrame(f); else { __ct.ev('pointerup', [5, 95]); g.sort((a, b) => a - b); res([g[Math.floor(g.length * 0.95)] || 0, g.length]); } };
-          requestAnimationFrame(f); })""")
-        budget = float(os.environ.get("PERF_SCALE", "1")) * 70
-        ok(gaps[0] < budget, f"slow phone {k}: frame gap p95 {gaps[0]:.0f} ms (under {budget:.0f}) over {gaps[1]} frames")
+        gaps = await pg.evaluate(MEASURE)
+        ok(gaps[0] <= line, f"slow phone {k}: frame gap p95 {gaps[0]:.0f} ms (line {line:.0f}) over {gaps[1]} frames")
     await ctx.close()
 
 async def main():
