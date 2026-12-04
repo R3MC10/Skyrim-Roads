@@ -7,6 +7,8 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b501-fixpl": ["Poprawki polskiego",
+      "Polski: karty „Nowość” do wspólnej gry ze znajomymi, nazwy gildii w Dzienniku i kilka zdań dla bohaterek (ogłuszona, zapisana, sama) brzmią teraz jak trzeba."],
     "b500-feelfx": ["Północ brzmi i czuje się jak trzeba",
       "Muzyka podąża teraz za tobą: ekran tytułowy, miasta, każdy region dziczy, noc, karczmy, podziemia, walki i bossowie mają w ścieżce dźwiękowej swoje miejsce. Przechodzi płynnie z jednej w drugą: szybko w walkę, powoli z niej.",
       "Jak za dawnych lat, muzyka w drodze robi sobie przerwy: po utworze w drodze, w mieście czy w podziemiach przychodzi cicha chwila, tylko wiatr i świat, zanim zagra następny, a ten sam utwór nigdy nie gra dwa razy z rzędu.",

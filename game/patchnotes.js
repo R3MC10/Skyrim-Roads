@@ -10,6 +10,9 @@ const PATCHNOTES = (() => {
       "The land has new names. Same roads, same snow — a different story.",
       "Everyone starts fresh: break out of your cell and make your new hero!",
     ] },
+    { id: "b501-fixpl", build: 501, date: "4 Dec 2026", title: "Polish fixes", items: [
+      "Polish: the \"New\" cards for doing things with friends, the Journal's guild names and a few lines for heroines (stunned, signed up, on your own) now read right.",
+    ] },
     { id: "b500-feelfx", build: 500, date: "4 Dec 2026", title: "The north sounds and feels right", items: [
       "Music now follows where you are: the title, towns, each region of the wilds, night, inns, dungeons, fights and bosses all have their own place in the soundtrack. It fades smoothly from one to the next: quickly into a fight, slowly back out.",
       "Like in the old days, wandering music takes a breather: after a song on the road, in town or in a dungeon there's a quiet moment with only the wind and the world before the next one, and the same song never plays twice in a row.",
