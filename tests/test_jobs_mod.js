@@ -99,8 +99,8 @@ for (const k of J.CAREERS) {
   ok(R.judge(85, 1.3) === "perfect" && R.judge(85, 1) === "good", "a wider window (perk) turns a good into a perfect");
   ok(R.score(["perfect", "perfect"]) === 1 && R.score(["miss", "miss"]) === 0 && Math.abs(R.score(["good", "miss"]) - 0.3) < 1e-9, "score: perfect 1, good 0.6, miss 0");
   ok(R.label(0.85) === "great" && R.label(0.6) === "good" && R.label(0.3) === "shaky" && R.label(0.1) === "flop", "labels");
-  const s = fresh(); const w0 = J.timingW(s); s.perks.jm_crowd_pleaser = 2; ok(J.timingW(s) > w0 + 0.25, "Crowd Pleaser widens the timing window");
-  ok(/KeyD/.test(__src) && /pointerdown/.test(__src) && /MINIGAME\\.pcOn/.test(__src), "PC keys and phone taps, picked by the shared mini-game setting");
+  const s = fresh(); const w0 = J.timingW(s); s.perks.jm_crowd_pleaser = 2; ok(J.timingW(s) > w0 + 0.25, "Crowd Pleaser widens the show's tolerance");
+  ok(/MGBARD\.bard/.test(__src) && /MGCORE\.play/.test(__src), "the show is the bard game on the shared mini-game core (phone and PC controls there)");
 }
 
 // ---- 4. trade prices

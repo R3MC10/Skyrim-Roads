@@ -177,12 +177,12 @@ const minGap = (cols, m) => { let w = 1e9; for (let i = 0; i < cols.length; i++)
   ok(on.MINEGAME.zone(100, r).good <= 0.56, "mining band capped");
   const DG0 = off.DGAMES, DG1 = on.DGAMES;
   ok(DG0 && DG1, "dungeon games load");
-  for (const kind of DG0.KINDS) {
-    const a = DG0.replay(kind, 42, { d: 0.5 }, []), b = DG1.replay(kind, 42, { d: 0.5, tm: 1.5 }, []);
-    ok(b.endTick >= a.endTick, `${kind}: no less time with Easy timing (${a.endTick} vs ${b.endTick})`);
-  }
-  ok(DG1.replay("smash", 1, { d: 0.5, tm: 1.5 }, []).tick > DG0.replay("smash", 1, { d: 0.5 }, []).tick, "smash: idle timeout is later");
-  ok(DG1.make("smash", 3, { d: 0.5, tm: 1.5 }).w > DG0.make("smash", 3, { d: 0.5 }).w * 1.35, "smash: wider weak spot");
+  // [mgacts] the dungeon games are puzzles now (nothing counts down): Easy timing gives each puzzle more room instead
+  for (const kind of ["dash", "sneak"]) ok(DG1.make(kind, 42, { d: 0.5, tm: 1.5 }).budget > DG0.make(kind, 42, { d: 0.5 }).budget, `${kind}: more beats with Easy timing`);
+  ok(DG1.make("trigger", 3, { d: 0.5, tm: 1.5 }).maxWrong > DG0.make("trigger", 3, { d: 0.5 }).maxWrong, "trigger: one more probe");
+  ok(DG1.make("search", 3, { d: 0.5, tm: 1.5 }).digs > DG0.make("search", 3, { d: 0.5 }).digs, "search: one more dig");
+  ok(DG1.make("flee", 3, { d: 0.5, tm: 1.5 }).slack > DG0.make("flee", 3, { d: 0.5 }).slack, "flee: a looser line");
+  ok(DG1.make("smash", 3, { d: 0.5, tm: 1.5 }).tol > DG0.make("smash", 3, { d: 0.5 }).tol * 1.35, "smash: wider weak seam");
   ok(DG0.make("smash", 3, { d: 0.5, tm: 9 }).tm === 2, "tm clamped");
   ok(DG0.make("smash", 3, { d: 0.5 }).tm === 1, "no tm = normal");
 }
