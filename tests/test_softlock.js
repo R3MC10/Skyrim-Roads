@@ -188,6 +188,30 @@ function remember(s, want, opts = {}) {
     if (++guard > 400) return; if (k === "hearths") G.give(s, "mat_firewood", 1); try { NCREM[fn](s, p); } catch (e) {}
   }
 }
+/* a job for someone in one of the town's districts, done the way a player does it: take it, go / bring, hand it in */
+function districtJob(s, town) {
+  if (typeof TDIST === "undefined") return false;
+  for (const id of TDIST.BY_TOWN[town] || []) {
+    const r = TDIST.take(s, id); if (!r || !r.ok) continue;
+    const t = s.tdist.t[id]; if (t.type === "bring") G.give(s, t.item, t.n); else t.reached = true;
+    const h = TDIST.handIn(s, id); if (h && h.ok) return true; TDIST.abandon(s, id);
+  }
+  return false;
+}
+/* a story trail the way a player walks it: stop in the wilds near the place, the prints turn up (HUNTMOD.spawn), follow them
+   to the end (HUNTMOD.found), fight what waits there; the win goes through engine.js's beast loot (HUNTMOD.fightCarcass) */
+function storyTrail(s, place, lvl) {
+  const P = WORLD.places[place]; if (!P) return false;
+  for (const [dx, dy] of [[-70, 0], [70, 0], [0, -70], [0, 70], [-50, -50], [50, 50], [-50, 50], [50, -50], [-110, 0], [110, 0]]) {
+    s.location = null; s.trip = null; s.dungeon = null; s.x = P[0] + dx / 1000; s.y = P[1] + dy / 700;
+    if (!HUNTMOD.storyFor(s)) continue;
+    const tr = HUNTMOD.spawn(s, clock); if (!tr || !tr.sk) continue;
+    s.x = tr.tx; s.y = tr.ty; const e = HUNTMOD.found(s); if (!e) continue;
+    strong(s, lvl); const f = new G.Fight(s, e, null, clock); f.run({ t: clock, trySneak: false }); f.apply(clock);
+    if (f.won && f.hp > 0) { HUNTMOD.fightCarcass(s, e); at(s, place); return true; }
+  }
+  at(s, place); return false;
+}
 /* one step of a main quest. weak=true: fight at whatever level the hero has (may lose) */
 function stepMain(s, id, weak) {
   const v = s.quests[id], before = v.stage, nx = mainNext(s, id); if (nx.err) return nx.err;
@@ -207,6 +231,18 @@ function stepMain(s, id, weak) {
     else if (o.talk) { strong(s, QUESTS.recOf(id, before) || 5); QUESTS.talk(s, id, clock); }
     else if (o.clear) { clock += 60; s.cleared = s.cleared || {}; s.cleared[o.clear] = clock; }
     else if (!o.go) { for (const [want, opts] of REMEMBER) { remember(s, Math.max(want, 0), opts || {}); tickAll(s); if (s.quests[id].done || s.quests[id].stage > before) break; } }
+    // [story polish] "do a job for someone in this town's districts" (towndistricts.js): done the way a player does it
+    if (typeof o.test === "function" && o.at && typeof TDIST !== "undefined" && (TDIST.BY_TOWN[o.at] || []).length)
+      for (let k = 0; k < 8 && !s.quests[id].done && s.quests[id].stage === before && !o.test(s); k++) { at(s, o.at); districtJob(s, o.at); clock += 3600; tickAll(s); }
+    // [story round 2] a story trail (huntmod.js addStory, e.g. Act II's troll trail): stop in the hills, follow the prints, win the fight at the end
+    if (typeof o.test === "function" && o.at && typeof HUNTMOD !== "undefined")
+      for (let k = 0; k < 4 && !s.quests[id].done && s.quests[id].stage === before && !o.test(s); k++) { storyTrail(s, o.at, QUESTS.recOf(id, before) || 14); clock += 3600; tickAll(s); }
+    // [story round 2] "go in and clear it" told by a test (Act IV's vault in Orotheim): clear the dungeon at that place
+    if (typeof o.test === "function" && o.at && !s.quests[id].done && s.quests[id].stage === before && !o.test(s) && typeof DUNGEONS !== "undefined" && DUNGEONS.enterable(o.at)) {
+      clock += 60; s.cleared = s.cleared || {}; s.cleared[o.at] = clock; tickAll(s); }
+    // [story polish] "sleep one night" (Act VI, The Night Before): rent the inn's room in that town
+    if (typeof o.test === "function" && o.at && !s.quests[id].done && s.quests[id].stage === before && !o.test(s) && typeof TOWNS !== "undefined" && TOWNS.rentRoom) {
+      at(s, o.at); clock += 3600; s.gold += 100; TOWNS.rentRoom(s, clock); tickAll(s); }
     tickAll(s);
   } finally { nightV = false; }
   return s.quests[id].done || s.quests[id].stage > before ? "ok" : weak ? "lost" : id + "#" + before + " doesn't move on (" + JSON.stringify(Object.keys(o)) + ")";
