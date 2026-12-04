@@ -188,7 +188,7 @@ const MGWILD = (() => {
       if (b) b = [+R1(clamp(b[0], 2, 158)), +R1(clamp(b[1], 2, 98))];
       const look = pz.sched[n % pz.sched.length] === 1, add = stepAlarm(pz, at, b, n);
       alarm = Math.max(0, alarm + add); moves.push(b || "w");
-      if (b) { at = b; path.push(b); api.sfx(hidden(pz, b) > 0.5 ? "amb-step-grass" : "mg-tick"); api.haptic("step"); } else api.sfx("mg-tick");
+      if (b) { at = b; path.push(b); api.sfx(hidden(pz, b) > 0.5 ? "mg-card" : "mg-tick"); api.haptic("step"); } else api.sfx("mg-tick");
       if (add > 0.18) { api.haptic("poor"); api.fx.bloom(pz.A[0], pz.A[1], { r: 10, c: [230, 140, 90], a: 0.5 }); animal.classList.add("start"); setTimeout(() => animal.classList.remove("start"), 400); }
       else if (look && b) api.fx.bloom(at[0], at[1], { r: 7, c: [140, 200, 150], a: 0.35, ring: false });
       n++;

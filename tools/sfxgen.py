@@ -1624,6 +1624,108 @@ FX.update({
 })
 
 
+# ---------------------------------------------------------------- [mgacts] activity mini-game sounds (mg_gather.js, mg_wild.js, mg_bard.js, dungeons, tavern)
+def fx_mg_snip(sr):
+    """shears through a green stem: a crisp double snick with a little sap squeak"""
+    d = 0.25
+    n = int(d * sr)
+    x = np.zeros(n)
+    for at in (0.0, 0.03):
+        place(x, filt(white(int(0.012 * sr)), "bandpass", [3000, 9000], sr) * env_exp(int(0.012 * sr), sr, 0.0005, 0.004), int(at * sr))
+    place(x, modal([rng.uniform(2400, 2800)], [1], [0.02], 0.05, sr) * 0.3, int(0.035 * sr))
+    return x
+
+
+def fx_mg_dig(sr):
+    """a spade into soil: a dull crunch of earth and grit"""
+    d = 0.35
+    n = int(d * sr)
+    crunch = filt(brown(n) * 0.6 + white(n) * 0.25, "bandpass", [180, 2400], sr) * env_exp(n, sr, 0.002, 0.07)
+    grit = np.zeros(n)
+    for _ in range(10):
+        place(grit, filt(white(int(0.004 * sr)), "highpass", 2500, sr) * rng.uniform(0.1, 0.3), int(rng.uniform(0.01, 0.2) * sr))
+    return crunch * 1.2 + grit
+
+
+def fx_mg_chip(sr):
+    """a glancing pick blow on rock: a dry knock and a few chips"""
+    d = 0.3
+    n = int(d * sr)
+    knock = modal([rng.uniform(380, 460), 1210], [1, 0.35], [0.05, 0.02], d, sr)
+    chips = np.zeros(n)
+    for _ in range(5):
+        place(chips, modal([rng.uniform(2500, 4500)], [1], [0.01], 0.03, sr) * rng.uniform(0.15, 0.35), int(rng.uniform(0.03, 0.18) * sr))
+    return knock * 0.8 + chips
+
+
+def fx_mg_splash(sr):
+    """a lure or a fish breaking the water: a plop and a spray"""
+    d = 0.6
+    n = int(d * sr)
+    plop = tone(rng.uniform(420, 520), 0.12, sr, glide=2.2) * env_exp(int(0.12 * sr), sr, 0.001, 0.04)
+    x = np.zeros(n)
+    place(x, plop * 0.7, 0)
+    x += filt(white(n), "bandpass", [1200, 7000], sr) * env_exp(n, sr, 0.005, 0.12) * 0.45
+    for _ in range(6):
+        place(x, droplet(sr, vol=0.3), int(rng.uniform(0.05, 0.4) * sr))
+    return reverb(x, sr, wet=0.2, dur=0.6, decay=0.2)
+
+
+def fx_mg_reel(sr):
+    """a reel cranked a notch: ratchet clicks"""
+    d = 0.22
+    n = int(d * sr)
+    x = np.zeros(n)
+    for k in range(6):
+        place(x, modal([rng.uniform(2800, 3300), 5200], [1, 0.3], [0.006, 0.003], 0.015, sr) * (0.9 - k * 0.08), int(k * 0.03 * sr))
+    return x
+
+
+def fx_mg_pluck(sr):
+    """one lute string (C), plucked: the bard plays it at the pitches of each chord"""
+    d = 1.4
+    n = int(d * sr)
+    f = hz(60)
+    # Karplus-Strong: a burst of noise through a short damped delay line
+    L = int(sr / f)
+    buf = rng.uniform(-1, 1, L)
+    out = np.zeros(n)
+    for i in range(n):
+        v = buf[i % L]
+        out[i] = v
+        buf[i % L] = 0.996 * 0.5 * (v + buf[(i + 1) % L])
+    body = reson(out, 220, 4, sr) * 0.3 + reson(out, 480, 5, sr) * 0.2
+    return reverb((out + body) * env_adsr(n, sr, 0.002, 0.9, 0.4), sr, wet=0.25, dur=1.2, decay=0.4)
+
+
+def fx_mg_dice(sr):
+    """dice tumbling out of a leather cup onto a wooden table"""
+    d = 0.9
+    n = int(d * sr)
+    x = np.zeros(n)
+    at = 0.05
+    for k in range(14):
+        place(x, modal([rng.uniform(1600, 3200), rng.uniform(4000, 6000)], [1, 0.3], [0.012, 0.006], 0.03, sr) * rng.uniform(0.3, 0.9) * (1 - k / 18), int(at * sr))
+        at += rng.uniform(0.02, 0.07)
+    return reverb(x, sr, wet=0.15, dur=0.4, decay=0.12)
+
+
+def fx_mg_card(sr):
+    """a card slid face down: a papery swish and a soft tap"""
+    d = 0.3
+    n = int(d * sr)
+    sw = filt(white(n), "bandpass", [1500, 6000], sr) * env_adsr(n, sr, 0.03, 0.05, 0.1) * 0.5
+    tap = np.zeros(n)
+    place(tap, modal([rng.uniform(700, 900)], [1], [0.015], 0.03, sr) * 0.5, int(0.16 * sr))
+    return sw + tap
+
+
+FX.update({
+    "mg-snip": (fx_mg_snip, 2), "mg-dig": (fx_mg_dig, 2), "mg-chip": (fx_mg_chip, 2), "mg-splash": (fx_mg_splash, 2),
+    "mg-reel": fx_mg_reel, "mg-pluck": fx_mg_pluck, "mg-dice": fx_mg_dice, "mg-card": fx_mg_card,
+})
+
+
 STEPS = {"snow": step_snow, "grass": step_grass, "stone": step_stone, "marsh": step_marsh, "hoof": step_hoof}
 EVENTS = {"thunder": (thunder, 3), "owl": (lambda sr: fade(reverb(owl_hoot(sr), sr, 0.45, 2.0, 0.6, 2500), sr, 0.002, 0.2), 1)}
 

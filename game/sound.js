@@ -408,8 +408,10 @@ const SOUND = (() => {
     "gate-open": "spell", "gate-close": "spell", "gather-herb": "click", "gather-ore": "clang", camp: "click", eat: "click",
     drink: "potion", ember: "spell",
     // [mgcore] mini-game sounds (tools/sfxgen.py sfx-mg-*): without the files they fall back to the nearest synth
-    "mg-ink": "click", "mg-rune": "spell", "mg-spark": "clang", "mg-parry": "block", "mg-creak": "click", "mg-loose": "arrow", "mg-slash": "swing", "mg-perfect": "levelup", "mg-tick": "click" };
-  Object.assign(GAP, { "mg-ink": 0.045, "mg-tick": 0.03, "mg-spark": 0.06, "mg-creak": 0.5 });
+    "mg-ink": "click", "mg-rune": "spell", "mg-spark": "clang", "mg-parry": "block", "mg-creak": "click", "mg-loose": "arrow", "mg-slash": "swing", "mg-perfect": "levelup", "mg-tick": "click",
+    // [mgacts] activity mini-game sounds (tools/sfxgen.py)
+    "mg-snip": "click", "mg-dig": "pickup", "mg-chip": "clang", "mg-splash": "drink", "mg-reel": "click", "mg-pluck": "click", "mg-dice": "coin", "mg-card": "page" };
+  Object.assign(GAP, { "mg-ink": 0.045, "mg-tick": 0.03, "mg-spark": 0.06, "mg-creak": 0.5, "mg-pluck": 0.001, "mg-reel": 0.04, "mg-dice": 0.3, "mg-snip": 0.05 });
   // [feelfx] menu sounds, stings and voices (tools/sfxgen.py); without the files they borrow the nearest procedural sound
   Object.assign(ALIAS, { "menu-open": "page", "menu-close": "click", journal: "page", list: "click", unequip: "equip", perk: "heal",
     "quest-start": "quest", "quest-done": "quest", "levelup-swell": "levelup" });

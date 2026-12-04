@@ -83,7 +83,7 @@ const DGAMES = (() => {
     trigger: {
       make(st, r) {
         st.cols = 5; st.rows = 4; st.plate = Math.floor(r() * 20); st.wrong = 0; st.marks = []; st.clue = {};
-        st.maxWrong = 2 + (st.ease >= 0.3 ? 1 : 0) + (st.d < 0.3 ? 1 : 0) + ((st.tm || 1) > 1 ? 1 : 0);
+        st.maxWrong = 2 + (st.ease >= 0.15 ? 1 : 0) + (st.ease >= 0.45 ? 1 : 0) + (st.d < 0.3 ? 1 : 0) + ((st.tm || 1) > 1 ? 1 : 0);
         st.coarse = st.d >= 0.6;   // hard traps: the far stones only say "far"
         st.foundAt = -1;
       },
@@ -530,7 +530,7 @@ const DGAMES = (() => {
       if (st.over) setTimeout(() => api.done({ ev: st.ev.map((e) => e.slice()) }), api.reduced ? 80 : 420);
     };
     const feel = (b) => {
-      if (kind === "dash") { if (st.hits > b.hits) api.impact(80, 64, { power: 0.8, kind: "spark", col: [230, 120, 90], sound: "hit", haptic: "poor" }); else api.sfx("amb-step-stone"); }
+      if (kind === "dash") { if (st.hits > b.hits) api.impact(80, 64, { power: 0.8, kind: "spark", col: [230, 120, 90], sound: "hit", haptic: "poor" }); else api.sfx("mg-tick"); }
       else if (kind === "trigger") { if (st.over && st.q >= 0.5) api.impact(80, 40, { power: 1.1, kind: "spark", sound: "lock-open" }); else if (st.wrong > b.wrong) { api.sfx("mg-tick"); api.haptic("tick"); } if (st.over && st.q < 0.5) api.sfx("trap"); }
       else if (kind === "smash") { const k = st.last ? st.last.k : 0; api.impact(st.last.x, st.last.y, { power: k === 2 ? 1.3 : k ? 0.8 : 0.4, kind: k === 2 ? "spark" : "fleck", sound: k === 2 ? "mg-spark" : k ? "hit-mace" : "clang", haptic: k === 2 ? "clang" : "impact" }); }
       else if (kind === "sneak") { if (st.det > b.det) { api.haptic("poor"); api.sfx("mg-creak"); api.fx.bloom(150, 12, { r: 12, c: [230, 140, 90], a: 0.6 }); } else api.sfx("mg-tick"); }

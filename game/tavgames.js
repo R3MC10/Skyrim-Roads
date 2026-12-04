@@ -16,6 +16,9 @@
      The Feast     not a contest: everyone brings food from their pack (up to 3 dishes each). When the host serves it,
                    everyone at the table is well fed for an hour: more health and stamina, faster healing, bigger with
                    every dish.
+   [mgacts] Each move is played with your hands first (mg_tavern.js on the shared mini-game core): flick the cup, slide
+   your card down, the grip gesture IS the stance (swipe up Push, down Brace, curl Twist), tip the horn (a little = Sip,
+   far = Gulp), carry your dish to the table. The rules below are unchanged.
    Small stakes: a stake of 0, 10, 25 or 50 gold; the pot goes to the winner (split on a tie). No gold is made out of
    nothing. Every game is worked out the same on every phone: dice and draws are seeded by the table and the player,
    moves are written by each player under their own key (netsync merges them).
@@ -317,11 +320,20 @@ const TAVGAMES = (() => {
       const got = give(S, d, kind, t); return got ? got.text : "";
     }
     const d = cur(); if (!d) return "";
-    if (a === "tvdish") { const r = bringDish(S, TG().get(d.id)); if (typeof r === "string") return r; const err = await TG().change(d.id, (x) => ({ ...x, moves: { ...(x.moves || {}), [S.id]: r.nx.moves[S.id] } })); return err || T("You bring {dish} to the table.", { dish: r.dish }); }
+    if (a === "tvdish") { if (typeof MGTAVERN !== "undefined" && MGTAVERN.gesture) { const g = await MGTAVERN.gesture("tvdish", "dish", 0, d, S, {}); if (!g) return ""; } const r = bringDish(S, TG().get(d.id)); if (typeof r === "string") return r; const err = await TG().change(d.id, (x) => ({ ...x, moves: { ...(x.moves || {}), [S.id]: r.nx.moves[S.id] } })); return err || T("You bring {dish} to the table.", { dish: r.dish }); }
     if (a === "tvserve") return TG().change(d.id, (x) => serveDoc(x, S) || T("A feast needs at least 2 at the table."));
     const map = { tvhold: ["hold", +el.dataset.i], tvroll: ["roll"], tvkeep: ["keep"], tvcard: ["card", +el.dataset.c], tvarm: [el.dataset.m], tvdrink: [el.dataset.k] };
     if (!map[a]) return "";
-    const [act, arg] = map[a];
+    let [act, arg] = map[a];
+    /* [mgacts] the move is played with your hands first (mg_tavern.js: flick the cup, slide the card, the grip IS the stance,
+       tip the horn); the rules and the seeded dice stay exactly as they were */
+    if (typeof MGTAVERN !== "undefined" && MGTAVERN.gesture && /^(tvroll|tvcard|tvarm|tvdrink)$/.test(a)) {
+      const x0 = TG().get(d.id) || d, m = (x0.moves || {})[S.id] || {}, ast = a === "tvarm" ? armState(x0) : null;
+      const extra = a === "tvroll" ? { vals: diceRoll(x0.id, S.id, (m.n || 0) + 1, m.dice ? m.held : null, m.dice), held: m.dice ? m.held : [] }
+        : ast ? { can: { push: canPick(ast, S.id, "push"), brace: canPick(ast, S.id, "brace"), twist: canPick(ast, S.id, "twist") }, br: ast.br[S.id] ?? 6 } : {};
+      const g = await MGTAVERN.gesture(a, act, arg, x0, S, extra); if (!g) return "";
+      act = g.act; arg = g.arg;
+    }
     return TG().change(d.id, (x) => moveDoc(x, S, act, arg) || x);
   }
   function onChange(ev) { const el = ev.target && ev.target.closest ? ev.target.closest("[data-tvsel]") : null; if (el) pickStake = +el.value; }
