@@ -23,7 +23,7 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
   I18N_EXTRA.pat.unshift(
     // the encounter card: "Minor encounter · Whiterun · night"
     [/^(Minor|Dangerous|Deadly) encounter · (.+?)( · night)?$/, (m) => `${DANGER[m[1]]} · ${T(m[2])}${m[3] ? " · noc" : ""}`],
-    // the fight log header: "Fight log (2 turns) · ☁ Fog — [AI] = Smart AI's move"
+    // the fight log header: "Fight log (2 turns) · (cloud icon) Fog — [AI] = Smart AI's move"
     [/^Fight log \((\d+) turns?\)(?: · (\S+) (.+?))? — (.+)$/, (m) => `Przebieg walki (tury: ${m[1]})${m[3] ? ` · ${m[2]} ${T(m[3])}` : ""} — ${T(m[4])}`],
   );
 })();

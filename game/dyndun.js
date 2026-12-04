@@ -79,7 +79,7 @@ const DYNDUN = (() => {
       short: () => W("Fewer ways, more dead ends, traps +25%, an extra chest", "Mniej przejść, więcej ślepych zaułków, pułapki +25%, dodatkowa skrzynia"),
       fits: ["cave", "mine", "fort", "banditcamp", "barrow", "dwemer", "temple"], trap: [1.25, 1.25], gold: 1,
       traps: () => [W("a cracked ceiling ready to come down", "pęknięte sklepienie gotowe runąć"), W("a slope of loose scree over a drop", "zbocze luźnego żwiru nad przepaścią")] },
-    cursed: { name: () => W("Cursed", "Przeklęte"), icon: "☠",
+    cursed: { name: () => W("Cursed", "Przeklęte"), icon: "\uE12E",
       line: () => W("A curse hangs over the place. Foes are tougher and healing works worse until you find the hidden shrine that lifts it. Cursed gold is still gold, and there's more of it.", "Nad tym miejscem wisi klątwa. Wrogowie są twardsi, a leczenie działa słabiej, dopóki nie znajdziesz ukrytej kapliczki, która ją zdejmuje. Przeklęte złoto to wciąż złoto, i jest go więcej."),
       short: () => W("Foes +12% health, healing −25% until the shrine, gold +10%", "Wrogowie +12% zdrowia, leczenie −25% (aż znajdziesz kapliczkę), złoto +10%"),
       fits: ["barrow", "temple", "vampire", "fort", "cave", "banditcamp"], trap: [1.1, 1], foeHp: 1.12, heal: 0.75, gold: 1.1,
@@ -435,7 +435,7 @@ const DYNDUN = (() => {
     const nd = d?.dyn ? d.rows?.[row]?.[col] : null;
     if (!nd) return "";
     const out = [];
-    if (nd.hz && !nd.hzDone) out.push(dark(d) ? W("⚠ Something about the floor feels wrong", "⚠ Coś jest nie tak z posadzką") : `⚠ ${HZ[nd.hz].name()} (${skPl(HZ[nd.hz].sk)})`);
+    if (nd.hz && !nd.hzDone) out.push(dark(d) ? W("\uE123 Something about the floor feels wrong", "\uE123 Coś jest nie tak z posadzką") : `\uE123 ${HZ[nd.hz].name()} (${skPl(HZ[nd.hz].sk)})`);
     if (nd.dead && !d.run && !dark(d)) out.push(W("Narrow side passage", "Wąskie boczne przejście"));
     if (nd.exit && !dark(d)) out.push(W("Daylight somewhere beyond", "Gdzieś dalej widać światło dnia"));
     return out.length ? `<span class="dcwarn">${out.map(esc).join(" · ")}</span>` : "";

@@ -275,7 +275,7 @@ const PLACES = ["Embershard Mine", "Wolfskull Cave", "Bleakcoast Cave", "Valthei
   for (const nm of ["Torch", "Delver's Luck", "Lamplighter", "Wayfarer"]) ok(I18N.PL && (I18N.PL[nm] || (I18N.tr && I18N.tr(nm) !== nm)), "Polish for " + nm);
   const de = Object.values(PERKS.TREES).flat().find((p) => (p.id || p[0]) === "delvers_luck"); const desc = de.desc || de[5] || "";
   ok(I18N.PL[desc] || (I18N.tr && I18N.tr(desc) !== desc), "Polish for Delver's Luck's description");
-  const pn = PATCHNOTES.LIST ? PATCHNOTES.LIST[0] : null; ok(!pn || /ungeon|road/i.test(JSON.stringify(PATCHNOTES.LIST.slice(0, 3))), "a patch note for the mod");
+  const pn = PATCHNOTES.LIST ? PATCHNOTES.LIST[0] : null; ok(!pn || PATCHNOTES.LIST.some((x) => x.id === "b465-dungeonsmod" && /ungeon/.test(x.title)), "a patch note for the mod");   // its own note (b465), wherever newer notes have pushed it
 }
 
 // ---- 11. balance sim: changing dungeons next to the plain ones (gold, rooms, health left at the boss, how often you win)
