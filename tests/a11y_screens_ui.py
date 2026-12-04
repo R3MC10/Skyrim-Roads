@@ -8,7 +8,7 @@ from playwright.async_api import async_playwright
 PORT = sys.argv[1] if len(sys.argv) > 1 else "8765"
 OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(tempfile.gettempdir(), "a11y_shots")
 os.makedirs(OUT, exist_ok=True)
-CLEAR = "document.querySelectorAll('#modal,#sky,#minegame').forEach(m=>m.remove()); typeof TABMENU!=='undefined' && TABMENU.closeHub?.()"
+CLEAR = "document.querySelectorAll('#modal,#sky,#minegame,.mcg').forEach(m=>m.remove()); typeof TABMENU!=='undefined' && TABMENU.closeHub?.()"
 OVERFLOW = """(()=>{ const W=innerWidth, bad=[];
   for (const e of document.querySelectorAll('button,.btn,.seg,.setrow,.tab,.item,.sheet,.panel,h2,h3,.top,.vitals,.mapbtns,.twbtn,.favbtn,.hb')) {
     const r=e.getBoundingClientRect(); if (!r.width || !r.height) continue;

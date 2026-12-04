@@ -332,6 +332,7 @@ const MGWILD = (() => {
     const $ = (s) => api.svg.querySelector(s);
     const aimP = $(".mgw-aim"), ret = $(".mgw-ret"), line = $(".mgw-line"), flt = $(".mgw-float"), rod = $(".mgw-rod .rod");
     let phase = "cast", aim = null, cast = null, f = null, rounds = [], s = null, ang = 0, turns = 0, n = 0;
+    api.el._fish = () => ({ phase, f, s, n, run: pz.runs[n] });   // screen tests read the live fight
     api.setHint(pc ? `${api.cap("LMB")} ${esc(tr("aim and cast"))} · ${esc(tr("mind the current and the wind"))}` : esc(tr("Pull back like a slingshot, let go to cast")));
     const rodTo = (a) => { const e = polar(80, 104, 24, -90 + a); rod.setAttribute("d", `M80 104Q${R1(80 + a * 0.05)} 94 ${R1(e[0])} ${R1(e[1])}`); return e; };
     rodTo(0);

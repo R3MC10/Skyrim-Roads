@@ -65,9 +65,9 @@ async def backkey(pg, tag):
     ok(opened and r and gone and t0 == t1, f'{tag}: back closes the fishing game and stays on the same tab (open {opened}, closed {gone}, tab {t0!r} -> {t1!r})')
     await pg.evaluate(CLEAN)
     await pg.evaluate("() => MINEGAME.play(window.__dbg.save(), Object.keys(SMITH.MINES)[0], () => {})"); await pg.wait_for_timeout(500)
-    opened = await pg.evaluate("() => !!document.querySelector('#minegame')")
+    opened = await pg.evaluate("() => !!document.querySelector('#minegame, .mcg-mine')")
     r = await pg.evaluate("() => window.__ui.back()"); await pg.wait_for_timeout(400)
-    gone = await pg.evaluate("() => !document.querySelector('#minegame')")
+    gone = await pg.evaluate("() => !document.querySelector('#minegame, .mcg-mine')")
     ok(opened and r and gone, f'{tag}: back closes the mining game (open {opened}, closed {gone})')
     await pg.evaluate("() => document.querySelectorAll('.craftgame,.lockpick,.smithgame').forEach(m => m.remove())")
 

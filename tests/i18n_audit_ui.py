@@ -183,7 +183,7 @@ async def main():
                 await step(f"dungeon:room{k}", "(()=>{ document.querySelectorAll('#modal').forEach(m=>m.remove()); const b=document.createElement('button'); b.dataset.act='droom'; b.dataset.c='0'; (document.querySelector('#dun')||document.querySelector('#side'))?.appendChild(b); b.click(); })()")
                 acts = await pg.evaluate("[...document.querySelectorAll('#dun [data-act=dact]')].map(e=>e.dataset.c)")
                 if acts: await step(f"dungeon:act{k}", f"document.querySelector('#dun [data-act=dact][data-c=\"{acts[-1]}\"]')?.click()")
-                await pg.evaluate("document.querySelectorAll('#dgame,#tbf').forEach(e=>e.remove())")
+                await pg.evaluate("document.querySelectorAll('#dgame,#tbf,.mcg').forEach(e=>e.remove())")
             await pg.evaluate("(()=>{ const S=__dbg.save(); S.dungeon=null; document.querySelectorAll('#dun,#modal').forEach(e=>e.remove()); })()")
         await step("world", "__ui.go('world')")
         await step("hero", "__ui.go('hero')")

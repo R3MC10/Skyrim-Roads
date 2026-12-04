@@ -121,7 +121,7 @@ SETUP = """(()=>{ const S=window.__dbg.save(); S.location='Whiterun'; [S.x,S.y]=
 RESET = """(()=>{ try{ CG.close() }catch(e){} try{ IMM.close() }catch(e){} try{ PICKGAME.close() }catch(e){} try{ MINEGAME.close() }catch(e){}
   try{ TABMENU.closeHub() }catch(e){}
   for (let i=0;i<8;i++){ try{ if(!window.__ui.back()) break; }catch(e){ break; } }
-  document.querySelectorAll('#modal,#loadcard,#bark,.toast,#toast,#nickbox,#pbanners,#lockpick,#pickgame,#minegame,#craftgame').forEach(m=>m.remove());
+  document.querySelectorAll('#modal,#loadcard,#bark,.toast,#toast,#nickbox,#pbanners,#lockpick,#pickgame,#minegame,#craftgame,.mcg').forEach(m=>m.remove());
   try{ TABMENU.closeHub() }catch(e){}   // back() ends on the compass (it's home): close it so the screen asked for is on top
   const S=window.__dbg.save(); if (S && !S.dungeon) { S.trip=null; } })()"""
 

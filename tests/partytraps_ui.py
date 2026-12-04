@@ -74,21 +74,25 @@ async def main():
             opened = {}
             for _ in range(16):
                 await A.wait_for_timeout(300)
-                opened = {t: await pg.evaluate("() => !!document.querySelector('#dgame canvas') && !!document.querySelector('#dgame .dgparty')") for t, pg in (("a", A), ("b", B), ("c", C))}
+                opened = {t: await pg.evaluate("() => { const o = document.querySelector('.mcg.mcg-dg-trigger'); return !!o && /party/i.test(o.querySelector('.mcg-hint')?.textContent || ''); }") for t, pg in (("a", A), ("b", B), ("c", C))}
                 if all(opened.values()): break
             ok(all(opened.values()), f"[{style}] all three play the trap {opened}")
-            seeds = [await pg.evaluate("() => DGAMES.live?.st.seed ?? null") for pg in (A, B, C)]
+            seeds = [await pg.evaluate("() => document.querySelector('.mcg.mcg-dg-trigger')?._mg?.puzzle.seed ?? null") for pg in (A, B, C)]
             ok(seeds[0] is not None and seeds[0] == seeds[1] == seeds[2], f"[{style}] same trap (seed) for everyone {seeds}")
             await B.screenshot(path=f"{OUT}{style}_member_plays_trap.png")
             # Ceta puts the phone down without tapping (closing the app ends the run for everyone: dundropout.js)
             # Alfa finds the plate; Beta runs out of time
-            await A.evaluate("() => { const st = DGAMES.live.st, cv = document.querySelector('#dgc'), r = cv.getBoundingClientRect(); const i = st.plate, x = 20 + (i % 5) * 54 + 26, y = 22 + Math.floor(i / 5) * 42 + 20; cv.dispatchEvent(new PointerEvent('pointerdown', { clientX: r.left + x * r.width / 300, clientY: r.top + y * r.height / 200, bubbles: true, pointerId: 1 })); }")
-            await B.evaluate("() => { const st = DGAMES.live?.st; if (st) st.tick = DGAMES.LIMIT[st.kind] * DGAMES.HZ - 2; }")
+            # [mgacts] the trigger is a probing puzzle now: Alfa probes the plate; Beta and Ceta probe wrong stones until the darts fly
+            TAP = """(want) => { const o = document.querySelector('.mcg.mcg-dg-trigger'), st = o._mg.puzzle.st, svg = o.querySelector('svg.mcg-svg'), r = svg.getBoundingClientRect();
+              const hit = (i) => { const x = 20 + (i % 5) * 24 + 11, y = 8 + Math.floor(i / 5) * 20 + 9, cx = r.left + x / 160 * r.width, cy = r.top + y / 100 * r.height; for (const t of ['pointerdown', 'pointerup']) o.dispatchEvent(new PointerEvent(t, { pointerId: 5, pointerType: 'touch', isPrimary: true, clientX: cx, clientY: cy, bubbles: true, cancelable: true })); };
+              if (want) hit(st.plate); else { let n = 0; for (let i = 0; i < 20 && n < 6; i++) if (i !== st.plate) { hit(i); n++; } } }"""
+            await A.evaluate(TAP, True)
+            await B.evaluate(TAP, False)
             await A.wait_for_timeout(1500)
             wt = await A.query_selector("#ptwait")
             ok(wt is not None, f"[{style}] Alfa waits for the rest (Ceta still out)")
             if wt: await A.screenshot(path=f"{OUT}{style}_leader_waiting.png")
-            await C.evaluate("() => { const st = DGAMES.live?.st; if (st) st.tick = DGAMES.LIMIT[st.kind] * DGAMES.HZ - 2; }")
+            await C.evaluate(TAP, False)
             await A.wait_for_timeout(1500)
             # the time limit runs out → results everywhere
             got = {}

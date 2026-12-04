@@ -178,26 +178,22 @@ async def run(b, name, kind, opts, port, built):
             check(await pg.evaluate(test), f"{P} Menu → {tile} opens")
     await home()
 
-    # ---- the bard's rhythm game: own controls on each
-    lanes = 4 if kind == "pc" else 3
+    # ---- the bard's show (mg_bard.js on the shared core): own controls on each
     await pg.evaluate("JMRHYTHM.open({ song: 'parity', title: 'Song', tier: 1 }, (sc) => { window.__rg = sc; })"); await pg.wait_for_timeout(600)
-    n = await pg.evaluate("(() => { const c = document.querySelector('#jmrhythm'); return c ? c.querySelectorAll('[data-lane], .jm-lane, .jm-key').length : -1; })()")
-    keys = await pg.evaluate("document.querySelector('#jmrhythm')?.innerText || ''")
-    check(await vis("#jmrhythm"), f"{P} the rhythm game opens")
+    check(await vis(".mcg.mcg-bard"), f"{P} the bard's show opens")
     if kind == "pc":
-        check(all(k in keys for k in ["D", "F", "J", "K"]), f"{P} the rhythm game shows its keys D F J K")
+        hint = await pg.evaluate("document.querySelector('.mcg.mcg-bard .mcg-hint')?.innerText || ''")
+        check("1" in hint and "6" in hint, f"{P} the show names its keys (1-6, Enter)")
         tab0 = await pg.evaluate("window.__ui.tab")
-        for k in ["d", "f", "j", "k", "ArrowLeft", "ArrowUp"]:
+        for k in ["1", "ArrowRight", "2", "ArrowLeft", "d", "a"]:
             await pg.keyboard.press(k); await pg.wait_for_timeout(120)
-        check(await pg.evaluate(f"window.__ui.tab === {tab0!r} && !document.querySelector('#sky, #tw') && !FAVWHEEL.open && !!document.querySelector('#jmrhythm')"), f"{P} its keys stay in the game (no Journal, skills or wheel behind it)")
+        check(await pg.evaluate(f"window.__ui.tab === {tab0!r} && !document.querySelector('#sky, #tw') && !FAVWHEEL.open && !!document.querySelector('.mcg.mcg-bard')"), f"{P} its keys stay in the game (no Journal, skills or wheel behind it)")
+        check(await pg.evaluate("[...document.querySelectorAll('.mcg.mcg-bard .mgd-bar .slot text')].some((t) => t.textContent)"), f"{P} a number key places a chord")
     else:
-        box = await pg.evaluate("(() => { const c = document.querySelector('#jmrhythm canvas'); if (!c) return null; const r = c.getBoundingClientRect(); return [r.x, r.y, r.width, r.height]; })()")
-        check(box is not None and box[2] <= 412, f"{P} the rhythm game's lanes fit the phone")
-        if box: await pg.touchscreen.tap(box[0] + box[2] / 6, box[1] + box[3] * 0.85); await pg.wait_for_timeout(200)
-    lc = await pg.evaluate("(() => { try { return document.querySelector('#jmrhythm canvas') ? (JMRHYTHM.lanes ? JMRHYTHM.lanes() : null) : null; } catch (e) { return null; } })()")
-    if lc is not None: check(lc == lanes, f"{P} {lanes} lanes")
-    await pg.evaluate("document.querySelector('#jmstop')?.click()"); await pg.wait_for_timeout(400)
-    check(await pg.evaluate("window.__rg !== undefined"), f"{P} Stop ends the song with a score")
+        box = await pg.evaluate("(() => { const c = document.querySelector('.mcg.mcg-bard .mcg-stage'); if (!c) return null; const r = c.getBoundingClientRect(); return [r.x, r.y, r.width, r.height]; })()")
+        check(box is not None and box[2] <= 412, f"{P} the show fits the phone")
+    await pg.evaluate("document.querySelector('.mcg.mcg-bard .mcg-auto')?.click()"); await pg.wait_for_timeout(400)
+    check(await pg.evaluate("window.__rg === 0.5"), f"{P} Auto plays an average show")
     await home()
     await shot("end")
     check(not errs, f"{P} no page errors {errs[:3]}")

@@ -42,7 +42,7 @@ async def run(b, w, h, phone, bad, old=False):
         if phone: await pg.touchscreen.tap(x, y)
         else: await pg.mouse.click(x, y)
         await pg.wait_for_timeout(600)
-        if await pg.evaluate("!!document.querySelector('#hgame')"):   # Gather opens the hand-harvest mini-game (harvest_ui.py plays it)
+        if await pg.evaluate("!!document.querySelector('#hgame, .mcg-harvest')"):   # Gather opens the hand-harvest mini-game (harvest_ui.py plays it)
             await pg.evaluate("HARVESTGAME._finish('good')"); await pg.wait_for_timeout(900)
             await pg.evaluate("document.querySelector('#hgame .hg-done')?.click()"); await pg.wait_for_timeout(300)
         n1 = await pg.evaluate(CNT)

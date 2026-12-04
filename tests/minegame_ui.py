@@ -1,9 +1,11 @@
-"""Mining mini-game: open the rock face at Embershard Mine, strike a few stones, keep what you dug.
+"""Mining mini-game (mg_gather.js on the shared core): open the rock face at Embershard Mine, strike into the cracks, keep what you dug.
 Usage: python3 minegame_ui.py PORT"""
 import asyncio, sys, os
 from playwright.async_api import async_playwright
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from mga_js import HELP
 PORT = sys.argv[1] if len(sys.argv) > 1 else "8765"
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "tbf") + os.sep
+OUT = os.path.join(__import__("tempfile").gettempdir(), "rotn_minegame") + os.sep
 fails = []
 def ok(c, m):
     print(("ok   " if c else "FAIL ") + m)
@@ -24,25 +26,24 @@ async def main():
         for _ in range(4):
             await pg.evaluate("document.querySelectorAll('#modal').forEach(m=>m.remove()); document.querySelectorAll('.toast,#toast').forEach(m=>m.remove())"); await pg.wait_for_timeout(300)
         await pg.evaluate("document.querySelector('[data-act=mine]')?.click()"); await pg.wait_for_timeout(500)
-        ok(await pg.query_selector("#minegame") is not None, "the rock face opens")
-        ok(await pg.evaluate("document.querySelectorAll('#minegame .mgc').length") == 16, "16 stones")
-        # strike every ore stone with a perfect blow (needle forced into the band), plus one blank rock
-        await pg.evaluate("""()=>{ const st=MINEGAME.state(); const g=st.g; const ore=g.cells.map((c,i)=>[c,i]).filter(([c])=>c.kind!=='stone').map(([,i])=>i);
-          const blank=g.cells.findIndex(c=>c.kind==='stone'); MINEGAME._hit(blank);
-          for (const i of ore.slice(0,2)) { st.z={mid:0.5,good:1,perfect:1}; MINEGAME._hit(i); } }""")
-        await pg.wait_for_timeout(250)
+        ok(await pg.query_selector(".mcg.mcg-mine") is not None, "the rock face opens")
+        ok(await pg.evaluate("document.querySelectorAll('.mcg-mine .mga-stone').length") == 16, "16 stones")
+        await pg.evaluate(HELP)
+        # [mgacts] swipe into the crack's mouth along the crack for each ore stone (until it breaks), and one plain rock
+        await pg.evaluate("""() => { const z = __a.pz(), plan = z.plan, hits = {};
+          const blank = plan.cells.findIndex((c) => c.kind === 'stone'), b = MGGATHER.CELL(blank, z.cols); __a.stroke(__a.dense([[b.cx - 8, b.cy], [b.cx, b.cy]]));
+          plan.cells.forEach((c, i) => { if (c.kind === 'stone') return; for (let k = 0; k < 4 && !c.broken; k++) { const s = MGGATHER.seamOf(z, i, k); __a.stroke(__a.dense([__a.polar(s.mouth[0], s.mouth[1], 12, s.ang + 180), s.mouth])); } }); }""")
+        await pg.wait_for_timeout(300)
         got = await pg.evaluate("MINEGAME.total(MINEGAME.state().g.got)")
-        ok(got >= 2, f"two veins broken out: {got} pieces")
+        ok(got >= 3, f"every vein broken out with clean blows: {got} pieces")
         await pg.screenshot(path=OUT + "minegame.png")
         before = await pg.evaluate("SMITH.count(window.__dbg.save(),'ore_iron')+SMITH.count(window.__dbg.save(),'ore_corundum')+SMITH.count(window.__dbg.save(),'ore_silver')")
-        await pg.wait_for_timeout(700)   # the blows land (the pickaxe swing) and the ore flies to the haul row
-        ok(await pg.evaluate("document.querySelectorAll('#minegame .mgc.broken').length") >= 3, "broken stones show as holes")
-        await pg.click("#mgdone"); await pg.wait_for_timeout(500)
-        ok(await pg.query_selector("#minegame .mgres #mgok") is not None, "the haul card shows what you dug")
-        await pg.screenshot(path=OUT + "minegame_haul.png")
-        await pg.click("#mgok"); await pg.wait_for_timeout(500)
+        ok(await pg.evaluate("document.querySelectorAll('.mcg-mine .mga-stone.broken').length") >= 4, "broken stones show as holes")
+        await pg.wait_for_timeout(1200)   # every vein out: the haul is kept by itself
+        if await pg.query_selector(".mcg.mcg-mine:not(.hit)"): await pg.evaluate("__a.btn('last')")
+        await pg.wait_for_timeout(1200)
         after = await pg.evaluate("SMITH.count(window.__dbg.save(),'ore_iron')+SMITH.count(window.__dbg.save(),'ore_corundum')+SMITH.count(window.__dbg.save(),'ore_silver')")
-        ok(await pg.query_selector("#minegame") is None and after > before, f"done: the ore is in your pack ({before} → {after})")
+        ok(await pg.query_selector(".mcg.mcg-mine") is None and after > before, f"done: the ore is in your pack ({before} → {after})")
         ok(await pg.evaluate("SMITH.mineLeft(window.__dbg.save(),'Embershard Mine')") > 0, "the veins are bare now")
         ok(not errs, f"no page errors {errs}")
         await b.close()

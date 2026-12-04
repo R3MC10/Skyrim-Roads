@@ -1,19 +1,17 @@
-"""Hand harvesting with real taps and drags: the road prompt shows up near a ripe patch, Gather opens the mini-game,
-tapping the ripe berries / swiping across a flower stem gives a grade and ingredients, the SkyUI result list shows,
+"""Hand harvesting with real taps and drags: the road prompt shows up near a ripe patch, Gather opens the mini-game (the
+shared core, mg_gather.js), twisting the ripe berries off / snipping a flower stem on its node gives a grade and ingredients, the SkyUI result list shows,
 Done closes it. Phone and PC, painted art on (?assets).
     python3 harvest_ui.py 8765 [shots_dir]"""
 import asyncio, sys, os
 from playwright.async_api import async_playwright
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from mga_js import HELP, HARVEST_TOUCH, HARVEST_PC
 PORT = sys.argv[1] if len(sys.argv) > 1 else "8765"
-OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "out_harvest")
+OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(__import__("tempfile").gettempdir(), "rotn_harvest")
 CHROME = "/usr/bin/google-chrome"
 CNT = "(ing)=>window.__dbg.save().inv.filter(r=>r.item===ing).reduce((a,r)=>a+r.qty,0)"
 GO = """(kind)=>{const S=window.__dbg.save(); const n=GATHER.nodes().find(n=>HARVEST.kindOf(n.ing)===kind && !(GATHER.st(S).picked||{})[n.id]);
   S.location=null; S.trip=null; S.x=n.pos[0]+0.01; S.y=n.pos[1]; for (const m of GATHER.around([S.x,S.y],120)) GATHER.st(S).seen[m.id]=1; return n.ing;}"""
-
-async def canvas_pt(pg, x, y):
-    r = await pg.evaluate("()=>{const r=document.querySelector('#hgame canvas').getBoundingClientRect(); return [r.left,r.top,r.width,r.height]}")
-    return r[0] + x * r[2] / 320, r[1] + y * r[3] / 340
 
 async def run(b, w, h, phone, bad):
     tag = f"[{'phone' if phone else 'pc'} {w}x{h}]"
@@ -47,20 +45,13 @@ async def run(b, w, h, phone, bad):
         if phone: await pg.touchscreen.tap(x, y)
         else: await pg.mouse.click(x, y)
         await pg.wait_for_timeout(500)
-        ok(await pg.evaluate("!!document.querySelector('#hgame canvas')"), f"{kind}: the mini-game opens")
+        ok(await pg.evaluate("!!document.querySelector('.mcg.mcg-harvest')"), f"{kind}: the mini-game opens")
         await pg.screenshot(path=os.path.join(OUT, f"harvest_{kind}_play_{name}.png"))
-        if kind == "berry":
-            pts = await pg.evaluate("()=>HARVESTGAME.cur.ripe.map(b=>[b.x,b.y])")
-            for bx, by in pts:
-                cx, cy = await canvas_pt(pg, bx, by)
-                await pg.mouse.move(cx, cy); await pg.mouse.down(); await pg.mouse.up(); await pg.wait_for_timeout(90)
-        else:
-            sx, cy = await pg.evaluate("()=>[HARVESTGAME.cur.stemX, HARVESTGAME.cur.cutY]")
-            ax, ay = await canvas_pt(pg, sx - 70, cy); bx_, by_ = await canvas_pt(pg, sx + 70, cy)
-            await pg.mouse.move(ax, ay); await pg.mouse.down()
-            for i in range(1, 11): await pg.mouse.move(ax + (bx_ - ax) * i / 10, ay); await pg.wait_for_timeout(16)
-            await pg.mouse.up()
-        await pg.wait_for_timeout(1300)
+        await pg.evaluate(HELP)
+        # [mgacts] played on the shared core: the phone swipes, the PC uses its own mouse + keys
+        if phone: await pg.evaluate(HARVEST_TOUCH[kind], False)
+        else: await pg.evaluate(HARVEST_PC[kind])
+        await pg.wait_for_timeout(1600)
         grade = await pg.evaluate("()=>document.querySelector('#hgame .hg-grade')?.textContent||''")
         ok(grade in ("Perfect harvest", "Good harvest"), f"{kind}: a clean pick grades well ({grade!r})")
         n1 = await pg.evaluate(CNT, ing)

@@ -11,7 +11,7 @@ PORT = sys.argv[1] if len(sys.argv) > 1 else "8797"
 OUT = sys.argv[2] if len(sys.argv) > 2 else "/tmp/gather2"
 CHROME = "/usr/bin/google-chrome"
 CNT = "(ing)=>window.__dbg.save().inv.filter(r=>r.item===ing).reduce((a,r)=>a+r.qty,0)"
-POPUP = "()=>!!document.querySelector('#modal .sheet, #hgame, #minegame, #craftgame')"
+POPUP = "()=>!!document.querySelector('#modal .sheet, #hgame, #minegame, #craftgame, .mcg')"
 HERB = """()=>{const S=window.__dbg.save(); S.level=Math.max(S.level,6); const n=GATHER.nodes().find(n=>!/nirnroot|pearl/.test(n.ing) && GATHER2.around(n.pos,60).length===0 && GATHER.around(n.pos,60).length===1);
   S.location=null; S.trip=null; S.x=n.pos[0]+0.005; S.y=n.pos[1]; GATHER.st(S).seen[n.id]=1; delete GATHER.st(S).picked[n.id]; return n.ing;}"""
 VEIN = """()=>{const S=window.__dbg.save(); S.level=Math.max(S.level,6); const v=GATHER2.nodes().find(n=>n.kind==='vein' && !WORLD.isSol(n.pos) && GATHER.around(n.pos,45).length===0 && GATHER2.around(n.pos,45).length===1);

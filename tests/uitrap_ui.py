@@ -58,7 +58,7 @@ window.__ut = (() => {
     intro: !!document.querySelector('#introx:not(.away)'), talk: typeof DIALOGUE2 !== 'undefined' && DIALOGUE2.isOpen(),
     scene: typeof SCENES !== 'undefined' && !!SCENES.playing, hub: typeof MENUHUB !== 'undefined' && !!MENUHUB.isOpen,
     bug: typeof BUGREPORT !== 'undefined' && BUGREPORT.isOpen(), pause: typeof PAUSEM !== 'undefined' && PAUSEM.isOpen(),
-    dun: !!document.querySelector('#dun'), mg: !!document.querySelector('#lockpick,#pickgame,#fishgame,#huntgame,#minegame,#smithgame,#craftgame,#xgame,#rct,#breach,#dwgame,.mg-over,#mgover,.cmg'),
+    dun: !!document.querySelector('#dun'), mg: !!document.querySelector('#lockpick,#pickgame,#fishgame,#huntgame,#minegame,#smithgame,#craftgame,#xgame,#rct,#breach,#dwgame,.mg-over,#mgover,.cmg,.mcg'),
     lvl: !!document.querySelector('#lvlpick') || (typeof LEVELUP !== 'undefined' && !!LEVELUP.isOpen), hasS: !!S() });
   const isBase = () => { const l = layers(); if (l.title) return 'title';
     if (!l.hasS) return '';
@@ -195,7 +195,7 @@ async def to_base(pg):
       try{ BUGREPORT.isOpen()&&BUGREPORT.close() }catch(e){} try{ LOCINTRO.close() }catch(e){} try{ MAPSHEET.isOpen()&&MAPSHEET.close() }catch(e){} try{ LOCSCREEN.closeSheet() }catch(e){}
       try{ if(typeof LEVELUP!=='undefined'&&LEVELUP.isOpen) LEVELUP.close() }catch(e){}
       try{ if(typeof TB!=='undefined'&&TB.open&&TB.flee) TB.flee() }catch(e){}
-      document.querySelectorAll('#modal,.cg-over,#lockpick,#pickgame,#fishgame,#huntgame,#minegame,#smithgame,#craftgame,#xgame,#rct,#lvlpick').forEach(e=>e.remove());
+      document.querySelectorAll('#modal,.cg-over,#lockpick,#pickgame,#fishgame,#huntgame,#minegame,#smithgame,#craftgame,#xgame,#rct,#lvlpick,.mcg').forEach(e=>e.remove());
       try{ window.__ui.closeMenu() }catch(e){} const S=window.__dbg.save(); if(S){ S.dungeon=null; S.trip=null; S.encounter=null; G.setHealth(S,G.maxHealth(S)); S.location='Whiterun'; [S.x,S.y]=WORLD.places.Whiterun; }
       try{ window.__ui.go('map') }catch(e){} }""")
     if await pg.query_selector("#tbf"):

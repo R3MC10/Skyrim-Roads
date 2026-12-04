@@ -1,9 +1,12 @@
-# Fishing and hunting mini-games on screen: cast, bite, reel (tension meter); stalk, draw, shoot, skin; the road "Stalk and shoot"
+# Fishing and hunting mini-games on screen (mg_wild.js on the shared core): read the water and cast, play the line round by
+# round by the tension gauge; stalk from cover to cover, draw, the bow shot, skin; the road "Stalk and shoot"
 # choice. Phone and PC widths, ink and pixel art. Screenshots: fh_*.png next to this file.
 #   node serve.js 8765 &   then   python3 fishhunt_ui.py 8765
 # Chrome: CHROME=/path/to/chrome (default /usr/bin/google-chrome if it exists, else Playwright's own Chromium).
 import asyncio, os, sys
 from playwright.async_api import async_playwright
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from mga_js import HELP
 PORT = sys.argv[1] if len(sys.argv) > 1 else "8765"
 HERE = os.path.dirname(os.path.abspath(__file__))
 CHROME = os.environ.get("CHROME") or ("/usr/bin/google-chrome" if os.path.exists("/usr/bin/google-chrome") else None)
@@ -32,25 +35,29 @@ async def run(p, w, h, tag, pixel=False):
 
     # ---------------------------------------------------------------- fishing
     await pg.evaluate("FISHGAME.play(window.__dbg.save(), [window.__dbg.save().x, window.__dbg.save().y], {})")
-    await pg.wait_for_selector("#fishgame", timeout=4000)
-    tap = "(k)=>document.querySelector('#fhbtn').dispatchEvent(new PointerEvent(k,{bubbles:true}))"
-    await pg.wait_for_timeout(600)
-    await pg.evaluate(tap, "pointerdown"); await pg.evaluate(tap, "pointerup")   # cast
-    ok(await pg.evaluate("FISHGAME.state()?.phase") in ("fly", "wait"), f"{tag}: the line flies out")
-    await pg.wait_for_function("FISHGAME.state()?.bit===true", timeout=12000)
-    await pg.evaluate(tap, "pointerdown"); await pg.evaluate(tap, "pointerup")   # hook it
-    ok(await pg.evaluate("FISHGAME.state()?.phase") == "reel", f"{tag}: hooked a fish")
-    landed, shot_done = False, False
-    for i in range(1500):
-        st = await pg.evaluate("(()=>{const s=FISHGAME.state(); if(!s) return null; return {p:s.phase, t:s.g?.tension, b:s.g?.band}})()")
-        if not st or st["p"] != "reel": break
-        hold = st["t"] < (st["b"][0] + st["b"][1]) / 2
-        await pg.evaluate("(h)=>{const s=FISHGAME.state(); if(s) s.held=h}", hold)
-        if i == 25 and not shot_done:
-            await (await pg.query_selector("#fishgame .fhcard")).screenshot(path=shot(f"fh_fish_reel_{tag}.png")); shot_done = True
-        await pg.wait_for_timeout(16)
+    await pg.wait_for_selector(".mcg.mcg-fish", timeout=4000)
+    await pg.evaluate(HELP); await pg.wait_for_timeout(500)
+    # [mgacts] read the water: cast onto the first lie (upstream in a river, beyond it on a lake), leaning into the wind
+    aim = await pg.evaluate("() => { const z = __a.pz(), t = MGWILD.targetOf(z, z.lies[0]), d = Math.hypot(t[0] - z.tip[0], t[1] - z.tip[1]); return [t[0] - z.wind * d * 0.045, t[1]]; }")
+    pc = tag == "pc"
+    if pc: await pg.evaluate("(a) => { __a.hover(a); __a.tap(a, 'mouse'); }", aim)
+    else: await pg.evaluate("(a) => { const s = [80, 92], v = [(a[0] - 80) / 2.4, (a[1] + 6 - 98) / 2.4]; __a.stroke(__a.dense([s, [s[0] - v[0], s[1] - v[1]]])); }", aim)
+    await pg.wait_for_function("(() => { const o = document.querySelector('.mcg.mcg-fish:not(.hit)'); return !o || (o._fish && o._fish().phase === 'fight'); })()", timeout=8000)
+    ok(await pg.evaluate("document.querySelector('.mcg.mcg-fish:not(.hit)')?._fish?.().phase") == "fight", f"{tag}: the lure lands on the lie and a fish takes it")
+    # play the line: each round set the rod against the run and pick the crank turns the tension gauge says
+    shot_done = False
+    for i in range(16):
+        st = await pg.evaluate("""() => { const o = document.querySelector('.mcg.mcg-fish:not(.hit)'); if (!o) return null; const x = o._fish(); if (x.phase !== 'fight') return null;
+          const ang = MGWILD.IDEAL[x.run.dir], mid = (x.f.band[0] + x.f.band[1]) / 2; let best = 0, bv = 9; for (let t = 0; t <= 3; t++) { const v = Math.abs(MGWILD.round(x.f, x.s, x.run, ang, t).T - mid); if (v < bv) { bv = v; best = t; } } return [ang, best]; }""")
+        if not st: break
+        if i == 1 and not shot_done: await pg.screenshot(path=shot(f"fh_fish_reel_{tag}.png")); shot_done = True
+        if pc: await pg.evaluate("([ang, turns]) => { let a = 0; while (Math.abs(a - ang) > 5) { if (a < ang) { __a.key('D'); a += 10; } else { __a.key('A'); a -= 10; } } for (let i = 0; i < turns; i++) __a.key('W'); __a.key('Space'); }", st)
+        else: await pg.evaluate("""([ang, turns]) => { const tip = __a.polar(80, 104, 20, -90 + ang); __a.stroke([tip, tip]); if (turns) { const pts = []; for (let i = 0; i <= turns * 18 + 2; i++) pts.push(__a.polar(140, 84, 8, -90 + i * 20)); __a.stroke(pts); } __a.tap([112, 90]); }""", st)
+        await pg.wait_for_timeout(120)
+    await pg.wait_for_selector("#fishgame", timeout=6000)
     msg = await pg.inner_text("#fhmsg")
     ok(await pg.evaluate("FISHGAME.state()?.phase") == "done" and len(msg) > 5, f"{tag}: the fight ends: {msg}")
+    ok(await pg.evaluate("(window.__dbg.save().stats||{}).fish||0") > 0, f"{tag}: playing the line by the gauge lands the fish")
     landed = await pg.evaluate("(window.__dbg.save().stats||{}).fish||0") > 0
     print("     landed:", landed)
     box = await (await pg.query_selector("#fishgame .fhcard")).bounding_box()
@@ -63,29 +70,25 @@ async def run(p, w, h, tag, pixel=False):
     await clean()
     r = await pg.evaluate("HUNTGAME.play(window.__dbg.save(), {id:'deer', pos:[window.__dbg.save().x, window.__dbg.save().y]}, (res)=>{window.__hunt=res||'none'})")
     ok(r == "", f"{tag}: the hunt starts ({r})")
-    await pg.wait_for_selector("#huntgame", timeout=3000)
-    await pg.evaluate("(()=>{const s=HUNTGAME.state(); s.g.wind={dir:-1,str:2};})()")
-    # creep while it grazes, freeze when it looks up
-    for i in range(900):
-        st = await pg.evaluate("(()=>{const s=HUNTGAME.state(); return s && {p:s.phase, head:s.g.head, a:s.g.alert, d:s.g.dist}})()")
-        if not st or st["p"] != "stalk" or st["d"] <= 32: break
-        await pg.evaluate("(m)=>{const s=HUNTGAME.state(); if(s) s.moving=m}", st["head"] == "down" and st["a"] < 0.55)
-        if i == 40: await (await pg.query_selector("#huntgame .fhcard")).screenshot(path=shot(f"fh_hunt_stalk_{tag}.png"))
-        await pg.wait_for_timeout(16)
-    await pg.evaluate("(()=>{const s=HUNTGAME.state(); if(s) s.moving=false})()")
-    st = await pg.evaluate("(()=>{const s=HUNTGAME.state(); return s && {p:s.phase, d:s.g.dist}})()")
-    ok(st and st["p"] == "stalk" and st["d"] <= 33, f"{tag}: crept up close without spooking it ({st})")
-    await pg.click("#hgdraw"); await pg.wait_for_timeout(100)
-    ok(await pg.evaluate("HUNTGAME.state().phase") == "aim", f"{tag}: bow drawn")
-    # aim at the heart, into the wind (sway is what it is)
-    await pg.evaluate("(()=>{const s=HUNTGAME.state(), b=HUNTGAME.box(s.g); s.aim=[b.vx-HUNTGAME.drift(s.g), b.vy];})()")
-    await pg.wait_for_timeout(300)
-    await (await pg.query_selector("#huntgame .fhcard")).screenshot(path=shot(f"fh_hunt_aim_{tag}.png"))
-    box = await (await pg.query_selector("#huntgame .fhcard")).bounding_box()
-    ok(box["height"] <= h + 1 and box["width"] <= w + 1, f"{tag}: hunting fits the screen ({int(box['width'])}x{int(box['height'])} in {w}x{h})")
+    await pg.wait_for_selector(".mcg.mcg-stalk", timeout=3000)
+    await pg.evaluate(HELP); await pg.wait_for_timeout(400)
+    # [mgacts] the stalk: a sharp hunter's moves (cover, the looks, the wind), played through the real controls
+    pc = tag == "pc"
+    moves = await pg.evaluate("() => MGWILD.stalk.sim(__a.pz(), 1, MGCORE.rng(2)).moves")
+    for m in moves:
+        if pc: await pg.evaluate("(m) => m === 'w' ? __a.key('Space') : __a.tap(m, 'mouse')", m)
+        else: await pg.evaluate("(m) => { const o = document.querySelector('.mcg:not(.hit) .mgw-me').getAttribute('transform').match(/[\\d.]+/g).map(Number); if (m === 'w') __a.tap(o); else __a.stroke(__a.dense([o, m])); }", m)
+        await pg.wait_for_timeout(40)
+    await pg.screenshot(path=shot(f"fh_hunt_stalk_{tag}.png"))
+    ok(await pg.evaluate("!!document.querySelector('.mcg.mcg-stalk.mgw-ready')"), f"{tag}: crept into range with a clear shot ({len(moves)} moves)")
+    await pg.evaluate("__a.btn('Draw')"); await pg.wait_for_selector(".mcg.mcg-bow:not(.hit)", timeout=4000)
+    await pg.evaluate(HELP); await pg.wait_for_timeout(600)
+    await pg.screenshot(path=shot(f"fh_hunt_aim_{tag}.png"))
     arrows0 = await pg.evaluate("window.__dbg.save().inv.filter(r=>r.item==='arrow_iron').reduce((a,r)=>a+r.qty,0)")
-    await pg.click("#hgshoot")
-    await pg.wait_for_function("HUNTGAME.state()?.phase==='done'", timeout=4000)
+    # the shot: the part-1 bow game with the painted animal; aim at the heart, mind the drop and the wind
+    await pg.evaluate("""() => new Promise((res) => { const z = __a.pz(), drop = z.dropK * z.d * z.d, drift = z.wind * z.windK * z.d, aim = [z.tgt[0] - drift, z.tgt[1] - drop];
+      const s = [50, 80], e = [s[0] + (aim[0] - 50) / 0.75, s[1] + (aim[1] - 50) / 0.75]; __a.ev('pointerdown', s); for (const p of __a.dense([s, e], 2)) __a.ev('pointermove', p); setTimeout(() => { __a.ev('pointerup', e); res(); }, 2600); })""")
+    await pg.wait_for_selector("#huntgame", timeout=8000)
     await pg.wait_for_timeout(500)
     msg = await pg.inner_text("#hgmsg")
     res = await pg.evaluate("HUNTGAME.state().res")
@@ -116,8 +119,8 @@ async def run(p, w, h, tag, pixel=False):
     if btn:
         if tag == "phone": await (await pg.query_selector("#modal")).screenshot(path=shot(f"fh_road_{tag}.png"))
         await btn.click(); await pg.wait_for_timeout(300)
-        ok(await pg.query_selector("#huntgame") is not None, f"{tag}: it opens the hunt")
-        await pg.click("#hgdone"); await pg.wait_for_timeout(300)   # left before shooting: back to the encounter
+        ok(await pg.query_selector(".mcg.mcg-stalk") is not None, f"{tag}: it opens the hunt")
+        await pg.click(".mcg.mcg-stalk .mcg-leave"); await pg.wait_for_timeout(300)   # left before shooting: back to the encounter
         ok(await pg.query_selector("#modal [data-act=enc]") is not None and await pg.evaluate("window.__dbg.save().trip.status") == "encounter", f"{tag}: leaving early goes back to the choice")
     ok(not errs, f"{tag}: no page errors {errs[:3]}")
     await b.close()
