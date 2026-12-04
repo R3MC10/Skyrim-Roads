@@ -120,15 +120,28 @@ heal, potion, guard or answer to a big attack (survival first).
   offline 2 minutes, the leader's phone dying; same dice + network = the exact same fight), tests/warbeat_party_ui.py
   (two real browser phones, EN and PL).
 
-## 5. Cinematic look (stage 5)
-- Camera: pans and zooms on the painted fight scene for big moves (fightcam.js modes: Cinematic / Calm / Off).
-- Big animated attacks and spells with impact FX in our hand-drawn gold-ink style, hit-stop on heavy blows, damage
-  numbers with flair (bigger, tilted, element-coloured, cracked foes in gold).
-- Cut-ins: banner raised, foe cracked.
-- **The tally** at the end: what happened and what you got. Fight time, damage dealt and taken, cracks, the
-  biggest hit, then the rewards: loot, gold, XP, skill gains. No stars, grades, scores or ranks.
-- Sound hooks for every new moment (sound pack).
-- 60 fps on phones (tests/perf_budget_ui.py); reduce motion and Battery saver turn the camera and cut-ins down.
+## 5. Cinematic look (stage 5, done)
+- One fixed layer over the fight screen (`#wbfx`, never takes a tap, never wiped by a redraw), driven by the Drive's
+  events (warbeat_fx.js).
+- Big animated moves in gold ink on one canvas: a brush slash for a blow, two crossing strokes for a power attack or a
+  bash, a fire swirl, frost shards, a shock bolt from you to the foe, rising motes for heals, a ward ring; an ink impact
+  ring with droplets. A foe's blow on you: a dark red slash. Cracked foes: everything in bright gold.
+- **Hit-stop**: heavy blows (a power attack, a hit over 12% of the foe's health, a knock-down, a crack, a blow over 15%
+  of your health) hold the fight clock ~0.1 s and shake the scene a moment.
+- **Camera** (fightcam.js): it leans in on a crack ("brk"), a heavy blow and a knock-down ("heavy") and looks at your
+  side when a banner goes up. Fight camera Off / Calm in Settings and reduce motion are respected.
+- **Numbers with flair**: fightnums.js still places them; on the bar they're tilted, bigger with the share of health
+  they took (×1.2 from 6%, ×1.5 from 12%), and gold on a cracked foe.
+- Cut-ins: "Cracked!" (ink cracks + the foe's name), "Knocked down!" stamp, the banner cut-in (stage 2).
+- **The tally**: the result card shows the fight time and plain numbers (damage dealt and taken, biggest hit, cracks,
+  knock-downs, banners raised); the rewards screen opens with the same "How it went" block above what you got (loot,
+  gold, skills: the existing reward list). No stars, grades, scores or ranks.
+- Sounds (the sound pack): crack (heavy hit + clang), knock-down, heavy blow, banner (confirm), the tally.
+- Cost: the canvas draws only while something plays (≤ 40 pieces; ≤ 1.5× pixel ratio; no blur), bars are found once
+  per redraw and written only when they change (nothing at all while the clock waits), full redraws of the fight
+  screen are drawn together at most ~4.5 a second. Reduce motion: no strokes, shakes or camera moves, short fades;
+  Battery saver: no strokes or shakes. tests/warbeat_perf_ui.py (and perf_budget_ui.py's wb_* keys) measure it on an
+  Android-sized phone against the old fight in the same browser.
 
 ## 6. Mini-games as deft moves (with claude/mg_fight)
 - The new mechanical mini-games (rune tracing, aim & position, parry angles, combos; mgcore.js) stay. When you line
@@ -139,11 +152,15 @@ heal, potion, guard or answer to a big attack (survival first).
 - Stun (claude/stun): stun.js keeps counting stuns in turns; the bar turns that into "stopped for N of its turns".
 
 ## 7. Balance and pacing (stage 6)
-- Sims compare the bar with the old turns: win rates, fight length (in old rounds), no one-shots, at levels
-  5-40, solo and parties of 1-8 (tests/test_bal_sim_warbeat.js).
-- New heroes meet it gradually: the bar first (with Calm), roles from level 4, banners from level 6, strain from
-  level 8, Brisk always optional. One short "New:" card each (PACING.md).
-- A short tutorial fight on the first bar fight.
+- Sims compare the bar with the old turns: win rates, fight length (in old rounds), no one-shots, at levels 5 / 20 /
+  40, solo, with AI teammates, and parties of 4 and 8 real players (tests/test_bal_sim_warbeat.js; numbers in PR #540).
+- Pacing (warbeat_pace.js, FEATLOCK): with the switch on, a new hero meets the bar first (Calm), roles from level 4,
+  banners from level 6, strain from level 8, one "New:" card each (EN + PL). Before roles there are no role bonuses and
+  no role-sized foe health; before banners your role shows as a single chip. Old saves and Show all features: all at
+  once. The cards only come with the new combat switched on.
+- Tutorial: the first fight on the bar shows four short tips pinned to what they talk about (your bar, a move, Unleash,
+  the other bars). Tips you only read hold the clock; "try it" tips (line up a move, fire the bar) move on when you do
+  it. Later the first fight with roles / banners / strain shows one tip each. Kept on the hero (S.wbTut), Skip ends them.
 
 ## Terms (EN / PL)
 Chosen so they don't clash with words the game already uses (the foe roles Mender and Shieldwarden, whose Polish is

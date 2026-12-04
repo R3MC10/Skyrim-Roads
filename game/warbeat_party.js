@@ -186,6 +186,7 @@ const WBPARTY = (() => {
     take(rec) {
       const s = this.sess, myId = s.me;
       this.strain = !!rec.strain;
+      this.cracks = rec.cracks || 0;
       const seen = new Set();
       let changed = false;
       for (const b of rec.bars || []) {

@@ -40,11 +40,12 @@ const WBUI = (() => {
     st = { d, sess, last: 0, seq: -1, drawn: 0, big: 0, member };
     if (typeof WBFX !== "undefined") { try { WBFX.attach(d); } catch (e) { console.warn("warbeat fx", e); } }   // cut-ins, numbers, camera, the tally (warbeat_fx.js)
     const r = member ? d.state() : d.start();
+    if (typeof WBPACE !== "undefined") { try { if (WBPACE.start(d)) setTimeout(() => WBPACE.show(), 350); } catch (e) { console.warn("warbeat tips", e); } }   // the first fight on the bar: its tips
     st.seq = d.seq; st.big = d.big || 0;
     if (DOM && typeof requestAnimationFrame === "function") st.raf = requestAnimationFrame(frame);
     return r;
   }
-  function stop() { if (st && st.raf && typeof cancelAnimationFrame === "function") cancelAnimationFrame(st.raf); if (typeof WBFX !== "undefined") { try { WBFX.detach(); } catch (e) { /* no fx */ } } st = null; }
+  function stop() { if (typeof WBPACE !== "undefined") { try { WBPACE.stop(); } catch (e) { /* tips */ } } if (st && st.raf && typeof cancelAnimationFrame === "function") cancelAnimationFrame(st.raf); if (typeof WBFX !== "undefined") { try { WBFX.detach(); } catch (e) { /* no fx */ } } st = null; }
   const tbui = () => (typeof TB !== "undefined" && TB.ui) || null;
 
   /* how fast fight time runs right now (1 = real time) */
@@ -52,14 +53,18 @@ const WBUI = (() => {
     const d = st.d, ui = tbui();
     if (typeof document !== "undefined" && document.hidden) return 0;
     if (d.done) return 0;
+    if (typeof WBFX !== "undefined" && WBFX.stopped()) return 0;   // hit-stop: a heavy blow holds the clock a moment
     const party = st.sess.players > 0 || st.member;
     const menu = !!((ui && (ui.menu || ui.timing || ui.logOpen || ui.rosterOpen)) || st.sheet || st.cut);
+    const tip = typeof WBPACE !== "undefined" && WBPACE.blocking;
     const playing = !!(typeof TB !== "undefined" && TB.busy);
     if (party) return 1;
+    if (tip) return 0;   // a tutorial tip is up: the clock waits for you to read it
     if (brisk()) return menu ? 1 / 3 : 1;
     if (d.waiting || menu || playing) return 0;
     return 1;
   }
+  const REDRAW_MS = 220;   // a full redraw of the fight screen at most this often (the bars move every frame anyway)
   function frame(now) {
     if (!st) return;
     st.raf = requestAnimationFrame(frame);
@@ -70,15 +75,18 @@ const WBUI = (() => {
     try { d.run(dt * rate()); } catch (e) { console.warn("warbeat", e); }
     if (d.seq !== st.seq) {   // something happened: the whole screen; only your line-up changed: just your bar (buttons stay put under your finger)
       st.seq = d.seq;
-      if ((d.big || 0) !== st.big) { st.big = d.big || 0; redraw(); } else mine();
+      if ((d.big || 0) !== st.big) { st.big = d.big || 0; st.dirty = true; } else mine();
     }
+    // several things at once (a big party, a foe's burst): one redraw for all of them, a few times a second at most;
+    // the end and your full bar waiting for you are drawn at once
+    if (st.dirty && (now - (st.redrawAt || 0) >= REDRAW_MS || d.done || d.waiting)) { st.dirty = false; st.redrawAt = now; redraw(); }
     bars();
   }
   function mine() {
     const el = DOM && document.getElementById("tbf"), box = el && el.querySelector(".tbdock .wbme");
     if (!box) return redraw();
     el.querySelector(".tbdock .wbrole")?.remove();
-    box.outerHTML = meHTML(st.d);
+    box.outerHTML = meHTML(st.d); st.gen = (st.gen || 0) + 1;
     const end = el.querySelector('.tbdock [data-tba="end"] small'); if (end) end.textContent = st.d.me && st.d.me.q.length ? T("Fire now") : T("Hold & guard");
     bars();
   }
@@ -112,6 +120,7 @@ const WBUI = (() => {
       const ban = d.ban, ch = d.choices(ban), bn = ban ? T(W.nameOf(ban)) : T("Banner");
       return `<span class="wbbans member" role="group" aria-label="${esc(bn)}"><em class="wbbanlb">${sig(BANSIG[ban && ban.id] || d.roles.me, "sm")}${esc(bn)}</em>${ch.map((r) => `<button class="wbban${r === d.roles.me ? " on" : ""}" data-wbx="pick" data-r="${r}" aria-pressed="${r === d.roles.me}" aria-label="${esc(T(W.ROLES[r].name))}" data-tip="${esc(T(W.ROLES[r].what))}">${sig(r)}<small>${esc(T(W.ROLES[r].name))}</small></button>`).join("")}</span>`;
     }
+    if (d.bannersOpen === false) return `<span class="wbbans" role="group"><span class="wbban on solo" data-tip="${esc(T(W.ROLES[d.roles.me].what))}">${sig(d.roles.me)}<small>${esc(T(W.ROLES[d.roles.me].name))}</small></span></span>`;   // roles before banners (pacing): just your role
     const B = W.banners(d.sess.f.s, d.sess.f), cool = W.coolLeft(d);
     return `<span class="wbbans" role="group" aria-label="${esc(T("Banners"))}">${B.list.map((b, i) => {
       const on = i === d.roles.bi, r = b.roles.me;
@@ -156,10 +165,22 @@ const WBUI = (() => {
       const hb = p.querySelector(".rfb"); if (hb) hb.insertAdjacentHTML("afterend", strainHTML(x.id, true));
     }
   }
+  /* damage numbers with flair (fightnums.js places them): bigger with the share of health they took, tilted, element
+     colours (fightnums.js's), gold on a cracked foe */
+  function flair(el, d) {
+    const max = Math.max(1, d.sess.ehpMax || 1), x = typeof WBSTRAIN !== "undefined" && d.F ? WBSTRAIN.cur(d) : null, cracked = !!(x && x.crack > 0);
+    for (const p of el.querySelectorAll(".tbpop.fn-dmg:not(.wbt)")) {
+      p.classList.add("wbt");
+      const n = Math.abs(parseInt(String(p.textContent).replace(/[^0-9-]/g, ""), 10)) || 0, k = n / max;
+      p.style.setProperty("--wbr", ((Math.random() - 0.5) * 14).toFixed(1) + "deg");
+      if (k >= 0.12) p.classList.add("wbbig"); else if (k >= 0.06) p.classList.add("wbmid");
+      if (cracked && !p.classList.contains("up")) p.classList.add("wbgold");
+    }
+  }
   /* after every redraw of the fight screen */
   function decorate(el, sess) {
     if (!st || st.sess !== sess || !el) return;
-    const d = st.d;
+    const d = st.d; st.gen = (st.gen || 0) + 1;
     el.classList.add("wb");
     el.classList.toggle("wbdone", !!sess.done);
     const top = el.querySelector(".tbtop");
@@ -177,36 +198,51 @@ const WBUI = (() => {
       }
     }
     if (!sess.done) strainGauges(el, d);
+    flair(el, d);
+    if (sess.done && typeof WBFX !== "undefined") { try { WBFX.onCard(el, d); } catch (e) { console.warn("warbeat tally", e); } }   // the tally on the result card
     if (st.sheet && !el.querySelector(".wbsheet")) sheet();
+    if (typeof WBPACE !== "undefined" && WBPACE.active) { try { WBPACE.show(); } catch (e) { /* tips */ } }
+    if (typeof WBPACE !== "undefined" && WBPACE.active) document.getElementById("obtip")?.remove();   // the old first-fight hints talk about AP: our tips teach the bar
     if (st.cut && st.cutHTML && !el.querySelector(".wbcut")) el.insertAdjacentHTML("beforeend", st.cutHTML.replace('class="wbcut', 'class="wbcut keep'));   // a redraw mid cut-in: put it back, without starting over
     bars();
   }
   /* move every bar to where it is now (every frame) */
+  /* the bar elements of the screen now, found once after each redraw (not every frame) */
+  function els(el) {
+    if (st.els && st.els.root === el && st.els.gen === st.gen) return st.els;
+    const E = { root: el, gen: st.gen, me: el.querySelector(".wbme"), segs: [], rows: new Map(), strs: new Map(), last: new WeakMap() };
+    if (E.me) E.segs = [...E.me.querySelectorAll(".wbseg > .wbfill")];
+    for (const r of el.querySelectorAll(".wbrow[data-wbid]")) E.rows.set(r.dataset.wbid, { r, fill: r.querySelector(".wbfill") });
+    for (const g of el.querySelectorAll(".wbstr[data-wbid]")) { const k = g.dataset.wbid; if (!E.strs.has(k)) E.strs.set(k, []); E.strs.get(k).push(g); }
+    st.els = E; return E;
+  }
+  /* write a style / class / attribute only when it changes (no work for the browser when nothing moved) */
+  const setT = (E, n, v) => { if (n && E.last.get(n) !== v) { E.last.set(n, v); n.style.transform = v; } };
+  const setC = (n, c, on) => { if (n && n.classList.contains(c) !== on) n.classList.toggle(c, on); };
+  /* move every bar to where it is now (every frame) */
   function bars() {
     if (!st || !DOM) return;
     const el = document.getElementById("tbf"); if (!el) return;
-    const d = st.d;
-    for (const x of d.view()) {
+    const d = st.d, E = els(el);
+    if (E.me && !E.me.isConnected) { st.gen = (st.gen || 0) + 1; return; }   // the dock was redrawn under us: find them again next frame
+    const F = d.F;
+    for (const x of F.values()) {
       if (x.kind === "me") {
-        const box = el.querySelector(".wbme"); if (!box) continue;
-        box.classList.toggle("full", x.g >= x.cap - 1e-6);
-        box.classList.toggle("held", x.hold > 0);
-        box.classList.toggle("wait", d.waiting);
-        const segs = box.querySelectorAll(".wbseg > .wbfill");
-        segs.forEach((s, i) => { const v = Math.max(0, Math.min(1, x.g - i)); s.style.transform = `scaleX(${v.toFixed(3)})`; s.parentNode.classList.toggle("on", v >= 1); });
+        const box = E.me; if (!box) continue;
+        setC(box, "full", x.g >= x.cap - 1e-6); setC(box, "held", x.hold > 0); setC(box, "wait", !!d.waiting);
+        E.segs.forEach((s, i) => { const v = Math.max(0, Math.min(1, x.g - i)); setT(E, s, `scaleX(${v.toFixed(3)})`); setC(s.parentNode, "on", v >= 1); });
         continue;
       }
-      const sel = typeof CSS !== "undefined" && CSS.escape ? CSS.escape(x.id) : x.id;
-      if (x.side === "foe" && d.strain) for (const g of el.querySelectorAll(`.wbstr[data-wbid="${sel}"]`)) {
-        const v = x.crack > 0 ? Math.max(0, x.crack / Math.max(1, x.crackMax)) : x.str;
-        const b = g.firstChild; if (b) b.style.transform = `scaleX(${Math.max(0, Math.min(1, v)).toFixed(3)})`;
-        g.classList.toggle("hot", !(x.crack > 0) && x.str >= 0.75); g.classList.toggle("cracked", x.crack > 0);
-        const pc = String(Math.round(100 * Math.min(1, x.str))); if (g.getAttribute("aria-valuenow") !== pc) g.setAttribute("aria-valuenow", pc);
+      if (x.side === "foe" && d.strain) for (const g of E.strs.get(x.id) || []) {
+        const v = x.crack > 0 ? Math.max(0, x.crack / Math.max(1, x.crackMax)) : x.str || 0;
+        setT(E, g.firstChild, `scaleX(${Math.max(0, Math.min(1, v)).toFixed(3)})`);
+        setC(g, "hot", !(x.crack > 0) && (x.str || 0) >= 0.75); setC(g, "cracked", x.crack > 0);
+        const pc = String(Math.round(100 * Math.min(1, x.str || 0))); if (g.getAttribute("aria-valuenow") !== pc) g.setAttribute("aria-valuenow", pc);
       }
-      const r = el.querySelector(`.wbrow[data-wbid="${sel}"]`); if (!r) continue;
-      const fill = r.querySelector(".wbfill");
-      if (fill) fill.style.transform = `scaleX(${Math.max(0, Math.min(1, x.g / x.cap)).toFixed(3)})`;
-      r.classList.toggle("held", x.hold > 0); r.classList.toggle("frz", x.holdK === "freeze"); r.classList.toggle("knock", !!x.knock); r.classList.toggle("cracked", x.crack > 0);
+      const R = E.rows.get(x.id); if (!R) continue;
+      setT(E, R.fill, `scaleX(${Math.max(0, Math.min(1, x.g / x.cap)).toFixed(3)})`);
+      const knock = !!(x.knock && (d.t - x.knock < 600 || x.knock === true));
+      setC(R.r, "held", x.hold > 0); setC(R.r, "frz", x.holdK === "freeze"); setC(R.r, "knock", knock); setC(R.r, "cracked", x.crack > 0);
     }
   }
 

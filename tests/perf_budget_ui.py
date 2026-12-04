@@ -23,6 +23,7 @@ Time budgets (generous, they catch big regressions; PERF_SCALE multiplies them o
   game_ms       Continue -> the World tab with the map drawn
   open_*_ms     Magic (all 171 spells), Items (260+ items), the perk stars, the Journal
   world_script  JavaScript ms per second on the World map, idle
+  wb_frame_p50_ms / wb_script_ms_per_s  [warbeat] a fight on the bar with Auto and cracks (warbeat_perf_ui.py measure)
 No page errors either. Prints one JSON line and "perf budget ok" / the failures."""
 import asyncio, sys, os, json
 from playwright.async_api import async_playwright
@@ -34,8 +35,8 @@ UA = "Mozilla/5.0 (Linux; Android 13; SM-A135F) AppleWebKit/537.36 (KHTML, like 
 URL = f"http://localhost:{PORT}/index.html?released&nosamples&notut&net=bc&p=perfbudget"
 BUDGET = {"game_ms": 90000, "open_magic_ms": 9000, "open_items_ms": 6000, "open_stars_ms": 12000, "open_log_ms": 6000, "world_script_ms_per_s": 700,
           "restyle_big": 0, "art_reencode": 2, "lang_parse": 1, "hidden_queries_per_s": 120,
-          "hero_main_halvings": 0, "magic_first_icons": 30, "magic_lzi_left": 0, "gather_all_built": 0, "chat_sync_slots": 12, "hero_walk_worst_ms": 450}
-TIMED = {"game_ms", "open_magic_ms", "open_items_ms", "open_stars_ms", "open_log_ms", "world_script_ms_per_s", "hero_walk_worst_ms"}
+          "hero_main_halvings": 0, "magic_first_icons": 30, "wb_frame_p50_ms": 34, "wb_script_ms_per_s": 450, "magic_lzi_left": 0, "gather_all_built": 0, "chat_sync_slots": 12, "hero_walk_worst_ms": 450}
+TIMED = {"wb_frame_p50_ms", "wb_script_ms_per_s", "game_ms", "open_magic_ms", "open_items_ms", "open_stars_ms", "open_log_ms", "world_script_ms_per_s", "hero_walk_worst_ms"}
 INIT = """
 try { Object.defineProperty(Navigator.prototype, 'webdriver', { get: () => false }); } catch (e) {}
 window.__pb = { td: 0, q: 0 };
@@ -128,6 +129,12 @@ async def main():
         for js, k in [("__ui.closeMenu(); __ui.go('stars')", "open_stars_ms"), ("__ui.go('log')", "open_log_ms")]:
             await pg.evaluate(CLEAR); out[k] = await pg.evaluate(OPEN, js); await pg.wait_for_timeout(1500)
         await pg.evaluate("__ui.go('map')"); await pg.wait_for_timeout(1500)
+        # [warbeat] a fight on the bar (new combat): bars, ink strokes, cut-ins and hit-stop stay smooth (warbeat_perf_ui.py)
+        try:
+            sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import warbeat_perf_ui as WBP
+            out.update({k: v for k, v in (await WBP.measure(pg, cdp)).items() if k in ("wb_frame_p50_ms", "wb_script_ms_per_s", "wb_frame_p95_ms")})
+            await pg.evaluate("__ui.go('map')"); await pg.wait_for_timeout(1500)
+        except Exception as e: errs.append("warbeat fight: " + str(e)[:150])
         # the app in the background: the page's own pollers rest
         await pg.evaluate("""() => { Object.defineProperty(document, 'hidden', { configurable: true, get: () => true }); Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => 'hidden' }); window.requestAnimationFrame = () => 0; document.dispatchEvent(new Event('visibilitychange')); }""")   # a hidden page gets no frames
         await pg.wait_for_timeout(2000); await pg.evaluate("__pb.q = 0"); await pg.wait_for_timeout(6000)

@@ -6924,6 +6924,34 @@ html[lang=pl] .au-tile b{-webkit-line-clamp:3}
 @keyframes wbstamp{0%{transform:scale(1.8) rotate(-6deg);opacity:0}15%{transform:scale(1) rotate(-6deg);opacity:1}80%{opacity:1}100%{opacity:0}}
 .wbcrackin.still,.wbdownin.still b{animation:wbfade .7s ease-out forwards}
 @media (prefers-reduced-motion:reduce){.wbstr.hot{animation:none}}
+/* [warbeat] the cinematic layer (warbeat_fx.js): ink strokes, hit-stop shake, number flair, the tally */
+#wbfx .wbink{position:absolute;inset:0;width:100%;height:100%}
+.tbstage.wbshake{animation:wbshake .24s linear}
+@keyframes wbshake{0%,100%{translate:0 0}20%{translate:-5px 2px}40%{translate:4px -2px}60%{translate:-3px 1px}80%{translate:2px 0}}
+#tbf.wb .tbpop.wbt{rotate:var(--wbr,0deg)}
+#tbf.wb .tbpop.wbmid{scale:1.2}
+#tbf.wb .tbpop.wbbig{scale:1.5;font-weight:800;letter-spacing:.5px}
+#tbf.wb .tbpop.wbgold{color:#ffe08a;text-shadow:0 0 8px #c88a20,0 2px 2px #000;-webkit-text-stroke:1px #6b4510}
+.wbtally{margin:8px 0;padding:8px 10px;border:1px solid rgba(232,195,106,.45);border-radius:10px;background:rgba(24,16,8,.6)}
+.wbtally h3{margin:0 0 6px;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:#f3d68a}
+.wbtrows{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px 10px}
+.wbtrows span{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.wbtrows b{font-size:18px;color:#fff3d4}.wbtrows small{font-size:12px;color:#cdbd98;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.c2res .c2resst.wbtrows{grid-template-columns:repeat(3,1fr);text-align:left}
+@media (prefers-reduced-motion:reduce){.tbstage.wbshake{animation:none}}
+/* [warbeat] the first fight's tips (warbeat_pace.js) */
+.wbtut{position:fixed;z-index:80;max-width:300px;pointer-events:auto;animation:wbtutin .3s ease-out}
+.wbtutin{background:#1d150b;border:1.5px solid #e8c36a;border-radius:10px;padding:10px 12px;color:#f6ead0;box-shadow:0 6px 24px rgba(0,0,0,.6)}
+.wbtutin p{margin:0 0 8px;font-size:14px;line-height:1.35}
+.wbtutft{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.wbtutft small{color:#bfae8a;margin-right:auto}.wbtutft em{color:#f3d68a;font-size:12px;margin-right:auto}
+.wbtutft .btn{min-height:36px}
+.wbtutar{position:absolute;bottom:-7px;width:12px;height:12px;background:#1d150b;border-right:1.5px solid #e8c36a;border-bottom:1.5px solid #e8c36a;transform:rotate(45deg)}
+.wbtut.below .wbtutar{bottom:auto;top:-7px;transform:rotate(225deg)}
+#tbf .wbtutt{outline:2px solid #f3d68a;outline-offset:2px;border-radius:8px;animation:wbtutglow 1.2s ease-in-out infinite}
+@keyframes wbtutglow{50%{outline-color:rgba(243,214,138,.35)}}
+@keyframes wbtutin{from{opacity:0;transform:translateY(6px)}}
+.wbban.solo{cursor:default}
+@media (prefers-reduced-motion:reduce){.wbtut,#tbf .wbtutt{animation:none}}
 
 @media (max-height:700px){.wbseg{height:28px}.wbbtn{min-height:28px}.wbban{min-height:26px;padding:0 6px}.wbban small{display:none}.wbme{padding-top:3px}.wbrole{padding-bottom:2px}.wbq small{display:none}}
 /* [journal] the new-player Journal (journal2.js): tabs, type banners, frames by type, next step, map preview */
@@ -7410,6 +7438,7 @@ body.nf-p0 #qbanner{visibility:hidden}
 <script src="warbeat_party.js"></script>
 <script src="warbeat_ui.js"></script>
 <script src="warbeat_fx.js"></script>
+<script src="warbeat_pace.js"></script>
 <script src="sharedfight.js"></script>
 <script src="noautoplay.js"></script>
 <script src="defeat.js"></script>

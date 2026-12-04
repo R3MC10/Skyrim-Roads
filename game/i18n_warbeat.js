@@ -58,6 +58,19 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     "In a party, when I'm idle": "W drużynie, gdy nic nie robię",
     "Auto plays": "Gra Auto", "Just guard": "Tylko garda",
     "That role isn't in this banner": "Tej roli nie ma pod tą chorągwią",
+    // pacing and the first fight's tips (warbeat_pace.js)
+    "This is your beat bar. It fills by itself: three beats, like three moves.": "To twój pasek rytmu. Napełnia się sam: trzy takty, jak trzy ruchy.",
+    "Tap a move to line it up in a beat. A power attack takes two. Tap it in the bar to take it out.": "Dotknij ruchu, by ustawić go w szyku w takcie. Potężny cios zajmuje dwa. Dotknij go w pasku, by go wyjąć.",
+    "When the bar is full, everything you lined up goes off. Unleash fires it early.": "Gdy pasek się zapełni, wszystko z szyku rusza naraz. Uwolnij odpala wcześniej.",
+    "Foes and friends have bars too. Watch theirs fill and strike first!": "Wrogowie i przyjaciele też mają paski. Patrz, jak się napełniają, i uderz pierwszy!",
+    "Your role: it gives a bonus and Auto plays it. Followers hold roles too.": "Twoja rola: daje premię, a Auto ją gra. Towarzysze też mają role.",
+    "Raise another banner with one tap: everyone swaps roles. ✎ edits them.": "Podnieś inną chorągiew jednym dotknięciem: wszyscy zmieniają role. ✎ je edytuje.",
+    "The gold line under its health is strain. Fill it and the foe cracks wide open.": "Złota linia pod zdrowiem to napór. Zapełnij ją, a wróg pęknie i całkiem się odsłoni.",
+    "Try it: tap a move": "Spróbuj: dotknij ruchu", "Line it up, then wait or Unleash": "Ustaw w szyku, potem czekaj albo Uwolnij",
+    "Got it": "Jasne", "Skip": "Pomiń", "Tip": "Wskazówka", "Banners come a little later": "Chorągwie przyjdą trochę później",
+    // the tally (warbeat_fx.js): plain numbers, no ratings
+    "How it went": "Jak poszło", "Fight time": "Czas walki", "Damage dealt": "Zadane obrażenia", "Damage taken": "Otrzymane obrażenia",
+    "Biggest hit": "Najmocniejszy cios", "Cracks": "Pęknięcia", "Knock-downs": "Powalenia", "Banners raised": "Podniesione chorągwie",
     // strain and cracking (warbeat_strain.js, warbeat_fx.js)
     "Strain": "Napór", "Cracked!": "Pęknięty!", "Knocked down!": "Powalony!",
     "Not enough stamina or magicka for this one yet": "Na ten ruch brakuje jeszcze wytrzymałości albo magii",

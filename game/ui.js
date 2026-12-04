@@ -1754,7 +1754,7 @@
     if (r.fight || r.died) SOUND.fight(r); else if (/potion|drink/i.test(r.text || "")) SOUND.fx("potion");
     const skills = skillsHTML(r.skills);
     if (r.died) {
-      openModal(`<h2> Defeated</h2><p>${esc(r.text)}</p>${r.fight ? fightLog(r.fight) : ""}<p>${esc(r.died)}</p><button class="btn danger" data-act="close" style="width:100%">Continue</button>`, "enc");
+      openModal(`<h2> Defeated</h2><p>${esc(r.text)}</p>${r.fight?.wbTally && typeof WBFX !== "undefined" ? WBFX.tallyHTML(r.fight.wbTally) : ""}${r.fight ? fightLog(r.fight) : ""}<p>${esc(r.died)}</p><button class="btn danger" data-act="close" style="width:100%">Continue</button>`, "enc");
       return;
     }
     if (!r.fight && S.trip?.status === "encounter") return openEncounter(r.text);
@@ -1762,7 +1762,7 @@
     const gotNow = typeof RTIP !== "undefined" ? RTIP.take() : [];   // [rewardtips] road events, quests...: icons for what you were just given
     const gotStrip = !loot.length && gotNow.length ? RTIP.strip(0, gotNow) : "";
     if (typeof BOSSFIGHT !== "undefined") BOSSFIGHT.reveal(r);   // a beaten boss: the big loot card
-    openModal(`<h2>${r.title ? esc(r.title) : r.fled ? "Got away" : r.fight ? "Victory" : "Away"}</h2><p>${esc(r.text)}</p>${r.fight ? fightLog(r.fight) : ""}
+    openModal(`<h2>${r.title ? esc(r.title) : r.fled ? "Got away" : r.fight ? "Victory" : "Away"}</h2><p>${esc(r.text)}</p>${r.fight?.wbTally && typeof WBFX !== "undefined" ? WBFX.tallyHTML(r.fight.wbTally) : ""}${r.fight ? fightLog(r.fight) : ""}
       ${loot.length ? lootList(r) : gotStrip}${typeof FASTQOL !== "undefined" ? FASTQOL.lootHTML(S, r) : ""}${skills}
       <button class="btn pri" data-act="close" style="width:100%">${S.trip?.destName ? `Continue to ${esc(S.trip.destName)}` : "Continue"}</button>`);   // [qa] not "to the road" in the cells, a dungeon or a town
   }
@@ -2053,7 +2053,7 @@
     persist(true);
     if (typeof SHOUTS2 !== "undefined") SHOUTS2.showWallWhenFree();   // a Word Wall was read: its scene after the result
     if (runId && coopUI) coopUI.afterAct(r, runId);
-    if (r.died) { dunNote = null; if (S.dungeon) renderDungeon(); else closeDungeon(); renderPanel(true); openModal(`<h2> Defeated</h2><p>${esc(r.text)}</p>${r.fight ? fightLog(r.fight) : ""}<p>${esc(r.died)}</p><button class="btn danger" data-act="close" style="width:100%">Continue</button>`, "enc"); return; }
+    if (r.died) { dunNote = null; if (S.dungeon) renderDungeon(); else closeDungeon(); renderPanel(true); openModal(`<h2> Defeated</h2><p>${esc(r.text)}</p>${r.fight?.wbTally && typeof WBFX !== "undefined" ? WBFX.tallyHTML(r.fight.wbTally) : ""}${r.fight ? fightLog(r.fight) : ""}<p>${esc(r.died)}</p><button class="btn danger" data-act="close" style="width:100%">Continue</button>`, "enc"); return; }
     if (r.partyChest && party) {
       const id = `${S.id}-${Math.floor(G.now())}`;
       Store.put("chests", id, { gold0: r.partyChest.gold, items0: r.partyChest.items, goldLeft: r.partyChest.gold, itemsLeft: r.partyChest.items, taken: [],

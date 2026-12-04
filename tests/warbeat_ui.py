@@ -10,6 +10,7 @@ OUT = os.environ.get("OUT", "/tmp/wbui_out")   # screenshots stay out of the rep
 os.makedirs(OUT, exist_ok=True)
 SIZES = [tuple(map(int, s.split("x"))) for s in os.environ["SIZES"].split(",")] if os.environ.get("SIZES") else [(360, 640), (412, 915), (1280, 800)]
 LANGS = os.environ.get("LANGS", "en,pl").split(",")
+RM = os.environ.get("RM") == "1"   # reduce motion: no strokes, shakes or camera; short fades
 fails = 0
 def ok(c, msg):
     global fails
@@ -31,8 +32,8 @@ async def main():
         b = await p.chromium.launch()
         for lang in LANGS:
             for (w, h) in SIZES:
-                tag = f"{lang}_{w}x{h}"
-                ctx = await b.new_context(viewport={"width": w, "height": h}, device_scale_factor=1, has_touch=w < 900)
+                tag = f"{lang}_{w}x{h}" + ("_rm" if RM else "")
+                ctx = await b.new_context(viewport={"width": w, "height": h}, device_scale_factor=1, has_touch=w < 900, reduced_motion="reduce" if RM else "no-preference")
                 await ctx.add_init_script("try{const k='rotn_prefs';localStorage.setItem(k,JSON.stringify({...JSON.parse(localStorage.getItem(k)||'{}'),lang:'%s',tips:false,tbGames:false}))}catch(e){}" % lang)
                 pg = await ctx.new_page(); pg.set_default_timeout(int(os.environ.get("PWTIMEOUT", "30000")))
                 errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
@@ -50,15 +51,38 @@ async def main():
                 await pg.evaluate(START); await pg.wait_for_timeout(300)
                 await pg.click("#modal [data-act=ev][data-c=fight]"); await pg.wait_for_timeout(800); await pg.evaluate(CLEAN)
                 ok(await pg.evaluate("!!document.querySelector('#tbf.wb') && !!TB.session?.wb"), f"{tag}: the fight runs on the Warbeat")
+                # the first fight on the bar teaches it: four tips, one at a time, the clock waits while one is up
+                await pg.wait_for_timeout(600)
+                t1 = await pg.evaluate("(()=>{const t=document.getElementById('wbtut'); return t ? [t.textContent, WBUI.rate()] : null})()")
+                ok(t1 is not None and t1[1] == 0, f"{tag}: the first tip shows and the clock waits {t1 and t1[0][:50]}")
+                ok(t1 is not None and (("pasek rytmu" in t1[0]) if lang == "pl" else ("beat bar" in t1[0])), f"{tag}: it talks about the beat bar")
+                if t1:
+                    await shot("0_tip")
+                    await pg.evaluate("document.querySelector('#wbtut [data-wbt=ok]')?.click()"); await pg.wait_for_timeout(200)
+                    ok(await pg.evaluate("WBPACE.active && !!document.querySelector('#tbf .wbtutt')"), f"{tag}: the next tip points at a move")
+                    await tap("#tbf [data-tba=attack]"); await pg.wait_for_timeout(250)
+                    t3 = await pg.evaluate("document.getElementById('wbtut')?.textContent||''")
+                    ok(("Uwolnij" in t3) if lang == "pl" else ("Unleash" in t3), f"{tag}: lining up a move moves the tips on ({t3[:40]})")
+                    for _ in range(60):
+                        if await pg.evaluate("TB.session.wb.log.some(x=>x.id==='me') || TB.session.done"): break
+                        await pg.wait_for_timeout(200)
+                    await pg.wait_for_timeout(300)
+                    await pg.evaluate("document.querySelector('#wbtut [data-wbt=ok]')?.click()"); await pg.wait_for_timeout(200)
+                    ok(await pg.evaluate("!WBPACE.active && !document.getElementById('wbtut') && window.__dbg.save().wbTut && window.__dbg.save().wbTut.bar===1"), f"{tag}: after the last tip they're done (kept on the hero)")
                 ok(await pg.evaluate("document.querySelectorAll('#tbf .wbme .wbseg').length===3"), f"{tag}: your bar has 3 beats")
                 ok(await pg.evaluate(INBOX, "#tbf .wbme"), f"{tag}: your bar is on screen")
                 rows = await pg.evaluate("[...document.querySelectorAll('#tbf .wbboard .wbrow')].map(r=>r.className)")
                 ok(any("foe" in r for r in rows) and any("hero" in r for r in rows), f"{tag}: foes and your follower have bars {rows}")
-                lab = await pg.evaluate("document.querySelector('#tbf [data-tba=end] b')?.textContent||''")
+                lab = ""
+                for _ in range(40):   # (moves may be playing out: the dock comes back after)
+                    lab = await pg.evaluate("document.querySelector('#tbf [data-tba=end] b')?.textContent||''")
+                    if lab or await pg.evaluate("TB.session.done"): break
+                    await pg.wait_for_timeout(150)
                 ok(lab == ("Uwolnij" if lang == "pl" else "Unleash"), f"{tag}: End turn is Unleash ({lab})")
                 # the bars fill as fight time runs (unless your full bar is waiting for you: Calm)
                 g0 = await pg.evaluate("TB.session.wb.t"); await pg.wait_for_timeout(700); g1 = await pg.evaluate("TB.session.wb.t")
                 ok(g1 > g0 or await pg.evaluate("TB.session.wb.waiting || TB.busy"), f"{tag}: fight time runs ({g0} → {g1})")
+                await pg.evaluate("window.__wbt=0; window.__wbink=0; new MutationObserver((ms)=>{ for (const m of ms) for (const n of m.addedNodes) if (n.classList && n.classList.contains('wbt')) window.__wbt++; }).observe(document.body,{childList:true,subtree:true}); setInterval(()=>{ if (WBFX.live>0) window.__wbink++; }, 50)")
                 await shot("1_start")
                 # line up three blows, take one out, put it back
                 for _ in range(3): await tap("#tbf [data-tba=attack]"); await pg.wait_for_timeout(120)
@@ -77,7 +101,11 @@ async def main():
                     await pg.wait_for_timeout(200)
                 ok(fired, f"{tag}: the full bar fires the line-up")
                 ok(await pg.evaluate("TB.session.ev.some(e=>e.who==='me' && e.kind==='me')") or await pg.evaluate("TB.session.done"), f"{tag}: your blows land")
-                await pg.wait_for_timeout(600); await shot("3_fired")
+                await pg.wait_for_timeout(250)
+                fx = await pg.evaluate("[window.__wbink, window.__wbt + document.querySelectorAll('#tbf .tbpop.wbt').length, !!document.querySelector('#wbfx canvas.wbink')]")
+                if not RM: ok(fx[0] > 0 or await pg.evaluate("TB.session.done"), f"{tag}: blows land with ink strokes {fx}")
+                ok(fx[1] > 0 or await pg.evaluate("TB.session.done"), f"{tag}: damage numbers get their flair {fx}")
+                await pg.wait_for_timeout(350); await shot("3_fired")
                 # Unleash early: wait for 1 beat, line up 1 blow, fire
                 if not await pg.evaluate("TB.session.done"):
                     for _ in range(60):
@@ -97,6 +125,9 @@ async def main():
                     lbl = await pg.evaluate("document.querySelector('#wbfx .wbcrackin b')?.textContent||''")
                     ok(lbl == ("Pęknięty!" if lang == "pl" else "Cracked!"), f"{tag}: it says so ({lbl})")
                     ok(await pg.evaluate("!!document.querySelector('#tbf .wbstr.cracked')"), f"{tag}: the gauge flashes cracked")
+                    hs = await pg.evaluate("[WBFX.stopped(), WBFX.live, !!document.querySelector('#wbfx .wbcrackin.still')]")
+                    if RM: ok(not hs[0] and hs[1] == 0 and hs[2], f"{tag}: reduce motion: no hit-stop or strokes, a plain fade {hs}")
+                    else: ok(hs[1] > 0, f"{tag}: the crack draws ink lines on the foe {hs}")
                     await shot("3a_crack")
                     await pg.wait_for_timeout(1100)
                 # banners: raise the Bear banner (cut-in, roles change), open the sheet and change a role
@@ -139,6 +170,16 @@ async def main():
                     await pg.wait_for_timeout(250)
                 ok(card, f"{tag}: the way out shows")
                 await shot("5_end")
+                card = await pg.evaluate("(()=>{const c=document.querySelector('#tbf .c2res .c2rescard'); return c ? [c.dataset.wb||'', c.textContent] : null})()")
+                ok(card is not None and card[0] == "1", f"{tag}: the result card shows the tally {card and card[1][:80]}")
+                ok(card is not None and not any(w in card[1] for w in ["★", "Rank", "Grade", "Score", "Ocena", "Ranga", "Wynik"]), f"{tag}: no stars, grades, scores or ranks")
+                await pg.evaluate(CLEAN)
+                try: await pg.click("#tbf .tbdone", timeout=4000)
+                except Exception: await pg.evaluate("document.querySelector('#tbf .tbdone')?.click()")
+                await pg.wait_for_timeout(900)
+                tl = await pg.evaluate("(()=>{const t=document.querySelector('#modal .wbtally'); return t ? t.textContent : ''})()")
+                ok(("Czas walki" if lang == "pl" else "Fight time") in tl, f"{tag}: the rewards screen opens with the tally ({tl[:60]})")
+                await shot("6_tally")
                 ok(not errs, f"{tag}: no page errors {errs[:3]}")
                 await ctx.close()
         await b.close()
