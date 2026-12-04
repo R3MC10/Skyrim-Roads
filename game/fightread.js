@@ -236,7 +236,7 @@ const FIGHTREAD = (() => {
   /* an intent chip: icon, the move's NAME, its numbers, the stacks it puts on and who it goes for */
   function intentHTML(it, name) {
     const cls = it.skip ? "skip" : it.big ? "big" : it.tele ? "tele" : it.heal ? "heal" : it.buff ? "buff" : "hit";
-    const n = it.heal ? `+${it.heal}` : rng(it), sk = stkTxt(it);
+    const n = it.stun ? (it.stun > 1 ? `×${it.stun}` : "") : it.heal ? `+${it.heal}` : rng(it), sk = stkTxt(it);
     const FI = typeof FOEINTENT !== "undefined" ? FOEINTENT : null;   // foeintent.js: "→ Lydia"
     return `<span class="tbint ${cls}${it.tgt ? " tgt" : ""}" data-tip="${esc(intentTip(it, name) + (FI ? FI.tipText(it, name) : ""))}"><i class="ic" aria-hidden="true">${it.ic}</i> <b class="w">${esc(tr(it.label))}</b>${n ? ` <b class="n">${n}</b>` : ""}${sk ? `<em class="sk">${it.dot === "bleeding" ? "" : it.st ? "" : ""} ${esc(sk)}</em>` : ""}${FI ? FI.chipHTML(it) : ""}</span>`;
   }
@@ -247,13 +247,32 @@ const FIGHTREAD = (() => {
     return { ic: it.ic, name: it.label, tgt: t, stk: stkTxt(it), big: !!it.big };
   }
   /* the foe frame: "Next:" and its intents; plus the forecast lines under both bars */
+  /* [stun] the foe's lost turns still to come: a "Stunned" chip each, where its move would be (stun.js). Only for the
+     screen: intents() stays the list of moves that really come. */
+  function stunChips(sess) {
+    const out = [], f = sess.f, ord = sess.order || [];
+    if (sess.done || !f || f.ehp <= 0) return out;
+    let first = true;
+    for (let i = Math.max(0, sess.idx || 0); i < ord.length; i++) {
+      const o = ord[i];
+      if (!String(o.id).startsWith("foe") || o.done || o.out) continue;
+      if (o.skip && (!o.mv || o.mv === 1)) {
+        const n = typeof INIT !== "undefined" && INIT.stunOf ? INIT.stunOf(sess, o) : o.sn || 1;
+        const fz = o.skip === "freeze";
+        out.push({ ic: fz ? "\u2744" : "\u2738", label: fz ? "Frozen" : "Stunned", lo: 0, hi: 0, mid: 0, skip: true, stun: Math.max(1, n || 1), first, note: n > 1 ? `skips ${n} turns` : "skips this turn" });
+      }
+      first = false;
+    }
+    return out;
+  }
   function panels(sess) {
     const fc = forecast(sess), f = sess.f, nm = f.e?.name || "Foe";
-    const intents = fc.intents.length ? `<div class="tbints" aria-label="What the foe will do"><small>Next</small>${fc.intents.map((it) => intentHTML(it, nm)).join("")}</div>` : "";
+    const sk = stunChips(sess), shown = sk.length ? [...sk, ...fc.intents] : fc.intents;   // [stun] "Stunned" where its move would be
+    const intents = shown.length ? `<div class="tbints" aria-label="What the foe will do"><small>Next</small>${shown.map((it) => intentHTML(it, nm)).join("")}</div>` : "";
     return {
       fc,
       intents,
-      bubble: fc.intents[0] && !fc.intents[0].skip ? `<div class="tbbub ${fc.intents[0].big ? "big" : fc.intents[0].tele ? "tele" : fc.intents[0].heal ? "heal" : ""}" aria-hidden="true">${intentHTML(fc.intents[0], nm)}</div>` : "",
+      bubble: sk.length && sk[0].first ? `<div class="tbbub stun" aria-hidden="true">${intentHTML(sk[0], nm)}</div>` : fc.intents[0] && !fc.intents[0].skip ? `<div class="tbbub ${fc.intents[0].big ? "big" : fc.intents[0].tele ? "tele" : fc.intents[0].heal ? "heal" : ""}" aria-hidden="true">${intentHTML(fc.intents[0], nm)}</div>` : "",
       meLine: line(fc.me.parts, "This round, before your next turn:", "me"),
       foeLine: line(fc.foe.parts, "At the end of this round:", "foe"),
       meMarks: (now, max) => barMarks(now, max, fc.me.hit + fc.me.dot, fc.me.heal, fc.me.dot > fc.me.hit ? "dot" : "hit"),
@@ -339,6 +358,6 @@ const FIGHTREAD = (() => {
   }
   function stop() { clearInterval(beatT); beatT = null; }
 
-  return { INTENT, BLOWS, blowOf, actName, stkTxt, LOW, plan, foeLeft, nextFoe, blow, intents, forecast, panels, myChips, barMarks, paced, delay, summary, banner, bannerHTML, who, cue, play, low, stop };
+  return { INTENT, BLOWS, blowOf, actName, stkTxt, LOW, plan, foeLeft, nextFoe, blow, intents, stunChips, forecast, panels, myChips, barMarks, paced, delay, summary, banner, bannerHTML, who, cue, play, low, stop };
 })();
 if (typeof module !== "undefined") module.exports = FIGHTREAD;

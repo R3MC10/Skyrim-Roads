@@ -4,6 +4,7 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
 (() => {
   const SK = { "One-Handed": "Broń jednoręczna", "Two-Handed": "Broń dwuręczna", Archery: "Łucznictwo", Spear: "Włócznia", "Hand-to-Hand": "Walka wręcz", Destruction: "Zniszczenie" };
   const sk = (x) => SK[x] || x;
+  const nm = (x) => { try { const v = typeof I18N !== "undefined" ? I18N.tr(x) : null; return v ?? x; } catch (e) { return x; } };   // [plitems] the item's Polish name
   Object.assign(I18N_EXTRA.words, {
     "Hits for": "Bije za",
     "Item cards say what changes": "Karty przedmiotów mówią, co się zmieni",
@@ -20,14 +21,14 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
   });
   I18N_EXTRA.pat.push(
     [/^(\d+) \((\d+) base\)$/, (m) => `${m[1]} (bazowo ${m[2]})`],
-    [/^Takes both hands: your (.+) comes off \(−(\d+) armour, no Shield bash\)$/, (m) => `Zajmuje obie ręce: zdejmiesz ${m[1]} (−${m[2]} pancerza, bez uderzenia tarczą)`],
-    [/^Takes both hands: your (.+) comes off \(no Shield bash\)$/, (m) => `Zajmuje obie ręce: zdejmiesz ${m[1]} (bez uderzenia tarczą)`],
-    [/^Takes both hands: your (.+) in the left hand comes off$/, (m) => `Zajmuje obie ręce: zdejmiesz ${m[1]} z lewej ręki`],
-    [/^Your (.+) needs both hands: it comes off$/, (m) => `${m[1]} potrzebuje obu rąk: zdejmiesz ją`],
-    [/^Your (.+) in the left hand comes off$/, (m) => `Zdejmiesz ${m[1]} z lewej ręki`],
+    [/^Takes both hands: your (.+) comes off \(−(\d+) armour, no Shield bash\)$/, (m) => `Zajmuje obie ręce: zdejmiesz ${nm(m[1])} (−${m[2]} pancerza, bez uderzenia tarczą)`],
+    [/^Takes both hands: your (.+) comes off \(no Shield bash\)$/, (m) => `Zajmuje obie ręce: zdejmiesz ${nm(m[1])} (bez uderzenia tarczą)`],
+    [/^Takes both hands: your (.+) in the left hand comes off$/, (m) => `Zajmuje obie ręce: zdejmiesz ${nm(m[1])} z lewej ręki`],
+    [/^Your (.+) needs both hands: it comes off$/, (m) => `${nm(m[1])} potrzebuje obu rąk: zdejmiesz tę broń`],
+    [/^Your (.+) in the left hand comes off$/, (m) => `Zdejmiesz ${nm(m[1])} z lewej ręki`],
     [/^You have no arrows: it can only bash until you get some$/, () => "Nie masz strzał: dopóki ich nie zdobędziesz, możesz tylko uderzać"],
     [/^You have no bolts: it can only bash until you get some$/, () => "Nie masz bełtów: dopóki ich nie zdobędziesz, możesz tylko uderzać"],
     [/^Uses (.+) \(yours: (\d+)\) instead of (.+) \((\d+)\)$/, (m) => `Używa: ${sk(m[1])} (twoja: ${m[2]}) zamiast: ${sk(m[3])} (${m[4]})`],
-    [/^Your (.+) needs both hands: it comes off if you put on a shield\.$/, (m) => `${m[1]} potrzebuje obu rąk: zdejmiesz ją, gdy założysz tarczę.`],
+    [/^Your (.+) needs both hands: it comes off if you put on a shield\.$/, (m) => `${nm(m[1])} potrzebuje obu rąk: zdejmiesz tę broń, gdy założysz tarczę.`],
   );
 })();

@@ -161,7 +161,7 @@ const SHAREDFIGHT = (() => {
     roster(list) {
       const f = this.f, me = this.me, live = [], down = [];
       for (const r of list) {
-        if (r.k === "p:" + me || (r.pid && r.pid === me)) { this.meDown = !!r.down; f.hp = r.down ? 0 : r.hp; continue; }
+        if (r.k === "p:" + me || (r.pid && r.pid === me)) { this.meDown = !!r.down; f.hp = r.down ? 0 : r.hp; f.meStun = r.stun || 0; f.meStunImm = r.stunImm || 0; continue; }   // [stun] stunned on the leader's phone: stunned here too
         let a = this.byKey.get(r.k); if (!a) { a = {}; this.byKey.set(r.k, a); }
         Object.assign(a, { tbk: r.k, name: r.name, hp: r.hp, maxHp: r.hpMax, player: !!r.player, follower: !!r.follower, pid: r.pid || null, look: r.look || null, role: r.role || null, row: r.row || null, host: !!r.host, down: !!r.down, kind: r.kind || null, fid: r.fid || null });   // kind: a dog stays a dog on every phone
         for (const k of TB.BUFF_KEYS) if (r[k] != null) a[k] = clone(r[k]); else if (k !== "dmg") delete a[k];

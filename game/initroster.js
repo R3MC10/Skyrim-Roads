@@ -80,11 +80,11 @@ const INITUI = (() => {
     const age = (t) => (t ? Date.now() - t : Infinity), sk = CFG().skipMs;
     const lost = (x.skip || x.out) && x.done && age(x.o.skipAt || x.o.outAt) > sk;
     const cls = ["tbini", "ini2", kind(o), now ? "now" : "", gone ? "gone" : "", x.skip ? "skip" : "", x.out ? "out" : "", lost ? "lost" : "", isFoe(o) && x.o.gap ? "again" : ""].filter(Boolean).join(" ");
-    const mk = marksOf(sess, o).slice(0, 2).map((m) => `<b class="inimk" data-k="${m.k}">${m.ic}</b>`).join("");
+    const mk = marksOf(sess, o).slice(0, 2).map((m) => `<b class="inimk" data-k="${m.k}">${m.ic}${m.n > 0 && (m.k === "stunned" || m.k === "paralyzed") ? `<i class="inin">${m.n}</i>` : ""}</b>`).join("");   // [stun] the turns of stun left
     const why = o.why && typeof INIT !== "undefined" ? INIT.WHY[o.why] : "";
     const slot = isFoe(o) && st.fastSlots ? `<b class="tbag inislot">${SLOT[o.slot] || o.slot}</b>` : "";
     const mv = x.moves > 1 ? `<em class="inimv">×${x.moves}</em>` : "";
-    const ic = it ? `<span class="iniint${it.big ? " big" : ""}">${it.ic || "!"}</span>` : "";
+    const ic = it ? `<span class="iniint${it.big ? " big" : ""}">${it.ic || "!"}</span>` : x.skip && !x.done && isFoe(o) ? `<span class="iniint skip" title="${esc(T(x.skip === "freeze" ? "Frozen" : "Stunned"))}">${x.skip === "freeze" ? "\u2744" : "\u2738"}</span>` : "";   // [stun] its move is "Stunned"
     const cross = x.skip || x.out ? `<s class="inicross" aria-hidden="true">✕</s>` : "";
     const delay = (x.skip || x.out) && x.done && !lost ? ` style="--inid:-${Math.min(sk, age(x.o.skipAt || x.o.outAt))}ms"` : "";
     return `<span class="${cls}" data-u="${esc(x.u)}" data-oi="${x.is[0]}"${why ? ` data-why="${why}"` : ""}${delay} role="listitem" data-tip="${esc(tip(sess, x, it))}"><span class="c2pt" aria-hidden="true">${portrait(o, f)}</span>${why ? `<b class="iniwhy" aria-hidden="true">${icOf(why)}</b>` : ""}${mk}${slot}${mv}${ic}<span class="c2nm">${esc(o.id === "me" ? T("You") : String(o.name || "").split(" ")[0])}</span><i>${o.init}</i>${cross}</span>`;

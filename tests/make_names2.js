@@ -7,7 +7,7 @@ require(W + "worldnames_magic.js");
 const D = global.WORLDNAMES_DATA, MG = global.MAGICNAMES;
 const MAGICK = new Set(["spell", "school", "shout", "perk", "magicword", "voiceword"]);
 const TITLE = { land: "The land and the lands around it", hold: "Holds", town: "Towns and cities", race: "Races", god: "Gods and princes",
-  faction: "Factions and orders", creature: "Creatures", word: "Words, things and artifacts", place: "Places on the map", people: "People", calendar: "Calendar" };
+  faction: "Factions and orders", title: "Titles and ranks", creature: "Creatures", word: "Words, things and artifacts", place: "Places on the map", people: "People", calendar: "Calendar" };
 const nom = (s) => String(s || "").split("|")[0].split(",")[0];
 const by = {};
 for (const [kind, oldEn, newEn, oldPl, newPl, note] of D) if (!MAGICK.has(kind)) (by[kind] = by[kind] || []).push({ oldEn, newEn, oldPl: nom(oldPl), newPl: nom(newPl), note });

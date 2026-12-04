@@ -33,6 +33,7 @@ async def start(b, vp, touch, tag, errs):
 async def row_center(pg, item):
     rid = await pg.evaluate(f"window.__dbg.save().inv.find(r => r.item === '{item}').id")
     el = await pg.query_selector(f"#sky .sky-row[data-id='{rid}']")
+    await el.evaluate("e => e.scrollIntoView({block: 'center'})"); await pg.wait_for_timeout(150)   # [herotab] the list is shorter when the junk strip shows
     bb = await el.bounding_box()
     return rid, bb["x"] + bb["width"] / 2, bb["y"] + bb["height"] / 2
 

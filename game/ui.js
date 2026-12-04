@@ -763,7 +763,7 @@
         $("#mapwrap")?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" }); return true;
       }
       if (toScreen(o.tab || "map")) return true;   // Items / Magic open their own menu
-      if (o.shop) { townShop = o.shop; townShopAt = S && S.location; } if (o.jtab) jTab = o.jtab; if (o.soc) socTab = o.soc;
+      if (o.shop) { townShop = o.shop; townShopAt = S && S.location; } if (o.jtab) jTab = typeof JOURNAL2 !== "undefined" ? JOURNAL2.norm(o.jtab, o.anchor) : o.jtab; if (o.soc) socTab = o.soc;
       bump(); renderTabs(); renderPanel(true);
       const el = (o.anchor && document.getElementById(o.anchor)) || $("#side");
       el?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
@@ -827,6 +827,7 @@
       view: () => ({ zoom, center, transform: view.transform }), setView: (z, cn) => { zoom = z; center = cn; follow = false; mapTouchedAt = performance.now(); kickMap(); const zb = $("#zoomBtn"); if (zb) zb.textContent = zoom > 1.01 ? "－" : "＋"; },
       recentre: () => { follow = true; mapTouchedAt = performance.now(); kickMap(); }, kick: () => { mapResized = true; kickMap(); },
       go: (t) => window.__ui.go(t), openMenu: (p) => openMenu(p), closeMenu: () => closeMenu(), jump: (o) => window.__ui.jump(o), toast }); });
+    step("JOURNAL2", () => { if (typeof JOURNAL2 !== "undefined") JOURNAL2.keys((t) => { if (tab !== "log") return; jTab = t; renderPanel(true); }); });   // [journal] keys 1–5 switch the Journal's tabs on PC
     step("MAPQOL", () => { if (typeof MAPQOL !== "undefined") MAPQOL.mount({ S: () => S, toast, persist: () => persist(), refresh: () => renderPicked(), openModal, closeModal, questPos: () => (S ? questPos() : null), kick: () => kickMap() }); });   // [qolmod] the map key, the way, pin notes (mapqol.js)
     step("HUD", () => { if (typeof HUD !== "undefined") HUD.mount($("#mapwrap"), (name) => { if (WORLD.places[name]) { SOUND.fx("click"); selected = name; roamSpot = null; renderPicked(); } }); });
     step("sndBtn", () => { $("#sndBtn").onclick = openSound; });
@@ -843,6 +844,7 @@
     step("GATHER2", () => { if (typeof GATHER2 !== "undefined") GATHER2.mount({ toast: (t) => toast(t) }); });   // [gather-simple] "Picked on the way" toasts (gather2.js)   // a screen hosting GATHERUI.render() hands its taps here
     step("gn", () => { { let gn = $("#gnear"); if (!gn) { gn = document.createElement("div"); gn.id = "gnear"; document.body.appendChild(gn); gn.addEventListener("click", onPanelClick); } } });   // "Snowberries in reach: Gather" over the map, on the road too
     step("watch-raids", () => { Store.watch("raids", (docs) => { raidDocs = docs; }); });
+    step("STARSKY", () => { if (typeof STARSKY !== "undefined") STARSKY.mount({ persist: () => persist(true), toast }); });   // [herotab] the skill sky: plan + toasts
     step("LEVELUP", () => { if (typeof LEVELUP !== "undefined") LEVELUP.mount({ S: () => S, persist, toast, refresh: () => { bump(); renderPanel(true); if ($("#sky")) renderMenu(); }, publishCard: () => publishCard() }); });   // levelup.js: skill/level notices, the three pillars
     step("SCENES", () => { if (typeof SCENES !== "undefined") { SCENES.mount({ S: () => S, party: () => party, others: () => others, Store, persist: () => persist(true), setView: (z, cn) => { zoom = z; center = cn; follow = false; mapTouchedAt = performance.now(); kickMap(); } }); setTimeout(() => { try { SCENES.resume(S); } catch (e) { console.warn("scenes resume", e); } }, 600); } });   // story scenes (scenes.js): party sync, map landing, resume
     step("INTRO", () => { if (typeof INTRO !== "undefined") INTRO.mount({ S: () => S, persist: () => persist(true), toast, ui: () => window.__ui }); });   // the escape intro (intro.js): resumes the room you were in
@@ -869,6 +871,9 @@
     step("LONGHOUSE", () => { if (typeof LONGHOUSE !== "undefined") LONGHOUSE.mount({ S: () => S, persist, toast, showMessage, render: () => renderPanel(true), party: () => party }); });   // the adventuring company longhouse (longhouse.js)
     step("COMMISSIONS", () => { if (typeof COMMISSIONS !== "undefined") COMMISSIONS.mount({ S: () => S, persist, toast, render: () => { if (document.getElementById("lng-root")) renderPanel(true); }, party: () => party }); });   // the company's Commissions board (commissions.js)
     step("HOLDUI", () => { if (typeof HOLDUI !== "undefined") HOLDUI.mount({ S: () => S, persist, toast, showFightResult, postNews, refresh: () => { bump(); renderPanel(true); }, party: () => party }); });   // player-run holds: Jarl, tax, raids (holdui.js)
+    step("TOGETHER", () => { if (typeof TOGETHER !== "undefined") TOGETHER.mount({ S: () => S, persist, toast, showFightResult, showMessage, postNews, tbCall, render: () => renderPanel(true), party: () => party, cardOf, others: () => others,
+      online: (id) => { const c = cardOf(id); return !!c && (typeof SOCIAL === "undefined" || SOCIAL.status(c).online); },
+      openSocial: (sub) => { closeMenu?.(); tab = "social"; socTab = sub || "together"; bump(); renderTabs(); renderPanel(true); } }); });   // [coop2] more to do with friends (together.js)
     step("TOURNEYUI", () => { if (typeof TOURNEYUI !== "undefined") TOURNEYUI.mount({ S: () => S, persist, toast, showFightResult, postNews, tbCall, refresh: () => { bump(); renderPanel(true); }, party: () => party, allies: () => allies() }); });   // festivals, contests and the Grand Arena (tourneyui.js)
     step("watch-trades", () => { Store.watch("trades", (docs) => onTrades(docs)); });
     step("watch-duels", () => { Store.watch("duels", (docs) => onDuels(docs)); });
@@ -2076,7 +2081,8 @@
     combat: '<path d="M5 19L19 5M14 5h5v5"/>', magic: '<circle cx="12" cy="12" r="8"/><path d="M12 4l2 8-2 8-2-8z"/>', stealth: '<path d="M3 12s4-6 9-6 9 6 9 6-4 6-9 6-9-6-9-6z"/>', other: '<circle cx="12" cy="12" r="2"/><circle cx="5" cy="12" r="2"/><circle cx="19" cy="12" r="2"/>',
   };
   const svgI = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[k] || ICONS.misc}</svg>`;
-  const ITEM_CATS = [["gear", "Worn"], ["all", "All"], ["weapons", "Weapons"], ["apparel", "Apparel"], ["potions", "Potions"], ["scrolls", "Scrolls"], ["food", "Food"], ["ingredients", "Ingredients"], ["books", "Books"], ["misc", "Misc"]];
+  const ITEM_CATS = [["gear", "Worn"], ["all", "All"], ["weapons", "Weapons"], ["apparel", "Apparel"], ["potions", "Potions"], ["scrolls", "Scrolls"], ["food", "Food"], ["ingredients", "Ingredients"], ["books", "Books"], ["misc", "Misc"], ...(typeof INVMARK !== "undefined" ? INVMARK.CATS : [])];   // [herotab] + Favourites, Junk (invmarks.js)
+  if (typeof INVMARK !== "undefined") Object.assign(ICONS, INVMARK.ICONS);
   const catOf = (it) => it.slot === "food" ? "food" : it.slot === "weapon" || it.slot === "ammo" ? "weapons" : G.ARMOR_SLOTS.includes(it.slot) || it.slot === "ring" || it.slot === "amulet" || it.slot === "trinket" ? "apparel" : ["potion", "poison"].includes(it.slot) ? "potions"
     : it.slot === "scroll" ? "scrolls" : it.slot === "tome" || it.slot === "recipe" ? "books" : it.slot === "ingredient" ? "ingredients" : "misc";
   const MAGIC_CATS = [["all", "All"], ["destruction", "Destruction"], ["restoration", "Restoration"], ["alteration", "Alteration"], ["conjuration", "Conjuration"], ["illusion", "Illusion"], ["mysticism", "Mysticism"], ["favs", "Favourites"], ["support", "Support"], ["rites", "Rituals"], ["powers", "Powers"], ["shouts", "Shouts"], ["effects", "Active effects"]];
@@ -2111,7 +2117,8 @@
   function itemRows() {
     const eqIds = new Set(Object.values(G.loadout(S).equipment));
     const q = (sky.q || "").toLowerCase();
-    let rows = S.inv.filter((r) => D.ITEMS[r.item] && (sky.cat === "all" || catOf(D.ITEMS[r.item]) === sky.cat) && (!q || (NAMES.improved(NM.item(r.item), r)).toLowerCase().includes(q))).map((r) => {
+    const IM = typeof INVMARK !== "undefined" && INVMARK.special(sky.cat) ? INVMARK : null, jk = IM && sky.cat === "junk" ? IM.junkIds(S) : null;   // [herotab] Favourites / Junk
+    let rows = S.inv.filter((r) => D.ITEMS[r.item] && (sky.cat === "all" || (IM ? IM.inCat(S, r, sky.cat, jk) : catOf(D.ITEMS[r.item]) === sky.cat)) && (!q || (NAMES.improved(NM.item(r.item), r)).toLowerCase().includes(q))).map((r) => {
       const it = D.ITEMS[r.item];
       const weight = +(it.weight * r.qty).toFixed(2), arm = G.ARMOR_SLOTS.includes(it.slot) ? (it.armor || 0) + (r.temper || 0) : null;
       return { id: r.id, r, it, name: NAMES.improved(NM.item(r.item), r) + (r.nm ? ` “${r.nm}”` : ""), stat: itemStat(r), weight, value: it.value, eq: eqIds.has(r.id),
@@ -2170,7 +2177,7 @@
     if (canShop && G.freeQty(S, r.id) > 0) acts.push(`<button class="btn" data-act="sell" data-id="${r.id}">Sell · ${G.sellPrice(S, r)} gold</button>`);   // worn gear is never sold
     if (typeof INVQOL !== "undefined") acts.push(...INVQOL.acts(S, r, eq, false));   // Keep / Drop (invqol.js)
     if (typeof ECON !== "undefined" && !it.noTrade && !["golden_claw", "dragonstone"].includes(r.item)) { const bp = ECON.bestPlace(S, r); if (bp && bp.p > 1) lines.push(`Sells best in ${bp.to} right now (about ${bp.p} gold each).`); }
-    return `<div class="sky-detail"><div class="sky-ico">${ICONART.item(r.item, 64, r)}</div><h3 class="q-${typeof RARITY !== "undefined" ? RARITY.of(r.item, r) : "common"}">${esc(row.name)}</h3>${typeof RARITY !== "undefined" ? `<p class="tierline q-${RARITY.of(r.item, r)}">${esc(RARITY.line(r.item, r))}${r.stolen ? ' · <span class="is-stolen">Stolen</span>' : ""}</p>` : ""}<div class="sky-stats">${stats.map(([k, v]) => `<div><span>${k}</span><b class="num">${esc(String(v))}</b></div>`).join("")}</div>
+    return `<div class="sky-detail${typeof INVMARK !== "undefined" ? " iq-big" : ""}"><button class="iq-dx" data-act="skysel" data-id="${r.id}" aria-label="Close">✕</button>${typeof INVMARK !== "undefined" ? INVMARK.stage(r, ICONART.item(r.item, 128, r)) : `<div class="sky-ico">${ICONART.item(r.item, 64, r)}</div>`}<h3 class="q-${typeof RARITY !== "undefined" ? RARITY.of(r.item, r) : "common"}">${esc(row.name)}</h3>${typeof RARITY !== "undefined" ? `<p class="tierline q-${RARITY.of(r.item, r)}">${esc(RARITY.line(r.item, r))}${r.stolen ? ' · <span class="is-stolen">Stolen</span>' : ""}</p>` : ""}<div class="sky-stats">${stats.map(([k, v]) => `<div><span>${k}</span><b class="num">${esc(String(v))}</b></div>`).join("")}</div>
       ${lines.map((l) => `<p class="sub">${esc(l)}</p>`).join("")}${typeof CHARGE !== "undefined" ? CHARGE.detail(r.item, r, S) : ""}${it.slot === "tome" && TI ? TI.html(S, r.item, { head: false }) : ""}${typeof ITEMCMP !== "undefined" ? ITEMCMP.html(S, r) : ""}${gearPreview(r, it, eq)}<div class="sky-acts">${acts.join("")}</div></div>`;
   }
   /* [itemdetail] PC: the mouse rests on an Items row: show it in the side panel (only the panel is redrawn, the list keeps its scroll) */
@@ -2324,7 +2331,8 @@
       const M2 = typeof MENUS2 !== "undefined", sk2 = sky.sort === "dmg" || sky.sort === "arm" ? "stat" : sky.sort;
       const arrow = (k) => sk2 === k && (M2 || !S.invSort) ? ((sky.dir || 1) > 0 ? " ▾" : " ▴") : "";
       head = `${M2 ? MENUS2.itemSortBar(sky) : typeof INVQOL !== "undefined" ? INVQOL.sortHTML(S) : ""}<div class="sky-head sky-cols"><button data-act="skysort" data-id="name">Name${arrow("name")}</button><button data-act="skysort" data-id="${sky.cat === "apparel" ? "arm" : sky.cat === "weapons" ? "dmg" : "stat"}">${{ weapons: "Damage", apparel: "Armor", potions: "Effect", food: "Effect" }[sky.cat] || "Stat"}${arrow("stat")}</button><button data-act="skysort" data-id="weight">Wt${arrow("weight")}</button><button data-act="skysort" data-id="value">Value${arrow("value")}</button></div>`;
-      list = rows.map((r) => `<button class="sky-row sky-cols ${r.id === sky.sel ? "sel" : ""} ${r.eq ? "eq" : ""}" data-act="skysel" data-id="${r.id}"><span class="nm q-${typeof RARITY !== "undefined" ? RARITY.of(r.r.item, r.r) : "common"}${r.r.stolen ? " is-stolen" : ""}">${r.eq ? '<b class="eqm" title="Equipped" aria-label="Equipped">◆</b>' : ""}${ICONART.item(r.r.item, 24, r.r)}${r.eq ? "" : iqB(r.r.item, r.r)}${esc(r.name)}${r.r.qty > 1 ? ` <i>(${r.r.qty})</i>` : ""}${r.it.enchant || r.it.aenchant ? ' <i class="ench">✦</i>' : ""}${typeof RARITY !== "undefined" ? RARITY.tag(r.r.item, r.r) : ""}${typeof CHARGE !== "undefined" ? CHARGE.tag(r.r.item, r.r, S) : ""}${r.r.stolen ? ' <i class="stolen">\uE15E</i>' : ""}</span><span class="num">${r.stat ?? "–"}</span><span class="num">${r.weight}</span><span class="num">${r.value}</span></button>`).join("") || `<p class="sub sky-empty">${sky.q ? `Nothing called “${esc(sky.q)}” here. Try “All”, or part of the name.` : "Nothing here. Buy things in town or loot them on the road."}</p>`;
+      const IMc = typeof INVMARK !== "undefined" ? INVMARK : null;
+      list = rows.map((r) => { const cm = IMc ? IMc.statCmp(S, r.r) : { cls: "", tip: "" }; return `<button class="sky-row sky-cols ${r.id === sky.sel ? "sel" : ""} ${r.eq ? "eq" : ""}${r.r.junk ? " is-junk" : ""}" data-act="skysel" data-id="${r.id}"><span class="nm q-${typeof RARITY !== "undefined" ? RARITY.of(r.r.item, r.r) : "common"}${r.r.stolen ? " is-stolen" : ""}">${r.eq ? '<b class="eqm" title="Equipped" aria-label="Equipped">◆</b>' : ""}${ICONART.item(r.r.item, 24, r.r)}${r.eq ? "" : iqB(r.r.item, r.r)}${esc(r.name)}${r.r.qty > 1 ? ` <i>(${r.r.qty})</i>` : ""}${r.it.enchant || r.it.aenchant ? ' <i class="ench">✦</i>' : ""}${typeof RARITY !== "undefined" ? RARITY.tag(r.r.item, r.r) : ""}${typeof CHARGE !== "undefined" ? CHARGE.tag(r.r.item, r.r, S) : ""}${r.r.stolen ? ' <i class="stolen">\uE15E</i>' : ""}</span><span class="num ${cm.cls}"${cm.tip ? ` title="${esc(cm.tip)}"` : ""}>${r.stat ?? "–"}</span><span class="num">${r.weight}</span><span class="num">${r.value}</span></button>`; }).join("") || `<p class="sub sky-empty">${sky.q ? `Nothing called “${esc(sky.q)}” here. Try “All”, or part of the name.` : "Nothing here. Buy things in town or loot them on the road."}</p>`;
       detail = sel ? itemDetail(sel) : "";
     } else if (sky.page === "magic") {
       const rows = magicRows(); const sel = rows.find((r) => r.id === sky.sel) || null;
@@ -2342,7 +2350,7 @@
       if (S.pendingLevels > 0 && typeof LEVELUP !== "undefined") detail = `<div class="sky-detail">${LEVELUP.promptHTML(S)}</div>` + detail;
       else if (S.pendingLevels > 0) detail = `<div class="sky-detail"><h3>Level up</h3><p class="sub">Choose what grows (+10), like Skyrim.</p><div class="sky-acts"><button class="btn" data-act="lvl" data-a="health">Health</button><button class="btn" data-act="lvl" data-a="magicka">Magicka</button><button class="btn" data-act="lvl" data-a="stamina">Stamina</button></div></div>` + detail;
     }
-    const M2c = typeof MENUS2 !== "undefined", cnt = M2c && sky.page === "items" ? MENUS2.counts(S.inv, D.ITEMS, catOf) : null;   // menus2.js: counts on the category column
+    const M2c = typeof MENUS2 !== "undefined", cnt = M2c && sky.page === "items" ? { ...MENUS2.counts(S.inv, D.ITEMS, catOf), ...(typeof INVMARK !== "undefined" ? INVMARK.counts(S) : {}) } : null;   // menus2.js: counts on the category column
     const f = new G.Fight(S, { name: "-", health: 1, damage: 0, tags: [] });
     const armor = Math.round(f.armorRating().rating);
     let dmg = 0; for (let i = 0; i < 8; i++) dmg += f.weaponDamage(); dmg = Math.round(dmg / 8);
@@ -2354,7 +2362,7 @@
       ${uxHelpOpen === "pack" ? `<div class="uxpop" role="note"><p>${sky.page === "items" ? SCREEN_HELP.pack[2] : sky.page === "magic" ? "Your spells, powers and shouts. Tap one to read it or use it." : "Your skills. They grow as you use them; tap one to see its perk tree and how to raise it."}</p>${typeof CC !== "undefined" ? CC.legend() : ""}<button class="btn sm" data-act="uxhelp" data-id="pack">Got it</button></div>` : ""}
       <div class="sky-cats" role="tablist">${cats.map(([k, l]) => `<button class="sky-cat ${k === sky.cat ? "on" : ""}" data-act="skycat" data-id="${k}" role="tab" aria-selected="${k === sky.cat}" aria-label="${l}">${svgI(k)}<span>${l}</span>${M2c && cnt ? MENUS2.badge(k === "gear" ? 0 : cnt[k]) : ""}</button>`).join("")}</div>
       <div class="sky-mid">${sky.page !== "skills" && !(sky.page === "items" && sky.cat === "gear") ? `<input id="skysearch" class="uxsearch sky-search" type="search" placeholder="${sky.page === "magic" ? " Find a spell by name" : " Find an item by name"}" value="${esc(sky.q || "")}" autocomplete="off" aria-label="${sky.page === "magic" ? "Find a spell" : "Find an item"}">` : ""}
-      ${head}<div class="sky-list">${list}</div></div>${detail || (M2c && !(sky.page === "items" && sky.cat === "gear") ? MENUS2.pickHint(sky.page) : "")}
+      ${head}<div class="sky-list">${list}</div>${sky.page === "items" && sky.cat !== "gear" && typeof INVMARK !== "undefined" ? INVMARK.footHTML(S, !!(S.location && G.shopTypes(S.location).length && (G.shopsOpen() || (typeof RUMOURS !== "undefined" && RUMOURS.knocked(S))))) : ""}</div>${detail || (M2c && !(sky.page === "items" && sky.cat === "gear") ? MENUS2.pickHint(sky.page) : "")}
       <div class="sky-foot">${sky.page === "magic" ? `<span>Magicka <b class="num">${G.maxMagicka(S)}</b></span><span title="Magicka that comes back each fight round">Regen a round <b class="num">+${Math.round((f.regenMp || 0) * 3.2)}</b></span>` : `<span>Armor <b class="num">${armor}</b></span><span>Damage <b class="num">${dmg}</b></span><span>Weight <b class="num">${G.carried(S).toFixed(0)}/${G.capacity(S)}</b></span>`}<span class="gold">${S.gold} gold</span></div>
       <div class="sky-vitals"><div class="bar"><i style="width:${pct(hp, mh)}%;background:var(--hp)"></i></div><div class="bar"><i style="width:100%;background:var(--mp)"></i></div><div class="bar"><i style="width:100%;background:var(--sp)"></i></div></div>
     </div>`;
@@ -3086,7 +3094,7 @@
        under them, badges and all, so every screen is still one tap away */
     const tabBtn = ([k, l]) => `<button class="${socTab === k ? "on" : ""}" data-act="soctab" data-id="${k}" aria-pressed="${socTab === k}">${l}</button>`;
     const cnt = (n) => n ? `<span class="socn"> (${n})</span>` : "";   // the counter sits in its own span so the label still translates
-    const prim = [["party", `Party${cnt(nParty)}`], ...(typeof LONGHOUSE !== "undefined" ? [["company", `Company${cnt(LONGHOUSE.badge(S) ? "!" : 0)}`]] : []), ["friends", `Friends${cnt(nAdd)}`], ["realm", "Realm"]];
+    const prim = [["party", `Party${cnt(nParty)}`], ...(typeof LONGHOUSE !== "undefined" ? [["company", `Company${cnt(LONGHOUSE.badge(S) ? "!" : 0)}`]] : []), ...(typeof TOGETHER !== "undefined" ? [["together", `Together${cnt(TOGETHER.badge(S))}`]] : []), ["friends", `Friends${cnt(nAdd)}`], ["realm", "Realm"]];   // [coop2] Together: bounties, raids and more with friends (together.js)
     const more = [["msgs", `Messages${cnt(nDm)}`], ["trades", `Trades${cnt(inc.length)}`], ["chat", `Chat${cnt(nChat)}`], ...(typeof SIDEUI !== "undefined" ? [["faction", `Faction${cnt(SIDEUI.badge() ? "!" : 0)}`]] : [])];
     /* [phonelayout] the More row folds under one "More" line (its badges add up on it) and opens by itself when you're on one of its screens */
     const moreN = nDm + inc.length + nChat + (typeof SIDEUI !== "undefined" && SIDEUI.badge() ? 1 : 0), inMore = more.some(([k]) => k === socTab);
@@ -3123,6 +3131,8 @@
       }
     } else if (socTab === "company" && typeof LONGHOUSE !== "undefined") {
       return `<div class="panel soc-co"><h2> Friends & messages</h2>${chips}${LONGHOUSE.panel({ inner: true })}${off}</div>`;   // longhouse.js: the adventuring company, its hall right under the tab row
+    } else if (socTab === "together" && typeof TOGETHER !== "undefined") {
+      return `<div class="panel soc-co"><h2> Friends & messages</h2>${chips}${off}</div>${TOGETHER.panel()}`;   // [coop2] together.js
     } else if (socTab === "faction" && typeof SIDEUI !== "undefined") {
       return `<div class="panel"><h2> Friends & messages</h2>${chips}${off}</div>${idPanel("faction", SIDEUI.panel())}`;   // sides.js: your side, rank, cloaks, the war
     } else if (socTab === "party" || socTab === "chat" || socTab === "realm") {
@@ -3599,8 +3609,12 @@
       <div class="bar" style="margin-top:8px"><i style="width:${pct(S.charXp, need)}%;background:var(--gold)"></i></div><p class="sub num">${Math.round(S.charXp)}/${need} toward level ${S.level + 1}</p>${typeof REWARDS !== "undefined" ? `<p class="sub rw-nextl">${esc(REWARDS.nextText(S))}</p>` : ""}
       <div class="grid2 m2-attrs"><div class="slot">Health<b class="num">${G.maxHealth(S)}</b></div><div class="slot">Magicka<b class="num">${G.maxMagicka(S)}</b></div><div class="slot">Stamina<b class="num">${G.maxStamina(S)}</b></div></div>
       <div class="m2-links"><button class="btn sm" data-act="tabgo" data-id="stars">Skills</button>${ulOpen("perks") ? `<button class="btn sm" data-act="tabgo" data-id="perks">Perks${pts > 0 ? ` · ${pts}` : ""}</button>` : ""}<button class="btn sm" data-act="tabgo" data-id="stats">Stats</button></div>${typeof FOEFIELD !== "undefined" ? FOEFIELD.heroChip(S) : ""}</div></div>${amN?.best ? ammoNote() : ""}</div>`;
+    const HH = typeof HEROHUB !== "undefined" ? HEROHUB : null;   // [herotab] the painted hero in a scene, compact stats, a hub of big tiles (herohub.js)
+    const hhCard = HH ? (() => { let armor = null, damage = null; try { const f = new G.Fight(S, { name: "-", health: 1, damage: 0, tags: [] }); armor = Math.round(f.armorRating().rating); let d = 0; for (let i = 0; i < 8; i++) d += f.weaponDamage(); damage = Math.round(d / 8); } catch { /* no numbers */ }
+      return HH.card(S, { figure: typeof AVATAR !== "undefined" ? AVATAR.hero(S, HEROART.figure(S, 160, 220, { bare: true }), true) : HEROART.figure(S, 160, 220, { bare: true }), race: D.RACES[S.race], fp, armor, damage,
+        extra: `${typeof REWARDS !== "undefined" ? `<p class="sub rw-nextl hh-next">${esc(REWARDS.nextText(S))}</p>` : ""}${typeof FOEFIELD !== "undefined" ? FOEFIELD.heroChip(S) : ""}${amN?.best ? ammoNote() : ""}` }); })() : "";
     const start = `<details class="panel m2-wipe"><summary class="sub">Start over</summary><p class="sub">Deletes this character for good.</p><button class="btn danger" data-act="wipe">Delete ${esc(S.name)}</button></details>`;
-    return `${charNav("hero")}${lvl}${card}${typeof CMOD !== "undefined" ? CMOD.heroHTML(S) : ""}${amN && !amN.best ? `<div class="panel" style="border-color:var(--ember)">${ammoNote()}</div>` : ""}${typeof LEGEND !== "undefined" ? fold("progress", "Progress", progressPanel(true)) : ""}${effects ? fold("effects", "Active effects", effects) : ""}${fol}`
+    return `${charNav("hero")}${lvl}${HH ? hhCard : card}${typeof CMOD !== "undefined" ? CMOD.heroHTML(S) : ""}${amN && !amN.best ? `<div class="panel" style="border-color:var(--ember)">${ammoNote()}</div>` : ""}${typeof LEGEND !== "undefined" ? fold("progress", "Progress", progressPanel(true)) : ""}${effects ? fold("effects", "Active effects", effects) : ""}${fol}`
       + fold("powers", ulOpen("shouts") ? "Powers & shouts" : "Powers", powersHtml, S.souls && ulOpen("shouts") ? `<span>Dragon souls</span> <b class="num">${S.souls}</b>` : "")
       + fold("skills", "Skills", `${groups}<p class="sub" style="margin-top:14px">Skills rise as you use them, with Skyrim's own rates.</p>`)
       + (ulOpen("perks") ? fold("perks", `Perks${pts > 0 ? ` <span class="gold">· ${pts} to spend</span>` : ""}`, perks) : "")
@@ -3840,10 +3854,10 @@
       }
     } else if (townShop === "jobs") {
       const avail = TOWNS.jobsAt(S, l), mine = S.jobs || [];
-      note = "New jobs every in-game day (2 real hours). You can hold three at once. Clearing and delivery jobs pay out by themselves when done.";
-      body = `<h3>Your jobs</h3>${mine.length ? mine.map((j) => `<div class="item" style="flex-wrap:wrap">${j.type === "gather" ? ICONART.item(j.item, 30) : ""}<div class="t">${esc(j.type === "clear" ? `Clear ${j.target}` : j.type === "deliver" ? `Deliver to ${j.target}` : `Bring ${j.n} ${D.ITEMS[j.item].name}`)}<span>${j.type === "gather" ? `You have ${TOWNS.countItem(S, j.item)}/${j.n} · ` : ""}from ${esc(j.town)} · ${j.reward} gold</span></div>
-          ${j.type === "gather" ? `<button class="btn sm pri" data-act="handin" data-id="${esc(j.id)}" ${TOWNS.countItem(S, j.item) >= j.n ? "" : "disabled"}>Hand in</button>` : ""}<button class="btn sm" data-act="dropjob" data-id="${esc(j.id)}">Drop</button></div>`).join("") : '<p class="sub">None yet.</p>'}
-        <h3 style="margin-top:12px">Notice board</h3>${avail.length ? avail.map((j) => `<div class="item"><div class="t">${esc(j.text)}<span>${j.reward} gold</span></div><button class="btn sm pri" data-act="takejob" data-id="${esc(j.id)}" ${mine.length >= 3 || wanted ? "disabled" : ""}>Take</button></div>`).join("") : '<p class="sub">Nothing new today.</p>'}`;
+      note = "New jobs every in-game day (2 real hours). Take as many as you like. When the work is done, come back to whoever gave you the job: they pay you.";
+      body = `<h3>Your jobs</h3>${mine.length ? mine.map((j) => `<div class="item" style="flex-wrap:wrap">${j.type === "gather" ? ICONART.item(j.item, 30) : ""}<div class="t">${esc(j.type === "clear" ? `Clear ${j.target}` : j.type === "deliver" ? `Deliver to ${j.target}` : `Bring ${j.n} ${D.ITEMS[j.item].name}`)}<span>${j.type === "gather" ? `You have ${TOWNS.countItem(S, j.item)}/${j.n} · ` : ""}from ${esc(j.town)} · ${j.reward} gold${TOWNS.jobReady(S, j) ? ` · <b class="jr-ready">${j.town === l ? "Ready to hand in" : `Ready: go back to ${esc(j.town)}`}</b>` : ""}</span></div>
+          ${j.town === l ? `<button class="btn sm pri" data-act="handin" data-id="${esc(j.id)}" ${TOWNS.jobReady(S, j) ? "" : "disabled"}>Hand in</button>` : ""}<button class="btn sm" data-act="dropjob" data-id="${esc(j.id)}">Drop</button></div>`).join("") : '<p class="sub">None yet.</p>'}
+        <h3 style="margin-top:12px">Notice board</h3>${avail.length ? avail.map((j) => `<div class="item"><div class="t">${esc(j.text)}<span>${j.reward} gold</span></div><button class="btn sm pri" data-act="takejob" data-id="${esc(j.id)}" ${wanted ? "disabled" : ""}>Take</button></div>`).join("") : '<p class="sub">Nothing new today.</p>'}`;
     } else if (townShop === "arena") {
       note = "Friendly duels between players, with an optional bet. Both of you must be in Windhelm. Seasons last a month; ratings start at 1000.";
       body = arenaHTML();
@@ -4116,6 +4130,7 @@
   function panelPlaces() {
     return `${typeof MENUS !== "undefined" ? panelTravel() : `<div class="panel"><button class="btn sm" data-act="tabgo" data-id="map">‹ Back to the map</button></div>`}${idPanel("cleared", clearedPanel() || '<div class="panel"><h2>Cleared locations</h2><p class="sub">You haven\'t cleared any place yet. Cleared dungeons show here with the time until they fill up again.</p></div>')}${typeof MENUS !== "undefined" && !MENUS.opened(S, "world") && typeof RUMOURS !== "undefined" ? idPanel("rumours", RUMOURS.panel(S)) : ""}`;   // [tabs5] until World news opens, the rumours you've heard live here
   }
+  const W2 = (en, pl) => { try { return typeof I18N !== "undefined" && I18N.lang && I18N.lang() === "pl" ? pl : en; } catch (e) { return en; } };
   function panelLog() {
     QUESTS.ensure(S);
     if (S.jSeen === undefined || tab === "log") S.jSeen = jSig();
@@ -4139,6 +4154,24 @@
       return `<div class="item">${UIART.quest(id, 32)}${NPCART.giver(id, 32)}<div class="t">${esc(d.name)}<span>${QUESTS.canJoin(S, id) ? "They're here. Ask to join." : `Find them at ${esc(d.giver)}.`}</span></div>${QUESTS.canJoin(S, id) ? `<button class="btn sm pri" data-act="qjoin" data-id="${id}">Join</button>` : ""}</div>`;
     }).join("");
     const coopRun = coopUI && coopUI.card ? coopUI.card() : null;
+    if (typeof JOURNAL2 !== "undefined") {   // [journal] the new-player Journal: Main / Side / Jobs / Factions / Done (journal2.js)
+      jTab = JOURNAL2.norm(jTab);
+      const extraPanels = (ids) => ids.map(([id, h]) => [id, (() => { try { return h(); } catch (e) { return ""; } })()]).filter(([, h]) => h && h.trim()).map(([id, h]) => idPanel(id, h)).join("");
+      let legend = ""; try { if (typeof NCLEGEND !== "undefined" && NCLEGEND.on(S) && S.nc2 && S.nc2.legend) legend = NCLEGEND.journal(S); } catch (e) { /* [endgame QA] the legend track also lives in World news */ }
+      const coop = coopRun && S.dungeon ? miscCard("", `Co-op run: ${esc(S.dungeon.place)}`, `You're clearing ${esc(S.dungeon.place)} with your party, room by room. Open the Travel tab to carry on.`, `<button class="btn sm pri" data-act="tabgo" data-id="map">Carry on</button>`) : "";
+      const sideX = (avail ? `<h3 class="qcat">${W2("People with a quest for you", "Ludzie z zadaniem dla ciebie")}</h3><div class="list">${avail}</div>` : "") + maps
+        + (typeof MENUS !== "undefined" ? "" : extraPanels([["rumours", () => typeof RUMOURS !== "undefined" ? RUMOURS.panel(S) : ""], ["wev", () => typeof WORLDEV !== "undefined" ? WORLDEV.journal() : ""], ["ncg", () => typeof GATES !== "undefined" ? GATES.journal() : ""], ["nce", () => typeof NCEND !== "undefined" ? NCEND.journal() : ""], ["ncr", () => typeof NCREM !== "undefined" ? NCREM.journal() : ""], ["event", () => festPanel()]]))
+        + extraPanels([["guide", () => guideCard()]]);
+      const jobsX = extraPanels([["bounty", () => bountyPanel()], ["caravan", () => caravanJobPanel()]]);
+      const facX = work ? `<h3 class="qcat">${W2("Guild work", "Praca dla gildii")}</h3><div class="list">${work}</div>` : "";
+      const tKind = (src) => JOURNAL2.taskKind({ src, key: "" });
+      const doneQuests = doneIds.map((id) => JOURNAL2.doneCard(S, QUESTS.L[id].name, QUESTS.L[id].giver || "", JOURNAL2.questKind(id), UIART.quest(id, 40), null, id)).join("")
+        + (S.taskLog || []).filter((x) => x.how === "done").map((x) => JOURNAL2.doneCard(S, x.title, `${x.giver || ""}${x.from ? ` · ${x.from}` : ""}`, tKind(x.src), "", null)).join("");
+      if (TK && tab === "log" && jTab !== "done") setTimeout(() => TK.markSeen(S), 0);   // the "New" tag shows once
+      const introJ = typeof INTRO !== "undefined" && INTRO.active && INTRO.active(S) && INTRO.beatOf(S)?.kind === "journal";
+      return JOURNAL2.panel(S, jTab, { pos: livePos(), isTracked: (id) => QUESTS.tracked(S)?.id === id && !(S.trackQ !== id && introJ), confirm: TK ? TK.confirmKey : null,
+        extras: { main: legend + coop, side: sideX, jobs: jobsX, fac: facX }, doneQuests });
+    }
     const sections = [
       ["Active", "active", story.length + (TK ? TK.count(S, "active") : 0)],
       ["Misc", "misc", miscQ.length + (work ? 1 : 0) + (maps ? 1 : 0) + (TK ? TK.count(S, "misc") : 0)],
@@ -4223,6 +4256,7 @@
     if (typeof FAKEPLAY !== "undefined" && b.dataset.id && FAKEPLAY.handles(a) && FAKEPLAY.isFake(b.dataset.id)) { SOUND.fx("click"); return void fpSafe(() => FAKEPLAY.act(S, a, b.dataset.id, fpCtx({ k: b.dataset.k }))); }   // [fakeplay] talking, travelling, trading, fighting with AI travellers
     if (a && a.startsWith("dbg") && typeof BARGAIN !== "undefined") return void BARGAIN.act(S, b, { say, show: (t, m) => { persist(); renderPanel(true); showMessage(t, m); } });   // Daedric bargains: bind, ascend, refuse, break (bargains.js)
     if (a && a.startsWith("affl") && typeof AFFL !== "undefined") return void AFFL.act(S, b, { say, show: (t, m) => { persist(); renderPanel(true); showMessage(t, m); } });   // afflictions: cures and favours; the temple rites get a popup (afflictions.js)
+    if (typeof INVMARK !== "undefined" && INVMARK.onClick(b, S, { say })) return;   // [herotab] sell all junk in one tap
     if (typeof INVQOL !== "undefined" && INVQOL.onClick(b, S, { say, openModal, closeModal, stall: (id) => stalls.find((d) => d.id === id),   // inventory helpers: Keep, junk, undo sale, confirms (invqol.js)
       render: () => { persist(); renderPanel(true); if ($("#sky")) renderMenu(); }, again: (ds) => { const x = document.createElement("button"); Object.assign(x.dataset, ds); onPanelClick({ target: x }); },
       sellMode: () => { shopMode = "sell"; renderPanel(true); }, heavyPack: () => { delete S.invSort; sky = { ...sky, page: "items", cat: "all", q: "", sel: null, sort: "weight", dir: 1 }; renderMenu(); } })) return;
@@ -4436,13 +4470,22 @@
       case "bpick": if (typeof BEASTART !== "undefined") BEASTART.pick = BEASTART.pick === b.dataset.id ? null : b.dataset.id; renderPanel(true); break;
       case "bperk": { const [tr, id] = b.dataset.id.split(":"); const m = CURSE.takePerk(S, tr, id); persist(true); SOUND.fx(/: /.test(m) ? "levelup" : "click"); toast(m); renderPanel(true); break; }
       case "vfeed": say(CURSE.feed(S)); break;
-      case "jtab": jTab = b.dataset.id; renderPanel(true); if (typeof MENUTOP !== "undefined") MENUTOP.top(); else scrollTo(0, 0); break;
+      case "jwhat": if (typeof JOURNAL2 !== "undefined") { JOURNAL2.showWhat = b.dataset.id === "1"; renderPanel(true); } break;   // [journal] "What should I do now?"
+      case "jhint": S.ux = S.ux || {}; S.ux.jhint = 1; persist(true); renderPanel(true); break;
+      case "jway": {   // [journal] Show the way: track it, light the road in gold and open the map there
+        const n = b.dataset.place, p = WORLD.places[n]; if (!p) break;
+        if (b.dataset.k) S.trackQ = b.dataset.k;
+        if (typeof MAPQOL !== "undefined" && !MAPQOL.routeOn(S, "place", n)) MAPQOL.setRoute(S, "place", n);
+        persist(true); closeMenu?.(); tab = "map"; selected = n; follow = false; center = [p[0], p[1]]; if (zoom < 2) zoom = 2.4; renderTabs(); renderPanel(true); renderPicked(); bump(); scrollTo(0, 0);
+        toast(W2(`The way to ${NM.place(n)} is lit in gold on your map.`, `Droga do: ${NM.place(n)} świeci na mapie na złoto.`)); break;
+      }
+      case "jtab": jTab = typeof JOURNAL2 !== "undefined" ? JOURNAL2.norm(b.dataset.id) : b.dataset.id; renderPanel(true); if (typeof MENUTOP !== "undefined") MENUTOP.top(); else scrollTo(0, 0); break;
       case "tasktrack": case "taskdrop": case "taskact": if (typeof NPCTASKS !== "undefined") NPCTASKS.onClick(a, b.dataset.id, { S, persist: () => persist(true), render: () => { renderPanel(true); bump(); }, toast }); break;   // npctasks.js
       case "qtrack": { const id = b.dataset.id; S.trackQ = QUESTS.tracked(S)?.id === id && S.trackQ === id ? null : id; persist(); renderPanel(true); bump(); toast(S.trackQ ? `★ Tracking ${QUESTS.L[id]?.name || "the quest"}.` : "No quest tracked: the first active quest shows."); break; }
       case "qmap": { const n = b.dataset.place, p = WORLD.places[n]; if (!p) break; closeMenu?.(); tab = "map"; selected = n; follow = false; center = [p[0], p[1]]; if (zoom < 2) zoom = 2.4; renderTabs(); renderPanel(true); renderPicked(); bump(); scrollTo(0, 0); break; }
       case "rowpick": if (typeof FOEFIELD !== "undefined" && FOEFIELD.setChoice(S, b.dataset.id)) { persist(true); renderPanel(true); toast(FOEFIELD.rowSaid(S)); } break;   // [rows] Front / Back / Auto, saved with this loadout
       case "tabgo": if (toScreen(b.dataset.id)) break; renderTabs(); renderPanel(true); bump(); if (typeof MENUTOP !== "undefined") MENUTOP.top(); else if (b.closest(".mn-sub")) $("#side").scrollIntoView({ block: "start" }); else scrollTo(0, 0); break;
-      case "jgo": { const id = b.dataset.id, to = MOVED[id] || ["log", "active"]; closeMenu?.(); tab = to[0]; if (to[0] === "social") { socTab = to[1]; socWith = null; } if (to[0] === "log") jTab = to[1]; renderTabs(); renderPanel(true); bump(); requestAnimationFrame(() => { const el = $("#j-" + id); if (el) { const y = el.getBoundingClientRect().top + scrollY - 64; scrollTo({ top: y, behavior: "auto" }); } else scrollTo(0, 0); }); break; }
+      case "jgo": { const id = b.dataset.id, to = MOVED[id] || ["log", "active"]; closeMenu?.(); tab = to[0]; if (to[0] === "social") { socTab = to[1]; socWith = null; } if (to[0] === "log") jTab = typeof JOURNAL2 !== "undefined" ? JOURNAL2.norm(to[1], "j-" + id) : to[1]; renderTabs(); renderPanel(true); bump(); requestAnimationFrame(() => { const el = $("#j-" + id); if (el) { const y = el.getBoundingClientRect().top + scrollY - 64; scrollTo({ top: y, behavior: "auto" }); } else scrollTo(0, 0); }); break; }
       case "festclaim": { const m = FEST.claim(S); if (!m) break; SOUND.fx("levelup"); say(m); publishCard(); break; }
       case "festgift": { const m = FEST.innGift(S); if (m) { SOUND.fx("coin"); say(m); } break; }
       case "clancol": clanDraft = { ...clanDraft, name: $("#clanname")?.value, tag: $("#clantag")?.value }; clanDraft.colors[+b.dataset.i] = b.dataset.id; renderPanel(true); break;
