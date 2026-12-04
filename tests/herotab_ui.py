@@ -74,7 +74,7 @@ async def run(b, W, H, lang, reduce=False):
     await shot("sky")
     k0 = await pg.evaluate("document.querySelector('.ss').dataset.ss")
     if W < 900:   # a swipe on the sky moves to the next sign
-        await pg.evaluate("(()=>{const c=document.querySelector('.ss-car'); c.scrollLeft+=c.querySelector('.ss-card').offsetWidth+8;})()"); await pg.wait_for_timeout(700)
+        await pg.evaluate("(()=>{const c=document.querySelector('.ss-car'); c.scrollLeft+=c.querySelector('.ss-card').offsetWidth+8;})()"); await pg.wait_for_timeout(1100)
     else:
         await pg.keyboard.press("ArrowRight"); await pg.wait_for_timeout(700)
     k1 = await pg.evaluate("document.querySelector('.ss').dataset.ss")

@@ -162,7 +162,7 @@ const STARSKY = (() => {
   }
 
   // ------------------------------------------------------------ drawing
-  let view = "sky", pick = null, planning = false, fly = "", took = null, carKey = "";
+  let view = "sky", pick = null, planning = false, fly = "", took = null, carKey = "", carPos = null, carT = 0;
   const cur = () => (typeof TABMENU !== "undefined" ? TABMENU.starSkill : null);
   const setCur = (k) => { if (typeof TABMENU !== "undefined") TABMENU.starSkill = k; };
   const ui = () => (live && window.__ui) || {};
@@ -268,7 +268,9 @@ const STARSKY = (() => {
     const car = el.querySelector(".ss-car");
     if (car) {
       const on = car.querySelector(".ss-card.on");
-      if (on) { car.scrollLeft = on.offsetLeft - (car.clientWidth - on.offsetWidth) / 2; carKey = on.dataset.id; }
+      // a redraw while the sky is being swiped keeps it where the finger left it (else: the chosen sign in the middle)
+      if (Date.now() - carT < 900 && carPos != null) { car.scrollLeft = carPos; setTimeout(() => settle(car), 120); }
+      else if (on) { car.scrollLeft = on.offsetLeft - (car.clientWidth - on.offsetWidth) / 2; carKey = on.dataset.id; }
       wireCar(car);
     }
     const big = el.querySelector(".ss-big"); if (big) { wireBig(big); readable(big); clearOfCard(el, big); if (keyFocus) { keyFocus = false; const g = big.querySelector("g.st.sel circle.core"); if (g) { const r = g.getBoundingClientRect(), b = big.getBoundingClientRect(); if (r.left < b.left + 30 || r.right > b.right - 30 || r.top < b.top + 30 || r.bottom > b.bottom - 30) { big.scrollLeft += r.left - (b.left + b.width / 2); big.scrollTop += r.top - (b.top + b.height / 2); } } } }
@@ -318,7 +320,7 @@ const STARSKY = (() => {
   function wireCar(car) {
     if (car.dataset.ssw) return; car.dataset.ssw = "1";
     let t = 0;
-    car.addEventListener("scroll", () => { clearTimeout(t); t = setTimeout(() => settle(car), 90); }, { passive: true });
+    car.addEventListener("scroll", () => { carPos = car.scrollLeft; carT = Date.now(); clearTimeout(t); t = setTimeout(() => settle(car), 90); }, { passive: true });
     // PC: drag the sky with the mouse, the wheel slides it
     let drag = null;
     car.addEventListener("pointerdown", (e) => { if (e.pointerType === "mouse" && e.button === 0) drag = { x: e.clientX, l: car.scrollLeft, moved: 0 }; });
