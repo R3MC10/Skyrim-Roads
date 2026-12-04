@@ -34,7 +34,7 @@ const HEROHUB = (() => {
     const skillName = (k) => { try { return pl() && typeof I18N !== "undefined" ? (I18N.name ? I18N.name("skill", k, k) : I18N.tr(k)) || k : k; } catch { return k; } };
     out.push(["stars", L("Skills", "Umiejętności"), pts > 0 ? L(`The star sky · ${pts} to spend`, `Gwiezdne niebo · do wydania: ${pts}`) : top ? `${skillName(top)} ${S.skills[top].lvl}` : "", pts > 0 ? pts : 0, true]);
     let w = 0, cap = 0; try { w = Math.round(G.carried(S)); cap = Math.round(G.capacity(S)); } catch { /* no engine */ }
-    out.push(["items", L("Items", "Przedmioty"), `${w}/${cap} · ${S.gold || 0} ${L("gold", "zł.")}`, 0, true]);
+    out.push(["items", L("Items", "Przedmioty"), `${w}/${cap} · ${S.gold || 0} ${L("gold", "złota")}`, 0, true]);
     const sp = (S.spells || []).length;
     out.push(["magic", L("Magic", "Magia"), `${L(`${sp} spell${sp === 1 ? "" : "s"}`, `zaklęcia: ${sp}`)} · ${word("Magicka")} ${(() => { try { return G.maxMagicka(S); } catch { return "–"; } })()}`, 0, true]);
     if (opened(S, "perks")) out.push(["perks", L("Perks", "Atuty"), pts > 0 ? L(`${pts} point${pts === 1 ? "" : "s"} to spend`, `punkty do wydania: ${pts}`) : L("What you've learned", "Czego się nauczyłeś"), pts > 0 ? pts : 0, true]);
@@ -63,7 +63,7 @@ const HEROHUB = (() => {
     return `<div class="hh-stats">
       <div class="hh-lvl"><span class="hh-ring" style="--p:${pct(xp, need)}"><b class="num">${S.level}</b></span><div><small>${L("Level", "Poziom")}</small><span class="num">${xp}/${need}</span></div></div>
       ${vit("h", word("Health"), hp, mh, "hp")}${vit("m", word("Magicka"), mm, mm, "mp")}${vit("s", word("Stamina"), ms, ms, "sp")}
-      <div class="hh-chips">${ctx.armor != null ? `<span title="${L("Armor", "Pancerz")}">${L("Armor", "Pancerz")} <b class="num">${ctx.armor}</b></span>` : ""}${ctx.damage != null ? `<span>${L("Damage", "Obrażenia")} <b class="num">${ctx.damage}</b></span>` : ""}<span class="gold">${S.gold || 0} ${L("gold", "zł.")}</span><span class="${w > cap ? "danger-high" : ""}">${L("Load", "Ciężar")} <b class="num">${w}/${cap}</b></span></div></div>`;
+      <div class="hh-chips">${ctx.armor != null ? `<span title="${L("Armor", "Pancerz")}">${L("Armor", "Pancerz")} <b class="num">${ctx.armor}</b></span>` : ""}${ctx.damage != null ? `<span>${L("Damage", "Obrażenia")} <b class="num">${ctx.damage}</b></span>` : ""}<span class="gold">${S.gold || 0} ${L("gold", "złota")}</span><span class="${w > cap ? "danger-high" : ""}">${L("Load", "Ciężar")} <b class="num">${w}/${cap}</b></span></div></div>`;
   }
   /* the whole card: ctx.figure (the hero's picture html), ctx.extra (anything ui.js adds under it: next level line, fight row...) */
   function card(S, ctx = {}) {

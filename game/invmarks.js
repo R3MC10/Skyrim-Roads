@@ -38,13 +38,13 @@ const INVMARK = (() => {
     const fence = typeof TOWNS !== "undefined" && TOWNS.canFence && TOWNS.canFence(S);
     const j = INVQOL.junk(S, !!fence); if (!j.length) return "";
     const tot = j.reduce((a, x) => a + (x.price || 0), 0);
-    if (canShop) return `<div class="iq-jbar"><button class="btn pri iq-jnow" data-act="iqjunknow" data-f="${fence ? 1 : 0}">${L(`Sell all junk · ${j.length} · ${tot} gold`, `Sprzedaj cały złom · ${j.length} · ${tot} zł.`)}</button><button class="btn ghost iq-jsee" data-act="skycat" data-id="junk">${L("See it", "Pokaż")}</button></div>`;
+    if (canShop) return `<div class="iq-jbar"><button class="btn pri iq-jnow" data-act="iqjunknow" data-f="${fence ? 1 : 0}">${L(`Sell all junk · ${j.length} · ${tot} gold`, `Sprzedaj cały złom · ${j.length} · ${tot} złota`)}</button><button class="btn ghost iq-jsee" data-act="skycat" data-id="junk">${L("See it", "Pokaż")}</button></div>`;
     return `<div class="iq-jbar off"><span>${L(`Junk in your pack: ${j.length}. Sell it in one tap at any shop.`, `Złom w plecaku: ${j.length}. Sprzedasz go jednym dotknięciem w każdym sklepie.`)}</span><button class="btn ghost iq-jsee" data-act="skycat" data-id="junk">${L("See it", "Pokaż")}</button></div>`;
   }
   /* sell every piece of junk now (no list to confirm: the shop keeps it an hour, "Buy back" undoes it) */
-  function sellNow(S, fence) {
+  function sellNow(S, fence, t) {
     if (!has()) return "";
-    const r = INVQOL.sellJunk(S, !!fence);
+    const r = t != null ? INVQOL.sellJunk(S, !!fence, t) : INVQOL.sellJunk(S, !!fence);
     return r.n ? `${r.text} ${L("Changed your mind? Buy it back in the shop.", "Zmiana zdania? Odkup to w sklepie.")}` : r.text;
   }
   /* the big picture on a lit stand (the item's painted icon, drawn large) */

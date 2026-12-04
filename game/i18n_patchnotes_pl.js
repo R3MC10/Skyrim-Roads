@@ -7,6 +7,14 @@
 var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, pat: [] };
 (() => {
   const PN = {
+    "b494-herotab": ["Zakładka Bohater: niebo gwiezdnych znaków i wygodniejszy plecak",
+      "Umiejętności to teraz gwiezdne znaki na jednym nocnym niebie z powolną zorzą. Przesuń palcem (albo przeciągnij, albo użyj strzałek), by przejść między nimi; znak pośrodku pokazuje twój poziom, ile gwiazd świeci i następny cel.",
+      "Dotknij znaku, by w niego wlecieć. Twoje atuty świecą złotem, te do wzięcia teraz mają jasny krąg, a następne cele świecą mocniej i mówią, czego jeszcze brakuje. Zapalenie gwiazdy błyska i dzwoni.",
+      "Zaplanuj postać: włącz Plan i dotykaj gwiazd. Zaplanowane gwiazdy są widmowe, a gwiazdy po drodze trafiają do planu same. Pasek na dole mówi, ile plan kosztuje, a Weź następny wydaje punkt na kolejny atut, który możesz wziąć.",
+      "Twój bohater stoi teraz na obrazie miejsca, w którym jesteś, a obok ma zdrowie, magię i wytrzymałość, pancerz, obrażenia, złoto i ciężar. Duże kafelki pod spodem otwierają Umiejętności, Przedmioty, Magię, Atuty, Statystyki i towarzysza.",
+      "Przedmioty: oznaczaj rzeczy jako złom. Złom (razem ze sprzętem gorszym od noszonego) ma własną zakładkę, a w każdym sklepie jeden przycisk sprzedaje go całego jednym dotknięciem. Zmiana zdania? Odkup to w sklepie.",
+      "Przedmioty: liczba obrażeń albo pancerza jest zielona lub czerwona względem tego, co nosisz, a wybrana rzecz pokazuje duży obrazek ze statystykami. Na telefonie szczegóły wysuwają się od dołu, a przyciski są zawsze pod ręką.",
+    ],
     "b492-balance3": ["Poprawki balansu 3: uczciwe walki dla ostrzy i łuków",
       "Niektóre runy na broni liczyły się jako dodatkowe obrażenia, gdy gra dobierała siłę twardego wroga, nawet te, które obrażeń nie dodają (Rozdzieranie, Zguba Pustki, Wysysanie...). Wrogowie dostawali dużo więcej zdrowia, niż twoje ostrze mogło im zabrać. Teraz liczą się tylko runy, które naprawdę ranią.",
       "Skrytobójcy w okolicach 10. poziomu znowu wygrywają większość walk z silnymi wrogami (mniej więcej 8 na 10, było mniej więcej pół na pół).",
