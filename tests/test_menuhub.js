@@ -73,7 +73,7 @@ ok(H.list(S, {}).groups.flatMap((g) => g.tiles.map((t) => t.id)).includes("magic
 const MH = MENUHINTS;
 const has = () => true;
 const h1 = MH.hubStep(has); ok(h1 && h1.id === "hub1", "first hub hint");
-MH.mark("hub1"); ok(MH.hubStep(has).id === "hub2", "next hub hint after Got it");
+MH.mark("hub1"); ok(MH.hubStep(has).id === "hub3", "next hub hint after Got it (the town places left the hub)");
 ok(MH.screenHint("hero") && MH.screenHint("hero").id === "s:hero", "screen hint for Hero");
 MH.mark("s:hero"); ok(!MH.screenHint("hero"), "a screen hint shows once");
 ok(JSON.parse(localStorage.getItem("rotn_mhints")).seen["s:hero"], "seen hints kept on the phone");

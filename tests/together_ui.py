@@ -64,7 +64,7 @@ async def main():
         check(f"{N} phones in one party", okp)
         opened = []
         for pg in P:
-            await pg.evaluate("() => TOGETHER.api.openSocial('together')"); await pg.wait_for_timeout(500)
+            await pg.evaluate("() => { TOGETHER._tab('warband'); TOGETHER.api.openSocial('together'); }"); await pg.wait_for_timeout(500)
             opened.append(await pg.evaluate("() => !!document.querySelector('#tg-root') && !!document.querySelector('[data-act=soctab][data-id=together]')"))
         check("Social -> Together opens on every phone", all(opened))
         board = await P[0].evaluate("() => [...document.querySelectorAll('#tg-root [data-tg=wbtake]')].length")

@@ -301,7 +301,7 @@ const NCSIDE = (() => {
     try {
       const root = document.documentElement;
       let top = Infinity;   // the highest bar along the bottom edge: the tab bar, a town's people strip
-      for (const el of document.querySelectorAll("#tabs, .ls-people")) {
+      for (const el of document.querySelectorAll("#tabs, .ls-people, #locs:not([hidden]) .tv-bar")) {
         const r = el.getBoundingClientRect();
         if (r.height > 0 && r.width > 0 && r.bottom >= innerHeight - 80 && r.top > innerHeight / 2) top = Math.min(top, r.top);
       }

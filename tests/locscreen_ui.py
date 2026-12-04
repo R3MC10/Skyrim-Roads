@@ -49,7 +49,7 @@ async def main():
             r = await pg.evaluate("(()=>{const q=document.querySelector('#locs').getBoundingClientRect(); return [q.width,q.height]})()")
             check(r[0] >= w - 1 and r[1] >= h * 0.8, f"{tag}: the scene fills the screen ({r})")
             n = await pg.evaluate("document.querySelectorAll('#locs .ls-spot').length")
-            check(n >= 12, f"{tag}: signposts for the town's places ({n})")
+            check(n >= 12, f"{tag}: rows for the town's places ({n})")
             title = await pg.evaluate("document.querySelector('#locs .ls-name').textContent")
             check(title == "Whiterun", f"{tag}: title is the place's name ({title})")
             bg = await pg.evaluate("document.querySelector('#locs .ls-bg').style.backgroundImage")
@@ -57,10 +57,13 @@ async def main():
             check(await pg.evaluate(OVER) == [], f"{tag}: nothing sticks out {await pg.evaluate(OVER)}")
             check(await pg.evaluate(SMALL) == [], f"{tag}: every button at least 44 px {await pg.evaluate(SMALL)}")
             check(await pg.evaluate(CLIP) == [], f"{tag}: title and buttons not clipped {await pg.evaluate(CLIP)}")
-            if pc: check(await pg.evaluate(PINS) == [], f"{tag}: signposts apart and in view {await pg.evaluate(PINS)}")
-            else:
-                lst = await pg.evaluate("getComputedStyle(document.querySelector('#locs .ls-spots')).display")
-                check(lst == "grid", f"{tag}: phone shows the signposts as a list ({lst})")
+            # [towntab] townview.js: places stand on the painting (apart, inside it); the short list below holds every place
+            tvp = await pg.evaluate("""()=>{const st=document.querySelector('#locs .tv-stage').getBoundingClientRect(); const ps=[...document.querySelectorAll('#locs .tv-pin')].filter(p=>!p.hidden).map(p=>[p.dataset.id||'q',p.querySelector('.tv-pc').getBoundingClientRect()]); const out=[];
+              for(const [id,q] of ps){ if(q.left<st.left-1||q.right>st.right+1||q.top<st.top-1||q.bottom>st.bottom+1) out.push('outside:'+id); }
+              for(let i=0;i<ps.length;i++)for(let j=i+1;j<ps.length;j++){const a=ps[i][1],b=ps[j][1]; if(a.left<b.right-2&&b.left<a.right-2&&a.top<b.bottom-2&&b.top<a.bottom-2) out.push(ps[i][0]+'/'+ps[j][0]);} return [ps.length,out]}""")
+            check(tvp[0] >= 6 and tvp[1] == [], f"{tag}: places on the painting, apart and in view {tvp}")
+            rows = await pg.evaluate("document.querySelectorAll('#locs .tv-list .ls-spot').length")
+            check(rows >= 12, f"{tag}: the list under the picture has every place ({rows})")
             ppl = await pg.evaluate("document.querySelectorAll('#locs .ls-who').length")
             check(ppl >= 2, f"{tag}: people here along the bottom ({ppl})")
             await pg.wait_for_timeout(600); await pg.screenshot(path=f"{OUT}/whiterun_{tag}.png")
@@ -111,7 +114,7 @@ async def main():
                 check(await pg.evaluate(OVER) == [], f"{tag}: {slug}: nothing sticks out {await pg.evaluate(OVER)}")
                 check(await pg.evaluate(SMALL) == [], f"{tag}: {slug}: buttons at least 44 px {await pg.evaluate(SMALL)}")
                 await pg.wait_for_timeout(400); await pg.screenshot(path=f"{OUT}/{slug}_{tag}.png")
-                await pg.evaluate("document.querySelector('#locs .ls-spot[data-id=main]').click()"); await pg.wait_for_timeout(400)
+                await pg.evaluate("document.querySelector('#locs .ls-spot[data-id=main]').click()"); await pg.wait_for_timeout(400)   # (also pinned in the bar: .tv-act[data-id=main])
                 vis = await pg.evaluate("!!document.querySelector('#locs .ls-sheet[data-sheet=main]:not([hidden])')")
                 check(vis, f"{tag}: {slug}: its own card opens on the scene")
                 check(await pg.evaluate(SMALL) == [], f"{tag}: {slug}: card buttons at least 44 px {await pg.evaluate(SMALL)}")
