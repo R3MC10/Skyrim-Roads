@@ -1,4 +1,16 @@
 import asyncio, sys
+
+# [mgthief] the lock is mg_thief.js now (pins / wafers / wards / rune rings): solve it, or snap one pick by forcing it
+SOLVE = """()=>{ const L=IMM.lock, T=MGTHIEF, f=(e)=>L.feed(e);
+  if (L.pins) { f(['t', L.mech==='spool' ? L.tLo+(L.spoolMax-L.tLo)*0.5 : (L.tLo+L.tHi)/2]);
+    for (let g=0; g<20 && !L.over; g++) { const b = L.mech==='wafer' ? L.pins.findIndex(p=>p.state!=='set') : T.bindIdx(L); f(['x', b]); for (let v=0.02; v<L.pins[b].h; v+=0.02) f(['l', v]); f(['l', L.pins[b].h]); f(['r']); } }
+  else if (L.wards) { for (const w of L.wards) { f(['m', w.at-0.03, w.g]); f(['m', w.at+0.03, w.g]); } f(['m', 0.97, 0.5]); f(['m', 0.97, 1]); }
+  else for (let g=0; g<10 && !L.over; g++) { f(['a', L.rings[L.cur].gate]); f(['s']); } }"""
+SNAP = """()=>{ const L=IMM.lock, T=MGTHIEF, f=(e)=>L.feed(e), b0=L.broken;
+  for (let g=0; g<30 && L.broken===b0 && !L.over; g++) {
+    if (L.pins) { f(['t', 1]); f(['x', Math.max(0, T.bindIdx(L))]); f(['l', 1]); f(['r']); }
+    else if (L.wards) { const w=L.wards.find(x=>x.at>L.d)||L.wards[0]; f(['m', Math.max(0, w.at-0.1), w.g>0.5?0:1]); f(['m', w.at+0.1, w.g>0.5?0:1]); }
+    else { const R=L.rings[L.cur]; f(['a', R.gate+90]); f(['s']); } } }"""
 from playwright.async_api import async_playwright
 _SHOTS = (__import__("os").environ.get("SHOTS") or __import__("os").path.join(__import__("tempfile").gettempdir(), "rotn_shots")).replace("\\", "/").rstrip("/") + "/"   # screenshots: $SHOTS or the temp folder
 __import__("os").makedirs(_SHOTS, exist_ok=True)
@@ -37,19 +49,15 @@ async def main():
             shown = await treasure(); res.append(f"{style} lock game shown {shown}")
             await pg.screenshot(path=f"{OUT}{style}_lock.png")
             locks0 = await pg.evaluate("window.__dbg.save().lt?.locks||0")
-            await pg.evaluate("()=>{ IMM.lock.angle=IMM.lock.spot; document.querySelector('#lpang').value=Math.round(IMM.lock.spot); }")
-            t = await pg.query_selector("#lpturn"); bb = await t.bounding_box()
-            await pg.mouse.move(bb["x"]+bb["width"]/2, bb["y"]+bb["height"]/2); await pg.mouse.down(); await pg.wait_for_timeout(250)
+            await pg.evaluate(SOLVE)   # [mgthief] a careful hand through the lock's own inputs (mgthief_ui.py plays them with real touches)
             await pg.screenshot(path=f"{OUT}{style}_lock_turning.png")
-            await pg.wait_for_timeout(700); await pg.mouse.up(); await pg.wait_for_timeout(600)
+            await pg.wait_for_timeout(1300)
             locks1 = await pg.evaluate("window.__dbg.save().lt?.locks||0")
             res.append(f"{style} opened: overlay gone {not await pg.query_selector('#lockpick')} locks {locks0}->{locks1} room {await pg.evaluate('window.__dbg.save().dungeon?.room?.type||null')}")
             await clear(); await pg.screenshot(path=f"{OUT}{style}_after_open.png")
             # 2) break a pick: aim far away, hold
             shown = await treasure(); tries0 = await pg.evaluate("window.__dbg.save().dungeon?.room?.tries")
-            await pg.evaluate("()=>{ const L=IMM.lock; L.angle = L.spot>90 ? 0 : 180; }")
-            t = await pg.query_selector("#lpturn"); bb = await t.bounding_box()
-            await pg.mouse.move(bb["x"]+bb["width"]/2, bb["y"]+bb["height"]/2); await pg.mouse.down(); await pg.wait_for_timeout(900); await pg.mouse.up(); await pg.wait_for_timeout(200)
+            await pg.evaluate(SNAP); await pg.wait_for_timeout(200)
             picks = await pg.evaluate("IMM.lock?.picks"); broken = await pg.evaluate("IMM.lock?.broken")
             res.append(f"{style} break: shown {shown} tries {tries0} picks now {picks} broken {broken}")
             # 3) no quick roll any more (mini-games are always on); leave it

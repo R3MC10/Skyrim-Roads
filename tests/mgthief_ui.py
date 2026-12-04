@@ -91,7 +91,7 @@ HELP = """() => {
       __mgt.ev('pointerup', fp, id, pt, extra);
       return { hit: st.hit, caught: st.caught, peak: +st.peak.toFixed(2), pid: st.pid, waited, log: st.hit ? [] : log.filter((x, i, a) => i > 0 && x[2] !== a[i - 1][2]).slice(0, 12) };
     },
-    grab: async () => { const st = __mgt.st(), pk = st.pk; await __mgt.stroke(__mgt.dense([[50, 50], [50 + pk.purse[0] - st.hand[0], 50 + pk.purse[1] - st.hand[1]]], 6), 95); await __mgt.sleep(50); await __mgt.stroke(__mgt.dense([[30, 30], [70, 80], [20, 90]], 8), 96); return { caught: st.caught, A: st.A }; },
+    grab: async () => { const st = __mgt.st(), pk = st.pk; await __mgt.stroke(__mgt.dense([[50, 50], [50 + pk.purse[0] - st.hand[0], 50 + pk.purse[1] - st.hand[1]]], 6), 95, 'touch', 16); await __mgt.sleep(50); if (!st.over) await __mgt.stroke(__mgt.dense([[30, 30], [70, 80], [20, 90]], 8), 96, 'touch', 16); await __mgt.sleep(200); return { caught: st.caught, A: st.A }; },
   };
 }"""
 
@@ -151,8 +151,8 @@ async def phone(b, lang):
         ok(out and out.get("auto") and await gone(pg, "#lockpick"), f"{tag}: Auto -> the old roll ({out})")
         # the dungeon chest path: IMM.pick → the room's own roll, forced open
         r = await pg.evaluate("""async () => { const S = G.newSave('Thief', 'Thief', 'nord'); S.dungeon = {}; S.dungeon.room = { type: 'treasure', tier: 2, tries: 3, text: 'A chest.' }; S.dungeon.theme = 'cave';
-          window.__runs = []; IMM.pick('dungeon', (c) => { window.__runs.push([c, S._lockForce]); }, S); await __mgt.sleep(400); const o = await __mgt.pins(); await __mgt.sleep(900); return { o, runs: window.__runs }; }""")
-        ok(r is not None and r["o"]["opened"] and r["runs"] == [["pick", True]], f"{tag}: a dungeon chest: opened → the room's pick is forced open ({r and r['runs']})")
+          window.__runs = []; IMM.pick('dungeon', (c) => { window.__runs.push([c, S._lockForce]); }, S); await __mgt.sleep(400); const o = await __mgt.pins(); for (let i = 0; i < 80 && !window.__runs.length; i++) await __mgt.sleep(100); return { o, runs: window.__runs }; }""")
+        ok(r is not None and r["o"]["opened"] and r["runs"] == [["pick", True]], f"{tag}: a dungeon chest: opened → the room's pick is forced open ({r and r['runs']}, {r and r['o']})")
     # pockets
     for pid in (("pouch", "satchel", "pocket") if full else ("pouch",)):
         await pg.evaluate(f"__mgt.pocket({{ pocket: '{pid}', seed: 9 }})"); await pg.wait_for_timeout(500)
@@ -232,7 +232,7 @@ async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path=CHROME, args=["--no-sandbox"])
         part = os.environ.get("PART", "")   # PART=pc or PART=phone runs just one (the full run takes a while on a busy machine)
-        for lang in ("en", "pl"):
+        for lang in os.environ.get("LANGS", "en,pl").split(","):   # LANGS=en for one language
             if part != "pc": await phone(b, lang)
             if part != "phone": await pc(b, lang)
         await b.close()
