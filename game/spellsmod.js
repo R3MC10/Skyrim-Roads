@@ -355,6 +355,36 @@ const SPELLSMOD = (() => {
       try { return comboAfter(this, sp, id, before, out); } catch (e) { return out; }
     };
   }
+  // the cast effect of each new spell and rite (movefx.js draws spell:<id>; without a recipe the cast played no effect at all)
+  if (typeof MOVEFX !== "undefined" && MOVEFX.SPELL) {
+    const R = (p, c, d, i, g = 0, z = 1, k = 0) => ({ p, c, d, i, g, z, k });
+    const FX = {
+      ember_needle: R("fire", "flame", "shard", "embers", 0, 0.7, 2), rime_dart: R("frost", "frost", "comet", "shatter", 0, 0.7, 2),
+      arc_whip: R("shock", "crackle", "arc", "flash", 0, 0.9, 3), cinderfall: R("fire", "flame", "sky", "blast", "char", 1.3, 3),
+      glacier_lance: R("frost", "frost", "lance", "impale", "frost", 1.4, 2), thunderhead: R("shock", "crackle", "storm", "flash", "char", 1.3, 3),
+      ashen_mantle: R("fire", "smoke", "none", "cloak", "char", 1.1, 3), winters_maw: R("frost", "frost", "vortex", "engulf", "frost", 1.5, 3),
+      mending_breath: R("heal", "motes", "none", "motes", "ring", 0.9, 5), dawn_lance: R("sun", "rays", "lance", "sear", "burn", 1.2, 2),
+      kindled_vigor: R("gold", "rays", "none", "ring", 0, 1, 5), lifebloom: R("nature", "motes", "none", "orb", "glyph", 1, 2),
+      hallowed_aegis: R("sun", "hex", "none", "hex", "glyph", 1.2, 4), mercys_tide: R("heal", "ripple", "thread", "pillar", 0, 1.2, 5),
+      brittle_touch: R("stone", "flakes", "thread", "shatter", 0, 0.9, 5), leaden_limbs: R("iron", "flakes", "arc", "chains", 0, 1, 3),
+      granite_hide: R("stone", "flakes", "none", "plates", "ring", 1.1, 5), crack_the_shell: R("stone", "crackle", "snap", "shatter", 0, 1, 6),
+      quickening: R("voice", "wisps", "none", "feathers", "ring", 1, 7), mirrorskin: R("illu", "hex", "none", "hex", 0, 1, 8),
+      amber_prison: R("gold", "flakes", "arc", "chains", "ring", 1.2, 9), bone_hound: R("necro", "swirl", "rift", "rift", 0, 0.9, 6),
+      ash_wisp: R("dust", "swirl", "rift", "rift", 0, 0.8, 7), gloam_blade: R("shadow", "swirl", "none", "weapon", 0, 0.9, 5),
+      phantom_pack: R("illu", "swirl", "rift", "rift", 0, 1.2, 8), barrow_warden: R("necro", "smoke", "rift", "rift", "glyph", 1.3, 9),
+      hollow_knight: R("steel", "swirl", "rift", "rift", "char", 1.3, 10), unnerve: R("dread", "smoke", "wave", "ripple", 0, 0.9, 11),
+      war_chant: R("rage", "ripple", "none", "ring", "ring", 1.2, 4), dazzle: R("gold", "rays", "wave", "flash", 0, 1, 6),
+      dread_mask: R("dread", "smoke", "thread", "hex", 0, 1, 12), glamour_veil: R("illu", "wisps", "none", "shimmer", "ring", 1.1, 3),
+      waking_nightmare: R("shadow", "smoke", "aura", "ripple", "ring", 1.3, 13), soul_leech: R("soul", "wisps", "pull", "drainin", 0, 0.9, 2),
+      echo_ward: R("voice", "hex", "none", "hex", "ring", 1, 9), spirit_tithe: R("soul", "wisps", "thread", "drainin", 0, 1, 3),
+      void_brand: R("shadow", "hex", "brand", "sigil", "sigil", 1, 4), mana_rift: R("myst", "swirl", "rift", "drainin", 0, 1.1, 4),
+      starless_hunger: R("shadow", "wisps", "pull", "drainin", "char", 1.2, 5), abyssal_communion: R("blood", "smoke", "vortex", "drainin", "glyph", 1.4, 6),
+      rite_emberfall: R("fire", "flame", "meteor", "engulf", "char", 1.7, 5), rite_hoarfrost: R("frost", "frost", "storm", "shatter", "frost", 1.7, 5),
+      rite_hearthwake: R("heal", "rays", "none", "pillar", "glyph", 1.7, 6), rite_drowned_choir: R("water", "swirl", "rift", "rift", "ring", 1.6, 11),
+      rite_mirrors: R("illu", "ripple", "aura", "shimmer", "glyph", 1.6, 4), rite_unmaking: R("myst", "hex", "vortex", "banish", "sigil", 1.7, 7),
+    };
+    for (const [id, r] of Object.entries(FX)) if (!MOVEFX.SPELL[id]) MOVEFX.SPELL[id] = r;
+  }
   // the banner and its icon (reactions.js shows any combo key the fight hands it)
   if ((typeof REACT !== "undefined")) {
     for (const [key, name, ic] of COMBOS) { REACT.NAME[key] = name; REACT.IC[key] = ic; }

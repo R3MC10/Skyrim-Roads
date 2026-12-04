@@ -275,6 +275,7 @@ const MOVEFX = (() => {
     "rx:oil": R("oil", "none", "toss", "splash", 0, 1, 0),
     "rx:mark": R("gold", "rays", "brand", "sigil", 0, 0.9, 33),
     "rx:cover": R("steel", "hex", "thread", "hex", 0, 1, 34),
+    "rx:dodge": R("dust", "wisps", "none", "shimmer", 0, 0.9, 36),   // the dodge roll (combatmod.js)
     recover: R("calm", "wisps", "none", "motes", 0, 0.9, 35),
   });
 
