@@ -249,6 +249,12 @@ jobs:
               exit 0
             fi
           fi
+          tag_ref=$(gh api "repos/$GH_REPO/git/matching-refs/tags/$tag" \
+            --jq ".[] | select(.ref == \"refs/tags/$tag\") | .ref")
+          if [[ -n "$tag_ref" ]]; then
+            current_tag_sha=$(gh api "repos/$GH_REPO/commits/$tag" --jq .sha)
+            test "$current_tag_sha" = "$GITHUB_SHA"
+          fi
           if draft=$(gh release view "$tag" --json isDraft,targetCommitish); then
             jq -e --arg sha "$GITHUB_SHA" '.isDraft and .targetCommitish == $sha' <<< "$draft"
           else
