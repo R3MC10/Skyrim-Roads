@@ -201,24 +201,61 @@ const famOf = { damage: "dmg", rune: "dmg", cloak: "dmg", dot: "dmg", heal: "hea
 // ---- 8. fight sims: a mage with crafted spells vs the same mage with bought ones (both fight systems)
 {
   const rows = [];
+  const simSeed = seed;
+  // Earlier fixtures register spells globally. Every compared mage should learn only bought spells and its one test recipe.
+  for (const [id, sp] of Object.entries(D.SPELLS)) if (sp.custom) delete D.SPELLS[id];
   const bestCloak = (s) => s.spells.filter((id) => D.SPELLS[id]?.kind === "cloak" && !D.SPELLS[id].custom && MAGIC.failChance(s, id) === 0).sort((p, q) => D.SPELLS[q].amount - D.SPELLS[p].amount)[0];
-  for (const L of [10, 20, 30, 40]) {
-    const build = (craft) => {
-      const s = c.make("mage", L); s.location = "Winterhold"; s.gold = 1e6; s.runes = Object.keys(R.RUNES);
-      let id = null;
-      if (craft === "cloak") id = bestCloak(s);
-      else if (craft) { const x = R.craft(s, craft); if (x.err) throw new Error(x.err); id = x.id; }
-      if (craft && !id) return null;
-      if (id) { const rules = G.loadout(s).rules; const i = rules.findIndex((r) => r.if === "always" && /^spell:/.test(r.do)); if (i >= 0) rules[i] = { if: "always", do: "spell:" + id }; else rules.unshift({ if: "always", do: "spell:" + id }); }
-      s.health = G.maxHealth(s); s.healthTs = G.now(); return s;
+  const build = (L, spec) => {
+    const s = c.make("mage", L); s.location = "Winterhold"; s.gold = 1e6; s.runes = Object.keys(R.RUNES);
+    const loadout = G.loadout(s);
+    loadout.mode = "hybrid";   // the saved tactics must be active in both fight engines
+    const damageRule = loadout.rules.find((r) => r.if === "always" && r.do.startsWith("spell:"));
+    let id = damageRule?.do.slice(6);
+    if (spec === "cloak") id = bestCloak(s);
+    else if (spec) {
+      const skills = JSON.parse(JSON.stringify(s.skills));
+      const result = R.craft(s, spec);
+      if (result.err) throw new Error(result.err);
+      id = result.id;
+      s.skills = skills;   // compare the same combat skill, without one fixture's crafting XP
+    }
+    if (!id) return null;
+    const cast = "spell:" + id;
+    const opener = { if: "always", do: cast };
+    loadout.rules = [opener];    // only the opening cast is scripted, even when a round has several AP
+    s.health = G.maxHealth(s); s.healthTs = G.now();
+    return { s, id, cast, opener, crafted: !!D.SPELLS[id].rc };
+  };
+  const fight = ({s, id, opener}, L) => {
+    const f = new G.Fight(s, foeOf(CHIEF, L));
+    const cast0 = f.cast;
+    f.cast = function (spell, ...args) {
+      if (spell === id) opener.off = true;    // restore the normal Smart AI as soon as the real cast happens
+      return cast0.call(this, spell, ...args);
     };
+    return f;
+  };
+  for (const L of [10, 20, 30, 40]) {
     for (const [label, spec] of [["bought", null], ["fire bolt", { el: "fire", dl: "bolt" }], ["frost slow", { el: "frost", dl: "bolt", mods: ["slow"] }], ["shock chain", { el: "shock", dl: "bolt", mods: ["chain"] }], ["bought cloak", "cloak"], ["fire cloak", { el: "fire", dl: "cloak" }]]) {
-      if (!build(spec)) continue;
-      let wI = 0, tI = 0, wT = 0, rT = 0;
+      if (spec === "cloak" && !bestCloak(c.make("mage", L))) continue;
+      let wI = 0, tI = 0, wT = 0, rT = 0, usedI = 0, usedT = 0;
       for (let i = 0; i < N; i++) {
-        const s1 = build(spec), f1 = new G.Fight(s1, foeOf(CHIEF, L)); f1.run({ trySneak: false, t: G.now() }); if (f1.won) wI++; tI += f1.turn || 0;
-        const s2 = build(spec), f2 = new G.Fight(s2, foeOf(CHIEF, L)); const ss = TB.simulate(f2, { t: G.now() }); if (f2.won && !f2.escaped) wT++; rT += ss.round;
+        const pairSeed = (simSeed + 1000 * L + i) >>> 0;
+        seed = pairSeed;
+        const instant = build(L, spec), f1 = fight(instant, L);
+        f1.run({ trySneak: false, t: G.now() });
+        if (f1.won) wI++; tI += f1.turn || 0;
+        usedI += f1.log.some((line) => line.a === instant.cast) ? 1 : 0;
+        if (instant.crafted) R.forget(instant.s, instant.id);
+
+        seed = pairSeed;
+        const turnBased = build(L, spec), f2 = fight(turnBased, L);
+        const ss = TB.simulate(f2, { t: G.now() });
+        if (f2.won && !f2.escaped) wT++; rT += ss.round;
+        usedT += ss.ev.some((ev) => ev.kind === "me" && ev.a === turnBased.cast) ? 1 : 0;
+        if (turnBased.crafted) R.forget(turnBased.s, turnBased.id);
       }
+      ok(usedI === N && usedT === N, `L${L} ${label}: relevant spell cast in every simulated fight (instant ${usedI}/${N}, turn-based ${usedT}/${N})`);
       rows.push({ L, label, win: wI / N, turns: tI / N, tbWin: wT / N, rounds: rT / N });
     }
   }
