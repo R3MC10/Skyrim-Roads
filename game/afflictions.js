@@ -73,7 +73,7 @@ const AFFL = (() => {
     const U = up(s), Dn = down(s);
     if (id === "draugr") return { frost: Math.min(0.4, at([0.1, 0.17, 0.25], st) * U), dun: at([0.05, 0.08, 0.12], st) * U, sneak: Math.round(at([5, 10, 15], st) * U),
       potion: at([0.12, 0.2, 0.28], st) * Dn, price: at([0.05, 0.1, 0.15], st) * Dn };
-    if (id === "daedric") return { dae: at([0.08, 0.12, 0.15], st) * U, favour: Math.round(at([150, 250, 400], st) * U),
+    if (id === "daedric") return { dae: at([0.08, 0.12, 0.13], st) * U, favour: Math.round(at([150, 250, 400], st) * U),
       luck: at([0.1, 0.15, 0.2], st) * Dn, omen: at([0.1, 0.15, 0.2], st) * Dn };
     if (id === "dwemer") return { shock: at([0.1, 0.15, 0.2], st) * U, cOut: at([0.08, 0.12, 0.15], st) * U, cIn: Math.min(0.3, at([0.05, 0.08, 0.1], st) * U),
       sun: at([0.03, 0.04, 0.05], st) * Dn, drain: at([0.015, 0.02, 0.025], st) * Dn, regen: Math.round(at([15, 25, 35], st) * Dn) };
