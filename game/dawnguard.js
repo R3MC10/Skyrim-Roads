@@ -65,7 +65,7 @@ const DAWNGUARD = (() => {
       { title: "The Hunter Hunted", rec: 24, text: "Gunmar's armoured trolls are the Dawnguard's teeth. They're kept in Fallowstone Cave. Kill them before the assault.",
         obj: { clear: "Fallowstone Cave" }, reward: { gold: 450 } },
       { title: "Destroying the Dawnguard", rec: 28, text: "The Scrolls are read and the sun will fail. Only Fort Dawnguard stands in the way. Lead Harkon's assault and break Isran.",
-        obj: { talk: "Fort Dawnguard", label: "Lead the assault on Fort Dawnguard", fight: E("Isran and the Dawnguard", 1500, 60, ["humanoid", "elite"], { boss: true }), allies: [["Lord Harkon", 8], ["Serana", 7], ["Gargoyle", 6]] },
+        obj: { talk: "Fort Dawnguard", label: "Lead the assault on Fort Dawnguard", fight: E("Isran and the Dawnguard", 1200, 60, ["humanoid", "elite"], { boss: true }), allies: [["Lord Harkon", 8], ["Serana", 7], ["Gargoyle", 6]] },
         reward: { gold: 2000, items: ["harkons_sword"], flag: "dgVolkihar", title: "Lord of Volkihar" } },
     ] },
   };
