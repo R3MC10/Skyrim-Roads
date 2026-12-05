@@ -1,0 +1,45 @@
+name: Windows pilot
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - .github/workflows/windows-pilot.yml
+      - desktop/**
+      - game/**
+      - scripts/**
+      - app.js
+      - package.json
+      - package-lock.json
+      - tests/dot-pilot.test.cjs
+      - tests/windows-pilot.e2e.cjs
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pilot:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install game dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Test pilot session rules
+        run: node --test tests/dot-pilot.test.cjs
+      - name: Compile the bundled game
+        run: |
+          $env:WWW = Join-Path (Get-Location) 'desktop/www'
+          npm run build
+      - name: Install desktop dependencies
+        working-directory: desktop
+        run: npm install --no-audit --no-fund --no-package-lock
+      - name: Exercise the pilot in Electron on Windows
+        run: '& .\desktop\node_modules\.bin\electron.cmd tests/windows-pilot.e2e.cjs'

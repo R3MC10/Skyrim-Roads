@@ -1,75 +1,179 @@
 "use strict";
-const {test} = require("node:test");
+
+const { test } = require("node:test");
 const assert = require("node:assert/strict");
-const {EventEmitter} = require("node:events");
-const {generateKeyPairSync,sign} = require("node:crypto");
-const fs = require("node:fs/promises");
-const os = require("node:os"), path=require("node:path");
-const {installDotPilot, valid, gameURL} = require("../desktop/dot-pilot.cjs");
-const pause=ms=>new Promise(r=>setTimeout(r,ms));
-function fixture() {
-  const commands=[], hud=[];
-  const wc = new EventEmitter(), dbg = new EventEmitter();
-  let isAttached=false;
-  dbg.attach=()=>{isAttached=true};
-  dbg.isAttached=()=>isAttached;
-  dbg.detach=()=>{isAttached=false; dbg.emit("detach");};
-  dbg.sendCommand=async(method,params)=>{ commands.push({method,params}); };
-  Object.assign(wc,{debugger:dbg,isDestroyed:()=>false,getURL:()=>"app://game/index.html?pc=setup",send:(_channel,value)=>hud.push(value),capturePage:async()=>({isEmpty:()=>false,toJPEG:()=>Buffer.from([255,216,255,217])})});
-  const win={webContents:wc,isDestroyed:()=>false,getContentSize:()=>[1000,800]};
-  const f9=()=>wc.emit("before-input-event",{preventDefault(){}},{type:"keyDown",key:"F9"});
-  return {wc,win,commands,hud,f9};
+const { EventEmitter } = require("node:events");
+const { installDotPilot, gameURL, PANEL_URL } = require("../desktop/dot-pilot.cjs");
+
+const GAME = "app://game/index.html?pc=setup";
+
+function contents(url) {
+  const events = new EventEmitter();
+  return Object.assign(events, {
+    mainFrame: { url },
+    getURL: () => events.mainFrame.url,
+    isLoadingMainFrame: () => false,
+    isDestroyed: () => Boolean(events.destroyed),
+    close: () => { events.destroyed = true; events.emit("destroyed"); },
+    loadURL: async target => { events.mainFrame.url = target; },
+    setWindowOpenHandler() {},
+    session: { setPermissionRequestHandler() {}, setPermissionCheckHandler() {}, webRequest: { onBeforeRequest() {} } },
+  });
 }
-test("permits only bounded inputs to the game's exact top-level URL",()=>{
-  assert.equal(gameURL("app://game/index.html?pc=setup"),true);
-  assert.equal(gameURL("https://game/index.html"),false);
-  assert.equal(gameURL("app://game/elsewhere"),false);
-  assert.equal(valid({kind:"click",x:0.6,y:0.7}),true);
-  assert.equal(valid({kind:"click",x:1,y:0}),false);
-  assert.equal(valid({kind:"exec",command:"whatever"}),false);
-  assert.equal(valid({kind:"key",key:"Control_L"}),false);
-});
-test("needs owner signature, physical arm, freshness, and stops without replay",async(t)=>{
-  const directory=await fs.mkdtemp(path.join(os.tmpdir(),"dot-pilot-test-"));
-  const owner=generateKeyPairSync("ed25519"), stranger=generateKeyPairSync("ed25519");
-  const f=fixture();
-  const pilot=installDotPilot(f.win,{directory,ownerKey:owner.publicKey.export({type:"spki",format:"der"}).toString("base64")});
-  t.after(async()=>{pilot.close();await pause(25);await fs.rm(directory,{recursive:true,force:true});});
-  await pilot.ready;
-  const {session}=JSON.parse(await fs.readFile(path.join(directory,"session.json"),"utf8"));
-  let seq=0;
-  async function send(action, {key=owner.privateKey,at=Date.now(),overrideSeq,ownerSession=session,ignore=false}={}){
-    const id=overrideSeq ?? ++seq;
-    const message=JSON.stringify({session:ownerSession,seq:id,at,action});
-    const signature=sign(null,Buffer.from(message),key).toString("base64url");
-    await fs.writeFile(path.join(directory,"command.json"),JSON.stringify({message,signature}));
-    if(ignore){await pause(220);return;}
-    for(let i=0;i<30;i++){
-      await pause(40);
-      try {
-        const response=JSON.parse(await fs.readFile(path.join(directory,"reply.json"),"utf8"));
-        if(response.seq===id)return response;
-      } catch {}
+
+function eventFor(sender, senderFrame = sender.mainFrame) {
+  return { sender, senderFrame };
+}
+
+function fixture(t) {
+  const game = contents(GAME);
+  const win = Object.assign(new EventEmitter(), {
+    webContents: game,
+    isDestroyed: () => Boolean(win.destroyed),
+    isVisible: () => true,
+    isFocused: () => !win.blurred,
+    isMinimized: () => false,
+    getContentSize: () => [1280, 860],
+    contentView: { addChildView() {}, removeChildView() {} },
+  });
+  const commands = [];
+  const ipc = new EventEmitter();
+  const emit = ipc.emit.bind(ipc);
+  ipc.emit = (name, event, ...args) => {
+    if (name === "rotn:pilot-permit") {
+      let replied = false;
+      let reply;
+      Object.defineProperty(event, "returnValue", {
+        configurable: true,
+        get: () => reply,
+        set: value => {
+          assert.equal(replied, false, "Electron sends the reply on the first assignment");
+          replied = true;
+          reply = value;
+        },
+      });
     }
-    throw Error("No reply");
+    return emit(name, event, ...args);
+  };
+  ipc.handle = (_name, handler) => { ipc.request = handler; };
+  ipc.removeHandler = () => { delete ipc.request; };
+  game.send = (name, value) => commands.push({ name, value });
+  let time = 0, panel;
+  const pilot = installDotPilot(win, {
+    ipcMain: ipc,
+    createPanel: () => ({ webContents: panel = contents(PANEL_URL), setBounds() {} }),
+    now: () => time,
+  });
+  t.after(() => win.emit("closed"));
+  const request = (...args) => ipc.request(eventFor(panel), ...args);
+  const f9 = () => game.emit("before-input-event", { preventDefault() {} }, { type: "keyDown", key: "F9" });
+  return { pilot, win, game, ipc, commands, request, f9, advance: ms => { time += ms; } };
+}
+
+const image = {
+  isEmpty: () => false,
+  getSize: () => ({ width: 1280, height: 860 }),
+  resize: function ({ width }) { assert.equal(width, 540); return this; },
+  toJPEG: () => Buffer.from([255, 216, 255, 217]),
+};
+
+test("only the top-level local game and its own panel can participate", async t => {
+  assert.ok(gameURL(GAME));
+  assert.ok(!gameURL("https://game/index.html"));
+  assert.ok(!gameURL("app://game/elsewhere"));
+  const f = fixture(t);
+  assert.equal(await f.ipc.request(eventFor(f.game), "start"), false);
+  assert.ok(f.pilot.open());
+  assert.equal(await f.request("frame"), false);
+  assert.equal(await f.request("action", "world"), false);
+  assert.equal(await f.ipc.request(eventFor(f.game), "start"), false);
+  assert.equal(await f.request("start"), true);
+  assert.equal(await f.ipc.request(eventFor(f.game), "frame"), false);
+  assert.equal(await f.request("action", { action: "world" }), false);
+  assert.equal(await f.request("action", "open-file"), false);
+  assert.equal(await f.request("action", "click"), false);
+  f.game.capturePage = async () => image;
+  assert.match(await f.request("frame"), /^data:image\/jpeg;base64,/);
+});
+
+test("actions require a fresh single-use permit from the game frame", async t => {
+  const f = fixture(t);
+  f.pilot.open();
+  await f.request("start");
+  const attempt = f.request("action", "journal");
+  const { session, request } = f.commands.at(-1).value;
+  const child = eventFor(f.game, { url: GAME });
+  f.ipc.emit("rotn:pilot-permit", child, session, request, "journal");
+  assert.equal(child.returnValue, false);
+  const sender = eventFor(f.game);
+  f.ipc.emit("rotn:pilot-permit", sender, session, request, "hero");
+  assert.equal(sender.returnValue, false);
+  f.ipc.emit("rotn:pilot-permit", sender, session, request, "journal");
+  assert.equal(sender.returnValue, true);
+  f.ipc.emit("rotn:pilot-permit", sender, session, request, "journal");
+  assert.equal(sender.returnValue, false);
+  f.ipc.emit("rotn:pilot-result", sender, session, request, "journal", true);
+  assert.equal(await attempt, true);
+  const second = f.request("action", "journal");
+  f.ipc.emit("rotn:pilot-permit", sender, session, request, "journal");
+  assert.equal(sender.returnValue, false, "an older request cannot act in a newer transaction");
+  f.f9();
+  assert.equal(await second, false);
+});
+
+test("F9 discards an in-flight frame and a fresh panel needs consent", async t => {
+  const f = fixture(t);
+  f.pilot.open();
+  await f.request("start");
+  let captured;
+  f.game.capturePage = () => new Promise(resolve => { captured = resolve; });
+  const preview = f.request("frame");
+  f.f9();
+  captured(image);
+  assert.equal(await preview, null);
+  assert.equal(f.pilot.isActive(), false);
+  assert.equal(await f.request("action", "world"), false);
+  assert.ok(f.pilot.open());
+  assert.equal(await f.request("frame"), false);
+});
+
+test("passive previews never extend the idle or absolute consent limits", async t => {
+  const f = fixture(t);
+  f.pilot.open();
+  await f.request("start");
+  f.game.capturePage = async () => image;
+  f.advance(179_999);
+  assert.match(await f.request("frame"), /^data:image\/jpeg;base64,/);
+  f.advance(1);
+  assert.equal(await f.request("frame"), false);
+  assert.equal(f.pilot.isActive(), false);
+
+  f.pilot.open();
+  await f.request("start");
+  for (let i = 0; i < 7; i++) {
+    f.advance(120_000);
+    const attempt = f.request("action", "world");
+    const { session, request } = f.commands.at(-1).value;
+    const sender = eventFor(f.game);
+    f.ipc.emit("rotn:pilot-permit", sender, session, request, "world");
+    f.ipc.emit("rotn:pilot-result", sender, session, request, "world", true);
+    assert.equal(await attempt, true);
   }
-  assert.equal((await send({kind:"start"})).ok,false);
-  f.f9();
-  await send({kind:"start"},{key:stranger.privateKey,ignore:true});
-  assert.equal(pilot.isActive(),false);
-  assert.equal((await send({kind:"start"})).ok,true);
-  assert.equal((await send({kind:"frame"})).ok,true);
-  assert.equal((await send({kind:"click",x:.5,y:.25})).ok,true);
-  assert.deepEqual(f.commands.map(v=>v.params.type),["mouseMoved","mousePressed","mouseReleased"]);
-  assert.deepEqual([f.commands[2].params.x,f.commands[2].params.y],[500,200]);
-  await send({kind:"click",x:.5,y:.25},{overrideSeq:seq,ignore:true});
-  await send({kind:"click",x:.5,y:.25},{at:Date.now()-40000,ignore:true});
-  await send({kind:"click",x:.5,y:.25},{ownerSession:"old",ignore:true});
-  assert.equal(f.commands.length,3);
-  assert.equal((await send({kind:"key",key:"a"})).ok,true);
-  assert.equal(f.commands.at(-1).params.code,"KeyA");
-  f.f9();
-  assert.equal(pilot.isActive(),false);
-  assert.equal((await send({kind:"click",x:.5,y:.25})).ok,false);
-  assert.equal(f.commands.length,5);
+  f.advance(60_000);
+  assert.equal(await f.request("frame"), false);
+});
+
+test("blur, minimize, navigation, and close discard consent", async t => {
+  const f = fixture(t);
+  for (const event of ["blur", "hide", "minimize", "close"]) {
+    assert.ok(f.pilot.open());
+    await f.request("start");
+    f.win.emit(event);
+    assert.equal(await f.request("action", "world"), false);
+  }
+  assert.ok(f.pilot.open());
+  await f.request("start");
+  f.game.emit("did-start-navigation", {}, GAME, false, true);
+  assert.equal(f.pilot.isActive(), false);
+  assert.equal(await f.request("frame"), false);
 });
