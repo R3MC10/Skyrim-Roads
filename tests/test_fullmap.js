@@ -108,8 +108,13 @@ function put(s,n){ s.location=n; s.trip=null; s.dungeon=null; const p=WORLD.plac
   ok(j && j.type==="clear" && DUNGEONS.enterable(j.target) && j.reward>0 && j.reward<=(70+90*DUNGEONS.info(j.target).tier)*1.75, "a farmer's job: clear "+(j&&j.target)+" for "+(j&&j.reward));
   const r=PLACESTUFF.takeJob(s,"Loreius Farm",t);
   ok(r.text && s.jobs.length===1 && !PLACESTUFF.jobOffer(s,"Loreius Farm",t), "job taken, no second one today");
-  s.cleared=s.cleared||{}; s.cleared[j.target]=t+100; const g0=s.gold;
-  TOWNS.checkJobs(s); ok(s.gold===g0+j.reward && !s.jobs.length, "clearing it pays through the usual job check");
+  put(s,j.target); s.cleared=s.cleared||{}; s.cleared[j.target]=t+100; const g0=s.gold;
+  TOWNS.checkJobs(s);
+  ok(s.jobs.length===1 && s.jobs[0].ready && s.gold===g0, "clearing it marks the job ready without paying remotely");
+  TOWNS.handIn(s,j.id);
+  ok(s.jobs.length===1 && s.gold===g0, "only the job giver pays");
+  put(s,"Loreius Farm"); TOWNS.handIn(s,j.id);
+  ok(s.gold===g0+j.reward && !s.jobs.length && s.jobsDone.includes(j.id), "returning to the farmer pays the exact reward");
   ok(!PLACESTUFF.jobOffer(s,"Loreius Farm",t), "done jobs don't come back the same day");
   put(s,"Night Gate Inn"); const d=PLACESTUFF.jobOffer(s,"Night Gate Inn",t); ok(d && d.type==="deliver" && TOWNS.isTown(d.target), "the inn sends a parcel to "+(d&&d.target));
 }

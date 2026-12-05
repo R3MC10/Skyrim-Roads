@@ -30,13 +30,13 @@ const timers = [];
 { let sd = +(process.env.SEED || 7) >>> 0; Math.random = () => { sd = (sd + 0x6D2B79F5) >>> 0; let t = sd; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 const c = { console, Math, Date, JSON, Float64Array, Float32Array, Uint8Array, Int32Array, Uint16Array, Int16Array, Uint32Array, Object, Array, Set, Map, WeakMap, Proxy, Number, String, RegExp, Promise,
   structuredClone, document, localStorage, setTimeout: (f, ms) => { const h = setTimeout(f, ms); timers.push(h); return h; }, clearTimeout, setInterval: (f, ms) => { const h = setInterval(f, ms); timers.push(h); return h; }, clearInterval,
-  requestAnimationFrame: () => 0, cancelAnimationFrame() {}, process: { env: process.env } };
+  setImmediateForFixture: setImmediate, requestAnimationFrame: () => 0, cancelAnimationFrame() {}, process: { env: process.env } };
 c.window = c;
 vm.createContext(c);
 const FILES = ["data.js", "world.js", "terrain.js", "formulas.js", "perks.js", "perkfx.js", "shieldfx.js", "foegroups.js", "legendary.js", "powers.js", "engine.js", "foecap.js", "events.js", "dungeons.js", "towns.js",
   "wevents.js", "weatherfx.js", "enchanting.js", "quests.js", "horses.js", "hall.js", "bounty.js", "visits.js", "cooking.js", "arena.js", "achievements.js", "clans.js", "festivals.js", "wars.js", "curses.js", "smithing.js",
   "social.js", "roam.js", "ammo.js", "tomes.js", "magic.js", "spellbook.js", "mp.js", "spellcraft.js", "shouts2.js", "coop.js", "party.js", "combatai.js", "foeintent.js", "dragons.js",
-  "initiative.js", "tbfight.js", "sharedfight.js", "noautoplay.js", "greatevents.js", "worldevents.js", "rumours.js", "livingworld.js"];
+  "initiative.js", "tbfight.js", "sharedfight.js", "noautoplay.js", "greatevents.js", "worldevents.js", "rumours.js", "livingworld.js", "together.js", "convoy.js", "warband.js"];
 for (const f of FILES) if (fs.existsSync(W + f)) vm.runInContext(fs.readFileSync(W + f, "utf8").replace(/^const (\w+) =/m, "var $1 ="), c, { filename: f });
 c.__fs = fs; c.__W = W; c.__docL = docL;
 
@@ -52,7 +52,8 @@ let fails = 0, n = 0; const ok = (cnd, m) => { n++; if (!cnd) { fails++; console
     "aiset.js": "tactics preview sim on a copy of your save", "ui.js": "tactics test fight on a copy of your save", "arena.js": "Arena duel between two saved builds (both players agreed to it)", "holdrule.js": "hold claim / raid (holdui.js TB.call)", "blackreach.js": "Blackreach map (ui.js tbCall, passed in as ctx.tb)",
     "sides.js": "PvP attack on another side (ui.js tbCall)", "tourney.js": "festival duels and the Grand Arena (tourneyui.js api.tbCall / TB.call)",
     "intro.js": "the escape intro fights (api.ui().tbCall)", "crises.js": "crisis contracts and the ringleader fight (NOAUTO.call)", "heists.js": "guards caught you on a heist (NOAUTO.call in the heist screen)",
-    "fakeplay.js": "fights with travellers: attack, take back, duel, help with their trouble (NOAUTO.call)", "nc_endgame.js": "ancient dragon hunts (NOAUTO.call; hidden new campaign)" };
+    "fakeplay.js": "fights with travellers: attack, take back, duel, help with their trouble (NOAUTO.call)", "nc_endgame.js": "ancient dragon hunts (NOAUTO.call; hidden new campaign)",
+    "convoy.js": "Together unload (manual click coverage below)", "warband.js": "Together bounty charge (manual click coverage below)" };
   const files = __fs.readdirSync(__W).filter((f) => f.endsWith(".js"));
   const runs = files.filter((f) => /\\bf[ab]?\\.run\\(\\s*\\{|new G\\.Fight\\([^)]*\\)\\s*;\\s*f\\.run\\(|\\bf\\.run\\(\\)/.test(__fs.readFileSync(__W + f, "utf8")));
   for (const f of runs) ok(REVIEWED[f], f + " runs a fight that nobody checked opens on the turn-by-turn screen (add it to REVIEWED once it does)");
@@ -75,16 +76,17 @@ let remoteLive = true; const asked = [];
 TB.init({ toast() {}, remote: { ask: (sess, al) => asked.push(al.pid), sync() {}, end() {}, live: () => remoteLive } });
 const click = (attr, data) => { const btn = { dataset: data, disabled: false }; const ev = { target: { closest: (sel) => (sel === "[" + attr + "]" ? btn : null) } }; for (const f of (__docL.click || []).slice()) f(ev); };
 /* the fight screen is open on YOUR turn, and your character hasn't done a thing yet */
-function onMyTurn(label) {
+function onMyTurn(label, partyWait = "") {
   ok(TB.open, label + ": the turn-by-turn fight screen opened");
   const sess = TB.session; if (!sess) return null;
-  ok(sess.cur && sess.cur.id === "me" && !sess.done, label + ": it's waiting for you to pick a move (now: " + (sess.cur && sess.cur.id) + ")");
+  const waitsForMate = partyWait && sess.waiting?.pid === partyWait && asked.includes(partyWait) && sess.cur?.id !== "me";
+  ok(sess.cur && (sess.cur.id === "me" || waitsForMate) && !sess.done, label + ": waiting for a real turn choice (now: " + (sess.cur && sess.cur.id) + ")");
   ok(!sess.ev.some((e) => e.who === "me"), label + ": your character hasn't acted on its own");
   ok(!sess.opts.auto && !sess.autoRest, label + ": no Auto switched on for you");
   return sess;
 }
 /* play it out yourself (attack every turn), then close the screen: the event gets the played result */
-function playOut(sess, label) {
+function playOut(sess, label, asyncResult = false) {
   let g = 0, r = { turn: "me" };
   while (!sess.done && g++ < 400) {
     if (sess.cur && sess.cur.id === "me") { r = sess.act("attack"); if (r && r.err) r = sess.act("end"); if (r && r.turn === "next") r = sess.advance(); }
@@ -94,7 +96,7 @@ function playOut(sess, label) {
   ok(sess.done, label + ": the fight ended");
   const before = results.length;
   TB.close();
-  ok(!TB.open && results.length > before, label + ": the event finished with the fight you played");
+  ok(!TB.open && (asyncResult || results.length > before), label + ": the event finished with the fight you played");
   return results[results.length - 1];
 }
 `, c);
@@ -114,7 +116,7 @@ const H = 3600;
     const mate = party ? { ...COOP.allyFromCard({ id: "mate1", name: "Beta", coop: { prof: { dmg: 20, hp: 300, red: 0.2, role: "fighter" } } }), uid: "mate1", party: true } : null;
     G.setAllyProvider(() => (mate ? [mate] : []));
     click("data-gev", { gev: "fight" });
-    const sess = onMyTurn(label);
+    const sess = onMyTurn(label, party ? "mate1" : "");
     if (sess) {
       ok(sess.f.e.pool && sess.waves === 1, label + ": a charge against the event's shared health (no extra foes or health boost)");
       if (party) { remoteLive = true; let g = 0, r; while (!sess.done && !sess.waiting && g++ < 60) { r = sess.cur.id === "me" ? sess.act("end") : sess.advance(); if (r && r.turn === "next") sess.advance(); }
@@ -211,6 +213,44 @@ const H = 3600;
   }
 }
 
-console.log(fails ? fails + " of " + n + " checks FAILED" : "noautoplay ok (" + n + " checks)");
-__exit(fails ? 1 : 0);
+
+(async () => {
+  // Real Together mount/dispatcher and action handlers; only the network store and peer cards are local fixtures.
+  const recs = new Map();
+  window.Store = { put: async (_, id, val) => { recs.set(id, val); return true; }, change: async (_, id, fn) => { const after = fn(recs.get(id)); recs.set(id, after); return { after }; } };
+  const leader = mk("leader", 30, "Whiterun"), mate = mk("partner", 30, "Whiterun");
+  const grouped = { leader: leader.id, members: [{ id: leader.id, name: leader.name }, { id: mate.id, name: mate.name }] };
+  const choose = async (how) => {
+    const button = { dataset: { tg: how }, closest: () => null };
+    for (const handle of (__docL.click || []).slice()) await handle({ target: { closest: (sel) => sel === "[data-tg]" ? button : null } });
+  };
+  TOGETHER.mount({ ...api, tbCall: window.__ui.tbCall, party: () => grouped, cardOf: id => ({ loc: id === leader.id ? leader.location : mate.location }) });
+  G.now = () => Math.floor(Date.UTC(2026, 10, 24) / 1000);
+  G.setAllyProvider(() => []);
+  const t = G.now();
+  const records = [
+    ["cvsell", "convoy", { kind: "convoy", leader: leader.id, leaderName: leader.name, members: grouped.members, t, state: "rolling", from: "Riverwood", to: "Whiterun", road: ["ambush"], by: { [leader.id]: 1 }, lvl: 20 }],
+    ["wbgo", "warband", WARBAND.start(leader, grouped, "bounty", "skarn", "Whiterun", t, []).doc],
+  ];
+  for (const [action, label, record] of records) {
+    await TOGETHER.put(label, record);
+    S = mate; const before = TOGETHER.get(label);
+    await choose(action);
+    ok(!TB.open && TOGETHER.get(label) === before, label + ": a member cannot trigger the leader's battle or advance the record");
+    S = leader; results = [];
+    await choose(action);
+    const sess = onMyTurn(label);
+    ok(TOGETHER.get(label) === before || (label === "warband" && TOGETHER.get(label).phase === before.phase), label + ": fight unresolved until player acts");
+    if (sess) {
+      ok(sess.act("attack")?.err == null && sess.ev.some((e) => e.who === "me"), label + ": a deliberate attack is recorded");
+      playOut(sess, label, true);
+      await new Promise(resolve => setImmediateForFixture(resolve));
+      ok(results.some(r => r?.fight?.tbPlayed), label + ": result comes from the manually played fight");
+      const last = TOGETHER.get(label);
+      ok(label === "convoy" ? last.state === "sold" : last.phase > before.phase || last.wipes > before.wipes || last.state === "won", label + ": resolution updates the original record");
+    }
+  }
+  console.log(fails ? fails + " of " + n + " checks FAILED" : "noautoplay ok (" + n + " checks)");
+  __exit(fails ? 1 : 0);
+})().catch(err => { console.error(err); __exit(1); });
 `, Object.assign(c, { __exit: (code) => process.exit(code) }));

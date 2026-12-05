@@ -28,6 +28,7 @@ c.__SEEDS = SEEDS; c.__VERBOSE = VERBOSE;
 vm.createContext(c);
 for (const f of fs.readFileSync(W + "index.html", "utf8").match(/<script src="[^"]+"/g).map((m) => m.slice(13, -1)))
   if (fs.existsSync(W + f) && !/^(store|ui)\.js$/.test(f)) { try { vm.runInContext(fs.readFileSync(W + f, "utf8").replace(/^const (\w+) =/gm, "var $1 ="), c, { filename: f }); } catch (e) { if (/^nc_/.test(f)) throw e; } }
+vm.runInContext(fs.readFileSync(path.join(__dirname, 'nc_story2_walk.js'), 'utf8'), c);
 vm.runInContext(`
 NC2_FORCE = undefined; CAMPAIGN2.set(true);
 let n = 0; const fails = []; const HARD = new Set();
@@ -206,6 +207,30 @@ function stepMain(s, id, weak) {
       } }
     else if (o.talk) { strong(s, QUESTS.recOf(id, before) || 5); QUESTS.talk(s, id, clock); }
     else if (o.clear) { clock += 60; s.cleared = s.cleared || {}; s.cleared[o.clear] = clock; }
+    else if (NCQ.DEFS[id]?.stages[before]?.title?.en === "Room for Them" && typeof TDIST !== "undefined") {
+      const town = "Whiterun", tid = "d_whiterun_temple";
+      at(s, town); strong(s, QUESTS.recOf(id, before) || 8);
+      let job = s.tdist?.t?.[tid];
+      if (!job) {
+        const readyAt = s.tdist?.cd?.[tid];
+        if (readyAt && clock < readyAt) clock = readyAt;
+        const taken = TDIST.take(s, tid);
+        if (!taken.ok) return id + "#" + before + " couldn't take healer's district job: " + taken.err;
+        job = s.tdist.t[tid];
+      }
+      if (job.type === "bring") G.give(s, job.item, job.n);
+      else if (job.type === "visit") { at(s, job.to); TDIST.sync(s); at(s, town); }
+      const handed = TDIST.handIn(s, tid);
+      if (!handed.ok) return id + "#" + before + " couldn't hand in healer's district job: " + handed.err;
+    }
+    // These progression checks use existing player-action fixtures instead of remembrance.
+    else if (NCQ.DEFS[id]?.stages[before]?.title?.en === "The Troll Trail") {
+      strong(s, QUESTS.recOf(id, before) || 10); ncTrailStage(s);
+    }
+    else if (NCQ.DEFS[id]?.stages[before]?.title?.en === "Held Until Payment") { ncHeldStage(s); }
+    else if (NCQ.DEFS[id]?.stages[before]?.title?.en === "The Night Before") {
+      at(s, "Whiterun"); if (s.gold < 50) s.gold += 50; TOWNS.rentRoom(s);
+    }
     else if (!o.go) { for (const [want, opts] of REMEMBER) { remember(s, Math.max(want, 0), opts || {}); tickAll(s); if (s.quests[id].done || s.quests[id].stage > before) break; } }
     tickAll(s);
   } finally { nightV = false; }
