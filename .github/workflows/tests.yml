@@ -3,25 +3,54 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+permissions:
+  contents: read
 jobs:
-  node-tests:
+  test-shard:
+    name: Game tests (shard ${{ matrix.shard }})
     runs-on: ubuntu-latest
     timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - name: Syntax check every game file
+        if: matrix.shard == 0
         run: for f in game/*.js app.js desktop/*.js; do node --check "$f" || exit 1; done
       - name: Server dependencies (accounts server and shared world, for test_server.js / test_hub.js)
         working-directory: server
         run: npm ci --no-audit --no-fund
       - name: Game tests (quick set; long balance sims skipped)
         working-directory: tests
+        env:
+          SHARD: ${{ matrix.shard }}
+          SHARD_COUNT: 12
         run: |
+          set -euo pipefail
+          mapfile -t tests < <(printf '%s\n' test_*.js | LC_ALL=C sort | grep -vE "bal_sim|bal_stack|qscale|_main")
+          if (( ${#tests[@]} < SHARD_COUNT )); then echo "Missing game tests"; exit 1; fi
           fail=0
-          for t in $(ls test_*.js | grep -vE "bal_sim|bal_stack|qscale|_main"); do
+          for i in "${!tests[@]}"; do
+            if (( i % SHARD_COUNT != SHARD )); then continue; fi
+            t="${tests[i]}"
             if timeout 600 node "$t" > "/tmp/$t.log" 2>&1; then echo "ok   $t"; else echo "FAIL $t"; tail -20 "/tmp/$t.log"; fail=1; fi
           done
-          exit $fail
+          exit "$fail"
+  node-tests:
+    # Preserve the existing check name; a failed, skipped or cancelled shard blocks it.
+    if: always()
+    needs: test-shard
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: All game-test shards must pass
+        env:
+          RESULT: ${{ needs.test-shard.result }}
+        run: test "$RESULT" = success
