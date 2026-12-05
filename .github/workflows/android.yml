@@ -1,12 +1,16 @@
 name: Build the Android app
 # Started once per full hour by hourly-release.yml when main changed.
-# Hotfix: run this workflow by hand to ship at once.
+# Hotfix after checks: run hourly-release.yml on main to skip the hourly wait.
 on:
   workflow_dispatch:
+concurrency:
+  group: roads-cross-platform-release
+  cancel-in-progress: false
 permissions:
   contents: write
 jobs:
   build:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -45,6 +49,7 @@ jobs:
         with:
           name: www
           path: www
+          if-no-files-found: error
           retention-days: 3
       - name: Full-size game files for the PC app's quick updates (before the phone shrink below)
         # the PC app updates its game from these: full pictures and music, like the PC install itself
@@ -78,7 +83,12 @@ jobs:
         env:
           BUILD_NUMBER: ${{ github.run_number }}
         run: chmod +x gradlew && (./gradlew assembleRelease --no-daemon --stacktrace || (echo "Retrying once (downloads sometimes fail)"; sleep 90; ./gradlew assembleRelease --no-daemon --stacktrace --refresh-dependencies))
-      - run: cp android/app/build/outputs/apk/release/app-release.apk RoadsOfTheNorth.apk
+      - name: Verify the Android release signature
+        run: |
+          apksigner=$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -1)
+          test -x "$apksigner"
+          "$apksigner" verify --verbose android/app/build/outputs/apk/release/app-release.apk
+          cp android/app/build/outputs/apk/release/app-release.apk RoadsOfTheNorth.apk
       - name: Pack the game files for quick in-app updates (no reinstall)
         run: |
           SHELL_V=$(grep -o 'int SHELL = [0-9]*' android/app/src/main/java/com/r3mc10/roadsofthenorth/UpdaterPlugin.java | grep -o '[0-9]*$')
@@ -105,36 +115,42 @@ jobs:
           done
           ls -la game-shell*.zip
       - name: Write latest.json (newest build, file sizes and SHA-256 checksums the app checks)
-        continue-on-error: true   # without it phones fall back to the GitHub API
         env:
           TO: ${{ github.run_number }}
         run: |
           SHELL_V=$(grep -o 'int SHELL = [0-9]*' android/app/src/main/java/com/r3mc10/roadsofthenorth/UpdaterPlugin.java | grep -o '[0-9]*$')
           node scripts/latestjson.mjs "$TO" "$SHELL_V" . > latest.json
           cat latest.json
-      - name: Publish it as a download
-        uses: softprops/action-gh-release@v2
+      - name: Write the release notes
+        run: |
+          {
+            printf '%s\n' "$CHANGES"
+            cat <<'EOF'
+
+          ---
+          Open this page on your Android phone, tap **RoadsOfTheNorth.apk**, then open the download.
+          The first time, Android asks to allow installing apps from your browser: allow it.
+          Newer builds install over the old one and keep your offline save.
+          After that, the app updates itself in the background: no reinstalling needed.
+
+          **PC (Windows):** download **RoadsOfTheNorth-PC-setup.exe** (installs, adds a Start menu icon) or **RoadsOfTheNorth-PC-portable.exe** (just run it).
+          Both update the game by themselves in the background: no new download needed.
+          Windows may say "unrecognised app": click *More info*, then *Run anyway*. Esc works as Back; F11 toggles full screen.
+          EOF
+          } > release-notes.md
+      - name: Stage Android and game updates
+        uses: actions/upload-artifact@v4
         with:
-          tag_name: build-${{ github.run_number }}
-          name: Roads of the North (build ${{ github.run_number }})
-          make_latest: true
-          files: |
+          name: android-release
+          if-no-files-found: error
+          retention-days: 3
+          compression-level: 0
+          path: |
             RoadsOfTheNorth.apk
             game-shell*.zip
             game-pc*.zip
             latest.json
-          body: |
-            ${{ env.CHANGES }}
-
-            ---
-            Open this page on your Android phone, tap **RoadsOfTheNorth.apk**, then open the download.
-            The first time, Android asks to allow installing apps from your browser: allow it.
-            Newer builds install over the old one and keep your offline save.
-            After that, the app updates itself in the background: no reinstalling needed.
-
-            **PC (Windows):** download **RoadsOfTheNorth-PC-setup.exe** (installs, adds a Start menu icon) or **RoadsOfTheNorth-PC-portable.exe** (just run it).
-            Both update the game by themselves in the background: no new download needed.
-            Windows may say "unrecognised app": click *More info*, then *Run anyway*. Esc works as Back; F11 toggles full screen.
+            release-notes.md
 
   windows:
     needs: build
@@ -160,12 +176,101 @@ jobs:
           # without this file the installed PC game can't update itself (build 100 shipped without one)
           if (-not (Test-Path dist/win-unpacked/resources/app-update.yml)) { Write-Error "app-update.yml missing: the PC app couldn't update itself"; exit 1 }
           Get-Content dist/win-unpacked/resources/app-update.yml
-      - name: Add it to the same download page
-        uses: softprops/action-gh-release@v2
+      - name: Stage Windows installers and updater metadata
+        uses: actions/upload-artifact@v4
         with:
-          tag_name: build-${{ github.run_number }}
-          files: |
+          name: windows-release
+          if-no-files-found: error
+          retention-days: 3
+          compression-level: 0
+          path: |
             desktop/dist/RoadsOfTheNorth-PC-setup.exe
             desktop/dist/RoadsOfTheNorth-PC-portable.exe
             desktop/dist/RoadsOfTheNorth-PC-setup.exe.blockmap
             desktop/dist/latest.yml
+
+  publish:
+    needs: [build, windows]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: android-release
+          path: release
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows-release
+          path: release
+      - name: Publish the complete build
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          BUILD_NUMBER: ${{ github.run_number }}
+        working-directory: release
+        shell: bash
+        run: |
+          tag="build-$BUILD_NUMBER"
+          manifest_shell=$(jq -er '.shell | select(type == "number" and . > 0)' latest.json)
+          [[ "$manifest_shell" =~ ^[0-9]+$ ]]
+          required=(
+            RoadsOfTheNorth.apk "game-shell$manifest_shell.zip" game-pc.zip latest.json
+            RoadsOfTheNorth-PC-setup.exe RoadsOfTheNorth-PC-portable.exe
+            RoadsOfTheNorth-PC-setup.exe.blockmap latest.yml release-notes.md
+          )
+          for file in "${required[@]}"; do
+            test -s "$file" || { echo "::error::Missing or empty release file: $file"; exit 1; }
+          done
+          jq -e --argjson build "$BUILD_NUMBER" --arg shell "$manifest_shell" '
+            .build == $build and .apk.name == "RoadsOfTheNorth.apk" and
+            .game.name == ("game-shell" + $shell + ".zip") and .pcgame.name == "game-pc.zip"
+          ' latest.json
+          jq -r '[.apk, .game, .pcgame, (.deltas // {} | .[]), (.pcdeltas // {} | .[])][] |
+            [.name, .size, (.sha256 // "-")] | @tsv' latest.json > manifest-assets.tsv
+          while IFS=$'\t' read -r name size checksum; do
+            [[ "$name" =~ ^[A-Za-z0-9][A-Za-z0-9.-]*$ ]]
+            test "$size" = "$(stat -c %s "$name")"
+            if [[ "$checksum" != "-" ]]; then
+              printf '%s  %s\n' "$checksum" "$name" | sha256sum --check
+            fi
+          done < manifest-assets.tsv
+          grep -Fx "version: 1.0.$BUILD_NUMBER" <(tr -d '\r' < latest.yml)
+          installer_checksum=$(awk '{sub(/\r$/, "")} /^sha512: / {print $2}' latest.yml)
+          test "$installer_checksum" = "$(openssl dgst -sha512 -binary RoadsOfTheNorth-PC-setup.exe | openssl base64 -A)"
+
+          latest=$(gh release list --exclude-drafts --exclude-pre-releases --limit 1 --json tagName --jq '.[0].tagName // ""')
+          if [[ "$latest" =~ ^build-([0-9]+)$ ]] && (( BASH_REMATCH[1] >= BUILD_NUMBER )); then
+            echo "::error::Build $BUILD_NUMBER is not newer than $latest"
+            exit 1
+          fi
+          if [[ -n "$latest" ]]; then
+            released_sha=$(gh api "repos/$GH_REPO/commits/$latest" --jq .sha)
+            if [[ "$released_sha" == "$GITHUB_SHA" ]]; then
+              echo "Commit $GITHUB_SHA was already published as $latest"
+              exit 0
+            fi
+          fi
+          tag_ref=$(gh api "repos/$GH_REPO/git/matching-refs/tags/$tag" \
+            --jq ".[] | select(.ref == \"refs/tags/$tag\") | .ref")
+          if [[ -n "$tag_ref" ]]; then
+            current_tag_sha=$(gh api "repos/$GH_REPO/commits/$tag" --jq .sha)
+            test "$current_tag_sha" = "$GITHUB_SHA"
+          fi
+          if draft=$(gh release view "$tag" --json isDraft,targetCommitish); then
+            jq -e --arg sha "$GITHUB_SHA" '.isDraft and .targetCommitish == $sha' <<< "$draft"
+          else
+            gh release create "$tag" --target "$GITHUB_SHA" --draft \
+              --title "Roads of the North (build $BUILD_NUMBER)" --notes-file release-notes.md
+          fi
+
+          mapfile -t game_assets < <(cut -f1 manifest-assets.tsv)
+          assets=("${game_assets[@]}" latest.json RoadsOfTheNorth-PC-setup.exe
+            RoadsOfTheNorth-PC-portable.exe RoadsOfTheNorth-PC-setup.exe.blockmap latest.yml)
+          gh release upload "$tag" "${assets[@]}" --clobber
+          for asset in "${assets[@]}"; do
+            printf '%s\t%s\tuploaded\n' "$asset" "$(stat -c %s "$asset")"
+          done | sort > expected-assets.tsv
+          gh release view "$tag" --json assets --jq '.assets[] | [.name, .size, .state] | @tsv' |
+            sort > uploaded-assets.tsv
+          diff -u expected-assets.tsv uploaded-assets.tsv
+          gh release edit "$tag" --draft=false --latest
+          gh release view "$tag" --json isDraft,url,tagName,targetCommitish

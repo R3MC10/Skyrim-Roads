@@ -148,9 +148,14 @@ const GMENCH = (() => {
   }
   /* [bal3] hit()'s extra damage on average, with no dice and no side effects (COMBATAI.swing reads it through ENCH.hitExpect).
      d = the blow before the rune, as hit() gets it in ctx.dmg */
-  function expect(f, en, em, d) {
+  function expect(f, en, em, d, rounds) {
     const kind = WEAPON[en.effect][3];
-    if (kind === "mg_ember") return em * (f.foeSt?.burn || f._wild ? 1.5 : 1);
+    if (kind === "mg_ember") {
+      if (f.foeSt?.burn || f._wild) return em * 1.5;
+      // The first round has to ignite the target; the rune then refreshes its own burn.
+      const selfIgnites = rounds > 1 && typeof PFX !== "undefined" && PFX.hitFoe && !PFX.foeImmune?.(f, "burn");
+      return em * (selfIgnites ? 1 + 0.5 * (1 - 1 / rounds) : 1);
+    }
     if (kind === "mg_rime") return em;
     if (kind === "mg_storm") return em * (isCaster(f) ? 1.5 : 1);
     if (kind === "mg_hbane") return isHollow(f) ? em : 0;
@@ -163,7 +168,7 @@ const GMENCH = (() => {
     return 0;   // leech, plunder, harvest, hex: no damage
   }
   const baseExp = ENCH.hitExpect;
-  ENCH.hitExpect = function (f, en, em, d) { return WEAPON[en && en.effect] ? expect(f, en, em, d) : baseExp ? baseExp.apply(this, arguments) : em; };
+  ENCH.hitExpect = function (f, en, em, d, rounds) { return WEAPON[en && en.effect] ? expect(f, en, em, d, rounds) : baseExp ? baseExp.apply(this, arguments) : em; };
   const baseHit = ENCH.onHit;
   ENCH.onHit = function (f, en, em, ctx) { return WEAPON[en && en.effect] ? hit(f, en, em, ctx) : baseHit.apply(this, arguments); };
 

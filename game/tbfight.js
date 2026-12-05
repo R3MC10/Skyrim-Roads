@@ -271,6 +271,8 @@ const TB = (() => {
       this.grp = grp;
       // turn-based foes are tougher (you act more than once a round); real players make it harder still
       const tg = f.tags; this.kind = f.e.boss ? "boss" : tg.has("elite") || f.e.danger === "high" ? "tough" : "normal";
+      const t = opts.t || G.now();
+      f.dark = G.isNight(t) || !!(f.wx && f.wx.aim < 1);
       // the foe gets enough health for a fight of about T.rounds rounds against what you (and friends) deal a round,
       // within bounds, so fights don't end in two rounds at one level and drag on at another
       const dpr = this.estimate(f);   // you, your followers and summons, and every teammate's own turn
@@ -285,8 +287,6 @@ const TB = (() => {
       f.e.tbHp = this.ehpMax;
       f.regenMp *= MP_REGEN; f.regenSp *= SP_REGEN;   // several actions a round need a bit more breath and magicka per round
       f.tb = true;
-      const t = opts.t || G.now();
-      f.dark = G.isNight(t) || !!(f.wx && f.wx.aim < 1);
       f.hidden = opts.hidden != null && !opts.enemyFirst ? opts.hidden : opts.trySneak !== false && !opts.enemyFirst && Math.random() < G.hiddenChance(f.s, f.e, t);
       this.foeLevel = f.e.level ?? f.s.level;
       this.trash = f.e.danger === "low" && !f.e.boss;   // skeevers and mudcrabs can still be one-shot
@@ -306,36 +306,72 @@ const TB = (() => {
          Critical Charge, Marksman, Leap Attack...) land once, but swing() read at the start of the fight counted them in
          every round, so a two-hander with them met a foe sized for ~1.5x what it really dealt (test_combos: a level-25
          two-hander beat a Bandit chief 8% of the time). The opener's extra is spread over the fight instead. */
-      const fh = f.firstHit; let open1 = 0, paN = 0;
+      const fh = f.firstHit; let open1 = 0, firstPower = 0;
       try {
         const ai = typeof COMBATAI !== "undefined" && COMBATAI.swing;
         if (ai && fh) { const a1 = COMBATAI.swing(f, !!(f.paCost && f.paCost <= f.sp)); f.firstHit = false; open1 = Math.max(0, a1 - COMBATAI.swing(f, !!(f.paCost && f.paCost <= f.sp))); }
         f.firstHit = false;
-        const sw = ai ? COMBATAI.swing(f, false) : f.weaponDamage();
+        const sw = ai ? COMBATAI.swing(f, false, R) : f.weaponDamage();
         if (f.regenSp > 0 && G.maxStamina) {
           /* [post-combat2 balance] a turn holds up to 3 AP of moves paid in stamina, so what you deal a round follows your
              stamina: what comes back each round plus your pool spread over the fight, a power attack first when you can
              afford it. (A flat "two swings a turn" guess let strong heroes end fights in 3-5 rounds.) */
-          const cut = 1 - (st.spCut || 0), atk = Math.max(1, (ATK_SP[f.wt] || 9) * cut), pa = (f.wt === "bow" || f.wt === "crossbow" ? Math.max(f.paCost || 0, AIM_SP * (ATK_SP[f.wt] || 9)) : f.paCost || 0) * cut;   // the same aimed-shot price cost() charges
-          let B = f.regenSp * SP_REGEN + T.est.pool * G.maxStamina(s) / R, n = 0;
-          if (ai && pa > 0 && B >= pa) { w = COMBATAI.swing(f, true); B -= pa; n = 1; paN = 1; }
-          /* [bal3] the same move again in a turn costs more (REPEAT: 1x, 1.5x, 2x) and Auto stops at two of a kind, so B
-             buys fewer plain blows than B / atk: k blows take atk * (k + REPEAT/2 * k(k-1)). An archer (36 a shot) was sized
-             for ~2.2 arrows a round and really looses ~1.8 (stack sim: level-30 archers' foes e 1.3-1.45) */
-          const u = B / atk, q = REPEAT / 2, kb = q > 0 ? (-(1 - q) + Math.sqrt((1 - q) * (1 - q) + 4 * q * Math.max(0, u))) / (2 * q) : u;
-          w = (w + sw * clamp(kb, n ? 0 : 1, Math.min(2, MAX_ACTS - 2 * n))) * T.est.k;   // [threeap] a power attack takes 2 of the 3 AP
+          const atk = cost(f, "attack", this).sp;
+          const again = cost(f, "attack", { st, used: { attack: 1 } }).sp;
+          const heavy = cost(f, "power_attack", this);
+          const needs = Math.max(heavy.sp, heavy.eng?.sp || 0);
+          const maxSp = G.maxStamina(s), regen = f.regenSp * SP_REGEN;
+          const pwr = ai && needs > 0 ? COMBATAI.swing(f, true, R) : 0;
+          let sp = f.sp, total = 0, powerUses = 0;
+          const attacks = typeof STACKS === "undefined" && f.weapon?.enchant?.effect === "venom" ? [] : null;
+          // Spend and restore stamina turn by turn. Averaging the initial pool before
+          // choosing a move loses real opening turns where both strikes can be paid.
+          for (let r = 0; r < R; r++) {
+            const two = sp >= atk + again;
+            const follow = sp >= needs && sp >= heavy.sp + atk;
+            const regular = sw * (two ? 2 : 1);
+            const strong = sp >= needs ? pwr + (follow ? sw : 0) : 0;
+            if (pwr > 0 && strong > regular) {
+              total += strong;
+              sp -= heavy.sp + (follow ? atk : 0);
+              if (!r) firstPower = pwr;
+              powerUses++;
+              attacks?.push(follow ? 2 : 1);
+            } else {
+              total += regular;
+              attacks?.push(two ? 2 : 1);
+              sp -= atk + (two ? again : 0);
+            }
+            sp = Math.min(maxSp, Math.max(0, sp) + regen);
+          }
+          // Compare the opening schedule with the established steady-round estimate.
+          // A greedy opening can spend more than a player would over a longer fight.
+          const cut = 1 - (st.spCut || 0), steadyAttack = Math.max(1, (ATK_SP[f.wt] || 9) * cut);
+          const steadyHeavy = (base(f, "power_attack").sp || 0) * cut;
+          const budget = regen + T.est.pool * maxSp / R;
+          const steadyPower = pwr > 0 && steadyHeavy > 0 && budget >= steadyHeavy;
+          const regularBudget = (budget - (steadyPower ? steadyHeavy : 0)) / steadyAttack;
+          const q = REPEAT / 2;
+          const blows = q > 0 ? (-(1 - q) + Math.sqrt((1 - q) * (1 - q) + 4 * q * Math.max(0, regularBudget))) / (2 * q) : regularBudget;
+          const steady = (steadyPower ? pwr : 0) + sw * clamp(blows, steadyPower ? 0 : 1, steadyPower ? MAX_ACTS - 2 : 2);
+          const opening = total / R;
+          if (steady > opening) {
+            firstPower = steadyPower ? pwr : 0;
+            powerUses = steadyPower ? R : 0;
+          }
+          w = Math.max(steady, opening) * T.est.k;
+          if (ai && attacks && typeof ENCH2 !== "undefined" && ENCH2.venomRepeatDamage) w += ENCH2.venomRepeatDamage(f, attacks) * T.est.k;
+          // Quick Draw can buy one extra arrow or bolt when the aiming move costs 1 AP.
+          if (pwr && (f.wt === "bow" || f.wt === "crossbow") && G.P(s, "quick_draw")
+            && f.sp >= needs + atk && heavy.perk === "pa") w += sw * T.est.k / R;
+          if (powerUses && typeof REACT !== "undefined" && REACT.shatterExpect) w += REACT.shatterExpect(f, pwr, w * R) * T.est.k * powerUses / R;
         } else w = sw * (SWINGS[f.wt] || 2) * 0.8;
         w += open1 * T.est.k / R;   // the opening blow's extra, once a fight
-        /* [bal3] two things the steady round left out, which made level 30-40 rogues end elites in ~3.5 rounds and masters
-           in under 5 (stack sim: e 0.5-0.65): a frost rune chills on every hit, so every power attack is a Shatter
-           (reactions.js: +50% of the blow, capped by a share of the foe's health); and a hero who may open hidden lands
-           a sneak attack in round one (as likely as G.hiddenChance; SNEAK2 caps it, and so does the 40% blow cap) */
-        const pa1 = paN ? COMBATAI.swing(f, true) : 0;
-        if (pa1 && typeof REACT !== "undefined" && REACT.shatterExpect) w += REACT.shatterExpect(f, pa1, w * R) * T.est.k;
+        // A hero who may open hidden lands one extra sneak attack, subject to the 40% blow cap.
         const o = this.opts, ph = !o ? 0 : o.hidden != null && !o.enemyFirst ? (o.hidden ? 1 : 0) : o.trySneak !== false && !o.enemyFirst && G.hiddenChance ? clamp(G.hiddenChance(s, f.e, o.t || G.now()), 0, 1) : 0;
         if (ai && ph > 0 && !f.mount?.up) {
           const t0 = f.turn, h0 = f.hidden; f.turn = 1; f.hidden = true;
-          try { const sn = COMBATAI.swing(f, !!pa1); w += ph * clamp(sn - (pa1 || sw), 0, HIT_CAP * w * R) / R; } finally { f.turn = t0; f.hidden = h0; }
+          try { const sn = COMBATAI.swing(f, !!firstPower, R); w += ph * clamp(sn - (firstPower || sw), 0, HIT_CAP * w * R) / R; } finally { f.turn = t0; f.hidden = h0; }
         }
       } catch (e) { w = 0; } finally { f.firstHit = fh; }
       const mpB = f.regenMp * MP_REGEN + T.est.pool * f.mp / R;   // magicka a round: what comes back plus the pool spread over the fight
@@ -355,15 +391,18 @@ const TB = (() => {
       }
       let sm = 0;   // a summon you can afford fights beside you
       for (const id of s.spells || []) { const sp = D.SPELLS[id]; if (!sp || sp.kind !== "summon" || !G.spellSummon) continue; try { if (G.spellCost(s, sp) <= f.mp) sm = Math.max(sm, G.spellSummon(s, sp, f).dmg || 0); } catch (e) { /* skip */ } }
-      const me = Math.max(w, m) + T.est.mix * Math.min(w, m) + T.est.sum * sm;   // spellswords mix blades and spells
+      // Melee blows that hit you can also damage the foe through worn Thorns.
+      const thorns = typeof ENCH2 !== "undefined" && ENCH2.thornsExpect ? ENCH2.thornsExpect(f, T.acts[this.kind] + T.party.acts * (this.players || 0)) : 0;
+      const me = Math.max(w, m) + T.est.mix * Math.min(w, m) + T.est.sum * sm + thorns;   // spellswords mix blades and spells
       // [partyboss] a real teammate plays a whole turn on their own phone: what their phone says they deal a round
       // (COOP.profile → dpr), or as much as you if it didn't say; followers, pets and summons deal their blow
       const al = f.allies.reduce((a, x) => a + (isMate(x) ? (mateDpr(x, this.kind) || me) : (x.dmg || 0)), 0);
-      return me + al;
+      const pact = typeof BARGAIN !== "undefined" ? BARGAIN.roundDamage(f) * (1 - 1 / R) : 0;
+      return me + al + pact;
     }
     emit(who, text, kind, extra = {}) {
       if (typeof text === "string" && text.includes("(−0 ")) text = text.replace(/ \(−0 [^)]*\)/g, "");   // [fight-logic] "(−0 stamina)" when there was nothing left to lose says nothing
-      const e = { who, text, kind, round: this.round, hp: Math.max(0, Math.round(this.f.hp)), ehp: Math.max(0, Math.round(this.f.ehp)), ...extra };
+      const e = { who, text, kind, round: this.round, hp: Math.max(0, Math.round(this.f.hp)), ehp: liveHp(this.f.ehp), ...extra };
       if (this.cur && this.cur.u && e.u == null && kind !== "round") e.u = this.cur.u;   // which slot it came from: the roster lights that portrait (initroster.js)
       if (this.remote && this.players && !this.mirror) { const ph = {}; for (const a of this.everyone) if (a.pid) ph[a.pid] = Math.max(0, Math.round(a.hp || 0)); e.ph = ph; }   // every player's health at this moment, for their own screens
       if (this.f._rxPend) { e.rx = this.f._rxPend; this.f._rxPend = null; }   // a combo landed: the banner (reactions.js)
@@ -1077,6 +1116,11 @@ const TB = (() => {
 
   // ------------------------------------------------------------------ the fight screen
   let open = false, ui = null, hooks = {};
+  function turnCaption(name) {
+    if (typeof FIGHTREAD !== "undefined") return FIGHTREAD.foeTurn(name, true);
+    const who = typeof name === "string" ? name.trim() : "";
+    return typeof I18N !== "undefined" && I18N.lang?.() === "pl" ? `Tura: ${who || "Przeciwnik"}…` : `${who || "The foe"}'s turn…`;
+  }
   const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const fast = () => false;   // build 146: the Fast button is gone; an old saved tbFast is ignored
   function init(h) { hooks = h || {}; }
@@ -1255,7 +1299,7 @@ const TB = (() => {
     const recent = vis.filter((e) => e.kind !== "round"), lastE = recent[recent.length - 1];
     const log = recent.slice(-200).map((e) => fmt(e, e === lastE && newEv.includes(e))).join("");
     const atE = playing ? vis[vis.length - 1] : null;   // while playing, the bars show health as of the event on screen
-    const hpMax = G.maxHealth(s), hpNow = Math.max(0, Math.round(atE?.hp ?? f.hp)), ehpNow = Math.max(0, Math.round(atE?.ehp ?? f.ehp));
+    const hpMax = G.maxHealth(s), hpNow = Math.max(0, Math.round(atE?.hp ?? f.hp)), ehpNow = liveHp(atE?.ehp ?? f.ehp);
     const prev = ui.prevBars || { hp: hpNow, ehp: ehpNow, mp: Math.max(0, Math.round(f.mp)), sp: Math.max(0, Math.round(f.sp)) };
     const mpNow = playing ? prev.mp : Math.max(0, Math.round(f.mp)), spNow = playing ? prev.sp : Math.max(0, Math.round(f.sp)), mpMax = G.maxMagicka(s), spMax = G.maxStamina(s);
     ui.prevBars = { hp: hpNow, ehp: ehpNow, mp: mpNow, sp: spNow };
@@ -1286,7 +1330,7 @@ const TB = (() => {
       ${playing ? `<button class="tbskip tbhurry" data-tbx="skip" aria-label="Tap the fight to hurry this turn along"></button>` : ""}`;
     const dockH = `
       <div class="tbdock">
-        <div class="tbap">${playing ? `<em class="them">${esc(R ? R.who(vis[vis.length - 1], sess) : "")}</em>` : mine && typeof FIGHTCTL !== "undefined" && FIGHTCTL.on() ? FIGHTCTL.apHTML(sess) : mine ? `<span>AP</span>${pips(sess.st.acts - sess.myActs, sess.st.acts, "ap")}<em>Your turn${sess.until ? ` <b class="num" id="tbcd">${Math.max(0, Math.ceil((sess.until - Date.now()) / 1000))}s</b>` : ""}</em>` : sess.done ? "" : `<em class="them">${esc(sess.cur?.name || "")}'s turn…</em>`}</div>
+        <div class="tbap">${playing ? `<em class="them">${esc(R ? R.who(vis[vis.length - 1], sess) : "")}</em>` : mine && typeof FIGHTCTL !== "undefined" && FIGHTCTL.on() ? FIGHTCTL.apHTML(sess) : mine ? `<span>AP</span>${pips(sess.st.acts - sess.myActs, sess.st.acts, "ap")}<em>Your turn${sess.until ? ` <b class="num" id="tbcd">${Math.max(0, Math.ceil((sess.until - Date.now()) / 1000))}s</b>` : ""}</em>` : sess.done ? "" : `<em class="them">${esc(turnCaption(sess.cur?.name))}</em>`}</div>
         ${playing ? "" : sess.done ? `<button class="btn pri tbdone" data-tbx="done">${f.won ? (f.escaped ? "Continue" : "Victory — continue") : "Continue"}</button>` : mine ? actionsHTML(sess) : ""}
       </div>`;
     const sheets = `

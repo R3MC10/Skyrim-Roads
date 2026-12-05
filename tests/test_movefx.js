@@ -21,6 +21,19 @@ const missing = spells.filter(([id]) => !M.SPELL[id]).map(([id]) => id);
 ok(!missing.length, "every spell has an effect recipe (missing: " + missing.join(", ") + ")");
 const stale = Object.keys(M.SPELL).filter((id) => !D.SPELLS[id]);
 ok(!stale.length, "no recipe for a spell that doesn't exist (" + stale.join(", ") + ")");
+// Render through the same beat decoder, recipe router, and scene dispatch used in a real fight.
+const mod = spells.filter(([, sp]) => sp.mod);
+ok(mod.length > 0 && mod.some(([, sp]) => sp.kind === "ritual"), "spellsmod and ritual channels were actually loaded");
+for (const [id, sp] of mod) {
+  const a = "spell:" + id;
+  const line = { a, me: sp.kind === "ritual" ? "You begin " + sp.name : sp.name + ": 10", them: "", hp: 100, ehp: 90 };
+  const enc = { e: { name: "Bandit outlaw" }, hp0: 100, ehp0: 100, wt0: "sword", wt: "sword", allies: [] };
+  const beat = F.beatsOf({ ...enc, log: [line] }, { wt: "sword", list: [] }).find(b => b.who === "me");
+  ok(beat && M.keyOf(beat, line) === a && M.recipe(a) === M.SPELL[id], id + ": decoded live beat selects its own recipe");
+  const failed = { ...line, me: sp.name + " fizzles (too advanced for you yet)", ehp: 100 };
+  const failBeat = F.beatsOf({ ...enc, log: [failed] }, { wt: "sword", list: [] }).find(b => b.who === "me");
+  ok(failBeat?.fx === "fizzle" && M.keyOf(failBeat, failed) === null, id + ": fizzle retains the failure visual");
+}
 const sigs = new Map();
 for (const k of M.keys()) { const r = M.recipe(k), sg = M.sig(r); if (sigs.has(sg)) ok(false, `${k} looks the same as ${sigs.get(sg)}`); sigs.set(sg, k); }
 ok(sigs.size === M.keys().length, `${sigs.size} spell and dual-cast effects, each its own`);
@@ -32,7 +45,7 @@ ok(M.keyOf({ who: "me" }, { a: "dual:fireball" }) === "dual:fireball" && M.keyOf
 ok(M.keyOf({ who: "them" }, { a: "spell:fireball" }) === null && M.keyOf({ who: "me", allyOnly: true }, { a: "spell:fireball" }) === null, "only your own casts are drawn this way");
 ok(M.keyOf({ who: "me", move: "bow" }, { a: "attack" }) === null && M.keyOf({ who: "me", move: "crossbow" }, { a: "attack" }) === null, "bow and crossbow shots are arrowfx.js arrows, not move effects");
 // fire, frost and shock spells of the same element look different
-const by = (el) => spells.filter(([, sp]) => sp.element === el && sp.kind === "damage").map(([id]) => M.SPELL[id].d + "/" + M.SPELL[id].i);
+const by = (el) => spells.filter(([, sp]) => sp.element === el && sp.kind === "damage").map(([id]) => M.SPELL[id] ? M.SPELL[id].d + "/" + M.SPELL[id].i : "missing");
 for (const el of ["fire", "frost", "shock"]) { const d = by(el); ok(new Set(d).size >= Math.min(d.length, 5), `${el} damage spells fly differently (${d.join(" ")})`); }
 
 // ---- 2. a scene plays every spell without errors and stays inside its caps
@@ -41,9 +54,13 @@ for (const low of [false, true]) {
   const S = M.scene({ s: 1.6, W: 520, H: 240, groundY: 192, low });
   let maxN = 0, threw = null;
   for (const [id] of spells) for (const dual of [false, true]) for (const miss of [false, true]) {
-    const b = { who: "me", miss, final: id === "fireball" }, m = F.MOVES[M.SPELL[id].d === "none" || M.SPELL[id].d === "rift" ? "self" : "cast"];
+    const b = { who: "me", miss, final: id === "fireball" }, r = M.SPELL[id];
+    if (!r) continue;  // missing recipes already fail the coverage assertion above, without aborting the rest
+    const m = F.MOVES[r.d === "none" || r.d === "rift" ? "self" : "cast"];
     try {
-      for (let u = 0; u <= 1; u += 0.05) { S.tick(0.05); S.step(0.05, b, { a: (dual ? "dual:" : "spell:") + id }, m, u, G); if (Math.abs(u - m.hits[0]) < 0.026) S.hit(b, true); S.drawGround(ctx); S.drawFront(ctx, u * 1000); }
+      const a = (dual ? "dual:" : "spell:") + id;
+      ok(S.step(0, b, { a }, m, 0, G) && S.key() === a, a + ": renderer owns beat (miss=" + miss + ", low=" + low + ")");
+      for (let u = 0; u <= 1; u += 0.05) { S.tick(0.05); S.step(0.05, b, { a }, m, u, G); if (Math.abs(u - m.hits[0]) < 0.026) S.hit(b, true); S.drawGround(ctx); S.drawFront(ctx, u * 1000); }
     } catch (e) { threw = threw || id + ": " + e.message; }
     maxN = Math.max(maxN, S.count());
   }

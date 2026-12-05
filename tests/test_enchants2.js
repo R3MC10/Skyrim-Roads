@@ -110,8 +110,13 @@ const en = (f) => f.weapon.enchant;
 { rand.v = 0.01; const f = fight({}, "thunderclap", 25); f.turn = 2; ENCH.onHit(f, en(f), 25, {}); ok(f.stagger, "thunderclap staggers");
   f.stagger = false; f.turn = 3; ENCH.onHit(f, en(f), 25, {}); ok(!f.stagger, "then it needs a rest"); }
 { const f = fight({ health: 400 }, "reaping", 20); ok(ENCH.onHit(f, en(f), 20, {}).dmg === 20, "reaping");
-  f.ehp = 50; ok(ENCH.onHit(f, en(f), 20, {}).dmg === 60, "reaping triples below a quarter"); }
-{ const f = fight({}, "sundering", 10); const d = [1, 2, 3, 4, 5, 6].map(() => ENCH.onHit(f, en(f), 10, {}).dmg);
+  const average = ENCH.hitExpect(f, en(f), 20, 20, 6);
+  ok(average > 20 && average < 60 && f.ehp === 400, "reaping forecast counts the finishing phase without damaging the foe");
+  f.ehp = 50; ok(ENCH.onHit(f, en(f), 20, {}).dmg === 60, "reaping triples below a quarter");
+  ok(ENCH.hitExpect(f, en(f), 20, 20) === 60, "single-move reaping forecast counts a real finishing hit"); }
+{ const f = fight({}, "sundering", 10);
+  ok(ENCH.hitExpect(f, en(f), 10, 0, 5) === 15 && !f._sunder, "legacy Sundering forecasts its buildup without applying it");
+  const d = [1, 2, 3, 4, 5, 6].map(() => ENCH.onHit(f, en(f), 10, {}).dmg);
   ok(d[0] === 10 && d[4] === 20 && d[5] === 20, "sundering builds up to double: " + d.join(",")); }
 { rand.v = 0.1; const f = fight({ name: "Necromancer", tags: ["humanoid", "mage"] }, "spellbreaker", 30); f.turn = 1; const r = ENCH.onHit(f, en(f), 30, {});
   ok(r.dmg === 30 && f.stagger, "spellbreaker: extra damage and a broken spell");
@@ -122,6 +127,20 @@ const en = (f) => f.weapon.enchant;
   ok(f._venom.length === 3, "venom stacks to 3"); const e0 = f.ehp; const line = { me: "" }; PFX.tick(f, line); ok(e0 - f.ehp >= 24 && /venom 24/.test(line.me), "venom ticks " + line.me);
   const sk = fight({ name: "Skeleton", tags: ["undead"] }, "venom", 8); ENCH.onHit(sk, en(sk), 8, {}); ok(!sk._venom, "the dead don't take poison");
   f.hp = 100; const t = ENCH2.hurt(f, 20); ok(Math.abs(f.hp - 102) < 0.01, "a poisoned foe hits 10% softer " + f.hp); }
+
+// Enemy sizing should account for damage runes without applying their effects.
+{
+  const fire = fight({ health: 500 }, "wildfire", 24);
+  const venom = fight({ health: 500 }, "venom", 8);
+  const skeleton = fight({ name: "Skeleton", tags: ["undead"] }, "venom", 8);
+  ok(ENCH.hitExpect(fire, en(fire), 24, 20) >= 24 && !fire._wild && !fire.pendingEl, "wildfire adds real damage to the estimate without burning the foe");
+  ok(ENCH.hitExpect(venom, en(venom), 8, 20) > 0 && !venom._venom, "living foes size for venom without being poisoned");
+  ok(ENCH.hitExpect(skeleton, en(skeleton), 8, 20) === 0, "venom does not increase an undead foe's health estimate");
+  ok(ENCH2.venomRepeatDamage(venom, [2, 2, 2]) > 0 && !venom._venom, "enemy sizing counts persistent venom without adding status");
+  ok(ENCH2.venomRepeatDamage(skeleton, [2, 2, 2]) === 0, "persistent venom does not size up undead");
+  const stun = fight({}, "thunderclap", 25);
+  ok(ENCH.hitExpect(stun, en(stun), 25, 20) === 0 && !stun.stagger, "stagger is not treated as damage");
+}
 
 // ---- 5. worn effects
 const wear = (s, ...ids) => { for (const i of ids) G.equip(s, G.give(s, i)); };
@@ -148,6 +167,17 @@ const wear = (s, ...ids) => { for (const i of ids) G.equip(s, G.give(s, i)); };
 { const s = fresh(); wear(s, "ench|hide_bracers|huntsman|20|0"); ok(PFX.out(new G.Fight(s, foe({ name: "Wolf", tags: ["beast"] })), {}) >= 1.19, "huntsman vs beasts");
   const s2 = fresh(); wear(s2, "ench|leather_boots|ambusher|30|0"); const f = new G.Fight(s2, foe()); ok(PFX.out(f, {}) >= 1.29, "ambusher first blow"); f.firstHit = false; ok(PFX.out(f, {}) < 1.01, "only the first"); }
 { const s = fresh(); wear(s, "ench|steel_armor|thorns|40|0", "ench|steel_shield|thorns|40|0"); ok(ENCH.worn(s, "e2:thorns") === 30, "stacked thorns capped at 30%"); }
+
+// Thorns contributes to foe sizing only against threats it actually reflects.
+{
+  const s = fresh();
+  wear(s, "steel_sword", "ench|steel_armor|thorns|20|0");
+  const melee = new G.Fight(s, foe({ damage: 40 }));
+  const ranged = new G.Fight(s, foe({ name: "Bandit archer", damage: 40 }));
+  const before = melee.ehp;
+  ok(ENCH2.thornsExpect(melee, 2) > 0 && melee.ehp === before, "Thorns prediction adds melee damage without reflecting a blow");
+  ok(ENCH2.thornsExpect(ranged, 2) === 0, "Thorns prediction does not count ranged attacks");
+}
 
 // ---- 6. perks
 for (const id of ["runic_enchanter", "talisman_maker", "overcharge"]) ok(PERKS.BY_ID[id] && PFX.FX[id], "perk " + id);
@@ -187,6 +217,18 @@ function hero(L, eff, worn) {
   G.loadout(s).rules = [{ if: "hp_below", pct: 40, do: "potion:health" }, { if: "always", do: "attack" }];
   G.setHealth(s, G.maxHealth(s)); s.health = G.maxHealth(s); s.healthTs = G.now();
   return s;
+}
+// Fixed enchantment damage is paid for on each hit, so two affordable plain blows
+// can deal more in a round than spending nearly all stamina on a single heavy blow.
+{
+  rand.v = 0.5;
+  const s = hero(20, "fire"); s.spells = [];
+  const f = new G.Fight(s, enc("Giant", 20));
+  f.wx = null; f.sp = G.maxStamina(s); // isolate the budget from the weather on the day this test runs
+  const st = TB.stats(s, f), heavy = COMBATAI.swing(f, true);
+  const est = TB.Session.prototype.estimate.call({ st, kind: "tough", players: 0, opts: { trySneak: false } }, f);
+  rand.v = null;
+  ok(est > heavy, "enemy sizing models more than a single affordable enchanted heavy hit: " + est);
 }
 function sim(L, mkFoe, eff, worn) {
   let rounds = 0, wins = 0, maxShare = 0, n = 0, rate = 0;

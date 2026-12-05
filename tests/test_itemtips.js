@@ -18,7 +18,7 @@ const bySlot = {};
 for (const id of Object.keys(D.ITEMS)) {
   const it = D.ITEMS[id], h = TIP.html("item:" + id);
   ok(typeof h === "string" && !/undefined|NaN|\[object/.test(h), `${id}: a clean tooltip`);
-  ok(/Value/.test(h) && /Weight/.test(h), `${id}: value and weight`);
+  ok(/\bBase value\b/.test(h) && /\bWeight\b/.test(h), `${id}: base value and weight`);
   const e = effect(h);
   ok(e.length >= 8 && e !== it.name, `${id} (${it.slot}): says what it does, got "${e}"`);
   bySlot[it.slot] = (bySlot[it.slot] || 0) + 1;

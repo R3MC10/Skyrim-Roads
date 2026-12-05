@@ -20,7 +20,10 @@ function fight(cls, lvl, foe) {
   for (const id of ["flames", "firebolt", "healing"]) if (D.SPELLS[id] && !s.spells.includes(id)) s.spells.push(id);
   const e = G.scaleEnemy(foe, lvl);
   const f = new G.Fight(s, e); f.allies = [];
-  const ss = new TB.Session(f, { trySneak: false }); ss.begin(); ss.myActs = 0; ss.used = {}; ss.pots = 0; ss.cur = { id: "me" };
+  const ss = new TB.Session(f, { trySneak: false });
+  // Put the hero on turn before a random opening foe move can raise a ward or prepare a dodge.
+  ss.startRound();
+  ss.cur = { id: "me" };
   return { s, f, ss };
 }
 const useSess = (ss) => Object.defineProperty(TB, "session", { get: () => ss, configurable: true });
@@ -36,6 +39,9 @@ const range = (t) => { const m = /about (\d+)(?:–(\d+))? /.exec(t); return m ?
   }
   const p0 = TB.preview(f, "end", ss); ok(Math.abs(p0.guard - ss.guardLeft()) < 1e-9 && p0.guard > 0, "End turn: the guard it gives " + p0.guard);
   const pc = TB.preview(f, "power_attack", ss); ok(pc.c && pc.c.sp === TB.cost(f, "power_attack", ss).sp, "the cost comes along");
+  f.kit.evade = 1;
+  const dodged = TB.preview(f, "attack", ss), dodgeText = range(TBTIPS.action(f, "attack", TB.cost(f, "attack", ss)));
+  ok(dodged.lo === 0 && dodged.hi > 0 && dodgeText && dodgeText[0] === 0 && dodgeText[1] === dodged.hi, "dodge: tooltip agrees that the attack can miss");
 }
 // 2. a spell: the tooltip and the bar agree
 { const { s, f, ss } = fight("mage", 20, { name: "Bandit outlaw", health: 260, damage: 14, tags: ["humanoid"], level: 20, danger: "medium", gold: [0, 0], text: "" });
@@ -45,6 +51,9 @@ const range = (t) => { const m = /about (\d+)(?:–(\d+))? /.exec(t); return m ?
     const a = "spell:" + sp, p = TB.preview(f, a, ss), t = TBTIPS.action(f, a, TB.cost(f, a, ss)), r = range(t);
     ok(p.hi > 0 && r && r[0] === p.lo && r[1] === p.hi, `${sp}: tooltip "${t}" vs preview ${p.lo}-${p.hi}`);
     ok(p.c.mp > 0, `${sp}: costs magicka ${p.c.mp}`);
+    f.kit.ward = p.raw[1] + 1;
+    const warded = TB.preview(f, a, ss), wardText = range(TBTIPS.action(f, a, TB.cost(f, a, ss)));
+    ok(warded.lo === 0 && warded.hi === 0 && wardText && wardText[0] === 0 && wardText[1] === 0, `${sp}: tooltip agrees that the ward absorbs the full spell`);
   }
   const heal = s.spells.find((id) => D.SPELLS[id]?.kind === "heal");
   if (heal) ok(TB.preview(f, "spell:" + heal, ss).heal > 0, "a healing spell shows what it heals");

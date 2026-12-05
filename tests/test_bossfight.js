@@ -3,7 +3,22 @@
 // balance sim: bosses last longer than before but stay winnable at levels 10, 25 and 40. node test_bossfight.js
 const fs = require("fs"), vm = require("vm"), path = require("path");
 const W = process.env.W || path.join(__dirname, "../game/");
-const c = vm.createContext({ process: { env: process.env }, console, Math, Date, JSON, Float64Array, Float32Array, Uint8Array, Int32Array, Uint16Array, Int16Array, Object, Array, Set, Map, WeakMap, Proxy, Number, String, RUNS: 10 });
+// Use one clock for the suite so paired fights cannot cross a weather boundary.
+const epoch = Date.now();
+class FightDate extends Date {
+  constructor(...args) { super(...(args.length ? args : [epoch])); }
+  static now() { return epoch; }
+}
+const fightMath = Object.create(Math);
+function dice(seed) {
+  let state = (seed * 2654435761) >>> 0 || 1;
+  fightMath.random = () => {
+    state ^= state << 13; state ^= state >>> 17; state ^= state << 5;
+    return (state >>> 0) / 4294967296;
+  };
+}
+dice(1);
+const c = vm.createContext({ process: { env: process.env }, console, Math: fightMath, Date: FightDate, JSON, Float64Array, Float32Array, Uint8Array, Int32Array, Uint16Array, Int16Array, Object, Array, Set, Map, WeakMap, Proxy, Number, String, RUNS: 10 });
 const TBT = fs.readFileSync(path.join(__dirname, "test_tbfight.js"), "utf8");
 const FILES = JSON.parse(TBT.match(/for \(const f of (\[[^\]]+\])\)/)[1]).filter((f) => f !== "tbfight.js" && f !== "foeintent.js")
   .concat(["dragons.js", "priests.js", "daedric.js", "foekit.js", "fightread.js", "foeintent.js", "initiative.js", "tbfight.js", "bossfight.js"]);
@@ -52,6 +67,7 @@ const BANDIT = { name: "Bandit outlaw", health: 60, damage: 10, tags: ["humanoid
 {
   let declared = 0, landed = 0, chips = 0, order = 0, bad = 0;
   for (let i = 0; i < 30; i++) {
+    dice(100 + i);
     const f = fightOf(["warrior", "mage", "twohand"][i % 3], 25, foeOf(CHIEF, 25, { boss: true }));
     const s = new TB.Session(f, { trySneak: false, auto: true });
     let seenChip = false;
@@ -155,7 +171,12 @@ for (const L of [10, 25, 40]) {
   let w1 = 0, w0 = 0, r1 = 0, r0 = 0, h1 = 0, h0 = 0, k = 0, tooQuick = 0, big = 0, ans = 0, brk = 0;
   for (const base of BOSSES) for (let i = 0; i < N / 2; i++) {
     const b = BUILDS[(i + k) % BUILDS.length];
-    const a = boss(b, L, base, true), z = boss(b, L, base, false);
+    // Both arms start with the same clock and random stream for this build and foe.
+    const seed = L * 1000 + k;
+    dice(seed);
+    const a = boss(b, L, base, true);
+    dice(seed);
+    const z = boss(b, L, base, false);
     w1 += a.won; w0 += z.won; r1 += a.rounds; r0 += z.rounds; h1 += a.hpLeft; h0 += z.hpLeft; k++;
     if (a.won && a.rounds <= 2) tooQuick++;
     const bf = a.f.bf; if (bf) { big += bf.landed + bf.broke; ans += bf.answered; brk += bf.broke; }

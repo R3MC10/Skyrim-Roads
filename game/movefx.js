@@ -192,6 +192,54 @@ const MOVEFX = (() => {
     rescue: R("myst", "wisps", "thread", "glint", 0, 1, 3),
     absorb_magicka: R("myst", "wisps", "pull", "drainin", 0, 1),
     soul_rend: R("soul", "wisps", "lance", "drainin", 0, 1.2, 1),
+    // spellsmod.js: live spell and ritual-channel visuals, built from the existing painted primitives.
+    ember_needle: R("hot", "flame", "spear", "embers", 0, 0.63),
+    rime_dart: R("frost", "flakes", "shard", "impale", 0, 0.68),
+    arc_whip: R("shock", "crackle", "arc", "flash", 0, 0.88),
+    cinderfall: R("hot", "smoke", "meteor", "embers", "char", 1.26),
+    glacier_lance: R("frost", "flakes", "lance", "impale", "frost", 1.32),
+    thunderhead: R("shock", "crackle", "sky", "columns", "char", 1.49),
+    ashen_mantle: R("hot", "smoke", "none", "cloak", 0, 1.13),
+    winters_maw: R("frost", "flakes", "vortex", "impale", "frost", 1.66),
+    mending_breath: R("heal", "wisps", "none", "motes", 0, 0.76),
+    dawn_lance: R("sun", "rays", "lance", "sear", "burn", 1.02),
+    kindled_vigor: R("sun", "motes", "none", "ring", 0, 0.93),
+    lifebloom: R("nature", "motes", "none", "pillar", "glyph", 1.18),
+    hallowed_aegis: R("sun", "hex", "none", "hex", "glyph", 1.22),
+    mercys_tide: R("heal", "ripple", "thread", "pillar", "ring", 1.44),
+    brittle_touch: R("stone", "flakes", "snap", "shatter", 0, 0.66),
+    leaden_limbs: R("iron", "flakes", "brand", "chains", 0, 0.95),
+    granite_hide: R("stone", "flakes", "none", "plates", "glyph", 1.12),
+    crack_the_shell: R("ebony", "flakes", "brand", "shatter", 0, 1.08),
+    quickening: R("myst", "ripple", "none", "shimmer", 0, 1.05),
+    mirrorskin: R("voice", "ripple", "none", "hex", 0, 1.14),
+    amber_prison: R("gold", "hex", "lance", "chains", "sigil", 1.43),
+    bone_hound: R("necro", "swirl", "rift", "rift", 0, 0.82),
+    ash_wisp: R("hot", "smoke", "rift", "rift", 0, 0.92),
+    gloam_blade: R("shadow", "swirl", "none", "weapon", 0, 1.12, 2),
+    phantom_pack: R("conj", "wisps", "rift", "rift", "glyph", 1.16, 2),
+    barrow_warden: R("necro", "smoke", "rift", "rift", "glyph", 1.31, 3),
+    hollow_knight: R("iron", "swirl", "rift", "rift", "sigil", 1.46, 4),
+    unnerve: R("shadow", "smoke", "wave", "ripple", 0, 0.74),
+    war_chant: R("rage", "ripple", "none", "ring", 0, 1.02),
+    dazzle: R("illu", "rays", "snap", "flash", 0, 0.92),
+    dread_mask: R("dread", "smoke", "brand", "ripple", 0, 1.10),
+    glamour_veil: R("illu", "ripple", "none", "shimmer", "ring", 1.16),
+    waking_nightmare: R("shadow", "smoke", "vortex", "ripple", "sigil", 1.51),
+    soul_leech: R("soul", "wisps", "pull", "drainin", 0, 0.74),
+    echo_ward: R("voice", "ripple", "none", "hex", "ring", 0.91),
+    spirit_tithe: R("necro", "wisps", "pull", "drainin", 0, 0.97),
+    void_brand: R("shadow", "hex", "brand", "sigil", "sigil", 1.08),
+    mana_rift: R("myst", "swirl", "pull", "drainin", "ring", 1.20),
+    starless_hunger: R("shadow", "smoke", "pull", "drainin", 0, 1.33),
+    abyssal_communion: R("conj", "swirl", "vortex", "drainin", "glyph", 1.52),
+    // A rite here is the opening channel beat, not its later mechanical resolution.
+    rite_emberfall: R("hot", "flame", "none", "sigil", "glyph", 1.54),
+    rite_hoarfrost: R("frost", "flakes", "none", "sigil", "frost", 1.49),
+    rite_hearthwake: R("heal", "rays", "none", "ring", "glyph", 1.38),
+    rite_drowned_choir: R("water", "wisps", "none", "sigil", "ring", 1.47),
+    rite_mirrors: R("illu", "ripple", "none", "hex", "glyph", 1.51),
+    rite_unmaking: R("shadow", "hex", "none", "sigil", "sigil", 1.58),
   };
 
   /* Weapon moves, shouts, powers and forms (batch 2). Extra parts for these:
@@ -274,6 +322,8 @@ const MOVEFX = (() => {
     // ---- reactions and Breathe
     "rx:oil": R("oil", "none", "toss", "splash", 0, 1, 0),
     "rx:mark": R("gold", "rays", "brand", "sigil", 0, 0.9, 33),
+    // This beat readies a dodge; the actual roll, if it happens, belongs to the incoming blow.
+    "rx:dodge": R("dust", "wisps", "aura", "embers", 0, 0.62, 36),
     "rx:cover": R("steel", "hex", "thread", "hex", 0, 1, 34),
     recover: R("calm", "wisps", "none", "motes", 0, 0.9, 35),
   });
@@ -292,6 +342,7 @@ const MOVEFX = (() => {
     if (!b || b.who !== "me" || b.allyOnly) return null;
     const [k, arg0] = String(line?.a || "").split(":"), arg = arg0 || "";
     if (k === "spell" || k === "dual" || k === "scroll") {
+      if (b.fx === "fizzle") return null;  // leave failed casts to the scene's fizzle, not the successful recipe
       let id = k === "scroll" ? (typeof D !== "undefined" && D.ITEMS?.[arg]?.spell) || arg : arg;
       id = baseSpell(id);
       if (!SPELL[id]) return null;

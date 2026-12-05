@@ -133,7 +133,7 @@ const MINIGAME = (() => {
     const t = GRADES[g.kind === "power" || g.hard ? "power" : "normal"];
     if (score >= 0.75) return { mult: t.perfect, label: "Perfect!", cls: "perfect", kind: g.kind };
     if (score >= 0.35) return { mult: t.good, label: "Good", cls: "good", kind: g.kind };
-    return { mult: t.miss, label: g.kind === "rune" ? "Fizzled" : g.kind === "parry" ? "Late" : "Miss", cls: "poor", kind: g.kind };
+    return { mult: t.miss, label: g.kind === "rune" ? "Fizzled" : g.kind === "parry" ? "Late" : (!g.toss && (g.kind === "strike" || g.kind === "power")) ? "Mistimed" : "Miss", cls: "poor", kind: g.kind };
   }
   /* balance sims: what an average player rolls (a quarter Perfect, a fifth Miss) */
   function simGrade(g, rnd = Math.random) { const r = rnd(); return grade(r < 0.25 ? 0.9 : r < 0.8 ? 0.5 : 0.1, g || { kind: "strike" }); }

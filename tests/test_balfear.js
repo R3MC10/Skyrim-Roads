@@ -5,11 +5,19 @@ const fs = require("fs"), vm = require("vm"), path = require("path");
 const W = process.env.W || path.join(__dirname, "../game/");
 const quick = process.argv.includes("--quick");
 const TBT = fs.readFileSync(path.join(__dirname, "test_tbfight.js"), "utf8");
-const LIST = JSON.parse(TBT.match(/for \(const f of (\[[^\]]+\])\)/)[1]).filter((f) => f !== "tbfight.js" && f !== "foeintent.js")
-  .concat(["foeperks.js", "dragons.js", "priests.js", "daedric.js", "foekit.js", "fightread.js", "foeintent.js", "initiative.js", "tbfight.js", "bossfight.js"]);
+const combat = new Set(JSON.parse(TBT.match(/for \(const f of (\[[^\]]+\])\)/)[1]));
+// These fixtures are Nords. Load their frost-resistance racial alongside the
+// existing foe AI in the same order as the game.
+for (const f of [
+  "racefx.js", "foeperks.js", "dragons.js", "priests.js", "daedric.js", "foekit.js", "fightread.js", "bossfight.js",
+]) combat.add(f);
+const index = fs.readFileSync(path.join(W, "index.html"), "utf8");
+const LIST = [...index.matchAll(/<script src="([^"]+\.js)"/g)].map(([, f]) => f).filter((f) => combat.has(f));
+const missing = [...combat].filter((f) => !LIST.includes(f));
+if (missing.length) throw new Error(`Balfear combat scripts missing from game/index.html: ${missing.join(", ")}`);
 function game(withCap) {
   const c = vm.createContext({ process: { env: process.env }, console, Math, Date, JSON, Float64Array, Float32Array, Uint8Array, Int32Array, Uint16Array, Int16Array, Object, Array, Set, Map, WeakMap, Proxy, Number, String, RUNS: 10 });
-  for (const f of [...new Set(LIST)]) if ((withCap || f !== "foecap.js") && fs.existsSync(W + f)) vm.runInContext(fs.readFileSync(W + f, "utf8").replace(/^const (\w+) =/m, "var $1 ="), c);
+  for (const f of LIST) if (withCap || f !== "foecap.js") vm.runInContext(fs.readFileSync(path.join(W, f), "utf8").replace(/^const (\w+) =/m, "var $1 ="), c);
   vm.runInContext(TBT.slice(TBT.indexOf("const LEVELS"), TBT.indexOf("{ const TUNE")) + "; this.make = make;", c);
   return c;
 }

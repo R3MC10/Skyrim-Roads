@@ -73,10 +73,14 @@ const FIGHTNUMS = (() => {
     const r = t.getBoundingClientRect(); return r.width ? { x: r.left + r.width / 2, y: r.bottom, top: r.top, left: r.left, right: r.right } : null;
   }
 
+  // Format the display magnitude alone; preserve incoming values and the sign of a real effect.
+  function signedAmount(value) {
+    const n = Math.round(Math.abs(value));
+    return value > 0 ? `+${n || "<1"}` : value < 0 ? `-${n || "<1"}` : "0";
+  }
   function label(p) {
     if (p.word) return tr(p.word);
-    const n = Math.round(p.n);
-    return (n > 0 ? "+" : "") + n + (p.tag ? " " + p.tag : "") + (p.crit ? "!" : "");
+    return signedAmount(p.n) + (p.tag ? " " + p.tag : "") + (p.crit ? "!" : "");
   }
 
   /* ------------------------------------------------------------------ the pops */
@@ -162,6 +166,6 @@ const FIGHTNUMS = (() => {
     return clamp(px, lo, hi) / Math.max(0.01, vs);
   }
 
-  return { place, extra, pop, nudge, picFoot, picFootOf, sceneSize, label, RISE };
+  return { place, extra, pop, nudge, picFoot, picFootOf, sceneSize, signedAmount, label, RISE };
 })();
 if (typeof module !== "undefined") module.exports = FIGHTNUMS;

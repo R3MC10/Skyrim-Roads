@@ -104,8 +104,11 @@ function kindleCase(setup) {
   const s = fresh(25); s.nc2f.midpoint = 1; s.nc2f["ember:kindle"] = 1; s.nc2 = { remembered: 14 };
   const e = G.scaleEnemy({ ...D.ENCOUNTERS.find((x) => x.name === "Bandit outlaw") }, 25);
   const f = new G.Fight(s, e); f.allies = [];
-  const ss = new TB.Session(f, { trySneak: false, t: G.now() }); ss.begin();
-  let g = 0; while (!ss.done && g++ < 200) { const r = ss.advance(); if (r && r.turn === "me") break; }
+  const ss = new TB.Session(f, { trySneak: false, t: G.now() });
+  // Start on the hero's slot so only the defense set by this case affects Kindle.
+  ss.startRound();
+  ss.idx = ss.order.findIndex((slot) => slot.id === "me");
+  ss.advance();
   f.sp = Math.max(f.sp || 0, 100);
   setup(f);
   const pv = TB.preview(f, "ember:kindle", ss), before = f.ehp;
@@ -118,7 +121,7 @@ function kindleCase(setup) {
   const a = kindleCase(() => {});
   ok(a.pv.hi > 0 && a.dealt === a.pv.hi && a.pv.lo === a.pv.hi, "Kindle: preview " + a.pv.lo + "–" + a.pv.hi + " == hit " + a.dealt);
   const b = kindleCase((f) => { f.kit = f.kit || {}; f.kit.ward = 6; });
-  ok(b.dealt === b.pv.hi && b.pv.hi < a.pv.hi + 1, "Kindle vs a ward: the ward soaks it in the preview and the hit alike (" + b.pv.hi + " / " + b.dealt + ")");
+  ok(b.dealt === b.pv.hi && b.pv.lo === b.pv.hi && b.pv.hi < a.pv.hi, "Kindle vs a ward: the ward soaks it in the preview and the hit alike (" + b.pv.hi + " / " + b.dealt + ")");
   const d = kindleCase((f) => { f.kit = f.kit || {}; f.kit.evade = 0.9; });
   ok(d.pv.lo > 0 && d.dealt === d.pv.hi, "Kindle vs a sidestep: magic isn't sidestepped (" + d.pv.lo + " / " + d.dealt + ")");
 }

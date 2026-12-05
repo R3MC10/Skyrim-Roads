@@ -146,6 +146,23 @@ const hitR = (f, mag, dmg = 30) => ENCH.onHit(f, f.weapon.enchant, mag, { label:
 { const f = fightWith("mg_desperate", 20); f.hp = G.maxHealth(f.s); ok(hitR(f, 20).dmg === 0, "last stand: nothing at full health"); f.hp = 10; ok(hitR(f, 20).dmg === 20, "...but below half"); }
 { const f = fightWith("mg_firstblood", 15); ok(hitR(f, 15).dmg === 45 && Math.round(hitR(f, 15).dmg) === 5, "first blood: big first hit, small after"); }
 { const f = fightWith("mg_starfall", 10); f.dark = false; ok(hitR(f, 10).dmg === 10, "starfall by day"); f.dark = true; ok(hitR(f, 10).dmg === 20, "starfall doubled in the dark"); }
+{
+  rand.v = 0.5;
+  const foe = fightWith("mg_ember", 22), immune = fightWith("mg_ember", 22, { name: "Flame Atronach" });
+  rand.v = null;
+  ok(ENCH.hitExpect(foe, foe.weapon.enchant, 22, 0, 6) > 22 && !foe.foeSt?.burn, "steady Ember Brand forecast includes its own fire without burning the target");
+  ok(ENCH.hitExpect(immune, immune.weapon.enchant, 22, 0, 6) === 22, "Ember Brand does not forecast a flare against a burn-immune foe");
+}
+// Starfall's foe-health estimate must see the same night flag as the actual hit.
+{
+  const time = G.now(), hours = Array.from({ length: 24 }, (_, i) => time + i * 3600 / G.GAME_SPEED);
+  const day = hours.find(t => !G.isNight(t)), night = hours.find(t => G.isNight(t));
+  rand.v = 0.5;
+  const make = t => { const f = fightWith("mg_starfall", 22); f.wx = null; return new TB.Session(f, { t, trySneak: false }); };
+  const sd = make(day), sn = make(night);
+  rand.v = null;
+  ok(!sd.f.dark && sn.f.dark && sn.ehpMax > sd.ehpMax, "the fight sizes for Starfall's real night damage: " + sd.ehpMax + "/" + sn.ehpMax);
+}
 // worn effects change real numbers
 {
   const mk = (worn, o) => { const s = fresh(); if (worn) wear(s, worn); return new G.Fight(s, foe(o)); };

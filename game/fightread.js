@@ -305,6 +305,13 @@ const FIGHTREAD = (() => {
     const healed = evs.reduce((a, e) => a + (e.healed || 0), 0);
     return { dealt: r0(dealt), took: r0(took), healed: r0(healed) };
   }
+  function foeTurn(name, ellipsis = false) {
+    const who = typeof name === "string" ? name.trim() : "";
+    const pl = typeof I18N !== "undefined" && I18N.lang?.() === "pl";
+    const text = pl ? `Tura: ${who || "Przeciwnik"}` : `${who || (ellipsis ? "The foe" : "Foe")}'s turn`;
+    return text + (ellipsis ? "…" : "");
+  }
+  const foeName = (sess) => sess.f.e?.player ? sess.f.e.name : tr(sess.f.e?.name || "");
   /* a banner for the event that just showed: a new round (with the last one's numbers) or the foe's turn */
   function banner(e, prev, sess) {
     if (!e) return null;
@@ -313,13 +320,13 @@ const FIGHTREAD = (() => {
       return { cls: "round", t: `Round ${e.round}`, sub: s ? `Last round: you dealt <b class="d">${s.dealt}</b> · took <b class="t">${s.took}</b>${s.healed ? ` · healed <b class="h">${s.healed}</b>` : ""}` : "" };
     }
     if (e.kind === "foe" && e.act && !e.wave) return { cls: "foe act" + (e.act.big ? " big" : ""), t: `${e.act.ic} ${tr(e.act.name)}${e.act.tgt ? ` → ${e.act.tgt === "you" ? (typeof I18N !== "undefined" && I18N.lang?.() === "pl" ? "ciebie" : "you") : e.act.tgt}` : ""}`, sub: `${esc(sess.f.e?.name || "Foe")}${e.act.stk ? ` · ${esc(e.act.stk)}` : ""}` };
-    if (e.kind === "foe" && !(prev && prev.kind === "foe") && !e.wave) return { cls: "foe", t: `${sess.f.e?.name || "Foe"}'s turn` };
+    if (e.kind === "foe" && !(prev && prev.kind === "foe") && !e.wave) return { cls: "foe", t: foeTurn(foeName(sess)) };
     return null;
   }
   /* the dock's line while a turn plays out */
   function who(e, sess) {
     if (!e) return "";
-    if (e.kind === "foe") return e.act ? `${sess.f.e?.name || "The foe"}: ${e.act.ic} ${tr(e.act.name)}` : `${sess.f.e?.name || "The foe"}'s turn…`;
+    if (e.kind === "foe") return e.act ? `${foeName(sess) || (typeof I18N !== "undefined" && I18N.lang?.() === "pl" ? "Przeciwnik" : "The foe")}: ${e.act.ic} ${tr(e.act.name)}` : foeTurn(foeName(sess), true);
     if (e.kind === "round") return `Round ${e.round}`;
     if (e.kind === "tick") return "End of the round…";
     if (e.kind === "ally") return `${e.name || "Your ally"} acts…`;
@@ -358,6 +365,6 @@ const FIGHTREAD = (() => {
   }
   function stop() { clearInterval(beatT); beatT = null; }
 
-  return { INTENT, BLOWS, blowOf, actName, stkTxt, LOW, plan, foeLeft, nextFoe, blow, intents, stunChips, forecast, panels, myChips, barMarks, paced, delay, summary, banner, bannerHTML, who, cue, play, low, stop };
+  return { INTENT, BLOWS, blowOf, actName, stkTxt, LOW, plan, foeLeft, nextFoe, blow, intents, stunChips, forecast, panels, myChips, barMarks, paced, delay, summary, foeTurn, banner, bannerHTML, who, cue, play, low, stop };
 })();
 if (typeof module !== "undefined") module.exports = FIGHTREAD;

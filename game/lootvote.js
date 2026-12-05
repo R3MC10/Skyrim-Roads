@@ -180,7 +180,8 @@ const LOOTVOTE = (() => {
         const tok = Math.random().toString(36).slice(2);   // a busy store answers null: try again, but never write the same choice twice (members would replay it twice)
         const prev = writing; let release; writing = new Promise((ok) => { release = ok; });
         await prev;   // [dunloop] choices land in the order they were made: a retried fight landing after "extract" left the others at the camp for good
-        try { for (let k = 0; k < 4; k++) {
+        // The last retry is at 5.25s, after a competing Store.change lease can expire.
+        try { for (let k = 0; k < 7; k++) {
           if (k) await new Promise((ok) => setTimeout(ok, 250 * k));
           if (await Store.change("runs", r.id, (x) => ((x.actIds || []).includes(tok) || x.leader !== s.id ? x : { ...poolAdd(recordAct(x, step, rec), got.items, got.gold), actIds: [...(x.actIds || []).slice(-40), tok] }))) break;
         } } finally { release(); }

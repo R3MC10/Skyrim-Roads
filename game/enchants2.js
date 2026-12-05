@@ -111,10 +111,41 @@ const ENCH2 = (() => {
   /* Stackable statuses (combat2, PR #112: "apply N stacks of X", Burn N = N a turn, -1 stack a turn) aren't on main yet.
      Every status these enchantments put on goes through stack(): once a stack system exists (STACKS.add or
      STATUS.add(f, side, kind, n)) it takes over; until then it returns false and the older code below runs. */
+  const stackApi = () => (typeof STACKS !== "undefined" && STACKS) || (typeof STATUS !== "undefined" && STATUS) || null;
   function stack(f, side, kind, n) {
-    const api = (typeof STACKS !== "undefined" && STACKS) || (typeof STATUS !== "undefined" && STATUS) || null;
+    const api = stackApi();
     if (!api || typeof api.add !== "function") return false;
     try { api.add(f, side, kind, Math.max(1, Math.round(n))); return true; } catch (e) { return false; }
+  }
+
+  const VENOM_LIMIT = 3, VENOM_TURNS = 3;
+  const REAP_TAIL = 0.25, REAP_MULT = 3;
+  const SUNDER_LIMIT = 5;
+  const sunderDamage = (em, hits) => em * (1 + 0.25 * (Math.min(SUNDER_LIMIT, hits) - 1));
+  function expectedVenomStacks(attacks, hit) {
+    const chance = Array(VENOM_LIMIT + 1).fill(0);
+    chance[0] = 1;
+    for (let i = 0; i < attacks; i++) {
+      chance[VENOM_LIMIT] += chance[VENOM_LIMIT - 1] * hit;
+      for (let n = VENOM_LIMIT - 1; n > 0; n--) chance[n] = chance[n] * (1 - hit) + chance[n - 1] * hit;
+      chance[0] *= 1 - hit;
+    }
+    return chance.reduce((total, probability, n) => total + probability * n, 0);
+  }
+  function venomRepeatDamage(f, attacks) {
+    const en = f.weapon?.enchant;
+    if (en?.effect !== "venom" || !living(f) || typeof STACKS !== "undefined" || !attacks.length) return 0;
+    const row = G.invRow(f.s, f.weaponInv), charge = f.charges[f.weaponInv] ?? row?.charge ?? 0;
+    if (charge <= 0) return 0;
+    const em = en.magnitude * (1 + pfxSum(f.s, "enchhit", f)), tick = Math.max(1, Math.round(em));
+    let expected = 0, alreadyCounted = 0;
+    for (let r = 0; r < attacks.length; r++) {
+      const active = attacks.slice(Math.max(0, r - VENOM_TURNS + 1), r + 1).reduce((a, n) => a + n, 0);
+      expected += tick * expectedVenomStacks(active, F.HIT_CHANCE);
+      alreadyCounted += em * attacks[r] * F.HIT_CHANCE;
+    }
+    // The per-hit forecast already counts one tick. Budget only the missing ticks.
+    return Math.max(0, expected - alreadyCounted) / attacks.length;
   }
 
   /* a hit with a new weapon effect. f = fight, en = the weapon's enchant, em = magnitude this hit, ctx = { label, dmg } so far */
@@ -159,9 +190,9 @@ const ENCH2 = (() => {
       f.stagger = true; f._thunderCd = (f.turn || 0) + 2;
       return { dmg: 0, label: ", \uE129 thunderclap staggers" };
     }
-    if (kind === "reap") { const low = f.ehp < 0.25 * maxE(f); return { dmg: em * (low ? 3 : 1), label: low ? " +reaping (finishing)" : " +reaping" }; }
+    if (kind === "reap") { const low = f.ehp < REAP_TAIL * maxE(f); return { dmg: em * (low ? REAP_MULT : 1), label: low ? " +reaping (finishing)" : " +reaping" }; }
     if (kind === "sunder" && stack(f, "foe", "vulnerable", 1)) return { dmg: em, label: " +sunder" };
-    if (kind === "sunder") { f._sunder = Math.min(5, (f._sunder || 0) + 1); return { dmg: em * (1 + 0.25 * (f._sunder - 1)), label: ` +sunder ×${f._sunder}` }; }
+    if (kind === "sunder") { f._sunder = Math.min(SUNDER_LIMIT, (f._sunder || 0) + 1); return { dmg: sunderDamage(em, f._sunder), label: ` +sunder ×${f._sunder}` }; }
     if (kind === "silence") {
       if (!isCaster(f)) return { dmg: 0, label: "" };
       let label = " +spellbreaker";
@@ -177,8 +208,8 @@ const ENCH2 = (() => {
       if (!living(f)) return { dmg: 0, label: "" };
       if (stack(f, "foe", "poison", em)) return { dmg: 0, label: " \uE12E venom" };   // poison N
       const v = f._venom = f._venom || [];
-      if (v.length >= 3) v.shift();
-      v.push({ dmg: Math.max(1, Math.round(em)), turns: 3 });
+      if (v.length >= VENOM_LIMIT) v.shift();
+      v.push({ dmg: Math.max(1, Math.round(em)), turns: VENOM_TURNS });
       return { dmg: 0, label: ` \uE12E venom ×${v.length}` };
     }
     return { dmg: 0, label: "" };
@@ -189,6 +220,38 @@ const ENCH2 = (() => {
     if (pfxSum(f.s, "enchsurge", f) > 0 && rnd() < pfxSum(f.s, "enchsurge", f)) { em *= 1.5; surge = " ✦ surge"; }   // Overcharge
     const r = WEAPON[en.effect] ? hit(f, en, em, ctx) : baseHit(f, en, em, ctx);
     return surge ? { dmg: r.dmg, label: surge + r.label } : r;
+  };
+  const baseExpect = ENCH.hitExpect;
+  ENCH.hitExpect = function (f, en, em, dmg, rounds) {
+    const kind = WEAPON[en.effect]?.[3];
+    if (!kind) return baseExpect(f, en, em, dmg);
+    // Include a rune's reliable contribution when sizing foes, without
+    // applying a status or assuming that finishers trigger on every hit.
+    switch (kind) {
+      case "chain": return em * (1.25 + 0.3 * 0.25);
+      case "numb":
+      case "wild": return em;
+      case "sunder": {
+        if (!(rounds > 1) || typeof stackApi()?.add === "function") return em;
+        // Legacy Sundering grows per hit. Allow for one landed hit per round.
+        let total = 0;
+        for (let r = 1; r <= rounds; r++) total += sunderDamage(em, (f._sunder || 0) + r);
+        return total / rounds;
+      }
+      case "reap": {
+        if (!(rounds > 1 && em > 0)) return em * (f.ehp < REAP_TAIL * maxE(f) ? REAP_MULT : 1);
+        // A faster finishing phase takes fewer strikes, so weight by time to
+        // remove each share of HP, not by the fraction of HP alone.
+        const base = Math.max(0, dmg || 0), early = base + em, late = base + em * REAP_MULT;
+        return 1 / ((1 - REAP_TAIL) / early + REAP_TAIL / late) - base;
+      }
+      case "bane": return f.tags.has("dragon") ? em : giantish(f) ? em * 0.5 : 0;
+      case "banish": return isDaedra(f) ? em : 0;
+      case "silence": return isCaster(f) ? em : 0;
+      case "echo": return Math.max(0, dmg || 0) * 0.5 * Math.min(0.25, em / 100);
+      case "venom": return living(f) ? em : 0; // count one tick; later ticks can be displaced or lost
+      default: return 0;
+    }
   };
 
   /* Numbing Cold in turn-based fights: { init: slowed (initiative.js takes 2 speed off while it lasts), acts: moves lost this round } (tbfight.js rollOrder) */
@@ -215,6 +278,15 @@ const ENCH2 = (() => {
     };
   }
 
+  function thornsRate(f) {
+    const ranged = f.tags.has("mage") || /archer|bow|hunter|marksman|ranger|sniper|mage|wizard|conjurer|necromancer|sorcer|witch|warlock/i.test(name(f)) || !!f.fp?.caster;
+    return ranged ? 0 : Math.min(0.3, worn(f.s, "e2:thorns") / 100);
+  }
+  function thornsExpect(f, actions) {
+    const rate = thornsRate(f);
+    return rate > 0 && f.e.damage > 0 && typeof COMBATAI !== "undefined" ? COMBATAI.incoming(f) * rate * actions : 0;
+  }
+
   /* ---- you get hit (wraps G.Fight.prototype.enemyTurn): venom-weakened blows, Last Ward, Mana Shield, Thorns */
   function hurt(f, loss) {
     const s = f.s; let txt = "", back = 0;
@@ -227,9 +299,8 @@ const ENCH2 = (() => {
     const mh = typeof G !== "undefined" ? G.maxHealth(s) : 100;
     const lw = worn(s, "e2:lastward");
     if (lw > 0 && !f._lwardUsed && f.hp > 0 && f.hp < mh / 3) { f._lwardUsed = true; if (!stack(f, "me", "ward", lw)) f._lward = lw; txt += ` · \uE102 a Last Ward rises (${Math.round(lw)})`; }
-    const th = Math.min(0.3, worn(s, "e2:thorns") / 100);
-    const ranged = f.tags.has("mage") || /archer|bow|hunter|marksman|ranger|sniper|mage|wizard|conjurer|necromancer|sorcer|witch|warlock/i.test(name(f)) || !!f.fp?.caster;
-    if (th > 0 && f.ehp > 0 && !ranged && blow > 0) { const d = Math.max(1, Math.round(blow * th)); f.ehp -= d; txt += ` · thorns ${d}`; }
+    const th = thornsRate(f);
+    if (th > 0 && f.ehp > 0 && blow > 0) { const d = Math.max(1, Math.round(blow * th)); f.ehp -= d; txt += ` · thorns ${d}`; }
     return txt;
   }
   if (typeof G !== "undefined" && G.Fight) {
@@ -259,5 +330,5 @@ const ENCH2 = (() => {
     sundering: ["#d08a4a", "#ffd0a0"], spellbreaker: ["#6aa8ff", "#ffffff"], echo: ["#b0f0ff", "#ffffff"], venom: ["#7aff3a", "#d0ff9a"],
   });
 
-  return { stack, WEAPON, ARMOR, PFXMAP, FOUND_W, FOUND_A, UNIQUES, STRONG, isNew, hit, numb, hurt, isDaedra, isCaster, living };
+  return { stack, WEAPON, ARMOR, PFXMAP, FOUND_W, FOUND_A, UNIQUES, STRONG, isNew, hit, numb, hurt, thornsExpect, venomRepeatDamage, isDaedra, isCaster, living };
 })();

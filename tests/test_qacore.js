@@ -102,13 +102,25 @@ ok(/from the Hero tab/.test(src("dawnguard.js")) && !/the Character tab/.test(sr
     ok(P(en) && !/\b(gold|the|you|lock|there)\b/i.test(P(en)), "road / pack line in Polish: " + en + " → " + P(en));
   let rolled = 0;
   vm.runInContext(`var __seen = []; for (let i = 0; i < 1500; i++) { const s = G.newSave("q" + i, "Q", "nord"); s.level = 1 + i % 30; const e = ROAD_EVENTS.roll(s); if (!e) continue;
-    for (const [key, label] of (ROAD_EVENTS.choices(e, s) || [])) { const s2 = JSON.parse(JSON.stringify(s)); const r = ROAD_EVENTS.choose(s2, e, key); __seen.push([e.id, e.title || "", label, r && r.text || ""]); } }`, g);
-  for (const [id, title, label, text] of vm.runInContext("__seen", g)) {
+    for (const [key, label] of (ROAD_EVENTS.choices(e, s) || [])) { const s2 = JSON.parse(JSON.stringify(s)); const r = ROAD_EVENTS.choose(s2, e.rt ? JSON.parse(JSON.stringify(e)) : e, key); __seen.push([e.id, e.title || "", label, r && r.text || "", e.rt, e.step, key]); } }`, g);
+  const roadTales = vm.runInContext("ROADTALES.BY", g);
+  const polishTale = (pair) => Array.isArray(pair) && !!pair[1]?.trim() && pair[1] !== pair[0] && vm.runInContext(`I18N.fin(${JSON.stringify(pair[1])})`, g);
+  for (const [id, title, label, text, tale, step, key] of vm.runInContext("__seen", g)) {
     rolled++;
     const pl = (x) => P(x) != null || P(x.trim()) != null || /[ąćęłńóśźż„]/i.test(x);
     if (/^(dbg|aff)_/.test(id)) continue;   // bargains.js / afflictions.js write their events in Polish directly
-    if (title && id !== "book") ok(pl(title), `Polish for event title ${id}: ${title}`);   // book events are titled with the book's name
-    ok(pl(label), `Polish for choice ${id}: ${label}`);
+    if (/^rt_/.test(id)) {
+      const d = roadTales[tale], choice = d?.s[step || "a"]?.o.find(([k]) => k === key);
+      ok(title === polishTale(d?.t), `Polish for road-tale title ${id}: ${title}`);
+      const expected = polishTale(choice?.[1]), spec = choice?.[2];
+      const suffix = expected && label.startsWith(expected) ? label.slice(expected.length) : null;
+      const cost = spec?.cost ? /^ \(\d+ złota\)/.exec(suffix || "")?.[0] : "";
+      ok(suffix !== null && cost != null && (spec?.ck ? /^ \([^()]+ · \d+%\)$/.test(suffix.slice(cost.length)) : suffix === cost),
+        `Polish for road-tale choice ${id}/${key}: ${label} (expected ${expected})`);
+    } else {
+      if (title && id !== "book") ok(pl(title), `Polish for event title ${id}: ${title}`);   // book events are titled with the book's name
+      ok(pl(label), `Polish for choice ${id}: ${label}`);
+    }
     ok(!/undefined|NaN|\[object/.test(text), `clean outcome ${id}: ${text}`);
   }
   ok(rolled > 500, "road events rolled and answered: " + rolled);

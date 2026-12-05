@@ -258,7 +258,11 @@ const GATHER = (() => {
     if (!Number.isFinite(s.x) || s.dungeon) return { ok: false, why: "" };
     if (s.location && typeof TOWNS !== "undefined" && /city|town/.test(WORLD.places[s.location]?.[2] || "") && !s.trip) return { ok: false, why: "Nothing to forage in town. Head out into the wild." };
     const left = (st(s).forage || 0) + FORAGE_COOLDOWN - t;
-    if (left > 0) return { ok: false, why: `You've searched around here lately. Try again in about ${Math.ceil(left / 60)} min.`, left };
+    if (left > 0) {
+      const min = Math.ceil(left / 60);
+      const pl = typeof I18N !== "undefined" && I18N.lang() === "pl";
+      return { ok: false, why: pl ? `Niedawno przeszukano tę okolicę. Spróbuj ponownie za około ${min} min.` : `You've searched around here lately. Try again in about ${min} min.`, left };
+    }
     return { ok: true };
   }
   function forage(s, t = G.now()) {

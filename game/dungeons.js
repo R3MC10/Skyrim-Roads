@@ -265,7 +265,7 @@ const DUNGEONS = (() => {
   function fight(s, e, opts, t) {
     const f = new G.Fight(s, e, null, t);
     if (opts.stagger) f.stagger = true;   // an ambush: the foe loses its first move (dunevents.js)
-    f.run({ t, enemyFirst: !!opts.enemyFirst });
+    f.run({ t, enemyFirst: !!opts.enemyFirst, trySneak: !opts.stagger });
     const skills = f.apply(t);
     if (!f.won) return { f, skills };
     const g = goldFound(s, rint(...(e.gold || [0, 0])));
