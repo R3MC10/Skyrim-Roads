@@ -52,8 +52,34 @@ for (const base of FOES) for (let i = 0; i < 45; i++) {
   for (const id of k.ids) { const key = base.name + ":" + id; seen[key] = (seen[key] || 0) + 1; used[key] = (used[key] || 0) + (k.used[id] || 0); }
 }
 ok(bad === 0, "no NaN or undefined in the fight log");
-const never = Object.keys(seen).filter((k) => seen[k] >= 3 && !used[k] && !/potion/.test(k));   // a move rolled into only a kit or two can go unused by chance
-ok(never.length === 0, "every kit move gets used over 45 fights: never used " + never.join(", "));
+// A rare ward can go unused in random fights. In every ward-capable foe family, exercise
+// its real eligibility, planner and cast, then hit it with a spell to observe the protection.
+const wardCovered = new Set();
+for (const base of FOES) {
+  const key = base.name + ":foe_ward";
+  if (!seen[key]) continue;
+  const s = c.make("mage", 20);
+  const e = G.scaleEnemy({ ...base, tags: [...base.tags], level: 20, danger: "medium", gold: [0, 0], text: "" }, 20);
+  e.arch = "mage";
+  const f = new G.Fight(s, e); f.allies = []; K.setup(f); f.ehp0 = f.ehp;
+  const ready = K.ready(f), wi = ready.indexOf("foe_ward");
+  ok(wi >= 0, key + " is eligible at full health");
+  if (wi < 0) continue;
+  const weights = ready.map((id) => K.MOVES[id].w);
+  const roll = (weights.slice(0, wi).reduce((a, b) => a + b, 0) + weights[wi] / 2) / weights.reduce((a, b) => a + b, 0);
+  const draws = [0, roll]; // choose a kit move, then land safely inside Ward's weighted range
+  const designed = K.plan(f, 1, () => draws.shift())[0]?.id;
+  const line = K.turn(f, () => "unexpected ordinary attack", () => 0);
+  const ward = f.kit.ward, before = f.ehp;
+  const cast = designed === "foe_ward" && f.kitLast === "foe_ward" && f.kit.used.foe_ward === 1 && ward > 0 && /raises a ward/.test(line);
+  f.ehp -= ward + 10;
+  const protectedByWard = /ward soaks/.test(K.defend(f, "spell:firebolt", before)) && Math.abs(f.ehp - (before - 10)) < 0.01;
+  ok(cast, key + " plans and raises a ward");
+  ok(protectedByWard, key + " absorbs spell damage");
+  if (cast && protectedByWard) wardCovered.add(key);
+}
+const never = Object.keys(seen).filter((k) => seen[k] >= 3 && !used[k] && !wardCovered.has(k) && !/potion/.test(k));   // a move rolled into only a kit or two can go unused by chance
+ok(never.length === 0, "every eligible kit move is exercised: never used " + never.join(", "));
 ok(Object.keys(seen).length >= 12, "a good spread of moves across foes (" + Object.keys(seen).length + ")");
 console.log("moves used:", Object.entries(used).map(([k, v]) => k + "=" + v).join(" "));
 
