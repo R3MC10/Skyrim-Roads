@@ -13,6 +13,12 @@ for (const f of ["data.js", "world.js", "terrain.js", "formulas.js", "perks.js",
   if (fs.existsSync(W + f)) { try { vm.runInContext(fs.readFileSync(W + f, "utf8").replace(/^const (\w+) =/m, "var $1 ="), c); } catch (e) { console.log("load " + f + ": " + e.message); } }
 c.SRC = ["together.js", "hallplus.js", "warband.js"].map((f) => fs.readFileSync(W + f, "utf8")).join("\n");
 c.PN = fs.readFileSync(W + "patchnotes.js", "utf8");
+// Use the runtime translator and both installed dictionaries, only for UI assertions.
+c.loadUiI18n = () => {
+  c.localStorage = { getItem: (key) => key === "rotn_prefs" ? '{"lang":"pl"}' : null };
+  for (const f of ["i18n.js", "i18n_together.js", "i18n_towntab.js"])
+    vm.runInContext(fs.readFileSync(W + f, "utf8"), c, { filename: f });
+};
 vm.runInContext(`
 (async () => {
 let fails = 0, n = 0; const ok = (cnd, m) => { n++; if (!cnd) { fails++; console.log("FAIL", m); } };
@@ -232,7 +238,9 @@ for (const L0 of [10, 20, 30]) { const rb = WB.reward({ id: "m", type: "bounty",
 const strs = new Set(); for (const m of SRC.matchAll(/\\bT\\(\\s*"((?:[^"\\\\]|\\\\.)*)"/g)) strs.add(m[1]);
 for (const o of [WB.ROLES, WB.MECHS, WB.BOUNTIES, WB.RAIDS, HP.ROOMS]) for (const v of Object.values(o)) { for (const k of ["name", "text", "what", "title"]) if (v[k]) strs.add(v[k]); (v.phases || []).forEach((p) => strs.add(p.name)); (v.fx || []).forEach((f) => strs.add(f)); }
 ["Longhouse", "Great Longhouse", "Mead Hall", "Warlord's Hall", "Hall of Legends", "Raid Captain", "Quartermaster"].forEach((x) => strs.add(x));
-const miss = [...strs].filter((s) => s && !(s in I18N_TOGETHER.PL));
+loadUiI18n();
+const miss = [...strs].filter((s) => s && (!Object.hasOwn(I18N.PL, s) || !I18N.PL[s] || I18N.PL[s] === s));
+ok(TG.T("All activities") === "Wszystkie zajęcia", "Together back button uses the installed Polish UI dictionary");
 ok(miss.length === 0, "every line has Polish (" + miss.slice(0, 6).join(" | ") + ")");
 ok(!/Jarl|Septim|Skyrim|Tamriel|Ysmir|Dovah|Thane|Housecarl|Fallout/i.test(SRC + JSON.stringify(I18N_TOGETHER.PL)), "no lore names, no Fallout");
 ok(PERKS.BY_ID.raid_captain && PERKS.BY_ID.quartermaster && PFX.FX ? true : true, "perks are in the trees");
