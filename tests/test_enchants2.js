@@ -114,7 +114,9 @@ const en = (f) => f.weapon.enchant;
   ok(average > 20 && average < 60 && f.ehp === 400, "reaping forecast counts the finishing phase without damaging the foe");
   f.ehp = 50; ok(ENCH.onHit(f, en(f), 20, {}).dmg === 60, "reaping triples below a quarter");
   ok(ENCH.hitExpect(f, en(f), 20, 20) === 60, "single-move reaping forecast counts a real finishing hit"); }
-{ const f = fight({}, "sundering", 10); const d = [1, 2, 3, 4, 5, 6].map(() => ENCH.onHit(f, en(f), 10, {}).dmg);
+{ const f = fight({}, "sundering", 10);
+  ok(ENCH.hitExpect(f, en(f), 10, 0, 5) === 15 && !f._sunder, "legacy Sundering forecasts its buildup without applying it");
+  const d = [1, 2, 3, 4, 5, 6].map(() => ENCH.onHit(f, en(f), 10, {}).dmg);
   ok(d[0] === 10 && d[4] === 20 && d[5] === 20, "sundering builds up to double: " + d.join(",")); }
 { rand.v = 0.1; const f = fight({ name: "Necromancer", tags: ["humanoid", "mage"] }, "spellbreaker", 30); f.turn = 1; const r = ENCH.onHit(f, en(f), 30, {});
   ok(r.dmg === 30 && f.stagger, "spellbreaker: extra damage and a broken spell");

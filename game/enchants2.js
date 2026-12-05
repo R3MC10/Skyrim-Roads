@@ -111,14 +111,17 @@ const ENCH2 = (() => {
   /* Stackable statuses (combat2, PR #112: "apply N stacks of X", Burn N = N a turn, -1 stack a turn) aren't on main yet.
      Every status these enchantments put on goes through stack(): once a stack system exists (STACKS.add or
      STATUS.add(f, side, kind, n)) it takes over; until then it returns false and the older code below runs. */
+  const stackApi = () => (typeof STACKS !== "undefined" && STACKS) || (typeof STATUS !== "undefined" && STATUS) || null;
   function stack(f, side, kind, n) {
-    const api = (typeof STACKS !== "undefined" && STACKS) || (typeof STATUS !== "undefined" && STATUS) || null;
+    const api = stackApi();
     if (!api || typeof api.add !== "function") return false;
     try { api.add(f, side, kind, Math.max(1, Math.round(n))); return true; } catch (e) { return false; }
   }
 
   const VENOM_LIMIT = 3, VENOM_TURNS = 3;
   const REAP_TAIL = 0.25, REAP_MULT = 3;
+  const SUNDER_LIMIT = 5;
+  const sunderDamage = (em, hits) => em * (1 + 0.25 * (Math.min(SUNDER_LIMIT, hits) - 1));
   function expectedVenomStacks(attacks, hit) {
     const chance = Array(VENOM_LIMIT + 1).fill(0);
     chance[0] = 1;
@@ -189,7 +192,7 @@ const ENCH2 = (() => {
     }
     if (kind === "reap") { const low = f.ehp < REAP_TAIL * maxE(f); return { dmg: em * (low ? REAP_MULT : 1), label: low ? " +reaping (finishing)" : " +reaping" }; }
     if (kind === "sunder" && stack(f, "foe", "vulnerable", 1)) return { dmg: em, label: " +sunder" };
-    if (kind === "sunder") { f._sunder = Math.min(5, (f._sunder || 0) + 1); return { dmg: em * (1 + 0.25 * (f._sunder - 1)), label: ` +sunder ×${f._sunder}` }; }
+    if (kind === "sunder") { f._sunder = Math.min(SUNDER_LIMIT, (f._sunder || 0) + 1); return { dmg: sunderDamage(em, f._sunder), label: ` +sunder ×${f._sunder}` }; }
     if (kind === "silence") {
       if (!isCaster(f)) return { dmg: 0, label: "" };
       let label = " +spellbreaker";
@@ -227,8 +230,14 @@ const ENCH2 = (() => {
     switch (kind) {
       case "chain": return em * (1.25 + 0.3 * 0.25);
       case "numb":
-      case "wild":
-      case "sunder": return em;
+      case "wild": return em;
+      case "sunder": {
+        if (!(rounds > 1) || typeof stackApi()?.add === "function") return em;
+        // Legacy Sundering grows per hit. Allow for one landed hit per round.
+        let total = 0;
+        for (let r = 1; r <= rounds; r++) total += sunderDamage(em, (f._sunder || 0) + r);
+        return total / rounds;
+      }
       case "reap": {
         if (!(rounds > 1 && em > 0)) return em * (f.ehp < REAP_TAIL * maxE(f) ? REAP_MULT : 1);
         // A faster finishing phase takes fewer strikes, so weight by time to
