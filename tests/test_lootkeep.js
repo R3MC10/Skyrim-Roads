@@ -12,16 +12,27 @@ c.window = c; c.D = { ITEMS: { steel_sword: { name: "Steel Sword", slot: "weapon
 vm.runInContext(fs.readFileSync(W + "lootvote.js", "utf8").replace(/^const (\w+) =/m, "var $1 ="), c, { filename: "lootvote.js" });
 const L = c.LOOTVOTE;
 async function main() {
-  for (const voted of [false, true]) {
+  for (const { voted, leaseBusy } of [{}, { voted: true }, { leaseBusy: true }]) {
     const run = { id: "r1", leader: "b", members: [{ id: "a", left: true }, { id: "b" }, { id: "c" }], path: [[0, 0]], acts: {}, pool: { items: [], gold: 0 },
       ...(voted ? { vote: { t: 1, ends: 2, members: ["a", "b", "c"], leader: "a", votes: {}, sealed: { votes: {}, bonus: {}, t: 2 } } } : {}) };
     const s = { id: "b", gold: 10, inv: [], nextInv: 1, dungeon: { run: "r1", row: 0, col: 0, cstep: 1 } };
     const DB = { r1: run };
-    const Store = { async change(col, id, fn) { const nx = fn(JSON.parse(JSON.stringify(DB[id]))); DB[id] = nx; return { after: nx }; } };
+    let elapsed = 0, attempts = 0;
+    c.setTimeout = (fn, delay) => { elapsed += delay; fn(); };
+    const Store = { async change(col, id, fn) {
+      attempts++;
+      if (leaseBusy && elapsed < 5000) return null;
+      const nx = fn(JSON.parse(JSON.stringify(DB[id]))); DB[id] = nx; return { after: nx };
+    } };
     const ui = L.ui({ S: () => s, runs: () => [DB.r1], Store, toast() {}, esc: (x) => x, persist() {}, openModal() {}, closeModal() {}, modalOpen: () => false, renderDungeon() {}, dungeonAct() {} });
     const res = await ui.aroundAct("fight", () => { s.gold += 50; s.inv.push({ id: s.nextInv++, item: "steel_sword", qty: 1 }); return { text: "Won." }; });
     if (!voted) {
       ok(s.gold === 10 && !s.inv.length && DB.r1.pool.gold === 50 && DB.r1.pool.items.length === 1, "before the share-out: finds go to the party pile " + JSON.stringify(DB.r1.pool));
+      if (leaseBusy) {
+        ok(attempts === 7 && elapsed >= 5000, "room action retries after the five-second store lease: " + attempts + " at " + elapsed + "ms");
+        ok(DB.r1.acts[0]?.join(",") === "fight" && DB.r1.actIds?.length === 1 && DB.r1.pool.items[0]?.qty === 1,
+          "after the lease: the fight and loot are recorded exactly once");
+      }
     } else {
       ok(s.gold === 60 && s.inv.length === 1, "after the share-out: the finder keeps the gold and the sword (" + s.gold + ", " + s.inv.length + ")");
       ok(DB.r1.pool.gold === 0 && !DB.r1.pool.items.length, "after the share-out: nothing goes into the old pile");
