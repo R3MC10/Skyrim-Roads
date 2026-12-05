@@ -324,8 +324,9 @@ const TB = (() => {
              for ~2.2 arrows a round and really looses ~1.8 (stack sim: level-30 archers' foes e 1.3-1.45) */
           const u = B / atk, q = REPEAT / 2, kb = q > 0 ? (-(1 - q) + Math.sqrt((1 - q) * (1 - q) + 4 * q * Math.max(0, u))) / (2 * q) : u;
           w = (w + sw * clamp(kb, n ? 0 : 1, Math.min(2, MAX_ACTS - 2 * n))) * T.est.k;   // [threeap] a power attack takes 2 of the 3 AP
-          // Quick Draw and the other once-per-fight power discounts can buy an extra attack, not a third attack every round.
-          if (ai && pa > 0 && f.sp >= pa + atk && apOf(f, "power_attack").perk === "pa") w += sw * T.est.k / R;
+          // Quick Draw can buy one extra arrow or bolt when the aiming move costs 1 AP.
+          if (ai && (f.wt === "bow" || f.wt === "crossbow") && G.P(s, "quick_draw")
+            && pa > 0 && f.sp >= pa + atk && apOf(f, "power_attack").perk === "pa") w += sw * T.est.k / R;
         } else w = sw * (SWINGS[f.wt] || 2) * 0.8;
         w += open1 * T.est.k / R;   // the opening blow's extra, once a fight
         /* [bal3] two things the steady round left out, which made level 30-40 rogues end elites in ~3.5 rounds and masters
