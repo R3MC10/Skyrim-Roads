@@ -1,6 +1,7 @@
 name: Hourly game update
 # Game updates go out once per full hour: if main changed since the last build, start a build.
-# Hotfix: run "Build the Android app" by hand (Actions tab > Run workflow) to ship at once.
+# Hotfix after checks: run this workflow on main to skip the hourly wait.
+# The Android/Windows release workflow serializes builds and publishes them together.
 # GitHub skips scheduled runs a lot, so every push to main also starts this: it waits until an hour
 # has passed since the last release, then builds. A newer push cancels the waiting run (concurrency),
 # so there is always at most one release per hour and every merge reaches phones.
@@ -19,6 +20,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   check:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 75
     steps:
