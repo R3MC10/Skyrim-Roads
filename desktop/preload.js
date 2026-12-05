@@ -15,9 +15,9 @@ contextBridge.exposeInMainWorld("rotnPC", {
 
 // These are the game's existing controls. The web page has no pilot IPC bridge.
 const pilotActions = new Map([
-  ["world", '#tabs button[data-tab="world"], #tabs button[data-tab="map"]'],
-  ["journal", '#tabs button[data-tab="log"]'],
-  ["hero", '#tabs button[data-tab="hero"]'],
+  ["world", '#pcbar button[data-pc="world"], #tabs button[data-tab="world"], #tabs button[data-tab="map"]'],
+  ["journal", '#pcbar button[data-pc="log"], #tabs button[data-tab="log"]'],
+  ["hero", '#pcbar button[data-pc="hero"], #tabs button[data-tab="hero"]'],
   ["attack", '#tbf button[data-tba="attack"]'],
   ["end-turn", '#tbf button[data-tba="end"]'],
 ]);

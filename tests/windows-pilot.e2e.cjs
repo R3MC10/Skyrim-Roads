@@ -99,13 +99,13 @@ async function openGameTab(win, game, panel, action, tab) {
     await until(`${action} opens through the pilot`, async () => await selectedTab(game) === tab);
   } catch (error) {
     const state = await inside(game, (tab, blockers) => {
-      const target = document.querySelector(`#tabs [data-tab="${tab}"]`);
+      const target = document.querySelector(`#pcbar [data-pc="${tab}"]`) || document.querySelector(`#tabs [data-tab="${tab}"]`);
       const bounds = target?.getBoundingClientRect();
       const hit = bounds && document.elementFromPoint(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2);
       return {
         selected: document.querySelector('#tabs [aria-selected="true"]')?.dataset.tab,
         blockers: [...document.querySelectorAll(blockers)].map(el => el.id || el.className),
-        hit: hit?.id || hit?.className || hit?.tagName,
+        hit: hit && { id: hit.id, tag: hit.tagName, control: hit.closest("button")?.outerHTML.slice(0, 130) },
       };
     }, tab, blockingOverlays);
     throw new Error(`${error.message}: game ${JSON.stringify(state)}, panel feedback ${JSON.stringify(await panelFeedback(panel))}`, { cause: error });
