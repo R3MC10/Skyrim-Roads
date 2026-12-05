@@ -137,7 +137,7 @@ test("F9 discards an in-flight frame and a fresh panel needs consent", async t =
   assert.equal(await f.request("frame"), false);
 });
 
-test("passive previews never extend the idle or absolute consent limits", async t => {
+test("passive previews never extend the idle consent limit", async t => {
   const f = fixture(t);
   f.pilot.open();
   await f.request("start");
@@ -147,11 +147,16 @@ test("passive previews never extend the idle or absolute consent limits", async 
   f.advance(1);
   assert.equal(await f.request("frame"), false);
   assert.equal(f.pilot.isActive(), false);
+});
 
-  f.pilot.open();
-  await f.request("start");
-  for (let i = 0; i < 7; i++) {
+test("an active pilot session continues past fifteen minutes", async t => {
+  const f = fixture(t);
+  assert.ok(f.pilot.open());
+  assert.equal(await f.request("start"), true);
+  f.game.capturePage = async () => image;
+  for (let i = 0; i < 8; i++) {
     f.advance(120_000);
+    assert.equal(f.pilot.isActive(), true, "regular activity keeps the session open");
     const attempt = f.request("action", "world");
     const { session, request } = f.commands.at(-1).value;
     const sender = eventFor(f.game);
@@ -159,8 +164,7 @@ test("passive previews never extend the idle or absolute consent limits", async 
     f.ipc.emit("rotn:pilot-result", sender, session, request, "world", true);
     assert.equal(await attempt, true);
   }
-  f.advance(60_000);
-  assert.equal(await f.request("frame"), false);
+  assert.match(await f.request("frame"), /^data:image\/jpeg;base64,/);
 });
 
 test("blur, minimize, navigation, and close discard consent", async t => {

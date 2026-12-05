@@ -2,7 +2,6 @@
 
 const CHANNEL = "rotn:pilot";
 const ACTIONS = new Set(["world", "journal", "hero", "attack", "end-turn"]);
-const SESSION_LIMIT = 15 * 60 * 1000;
 const IDLE_LIMIT = 3 * 60 * 1000;
 const PANEL_URL = "data:text/html;charset=utf-8," + encodeURIComponent(
   '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">' +
@@ -60,8 +59,7 @@ function installDotPilot(win, { ipcMain, createPanel, now = () => performance.no
 
   function current() {
     if (!active) return null;
-    const time = now();
-    if (!foreground() || time - active.started >= SESSION_LIMIT || time - active.activity >= IDLE_LIMIT) {
+    if (!foreground() || now() - active.activity >= IDLE_LIMIT) {
       stop();
     }
     return active;
@@ -130,8 +128,7 @@ function installDotPilot(win, { ipcMain, createPanel, now = () => performance.no
     if (!foreground()) return false;
     if (operation === "start") {
       if (active) return false;
-      const time = now();
-      active = { id: ++sessionId, started: time, activity: time };
+      active = { id: ++sessionId, activity: now() };
       timer = setInterval(current, 250);
       game.send("rotn:pilot-state", active.id);
       return true;
