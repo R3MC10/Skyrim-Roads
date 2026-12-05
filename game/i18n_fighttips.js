@@ -36,6 +36,8 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     "Potion and scroll tooltips in your pack still said they cost AP in a fight. They now say: 1 move, free.": "Podpowiedzi mikstur i zwojów w plecaku wciąż mówiły, że w walce kosztują AP. Teraz mówią: 1 ruch, za darmo.",
     "Followers with a sword, axe, mace, spear or staff swing more often for a bit less each, so their turns feel quicker. Their damage a turn stays the same.": "Towarzysze z mieczem, toporem, buzdyganem, włócznią albo kosturem tną częściej, ale trochę słabiej, więc ich tury są żwawsze. Obrażenia na turę zostają te same.",
     "A cooking ingredient: cook it at an inn's pot or your campfire.": "Składnik do gotowania: ugotuj go w kotle w karczmie albo przy ognisku.",
+    "Used to mine ore.": "Służy do wydobywania rudy.",
+    "Fill it by defeating a foe affected by Soul Trap.": "Napełnisz go, pokonując wroga objętego Pułapką Dusz.",
     "Base value": "Wartość bazowa",
     "The actual price depends on the merchant.": "Rzeczywista cena zależy od kupca.",
     "No use in a fight.": "Nieprzydatne w walce.",

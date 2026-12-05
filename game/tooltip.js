@@ -105,6 +105,8 @@ const TIP = (() => {
       if (uses.length) L.push(`Cook it into: ${uses.slice(0, 3).map((x) => `${x[0]} (${x[3]})`).join(", ")}`);
       else if (it.slot === "food") L.push("A cooking ingredient: cook it at an inn's pot or your campfire.");
       else if (itemId === "fishing_rod") L.push("Lets you fish where there's water nearby.");
+      else if (itemId === "pickaxe") L.push("Used to mine ore.");
+      else if (itemId === "soul_gem_common_empty" || itemId === "soul_gem_greater_empty") L.push("Fill it by defeating a foe affected by Soul Trap.");
       else if (it.slot === "trophy") L.push(it.quest ? "Someone wants this back: it stays with you until you hand it in." : "Proof of a great deed: keep it, or sell it to a merchant.");
       else if (it.slot === "valuable") L.push("The actual price depends on the merchant.");
     }
