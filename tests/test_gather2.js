@@ -53,9 +53,15 @@ const T0 = 1e6;
   ok(!GATHER2.marks(s, T0 + 10).find(m=>m.id===v.id).ripe, "it shows faded on the map while it grows back");
   ok(GATHER.act(s, "gpick", v.id, T0 + GATHER2.REGROW + 1).ok, "it comes back after an in-game day");
   const p = hero(); p.perks = { ...(p.perks||{}), prospector: 1 }; G.give(p, "pickaxe", 1); p.x = v.pos[0]; p.y = v.pos[1];
-  let tot = 0; for (let i = 0; i < 40; i++) { const rr = GATHER2.take(p, v.id, T0 + i * (GATHER2.REGROW + 1)); tot += rr.n; }
-  let tot0 = 0; for (let i = 0; i < 40; i++) { const rr = GATHER2.take(s, v.id, T0 + (i + 5) * (GATHER2.REGROW + 1)); tot0 += rr.n; }
-  ok(tot >= tot0 + 30, "Prospector: one more ore from every wild vein (" + tot + " vs " + tot0 + ")");
+  // Compare identical rolls, not independent samples that can mask the exact perk bonus.
+  let okBonus = true;
+  for (let i = 0; i < 40; i++) {
+    const roll = () => i % 2 === 0 ? 0.25 : 0.75;
+    const t = T0 + (i + 5) * (GATHER2.REGROW + 1);
+    const plain = GATHER2.take(s, v.id, t, roll), better = GATHER2.take(p, v.id, t, roll);
+    okBonus = okBonus && plain.ok && better.ok && plain.n === (i % 2 === 0 ? 2 : 1) && better.n === plain.n + 1;
+  }
+  ok(okBonus, "Prospector: exactly one extra ore on each of 40 paired harvests");
 }
 // deadwood needs no tool
 {
