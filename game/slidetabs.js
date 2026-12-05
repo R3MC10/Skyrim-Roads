@@ -236,7 +236,7 @@ const SLIDETABS = (() => {
     let rt = 0;
     const soon = () => { clearTimeout(rt); rt = setTimeout(recheck, 120); };
     addEventListener("resize", soon);
-    // the PC layout switches (side panel ↔ full screen) by classes / data on <html>: rows may turn into side columns or back
+    // the PC layout switches (side panel / full screen) by classes / data on <html>: rows may turn into side columns or back
     const mo = new MutationObserver(() => { for (const row of document.querySelectorAll("[data-st]")) if (row.matches(SEL)) look(row); soon(); });
     mo.observe(document.documentElement, { attributes: true }); mo.observe(document.body, { attributes: true, attributeFilter: ["class"] });
     try { document.fonts?.ready?.then(recheck); } catch { /* no font API */ }

@@ -78,7 +78,7 @@ const S = [
   ["pl", "Wtedy niebo nad Helgen pękło.", "Wtedy niebo nad Hjelmundem pękło."],
   ["pl", "Wspólna wędrówka przez Skyrim", "Wspólna wędrówka przez Skarnvald"],
   ["pl", "Twoja pierwsza godzina w Skyrim, krok po kroku.", "Twoja pierwsza godzina w Skarnvaldzie, krok po kroku."],
-  ["en", "Health, magicka and stamina fade away when they're full, like in Skyrim. Carry weight shows.", "Health, magicka and stamina fade away when they're full. Carry weight shows."],
+  ["en", "Health, magicka and stamina fade away when they're full, like in Skyrim. Carry weight shows.", "Health, mana and stamina fade away when they're full. Carry weight shows."],
   ["pl", "Zdrowie znikają, gdy są pełne, jak w Skyrim. Udźwig.", "Zdrowie znikają, gdy są pełne. Udźwig."],
   ["en", "Skyrim-style lockpicking mini-game (or a quick roll).", "Lockpicking mini-game (or a quick roll)."],
   ["en", "a thin Skyrim-style bar", "a thin bar"],
