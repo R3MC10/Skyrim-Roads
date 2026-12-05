@@ -13,31 +13,50 @@ contextBridge.exposeInMainWorld("rotnPC", {
   onApp: on("rotn:app"),
 });
 
+// These are the game's existing controls. The web page has no pilot IPC bridge.
+const pilotActions = new Map([
+  ["world", '#tabs button[data-tab="world"], #tabs button[data-tab="map"]'],
+  ["journal", '#tabs button[data-tab="log"]'],
+  ["hero", '#tabs button[data-tab="hero"]'],
+  ["attack", '#tbf button[data-tba="attack"]'],
+  ["end-turn", '#tbf button[data-tba="end"]'],
+]);
+let pilotSession = null;
+let pilotBadge = null;
 
-// Only the desktop main process can show this noninteractive game-local cursor.
-let pilotHud, pilotCursor;
-ipcRenderer.on("rotn:pilot-hud", (_event, m) => {
-  if (!m || !["off", "armed", "active"].includes(m.state)) return;
-  if (m.state === "off") {
-    pilotHud?.remove(); pilotCursor?.remove(); pilotHud = pilotCursor = null;
-    return;
-  }
-  if (!pilotHud) {
-    pilotHud = document.createElement("span");
-    pilotHud.setAttribute("aria-live","polite");
-    pilotHud.style.cssText="position:fixed;top:.7rem;right:.7rem;z-index:2147483647;pointer-events:none;background:#172b2a;color:#e0fff8;border:1px solid #65dcc5;border-radius:4px;padding:.35rem .65rem;font:600 13px system-ui";
-    document.documentElement.append(pilotHud);
-  }
-  pilotHud.textContent = m.state === "active" ? "DOT GRA · F9: STOP" : "DOT GOTOWY · F9: ANULUJ";
-  if (m.state === "active" && [m.x,m.y].every(n=>Number.isFinite(n)&&n>=0&&n<1)) {
-    if (!pilotCursor) {
-      pilotCursor = document.createElement("span");
-      pilotCursor.setAttribute("aria-hidden","true");
-      pilotCursor.style.cssText="position:fixed;z-index:2147483647;pointer-events:none;transform:translate(-50%,-50%);width:18px;height:18px;border:2px solid #7dffe4;border-radius:100%;box-shadow:0 0 2px 2px #12362f";
-      document.documentElement.append(pilotCursor);
-    }
-    pilotCursor.style.left = (100*m.x)+"%";
-    pilotCursor.style.top = (100*m.y)+"%";
-    pilotCursor.style.background = m.clicked ? "#7dffe488" : "transparent";
-  }
+ipcRenderer.on("rotn:pilot-state", (_event, session) => {
+  pilotSession = session;
+  pilotBadge?.remove();
+  pilotBadge = null;
+  if (!session) return;
+  const badge = document.createElement("span");
+  badge.id = "rotn-pilot-active";
+  badge.setAttribute("role", "status");
+  badge.textContent = navigator.language.startsWith("pl") ? "Pilot aktywny · F9: stop" : "Pilot active · F9: stop";
+  badge.style.cssText = "position:fixed;top:.7rem;left:.7rem;z-index:2147483647;pointer-events:none;background:#172b2a;color:#e0fff8;border:1px solid #65dcc5;border-radius:4px;padding:.35rem .65rem;font:600 13px system-ui";
+  document.documentElement.append(badge);
+  pilotBadge = badge;
+});
+
+function invokeGameControl(action) {
+  const selector = pilotActions.get(action);
+  if (!selector || document.hidden || document.querySelector('#modal, #nickbox, #title, #tw, #twin, #sky, #pausemenu, [aria-modal="true"]')) return false;
+  const combat = action === "attack" || action === "end-turn";
+  if (!combat && document.querySelector("#tbf, #tbwatch")) return false;
+  const button = [...document.querySelectorAll(selector)].find(el => {
+    if (el.disabled || el.closest("[hidden], [inert]") || !el.checkVisibility({ checkVisibilityCSS: true, checkOpacity: true })) return false;
+    const rect = el.getBoundingClientRect();
+    return el.contains(document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2));
+  });
+  if (!button) return false;
+  button.animate([{ outline: "3px solid #7dffe4", outlineOffset: "2px" }, { outline: "0 solid transparent" }], 500);
+  button.click();
+  return true;
+}
+
+ipcRenderer.on("rotn:pilot-action", (_event, { session, request, action }) => {
+  if (!session || session !== pilotSession || !pilotActions.has(action)) return;
+  if (!ipcRenderer.sendSync("rotn:pilot-permit", session, request, action)) return;
+  const accepted = invokeGameControl(action);
+  ipcRenderer.send("rotn:pilot-result", session, request, action, accepted);
 });
