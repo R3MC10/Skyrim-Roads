@@ -1,7 +1,7 @@
 /* Fight warm-up (fightwarm.js) and rig.js plan mode. W=/path/to/game/ node test_fightwarm.js — prints ALL OK.
    Without a page nothing runs (no work, no errors); the hooks are in place; PAINTRIG.plan never makes anything itself
    and hands back one job per part the draw would have made. */
-const fs = require("fs"), path = require("path");
+const fs = require("fs"), path = require("path"), vm = require("node:vm");
 const W = process.env.W || path.join(__dirname, "../game/");
 let n = 0;
 const ok = (c, m) => { n++; if (!c) { console.error("FAIL " + m); process.exit(1); } };
@@ -19,10 +19,26 @@ ok(FW._t.upcoming({}) === null, "in town: nothing");
 
 // ---- rig.js plan mode: the part cache is checked, nothing is made, one job per missing part
 const rig = fs.readFileSync(W + "rig.js", "utf8");
-ok(/function plan\(fn\)/.test(rig) && /\bplan, sample\b/.test(rig), "PAINTRIG.plan exported");
-ok(/if \(!c && DRY\)/.test(rig), "pic() lists instead of baking in plan mode");
+// Load the exact planner and cache-lookup bodies with an instrumented image backend.
+const planner = rig.slice(rig.indexOf("  let DRY ="), rig.indexOf("  const hexRGB ="));
+const fake = vm.runInNewContext(`
+  const D = { RES: 10, SETS: { demo: { parts: { arm: { w: 1 } } } } };
+  let bakes = 0, levels = 0;
+  const LOOK = () => ({ key: () => "day", bake: () => (++bakes, { baked: true }) });
+  const mk = () => ({ placeholder: true }), level = () => (++levels, {});
+  ${planner}
+  const r = { set: "demo", cache: new Map() };
+  const take = () => pic(r, "arm", "n", 10);
+  ({ plan, take, stats: () => [bakes, levels, r.cache.size] })
+`);
+const pending = fake.plan(() => { ok(fake.take().placeholder, "planned draw receives placeholder"); fake.take(); });
+ok(pending.length === 1 && fake.stats().every(n => n === 0), "duplicate missing part is queued once, not baked or cached");
+pending[0]();
+ok(fake.stats().every(n => n === 1), "executing one job bakes and caches exactly one part");
+ok(fake.plan(() => ok(fake.take().baked, "planned draw can use an already baked image")).length === 0, "cached part is not queued again");
 global.RIGDATA = require(W + "rigdata.js");
 const R = require(W + "rig.js");
+ok(typeof R.plan === "function" && typeof R.sample === "function", "public PAINTRIG exports plan and sample regardless of order");
 let ran = 0; const jobs = R.plan(() => { ran++; });
 ok(ran === 1 && Array.isArray(jobs) && jobs.length === 0, "plan runs the draw once; nothing missing → no jobs");
 ok(R.plan(() => { throw new Error("x"); }).length === 0 && !R.broken, "a failing draw in plan mode doesn't switch the rig off");
