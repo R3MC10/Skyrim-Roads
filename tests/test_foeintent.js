@@ -53,13 +53,37 @@ if (!process.env.SIMONLY) {
       const s = fresh(["warrior", "mage", "archer"][i % 3], 20 + (i % 3) * 10); hireAs(s, ["lydia", "jenassa", "marcurio"][i % 3]);
       const e = i % 4 === 0 ? boss(["deathlord", "chief", "centurion", "hagraven", "master", "lich"][i % 6], 30) : enc(["Bandit outlaw", "Draugr", "Frost troll", "Sabre cat", "Forsworn ambush"][i % 5], 25);
       const f = new G.Fight(s, e), ss = new TB.Session(f, { trySneak: false });
-      const rec = play(ss, { onRound: (x) => { const its = FIGHTREAD.intents(x); if (its.length > 1) multi++; const want = x.field ? x.field.queue.filter((j) => !x.field.foes[j].down).length || its.length : (x.f.foeTgts || []).length;   /* [rows] a group spreads its moves over several foes, each with its own targets */ OK(its.length === want && (x.field && !FIGHTREAD.foeLeft(x) || its.every((it) => it.skip || it.heal || (it.buff && !it.tele) || it.tgt)), "one target per foe action this round (" + its.length + " vs " + want + ")"); } });
+      const rec = play(ss, { onRound: (x) => {
+        const its = FIGHTREAD.intents(x); if (its.length > 1) multi++;
+        const active = x.order.slice(x.idx).filter((o) => o.side === "foe" && !o.done && !o.skip && !o.out).length;
+        const next = () => INIT.predict(x).filter((o) => o.side === "foe").reduce((n, o) => n + (o.moves || 1), 0);
+        // After a follower freezes a foe, not every pre-planned target corresponds to an active slot.
+        // If a solo foe has no slots remaining, the forecast is explicitly the next round.
+        const want = x.field ? x.field.queue.filter((j) => !x.field.foes[j].down).length || its.length : active || next();
+        OK(its.length === want && (x.field && !active || its.every((it) => it.skip || it.heal || (it.buff && !it.tele) || it.tgt)), "one target per forecast foe action (" + its.length + " vs " + want + ")");
+      } });
       acts += rec.acts; same += rec.same; ally += rec.ally; re += rec.re; diffs = diffs.concat(rec.diff);
     }
     OK(acts > 200 && same === acts, "with a follower: shown == hit " + same + "/" + acts + (diffs.length ? " " + JSON.stringify(diffs.slice(0, 3)) : ""));
     OK(ally > 0 && ally < acts, "some blows go for the follower: " + ally + "/" + acts);
     OK(multi > 0, "rounds with several foe actions were seen: " + multi);
     console.log("  follower fights: " + acts + " foe actions, " + ally + " on the follower, " + re + " retargeted"); }
+
+  // One planned action has become frozen, but there are still two real attacks.
+  {
+    const s = fresh("warrior", 20); hireAs(s, "lydia");
+    const f = new G.Fight(s, enc("Frost troll", 25)), ss = new TB.Session(f, { trySneak: false });
+    ss.field = null; ss.waves = 1; ss.startRound();
+    ss.idx = 0;
+    ss.order = [{ id: "me", side: "hero" }, { id: "foe", side: "foe" }, { id: "foe2", side: "foe" }, { id: "foe3", side: "foe" }];
+    if (f.kit) f.kit.plan = [];
+    FI.plan(ss, () => 0.9);
+    ss.order[1].skip = "freeze";
+    const p = FIGHTREAD.intents(ss);
+    OK(f.foeTgts.length === 3 && p.length === 2, "frozen slot is absent from the forecast, even with three planned targets");
+    const d = FI.next(ss, () => 0.9);
+    OK(p[0]?.tgt?.k === d?.k && p[0]?.tgt, "the next legal attack keeps the target shown");
+  }
 
   // 3. retarget: the follower is knocked down before the blow → a new roll, shown as "down", and the blow lands on the new target
   { const s = fresh("warrior", 20); hireAs(s, "lydia"); const f = new G.Fight(s, enc("Bandit outlaw", 20)), ss = new TB.Session(f, { trySneak: false });
