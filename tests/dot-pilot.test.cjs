@@ -38,6 +38,23 @@ function fixture(t) {
   });
   const commands = [];
   const ipc = new EventEmitter();
+  const emit = ipc.emit.bind(ipc);
+  ipc.emit = (name, event, ...args) => {
+    if (name === "rotn:pilot-permit") {
+      let replied = false;
+      let reply;
+      Object.defineProperty(event, "returnValue", {
+        configurable: true,
+        get: () => reply,
+        set: value => {
+          assert.equal(replied, false, "Electron sends the reply on the first assignment");
+          replied = true;
+          reply = value;
+        },
+      });
+    }
+    return emit(name, event, ...args);
+  };
   ipc.handle = (_name, handler) => { ipc.request = handler; };
   ipc.removeHandler = () => { delete ipc.request; };
   game.send = (name, value) => commands.push({ name, value });

@@ -149,13 +149,11 @@ function installDotPilot(win, { ipcMain, createPanel, now = () => performance.no
 
   // Check again in the main process just before the game invokes a real control.
   function permit(event, id, request, action) {
-    event.returnValue = false;
-    if (!ownFrame(event, game, game.getURL()) || !inGame()) return;
-    const session = current();
-    if (!session || !pending || pending.session !== session || pending.allowed ||
-        id !== session.id || request !== pending.id || action !== pending.action) return;
-    pending.allowed = true;
-    event.returnValue = true;
+    const session = ownFrame(event, game, game.getURL()) && inGame() ? current() : null;
+    const allowed = Boolean(session && pending && pending.session === session && !pending.allowed &&
+      id === session.id && request === pending.id && action === pending.action);
+    if (allowed) pending.allowed = true;
+    event.returnValue = allowed;
   }
 
   function result(event, id, request, action, ok) {
