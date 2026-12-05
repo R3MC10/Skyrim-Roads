@@ -324,6 +324,8 @@ const TB = (() => {
              for ~2.2 arrows a round and really looses ~1.8 (stack sim: level-30 archers' foes e 1.3-1.45) */
           const u = B / atk, q = REPEAT / 2, kb = q > 0 ? (-(1 - q) + Math.sqrt((1 - q) * (1 - q) + 4 * q * Math.max(0, u))) / (2 * q) : u;
           w = (w + sw * clamp(kb, n ? 0 : 1, Math.min(2, MAX_ACTS - 2 * n))) * T.est.k;   // [threeap] a power attack takes 2 of the 3 AP
+          // Quick Draw and the other once-per-fight power discounts can buy an extra attack, not a third attack every round.
+          if (ai && pa > 0 && f.sp >= pa + atk && apOf(f, "power_attack").perk === "pa") w += sw * T.est.k / R;
         } else w = sw * (SWINGS[f.wt] || 2) * 0.8;
         w += open1 * T.est.k / R;   // the opening blow's extra, once a fight
         /* [bal3] two things the steady round left out, which made level 30-40 rogues end elites in ~3.5 rounds and masters
@@ -359,7 +361,8 @@ const TB = (() => {
       // [partyboss] a real teammate plays a whole turn on their own phone: what their phone says they deal a round
       // (COOP.profile → dpr), or as much as you if it didn't say; followers, pets and summons deal their blow
       const al = f.allies.reduce((a, x) => a + (isMate(x) ? (mateDpr(x, this.kind) || me) : (x.dmg || 0)), 0);
-      return me + al;
+      const pact = typeof BARGAIN !== "undefined" ? BARGAIN.roundDamage(f) * (1 - 1 / R) : 0;
+      return me + al + pact;
     }
     emit(who, text, kind, extra = {}) {
       if (typeof text === "string" && text.includes("(−0 ")) text = text.replace(/ \(−0 [^)]*\)/g, "");   // [fight-logic] "(−0 stamina)" when there was nothing left to lose says nothing

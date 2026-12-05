@@ -166,18 +166,29 @@ const BARGAIN = (() => {
     if (p === "meridia" && sg >= 3 && (isUndead(f) || isDaedra(f))) m *= 1 - n.ward;
     return m;
   }
+  function damageOf(f, p, n) {
+    if (p === "dagon") return n.burn;
+    if (p === "meridia") return n.light * (isUndead(f) ? 2 : 1);
+    return 0;
+  }
+  function roundDamage(f) {
+    const p = bound(f.s);
+    if (p !== "dagon" && p !== "meridia") return 0;
+    const sg = stage(f.s, p);
+    return sg >= 2 ? damageOf(f, p, nums(f.s, p, sg)) : 0;
+  }
   /* once a round (CURSE.tick, from POWERS.tick) */
   function tick(f, line) {
     const s = f.s, p = s && bound(s); if (!p || f.hp <= 0) return;
     const sg = stage(s, p), n = nums(s, p, sg), add = (t) => { if (line) line.me = (line.me || "") + " · " + t; };
-    if (p === "dagon" && sg >= 2 && f.ehp > 0) { f.ehp -= n.burn; add(T("the Cinder smoulders ({n})", { n: n.burn })); }
+    if (p === "dagon" && sg >= 2 && f.ehp > 0) { const d = damageOf(f, p, n); f.ehp -= d; add(T("the Cinder smoulders ({n})", { n: d })); }
     if (p === "azura") {
       f.sp = Math.min(G.maxStamina(s), (f.sp || 0) + n.regen * G.maxStamina(s)); f.mp = Math.min(G.maxMagicka(s), (f.mp || 0) + n.regen * G.maxMagicka(s));
       if (sg >= 3 && !f._dbgSaved && f.hp < maxHp(s) / 4) { f._dbgSaved = true; const h = Math.round(n.save * maxHp(s)); f.hp = Math.min(maxHp(s), f.hp + h); add(T("Twilight's Grace heals you (+{n})", { n: h })); }
     }
     if (p === "hircine" && sg >= 2 && f.ehp > 0 && f.ehp < foeMax(f) / 2) { const h = Math.max(1, Math.round(n.heal * maxHp(s))); if (f.hp < maxHp(s)) { f.hp = Math.min(maxHp(s), f.hp + h); add(T("blood scent (+{n})", { n: h })); } }
     if (p === "boethiah" && sg >= 2) { if (f._dbgLast != null && f.hp < f._dbgLast) f.sp = Math.min(G.maxStamina(s), (f.sp || 0) + n.steel * G.maxStamina(s)); f._dbgLast = f.hp; }
-    if (p === "meridia" && sg >= 2 && f.ehp > 0) { const d = n.light * (isUndead(f) ? 2 : 1); f.ehp -= d; add(T("Meridia's light burns ({n})", { n: d })); }
+    if (p === "meridia" && sg >= 2 && f.ehp > 0) { const d = damageOf(f, p, n); f.ehp -= d; add(T("Meridia's light burns ({n})", { n: d })); }
   }
   /* after a fight: deeds, the Eye's gold */
   function after(f) {
@@ -441,6 +452,6 @@ const BARGAIN = (() => {
 
   install();
   return { PR, IDS, STAGES, MIN_LEVEL, SHRINE, EV_ID, stage, ready, bound, owned, artOf, nums, powers, deedMult, powMult, curseMult,
-    outMult, inMult, tick, after, deed, offer, breakIt, bind, ascend, refuse, sleep, finish, canOffer, makeEvent, rollEvent, evChoices, evChoose,
+    outMult, inMult, roundDamage, tick, after, deed, offer, breakIt, bind, ascend, refuse, sleep, finish, canOffer, makeEvent, rollEvent, evChoices, evChoose,
     potionMult, priceMult, panel, act, cardBits, ctxOf, install, glyph, artIcon };
 })();
