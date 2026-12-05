@@ -90,6 +90,27 @@ const hasFrame = contents => inside(contents, () => {
 });
 const selectedTab = game => inside(game, () => document.querySelector('#tabs [data-tab][aria-selected="true"]')?.dataset.tab);
 const activeBadge = game => inside(game, () => !!document.getElementById("rotn-pilot-active"));
+const blockingOverlays = '#modal, #nickbox, #title, #tw, #twin, #sky, #pausemenu, [aria-modal="true"]';
+const panelFeedback = panel => inside(panel, () => document.querySelector(".feedback")?.textContent);
+
+async function openGameTab(win, game, panel, action, tab) {
+  await click(win, panel, `[data-pilot-action="${action}"]`);
+  try {
+    await until(`${action} opens through the pilot`, async () => await selectedTab(game) === tab);
+  } catch (error) {
+    const state = await inside(game, (tab, blockers) => {
+      const target = document.querySelector(`#tabs [data-tab="${tab}"]`);
+      const bounds = target?.getBoundingClientRect();
+      const hit = bounds && document.elementFromPoint(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2);
+      return {
+        selected: document.querySelector('#tabs [aria-selected="true"]')?.dataset.tab,
+        blockers: [...document.querySelectorAll(blockers)].map(el => el.id || el.className),
+        hit: hit?.id || hit?.className || hit?.tagName,
+      };
+    }, tab, blockingOverlays);
+    throw new Error(`${error.message}: game ${JSON.stringify(state)}, panel feedback ${JSON.stringify(await panelFeedback(panel))}`, { cause: error });
+  }
+}
 
 const mark = (contents, x, y, color) => inside(contents, (x, y, color) => {
   const marker = document.createElement("span");
@@ -148,6 +169,7 @@ async function gameFixture(win) {
   assert.match(game.getURL(), /^app:\/\/game\/index\.html\?/);
   // Use one isolated save created by the actual game, then load it via Continue.
   await inside(game, () => {
+    PATCHNOTES.markSeen(); // Character creation does this before saving a new hero.
     Store.save(G.newSave(Store.uid, "Pilot Tester", "nord"));
     const prefs = JSON.parse(localStorage.getItem("rotn_prefs") || "{}");
     localStorage.setItem("rotn_prefs", JSON.stringify({ ...prefs, tbGames: false }));
@@ -156,6 +178,8 @@ async function gameFixture(win) {
   await click(win, game, ".press[data-t=menu]");
   await click(win, game, ".mi[data-t=continue]");
   await until("game screen after Continue", () => selectedTab(game));
+  await until("ready game without a blocking overlay", () => inside(game, blockers =>
+    !PATCHNOTES.unseen() && !document.querySelector(blockers), blockingOverlays));
   return game;
 }
 
@@ -222,12 +246,19 @@ async function run() {
     assert.notEqual(initialTab, "log", "Fixture must begin outside the Journal");
     assert.notEqual(await foreignRequest(foreign.webContents, "action", "journal"), true, "Unrelated renderer cannot issue a game action");
     assert.equal(await selectedTab(game), initialTab, "Denied action must not change the game");
+
+    await inside(game, () => window.__dbg.message("Pilot test dialog", "Close this dialog to continue."));
+    await until("blocking game dialog", () => inside(game, () => !!document.querySelector("#modal [aria-modal=true]")));
     await click(win, panel, '[data-pilot-action="journal"]');
-    await until("Journal opens through the pilot", async () => await selectedTab(game) === "log");
-    await click(win, panel, '[data-pilot-action="hero"]');
-    await until("Hero opens through the pilot", async () => await selectedTab(game) === "hero");
-    await click(win, panel, '[data-pilot-action="world"]');
-    await until("World opens through the pilot", async () => await selectedTab(game) === "world");
+    await until("pilot reports the blocked action", async () => ["Action unavailable in the game.", "Polecenie jest niedostępne w grze."]
+      .includes(await panelFeedback(panel)));
+    assert.equal(await selectedTab(game), initialTab, "Pilot cannot click through a game dialog");
+    await click(win, game, "#modal [data-act=close]");
+    await until("game dialog is closed", () => inside(game, () => !document.getElementById("modal")));
+
+    await openGameTab(win, game, panel, "journal", "log");
+    await openGameTab(win, game, panel, "hero", "hero");
+    await openGameTab(win, game, panel, "world", "world");
     await checkFightControls(win, game, panel);
     console.log("Windows pilot: native menu, trusted opt-in, isolated live frame, five game controls, and wrong sender rejection passed");
 
