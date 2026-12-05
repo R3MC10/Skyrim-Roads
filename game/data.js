@@ -335,7 +335,7 @@ const D = {
     0
    ],
    "holds": null,
-   "text": "Three wolves burst out of the tundra grass. Their leader is unusually large.",
+   "text": "A wolf pack bursts out of the tundra grass.",
    "terrain": [
     "Forest",
     "Pine forest",

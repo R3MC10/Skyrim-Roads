@@ -660,7 +660,8 @@ const JOBSMOD = (() => {
     conExpire(s, t); checkRanks(s, true);
     const note = W("Buy crates where they're made, sell them where they're wanted. Every crate you sell pushes the price down a little, so mix your goods.",
       "Kupuj skrzynie tam, gdzie się je robi, sprzedawaj tam, gdzie ich chcą. Każda sprzedana skrzynia trochę zbija cenę, więc mieszaj towary.");
-    let body = banner("jm-trade", "wev-fest-merchants.webp", esc) + careerCard(s, "merchant", esc);
+    const tradeContext = `<div class="jm-trade-atmosphere">${banner("jm-trade", "wev-fest-merchants.webp", esc)}${careerCard(s, "merchant", esc)}</div>`;
+    let body = `<div class="jm-trade-flow"><div class="jm-trade-list">`;
     const ev = Object.keys(DT.GOODS).map((g) => [g, events(town, g, t)]).filter((x) => x[1].length);
     if (ev.length) body += `<p class="sub jm-ev">${ev.map(([g, e]) => `▲ ${esc(L(DT.GOODS[g].name))}: ${esc(e.map((x) => (PL() ? x[2] : x[1])).join(", "))}`).join(" · ")}</p>`;
     const T = DT.TOWNS[town];
@@ -671,11 +672,12 @@ const JOBSMOD = (() => {
       return `<div class="item jm-good"><div class="t">${esc(L(DT.GOODS[g].name))} ×${c[0]}<span>${esc(W("paid", "kupione po"))} ${Math.round(c[1])} · ${esc(W("sells here for", "tu sprzedasz po"))} ${p} <b class="${d >= 0 ? "jm-up" : "jm-down"}">${d >= 0 ? "+" : ""}${Math.round(d)}</b></span></div>
         <div class="jm-btns"><button class="btn sm" data-act="jobsmod" data-op="sell" data-id="${g}" data-n="1">${esc(W("Sell 1", "Sprzedaj 1"))}</button><button class="btn sm pri" data-act="jobsmod" data-op="sell" data-id="${g}" data-n="99">${esc(W("All", "Wszystko"))}</button></div></div>`; }).join("")
       : `<p class="sub">${esc(W("Empty.", "Pusty."))}</p>`;
+    const rr = runs(s, town);
+    if (rr.length) body += `<p class="sub">${esc(W("Good runs from here", "Dobre trasy stąd"))}: ${rr.map((x) => `${esc(L(DT.GOODS[x.g].name))} → ${esc(PN(x.to))} <b class="jm-up">+${x.profit}</b>`).join(" · ")}</p>`;
     body += `<h3>${esc(W("For sale here", "Na sprzedaż tutaj"))}</h3>${forSale(town, t).map((g) => { const p = buyAt(s, town, g, 0, t), deal = !T.makes.includes(g);
       return `<div class="item jm-good"><div class="t">${esc(L(DT.GOODS[g].name))}<span>${p} ${esc(W("a crate", "za skrzynię"))}${deal ? " · " + esc(W("today's deal", "okazja dnia")) : ""}</span></div>
         <div class="jm-btns"><button class="btn sm" data-act="jobsmod" data-op="buy" data-id="${g}" data-n="1">${esc(W("Buy 1", "Kup 1"))}</button><button class="btn sm pri" data-act="jobsmod" data-op="buy" data-id="${g}" data-n="99">${esc(W("Fill", "Do pełna"))}</button></div></div>`; }).join("")}`;
-    const rr = runs(s, town);
-    if (rr.length) body += `<p class="sub">${esc(W("Good runs from here", "Dobre trasy stąd"))}: ${rr.map((x) => `${esc(L(DT.GOODS[x.g].name))} → ${esc(PN(x.to))} <b class="jm-up">+${x.profit}</b>`).join(" · ")}</p>`;
+    body += `</div>${tradeContext}</div>`;
     const nx = DT.CARTS[m.cart + 1];
     if (nx) body += `<div class="item"><div class="t">${esc(W("Upgrade", "Ulepsz"))}: ${esc(L(nx.name))}<span>${nx.cap} ${esc(W("crates", "skrzyń"))} · ${esc(W("rank", "ranga"))} ${nx.rank}</span></div><button class="btn sm" data-act="jobsmod" data-op="cart" ${rank(s, "merchant") >= nx.rank && (s.gold || 0) >= nx.cost ? "" : "disabled"}>${nx.cost}</button></div>`;
     // contracts

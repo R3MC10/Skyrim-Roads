@@ -50,6 +50,11 @@ const TBUI = (() => {
 
   /* floating numbers over whoever they hit: coloured by element (fire, frost, shock, poison, shouts), green heals,
      big gold crits, blue magicka and yellow-green stamina spent */
+  const popAmount = (value) => {
+    if (typeof FIGHTNUMS !== "undefined") return FIGHTNUMS.signedAmount(value);
+    const n = Math.round(Math.abs(value));
+    return value > 0 ? `+${n || "<1"}` : value < 0 ? `-${n || "<1"}` : "0";
+  };
   function popNums(el, pops) {
     if (!pops?.length) return;
     if (typeof FIGHTNUMS !== "undefined") return FIGHTNUMS.pop(el, pops);   // [fightnums] outlined, each on its own free spot
@@ -69,7 +74,7 @@ const TBUI = (() => {
            so two numbers never land on each other */
         const s = document.createElement("span");
         s.className = `tbpop el-${p.el}${p.n > 0 ? " up" : ""}`;
-        s.textContent = (p.n > 0 ? "+" : "") + Math.round(p.n) + " " + p.tag;
+        s.textContent = popAmount(p.n) + " " + p.tag;
         const nm = t.querySelector(".nm, .c2orb"), top = Math.min(r.top, nm ? nm.getBoundingClientRect().top : r.top);
         s.style.left = (Math.min(innerWidth - 50, r.left + 44 + 80 * slot) - hb.left) + "px";
         s.style.top = (top - 24 - hb.top) + "px";
@@ -80,7 +85,7 @@ const TBUI = (() => {
       const k = used[p.at]++;
       const s = document.createElement("span");
       s.className = `tbpop el-${p.el}${p.crit ? " crit" : ""}${p.n > 0 ? " up" : ""}`;
-      s.textContent = (p.n > 0 ? "+" : "") + Math.round(p.n) + (p.tag ? " " + p.tag : "") + (p.crit ? "!" : "");
+      s.textContent = popAmount(p.n) + (p.tag ? " " + p.tag : "") + (p.crit ? "!" : "");
       // damage rises from the fighter in the scene; spent magicka/stamina from your own frame
       const overScene = sr && !p.tag;
       /* [rigraces] beside the fighter at chest height, on the outer side (the scene puts the foe at 72% across and you near

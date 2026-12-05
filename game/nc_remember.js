@@ -16,7 +16,7 @@
      S.nc2f.midpoint (or S.nc2f["quest:nc_midpoint"]) → restoring / retelling / relighting open, white patches appear.
      NCREM.midpoint(S) · NCREM.score(S) → { total, murals, tales, hearths, byHold } · NCREM.remembered(S) → number
      NCREM.blank(S, place) → true while Nhal has erased that place's name · NCREM.on(fn) → called after every remembering
-   State: S.nc2.rem = { seen: {site:1}, murals: {site:1}, heard: {taleId:1}, tales: {town:1}, hearths: {place:1} }
+   State: S.nc2.rem = { seen: {site:1}, murals: {site:1}, started: {taleId:1}, heard: {taleId:1}, tales: {town:1}, hearths: {place:1} }
    UI: NCREM.mount(api) (ui.js) puts a card under the map when you stand somewhere that remembers, NCREM.journal() is the
    Journal → Lore page, NCREM.drawMap(g, P, sc, t, rm) draws the white patches and markers (map.js). */
 const NCREM = (() => {
@@ -142,7 +142,7 @@ const NCREM = (() => {
   function st(S) {
     S.nc2 = S.nc2 || {};
     const r = (S.nc2.rem = S.nc2.rem || {});
-    for (const k of ["seen", "murals", "heard", "tales", "hearths"]) r[k] = r[k] || {};
+    for (const k of ["seen", "murals", "started", "heard", "tales", "hearths"]) r[k] = r[k] || {};
     return r;
   }
   const midpoint = (S) => !!(S && S.nc2f && (S.nc2f.midpoint || S.nc2f["quest:nc_midpoint"]));
@@ -194,7 +194,14 @@ const NCREM = (() => {
       const tl = taleOf(n);
       if (r.tales[n]) out.push({ k: "tale", done: true, label: L(tl.title), text: L({ en: "Everyone here remembers it now.", pl: "Teraz pamiętają ją tu wszyscy." }) });
       else if (mp) out.push({ k: "tale", act: "retell", label: L({ en: "Retell the forgotten verse", pl: "Opowiedz zapomnianą zwrotkę" }), text: L(tl.title) });
-      else out.push({ k: "tale", act: "listen", done: !!r.heard[tl.id], label: L({ en: "Listen to the storyteller", pl: "Posłuchaj gawędziarza" }), text: L(tl.title) });
+      else {
+        out.push({ k: "tale", act: "listen", done: !!r.heard[tl.id], label: L({ en: "Listen to the storyteller", pl: "Posłuchaj gawędziarza" }), text: L(tl.title) });
+        if (r.started[tl.id] && !r.heard[tl.id]) out.push({
+          k: "tale", act: "ending", disabled: (S.gold || 0) < ROUND,
+          label: L({ en: "Hear the ending", pl: "Posłuchaj zakończenia" }),
+          text: (S.gold || 0) < ROUND ? L({ en: `You need ${ROUND} gold.`, pl: `Potrzebujesz ${ROUND} szt. złota.` }) : L(tl.title)
+        });
+      }
     }
     if (mp && s.hearths.includes(n)) {
       if (r.hearths[n]) out.push({ k: "hearth", done: true, label: L({ en: "The village hearth burns", pl: "Palenisko we wsi płonie" }), text: "" });
@@ -218,10 +225,11 @@ const NCREM = (() => {
   /* hear a tale; pay a round (ROUND gold) to hear its end. Returns { tale, lines[], end|null } */
   function listen(S, n = here(S), payRound = false) {
     if (!on(S) || !sites().inns.includes(n)) return null;
-    const tl = taleOf(n), r = st(S), paid = payRound && (S.gold || 0) >= ROUND;
-    if (paid) S.gold -= ROUND;
-    if (paid) r.heard[tl.id] = 1;
-    return { id: tl.id, title: L(tl.title), lines: tl.lines.map(L), end: paid ? L(tl.end) : null, paid };
+    const tl = taleOf(n), r = st(S);
+    const paid = !!(payRound && r.started[tl.id] && !r.heard[tl.id] && (S.gold || 0) >= ROUND);
+    if (paid) { S.gold -= ROUND; r.heard[tl.id] = 1; }
+    r.started[tl.id] = 1;
+    return { id: tl.id, title: L(tl.title), lines: tl.lines.map(L), end: r.heard[tl.id] ? L(tl.end) : null, paid };
   }
   function retell(S, n = here(S)) {
     if (!on(S) || !midpoint(S) || !sites().inns.includes(n)) return null;
@@ -257,9 +265,9 @@ const NCREM = (() => {
     const ops = options(S);
     if (!ops.length) return "";
     const ic = { mural: "", tale: "", hearth: "" };
-    return `<div class="ncr-card">${ops.map((o) => `<div class="ncr-strip ncr-${o.k}${o.done ? " done" : ""}"><span class="ncr-ic" aria-hidden="true">${ic[o.k]}</span><div class="ncr-t"><b>${esc(o.label)}</b>${o.text ? `<span class="sub">${esc(o.text)}</span>` : ""}</div>${o.act ? `<button class="btn sm${o.act === "study" || o.act === "listen" ? "" : " pri"}" data-ncr="${o.act}">${esc(L(ACT_LABEL[o.act]))}</button>` : ""}</div>`).join("")}</div>`;
+    return `<div class="ncr-card">${ops.map((o) => `<div class="ncr-strip ncr-${o.k}${o.done ? " done" : ""}"><span class="ncr-ic" aria-hidden="true">${ic[o.k]}</span><div class="ncr-t"><b>${esc(o.label)}</b>${o.text ? `<span class="sub">${esc(o.text)}</span>` : ""}</div>${o.act ? `<button class="btn sm${o.act === "study" || o.act === "listen" ? "" : " pri"}" data-ncr="${o.act}"${o.disabled ? " disabled" : ""}>${esc(L(ACT_LABEL[o.act]))}</button>` : ""}</div>`).join("")}</div>`;
   }
-  const ACT_LABEL = { study: { en: "Study", pl: "Obejrzyj" }, restore: { en: "Restore", pl: "Odnów" }, listen: { en: "Listen", pl: "Słuchaj" }, retell: { en: "Retell", pl: "Opowiedz" }, relight: { en: "Relight", pl: "Rozpal" } };
+  const ACT_LABEL = { study: { en: "Study", pl: "Obejrzyj" }, restore: { en: "Restore", pl: "Odnów" }, listen: { en: "Listen", pl: "Słuchaj" }, ending: { en: `Buy a round · ${ROUND} gold`, pl: `Postaw kolejkę · ${ROUND} szt. złota` }, retell: { en: "Retell", pl: "Opowiedz" }, relight: { en: "Relight", pl: "Rozpal" } };
   function journal() {
     const S = me(); if (!S || !on(S)) return "";
     const s = sites(), r = st(S), sc = score(S), mp = midpoint(S);
@@ -314,8 +322,13 @@ const NCREM = (() => {
     if (typeof SOUND !== "undefined") try { SOUND.fx("click"); } catch (er) { /* ignore */ }
     if (act === "study") { const t = study(S, n); api.persist(true); render(true); if (t) say(L({ en: "A scraped-out mural", pl: "Skuty fresk" }), t); return; }
     if (act === "restore") { api.openModal(brushHTML(n), "ncrsheet"); return; }
-    if (act === "listen") {
-      const t = listen(S, n, (S.gold || 0) >= ROUND);
+    if (act === "listen" || act === "ending") {
+      const ending = act === "ending";
+      if (ending) {
+        const offer = options(S, n).find((o) => o.act === "ending");
+        if (!offer || offer.disabled) return;
+      }
+      const t = listen(S, n, ending);
       if (!t) return; api.persist(true); render(true);
       say(t.title, t.lines.join("\n") + "\n\n" + (t.end || L({ en: `(Buy the teller a round for ${ROUND} gold to hear how it ends.)`, pl: `(Postaw gawędziarzowi kolejkę za ${ROUND} złota, żeby usłyszeć zakończenie.)` })));
       return;

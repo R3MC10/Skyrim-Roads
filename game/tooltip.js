@@ -68,7 +68,7 @@ const TIP = (() => {
     if (it.slot === "weapon") st.push(dmg ? ["Hits for", `${dmg} (${it.damage + (r?.temper || 0)} base)`] : ["Damage", it.damage + (r?.temper ? ` +${r.temper}` : "")]);   // [itemcards2] the same number as the compare below
     if ((G_?.ARMOR_SLOTS || []).includes(it.slot)) st.push(["Armor", (it.armor || 0) + (r?.temper ? ` +${r.temper}` : "")]);
     if (it.slot === "ammo") st.push(["Damage", it.damage]);
-    st.push(["Weight", +((it.weight || 0) * q).toFixed(2)], ["Value", it.value ?? 0]);
+    st.push(["Weight", +((it.weight || 0) * q).toFixed(2)], ["Base value", it.value ?? 0]);
     if (q > 1) st.push(["Count", q]);
     const L = [];
     const enL = typeof ENCH !== "undefined" && ENCH.lines ? ENCH.lines(it) : null;   // plain words for what the enchantment does (enchanting.js)
@@ -106,8 +106,7 @@ const TIP = (() => {
       else if (it.slot === "food") L.push("A cooking ingredient: cook it at an inn's pot or your campfire.");
       else if (itemId === "fishing_rod") L.push("Lets you fish where there's water nearby.");
       else if (it.slot === "trophy") L.push(it.quest ? "Someone wants this back: it stays with you until you hand it in." : "Proof of a great deed: keep it, or sell it to a merchant.");
-      else if (it.slot === "valuable") L.push(`Worth about ${it.value ?? 0} gold to any merchant.`);
-      else L.push(`No use in a fight. A merchant pays about ${it.value ?? 0} gold for it.`);
+      else if (it.slot === "valuable") L.push("The actual price depends on the merchant.");
     }
     if (r?.stolen) L.push("\uE15E Stolen. Only a fence will buy it.");
     // better or worse than what you wear (the same sums as the ▲/▼ marks in lists)

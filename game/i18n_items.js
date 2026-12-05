@@ -47,7 +47,7 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     "A wandering bard tips his hat and starts a song about Ragnar the Red. You walk faster.": "Wędrowny bard uchyla kapelusza i zaczyna pieśń o Ragnarze Rudym. Przyspieszasz kroku.",
     "Bones rattle in the moonlight. A skeleton rises from the roadside.": "Kości grzechoczą w świetle księżyca. Z pobocza podnosi się szkielet.",
     "Forsworn warriors in antlered masks rise from behind the rocks.": "Wojownicy Krzywoprzysięzców w maskach z porożem wyłaniają się zza skał.",
-    "Three wolves burst out of the tundra grass. Their leader is unusually large.": "Trzy wilki wypadają z traw tundry. Ich przywódca jest wyjątkowo duży.",
+    "A wolf pack bursts out of the tundra grass.": "Z traw tundry wypada wataha wilków.",
     "Webs stretch across the road. Something large moves in them.": "Pajęczyny przecinają drogę. Coś dużego się w nich rusza.",
     "You find a satchel hidden under a rock beside the road.": "Znajdujesz torbę ukrytą pod kamieniem przy drodze.",
     "You wander too close to a giant's camp. The giant raises its club.": "Podchodzisz za blisko obozu olbrzyma. Olbrzym unosi maczugę.",

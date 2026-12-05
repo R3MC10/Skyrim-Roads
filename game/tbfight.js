@@ -363,7 +363,7 @@ const TB = (() => {
     }
     emit(who, text, kind, extra = {}) {
       if (typeof text === "string" && text.includes("(−0 ")) text = text.replace(/ \(−0 [^)]*\)/g, "");   // [fight-logic] "(−0 stamina)" when there was nothing left to lose says nothing
-      const e = { who, text, kind, round: this.round, hp: Math.max(0, Math.round(this.f.hp)), ehp: Math.max(0, Math.round(this.f.ehp)), ...extra };
+      const e = { who, text, kind, round: this.round, hp: Math.max(0, Math.round(this.f.hp)), ehp: liveHp(this.f.ehp), ...extra };
       if (this.cur && this.cur.u && e.u == null && kind !== "round") e.u = this.cur.u;   // which slot it came from: the roster lights that portrait (initroster.js)
       if (this.remote && this.players && !this.mirror) { const ph = {}; for (const a of this.everyone) if (a.pid) ph[a.pid] = Math.max(0, Math.round(a.hp || 0)); e.ph = ph; }   // every player's health at this moment, for their own screens
       if (this.f._rxPend) { e.rx = this.f._rxPend; this.f._rxPend = null; }   // a combo landed: the banner (reactions.js)
@@ -1077,6 +1077,11 @@ const TB = (() => {
 
   // ------------------------------------------------------------------ the fight screen
   let open = false, ui = null, hooks = {};
+  function turnCaption(name) {
+    if (typeof FIGHTREAD !== "undefined") return FIGHTREAD.foeTurn(name, true);
+    const who = typeof name === "string" ? name.trim() : "";
+    return typeof I18N !== "undefined" && I18N.lang?.() === "pl" ? `Tura: ${who || "Przeciwnik"}…` : `${who || "The foe"}'s turn…`;
+  }
   const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const fast = () => false;   // build 146: the Fast button is gone; an old saved tbFast is ignored
   function init(h) { hooks = h || {}; }
@@ -1255,7 +1260,7 @@ const TB = (() => {
     const recent = vis.filter((e) => e.kind !== "round"), lastE = recent[recent.length - 1];
     const log = recent.slice(-200).map((e) => fmt(e, e === lastE && newEv.includes(e))).join("");
     const atE = playing ? vis[vis.length - 1] : null;   // while playing, the bars show health as of the event on screen
-    const hpMax = G.maxHealth(s), hpNow = Math.max(0, Math.round(atE?.hp ?? f.hp)), ehpNow = Math.max(0, Math.round(atE?.ehp ?? f.ehp));
+    const hpMax = G.maxHealth(s), hpNow = Math.max(0, Math.round(atE?.hp ?? f.hp)), ehpNow = liveHp(atE?.ehp ?? f.ehp);
     const prev = ui.prevBars || { hp: hpNow, ehp: ehpNow, mp: Math.max(0, Math.round(f.mp)), sp: Math.max(0, Math.round(f.sp)) };
     const mpNow = playing ? prev.mp : Math.max(0, Math.round(f.mp)), spNow = playing ? prev.sp : Math.max(0, Math.round(f.sp)), mpMax = G.maxMagicka(s), spMax = G.maxStamina(s);
     ui.prevBars = { hp: hpNow, ehp: ehpNow, mp: mpNow, sp: spNow };
@@ -1286,7 +1291,7 @@ const TB = (() => {
       ${playing ? `<button class="tbskip tbhurry" data-tbx="skip" aria-label="Tap the fight to hurry this turn along"></button>` : ""}`;
     const dockH = `
       <div class="tbdock">
-        <div class="tbap">${playing ? `<em class="them">${esc(R ? R.who(vis[vis.length - 1], sess) : "")}</em>` : mine && typeof FIGHTCTL !== "undefined" && FIGHTCTL.on() ? FIGHTCTL.apHTML(sess) : mine ? `<span>AP</span>${pips(sess.st.acts - sess.myActs, sess.st.acts, "ap")}<em>Your turn${sess.until ? ` <b class="num" id="tbcd">${Math.max(0, Math.ceil((sess.until - Date.now()) / 1000))}s</b>` : ""}</em>` : sess.done ? "" : `<em class="them">${esc(sess.cur?.name || "")}'s turn…</em>`}</div>
+        <div class="tbap">${playing ? `<em class="them">${esc(R ? R.who(vis[vis.length - 1], sess) : "")}</em>` : mine && typeof FIGHTCTL !== "undefined" && FIGHTCTL.on() ? FIGHTCTL.apHTML(sess) : mine ? `<span>AP</span>${pips(sess.st.acts - sess.myActs, sess.st.acts, "ap")}<em>Your turn${sess.until ? ` <b class="num" id="tbcd">${Math.max(0, Math.ceil((sess.until - Date.now()) / 1000))}s</b>` : ""}</em>` : sess.done ? "" : `<em class="them">${esc(turnCaption(sess.cur?.name))}</em>`}</div>
         ${playing ? "" : sess.done ? `<button class="btn pri tbdone" data-tbx="done">${f.won ? (f.escaped ? "Continue" : "Victory — continue") : "Continue"}</button>` : mine ? actionsHTML(sess) : ""}
       </div>`;
     const sheets = `

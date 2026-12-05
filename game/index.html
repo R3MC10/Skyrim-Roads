@@ -6878,6 +6878,8 @@ html[lang=pl] .au-tile b{-webkit-line-clamp:3}
 :root.has-ui-parchment #side .jq-j .qcard.jq{background-image:none!important}
 :root.has-ui-parchment #side .jq-j .qcard.jq-side{background-image:linear-gradient(rgba(240,226,190,.35),rgba(240,226,190,.35)),var(--asset-parchment)!important;background-size:auto,512px!important}
 #side .jq-j .qcard.jq{border-left-width:2px!important}
+/* The global parchment texture is masked on Journal cards. Keep cream ink on a solid story backing, not the paper behind it. */
+:root.has-ui-parchment #side .jq-j .qcard.jq-main{background:#21180c linear-gradient(180deg,#32230f,#21180c)!important}
 /* MAIN STORY: ornate gold frame */
 #side .jq-j .qcard.jq-main{border:2px solid #c9a04a;border-radius:6px;background:linear-gradient(180deg,rgba(60,44,14,.55),rgba(14,12,8,.9));box-shadow:inset 0 0 0 3px rgba(20,14,4,.9),inset 0 0 0 4px rgba(226,187,100,.55),0 0 18px rgba(226,187,100,.15)}
 #side .jq-j .qcard.jq-main::before,#side .jq-j .qcard.jq-main::after{content:"";position:absolute;width:18px;height:18px;border:2px solid #e8c56a;pointer-events:none}
@@ -7467,6 +7469,54 @@ html.reduce-motion .wt-note{transition:none}
 .settabs{position:sticky;top:-1px;z-index:3;display:flex;margin:4px 0 8px;background:var(--sk-bg,#0e0f11);box-shadow:0 6px 10px rgba(0,0,0,.45)}
 .settabs>button{flex:1 0 auto;min-height:46px;font-size:14px}
 .sheet[data-sg] [data-sg][hidden]{display:none!important}
+/* Town facilities: keep the current actions, make the workspace fit the device. */
+#side[data-tab=town]>.au-in .au-fac-flow{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+#side[data-tab=town]>.au-in :is(button,summary,[tabindex]):focus-visible{outline:2px solid #8fd3ff;outline-offset:2px}
+#side[data-tab=town]>.au-in .au-fac-wallet{margin:0 0 6px}
+#side[data-tab=town]>.au-in .au-fac-main{min-width:0}
+#side[data-tab=town]>.au-in .au-fac-main>.list{margin:0;padding:0}
+#side[data-tab=town]>.au-in .au-fac-atmosphere{min-width:0}
+#side[data-tab=town]>.au-in .au-fac-atmosphere:empty{display:none}
+#side[data-tab=town]>.au-in :is(.au-back,.au-sibs button,.au-newsb,.au-fac-main button,.au-fac-atmosphere button,summary){min-height:44px}
+#side[data-tab=town]>.au-in .au-fac-main .jm-good{flex-wrap:wrap}
+#side[data-tab=town]>.au-in .au-fac-main .jm-good>.t{flex:1 1 11rem;overflow-wrap:anywhere}
+#side[data-tab=town]>.au-in .jm-trade-flow{display:flex;flex-direction:column;gap:8px}
+@media(min-width:900px) and (min-height:521px) and (min-aspect-ratio:3/2){
+html #side[data-tab=town]:has(>.au-in){display:block;position:fixed;inset:0 0 0;width:auto;max-width:none;max-height:none;box-sizing:border-box;z-index:8;margin:0;padding:0 clamp(28px,4vw,82px) 40px;border:0;border-radius:0;animation:none;overflow:auto;overscroll-behavior:contain;background:radial-gradient(ellipse at 32% 0%,#25282d,#111318 67%,#0a0c0f);backdrop-filter:none;color:var(--sk-ink,#ece8de)}
+html.pcmap #side[data-tab=town]:has(>.au-in){bottom:46px}
+html #side[data-tab=town]:has(>.au-in)>:not(.au-in){display:none}
+html #side[data-tab=town]>.au-in{display:block;max-width:1480px;min-width:0;margin:0 auto;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
+html #side[data-tab=town]>.au-in>.au-head{position:sticky;top:0;z-index:4;gap:20px;min-height:72px;margin:0 0 12px;padding:12px 0;border-bottom:1px solid #756042;background:#1a1c20}
+html #side[data-tab=town]>.au-in .au-ht b{font-size:clamp(24px,2.4vw,38px);line-height:1.16}
+html #side[data-tab=town]>.au-in .au-back{background:#1a1b1f;border-color:#756042}
+html #side[data-tab=town]>.au-in>.au-sibs{flex-wrap:wrap;overflow:visible;gap:6px;padding:0 0 6px}
+html #side[data-tab=town]>.au-in .au-fac-flow:has(>.au-fac-atmosphere:not(:empty)){grid-template-columns:minmax(0,1.35fr) minmax(240px,.75fr);gap:clamp(24px,3vw,54px);align-items:start}
+html #side[data-tab=town]>.au-in .au-fac-atmosphere>.art.scene.sec{width:100%;height:auto;max-height:270px;aspect-ratio:16/10;object-fit:cover;object-position:center;margin:0 0 8px;border:1px solid #564734;border-radius:4px}
+html #side[data-tab=town]>.au-in .au-fac-atmosphere>.npctalk{min-height:60px;background:#17191e;border:1px solid #403a30;padding:8px}
+html #side[data-tab=town]>.au-in .au-fac-atmosphere .npct q{white-space:normal;overflow:visible}
+html #side[data-tab=town]>.au-in .au-fac-main .item{min-height:48px}
+html #side[data-tab=town]>.au-in .au-fac-main .seg{background:#14171c;padding:4px 0}
+html #side[data-tab=town]>.au-in .au-fac-flow:not(:has(>.au-fac-atmosphere:not(:empty))) .jm-trade-flow{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(240px,.75fr);gap:clamp(24px,3vw,54px);align-items:start}
+}
+@media(max-width:899px),(max-height:520px),(max-aspect-ratio:3/2){
+html:not(.pcmap) body:not(.tw-char) #side[data-tab=town]:has(>.au-in){margin-inline:0}
+html #side[data-tab=town]:has(>.au-in){display:block;position:fixed;inset:0 0 calc(max(58px,var(--wt-bot,56px)) + env(safe-area-inset-bottom)) 0;width:auto;max-width:none;max-height:none;box-sizing:border-box;z-index:8;margin:0;padding:0 10px 12px;border:0;border-radius:0;animation:none;overflow:auto;overscroll-behavior:contain;background:#121417}
+html #side[data-tab=town]:has(>.au-in)>:not(.au-in){display:none}
+html #side[data-tab=town]>.au-in{margin:0;padding:0;border:0;background:none;box-shadow:none}
+html #side[data-tab=town]>.au-in>.au-head{position:sticky;top:0;z-index:4;margin:0 0 8px;padding:8px 0;background:#191b20}
+
+#side[data-tab=town]>.au-in .au-fac-atmosphere{padding-top:8px;border-top:1px solid rgba(226,187,100,.18)}
+#side[data-tab=town]>.au-in .au-fac-atmosphere .art.scene.sec{max-height:120px}
+}
+
+/* Pending road encounter CTA occupies one predictable lane; only the road-event button uses these rules. */
+html.pcmap #app .mapcol > #trip:has([data-act="openev"]){position:fixed;left:min(50vw, calc(100vw - 736px));width:min(480px, calc(100vw - 512px))}
+html.pcmap #app .mapcol > #trip:has([data-act="openev"]) .trip{animation:none}
+html.wt-full .mapcol > #trip:has([data-act="openev"]){position:fixed;left:12px;right:12px;bottom:calc(var(--wt-bot,56px) + 4px);z-index:2;max-height:none;overflow:visible}
+html.wt-full .mapcol > #trip:has([data-act="openev"]) .trip{margin:0;padding:4px 10px}
+html.wt-full .mapcol > #trip [data-act="openev"]{min-height:44px}
+#trip [data-act="openev"]:focus-visible{outline:2px solid #8fd3ff;outline-offset:2px}
+
 </style>
 <script src="gameicons.js"></script>
 <script src="vrand.js"></script>

@@ -1661,7 +1661,9 @@
       <h2 style="margin:4px 0 8px">${esc(NM.foe(e.name))}</h2>${typeof FOEPERKS !== "undefined" ? FOEPERKS.html(e, esc) : ""}<p>${esc(e.text)}</p>
       ${note ? `<p class="sub">${esc(note)}</p>` : ""}${(() => { const am = typeof AMMO !== "undefined" ? AMMO.status(S) : null; return am && !am.best ? ammoNote() : ""; })()}${typeof MOUNTCOMBAT !== "undefined" ? MOUNTCOMBAT.note(S) : ""}${typeof WFX !== "undefined" ? WFX.noteHTML(S) : ""}
       <div class="grid2" style="margin:10px 0"><div class="vital"><small><span>You</span><span class="num">${Math.round(G.curHealth(S))}/${G.maxHealth(S)}</span></small><div class="bar"><i style="width:${pct(G.curHealth(S), G.maxHealth(S))}%;background:var(--hp)"></i></div></div>
-      <div class="vital"><small><span>${esc(NM.foe(e.name))}</span><span class="num">${e.hp}/${e.health}</span></small><div class="bar"><i style="width:${pct(e.hp, e.health)}%;background:var(--ember)"></i></div></div></div>
+      ${typeof TB !== "undefined" && TB.enabled()
+        ? `<div class="vital"><small><span>${esc(NM.foe(e.name))}</span></small><p class="sub" style="margin:4px 0 0">${typeof I18N !== "undefined" && I18N.lang() === "pl" ? "Zdrowie wroga zobaczysz po rozpoczęciu walki." : "Enemy health is shown when combat begins."}</p></div>`
+        : `<div class="vital"><small><span>${esc(NM.foe(e.name))}</span><span class="num">${e.hp}/${e.health}</span></small><div class="bar"><i style="width:${pct(e.hp, e.health)}%;background:var(--ember)"></i></div></div>`}</div>
       <div class="grid2">
         <button class="btn danger" data-act="enc" data-a="fight">\uE101 Fight</button>
         <button class="btn" data-act="enc" data-a="flee">\uE142 Flee</button>
@@ -3496,6 +3498,16 @@
       return L.html({ S, l, sections: [], players, sheets: { main: placeHere(), gather, hunt: typeof LEGHUNT !== "undefined" && ulOpen("legendary") ? LEGHUNT.wildHTML(S, esc) : "", camp: wildsFood() } });
     } catch (e) { console.warn("locscreen", e); return ""; }
   }
+  /* Keep nearby gathering ahead of wilderness activities, but below a settlement’s normal services. */
+  function areaPanel() {
+    const l = S.location, types = l ? G.shopTypes(l) : [];
+    const town = !!(l && (types.length || TOWNS.isTown(l)));
+    const local = panelTown(l, types, town);
+    const lead = pcHere() + (townCtx && typeof LOCSCREEN !== "undefined" ? LOCSCREEN.sceneBtn() : "")
+      + (typeof LOCINTRO !== "undefined" && LOCINTRO.placeOf(S) ? LOCINTRO.viewBtn(true) : "");
+    const gather = typeof ARRIVEAREA !== "undefined" ? ARRIVEAREA.gatherHTML(S) : "";
+    return lead + (town ? local + gather : gather + local);
+  }
   function renderPanel(force) {
     const side = $("#side"); if (!side) return;   // the game screen isn't up yet (title or intro)
     if (typeof RIDING !== "undefined" && S) RIDING.sync(S);   // the map's ride button: a horse just bought, back on its feet, out of a dungeon …
@@ -3509,7 +3521,7 @@
     const openD = [...side.querySelectorAll("details")].map((d) => d.open), y = scrollY;
     const twp = typeof TABMENU !== "undefined" ? { stars: () => TABMENU.stars(S), perks: () => TABMENU.perks(S) } : {};
     const mnp = typeof MENUS !== "undefined" ? MENUS.panels({ S, ach: achPanel, settings: settingsHTML, fest: festPanel, idPanel, update: updNewer() ? { ...(update || {}), newer: true } : update }) : {};   // menus.js: tab homes
-    side.innerHTML = tutTip() + (typeof MENUS !== "undefined" ? MENUS.subnav(tab, S) : "") + screenHead() + ({ ...mnp, map: panelTravel, hero: panelHero, pack: panelPack, town: () => { const t = panelTown(); return pcHere() + (townCtx && typeof LOCSCREEN !== "undefined" ? LOCSCREEN.sceneBtn() : "") + (typeof LOCINTRO !== "undefined" && LOCINTRO.placeOf(S) ? LOCINTRO.viewBtn(true) : "") + (typeof ARRIVEAREA !== "undefined" ? ARRIVEAREA.gatherHTML(S) : "") + t; }, log: panelLog, social: panelSocial, stats: panelStats, diary: panelDiary, places: panelPlaces, follower: () => typeof FOLTAB !== "undefined" ? FOLTAB.panel(S, esc, svgI) : "", ...twp }[tab] || panelTravel)();
+    side.innerHTML = tutTip() + (typeof MENUS !== "undefined" ? MENUS.subnav(tab, S) : "") + screenHead() + ({ ...mnp, map: panelTravel, hero: panelHero, pack: panelPack, town: areaPanel, log: panelLog, social: panelSocial, stats: panelStats, diary: panelDiary, places: panelPlaces, follower: () => typeof FOLTAB !== "undefined" ? FOLTAB.panel(S, esc, svgI) : "", ...twp }[tab] || panelTravel)();
     if (typeof TABMENU !== "undefined") TABMENU.afterPanel(tab);
     if (typeof MENUS !== "undefined") MENUS.afterPanel(tab);
     if (typeof MENUHINTS !== "undefined") MENUHINTS.screen(tab);
@@ -3799,9 +3811,8 @@
   function townNamesAt(l) {
     return { general: "General goods", blacksmith: "Blacksmith", wizard: "Court wizard", stables: "Stables", fence: "Ragged Flagon (fence)", inn: TOWNS.INNS[l] || "Inn", train: "Trainers", alchemy: "Alchemy lab", forge: "Forge", jobs: "Jobs", streets: "Streets", hire: l === "Whiterun" ? "Dragonsreach & hirelings" : "Hirelings", hall: "⚑ Hall of the North", halls: "\uE119 Halls & shops", notice: "\uE103 Jarl's bounty", homes: "\uE11C Neighbours", market: "\uE133 Market stalls", mine: "\uE12A Mine", craft: "\uE10A Spell crafting", caravans: "\uE13B Caravans", cook: "\uE148 Cooking pot", arena: "\uE101 The Arena", fish: "\uE146 Fishing", hunt: "\uE10C Hunting grounds", carriage: "Carriage", enchanter: "Arcane enchanter", home: TOWNS.home(S, l) ? `\uE11D ${TOWNS.HOMES[l]?.[0]}` : `Buy ${TOWNS.HOMES[l]?.[0]}`, ...(typeof SOL !== "undefined" ? SOL.NAMES : {}), ...(typeof NCRLIFE !== "undefined" ? NCRLIFE.names(l) : {}), ...(typeof HOMESTEAD !== "undefined" ? HOMESTEAD.names(S, l) : {}), ...(typeof TOURNEYUI !== "undefined" ? TOURNEYUI.names(S, l) : {}), ...(typeof LEGHUNT !== "undefined" ? LEGHUNT.names() : {}), ...(typeof HUNTMOD !== "undefined" ? HUNTMOD.names() : {}), ...(typeof NCJOBS !== "undefined" ? NCJOBS.names() : {}), ...(typeof HEISTS !== "undefined" ? HEISTS.names() : {}), ...(typeof PERKRESET !== "undefined" ? PERKRESET.names() : {}), ...(typeof MUSEUM !== "undefined" ? MUSEUM.names() : {}), ...(typeof TDIST !== "undefined" ? TDIST.names(l) : {}), ...(typeof JOBSMOD !== "undefined" ? JOBSMOD.names() : {}) };
   }
-  function panelTown() {
-    const l = S.location, types = l ? G.shopTypes(l) : [];
-    if (!l || (!types.length && !TOWNS.isTown(l))) {
+  function panelTown(l, types, town) {
+    if (!town) {
       if (l && WORLD.places[l]) townCtx = { l };   // locscreen.js: a place without shops (cave mouth, farm, stone...)
       if (l && (DUNGEONS.enterable(l) || POWERS.STONE_AT[l] || l === "High Hrothgar" || (typeof PLACESTUFF !== "undefined" && PLACESTUFF.offers(l).length))) return (typeof LEGHUNT !== "undefined" && ulOpen("legendary") ? LEGHUNT.wildHTML(S, esc) : "") + placeHere();
       return (typeof LEGHUNT !== "undefined" && ulOpen("legendary") ? LEGHUNT.wildHTML(S, esc) : "") + wildsFood() + `<div class="panel"><h2>${l ? esc(l) : "The wilds"}</h2><p class="sub">${l ? "There's nothing to buy here." : "You're out in the wilds."} Cities and towns have shops, inns, trainers, alchemy labs, forges and jobs.</p></div>`;
@@ -4011,14 +4022,18 @@
         <div class="item"><div class="t">Your bounty in ${esc(hold)}<span>${b ? `${b} gold${wanted ? " · you resisted arrest: shops won't serve you" : ""}` : "Clean. For now."}</span></div>${b ? `<button class="btn sm" data-act="guardopen">Talk to a guard</button>` : ""}</div>
         <p class="sub" style="margin-top:8px">Stolen goods only sell to a fence: the Ragged Flagon in Riften, or anywhere with the Fence perk.</p>`;
     }
-    let dayLine = "";
+    let dayLine = "", townRumours = "";
     if (typeof RUMOURS !== "undefined") { let rw = RUMOURS.townHTML(S, l, townShop, open);   // day and night, rumours, your name here
       if (AU) { const m = rw.match(/^<p class="rw-day">[\s\S]*?<\/p>/); if (m) { dayLine = m[0]; rw = rw.slice(m[0].length); } }   // [stations] the time-of-day line sits under the list
-      body = rw + body; }
+      if (AU) townRumours = rw; else body = rw + body; }
     if (typeof SOL !== "undefined") body += SOL.extraHTML(S, l, townShop, esc);   // Skaal smith's technique, Raven Rock's forge
-    /* [stations] head → painting → who's here (one line) → the place's own tabs and list → how-it-works note */
-    if (AU) return `<div class="panel au-panel au-in">${AU.head({ l, sections, names, cur: townShop, desc: TOWN_DESC[townShop] })}${wantedLine}${newsRow}
-      ${(townShop === "home" && TOWNS.home(S, l)) || (townShop === "hall" && typeof HOMEART !== "undefined") || townShop === "halls" ? "" : PLACEART.section(townShop === "hire" ? "hall" : townShop === "cook" ? "inn" : townShop === "home" && TOWNS.home(S, l) ? "home" : townShop)}${typeof NPCART !== "undefined" ? NPCART.talk(l, townShop, S) : ""}<div class="list">${body}</div>${AU.note(note)}${dayLine}<p class="sub" style="margin-top:10px">You have <b class="gold">${S.gold} gold</b>.</p></div>`;
+    /* [facilities] actions first in DOM order; keep the illustration and keeper in a separate context panel. */
+    if (AU) {
+      const art = (townShop === "home" && TOWNS.home(S, l)) || (townShop === "hall" && typeof HOMEART !== "undefined") || townShop === "halls" ? "" : PLACEART.section(townShop === "hire" ? "hall" : townShop === "cook" ? "inn" : townShop === "home" && TOWNS.home(S, l) ? "home" : townShop);
+      const keeper = typeof NPCART !== "undefined" ? NPCART.talk(l, townShop, S) : "";
+      return `<div class="panel au-panel au-in">${AU.head({ l, sections, names, cur: townShop, desc: TOWN_DESC[townShop] })}${wantedLine}${newsRow}
+        <div class="au-fac-flow"><div class="au-fac-main"><p class="sub au-fac-wallet">You have <b class="gold">${S.gold} gold</b>.</p><div class="list">${body}</div>${AU.note(note)}${dayLine}</div><div class="au-fac-atmosphere">${art}${keeper}${townRumours}</div></div></div>`;
+    }
     return `<div class="panel"><h2>${esc(l)}</h2>${PLACEART.scene(l)}${townTop}
       ${townGroups(sections, names)}
       ${(townShop === "home" && TOWNS.home(S, l)) || (townShop === "hall" && typeof HOMEART !== "undefined") || townShop === "halls" ? "" : PLACEART.section(townShop === "hire" ? "hall" : townShop === "cook" ? "inn" : townShop === "home" && TOWNS.home(S, l) ? "home" : townShop)}${typeof NPCART !== "undefined" ? NPCART.talk(l, townShop, S) : ""}${note ? `<p class="sub" style="margin-top:8px">${note}</p>` : ""}<div class="list">${body}</div><p class="sub" style="margin-top:10px">You have <b class="gold">${S.gold} gold</b>.</p></div>`;
@@ -4464,7 +4479,16 @@
       case "m2mdir": sky.mdir = -(sky.mdir || 1); renderMenu(); break;
       case "buy": { const m = G.buy(S, b.dataset.item, 1); if (/^Bought/.test(m)) GUIDE.mark(S, "trade"); say(m); break; }
       case "buyn": { const m = G.buy(S, b.dataset.item, +b.dataset.n || 1); if (/^Bought/.test(m)) GUIDE.mark(S, "trade"); say(m); break; }
-      case "shop": { const fromHub = tab === "town" && !townShop && typeof AREAUI !== "undefined"; townShop = b.dataset.id; if (townShop === "halls") hallView = null; renderPanel(true); if (fromHub) { const pn = $("#side .au-back")?.parentElement || $("#side .au-head"); pn?.scrollIntoView({ block: pn.getBoundingClientRect().top < 0 || pn.getBoundingClientRect().bottom > innerHeight - 140 ? "start" : "nearest" }); } break; }   // [qa4] on a small phone the opened place sat below the fold (looked like a dead tap): bring its head up
+      case "shop": {
+        const previous = townShop; townShop = b.dataset.id;
+        if (townShop === "halls") hallView = null;
+        renderPanel(true);
+        if (tab === "town" && previous !== townShop && $("#side>.au-in")) {
+          $("#side").scrollTop = 0;
+          $("#side .au-back")?.focus({ preventScroll: true });
+        }
+        break;
+      }
       case "townnews": townNews = !townNews; renderPanel(true); break;   // [stations] the folded town lines on a place's page
       case "areahub": townShop = ""; renderPanel(true); $("#side")?.scrollIntoView({ block: "start" }); break;   // areaui.js: back to the board
       case "pskill": perkSkill = b.dataset.id; renderPanel(true); break;

@@ -6,7 +6,7 @@
      switch waits until it's gone (overlays.js when(), "decision" level, quiet), then checks you're still standing there.
    - A party member following the leader: only switched when idle on the map (Map tab, nothing open), never yanked away
      from something else they're reading.
-   - The Gathering card also shows at the top of the Area tab, so picking plants still works from there.
+   - The Area tab also has a Gathering card: above wilderness activities, below settlement services.
    The decision is a plain function so node tests can check it (tests/test_arrivearea.js). */
 const ARRIVEAREA = (() => {
   const MAX_WAIT = 120000;                    // ms: a switch still waiting after this long is dropped
@@ -39,7 +39,7 @@ const ARRIVEAREA = (() => {
     return O.when("decision", fn, true) ? "now" : "later";
   }
 
-  /* the Gathering card for the top of the Area tab ("" when nothing grows nearby) */
+  /* the Gathering card for the Area tab ("" when nothing grows nearby) */
   function gatherHTML(s) {
     if (typeof GATHER === "undefined" || !s || s.dungeon || s.trip) return "";
     try { return GATHER.card(s) || ""; } catch (e) { return ""; }
