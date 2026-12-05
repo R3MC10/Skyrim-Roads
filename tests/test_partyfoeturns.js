@@ -56,14 +56,14 @@ function partyFight(np, L, foeBase) {
     r = ss.advance();
   }
   const end = doc(); for (const mt of mates) if (mt.m) mt.m.sync(end);
-  return { ss, f, mates };
+  return { ss, f, mates, end };
 }
 
 const stats = {};
 for (const np of [2, 3, 4, 8]) {
   const st = stats[np] = { fights: 0, rounds: 0, won: 0, slotsMissed: 0, slots: 0, twice: 0, badOrder: 0, badTgt: 0, tgtChecked: 0, mirrorMiss: 0, mirrorRounds: 0, ehpOff: 0 };
   for (let k = 0; k < N; k++) {
-    const { ss, f, mates } = partyFight(np, [10, 20, 30][k % 3], FOES[k % FOES.length]);
+    const { ss, f, mates, end } = partyFight(np, [10, 20, 30][k % 3], FOES[k % FOES.length]);
     st.fights++; st.rounds += ss.round; if (f.won) st.won++;
     // every foe move in the order was played (rounds that were played to the end)
     const per = {}, rounds = ss.ev.filter((e) => e.kind === "round");
@@ -87,6 +87,9 @@ for (const np of [2, 3, 4, 8]) {
       const want = e.act.tgt;
       if (!hit.includes(want)) { st.badTgt++; if (process.env.DEBUG) console.log("  target:", e.text, JSON.stringify(e.hits), e.dmg); }
     }
+    // A living fractional HP value rounds to at least 1 on the wire and in every HUD.
+    const expectedHp = f.ehp > 0 ? Math.max(1, Math.round(f.ehp)) : 0;
+    ok(end.ehp === expectedHp, `${np} heroes: final foe HP is published as ${expectedHp} from ${f.ehp}`);
     // every teammate's phone saw every foe move, in the same rounds, and the same foe at the end
     const lead = ss.ev.filter((e) => e.kind === "foe").map((e) => e.round).join(",");
     for (const mt of mates) {
@@ -94,7 +97,7 @@ for (const np of [2, 3, 4, 8]) {
       st.mirrorRounds++;
       const mine = mt.m.ev.filter((e) => e.kind === "foe").map((e) => e.round).join(",");
       if (mine !== lead) { st.mirrorMiss++; if (process.env.DEBUG) console.log("  screen:", mt.s.name, "\n   lead", lead, "\n   mine", mine); }
-      if (Math.round(mt.m.f.ehp) !== Math.max(0, Math.round(f.ehp)) && !(f.ehp <= 0 && mt.m.f.ehp <= 0)) st.ehpOff++;
+      if (mt.m.f.ehp !== end.ehp) st.ehpOff++;
     }
   }
   const avg = st.rounds / st.fights;
