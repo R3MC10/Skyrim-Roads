@@ -133,7 +133,7 @@ function installDotPilot(win, { ipcMain, createPanel, onStop = () => {}, now = (
     if (pending) return false;
     if (local) session.activity = now();
     return new Promise(resolve => {
-      pending = { id: ++requestId, session, action, resolve, allowed: false, timeout: setTimeout(() => finishAction(false), 1000) };
+      pending = { id: ++requestId, session, action, local, resolve, allowed: false, timeout: setTimeout(() => finishAction(false), 1000) };
       game.send("rotn:pilot-action", { session: session.id, request: pending.id, action, point });
     });
   }
@@ -168,7 +168,7 @@ function installDotPilot(win, { ipcMain, createPanel, onStop = () => {}, now = (
     if (!ownFrame(event, game, game.getURL()) || !inGame()) return;
     if (pending?.allowed && pending.session === current() &&
         id === active?.id && request === pending?.id && action === pending?.action) {
-      if (ok === true) active.activity = now();
+      if (ok === true && !pending.local) active.activity = now();
       finishAction(ok === true);
     }
   }
