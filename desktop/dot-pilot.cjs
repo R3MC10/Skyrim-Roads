@@ -2,6 +2,7 @@
 
 const CHANNEL = "rotn:pilot";
 const ACTIONS = new Set(["world", "journal", "hero", "attack", "end-turn"]);
+const MCP_ACTIONS = Object.freeze([...ACTIONS, "area", "places", "travel"]);
 const OWNER_CLICK = "owner-click";
 const IDLE_LIMIT = 3 * 60 * 1000;
 const PANEL_URL = "data:text/html;charset=utf-8," + encodeURIComponent(
@@ -128,9 +129,9 @@ function installDotPilot(win, { ipcMain, createPanel, onStop = () => {}, now = (
     return "data:image/jpeg;base64," + image.toJPEG(72).toString("base64");
   }
 
-  function perform(session, action, point) {
+  function perform(session, action, point, local = false) {
     if (pending) return false;
-    if (action !== OWNER_CLICK) session.activity = now();
+    if (local) session.activity = now();
     return new Promise(resolve => {
       pending = { id: ++requestId, session, action, resolve, allowed: false, timeout: setTimeout(() => finishAction(false), 1000) };
       game.send("rotn:pilot-action", { session: session.id, request: pending.id, action, point });
@@ -151,7 +152,7 @@ function installDotPilot(win, { ipcMain, createPanel, onStop = () => {}, now = (
     const session = current();
     if (!session) return false;
     if (operation === "frame") return frame(session);
-    return operation === "action" && ACTIONS.has(action) && perform(session, action);
+    return operation === "action" && ACTIONS.has(action) && perform(session, action, undefined, true);
   });
 
   // Check again in the main process just before the game invokes a real control.
@@ -167,7 +168,7 @@ function installDotPilot(win, { ipcMain, createPanel, onStop = () => {}, now = (
     if (!ownFrame(event, game, game.getURL()) || !inGame()) return;
     if (pending?.allowed && pending.session === current() &&
         id === active?.id && request === pending?.id && action === pending?.action) {
-      if (ok === true && action === OWNER_CLICK) active.activity = now();
+      if (ok === true) active.activity = now();
       finishAction(ok === true);
     }
   }
@@ -203,9 +204,14 @@ function installDotPilot(win, { ipcMain, createPanel, onStop = () => {}, now = (
       const session = current();
       return Boolean(session && session.id === id && await perform(session, OWNER_CLICK, point));
     },
+    async action(id, action, target) {
+      const session = current();
+      if (!session || session.id !== id || !MCP_ACTIONS.includes(action)) return false;
+      return Boolean(await perform(session, action, target));
+    },
     stop(id) { if (active?.id === id) stop(); },
   };
   return { open, stop, isActive: () => Boolean(current()), owner };
 }
 
-module.exports = { installDotPilot, gameURL, PANEL_URL };
+module.exports = { installDotPilot, gameURL, PANEL_URL, MCP_ACTIONS };

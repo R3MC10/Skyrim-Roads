@@ -12,8 +12,10 @@ on:
       - package.json
       - package-lock.json
       - tests/dot-pilot.test.cjs
+      - tests/pilot-mcp.test.cjs
       - tests/pilot-owner.test.cjs
       - tests/windows-pilot.e2e.cjs
+      - tests/windows-game-mcp*.cjs
   workflow_dispatch:
 
 permissions:
@@ -42,5 +44,9 @@ jobs:
       - name: Install desktop dependencies
         working-directory: desktop
         run: npm install --no-audit --no-fund --no-package-lock
+      - name: Test game MCP tools
+        run: node --test tests/pilot-mcp.test.cjs
       - name: Exercise the pilot in Electron on Windows
         run: '& .\desktop\node_modules\.bin\electron.cmd tests/windows-pilot.e2e.cjs'
+      - name: Exercise the game MCP in Electron on Windows
+        run: node tests/windows-game-mcp.e2e.cjs

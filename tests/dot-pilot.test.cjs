@@ -167,6 +167,36 @@ test("the owner path uses the same consent and cannot be invoked by the panel", 
   assert.equal(await owner.click(id, point), false);
 });
 
+test("MCP actions use the current grant and extend it only when the game accepts them", async t => {
+  const f = fixture(t);
+  const { owner } = f.pilot;
+  assert.equal(await owner.action(null, "journal"), false);
+  assert.ok(f.pilot.open());
+  assert.equal(await f.request("start"), true);
+  const { id } = owner.status();
+  assert.equal(await owner.action(id, "owner-click"), false);
+  assert.equal(await f.request("action", "travel"), false);
+  const sender = eventFor(f.game);
+
+  async function travel(ok) {
+    const attempt = owner.action(id, "travel", "Riverwood");
+    const { session, request, action, point } = f.commands.at(-1).value;
+    assert.deepEqual({ session, action, point }, { session: id, action: "travel", point: "Riverwood" });
+    f.ipc.emit("rotn:pilot-permit", sender, session, request, action);
+    assert.equal(sender.returnValue, true);
+    f.ipc.emit("rotn:pilot-result", sender, session, request, action, ok);
+    assert.equal(await attempt, ok);
+  }
+
+  f.advance(150_000);
+  await travel(true);
+  f.advance(150_000);
+  await travel(false);
+  f.advance(30_000);
+  assert.equal(await owner.action(id, "journal"), false);
+  assert.equal(owner.status().id, null);
+});
+
 test("passive previews never extend the idle consent limit", async t => {
   const f = fixture(t);
   f.pilot.open();

@@ -15,8 +15,13 @@ const SHELL = +require("./package.json").rotnShell || 1;   // bump when the game
 const KIND = process.env.PORTABLE_EXECUTABLE_DIR ? "portable" : "setup";
 const BUILD = +(/^\d+\.\d+\.(\d+)/.exec(app.getVersion()) || [])[1] || 0;   // CI sets the version to 1.0.<build>
 const UPDATES = app.isPackaged || process.env.ROTN_UPDATE_TEST === "1";
+const MCP_MODE = process.platform === "win32" && process.argv.includes("--dot-mcp");
 if (process.env.ROTN_USER_DATA) app.setPath("userData", process.env.ROTN_USER_DATA);   // tests: a separate save folder
-if (!app.requestSingleInstanceLock()) app.quit();
+const singleInstance = app.requestSingleInstanceLock();
+if (!singleInstance) {
+  if (MCP_MODE) console.error("Close the running Roads of the North window before starting the game MCP server.");
+  app.quit();
+}
 
 const games = createGameUpdater({
   base: path.join(app.getPath("userData"), "game-updates"), bundledDir: BUNDLED, bundledBuild: BUILD, shell: SHELL, kind: KIND,
@@ -34,6 +39,7 @@ function make() {
   if (process.platform === "win32") {
     const polish = app.getLocale().startsWith("pl");
     let ownerBridge = null;
+    let mcpConnected = false;
     pilot = require("./dot-pilot.cjs").installDotPilot(w, {
       ipcMain,
       onStop: () => ownerBridge?.revoke(),
@@ -42,11 +48,32 @@ function make() {
           contextIsolation: true, sandbox: true, nodeIntegration: false, devTools: false,
           partition: "rotn-pilot",
           preload: path.join(__dirname, "pilot-panel.js"),
-          additionalArguments: ownerBridge ? ["--rotn-owner-pilot"] : [],
+          additionalArguments: mcpConnected ? ["--rotn-mcp-pilot"] : ownerBridge ? ["--rotn-owner-pilot"] : [],
         },
       }),
     });
-    if (process.argv.includes("--dot-pilot")) {
+    if (MCP_MODE) {
+      try {
+        if (process.stdin.isTTY || process.stdout.isTTY) throw new Error("An MCP client must start the game with piped input and output.");
+        mcpConnected = true;
+        const bridge = require("./pilot-mcp.cjs").installGameMcp({
+          pilot: pilot.owner,
+          onDisconnect: () => {
+            mcpConnected = false;
+            pilot.stop();
+            if (!w.isDestroyed()) w.close();
+          },
+        });
+        w.once("closed", bridge.close);
+        bridge.ready.catch(error => {
+          bridge.close();
+          console.warn("Game MCP unavailable:", error.message);
+        });
+      } catch (error) {
+        mcpConnected = false;
+        console.warn("Game MCP unavailable:", error.message);
+      }
+    } else if (process.argv.includes("--dot-pilot")) {
       const directory = path.join(homedir(), "AppData", "Local", "RoadsDotPilot");
       if (existsSync(path.join(directory, "owner-key.dpapi"))) {
         try {
@@ -98,6 +125,7 @@ async function reload() {
 }
 
 app.whenReady().then(() => {
+  if (!singleInstance) return;
   if (UPDATES) { try { ROOT = games.boot().root; } catch (e) { ROOT = BUNDLED; } }
   protocol.handle("app", (req) => {
     const base = ROOT, p = decodeURIComponent(new URL(req.url).pathname), file = path.normalize(path.join(base, p));
@@ -151,7 +179,11 @@ function appUpdate(build) {
   if (["checking", "downloading", "ready"].includes(appUpd.state) && appUpd.build === build) return;
   if (!updater) {
     try { updater = require("electron-updater").autoUpdater; } catch (e) { return; }
-    updater.autoDownload = true; updater.autoInstallOnAppQuit = true;
+    if (MCP_MODE) {
+      const { Console } = require("node:console");
+      updater.logger = new Console({ stdout: process.stderr, stderr: process.stderr });
+    }
+    updater.autoDownload = true; updater.autoInstallOnAppQuit = !MCP_MODE;
     // the setup file's name has no version in it, so electron-updater's small-download trick would compare the new
     // file with itself and download everything twice: always fetch it whole
     updater.disableDifferentialDownload = true;
@@ -165,5 +197,5 @@ function appUpdate(build) {
   appUpd = { state: "checking", pct: 0, build, error: "" };
   updater.checkForUpdates().catch(() => {});
 }
-// quitting with a new app downloaded installs it by itself (autoInstallOnAppQuit)
+// Outside MCP mode, quitting with a new app downloaded installs it automatically.
 app.on("before-quit", () => { clearTimeout(watchdog); });
