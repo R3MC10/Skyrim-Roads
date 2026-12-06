@@ -321,7 +321,7 @@ const MAGIC = (() => {
       cloak: () => `${sp.amount} ${el} damage to the foe every turn for ${sp.turns} turns`,
       dot: () => `${sp.amount} ${el} damage every turn for ${sp.turns} turns${el === "frost" ? ", and slows" : ""}`,
       ward: () => `A magic shield that soaks ${sp.amount} damage from spells, breath and enchanted blows. It stays up turn after turn until it breaks; cast it again to refill it`,
-      regen: () => `Heals ${sp.amount} health every turn for ${sp.turns} turns`,
+      regen: () => "Heals you at the end of each round",
       turn: () => `Undead up to level ${sp.max_level} flee: the fight ends, but they leave nothing behind`,
       paralyze: () => `The foe can't act for ${sp.amount} turns (dragons resist; tough foes sometimes)`,
       fear: () => `A living foe up to level ${sp.max_level} cowers for ${sp.amount} turns`,
@@ -363,7 +363,15 @@ const MAGIC = (() => {
       case "cloak": add(`${R(sp.amount * po)} ${el} damage a turn`, el); add(`${sp.turns} turns`, "dur"); break;
       case "dot": add(`${R(sp.amount * po)} ${el} damage a turn`, el); add(`${sp.turns} turns`, "dur"); if (el === "frost") add("slows", "debuff"); break;
       case "ward": add(`ward soaks ${R(sp.amount * po)} spell damage`, "buff"); break;
-      case "regen": add(`+${R(sp.amount * po)} health a turn`, "heal"); add(`${sp.turns} turns`, "dur"); break;
+      case "regen": {
+        const stacks = typeof STACKS !== "undefined" ? STACKS : null;
+        const amount = sp.amount * po;
+        const pulses = stacks ? stacks.regenPreview(amount, sp.turns) : Array.from({ length: sp.turns }, () => R(amount));
+        add(`A fresh cast grants ${pulses.map(heal => `+${heal}`).join(" → ")} health`, "heal");
+        add(`Heals at round end for ${pulses.length} rounds`, "dur");
+        if (stacks) add(`Recasting adds to the remaining stacks (max ${stacks.CAP}). Extra stacks heal less after the fourth`, "dur");
+        break;
+      }
       case "turn": add(`undead up to level ${sp.max_level} flee`, "debuff"); break;
       case "paralyze": add(`paralyzed ${R(sp.amount)} turns`, "debuff"); add("90% (60% vs tough foes) · not dragons", "dur"); break;
       case "fear": { const fx = PXS(s, "fear"); add(`living foes up to level ${sp.max_level + (P("rage") && !fx ? 8 : fx)} flee`, "debuff"); add(`${R(sp.amount) + (P("aspect_of_terror") ? 1 : 0)} turns`, "dur"); break; }

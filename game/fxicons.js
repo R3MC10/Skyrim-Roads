@@ -15,7 +15,7 @@ const FXICONS = (() => {
     // --- on you: spells and shouts you put on yourself
     armour: ["", "Armour spell", true, (v) => `${v.name || "Flesh spell"}: +${r0(v.amt)} armour for the rest of the fight, so blows hurt less.`],
     ward: ["", "Ward", true, (v) => `Ward: soaks ${r0(v.amt)} more damage from spells${v.max ? ` (of ${r0(v.max)})` : ""}${v.reflect ? `, and throws ${pc(v.reflect)} of what it soaks back at the foe` : ""}. Cast it again to refill it.`],
-    healing: ["✚", "Healing", true, (v) => `${v.name || "Healing"}: +${r0(v.amt)} health at the end of each round, ${v.n} more.`],
+    healing: ["✚", "Healing", true, (v) => `At round end: +${r0(v.amt)} health (${v.n} rounds left)`],
     cloak: ["", "Cloak", true, (v) => `${v.name || "Cloak"}: the foe takes ${r0(v.amt)} ${elName(v.el)} damage every round, ${v.n} more.`],
     rune: ["◈", "Rune", true, (v) => `${v.name || "Rune"}: ${r0(v.amt)} ${elName(v.el)} damage the moment the foe steps on it.`],
     bound: ["", "Bound weapon", true, (v) => `${v.name || "Bound weapon"}: a weapon of light doing ${r0(v.amt)} damage a blow, until the fight ends.`],

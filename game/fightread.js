@@ -216,7 +216,7 @@ const FIGHTREAD = (() => {
     if (ms.burn) out.push(`<i class="st me burn" data-tip="${esc(`Burning: −${r0(ms.burn.dmg)} health at the end of the round, ${ms.burn.turns} more rounds.`)}"> Burning −${r0(ms.burn.dmg)}<small>×${ms.burn.turns}</small></i>`);
     if (ms.chill) out.push(`<i class="st me chill" data-tip="Chilled: your stamina doesn't come back this round."> Chilled<small>×${ms.chill.turns}</small></i>`);
     if (ms.shock) out.push(`<i class="st me shock" data-tip="Jolted: the shock drained some magicka."> Jolted<small>×${ms.shock.turns}</small></i>`);
-    if (f.regen) out.push(`<i class="st me heal" data-tip="${esc(`Healing: +${r0(f.regen.amt)} health at the end of each round, ${f.regen.turns} more.`)}">✚ +${r0(f.regen.amt)}<small>×${f.regen.turns}</small></i>`);
+    if (f.regen) out.push(`<i class="st me heal" data-tip="${esc(`At round end: +${r0(f.regen.amt)} health (${f.regen.turns} rounds left)`)}">✚ +${r0(f.regen.amt)}</i>`);
     if (f.tbGuard > 0) out.push(`<i class="st me guard" data-tip="${esc(`Guard up: the next blows do ${r0(f.tbGuard * 100)}% less.`)}"> −${r0(f.tbGuard * 100)}%</i>`);
     // [phonefight] winded, drained, might, haste: their stack count too
     if (typeof FXICONS !== "undefined") for (const x of FXICONS.me(f)) if (x.stk && x.n != null && ["winded", "drained", "might", "haste"].includes(x.k)) out.push(`<i class="st me stk fx-${x.k}" data-tip="${esc(x.tip)}">${x.ic} ${esc(x.lbl)}<small>×${x.n}</small></i>`);

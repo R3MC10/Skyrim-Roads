@@ -266,7 +266,7 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
       "Gdy umiejętność rośnie, na górze ekranu pojawia się napis (\"Broń jednoręczna wzrasta do 31\") nad cienkim paskiem, który się napełnia. Po przekroczeniu poziomu pasek dobiega do końca, błyska, cicho dzwoni i rusza od zera.",
     "Every skill point you gain moves this bar (higher skills move it more), so every skill counts.": "Każdy zdobyty punkt umiejętności przesuwa ten pasek (wyższe umiejętności bardziej), więc liczy się każda umiejętność.",
   });
-  Object.assign(I18N_EXTRA.words, W);
+  Object.assign(I18N_EXTRA.words, W, { "Heals you at the end of each round": "Leczy cię na koniec każdej rundy" });
 
   /* ------------------------------------------------------------------ lines with numbers and names (regex on the whole text) */
   const EL = { fire: "od ognia", frost: "od mrozu", shock: "od porażenia", poison: "od trucizny", sun: "od słońca" };
@@ -306,6 +306,10 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     [/^Unweave: the magic unravels\.(?: (.+?))?(?: Gone: (.+)\.)?$/, (m) => `Rozsupłanie: magia się rozplata.${m[1] ? " " + N(m[1]) : ""}${m[2] ? ` Znika: ${m[2].split(", ").map(N).join(", ")}.` : ""}`],
     [/^Clairvoyance: a glowing trail leads (.+?)(?:, about (\d+) min away)?, toward (.+)\.$/, (m) => `Jasnowidzenie: świecący ślad prowadzi ${DIR[m[1]] || m[1]}${m[2] ? `, około ${m[2]} min drogi` : ""}, ku: ${N(m[3])}.`],
     // spell info lines in the Magic menu and on tomes
+    [/^A fresh cast grants ((?:\+\d+)(?: → \+\d+)*) health$/, (m) => `Bez aktywnej regeneracji przywraca ${m[1]} pkt. zdrowia`],
+    [/^Heals at round end for (\d+) rounds$/, (m) => `Leczy na koniec rundy przez ${m[1]} ${pl(m[1], "rundę", "rundy", "rund")}`],
+    [/^Recasting adds to the remaining stacks \(max (\d+)\)\. Extra stacks heal less after the fourth$/, (m) => `Ponowne rzucenie dodaje stosy do pozostałych (maks. ${m[1]}). Po czwartym każdy kolejny stos leczy słabiej`],
+    [/^At round end: \+(\d+) health \((\d+) rounds left\)$/, (m) => `Na koniec rundy: +${m[1]} pkt. zdrowia (pozostało ${m[2]} ${pl(m[2], "runda", "rundy", "rund")})`],
     [/^A trap rune: (\d+) (\S+) damage when the foe attacks you$/, (m) => `Runa-pułapka: ${m[1]} obrażeń ${EL[m[2]] || ""}, gdy wróg cię zaatakuje`.replace("  ", " ")],
     // perk requirements and the Polish "next rank" line perks.js writes itself
     [/^Needs (.+?) (\d+)(?: and (.+?))?(\.?)$/, (m) => `Wymaga: ${N(m[1])} ${m[2]}${m[3] ? ` oraz: ${m[3].split(" or ").map(N).join(" lub ")}` : ""}${m[4]}`],
