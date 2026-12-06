@@ -19,6 +19,8 @@ const nonce = () => crypto.randomBytes(24).toString("base64url");
 const object = value => Boolean(value && typeof value === "object" && !Array.isArray(value));
 const unit = value => Number.isFinite(value) && value >= 0 && value < 1;
 const identity = (a, b) => a.dev === b.dev && a.ino === b.ino;
+const sameSnapshot = (a, b) => a && b && identity(a, b) &&
+  a.mtimeMs === b.mtimeMs && a.ctimeMs === b.ctimeMs && a.size === b.size;
 
 function legacyAction(action) {
   switch (action.kind) {
@@ -54,6 +56,7 @@ function installOwnerPilot({ directory, pilot, ownerKey = OWNER_KEY, now = Date.
   const frame = path.join(root, "frame.jpg");
   let directoryInfo, timer, closed = false, reading = false, pending = null;
   let generation = 0, revokedAt = -Infinity, revokedCommand = null, consent = null, blocked = null;
+  let lastRead = null;
   let started = false, contact = 0, last = 0, replied = 0, frameVersion = 0;
 
   function localDirectory() {
@@ -132,23 +135,34 @@ function installOwnerPilot({ directory, pilot, ownerKey = OWNER_KEY, now = Date.
   }
 
   async function readCommand() {
-    let file;
+    let file, snapshot, data;
     try {
       if (!localDirectory()) return null;
       const before = await fsp.lstat(command);
       if (!before.isFile() || before.size > COMMAND_BYTES ||
-          (revokedCommand && identity(before, revokedCommand) &&
-            before.mtimeMs === revokedCommand.mtimeMs && before.ctimeMs === revokedCommand.ctimeMs)) return null;
+          sameSnapshot(before, lastRead) || sameSnapshot(before, revokedCommand)) return null;
       const { O_RDONLY, O_NOFOLLOW = 0, O_NONBLOCK = 0 } = fs.constants;
       file = await fsp.open(command, O_RDONLY | O_NOFOLLOW | O_NONBLOCK);
       const info = await file.stat();
-      if (!info.isFile() || !identity(before, info) || info.size > COMMAND_BYTES) return null;
-      const data = Buffer.alloc(COMMAND_BYTES + 1);
-      const { bytesRead } = await file.read(data, 0, data.length, 0);
-      if (bytesRead > COMMAND_BYTES) return null;
-      return decode(data.subarray(0, bytesRead).toString("utf8"), publicKey);
+      if (!info.isFile() || !sameSnapshot(before, info)) return null;
+      const buffer = Buffer.alloc(COMMAND_BYTES + 1);
+      const { bytesRead } = await file.read(buffer, 0, buffer.length, 0);
+      if (bytesRead !== info.size) return null;
+      snapshot = info;
+      data = buffer.subarray(0, bytesRead);
     } catch { return null; }
     finally { if (file) await file.close().catch(() => {}); }
+
+    // Release the handle before parsing or verifying to let Windows replace
+    // command.json. Cache only a completed read of the file still at that path.
+    try {
+      if (!localDirectory()) return null;
+      const landed = await fsp.lstat(command);
+      if (!landed.isFile() || !sameSnapshot(snapshot, landed)) return null;
+    } catch { return null; }
+    let msg = null;
+    try { msg = decode(data.toString("utf8"), publicKey); } catch { /* Invalid signed box. */ }
+    return { snapshot, msg };
   }
 
   function respond(seq, values) {
@@ -210,11 +224,14 @@ function installOwnerPilot({ directory, pilot, ownerKey = OWNER_KEY, now = Date.
     reading = true;
     const epoch = generation;
     try {
-      const msg = await readCommand();
-      if (closed || !msg || msg.session !== session || msg.seq <= last ||
-          Math.abs(now() - msg.at) > FRESH_MS || msg.at < revokedAt || generation !== epoch) return;
+      const read = await readCommand();
+      if (closed || !read || generation !== epoch) return;
+      const { msg, snapshot } = read;
       const status = current();
       if (generation !== epoch) return;
+      lastRead = snapshot;
+      if (!msg || msg.session !== session || msg.seq <= last ||
+          Math.abs(now() - msg.at) > FRESH_MS || msg.at < revokedAt) return;
       last = msg.seq;
       if (status.id !== null) contact = now();
       switch (msg.action.kind) {

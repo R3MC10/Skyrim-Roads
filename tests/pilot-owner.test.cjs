@@ -20,6 +20,19 @@ async function readJSON(file) {
   }
 }
 
+async function replaceCommand(source, destination) {
+  const end = performance.now() + 1000;
+  for (;;) {
+    try {
+      await fs.rename(source, destination);
+      return;
+    } catch (error) {
+      if (!["EPERM", "EBUSY", "EACCES"].includes(error.code) || performance.now() >= end) throw error;
+      await delay(pollMs);
+    }
+  }
+}
+
 async function until(description, check) {
   const end = performance.now() + 2000;
   do {
@@ -65,7 +78,7 @@ async function fixture(t) {
     const message = JSON.stringify({ session: options.session ?? session, seq: currentSeq, at: options.at ?? time, action });
     const signature = sign(null, Buffer.from(message), options.key ?? owner.privateKey).toString("base64url");
     await fs.writeFile(file("test-command.tmp"), JSON.stringify({ message, signature }));
-    await fs.rename(file("test-command.tmp"), file("command.json"));
+    await replaceCommand(file("test-command.tmp"), file("command.json"));
     return currentSeq;
   }
   async function request(action, options) {

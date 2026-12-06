@@ -213,7 +213,16 @@ async function ownerClient() {
     const signature = sign(null, Buffer.from(message), ownerSigner.privateKey).toString("base64url");
     const temporary = file("test-command.tmp");
     fs.writeFileSync(temporary, JSON.stringify({ message, signature }), { flag: "wx" });
-    fs.renameSync(temporary, file("command.json"));
+    // The adapter can briefly hold command.json open when Windows attempts to replace it.
+    for (let attempt = 1; ; attempt++) {
+      try {
+        await fs.promises.rename(temporary, file("command.json"));
+        break;
+      } catch (error) {
+        if (attempt === 20 || !["EPERM", "EACCES", "EBUSY"].includes(error.code)) throw error;
+        await sleep(50);
+      }
+    }
     return until(`signed ${action.kind} reply`, () => {
       const reply = JSON.parse(fs.readFileSync(file("reply.json"), "utf8"));
       return reply.seq === request && reply.session === sessionId ? reply : null;
@@ -234,6 +243,9 @@ async function checkOwnerTransport(win, game) {
   const view = await openPanel(win);
   const panel = view.webContents;
   const panelId = panel.id;
+  const consent = await inside(panel, () => document.querySelector("main > h1 + p")?.textContent);
+  assert.match(consent ?? "", /\b(?:configured Dot client|skonfigurowanemu klientowi Dot)\b/u,
+    "The owner consent shown before Allow must identify the configured Dot client");
   assert.equal((await request({ kind: "start" })).ok, false, "Opening the native panel does not grant file consent");
   assert.equal((await request({ kind: "frame" })).ok, false, "An inactive signer cannot read a frame");
   assert.equal(fs.existsSync(framePath), false);
