@@ -5,7 +5,7 @@
   "main": "main.js",
   "author": "R3MC10",
   "private": true,
-  "rotnShell": 2,
+  "rotnShell": 3,
   "scripts": {
     "start": "electron .",
     "dist": "electron-builder --win portable nsis --publish never"
@@ -20,6 +20,7 @@
     "files": [
       "main.js",
       "dot-pilot.cjs",
+      "pilot-owner.cjs",
       "pilot-panel.js",
       "preload.js",
       "gameupdate.js",

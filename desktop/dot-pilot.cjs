@@ -2,6 +2,7 @@
 
 const CHANNEL = "rotn:pilot";
 const ACTIONS = new Set(["world", "journal", "hero", "attack", "end-turn"]);
+const OWNER_CLICK = "owner-click";
 const IDLE_LIMIT = 3 * 60 * 1000;
 const PANEL_URL = "data:text/html;charset=utf-8," + encodeURIComponent(
   '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">' +
@@ -17,7 +18,7 @@ function gameURL(url) {
   }
 }
 
-function installDotPilot(win, { ipcMain, createPanel, now = () => performance.now() }) {
+function installDotPilot(win, { ipcMain, createPanel, onStop = () => {}, now = () => performance.now() }) {
   const game = win.webContents;
   let panel = null;
   let active = null;
@@ -42,6 +43,7 @@ function installDotPilot(win, { ipcMain, createPanel, now = () => performance.no
     clearInterval(timer);
     timer = null;
     finishAction(false);
+    if (wasActive) onStop();
     if (wasActive && !game.isDestroyed()) game.send("rotn:pilot-state", null);
     if (view) {
       if (!win.isDestroyed()) win.contentView.removeChildView(view);
@@ -107,19 +109,32 @@ function installDotPilot(win, { ipcMain, createPanel, now = () => performance.no
     return true;
   }
 
-  async function frame(session) {
-    if (session.capturing) return null;
-    session.capturing = true;
+  async function capture(session) {
     try {
-      const screenshot = await game.capturePage();
-      if (current() !== session || screenshot.isEmpty()) return null;
-      const image = screenshot.resize({ width: Math.min(540, screenshot.getSize().width) });
-      return "data:image/jpeg;base64," + image.toJPEG(72).toString("base64");
+      session.capture ??= game.capturePage();
+      const screenshot = await session.capture;
+      return current() === session && !screenshot.isEmpty() ? screenshot : null;
     } catch {
       return null;
     } finally {
-      session.capturing = false;
+      session.capture = null;
     }
+  }
+
+  async function frame(session) {
+    const screenshot = await capture(session);
+    if (!screenshot || current() !== session) return null;
+    const image = screenshot.resize({ width: Math.min(540, screenshot.getSize().width) });
+    return "data:image/jpeg;base64," + image.toJPEG(72).toString("base64");
+  }
+
+  function perform(session, action, point) {
+    if (pending) return false;
+    if (action !== OWNER_CLICK) session.activity = now();
+    return new Promise(resolve => {
+      pending = { id: ++requestId, session, action, resolve, allowed: false, timeout: setTimeout(() => finishAction(false), 1000) };
+      game.send("rotn:pilot-action", { session: session.id, request: pending.id, action, point });
+    });
   }
 
   ipcMain.handle(CHANNEL, async (event, operation, action) => {
@@ -128,7 +143,7 @@ function installDotPilot(win, { ipcMain, createPanel, now = () => performance.no
     if (!foreground()) return false;
     if (operation === "start") {
       if (active) return false;
-      active = { id: ++sessionId, activity: now() };
+      active = { id: ++sessionId, activity: now(), grantedAt: Date.now() };
       timer = setInterval(current, 250);
       game.send("rotn:pilot-state", active.id);
       return true;
@@ -136,12 +151,7 @@ function installDotPilot(win, { ipcMain, createPanel, now = () => performance.no
     const session = current();
     if (!session) return false;
     if (operation === "frame") return frame(session);
-    if (operation !== "action" || !ACTIONS.has(action) || pending) return false;
-    session.activity = now();
-    return new Promise(resolve => {
-      pending = { id: ++requestId, session, action, resolve, allowed: false, timeout: setTimeout(() => finishAction(false), 1000) };
-      game.send("rotn:pilot-action", { session: session.id, request: pending.id, action });
-    });
+    return operation === "action" && ACTIONS.has(action) && perform(session, action);
   });
 
   // Check again in the main process just before the game invokes a real control.
@@ -156,7 +166,10 @@ function installDotPilot(win, { ipcMain, createPanel, now = () => performance.no
   function result(event, id, request, action, ok) {
     if (!ownFrame(event, game, game.getURL()) || !inGame()) return;
     if (pending?.allowed && pending.session === current() &&
-        id === active?.id && request === pending?.id && action === pending?.action) finishAction(ok === true);
+        id === active?.id && request === pending?.id && action === pending?.action) {
+      if (ok === true && action === OWNER_CLICK) active.activity = now();
+      finishAction(ok === true);
+    }
   }
 
   ipcMain.on("rotn:pilot-permit", permit);
@@ -175,7 +188,24 @@ function installDotPilot(win, { ipcMain, createPanel, now = () => performance.no
     ipcMain.removeListener("rotn:pilot-permit", permit);
     ipcMain.removeListener("rotn:pilot-result", result);
   });
-  return { open, stop, isActive: () => Boolean(current()) };
+  const owner = {
+    status() {
+      const session = current();
+      return { id: session?.id ?? null, grantedAt: session?.grantedAt, size: win.isDestroyed() ? [0, 0] : win.getContentSize() };
+    },
+    async capture(id) {
+      const session = current();
+      if (!session || session.id !== id) return null;
+      const screenshot = await capture(session);
+      return screenshot && current() === session ? screenshot.toJPEG(68) : null;
+    },
+    async click(id, point) {
+      const session = current();
+      return Boolean(session && session.id === id && await perform(session, OWNER_CLICK, point));
+    },
+    stop(id) { if (active?.id === id) stop(); },
+  };
+  return { open, stop, isActive: () => Boolean(current()), owner };
 }
 
 module.exports = { installDotPilot, gameURL, PANEL_URL };

@@ -137,6 +137,36 @@ test("F9 discards an in-flight frame and a fresh panel needs consent", async t =
   assert.equal(await f.request("frame"), false);
 });
 
+test("the owner path uses the same consent and cannot be invoked by the panel", async t => {
+  const f = fixture(t);
+  const { owner } = f.pilot;
+  const point = { x: 0.25, y: 0.5 };
+  assert.equal(await owner.click(null, point), false);
+  assert.equal(await owner.capture(null), null);
+  assert.ok(f.pilot.open());
+  assert.equal(await f.request("start"), true);
+  assert.equal(await f.request("action", "owner-click"), false);
+  const { id } = owner.status();
+  f.game.capturePage = async () => image;
+  assert.deepEqual(await owner.capture(id), image.toJPEG());
+  const attempt = owner.click(id, point);
+  const { session, request, action, point: position } = f.commands.at(-1).value;
+  assert.deepEqual({ session, action, position }, { session: id, action: "owner-click", position: point });
+  const sender = eventFor(f.game);
+  f.ipc.emit("rotn:pilot-permit", sender, session, request, action);
+  assert.equal(sender.returnValue, true);
+  f.ipc.emit("rotn:pilot-result", sender, session, request, action, true);
+  assert.equal(await attempt, true);
+
+  f.f9();
+  assert.equal(await owner.click(id, point), false);
+  assert.equal(await owner.capture(id), null);
+  assert.ok(f.pilot.open());
+  assert.equal(await f.request("start"), true);
+  assert.notEqual(owner.status().id, id);
+  assert.equal(await owner.click(id, point), false);
+});
+
 test("passive previews never extend the idle consent limit", async t => {
   const f = fixture(t);
   f.pilot.open();

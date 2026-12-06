@@ -5,6 +5,7 @@
    switches to them at a quiet moment (pcupdate.js asks through preload.js); only a release that needs a newer app
    (a higher "rotnShell" in latest.json than this app's) downloads the whole installer (electron-updater). */
 const { app, BrowserWindow, Menu, WebContentsView, protocol, net, shell, ipcMain, session } = require("electron");
+const { existsSync } = require("node:fs"), { homedir } = require("node:os");
 const path = require("path"), { pathToFileURL } = require("url");
 const { createGameUpdater } = require("./gameupdate");
 protocol.registerSchemesAsPrivileged([{ scheme: "app", privileges: { standard: true, secure: true, supportFetchAPI: true, corsEnabled: true, stream: true } }]);
@@ -32,16 +33,34 @@ function make() {
   let pilot = null;
   if (process.platform === "win32") {
     const polish = app.getLocale().startsWith("pl");
+    let ownerBridge = null;
     pilot = require("./dot-pilot.cjs").installDotPilot(w, {
       ipcMain,
+      onStop: () => ownerBridge?.revoke(),
       createPanel: () => new WebContentsView({
         webPreferences: {
           contextIsolation: true, sandbox: true, nodeIntegration: false, devTools: false,
           partition: "rotn-pilot",
           preload: path.join(__dirname, "pilot-panel.js"),
+          additionalArguments: ownerBridge ? ["--rotn-owner-pilot"] : [],
         },
       }),
     });
+    if (process.argv.includes("--dot-pilot")) {
+      const directory = path.join(homedir(), "AppData", "Local", "RoadsDotPilot");
+      if (existsSync(path.join(directory, "owner-key.dpapi"))) {
+        try {
+          const bridge = require("./pilot-owner.cjs").installOwnerPilot({ directory, pilot: pilot.owner });
+          ownerBridge = bridge;
+          w.once("closed", bridge.close);
+          bridge.ready.catch(error => {
+            ownerBridge = null;
+            bridge.close();
+            console.warn("Dot pilot unavailable:", error.message);
+          });
+        } catch (error) { console.warn("Dot pilot unavailable:", error.message); }
+      }
+    }
     const menu = Menu.buildFromTemplate([{
       label: polish ? "Pilot gry" : "Game pilot",
       submenu: [

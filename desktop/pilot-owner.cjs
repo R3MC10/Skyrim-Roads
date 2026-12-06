@@ -1,0 +1,270 @@
+"use strict";
+
+const fs = require("node:fs");
+const fsp = require("node:fs/promises");
+const path = require("node:path");
+const crypto = require("node:crypto");
+
+const OWNER_KEY = "MCowBQYDK2VwAyEATT6KtkbdDMKD+VpHIphMtlKT0f5Um2F2ymt7HV62FcI=";
+const FRESH_MS = 15_000;
+const CONTACT_MS = 45_000;
+const COMMAND_BYTES = 4096;
+const FRAME_BYTES = 16 * 1024 * 1024;
+const SIMPLE = new Set(["status", "start", "stop", "frame"]);
+const LEGACY_KEYS = new Set([
+  ..."abcdefghijklmnopqrstuvwxyz0123456789",
+  "ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Enter", "Escape", "Tab", "Backspace", "Space",
+]);
+const nonce = () => crypto.randomBytes(24).toString("base64url");
+const object = value => Boolean(value && typeof value === "object" && !Array.isArray(value));
+const unit = value => Number.isFinite(value) && value >= 0 && value < 1;
+const identity = (a, b) => a.dev === b.dev && a.ino === b.ino;
+
+function legacyAction(action) {
+  switch (action.kind) {
+    case "move": return unit(action.x) && unit(action.y);
+    case "scroll": return unit(action.x) && unit(action.y) && Number.isInteger(action.dy) && Math.abs(action.dy) <= 750;
+    case "key": return LEGACY_KEYS.has(action.key);
+    case "text": return typeof action.text === "string" && /^[\p{L}\p{N} .,'!-]{1,48}$/u.test(action.text);
+    default: return false;
+  }
+}
+
+function decode(text, publicKey) {
+  const box = JSON.parse(text);
+  if (!object(box) || typeof box.message !== "string" || box.message.length > 2000 ||
+      typeof box.signature !== "string" || !/^[A-Za-z0-9_-]{86}$/.test(box.signature) ||
+      !crypto.verify(null, Buffer.from(box.message), publicKey, Buffer.from(box.signature, "base64url"))) return null;
+  const msg = JSON.parse(box.message);
+  if (!object(msg) || typeof msg.session !== "string" ||
+      !Number.isSafeInteger(msg.seq) || msg.seq <= 0 ||
+      !Number.isSafeInteger(msg.at) || !object(msg.action)) return null;
+  const { kind, x, y } = msg.action;
+  return SIMPLE.has(kind) || (kind === "click" && unit(x) && unit(y)) || legacyAction(msg.action) ? msg : null;
+}
+
+function installOwnerPilot({ directory, pilot, ownerKey = OWNER_KEY, now = Date.now, pollMs = 120 }) {
+  const publicKey = crypto.createPublicKey({ key: Buffer.from(ownerKey, "base64"), type: "spki", format: "der" });
+  if (publicKey.asymmetricKeyType !== "ed25519") throw Error("Invalid pilot owner key");
+  const session = nonce();
+  const root = path.resolve(directory);
+  const discovery = path.join(root, "session.json");
+  const command = path.join(root, "command.json");
+  const reply = path.join(root, "reply.json");
+  const frame = path.join(root, "frame.jpg");
+  let directoryInfo, timer, closed = false, reading = false, pending = null;
+  let generation = 0, revokedAt = -Infinity, revokedCommand = null, consent = null, blocked = null;
+  let started = false, contact = 0, last = 0, replied = 0, frameVersion = 0;
+
+  function localDirectory() {
+    try {
+      const current = fs.lstatSync(root);
+      return Boolean(directoryInfo && current.isDirectory() && identity(directoryInfo, current));
+    } catch { return false; }
+  }
+
+  function remove(file) {
+    if (!localDirectory()) return;
+    try { fs.unlinkSync(file); } catch { /* Missing or inaccessible. */ }
+  }
+
+  function publish(file, data) {
+    if (!localDirectory()) throw Error("Pilot directory unavailable");
+    const temporary = file + "." + nonce() + ".tmp";
+    try {
+      fs.writeFileSync(temporary, data, { mode: 0o600, flag: "wx" });
+      fs.renameSync(temporary, file);
+    } finally { remove(temporary); }
+  }
+
+  function clearFrame() {
+    const version = ++frameVersion;
+    function cleanup(retries) {
+      if (frameVersion !== version || !localDirectory()) return;
+      try { fs.unlinkSync(frame); }
+      catch (error) {
+        if (retries && ["EBUSY", "EPERM", "EACCES"].includes(error.code)) {
+          setTimeout(() => cleanup(retries - 1), 100).unref();
+        }
+      }
+    }
+    cleanup(5);
+  }
+
+  function invalidate() {
+    ++generation;
+    if (pending?.temporary) remove(pending.temporary);
+    pending = null;
+    started = false;
+    consent = null;
+    contact = 0;
+    clearFrame();
+  }
+
+  function revoke() {
+    revokedAt = now();
+    revokedCommand = null;
+    if (localDirectory()) {
+      try { revokedCommand = fs.lstatSync(command); } catch { /* No command to invalidate. */ }
+    }
+    let id = consent;
+    invalidate();
+    try { id = pilot.status().id; } catch { /* The game window may have closed. */ }
+    if (id === null || id === blocked) return;
+    blocked = id;
+    try { pilot.stop(id); } catch { /* Transport is already invalidated. */ }
+  }
+
+  function current() {
+    const status = pilot.status();
+    if (consent !== null && consent !== status.id) invalidate();
+    if (status.id === null) {
+      blocked = null;
+      return status;
+    }
+    if (status.id === blocked) return { ...status, id: null };
+    if (consent === null) consent = status.id;
+    if (started && now() - contact >= CONTACT_MS) {
+      revoke();
+      return { ...status, id: null };
+    }
+    return status;
+  }
+
+  async function readCommand() {
+    let file;
+    try {
+      if (!localDirectory()) return null;
+      const before = await fsp.lstat(command);
+      if (!before.isFile() || before.size > COMMAND_BYTES ||
+          (revokedCommand && identity(before, revokedCommand) &&
+            before.mtimeMs === revokedCommand.mtimeMs && before.ctimeMs === revokedCommand.ctimeMs)) return null;
+      const { O_RDONLY, O_NOFOLLOW = 0, O_NONBLOCK = 0 } = fs.constants;
+      file = await fsp.open(command, O_RDONLY | O_NOFOLLOW | O_NONBLOCK);
+      const info = await file.stat();
+      if (!info.isFile() || !identity(before, info) || info.size > COMMAND_BYTES) return null;
+      const data = Buffer.alloc(COMMAND_BYTES + 1);
+      const { bytesRead } = await file.read(data, 0, data.length, 0);
+      if (bytesRead > COMMAND_BYTES) return null;
+      return decode(data.subarray(0, bytesRead).toString("utf8"), publicKey);
+    } catch { return null; }
+    finally { if (file) await file.close().catch(() => {}); }
+  }
+
+  function respond(seq, values) {
+    if (closed || seq <= replied) return;
+    publish(reply, JSON.stringify({ seq, session, ...values }));
+    replied = seq;
+  }
+
+  function fail(seq, error) {
+    respond(seq, { ok: false, error });
+  }
+
+  async function perform(msg, id) {
+    if (pending) {
+      fail(msg.seq, "Pilot is busy");
+      return;
+    }
+    const job = { generation, id };
+    pending = job;
+    const valid = () => !closed && pending === job && generation === job.generation &&
+      current().id === job.id && started;
+    try {
+      if (msg.action.kind === "frame") {
+        const image = await pilot.capture(id);
+        if (!valid()) return;
+        if (!Buffer.isBuffer(image) || image.length < 4 || image.length > FRAME_BYTES ||
+            image[0] !== 0xff || image[1] !== 0xd8 ||
+            image[image.length - 2] !== 0xff || image[image.length - 1] !== 0xd9) {
+          fail(msg.seq, "No game frame");
+          return;
+        }
+        if (msg.seq <= replied || !localDirectory()) return;
+        job.temporary = frame + "." + nonce() + ".tmp";
+        await fsp.writeFile(job.temporary, image, { mode: 0o600, flag: "wx" });
+        // Commit without yielding after rechecking consent and reply ordering.
+        if (!valid() || msg.seq <= replied || !localDirectory()) return;
+        fs.renameSync(job.temporary, frame);
+        ++frameVersion;
+        respond(msg.seq, { ok: true, captured: true });
+      } else {
+        const { x, y } = msg.action;
+        const clicked = await pilot.click(id, { x, y });
+        if (!valid()) return;
+        if (clicked) respond(msg.seq, { ok: true, active: true });
+        else fail(msg.seq, "Pilot click unavailable");
+      }
+    } catch {
+      if (valid()) fail(msg.seq, msg.action.kind === "frame" ? "No game frame" : "Pilot click unavailable");
+    } finally {
+      if (job.temporary) remove(job.temporary);
+      if (pending === job) pending = null;
+    }
+  }
+
+  async function poll() {
+    if (closed) return;
+    current();
+    if (reading) return;
+    reading = true;
+    const epoch = generation;
+    try {
+      const msg = await readCommand();
+      if (closed || !msg || msg.session !== session || msg.seq <= last ||
+          Math.abs(now() - msg.at) > FRESH_MS || msg.at < revokedAt || generation !== epoch) return;
+      const status = current();
+      if (generation !== epoch) return;
+      last = msg.seq;
+      if (status.id !== null) contact = now();
+      switch (msg.action.kind) {
+        case "status":
+          respond(msg.seq, { ok: true, active: started, armed: status.id !== null && !started, size: status.size });
+          break;
+        case "stop":
+          revoke();
+          respond(msg.seq, { ok: true, active: false });
+          break;
+        case "start":
+          if (status.id === null || started || msg.at < status.grantedAt) {
+            fail(msg.seq, "Click Start pilot locally before connecting");
+          } else {
+            started = true;
+            respond(msg.seq, { ok: true, active: true });
+          }
+          break;
+        case "move":
+        case "scroll":
+        case "key":
+        case "text":
+          fail(msg.seq, "Pilot command is no longer supported");
+          break;
+        default:
+          if (!started || status.id === null) fail(msg.seq, "Pilot has stopped");
+          else perform(msg, status.id).catch(revoke);
+      }
+    } finally { reading = false; }
+  }
+
+  function close() {
+    if (closed) return;
+    closed = true;
+    clearInterval(timer);
+    revoke();
+    remove(discovery);
+  }
+
+  const ready = fsp.mkdir(root, { recursive: true, mode: 0o700 }).then(async () => {
+    if (closed) return;
+    directoryInfo = await fsp.lstat(root);
+    if (!directoryInfo.isDirectory()) throw Error("Invalid pilot directory");
+    if (closed) return;
+    clearFrame();
+    publish(discovery, JSON.stringify({ session }));
+    timer = setInterval(() => poll().catch(revoke), pollMs);
+    timer.unref();
+  });
+  return { ready, revoke, close };
+}
+
+module.exports = { installOwnerPilot };

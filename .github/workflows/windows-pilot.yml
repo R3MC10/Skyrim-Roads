@@ -12,6 +12,7 @@ on:
       - package.json
       - package-lock.json
       - tests/dot-pilot.test.cjs
+      - tests/pilot-owner.test.cjs
       - tests/windows-pilot.e2e.cjs
   workflow_dispatch:
 
@@ -33,7 +34,7 @@ jobs:
       - name: Install game dependencies
         run: npm ci --no-audit --no-fund
       - name: Test pilot session rules
-        run: node --test tests/dot-pilot.test.cjs
+        run: node --test tests/dot-pilot.test.cjs tests/pilot-owner.test.cjs
       - name: Compile the bundled game
         run: |
           $env:WWW = Join-Path (Get-Location) 'desktop/www'
