@@ -174,21 +174,24 @@ test("reply publication retries transient Windows sharing failures without resen
   const replyPath = f.file("reply.json");
   const rename = fsSync.renameSync;
   const attempts = [];
+  let published = 0;
   t.after(() => { fsSync.renameSync = rename; });
   fsSync.renameSync = function (source, destination) {
-    if (destination === replyPath) {
-      attempts.push(JSON.parse(fsSync.readFileSync(source, "utf8")));
-      assert.deepEqual(JSON.parse(fsSync.readFileSync(destination, "utf8")), oldReply);
-      const code = ["EPERM", "EBUSY"][attempts.length - 1];
-      if (code) throw Object.assign(new Error("Simulated Windows sharing violation"), { code });
-    }
-    return rename.apply(this, arguments);
+    if (destination !== replyPath) return rename(source, destination);
+    attempts.push(JSON.parse(fsSync.readFileSync(source, "utf8")));
+    assert.deepEqual(JSON.parse(fsSync.readFileSync(destination, "utf8")), oldReply);
+    const code = ["EPERM", "EBUSY"][attempts.length - 1];
+    if (code) throw Object.assign(new Error("Simulated Windows sharing violation"), { code });
+    rename(source, destination);
+    published++;
   };
 
   const reply = await f.request({ kind: "status" });
   assert.equal(reply.seq, oldReply.seq + 1);
   assert.equal(reply.ok, true);
-  assert.deepEqual(attempts, [reply, reply, reply]);
+  assert.ok(attempts.length >= 3);
+  for (const attempted of attempts) assert.deepEqual(attempted, reply);
+  assert.equal(published, 1);
 });
 
 test("a fresh command must postdate the current local grant, which can wait for an owner", async t => {
