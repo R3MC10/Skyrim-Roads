@@ -5,7 +5,7 @@
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-const { app, BrowserWindow, nativeImage, session } = require("electron");
+const { app, BrowserWindow, ipcMain, nativeImage, session } = require("electron");
 
 assert.equal(process.platform, "win32");
 assert.ok(process.argv.includes("--dot-mcp"));
@@ -155,6 +155,32 @@ async function run() {
   const win = await waitFor("production main window", () => BrowserWindow.getAllWindows()[0]);
   await waitFor("visible production main window", () => win.isVisible() && !win.isMinimized());
   const game = await makeHero(win);
+  const journalEvents = [];
+  ipcMain.on("rotn:pilot-permit", (event, _session, request, action) => {
+    if (event.sender === game && action === "journal") journalEvents.push({ permit: request, at: Date.now() });
+  });
+  ipcMain.on("rotn:pilot-result", (event, _session, request, action, result) => {
+    if (event.sender === game && action === "journal") journalEvents.push({ request, result, at: Date.now() });
+  });
+  async function journalState() {
+    const native = { visible: win.isVisible(), focused: win.isFocused(), minimized: win.isMinimized(), loading: game.isLoadingMainFrame() };
+    const renderer = await inside(game, () => {
+      const describe = el => el && { tag: el.tagName, id: el.id, classes: el.getAttribute("class") };
+      const blockers = [...document.querySelectorAll('#modal, #nickbox, #title, #tw, #twin, #sky, #pausemenu, [aria-modal="true"], #tbf, #tbwatch')].map(describe);
+      const controls = [...document.querySelectorAll('#pcbar button[data-pc="log"], #tabs button[data-tab="log"]')].map(button => {
+        const { x, y, width, height } = button.getBoundingClientRect();
+        const hit = document.elementFromPoint(x + width / 2, y + height / 2);
+        const visible = button.checkVisibility({ checkVisibilityCSS: true, checkOpacity: true });
+        const disabled = button.disabled || !!button.closest("[hidden], [inert]");
+        return { parent: button.closest("#pcbar, #tabs").id, rect: [x, y, width, height],
+          disabled, visible, hit: describe(hit), ready: !disabled && visible && button.contains(hit) };
+      });
+      return { hidden: document.hidden, blockers, controls };
+    });
+    const ready = native.visible && native.focused && !native.minimized && !native.loading &&
+      !renderer.hidden && !renderer.blockers.length && renderer.controls.some(control => control.ready);
+    return { native, renderer, ready };
+  }
   write("ready.json", { tab: await selected(game), size: win.getContentSize() });
   let panel, marker;
   async function processCommand(command) {
@@ -182,6 +208,17 @@ async function run() {
         return true;
       case "journal":
         return waitFor("real game Journal", async () => await selected(game) === "log");
+      case "journalReady": {
+        const initial = await journalState();
+        let current = initial;
+        await waitFor("available Journal button", async () => {
+          current = await journalState();
+          return current.ready;
+        }).catch(error => { throw new Error(`${error.message}: ${JSON.stringify(current)}`, { cause: error }); });
+        return { initial, current };
+      }
+      case "journalTrace":
+        return { state: await journalState(), events: journalEvents };
       case "inspect":
         return { tab: await selected(game), badge: await badge(game) };
       case "f9":

@@ -125,7 +125,15 @@ async function run() {
     assert.ok(image.data.length > 1000, "The image contains a real game frame");
     assert.equal(await owner("verifyFrame", { data: image.data }), true);
 
-    assert.deepEqual(textReply(await call("game_action", action)), { ok: true });
+    const readiness = await owner("journalReady");
+    if (!readiness.initial.ready) console.log("Windows MCP waited for Journal readiness", JSON.stringify(readiness.initial));
+    const started = Date.now();
+    const journalReply = await call("game_action", action);
+    if (journalReply.isError) {
+      const elapsedMs = Date.now() - started;
+      console.error("Windows MCP Journal was rejected", JSON.stringify({ elapsedMs, readiness, trace: await owner("journalTrace") }));
+    }
+    assert.deepEqual(textReply(journalReply), { ok: true });
     assert.equal(await owner("journal"), true);
 
     assert.equal(await owner("f9"), true);
