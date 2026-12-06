@@ -180,6 +180,33 @@ async function run() {
         await removeMark(game);
         await removeMark(panel);
         return true;
+      case "journalDiagnostics": {
+        const rendered = await inside(game, () => {
+          const blockerSelector = '#modal, #nickbox, #title, #tw, #twin, #sky, #pausemenu, [aria-modal="true"], #tbf, #tbwatch';
+          const journalSelector = '#pcbar button[data-pc="log"], #tabs button[data-tab="log"]';
+          return {
+            hidden: document.hidden,
+            blockers: [...document.querySelectorAll(blockerSelector)].map(element => ({
+              id: element.id, tag: element.tagName, visible: element.checkVisibility(),
+            })),
+            buttons: [...document.querySelectorAll(journalSelector)].map(element => {
+              const { x, y, width, height } = element.getBoundingClientRect();
+              const hit = document.elementFromPoint(x + width / 2, y + height / 2);
+              return {
+                controls: element.dataset.pc || element.dataset.tab,
+                disabled: element.disabled,
+                hiddenParent: Boolean(element.closest("[hidden], [inert]")),
+                visible: element.checkVisibility({ checkVisibilityCSS: true, checkOpacity: true }),
+                hit: hit?.id || hit?.tagName || null,
+                hitsButton: element.contains(hit),
+                rect: {x, y, width, height},
+              };
+            }),
+          };
+        });
+        return { visible: win.isVisible(), focused: win.isFocused(), minimized: win.isMinimized(),
+          loading: game.isLoadingMainFrame(), url: game.getURL(), ...rendered };
+      }
       case "journal":
         return waitFor("real game Journal", async () => await selected(game) === "log");
       case "inspect":
