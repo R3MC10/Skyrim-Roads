@@ -53,14 +53,20 @@ function make() {
       }),
     });
     if (MCP_MODE) {
+      let input;
       try {
-        if (process.stdin.isTTY || process.stdout.isTTY) throw new Error("An MCP client must start the game with piped input and output.");
+        // Electron replaces process.stdin with an empty stream on Windows.
+        // Wrap the already-inherited client pipe as Node does for stdin.
+        const { Socket } = require("node:net");
+        input = new Socket({ fd: 0, readable: true, writable: false });
         mcpConnected = true;
         const bridge = require("./pilot-mcp.cjs").installGameMcp({
           pilot: pilot.owner,
+          input,
           onDisconnect: () => {
             mcpConnected = false;
             pilot.stop();
+            input.destroy();
             if (!w.isDestroyed()) w.close();
           },
         });
@@ -70,8 +76,10 @@ function make() {
           console.warn("Game MCP unavailable:", error.message);
         });
       } catch (error) {
+        input?.destroy();
         mcpConnected = false;
         console.warn("Game MCP unavailable:", error.message);
+        setImmediate(() => { if (!w.isDestroyed()) w.close(); });
       }
     } else if (process.argv.includes("--dot-pilot")) {
       const directory = path.join(homedir(), "AppData", "Local", "RoadsDotPilot");
