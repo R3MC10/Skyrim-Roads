@@ -1,15 +1,36 @@
 "use strict";
 
 const assert = require("node:assert/strict");
+const { generateKeyPairSync, sign } = require("node:crypto");
 const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
-const { app, BrowserWindow, session } = require("electron");
+const { app, BrowserWindow, nativeImage, session } = require("electron");
 
 assert.equal(process.platform, "win32", "Run this test with Electron on Windows");
 const userData = fs.mkdtempSync(path.join(os.tmpdir(), "roads-windows-pilot-"));
 process.env.ROTN_USER_DATA = userData;
 delete process.env.ROTN_UPDATE_TEST;
+process.env.USERPROFILE = path.join(userData, "owner-profile");
+const ownerDirectory = path.join(os.homedir(), "AppData", "Local", "RoadsDotPilot");
+assert.equal(ownerDirectory, path.join(process.env.USERPROFILE, "AppData", "Local", "RoadsDotPilot"));
+fs.mkdirSync(ownerDirectory, { recursive: true });
+fs.writeFileSync(path.join(ownerDirectory, "owner-key.dpapi"), "test launch marker");
+process.argv.push("--dot-pilot");
+
+// Substitute only the signer. The actual Windows launch check, file transport,
+// signature verification, native consent, capture, and input still run in production code.
+const ownerSigner = generateKeyPairSync("ed25519");
+const ownerModule = require.resolve("../desktop/pilot-owner.cjs");
+const ownerAdapter = require(ownerModule);
+require.cache[ownerModule].exports = {
+  ...ownerAdapter,
+  installOwnerPilot(options) {
+    assert.equal(options.directory, ownerDirectory);
+    const ownerKey = ownerSigner.publicKey.export({ type: "spki", format: "der" }).toString("base64");
+    return ownerAdapter.installOwnerPilot({ ...options, ownerKey });
+  },
+};
 
 // Electron 33 has a native setMenu API, but no matching per-window getter.
 const windowMenus = new WeakMap();
@@ -38,16 +59,20 @@ async function until(description, check, timeout = 20_000) {
 
 const inside = (contents, fn, ...args) => contents.executeJavaScript(`(${fn})(...${JSON.stringify(args)})`);
 
-async function click(win, contents, selector) {
-  const point = await until(`clickable ${selector}`, () => inside(contents, selector => {
-    const target = document.querySelector(selector);
-    if (!target || target.disabled || target.closest("[hidden]")) return null;
+const clickablePoint = (contents, selector) => until(`clickable ${selector}`, () => inside(contents, selector => {
+  for (const target of document.querySelectorAll(selector)) {
+    if (target.disabled || !target.getClientRects().length || target.closest("[hidden]")) continue;
     target.scrollIntoView({ block: "center", inline: "nearest", behavior: "instant" });
     const bounds = target.getBoundingClientRect();
     const x = Math.floor(bounds.x + bounds.width / 2);
     const y = Math.floor(bounds.y + bounds.height / 2);
-    return target.contains(document.elementFromPoint(x, y)) ? { x, y } : null;
-  }, selector));
+    if (target.contains(document.elementFromPoint(x, y))) return { x, y };
+  }
+  return null;
+}, selector));
+
+async function click(win, contents, selector) {
+  const point = await clickablePoint(contents, selector);
   win.focus();
   contents.focus();
   contents.sendInputEvent({ type: "mouseMove", ...point });
@@ -122,34 +147,47 @@ const mark = (contents, x, y, color) => inside(contents, (x, y, color) => {
   document.documentElement.append(marker);
 }, x, y, color);
 
-async function checkCapture(win, view, game) {
+async function withCaptureMarkers(view, game, check) {
   const panel = view.webContents;
   const bounds = view.getBounds();
   const x = bounds.x + 18, y = bounds.y + 48;
   const viewport = await inside(game, () => ({ width: innerWidth, height: innerHeight }));
   // Both markers occupy the same window coordinates. A window-wide capture would show magenta.
-  await mark(game, x, y, "rgb(11,253,29)");
-  await mark(panel, 18, 48, "rgb(247,0,254)");
   try {
-    await click(win, panel, "#pilot-start");
-    await until("decoded, visible game frame", () => hasFrame(panel));
-    await until("actual game marker and no panel marker in the live frame", () => inside(panel, (x, y, viewport) => {
-      const frame = document.querySelector("#pilot-frame");
-      if (!frame?.naturalWidth || !frame.complete) return false;
-      const canvas = document.createElement("canvas");
-      canvas.width = frame.naturalWidth;
-      canvas.height = frame.naturalHeight;
-      const context = canvas.getContext("2d");
-      context.drawImage(frame, 0, 0);
-      const pixel = context.getImageData(Math.round(x * canvas.width / viewport.width),
-        Math.round(y * canvas.height / viewport.height), 1, 1).data;
-      return pixel[0] < 50 && pixel[1] > 215 && pixel[2] < 65;
-    }, x + 20, y + 20, viewport));
+    await mark(game, x, y, "rgb(11,253,29)");
+    await mark(panel, 18, 48, "rgb(247,0,254)");
+    await check({ x: x + 20, y: y + 20, viewport });
   } finally {
     for (const contents of [game, panel]) {
       if (!contents.isDestroyed()) await inside(contents, () => document.getElementById("pilot-capture-test-marker")?.remove());
     }
   }
+}
+
+const greenGameMarker = (contents, position, data = null) => inside(contents, async ({ x, y, viewport }, data) => {
+  const frame = data ? new Image() : document.querySelector("#pilot-frame");
+  if (data) {
+    frame.src = data;
+    await frame.decode();
+  }
+  if (!frame?.naturalWidth || !frame.complete) return false;
+  const canvas = document.createElement("canvas");
+  canvas.width = frame.naturalWidth;
+  canvas.height = frame.naturalHeight;
+  const context = canvas.getContext("2d");
+  context.drawImage(frame, 0, 0);
+  const pixel = context.getImageData(Math.round(x * canvas.width / viewport.width),
+    Math.round(y * canvas.height / viewport.height), 1, 1).data;
+  return pixel[0] < 50 && pixel[1] > 215 && pixel[2] < 65;
+}, position, data);
+
+async function checkCapture(win, view, game) {
+  await withCaptureMarkers(view, game, async position => {
+    const panel = view.webContents;
+    await click(win, panel, "#pilot-start");
+    await until("decoded, visible game frame", () => hasFrame(panel));
+    await until("actual game marker and no panel marker in the live frame", () => greenGameMarker(panel, position));
+  });
 }
 
 async function activate(win, game, view) {
@@ -161,6 +199,108 @@ async function activate(win, game, view) {
 async function expectStopped(win, game, panel, reason) {
   await until(`${reason} closes and disposes the pilot`, () => panel.isDestroyed() && !panelView(win));
   await until(`${reason} clears the badge`, async () => !(await activeBadge(game)));
+}
+
+async function ownerClient() {
+  const file = name => path.join(ownerDirectory, name);
+  const sessionId = await until("owner discovery file", () =>
+    JSON.parse(fs.readFileSync(file("session.json"), "utf8")).session);
+  assert.match(sessionId, /^[A-Za-z0-9_-]{32}$/);
+  let seq = 0;
+  return async action => {
+    const request = ++seq;
+    const message = JSON.stringify({ seq: request, session: sessionId, at: Date.now(), action });
+    const signature = sign(null, Buffer.from(message), ownerSigner.privateKey).toString("base64url");
+    const temporary = file("test-command.tmp");
+    fs.writeFileSync(temporary, JSON.stringify({ message, signature }), { flag: "wx" });
+    // The adapter can briefly hold command.json open when Windows attempts to replace it.
+    for (let attempt = 1; ; attempt++) {
+      try {
+        await fs.promises.rename(temporary, file("command.json"));
+        break;
+      } catch (error) {
+        if (attempt === 20 || !["EPERM", "EACCES", "EBUSY"].includes(error.code)) throw error;
+        await sleep(50);
+      }
+    }
+    return until(`signed ${action.kind} reply`, () => {
+      const reply = JSON.parse(fs.readFileSync(file("reply.json"), "utf8"));
+      return reply.seq === request && reply.session === sessionId ? reply : null;
+    });
+  };
+}
+
+async function checkOwnerTransport(win, game) {
+  const request = await ownerClient();
+  const framePath = path.join(ownerDirectory, "frame.jpg");
+  const state = response => ({
+    ok: response.ok, active: response.active, armed: response.armed,
+  });
+  const inactive = { ok: true, active: false, armed: false };
+  const status = await request({ kind: "status" });
+  assert.deepEqual(state(status), inactive);
+  assert.deepEqual(status.size, win.getContentSize());
+  const view = await openPanel(win);
+  const panel = view.webContents;
+  const panelId = panel.id;
+  const consent = await inside(panel, () => document.querySelector("main > h1 + p")?.textContent);
+  assert.match(consent ?? "", /\b(?:configured Dot client|skonfigurowanemu klientowi Dot)\b/u,
+    "The owner consent shown before Allow must identify the configured Dot client");
+  assert.equal((await request({ kind: "start" })).ok, false, "Opening the native panel does not grant file consent");
+  assert.equal((await request({ kind: "frame" })).ok, false, "An inactive signer cannot read a frame");
+  assert.equal(fs.existsSync(framePath), false);
+
+  await withCaptureMarkers(view, game, async position => {
+    await activate(win, game, view);
+    assert.deepEqual(state(await request({ kind: "status" })), { ...inactive, armed: true });
+    const start = await request({ kind: "start" });
+    assert.equal(start.ok && start.active, true);
+    const captured = await request({ kind: "frame" });
+    assert.equal(captured.ok && captured.captured, true);
+    const jpeg = fs.readFileSync(framePath);
+    assert.deepEqual([...jpeg.subarray(0, 2), ...jpeg.subarray(-2)], [0xff, 0xd8, 0xff, 0xd9]);
+    const frame = nativeImage.createFromBuffer(jpeg);
+    assert.equal(frame.isEmpty(), false);
+    const fullFrame = nativeImage.createFromBuffer((await game.capturePage()).toJPEG(68));
+    assert.deepEqual(frame.getSize(), fullFrame.getSize(), "The file contains the full game frame");
+    assert.equal(await greenGameMarker(game, position, `data:image/jpeg;base64,${jpeg.toString("base64")}`), true,
+      "The signed file capture sees the real game's marker at the position covered by the native panel");
+  });
+
+  const initialTab = await selectedTab(game);
+  assert.notEqual(initialTab, "log");
+  const point = await clickablePoint(game, '#pcbar [data-pc="log"], #tabs [data-tab="log"]');
+  const viewport = await inside(game, () => ({ width: innerWidth, height: innerHeight }));
+  const journal = { kind: "click", x: point.x / viewport.width, y: point.y / viewport.height };
+  const clicked = await request(journal);
+  assert.equal(clicked.ok && clicked.active, true);
+  await until("signed normalized click opens the real Journal", async () => await selectedTab(game) === "log");
+  await openGameTab(win, game, panel, "world", "world");
+
+  sendF9(win, game);
+  await expectStopped(win, game, panel, "F9 during a signed file session");
+  assert.equal((await request(journal)).ok, false, "A new signed click after F9 is refused");
+  await until("F9 removes the owner JPEG", () => !fs.existsSync(framePath));
+  assert.equal(await selectedTab(game), "world", "The refused signed click did not reopen the Journal");
+  assert.deepEqual(state(await request({ kind: "status" })), inactive);
+
+  const reopened = await openPanel(win);
+  const reopenedPanel = reopened.webContents;
+  assert.notEqual(reopenedPanel.id, panelId);
+  assert.equal((await request({ kind: "start" })).ok, false, "The signer must wait for new native consent");
+  await activate(win, game, reopened);
+  const restarted = await request({ kind: "start" });
+  assert.equal(restarted.ok && restarted.active, true);
+  const capturedAgain = await request({ kind: "frame" });
+  assert.equal(capturedAgain.ok && capturedAgain.captured, true);
+  assert.equal(fs.existsSync(framePath), true);
+  const stopped = await request({ kind: "stop" });
+  assert.equal(stopped.ok, true);
+  assert.equal(stopped.active, false);
+  await expectStopped(win, game, reopenedPanel, "Signed stop");
+  await until("signed stop removes the owner JPEG", () => !fs.existsSync(framePath));
+  assert.deepEqual(state(await request({ kind: "status" })), inactive);
+  console.log("Windows owner pilot: signed file contract, native consent, full JPEG, real Journal click, F9 revoke, and fresh consent passed");
 }
 
 async function gameFixture(win) {
@@ -225,6 +365,7 @@ const foreignRequest = (contents, command, action = null) => inside(contents, as
 async function run() {
   const win = await until("production game window", () => BrowserWindow.getAllWindows()[0]);
   const game = await gameFixture(win);
+  await checkOwnerTransport(win, game);
   const foreign = await foreignRenderer();
   try {
     const view = await openPanel(win);

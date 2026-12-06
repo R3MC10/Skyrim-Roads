@@ -6,11 +6,15 @@ const labels = {
   en: {
     title: "Game pilot",
     consent: "The pilot shows a live preview of this game window and enables the five controls below. F9 stops the session.",
+    ownerConsent: "Starting the pilot lets your configured Dot client see this game and use selected controls. F9 stops the session.",
+    mcpConsent: "Starting the pilot lets the local MCP client see this game window and use selected game controls. F9 stops the session.",
     start: "Start pilot",
     stop: "Stop pilot (F9)",
     stopFailed: "Could not close the panel. Controls are paused. Try Stop again.",
     preview: "Live game preview",
     active: "Pilot active",
+    ownerActive: "Pilot active. Dot can connect.",
+    mcpActive: "Pilot active. MCP access is on.",
     pending: "Waiting for a game preview…",
     unavailable: "Game preview unavailable.",
     startFailed: "Could not start the pilot. Try again.",
@@ -26,11 +30,15 @@ const labels = {
   pl: {
     title: "Pilot gry",
     consent: "Pilot pokazuje na żywo to okno gry i udostępnia pięć przycisków. F9 zatrzymuje sesję.",
+    ownerConsent: "Po uruchomieniu pilot pozwoli skonfigurowanemu klientowi Dot oglądać tę grę i używać wybranych przycisków. F9 kończy sesję.",
+    mcpConsent: "Po uruchomieniu pilot pozwoli lokalnemu klientowi MCP oglądać to okno gry i używać wybranych przycisków. F9 kończy sesję.",
     start: "Uruchom pilota",
     stop: "Zatrzymaj pilota (F9)",
     stopFailed: "Nie udało się zamknąć panelu. Sterowanie jest wstrzymane. Spróbuj zatrzymać pilota ponownie.",
     preview: "Podgląd gry na żywo",
     active: "Pilot działa",
+    ownerActive: "Pilot działa. Dot może się połączyć.",
+    mcpActive: "Pilot działa. Dostęp MCP jest włączony.",
     pending: "Oczekiwanie na podgląd gry…",
     unavailable: "Podgląd gry jest niedostępny.",
     startFailed: "Nie udało się uruchomić pilota. Spróbuj ponownie.",
@@ -50,6 +58,8 @@ const actions = ["world", "journal", "hero", "attack", "end-turn"];
 function mount() {
   const language = navigator.language.toLowerCase().split("-")[0] === "pl" ? "pl" : "en";
   const t = labels[language];
+  const ownerMode = process.argv.includes("--rotn-owner-pilot");
+  const mcpMode = process.argv.includes("--rotn-mcp-pilot");
   document.documentElement.lang = language;
   document.title = t.title;
 
@@ -78,7 +88,7 @@ function mount() {
   const heading = document.createElement("h1");
   heading.textContent = t.title;
   const consent = document.createElement("p");
-  consent.textContent = t.consent;
+  consent.textContent = mcpMode ? t.mcpConsent : ownerMode ? t.ownerConsent : t.consent;
 
   function makeButton(text, handler) {
     const button = document.createElement("button");
@@ -180,7 +190,7 @@ function mount() {
     consent.hidden = true;
     start.hidden = true;
     stop.hidden = false;
-    status.textContent = t.active;
+    status.textContent = mcpMode ? t.mcpActive : ownerMode ? t.ownerActive : t.active;
     preview.hidden = false;
     controls.hidden = false;
     stop.focus();

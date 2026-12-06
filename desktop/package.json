@@ -5,7 +5,7 @@
   "main": "main.js",
   "author": "R3MC10",
   "private": true,
-  "rotnShell": 2,
+  "rotnShell": 4,
   "scripts": {
     "start": "electron .",
     "dist": "electron-builder --win portable nsis --publish never"
@@ -20,6 +20,8 @@
     "files": [
       "main.js",
       "dot-pilot.cjs",
+      "pilot-mcp.cjs",
+      "pilot-owner.cjs",
       "pilot-panel.js",
       "preload.js",
       "gameupdate.js",
@@ -51,6 +53,7 @@
     ]
   },
   "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
     "electron-updater": "6.3.9"
   }
 }

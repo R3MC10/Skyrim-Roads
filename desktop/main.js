@@ -5,6 +5,7 @@
    switches to them at a quiet moment (pcupdate.js asks through preload.js); only a release that needs a newer app
    (a higher "rotnShell" in latest.json than this app's) downloads the whole installer (electron-updater). */
 const { app, BrowserWindow, Menu, WebContentsView, protocol, net, shell, ipcMain, session } = require("electron");
+const { existsSync } = require("node:fs"), { homedir } = require("node:os");
 const path = require("path"), { pathToFileURL } = require("url");
 const { createGameUpdater } = require("./gameupdate");
 protocol.registerSchemesAsPrivileged([{ scheme: "app", privileges: { standard: true, secure: true, supportFetchAPI: true, corsEnabled: true, stream: true } }]);
@@ -14,8 +15,13 @@ const SHELL = +require("./package.json").rotnShell || 1;   // bump when the game
 const KIND = process.env.PORTABLE_EXECUTABLE_DIR ? "portable" : "setup";
 const BUILD = +(/^\d+\.\d+\.(\d+)/.exec(app.getVersion()) || [])[1] || 0;   // CI sets the version to 1.0.<build>
 const UPDATES = app.isPackaged || process.env.ROTN_UPDATE_TEST === "1";
+const MCP_MODE = process.platform === "win32" && process.argv.includes("--dot-mcp");
 if (process.env.ROTN_USER_DATA) app.setPath("userData", process.env.ROTN_USER_DATA);   // tests: a separate save folder
-if (!app.requestSingleInstanceLock()) app.quit();
+const singleInstance = app.requestSingleInstanceLock();
+if (!singleInstance) {
+  if (MCP_MODE) console.error("Close the running Roads of the North window before starting the game MCP server.");
+  app.quit();
+}
 
 const games = createGameUpdater({
   base: path.join(app.getPath("userData"), "game-updates"), bundledDir: BUNDLED, bundledBuild: BUILD, shell: SHELL, kind: KIND,
@@ -27,21 +33,75 @@ let ROOT = BUNDLED, win = null, watchdog = null;
 const pageUrl = () => `app://game/index.html?pc=${KIND}&v=1.0.${games.activeBuild()}`;
 function make() {
   const w = new BrowserWindow({ width: 1280, height: 860, minWidth: 360, minHeight: 600, backgroundColor: "#0b0c0e", autoHideMenuBar: true,
-    title: "Roads of the North", icon: path.join(__dirname, "icon.png"),
+    title: "Roads of the North", icon: path.join(__dirname, "icon.png"), show: !MCP_MODE,
     webPreferences: { contextIsolation: true, sandbox: true, preload: path.join(__dirname, "preload.js") } });
+  if (MCP_MODE) w.once("ready-to-show", () => {
+    if (w.isDestroyed()) return;
+    w.show();
+    // Windows can apply the client's SW_HIDE startup flag to the first show.
+    if (!w.isVisible()) w.show();
+  });
   let pilot = null;
   if (process.platform === "win32") {
     const polish = app.getLocale().startsWith("pl");
+    let ownerBridge = null;
+    let mcpConnected = false;
     pilot = require("./dot-pilot.cjs").installDotPilot(w, {
       ipcMain,
+      onStop: () => ownerBridge?.revoke(),
       createPanel: () => new WebContentsView({
         webPreferences: {
           contextIsolation: true, sandbox: true, nodeIntegration: false, devTools: false,
           partition: "rotn-pilot",
           preload: path.join(__dirname, "pilot-panel.js"),
+          additionalArguments: mcpConnected ? ["--rotn-mcp-pilot"] : ownerBridge ? ["--rotn-owner-pilot"] : [],
         },
       }),
     });
+    if (MCP_MODE) {
+      let input;
+      try {
+        // Electron replaces process.stdin with an empty stream on Windows.
+        // Wrap the already-inherited client pipe as Node does for stdin.
+        const { Socket } = require("node:net");
+        input = new Socket({ fd: 0, readable: true, writable: false });
+        mcpConnected = true;
+        const bridge = require("./pilot-mcp.cjs").installGameMcp({
+          pilot: pilot.owner,
+          input,
+          onDisconnect: () => {
+            mcpConnected = false;
+            pilot.stop();
+            input.destroy();
+            if (!w.isDestroyed()) w.close();
+          },
+        });
+        w.once("closed", bridge.close);
+        bridge.ready.catch(error => {
+          bridge.close();
+          console.warn("Game MCP unavailable:", error.message);
+        });
+      } catch (error) {
+        input?.destroy();
+        mcpConnected = false;
+        console.warn("Game MCP unavailable:", error.message);
+        setImmediate(() => { if (!w.isDestroyed()) w.close(); });
+      }
+    } else if (process.argv.includes("--dot-pilot")) {
+      const directory = path.join(homedir(), "AppData", "Local", "RoadsDotPilot");
+      if (existsSync(path.join(directory, "owner-key.dpapi"))) {
+        try {
+          const bridge = require("./pilot-owner.cjs").installOwnerPilot({ directory, pilot: pilot.owner });
+          ownerBridge = bridge;
+          w.once("closed", bridge.close);
+          bridge.ready.catch(error => {
+            ownerBridge = null;
+            bridge.close();
+            console.warn("Dot pilot unavailable:", error.message);
+          });
+        } catch (error) { console.warn("Dot pilot unavailable:", error.message); }
+      }
+    }
     const menu = Menu.buildFromTemplate([{
       label: polish ? "Pilot gry" : "Game pilot",
       submenu: [
@@ -79,6 +139,7 @@ async function reload() {
 }
 
 app.whenReady().then(() => {
+  if (!singleInstance) return;
   if (UPDATES) { try { ROOT = games.boot().root; } catch (e) { ROOT = BUNDLED; } }
   protocol.handle("app", (req) => {
     const base = ROOT, p = decodeURIComponent(new URL(req.url).pathname), file = path.normalize(path.join(base, p));
@@ -132,7 +193,11 @@ function appUpdate(build) {
   if (["checking", "downloading", "ready"].includes(appUpd.state) && appUpd.build === build) return;
   if (!updater) {
     try { updater = require("electron-updater").autoUpdater; } catch (e) { return; }
-    updater.autoDownload = true; updater.autoInstallOnAppQuit = true;
+    if (MCP_MODE) {
+      const { Console } = require("node:console");
+      updater.logger = new Console({ stdout: process.stderr, stderr: process.stderr });
+    }
+    updater.autoDownload = true; updater.autoInstallOnAppQuit = !MCP_MODE;
     // the setup file's name has no version in it, so electron-updater's small-download trick would compare the new
     // file with itself and download everything twice: always fetch it whole
     updater.disableDifferentialDownload = true;
@@ -146,5 +211,5 @@ function appUpdate(build) {
   appUpd = { state: "checking", pct: 0, build, error: "" };
   updater.checkForUpdates().catch(() => {});
 }
-// quitting with a new app downloaded installs it by itself (autoInstallOnAppQuit)
+// Outside MCP mode, quitting with a new app downloaded installs it automatically.
 app.on("before-quit", () => { clearTimeout(watchdog); });

@@ -12,7 +12,10 @@ on:
       - package.json
       - package-lock.json
       - tests/dot-pilot.test.cjs
+      - tests/pilot-mcp.test.cjs
+      - tests/pilot-owner.test.cjs
       - tests/windows-pilot.e2e.cjs
+      - tests/windows-game-mcp*.cjs
   workflow_dispatch:
 
 permissions:
@@ -33,7 +36,7 @@ jobs:
       - name: Install game dependencies
         run: npm ci --no-audit --no-fund
       - name: Test pilot session rules
-        run: node --test tests/dot-pilot.test.cjs
+        run: node --test tests/dot-pilot.test.cjs tests/pilot-owner.test.cjs
       - name: Compile the bundled game
         run: |
           $env:WWW = Join-Path (Get-Location) 'desktop/www'
@@ -41,5 +44,16 @@ jobs:
       - name: Install desktop dependencies
         working-directory: desktop
         run: npm install --no-audit --no-fund --no-package-lock
+      - name: Test game MCP tools
+        run: node --test tests/pilot-mcp.test.cjs
       - name: Exercise the pilot in Electron on Windows
         run: '& .\desktop\node_modules\.bin\electron.cmd tests/windows-pilot.e2e.cjs'
+      - name: Exercise the game MCP in Electron on Windows
+        run: node tests/windows-game-mcp.e2e.cjs
+      - name: Package the Windows game for MCP smoke testing
+        working-directory: desktop
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+        run: npx electron-builder --win --dir --publish never
+      - name: Exercise MCP in the packaged Windows game
+        run: node tests/windows-game-mcp-packaged.cjs
