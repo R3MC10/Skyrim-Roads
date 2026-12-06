@@ -5,7 +5,7 @@
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-const { app, BrowserWindow, nativeImage, session } = require("electron");
+const { app, BrowserWindow, ipcMain, nativeImage, session } = require("electron");
 
 assert.equal(process.platform, "win32");
 assert.ok(process.argv.includes("--dot-mcp"));
@@ -157,6 +157,13 @@ async function run() {
   const game = await makeHero(win);
   write("ready.json", { tab: await selected(game), size: win.getContentSize() });
   let panel, marker;
+  const journalIpc = [];
+  ipcMain.on("rotn:pilot-permit", (event, _id, _request, action) => {
+    if (event.sender === game && action === "journal") journalIpc.push(["permit", Date.now()]);
+  });
+  ipcMain.on("rotn:pilot-result", (event, _id, _request, action, accepted) => {
+    if (event.sender === game && action === "journal") journalIpc.push(["result", Date.now(), accepted]);
+  });
   async function processCommand(command) {
     switch (command.kind) {
       case "open": {
@@ -180,6 +187,33 @@ async function run() {
         await removeMark(game);
         await removeMark(panel);
         return true;
+      case "journalDiagnostics": {
+        const rendered = await inside(game, () => {
+          const blockerSelector = '#modal, #nickbox, #title, #tw, #twin, #sky, #pausemenu, [aria-modal="true"], #tbf, #tbwatch';
+          const journalSelector = '#pcbar button[data-pc="log"], #tabs button[data-tab="log"]';
+          return {
+            hidden: document.hidden,
+            blockers: [...document.querySelectorAll(blockerSelector)].map(element => ({
+              id: element.id, tag: element.tagName, visible: element.checkVisibility(),
+            })),
+            buttons: [...document.querySelectorAll(journalSelector)].map(element => {
+              const { x, y, width, height } = element.getBoundingClientRect();
+              const hit = document.elementFromPoint(x + width / 2, y + height / 2);
+              return {
+                controls: element.dataset.pc || element.dataset.tab,
+                disabled: element.disabled,
+                hiddenParent: Boolean(element.closest("[hidden], [inert]")),
+                visible: element.checkVisibility({ checkVisibilityCSS: true, checkOpacity: true }),
+                hit: hit?.id || hit?.tagName || null,
+                hitsButton: element.contains(hit),
+                rect: {x, y, width, height},
+              };
+            }),
+          };
+        });
+        return { visible: win.isVisible(), focused: win.isFocused(), minimized: win.isMinimized(),
+          loading: game.isLoadingMainFrame(), url: game.getURL(), journalIpc, ...rendered };
+      }
       case "journal":
         return waitFor("real game Journal", async () => await selected(game) === "log");
       case "inspect":
