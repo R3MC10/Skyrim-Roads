@@ -146,6 +146,11 @@ async function run() {
     const fixture = await read("fixture-error.json").catch(() => undefined);
     if (fixture) console.error(fixture.error);
     if (stderr) console.error(stderr);
+    for (const name of ["fixture-launch.json", "fixture-quitting.json", "fixture-stdin-end.json", "fixture-stdin-error.json", "fixture-stdout-error.json"]) {
+      const state = await read(name).catch(() => undefined);
+      if (state) console.error(name, state);
+    }
+    if (protocolErrors.length) console.error(protocolErrors);
     throw error;
   } finally {
     try {

@@ -38,6 +38,16 @@ function write(name, data) {
   fs.renameSync(file + ".tmp", file);
 }
 
+const stdio = () => ({
+  stdin: { type: process.stdin.constructor.name, ended: process.stdin.readableEnded, destroyed: process.stdin.destroyed },
+  stdout: { type: process.stdout.constructor.name, ended: process.stdout.writableEnded, destroyed: process.stdout.destroyed },
+});
+write("fixture-launch.json", { mcp: process.argv.includes("--dot-mcp"), stdio: stdio() });
+app.once("before-quit", () => write("fixture-quitting.json", { stdio: stdio() }));
+process.stdin.once("end", () => write("fixture-stdin-end.json", { stdio: stdio() }));
+process.stdin.once("error", error => write("fixture-stdin-error.json", { error: error.message }));
+process.stdout.once("error", error => write("fixture-stdout-error.json", { error: error.message }));
+
 const inside = (contents, fn, ...args) => contents.executeJavaScript(`(${fn})(...${JSON.stringify(args)})`);
 const badge = game => inside(game, () => document.querySelector("#rotn-pilot-active")?.textContent.trim() || "");
 const selected = game => inside(game, () => document.querySelector('#tabs [data-tab][aria-selected="true"]')?.dataset.tab || "");
