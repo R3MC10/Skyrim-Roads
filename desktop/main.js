@@ -33,8 +33,9 @@ let ROOT = BUNDLED, win = null, watchdog = null;
 const pageUrl = () => `app://game/index.html?pc=${KIND}&v=1.0.${games.activeBuild()}`;
 function make() {
   const w = new BrowserWindow({ width: 1280, height: 860, minWidth: 360, minHeight: 600, backgroundColor: "#0b0c0e", autoHideMenuBar: true,
-    title: "Roads of the North", icon: path.join(__dirname, "icon.png"),
+    title: "Roads of the North", icon: path.join(__dirname, "icon.png"), show: !MCP_MODE,
     webPreferences: { contextIsolation: true, sandbox: true, preload: path.join(__dirname, "preload.js") } });
+  if (MCP_MODE) w.once("ready-to-show", () => { if (!w.isDestroyed()) w.show(); });
   let pilot = null;
   if (process.platform === "win32") {
     const polish = app.getLocale().startsWith("pl");

@@ -78,9 +78,16 @@ async function openPanel(win) {
   const entry = menu.submenu?.items.find(item => ["Open panel", "Otwórz panel"].includes(label(item)));
   assert.ok(entry?.enabled);
   win.focus();
-  await waitFor("focused game window", () => win.isFocused());
-  entry.click({}, win, win.webContents);
-  const view = await waitFor("attached pilot panel", () => panelOf(win));
+  const game = win.webContents;
+  const state = () => ({ visible: win.isVisible(), focused: win.isFocused(), minimized: win.isMinimized(),
+    loading: game.isLoadingMainFrame(), url: game.getURL() });
+  const view = await waitFor("attached pilot panel", () => {
+    const { visible, focused, minimized, loading, url } = state();
+    if (!panelOf(win) && visible && focused && !minimized && !loading && url.startsWith("app://game/index.html")) {
+      entry.click({}, win, game);
+    }
+    return panelOf(win);
+  }).catch(error => { throw new Error(`${error.message} (${JSON.stringify(state())})`, { cause: error }); });
   const consent = await waitFor("visible native consent", () => inside(view.webContents, () => {
     const start = document.querySelector("#pilot-start");
     return start && !start.hidden && start.getClientRects().length &&
@@ -146,6 +153,7 @@ async function verifyFrame(game, data, position) {
 
 async function run() {
   const win = await waitFor("production main window", () => BrowserWindow.getAllWindows()[0]);
+  await waitFor("visible production main window", () => win.isVisible() && !win.isMinimized());
   const game = await makeHero(win);
   write("ready.json", { tab: await selected(game), size: win.getContentSize() });
   let panel, marker;
