@@ -3575,7 +3575,19 @@
   function panelTravel() {
     const here = livePos();
     const MP = typeof MAPPANEL !== "undefined" ? MAPPANEL : null;   // mappanel.js: All / Towns / Dungeons / Not visited / Other
-    const all = Object.keys(WORLD.places).filter((n) => known(n) && n !== S.location && WORLD.same(here, WORLD.places[n]) && (n.toLowerCase().includes(searchText.toLowerCase()) || NM.place(n).toLowerCase().includes(searchText.toLowerCase())))
+    const normPlace = (name) => name.toLowerCase().trim().replace(/\s+/g, " ");
+    const query = normPlace(searchText);
+    const polish = typeof I18N !== "undefined" && I18N.lang() === "pl";
+    const rename = typeof WORLDNAMES !== "undefined" && WORLDNAMES.on();
+    const matchesPlace = (n) => {
+      if (!query || normPlace(n).includes(query)) return true;
+      const label = NM.place(n);
+      if (normPlace(label).includes(query)) return true;
+      // Search the same translated name that the UI shows.
+      const local = (polish && I18N.tr(label)) || label;
+      return normPlace(local).includes(query) || (rename && normPlace(WORLDNAMES.rn(local)).includes(query));
+    };
+    const all = Object.keys(WORLD.places).filter((n) => known(n) && n !== S.location && WORLD.same(here, WORLD.places[n]) && matchesPlace(n))
       .map((n) => ({ n, d: G.pxDist(here, WORLD.places[n]), kind: WORLD.places[n][2], visited: S.discovered.includes(n) })).sort((a, b) => a.d - b.d);
     const places = MP ? all.filter((p) => MP.match(p.kind, p.visited)) : all;
     const bag = myBag();
