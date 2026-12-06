@@ -4,7 +4,7 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
 (() => {
   const tr = (x) => (typeof I18N !== "undefined" && I18N.tr ? I18N.tr(x) : null) ?? x;
   const NAMES = {
-    "Perks": "Atuty", "Gathering": "Zbieractwo", "Cooking and recipes": "Gotowanie i przepisy", "Smithing": "Kowalstwo",
+    "Perks": "Atuty", "Gathering": "Zbieractwo", "Herbalist work and field spells": "Zlecenia zielarskie i czary poza walką", "Cooking and recipes": "Gotowanie i przepisy", "Smithing": "Kowalstwo",
     "Followers and hirelings": "Towarzysze i najemnicy", "Alchemy": "Alchemia", "Horses and carriages": "Konie i powozy",
     "Proper dungeons": "Prawdziwe lochy", "Clans": "Klany", "Houses and homesteads": "Domy i zagrody", "Clan wars": "Wojny klanów",
     "Enchanting and spell crafting": "Zaklinanie i tworzenie zaklęć", "Deadly dungeons": "Zabójcze lochy", "Shouts": "Krzyki",
@@ -16,7 +16,7 @@ var I18N_EXTRA = typeof I18N_EXTRA !== "undefined" ? I18N_EXTRA : { words: {}, p
     "Powers": "Moce",
     // teasers (one per feature)
     "Spend a perk point to make a skill stronger.": "Wydaj punkt atutu, żeby wzmocnić umiejętność.",
-    "Pick herbs, fish and hunt along the roads.": "Zbieraj zioła, łów ryby i poluj przy drogach.",
+    "Fill herb orders, tend garden beds and cast spells outside combat.": "Realizuj zlecenia na zioła, uprawiaj grządki i rzucaj czary poza walką.",
     "Cook hot meals at an inn's pot and learn simple recipes.": "Gotuj ciepłe posiłki w kotle w karczmie i ucz się prostych przepisów.",
     "Use the forge: make, improve and refine your own gear.": "Korzystaj z kuźni: twórz, ulepszaj i przetapiaj własny sprzęt.",
     "Hire someone to fight at your side.": "Wynajmij kogoś, kto będzie walczył u twego boku.",
