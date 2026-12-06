@@ -5,7 +5,7 @@
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-const { app, BrowserWindow, nativeImage, session } = require("electron");
+const { app, BrowserWindow, ipcMain, nativeImage, session } = require("electron");
 
 assert.equal(process.platform, "win32");
 assert.ok(process.argv.includes("--dot-mcp"));
@@ -157,6 +157,13 @@ async function run() {
   const game = await makeHero(win);
   write("ready.json", { tab: await selected(game), size: win.getContentSize() });
   let panel, marker;
+  const journalIpc = [];
+  ipcMain.on("rotn:pilot-permit", (event, _id, _request, action) => {
+    if (event.sender === game && action === "journal") journalIpc.push(["permit", Date.now()]);
+  });
+  ipcMain.on("rotn:pilot-result", (event, _id, _request, action, accepted) => {
+    if (event.sender === game && action === "journal") journalIpc.push(["result", Date.now(), accepted]);
+  });
   async function processCommand(command) {
     switch (command.kind) {
       case "open": {
@@ -205,7 +212,7 @@ async function run() {
           };
         });
         return { visible: win.isVisible(), focused: win.isFocused(), minimized: win.isMinimized(),
-          loading: game.isLoadingMainFrame(), url: game.getURL(), ...rendered };
+          loading: game.isLoadingMainFrame(), url: game.getURL(), journalIpc, ...rendered };
       }
       case "journal":
         return waitFor("real game Journal", async () => await selected(game) === "log");
