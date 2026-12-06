@@ -125,7 +125,15 @@ async function run() {
     assert.ok(image.data.length > 1000, "The image contains a real game frame");
     assert.equal(await owner("verifyFrame", { data: image.data }), true);
 
-    assert.deepEqual(textReply(await call("game_action", action)), { ok: true });
+    const journalStarted = performance.now();
+    const journalReply = await call("game_action", action);
+    const journalElapsed = performance.now() - journalStarted;
+    if (journalReply.isError) {
+      console.error("Journal control rejected:", JSON.stringify({
+        elapsedMs: Math.round(journalElapsed), after: await owner("journalDiagnostics"),
+      }));
+    }
+    assert.deepEqual(textReply(journalReply), { ok: true });
     assert.equal(await owner("journal"), true);
 
     assert.equal(await owner("f9"), true);
