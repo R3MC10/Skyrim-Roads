@@ -4,11 +4,13 @@ const fs = require("node:fs");
 const fsp = require("node:fs/promises");
 const path = require("node:path");
 const crypto = require("node:crypto");
+const { setTimeout: delay } = require("node:timers/promises");
 
 const OWNER_KEY = "MCowBQYDK2VwAyEATT6KtkbdDMKD+VpHIphMtlKT0f5Um2F2ymt7HV62FcI=";
 const FRESH_MS = 15_000;
 const CONTACT_MS = 45_000;
 const COMMAND_BYTES = 4096;
+const SHARING_ERRORS = new Set(["EBUSY", "EPERM", "EACCES"]);
 const FRAME_BYTES = 16 * 1024 * 1024;
 const SIMPLE = new Set(["status", "start", "stop", "frame"]);
 const LEGACY_KEYS = new Set([
@@ -71,12 +73,28 @@ function installOwnerPilot({ directory, pilot, ownerKey = OWNER_KEY, now = Date.
     try { fs.unlinkSync(file); } catch { /* Missing or inaccessible. */ }
   }
 
-  function publish(file, data) {
+  async function replace(temporary, file, valid, committed = () => {}) {
+    for (let attempt = 0; ; attempt++) {
+      if (!valid()) return false;
+      if (!localDirectory()) throw Error("Pilot directory unavailable");
+      try { fs.renameSync(temporary, file); }
+      catch (error) {
+        if (attempt === 6 || !SHARING_ERRORS.has(error.code)) throw error;
+        await delay(25 + 13 * attempt);
+        continue;
+      }
+      committed();
+      return true;
+    }
+  }
+
+  async function publishJSON(file, value, valid, committed) {
+    if (!valid()) return;
     if (!localDirectory()) throw Error("Pilot directory unavailable");
     const temporary = file + "." + nonce() + ".tmp";
     try {
-      fs.writeFileSync(temporary, data, { mode: 0o600, flag: "wx" });
-      fs.renameSync(temporary, file);
+      fs.writeFileSync(temporary, JSON.stringify(value), { mode: 0o600, flag: "wx" });
+      await replace(temporary, file, valid, committed);
     } finally { remove(temporary); }
   }
 
@@ -86,7 +104,7 @@ function installOwnerPilot({ directory, pilot, ownerKey = OWNER_KEY, now = Date.
       if (frameVersion !== version || !localDirectory()) return;
       try { fs.unlinkSync(frame); }
       catch (error) {
-        if (retries && ["EBUSY", "EPERM", "EACCES"].includes(error.code)) {
+        if (retries && SHARING_ERRORS.has(error.code)) {
           setTimeout(() => cleanup(retries - 1), 100).unref();
         }
       }
@@ -165,19 +183,25 @@ function installOwnerPilot({ directory, pilot, ownerKey = OWNER_KEY, now = Date.
     return { snapshot, msg };
   }
 
-  function respond(seq, values) {
-    if (closed || seq <= replied) return;
-    publish(reply, JSON.stringify({ seq, session, ...values }));
-    replied = seq;
+  async function respond(seq, values) {
+    const epoch = generation;
+    const valid = () => !closed && epoch === generation && seq > replied;
+    try {
+      await publishJSON(reply, { seq, session, ...values }, valid, () => { replied = seq; });
+    } catch (error) {
+      if (!valid()) return;
+      console.warn("Owner pilot could not publish reply:", error.code || "I/O error");
+      revoke();
+    }
   }
 
   function fail(seq, error) {
-    respond(seq, { ok: false, error });
+    return respond(seq, { ok: false, error });
   }
 
   async function perform(msg, id) {
     if (pending) {
-      fail(msg.seq, "Pilot is busy");
+      await fail(msg.seq, "Pilot is busy");
       return;
     }
     const job = { generation, id };
@@ -191,26 +215,24 @@ function installOwnerPilot({ directory, pilot, ownerKey = OWNER_KEY, now = Date.
         if (!Buffer.isBuffer(image) || image.length < 4 || image.length > FRAME_BYTES ||
             image[0] !== 0xff || image[1] !== 0xd8 ||
             image[image.length - 2] !== 0xff || image[image.length - 1] !== 0xd9) {
-          fail(msg.seq, "No game frame");
+          await fail(msg.seq, "No game frame");
           return;
         }
         if (msg.seq <= replied || !localDirectory()) return;
         job.temporary = frame + "." + nonce() + ".tmp";
         await fsp.writeFile(job.temporary, image, { mode: 0o600, flag: "wx" });
-        // Commit without yielding after rechecking consent and reply ordering.
-        if (!valid() || msg.seq <= replied || !localDirectory()) return;
-        fs.renameSync(job.temporary, frame);
-        ++frameVersion;
-        respond(msg.seq, { ok: true, captured: true });
+        const published = await replace(job.temporary, frame, () => valid() && msg.seq > replied,
+          () => { ++frameVersion; });
+        if (published && valid()) await respond(msg.seq, { ok: true, captured: true });
       } else {
         const { x, y } = msg.action;
         const clicked = await pilot.click(id, { x, y });
         if (!valid()) return;
-        if (clicked) respond(msg.seq, { ok: true, active: true });
-        else fail(msg.seq, "Pilot click unavailable");
+        if (clicked) await respond(msg.seq, { ok: true, active: true });
+        else await fail(msg.seq, "Pilot click unavailable");
       }
     } catch {
-      if (valid()) fail(msg.seq, msg.action.kind === "frame" ? "No game frame" : "Pilot click unavailable");
+      if (valid()) await fail(msg.seq, msg.action.kind === "frame" ? "No game frame" : "Pilot click unavailable");
     } finally {
       if (job.temporary) remove(job.temporary);
       if (pending === job) pending = null;
@@ -234,31 +256,28 @@ function installOwnerPilot({ directory, pilot, ownerKey = OWNER_KEY, now = Date.
           Math.abs(now() - msg.at) > FRESH_MS || msg.at < revokedAt) return;
       last = msg.seq;
       if (status.id !== null) contact = now();
+      // Return the reply promise without awaiting it under the read lock.
+      // A newer signed stop must run even while the old reply is being retried.
       switch (msg.action.kind) {
         case "status":
-          respond(msg.seq, { ok: true, active: started, armed: status.id !== null && !started, size: status.size });
-          break;
+          return respond(msg.seq, { ok: true, active: started, armed: status.id !== null && !started, size: status.size });
         case "stop":
           revoke();
-          respond(msg.seq, { ok: true, active: false });
-          break;
+          return respond(msg.seq, { ok: true, active: false });
         case "start":
           if (status.id === null || started || msg.at < status.grantedAt) {
-            fail(msg.seq, "Click Start pilot locally before connecting");
-          } else {
-            started = true;
-            respond(msg.seq, { ok: true, active: true });
+            return fail(msg.seq, "Click Start pilot locally before connecting");
           }
-          break;
+          started = true;
+          return respond(msg.seq, { ok: true, active: true });
         case "move":
         case "scroll":
         case "key":
         case "text":
-          fail(msg.seq, "Pilot command is no longer supported");
-          break;
+          return fail(msg.seq, "Pilot command is no longer supported");
         default:
-          if (!started || status.id === null) fail(msg.seq, "Pilot has stopped");
-          else perform(msg, status.id).catch(revoke);
+          if (!started || status.id === null) return fail(msg.seq, "Pilot has stopped");
+          return perform(msg, status.id);
       }
     } finally { reading = false; }
   }
@@ -277,7 +296,8 @@ function installOwnerPilot({ directory, pilot, ownerKey = OWNER_KEY, now = Date.
     if (!directoryInfo.isDirectory()) throw Error("Invalid pilot directory");
     if (closed) return;
     clearFrame();
-    publish(discovery, JSON.stringify({ session }));
+    await publishJSON(discovery, { session }, () => !closed);
+    if (closed) return;
     timer = setInterval(() => poll().catch(revoke), pollMs);
     timer.unref();
   });

@@ -2,6 +2,7 @@
 
 const assert = require("node:assert/strict");
 const { generateKeyPairSync, sign } = require("node:crypto");
+const fsSync = require("node:fs");
 const fs = require("node:fs/promises");
 const os = require("node:os");
 const path = require("node:path");
@@ -167,6 +168,29 @@ test("signed legacy input kinds receive an explicit rejection", async t => {
   assert.equal((await f.request({ kind: "status" })).active, true);
 });
 
+test("reply publication retries transient Windows sharing failures without resending the command", async t => {
+  const f = await fixture(t);
+  const oldReply = await f.request({ kind: "status" });
+  const replyPath = f.file("reply.json");
+  const rename = fsSync.renameSync;
+  const attempts = [];
+  t.after(() => { fsSync.renameSync = rename; });
+  fsSync.renameSync = function (source, destination) {
+    if (destination === replyPath) {
+      attempts.push(JSON.parse(fsSync.readFileSync(source, "utf8")));
+      assert.deepEqual(JSON.parse(fsSync.readFileSync(destination, "utf8")), oldReply);
+      const code = ["EPERM", "EBUSY"][attempts.length - 1];
+      if (code) throw Object.assign(new Error("Simulated Windows sharing violation"), { code });
+    }
+    return rename.apply(this, arguments);
+  };
+
+  const reply = await f.request({ kind: "status" });
+  assert.equal(reply.seq, oldReply.seq + 1);
+  assert.equal(reply.ok, true);
+  assert.deepEqual(attempts, [reply, reply, reply]);
+});
+
 test("a fresh command must postdate the current local grant, which can wait for an owner", async t => {
   const f = await fixture(t);
   const beforeGrant = f.now();
@@ -210,6 +234,34 @@ test("stop and local revocation discard frames including an in-flight capture", 
   assert.equal((await f.request({ kind: "status" })).active, false);
   assert.equal((await f.request({ kind: "frame" })).ok, false);
   await assert.rejects(fs.stat(f.file("frame.jpg")), { code: "ENOENT" });
+});
+
+test("revoking consent while a frame rename is blocked discards the staged frame", async t => {
+  const f = await fixture(t);
+  f.consent(14);
+  const started = await f.request({ kind: "start" });
+  assert.equal(started.active, true);
+  const framePath = f.file("frame.jpg");
+  const rename = fsSync.renameSync;
+  let frameAttempts = 0;
+  let revoked = false;
+  t.after(() => { fsSync.renameSync = rename; });
+  fsSync.renameSync = function (source, destination) {
+    if (destination === framePath && !revoked) {
+      frameAttempts++;
+      throw Object.assign(new Error("Simulated Windows sharing violation"), { code: "EPERM" });
+    }
+    return rename.apply(this, arguments);
+  };
+
+  await f.send({ kind: "frame" });
+  await until("no frame publication attempt", () => frameAttempts > 0);
+  await f.service.revoke();
+  revoked = true;
+  await delay(pollMs * 20);
+  assert.deepEqual(f.stops, [14]);
+  assert.deepEqual(await readJSON(f.file("reply.json")), started);
+  await assert.rejects(fs.stat(framePath), { code: "ENOENT" });
 });
 
 test("authenticated contact preserves consent beyond 15 minutes; silence revokes it", async t => {
