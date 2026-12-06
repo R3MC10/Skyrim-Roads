@@ -31,6 +31,12 @@ const STACKS = (() => {
   const GEN = { foe: ["vuln", "sunder", "weak", "resolve"], me: ["winded", "drained", "might", "haste"] };
   /* a damage-over-time given as "dmg for t turns" turned into stacks that do the same in total: t stacks of 2·dmg/(t+1) */
   const perFor = (dmg, turns) => (dmg * 2) / (Math.max(1, turns) + 1);
+  const regenAmount = (per, turns) => Math.round(per * eff(turns));
+  function regenPreview(amount, turns) {
+    const count = Math.min(CAP, Math.max(0, Math.round(turns)));
+    const per = perFor(amount, turns);
+    return Array.from({ length: count }, (_, i) => regenAmount(per, count - i));
+  }
   const big = (f) => !!(f.e && (f.e.boss || f.e.qboss || f.bf || (f.tags && (f.tags.has("boss") || f.tags.has("dragon")))));
   const elite = (f) => big(f) || !!(f.tags && f.tags.has("elite"));
   const foeMax = (f) => Math.max(1, f.ehp0 || (f.e && f.e.health) || f.ehp || 1);
@@ -78,7 +84,7 @@ const STACKS = (() => {
     }
     if (k === "regen" && me) {
       const per = o.per || 0.02 * myMax(f), cur = f.regen && f.regen.turns > 0 ? f.regen : null;
-      const e = merge(f, "me", cur, n, per); e.amt = Math.round(e.per * eff(e.turns)); e.name = o.name || (cur && cur.name) || "Regeneration"; delete e.dmg;
+      const e = merge(f, "me", cur, n, per); e.amt = regenAmount(e.per, e.turns); e.name = o.name || (cur && cur.name) || "Regeneration"; delete e.dmg;
       f.regen = e; return e.turns;
     }
     if (k === "ward" && me) {
@@ -130,7 +136,7 @@ const STACKS = (() => {
     for (const [set, side] of [[f.foeSt, "foe"], [f.meSt, "me"]]) if (set) for (const k of Object.keys(set)) { const e = set[k]; if (!e || !(e.turns > 0)) { delete set[k]; continue; } if (e.per) e.dmg = dmgOf(f, side, e); }
     if (f.bleed && f.bleed[0] && f.bleed[0].per) f.bleed[0].dmg = dmgOf(f, "foe", f.bleed[0]);
     if (f.kitDot) { if (!(f.kitDot.turns > 0)) f.kitDot = null; else if (f.kitDot.per) f.kitDot.dmg = dmgOf(f, "me", f.kitDot); }
-    if (f.regen && f.regen.per) { if (!(f.regen.turns > 0)) f.regen = null; else f.regen.amt = Math.round(f.regen.per * eff(f.regen.turns)); }
+    if (f.regen && f.regen.per) { if (!(f.regen.turns > 0)) f.regen = null; else f.regen.amt = regenAmount(f.regen.per, f.regen.turns); }
     if (f.e) ccCheck(f);
   }
   /* end of a round: poison on the foe hurts (burn and bleed already have their own tick), the plain counts drop by one */
@@ -187,6 +193,6 @@ const STACKS = (() => {
   };
   const tipFor = (k, n) => (n > 0 ? ` ${n} stack${n === 1 ? "" : "s"}. ${TIP[key(k)] || "Each stack makes it stronger."} Drops by 1 each turn.` : "");
 
-  return { CAP, CC_CAP, GEN, TIP, eff, perFor, add, get, fold, sync, tick, beginTurn, hitBonus, after, foeSoften, allyBonus, tipFor, big, elite, key };
+  return { CAP, CC_CAP, GEN, TIP, eff, perFor, regenPreview, add, get, fold, sync, tick, beginTurn, hitBonus, after, foeSoften, allyBonus, tipFor, big, elite, key };
 })();
 if (typeof module !== "undefined") module.exports = STACKS;
